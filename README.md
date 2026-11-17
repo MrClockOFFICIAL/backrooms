@@ -1,7 +1,7 @@
 # Backrooms Level 0 Wallpaper (Fabric, Minecraft 26.3)
 
 Adds one block, **Backrooms Level 0 Wallpaper** (`backrooms:level0_wallpaper`): the
-mono-yellow wallpaper from Level 0, with a 1024×1024 texture (64× vanilla's detail).
+mono-yellow wallpaper from Level 0, with a 2048×2048 texture (128× vanilla's detail) holding 16 stripe columns per block.
 
 ```
 build/libs/backrooms-wallpaper-1.0.0.jar   <- put in .minecraft/mods/ with Fabric API
@@ -32,9 +32,9 @@ lines, on slightly aged paper. Every
 layer is periodic, so it tiles seamlessly block to block.
 
 ```sh
-python3 tools/make_texture.py                     # 1024x1024, pattern repeated 2x2 per block (default)
-python3 tools/make_texture.py --repeats 3         # denser pattern
-python3 tools/make_texture.py --repeats 1 --size 512   # one large repeat per block
+python3 tools/make_texture.py                     # 2048x2048, 16 columns per block (default)
+python3 tools/make_texture.py --repeats 4 --size 1024   # 8 columns per block
+python3 tools/make_texture.py --repeats 1 --size 512    # 2 columns per block
 python3 tools/make_texture.py --seed 7            # different feathering/grain
 ```
 
