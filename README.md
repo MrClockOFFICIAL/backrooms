@@ -47,7 +47,7 @@ tags, so they behave like any other stairs and slabs (placement, shapes, double 
 
 ## Textures
 
-Both are drawn procedurally (NumPy + Pillow) and tile seamlessly block to block.
+All textures are drawn procedurally (NumPy + Pillow) and tile seamlessly block to block.
 
 **Wallpaper** (`tools/make_texture.py`, 1024×1024): straight stripe bands with small
 arrow cut-outs, and double chevrons staggered between them whose arms run out to
