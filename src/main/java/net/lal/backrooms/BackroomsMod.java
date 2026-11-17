@@ -1,5 +1,7 @@
 package net.lal.backrooms;
 
+import java.util.function.Function;
+
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -11,50 +13,77 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class BackroomsMod implements ModInitializer {
     public static final String MOD_ID = "backrooms";
 
-    private static final Identifier WALLPAPER_ID = Identifier.fromNamespaceAndPath(MOD_ID, "level0_wallpaper");
-
     /**
-     * Backrooms Level 0 Wallpaper.
-     *
-     * Indestructible the same way bedrock is: a destroy time of -1 means survival
-     * players can never mine it (creative players still can), the huge explosion
-     * resistance stops TNT/creepers/crystals, pistons can't push or pull it, it is
-     * tagged wither_immune / dragon_immune, and it drops nothing.
+     * Shared "indestructible" settings, the same way bedrock does it: a destroy time
+     * of -1 means survival players can never mine it (creative players still can),
+     * the huge explosion resistance stops TNT/creepers/crystals, pistons can't push
+     * or pull it, it drops nothing, and mobs can't spawn on it. The blocks are also
+     * tagged wither_immune / dragon_immune in data/minecraft/tags/block.
      */
-    public static final Block LEVEL0_WALLPAPER = registerBlock(WALLPAPER_ID,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SAND)
-                    .sound(SoundType.WOOL)
-                    .strength(-1.0F, 3_600_000.0F)
-                    .noLootTable()
-                    .pushReaction(PushReaction.IMMOVEABLE)
-                    .isValidSpawn((state, level, pos, type) -> false));
-
-    public static final Item LEVEL0_WALLPAPER_ITEM = registerBlockItem(WALLPAPER_ID, LEVEL0_WALLPAPER);
-
-    private static Block registerBlock(Identifier id, BlockBehaviour.Properties props) {
-        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
-        return Registry.register(BuiltInRegistries.BLOCK, key, new Block(props.setId(key)));
+    private static BlockBehaviour.Properties indestructible(MapColor color, SoundType sound) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(color)
+                .sound(sound)
+                .strength(-1.0F, 3_600_000.0F)
+                .noLootTable()
+                .pushReaction(PushReaction.IMMOVEABLE)
+                .isValidSpawn((state, level, pos, type) -> false);
     }
 
-    private static Item registerBlockItem(Identifier id, Block block) {
-        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
-        Item.Properties props = new Item.Properties().setId(key).useBlockDescriptionPrefix();
-        return Registry.register(BuiltInRegistries.ITEM, key, new BlockItem(block, props));
+    /** Backrooms Level 0 Wallpaper. */
+    public static final Block LEVEL0_WALLPAPER = register("level0_wallpaper", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+
+    /** Backrooms Level 0 Carpet, plus its stairs and slab. */
+    public static final Block LEVEL0_CARPET = register("level0_carpet", Block::new,
+            indestructible(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
+
+    public static final Block LEVEL0_CARPET_STAIRS = register("level0_carpet_stairs",
+            p -> new IndestructibleStairBlock(LEVEL0_CARPET.defaultBlockState(), p),
+            indestructible(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
+
+    public static final Block LEVEL0_CARPET_SLAB = register("level0_carpet_slab", SlabBlock::new,
+            indestructible(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
+
+    private static final Block[] CREATIVE_ORDER = {
+            LEVEL0_WALLPAPER, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB};
+
+    private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
+                                  BlockBehaviour.Properties props) {
+        Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+        Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(props.setId(blockKey)));
+
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+        Item.Properties itemProps = new Item.Properties().setId(itemKey).useBlockDescriptionPrefix();
+        Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, itemProps));
+        return block;
+    }
+
+    /** StairBlock's constructor is protected, so expose it through a subclass. */
+    public static final class IndestructibleStairBlock extends StairBlock {
+        public IndestructibleStairBlock(BlockState base, BlockBehaviour.Properties props) {
+            super(base, props);
+        }
     }
 
     @Override
     public void onInitialize() {
         ResourceKey<CreativeModeTab> buildingBlocks =
                 ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("building_blocks"));
-        CreativeModeTabEvents.modifyOutputEvent(buildingBlocks).register(output -> output.accept(LEVEL0_WALLPAPER_ITEM));
+        CreativeModeTabEvents.modifyOutputEvent(buildingBlocks).register(output -> {
+            for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
+        });
     }
 }
