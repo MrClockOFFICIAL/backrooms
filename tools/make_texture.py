@@ -7,10 +7,10 @@ them whose arms run out to meet the stripe lines, staggered column to column.
 `row_jagger` can roughen edges into an ikat-style feathering; it is currently
 unused because the design calls for clean, straight lines.
 
-Everything is periodic in both directions, so the 512x512 output tiles seamlessly
+Everything is periodic in both directions, so the output tiles seamlessly
 across blocks.  Requires NumPy and Pillow.
 
-    python3 tools/make_texture.py [out.png] [--size 512] [--seed 1979]
+    python3 tools/make_texture.py [out.png] [--size 1024] [--repeats 2] [--seed 1979]
 """
 import argparse
 
@@ -52,18 +52,20 @@ def row_jagger(rng, mask, ss, amp, bundle_px, drift_scale):
 
 
 def chevron(x, y, cx, cy, half_w, slope, thick, period_y):
-    """Up-pointing chevron arm band, wrapped vertically."""
+    """Up-pointing chevron arm band, wrapped vertically and every 512 units across."""
     dy = (y - cy + period_y / 2) % period_y - period_y / 2
-    dx = np.abs(x - cx)
+    dx = np.abs((x - cx + 256) % 512 - 256)
     v = dy - slope * dx
     return ((v >= 0) & (v <= thick) & (dx <= half_w)).astype(np.float64)
 
 
-def build(size=512, seed=1979, ss=3):
+def build(size=1024, seed=1979, ss=3, repeats=2):
     rng = np.random.default_rng(seed)
     u = size / 512.0                    # design is laid out in 512-px units
     n = size * ss
-    coords = (np.arange(n) + 0.5) / ss / u
+    # the 512-unit design is periodic, so scaling coordinates by `repeats`
+    # packs that many copies of it across (and down) one block face
+    coords = (np.arange(n) + 0.5) / ss / u * repeats
     x, y = np.meshgrid(coords, coords)  # y grows downward
 
     col_period = 256.0
@@ -118,10 +120,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("out", nargs="?",
                     default="src/main/resources/assets/backrooms/textures/block/level0_wallpaper.png")
-    ap.add_argument("--size", type=int, default=512)
+    ap.add_argument("--size", type=int, default=1024)
+    ap.add_argument("--repeats", type=int, default=2,
+                    help="pattern repeats per block face (higher = smaller, denser pattern)")
     ap.add_argument("--seed", type=int, default=1979)
     a = ap.parse_args()
-    build(a.size, a.seed).save(a.out, optimize=True)
+    build(a.size, a.seed, repeats=a.repeats).save(a.out, optimize=True)
     print("wrote", a.out)
 
 
