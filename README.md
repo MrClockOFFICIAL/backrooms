@@ -46,3 +46,14 @@ python3 tools/make_texture.py --seed 7            # different feathering/grain
 The client game test builds a small Level 0 maze, checks that a survival player
 can't mine the wallpaper and that point-blank TNT leaves it intact, and saves
 screenshots to `build/run/clientGameTest/screenshots/`.
+
+## Sample screenshots
+
+Captured in a real 26.3 client by the game test (`samples/`):
+
+| | |
+|---|---|
+| ![](samples/01_level0_hallway.png) | ![](samples/02_level0_corridor.png) |
+| ![](samples/03_wall_closeup.png) | ![](samples/04_level0_maze.png) |
+| ![](samples/05_tnt_before.png) | ![](samples/06_tnt_after.png) |
+| ![](samples/07_survival_hud.png) | |
