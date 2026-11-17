@@ -10,7 +10,7 @@ unused because the design calls for clean, straight lines.
 Everything is periodic in both directions, so the output tiles seamlessly
 across blocks.  Requires NumPy and Pillow.
 
-    python3 tools/make_texture.py [out.png] [--size 2048] [--repeats 8] [--seed 1979]
+    python3 tools/make_texture.py [out.png] [--size 1024] [--repeats 2] [--seed 1979]
 """
 import argparse
 
@@ -59,7 +59,7 @@ def chevron(x, y, cx, cy, half_w, slope, thick, period_y):
     return ((v >= 0) & (v <= thick) & (dx <= half_w)).astype(np.float64)
 
 
-def build(size=2048, seed=1979, ss=3, repeats=8):
+def build(size=1024, seed=1979, ss=3, repeats=2):
     rng = np.random.default_rng(seed)
     u = size / 512.0                    # design is laid out in 512-px units
     n = size * ss
@@ -120,8 +120,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("out", nargs="?",
                     default="src/main/resources/assets/backrooms/textures/block/level0_wallpaper.png")
-    ap.add_argument("--size", type=int, default=2048)
-    ap.add_argument("--repeats", type=int, default=8,
+    ap.add_argument("--size", type=int, default=1024)
+    ap.add_argument("--repeats", type=int, default=2,
                     help="pattern repeats per block face (higher = smaller, denser pattern)")
     ap.add_argument("--seed", type=int, default=1979)
     a = ap.parse_args()
