@@ -56,8 +56,25 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block LEVEL0_CARPET_SLAB = register("level0_carpet_slab", SlabBlock::new,
             indestructible(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
 
+    /** Backrooms Level 0 Ceiling Tile: a mineral-fibre drop-ceiling tile in its T-bar grid. */
+    public static final Block LEVEL0_CEILING_TILE = register("level0_ceiling_tile", Block::new,
+            indestructible(MapColor.TERRACOTTA_WHITE, SoundType.STONE));
+
+    /** Backrooms Level 0 Light: a flush fluorescent troffer, always on at full brightness. */
+    public static final Block LEVEL0_LIGHT = register("level0_light", Block::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS)
+                    .lightLevel(state -> 15)
+                    .emissiveRendering(state -> true));
+
+    /** Backrooms Level 0 Flickering Light: the same panel with a failing ballast. */
+    public static final Block LEVEL0_FLICKERING_LIGHT = register("level0_flickering_light", FlickeringLightBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS)
+                    .lightLevel(state -> state.getValue(FlickeringLightBlock.LIT) ? 15 : 3)
+                    .emissiveRendering(state -> state.getValue(FlickeringLightBlock.LIT)));
+
     private static final Block[] CREATIVE_ORDER = {
-            LEVEL0_WALLPAPER, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB};
+            LEVEL0_WALLPAPER, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
+            LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT};
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
                                   BlockBehaviour.Properties props) {

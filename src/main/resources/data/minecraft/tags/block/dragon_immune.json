@@ -4,6 +4,9 @@
     "backrooms:level0_wallpaper",
     "backrooms:level0_carpet",
     "backrooms:level0_carpet_stairs",
-    "backrooms:level0_carpet_slab"
+    "backrooms:level0_carpet_slab",
+    "backrooms:level0_ceiling_tile",
+    "backrooms:level0_light",
+    "backrooms:level0_flickering_light"
   ]
 }
