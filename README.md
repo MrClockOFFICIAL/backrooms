@@ -1,6 +1,6 @@
 # Backrooms Level 0 Blocks (Fabric, Minecraft 26.3)
 
-Adds four indestructible Level 0 blocks:
+Adds seven indestructible Level 0 blocks:
 
 | Block | ID |
 |---|---|
@@ -8,6 +8,9 @@ Adds four indestructible Level 0 blocks:
 | Backrooms Level 0 Carpet | `backrooms:level0_carpet` |
 | Backrooms Level 0 Carpet Stairs | `backrooms:level0_carpet_stairs` |
 | Backrooms Level 0 Carpet Slab | `backrooms:level0_carpet_slab` |
+| Backrooms Level 0 Ceiling Tile | `backrooms:level0_ceiling_tile` |
+| Backrooms Level 0 Light | `backrooms:level0_light` |
+| Backrooms Level 0 Flickering Light | `backrooms:level0_flickering_light` |
 
 ```
 build/libs/backrooms-wallpaper-1.0.0.jar   <- put in .minecraft/mods/ with Fabric API
@@ -18,7 +21,7 @@ Find them in the **Building Blocks** creative tab, or e.g. `/give @s backrooms:l
 
 ## Indestructible in survival
 
-All four blocks are handled the same way as bedrock:
+All seven blocks are handled the same way as bedrock:
 
 | | |
 |---|---|
@@ -31,6 +34,16 @@ All four blocks are handled the same way as bedrock:
 
 The stairs and slab are also in the vanilla `#minecraft:stairs` / `#minecraft:slabs`
 tags, so they behave like any other stairs and slabs (placement, shapes, double slabs).
+
+## Ceiling and lights
+
+* **Ceiling Tile**: one drop-ceiling tile per block. Each edge carries half a T-bar,
+  so a ceiling of them forms a continuous grid.
+* **Light**: a flush fluorescent panel that fits the same grid. Light level 15,
+  rendered unshaded so it glows.
+* **Flickering Light**: the same panel with a failing ballast. Mostly on (light 15),
+  it cuts out for a few ticks at a time (light 3), often stuttering several times
+  before settling. It runs on its own scheduled ticks, so no redstone is needed.
 
 ## Textures
 
@@ -55,6 +68,14 @@ python3 tools/make_carpet.py              # 512x512 (default)
 python3 tools/make_carpet.py --seed 7     # different stains
 ```
 
+**Ceiling and lights** (`tools/make_ceiling.py`, 512×512): the yellowed mineral-fibre
+tile with fissures and pinholes, the lit panel (prismatic diffuser over two tubes),
+and the panel's unlit frame used while flickering.
+
+```sh
+python3 tools/make_ceiling.py
+```
+
 ## Building and testing
 
 ```sh
@@ -63,8 +84,8 @@ python3 tools/make_carpet.py --seed 7     # different stains
 ```
 
 The client game test builds a small Level 0 maze and an outdoor stair/slab
-showcase, checks that a survival player can't mine any of the four blocks and that
-point-blank TNT leaves them all intact, and saves screenshots to
+showcase, checks that a survival player can't mine any of the blocks, that
+point-blank TNT leaves them intact, and that the flickering light actually blinks, and saves screenshots to
 `build/run/clientGameTest/screenshots/`.
 
 ## Sample screenshots
@@ -77,4 +98,6 @@ Captured in a real 26.3 client by the game test (`samples/`):
 | ![](samples/08_carpet_floor.png) | ![](samples/04_level0_maze.png) |
 | ![](samples/09_stairs_slabs.png) | ![](samples/10_stairs_slabs_front.png) |
 | ![](samples/11_stairs_slabs_after_tnt.png) | ![](samples/06_tnt_after.png) |
+| ![](samples/12_ceiling.png) | ![](samples/13_ceiling_hallway.png) |
+| ![](samples/14_flicker_on.png) | ![](samples/15_flicker_off.png) |
 | ![](samples/03_wall_closeup.png) | ![](samples/07_survival_hud.png) |

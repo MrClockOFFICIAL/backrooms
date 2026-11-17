@@ -1,0 +1,57 @@
+package net.lal.backrooms;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+
+/**
+ * A Level 0 fluorescent panel with a failing ballast: lit most of the time, then
+ * every so often it cuts out for a few ticks, often stuttering several times in a
+ * row before settling. Runs on scheduled ticks, so it needs no redstone.
+ */
+public class FlickeringLightBlock extends Block {
+    public static final BooleanProperty LIT = BlockStateProperties.LIT;
+
+    public FlickeringLightBlock(BlockBehaviour.Properties props) {
+        super(props);
+        registerDefaultState(stateDefinition.any().setValue(LIT, true));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(LIT);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide() && !oldState.is(this)) {
+            level.scheduleTick(pos, this, 20 + level.getRandom().nextInt(60));
+        }
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        int next;
+        if (state.getValue(LIT)) {
+            if (random.nextInt(3) == 0) {
+                level.setBlock(pos, state.setValue(LIT, false), Block.UPDATE_ALL);
+                next = 2 + random.nextInt(7);           // off for a blink
+            } else {
+                next = 10 + random.nextInt(50);         // steady for a while
+            }
+        } else {
+            level.setBlock(pos, state.setValue(LIT, true), Block.UPDATE_ALL);
+            // 60%: stutter again almost immediately, otherwise stay on
+            next = random.nextInt(100) < 60 ? 2 + random.nextInt(5) : 20 + random.nextInt(80);
+        }
+        level.scheduleTick(pos, this, next);
+    }
+}

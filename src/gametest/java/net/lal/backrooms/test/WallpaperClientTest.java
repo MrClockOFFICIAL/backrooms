@@ -15,6 +15,10 @@ public class WallpaperClientTest implements FabricClientGameTest {
     private static final String CARPET = "backrooms:level0_carpet";
     private static final String STAIRS = "backrooms:level0_carpet_stairs";
     private static final String SLAB = "backrooms:level0_carpet_slab";
+    private static final String CEILING = "backrooms:level0_ceiling_tile";
+    private static final String LIGHT = "backrooms:level0_light";
+    private static final String FLICKER = "backrooms:level0_flickering_light";
+    private static final BlockPos FLICKER_PROBE = new BlockPos(6, 105, 6);
     // the outdoor stairs/slab showcase occupies this box
     private static final int SX0 = 60, SX1 = 68, SY0 = -61, SY1 = -56, SZ0 = 0, SZ1 = 7;
     private static final int W = 1600, H = 900;
@@ -37,6 +41,25 @@ public class WallpaperClientTest implements FabricClientGameTest {
             checkIndestructible(server, new BlockPos(3, 100, 3), BackroomsMod.LEVEL0_CARPET);
             checkIndestructible(server, new BlockPos(62, -60, 2), BackroomsMod.LEVEL0_CARPET_STAIRS);
             checkIndestructible(server, new BlockPos(62, -59, 4), BackroomsMod.LEVEL0_CARPET_SLAB);
+            checkIndestructible(server, new BlockPos(0, 105, 0), BackroomsMod.LEVEL0_CEILING_TILE);
+            checkIndestructible(server, new BlockPos(2, 105, 2), BackroomsMod.LEVEL0_LIGHT);
+            checkIndestructible(server, FLICKER_PROBE, BackroomsMod.LEVEL0_FLICKERING_LIGHT);
+
+            // ---- the flickering light really flickers --------------------------
+            long gt0 = server.computeOnServer(sv -> sv.overworld().getGameTime());
+            int[] onOff = new int[2];
+            for (int t = 0; t < 400; t++) {
+                boolean lit = server.computeOnServer(sv -> sv.overworld().getBlockState(FLICKER_PROBE)
+                        .getValue(net.lal.backrooms.FlickeringLightBlock.LIT));
+                int light = server.computeOnServer(sv -> sv.overworld().getLightEmission(FLICKER_PROBE));
+                if (lit && light != 15 || !lit && light != 3) throw new AssertionError("wrong light level " + light);
+                onOff[lit ? 0 : 1]++;
+                ctx.waitTick();
+            }
+            long gt1 = server.computeOnServer(sv -> sv.overworld().getGameTime());
+            System.out.println("[backrooms-test] flickering light over 400 client ticks (" + (gt1 - gt0)
+                    + " server ticks): on=" + onOff[0] + " off=" + onOff[1]);
+            if (onOff[1] == 0 || onOff[0] < onOff[1]) throw new AssertionError("flicker pattern looks wrong");
 
             // hide HUD + hand for the scenic shots
             ctx.getInput().pressKey(o -> o.keyToggleGui);
@@ -46,6 +69,15 @@ public class WallpaperClientTest implements FabricClientGameTest {
             shot(ctx, server, "03_wall_closeup", "tp @p 8.5 101.6 8.0 180 0");
             shot(ctx, server, "04_level0_maze", "tp @p 23.5 101 23.5 135 6");
             shot(ctx, server, "08_carpet_floor", "tp @p 16.5 101 9.5 160 50");
+            shot(ctx, server, "12_ceiling", "tp @p 12.5 101 12.5 -30 -60");
+            shot(ctx, server, "13_ceiling_hallway", "tp @p 17 101 22.5 -90 -12");
+            // catch the flickering panel lit, then mid-flicker
+            server.runCommand("tp @p 7.5 101 9.5 160 -50");
+            ctx.waitTicks(20);
+            waitForFlicker(ctx, server, true);
+            ctx.takeScreenshot(opts("14_flicker_on"));
+            waitForFlicker(ctx, server, false);
+            ctx.takeScreenshot(opts("15_flicker_off"));
             shot(ctx, server, "09_stairs_slabs", "tp @p 59.3 -58.6 -1.2 -40 24");
             shot(ctx, server, "10_stairs_slabs_front", "tp @p 64.5 -59 -2.2 0 18");
 
@@ -89,6 +121,9 @@ public class WallpaperClientTest implements FabricClientGameTest {
             server.runCommand("give @p " + CARPET + " 64");
             server.runCommand("give @p " + STAIRS + " 64");
             server.runCommand("give @p " + SLAB + " 64");
+            server.runCommand("give @p " + CEILING + " 64");
+            server.runCommand("give @p " + LIGHT + " 64");
+            server.runCommand("give @p " + FLICKER + " 64");
             ctx.runOnClient(mc -> mc.player.getInventory().setSelectedSlot(0));
             server.runCommand("tp @p 8.5 101 4.5 180 0");
             ctx.waitTicks(10);
@@ -111,6 +146,20 @@ public class WallpaperClientTest implements FabricClientGameTest {
         server.runCommand(tp);
         ctx.waitTicks(20);
         ctx.takeScreenshot(opts(name));
+    }
+
+    private static void waitForFlicker(ClientGameTestContext ctx,
+                                       net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext server, boolean lit) {
+        for (int t = 0; t < 2000; t++) {
+            boolean now = server.computeOnServer(sv -> sv.overworld().getBlockState(FLICKER_PROBE)
+                    .getValue(net.lal.backrooms.FlickeringLightBlock.LIT));
+            if (now == lit) {
+                ctx.waitTick();   // let the client receive the change and relight
+                return;
+            }
+            ctx.waitTick();
+        }
+        throw new AssertionError("flickering light never became lit=" + lit);
     }
 
     private static void checkIndestructible(net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext server,
@@ -161,17 +210,19 @@ public class WallpaperClientTest implements FabricClientGameTest {
         s.runCommand("setblock 67 -59 3 " + STAIRS + "[facing=west]");
     }
 
-    /** A small Level 0 maze: wallpaper walls, Level 0 carpet, drop ceiling with fluorescent panels. */
+    /** A small Level 0 maze: wallpaper walls, Level 0 carpet, drop ceiling with steady and flickering lights. */
     private static void buildLevel0(net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext s) {
         int y0 = 100, y1 = 105;
         // shell
         s.runCommand("fill -1 " + y0 + " -1 25 " + y1 + " 25 " + WP + " hollow");
         s.runCommand("fill 0 " + y0 + " 0 24 " + y0 + " 24 " + CARPET);
-        s.runCommand("fill 0 " + y1 + " 0 24 " + y1 + " 24 minecraft:smooth_quartz");
-        // fluorescent panels on a 4-block grid
+        s.runCommand("fill 0 " + y1 + " 0 24 " + y1 + " 24 " + CEILING);
+        // fluorescent panels on a 4-block grid; a few have failing ballasts
         for (int x = 2; x <= 22; x += 4)
-            for (int z = 2; z <= 22; z += 4)
-                s.runCommand("setblock " + x + " " + y1 + " " + z + " minecraft:sea_lantern");
+            for (int z = 2; z <= 22; z += 4) {
+                boolean flicker = (x == 6 && z == 6) || (x == 14 && z == 18) || (x == 22 && z == 10);
+                s.runCommand("setblock " + x + " " + y1 + " " + z + " " + (flicker ? FLICKER : LIGHT));
+            }
         // interior walls -> the endless-hallway feel
         int a = y0 + 1, b = y1 - 1;
         String[] walls = {
