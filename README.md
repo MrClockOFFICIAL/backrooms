@@ -26,8 +26,9 @@ Handled the same way as bedrock:
 ## Texture
 
 `tools/make_texture.py` draws the texture procedurally (NumPy + Pillow) from the
-reference photos' design: stripe bands with small arrow cut-outs, and double
-chevrons with ikat "feathered" edges staggered between them, on aged paper. Every
+reference photos' design: straight stripe bands with small arrow cut-outs, and
+double chevrons staggered between them whose arms run out to join the stripe
+lines, on slightly aged paper. Every
 layer is periodic, so it tiles seamlessly block to block.
 
 ```sh
