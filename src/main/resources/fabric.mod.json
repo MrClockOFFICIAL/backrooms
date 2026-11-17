@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "backrooms",
+  "version": "${version}",
+  "name": "Backrooms Level 0 Wallpaper",
+  "description": "Adds the mono-yellow Level 0 wallpaper as an indestructible block.",
+  "authors": ["MrClock"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.lal.backrooms.BackroomsMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
