@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generate the Backrooms Level 0 wallpaper texture.
 
-Procedurally recreates the mono-yellow ikat wallpaper: vertical stripe bands with
-small arrow cut-outs, and stacked double chevrons in the wide panels between them,
-staggered column to column. Ikat's "feathered" edges come from shifting and
-widening each thread-row of the dyed shapes by a random amount, the way the dyed
-yarn drifts on a real loom.
+Procedurally recreates the mono-yellow wallpaper: straight vertical stripe bands
+with small arrow cut-outs, and stacked double chevrons in the wide panels between
+them whose arms run out to meet the stripe lines, staggered column to column.
+`row_jagger` can roughen edges into an ikat-style feathering; it is currently
+unused because the design calls for clean, straight lines.
 
 Everything is periodic in both directions, so the 512x512 output tiles seamlessly
 across blocks.  Requires NumPy and Pillow.
@@ -17,8 +17,8 @@ import argparse
 import numpy as np
 from PIL import Image
 
-BASE = np.array([233, 215, 128], dtype=np.float64)   # light wallpaper yellow
-MOTIF = np.array([209, 189, 104], dtype=np.float64)  # darker ochre print
+BASE = np.array([219, 197, 108], dtype=np.float64)   # wallpaper yellow
+MOTIF = np.array([193, 170, 84], dtype=np.float64)   # darker ochre print
 
 
 def periodic_noise(rng, shape, scale):
@@ -77,19 +77,16 @@ def build(size=512, seed=1979, ss=3):
     band = np.clip(band - np.clip(cut, 0, 1), 0, 1)
     lines = ((ax >= 18.5) & (ax <= 22.0)) | ((ax >= 28.0) & (ax <= 30.0))
     band = np.maximum(band, lines.astype(np.float64))
-    band = row_jagger(rng, band, ss, amp=1.1, bundle_px=1.5, drift_scale=60)
 
     # --- chevron motifs ----------------------------------------------------
+    # Arms span the whole panel: from the panel centre (128 from a band centre)
+    # out to x=28 from the band centre, i.e. into the outer stripe line (28..30),
+    # so each chevron joins the lines on both sides of its panel.
     chev = np.zeros_like(x)
-    for cx, cy in ((128, 70), (384, 70 + 128)):
-        for off, hw, t in ((0, 70, 19), (37, 70, 16)):
-            chev = np.maximum(chev, chevron(x, y, cx, cy + off, hw, 0.70, t, 256))
-        # flame tip that licks up above the outer apex
-        tip = chevron(x, y, cx, cy - 15, 10, 1.3, 11, 256)
-        chev = np.maximum(chev, tip)
-    chev = row_jagger(rng, chev, ss, amp=3.4, bundle_px=2.5, drift_scale=30)
-    # a second, finer pass gives the hairy fringe on the edges
-    chev = row_jagger(rng, chev, ss, amp=1.2, bundle_px=1.0, drift_scale=8)
+    reach = col_period / 2 - 28.0
+    for cx, cy in ((128, 50), (384, 50 + 128)):
+        for off, t in ((0, 18), (36, 15)):
+            chev = np.maximum(chev, chevron(x, y, cx, cy + off, reach, 0.55, t, 256))
 
     # ikat print is never solid: streaky thread-to-thread density
     streak = periodic_noise(rng, (n, 1), 0.7 * ss)[:, :1] * 0.06
