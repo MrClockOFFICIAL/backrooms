@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "backrooms-test",
+  "version": "1.0.0",
+  "name": "Backrooms Wallpaper client test",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": ["net.lal.backrooms.test.WallpaperClientTest"]
+  },
+  "depends": { "backrooms": "*" }
+}
