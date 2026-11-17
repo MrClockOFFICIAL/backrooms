@@ -3,7 +3,7 @@
   "id": "backrooms",
   "version": "${version}",
   "name": "Backrooms Level 0 Wallpaper",
-  "description": "Adds the mono-yellow Level 0 wallpaper as an indestructible block.",
+  "description": "Adds indestructible Backrooms Level 0 wallpaper, carpet, carpet stairs and carpet slab blocks.",
   "authors": ["MrClock"],
   "license": "MIT",
   "environment": "*",

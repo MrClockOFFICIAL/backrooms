@@ -1,4 +1,9 @@
 {
   "replace": false,
-  "values": ["backrooms:level0_wallpaper"]
+  "values": [
+    "backrooms:level0_wallpaper",
+    "backrooms:level0_carpet",
+    "backrooms:level0_carpet_stairs",
+    "backrooms:level0_carpet_slab"
+  ]
 }
