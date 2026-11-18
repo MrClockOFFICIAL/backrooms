@@ -110,5 +110,8 @@
  "block.backrooms.dark_pool_tile_arch_corner": "Dark Poolrooms Tile Arch Corner",
  "block.backrooms.dark_pool_tile_arch_base": "Dark Poolrooms Tile Large Arch Base",
  "block.backrooms.dark_pool_tile_arch_haunch": "Dark Poolrooms Tile Large Arch Haunch",
- "block.backrooms.dark_pool_tile_arch_top": "Dark Poolrooms Tile Large Arch Top"
+ "block.backrooms.dark_pool_tile_arch_top": "Dark Poolrooms Tile Large Arch Top",
+ "block.backrooms.pool_thermostat": "Pool Thermostat",
+ "block.backrooms.pool_button": "Pool Jet Button",
+ "block.backrooms.pool_drain": "Pool Drain"
 }

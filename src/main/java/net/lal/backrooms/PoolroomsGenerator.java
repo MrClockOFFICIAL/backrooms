@@ -331,6 +331,56 @@ public final class PoolroomsGenerator {
                     P.airTop[x][z] = P.floorTop[x][z];
     }
 
+    /**
+     * The poolrooms' own fittings: stainless jet buttons on the walls beside pools (they do
+     * nothing), now and then a water thermostat, and drain grates at the bottom of the
+     * deeper pools.
+     */
+    private static void poolFixtures(ServerLevel level, Plan P, int flags) {
+        java.util.Random r = new java.util.Random(((long) P.x0 << 32) ^ P.z0 ^ System.nanoTime());
+        int pw = P.walkway, c = HALF;
+        List<BlockPos> buttons = new ArrayList<>(), thermostats = new ArrayList<>(), drains = new ArrayList<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = 2; x < SIZE - 2; x++)
+            for (int z = 2; z < SIZE - 2; z++) {
+                if (Math.hypot(x - c, z - c) < HOLE_R + 4) continue;
+                // drains: on the floor of pools at least two deep
+                if (P.water[x][z] >= pw && P.floorTop[x][z] <= pw - 2 && r.nextInt(60) == 0) {
+                    BlockPos at = new BlockPos(P.x0 + x, P.floorTop[x][z], P.z0 + z);
+                    if (drains.stream().noneMatch(q -> q.distManhattan(at) < 10)) {
+                        set(level, p.set(at), BackroomsMod.POOL_DRAIN.defaultBlockState(), flags);
+                        drains.add(at);
+                    }
+                }
+                // wall fixtures: from a dry bit of walkway, on a solid wall beside it
+                boolean walk = P.floorTop[x][z] == pw && P.airTop[x][z] >= pw + 3 && P.water[x][z] < pw + 1;
+                if (!walk) continue;
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                    if (P.airTop[nx][nz] > P.floorTop[nx][nz]) continue;            // not a solid wall
+                    BlockPos at = new BlockPos(P.x0 + x, pw + 2, P.z0 + z);
+                    if (nearPool(P, x, z, 4) && r.nextInt(28) == 0 && buttons.stream().noneMatch(q -> q.distManhattan(at) < 8)) {
+                        set(level, p.set(at), BackroomsMod.POOL_BUTTON.defaultBlockState().setValue(WallFixtureBlock.FACING, d.getOpposite()), flags);
+                        buttons.add(at);
+                    } else if (r.nextInt(700) == 0 && thermostats.stream().noneMatch(q -> q.distManhattan(at) < 40)) {
+                        set(level, p.set(at), BackroomsMod.POOL_THERMOSTAT.defaultBlockState().setValue(WallFixtureBlock.FACING, d.getOpposite()), flags);
+                        thermostats.add(at);
+                    }
+                    break;
+                }
+            }
+    }
+
+    private static boolean nearPool(Plan P, int x, int z, int r) {
+        for (int dx = -r; dx <= r; dx++)
+            for (int dz = -r; dz <= r; dz++) {
+                int nx = x + dx, nz = z + dz;
+                if (nx < 0 || nz < 0 || nx >= SIZE || nz >= SIZE) continue;
+                if (P.water[nx][nz] >= P.walkway && P.floorTop[nx][nz] < P.walkway) return true;
+            }
+        return false;
+    }
+
     private static int poolDepth(RandomSource r) {
         float f = r.nextFloat();
         return f < 0.15f ? 1 : f < 0.45f ? 2 : f < 0.7f ? 3 : f < 0.85f ? 4 : f < 0.95f ? 5 : 6;
@@ -459,6 +509,8 @@ public final class PoolroomsGenerator {
             set(level, p.set(P.x0 + a[0], a[1], P.z0 + a[2]), BackroomsMod.arch(mat, ArchBlock.Shape.values()[a[3]]).defaultBlockState()
                     .setValue(ArchBlock.FACING, Direction.values()[a[4]]), flags);
         }
+
+        poolFixtures(level, P, flags);
 
         // the opening up into the backrooms: clear the walls around it, and run the column up to its ceiling
         for (int x = c - 6; x <= c + 6; x++)

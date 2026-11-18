@@ -320,9 +320,11 @@ block for the top block of every wall.
 
 ![](samples/52_crown_molding.jpg)
 
-**Light switches** sit beside doorways at switch height. They work: flip one and every
-ceiling light within 7 blocks goes dark and stays dark until you flip it back (flickering
-lights start flickering again). Momo and The Bacteria can still knock out the lights
+**Light switches** sit beside doorways at switch height. Only about **one in ten** of the
+ones you find is wired to anything: flip one of those and every ceiling light within 7
+blocks goes dark and stays dark until you flip it back (flickering lights start
+flickering again). The rest click and flip and do nothing. Switches you place yourself
+always work. Momo and The Bacteria can still knock out the lights
 that are on. **Thermostats** are rare (a handful per section), a little higher up: press
 one and it tells you the temperature. It is always 72°F. Almost always. While Momo is
 nearby and only watching or following you, the thermostats around her and around you
@@ -332,7 +334,24 @@ hostile.
 | | |
 |---|---|
 | ![](samples/50_light_switch.jpg) | ![](samples/51_thermostat.jpg) |
-| ![](samples/57_thermostat_momo.jpg) | |
+| ![](samples/57_thermostat_momo.jpg) | ![](samples/58b_fixtures_level0.jpg) |
+
+The outlet, switch and thermostats are proper little 3D models: the receptacles stand
+out from the outlet plate with a screw between them, the switch has a recessed slot
+with a toggle that tilts up or down, and the thermostat is a raised body on a back
+plate with its screen set into a bezel and three push buttons.
+
+## Poolrooms fittings
+
+The poolrooms have their own fittings (all indestructible, all in the creative tab):
+
+* **Pool Jet Buttons**: stainless plates with a red push button, on the walls beside the
+  pools. They press in with a clunk and spring back. *Nothing happens.* (Almost always.)
+* **Pool Thermostats**: white-and-teal waterproof units, rare. Press one for the water
+  temperature: 82°F, nearly always.
+* **Pool Drains**: round slotted grates at the bottom of the deeper pools.
+
+![](samples/58d_fixtures_pool.jpg)
 
 ## Round arches
 

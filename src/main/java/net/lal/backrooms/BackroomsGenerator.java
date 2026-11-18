@@ -526,7 +526,8 @@ public final class BackroomsGenerator {
                                 && level.getBlockState(next.relative(d).above()).isAir()) besideDoor = true;
                     }
                     if (besideDoor && r.nextInt(SWITCH_RARITY) == 0 && switches.stream().noneMatch(q -> q.distManhattan(at) < 12)) {
-                        level.setBlock(at, sw.setValue(WallFixtureBlock.FACING, d.getOpposite()), flags);
+                        level.setBlock(at, sw.setValue(WallFixtureBlock.FACING, d.getOpposite())
+                                .setValue(LightSwitchBlock.WIRED, r.nextFloat() < LightSwitchBlock.WIRED_CHANCE), flags);
                         switches.add(at);
                         break;
                     }

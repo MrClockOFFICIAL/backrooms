@@ -191,6 +191,16 @@ public final class BackroomsMod implements ModInitializer {
                     .strength(1.5F, 6.0F)
                     .lightLevel(state -> 7));
 
+    /** The poolrooms' water thermostat. The water is always 82°F. */
+    public static final Block POOL_THERMOSTAT = register("pool_thermostat", PoolThermostatBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
+    /** A stainless pool-jet button that does nothing. */
+    public static final Block POOL_BUTTON = register("pool_button", PoolButtonBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noCollision().noOcclusion());
+    /** A round drain grate at the bottom of a pool. */
+    public static final Block POOL_DRAIN = register("pool_drain", Block::new,
+            indestructible(MapColor.QUARTZ, SoundType.STONE));
+
     /** Every material that comes in round-arch pieces: the six papers, pool tile, dark pool tile. */
     public static final List<Block> ARCH_MATERIALS;
     /** material -> its arch pieces, indexed by ArchBlock.Shape ordinal */
@@ -228,7 +238,7 @@ public final class BackroomsMod implements ModInitializer {
             DOOR_FRAMES.get(0), DOOR_FRAMES.get(1), DOOR_FRAMES.get(2), DOOR_FRAMES.get(3), DOOR_FRAMES.get(4), DOOR_FRAMES.get(5),
             PITFALL_WALL, WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
-            POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOLROOMS_GENERATOR};
+            POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOL_THERMOSTAT, POOL_BUTTON, POOL_DRAIN, POOLROOMS_GENERATOR};
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
                                   BlockBehaviour.Properties props) {
