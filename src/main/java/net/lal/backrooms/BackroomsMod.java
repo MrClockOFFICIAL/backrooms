@@ -191,6 +191,35 @@ public final class BackroomsMod implements ModInitializer {
                     .strength(1.5F, 6.0F)
                     .lightLevel(state -> 7));
 
+    /** Every material that comes in round-arch pieces: the six papers, pool tile, dark pool tile. */
+    public static final List<Block> ARCH_MATERIALS;
+    /** material -> its arch pieces, indexed by ArchBlock.Shape ordinal */
+    private static final java.util.Map<Block, Block[]> ARCHES = new java.util.LinkedHashMap<>();
+    static {
+        List<Block> mats = new java.util.ArrayList<>(WALLPAPERS);
+        mats.add(POOL_TILE);
+        mats.add(DARK_POOL_TILE);
+        ARCH_MATERIALS = List.copyOf(mats);
+        for (Block m : ARCH_MATERIALS) {
+            Block[] set = new Block[ArchBlock.Shape.values().length];
+            boolean pool = m == POOL_TILE || m == DARK_POOL_TILE;
+            for (ArchBlock.Shape sh : ArchBlock.Shape.values())
+                set[sh.ordinal()] = register(BuiltInRegistries.BLOCK.getKey(m).getPath() + "_" + sh.suffix(), p -> new ArchBlock(p, sh),
+                        indestructible(pool ? MapColor.QUARTZ : MapColor.SAND, pool ? SoundType.STONE : SoundType.WOOL).noOcclusion());
+            ARCHES.put(m, set);
+        }
+    }
+
+    /** The arch piece of this shape in this material (null if the material has none). */
+    public static Block arch(Block material, ArchBlock.Shape shape) {
+        Block[] set = ARCHES.get(material);
+        return set == null ? null : set[shape.ordinal()];
+    }
+
+    public static boolean isArch(BlockState state) {
+        return state.getBlock() instanceof ArchBlock;
+    }
+
     private static final Block[] CREATIVE_ORDER = {
             LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL, WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH,
             WALLPAPER_DAMASK, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
@@ -251,6 +280,7 @@ public final class BackroomsMod implements ModInitializer {
                 ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("building_blocks"));
         CreativeModeTabEvents.modifyOutputEvent(buildingBlocks).register(output -> {
             for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
+            for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
         });
     }
 }

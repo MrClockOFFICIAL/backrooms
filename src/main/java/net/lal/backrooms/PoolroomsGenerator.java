@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * staircase that winds down around a tiled column from a round hole in the floor.
  *
  * <p>The layout is a 16x16 grid of 7x7 cells. A maze with many extra openings joins the
- * cells through full-width gaps and arched doorways; a few groups of cells are merged into
+ * cells through full-width gaps and round-arched doorways (2 or 4 wide, built from arch pieces); a few groups of cells are merged into
  * big pool halls. On top of that come pools of different shapes and depths (wading to
  * six deep), shallowly flooded areas, round pillars, barrel-vaulted tunnels with arched
  * side openings, hanging globe lamps and ceiling lights, and a few small "dark poolrooms"
@@ -49,6 +49,8 @@ public final class PoolroomsGenerator {
         public final int[][] light = new int[SIZE][SIZE];
         public final List<int[]> stairs = new ArrayList<>();   // {x, y, z, facing ordinal}
         public final List<Integer> poolDepths = new ArrayList<>();
+        /** Round-arch pieces: {x, y, z, ArchBlock.Shape ordinal, facing ordinal, the column's airTop when planned}. */
+        public final List<int[]> arches = new ArrayList<>();
         public int x0, z0, walkway, ceiling, backroomsFloor, darkZones, tunnels, halls;
         public BlockPos centre;
 
@@ -299,15 +301,26 @@ public final class PoolroomsGenerator {
             }
             return;
         }
-        int w = r.nextBoolean() ? 3 : 5;
-        int from = 1 + r.nextInt(CELL - w), mid2 = 2 * from + w - 1;   // twice the centre index
-        double rad = w / 2.0;
-        int base = Math.min(height - 1, w == 5 ? 3 : 2);
+        // a round arch: 2 wide (two corner pieces) or 4 wide (base, haunch and top each side)
+        int w = height >= 4 && r.nextBoolean() ? 4 : 2;
+        int from = 1 + r.nextInt(CELL - w);
+        Direction along = vertical ? Direction.SOUTH : Direction.EAST;
+        int base = w == 4 ? Math.min(height - 2, 3) : Math.min(height - 1, 2);
         for (int k = from; k < from + w; k++) {
-            double d = Math.abs(2 * k - mid2) / 2.0;
-            int top = pw + base + (int) Math.floor(Math.sqrt(Math.max(0, rad * rad - d * d)) + 0.5);
             int x = vertical ? line : start + k, z = vertical ? start + k : line;
-            P.airTop[x][z] = Math.min(top, pw + height);
+            Direction f = k - from < w / 2 ? along : along.getOpposite();
+            boolean outer = k == from || k == from + w - 1;
+            if (w == 2) {
+                P.airTop[x][z] = pw + base;
+                P.arches.add(new int[]{x, pw + base + 1, z, ArchBlock.Shape.CORNER.ordinal(), f.ordinal(), pw + base});
+            } else if (outer) {
+                P.airTop[x][z] = pw + base;
+                P.arches.add(new int[]{x, pw + base + 1, z, ArchBlock.Shape.BASE.ordinal(), f.ordinal(), pw + base});
+                P.arches.add(new int[]{x, pw + base + 2, z, ArchBlock.Shape.HAUNCH.ordinal(), f.ordinal(), pw + base});
+            } else {
+                P.airTop[x][z] = pw + base + 1;
+                P.arches.add(new int[]{x, pw + base + 2, z, ArchBlock.Shape.TOP.ordinal(), f.ordinal(), pw + base + 1});
+            }
         }
     }
 
@@ -365,9 +378,16 @@ public final class PoolroomsGenerator {
                 if (Math.hypot(x - c, z - c) < STAIR_CLEAR + 2) continue;
                 int ad = Math.abs(d);
                 if (ad == 3) {
-                    boolean arch = (t - a0) % 8 == 4 || (t - a0) % 8 == 3 || (t - a0) % 8 == 5;
+                    // round-topped openings out of the side, 2 wide
+                    int m = (t - a0) % 8;
+                    boolean arch = m == 3 || m == 4;
                     P.floorTop[x][z] = pw;
-                    P.airTop[x][z] = arch ? pw + ((t - a0) % 8 == 4 ? 5 : 4) : pw;
+                    P.airTop[x][z] = arch ? pw + 4 : pw;
+                    if (arch) {
+                        Direction along = alongX ? Direction.EAST : Direction.SOUTH;
+                        Direction f = m == 3 ? along : along.getOpposite();
+                        P.arches.add(new int[]{x, pw + 5, z, ArchBlock.Shape.CORNER.ordinal(), f.ordinal(), pw + 4});
+                    }
                     continue;
                 }
                 P.floorTop[x][z] = mode >= 6 && mode <= 8 && ad <= 1 ? pw - 2 : pw;
@@ -432,6 +452,14 @@ public final class PoolroomsGenerator {
                     set(level, p.set(P.x0 + x, at, P.z0 + z), l == L_LAMP ? lamp : darkLamp, flags);
             }
 
+        // round arches, where the opening under them survived the rest of the plan
+        for (int[] a : P.arches) {
+            if (P.airTop[a[0]][a[2]] != a[5] || P.water[a[0]][a[2]] >= a[1] || Math.hypot(a[0] - c, a[2] - c) <= HOLE_R + 1) continue;
+            Block mat = P.dark[a[0]][a[2]] ? BackroomsMod.DARK_POOL_TILE : BackroomsMod.POOL_TILE;
+            set(level, p.set(P.x0 + a[0], a[1], P.z0 + a[2]), BackroomsMod.arch(mat, ArchBlock.Shape.values()[a[3]]).defaultBlockState()
+                    .setValue(ArchBlock.FACING, Direction.values()[a[4]]), flags);
+        }
+
         // the opening up into the backrooms: clear the walls around it, and run the column up to its ceiling
         for (int x = c - 6; x <= c + 6; x++)
             for (int z = c - 6; z <= c + 6; z++) {
@@ -442,7 +470,7 @@ public final class PoolroomsGenerator {
                     if (dc <= COLUMN_R) {
                         if (s.isAir() || BackroomsMod.isWallpaper(s) || s.is(BackroomsMod.POOLROOMS_GENERATOR)) set(level, p, tile, flags);
                         else break;                                            // reached the ceiling
-                    } else if (dc <= HOLE_R + 1.5 && y <= P.backroomsFloor + 4 && BackroomsMod.isWallpaper(s)) {
+                    } else if (dc <= HOLE_R + 1.5 && y <= P.backroomsFloor + 4 && (BackroomsMod.isWallpaper(s) || BackroomsMod.isArch(s))) {
                         set(level, p, air, flags);
                     }
                 }
