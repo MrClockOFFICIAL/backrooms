@@ -24,10 +24,14 @@ import static net.lal.backrooms.BackroomsGenerator.TALL;
  * draw look: the section is cut into rectangles of different sizes, and each becomes a
  * different kind of place (a tight maze, a pillar hall, long parallel corridors, a grid
  * of offices, open floor with scattered partitions, rooms within rooms, a big open room,
- * a 12-high pillared hall). Long straight hallways run across it. Neighbouring districts
- * are joined by small doorways (mostly 1x3 or 1x2, rarely wider), and finally everything
- * is checked to be reachable on foot: any pocket left cut off gets a doorway, or is
- * filled in. The result is written into the layout's per-column arrays.
+ * a 12-high pillared hall). Most of the cuts are hallways, 2-3 wide with a wall either
+ * side, that join up like streets; rooms open off them through small doorways (mostly 1x3
+ * or 1x2, rarely wider), and only now and then straight into each other. The theme (and
+ * with it the wallpaper and the mix of districts) comes from large regions laid over the
+ * whole world ({@link BackroomsGenerator#themeAt}), so it changes from area to area within
+ * a section and carries straight on across the seam into the next one. Finally everything
+ * is checked to be reachable on foot: any pocket left cut off gets a doorway, or is filled
+ * in. The result is written into the layout's per-column arrays.
  */
 final class SectionPlanner {
     private static final byte AIR = 0, WALL = 1, DOOR = 2;
@@ -35,7 +39,8 @@ final class SectionPlanner {
 
     private final RandomSource r;
     private final Layout L;
-    private final Theme theme;
+    private final int wx0, wz0;
+    private final long seed;
     private final byte[][] t = new byte[S][S];
     private final int[][] h = new int[S][S];       // headroom of open columns
     private final int[][] dh = new int[S][S];      // headroom of door columns
@@ -44,15 +49,24 @@ final class SectionPlanner {
     private final List<District> ds = new ArrayList<>();
     private int sx = -1, sz = -1;
     private boolean pitfallsChosen;
+    /** Hallways made by the partition: {axis (0 = runs along x), from, to, first row/column, width}. */
+    private final List<int[]> corridors = new ArrayList<>();
 
-    private SectionPlanner(RandomSource r, Layout L) {
+    private SectionPlanner(RandomSource r, Layout L, int wx0, int wz0, long seed) {
         this.r = r;
         this.L = L;
-        this.theme = L.theme;
+        this.wx0 = wx0;
+        this.wz0 = wz0;
+        this.seed = seed;
     }
 
-    static void plan(RandomSource r, Layout L, int si, int sj) {
-        SectionPlanner p = new SectionPlanner(r, L);
+    /** The theme for a spot in this section (from the world-wide theme regions). */
+    private Theme themeAt(int x, int z) {
+        return BackroomsGenerator.themeAt(seed, wx0 + x, wz0 + z);
+    }
+
+    static void plan(RandomSource r, Layout L, int si, int sj, int worldX0, int worldZ0, long seed) {
+        SectionPlanner p = new SectionPlanner(r, L, worldX0, worldZ0, seed);
         if (si >= 0) {
             p.sx = si * BackroomsGenerator.PITCH + 2;
             p.sz = sj * BackroomsGenerator.PITCH + 2;
@@ -78,7 +92,6 @@ final class SectionPlanner {
         split(1, 1, S - 2, S - 2, leaves, 0);
         assignDistricts(leaves);
         for (int i = 0; i < ds.size(); i++) build(i);
-        hallways();
         doorsBetweenDistricts();
         clearSpawn();
         connect();
@@ -88,9 +101,14 @@ final class SectionPlanner {
 
     // ------------------------------------------------------------------ partition
 
-    /** Binary space partition; split lines are one-block walls. */
+    /**
+     * Binary space partition. Most cuts are hallways (a wall, 2-3 blocks of corridor, a
+     * wall); the rest are plain one-block walls between neighbouring districts. The very
+     * first cut is always a hallway, so every section has one running right across it.
+     */
     private void split(int x0, int z0, int x1, int z1, List<int[]> out, int depth) {
-        int w = x1 - x0 + 1, d = z1 - z0 + 1, min = theme.sizeMin(), max = theme.sizeMax();
+        Theme th = themeAt((x0 + x1) / 2, (z0 + z1) / 2);
+        int w = x1 - x0 + 1, d = z1 - z0 + 1, min = th.sizeMin(), max = th.sizeMax();
         boolean canX = w >= 2 * min + 1, canZ = d >= 2 * min + 1;
         boolean big = w > max || d > max;
         if ((!canX && !canZ) || (!big && depth >= 2 && r.nextFloat() < 0.35f)) {
@@ -98,38 +116,84 @@ final class SectionPlanner {
             return;
         }
         boolean alongX = canX && (!canZ || (w == d ? r.nextBoolean() : w > d));
+        int len = alongX ? w : d;
+        float hallChance = th.name().equals("Corridors") ? 0.9f : 0.75f;
+        boolean hall = len >= 2 * min + 5 && (depth == 0 || r.nextFloat() < hallChance);
+        int cw = hall ? (r.nextFloat() < 0.5f ? 3 : 2) : 0, band = hall ? cw + 2 : 1;
+        int lo = (alongX ? x0 : z0) + min, hi = (alongX ? x1 : z1) - min - band + 1;
+        int s = lo + r.nextInt(Math.max(1, hi - lo + 1));
+        for (int k = 0; k < band; k++) {
+            boolean wallLine = !hall || k == 0 || k == band - 1;
+            if (!wallLine) continue;
+            if (alongX) for (int z = z0; z <= z1; z++) t[s + k][z] = WALL;
+            else for (int x = x0; x <= x1; x++) t[x][s + k] = WALL;
+        }
+        // a hallway cut runs along the other axis: along z when the split is across x
+        if (hall) corridors.add(alongX ? new int[]{1, z0, z1, s + 1, cw} : new int[]{0, x0, x1, s + 1, cw});
         if (alongX) {
-            int s = x0 + min + r.nextInt(w - 2 * min);
-            for (int z = z0; z <= z1; z++) t[s][z] = WALL;
             split(x0, z0, s - 1, z1, out, depth + 1);
-            split(s + 1, z0, x1, z1, out, depth + 1);
+            split(s + band, z0, x1, z1, out, depth + 1);
         } else {
-            int s = z0 + min + r.nextInt(d - 2 * min);
-            for (int x = x0; x <= x1; x++) t[x][s] = WALL;
             split(x0, z0, x1, s - 1, out, depth + 1);
-            split(x0, s + 1, x1, z1, out, depth + 1);
+            split(x0, s + band, x1, z1, out, depth + 1);
+        }
+    }
+
+    /** Hallways become districts of their own; where one ends against another, they join. */
+    private void addCorridors() {
+        for (int[] c : corridors) {
+            boolean alongX = c[0] == 0;
+            int a0 = c[1], a1 = c[2], c0 = c[3], cw = c[4];
+            int mx = alongX ? (a0 + a1) / 2 : c0, mz = alongX ? c0 : (a0 + a1) / 2;
+            District d = alongX ? new District(a0, c0, a1, c0 + cw - 1, Kind.HALLWAY, NORMAL, themeAt(mx, mz).paper())
+                    : new District(c0, a0, c0 + cw - 1, a1, Kind.HALLWAY, NORMAL, themeAt(mx, mz).paper());
+            int id = ds.size();
+            ds.add(d);
+            for (int x = d.x0(); x <= d.x1(); x++) for (int z = d.z0(); z <= d.z1(); z++) { did[x][z] = id; h[x][z] = NORMAL; }
+            if (a1 - a0 + 1 >= 60) L.hallways.add(c);
+        }
+        // open each hallway's ends into the hallway it runs into (a T-junction)
+        for (int id = 0; id < ds.size(); id++) {
+            District d = ds.get(id);
+            if (d.kind() != Kind.HALLWAY) continue;
+            boolean alongX = d.x1() - d.x0() > d.z1() - d.z0();
+            for (int end = 0; end < 2; end++) {
+                int wallA = alongX ? (end == 0 ? d.x0() - 1 : d.x1() + 1) : (end == 0 ? d.z0() - 1 : d.z1() + 1);
+                int beyond = wallA + (end == 0 ? -1 : 1);
+                int c0 = alongX ? d.z0() : d.x0(), c1 = alongX ? d.z1() : d.x1();
+                for (int c = c0; c <= c1; c++) {
+                    int wx = alongX ? wallA : c, wz = alongX ? c : wallA, bx = alongX ? beyond : c, bz = alongX ? c : beyond;
+                    if (!inside(wx, wz) || !inside(bx, bz)) continue;
+                    if (t[bx][bz] == AIR && did[bx][bz] >= 0 && ds.get(did[bx][bz]).kind() == Kind.HALLWAY) {
+                        t[wx][wz] = AIR;
+                        did[wx][wz] = id;
+                        h[wx][wz] = NORMAL;
+                    }
+                }
+            }
         }
     }
 
     private void assignDistricts(List<int[]> leaves) {
-        // the 12-high pillared halls go in the biggest districts that suit them
+        // the 12-high pillared halls go in the biggest districts that suit them (at least one)
         List<int[]> bySize = new ArrayList<>(leaves);
         bySize.sort((a, b) -> Integer.compare((b[2] - b[0]) * (b[3] - b[1]), (a[2] - a[0]) * (a[3] - a[1])));
-        int talls = Math.max(1, between(theme.tallMin(), theme.tallMax()));
         List<int[]> tall = new ArrayList<>();
         for (int[] lf : bySize) {
-            if (tall.size() >= talls) break;
+            Theme th = themeAt((lf[0] + lf[2]) / 2, (lf[1] + lf[3]) / 2);
             boolean roomy = lf[2] - lf[0] >= 15 && lf[3] - lf[1] >= 15;
-            if ((roomy && r.nextFloat() < 0.7f) || (tall.isEmpty() && lf == bySize.get(Math.min(bySize.size() - 1, 2)))) tall.add(lf);
+            int cap = Math.max(1, th.tallMax());
+            if (roomy && tall.size() < cap && r.nextFloat() < (tall.isEmpty() ? 0.7f : 0.25f * th.tallMax())) tall.add(lf);
         }
         if (tall.isEmpty()) tall.add(bySize.getFirst());
 
-        // rare: about one section in four has a Pitfalls district (decided once per section)
+        // rare: about one section in fifteen has a Pitfalls district (decided once per section)
         boolean wantPitfalls = BackroomsGenerator.forcePitfalls || r.nextFloat() < BackroomsGenerator.PITFALLS_CHANCE;
         Kind[] kinds = {Kind.MAZE, Kind.PILLAR_HALL, Kind.PARALLEL_HALLS, Kind.OFFICES, Kind.PARTITIONS, Kind.NESTED, Kind.BIG_ROOM};
-        int total = 0;
-        for (int wgt : theme.weights()) total += wgt;
         for (int[] lf : leaves) {
+            Theme th = themeAt((lf[0] + lf[2]) / 2, (lf[1] + lf[3]) / 2);
+            int total = 0;
+            for (int wgt : th.weights()) total += wgt;
             Kind kind;
             int height = NORMAL;
             if (tall.contains(lf)) {
@@ -137,10 +201,10 @@ final class SectionPlanner {
                 height = TALL;
             } else {
                 int roll = r.nextInt(total), k = 0;
-                while (roll >= theme.weights()[k]) roll -= theme.weights()[k++];
+                while (roll >= th.weights()[k]) roll -= th.weights()[k++];
                 kind = kinds[k];
-                if ((kind == Kind.MAZE || kind == Kind.PARTITIONS) && r.nextFloat() < theme.lowShare()) height = LOW;
-                else if (kind != Kind.MAZE && kind != Kind.PARALLEL_HALLS && r.nextFloat() < theme.highShare()) height = HIGH;
+                if ((kind == Kind.MAZE || kind == Kind.PARTITIONS) && r.nextFloat() < th.lowShare()) height = LOW;
+                else if (kind != Kind.MAZE && kind != Kind.PARALLEL_HALLS && r.nextFloat() < th.highShare()) height = HIGH;
             }
             if (wantPitfalls && !pitfallsChosen && kind != Kind.TALL_HALL && lf[2] - lf[0] >= 17 && lf[3] - lf[1] >= 17
                     && !(sx >= lf[0] - 2 && sx <= lf[2] + 2 && sz >= lf[1] - 2 && sz <= lf[3] + 2)) {
@@ -148,12 +212,13 @@ final class SectionPlanner {
                 kind = Kind.PITFALLS;
                 height = NORMAL;
             }
-            District d = new District(lf[0], lf[1], lf[2], lf[3], kind, height);
+            District d = new District(lf[0], lf[1], lf[2], lf[3], kind, height, th.paper());
             int id = ds.size();
             ds.add(d);
             for (int x = d.x0(); x <= d.x1(); x++)
                 for (int z = d.z0(); z <= d.z1(); z++) { did[x][z] = id; h[x][z] = height; }
         }
+        addCorridors();
     }
 
     // ------------------------------------------------------------------ districts
@@ -411,55 +476,6 @@ final class SectionPlanner {
         }
     }
 
-    // ------------------------------------------------------------------ long hallways
-
-    private void hallways() {
-        int n = Math.max(1, between(theme.hallMin(), theme.hallMax()));
-        for (int k = 0; k < n; k++) {
-            boolean alongX = k == 0 || r.nextBoolean();      // the first always runs along x
-            int[] best = null;
-            for (int attempt = 0; attempt < 300 && best == null; attempt++) {
-                int width = r.nextFloat() < 0.5f ? 3 : 2;
-                int len = between(k == 0 ? 90 : 60, 150);
-                int a0 = between(3, S - 4 - len), c0 = between(4, S - 5 - width);
-                if (hallwayFits(alongX, a0, a0 + len - 1, c0, width)) best = new int[]{alongX ? 0 : 1, a0, a0 + len - 1, c0, width};
-            }
-            if (best == null) continue;
-            carveHallway(best);
-        }
-    }
-
-    private boolean hallwayFits(boolean alongX, int a0, int a1, int c0, int width) {
-        for (int a = a0; a <= a1; a++)
-            for (int c = c0 - 1; c <= c0 + width; c++) {
-                int x = alongX ? a : c, z = alongX ? c : a;
-                if (!inside(x, z)) return false;
-                if (did[x][z] >= 0 && ds.get(did[x][z]).height() != NORMAL) return false;
-                for (int[] hw : L.hallways)                     // never run alongside another one
-                    if (hw[0] == (alongX ? 0 : 1) && Math.abs(hw[3] - c0) < 8) return false;
-            }
-        return true;
-    }
-
-    private void carveHallway(int[] hw) {
-        boolean alongX = hw[0] == 0;
-        int id = ds.size();
-        int a0 = hw[1], a1 = hw[2], c0 = hw[3], width = hw[4];
-        District d = alongX ? new District(a0, c0, a1, c0 + width - 1, Kind.HALLWAY, NORMAL)
-                : new District(c0, a0, c0 + width - 1, a1, Kind.HALLWAY, NORMAL);
-        ds.add(d);
-        L.hallways.add(hw);
-        for (int a = a0; a <= a1; a++)
-            for (int c = c0 - 1; c <= c0 + width; c++) {
-                int x = alongX ? a : c, z = alongX ? c : a;
-                boolean band = c >= c0 && c < c0 + width;
-                if (band) { t[x][z] = AIR; h[x][z] = NORMAL; did[x][z] = id; busy[x][z] = false; }
-                else if (did[x][z] < 0 || ds.get(did[x][z]).kind() != Kind.HALLWAY) { t[x][z] = WALL; did[x][z] = -1; }
-            }
-        // decorations that ended up in the hallway go
-        L.extras.removeIf(e -> e[0] >= d.x0() && e[0] <= d.x1() && e[2] >= d.z0() && e[2] <= d.z1());
-    }
-
     // ------------------------------------------------------------------ joining up
 
     /** Doorways through the walls between neighbouring districts (and into the hallways). */
@@ -483,7 +499,12 @@ final class SectionPlanner {
             }
         for (List<int[]> list : cand.values()) {
             java.util.Collections.shuffle(list, new java.util.Random(r.nextLong()));
-            int want = Math.min(4, 1 + list.size() / 30);
+            int[] c0 = list.getFirst();
+            int pa = did[c0[2] == 0 ? c0[0] - 1 : c0[0]][c0[2] == 0 ? c0[1] : c0[1] - 1];
+            int pb = did[c0[2] == 0 ? c0[0] + 1 : c0[0]][c0[2] == 0 ? c0[1] : c0[1] + 1];
+            boolean viaHall = ds.get(pa).kind() == Kind.HALLWAY || ds.get(pb).kind() == Kind.HALLWAY;
+            // rooms open onto hallways; straight from room to room only now and then
+            int want = viaHall ? Math.min(4, 1 + list.size() / 25) : (r.nextFloat() < 0.35f ? 1 : 0);
             List<int[]> made = new ArrayList<>();
             for (int[] c : list) {
                 if (made.size() >= want) break;
@@ -674,7 +695,18 @@ final class SectionPlanner {
             }
         lights();
         L.districts.addAll(ds);
-        for (int[] row : L.cellPaper) java.util.Arrays.fill(row, theme.paper());
+        // wallpaper: each district its own (from its theme); a wall takes a neighbouring district's
+        for (int x = 0; x < S; x++)
+            for (int z = 0; z < S; z++) {
+                int id = did[x][z];
+                if (id < 0)
+                    for (int dx = -1; dx <= 1 && id < 0; dx++)
+                        for (int dz = -1; dz <= 1 && id < 0; dz++) {
+                            int nx = x + dx, nz = z + dz;
+                            if (nx >= 0 && nz >= 0 && nx < S && nz < S && did[nx][nz] >= 0) id = did[nx][nz];
+                        }
+                L.paper[x][z] = id >= 0 ? ds.get(id).paper() : themeAt(x, z).paper();
+            }
     }
 
     /** Ceiling lights in a regular grid per district; some districts are dim. */
@@ -682,7 +714,8 @@ final class SectionPlanner {
         for (District d : ds) {
             int sp = d.kind() == Kind.TALL_HALL ? 6 : d.kind() == Kind.HALLWAY ? 4 : 4 + r.nextInt(3);
             int ox = r.nextInt(sp), oz = r.nextInt(sp);
-            boolean dim = d.kind() == Kind.PITFALLS || (d.kind() != Kind.HALLWAY && r.nextFloat() < theme.darkShare());
+            boolean dim = d.kind() == Kind.PITFALLS
+                    || (d.kind() != Kind.HALLWAY && r.nextFloat() < themeAt((d.x0() + d.x1()) / 2, (d.z0() + d.z1()) / 2).darkShare());
             int id = ds.indexOf(d);
             for (int x = d.x0(); x <= d.x1(); x++)
                 for (int z = d.z0(); z <= d.z1(); z++) {

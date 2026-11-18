@@ -67,7 +67,10 @@ public class MomoClientTest implements FabricClientGameTest {
             int si = (gen.getX() - BackroomsGenerator.TILE - 1) / BackroomsGenerator.PITCH;
             int sj = (gen.getZ() - 1) / BackroomsGenerator.PITCH;
             long seed = 0;
-            while (BackroomsGenerator.plan(RandomSource.create(seed), false, si, sj).hallways.stream()
+            long worldSeed = server.computeOnServer(s -> s.overworld().getSeed());
+            int ox = Math.floorDiv(gen.getX(), BackroomsGenerator.TILE) * BackroomsGenerator.TILE;
+            int oz = Math.floorDiv(gen.getZ(), BackroomsGenerator.TILE) * BackroomsGenerator.TILE;
+            while (BackroomsGenerator.plan(RandomSource.create(seed), false, si, sj, ox, oz, worldSeed).hallways.stream()
                     .noneMatch(h -> h[0] == 0 && h[2] - h[1] >= 80)) seed++;
             final long fseed = seed;
             tp(ctx, server, 300.5, -60, 100.5, 0, 0);
@@ -90,6 +93,17 @@ public class MomoClientTest implements FabricClientGameTest {
             look(ctx, server, hx0, fy, hz, m1.position().add(0, 1.2, 0));
             ctx.waitTicks(10);
             check(m1.isObservedNow() && m1.isFrozen(), "not observed / not frozen while looked at");
+            // a thermostat beside the player reads MOMO while she watches
+            BlockPos thermo = BlockPos.containing(hx0, fy + 1, hz + 1);
+            server.runCommand("setblock " + thermo.getX() + " " + thermo.getY() + " " + thermo.getZ() + " backrooms:thermostat[facing=north]");
+            ctx.waitTicks(25);
+            boolean saysMomo = server.computeOnServer(s -> lvl(s).getBlockState(thermo).getValue(net.lal.backrooms.ThermostatBlock.MOMO));
+            check(saysMomo, "the thermostat didn't say MOMO while she was watching");
+            System.out.println("[momo-test] thermostat: reads MOMO while she watches");
+            look(ctx, server, hx0, fy, hz, Vec3.atCenterOf(thermo));
+            ctx.waitTicks(3);
+            snap(ctx, sp, "thermostat_momo");
+            look(ctx, server, hx0, fy, hz, m1.position().add(0, 1.2, 0));
             System.out.println("[momo-test] observation: " + String.format(Locale.ROOT, "%.1f", d1) + " blocks down the hallway, looked-at detected");
             snap(ctx, sp, "observing_hallway_end");
             // closer look, still at a distance
@@ -102,6 +116,10 @@ public class MomoClientTest implements FabricClientGameTest {
             tp(ctx, server, m1.getX() - 6, fy, hz, -90, 0);
             ctx.waitTicks(20);
             check(m1.isRemoved(), "did not vanish when approached");
+            ctx.waitTicks(60);
+            boolean stillMomo = server.computeOnServer(s -> lvl(s).getBlockState(thermo).getValue(net.lal.backrooms.ThermostatBlock.MOMO));
+            check(!stillMomo, "the thermostat still said MOMO after she left");
+            server.runCommand("setblock " + thermo.getX() + " " + thermo.getY() + " " + thermo.getZ() + " air");
             String last1 = server.computeOnServer(s -> lastOutcome(s));
             check(last1.equals("approached"), "outcome " + last1);
             System.out.println("[momo-test] approached -> vanished, recorded '" + last1 + "'");

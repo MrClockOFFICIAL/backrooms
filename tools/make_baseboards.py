@@ -99,30 +99,48 @@ t = np.ones((32, 32, 3)) * np.array([246, 242, 228]) * (1 - 0.15 * (np.arange(32
 Image.fromarray(np.clip(t, 0, 255).astype(np.uint8), "RGB").save(B + "light_switch_toggle.png", optimize=True)
 
 # ------------------------------------------------------------------ thermostat (drawn 5:4, saved square)
-W, H = 500, 400
-im = Image.new("RGB", (W, H), (214, 204, 176))
-d = ImageDraw.Draw(im)
-d.rounded_rectangle([0, 0, W - 1, H - 1], radius=40, fill=(222, 212, 184), outline=(176, 166, 138), width=10)
-d.rounded_rectangle([60, 70, W - 60, 230], radius=14, fill=(60, 66, 52), outline=(120, 112, 90), width=6)   # bezel
-d.rectangle([80, 90, W - 80, 210], fill=(150, 176, 120))                                                    # lcd
-# "72" in chunky seven-segment strokes, and a small degree mark
-def seg(x, y, w, h):
-    d.rectangle([x, y, x + w, y + h], fill=(40, 52, 30))
-x0 = 170
-seg(x0, 105, 60, 12); seg(x0 + 52, 105, 12, 45); seg(x0 + 52, 150, 12, 45)          # 7
-x1 = 260
-seg(x1, 105, 60, 12); seg(x1 + 52, 105, 12, 45); seg(x1, 145, 60, 12); seg(x1, 145, 12, 45); seg(x1, 183, 60, 12)  # 2
-d.ellipse([340, 105, 360, 125], outline=(40, 52, 30), width=5)
-d.text((100, 185), "SET 72", fill=(40, 52, 30))
-for bx in (150, 250, 350):                                                         # three buttons
-    d.rounded_rectangle([bx - 35, 270, bx + 35, 320], radius=10, fill=(200, 190, 162), outline=(150, 140, 112), width=4)
-d.text((W // 2 - 12, 345), "^ v", fill=(120, 110, 90))
-for gy in range(30, 60, 10):                                                       # vent slits
-    d.line([150, gy, W - 150, gy], fill=(180, 170, 142), width=4)
-a = np.asarray(im, float) * (1 + periodic_noise(rng, (H, W), 3) * 0.02)[..., None]
-a *= 1 - 0.05 * (np.arange(H) / H)[:, None, None]
-Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB").resize((256, 256), Image.LANCZOS).save(B + "thermostat.png", optimize=True)
-print("wrote", B + "thermostat.png")
+def thermostat(name, momo):
+    W, H = 500, 400
+    im = Image.new("RGB", (W, H), (214, 204, 176))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, W - 1, H - 1], radius=40, fill=(222, 212, 184), outline=(176, 166, 138), width=10)
+    d.rounded_rectangle([60, 70, W - 60, 230], radius=14, fill=(60, 66, 52), outline=(120, 112, 90), width=6)   # bezel
+    d.rectangle([80, 90, W - 80, 210], fill=(150, 176, 120) if not momo else (160, 186, 126))               # lcd
+    ink = (40, 52, 30)
+
+    def seg(x, y, w, h):
+        d.rectangle([x, y, x + w, y + h], fill=ink)
+
+    if not momo:
+        x0 = 170
+        seg(x0, 105, 60, 12); seg(x0 + 52, 105, 12, 45); seg(x0 + 52, 150, 12, 45)          # 7
+        x1 = 260
+        seg(x1, 105, 60, 12); seg(x1 + 52, 105, 12, 45); seg(x1, 145, 60, 12); seg(x1, 145, 12, 45); seg(x1, 183, 60, 12)  # 2
+        d.ellipse([340, 105, 360, 125], outline=ink, width=5)
+        d.text((100, 185), "SET 72", fill=ink)
+    else:
+        # M O M O in blocky segment letters
+        for k, ch in enumerate("MOMO"):
+            x = 98 + k * 78
+            if ch == "O":
+                seg(x, 105, 58, 11); seg(x, 183, 58, 11); seg(x, 105, 11, 89); seg(x + 47, 105, 11, 89)
+            else:
+                seg(x, 105, 11, 89); seg(x + 47, 105, 11, 89)
+                d.polygon([(x + 6, 108), (x + 18, 108), (x + 34, 150), (x + 24, 158)], fill=ink)
+                d.polygon([(x + 52, 108), (x + 40, 108), (x + 24, 150), (x + 34, 158)], fill=ink)
+    for bx in (150, 250, 350):                                                         # three buttons
+        d.rounded_rectangle([bx - 35, 270, bx + 35, 320], radius=10, fill=(200, 190, 162), outline=(150, 140, 112), width=4)
+    d.text((W // 2 - 12, 345), "^ v", fill=(120, 110, 90))
+    for gy in range(30, 60, 10):                                                       # vent slits
+        d.line([150, gy, W - 150, gy], fill=(180, 170, 142), width=4)
+    a = np.asarray(im, float) * (1 + periodic_noise(np.random.default_rng(7), (H, W), 3) * 0.02)[..., None]
+    a *= 1 - 0.05 * (np.arange(H) / H)[:, None, None]
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB").resize((256, 256), Image.LANCZOS).save(B + name + ".png", optimize=True)
+    print("wrote", B + name + ".png")
+
+
+thermostat("thermostat", False)
+thermostat("thermostat_momo", True)
 
 # ------------------------------------------------------------------ crown molding: the top 2.5/16 of each paper
 def crown_band(n):
