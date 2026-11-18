@@ -395,13 +395,36 @@ Each area of the backrooms has a theme, with its own wallpaper and its own mix o
 **Poolrooms Generator:** place it on a backrooms floor and right-click it. The floor gives
 way and a white tiled **spiral staircase** winds around a central column down into
 a 129×129 poolroom, 12 blocks below. It needs about 24 blocks of room under the
-backrooms floor; it refuses (with a message) if placed off the backrooms floor or
+backrooms floor (36 for the dark level underneath); it refuses (with a message) if placed off the backrooms floor or
 too close to the bottom of the world.
 
-Every poolroom is different: a maze of tiled halls with arched openings, round
-pillars, vaulted tunnels (some flooded), shallow flooding and **pools 1 to 6 blocks
-deep** in several shapes. One to three **dark poolrooms** zones use deep navy tile,
-dim blue lamps and deeper water. The water colour comes from the biome.
+Every poolroom is different: a maze of white-tiled halls with round-arched openings and
+round pillars, and **water only where water belongs**: sunk into the floor in pools,
+moats and canals (or held up in a raised basin), never loose on a walkway.
+
+* **Pools** 1 to 5 deep in several shapes, and in the big halls one of:
+  * a **lap pool** filling the hall, wading-depth at one end and five deep at the other,
+    with dark lane lines on the bottom
+  * a **cascade**: a raised basin behind a tiled rim, spilling over a notch in its lip as
+    a waterfall into a sunken pool
+  * a **moated island** with a bridge out to it and a lamp hanging over it
+  * a round pool with a thick **pillar** standing in the middle
+* **Canals**: long straight channels, 2 deep, running through culverts under the walls,
+  with bridges every so often; and **vaulted tunnels** with a canal down the middle and
+  dry walkways either side
+* **Waterfalls** pouring out of spouts high in the walls into the pools below
+
+**The dark poolrooms are underneath.** Fifteen blocks below the white level, one to three
+caverns in dark blue tile, with round pillars and deep dark pools, lit only by a few
+dim blue lamps. You get down by **stairwells** that open in the white floor (the tile
+turns dark blue on the way down), and the white pools above pour down into the dark
+ones through **drains**. The dark level needs about 36 blocks of room under the
+backrooms floor; with less, you get just the white level. The water colour comes from
+the biome.
+
+| | |
+|---|---|
+| ![](samples/87_pool_pillar_pool.jpg) | ![](samples/90_pool_drain.jpg) |
 
 New blocks (all indestructible): Pool Tile (+ stairs, slab), Dark Pool Tile (+ stairs,
 slab), Pool Light (flush panel), Pool Lamp and Dark Pool Lamp (hanging globes).
@@ -557,7 +580,7 @@ One view into each kind of district:
 |---|---|
 | ![](samples/80_pool_hole_from_backrooms.jpg) | ![](samples/81_pool_spiral_from_below.jpg) |
 | ![](samples/82_pool_hall_1.jpg) | ![](samples/83_pool_hall_2.jpg) |
-| ![](samples/84_pool_hall_3.jpg) | ![](samples/85_dark_poolrooms.jpg) |
+| ![](samples/84_pool_hall_3.jpg) | |
 ![](samples/86_bacteria_lineup.jpg)
 
 | | |
