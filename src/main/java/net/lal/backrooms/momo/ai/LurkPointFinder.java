@@ -93,6 +93,51 @@ public final class LurkPointFinder {
     }
 
     /**
+     * A spot connected to the player by a short walk (a flood fill over the floor from where
+     * they stand, so never on the far side of a wall), between minSteps and maxSteps away,
+     * that they can't see, with at least {@code height} blocks of headroom. Null if none.
+     */
+    public static BlockPos hiddenNearby(ServerLevel level, ServerPlayer player, int minSteps, int maxSteps, int height,
+                                        RandomSource r) {
+        BlockPos start = settle(level, player.getBlockX(), player.getBlockY(), player.getBlockZ());
+        if (start == null) return null;
+        int span = maxSteps + 1, size = span * 2 + 1;
+        int[][] dist = new int[size][size];
+        int[][] ys = new int[size][size];
+        for (int[] row : dist) java.util.Arrays.fill(row, -1);
+        java.util.ArrayDeque<int[]> q = new java.util.ArrayDeque<>();
+        dist[span][span] = 0;
+        ys[span][span] = start.getY();
+        q.add(new int[]{span, span});
+        java.util.List<BlockPos> found = new java.util.ArrayList<>();
+        while (!q.isEmpty()) {
+            int[] c = q.poll();
+            int d = dist[c[0]][c[1]];
+            BlockPos here = new BlockPos(start.getX() + c[0] - span, ys[c[0]][c[1]], start.getZ() + c[1] - span);
+            if (d >= minSteps && roomFor(level, here, height)
+                    && !PlayerObservation.couldSee(player, Vec3.atBottomCenterOf(here).add(0, Math.min(height, 2) - 0.2, 0), 64))
+                found.add(here);
+            if (d >= maxSteps) continue;
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                int nx = c[0] + dir.getStepX(), nz = c[1] + dir.getStepZ();
+                if (nx < 0 || nz < 0 || nx >= size || nz >= size || dist[nx][nz] >= 0) continue;
+                BlockPos next = settle(level, here.getX() + dir.getStepX(), here.getY(), here.getZ() + dir.getStepZ());
+                if (next == null || Math.abs(next.getY() - here.getY()) > 1) continue;
+                dist[nx][nz] = d + 1;
+                ys[nx][nz] = next.getY();
+                q.add(new int[]{nx, nz});
+            }
+        }
+        return found.isEmpty() ? null : found.get(r.nextInt(found.size()));
+    }
+
+    private static boolean roomFor(ServerLevel level, BlockPos feet, int height) {
+        for (int dy = 0; dy < height; dy++)
+            if (!level.getBlockState(feet.above(dy)).getCollisionShape(level, feet.above(dy)).isEmpty()) return false;
+        return true;
+    }
+
+    /**
      * Walks the floor in straight lines from the player along the four compass directions
      * and returns the far end of the longest clear run between minD and maxD, preferring
      * directions the player is not facing. Null if no hallway is long enough.

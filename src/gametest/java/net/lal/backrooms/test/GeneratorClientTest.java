@@ -258,6 +258,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
         int seeds = 150, tall = 0, highRooms = 0;
         int[] styleCount = new int[BackroomsGenerator.Style.values().length];
         int[] paperCells = new int[BackroomsMod.WALLPAPERS.size()];
+        java.util.Map<String, Integer> themeCount = new java.util.TreeMap<>();
         for (int seed = 0; seed < seeds; seed++) {
             int c = BackroomsGenerator.CELLS / 2;
             Layout L = BackroomsGenerator.plan(RandomSource.create(seed), false, c, c);
@@ -272,7 +273,8 @@ public class GeneratorClientTest implements FabricClientGameTest {
                     paperCells[L.cellPaper[i][j]]++;
                     papers.add(L.cellPaper[i][j]);
                 }
-            check(papers.size() >= 4, "seed " + seed + ": only " + papers.size() + " wallpapers used");
+            check(papers.size() == 1 && papers.contains(L.theme.paper()), "seed " + seed + ": section not papered in its theme's wallpaper");
+            themeCount.merge(L.theme.name(), 1, Integer::sum);
             int pct = reachablePercent(L, c);
             if (pct < 100) throw new AssertionError("seed " + seed + ": only " + pct + "% of cells reachable");
         }
@@ -285,7 +287,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
                     .append(100 * paperCells[k] / (seeds * BackroomsGenerator.CELLS * BackroomsGenerator.CELLS)).append("% ");
         System.out.println("[backrooms-test] " + seeds + " layouts (201x201): all cells reachable in every one; 12-high halls: "
                 + tall + " (every section has at least one); 7-high cells per section: " + highRooms / seeds
-                + "; rooms by style: " + sb.toString().trim() + "; wallpaper share of cells: " + pp.toString().trim());
+                + "; rooms by style: " + sb.toString().trim() + "; sections by theme: " + themeCount);
     }
 
     /** Walkable = at least 2 air above the floor. Counts cells reached by flood fill from the spawn cell. */

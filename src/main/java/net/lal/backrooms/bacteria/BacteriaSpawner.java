@@ -1,0 +1,74 @@
+package net.lal.backrooms.bacteria;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import net.lal.backrooms.momo.ai.LurkPointFinder;
+import net.lal.backrooms.momo.ai.PlayerObservation;
+import net.lal.backrooms.momo.spawn.MomoSpawner;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Brings The Bacteria to players standing in Level 0 (generated backrooms only; never
+ * the poolrooms below them). It always appears out of sight, with room for its height,
+ * and immediately starts coming for the player. Cooldowns are kept in memory only.
+ */
+public final class BacteriaSpawner {
+    private static final Map<UUID, Long> LAST = new HashMap<>();
+
+    private BacteriaSpawner() {}
+
+    public static void tick(ServerLevel level) {
+        BacteriaConfig cfg = BacteriaConfig.get();
+        long now = level.getGameTime();
+        int interval = Math.max(20, cfg.spawnCheckIntervalTicks);
+        for (ServerPlayer player : level.players()) {
+            if ((now + (player.getUUID().hashCode() >>> 3 & 0x7fff) + interval / 2) % interval != 0) continue;
+            if (player.isSpectator() || player.isCreative() || !MomoSpawner.inBackrooms(level, player)) continue;
+            if (now - LAST.getOrDefault(player.getUUID(), Long.MIN_VALUE / 2) < cfg.cooldownTicks) continue;
+            if (level.getRandom().nextDouble() >= cfg.spawnChance) continue;
+            if (spawnFor(level, player) != null) LAST.put(player.getUUID(), now);
+        }
+    }
+
+    /** Room for something three blocks tall. */
+    static boolean roomy(ServerLevel level, BlockPos feet) {
+        for (int dy = 0; dy < 3; dy++)
+            if (!level.getBlockState(feet.above(dy)).getCollisionShape(level, feet.above(dy)).isEmpty()) return false;
+        return true;
+    }
+
+    public static BacteriaEntity spawnFor(ServerLevel level, ServerPlayer player) {
+        BacteriaConfig cfg = BacteriaConfig.get();
+        List<? extends BacteriaEntity> active = level.getEntities(BacteriaEntities.BACTERIA, e -> e.isAlive());
+        if (active.size() >= cfg.maxActive) return null;
+        RandomSource r = level.getRandom();
+        BlockPos at = null;
+        for (int tries = 0; tries < 6 && at == null; tries++) {
+            BlockPos p = LurkPointFinder.find(level, player, player.position(), cfg.minSpawnDistance, cfg.maxSpawnDistance,
+                    LurkPointFinder.Visibility.HIDDEN, null, r);
+            if (p != null && roomy(level, p)) at = p;
+        }
+        if (at == null) return null;
+        Vec3 pos = Vec3.atBottomCenterOf(at);
+        if (PlayerObservation.couldSee(player, pos.add(0, 2.5, 0), 64)) return null;
+        BacteriaEntity b = BacteriaEntities.BACTERIA.create(level, EntitySpawnReason.EVENT);
+        if (b == null) return null;
+        float yaw = (float) (Math.toDegrees(Math.atan2(player.getZ() - pos.z, player.getX() - pos.x)) - 90);
+        b.snapTo(pos.x, pos.y, pos.z, yaw, 0);
+        level.addFreshEntity(b);
+        b.hunt(player);
+        return b;
+    }
+
+    public static void clear() {
+        LAST.clear();
+    }
+}

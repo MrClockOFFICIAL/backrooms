@@ -142,7 +142,13 @@ public class MomoClientTest implements FabricClientGameTest {
             boolean startHidden = server.computeOnServer(s -> !PlayerObservation.couldSee(player(s), m3.getEyePosition(), 64));
             int dark = server.computeOnServer(s -> countDarkLights(lvl(s), m3.blockPosition(), 9));
             int ticks = 0;
-            while (ticks < 900 && server.computeOnServer(s -> player(s).getHealth()) >= 20f && m3.isAlive()) { ctx.waitTick(); ticks++; }
+            double closest = startD;
+            while (ticks < 900 && server.computeOnServer(s -> player(s).getHealth()) >= 20f && m3.isAlive()) {
+                ctx.waitTick();
+                ticks++;
+                closest = Math.min(closest, server.computeOnServer(s -> (double) m3.distanceTo(player(s))));
+            }
+            System.out.printf(Locale.ROOT, "[momo-test] hunt: closest approach %.1f blocks, still hunting: %s%n", closest, m3.isAlive());
             float hp = server.computeOnServer(s -> player(s).getHealth());
             System.out.println("[momo-test] hunt: started " + String.format(Locale.ROOT, "%.1f", startD) + " blocks away (hidden: " + startHidden
                     + "), reached and hit the player after " + ticks + " ticks; health 20 -> " + hp + "; lights knocked out at hunt start: " + dark);
@@ -242,8 +248,7 @@ public class MomoClientTest implements FabricClientGameTest {
             check(sd >= cfg.minSpawnDistance, "spawned too close: " + sd);
             for (int t = 0; t < 120 && fs.isAlive(); t += 4) {
                 ctx.waitTicks(4);
-                check(fs.brainState() == MomoState.OBSERVING || fs.brainState() == MomoState.VANISHING,
-                        "a first encounter went " + fs.brainState());
+                check(fs.brainState() != MomoState.HUNTING, "a first encounter went " + fs.brainState());   // watch, maybe follow, never hunt
             }
             ctx.waitTicks(200);
             int active = server.computeOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive()).size());

@@ -14,7 +14,8 @@
       "net.lal.backrooms.BackroomsMod"
     ],
     "client": [
-      "net.lal.backrooms.momo.client.MomoClient"
+      "net.lal.backrooms.momo.client.MomoClient",
+      "net.lal.backrooms.client.BackroomsClient"
     ]
   },
   "depends": {

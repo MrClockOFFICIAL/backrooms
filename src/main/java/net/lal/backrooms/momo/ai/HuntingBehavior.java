@@ -5,9 +5,11 @@ import net.lal.backrooms.momo.config.MomoConfig;
 import net.lal.backrooms.momo.effects.MomoEnvironment;
 import net.lal.backrooms.momo.sound.MomoSoundDirector;
 import net.lal.backrooms.momo.sound.MomoSounds;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * STATE 3: she chases the player through the corridors (vanilla ground pathfinding
@@ -27,6 +29,8 @@ public class HuntingBehavior implements MomoBehavior {
         momo.stateDuration = 400 + r.nextInt(600);
         momo.lostSightTicks = 0;
         momo.attackCooldown = 15;
+        momo.stuckTicks = 0;
+        momo.bestHuntDistance = momo.distanceTo(target);
         MomoSoundDirector.play((ServerLevel) momo.level(), momo.position(), MomoSounds.STINGER, 1.6f, 0.95f + 0.1f * r.nextFloat());
         MomoEnvironment.huntBurst(momo);
     }
@@ -49,6 +53,18 @@ public class HuntingBehavior implements MomoBehavior {
             if (momo.doHurtTarget((ServerLevel) momo.level(), target))
                 MomoSoundDirector.play((ServerLevel) momo.level(), momo.position(), MomoSounds.ATTACK, 1f, 0.9f + 0.2f * r.nextFloat());
             momo.attackCooldown = 16;
+        }
+
+        // stuck (the maze route is too long or blocked) and out of sight: reappear closer, hidden
+        double dNow = momo.distanceTo(target);
+        if (dNow < momo.bestHuntDistance - 1.5) { momo.bestHuntDistance = dNow; momo.stuckTicks = 0; }
+        else momo.stuckTicks++;
+        if (momo.stuckTicks > 60 && dNow > 2.5 && !momo.hasLineOfSight(target) && !momo.isInAnyonesView()) {
+            // somewhere a short walk from the player (the next corridor over), out of their sight
+            BlockPos closer = LurkPointFinder.hiddenNearby((ServerLevel) momo.level(), target, 4, 12, 2, r);
+            if (closer != null) momo.relocate(Vec3.atBottomCenterOf(closer));
+            momo.stuckTicks = 0;
+            momo.bestHuntDistance = momo.distanceTo(target);
         }
 
         // she keeps the scent while close; only far away and out of sight does she lose you

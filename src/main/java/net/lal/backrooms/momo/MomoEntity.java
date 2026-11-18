@@ -40,7 +40,8 @@ public class MomoEntity extends AbstractMomo {
     private boolean observedNow, inAnyonesView;
 
     // working state for the behaviours (transient)
-    public int stateDuration, huntAt, lurkWait, visibleLimit, lostSightTicks, attackCooldown;
+    public int stateDuration, huntAt, lurkWait, visibleLimit, lostSightTicks, attackCooldown, stuckTicks;
+    public double bestHuntDistance;
     public boolean willHunt, resumeHunt;
     public BlockPos lurkTarget;
     public String outcome = "vanished";
