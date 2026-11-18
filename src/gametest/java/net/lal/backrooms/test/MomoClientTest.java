@@ -13,7 +13,6 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.lal.backrooms.BackroomsGenerator;
 import net.lal.backrooms.BackroomsGenerator.Layout;
-import net.lal.backrooms.BackroomsGenerator.Room;
 import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.FlickeringLightBlock;
 import net.lal.backrooms.LightPanelBlock;
@@ -68,16 +67,15 @@ public class MomoClientTest implements FabricClientGameTest {
             int si = (gen.getX() - BackroomsGenerator.TILE - 1) / BackroomsGenerator.PITCH;
             int sj = (gen.getZ() - 1) / BackroomsGenerator.PITCH;
             long seed = 0;
-            while (BackroomsGenerator.plan(RandomSource.create(seed), false, si, sj).rooms.stream()
-                    .noneMatch(r -> r.style() == BackroomsGenerator.Style.LONG_HALLWAY && r.i1() - r.i0() >= 14)) seed++;
+            while (BackroomsGenerator.plan(RandomSource.create(seed), false, si, sj).hallways.stream()
+                    .noneMatch(h -> h[0] == 0 && h[2] - h[1] >= 80)) seed++;
             final long fseed = seed;
             tp(ctx, server, 300.5, -60, 100.5, 0, 0);
             Layout L = server.computeOnServer(s -> BackroomsGenerator.generate(s.overworld(), gen, RandomSource.create(fseed), false));
-            Room hall = L.rooms.stream().filter(r -> r.style() == BackroomsGenerator.Style.LONG_HALLWAY && r.i1() - r.i0() >= 14)
-                    .findFirst().orElseThrow();
+            int[] hall = L.hallways.stream().filter(h -> h[0] == 0 && h[2] - h[1] >= 80).findFirst().orElseThrow();
             int fy = L.origin.getY() + 1;
-            double hz = L.origin.getZ() + hall.j0() * 5 + 2.5;
-            double hx0 = L.origin.getX() + hall.i0() * 5 + 2.5, hx1 = L.origin.getX() + hall.i1() * 5 + 2.5;
+            double hz = L.origin.getZ() + hall[3] + hall[4] / 2 + 0.5;
+            double hx0 = L.origin.getX() + hall[1] + 0.5, hx1 = L.origin.getX() + hall[2] + 0.5;
             System.out.println("[momo-test] seed " + seed + ": hallway along x from " + hx0 + " to " + hx1 + " at z=" + hz);
             ctx.getInput().pressKey(o -> o.keyToggleGui);
 

@@ -73,40 +73,43 @@ at what floor height:
 * If all four neighbours of the section you're in already exist, it tells you so
   and does nothing.
 
-Inside a section:
+Inside a section, the layout works like the hand-drawn maps of Level 0: a **patchwork
+of districts**. The 201×201 area is cut into rectangles of different sizes (roughly
+15–70 blocks across), and each one becomes its own kind of place:
 
-* **Hallways**: the area is a 40×40 grid of 4×4 cells. A maze carver cuts winding
-  hallways and dead ends, then about a quarter of the remaining walls are knocked
-  out so routes loop back on themselves. Openings are a random mix of full-width
-  gaps and 1–2 block doorways.
-* **Rooms**: 40–60 groups of cells are merged into larger rooms, each with its own
-  architecture:
-  * *pillar rooms*: a grid of posts plus stray pillars
-  * *room within a room*: a sealed wallpaper box with no way in
-  * *stairs to nowhere*: a carpet staircase that climbs straight into the ceiling
-  * *hanging beams*: wallpaper beams dropping from the ceiling across the room
-  * *half walls*: knee- and waist-high walls in the middle of the floor
-  * *platforms*: a raised carpet-slab dais
-  * plain open rooms
-* **Rare big spaces**: about 4 sections in 10 get a **long hallway**, a dead-straight
-  corridor 70–160 blocks long, lit end to end, with only narrow doorways off its sides
-  (about 1 in 8 sections get two). About 1 in 3 get a **big room** of up to 50×40 blocks
-  with a few scattered pillars.
-* **Heights**: most of it has 4 blocks of headroom. 16–27 cramped **2-high zones**
-  run through each section, a handful of rooms have **7-high ceilings**, and every
-  section has a **12-high pillared hall** (about a third have two). Where two heights meet, the opening drops to the lower
-  ceiling with wallpaper above it.
-* **Wallpaper**: the section is papered in patches (and each merged room in its own
-  paper), mixing all six wallpapers. The classic chevron covers about 30%, and each of
-  the other five about 14%.
-* **Lights**: about half the cells get a ceiling light; about 1 in 8 of those
-  flickers.
+* **Maze**: tight winding corridors 2–3 wide, with a few loops
+* **Pillar hall**: open floor with a regular grid of square pillars
+* **Parallel halls**: long corridors side by side, with gaps and doorways between them
+* **Offices**: a grid of small rooms joined by doorways
+* **Partitions**: open floor scattered with stray walls, L- and T-shapes and little closets
+* **Rooms within rooms**: concentric walls two blocks apart, a doorway or two in each
+* **Big room**: a huge open room, maybe with a few stray pillars, stairs that climb into
+  the ceiling, a raised platform or a run of half wall
+* **12-high pillared hall**: every section has at least one (some have two or three)
 
-Everything is reachable from where you start, except the sealed rooms, which are
-meant to be unreachable. A section takes about 0.6 s to build. It replaces whatever
-was in its footprint up to its ceiling, so it's best used on flat ground or
-underground. It is built from the indestructible blocks, so you can't dig your way
-out in survival.
+Then **long straight hallways** (60–150 blocks, 2–3 wide, lit end to end, with
+doorways off their sides) cut across the section; every section has at least one.
+Neighbouring districts are joined by **doorways**, mostly 1×3 or 1×2 and framed in
+white; now and then a wider opening. Most districts have 4 blocks of headroom; some
+mazes and partition areas are cramped **2-high crawls**, and some halls and rooms have
+**7-high ceilings**. Lights sit in a grid in each district (about 1 in 12 flickers),
+and some districts are dim, with most of their lights missing.
+
+**Everything is reachable** on foot from where you start: once the districts are
+laid out, any pocket that ended up cut off gets a doorway, or is filled in if it
+can't. The game tests check this on 150 random sections. A section takes about a
+second to build. It replaces whatever was in its footprint up to its ceiling, so it's
+best used on flat ground or underground. It is built from the indestructible blocks,
+so you can't dig your way out in survival.
+
+Three planned sections, top-down (walls dark, doorways orange, lights white, the
+12-high halls blue, 2-high crawls darker):
+
+![](samples/38_plan_0.png)
+
+| | |
+|---|---|
+| ![](samples/38_plan_1.png) | ![](samples/38_plan_2.png) |
 
 ## Momo
 
@@ -316,12 +319,12 @@ Each generated section picks one theme and uses **one wallpaper throughout**, wi
 
 | Theme | Wallpaper | Character |
 |---|---|---|
-| Level 0 (most common) | classic chevron | the familiar mix of halls, rooms and mazes |
-| Open office | dots | few walls, wide open floors, pillared rooms |
-| Apartments | floral | dense rooms off narrow, twisting corridors |
-| Corridors | floral stripe | long hallways, very few rooms |
-| High halls | grasscloth | 7-high rooms everywhere |
-| Grand halls | damask | huge rooms and several 12-high halls |
+| Level 0 (most common) | classic chevron | a bit of everything; lots of partitions and mazes |
+| Open office | dots | pillar halls, partitions and big rooms; very open |
+| Apartments | floral | office grids and rooms within rooms; small districts |
+| Corridors | floral stripe | parallel halls and mazes, and 2-3 long hallways |
+| High halls | grasscloth | half the halls and rooms have 7-high ceilings |
+| Grand halls | damask | huge districts, big rooms and two or three 12-high halls |
 
 ## Poolrooms
 
@@ -453,7 +456,7 @@ Captured in a real 26.3 client by the game tests (`samples/`).
 ### Generated sections
 
 Floor plan of four connected sections (2×2, 401×401 blocks) read back from the
-world: walls are dark, 2-high zones orange, tall halls blue, lights white and
+world: walls are dark, 2-high areas orange, tall halls blue, lights white and
 flickering lights red. The section seams run through the middle both ways;
 the doorways across them are the green marks.
 
@@ -463,9 +466,16 @@ the doorways across them are the green marks.
 |---|---|
 | ![](samples/42_through_a_into_b.jpg) | ![](samples/43_through_b_into_a.jpg) |
 | ![](samples/44_through_b_into_c.jpg) | ![](samples/41_section_a_start.jpg) |
-| ![](samples/45_tall_hall.jpg) | ![](samples/28_room_stairs_to_nowhere.jpg) |
-| ![](samples/30_room_room_in_room.jpg) | ![](samples/33_low_zone.jpg) |
-| ![](samples/25_room_tall_hall.jpg) | ![](samples/26_room_half_walls.jpg) |
+
+One view into each kind of district:
+
+| | |
+|---|---|
+| ![](samples/60_district_tall_hall.jpg) | ![](samples/61_district_big_room.jpg) |
+| ![](samples/62_district_pillar_hall.jpg) | ![](samples/64_district_parallel_halls.jpg) |
+| ![](samples/63_district_nested.jpg) | ![](samples/65_district_partitions.jpg) |
+| ![](samples/67_district_offices.jpg) | ![](samples/68_district_maze.jpg) |
+| ![](samples/66_district_hallway.jpg) | |
 
 ### Momo
 
