@@ -5,7 +5,12 @@
   "name": "Backrooms Wallpaper client test",
   "environment": "*",
   "entrypoints": {
-    "fabric-client-gametest": ["net.lal.backrooms.test.WallpaperClientTest"]
+    "fabric-client-gametest": [
+      "net.lal.backrooms.test.WallpaperClientTest",
+      "net.lal.backrooms.test.GeneratorClientTest"
+    ]
   },
-  "depends": { "backrooms": "*" }
+  "depends": {
+    "backrooms": "*"
+  }
 }
