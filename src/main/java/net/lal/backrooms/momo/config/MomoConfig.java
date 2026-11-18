@@ -22,13 +22,21 @@ import net.lal.backrooms.BackroomsMod;
 public final class MomoConfig {
     // ---- spawning
     /** Ticks between spawn rolls for each player inside the backrooms. */
-    public int spawnCheckIntervalTicks = 600;
+    /**
+     * Which version of the defaults this file was written with. A file from an older
+     * version is replaced with the current defaults on load (old files lack the field
+     * and read as 0).
+     */
+    public int configVersion = 0;
+    public static final int CURRENT_VERSION = 2;
+
+    public int spawnCheckIntervalTicks = 400;
     /** Chance per roll that something happens (a real encounter or a false sighting). */
-    public double spawnChance = 0.03;
+    public double spawnChance = 0.08;
     /** Of those, the share that are only a distant apparition. */
-    public double apparitionChance = 0.3;
+    public double apparitionChance = 0.25;
     /** Minimum time between real encounters for one player. */
-    public int encounterCooldownTicks = 9000;
+    public int encounterCooldownTicks = 4800;
     /** Minimum time between false sightings for one player. */
     public int apparitionCooldownTicks = 2400;
     public int maxActiveMomo = 1;
@@ -46,17 +54,17 @@ public final class MomoConfig {
     /** Beyond this from her target she gives up and vanishes. */
     public double stalkingRange = 60;
     /** Approach an observing Momo closer than this and she vanishes. */
-    public double vanishWhenApproachedWithin = 10;
+    public double vanishWhenApproachedWithin = 8;
 
     // ---- behaviour
     /** Base chance a stalk turns into a hunt (scaled by the encounter stage, see below). */
-    public double huntProbability = 0.25;
+    public double huntProbability = 0.45;
     /** After a hunt breaks off, the chance she comes back hunting from somewhere else. */
-    public double resumeHuntChance = 0.4;
+    public double resumeHuntChance = 0.55;
     /** Chance per tick that a hunt simply stops (about once every 25 s on average). */
-    public double huntRandomBreakOffChancePerTick = 0.002;
+    public double huntRandomBreakOffChancePerTick = 0.0012;
     /** A hunt ends if she has had no sight of the player, and is over 16 blocks away, for this long. */
-    public int huntLoseTrackTicks = 160;
+    public int huntLoseTrackTicks = 220;
 
     // ---- environment
     /** Average ticks between distorted ambient sounds while she is near a player. */
@@ -102,10 +110,10 @@ public final class MomoConfig {
 
     private static List<Stage> defaultStages() {
         List<Stage> s = new ArrayList<>();
-        s.add(new Stage("1st encounter: distant observation only", 32, 45, 0.0, 0.0, 0.0, 0.0));
-        s.add(new Stage("2nd: closer appearances, may follow", 20, 32, 0.1, 0.0, 0.3, 0.0));
-        s.add(new Stage("3rd: stalking becomes likely", 16, 28, 0.4, 0.0, 0.6, 0.0));
-        s.add(new Stage("4th+: hunting becomes possible", 14, 26, 0.55, 0.08, 0.7, 1.0));
+        s.add(new Stage("1st encounter: she watches from a distance, and may follow", 28, 42, 0.0, 0.0, 0.35, 0.0));
+        s.add(new Stage("2nd: closer, often follows; some follows turn into hunts", 18, 30, 0.4, 0.0, 0.6, 0.4));
+        s.add(new Stage("3rd: usually follows, hunts are likely", 14, 26, 0.55, 0.08, 0.75, 0.8));
+        s.add(new Stage("4th+: hunts often", 12, 24, 0.55, 0.2, 0.85, 1.2));
         return s;
     }
 
@@ -141,7 +149,14 @@ public final class MomoConfig {
                 BackroomsMod.LOGGER.warn("Could not read {}, using defaults: {}", file, e.toString());
             }
         }
-        if (loaded == null) loaded = new MomoConfig();
+        if (loaded != null && loaded.configVersion < CURRENT_VERSION) {
+            BackroomsMod.LOGGER.info("{} was written for older Momo defaults; replacing it with the current ones", file.getFileName());
+            loaded = null;
+        }
+        if (loaded == null) {
+            loaded = new MomoConfig();
+            loaded.configVersion = CURRENT_VERSION;
+        }
         if (loaded.stages == null || loaded.stages.isEmpty()) loaded.stages = defaultStages();
         instance = loaded;
         try {

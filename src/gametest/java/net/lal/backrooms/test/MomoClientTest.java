@@ -46,6 +46,10 @@ public class MomoClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        // an old config file left in the run directory must have been replaced by the new defaults
+        check(MomoConfig.get().configVersion == MomoConfig.CURRENT_VERSION && MomoConfig.get().spawnChance == 0.08
+                || MomoConfig.get().spawnChance == 0, "config not migrated: version " + MomoConfig.get().configVersion);
+        System.out.println("[momo-test] config version " + MomoConfig.get().configVersion);
         checkProgression();
 
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
@@ -318,9 +322,9 @@ public class MomoClientTest implements FabricClientGameTest {
                 n.merge(EncounterProgression.openingState(rec, r), 1, Integer::sum);
                 if (EncounterProgression.stalkEscalates(rec, r)) escalate++;
             }
-            if (stage == 0) check(n.getOrDefault(MomoState.OBSERVING, 0) == 4000, "first encounter must only observe");
-            if (stage < 3) check(n.getOrDefault(MomoState.HUNTING, 0) == 0 && escalate == 0, "hunting before stage 4");
-            if (stage >= 3) check(n.getOrDefault(MomoState.HUNTING, 0) > 0 && escalate > 0 && escalate < 4000, "stage 4 can't hunt");
+            if (stage == 0) check(n.getOrDefault(MomoState.OBSERVING, 0) == 4000 && escalate == 0, "first encounter must open by watching, never hunt");
+            if (stage == 1) check(n.getOrDefault(MomoState.HUNTING, 0) == 0 && escalate > 0, "2nd encounter: no hunt openings, some escalations");
+            if (stage >= 2) check(n.getOrDefault(MomoState.HUNTING, 0) > 0 && escalate > 0 && escalate < 4000, "3rd+ encounter can't hunt");
             sb.append(String.format(Locale.ROOT, "%n  encounter %d: observe %.0f%% stalk %.0f%% hunt %.0f%%, stalks that become hunts %.0f%%",
                     stage + 1, 100.0 * n.getOrDefault(MomoState.OBSERVING, 0) / 4000, 100.0 * n.getOrDefault(MomoState.STALKING, 0) / 4000,
                     100.0 * n.getOrDefault(MomoState.HUNTING, 0) / 4000, 100.0 * escalate / 4000));

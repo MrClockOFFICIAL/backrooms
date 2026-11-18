@@ -119,7 +119,7 @@ the lights die they're what you see first), a small flat nose, a raw smile cut f
 wide, long wet black hair parted in the middle with strands across her face, a hunched
 body with ribs and spine showing and no arms, and two long scaly bird legs ending in
 black talons. She moves in jerky stop-motion, twitches violently, and every so often
-snaps her head around like an owl. She lives only in generated backrooms and turns up very rarely. She is not a
+snaps her head around like an owl. She lives only in generated backrooms and turns up every few minutes. She is not a
 normal hostile mob. Most of the time she watches, some of the time she follows, and
 only occasionally does she hunt, so whenever you see her you can't tell which it is.
 
@@ -130,7 +130,7 @@ She has four states, each its own module (`momo/ai/`):
 1. **Observing**: she appears at the far end of a long hallway, usually one behind you,
    so she is there when you turn around. She stands completely still and watches, her
    head slowly turning to follow you. Walk toward her and she is gone before you get
-   within 10 blocks. When the watch ends, she either leaves or starts to follow.
+   within 8 blocks. When the watch ends, she either leaves or starts to follow.
 2. **Stalking**: she shadows your general position from places you can't see, using the
    corridors, and now and then picks a doorway or corner where you might glimpse her.
    Look straight at her and she **freezes**. Stare long enough and she leaves, or, later
@@ -139,8 +139,8 @@ She has four states, each its own module (`momo/ai/`):
 3. **Hunting**: the lights around her die, there is a scream, and she runs you down
    through the maze (ordinary pathfinding, so doors and corridors work), head thrust low
    and forward, and lunges to bite: 8 damage a bite. Hunts don't last: she gives up if she loses you (out of sight *and* more than
-   16 blocks away for 8 s), when the hunt runs its course (15–40 s), or at random. When a
-   hunt breaks off there's a 40% chance she **comes back hunting** from somewhere else a
+   16 blocks away for 11 s), when the hunt runs its course (20–50 s), or at random. When a
+   hunt breaks off there's a 55% chance she **comes back hunting** from somewhere else a
    few seconds later.
 4. **Vanishing**: a moment of stillness and she is simply not there. There is no death
    animation, even if you kill her; footsteps and a drone carry on briefly where she
@@ -170,24 +170,25 @@ she is hunting close by. During a hunt you may get a few seconds of Darkness.
 
 Your Nth encounter uses stage N (the last stage repeats):
 
-| Encounter | How it can open | Watching can turn into | Can she hunt? |
-|---|---|---|---|
-| 1st | watching from 32–45 blocks | nothing: she just leaves | no |
-| 2nd | mostly watching from 20–32 (10% stalking) | stalking (30%) | no |
-| 3rd | watching 16–28 (60%) or stalking (40%) | stalking (60%) | no |
-| 4th+ | watching (36%), stalking (56%) or a hunt (8%) | stalking (70%) | 25% of stalks become hunts; staring her down can too |
+| Encounter | How it opens | Watching turns into following | Follows that become hunts | Opens with a hunt |
+|---|---|---|---|---|
+| 1st | watching from 28–42 blocks | 35% | never | never |
+| 2nd | watching 18–30 (61%) or following (39%) | 60% | 18% | never |
+| 3rd | watching (36%), following (56%) or hunting (8%) | 75% | 36% | 8% |
+| 4th+ | watching (24%), following (57%) or hunting (19%) | 85% | about 55% | about 20% |
 
-Nothing guarantees an attack. Every number above is in the config.
+Staring her down while she follows can also make her snap into a hunt from the 2nd
+encounter on. Nothing guarantees an attack. Every number above is in the config.
 
 ### Spawning
 
-Every 30 s, each player standing inside generated backrooms gets one roll (3%, a bit
+Every 20 s, each player standing inside generated backrooms gets one roll (8%, a bit
 higher deep inside a large connected area, lower in a lone section). Of the rolls that
-succeed, 30% are only a false sighting. A real encounter needs the 7.5-minute cooldown
-since the last one, at most one active Momo per player, and at most `maxActiveMomo` in
-the world. She never appears within 18 blocks of you, and never pops into existence in
-your field of view at close range. In practice that's roughly one real encounter every
-25 minutes spent in the backrooms.
+succeed, a quarter are only a false sighting. A real encounter needs the 4-minute
+cooldown since the last one, at most one active Momo per player, and at most
+`maxActiveMomo` in the world. She never appears within 18 blocks of you, and never
+pops into existence in your field of view at close range. In practice that's roughly
+one real encounter every 6 minutes spent in the backrooms.
 
 She is never saved to disk. If her chunk unloads, her target logs off or wanders more
 than 60 blocks away, or the server stops, she simply vanishes and the history decides
@@ -201,21 +202,22 @@ Health, speed and damage apply to Momo spawned after a restart.
 
 | Setting | Default | |
 |---|---|---|
-| `spawnCheckIntervalTicks` | 600 | ticks between spawn rolls per player |
-| `spawnChance` | 0.03 | chance per roll that something happens |
-| `apparitionChance` | 0.3 | share of those that are only a false sighting |
-| `encounterCooldownTicks` | 9000 | minimum time between real encounters |
+| `configVersion` | 2 | files from older defaults are replaced automatically |
+| `spawnCheckIntervalTicks` | 400 | ticks between spawn rolls per player |
+| `spawnChance` | 0.08 | chance per roll that something happens |
+| `apparitionChance` | 0.25 | share of those that are only a false sighting |
+| `encounterCooldownTicks` | 4800 | minimum time between real encounters |
 | `apparitionCooldownTicks` | 2400 | minimum time between false sightings |
 | `maxActiveMomo` | 1 | in the whole world |
 | `minSpawnDistance` | 18 | |
 | `minConnectedSections` | 1 | require a larger backrooms before she appears |
 | `maxHealth` / `movementSpeed` / `attackDamage` | 150 / 0.32 / 8 | |
 | `detectionRange` / `stalkingRange` | 45 / 60 | |
-| `vanishWhenApproachedWithin` | 10 | while she is watching |
-| `huntProbability` | 0.25 | base chance a stalk escalates (× stage multiplier) |
-| `resumeHuntChance` | 0.4 | chance a broken-off hunt resumes from elsewhere |
-| `huntRandomBreakOffChancePerTick` | 0.002 | |
-| `huntLoseTrackTicks` | 160 | |
+| `vanishWhenApproachedWithin` | 8 | while she is watching |
+| `huntProbability` | 0.45 | base chance a stalk escalates (× stage multiplier) |
+| `resumeHuntChance` | 0.55 | chance a broken-off hunt resumes from elsewhere |
+| `huntRandomBreakOffChancePerTick` | 0.0012 | |
+| `huntLoseTrackTicks` | 220 | |
 | `ambientSoundIntervalTicks` | 90 | drone/whisper frequency |
 | `footstepIntervalTicks` | 160 | phantom footsteps frequency |
 | `lightFlickerIntervalTicks` | 70 | light disturbance frequency |
