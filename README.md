@@ -479,7 +479,8 @@ inside); the hole inside the mill's west wall takes you back to where you were s
   corrugated metal.
 - **Sliding doors on the stairs.** Every landing has a big corrugated sliding door, covered
   in (made-up) graffiti, hanging from a rail in front of a doorway into an area off the
-  stairs. Right-click it and it grinds along its rail, or doesn't: about **3 in 10 are rusted
+  stairs. Doors come in four sheets: bare rusted metal (about a third of them) or one of
+  three coats of graffiti. Right-click it and it grinds along its rail, or doesn't: about **3 in 10 are rusted
   onto their tracks** and never open (a 7 in 10 chance it opens). Behind about **3 in 10 of
   the ones that open is an asbestos area**: torn red warning tape across the door and more
   of it fallen on the floor by the doorway, lagged pipes, debris everywhere, and white fibres
@@ -511,6 +512,8 @@ inside); the hole inside the mill's west wall takes you back to where you were s
 | ![](samples/139_mill_floor10_drive_floor.jpg) |  |
 
 ![](samples/148_mill_machines_lineup.jpg)
+
+![](samples/150_mill_sliding_door_sheets.jpg)
 
 (The inside photos are taken with night vision; without it you see almost nothing.)
 

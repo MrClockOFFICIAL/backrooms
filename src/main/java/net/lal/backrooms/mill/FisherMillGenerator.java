@@ -447,6 +447,7 @@ public final class FisherMillGenerator {
                 for (int[] a : new int[][]{{1, 0}, {0, 1}}) {
                     int dx = a[0], dz = a[1];
                     if (plan[x + dz][z + dx] != WALL || plan[x - dz][z - dx] != WALL) continue;     // a straight run, not a corner
+                    if (isColumn(x - dx, z - dz) || isColumn(x + dx, z + dz)) continue;              // not opening onto a column
                     char p = plan[x - dx][z - dz], q = plan[x + dx][z + dz];
                     int ip = id[x - dx][z - dz], iq = id[x + dx][z + dz];
                     boolean ok;
@@ -476,6 +477,12 @@ public final class FisherMillGenerator {
             if (get(wx, b + 1, wz).isSolidRender() && get(wx, b + 2, wz).isSolidRender()) return d;
         }
         return null;
+    }
+
+    private static boolean nearColumn(int x, int z, int d) {
+        for (int dx = -d; dx <= d; dx++)
+            for (int dz = -d; dz <= d; dz++) if (isColumn(x + dx, z + dz)) return true;
+        return false;
     }
 
     private boolean clearAround(int x, int f, int z) {
@@ -654,10 +661,12 @@ public final class FisherMillGenerator {
         boolean stuck = r.nextFloat() < STUCK_CHANCE, asbestos = !stuck && r.nextFloat() < ASBESTOS_CHANCE;
         // the door, hung in front of the doorway (the stair side), facing east; column 0 is the south one
         Direction facing = Direction.EAST;
+        int sheet = r.nextFloat() < 0.35f ? 0 : 1 + r.nextInt(SlidingDoorBlock.VARIANTS - 1);   // about a third are bare metal
         for (int col = 0; col < 2; col++)
             for (int row = 0; row < 3; row++)
                 set(AX1 + 1, b + 1 + row, DOOR_Z + 1 - col, BackroomsMod.SLIDING_DOOR.defaultBlockState().setValue(SlidingDoorBlock.FACING, facing)
-                        .setValue(SlidingDoorBlock.PART, col + 2 * row).setValue(SlidingDoorBlock.STUCK, stuck).setValue(SlidingDoorBlock.TAPED, asbestos));
+                        .setValue(SlidingDoorBlock.PART, col + 2 * row).setValue(SlidingDoorBlock.STUCK, stuck).setValue(SlidingDoorBlock.TAPED, asbestos)
+                        .setValue(SlidingDoorBlock.VARIANT, sheet));
         for (int z = DOOR_Z - 2; z <= DOOR_Z + 1; z++)
             set(AX1 + 1, b + 4, z, BackroomsMod.DOOR_RAIL.defaultBlockState().setValue(DoorRailBlock.FACING, facing));
         if (asbestos) {
@@ -706,7 +715,7 @@ public final class FisherMillGenerator {
         int b = base(f);
         for (int t = 0, made = 0; t < 600 && made < 30; t++) {
             int x = 2 + r.nextInt(W - 4), z = 2 + r.nextInt(D - 4);
-            if (reserved[x][f][z] || isColumn(x, z)) continue;
+            if (reserved[x][f][z] || nearColumn(x, z, 2)) continue;     // a column and a fitting either side could close a hallway
             float k = r.nextFloat();
             Kind kind = k < 0.32f ? Kind.OUTLET : k < 0.45f ? Kind.CLOCK : k < 0.6f ? Kind.LEVER_BOX : k < 0.75f ? Kind.BUTTON_STATION
                     : k < 0.94f ? Kind.WALL_SHELF : Kind.CALENDAR;

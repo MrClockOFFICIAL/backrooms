@@ -464,21 +464,31 @@ save("mill_brick_top", band(brick(), True, 14, (196, 186, 150)))
 
 
 # the sliding door: corrugated sheet metal covered in made-up throw-ups, 2 x 3 blocks
-def sliding_door(wd=64, ht=96):
+def sliding_door(wd=64, ht=96, style=1):
     xx = np.arange(wd)
     ribs = 1 + 0.18 * np.sin(xx * math.pi / 2)[None, :]
     img = np.ones((ht, wd, 3)) * np.array([150, 152, 150]) * ribs[..., None]
     im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB")
     d = ImageDraw.Draw(im)
-    cols = [(225, 110, 40), (120, 190, 220), (110, 60, 140), (25, 25, 28), (235, 235, 230)]
-    for _ in range(9):
-        c = cols[rng.integers(0, len(cols))]
-        x, y, rx, ry = rng.integers(0, wd), rng.integers(0, ht), rng.integers(8, 22), rng.integers(8, 20)
-        d.ellipse([x - rx, y - ry, x + rx, y + ry], fill=c)
-    for _ in range(5):
-        c = cols[rng.integers(0, len(cols))]
-        pts = [(rng.integers(0, wd), rng.integers(0, ht)) for _ in range(4)]
-        d.line(pts, fill=c, width=int(rng.integers(3, 6)))
+    if style == 1:      # a big colourful throw-up: blobs and fat strokes
+        cols = [(225, 110, 40), (120, 190, 220), (110, 60, 140), (25, 25, 28), (235, 235, 230)]
+        for _ in range(9):
+            c = cols[rng.integers(0, len(cols))]
+            x, y, rx, ry = rng.integers(0, wd), rng.integers(0, ht), rng.integers(8, 22), rng.integers(8, 20)
+            d.ellipse([x - rx, y - ry, x + rx, y + ry], fill=c)
+        for _ in range(5):
+            c = cols[rng.integers(0, len(cols))]
+            pts = [(rng.integers(0, wd), rng.integers(0, ht)) for _ in range(4)]
+            d.line(pts, fill=c, width=int(rng.integers(3, 6)))
+    elif style == 2:    # a few scrawled tags in black and white marker over bare metal
+        for k, word in enumerate(("SOKO", "VEXA", "MOLT", "NUBI")):
+            colr = (20, 20, 22) if k % 2 == 0 else (230, 230, 224)
+            d.text((rng.integers(2, 16), 8 + k * 22), word, font=font(13), fill=colr)
+            d.line([(4, 24 + k * 22), (40 + rng.integers(0, 20), 22 + k * 22)], fill=colr, width=1)
+    elif style == 3:    # big blue and orange bubble letters, half faded
+        f = font(26)
+        for k, word in enumerate(("OK", "RA")):
+            d.text((6, 8 + k * 42), word, font=f, fill=(90, 150, 220), stroke_width=3, stroke_fill=(230, 110, 40))
     a = np.asarray(im, float) * ribs[..., None]
     a *= (1 - 0.3 * np.clip(periodic_noise(rng, (ht, wd), 2) - 0.3, 0, 1))[..., None]
     a[:, :2] *= 0.45; a[:, -2:] *= 0.45; a[:2] *= 0.45; a[-2:] *= 0.45      # frame
@@ -502,13 +512,28 @@ def tape(wd=64, ht=96):
     return np.asarray(im, float)
 
 
-door = sliding_door()
 tp = tape()
+DOOR_VARIANTS = 4
+for v in range(DOOR_VARIANTS):
+    door = sliding_door(style=v)
+    if v == 0:                                                              # bare: just more rust
+        streak = np.repeat(periodic_noise(rng, (12, 64), 1.2), 8, axis=0)          # rust running down from the rail
+        streak = streak * np.linspace(1.0, 0.5, 96)[:, None]
+        m = (np.clip(streak - 0.15, 0, 1) * 0.85)[..., None]
+        ribs = (1 + 0.18 * np.sin(np.arange(64) * math.pi / 2))[None, :, None]
+        door = door * (1 - m) + np.array([112, 60, 34]) * ribs * m
+    for part in range(6):
+        col, row = part % 2, part // 2
+        y0 = (2 - row) * 32
+        Image.fromarray(np.clip(door[y0:y0 + 32, col * 32:col * 32 + 32], 0, 255).astype(np.uint8), "RGB").save(B + f"mill_sliding_door_{v}_{part}.png")
 for part in range(6):
     col, row = part % 2, part // 2
     y0 = (2 - row) * 32
-    Image.fromarray(np.clip(door[y0:y0 + 32, col * 32:col * 32 + 32], 0, 255).astype(np.uint8), "RGB").save(B + f"mill_sliding_door_{part}.png")
     Image.fromarray(np.clip(tp[y0:y0 + 32, col * 32:col * 32 + 32], 0, 255).astype(np.uint8), "RGBA").save(B + f"mill_door_tape_{part}.png")
+for part in range(6):                                                       # the old single-sheet files
+    for old in (B + f"mill_sliding_door_{part}.png", R + f"models/block/mill_sliding_door_{part}.json", R + f"models/block/mill_sliding_door_{part}_taped.json"):
+        if os.path.exists(old):
+            os.remove(old)
 
 
 def fallen_tape(n=32):
@@ -548,20 +573,22 @@ names["mill_yellow_pipe"] = "Yellow Pipe"
 
 # sliding door panels (and taped ones), facing north: the sheet against the south side
 variants = {}
-for part in range(6):
-    tx = {"d": f"backrooms:block/mill_sliding_door_{part}", "i": "backrooms:block/mill_rust_iron"}
-    base = [el([0, 0, 13.5], [16, 16, 16], "#d")]
-    mdl(f"mill_sliding_door_{part}", tx, base)
-    t = np.asarray(Image.open(B + f"mill_door_tape_{part}.png"))
-    taped = base + ([{"from": [0, 0, 13.4], "to": [16, 16, 13.4], "faces": {"north": {"texture": "#t"}}}] if t[..., 3].any() else [])
-    mdl(f"mill_sliding_door_{part}_taped", dict(tx, t=f"backrooms:block/mill_door_tape_{part}"), taped)
-    for f, y in ROT.items():
-        for stuck in ("false", "true"):
-            for tpd in ("false", "true"):
-                variants[f"facing={f},part={part},stuck={stuck},taped={tpd}"] = dict(
-                    {"model": f"backrooms:block/mill_sliding_door_{part}" + ("_taped" if tpd == "true" else "")}, **({"y": y} if y else {}))
+for v in range(DOOR_VARIANTS):
+    for part in range(6):
+        name = f"mill_sliding_door_{v}_{part}"
+        tx = {"d": f"backrooms:block/{name}", "i": "backrooms:block/mill_rust_iron"}
+        base = [el([0, 0, 13.5], [16, 16, 16], "#d")]
+        mdl(name, tx, base)
+        t = np.asarray(Image.open(B + f"mill_door_tape_{part}.png"))
+        taped = base + ([{"from": [0, 0, 13.4], "to": [16, 16, 13.4], "faces": {"north": {"texture": "#t"}}}] if t[..., 3].any() else [])
+        mdl(name + "_taped", dict(tx, t=f"backrooms:block/mill_door_tape_{part}"), taped)
+        for f, y in ROT.items():
+            for stuck in ("false", "true"):
+                for tpd in ("false", "true"):
+                    variants[f"facing={f},part={part},stuck={stuck},taped={tpd},variant={v}"] = dict(
+                        {"model": f"backrooms:block/{name}" + ("_taped" if tpd == "true" else "")}, **({"y": y} if y else {}))
 w(R + "blockstates/mill_sliding_door.json", {"variants": variants})
-item("mill_sliding_door", "mill_sliding_door_2")
+item("mill_sliding_door", "mill_sliding_door_1_2")
 names["mill_sliding_door"] = "Sliding Door"
 
 mdl("mill_door_rail", {"i": "backrooms:block/mill_rust_iron"},
