@@ -141,5 +141,19 @@
  "block.backrooms.mill_gearbox": "Seized Gearbox",
  "block.backrooms.mill_tank": "Rusted Silencer Tank",
  "block.backrooms.mill_hopper": "Flour Hopper",
- "block.backrooms.mill_panel": "Dead Electrical Panel"
+ "block.backrooms.mill_panel": "Dead Electrical Panel",
+ "block.backrooms.mill_purifier": "Rusted Purifier",
+ "block.backrooms.mill_bag_packer": "Seized Bagging Machine",
+ "block.backrooms.mill_motor": "Dead Electric Motor",
+ "block.backrooms.mill_elevator": "Bucket Elevator Leg",
+ "block.backrooms.mill_dust_collector": "Dust Collector",
+ "block.backrooms.mill_scale": "Platform Scale",
+ "block.backrooms.mill_belt_wheel": "Belt Wheel",
+ "block.backrooms.mill_pipe_rack": "Pipe Rack",
+ "block.backrooms.mill_tool_rack": "Tool Rack",
+ "block.backrooms.mill_workbench": "Old Workbench",
+ "block.backrooms.mill_shelf": "Steel Shelving",
+ "block.backrooms.mill_crate": "Old Crate",
+ "block.backrooms.mill_drum": "Oil Drum",
+ "block.backrooms.mill_sacks": "Flour Sacks"
 }

@@ -780,6 +780,12 @@ public final class PoolroomsGenerator {
                     ok = x > 2 && z > 2 && x < SIZE - 3 && z < SIZE - 3 && Math.hypot(x - HALF, z - HALF) > STAIR_CLEAR + 3;
                     if (ok && k >= steps && q >= 0 && q <= 1) ok = P.dAir[x][z] >= P.dFloor[x][z] + 3 && P.dWater[x][z] == Integer.MIN_VALUE;
                 }
+            // past the dry top, the tunnel runs under the white level: no pool over it or beside it, or it drains down the stairs
+            for (int k = 5; k <= steps + 1 && ok; k++)
+                for (int q = -2; q <= 3 && ok; q++) {
+                    int x = sx + dir.getStepX() * k + side.getStepX() * q, z = sz + dir.getStepZ() * k + side.getStepZ() * q;
+                    ok = x >= 0 && z >= 0 && x < SIZE && z < SIZE && P.water[x][z] == Integer.MIN_VALUE;
+                }
             if (!ok) continue;
             // the approach and the open top of the stairwell: dry floor with headroom, kept that way
             for (int k = -2; k <= 9; k++)
