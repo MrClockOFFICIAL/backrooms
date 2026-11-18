@@ -23,8 +23,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Momo. Euclid-class, high threat. A gaunt figure about 1.5 blocks tall who mostly
- * watches, sometimes follows, and only occasionally hunts. All behaviour is
+ * Momo. Euclid-class, high threat. A pale, bird-bodied figure about 1.5 blocks tall,
+ * with bulging eyes, a too-wide smile and long black hair, standing on scaly taloned
+ * bird legs. She mostly watches, sometimes follows, and only occasionally hunts. All behaviour is
  * server-side in {@link MomoStateManager}; clients only see the synced state.
  *
  * <p>She is bound to one player (her target) per encounter. She is never saved: if
