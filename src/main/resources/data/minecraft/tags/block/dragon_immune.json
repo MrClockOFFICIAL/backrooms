@@ -114,6 +114,20 @@
   "backrooms:mill_gearbox",
   "backrooms:mill_tank",
   "backrooms:mill_hopper",
-  "backrooms:mill_panel"
+  "backrooms:mill_panel",
+  "backrooms:mill_purifier",
+  "backrooms:mill_bag_packer",
+  "backrooms:mill_motor",
+  "backrooms:mill_elevator",
+  "backrooms:mill_dust_collector",
+  "backrooms:mill_scale",
+  "backrooms:mill_belt_wheel",
+  "backrooms:mill_pipe_rack",
+  "backrooms:mill_tool_rack",
+  "backrooms:mill_workbench",
+  "backrooms:mill_shelf",
+  "backrooms:mill_crate",
+  "backrooms:mill_drum",
+  "backrooms:mill_sacks"
  ]
 }

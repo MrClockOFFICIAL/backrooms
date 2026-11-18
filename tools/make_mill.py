@@ -157,6 +157,24 @@ wood = planks(64) * 0.9
 wood[8:56:12, 4:60] *= 0.75                                              # cabinet panel lines
 save("mill_wood", wood)
 
+# storage-room materials
+sack = np.ones((64, 64, 3)) * np.array([198, 184, 152]) * (1 + noise(64, 1) * 0.06)[..., None]
+yy, xx = np.mgrid[0:64, 0:64]
+sack *= (1 - 0.08 * ((xx + yy) % 2))[..., None]                          # weave
+sack[28:36, 10:54] *= np.array([0.75, 0.82, 0.95])                       # a faded stencilled band
+sack = sack * (1 - 0.25 * np.clip(noise(64, 2) - 0.3, 0, 1))[..., None]
+save("mill_sack", sack)
+crate = planks(64) * 1.35
+crate[0:3] *= 0.6; crate[-3:] *= 0.6; crate[:, :3] *= 0.6; crate[:, -3:] *= 0.6
+for k in range(64): crate[k, max(0, k - 2):k + 2] *= 0.8                 # a diagonal brace
+save("mill_crate", crate)
+save("mill_steel", rust(base=(128, 132, 132), amount=0.2))
+peg = np.ones((64, 64, 3)) * np.array([128, 96, 64]) * (1 + noise(64, 1) * 0.06)[..., None]
+peg[2::6, 2::6] = (40, 30, 22)
+save("mill_pegboard", peg)
+save("mill_drum", rust(base=(52, 78, 104), amount=0.45))
+save("mill_belt", np.ones((32, 32, 3)) * np.array([58, 40, 30]) * (1 + noise(32, 1) * 0.1)[..., None])
+
 # bare bulb: glass and a black cord
 bulb = np.ones((16, 16, 3)) * np.array([255, 236, 190])
 save("mill_bulb_glass", bulb)
@@ -297,8 +315,12 @@ names["mill_debris"] = "Debris"
 
 # machines (drawn facing north)
 I, Wd, T, M, P, Wh = "#iron", "#wood", "#tank", "#motor", "#panel", "#wheel"
+S, C, St, Pg, Dr, Bl, Pp = "#sack", "#crate", "#steel", "#peg", "#drum", "#belt", "#pipe"
 TEX = {"iron": "backrooms:block/mill_rust_iron", "wood": "backrooms:block/mill_wood", "tank": "backrooms:block/mill_tank",
-       "motor": "backrooms:block/mill_motor", "panel": "backrooms:block/mill_panel", "wheel": "backrooms:block/mill_wheel"}
+       "motor": "backrooms:block/mill_motor", "panel": "backrooms:block/mill_panel", "wheel": "backrooms:block/mill_wheel",
+       "sack": "backrooms:block/mill_sack", "crate": "backrooms:block/mill_crate", "steel": "backrooms:block/mill_steel",
+       "peg": "backrooms:block/mill_pegboard", "drum": "backrooms:block/mill_drum", "belt": "backrooms:block/mill_belt",
+       "pipe": "backrooms:block/rusted_pipe"}
 MACH = {
     "roller_mill": ("Rusted Roller Mill", [el([1, 0, 1], [15, 8, 15], I), el([2, 8, 2], [14, 14, 14], Wd), el([4, 14, 4], [12, 16, 12], Wd),
                                            el([15, 2, 4], [16, 10, 12], Wh), el([15, 3, 3], [16, 9, 13], Wh), el([15.2, 5, 7], [16.5, 7, 9], I),
@@ -315,6 +337,37 @@ MACH = {
                                 el([7, 0, 7], [9, 5, 9], I)]),
     "panel": ("Dead Electrical Panel", [el([3, 2, 12], [13, 14, 16], P), el([3.5, 2.5, 11.6], [12.5, 13.5, 12], P),
                                         el([10.5, 7, 11.2], [11.5, 9, 11.6], I), el([7, 14, 13], [9, 16, 15], I)]),
+    "purifier": ("Rusted Purifier", [el([0, 0, 2], [16, 10, 14], Wd), el([1, 10, 3], [15, 12, 13], Wd), el([2, 4, 1.6], [14, 6, 2], I),
+                                     el([1, 0, 1.5], [2, 3, 2], I), el([14, 0, 1.5], [15, 3, 2], I), el([6, 12, 6], [10, 16, 10], I)]),
+    "bag_packer": ("Seized Bagging Machine", [el([3, 8, 3], [13, 16, 13], I), el([7, 5, 5], [9, 8, 7], I), el([5, 0, 2], [11, 6, 8], S),
+                                              el([3, 0, 11], [4, 8, 13], I), el([12, 0, 11], [13, 8, 13], I), el([2, 0, 2], [14, 0.5, 14], I)]),
+    "motor": ("Dead Electric Motor", [el([2, 0, 3], [14, 2, 13], I), el([3, 2, 4], [13, 9, 12], M), el([2.5, 3, 5], [13.5, 8, 11], M),
+                                      el([13, 5, 7.5], [16, 6, 8.5], I), el([5, 9, 6], [9, 10, 10], P)]),
+    "elevator": ("Bucket Elevator Leg", [el([3, 0, 4], [13, 16, 12], Wd), el([5, 6, 3.5], [11, 11, 4], Wd), el([7.5, 7.5, 3], [8.5, 9.5, 3.5], I),
+                                         el([2.5, 0, 7], [3, 16, 9], I), el([13, 0, 7], [13.5, 16, 9], I)]),
+    "dust_collector": ("Dust Collector", [el([3, 8, 3], [13, 16, 13], St), el([5, 4, 5], [11, 8, 11], St), el([7, 0, 7], [9, 4, 9], St),
+                                          el([0, 12, 6], [3, 15, 10], St)]),
+    "scale": ("Platform Scale", [el([1, 0, 1], [15, 2, 15], I), el([12, 2, 12], [14, 14, 14], I), el([4, 12, 12.5], [14, 13.5, 13.5], I),
+                                 el([5, 10, 12], [7, 12, 14], I), el([11, 13, 11.5], [15, 16, 14.5], P)]),
+    "belt_wheel": ("Belt Wheel", [el([1, 0, 6], [3, 10, 10], I), el([13, 0, 6], [15, 10, 10], I), el([3, 1, 7], [13, 15, 9], Wh),
+                                  el([2, 3, 7], [14, 13, 9], Wh), el([3, 7, 4], [13, 9, 12], I), el([5, 15, 7.2], [11, 16, 8.8], Bl)]),
+    "pipe_rack": ("Pipe Rack", [el([0, 0, 2], [1, 16, 14], I), el([15, 0, 2], [16, 16, 14], I), el([0, 4, 2], [16, 5, 14], I), el([0, 10, 2], [16, 11, 14], I),
+                                el([0, 5, 3], [16, 7, 5], Pp), el([0, 5, 6], [16, 7, 8], Pp), el([0, 5, 10], [16, 7, 12], Pp),
+                                el([0, 11, 3], [16, 13, 5], Pp), el([0, 11, 7], [16, 13, 9], Pp), el([0, 7, 6.5], [16, 8.5, 8], Pp)]),
+    "tool_rack": ("Tool Rack", [el([0, 1, 15], [16, 15, 16], Pg), el([2, 4, 14.5], [3, 12, 15], St), el([1.5, 11, 14.5], [3.5, 13, 15], St),
+                                el([6, 4, 14.5], [7, 11, 15], Wd), el([5, 10, 14.5], [8, 12, 15], St), el([10, 5, 14.6], [15, 9, 15], St),
+                                el([13, 9, 14.5], [15, 11, 15], Wd)]),
+    "workbench": ("Old Workbench", [el([0, 12, 0], [16, 14, 16], Wd), el([1, 0, 1], [3, 12, 3], Wd), el([13, 0, 1], [15, 12, 3], Wd),
+                                    el([1, 0, 13], [3, 12, 15], Wd), el([13, 0, 13], [15, 12, 15], Wd), el([1, 3, 1], [15, 4, 15], Wd),
+                                    el([1, 14, 1], [5, 16, 4], I), el([8, 14, 5], [14, 14.6, 6], St), el([9, 14, 9], [15, 16, 14], T)]),
+    "shelf": ("Steel Shelving", [el([0, 0, 2], [1, 16, 3], St), el([15, 0, 2], [16, 16, 3], St), el([0, 0, 13], [1, 16, 14], St), el([15, 0, 13], [16, 16, 14], St),
+                                 el([0, 1, 2], [16, 2, 14], St), el([0, 7, 2], [16, 8, 14], St), el([0, 13, 2], [16, 14, 14], St),
+                                 el([2, 2, 4], [5, 6, 7], T), el([7, 2, 3], [14, 6, 12], C), el([3, 8, 5], [9, 12, 12], C), el([11, 8, 4], [14, 11, 7], Dr),
+                                 el([2, 14, 4], [8, 16, 10], S)]),
+    "crate": ("Old Crate", [el([1, 0, 1], [15, 14, 15], C)]),
+    "drum": ("Oil Drum", [el([3, 0, 3], [13, 15, 13], Dr), el([2.5, 0.5, 4], [13.5, 14.5, 12], Dr), el([4, 0.5, 2.5], [12, 14.5, 13.5], Dr)]),
+    "sacks": ("Flour Sacks", [el([0, 0, 1], [8, 4, 9], S), el([8, 0, 0], [16, 4, 8], S), el([1, 0, 9], [9, 4, 16], S), el([9, 0, 8], [16, 4, 15], S),
+                              el([3, 4, 3], [11, 8, 11], S), el([6, 4, 8], [14, 8, 15], S)]),
 }
 for k, (nm, els) in MACH.items():
     b = "mill_" + k
