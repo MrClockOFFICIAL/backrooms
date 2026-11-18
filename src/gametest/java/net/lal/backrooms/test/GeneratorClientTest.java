@@ -109,7 +109,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
                         else if (st.is(BackroomsMod.WALL_OUTLET)) {
                             outlets++;
                             BlockState wall = level.getBlockState(q.relative(st.getValue(net.lal.backrooms.OutletBlock.FACING).getOpposite()));
-                            if (!BackroomsMod.BASEBOARDS.contains(wall.getBlock())) loose++;
+                            if (!BackroomsMod.isWallpaper(wall) || !st.canSurvive(level, q)) loose++;
                         }
                     }
                 return new int[]{bare, boards, outlets, loose};
@@ -134,7 +134,8 @@ public class GeneratorClientTest implements FabricClientGameTest {
                             BlockState above = level.getBlockState(q.above());
                             boolean ceiling = above.is(BackroomsMod.LEVEL0_CEILING_TILE) || above.is(BackroomsMod.LEVEL0_LIGHT)
                                     || above.is(BackroomsMod.LEVEL0_FLICKERING_LIGHT);
-                            if (BackroomsMod.CROWNS.contains(st.getBlock())) crowns++;
+                            if (BackroomsMod.CROWNS.contains(st.getBlock())
+                                    || (st.getBlock() instanceof net.lal.backrooms.DoorFrameBlock && st.getValue(net.lal.backrooms.DoorFrameBlock.TRIM) == net.lal.backrooms.DoorFrameBlock.Trim.CROWN)) crowns++;
                             else if (ceiling) missing++;
                         }
                 return new int[]{crowns, missing};
@@ -142,6 +143,32 @@ public class GeneratorClientTest implements FabricClientGameTest {
             System.out.println("[backrooms-test] section A crown molding: " + crown[0] + " blocks, " + crown[1] + " wall tops without it");
             check(crown[0] > 2000, "barely any crown molding");
             check(crown[1] == 0, crown[1] + " wall tops under the ceiling have no crown molding");
+
+            // doorways: framed, mostly 1 wide and 2-3 high; bigger openings are rare
+            int[] doors = server.computeOnServer(s -> {
+                var level = s.overworld();
+                int heads = 0, jambs = 0, base = 0, tall3 = 0, tall2 = 0;
+                for (int x = a.origin.getX(); x <= a.origin.getX() + T; x++)
+                    for (int z = a.origin.getZ(); z <= a.origin.getZ() + T; z++)
+                        for (int yy = FLOOR + 1; yy <= FLOOR + 5; yy++) {
+                            BlockState st = level.getBlockState(new BlockPos(x, yy, z));
+                            if (!(st.getBlock() instanceof net.lal.backrooms.DoorFrameBlock)) continue;
+                            var part = st.getValue(net.lal.backrooms.DoorFrameBlock.PART);
+                            if (part == net.lal.backrooms.DoorFrameBlock.Part.HEAD) {
+                                heads++;
+                                if (yy == FLOOR + 4) tall3++; else if (yy == FLOOR + 3) tall2++;
+                            } else if (part == net.lal.backrooms.DoorFrameBlock.Part.JAMB) {
+                                jambs++;
+                                if (yy == FLOOR + 1 && st.getValue(net.lal.backrooms.DoorFrameBlock.TRIM) != net.lal.backrooms.DoorFrameBlock.Trim.BASEBOARD) base++;
+                            }
+                        }
+                return new int[]{heads, jambs, base, tall3, tall2};
+            });
+            System.out.println("[backrooms-test] section A doorways: " + doors[0] + " framed doorway heads (" + doors[3] + " over 3-high doors, "
+                    + doors[4] + " over 2-high), " + doors[1] + " jamb blocks");
+            check(doors[0] >= 150, "too few framed doorways: " + doors[0]);
+            check(doors[3] > doors[4] && doors[4] > 0, "door heights not mostly 3 with some 2");
+            check(doors[2] == 0, doors[2] + " jambs at the floor without their baseboard");
 
             // light switches beside doorways and the odd thermostat, at their own heights, all on walls
             int[] fx = server.computeOnServer(s -> {
@@ -228,6 +255,30 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 shoot(ctx, sp, server, "49_baseboards", stand.getX() + 0.5, fy, stand.getZ() + 0.5, yaw + 70, 18);
                 shoot(ctx, sp, server, "52_crown_molding", stand.getX() + 0.5, fy, stand.getZ() + 0.5, yaw + 70, -28);
             }
+            // a framed doorway, straight on, from 3 blocks back
+            BlockPos head = server.computeOnServer(s -> {
+                BlockPos best = null;
+                for (BlockPos q : BlockPos.betweenClosed(a.origin.offset(2, 0, 2), a.origin.offset(T - 2, 0, T - 2))) {
+                    BlockPos at = new BlockPos(q.getX(), FLOOR + 4, q.getZ());
+                    BlockState st = s.overworld().getBlockState(at);
+                    if (!(st.getBlock() instanceof net.lal.backrooms.DoorFrameBlock) || st.getValue(net.lal.backrooms.DoorFrameBlock.PART) != net.lal.backrooms.DoorFrameBlock.Part.HEAD) continue;
+                    Direction across = st.getValue(net.lal.backrooms.DoorFrameBlock.FACING).getClockWise();
+                    boolean clear = true;
+                    for (int k = 1; k <= 3; k++) clear &= s.overworld().getBlockState(at.relative(across, k).below(2)).isAir()
+                            && s.overworld().getBlockState(at.relative(across, k).below(3)).isAir();
+                    if (!clear) continue;
+                    if (best == null || at.distManhattan(a.spawn) < best.distManhattan(a.spawn)) best = at.immutable();
+                }
+                return best;
+            });
+            if (head != null) {
+                Direction across = server.computeOnServer(s -> s.overworld().getBlockState(head).getValue(net.lal.backrooms.DoorFrameBlock.FACING).getClockWise());
+                BlockPos stand = head.relative(across, 3).below(3);
+                shoot(ctx, sp, server, "53_doorway", stand.getX() + 0.5, fy, stand.getZ() + 0.5, across.getOpposite().toYRot(), 2);
+                BlockPos side = head.relative(across, 2).relative(across.getClockWise(), 2).below(3);
+                shoot(ctx, sp, server, "54_doorway_angle", side.getX() + 0.5, fy, side.getZ() + 0.5, across.getOpposite().toYRot() + 40, 2);
+            }
+
             for (net.minecraft.world.level.block.Block fixture : new net.minecraft.world.level.block.Block[]{BackroomsMod.LIGHT_SWITCH, BackroomsMod.THERMOSTAT}) {
                 BlockPos fpos = server.computeOnServer(s -> {
                     BlockPos best = null;

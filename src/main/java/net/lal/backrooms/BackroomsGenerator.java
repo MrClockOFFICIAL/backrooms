@@ -252,13 +252,22 @@ public final class BackroomsGenerator {
                 if (air[k] >= 2) any = true;
             }
             if (!any) continue;
-            boolean full = r.nextBoolean();
-            int from = 1 + r.nextInt(3);
+            // a framed doorway (mostly 1 wide, 3 or 2 high), rarely the whole segment
+            boolean full = r.nextFloat() < 0.1f;
+            int w = r.nextFloat() < 0.15f ? 2 : 1, doorH = r.nextFloat() < 0.25f ? 2 : 3;
+            List<Integer> fits = new ArrayList<>();
+            for (int k = 1; k + w - 1 <= 4; k++) {
+                boolean ok = true;
+                for (int q = k; q < k + w; q++) ok &= air[q] >= 2;
+                if (ok) fits.add(k);
+            }
+            if (!full && fits.isEmpty()) continue;
+            int from = full ? 1 : fits.get(r.nextInt(fits.size()));
             for (int k = 1; k <= 4; k++) {
-                if (air[k] < 2 || (!full && (k < from || k > from + 1))) continue;
+                if (air[k] < 2 || (!full && (k < from || k > from + w - 1))) continue;
                 int p = c * PITCH + k;
                 int x = alongZ ? line : p, z = alongZ ? p : line;
-                L.airTop[x][z] = air[k];
+                L.airTop[x][z] = full ? air[k] : Math.min(air[k], doorH);
             }
             made++;
         }
@@ -501,9 +510,12 @@ public final class BackroomsGenerator {
                                 int hA, int hB, boolean isOpen, boolean inRoom, boolean narrow) {
         int hi = Math.max(hA, hB), lo = (hA < 0 || hB < 0) ? 0 : Math.min(hA, hB);
         int doorFrom = 0, doorTo = -1;
-        boolean full = inRoom || (!narrow && r.nextFloat() < L.theme.fullOpening());
+        // mostly framed doorways, 1 wide and 3 (sometimes 2) high; now and then 2 wide;
+        // wide-open segments are rare (the theme's share, cut to a quarter)
+        boolean full = inRoom || (!narrow && r.nextFloat() < L.theme.fullOpening() * 0.25f);
+        int doorH = r.nextFloat() < 0.25f ? 2 : 3;
         if (isOpen && !full) {
-            int w = 1 + r.nextInt(2);
+            int w = r.nextFloat() < 0.15f ? 2 : 1;
             doorFrom = 1 + r.nextInt(5 - w);
             doorTo = doorFrom + w - 1;
         }
@@ -511,7 +523,7 @@ public final class BackroomsGenerator {
             int x = vertical ? line : start + k, z = vertical ? start + k : line;
             L.ceil[x][z] = hi;
             int air = 0;
-            if (isOpen) air = full ? lo : (k >= doorFrom && k <= doorTo ? Math.min(lo, 3) : 0);
+            if (isOpen) air = full ? lo : (k >= doorFrom && k <= doorTo ? Math.min(lo, doorH) : 0);
             L.airTop[x][z] = air;
         }
     }
@@ -653,7 +665,73 @@ public final class BackroomsGenerator {
             };
             set(level, p.set(L.origin.getX() + e[0], L.origin.getY() + e[1], L.origin.getZ() + e[2]), s, flags);
         }
+        frameDoorways(level, L, flags);
         placeOutlets(level, L, flags);
+    }
+
+    /**
+     * Frames every doorway (an opening 1 or 2 wide in a wall line, with wall above it and
+     * solid wall either side) with door-frame blocks: jambs either side, a head above, and
+     * corners where they meet. Wider or full-height openings are left bare.
+     */
+    private static void frameDoorways(ServerLevel level, Layout L, int flags) {
+        BlockPos o = L.origin;
+        for (int m = 0; m <= CELLS; m++)
+            for (int v = 0; v < 2; v++) {
+                boolean vertical = v == 0;                     // wall line at x = m*PITCH, running along z
+                Direction along = vertical ? Direction.SOUTH : Direction.EAST;
+                for (int c = 0; c < CELLS; c++) {
+                    int k = 1;
+                    while (k <= 4) {
+                        if (!doorColumn(L, vertical, m, c, k)) { k++; continue; }
+                        int k0 = k;
+                        while (k <= 4 && doorColumn(L, vertical, m, c, k)) k++;
+                        int k1 = k - 1;
+                        if (k1 - k0 + 1 > 2) continue;
+                        int[] j0 = col(vertical, m, c, k0 - 1), j1 = col(vertical, m, c, k1 + 1);
+                        if (L.airTop[j0[0]][j0[1]] != 0 || L.airTop[j1[0]][j1[1]] != 0) continue;
+                        int h = 0;
+                        for (int q = k0; q <= k1; q++) { int[] cc = col(vertical, m, c, q); h = Math.max(h, L.airTop[cc[0]][cc[1]]); }
+                        // check the world really looks like that (room decorations can change things)
+                        boolean ok = true;
+                        for (int q = k0 - 1; q <= k1 + 1 && ok; q++) {
+                            int[] cc = col(vertical, m, c, q);
+                            boolean jamb = q < k0 || q > k1;
+                            for (int dy = 1; dy <= h + 1 && ok; dy++) {
+                                BlockState st = level.getBlockState(o.offset(cc[0], dy, cc[1]));
+                                ok = (jamb || dy == h + 1) ? BackroomsMod.isWallpaper(st) : st.isAir();
+                            }
+                        }
+                        if (!ok) continue;
+                        for (int q = k0 - 1; q <= k1 + 1; q++) {
+                            int[] cc = col(vertical, m, c, q);
+                            DoorFrameBlock frame = (DoorFrameBlock) BackroomsMod.DOOR_FRAMES.get(L.paperAt(cc[0], cc[1]));
+                            int ceil = L.ceil[cc[0]][cc[1]];
+                            if (q < k0 || q > k1) {
+                                Direction toward = q < k0 ? along : along.getOpposite();
+                                for (int dy = 1; dy <= h; dy++)
+                                    level.setBlock(o.offset(cc[0], dy, cc[1]), frame.frame(DoorFrameBlock.Part.JAMB, toward, dy, ceil), flags);
+                                level.setBlock(o.offset(cc[0], h + 1, cc[1]), frame.frame(DoorFrameBlock.Part.CORNER, toward, h + 1, ceil), flags);
+                            } else {
+                                level.setBlock(o.offset(cc[0], h + 1, cc[1]), frame.frame(DoorFrameBlock.Part.HEAD, along, h + 1, ceil), flags);
+                            }
+                        }
+                    }
+                }
+            }
+    }
+
+    /** Column k (0..5) of segment c on wall line m: {x, z}. */
+    private static int[] col(boolean vertical, int m, int c, int k) {
+        int line = m * PITCH, p = c * PITCH + k;
+        return vertical ? new int[]{line, p} : new int[]{p, line};
+    }
+
+    /** A doorway column: open at the bottom, with wall above it. */
+    private static boolean doorColumn(Layout L, boolean vertical, int m, int c, int k) {
+        int[] cc = col(vertical, m, c, k);
+        int a = L.airTop[cc[0]][cc[1]];
+        return a >= 2 && a < L.ceil[cc[0]][cc[1]];
     }
 
     /** About one wall-side spot in this many gets an outlet. */

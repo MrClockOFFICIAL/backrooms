@@ -155,3 +155,19 @@ for name in PAPERS:
     out[h + cl:h + 4 * cl] *= np.linspace(0.85, 1.0, 3 * cl)[:, None, None]  # the molding's shadow on the paper
     Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB").save(B + name + "_crown.png", optimize=True)
     print("wrote", B + name + "_crown.png")
+
+# ------------------------------------------------------------------ door casing: grooves run lengthwise (vertical)
+n = 128
+x = np.arange(n) / n
+prof = np.ones(n)
+prof[x < 0.08] = 0.82                                    # shadowed outer edge
+prof[(x >= 0.08) & (x < 0.14)] = 1.03                    # small bead
+prof[(x >= 0.30) & (x < 0.36)] = 0.85                    # groove
+prof[(x >= 0.56) & (x < 0.62)] = 0.85                    # groove
+prof[x >= 0.86] = 0.96 + 0.06 * ((x[x >= 0.86] - 0.86) / 0.14)    # bevel toward the opening
+img = np.array([251, 250, 245], float) * (prof[None, :] + periodic_noise(rng, (n, n), 0.6) * 0.008)[..., None]
+Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB").save(B + "door_casing.png", optimize=True)
+print("wrote", B + "door_casing.png")
+lining = np.array([246, 245, 238], float) * (1 + periodic_noise(rng, (n, n), 1.5) * 0.01)[..., None]
+Image.fromarray(np.clip(lining, 0, 255).astype(np.uint8), "RGB").save(B + "door_lining.png", optimize=True)
+print("wrote", B + "door_lining.png")

@@ -59,6 +59,39 @@ final class FootRoute {
         return new BlockPos(x, ys[index(x, z)], z);
     }
 
+    /** Whether something {@code height} tall could walk from {@code spot} to {@code prey}. */
+    static boolean reaches(ServerLevel level, Entity prey, BlockPos spot, int height) {
+        BlockPos p = LurkPointFinder.settle(level, prey.getBlockX(), prey.getBlockY(), prey.getBlockZ());
+        if (p == null) return false;
+        FootRoute f = new FootRoute();
+        f.flood(level, p, height, spot);
+        int i = f.index(spot.getX(), spot.getZ());
+        return i >= 0 && f.dist[i] >= 0;
+    }
+
+    /**
+     * A random spot {@code minSteps}-{@code maxSteps} steps' walk from the prey, with room
+     * for something {@code height} tall, that the prey can't see. Null if there is none.
+     */
+    static BlockPos hiddenWalkable(ServerLevel level, net.minecraft.server.level.ServerPlayer prey, int minSteps, int maxSteps, int height,
+                                   net.minecraft.util.RandomSource r) {
+        BlockPos p = LurkPointFinder.settle(level, prey.getBlockX(), prey.getBlockY(), prey.getBlockZ());
+        if (p == null) return null;
+        FootRoute f = new FootRoute();
+        f.flood(level, p, height, p);
+        BlockPos pick = null;
+        int seen = 0;
+        for (int i = 0; i < SIZE; i++)
+            for (int k = 0; k < SIZE; k++) {
+                int d = f.dist[i * SIZE + k];
+                if (d < minSteps || d > maxSteps) continue;
+                BlockPos c = new BlockPos(f.cx + i - R, f.ys[i * SIZE + k], f.cz + k - R);
+                if (net.lal.backrooms.momo.ai.PlayerObservation.couldSee(prey, net.minecraft.world.phys.Vec3.atBottomCenterOf(c).add(0, 2.5, 0), 64)) continue;
+                if (r.nextInt(++seen) == 0) pick = c;         // reservoir sampling: uniform over the candidates
+            }
+        return pick;
+    }
+
     private int index(int x, int z) {
         int i = x - cx + R, k = z - cz + R;
         return i < 0 || k < 0 || i >= SIZE || k >= SIZE ? -1 : i * SIZE + k;

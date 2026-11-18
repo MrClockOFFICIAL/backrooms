@@ -95,6 +95,12 @@ public final class BackroomsMod implements ModInitializer {
                     indestructible(MapColor.SAND, SoundType.WOOL)))
             .toList();
 
+    /** Door frames in each paper: walls with white casing around a doorway. Same order as WALLPAPERS. */
+    public static final List<Block> DOOR_FRAMES = java.util.stream.IntStream.range(0, WALLPAPERS.size())
+            .mapToObj(i -> register(BuiltInRegistries.BLOCK.getKey(WALLPAPERS.get(i)).getPath() + "_door_frame",
+                    p -> new DoorFrameBlock(p, i), indestructible(MapColor.SAND, SoundType.WOOL)))
+            .toList();
+
     /** A wall outlet, found now and then low on Level 0's walls. */
     public static final Block WALL_OUTLET = register("wall_outlet", OutletBlock::new,
             indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
@@ -109,7 +115,8 @@ public final class BackroomsMod implements ModInitializer {
 
     /** Any wallpaper block, with or without a baseboard. */
     public static boolean isWallpaper(BlockState state) {
-        return WALLPAPERS.contains(state.getBlock()) || BASEBOARDS.contains(state.getBlock()) || CROWNS.contains(state.getBlock());
+        return WALLPAPERS.contains(state.getBlock()) || BASEBOARDS.contains(state.getBlock()) || CROWNS.contains(state.getBlock())
+                || state.getBlock() instanceof DoorFrameBlock;
     }
 
     /** Backrooms Level 0 Carpet, plus its stairs and slab. */
@@ -185,6 +192,7 @@ public final class BackroomsMod implements ModInitializer {
             WALLPAPER_DAMASK, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
             BASEBOARDS.get(0), BASEBOARDS.get(1), BASEBOARDS.get(2), BASEBOARDS.get(3), BASEBOARDS.get(4), BASEBOARDS.get(5),
             CROWNS.get(0), CROWNS.get(1), CROWNS.get(2), CROWNS.get(3), CROWNS.get(4), CROWNS.get(5),
+            DOOR_FRAMES.get(0), DOOR_FRAMES.get(1), DOOR_FRAMES.get(2), DOOR_FRAMES.get(3), DOOR_FRAMES.get(4), DOOR_FRAMES.get(5),
             WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
             POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOLROOMS_GENERATOR};
