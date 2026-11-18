@@ -86,6 +86,9 @@
   "backrooms:dark_pool_tile_arch_top",
   "backrooms:pool_thermostat",
   "backrooms:pool_button",
-  "backrooms:pool_drain"
+  "backrooms:pool_drain",
+  "backrooms:pool_strip_light",
+  "backrooms:pool_floor_light",
+  "backrooms:pool_wall_light"
  ]
 }

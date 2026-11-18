@@ -77,8 +77,7 @@ public final class MomoSpawner {
     public static boolean inBackrooms(ServerLevel level, ServerPlayer player) {
         BackroomsTiles tiles = BackroomsTiles.get(level);
         int tx = Math.floorDiv(player.getBlockX(), BackroomsGenerator.TILE), tz = Math.floorDiv(player.getBlockZ(), BackroomsGenerator.TILE);
-        Integer floor = tiles.floorY(tx, tz);
-        return floor != null && player.getY() >= floor && player.getY() <= floor + BackroomsGenerator.TALL + 2;
+        return tiles.floorAt(tx, tz, player.getY()) != null;
     }
 
     private static int connectedSections(ServerLevel level, ServerPlayer player) {

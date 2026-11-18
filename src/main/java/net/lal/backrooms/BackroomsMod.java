@@ -201,6 +201,16 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block POOL_DRAIN = register("pool_drain", Block::new,
             indestructible(MapColor.QUARTZ, SoundType.STONE));
 
+    /** A long fluorescent strip under the poolrooms ceiling. */
+    public static final Block POOL_STRIP_LIGHT = register("pool_strip_light", PoolStripLightBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 14).emissiveRendering(s -> true).noOcclusion().noCollision());
+    /** A glowing square lens set into the floor tiles. */
+    public static final Block POOL_FLOOR_LIGHT = register("pool_floor_light", Block::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 11).emissiveRendering(s -> true));
+    /** A round underwater light set into the side of a pool. */
+    public static final Block POOL_WALL_LIGHT = register("pool_wall_light", Block::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 13).emissiveRendering(s -> true));
+
     /** Every material that comes in round-arch pieces: the six papers, pool tile, dark pool tile. */
     public static final List<Block> ARCH_MATERIALS;
     /** material -> its arch pieces, indexed by ArchBlock.Shape ordinal */
@@ -238,7 +248,8 @@ public final class BackroomsMod implements ModInitializer {
             DOOR_FRAMES.get(0), DOOR_FRAMES.get(1), DOOR_FRAMES.get(2), DOOR_FRAMES.get(3), DOOR_FRAMES.get(4), DOOR_FRAMES.get(5),
             PITFALL_WALL, WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
-            POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOL_THERMOSTAT, POOL_BUTTON, POOL_DRAIN, POOLROOMS_GENERATOR};
+            POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOL_STRIP_LIGHT, POOL_FLOOR_LIGHT, POOL_WALL_LIGHT,
+            POOL_THERMOSTAT, POOL_BUTTON, POOL_DRAIN, POOLROOMS_GENERATOR};
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
                                   BlockBehaviour.Properties props) {

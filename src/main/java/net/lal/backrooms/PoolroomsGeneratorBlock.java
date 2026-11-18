@@ -29,6 +29,8 @@ public class PoolroomsGeneratorBlock extends Block {
             if (floor == null) msg = "This only works on the floor of the backrooms.";
             else if (!PoolroomsGenerator.roomBelow(server, floor))
                 msg = "There's no room below: the poolrooms need about 24 blocks under this floor (build the backrooms higher).";
+            else if (PoolroomsGenerator.floorBelow(server, pos, floor))
+                msg = "There's another floor of the backrooms right underneath. The poolrooms won't fit.";
             else {
                 PoolroomsGenerator.generate(server, pos, server.getRandom());
                 msg = "The floor gives way. Somewhere below, water laps against tile...";

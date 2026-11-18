@@ -113,5 +113,8 @@
  "block.backrooms.dark_pool_tile_arch_top": "Dark Poolrooms Tile Large Arch Top",
  "block.backrooms.pool_thermostat": "Pool Thermostat",
  "block.backrooms.pool_button": "Pool Jet Button",
- "block.backrooms.pool_drain": "Pool Drain"
+ "block.backrooms.pool_drain": "Pool Drain",
+ "block.backrooms.pool_strip_light": "Pool Strip Light",
+ "block.backrooms.pool_floor_light": "Pool Floor Light",
+ "block.backrooms.pool_wall_light": "Pool Underwater Light"
 }

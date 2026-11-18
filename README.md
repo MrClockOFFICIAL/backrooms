@@ -112,6 +112,18 @@ to the next, and because the regions belong to the world, the wallpaper and
 architecture carry straight on across the seam into the next section instead of
 changing at every edge.
 
+**Other floors** (rare: about one section in eight): somewhere in the section, an
+enclosed staircase, two wide and sixteen steps, climbs up through the ceiling (or
+leads down) to **another whole floor of Level 0** sixteen blocks above or below, with
+its own layout, wallpaper and everything else. It comes out inside a little walled
+landing. The other floor is cut off from the neighbouring sections: the staircase is
+the only way there and back. (It goes up if the section has pitfalls, and wherever
+there's room.)
+
+| | |
+|---|---|
+| ![](samples/60_staircase_up.jpg) | ![](samples/61_staircase_down.jpg) |
+
 **Everything is reachable** on foot from where you start: once the districts are
 laid out, any pocket that ended up cut off gets a doorway, or is filled in if it
 can't. The game tests check this on 150 random sections. A section takes about a
@@ -413,6 +425,10 @@ moats and canals (or held up in a raised basin), never loose on a walkway.
   with bridges every so often; and **vaulted tunnels** with a canal down the middle and
   dry walkways either side
 * **Waterfalls** pouring out of spouts high in the walls into the pools below
+* **Lights** of several kinds: each area has its own ceiling lights (a grid of flush
+  panels, rows of long **strip lights**, or hanging globes in the tall halls), there are
+  **floor lights** set into the walkway along the water's edge, and **underwater
+  lights** in the sides of the deeper pools
 
 **The dark poolrooms are underneath.** Fifteen blocks below the white level, one to three
 caverns in dark blue tile, with round pillars and deep dark pools, lit only by a few
@@ -425,6 +441,7 @@ the biome.
 | | |
 |---|---|
 | ![](samples/87_pool_pillar_pool.jpg) | ![](samples/90_pool_drain.jpg) |
+| ![](samples/95_lights_82_pool_hall_1.jpg) | ![](samples/95_lights_87_pool_pillar_pool.jpg) |
 
 New blocks (all indestructible): Pool Tile (+ stairs, slab), Dark Pool Tile (+ stairs,
 slab), Pool Light (flush panel), Pool Lamp and Dark Pool Lamp (hanging globes).
