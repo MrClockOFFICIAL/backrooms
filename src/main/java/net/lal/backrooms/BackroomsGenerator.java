@@ -29,7 +29,9 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * A randomized depth-first maze carves the hallways, then extra walls are knocked
  * out so the maze loops back on itself, and groups of cells are merged into rooms.
  * Rooms get odd architecture: pillar grids, sealed rooms-within-rooms, stairs that
- * run into the ceiling, hanging beams, half walls and raised platforms. Ceiling
+ * run into the ceiling, hanging beams, half walls and raised platforms. Rarely a
+ * section also gets a long straight hallway (lit end to end, narrow side doors)
+ * or a big open room with sparse pillars. Ceiling
  * heights vary: most of it has 4 blocks of headroom, cramped 2-high zones run
  * through it, and very rarely there is a 12-high pillared hall. Wherever two
  * heights meet, the opening drops to the lower ceiling and wallpaper fills above.
@@ -49,7 +51,11 @@ public final class BackroomsGenerator {
     /** The most recently built section (lets tests inspect what a right-click produced). */
     public static volatile Layout lastGenerated;
 
-    public enum Style { OPEN, PILLARS, ROOM_IN_ROOM, STAIRS_TO_NOWHERE, BEAMS, HALF_WALLS, PLATFORM, TALL_HALL }
+    public enum Style { OPEN, PILLARS, ROOM_IN_ROOM, STAIRS_TO_NOWHERE, BEAMS, HALF_WALLS, PLATFORM, TALL_HALL,
+        LONG_HALLWAY, BIG_ROOM }
+
+    public static final float LONG_HALLWAY_CHANCE = 0.45f;   // per section; a second one is rarer still
+    public static final float BIG_ROOM_CHANCE = 0.35f;       // per section
 
     /** A merged group of cells, in cell coordinates (inclusive). */
     public record Room(int i0, int j0, int i1, int j1, Style style) {
@@ -267,6 +273,22 @@ public final class BackroomsGenerator {
                 if (j + 1 < CELLS && !southOpen[i][j] && r.nextFloat() < 0.28f) southOpen[i][j] = true;
             }
 
+        // rare: long straight hallways and big open rooms (placed first so they get room)
+        if (r.nextFloat() < BIG_ROOM_CHANCE) {
+            int wi = 6 + r.nextInt(5), wj = 5 + r.nextInt(4);
+            if (r.nextBoolean()) { int t = wi; wi = wj; wj = t; }
+            tryPlace(L, r, wi, wj, Style.BIG_ROOM, 200);
+        }
+        int hallways = r.nextFloat() < LONG_HALLWAY_CHANCE ? (r.nextFloat() < 0.3f ? 2 : 1) : 0;
+        for (int k = 0; k < hallways; k++) {
+            int len = 14 + r.nextInt(19);
+            boolean alongI = r.nextBoolean();
+            tryPlace(L, r, alongI ? len : 1, alongI ? 1 : len, Style.LONG_HALLWAY, 200);
+        }
+        for (Room room : L.rooms)
+            if (room.style == Style.LONG_HALLWAY || room.style == Style.BIG_ROOM)
+                for (int i = room.i0; i <= room.i1; i++) for (int j = room.j0; j <= room.j1; j++) h[i][j] = NORMAL;
+
         // merged rooms with their own architecture
         Style[] styles = {Style.OPEN, Style.PILLARS, Style.ROOM_IN_ROOM, Style.STAIRS_TO_NOWHERE,
                 Style.BEAMS, Style.HALF_WALLS, Style.PLATFORM};
@@ -306,14 +328,16 @@ public final class BackroomsGenerator {
                 int hA = i > 0 ? h[i - 1][j] : -1, hB = i < CELLS ? h[i][j] : -1;
                 boolean isOpen = i > 0 && i < CELLS && eastOpen[i - 1][j];
                 boolean inRoom = i > 0 && i < CELLS && sameRoom(L, i - 1, j, i, j);
-                segment(L, r, true, i * PITCH, j * PITCH, hA, hB, isOpen, inRoom);
+                boolean hallSide = i > 0 && i < CELLS && !inRoom && (isHallway(L, i - 1, j) || isHallway(L, i, j));
+                segment(L, r, true, i * PITCH, j * PITCH, hA, hB, isOpen, inRoom, hallSide);
             }
         for (int j = 0; j <= CELLS; j++)          // horizontal lines at z = j*PITCH
             for (int i = 0; i < CELLS; i++) {
                 int hA = j > 0 ? h[i][j - 1] : -1, hB = j < CELLS ? h[i][j] : -1;
                 boolean isOpen = j > 0 && j < CELLS && southOpen[i][j - 1];
                 boolean inRoom = j > 0 && j < CELLS && sameRoom(L, i, j - 1, i, j);
-                segment(L, r, false, j * PITCH, i * PITCH, hA, hB, isOpen, inRoom);
+                boolean hallSide = j > 0 && j < CELLS && !inRoom && (isHallway(L, i, j - 1) || isHallway(L, i, j));
+                segment(L, r, false, j * PITCH, i * PITCH, hA, hB, isOpen, inRoom, hallSide);
             }
 
         // ---- posts where wall lines cross
@@ -337,7 +361,8 @@ public final class BackroomsGenerator {
                 boolean sameRoomAll = room != null && room.contains(i, j) && room.contains(i - 1, j) && room.contains(i, j - 1);
                 boolean keep;
                 if (!allOpen) keep = true;
-                else if (sameRoomAll) keep = room.style == Style.PILLARS || room.style == Style.TALL_HALL;
+                else if (sameRoomAll) keep = room.style == Style.PILLARS || room.style == Style.TALL_HALL
+                        || (room.style == Style.BIG_ROOM && r.nextFloat() < 0.2f);
                 else keep = r.nextFloat() < 0.5f;   // stray pillars in open junctions
                 L.ceil[x][z] = max;
                 L.airTop[x][z] = keep ? 0 : min;
@@ -351,8 +376,10 @@ public final class BackroomsGenerator {
             for (int j = 0; j < CELLS; j++) {
                 Room room = roomAt(L, i, j);
                 boolean tall = room != null && room.style == Style.TALL_HALL;
+                boolean hallway = room != null && room.style == Style.LONG_HALLWAY;
                 boolean spawnCell = i == si && j == sj;
-                if (!spawnCell && r.nextFloat() > (tall ? 0.85f : 0.55f)) continue;
+                float chance = hallway ? 1f : tall ? 0.85f : room != null && room.style == Style.BIG_ROOM ? 0.7f : 0.55f;
+                if (!spawnCell && r.nextFloat() > chance) continue;
                 int x = i * PITCH + 2 + r.nextInt(2), z = j * PITCH + 2 + r.nextInt(2);
                 L.light[x][z] = !spawnCell && r.nextFloat() < 0.12f ? 2 : 1;
             }
@@ -362,6 +389,29 @@ public final class BackroomsGenerator {
     private static void open(boolean[][] east, boolean[][] south, int ai, int aj, int bi, int bj) {
         if (ai == bi) south[ai][Math.min(aj, bj)] = true;
         else east[Math.min(ai, bi)][aj] = true;
+    }
+
+    private static boolean isHallway(Layout L, int i, int j) {
+        Room room = roomAt(L, i, j);
+        return room != null && room.style == Style.LONG_HALLWAY;
+    }
+
+    /** Tries random positions for a wi x wj room that keeps a one-cell gap from the others. */
+    private static boolean tryPlace(Layout L, RandomSource r, int wi, int wj, Style style, int attempts) {
+        wi = Math.min(wi, CELLS);
+        wj = Math.min(wj, CELLS);
+        for (int t = 0; t < attempts; t++) {
+            int i0 = r.nextInt(CELLS - wi + 1), j0 = r.nextInt(CELLS - wj + 1);
+            Room room = new Room(i0, j0, i0 + wi - 1, j0 + wj - 1, style);
+            if (room.contains(L.spawnI, L.spawnJ) && style != Style.LONG_HALLWAY && style != Style.BIG_ROOM) continue;
+            boolean overlaps = false;
+            for (Room o : L.rooms)
+                if (room.i0 <= o.i1 + 1 && room.i1 >= o.i0 - 1 && room.j0 <= o.j1 + 1 && room.j1 >= o.j0 - 1) overlaps = true;
+            if (overlaps) continue;
+            L.rooms.add(room);
+            return true;
+        }
+        return false;
     }
 
     private static Room roomAt(Layout L, int i, int j) {
@@ -380,10 +430,10 @@ public final class BackroomsGenerator {
      * hA/hB are the two sides' heights (-1 outside the area).
      */
     private static void segment(Layout L, RandomSource r, boolean vertical, int line, int start,
-                                int hA, int hB, boolean isOpen, boolean inRoom) {
+                                int hA, int hB, boolean isOpen, boolean inRoom, boolean narrow) {
         int hi = Math.max(hA, hB), lo = (hA < 0 || hB < 0) ? 0 : Math.min(hA, hB);
         int doorFrom = 0, doorTo = -1;
-        boolean full = inRoom || r.nextFloat() < 0.45f;
+        boolean full = inRoom || (!narrow && r.nextFloat() < 0.45f);
         if (isOpen && !full) {
             int w = 1 + r.nextInt(2);
             doorFrom = 1 + r.nextInt(5 - w);
@@ -493,7 +543,7 @@ public final class BackroomsGenerator {
                     for (int z = pz; z < pz + d && z <= z1; z++)
                         if (free.test(x, z) && L.airTop[x][z] >= 3) extra(L, x, 1, z, K_SLAB, null);
             }
-            case OPEN -> { }
+            case OPEN, LONG_HALLWAY, BIG_ROOM -> { }
         }
     }
 

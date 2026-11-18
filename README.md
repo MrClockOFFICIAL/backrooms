@@ -1,7 +1,8 @@
-# Backrooms Level 0 Blocks (Fabric, Minecraft 26.3)
+# Backrooms Level 0 (Fabric, Minecraft 26.3)
 
-Adds seven indestructible Level 0 building blocks, plus a **Backrooms Generator**
-that builds whole sections of Level 0 for you:
+Adds seven indestructible Level 0 building blocks, a **Backrooms Generator** that
+builds whole sections of Level 0 for you, and **Momo**, the first entity that lives
+in them:
 
 | Block | ID |
 |---|---|
@@ -13,6 +14,7 @@ that builds whole sections of Level 0 for you:
 | Backrooms Level 0 Light | `backrooms:level0_light` |
 | Backrooms Level 0 Flickering Light | `backrooms:level0_flickering_light` |
 | Backrooms Generator | `backrooms:backrooms_generator` |
+| Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
 build/libs/backrooms-wallpaper-1.0.0.jar   <- put in .minecraft/mods/ with Fabric API
@@ -85,6 +87,10 @@ Inside a section:
   * *half walls*: knee- and waist-high walls in the middle of the floor
   * *platforms*: a raised carpet-slab dais
   * plain open rooms
+* **Rare big spaces**: about 4 sections in 10 get a **long hallway**, a dead-straight
+  corridor 70–160 blocks long, lit end to end, with only narrow doorways off its sides
+  (about 1 in 8 sections get two). About 1 in 3 get a **big room** of up to 50×40 blocks
+  with a few scattered pillars.
 * **Heights**: most of it has 4 blocks of headroom. 16–27 cramped **2-high zones**
   run through each section. Rarely (roughly 1 section in 8) there is a
   **12-high pillared hall**. Where two heights meet, the opening drops to the lower
@@ -97,6 +103,150 @@ meant to be unreachable. A section takes about 0.6 s to build. It replaces whate
 was in its footprint up to its ceiling, so it's best used on flat ground or
 underground. It is built from the indestructible blocks, so you can't dig your way
 out in survival.
+
+## Momo
+
+> **Classification:** Euclid · **Threat:** High · 150 HP · 1.5 blocks tall · speed 0.32 ·
+> 8 damage · notices you from 45 blocks · follows you up to 60 blocks
+
+A gaunt, pale figure in a stained nightgown, with long black hair over a hollow-eyed
+face. She lives only in generated backrooms and turns up very rarely. She is not a
+normal hostile mob. Most of the time she watches, some of the time she follows, and
+only occasionally does she hunt, so whenever you see her you can't tell which it is.
+
+### How she behaves
+
+She has four states, each its own module (`momo/ai/`):
+
+1. **Observing**: she appears at the far end of a long hallway, usually one behind you,
+   so she is there when you turn around. She stands completely still and watches, her
+   head slowly turning to follow you. Walk toward her and she is gone before you get
+   within 10 blocks. When the watch ends, she either leaves or starts to follow.
+2. **Stalking**: she shadows your general position from places you can't see, using the
+   corridors, and now and then picks a doorway or corner where you might glimpse her.
+   Look straight at her and she **freezes**. Stare long enough and she leaves, or, later
+   on, snaps into a hunt. When you look away she moves on, sometimes walking and sometimes
+   just *being somewhere else*. She never stays in view for long.
+3. **Hunting**: the lights around her die, there is a scream, and she runs you down
+   through the maze (ordinary pathfinding, so doors and corridors work). Each hit does 8
+   damage. Hunts don't last: she gives up if she loses you (out of sight *and* more than
+   16 blocks away for 8 s), when the hunt runs its course (15–40 s), or at random. When a
+   hunt breaks off there's a 40% chance she **comes back hunting** from somewhere else a
+   few seconds later.
+4. **Vanishing**: a moment of stillness and she is simply not there. There is no death
+   animation, even if you kill her; footsteps and a drone carry on briefly where she
+   stood. She then goes dormant until the encounter cooldown passes.
+
+**How she knows you're looking:** she checks whether she is within about 22° of the
+centre of your view with nothing solid in between (a dot product plus one raycast).
+Anywhere in your view, within about 60°, counts as "visible", which she avoids.
+
+**Memory:** each Momo remembers where she last saw you and the corners she already
+used. Across encounters, the world remembers your encounter count, how recent
+encounters ended and where she appeared, so she never shows up in the same spot twice
+in a row. If you keep charging at her she gets bolder; after a hunt she tends to come
+back stalking.
+
+**False sightings:** sometimes what you see far down a hallway is only an apparition.
+It looks identical, but it is sent only to you (nobody else can see it). It has no AI,
+can't be hit and makes no sound, and it is gone when you get within about 15 blocks.
+
+**The environment:** around her, ceiling lights stutter and cut out for a moment. They
+always come back on by themselves, even if the chunk unloads mid-flicker, and no block
+is ever broken. A distorted drone grows louder as she gets closer, with whispers when
+she is near. Footsteps sound in the corridor next to yours, and a heartbeat plays when
+she is hunting close by. During a hunt you may get a few seconds of Darkness.
+
+### Encounter progression
+
+Your Nth encounter uses stage N (the last stage repeats):
+
+| Encounter | How it can open | Watching can turn into | Can she hunt? |
+|---|---|---|---|
+| 1st | watching from 32–45 blocks | nothing: she just leaves | no |
+| 2nd | mostly watching from 20–32 (10% stalking) | stalking (30%) | no |
+| 3rd | watching 16–28 (60%) or stalking (40%) | stalking (60%) | no |
+| 4th+ | watching (36%), stalking (56%) or a hunt (8%) | stalking (70%) | 25% of stalks become hunts; staring her down can too |
+
+Nothing guarantees an attack. Every number above is in the config.
+
+### Spawning
+
+Every 30 s, each player standing inside generated backrooms gets one roll (3%, a bit
+higher deep inside a large connected area, lower in a lone section). Of the rolls that
+succeed, 30% are only a false sighting. A real encounter needs the 7.5-minute cooldown
+since the last one, at most one active Momo per player, and at most `maxActiveMomo` in
+the world. She never appears within 18 blocks of you, and never pops into existence in
+your field of view at close range. In practice that's roughly one real encounter every
+25 minutes spent in the backrooms.
+
+She is never saved to disk. If her chunk unloads, her target logs off or wanders more
+than 60 blocks away, or the server stops, she simply vanishes and the history decides
+when she returns. All behaviour runs on the server: clients only receive her current
+state for animation, so she works the same in multiplayer.
+
+### Config: `config/backrooms-momo.json`
+
+Created with defaults on first launch. Edit it and use `/momo reload`, or restart.
+Health, speed and damage apply to Momo spawned after a restart.
+
+| Setting | Default | |
+|---|---|---|
+| `spawnCheckIntervalTicks` | 600 | ticks between spawn rolls per player |
+| `spawnChance` | 0.03 | chance per roll that something happens |
+| `apparitionChance` | 0.3 | share of those that are only a false sighting |
+| `encounterCooldownTicks` | 9000 | minimum time between real encounters |
+| `apparitionCooldownTicks` | 2400 | minimum time between false sightings |
+| `maxActiveMomo` | 1 | in the whole world |
+| `minSpawnDistance` | 18 | |
+| `minConnectedSections` | 1 | require a larger backrooms before she appears |
+| `maxHealth` / `movementSpeed` / `attackDamage` | 150 / 0.32 / 8 | |
+| `detectionRange` / `stalkingRange` | 45 / 60 | |
+| `vanishWhenApproachedWithin` | 10 | while she is watching |
+| `huntProbability` | 0.25 | base chance a stalk escalates (× stage multiplier) |
+| `resumeHuntChance` | 0.4 | chance a broken-off hunt resumes from elsewhere |
+| `huntRandomBreakOffChancePerTick` | 0.002 | |
+| `huntLoseTrackTicks` | 160 | |
+| `ambientSoundIntervalTicks` | 90 | drone/whisper frequency |
+| `footstepIntervalTicks` | 160 | phantom footsteps frequency |
+| `lightFlickerIntervalTicks` | 70 | light disturbance frequency |
+| `darknessChance` | 0.3 | per disturbance during a hunt |
+| `stages[]` | (see the table above) | the progression, one entry per encounter |
+
+### Commands (operators)
+
+`/momo spawn observe|stalk|hunt` · `/momo apparition` · `/momo status` (your encounter
+count, stage and recent history) · `/momo encounters reset` · `/momo encounters set <n>`
+· `/momo reload`
+
+### Placeholder assets
+
+Everything works as shipped, but these are stand-ins worth replacing:
+
+* **Sounds**: all nine of Momo's sound events (`assets/backrooms/sounds.json`) currently
+  point at re-pitched vanilla sounds (cave ambience, allay, wool steps, ghast scream,
+  sculk shrieker, phantom bite, warden heartbeat, beacon). Custom recordings would sell
+  her much better, especially the drone, whisper, hunt stinger and footsteps. Drop .ogg
+  files into `assets/backrooms/sounds/` and point the entries at them.
+* **Model and animation**: a hand-built box model with procedural animation
+  (`momo/client/MomoModel.java`). A proper modelled and keyframed version (e.g. made in
+  Blockbench) would be a big step up.
+* **Texture**: generated by `tools/make_momo.py` at 256×256 on the model's UV layout. It
+  is an original design, but hand-painting it would help.
+
+### Code layout
+
+```
+momo/MomoEntities, MomoEntity, MomoApparition, AbstractMomo   registration, entity, false sighting
+momo/ai/          MomoStateManager, Observation/Stalking/Hunting/DisappearanceBehavior,
+                  PlayerObservation (look detection), MomoMemory, LurkPointFinder
+momo/encounter/   EncounterTracker (saved per-player history), EncounterProgression
+momo/effects/     MomoEnvironment (lights, darkness)
+momo/sound/       MomoSounds (registration), MomoSoundDirector (rate-limited audio)
+momo/spawn/       MomoSpawner
+momo/config/      MomoConfig
+momo/client/      MomoModel, MomoRenderer, MomoRenderState, MomoClient
+```
 
 ## Textures
 
@@ -120,6 +270,8 @@ The stairs and slab use the same texture.
 python3 tools/make_carpet.py              # 512x512 (default)
 python3 tools/make_carpet.py --seed 7     # different stains
 ```
+
+**Momo** (`tools/make_momo.py`): her 256×256 entity texture and spawn egg.
 
 **Generator** (`tools/make_generator.py`): a steel frame around a patch of
 wallpaper with a dark doorway cut into it.
@@ -147,7 +299,11 @@ then builds four sections in one world with real right-clicks: a fresh one, one
 placed 3 blocks higher next to it (which must snap to its floor), one extended from
 inside, and a corner section joining two. It checks they are all different and
 walks the real world to make sure every section can be reached from the first,
-then draws the combined floor plan and takes photos. Screenshots go to
+then draws the combined floor plan and takes photos. A third test covers Momo: the
+progression odds, then in real backrooms with a long hallway: a sighting at the
+hallway's far end, look detection, vanishing when approached, freezing while stalked,
+a hunt that navigates the maze and hurts the player, lights failing around her, dying
+with no animation, a comeback, a false sighting, and the spawner on its own. Screenshots go to
 `build/run/clientGameTest/screenshots/`.
 
 ## Sample screenshots
@@ -170,6 +326,15 @@ the doorways across them are the green marks.
 | ![](samples/45_tall_hall.jpg) | ![](samples/28_room_stairs_to_nowhere.jpg) |
 | ![](samples/30_room_room_in_room.jpg) | ![](samples/33_low_zone.jpg) |
 | ![](samples/25_room_tall_hall.jpg) | ![](samples/26_room_half_walls.jpg) |
+
+### Momo
+
+| | |
+|---|---|
+| ![](samples/60_momo_observing_hallway_end.jpg) | ![](samples/61_momo_observing_close.jpg) |
+| ![](samples/65_momo_portrait.jpg) | ![](samples/66_momo_portrait_side.jpg) |
+| ![](samples/67_momo_hunting_front.jpg) | ![](samples/63_momo_hunting.jpg) |
+| ![](samples/64_momo_apparition.jpg) | ![](samples/68_momo_closeup.jpg) |
 
 ### Blocks
 
