@@ -89,6 +89,44 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             check(counts[2] == 1, "no column");
             check(counts[3] > 2000, "barely any water");
             check(counts[4] > 50, "no dark poolrooms");
+            PoolroomsGenerator.Plan plan = PoolroomsGenerator.lastPlan;
+            System.out.printf(Locale.ROOT, "[pool-test] features: %d lap pools, %d cascades, %d moats, %d canals, %d waterfalls; dark level %s: %d caverns, %d stairwells down, %d drains pouring into it%n",
+                    plan.lapPools, plan.cascades, plan.moats, plan.canals, plan.waterfalls, plan.darkLevel, plan.darkZones, plan.stairwells, plan.drains);
+            check(plan.canals >= 1 && plan.waterfalls >= 1, "missing canals or waterfalls");
+            check(plan.cascades + plan.lapPools + plan.moats >= 2, "too few big water features");
+            check(plan.darkLevel && plan.darkZones >= 1 && plan.stairwells >= 1, "no dark lower level with a way down");
+            int dw = plan.darkWalkway;
+            // the dark poolrooms are only down there: no dark tile in the white level's walls
+            ctx.waitTicks(80);                                    // let the waterfalls run
+            int[] water = server.computeOnServer(s -> {
+                int loose = 0, darkFloor = 0, darkUp = 0, falling = 0;
+                for (int x = -PoolroomsGenerator.HALF + 1; x < PoolroomsGenerator.HALF; x++)
+                    for (int z = -PoolroomsGenerator.HALF + 1; z < PoolroomsGenerator.HALF; z++) {
+                        for (int y : new int[]{pw + 1, pw + 2, dw + 1, dw + 2}) {
+                            BlockPos q = new BlockPos(at.getX() + x, y, at.getZ() + z);
+                            var st = lvl(s).getBlockState(q);
+                            if (!st.getFluidState().is(net.minecraft.tags.FluidTags.WATER)) continue;
+                            var below = lvl(s).getBlockState(q.below());
+                            if (below.isSolidRender()) {                  // water standing on a floor
+                                loose++;
+                                if (loose <= 3) System.out.printf(Locale.ROOT, "[pool-test] water on a floor at local %d,%d (y %d)%n",
+                                        x + PoolroomsGenerator.HALF, z + PoolroomsGenerator.HALF, y);
+                            }
+                            if (!st.getFluidState().isSource()) falling++;
+                        }
+                        BlockPos df = new BlockPos(at.getX() + x, dw, at.getZ() + z);
+                        if (lvl(s).getBlockState(df).is(BackroomsMod.DARK_POOL_TILE) && lvl(s).getBlockState(df.above()).isAir()
+                                && lvl(s).getBlockState(df.above(2)).isAir()) darkFloor++;
+                        for (int y = pw + 1; y <= pw + 4; y++)
+                            if (lvl(s).getBlockState(new BlockPos(at.getX() + x, y, at.getZ() + z)).is(BackroomsMod.DARK_POOL_TILE)) darkUp++;
+                    }
+                return new int[]{loose, darkFloor, darkUp, falling};
+            });
+            System.out.printf(Locale.ROOT, "[pool-test] water: %d blocks standing on a floor (cascade lips allow %d), %d flowing; dark level floor %d columns; dark tile in the white level's walls: %d%n",
+                    water[0], 2 * plan.cascades, water[3], water[1], water[2]);
+            check(water[0] <= 2 * plan.cascades, "water is loose on the floor: " + water[0]);
+            check(water[1] > 150, "the dark level is barely there: " + water[1]);
+            check(water[2] == 0, "dark tile showing in the white poolrooms");
             check(counts[5] + counts[6] > 20, "too few lights");
             check(counts[7] >= 3, "no deep pools");
             int arches = server.computeOnServer(s -> {
@@ -148,7 +186,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             // ---- photos of the poolrooms
             hud(ctx, false);
             server.runCommand("gamemode creative @a");
-            ctx.waitTicks(200);   // let the light engine catch up with ~1000 new light sources
+            ctx.waitTicks(600);   // let the light engine catch up with ~1000 new light sources
             look(ctx, server, at.getX() + 6.5, floor + 1, at.getZ() + 0.5, Vec3.atCenterOf(at).add(0, -6, 0));
             snap(ctx, sp, "pool_hole_from_backrooms");
             look(ctx, server, at.getX() + 8.5, pw + 1, at.getZ() + 0.5, Vec3.atCenterOf(at).add(0, 5, 0));
@@ -188,7 +226,35 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 ctx.waitTicks(5);
                 snap(ctx, sp, "pool_button");
             }
-            int[] darkSpot = server.computeOnServer(s -> openSpot(lvl(s), at, pw, 0, RandomSource.create(3), true));
+            // one look at each kind of water feature, from a dry spot nearby
+            String[] names = {"waterfall", "cascade", "moat", "lap_pool", "canal", "drain", "stairwell", "pillar_pool"};
+            java.util.Set<Integer> shot = new java.util.HashSet<>();
+            for (int[] f : plan.features) {
+                if (!shot.add(f[0])) continue;
+                int fx = plan.x0 + f[1], fz = plan.z0 + f[2];
+                double ty = f[0] == PoolroomsGenerator.F_WATERFALL ? pw + 3 : f[0] == PoolroomsGenerator.F_STAIRWELL ? pw - 2 : pw + 0.5;
+                Vec3 target = new Vec3(fx + 0.5, ty, fz + 0.5);
+                int[] spot = server.computeOnServer(s -> {
+                    int[] best = null;
+                    for (int r = 9; r >= 4 && best == null; r--)        // as far back as still gives a clear view
+                        for (int k = 0; k < 24 && best == null; k++) {
+                            int x = fx + (int) Math.round(r * Math.cos(k * Math.PI / 12)), z = fz + (int) Math.round(r * Math.sin(k * Math.PI / 12));
+                            BlockPos q = new BlockPos(x, pw + 1, z);
+                            if (!passable(lvl(s), q) || !passable(lvl(s), q.above()) || !lvl(s).getBlockState(q.below()).isSolidRender()
+                                    || lvl(s).getBlockState(q).getFluidState().is(net.minecraft.tags.FluidTags.WATER)) continue;
+                            Vec3 eye = new Vec3(x + 0.5, pw + 2.62, z + 0.5);
+                            var hit = lvl(s).clip(new net.minecraft.world.level.ClipContext(eye, target, net.minecraft.world.level.ClipContext.Block.VISUAL,
+                                    net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+                            if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || hit.getLocation().distanceTo(target) < 1.5) best = new int[]{x, z};
+                        }
+                    return best;
+                });
+                if (spot == null) continue;
+                look(ctx, server, spot[0] + 0.5, pw + 1, spot[1] + 0.5, target);
+                ctx.waitTicks(10);
+                snap(ctx, sp, "pool_" + names[f[0]]);
+            }
+            int[] darkSpot = server.computeOnServer(s -> openSpot(lvl(s), at, dw, 0, RandomSource.create(3), true));
             if (darkSpot != null) {
                 look(ctx, server, darkSpot[0] + 0.5, darkSpot[1], darkSpot[2] + 0.5, new Vec3(darkSpot[0] + 8, darkSpot[1] + 1, darkSpot[2] + 3));
                 snap(ctx, sp, "dark_poolrooms");
@@ -319,7 +385,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
         for (int x = -h; x <= h; x++)
             for (int z = -h; z <= h; z++) {
                 int depth = 0;
-                for (int y = pw - 10; y <= floor; y++) {
+                for (int y = pw - PoolroomsGenerator.DARK_DROP - 10; y <= floor; y++) {
                     var s = level.getBlockState(new BlockPos(c.getX() + x, y, c.getZ() + z));
                     if (s.is(BackroomsMod.POOL_TILE_STAIRS)) r[0]++;
                     else if (s.is(Blocks.WATER)) { r[3]++; if (y <= pw) depth++; }

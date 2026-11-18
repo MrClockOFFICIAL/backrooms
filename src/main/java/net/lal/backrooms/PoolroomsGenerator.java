@@ -23,9 +23,15 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * <p>The layout is a 16x16 grid of 7x7 cells. A maze with many extra openings joins the
  * cells through full-width gaps and round-arched doorways (2 or 4 wide, built from arch pieces); a few groups of cells are merged into
  * big pool halls. On top of that come pools of different shapes and depths (wading to
- * six deep), shallowly flooded areas, round pillars, barrel-vaulted tunnels with arched
- * side openings, hanging globe lamps and ceiling lights, and a few small "dark poolrooms"
- * in dark blue tile with deeper water and only a couple of dim blue lamps. Every one is
+ * five deep), lap pools with lane lines, cascades spilling from raised basins, moated
+ * islands, pools round thick pillars, long canals through culverts, barrel-vaulted tunnels
+ * with a canal down the middle, waterfalls pouring from spouts in the walls, round
+ * pillars, hanging globe lamps and ceiling lights. Water is only ever in pools, moats and
+ * canals, sunk into the floor (or held in a raised basin): never loose on a walkway.
+ *
+ * <p>Below it, fifteen blocks down, are the dark poolrooms: caverns in dark blue tile with
+ * pillars and deep dark pools, lit by a few dim blue lamps, reached by stairwells from the
+ * white level and fed by drains that pour down from the pools above. Every one is
  * different.
  *
  * <p>Like {@link BackroomsGenerator}, the plan is per column (floor top, top of the air,
@@ -40,6 +46,11 @@ public final class PoolroomsGenerator {
     private static final double COLUMN_R = 1.6, RING_IN = 2.0, RING_OUT = 3.7, HOLE_R = 4.6;
 
     public static final int L_NONE = 0, L_PANEL = 1, L_LAMP = 2, L_DARK_LAMP = 3;
+    /** The dark poolrooms are a lower level, this far below the white walkway, with this much headroom. */
+    public static final int DARK_DROP = 15, DARK_HEAD = 6;
+    public static final int F_WATERFALL = 0, F_CASCADE = 1, F_MOAT = 2, F_LAP_POOL = 3, F_CANAL = 4, F_DRAIN = 5, F_STAIRWELL = 6, F_PILLAR_POOL = 7;
+    /** Test hook: the last plan built. */
+    public static volatile Plan lastPlan;
 
     public static final class Plan {
         public final int[][] floorTop = new int[SIZE][SIZE];
@@ -51,6 +62,22 @@ public final class PoolroomsGenerator {
         public final List<Integer> poolDepths = new ArrayList<>();
         /** Round-arch pieces: {x, y, z, ArchBlock.Shape ordinal, facing ordinal, the column's airTop when planned}. */
         public final List<int[]> arches = new ArrayList<>();
+        /** The dark lower level, per column: its floor, the top of its air (none if not above the floor), its water. */
+        public final int[][] dFloor = new int[SIZE][SIZE], dAir = new int[SIZE][SIZE], dWater = new int[SIZE][SIZE];
+        /** A dark stripe in this column's floor block (lane lines). */
+        public final boolean[][] lane = new boolean[SIZE][SIZE];
+        /** Kept dry and open (the tops of the stairwells down). */
+        public final boolean[][] reserved = new boolean[SIZE][SIZE];
+        /** Extra air cut after everything else: {x, z, fromY, toY}. */
+        public final List<int[]> carves = new ArrayList<>();
+        /** Single water sources (waterfall spouts): {x, y, z}; and water to set flowing: {x, y, z}. */
+        public final List<int[]> sources = new ArrayList<>(), flows = new ArrayList<>();
+        /** Dim blue lamps hanging from the dark level's ceiling: {x, z}. */
+        public final List<int[]> darkLamps = new ArrayList<>();
+        /** Where the features are, for a look: {kind, x, z}; kinds are the F_ constants. */
+        public final List<int[]> features = new ArrayList<>();
+        public boolean darkLevel;
+        public int darkWalkway, stairwells, drains, waterfalls, canals, moats, cascades, lapPools;
         public int x0, z0, walkway, ceiling, backroomsFloor, darkZones, tunnels, halls;
         public BlockPos centre;
 
@@ -78,18 +105,21 @@ public final class PoolroomsGenerator {
     public static Plan generate(ServerLevel level, BlockPos pos, RandomSource r) {
         Integer floor = backroomsFloorUnder(level, pos);
         if (floor == null || !roomBelow(level, floor)) return null;
-        Plan P = plan(r, floor);
+        Plan P = plan(r, floor, floor - DROP - DARK_DROP - 9 > level.getMinY());
         P.x0 = pos.getX() - HALF;
         P.z0 = pos.getZ() - HALF;
         P.centre = pos;
         place(level, P);
+        lastPlan = P;
         return P;
     }
 
     // ------------------------------------------------------------------ planning
 
-    public static Plan plan(RandomSource r, int backroomsFloor) {
+    public static Plan plan(RandomSource r, int backroomsFloor, boolean darkLevel) {
         Plan P = new Plan();
+        P.darkLevel = darkLevel;
+        P.darkWalkway = backroomsFloor - DROP - DARK_DROP;
         int pw = backroomsFloor - DROP, ct = backroomsFloor - 2;
         P.walkway = pw;
         P.ceiling = ct;
@@ -100,6 +130,7 @@ public final class PoolroomsGenerator {
                 P.floorTop[x][z] = pw;
                 P.airTop[x][z] = pw;                             // solid until carved
                 P.water[x][z] = Integer.MIN_VALUE;
+                P.dFloor[x][z] = P.dAir[x][z] = P.dWater[x][z] = Integer.MIN_VALUE;
             }
 
         // ---- cells and their ceiling heights
@@ -182,39 +213,57 @@ public final class PoolroomsGenerator {
                 if (h[i][j] == full && r.nextFloat() < (inHallCell(halls, i, j) ? 0.45f : 0.2f))
                     pillar(P, i * CELL + 4, j * CELL + 4, 1.1 + 0.6 * r.nextFloat());
 
-        // ---- vaulted tunnels with arched side openings
+        // ---- vaulted tunnels: a canal down the middle, dry walkways either side, arched openings
         int tunnels = 1 + r.nextInt(3);
         for (int k = 0; k < tunnels; k++) tunnel(P, r);
         P.tunnels = tunnels;
+        int c = HALF;
 
-        // ---- pools: different shapes and depths; most halls get one
-        for (int[] hall : halls)
-            if (r.nextFloat() < 0.75f) {
-                int x0 = hall[0] * CELL + 2, z0 = hall[1] * CELL + 2, x1 = (hall[2] + 1) * CELL - 2, z1 = (hall[3] + 1) * CELL - 2;
-                pool(P, r, (x0 + x1) / 2.0, (z0 + z1) / 2.0, (x1 - x0) / 2.0, (z1 - z0) / 2.0, r.nextInt(4), poolDepth(r));
-            }
-        for (int k = 0; k < 5 + r.nextInt(6); k++)
-            pool(P, r, 8 + r.nextInt(SIZE - 16), 8 + r.nextInt(SIZE - 16), 3 + r.nextInt(12), 3 + r.nextInt(8), r.nextInt(4), poolDepth(r));
+        // ---- the dark poolrooms: a lower level, reached by stairwells (planned first: they keep their approach dry)
+        if (P.darkLevel) darkLevel(P, r);
 
-        // ---- shallow flooding
-        for (int k = 0; k < 2 + r.nextInt(3); k++) {
-            double cx = 10 + r.nextInt(SIZE - 20), cz = 10 + r.nextInt(SIZE - 20), rad = 6 + r.nextInt(9);
-            for (int x = 0; x < SIZE; x++)
-                for (int z = 0; z < SIZE; z++)
-                    if (Math.hypot(x - cx, z - cz) < rad + noise(x, z) * 2 && P.airTop[x][z] > P.floorTop[x][z])
-                        P.water[x][z] = Math.max(P.water[x][z], pw + 1);
+        // ---- the halls: each gets one of the big water features
+        // (the first few halls get one of each kind, the biggest ones first; the rest at random)
+        List<int[]> usable = new ArrayList<>();
+        for (int[] hall : halls) {
+            int x0 = hall[0] * CELL + 2, z0 = hall[1] * CELL + 2, x1 = (hall[2] + 1) * CELL - 2, z1 = (hall[3] + 1) * CELL - 2;
+            if (Math.hypot((x0 + x1) / 2.0 - c, (z0 + z1) / 2.0 - c) < STAIR_CLEAR + 8 || reservedIn(P, x0, z0, x1, z1)) continue;
+            usable.add(new int[]{x0, z0, x1, z1});
         }
+        usable.sort((a, b) -> Integer.compare((b[2] - b[0]) * (b[3] - b[1]), (a[2] - a[0]) * (a[3] - a[1])));
+        int[] order = {1, 0, 2, 3};                                  // cascade, lap pool, moat, pillar pool
+        for (int k = 0; k < usable.size(); k++) {
+            int[] h4 = usable.get(k);
+            int kind = k < order.length ? order[k] : r.nextInt(6);
+            switch (kind) {
+                case 0 -> lapPool(P, r, h4[0], h4[1], h4[2], h4[3]);
+                case 1 -> cascade(P, r, h4[0], h4[1], h4[2], h4[3]);
+                case 2 -> moat(P, r, h4[0], h4[1], h4[2], h4[3]);
+                case 3 -> pillarPool(P, r, h4[0], h4[1], h4[2], h4[3]);
+                case 4 -> pool(P, r, (h4[0] + h4[2]) / 2.0, (h4[1] + h4[3]) / 2.0, (h4[2] - h4[0]) / 2.0, (h4[3] - h4[1]) / 2.0, r.nextInt(4), poolDepth(r));
+                default -> { }
+            }
+        }
+        // ---- smaller pools of all shapes
+        for (int k = 0; k < 6 + r.nextInt(6); k++)
+            pool(P, r, 8 + r.nextInt(SIZE - 16), 8 + r.nextInt(SIZE - 16), 3 + r.nextInt(10), 3 + r.nextInt(7), r.nextInt(4), poolDepth(r));
+        // ---- canals running long distances, under the walls through culverts, with bridges over them
+        int canals = 1 + r.nextInt(3);
+        for (int k = 0; k < canals; k++) P.canals += canal(P, r) ? 1 : 0;
 
         // ---- the staircase hall: open, full height, a round pool around the column's foot
-        int c = HALF;
         for (int x = c - STAIR_CLEAR; x <= c + STAIR_CLEAR; x++)
             for (int z = c - STAIR_CLEAR; z <= c + STAIR_CLEAR; z++) {
                 double d = Math.hypot(x - c, z - c);
                 if (d > STAIR_CLEAR) continue;
                 P.airTop[x][z] = ct - 1;
+                P.lane[x][z] = false;
                 if (d <= 7.5) {
                     P.floorTop[x][z] = Math.min(P.floorTop[x][z], pw - 2);
-                    P.water[x][z] = Math.max(P.water[x][z], pw);
+                    P.water[x][z] = pw;
+                } else {
+                    P.floorTop[x][z] = pw;
+                    P.water[x][z] = Integer.MIN_VALUE;
                 }
             }
         for (int x = c - 2; x <= c + 2; x++)
@@ -222,21 +271,10 @@ public final class PoolroomsGenerator {
                 if (Math.hypot(x - c, z - c) <= COLUMN_R) P.airTop[x][z] = P.floorTop[x][z];
         spiral(P, r, c);
 
-        // ---- dark poolrooms: small dark-blue patches with deeper water and dim blue light
-        int darkZones = 1 + r.nextInt(3), placed = 0;
-        for (int tries = 0; placed < darkZones && tries < 50; tries++) {
-            double cx = 12 + r.nextInt(SIZE - 24), cz = 12 + r.nextInt(SIZE - 24), rad = 9 + r.nextInt(8);
-            if (Math.hypot(cx - c, cz - c) < rad + STAIR_CLEAR + 3) continue;
-            placed++;
-            for (int x = 0; x < SIZE; x++)
-                for (int z = 0; z < SIZE; z++) {
-                    if (Math.hypot(x - cx, z - cz) > rad + noise(x, z) * 3) continue;
-                    P.dark[x][z] = true;
-                    if (P.water[x][z] != Integer.MIN_VALUE && P.water[x][z] <= pw) P.floorTop[x][z] -= 2;   // deeper
-                    else if (P.airTop[x][z] > P.floorTop[x][z] && r.nextFloat() < 0.5f) P.water[x][z] = Math.max(P.water[x][z], pw + 1);
-                }
-        }
-        P.darkZones = placed;
+        // ---- waterfalls pouring out of the walls into pools, and drains pouring down into the dark level
+        P.waterfalls = waterfalls(P, r, 2 + r.nextInt(5));
+        if (P.darkLevel) drains(P, r);
+        P.darkZones = P.darkLevel ? P.darkZones : 0;
 
         // ---- lights
         for (int i = 0; i < CELLS; i++)
@@ -246,15 +284,13 @@ public final class PoolroomsGenerator {
                     x += 2;
                     if (P.airTop[x][z] <= P.floorTop[x][z] + 2) continue;
                 }
-                if (P.dark[x][z]) {
-                    if (r.nextFloat() < 0.22f) P.light[x][z] = L_DARK_LAMP;
-                } else if (P.airTop[x][z] - pw >= 6 && r.nextFloat() < 0.85f) P.light[x][z] = L_LAMP;
+                if (P.airTop[x][z] - pw >= 6 && r.nextFloat() < 0.85f) P.light[x][z] = L_LAMP;
                 else P.light[x][z] = L_PANEL;
             }
-        // a grid of flush ceiling panels everywhere outside the dark poolrooms: bright, even, white light
+        // a grid of flush ceiling panels: bright, even, white light
         for (int x = 2; x < SIZE - 2; x += 4)
             for (int z = 2; z < SIZE - 2; z += 4)
-                if (!P.dark[x][z] && P.light[x][z] == L_NONE && P.airTop[x][z] > P.floorTop[x][z] + 2 && r.nextFloat() < 0.8f)
+                if (P.light[x][z] == L_NONE && P.airTop[x][z] > P.floorTop[x][z] + 2 && r.nextFloat() < 0.8f)
                     P.light[x][z] = L_PANEL;
         for (int k = 0; k < 4; k++) {
             int x = c + (int) Math.round(Math.cos(k * Math.PI / 2 + 0.6) * 7), z = c + (int) Math.round(Math.sin(k * Math.PI / 2 + 0.6) * 7);
@@ -272,6 +308,7 @@ public final class PoolroomsGenerator {
 
     private static void seal(Plan P, int x, int z) {
         P.airTop[x][z] = P.floorTop[x][z];
+        P.dAir[x][z] = P.dFloor[x][z] = P.dWater[x][z] = Integer.MIN_VALUE;
         P.water[x][z] = Integer.MIN_VALUE;
         P.light[x][z] = L_NONE;
     }
@@ -353,7 +390,7 @@ public final class PoolroomsGenerator {
                     }
                 }
                 // wall fixtures: from a dry bit of walkway, on a solid wall beside it
-                boolean walk = P.floorTop[x][z] == pw && P.airTop[x][z] >= pw + 3 && P.water[x][z] < pw + 1;
+                boolean walk = P.floorTop[x][z] == pw && P.airTop[x][z] >= pw + 3 && P.water[x][z] < pw + 1 && !P.reserved[x][z];
                 if (!walk) continue;
                 for (Direction d : Direction.Plane.HORIZONTAL) {
                     int nx = x + d.getStepX(), nz = z + d.getStepZ();
@@ -383,7 +420,7 @@ public final class PoolroomsGenerator {
 
     private static int poolDepth(RandomSource r) {
         float f = r.nextFloat();
-        return f < 0.15f ? 1 : f < 0.45f ? 2 : f < 0.7f ? 3 : f < 0.85f ? 4 : f < 0.95f ? 5 : 6;
+        return f < 0.15f ? 1 : f < 0.45f ? 2 : f < 0.7f ? 3 : f < 0.88f ? 4 : 5;
     }
 
     /** Shapes: 0 rounded rectangle, 1 oval, 2 capsule, 3 bean (two overlapping circles). */
@@ -404,7 +441,7 @@ public final class PoolroomsGenerator {
                     default -> Math.hypot(x - cx + ox * 0.5, z - cz + oz * 0.5) < Math.min(rx, rz)
                             || Math.hypot(x - cx - ox * 0.5, z - cz - oz * 0.5) < Math.min(rx, rz) * 0.8;
                 };
-                if (!in) continue;
+                if (!in || P.reserved[x][z] || Math.hypot(x - HALF, z - HALF) <= STAIR_CLEAR + 1) continue;
                 any = true;
                 boolean solid = P.airTop[x][z] <= P.floorTop[x][z];   // a wall or pillar standing in the pool
                 P.floorTop[x][z] = Math.min(P.floorTop[x][z], pw - depth);
@@ -414,13 +451,12 @@ public final class PoolroomsGenerator {
         if (any) P.poolDepths.add(depth);
     }
 
-    /** A straight barrel-vaulted tunnel, 5 wide, with arched openings in its sides. */
+    /** A straight barrel-vaulted tunnel: a canal down the middle, a dry walkway each side, arched openings out. */
     private static void tunnel(Plan P, RandomSource r) {
         int pw = P.walkway, c = HALF;
         boolean alongX = r.nextBoolean();
         int len = 24 + r.nextInt(33);
         int a0 = 4 + r.nextInt(SIZE - len - 8), axis = 6 + r.nextInt(SIZE - 12);
-        int mode = r.nextInt(10);                                 // 0-5 flooded, 6-8 a channel, 9 dry
         for (int t = a0; t < a0 + len; t++)
             for (int d = -3; d <= 3; d++) {
                 int x = alongX ? t : axis + d, z = alongX ? axis + d : t;
@@ -432,6 +468,7 @@ public final class PoolroomsGenerator {
                     int m = (t - a0) % 8;
                     boolean arch = m == 3 || m == 4;
                     P.floorTop[x][z] = pw;
+                    P.water[x][z] = Integer.MIN_VALUE;
                     P.airTop[x][z] = arch ? pw + 4 : pw;
                     if (arch) {
                         Direction along = alongX ? Direction.EAST : Direction.SOUTH;
@@ -440,15 +477,336 @@ public final class PoolroomsGenerator {
                     }
                     continue;
                 }
-                P.floorTop[x][z] = mode >= 6 && mode <= 8 && ad <= 1 ? pw - 2 : pw;
+                boolean canal = ad <= 1;
+                P.floorTop[x][z] = canal ? pw - 2 : pw;
                 P.airTop[x][z] = pw + (ad <= 1 ? 6 : 5);
-                if (mode <= 5) P.water[x][z] = pw + 1;
-                else if (mode <= 8 && ad <= 1) P.water[x][z] = pw;
+                P.water[x][z] = canal ? pw : Integer.MIN_VALUE;
                 if (ad == 0 && (t - a0) % 8 == 0) P.light[x][z] = L_LAMP;
             }
     }
 
-    /** Steps winding down around the column, from the backrooms floor into the pool. */
+    private static boolean reservedIn(Plan P, int x0, int z0, int x1, int z1) {
+        for (int x = Math.max(0, x0 - 1); x <= Math.min(SIZE - 1, x1 + 1); x++)
+            for (int z = Math.max(0, z0 - 1); z <= Math.min(SIZE - 1, z1 + 1); z++)
+                if (P.reserved[x][z]) return true;
+        return false;
+    }
+
+    private static boolean open(Plan P, int x, int z) {
+        return P.airTop[x][z] >= P.walkway + 3 && P.floorTop[x][z] == P.walkway && P.water[x][z] < P.walkway;
+    }
+
+    /** A sunken column of water: its floor `depth` down, surface flush with the walkway. */
+    private static void sink(Plan P, int x, int z, int depth) {
+        if (P.reserved[x][z] || P.airTop[x][z] <= P.floorTop[x][z]) return;   // stairwell approach, or solid
+        P.floorTop[x][z] = Math.min(P.floorTop[x][z] == P.walkway ? P.walkway : P.floorTop[x][z], P.walkway - depth);
+        P.water[x][z] = P.walkway;
+    }
+
+    // ------------------------------------------------------------------ big water features
+
+    /** A lap pool filling a hall: shallow at one end, five deep at the other, dark lane lines on the floor. */
+    private static void lapPool(Plan P, RandomSource r, int x0, int z0, int x1, int z1) {
+        boolean alongX = x1 - x0 >= z1 - z0;
+        int len = alongX ? x1 - x0 : z1 - z0, wid = alongX ? z1 - z0 : x1 - x0;
+        if (len < 6 || wid < 4) return;
+        boolean flip = r.nextBoolean();
+        for (int x = x0; x <= x1; x++)
+            for (int z = z0; z <= z1; z++) {
+                int t = alongX ? x - x0 : z - z0, w = alongX ? z - z0 : x - x0;
+                if (flip) t = len - t;
+                int depth = 1 + Math.round(4f * t / len);
+                sink(P, x, z, depth);
+                if (P.water[x][z] == P.walkway && w % 3 == 1 && w < wid && t > 1 && t < len - 1) P.lane[x][z] = true;
+            }
+        P.lapPools++;
+        P.features.add(new int[]{F_LAP_POOL, (x0 + x1) / 2, (z0 + z1) / 2});
+        P.poolDepths.add(5);
+    }
+
+    /**
+     * A cascade: a raised basin held up by a tiled rim, spilling over a notch in its lip as a
+     * little waterfall into a sunken pool beside it.
+     */
+    private static void cascade(Plan P, RandomSource r, int x0, int z0, int x1, int z1) {
+        boolean alongX = x1 - x0 >= z1 - z0;
+        int len = alongX ? x1 - x0 : z1 - z0, wid = alongX ? z1 - z0 : x1 - x0;
+        if (len < 11 || wid < 5) { pool(P, r, (x0 + x1) / 2.0, (z0 + z1) / 2.0, (x1 - x0) / 2.0, (z1 - z0) / 2.0, 1, 3); return; }
+        int pw = P.walkway, bw = 4 + r.nextInt(2);
+        int a0 = alongX ? x0 : z0, b0 = (alongX ? z0 : x0) + 1, b1 = (alongX ? z1 : x1) - 1;
+        java.util.function.BiFunction<Integer, Integer, int[]> at = (a, b) -> alongX ? new int[]{a, b} : new int[]{b, a};
+        // the basin and its rim
+        for (int a = a0; a <= a0 + bw + 1; a++)
+            for (int b = b0 - 1; b <= b1 + 1; b++) {
+                int[] q = at.apply(a, b);
+                if (P.reserved[q[0]][q[1]]) return;
+            }
+        // clear any pillars out of the way (the hall is full height)
+        for (int a = a0; a <= a0 + len; a++)
+            for (int b = b0 - 1; b <= b1 + 1; b++) {
+                int[] q = at.apply(a, b);
+                if (P.airTop[q[0]][q[1]] < pw + 4) P.airTop[q[0]][q[1]] = P.ceiling - 1;
+            }
+        int mid = (b0 + b1) / 2;
+        for (int a = a0; a <= a0 + bw + 1; a++)
+            for (int b = b0 - 1; b <= b1 + 1; b++) {
+                int[] q = at.apply(a, b);
+                boolean rim = a == a0 || a == a0 + bw + 1 || b == b0 - 1 || b == b1 + 1;
+                if (rim) {
+                    boolean notch = a == a0 + bw + 1 && (b == mid || b == mid + 1);
+                    P.floorTop[q[0]][q[1]] = notch ? pw + 1 : pw + 2;
+                    P.water[q[0]][q[1]] = Integer.MIN_VALUE;
+                } else {
+                    P.floorTop[q[0]][q[1]] = pw - 1;
+                    P.water[q[0]][q[1]] = pw + 2;
+                    if (a == a0 + bw && (b == mid || b == mid + 1)) P.flows.add(new int[]{q[0], pw + 2, q[1]});
+                }
+            }
+        // the pool it spills into
+        for (int a = a0 + bw + 2; a <= a0 + len; a++)
+            for (int b = b0 - 1; b <= b1 + 1; b++) {
+                int[] q = at.apply(a, b);
+                if (a == a0 + len || b == b0 - 1 || b == b1 + 1) continue;   // a walkway round it
+                sink(P, q[0], q[1], 3);
+            }
+        P.cascades++;
+        int[] spill = at.apply(a0 + bw + 2, mid);
+        P.features.add(new int[]{F_CASCADE, spill[0], spill[1]});
+        P.poolDepths.add(3);
+    }
+
+    /** A round island in the middle of a hall, ringed by a moat, with a bridge out to it and a lamp over it. */
+    private static void moat(Plan P, RandomSource r, int x0, int z0, int x1, int z1) {
+        double cx = (x0 + x1) / 2.0, cz = (z0 + z1) / 2.0;
+        double ri = 2.5 + r.nextInt(3), ro = Math.min(ri + 2 + r.nextInt(2), Math.min(x1 - x0, z1 - z0) / 2.0 - 1);
+        if (ro - ri < 1.5) return;
+        Direction bridge = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+        for (int x = x0; x <= x1; x++)
+            for (int z = z0; z <= z1; z++)
+                if (Math.hypot(x + 0.5 - cx, z + 0.5 - cz) <= ro + 1 && P.airTop[x][z] < P.walkway + 4 && !P.reserved[x][z])
+                    P.airTop[x][z] = P.ceiling - 1;
+        for (int x = x0; x <= x1; x++)
+            for (int z = z0; z <= z1; z++) {
+                double d = Math.hypot(x + 0.5 - cx, z + 0.5 - cz);
+                if (d < ri || d > ro) continue;
+                double bx = (x + 0.5 - cx) * bridge.getStepX() + (z + 0.5 - cz) * bridge.getStepZ();
+                double side = Math.abs((x + 0.5 - cx) * bridge.getStepZ() - (z + 0.5 - cz) * bridge.getStepX());
+                if (bx > 0 && side < 1.0) continue;                       // the bridge stays floor
+                sink(P, x, z, 2);
+            }
+        P.light[(int) cx][(int) cz] = L_LAMP;
+        P.moats++;
+        P.features.add(new int[]{F_MOAT, (int) cx, (int) cz});
+        P.poolDepths.add(2);
+    }
+
+    /** A round pool with a thick round pillar standing in the middle of it. */
+    private static void pillarPool(Plan P, RandomSource r, int x0, int z0, int x1, int z1) {
+        double cx = (x0 + x1) / 2.0, cz = (z0 + z1) / 2.0, rad = Math.min(x1 - x0, z1 - z0) / 2.0;
+        if (rad < 4) return;
+        int depth = 2 + r.nextInt(3);
+        for (int x = x0; x <= x1; x++)
+            for (int z = z0; z <= z1; z++)
+                if (Math.hypot(x + 0.5 - cx, z + 0.5 - cz) < rad) sink(P, x, z, depth);
+        pillar(P, cx, cz, 1.4 + r.nextDouble() * 0.6);
+        P.poolDepths.add(depth);
+        P.features.add(new int[]{F_PILLAR_POOL, (int) cx, (int) cz});
+    }
+
+    /** A long straight canal, 2 deep, through culverts under the walls, with bridges now and then. */
+    private static boolean canal(Plan P, RandomSource r) {
+        int pw = P.walkway, c = HALF;
+        boolean alongX = r.nextBoolean();
+        int len = 40 + r.nextInt(70), w = r.nextBoolean() ? 2 : 3;
+        int a0 = 3 + r.nextInt(SIZE - len - 6), b0 = 4 + r.nextInt(SIZE - 8 - w);
+        int nextBridge = a0 + 8 + r.nextInt(10), dug = 0;
+        for (int a = a0; a < a0 + len; a++) {
+            boolean bridge = a == nextBridge;
+            if (bridge) nextBridge += 12 + r.nextInt(8);
+            for (int k = 0; k < w; k++) {
+                int x = alongX ? a : b0 + k, z = alongX ? b0 + k : a;
+                if (P.reserved[x][z] || Math.hypot(x - c, z - c) < STAIR_CLEAR + 3) continue;
+                if (P.airTop[x][z] < pw + 3) P.airTop[x][z] = pw + 3;             // a culvert through a wall
+                if (bridge) { P.floorTop[x][z] = pw; P.water[x][z] = Integer.MIN_VALUE; continue; }
+                sink(P, x, z, 2);
+                dug++;
+            }
+        }
+        if (dug > 20) P.features.add(new int[]{F_CANAL, alongX ? a0 + len / 2 : b0, alongX ? b0 : a0 + len / 2});
+        return dug > 20;
+    }
+
+    /**
+     * Waterfalls: a spout in a wall high above a pool, pouring straight down into it. Only
+     * where the wall is solid all round the spout, so the water can only go one way.
+     */
+    private static int waterfalls(Plan P, RandomSource r, int want) {
+        int pw = P.walkway, made = 0;
+        List<int[]> done = new ArrayList<>();
+        for (int tries = 0; tries < 4000 && made < want; tries++) {
+            int x = 2 + r.nextInt(SIZE - 4), z = 2 + r.nextInt(SIZE - 4);
+            if (P.water[x][z] != pw || P.floorTop[x][z] >= pw || P.airTop[x][z] < pw + 5) continue;
+            if (Math.hypot(x - HALF, z - HALF) < STAIR_CLEAR + 2) continue;
+            final int fx = x, fz = z;
+            if (done.stream().anyMatch(q -> Math.abs(q[0] - fx) + Math.abs(q[1] - fz) < 10)) continue;
+            int y = Math.min(P.airTop[x][z] - 1, pw + 6);
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                if (nx <= 0 || nz <= 0 || nx >= SIZE - 1 || nz >= SIZE - 1) continue;
+                if (solidAt(P, nx, nz, y) && solidAt(P, nx, nz, y + 1) && solidAt(P, nx, nz, y - 1)
+                        && solidAt(P, nx + d.getStepX(), nz + d.getStepZ(), y)
+                        && solidAt(P, nx + d.getClockWise().getStepX(), nz + d.getClockWise().getStepZ(), y)
+                        && solidAt(P, nx + d.getCounterClockWise().getStepX(), nz + d.getCounterClockWise().getStepZ(), y)) {
+                    P.sources.add(new int[]{nx, y, nz});
+                    P.features.add(new int[]{F_WATERFALL, x, z});
+                    done.add(new int[]{x, z});
+                    made++;
+                    break;
+                }
+            }
+        }
+        return made;
+    }
+
+    private static boolean solidAt(Plan P, int x, int z, int y) {
+        if (x < 0 || z < 0 || x >= SIZE || z >= SIZE) return true;
+        return y <= P.floorTop[x][z] || y > P.airTop[x][z];
+    }
+
+    // ------------------------------------------------------------------ the dark poolrooms (the lower level)
+
+    /**
+     * The dark poolrooms: one to three caverns in dark blue tile, fifteen blocks under the
+     * white poolrooms, with round pillars and deep dark pools, lit only by a few dim blue
+     * lamps. Each has a stairwell down from the white level (the tile turns dark blue on
+     * the way down).
+     */
+    private static void darkLevel(Plan P, RandomSource r) {
+        int dw = P.darkWalkway, c = HALF;
+        int zones = 1 + r.nextInt(3), placed = 0;
+        for (int tries = 0; placed < zones && tries < 60; tries++) {
+            double cx = 24 + r.nextInt(SIZE - 48), cz = 24 + r.nextInt(SIZE - 48), rad = 13 + r.nextInt(9);
+            if (Math.hypot(cx - c, cz - c) < rad + 14) continue;
+            boolean clash = false;
+            for (int x = (int) (cx - rad - 4); x <= cx + rad + 4 && !clash; x++)
+                for (int z = (int) (cz - rad - 4); z <= cz + rad + 4 && !clash; z++)
+                    if (x >= 0 && z >= 0 && x < SIZE && z < SIZE && P.dAir[x][z] > P.dFloor[x][z]) clash = true;
+            if (clash) continue;
+            for (int x = 1; x < SIZE - 1; x++)
+                for (int z = 1; z < SIZE - 1; z++)
+                    if (Math.hypot(x - cx, z - cz) < rad + noise(x, z) * 3) { P.dFloor[x][z] = dw; P.dAir[x][z] = dw + DARK_HEAD; }
+            // round pillars
+            for (int k = 0; k < (int) (rad * rad / 45); k++) {
+                double px = cx + (r.nextDouble() * 2 - 1) * rad * 0.8, pz = cz + (r.nextDouble() * 2 - 1) * rad * 0.8;
+                for (int x = (int) px - 2; x <= px + 2; x++)
+                    for (int z = (int) pz - 2; z <= pz + 2; z++)
+                        if (Math.hypot(x + 0.5 - px, z + 0.5 - pz) < 1.3 && P.dAir[x][z] > P.dFloor[x][z]) P.dAir[x][z] = P.dFloor[x][z];
+            }
+            // deep dark pools
+            for (int k = 0; k < 1 + r.nextInt(3); k++) {
+                double px = cx + (r.nextDouble() * 2 - 1) * rad * 0.5, pz = cz + (r.nextDouble() * 2 - 1) * rad * 0.5;
+                double rx = 3 + r.nextInt(5), rz = 3 + r.nextInt(5);
+                int depth = 2 + r.nextInt(4);
+                for (int x = (int) (px - rx - 1); x <= px + rx + 1; x++)
+                    for (int z = (int) (pz - rz - 1); z <= pz + rz + 1; z++) {
+                        if (x <= 0 || z <= 0 || x >= SIZE - 1 || z >= SIZE - 1) continue;
+                        double u = (x + 0.5 - px) / rx, v = (z + 0.5 - pz) / rz;
+                        if (u * u + v * v >= 1 || P.dAir[x][z] <= P.dFloor[x][z]) continue;
+                        P.dFloor[x][z] = Math.min(P.dFloor[x][z], dw - depth);
+                        P.dWater[x][z] = dw;
+                    }
+            }
+            // a few dim blue lamps
+            for (int x = (int) (cx - rad); x <= cx + rad; x += 6)
+                for (int z = (int) (cz - rad); z <= cz + rad; z += 6)
+                    if (x > 0 && z > 0 && x < SIZE - 1 && z < SIZE - 1 && P.dAir[x][z] > P.dFloor[x][z] + 2 && r.nextFloat() < 0.6f)
+                        P.darkLamps.add(new int[]{x, z});
+            if (stairwell(P, r, cx, cz, rad)) placed++;
+            else   // no way down to it: fill it back in
+                for (int x = 1; x < SIZE - 1; x++)
+                    for (int z = 1; z < SIZE - 1; z++)
+                        if (Math.hypot(x - cx, z - cz) < rad + 4) P.dAir[x][z] = P.dFloor[x][z] = P.dWater[x][z] = Integer.MIN_VALUE;
+            P.darkLamps.removeIf(l -> P.dAir[l[0]][l[1]] <= P.dFloor[l[0]][l[1]]);
+        }
+        P.darkZones = placed;
+    }
+
+    /**
+     * A straight stairwell, two wide, from the white walkway down fifteen steps into a dark
+     * cavern. Its top is an open stair pit in the white floor, kept dry and clear.
+     */
+    private static boolean stairwell(Plan P, RandomSource r, double cx, double cz, double rad) {
+        int pw = P.walkway, steps = DARK_DROP;
+        for (int attempt = 0; attempt < 40; attempt++) {
+            Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+            Direction side = dir.getClockWise();
+            double ang = r.nextDouble() * Math.PI * 2;
+            int ex = (int) (cx + Math.cos(ang) * rad * 0.45), ez = (int) (cz + Math.sin(ang) * rad * 0.45);
+            int sx = ex - dir.getStepX() * (steps + 1), sz = ez - dir.getStepZ() * (steps + 1);
+            boolean ok = true;
+            for (int k = -2; k <= steps + 2 && ok; k++)
+                for (int q = -1; q <= 2 && ok; q++) {
+                    int x = sx + dir.getStepX() * k + side.getStepX() * q, z = sz + dir.getStepZ() * k + side.getStepZ() * q;
+                    ok = x > 2 && z > 2 && x < SIZE - 3 && z < SIZE - 3 && Math.hypot(x - HALF, z - HALF) > STAIR_CLEAR + 3;
+                    if (ok && k >= steps && q >= 0 && q <= 1) ok = P.dAir[x][z] >= P.dFloor[x][z] + 3 && P.dWater[x][z] == Integer.MIN_VALUE;
+                }
+            if (!ok) continue;
+            // the approach and the open top of the stairwell: dry floor with headroom, kept that way
+            for (int k = -2; k <= 9; k++)
+                for (int q = -1; q <= 2; q++) {
+                    int x = sx + dir.getStepX() * k + side.getStepX() * q, z = sz + dir.getStepZ() * k + side.getStepZ() * q;
+                    P.reserved[x][z] = true;
+                    if (k <= 4) {
+                        P.floorTop[x][z] = pw;
+                        P.water[x][z] = Integer.MIN_VALUE;
+                        P.airTop[x][z] = Math.max(P.airTop[x][z], pw + 4);
+                    }
+                }
+            for (int k = 1; k <= steps; k++)
+                for (int q = 0; q <= 1; q++) {
+                    int x = sx + dir.getStepX() * k + side.getStepX() * q, z = sz + dir.getStepZ() * k + side.getStepZ() * q;
+                    int y = pw - k;
+                    P.carves.add(new int[]{x, z, y + 1, y + 4});
+                    P.stairs.add(new int[]{x, y, z, dir.getOpposite().ordinal(), 1});
+                }
+            P.stairwells++;
+            P.features.add(new int[]{F_STAIRWELL, sx, sz});
+            return true;
+        }
+        return false;
+    }
+
+    /** Drains: where a white pool lies over a dark one, a shaft in its floor pours a waterfall down into it. */
+    private static void drains(Plan P, RandomSource r) {
+        for (int x = 3; x < SIZE - 3; x++)
+            for (int z = 3; z < SIZE - 3; z++) {
+                if (P.dWater[x][z] == Integer.MIN_VALUE || P.water[x][z] != P.walkway || P.floorTop[x][z] >= P.walkway) continue;
+                if (P.reserved[x][z] || r.nextInt(6) != 0) continue;
+                final int fx = x, fz = z;
+                if (P.carves.stream().anyMatch(cv -> cv.length == 5 && Math.abs(cv[0] - fx) + Math.abs(cv[1] - fz) < 12)) continue;
+                P.carves.add(new int[]{x, z, P.dAir[x][z] + 1, P.floorTop[x][z], 1});
+                P.flows.add(new int[]{x, P.floorTop[x][z] + 1, z});
+                P.features.add(new int[]{F_DRAIN, x, z});
+                P.drains++;
+            }
+        // where no white pool lies over a dark one, make a small one there to drain
+        if (P.drains == 0)
+            for (int x = 3; x < SIZE - 3 && P.drains == 0; x++)
+                for (int z = 3; z < SIZE - 3 && P.drains == 0; z++) {
+                    if (P.dWater[x][z] == Integer.MIN_VALUE || !open(P, x, z) || P.reserved[x][z]) continue;
+                    boolean room = true;
+                    for (int dx = -2; dx <= 2 && room; dx++)
+                        for (int dz = -2; dz <= 2 && room; dz++) room = open(P, x + dx, z + dz) && !P.reserved[x + dx][z + dz];
+                    if (!room) continue;
+                    for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) sink(P, x + dx, z + dz, 2);
+                    P.carves.add(new int[]{x, z, P.dAir[x][z] + 1, P.floorTop[x][z], 1});
+                    P.flows.add(new int[]{x, P.floorTop[x][z] + 1, z});
+                    P.features.add(new int[]{F_DRAIN, x, z});
+                    P.drains++;
+                }
+    }
+
+    /** Steps winding down around the column    /** Steps winding down around the column, from the backrooms floor into the pool. */
     private static void spiral(Plan P, RandomSource r, int c) {
         int top = P.backroomsFloor, bottom = P.walkway - 1;
         int steps = top - bottom + 1;                            // 14
@@ -478,19 +836,23 @@ public final class PoolroomsGenerator {
         BlockState air = Blocks.AIR.defaultBlockState(), water = Blocks.WATER.defaultBlockState();
         BlockState panel = BackroomsMod.POOL_LIGHT.defaultBlockState(), lamp = BackroomsMod.POOL_LAMP.defaultBlockState();
         BlockState darkLamp = BackroomsMod.DARK_POOL_LAMP.defaultBlockState();
-        int bottom = P.walkway - 10, sealTop = P.backroomsFloor - 1;
+        int bottom = P.darkLevel ? P.darkWalkway - 8 : P.walkway - 10, sealTop = P.backroomsFloor - 1;
+        int blueBelow = P.walkway - 7;                       // the lower level, and the rock round it, is dark blue
         int c = HALF;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++) {
-                BlockState t = P.dark[x][z] ? dark : tile;
                 int ft = P.floorTop[x][z], at = P.airTop[x][z], wt = P.water[x][z];
+                int dft = P.dFloor[x][z], dat = P.dAir[x][z], dwt = P.dWater[x][z];
+                boolean darkRoom = dat > dft;
                 double dc = Math.hypot(x - c, z - c);
                 boolean hole = dc <= HOLE_R && dc > COLUMN_R;
                 for (int y = bottom; y <= sealTop; y++) {
+                    BlockState t = y <= blueBelow ? dark : tile;
                     BlockState s;
-                    if (y <= ft) s = t;
+                    if (darkRoom && y > dft && y <= dat) s = y <= dwt ? water : air;
+                    else if (y <= ft) s = y == ft && P.lane[x][z] ? dark : t;
                     else if (y <= at) s = y <= wt ? water : air;
                     else s = hole ? air : t;
                     set(level, p.set(P.x0 + x, y, P.z0 + z), s, flags);
@@ -505,10 +867,17 @@ public final class PoolroomsGenerator {
         // round arches, where the opening under them survived the rest of the plan
         for (int[] a : P.arches) {
             if (P.airTop[a[0]][a[2]] != a[5] || P.water[a[0]][a[2]] >= a[1] || Math.hypot(a[0] - c, a[2] - c) <= HOLE_R + 1) continue;
-            Block mat = P.dark[a[0]][a[2]] ? BackroomsMod.DARK_POOL_TILE : BackroomsMod.POOL_TILE;
+            Block mat = BackroomsMod.POOL_TILE;
             set(level, p.set(P.x0 + a[0], a[1], P.z0 + a[2]), BackroomsMod.arch(mat, ArchBlock.Shape.values()[a[3]]).defaultBlockState()
                     .setValue(ArchBlock.FACING, Direction.values()[a[4]]), flags);
         }
+
+        // the stairwells and drain shafts, the dark level's lamps, and the waterfall spouts
+        for (int[] cv : P.carves)
+            for (int y = cv[2]; y <= cv[3]; y++) set(level, p.set(P.x0 + cv[0], y, P.z0 + cv[1]), air, flags);
+        for (int[] l : P.darkLamps)
+            set(level, p.set(P.x0 + l[0], P.dAir[l[0]][l[1]], P.z0 + l[1]), darkLamp, flags);
+        for (int[] w : P.sources) set(level, p.set(P.x0 + w[0], w[1], P.z0 + w[2]), water, flags);
 
         poolFixtures(level, P, flags);
 
@@ -537,11 +906,14 @@ public final class PoolroomsGenerator {
                 }
         for (int[] s : P.stairs) {
             p.set(P.x0 + s[0], s[1], P.z0 + s[2]);
-            boolean wet = s[1] <= P.water[s[0]][s[2]];
+            boolean wet = s.length == 4 && s[1] <= P.water[s[0]][s[2]];   // only the spiral's steps stand in water
             set(level, p, BackroomsMod.POOL_TILE_STAIRS.defaultBlockState()
                     .setValue(StairBlock.FACING, Direction.values()[s[3]])
                     .setValue(BlockStateProperties.WATERLOGGED, wet), flags);
         }
+        // set the waterfalls, spills and drains running (everything else is still water, held in)
+        for (List<int[]> list : List.of(P.sources, P.flows))
+            for (int[] w : list) level.scheduleTick(new BlockPos(P.x0 + w[0], w[1], P.z0 + w[2]), net.minecraft.world.level.material.Fluids.WATER, 2);
     }
 
     private static void set(ServerLevel level, BlockPos pos, BlockState state, int flags) {
