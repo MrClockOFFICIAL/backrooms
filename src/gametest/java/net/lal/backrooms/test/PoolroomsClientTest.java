@@ -109,8 +109,13 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                             var below = lvl(s).getBlockState(q.below());
                             if (below.isSolidRender()) {                  // water standing on a floor
                                 loose++;
-                                if (loose <= 3) System.out.printf(Locale.ROOT, "[pool-test] water on a floor at local %d,%d (y %d)%n",
-                                        x + PoolroomsGenerator.HALF, z + PoolroomsGenerator.HALF, y);
+                                if (loose <= 3) {
+                                    int lx = x + PoolroomsGenerator.HALF, lz = z + PoolroomsGenerator.HALF;
+                                    StringBuilder near = new StringBuilder();
+                                    for (int[] ft : PoolroomsGenerator.lastPlan.features)
+                                        if (Math.abs(ft[1] - lx) + Math.abs(ft[2] - lz) < 16) near.append(" kind").append(ft[0]).append('@').append(ft[1]).append(',').append(ft[2]);
+                                    System.out.printf(Locale.ROOT, "[pool-test] water on a floor at local %d,%d (y %d); features near:%s%n", lx, lz, y, near);
+                                }
                             }
                             if (!st.getFluidState().isSource()) falling++;
                         }

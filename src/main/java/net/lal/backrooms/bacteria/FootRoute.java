@@ -32,6 +32,11 @@ final class FootRoute {
 
     /** The next spot to walk to on the way to {@code prey}, or null if there's no way through. */
     BlockPos next(ServerLevel level, Entity walker, Entity prey, int height) {
+        return next(level, walker, prey, height, LOOKAHEAD);
+    }
+
+    /** As {@link #next(ServerLevel, Entity, Entity, int)}, looking only {@code lookahead} steps ahead. */
+    BlockPos next(ServerLevel level, Entity walker, Entity prey, int height, int lookahead) {
         BlockPos p = LurkPointFinder.settle(level, prey.getBlockX(), prey.getBlockY(), prey.getBlockZ());
         if (p == null) return null;
         long now = level.getGameTime();
@@ -41,7 +46,7 @@ final class FootRoute {
         int i = index(w.getX(), w.getZ());
         if (i < 0 || dist[i] < 0) return null;
         int x = w.getX(), z = w.getZ(), d = dist[i];
-        for (int step = 0; step < LOOKAHEAD && d > 0; step++) {
+        for (int step = 0; step < lookahead && d > 0; step++) {
             int bestX = x, bestZ = z, bestD = d;
             for (Direction dir : Direction.Plane.HORIZONTAL) {
                 int j = index(x + dir.getStepX(), z + dir.getStepZ());

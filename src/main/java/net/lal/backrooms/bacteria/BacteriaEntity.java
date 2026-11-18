@@ -3,6 +3,7 @@ package net.lal.backrooms.bacteria;
 import net.lal.backrooms.FlickeringLightBlock;
 import net.lal.backrooms.LightPanelBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import java.util.EnumSet;
 
 import net.minecraft.network.chat.Component;
@@ -274,6 +275,9 @@ public class BacteriaEntity extends Monster {
         private final FootRoute route = new FootRoute();
         private int repath, cooldown;
         private LivingEntity last;
+        /** Getting unstuck: where it was a moment ago, and how many checks in a row it hasn't got anywhere. */
+        private net.minecraft.world.phys.Vec3 lastSpot;
+        private int stuckFor, stuckChecks;
 
         ChaseGoal(BacteriaEntity mob) {
             this.mob = mob;
@@ -324,6 +328,13 @@ public class BacteriaEntity extends Monster {
                 mob.doHurtTarget((ServerLevel) mob.level(), target);
                 cooldown = mob.variant().attackInterval;
             }
+            if (++stuckFor >= 40) {
+                stuckFor = 0;
+                boolean still = lastSpot != null && mob.position().distanceTo(lastSpot) < 1.0 && mob.distanceToSqr(target) > 9;
+                stuckChecks = still ? stuckChecks + 1 : 0;
+                lastSpot = mob.position();
+                if (still) repath = 0;
+            }
             if (--repath > 0) return;
             repath = 8 + mob.getRandom().nextInt(5);
             steer(target);
@@ -340,8 +351,15 @@ public class BacteriaEntity extends Monster {
                 nav.moveTo(direct, SPEED);
                 return;
             }
-            // the maze is in the way: walk the route, a short stretch at a time
-            BlockPos w = route.next((ServerLevel) mob.level(), mob, target, 3);
+            // the maze is in the way: walk the route, a short stretch at a time (a step at a time when stuck on a corner)
+            if (stuckChecks >= 3) {                                    // still stuck: shuffle sideways and try again
+                stuckChecks = 0;
+                route.reset();
+                Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(mob.getRandom());
+                nav.moveTo(mob.getX() + side.getStepX() * 2, mob.getY(), mob.getZ() + side.getStepZ() * 2, SPEED);
+                return;
+            }
+            BlockPos w = route.next((ServerLevel) mob.level(), mob, target, 3, stuckChecks > 0 ? 1 : 10);
             if (w != null && !w.equals(mob.blockPosition())) nav.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, SPEED);
             else if (direct != null) nav.moveTo(direct, SPEED);   // no way through: get as close as it can
         }

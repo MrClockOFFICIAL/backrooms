@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/mill_button_station"
+  },
+  "facing=east": {
+   "model": "backrooms:block/mill_button_station",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/mill_button_station",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/mill_button_station",
+   "y": 270
+  }
+ }
+}

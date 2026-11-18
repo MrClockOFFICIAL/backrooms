@@ -403,6 +403,7 @@ public final class BackroomsGenerator {
         int F = lower.origin.getY(), flags = Block.UPDATE_CLIENTS;
         Direction side = dir.getClockWise();
         BlockState wall = BackroomsMod.WALLPAPERS.get(lower.paperAt(x0, z0)).defaultBlockState();
+        BlockState board = BackroomsMod.BASEBOARDS.get(lower.paperAt(x0, z0)).defaultBlockState();   // walls on the floor get a baseboard
         BlockState step = BackroomsMod.LEVEL0_CARPET_STAIRS.defaultBlockState().setValue(StairBlock.FACING, dir);
         BlockState roof = BackroomsMod.LEVEL0_CEILING_TILE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
         java.util.function.BiFunction<Integer, Integer, BlockPos.MutableBlockPos> col = (k, q) -> new BlockPos.MutableBlockPos(
@@ -410,7 +411,7 @@ public final class BackroomsGenerator {
         for (int k = 1; k <= FLOOR_GAP; k++) {
             for (int q = 0; q <= 1; q++) {
                 BlockPos.MutableBlockPos p = col.apply(k, q);
-                for (int y = F + 1; y < F + k; y++) set(level, p.setY(y), wall, flags);
+                for (int y = F + 1; y < F + k; y++) set(level, p.setY(y), y == F + 1 ? board : wall, flags);
                 set(level, p.setY(F + k), step, flags);
                 for (int y = F + k + 1; y <= F + k + 4; y++) set(level, p.setY(y), air, flags);
                 if (k <= 10) set(level, p.setY(F + k + 5), k == 5 && q == 0 ? BackroomsMod.LEVEL0_LIGHT.defaultBlockState() : roof, flags);
@@ -418,13 +419,13 @@ public final class BackroomsGenerator {
             for (int q : new int[]{-1, 2}) {
                 BlockPos.MutableBlockPos p = col.apply(k, q);
                 int top = k <= 10 ? F + k + 5 : F + FLOOR_GAP + 4;
-                for (int y = F + 1; y <= top; y++) set(level, p.setY(y), wall, flags);
+                for (int y = F + 1; y <= top; y++) set(level, p.setY(y), y == F + 1 ? board : wall, flags);
             }
         }
         // the landing on the upper floor: a wall across the far side of the stairwell's opening
         for (int q = -1; q <= 2; q++) {
             BlockPos.MutableBlockPos p = col.apply(11, q);
-            for (int y = F + FLOOR_GAP + 1; y <= F + FLOOR_GAP + 4; y++) set(level, p.setY(y), wall, flags);
+            for (int y = F + FLOOR_GAP + 1; y <= F + FLOOR_GAP + 4; y++) set(level, p.setY(y), y == F + FLOOR_GAP + 1 ? board : wall, flags);
         }
     }
 

@@ -239,6 +239,36 @@ public final class BackroomsMod implements ModInitializer {
             indestructible(MapColor.COLOR_ORANGE, SoundType.METAL).noOcclusion());
     public static final Block MILL_DUCT = register("mill_duct", p -> new net.lal.backrooms.mill.PipeBlock(p, 5),
             indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    /** Steel pipe painted safety yellow: stair railings and supports. */
+    public static final Block YELLOW_PIPE = register("mill_yellow_pipe", p -> new net.lal.backrooms.mill.PipeBlock(p, 1.5),
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
+    /** Wall blocks with a trim band: a dark kick plate along the bottom of the walls, a painted band along the top. */
+    public static final Block MILL_CONCRETE_BASE = register("mill_concrete_base", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block MILL_CONCRETE_TOP = register("mill_concrete_top", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block MILL_BRICK_TOP = register("mill_brick_top", Block::new, indestructible(MapColor.COLOR_RED, SoundType.STONE));
+    /** A big corrugated sliding door on a rail, and the rail. */
+    public static final Block SLIDING_DOOR = register("mill_sliding_door", net.lal.backrooms.mill.SlidingDoorBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block DOOR_RAIL = register("mill_door_rail", net.lal.backrooms.mill.DoorRailBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().noCollision());
+    /** Torn red warning tape lying on the floor by an asbestos area's door. */
+    public static final Block FALLEN_TAPE = register("mill_fallen_tape", net.lal.backrooms.mill.DebrisBlock::new,
+            indestructible(MapColor.COLOR_RED, SoundType.WOOL).noOcclusion().noCollision());
+    /** The invisible, fibre-filled air of an asbestos area. */
+    public static final Block ASBESTOS_AIR = register("asbestos_air", net.lal.backrooms.mill.AsbestosAirBlock::new,
+            indestructible(MapColor.NONE, SoundType.WOOL).noOcclusion().noCollision());
+    /** Steel trim in the doorways. */
+    public static final Block DOOR_TRIM = register("mill_door_trim", net.lal.backrooms.mill.DoorTrimBlock::new,
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion().noCollision());
+    /** An abandoned industrial lamp: most dead, a few dimly lit. */
+    public static final Block INDUSTRIAL_LAMP = register("mill_industrial_lamp", net.lal.backrooms.mill.IndustrialLampBlock::new,
+            indestructible(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion().noCollision()
+                    .lightLevel(s -> s.getValue(net.lal.backrooms.mill.IndustrialLampBlock.LIT) ? 7 : 0)
+                    .emissiveRendering(s -> s.getValue(net.lal.backrooms.mill.IndustrialLampBlock.LIT)));
+    /** Fisher Mill's Disease: caught in the asbestos areas, 1 HP every 10 seconds. */
+    public static final net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> FISHER_MILLS_DISEASE = Registry.registerForHolder(
+            net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(MOD_ID, "fisher_mills_disease"),
+            new net.lal.backrooms.mill.FisherMillsDisease());
     /** The mill's machinery, by kind (rusted, none of it works). */
     public static final java.util.Map<net.lal.backrooms.mill.MachineBlock.Kind, Block> MACHINES = new java.util.EnumMap<>(net.lal.backrooms.mill.MachineBlock.Kind.class);
     static {
@@ -339,7 +369,8 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
             for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
-                    MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT)) output.accept(b.asItem());
+                    MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT, YELLOW_PIPE, MILL_CONCRETE_BASE, MILL_CONCRETE_TOP, MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,
+                    FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP)) output.accept(b.asItem());
             for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
             for (Block b : MACHINES.values()) output.accept(b.asItem());
         });

@@ -54,17 +54,45 @@ public class MachineBlock extends HorizontalDirectionalBlock {
         SHELF(true, new double[][]{{0, 0, 2, 16, 16, 14}}),
         CRATE(true, new double[][]{{1, 0, 1, 15, 14, 15}}),
         DRUM(true, new double[][]{{2.5, 0, 2.5, 13.5, 15, 13.5}}),
-        SACKS(true, new double[][]{{0, 0, 0, 16, 8, 16}});
+        SACKS(true, new double[][]{{0, 0, 0, 16, 8, 16}}),
+        PIPE_SHELF(true, new double[][]{{0, 0, 2, 16, 16, 14}}),
+        // offices, control rooms, the utility rooms
+        DESK(true, new double[][]{{0, 0, 1, 16, 12, 15}}),
+        FILING_CABINET(true, new double[][]{{2, 0, 3, 14, 16, 14}}),
+        CHAIR(true, new double[][]{{3, 0, 3, 13, 9, 13}, {3, 9, 11, 13, 16, 13}}),
+        CONTROL_DESK(new double[][]{{0, 0, 2, 16, 14, 16}}),
+        BOILER(new double[][]{{1, 0, 1, 15, 16, 15}}),
+        VALVE(new double[][]{{6, 0, 6, 10, 10, 10}, {3, 9, 7, 13, 11, 9}}),
+        FORKLIFT(new double[][]{{1, 0, 1, 15, 16, 15}}),
+        FORKLIFT_MAST(new double[][]{{2, 0, 12, 14, 16, 16}, {3, 0, 0, 13, 2, 12}}),
+        // things on the walls (mounted {@code wallY} blocks above the floor, back against the wall)
+        OUTLET(1, new double[][]{{5, 3, 14, 11, 10, 16}, {7, 10, 15, 9, 16, 16}}),
+        CLOCK(3, new double[][]{{3, 3, 15, 13, 13, 16}}),
+        LEVER_BOX(2, new double[][]{{4, 2, 12, 12, 13, 16}}),
+        BUTTON_STATION(2, new double[][]{{5, 3, 13, 11, 13, 16}}),
+        WALL_SHELF(2, new double[][]{{0, 6, 9, 16, 12, 16}}),
+        CALENDAR(2, new double[][]{{3, 1, 15.5, 13, 15, 16}});
 
         final double[][] boxes;     // facing north
         public final boolean storage;
+        /** For things hung on a wall: how far up (blocks above the floor); 0 for things that stand on the floor. */
+        public final int wallY;
 
         Kind(double[][] boxes) {
-            this(false, boxes);
+            this(false, 0, boxes);
         }
 
         Kind(boolean storage, double[][] boxes) {
+            this(storage, 0, boxes);
+        }
+
+        Kind(int wallY, double[][] boxes) {
+            this(false, wallY, boxes);
+        }
+
+        Kind(boolean storage, int wallY, double[][] boxes) {
             this.storage = storage;
+            this.wallY = wallY;
             this.boxes = boxes;
         }
     }
@@ -119,7 +147,18 @@ public class MachineBlock extends HorizontalDirectionalBlock {
         if (level instanceof ServerLevel server) {
             RandomSource r = server.getRandom();
             server.playSound(null, pos, kind.storage ? SoundEvents.WOOD_HIT : SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.8f, 0.5f + r.nextFloat() * 0.2f);
-            String[] lines = kind.storage ? JUNK : NOTHING;
+            String[] lines = switch (kind) {
+                case CLOCK -> new String[]{"The clock stopped at 4:17. A long time ago.", "The hands don't move."};
+                case CALENDAR -> new String[]{"MARCH 1949. Nobody turned the page.", "Someone circled the 18th."};
+                case LEVER_BOX -> new String[]{"The lever is rusted in the OFF position.", "It won't move an inch."};
+                case BUTTON_STATION -> new String[]{"You press START. Nothing.", "You press STOP. Nothing."};
+                case OUTLET -> new String[]{"Dead. Nothing's been plugged in here in years."};
+                case FORKLIFT, FORKLIFT_MAST -> new String[]{"The tyres are flat and the controls are rusted solid.", "No key. It's not going anywhere."};
+                case DESK, FILING_CABINET -> new String[]{"The drawers are stuck. Old paper inside, too damp to read.", "Empty, apart from mouse droppings."};
+                case CHAIR -> new String[]{"The seat's split. You don't want to sit on it."};
+                case VALVE -> new String[]{"The wheel won't turn.", "It's seized shut."};
+                default -> kind.storage ? JUNK : NOTHING;
+            };
             player.sendOverlayMessage(Component.literal(lines[r.nextInt(lines.length)]));
         }
         return InteractionResult.SUCCESS;

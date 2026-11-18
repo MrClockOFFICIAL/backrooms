@@ -599,6 +599,12 @@ public final class PoolroomsGenerator {
                 if (a == a0 + len || b == b0 - 1 || b == b1 + 1) continue;   // a walkway round it
                 sink(P, q[0], q[1], 3);
             }
+        // and keep it: nothing built later may fill in the pool the water falls into
+        for (int a = a0; a <= a0 + len; a++)
+            for (int b = b0 - 1; b <= b1 + 1; b++) {
+                int[] q = at.apply(a, b);
+                P.reserved[q[0]][q[1]] = true;
+            }
         P.cascades++;
         int[] spill = at.apply(a0 + bw + 2, mid);
         P.features.add(new int[]{F_CASCADE, spill[0], spill[1]});
@@ -777,7 +783,8 @@ public final class PoolroomsGenerator {
             for (int k = -2; k <= steps + 2 && ok; k++)
                 for (int q = -1; q <= 2 && ok; q++) {
                     int x = sx + dir.getStepX() * k + side.getStepX() * q, z = sz + dir.getStepZ() * k + side.getStepZ() * q;
-                    ok = x > 2 && z > 2 && x < SIZE - 3 && z < SIZE - 3 && Math.hypot(x - HALF, z - HALF) > STAIR_CLEAR + 3;
+                    ok = x > 2 && z > 2 && x < SIZE - 3 && z < SIZE - 3 && Math.hypot(x - HALF, z - HALF) > STAIR_CLEAR + 3
+                            && P.water[x][z] == Integer.MIN_VALUE;                // not across a pool, or where a spill lands
                     if (ok && k >= steps && q >= 0 && q <= 1) ok = P.dAir[x][z] >= P.dFloor[x][z] + 3 && P.dWater[x][z] == Integer.MIN_VALUE;
                 }
             // past the dry top, the tunnel runs under the white level: no pool over it or beside it, or it drains down the stairs

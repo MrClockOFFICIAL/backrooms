@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "backrooms:block/mill_industrial_lamp_off"
+  },
+  "lit=true": {
+   "model": "backrooms:block/mill_industrial_lamp_on"
+  }
+ }
+}
