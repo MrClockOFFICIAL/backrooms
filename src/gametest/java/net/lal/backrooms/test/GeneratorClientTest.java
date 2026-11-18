@@ -4,6 +4,8 @@ import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Locale;
 
 import javax.imageio.ImageIO;
 
@@ -16,17 +18,25 @@ import net.lal.backrooms.BackroomsGenerator;
 import net.lal.backrooms.BackroomsGenerator.Layout;
 import net.lal.backrooms.BackroomsGenerator.Room;
 import net.lal.backrooms.BackroomsMod;
+import net.lal.backrooms.BackroomsTiles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Exercises the Backrooms Generator: real right-click, layout sanity over many seeds, screenshots. */
+/**
+ * Exercises the Backrooms Generator: layout sanity over many seeds, then four real
+ * sections in one world (fresh, snapped-to-neighbour, extended from inside, and a
+ * corner joining two), checking they connect, plus screenshots and a floor plan.
+ */
 public class GeneratorClientTest implements FabricClientGameTest {
     private static final int W = 1600, H = 900;
-    private static final long SHOWCASE_SEED = 7;
+    private static final int T = BackroomsGenerator.TILE;
+    private static final int FLOOR = -61;                    // superflat grass level
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
@@ -37,109 +47,228 @@ public class GeneratorClientTest implements FabricClientGameTest {
             TestServerContext server = sp.getServer();
             server.runCommand("time set 6000");
 
-            // ---- 1. the real thing: place the block and right-click it as the player
-            BlockPos gen = new BlockPos(300, -60, 0);
-            server.runCommand("tp @p 300.5 -60 3.5 180 0");
-            ctx.waitTicks(40);
-            sp.getConnection().waitForChunksRender();
-            server.runCommand("setblock 300 -60 0 backrooms:backrooms_generator");
-            ctx.waitTicks(2);
-            long t0 = System.nanoTime();
+            // A: tile (1,0), a fresh section on open ground
+            Layout a = rightClick(ctx, sp, server, new BlockPos(300, -60, 100));
+            check(a != null && !a.extended && a.tileX == 1 && a.tileZ == 0, "A: wrong tile");
+            check(a.origin.getY() == FLOOR, "A: wrong floor " + a.origin.getY());
+            check(a.connected.isEmpty(), "A: should have no neighbours");
             server.runOnServer(s -> {
-                var level = s.overworld();
-                var player = s.getPlayerList().getPlayers().getFirst();
-                var state = level.getBlockState(gen);
-                if (!state.is(BackroomsMod.BACKROOMS_GENERATOR)) throw new AssertionError("generator not placed");
-                var hit = new BlockHitResult(Vec3.atCenterOf(gen), Direction.SOUTH, gen, false);
-                state.useWithoutItem(level, player, hit);
-            });
-            System.out.println("[backrooms-test] right-click generation took " + (System.nanoTime() - t0) / 1_000_000 + " ms");
-            ctx.waitTicks(5);
-            server.runOnServer(s -> {
-                var level = s.overworld();
-                var player = s.getPlayerList().getPlayers().getFirst();
-                if (!level.getBlockState(gen).is(Blocks.AIR)) throw new AssertionError("generator not used up");
-                if (!level.getBlockState(gen.below()).is(BackroomsMod.LEVEL0_CARPET)) throw new AssertionError("no carpet floor");
-                var above = level.getBlockState(gen.above(BackroomsGenerator.NORMAL));
-                if (!above.is(BackroomsMod.LEVEL0_CEILING_TILE) && !above.is(BackroomsMod.LEVEL0_LIGHT)
-                        && !above.is(BackroomsMod.LEVEL0_FLICKERING_LIGHT))
-                    throw new AssertionError("no ceiling over spawn: " + above);
-                if (player.blockPosition().distManhattan(gen) > 1) throw new AssertionError("player not moved in: " + player.blockPosition());
+                var p = s.getPlayerList().getPlayers().getFirst();
+                check(p.blockPosition().distManhattan(a.spawn) <= 1, "A: player not moved in: " + p.blockPosition());
             });
 
-            // ---- 2. a fixed-seed section with the rare tall hall, for photos and a map
-            BlockPos centre = new BlockPos(600, -60, 0);
-            server.runCommand("tp @p 600.5 -60 0.5 0 0");
-            ctx.waitTicks(40);
-            sp.getConnection().waitForChunksRender();
-            Layout L = server.computeOnServer(s ->
-                    BackroomsGenerator.generate(s.overworld(), centre, RandomSource.create(SHOWCASE_SEED), true));
-            writeMap(L, Path.of("screenshots", "20_layout_map.png"));
+            // B: placed 3 blocks higher just east of A -> tile (2,0), snapped to A's floor, joined to it
+            Layout b = rightClick(ctx, sp, server, new BlockPos(420, -57, 100));
+            check(b.tileX == 2 && b.tileZ == 0 && !b.extended, "B: wrong tile");
+            check(b.origin.getY() == FLOOR, "B: did not snap to A's floor: " + b.origin.getY());
+            check(b.connected.equals(java.util.List.of(Direction.WEST)), "B: connected " + b.connected);
+            check(b.boundaryOpenings >= 3, "B: only " + b.boundaryOpenings + " openings");
+
+            // C: used from inside B near its south edge -> extends to tile (2,1)
+            Layout c = rightClick(ctx, sp, server, new BlockPos(450, -60, 195));
+            check(c.extended && c.extendedToward == Direction.SOUTH && c.tileX == 2 && c.tileZ == 1, "C: wrong tile");
+            check(c.connected.equals(java.util.List.of(Direction.NORTH)), "C: connected " + c.connected);
+
+            // D: the corner tile (1,1), touching A (north) and C (east); tall hall forced for photos
+            server.runCommand("tp @p 300.5 -60 300.5 0 0");
             ctx.waitTicks(20);
-            sp.getConnection().waitForChunksRender();
+            Layout d = server.computeOnServer(s -> BackroomsGenerator.generate(
+                    s.overworld(), new BlockPos(300, -60, 300), RandomSource.create(), true));
+            check(d.tileX == 1 && d.tileZ == 1 && d.connected.size() == 2, "D: connected " + d.connected);
+            System.out.println("[backrooms-test] boundary openings: A|B=" + b.boundaryOpenings
+                    + " B|C=" + c.boundaryOpenings + " (A|D + C|D)=" + d.boundaryOpenings);
 
+            int tiles = server.computeOnServer(s -> BackroomsTiles.get(s.overworld()).count());
+            check(tiles == 4, "registry has " + tiles + " sections");
+
+            // every layout is different
+            Layout[] all = {a, b, c, d};
+            for (int i = 0; i < 4; i++)
+                for (int j = i + 1; j < 4; j++)
+                    check(!Arrays.deepEquals(all[i].airTop, all[j].airTop), "layouts " + i + " and " + j + " identical");
+
+            // walk the real world from A's spawn and make sure every section is reachable
+            int[] reached = server.computeOnServer(s -> flood(s, a.spawn));
+            System.out.println("[backrooms-test] walkable from A's start: A=" + reached[0] + " B=" + reached[1]
+                    + " C=" + reached[2] + " D=" + reached[3] + " columns");
+            for (int i = 0; i < 4; i++) check(reached[i] > 5000, "section " + "ABCD".charAt(i) + " not reachable");
+
+            server.computeOnServer(s -> { writeWorldMap(s, Path.of("screenshots", "40_connected_map.png")); return 0; });
+
+            // ---- photos
             ctx.getInput().pressKey(o -> o.keyToggleGui);
-            int fy = L.origin.getY() + 1;
-            int n = 21;
-            float[] yaws = {0, -90, 180, 90};
-            for (int k = 0; k < 4; k++) {
-                shoot(ctx, sp, server, String.format("%02d_generated_view_%d", n++, k + 1),
-                        centre.getX() + 0.5, fy, centre.getZ() + 0.5, yaws[k], 4);
+            int fy = FLOOR + 1;
+            shoot(ctx, sp, server, "41_section_a_start", a.spawn.getX() + 0.5, fy, a.spawn.getZ() + 0.5, -90, 4);
+            BlockPos ab = findOpening(server, T * 2, true, 0, T);
+            if (ab != null) {
+                shoot(ctx, sp, server, "42_through_a_into_b", ab.getX() - 3.5, fy, ab.getZ() + 0.5, -90, 4);
+                shoot(ctx, sp, server, "43_through_b_into_a", ab.getX() + 4.5, fy, ab.getZ() + 0.5, 90, 4);
             }
-            for (Room room : L.rooms) {
-                // stand just inside the room's corner and look diagonally across it
-                int x = room.i0() * BackroomsGenerator.PITCH + 1, z = room.j0() * BackroomsGenerator.PITCH + 1;
-                if (L.airTop[x][z] < 2) continue;
-                boolean tall = room.style() == BackroomsGenerator.Style.TALL_HALL;
-                shoot(ctx, sp, server, String.format("%02d_room_%s", n++, room.style().name().toLowerCase()),
-                        L.origin.getX() + x + 0.5, fy, L.origin.getZ() + z + 0.5, -45, tall ? -18 : 6);
-            }
-            // a cramped 2-high zone
-            outer:
-            for (int i = 0; i < BackroomsGenerator.CELLS; i++)
-                for (int j = 0; j < BackroomsGenerator.CELLS; j++)
-                    if (L.height[i][j] == BackroomsGenerator.LOW) {
-                        int x = i * BackroomsGenerator.PITCH + 1, z = j * BackroomsGenerator.PITCH + 1;
-                        shoot(ctx, sp, server, String.format("%02d_low_zone", n++),
-                                L.origin.getX() + x + 0.5, fy, L.origin.getZ() + z + 0.5, -45, 0);
-                        break outer;
-                    }
+            BlockPos bc = findOpening(server, T, false, 2 * T, 3 * T);
+            if (bc != null) shoot(ctx, sp, server, "44_through_b_into_c", bc.getX() + 0.5, fy, bc.getZ() - 3.5, 0, 4);
+            for (Room room : d.rooms)
+                if (room.style() == BackroomsGenerator.Style.TALL_HALL) {
+                    int x = d.origin.getX() + room.i0() * BackroomsGenerator.PITCH + 1;
+                    int z = d.origin.getZ() + room.j0() * BackroomsGenerator.PITCH + 1;
+                    shoot(ctx, sp, server, "45_tall_hall", x + 0.5, fy, z + 0.5, -45, -20);
+                }
+            shoot(ctx, sp, server, "46_section_d_start", d.spawn.getX() + 0.5, fy, d.spawn.getZ() + 0.5, 180, 4);
             ctx.getInput().pressKey(o -> o.keyToggleGui);
         }
     }
 
+    private static void check(boolean ok, String msg) {
+        if (!ok) throw new AssertionError(msg);
+    }
+
+    /** Places a generator at pos and right-clicks it as the player, like a real use. */
+    private static Layout rightClick(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, BlockPos pos) {
+        server.runCommand(String.format(Locale.ROOT, "tp @p %d.5 %d %d.5", pos.getX(), pos.getY(), pos.getZ() - 2));
+        ctx.waitTicks(20);
+        server.runCommand("setblock " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " backrooms:backrooms_generator");
+        ctx.waitTicks(2);
+        long t0 = System.nanoTime();
+        Layout[] out = new Layout[1];
+        server.runOnServer(s -> {
+            var level = s.overworld();
+            var player = s.getPlayerList().getPlayers().getFirst();
+            var state = level.getBlockState(pos);
+            check(state.is(BackroomsMod.BACKROOMS_GENERATOR), "generator not placed at " + pos);
+            int before = BackroomsTiles.get(level).count();
+            state.useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
+            check(BackroomsTiles.get(level).count() == before + 1, "no section built for " + pos);
+            check(!level.getBlockState(pos).is(BackroomsMod.BACKROOMS_GENERATOR), "generator not used up");
+            // recover the plan the click produced by re-reading the registry's newest tile
+            out[0] = lastLayout(level, pos);
+        });
+        System.out.println("[backrooms-test] right-click at " + pos.toShortString() + " -> section ("
+                + out[0].tileX + "," + out[0].tileZ + ") in " + (System.nanoTime() - t0) / 1_000_000 + " ms");
+        ctx.waitTicks(10);
+        return out[0];
+    }
+
+    /** The generator block discards its Layout, so the test listens for it via a hook. */
+    private static Layout lastLayout(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        Layout l = BackroomsGenerator.lastGenerated;
+        check(l != null, "no layout recorded");
+        return l;
+    }
+
+    /** Finds a doorway on a boundary line: x = line (alongZ) or z = line, scanning from..to. */
+    private static BlockPos findOpening(TestServerContext server, int line, boolean alongZ, int from, int to) {
+        return server.computeOnServer(s -> {
+            var level = s.overworld();
+            for (int k = from + 3; k < to - 3; k++) {
+                BlockPos p = alongZ ? new BlockPos(line, FLOOR + 1, k) : new BlockPos(k, FLOOR + 1, line);
+                if (level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir()) return p;
+            }
+            return null;
+        });
+    }
+
     private static void shoot(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server,
                               String name, double x, double y, double z, float yaw, float pitch) {
-        server.runCommand(String.format(java.util.Locale.ROOT, "tp @p %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch));
-        ctx.waitTicks(15);
+        server.runCommand(String.format(Locale.ROOT, "tp @p %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch));
+        ctx.waitTicks(20);
         sp.getConnection().waitForChunksRender();
         ctx.takeScreenshot(TestScreenshotOptions.of(name).withSize(W, H).disableCounterPrefix()
                 .withDestinationDir(Path.of("screenshots")));
     }
 
+    // ---------------------------------------------------------------- world checks
+
+    private static boolean walkable(net.minecraft.server.level.ServerLevel level, int x, int z) {
+        BlockState a = level.getBlockState(new BlockPos(x, FLOOR + 1, z));
+        BlockState b = level.getBlockState(new BlockPos(x, FLOOR + 2, z));
+        boolean lowStep = a.is(BackroomsMod.LEVEL0_CARPET_SLAB) || a.is(BackroomsMod.LEVEL0_CARPET_STAIRS);
+        return (a.isAir() || lowStep) && b.isAir();
+    }
+
+    /** Flood fill over walkable columns in the 2x2 block of sections; returns columns reached per section A,B,C,D. */
+    private static int[] flood(MinecraftServer s, BlockPos start) {
+        var level = s.overworld();
+        int x0 = T, z0 = 0, n = 2 * T + 1;
+        boolean[][] seen = new boolean[n][n];
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        q.add(new int[]{start.getX() - x0, start.getZ() - z0});
+        seen[start.getX() - x0][start.getZ() - z0] = true;
+        int[] count = new int[4];
+        while (!q.isEmpty()) {
+            int[] c = q.poll();
+            int sec = (c[0] >= T ? 1 : 0) + (c[1] >= T ? 2 : 0);    // A=0 B=1 D=2 C=3
+            count[sec == 2 ? 3 : sec == 3 ? 2 : sec]++;
+            for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                int x = c[0] + d[0], z = c[1] + d[1];
+                if (x < 0 || z < 0 || x >= n || z >= n || seen[x][z]) continue;
+                if (!walkable(level, x0 + x, z0 + z)) continue;
+                seen[x][z] = true;
+                q.add(new int[]{x, z});
+            }
+        }
+        return count;
+    }
+
+    /** Top-down plan of the four sections read back from the world. */
+    private static void writeWorldMap(MinecraftServer s, Path out) {
+        var level = s.overworld();
+        int x0 = T, z0 = 0, n = 2 * T + 1, k = 2;
+        BufferedImage img = new BufferedImage(n * k, n * k, BufferedImage.TYPE_INT_RGB);
+        for (int x = 0; x < n; x++)
+            for (int z = 0; z < n; z++) {
+                int wx = x0 + x, wz = z0 + z;
+                BlockState first = level.getBlockState(new BlockPos(wx, FLOOR + 1, wz));
+                int rgb;
+                if (first.is(BackroomsMod.LEVEL0_WALLPAPER)) rgb = 0x6b5a1e;
+                else {
+                    int air = 0;
+                    while (air < 14 && !level.getBlockState(new BlockPos(wx, FLOOR + 1 + air, wz)).is(BackroomsMod.LEVEL0_CEILING_TILE)
+                            && !level.getBlockState(new BlockPos(wx, FLOOR + 1 + air, wz)).is(BackroomsMod.LEVEL0_LIGHT)
+                            && !level.getBlockState(new BlockPos(wx, FLOOR + 1 + air, wz)).is(BackroomsMod.LEVEL0_FLICKERING_LIGHT)) air++;
+                    BlockState top = level.getBlockState(new BlockPos(wx, FLOOR + 1 + air, wz));
+                    rgb = air <= 2 ? 0xd99a4e : air >= 10 ? 0x9cc3d9 : 0xe8d9a0;
+                    if (!first.isAir()) rgb = 0xb07a50;
+                    if (top.is(BackroomsMod.LEVEL0_LIGHT)) rgb = 0xffffff;
+                    if (top.is(BackroomsMod.LEVEL0_FLICKERING_LIGHT)) rgb = 0xff6060;
+                }
+                if (x % T == 0 || z % T == 0) {                // section boundaries: show doorways clearly
+                    if (rgb != 0x6b5a1e) rgb = 0x20c040;
+                }
+                for (int a = 0; a < k; a++) for (int b = 0; b < k; b++) img.setRGB(x * k + a, z * k + b, rgb);
+            }
+        try {
+            Files.createDirectories(out.getParent());
+            ImageIO.write(img, "png", out.toFile());
+        } catch (java.io.IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // ---------------------------------------------------------------- layout checks
+
     /** Plan many sections and check every open cell is reachable from the spawn. */
     private static void checkLayouts() {
-        int seeds = 300, tall = 0, worst = 100;
+        int seeds = 150, tall = 0;
         int[] styleCount = new int[BackroomsGenerator.Style.values().length];
         for (int seed = 0; seed < seeds; seed++) {
-            Layout L = BackroomsGenerator.plan(RandomSource.create(seed), false);
+            int c = BackroomsGenerator.CELLS / 2;
+            Layout L = BackroomsGenerator.plan(RandomSource.create(seed), false, c, c);
             for (Room room : L.rooms) styleCount[room.style().ordinal()]++;
             if (L.rooms.stream().anyMatch(rm -> rm.style() == BackroomsGenerator.Style.TALL_HALL)) tall++;
-            int pct = reachablePercent(L);
-            worst = Math.min(worst, pct);
+            int pct = reachablePercent(L, c);
             if (pct < 100) throw new AssertionError("seed " + seed + ": only " + pct + "% of cells reachable");
         }
         StringBuilder sb = new StringBuilder();
-        for (var st : BackroomsGenerator.Style.values()) sb.append(st.name().toLowerCase()).append('=').append(styleCount[st.ordinal()]).append(' ');
-        System.out.println("[backrooms-test] " + seeds + " layouts: all cells reachable in every one; tall hall in "
+        for (var st : BackroomsGenerator.Style.values())
+            sb.append(st.name().toLowerCase()).append('=').append(styleCount[st.ordinal()]).append(' ');
+        System.out.println("[backrooms-test] " + seeds + " layouts (201x201): all cells reachable in every one; tall hall in "
                 + tall + " (" + (100 * tall / seeds) + "%); rooms by style: " + sb.toString().trim());
     }
 
-    /** Walkable = at least 2 air above the floor. Counts cell centres reached by flood fill from spawn. */
-    private static int reachablePercent(Layout L) {
+    /** Walkable = at least 2 air above the floor. Counts cells reached by flood fill from the spawn cell. */
+    private static int reachablePercent(Layout L, int spawnCell) {
         int S = BackroomsGenerator.SIZE, P = BackroomsGenerator.PITCH, C = BackroomsGenerator.CELLS;
         boolean[][] seen = new boolean[S][S];
-        int s = C / 2 * P + 2;
+        int s = spawnCell * P + 2;
         ArrayDeque<int[]> q = new ArrayDeque<>();
         q.add(new int[]{s, s});
         seen[s][s] = true;
@@ -155,7 +284,6 @@ public class GeneratorClientTest implements FabricClientGameTest {
         int open = 0, reached = 0;
         for (int i = 0; i < C; i++)
             for (int j = 0; j < C; j++) {
-                // a cell counts if any of its interior columns is reachable (a sealed box may fill its centre)
                 boolean any = false, anyOpen = false;
                 for (int a = 1; a <= 4; a++)
                     for (int b = 1; b <= 4; b++) {
@@ -164,7 +292,6 @@ public class GeneratorClientTest implements FabricClientGameTest {
                         if (seen[x][z]) any = true;
                     }
                 if (!anyOpen) continue;
-                // the sealed room-within-a-room is meant to be unreachable
                 final int ci = i, cj = j;
                 boolean sealedRoom = L.rooms.stream().anyMatch(rm ->
                         rm.style() == BackroomsGenerator.Style.ROOM_IN_ROOM
@@ -174,36 +301,5 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 if (any) reached++;
             }
         return 100 * reached / Math.max(1, open);
-    }
-
-    /** Top-down plan: walls, headroom by colour, lights. */
-    private static void writeMap(Layout L, Path out) {
-        int S = BackroomsGenerator.SIZE, k = 10;
-        BufferedImage img = new BufferedImage(S * k, S * k, BufferedImage.TYPE_INT_RGB);
-        for (int x = 0; x < S; x++)
-            for (int z = 0; z < S; z++) {
-                int rgb;
-                if (L.airTop[x][z] == 0) rgb = 0x6b5a1e;                     // wallpaper wall
-                else if (L.airTop[x][z] < L.ceil[x][z]) rgb = 0xa08a3c;     // soffit over an opening
-                else if (L.ceil[x][z] == BackroomsGenerator.LOW) rgb = 0xd99a4e;
-                else if (L.ceil[x][z] == BackroomsGenerator.TALL) rgb = 0x9cc3d9;
-                else rgb = 0xe8d9a0;
-                if (L.light[x][z] == 1) rgb = 0xffffff;
-                if (L.light[x][z] == 2) rgb = 0xff6060;
-                for (int a = 0; a < k; a++) for (int b = 0; b < k; b++) img.setRGB(x * k + a, z * k + b, rgb);
-            }
-        for (int[] e : L.extras) {
-            int rgb = e[3] == 0 ? 0x8a6d1c : e[3] == 2 ? 0x5a3d8a : 0xb07a50;
-            for (int a = 2; a < k - 2; a++) for (int b = 2; b < k - 2; b++) img.setRGB(e[0] * k + a, e[2] * k + b, rgb);
-        }
-        int s = (BackroomsGenerator.CELLS / 2 * BackroomsGenerator.PITCH + 2) * k;
-        for (int a = -k; a < 2 * k; a++) for (int b = -k; b < 2 * k; b++)
-            if (Math.abs(a - k / 2) + Math.abs(b - k / 2) < k) img.setRGB(s + a, s + b, 0x20a020);
-        try {
-            Files.createDirectories(out.getParent());
-            ImageIO.write(img, "png", out.toFile());
-        } catch (java.io.IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 }

@@ -12,9 +12,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Backrooms Generator: place it, then right-click it. It builds a 66x66 section of
- * Level 0 around itself (see {@link BackroomsGenerator}), is used up in the
- * process, and drops the player into the middle of it.
+ * Backrooms Generator: place it, then right-click it. Outside the backrooms it builds
+ * the 201x201 section it stands in (joined to any neighbouring sections) and drops
+ * the player into it; inside the backrooms it builds the next section along. It is
+ * used up either way. See {@link BackroomsGenerator}.
  */
 public class GeneratorBlock extends Block {
     public GeneratorBlock(BlockBehaviour.Properties props) {
@@ -25,9 +26,18 @@ public class GeneratorBlock extends Block {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server) {
             BackroomsGenerator.Layout layout = BackroomsGenerator.generate(server, pos, server.getRandom(), false);
-            BlockPos spawn = layout.spawn;
-            player.teleportTo(spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5);
-            player.sendOverlayMessage(Component.literal("You noclipped out of reality..."));
+            if (layout == null) {
+                player.sendOverlayMessage(Component.literal("The backrooms already surround this section on every side."));
+            } else if (layout.extended) {
+                player.sendOverlayMessage(Component.literal(
+                        "The backrooms stretch further to the " + layout.extendedToward.getName() + "..."));
+            } else {
+                BlockPos spawn = layout.spawn;
+                player.teleportTo(spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5);
+                player.sendOverlayMessage(Component.literal(layout.connected.isEmpty()
+                        ? "You noclipped out of reality..."
+                        : "You noclipped out of reality... the halls connect to somewhere you've been."));
+            }
         }
         return InteractionResult.SUCCESS;
     }
