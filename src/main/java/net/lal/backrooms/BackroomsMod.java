@@ -1,5 +1,7 @@
 package net.lal.backrooms;
 
+import java.util.List;
+
 import java.util.function.Function;
 
 import org.slf4j.Logger;
@@ -58,6 +60,26 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block LEVEL0_WALLPAPER = register("level0_wallpaper", Block::new,
             indestructible(MapColor.SAND, SoundType.WOOL));
 
+    /** More Level 0 papers; the generator mixes all six. */
+    public static final Block WALLPAPER_DOTS = register("level0_wallpaper_dots", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_FLORAL = register("level0_wallpaper_floral", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_FLORAL_STRIPE = register("level0_wallpaper_floral_stripe", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_GRASSCLOTH = register("level0_wallpaper_grasscloth", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_DAMASK = register("level0_wallpaper_damask", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+
+    /** Every wallpaper, the classic chevron first. */
+    public static final List<Block> WALLPAPERS = List.of(LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL,
+            WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH, WALLPAPER_DAMASK);
+
+    public static boolean isWallpaper(BlockState state) {
+        return WALLPAPERS.contains(state.getBlock());
+    }
+
     /** Backrooms Level 0 Carpet, plus its stairs and slab. */
     public static final Block LEVEL0_CARPET = register("level0_carpet", Block::new,
             indestructible(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
@@ -94,7 +116,8 @@ public final class BackroomsMod implements ModInitializer {
                     .lightLevel(state -> 7));
 
     private static final Block[] CREATIVE_ORDER = {
-            LEVEL0_WALLPAPER, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
+            LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL, WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH,
+            WALLPAPER_DAMASK, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
             LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR};
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,

@@ -13,10 +13,16 @@
   "subtitles.backrooms.momo.ambient": "Something hums",
   "subtitles.backrooms.momo.whisper": "Something whispers",
   "subtitles.backrooms.momo.footstep": "Footsteps",
-  "subtitles.backrooms.momo.vanish": "Silence",
+  "subtitles.backrooms.momo.vanish": "A rush of air",
   "subtitles.backrooms.momo.stinger": "Momo screams",
   "subtitles.backrooms.momo.attack": "Momo strikes",
   "subtitles.backrooms.momo.hurt": "Momo hurts",
   "subtitles.backrooms.momo.heartbeat": "Heartbeat",
-  "subtitles.backrooms.momo.light_buzz": "Light buzzes"
+  "subtitles.backrooms.momo.light_buzz": "Light buzzes",
+  "subtitles.backrooms.momo.laugh": "Something laughs",
+  "block.backrooms.level0_wallpaper_dots": "Backrooms Level 0 Wallpaper (Dots)",
+  "block.backrooms.level0_wallpaper_floral": "Backrooms Level 0 Wallpaper (Floral)",
+  "block.backrooms.level0_wallpaper_floral_stripe": "Backrooms Level 0 Wallpaper (Floral Stripe)",
+  "block.backrooms.level0_wallpaper_grasscloth": "Backrooms Level 0 Wallpaper (Grasscloth)",
+  "block.backrooms.level0_wallpaper_damask": "Backrooms Level 0 Wallpaper (Damask)"
 }

@@ -114,6 +114,13 @@ public class GeneratorClientTest implements FabricClientGameTest {
                     shoot(ctx, sp, server, "45_tall_hall", x + 0.5, fy, z + 0.5, -45, -20);
                 }
             shoot(ctx, sp, server, "46_section_d_start", d.spawn.getX() + 0.5, fy, d.spawn.getZ() + 0.5, 180, 4);
+            for (Room room : d.rooms)
+                if (room.i1() > room.i0() && room.j1() > room.j0() && d.height[room.i0()][room.j0()] == BackroomsGenerator.HIGH) {
+                    int x = d.origin.getX() + room.i0() * BackroomsGenerator.PITCH + 1;
+                    int z = d.origin.getZ() + room.j0() * BackroomsGenerator.PITCH + 1;
+                    shoot(ctx, sp, server, "47_high_ceiling_room", x + 0.5, fy, z + 0.5, -45, -12);
+                    break;
+                }
             ctx.getInput().pressKey(o -> o.keyToggleGui);
         }
     }
@@ -219,7 +226,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 int wx = x0 + x, wz = z0 + z;
                 BlockState first = level.getBlockState(new BlockPos(wx, FLOOR + 1, wz));
                 int rgb;
-                if (first.is(BackroomsMod.LEVEL0_WALLPAPER)) rgb = 0x6b5a1e;
+                if (BackroomsMod.isWallpaper(first)) rgb = 0x6b5a1e;
                 else {
                     int air = 0;
                     while (air < 14 && !level.getBlockState(new BlockPos(wx, FLOOR + 1 + air, wz)).is(BackroomsMod.LEVEL0_CEILING_TILE)
@@ -248,21 +255,37 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
     /** Plan many sections and check every open cell is reachable from the spawn. */
     private static void checkLayouts() {
-        int seeds = 150, tall = 0;
+        int seeds = 150, tall = 0, highRooms = 0;
         int[] styleCount = new int[BackroomsGenerator.Style.values().length];
+        int[] paperCells = new int[BackroomsMod.WALLPAPERS.size()];
         for (int seed = 0; seed < seeds; seed++) {
             int c = BackroomsGenerator.CELLS / 2;
             Layout L = BackroomsGenerator.plan(RandomSource.create(seed), false, c, c);
             for (Room room : L.rooms) styleCount[room.style().ordinal()]++;
-            if (L.rooms.stream().anyMatch(rm -> rm.style() == BackroomsGenerator.Style.TALL_HALL)) tall++;
+            long halls = L.rooms.stream().filter(rm -> rm.style() == BackroomsGenerator.Style.TALL_HALL).count();
+            check(halls >= 1, "seed " + seed + ": no 12-high hall");
+            tall += halls;
+            java.util.Set<Integer> papers = new java.util.HashSet<>();
+            for (int i = 0; i < BackroomsGenerator.CELLS; i++)
+                for (int j = 0; j < BackroomsGenerator.CELLS; j++) {
+                    if (L.height[i][j] == BackroomsGenerator.HIGH) highRooms++;
+                    paperCells[L.cellPaper[i][j]]++;
+                    papers.add(L.cellPaper[i][j]);
+                }
+            check(papers.size() >= 4, "seed " + seed + ": only " + papers.size() + " wallpapers used");
             int pct = reachablePercent(L, c);
             if (pct < 100) throw new AssertionError("seed " + seed + ": only " + pct + "% of cells reachable");
         }
         StringBuilder sb = new StringBuilder();
         for (var st : BackroomsGenerator.Style.values())
             sb.append(st.name().toLowerCase()).append('=').append(styleCount[st.ordinal()]).append(' ');
-        System.out.println("[backrooms-test] " + seeds + " layouts (201x201): all cells reachable in every one; tall hall in "
-                + tall + " (" + (100 * tall / seeds) + "%); rooms by style: " + sb.toString().trim());
+        StringBuilder pp = new StringBuilder();
+        for (int k = 0; k < paperCells.length; k++)
+            pp.append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(BackroomsMod.WALLPAPERS.get(k)).getPath().replace("level0_wallpaper", "paper")).append('=')
+                    .append(100 * paperCells[k] / (seeds * BackroomsGenerator.CELLS * BackroomsGenerator.CELLS)).append("% ");
+        System.out.println("[backrooms-test] " + seeds + " layouts (201x201): all cells reachable in every one; 12-high halls: "
+                + tall + " (every section has at least one); 7-high cells per section: " + highRooms / seeds
+                + "; rooms by style: " + sb.toString().trim() + "; wallpaper share of cells: " + pp.toString().trim());
     }
 
     /** Walkable = at least 2 air above the floor. Counts cells reached by flood fill from the spawn cell. */

@@ -33,7 +33,9 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * section also gets a long straight hallway (lit end to end, narrow side doors)
  * or a big open room with sparse pillars. Ceiling
  * heights vary: most of it has 4 blocks of headroom, cramped 2-high zones run
- * through it, and very rarely there is a 12-high pillared hall. Wherever two
+ * through it, a few rooms have 7-block ceilings, and every section has a 12-high
+ * pillared hall (sometimes two). Walls are papered in patches, each merged room in its
+ * own paper, mixing the six wallpapers. Wherever two
  * heights meet, the opening drops to the lower ceiling and wallpaper fills above.
  *
  * <p>The structure is described per column (floor, air, wallpaper, ceiling) plus a
@@ -44,8 +46,11 @@ public final class BackroomsGenerator {
     public static final int PITCH = 5;                       // 4 interior + 1 wall line
     public static final int SIZE = CELLS * PITCH + 1;        // 201 blocks across
     public static final int TILE = SIZE - 1;                 // neighbours share their boundary wall
-    public static final int NORMAL = 4, LOW = 2, TALL = 12;  // blocks of headroom
-    public static final float TALL_HALL_CHANCE = 0.15f;      // per 201x201 section
+    public static final int NORMAL = 4, LOW = 2, HIGH = 7, TALL = 12;  // blocks of headroom
+    /** Every section has one 12-high pillared hall; this is the chance of a second. */
+    public static final float SECOND_TALL_HALL_CHANCE = 0.35f;
+    /** Wallpaper patches are this many cells across; each merged room also picks its own. */
+    private static final int PAPER_ZONE = 5;
     private static final int MIN_BOUNDARY_OPENINGS = 3;
 
     /** The most recently built section (lets tests inspect what a right-click produced). */
@@ -68,6 +73,14 @@ public final class BackroomsGenerator {
         public final int[][] ceil = new int[SIZE][SIZE];     // blocks between floor and ceiling
         public final int[][] airTop = new int[SIZE][SIZE];   // air from the floor up; wallpaper above
         public final int[][] light = new int[SIZE][SIZE];    // 0 none, 1 light, 2 flickering
+        public final int[][] cellPaper = new int[CELLS][CELLS];  // index into BackroomsMod.WALLPAPERS
+
+        /** The wallpaper for a wall column: that of the cell it borders on its low side. */
+        public int paperAt(int x, int z) {
+            int i = Math.max(0, Math.min(CELLS - 1, (x - 1) / PITCH));
+            int j = Math.max(0, Math.min(CELLS - 1, (z - 1) / PITCH));
+            return cellPaper[i][j];
+        }
         public final List<Room> rooms = new ArrayList<>();
         public final List<int[]> extras = new ArrayList<>();  // {dx, dy, dz, kind, facingOrdinal}
         public BlockPos origin;                               // floor block at the (0,0) corner
@@ -170,7 +183,7 @@ public final class BackroomsGenerator {
             int existing = 0;
             while (existing < TALL + 1) {
                 BlockState st = level.getBlockState(o.offset(x, existing + 1, z));
-                if (st.is(BackroomsMod.LEVEL0_WALLPAPER) || st.isAir()) existing++;
+                if (BackroomsMod.isWallpaper(st) || st.isAir()) existing++;
                 else break;
             }
             L.ceil[x][z] = Math.max(L.ceil[x][z], existing);
@@ -231,16 +244,13 @@ public final class BackroomsGenerator {
             for (int i = i0; i < i0 + wi; i++) for (int j = j0; j < j0 + wj; j++) h[i][j] = LOW;
         }
 
-        // very rarely: a 12-high pillared hall
-        if (forceTallHall || r.nextFloat() < TALL_HALL_CHANCE) {
-            int wi = 3 + r.nextInt(2), wj = 3 + r.nextInt(2);
-            for (int tries = 0; tries < 50; tries++) {
-                int i0 = r.nextInt(CELLS - wi + 1), j0 = r.nextInt(CELLS - wj + 1);
-                Room hall = new Room(i0, j0, i0 + wi - 1, j0 + wj - 1, Style.TALL_HALL);
-                if (hall.contains(si, sj)) continue;
+        // a 12-high pillared hall in every section, sometimes two
+        int halls = 1 + (r.nextFloat() < SECOND_TALL_HALL_CHANCE ? 1 : 0);
+        for (int k = 0; k < halls; k++) {
+            int wi = 3 + r.nextInt(3), wj = 3 + r.nextInt(3);
+            if (tryPlace(L, r, wi, wj, Style.TALL_HALL, 100)) {
+                Room hall = L.rooms.getLast();
                 for (int i = hall.i0; i <= hall.i1; i++) for (int j = hall.j0; j <= hall.j1; j++) h[i][j] = TALL;
-                L.rooms.add(hall);
-                break;
             }
         }
         if (si >= 0) h[si][sj] = NORMAL;
@@ -311,6 +321,30 @@ public final class BackroomsGenerator {
                     if (i < room.i1) eastOpen[i][j] = true;
                     if (j < room.j1) southOpen[i][j] = true;
                 }
+
+        // some rooms get high ceilings (7 blocks): a few ordinary rooms and half the big rooms
+        List<Room> ordinary = new ArrayList<>();
+        for (Room room : L.rooms)
+            if (room.style == Style.BIG_ROOM ? r.nextBoolean()
+                    : room.style != Style.TALL_HALL && room.style != Style.LONG_HALLWAY && !room.contains(si, sj))
+                ordinary.add(room);
+        java.util.Collections.shuffle(ordinary, new java.util.Random(r.nextLong()));
+        int high = 3 + r.nextInt(3);
+        for (Room room : ordinary) {
+            if (room.style != Style.BIG_ROOM && high-- <= 0) continue;
+            for (int i = room.i0; i <= room.i1; i++) for (int j = room.j0; j <= room.j1; j++) h[i][j] = HIGH;
+        }
+
+        // wallpaper: patches across the section, and each merged room picks its own
+        int zones = (CELLS + PAPER_ZONE - 1) / PAPER_ZONE;
+        int[][] zonePaper = new int[zones][zones];
+        for (int[] row : zonePaper) for (int k = 0; k < zones; k++) row[k] = randomPaper(r);
+        for (int i = 0; i < CELLS; i++)
+            for (int j = 0; j < CELLS; j++) L.cellPaper[i][j] = zonePaper[i / PAPER_ZONE][j / PAPER_ZONE];
+        for (Room room : L.rooms) {
+            int paper = randomPaper(r);
+            for (int i = room.i0; i <= room.i1; i++) for (int j = room.j0; j <= room.j1; j++) L.cellPaper[i][j] = paper;
+        }
 
         // ---- columns: cell interiors
         for (int i = 0; i < CELLS; i++)
@@ -389,6 +423,12 @@ public final class BackroomsGenerator {
     private static void open(boolean[][] east, boolean[][] south, int ai, int aj, int bi, int bj) {
         if (ai == bi) south[ai][Math.min(aj, bj)] = true;
         else east[Math.min(ai, bi)][aj] = true;
+    }
+
+    /** The classic chevron paper is the most common; the others share the rest evenly. */
+    private static int randomPaper(RandomSource r) {
+        int n = BackroomsMod.WALLPAPERS.size();
+        return r.nextFloat() < 0.3f ? 0 : 1 + r.nextInt(n - 1);
     }
 
     private static boolean isHallway(Layout L, int i, int j) {
@@ -551,7 +591,7 @@ public final class BackroomsGenerator {
 
     private static void place(ServerLevel level, Layout L) {
         BlockState air = Blocks.AIR.defaultBlockState();
-        BlockState wall = BackroomsMod.LEVEL0_WALLPAPER.defaultBlockState();
+        BlockState[] papers = BackroomsMod.WALLPAPERS.stream().map(Block::defaultBlockState).toArray(BlockState[]::new);
         BlockState carpet = BackroomsMod.LEVEL0_CARPET.defaultBlockState();
         BlockState ceiling = BackroomsMod.LEVEL0_CEILING_TILE.defaultBlockState();
         BlockState lamp = BackroomsMod.LEVEL0_LIGHT.defaultBlockState();
@@ -565,14 +605,14 @@ public final class BackroomsGenerator {
                 set(level, p.set(L.origin.getX() + x, L.origin.getY(), L.origin.getZ() + z), carpet, flags);
                 for (int dy = 1; dy <= c; dy++)
                     set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z),
-                            dy <= a ? air : wall, flags);
+                            dy <= a ? air : papers[L.paperAt(x, z)], flags);
                 BlockState top = L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;
                 set(level, p.set(L.origin.getX() + x, L.origin.getY() + c + 1, L.origin.getZ() + z), top, flags);
             }
 
         for (int[] e : L.extras) {
             BlockState s = switch (e[3]) {
-                case K_WALL -> wall;
+                case K_WALL -> papers[L.paperAt(e[0], e[2])];
                 case K_CARPET -> carpet;
                 case K_STAIRS -> BackroomsMod.LEVEL0_CARPET_STAIRS.defaultBlockState()
                         .setValue(StairBlock.FACING, Direction.values()[e[4]]);

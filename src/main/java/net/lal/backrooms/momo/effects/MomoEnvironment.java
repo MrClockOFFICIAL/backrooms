@@ -46,7 +46,7 @@ public final class MomoEnvironment {
         for (int i = 0; i < outs; i++) {
             BlockPos p = lights.get(r.nextInt(lights.size()));
             if (LightPanelBlock.disturb(level, p, 3 + r.nextInt(momo.isHunting() ? 30 : 14)) && !buzzed) {
-                MomoSoundDirector.play(level, Vec3.atCenterOf(p), MomoSounds.LIGHT_BUZZ, 0.35f, 0.8f + 0.4f * r.nextFloat());
+                MomoSoundDirector.play(level, Vec3.atCenterOf(p), MomoSounds.LIGHT_BUZZ, 0.5f, 0.9f + 0.2f * r.nextFloat());
                 buzzed = true;
             }
         }

@@ -7,13 +7,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
 /**
- * Momo's sound events. Their sounds are defined in assets/backrooms/sounds.json, which
- * currently points each one at a re-pitched vanilla sound as a placeholder (see the
- * README for what custom recordings would replace them).
+ * Momo's sound events. The sounds themselves are original recordings synthesised by
+ * tools/make_momo_sounds.py into assets/backrooms/sounds/momo/, several variants each,
+ * wired up in assets/backrooms/sounds.json.
  */
 public final class MomoSounds {
     public static final SoundEvent AMBIENT = register("entity.momo.ambient");      // distorted drone near her
     public static final SoundEvent WHISPER = register("entity.momo.whisper");      // close, breathy
+    public static final SoundEvent LAUGH = register("entity.momo.laugh");          // slow, low, broken
     public static final SoundEvent FOOTSTEP = register("entity.momo.footstep");    // steps on carpet
     public static final SoundEvent VANISH = register("entity.momo.vanish");        // she is gone
     public static final SoundEvent STINGER = register("entity.momo.stinger");      // a hunt begins

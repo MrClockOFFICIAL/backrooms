@@ -2,6 +2,11 @@
   "replace": false,
   "values": [
     "backrooms:level0_wallpaper",
+    "backrooms:level0_wallpaper_damask",
+    "backrooms:level0_wallpaper_grasscloth",
+    "backrooms:level0_wallpaper_floral_stripe",
+    "backrooms:level0_wallpaper_floral",
+    "backrooms:level0_wallpaper_dots",
     "backrooms:level0_carpet",
     "backrooms:level0_carpet_stairs",
     "backrooms:level0_carpet_slab",
