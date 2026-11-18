@@ -30,11 +30,13 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * and each becomes its own kind of place ({@link Kind}): a tight maze, a hall full of
  * pillars, long parallel corridors, a grid of little offices, open floor scattered with
  * partitions, rooms within rooms, a big open room, or a 12-high pillared hall (every
- * section has at least one). Long straight hallways cut across it. Small doorways (mostly
+ * section has at least one). Hallways run between the districts like streets, and rooms
+ * open off them through small doorways (mostly
  * 1x3 or 1x2, rarely wider) join everything up, and nothing is ever left unreachable.
  * Most of it has 4 blocks of headroom; some districts are cramped 2-high crawls and some
- * have 7-high ceilings. Each section is papered in one of six wallpapers, and the
- * wallpaper sets the mix of districts ({@link #THEMES}).
+ * have 7-high ceilings. Themes ({@link #THEMES}: a wallpaper and a mix of districts) come
+ * from large regions laid over the world ({@link #themeAt}), so they vary within a
+ * section and carry on across the seams between sections.
  *
  * <p>The structure is described per column (floor, air, wallpaper, ceiling) plus a
  * list of extra blocks, so the plan can be inspected before or without placing it.
@@ -48,15 +50,15 @@ public final class BackroomsGenerator {
     /** The kinds of district a section is made of. */
     public enum Kind { MAZE, PILLAR_HALL, PARALLEL_HALLS, OFFICES, PARTITIONS, NESTED, BIG_ROOM, TALL_HALL, HALLWAY, PITFALLS }
 
-    /** Chance a section has a Pitfalls district: dim, wide corridors with holes in the floor. */
-    public static final float PITFALLS_CHANCE = 0.25f;
+    /** Chance a section has a Pitfalls district (about 10 sections in 150): dim, wide corridors with holes in the floor. */
+    public static final float PITFALLS_CHANCE = 0.065f;
     /** Test hook: every section gets a Pitfalls district. */
     public static volatile boolean forcePitfalls;
     /** How far the pitfalls drop (less where the world doesn't go that deep). */
     public static final int PIT_DEPTH = 40;
 
     /** One district, in block coordinates relative to the section corner (interior, inclusive). */
-    public record District(int x0, int z0, int x1, int z1, Kind kind, int height) {
+    public record District(int x0, int z0, int x1, int z1, Kind kind, int height, int paper) {
         public boolean contains(int x, int z) { return x >= x0 && x <= x1 && z >= z0 && z <= z1; }
     }
 
@@ -79,13 +81,39 @@ public final class BackroomsGenerator {
             new Theme("Grand halls", 5, new int[]{0, 3, 1, 1, 1, 1, 3}, 2, 3, 0.25f, 0.0f, 0.05f, 26, 70, 1, 2),
     };
 
-    /** The classic Level 0 is the most common section; the others share the rest. */
-    private static Theme randomTheme(RandomSource r) {
-        // scramble the draw: the first outputs of closely seeded generators are correlated
-        long x = r.nextLong() * 0x9E3779B97F4A7C15L;
-        int roll = (int) Math.floorMod(x ^ (x >>> 29), 1000L);
+    /** Theme regions are roughly this many blocks across. */
+    public static final int REGION = 220;
+
+    private static long mix(long z) {
+        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+        return z ^ (z >>> 31);
+    }
+
+    /**
+     * The theme at a world position. Themes come in large, irregular regions laid over the
+     * whole world (a jittered grid of region centres, nearest wins, with wavy borders), so
+     * different areas of one section can have different architecture and wallpaper, and
+     * the theme carries straight on across the seam into a neighbouring section. Classic
+     * Level 0 regions are the most common (about 30%).
+     */
+    public static Theme themeAt(long seed, int x, int z) {
+        double wx = x + 24 * Math.sin(z / 41.0 + (seed & 63)) + 12 * Math.sin(z / 17.0);
+        double wz = z + 24 * Math.sin(x / 47.0 + (seed >> 6 & 63)) + 12 * Math.sin(x / 19.0);
+        int cx = Math.floorDiv((int) Math.floor(wx), REGION), cz = Math.floorDiv((int) Math.floor(wz), REGION);
+        double best = Double.MAX_VALUE;
+        long pick = 0;
+        for (int i = cx - 1; i <= cx + 1; i++)
+            for (int j = cz - 1; j <= cz + 1; j++) {
+                long hsh = mix(seed ^ mix(i * 0x9E3779B97F4A7C15L ^ (j * 0xC2B2AE3D27D4EB4FL)));
+                double px = i * REGION + Math.floorMod(hsh, REGION), pz = j * REGION + Math.floorMod(hsh >>> 20, REGION);
+                double dd = (px - wx) * (px - wx) + (pz - wz) * (pz - wz);
+                if (dd < best) { best = dd; pick = hsh >>> 40; }
+            }
+        int roll = (int) Math.floorMod(pick, 1000L);
         return roll < 300 ? THEMES[0] : THEMES[1 + (roll - 300) % (THEMES.length - 1)];
     }
+
     private static final int MIN_BOUNDARY_OPENINGS = 3;
 
     /** The most recently built section (lets tests inspect what a right-click produced). */
@@ -97,17 +125,16 @@ public final class BackroomsGenerator {
         public final int[][] airTop = new int[SIZE][SIZE];   // air from the floor up; wallpaper above
         public final int[][] light = new int[SIZE][SIZE];    // 0 none, 1 light, 2 flickering
         public final boolean[][] pit = new boolean[SIZE][SIZE];   // a pitfall: no floor, a long drop
-        public final int[][] cellPaper = new int[CELLS][CELLS];  // index into BackroomsMod.WALLPAPERS
+        public final int[][] paper = new int[SIZE][SIZE];    // index into BackroomsMod.WALLPAPERS, per column
+        /** The theme at the section's centre (areas within it can differ). */
         public Theme theme = THEMES[0];
 
-        /** The wallpaper for a wall column: that of the cell it borders on its low side. */
+        /** The wallpaper for a column (its district's, from that district's theme). */
         public int paperAt(int x, int z) {
-            int i = Math.max(0, Math.min(CELLS - 1, (x - 1) / PITCH));
-            int j = Math.max(0, Math.min(CELLS - 1, (z - 1) / PITCH));
-            return cellPaper[i][j];
+            return paper[Math.max(0, Math.min(SIZE - 1, x))][Math.max(0, Math.min(SIZE - 1, z))];
         }
         public final List<District> districts = new ArrayList<>();
-        /** Long straight hallways: {axis (0 = along x, 1 = along z), from, to, first row/column, width}. */
+        /** The long hallways (60+ blocks): {axis (0 = along x, 1 = along z), from, to, first row/column, width}. */
         public final List<int[]> hallways = new ArrayList<>();
         public final List<int[]> extras = new ArrayList<>();  // {dx, dy, dz, kind, facingOrdinal}
         public BlockPos origin;                               // floor block at the (0,0) corner
@@ -169,7 +196,7 @@ public final class BackroomsGenerator {
             sj = Math.min(CELLS - 1, Math.max(0, (pos.getZ() - tz * TILE - 1) / PITCH));
         }
 
-        Layout L = plan(random, forceTallHall, si, sj);
+        Layout L = plan(random, forceTallHall, si, sj, tx * TILE, tz * TILE, level.getSeed());
         L.tileX = tx;
         L.tileZ = tz;
         L.extended = extended;
@@ -264,11 +291,17 @@ public final class BackroomsGenerator {
 
     /** Plans a section; (si, sj) is the cell (5-block grid square) to keep clear for the player, or (-1, -1). */
     public static Layout plan(RandomSource r, boolean forceTallHall, int si, int sj) {
+        // somewhere random in a random world: for tests that only need a plan
+        return plan(r, forceTallHall, si, sj, (r.nextInt(2000) - 1000) * TILE, (r.nextInt(2000) - 1000) * TILE, r.nextLong());
+    }
+
+    /** Plans the section whose corner is at world (x0, z0), in the world with this seed. */
+    public static Layout plan(RandomSource r, boolean forceTallHall, int si, int sj, int x0, int z0, long seed) {
         Layout L = new Layout();
         L.spawnI = si;
         L.spawnJ = sj;
-        L.theme = randomTheme(r);
-        SectionPlanner.plan(r, L, si, sj);       // always at least one 12-high hall
+        L.theme = themeAt(seed, x0 + SIZE / 2, z0 + SIZE / 2);
+        SectionPlanner.plan(r, L, si, sj, x0, z0, seed);       // always at least one 12-high hall
         return L;
     }
 

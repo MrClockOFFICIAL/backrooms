@@ -503,7 +503,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
     /** Plan many sections and check every open column is reachable from the spawn. */
     private static void checkLayouts() {
-        int seeds = 150, tall = 0, high = 0, hallways = 0, pitSections = 0, pits = 0;
+        int seeds = 150, tall = 0, high = 0, hallways = 0, pitSections = 0, pits = 0, mixedPaper = 0, corridors = 0;
         int[] kindCount = new int[BackroomsGenerator.Kind.values().length];
         java.util.Map<String, Integer> themeCount = new java.util.TreeMap<>();
         for (int seed = 0; seed < seeds; seed++) {
@@ -521,8 +521,11 @@ public class GeneratorClientTest implements FabricClientGameTest {
             for (boolean[] row : L.pit) for (boolean v : row) if (v) { pits++; anyPit = true; }
             if (anyPit) pitSections++;
             java.util.Set<Integer> papers = new java.util.HashSet<>();
-            for (int[] row : L.cellPaper) for (int v : row) papers.add(v);
-            check(papers.size() == 1 && papers.contains(L.theme.paper()), "seed " + seed + ": section not papered in its theme's wallpaper");
+            for (var d : L.districts) papers.add(d.paper());
+            if (papers.size() > 1) mixedPaper++;
+            long halls2 = L.districts.stream().filter(d -> d.kind() == BackroomsGenerator.Kind.HALLWAY).count();
+            check(halls2 >= 3, "seed " + seed + ": only " + halls2 + " hallways");
+            corridors += halls2;
             themeCount.merge(L.theme.name(), 1, Integer::sum);
             int pct = reachablePercent(L, c * BackroomsGenerator.PITCH + 2);
             if (pct < 100) throw new AssertionError("seed " + seed + ": only " + pct + "% of open floor reachable");
@@ -531,9 +534,11 @@ public class GeneratorClientTest implements FabricClientGameTest {
         StringBuilder sb = new StringBuilder();
         for (var k : BackroomsGenerator.Kind.values())
             sb.append(k.name().toLowerCase()).append('=').append(kindCount[k.ordinal()]).append(' ');
-        check(pitSections >= seeds / 10 && pitSections <= seeds / 2, "pitfalls not rare-but-present: " + pitSections + " of " + seeds);
+        check(pitSections >= 3 && pitSections <= 25, "pitfalls not rare-but-present: " + pitSections + " of " + seeds);
+        check(mixedPaper >= seeds / 5, "themes don't vary within sections: only " + mixedPaper + " mixed");
         System.out.println("[backrooms-test] " + seeds + " layouts (201x201): all open floor reachable in every one; 12-high halls: "
                 + tall + " (every section has at least one); 7-high districts: " + high + "; long hallways: " + hallways
+                + "; hallways (corridor districts): " + corridors + "; sections with more than one wallpaper: " + mixedPaper
                 + "; sections with pitfalls: " + pitSections + " (" + pits + " holes in all)"
                 + "; districts by kind: " + sb.toString().trim() + "; sections by theme: " + themeCount);
     }

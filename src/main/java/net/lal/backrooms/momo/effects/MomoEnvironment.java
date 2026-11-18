@@ -35,6 +35,12 @@ public final class MomoEnvironment {
         RandomSource r = momo.getRandom();
         MomoConfig cfg = MomoConfig.get();
         if (target == null || momo.distanceTo(target) > 48) return;
+        // while she only watches or follows, the thermostats around her (and around you) say her name
+        if (momo.tickCount % 20 == 0 && (momo.brainState() == net.lal.backrooms.momo.ai.MomoState.OBSERVING
+                || momo.brainState() == net.lal.backrooms.momo.ai.MomoState.STALKING)) {
+            net.lal.backrooms.ThermostatBlock.showMomoAround(level, momo.blockPosition(), 12);
+            net.lal.backrooms.ThermostatBlock.showMomoAround(level, target.blockPosition(), 16);
+        }
         if (--momo.lightTimer > 0) return;
         int interval = Math.max(10, cfg.lightFlickerIntervalTicks);
         momo.lightTimer = (momo.isHunting() ? interval / 3 : interval / 2) + r.nextInt(interval);

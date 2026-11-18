@@ -87,20 +87,30 @@ of districts**. The 201×201 area is cut into rectangles of different sizes (rou
   the ceiling, a raised platform or a run of half wall
 * **12-high pillared hall**: every section has at least one (some have two or three)
 
-* **The Pitfalls** (rare: about one section in four): a dim district of wide corridors
+* **The Pitfalls** (rare: about one section in fifteen): a dim district of wide corridors
   with holes in the floor, single blocks up to 2×2, that drop 40 blocks down shafts of
   damp concrete into pitch darkness (less where the world isn't that deep; with no room
   at all, the floor stays whole). A fall is almost certainly fatal. Every hole has floor
   all the way round it, so they never block a route; you just have to watch your step.
   Momo and The Bacteria won't walk into them.
 
-Then **long straight hallways** (60–150 blocks, 2–3 wide, lit end to end, with
-doorways off their sides) cut across the section; every section has at least one.
-Neighbouring districts are joined by **doorways**, mostly 1×3 or 1×2 and framed in
-white; now and then a wider opening. Most districts have 4 blocks of headroom; some
-mazes and partition areas are cramped **2-high crawls**, and some halls and rooms have
-**7-high ceilings**. Lights sit in a grid in each district (about 1 in 12 flickers),
-and some districts are dim, with most of their lights missing.
+Most of the cuts between districts are **hallways**: corridors 2–3 wide with a wall
+either side, running between the districts and joining up like streets (where one
+ends against another they meet in a T). Every section has one running right across
+it. Rooms open off the hallways through **doorways**, mostly 1×3 or 1×2 and framed in
+white; doors straight from one district into the next are only occasional, so you
+spend a lot of time in corridors. Most districts have 4 blocks of headroom; some mazes
+and partition areas are cramped **2-high crawls**, and some halls and rooms have
+**7-high ceilings**. Lights sit in a grid in each district and along the middle of each
+hallway (about 1 in 12 flickers), and some districts are dim, with most of their
+lights missing.
+
+**Themes are areas, not sections.** The six themes (below) come in big, irregular
+regions about 220 blocks across, laid over the whole world. A section usually spans
+two or three of them, so its districts change wallpaper and character from one area
+to the next, and because the regions belong to the world, the wallpaper and
+architecture carry straight on across the seam into the next section instead of
+changing at every edge.
 
 **Everything is reachable** on foot from where you start: once the districts are
 laid out, any pocket that ended up cut off gets a doorway, or is filled in if it
@@ -314,15 +324,19 @@ block for the top block of every wall.
 ceiling light within 7 blocks goes dark and stays dark until you flip it back (flickering
 lights start flickering again). Momo and The Bacteria can still knock out the lights
 that are on. **Thermostats** are rare (a handful per section), a little higher up: press
-one and it tells you the temperature. It is always 72°F. Almost always.
+one and it tells you the temperature. It is always 72°F. Almost always. While Momo is
+nearby and only watching or following you, the thermostats around her and around you
+read **MOMO** instead, and go back to 72° a couple of seconds after she leaves or turns
+hostile.
 
 | | |
 |---|---|
 | ![](samples/50_light_switch.jpg) | ![](samples/51_thermostat.jpg) |
+| ![](samples/57_thermostat_momo.jpg) | |
 
 ## Section themes
 
-Each generated section picks one theme and uses **one wallpaper throughout**, with its own architecture:
+Each area of the backrooms has a theme, with its own wallpaper and its own mix of districts:
 
 | Theme | Wallpaper | Character |
 |---|---|---|
