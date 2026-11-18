@@ -1,0 +1,101 @@
+package net.lal.backrooms.bacteria;
+
+import java.util.ArrayDeque;
+import java.util.Arrays;
+
+import net.lal.backrooms.momo.ai.LurkPointFinder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+
+/**
+ * Finds the way to its prey on foot through the maze. Vanilla pathfinding gives up on
+ * long, winding routes, so this floods the floor outward from the prey (only through
+ * spaces tall enough for the walker), then lets the walker follow the falling distance
+ * toward them. It hands out a waypoint a short walk ahead, which vanilla navigation can
+ * always reach. The flood is cached and only redone when the prey moves.
+ */
+final class FootRoute {
+    private static final int R = 80, SIZE = R * 2 + 1, LOOKAHEAD = 10;
+    private final int[] dist = new int[SIZE * SIZE], ys = new int[SIZE * SIZE];
+    private int cx, cz;
+    private boolean valid;
+    private BlockPos preyCell;
+    private long builtAt;
+
+    /** Forget the flood (e.g. a new target). */
+    void reset() {
+        valid = false;
+        preyCell = null;
+    }
+
+    /** The next spot to walk to on the way to {@code prey}, or null if there's no way through. */
+    BlockPos next(ServerLevel level, Entity walker, Entity prey, int height) {
+        BlockPos p = LurkPointFinder.settle(level, prey.getBlockX(), prey.getBlockY(), prey.getBlockZ());
+        if (p == null) return null;
+        long now = level.getGameTime();
+        if (!valid || preyCell == null || preyCell.distManhattan(p) > 3 || now - builtAt > 100) flood(level, p, height, walker.blockPosition());
+        BlockPos w = LurkPointFinder.settle(level, walker.getBlockX(), walker.getBlockY(), walker.getBlockZ());
+        if (w == null) return null;
+        int i = index(w.getX(), w.getZ());
+        if (i < 0 || dist[i] < 0) return null;
+        int x = w.getX(), z = w.getZ(), d = dist[i];
+        for (int step = 0; step < LOOKAHEAD && d > 0; step++) {
+            int bestX = x, bestZ = z, bestD = d;
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                int j = index(x + dir.getStepX(), z + dir.getStepZ());
+                if (j >= 0 && dist[j] >= 0 && dist[j] < bestD) {
+                    bestD = dist[j];
+                    bestX = x + dir.getStepX();
+                    bestZ = z + dir.getStepZ();
+                }
+            }
+            if (bestD == d) break;
+            x = bestX;
+            z = bestZ;
+            d = bestD;
+        }
+        return new BlockPos(x, ys[index(x, z)], z);
+    }
+
+    private int index(int x, int z) {
+        int i = x - cx + R, k = z - cz + R;
+        return i < 0 || k < 0 || i >= SIZE || k >= SIZE ? -1 : i * SIZE + k;
+    }
+
+    private void flood(ServerLevel level, BlockPos from, int height, BlockPos walker) {
+        // centre the grid between the two so both fit whenever they're within ~160 blocks
+        cx = (from.getX() + walker.getX()) >> 1;
+        cz = (from.getZ() + walker.getZ()) >> 1;
+        Arrays.fill(dist, -1);
+        preyCell = from;
+        builtAt = level.getGameTime();
+        valid = true;
+        int s = index(from.getX(), from.getZ());
+        if (s < 0) return;
+        dist[s] = 0;
+        ys[s] = from.getY();
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        q.add(new int[]{from.getX(), from.getZ()});
+        while (!q.isEmpty()) {
+            int[] c = q.poll();
+            int ci = index(c[0], c[1]), y = ys[ci];
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                int nx = c[0] + dir.getStepX(), nz = c[1] + dir.getStepZ(), ni = index(nx, nz);
+                if (ni < 0 || dist[ni] >= 0) continue;
+                BlockPos next = LurkPointFinder.settle(level, nx, y, nz);
+                if (next == null || Math.abs(next.getY() - y) > 1 || !headroom(level, next, height)) continue;
+                dist[ni] = dist[ci] + 1;
+                ys[ni] = next.getY();
+                q.add(new int[]{nx, nz});
+            }
+        }
+    }
+
+    private static boolean headroom(ServerLevel level, BlockPos feet, int height) {
+        for (int dy = 0; dy < height; dy++)
+            if (!level.getBlockState(feet.above(dy)).getCollisionShape(level, feet.above(dy)).isEmpty()) return false;
+        return true;
+    }
+}

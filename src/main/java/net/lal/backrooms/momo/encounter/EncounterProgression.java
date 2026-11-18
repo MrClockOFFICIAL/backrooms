@@ -57,6 +57,13 @@ public final class EncounterProgression {
         return random.nextDouble() < Math.min(0.9, p);
     }
 
+    /** Walked up to while she watches: does she lunge instead of vanishing? */
+    public static boolean huntWhenApproached(EncounterTracker.Record r, RandomSource random) {
+        MomoConfig.Stage s = stage(r);
+        if (s.huntMultiplier <= 0) return false;
+        return random.nextDouble() < Math.min(0.85, 0.3 * s.huntMultiplier + boldness(r));
+    }
+
     /** Stared down while stalking: does she snap and hunt instead of vanishing? */
     public static boolean huntWhenStaredDown(EncounterTracker.Record r, RandomSource random) {
         MomoConfig.Stage s = stage(r);

@@ -17,6 +17,7 @@ import net.lal.backrooms.bacteria.BacteriaConfig;
 import net.lal.backrooms.bacteria.BacteriaEntities;
 import net.lal.backrooms.bacteria.BacteriaEntity;
 import net.lal.backrooms.bacteria.BacteriaSpawner;
+import net.lal.backrooms.bacteria.BacteriaVariant;
 import net.lal.backrooms.momo.config.MomoConfig;
 import net.lal.backrooms.momo.spawn.MomoSpawner;
 import net.minecraft.core.BlockPos;
@@ -150,6 +151,16 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             look(ctx, server, cx, floor + 1, cz, still.position().add(0, 1.8, 0));
             ctx.waitTicks(10);
             snap(ctx, sp, "bacteria_portrait");
+            for (BacteriaVariant v : BacteriaVariant.values()) {
+                if (v == BacteriaVariant.COMMON) continue;
+                server.runOnServer(s -> still.setVariant(v));
+                ctx.waitTicks(4);
+                float maxHp = server.computeOnServer(s -> still.getMaxHealth());
+                check(Math.abs(maxHp - BacteriaConfig.get().maxHealth * v.health) < 0.01, v + " has wrong health " + maxHp);
+                check(still.getBbHeight() < 3f, v + " is too tall for doorways: " + still.getBbHeight());
+                snap(ctx, sp, "bacteria_portrait_" + v.id);
+            }
+            server.runOnServer(s -> still.setVariant(BacteriaVariant.COMMON));
             double ax = bx + 0.5 + dx * 4, az = bz + 0.5 + dz * 4;
             look(ctx, server, ax, floor + 1, az, still.position().add(0, 1.6, 0));
             ctx.waitTicks(5);
@@ -159,22 +170,31 @@ public class PoolroomsClientTest implements FabricClientGameTest {
 
             server.runCommand("gamemode survival @a");
             server.runOnServer(s -> player(s).setHealth(20));
-            BacteriaEntity b = server.computeOnServer(s -> BacteriaSpawner.spawnFor(lvl(s), player(s)));
-            check(b != null, "The Bacteria found no place to spawn");
-            double d0 = server.computeOnServer(s -> b.distanceTo(player(s)));
-            int ticks = 0;
-            double closest = d0;
-            while (ticks < 1200 && server.computeOnServer(s -> player(s).getHealth()) >= 20f && b.isAlive()) {
-                ctx.waitTick();
-                ticks++;
-                closest = Math.min(closest, server.computeOnServer(s -> (double) b.distanceTo(player(s))));
+            // every kind must run the player down on foot: no teleporting, only walking
+            for (BacteriaVariant v : BacteriaVariant.values()) {
+                server.runOnServer(s -> { player(s).setHealth(20); player(s).removeAllEffects(); });
+                BacteriaEntity b = server.computeOnServer(s -> BacteriaSpawner.spawnFor(lvl(s), player(s), v));
+                check(b != null, "The Bacteria (" + v + ") found no place to spawn");
+                check(b.variant() == v, "spawned the wrong kind");
+                double d0 = server.computeOnServer(s -> b.distanceTo(player(s)));
+                int ticks = 0;
+                double closest = d0, maxStep = 0;
+                Vec3 prev = b.position();
+                while (ticks < 1600 && server.computeOnServer(s -> player(s).getHealth()) >= 20f && b.isAlive()) {
+                    ctx.waitTick();
+                    ticks++;
+                    Vec3 now = server.computeOnServer(s -> b.position());
+                    maxStep = Math.max(maxStep, now.distanceTo(prev));
+                    prev = now;
+                    closest = Math.min(closest, server.computeOnServer(s -> (double) b.distanceTo(player(s))));
+                }
+                float hp = server.computeOnServer(s -> player(s).getHealth());
+                System.out.printf(Locale.ROOT, "[pool-test] The Bacteria (%s): spawned %.1f blocks away out of sight, walked to and hit the player after %d ticks"
+                        + " (health 20 -> %.1f, closest %.1f, largest move in one tick %.2f)%n", v.id, d0, ticks, hp, closest, maxStep);
+                check(maxStep < 1.5, v + " jumped " + maxStep + " blocks in one tick (teleported?)");
+                check(hp < 20f, "The Bacteria (" + v + ") never reached the player");
+                server.runOnServer(s -> b.discard());
             }
-            System.out.printf(Locale.ROOT, "[pool-test] The Bacteria: closest approach %.1f, alive %s, target %s%n", closest, b.isAlive(),
-                    server.computeOnServer(s -> String.valueOf(b.getTarget())));
-            float hp = server.computeOnServer(s -> player(s).getHealth());
-            System.out.printf(Locale.ROOT, "[pool-test] The Bacteria: spawned %.1f blocks away out of sight, reached and hit the player after %d ticks (health 20 -> %.1f)%n", d0, ticks, hp);
-            check(hp < 20f, "The Bacteria never reached the player");
-            server.runOnServer(s -> b.discard());
         }
     }
 

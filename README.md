@@ -120,8 +120,9 @@ wide, long wet black hair parted in the middle with strands across her face, a h
 body with ribs and spine showing and no arms, and two long scaly bird legs ending in
 black talons. She moves in jerky stop-motion, twitches violently, and every so often
 snaps her head around like an owl. She lives only in generated backrooms and turns up every few minutes. She is not a
-normal hostile mob. Most of the time she watches, some of the time she follows, and
-only occasionally does she hunt, so whenever you see her you can't tell which it is.
+normal hostile mob. The first time she only watches; after that she hunts more and
+more often, so whenever you see her you can't tell which it will be. **Hit her and she
+always hunts you.** A Momo from a spawn egg or `/summon` comes straight for the nearest player.
 
 ### How she behaves
 
@@ -130,7 +131,8 @@ She has four states, each its own module (`momo/ai/`):
 1. **Observing**: she appears at the far end of a long hallway, usually one behind you,
    so she is there when you turn around. She stands completely still and watches, her
    head slowly turning to follow you. Walk toward her and she is gone before you get
-   within 8 blocks. When the watch ends, she either leaves or starts to follow.
+   within 8 blocks (from the 2nd encounter on, she may lunge at you instead). When the
+   watch ends, she either leaves or starts to follow.
 2. **Stalking**: she shadows your general position from places you can't see, using the
    corridors, and now and then picks a doorway or corner where you might glimpse her.
    Look straight at her and she **freezes**. Stare long enough and she leaves, or, later
@@ -172,23 +174,25 @@ Your Nth encounter uses stage N (the last stage repeats):
 
 | Encounter | How it opens | Watching turns into following | Follows that become hunts | Opens with a hunt |
 |---|---|---|---|---|
-| 1st | watching from 28–42 blocks | 35% | never | never |
-| 2nd | watching 18–30 (61%) or following (39%) | 60% | 18% | never |
-| 3rd | watching (36%), following (56%) or hunting (8%) | 75% | 36% | 8% |
-| 4th+ | watching (24%), following (57%) or hunting (19%) | 85% | about 55% | about 20% |
+| 1st | watching from 28–42 blocks | 45% | never | never |
+| 2nd | watching 18–30 (35%), following (41%) or hunting (24%) | 75% | 73% | 24% |
+| 3rd | watching (19%), following (35%) or hunting (45%) | 90% | 90% | 45% |
+| 4th+ | watching (9%), following (31%) or hunting (60%) | 95% | 90% | 60% |
 
-Staring her down while she follows can also make her snap into a hunt from the 2nd
-encounter on. Nothing guarantees an attack. Every number above is in the config.
+Staring her down while she follows, or walking up to her while she watches, can also
+make her snap into a hunt from the 2nd encounter on. Hurting her always starts a hunt.
+Every number above is in the config. (Old config files are replaced with these
+defaults automatically.) She can't hurt players in Creative mode, so test in Survival.
 
 ### Spawning
 
 Every 20 s, each player standing inside generated backrooms gets one roll (8%, a bit
 higher deep inside a large connected area, lower in a lone section). Of the rolls that
-succeed, a quarter are only a false sighting. A real encounter needs the 4-minute
-cooldown since the last one, at most one active Momo per player, and at most
+succeed, a quarter are only a false sighting. A real encounter needs the
+cooldown (2.5 minutes) since the last one, at most one active Momo per player, and at most
 `maxActiveMomo` in the world. She never appears within 18 blocks of you, and never
 pops into existence in your field of view at close range. In practice that's roughly
-one real encounter every 6 minutes spent in the backrooms.
+one real encounter every 5 minutes spent in the backrooms.
 
 She is never saved to disk. If her chunk unloads, her target logs off or wanders more
 than 60 blocks away, or the server stops, she simply vanishes and the history decides
@@ -206,7 +210,7 @@ Health, speed and damage apply to Momo spawned after a restart.
 | `spawnCheckIntervalTicks` | 400 | ticks between spawn rolls per player |
 | `spawnChance` | 0.08 | chance per roll that something happens |
 | `apparitionChance` | 0.25 | share of those that are only a false sighting |
-| `encounterCooldownTicks` | 4800 | minimum time between real encounters |
+| `encounterCooldownTicks` | 3000 | minimum time between real encounters |
 | `apparitionCooldownTicks` | 2400 | minimum time between false sightings |
 | `maxActiveMomo` | 1 | in the whole world |
 | `minSpawnDistance` | 18 | |
@@ -214,9 +218,9 @@ Health, speed and damage apply to Momo spawned after a restart.
 | `maxHealth` / `movementSpeed` / `attackDamage` | 150 / 0.32 / 8 | |
 | `detectionRange` / `stalkingRange` | 45 / 60 | |
 | `vanishWhenApproachedWithin` | 8 | while she is watching |
-| `huntProbability` | 0.45 | base chance a stalk escalates (× stage multiplier) |
+| `huntProbability` | 0.6 | base chance a stalk escalates (× stage multiplier) |
 | `resumeHuntChance` | 0.55 | chance a broken-off hunt resumes from elsewhere |
-| `huntRandomBreakOffChancePerTick` | 0.0012 | |
+| `huntRandomBreakOffChancePerTick` | 0.0006 | |
 | `huntLoseTrackTicks` | 220 | |
 | `ambientSoundIntervalTicks` | 90 | drone/whisper frequency |
 | `footstepIntervalTicks` | 160 | phantom footsteps frequency |
@@ -299,12 +303,25 @@ slab), Pool Light (flush panel), Pool Lamp and Dark Pool Lamp (hanging globes).
 
 A 3-block-tall, glossy black lumpy mass on four long tangled stilt legs with claws,
 and a fifth limb dangling from the middle. It is aggressive: once it finds you it
-screeches and runs you down (10 damage per hit, 120 health). If it gets stuck in
-the maze it repositions somewhere out of sight closer to you. It spawns a little
-more often than Momo.
+screeches and runs you down. It **always chases on foot**: when vanilla pathfinding
+gives up on a long maze route, it floods the floor out from you and follows the
+shortest walkable way (only through 3-high spaces, so the 2-high crawlspaces are the
+only escape). It never teleports. It spawns a little more often than Momo.
+
+It comes in five kinds (stats are multiples of the base values in the config):
+
+| Kind | Look | Health | Speed | Damage | Special |
+|---|---|---|---|---|---|
+| The Bacteria (40%) | glossy black | 120 | 0.27 | 10 | |
+| Skittering Bacteria (22%) | rust brown, scratched | 66 | 0.36 | 6 | small, attacks almost twice as fast |
+| Bacteria Hulk (14%) | black, veined red | 228 | 0.22 | 16 | can't be knocked back, knocks you flying |
+| Shade Bacteria (14%) | ash pale | 96 | 0.30 | 9 | silent: no screech, no clicking, doesn't disturb lights |
+| Blighted Bacteria (10%) | green-black, pustules | 120 | 0.26 | 7 | Poison II and Nausea on hit |
 
 **Both entities spawn only in Level 0, never in the poolrooms.** Config:
-`config/backrooms-bacteria.json`. Spawn egg in the Spawn Eggs tab.
+`config/backrooms-bacteria.json` (base stats and `variantWeights`). Spawn egg in the
+Spawn Eggs tab (random kind). Operators: `/bacteria spawn [common|skitterer|hulk|shade|blight]`,
+or `/summon backrooms:bacteria ~ ~ ~ {Variant:2}` (0-4 in the table's order).
 
 ## Ambience
 
@@ -417,6 +434,8 @@ the doorways across them are the green marks.
 | ![](samples/82_pool_hall_1.jpg) | ![](samples/83_pool_hall_2.jpg) |
 | ![](samples/84_pool_hall_3.jpg) | ![](samples/85_dark_poolrooms.jpg) |
 | ![](samples/86_bacteria_portrait.jpg) | ![](samples/87_bacteria_angle.jpg) |
+
+![](samples/88_bacteria_variants.jpg)
 
 ### Blocks
 

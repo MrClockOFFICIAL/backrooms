@@ -3,8 +3,22 @@ package net.lal.backrooms.bacteria;
 import net.lal.backrooms.FlickeringLightBlock;
 import net.lal.backrooms.LightPanelBlock;
 import net.minecraft.core.BlockPos;
-import net.lal.backrooms.momo.ai.LurkPointFinder;
-import net.lal.backrooms.momo.ai.PlayerObservation;
+import java.util.EnumSet;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -17,7 +31,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -32,12 +45,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * already knows where you are, and comes for you. It can't fit into the 2-high crawlspaces,
  * which are the only places to get away from it. It never saves to disk and leaves once
  * no one is near.
+ *
+ * <p>It always chases on foot ({@link FootRoute} finds the way through the maze) and
+ * comes in several kinds ({@link BacteriaVariant}) with their own looks and stats.
  */
 public class BacteriaEntity extends Monster {
     private int lightTimer = 20, ambientTimer = 40, aloneTicks, idleTicks;
     private boolean screeched;
-    private int stuckTicks;
-    private double bestDistance = Double.MAX_VALUE;
+    private static final EntityDataAccessor<Integer> DATA_VARIANT =
+            SynchedEntityData.defineId(BacteriaEntity.class, EntityDataSerializers.INT);
+    private boolean variantChosen;
 
     public BacteriaEntity(EntityType<? extends BacteriaEntity> type, Level level) {
         super(type, level);
@@ -52,17 +69,74 @@ public class BacteriaEntity extends Monster {
                 .add(Attributes.ATTACK_DAMAGE, cfg.attackDamage)
                 .add(Attributes.FOLLOW_RANGE, cfg.followRange)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
+                .add(Attributes.ATTACK_KNOCKBACK, 0.0)
                 .add(Attributes.STEP_HEIGHT, 1.0);
     }
 
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.25, true));
+        goalSelector.addGoal(2, new ChaseGoal(this));
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.7));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 24));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false));
+    }
+
+    // ------------------------------------------------------------------ variants
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_VARIANT, 0);
+    }
+
+    public BacteriaVariant variant() {
+        return BacteriaVariant.byId(entityData.get(DATA_VARIANT));
+    }
+
+    /** Sets the kind and its stats (full health). */
+    public void setVariant(BacteriaVariant v) {
+        variantChosen = true;
+        entityData.set(DATA_VARIANT, v.ordinal());
+        BacteriaConfig cfg = BacteriaConfig.get();
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(cfg.maxHealth * v.health);
+        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(cfg.movementSpeed * v.speed);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(cfg.attackDamage * v.damage);
+        getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(v.knockbackResistance);
+        getAttribute(Attributes.ATTACK_KNOCKBACK).setBaseValue(v == BacteriaVariant.HULK ? 1.5 : 0);
+        getAttribute(Attributes.SCALE).setBaseValue(v.scale);
+        setHealth(getMaxHealth());
+        refreshDimensions();
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData data) {
+        if (!variantChosen) setVariant(BacteriaVariant.random(random));
+        return super.finalizeSpawn(level, difficulty, reason, data);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        out.putInt("Variant", variant().ordinal());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput in) {
+        super.readAdditionalSaveData(in);
+        int v = in.getIntOr("Variant", -1);
+        if (v >= 0) setVariant(BacteriaVariant.byId(v));   // e.g. /summon backrooms:bacteria ~ ~ ~ {Variant:2}
+    }
+
+    @Override
+    protected Component getTypeName() {
+        BacteriaVariant v = variant();
+        return v == BacteriaVariant.COMMON ? super.getTypeName() : Component.translatable("entity.backrooms.bacteria." + v.id);
+    }
+
+    private boolean silent() {
+        return variant() == BacteriaVariant.SHADE;
     }
 
     /** Spawned for a player: it already knows where they are. */
@@ -74,7 +148,7 @@ public class BacteriaEntity extends Monster {
     public void setTarget(LivingEntity target) {
         LivingEntity before = getTarget();
         super.setTarget(target);
-        if (target != null && before == null && !level().isClientSide() && !screeched) {
+        if (target != null && before == null && !level().isClientSide() && !screeched && !silent()) {
             screeched = true;
             playSound(BacteriaSounds.SCREECH, 2.0f, 0.9f + random.nextFloat() * 0.2f);
         }
@@ -93,26 +167,7 @@ public class BacteriaEntity extends Monster {
             discard();
             return;
         }
-        // stuck behind the maze while chasing, and nobody can see it: it reappears closer
-        if (getTarget() instanceof ServerPlayer prey && prey.isAlive()) {
-            double d = distanceTo(prey);
-            if (d < bestDistance - 1.5) { bestDistance = d; stuckTicks = 0; }
-            else stuckTicks++;
-            if (stuckTicks > 80 && d > 3 && !hasLineOfSight(prey) && !PlayerObservation.couldSee(prey, position().add(0, 2.5, 0), 64)) {
-                BlockPos closer = LurkPointFinder.hiddenNearby(level, prey, 5, 14, 3, random);
-                if (closer != null) {
-                    getNavigation().stop();
-                    teleportTo(closer.getX() + 0.5, closer.getY(), closer.getZ() + 0.5);
-                }
-                stuckTicks = 0;
-                bestDistance = distanceTo(prey);
-            }
-        } else {
-            stuckTicks = 0;
-            bestDistance = Double.MAX_VALUE;
-        }
-
-        if (near != null && distanceTo(near) < 40) {
+        if (near != null && distanceTo(near) < 40 && !silent()) {
             if (--lightTimer <= 0) {
                 lightTimer = cfg.lightFlickerIntervalTicks / 2 + random.nextInt(Math.max(1, cfg.lightFlickerIntervalTicks));
                 disturbLights(level);
@@ -146,9 +201,13 @@ public class BacteriaEntity extends Monster {
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean hit = super.doHurtTarget(level, target);
+        if (hit && variant() == BacteriaVariant.BLIGHT && target instanceof LivingEntity victim) {
+            victim.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 1), this);
+            victim.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 160, 0), this);
+        }
         if (hit) {
             level.broadcastEntityEvent(this, (byte) 4);
-            playSound(BacteriaSounds.ATTACK, 1.2f, 0.9f + random.nextFloat() * 0.2f);
+            playSound(BacteriaSounds.ATTACK, silent() ? 0.4f : 1.2f, 0.9f + random.nextFloat() * 0.2f);
         }
         return hit;
     }
@@ -190,11 +249,97 @@ public class BacteriaEntity extends Monster {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        playSound(BacteriaSounds.STEP, 0.6f, 0.8f + random.nextFloat() * 0.3f);
+        float pitch = variant() == BacteriaVariant.HULK ? 0.65f : variant() == BacteriaVariant.SKITTERER ? 1.25f : 0.8f;
+        playSound(BacteriaSounds.STEP, silent() ? 0.08f : 0.6f, pitch + random.nextFloat() * 0.3f);
     }
 
     @Override
     public int getMaxHeadXRot() {
         return 20;
+    }
+
+    // ------------------------------------------------------------------ the chase
+
+    /**
+     * Runs its prey down on foot. Close by or with a clear route it heads straight for
+     * them; otherwise it follows {@link FootRoute} through the maze. It never teleports.
+     */
+    static final class ChaseGoal extends Goal {
+        private static final double SPEED = 1.25;
+        private final BacteriaEntity mob;
+        private final FootRoute route = new FootRoute();
+        private int repath, cooldown;
+        private LivingEntity last;
+
+        ChaseGoal(BacteriaEntity mob) {
+            this.mob = mob;
+            setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+        }
+
+        private boolean valid(LivingEntity t) {
+            return t != null && t.isAlive() && !(t instanceof Player p && (p.isCreative() || p.isSpectator()));
+        }
+
+        @Override
+        public boolean canUse() {
+            return valid(mob.getTarget());
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return valid(mob.getTarget());
+        }
+
+        @Override
+        public void start() {
+            mob.setAggressive(true);
+            repath = 0;
+        }
+
+        @Override
+        public void stop() {
+            mob.setAggressive(false);
+            mob.getNavigation().stop();
+            route.reset();
+            last = null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            LivingEntity target = mob.getTarget();
+            if (target == null) return;
+            if (target != last) { route.reset(); last = target; }
+            mob.getLookControl().setLookAt(target, 30, 30);
+            if (cooldown > 0) cooldown--;
+            if (cooldown <= 0 && mob.isWithinMeleeAttackRange(target) && mob.getSensing().hasLineOfSight(target)) {
+                mob.doHurtTarget((ServerLevel) mob.level(), target);
+                cooldown = mob.variant().attackInterval;
+            }
+            if (--repath > 0) return;
+            repath = 8 + mob.getRandom().nextInt(5);
+            steer(target);
+        }
+
+        private void steer(LivingEntity target) {
+            var nav = mob.getNavigation();
+            if (mob.distanceToSqr(target) < 9 && mob.hasLineOfSight(target)) {
+                nav.moveTo(target, SPEED);
+                return;
+            }
+            Path direct = nav.createPath(target, 0);
+            if (direct != null && direct.canReach()) {
+                nav.moveTo(direct, SPEED);
+                return;
+            }
+            // the maze is in the way: walk the route, a short stretch at a time
+            BlockPos w = route.next((ServerLevel) mob.level(), mob, target, 3);
+            if (w != null && !w.equals(mob.blockPosition())) nav.moveTo(w.getX() + 0.5, w.getY(), w.getZ() + 0.5, SPEED);
+            else if (direct != null) nav.moveTo(direct, SPEED);   // no way through: get as close as it can
+        }
     }
 }
