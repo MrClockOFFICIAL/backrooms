@@ -56,11 +56,13 @@ public final class BacteriaSpawner {
         if (active.size() >= cfg.maxActive) return null;
         RandomSource r = level.getRandom();
         BlockPos at = null;
-        for (int tries = 0; tries < 6 && at == null; tries++) {
+        for (int tries = 0; tries < 10 && at == null; tries++) {
             BlockPos p = LurkPointFinder.find(level, player, player.position(), cfg.minSpawnDistance, cfg.maxSpawnDistance,
                     LurkPointFinder.Visibility.HIDDEN, null, r);
-            if (p != null && roomy(level, p)) at = p;
+            // only somewhere it could actually walk to them from (it can't fit 2-high doorways)
+            if (p != null && roomy(level, p) && FootRoute.reaches(level, player, p, 3)) at = p;
         }
+        if (at == null) at = FootRoute.hiddenWalkable(level, player, (int) cfg.minSpawnDistance, (int) cfg.maxSpawnDistance + 16, 3, r);
         if (at == null) return null;
         Vec3 pos = Vec3.atBottomCenterOf(at);
         if (PlayerObservation.couldSee(player, pos.add(0, 2.5, 0), 64)) return null;

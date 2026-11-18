@@ -36,6 +36,12 @@
     "backrooms:level0_wallpaper_floral_crown",
     "backrooms:level0_wallpaper_floral_stripe_crown",
     "backrooms:level0_wallpaper_grasscloth_crown",
-    "backrooms:level0_wallpaper_damask_crown"
+    "backrooms:level0_wallpaper_damask_crown",
+    "backrooms:level0_wallpaper_door_frame",
+    "backrooms:level0_wallpaper_dots_door_frame",
+    "backrooms:level0_wallpaper_floral_door_frame",
+    "backrooms:level0_wallpaper_floral_stripe_door_frame",
+    "backrooms:level0_wallpaper_grasscloth_door_frame",
+    "backrooms:level0_wallpaper_damask_door_frame"
   ]
 }

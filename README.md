@@ -270,7 +270,7 @@ momo/config/      MomoConfig
 momo/client/      MomoModel, MomoRenderer, MomoRenderState, MomoClient
 ```
 
-## Baseboards, crown molding, outlets, light switches and thermostats
+## Doorways, baseboards, crown molding, outlets, light switches and thermostats
 
 Every wall that stands on the floor gets a **white baseboard** along its bottom (each
 wallpaper has a "with Baseboard" block that the generator uses for the lowest wall
@@ -282,6 +282,17 @@ wall. Both are indestructible like the rest.
 | | |
 |---|---|
 | ![](samples/48_outlet.jpg) | ![](samples/49_baseboards.jpg) |
+
+**Doorways** are mostly 1 wide and 3 high (about a quarter are only 2 high), now and
+then 2 wide; wide-open walls are rare. Every doorway has a white **casing**: trim that
+stands proud of the wall on both sides, running up the jambs and across the head, with
+the inside of the frame lined in white (the "Door Frame" block of each wallpaper). The
+Bacteria are 2.9 blocks tall, so a 2-high doorway is somewhere they can't follow you;
+they only ever turn up where they can walk to you.
+
+| | |
+|---|---|
+| ![](samples/53_doorway.jpg) | ![](samples/54_doorway_angle.jpg) |
 
 Every wall also gets a white **crown molding** where it meets the ceiling (fillet,
 cove and bead), running over doorways too: each wallpaper has a "with Crown Molding"
