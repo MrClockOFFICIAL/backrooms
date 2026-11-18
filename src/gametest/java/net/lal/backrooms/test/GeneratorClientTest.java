@@ -322,6 +322,53 @@ public class GeneratorClientTest implements FabricClientGameTest {
                     shoot(ctx, sp, server, (n++) + "_district_" + dist.kind().name().toLowerCase(),
                             lay.origin.getX() + spot[0] + 0.5, fy, lay.origin.getZ() + spot[1] + 0.5, -45, pitch);
                 }
+            // ---- the pitfalls: a section built high up (so there is room to fall), forced to have them
+            BackroomsGenerator.forcePitfalls = true;
+            Layout pf;
+            try {
+                pf = server.computeOnServer(s -> BackroomsGenerator.generate(s.overworld(), new BlockPos(2100, 60, 2100), RandomSource.create(), false));
+            } finally {
+                BackroomsGenerator.forcePitfalls = false;
+            }
+            int[] pitInfo = server.computeOnServer(s -> {
+                var level = s.overworld();
+                int holes = 0, bad = 0, py = pf.origin.getY();
+                for (int x = 0; x < BackroomsGenerator.SIZE; x++)
+                    for (int z = 0; z < BackroomsGenerator.SIZE; z++) {
+                        if (!pf.pit[x][z]) continue;
+                        holes++;
+                        BlockPos top = pf.origin.offset(x, 0, z);
+                        boolean ok = level.getBlockState(top).isAir()
+                                && level.getBlockState(top.below(BackroomsGenerator.PIT_DEPTH)).isAir()
+                                && level.getBlockState(top.below(BackroomsGenerator.PIT_DEPTH + 1)).is(BackroomsMod.PITFALL_WALL);
+                        // every hole has floor (or another hole) all round it at the top
+                        for (Direction dir : Direction.Plane.HORIZONTAL) {
+                            BlockPos nb = top.relative(dir);
+                            int nx = x + dir.getStepX(), nz = z + dir.getStepZ();
+                            boolean neighbourPit = nx >= 0 && nz >= 0 && nx < BackroomsGenerator.SIZE && nz < BackroomsGenerator.SIZE && pf.pit[nx][nz];
+                            ok &= neighbourPit || level.getBlockState(nb).is(BackroomsMod.LEVEL0_CARPET);
+                        }
+                        if (!ok) bad++;
+                    }
+                return new int[]{holes, bad, py};
+            });
+            System.out.println("[backrooms-test] pitfalls: " + pitInfo[0] + " holes, each a " + BackroomsGenerator.PIT_DEPTH
+                    + "-block drop onto concrete with floor all round (" + pitInfo[1] + " not)");
+            check(pitInfo[0] >= 10, "the forced Pitfalls district has only " + pitInfo[0] + " holes");
+            check(pitInfo[1] == 0, pitInfo[1] + " pitfalls are not proper holes");
+            BlockPos hole = server.computeOnServer(s -> {
+                for (int x = 2; x < BackroomsGenerator.SIZE - 2; x++)
+                    for (int z = 2; z < BackroomsGenerator.SIZE - 2; z++)
+                        if (pf.pit[x][z] && pf.airTop[x - 2][z] >= 3 && !pf.pit[x - 2][z] && !pf.pit[x - 1][z] && pf.airTop[x - 1][z] >= 3)
+                            return pf.origin.offset(x, 0, z);
+                return null;
+            });
+            if (hole != null) {
+                server.runCommand("gamemode creative @a");
+                shoot(ctx, sp, server, "55_pitfalls", hole.getX() - 2 + 0.5, pitInfo[2] + 1, hole.getZ() + 0.5, -90, 50);
+                shoot(ctx, sp, server, "56_pitfalls_corridor", hole.getX() - 2 + 0.5, pitInfo[2] + 1, hole.getZ() + 0.5, -90, 18);
+                server.runCommand("gamemode survival @a");
+            }
             ctx.getInput().pressKey(o -> o.keyToggleGui);
         }
     }
@@ -456,7 +503,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
     /** Plan many sections and check every open column is reachable from the spawn. */
     private static void checkLayouts() {
-        int seeds = 150, tall = 0, high = 0, hallways = 0;
+        int seeds = 150, tall = 0, high = 0, hallways = 0, pitSections = 0, pits = 0;
         int[] kindCount = new int[BackroomsGenerator.Kind.values().length];
         java.util.Map<String, Integer> themeCount = new java.util.TreeMap<>();
         for (int seed = 0; seed < seeds; seed++) {
@@ -470,6 +517,9 @@ public class GeneratorClientTest implements FabricClientGameTest {
             check(halls >= 1, "seed " + seed + ": no 12-high hall");
             tall += halls;
             hallways += L.hallways.size();
+            boolean anyPit = false;
+            for (boolean[] row : L.pit) for (boolean v : row) if (v) { pits++; anyPit = true; }
+            if (anyPit) pitSections++;
             java.util.Set<Integer> papers = new java.util.HashSet<>();
             for (int[] row : L.cellPaper) for (int v : row) papers.add(v);
             check(papers.size() == 1 && papers.contains(L.theme.paper()), "seed " + seed + ": section not papered in its theme's wallpaper");
@@ -481,8 +531,10 @@ public class GeneratorClientTest implements FabricClientGameTest {
         StringBuilder sb = new StringBuilder();
         for (var k : BackroomsGenerator.Kind.values())
             sb.append(k.name().toLowerCase()).append('=').append(kindCount[k.ordinal()]).append(' ');
+        check(pitSections >= seeds / 10 && pitSections <= seeds / 2, "pitfalls not rare-but-present: " + pitSections + " of " + seeds);
         System.out.println("[backrooms-test] " + seeds + " layouts (201x201): all open floor reachable in every one; 12-high halls: "
                 + tall + " (every section has at least one); 7-high districts: " + high + "; long hallways: " + hallways
+                + "; sections with pitfalls: " + pitSections + " (" + pits + " holes in all)"
                 + "; districts by kind: " + sb.toString().trim() + "; sections by theme: " + themeCount);
     }
 
@@ -497,7 +549,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
             int[] c = q.poll();
             for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
                 int x = c[0] + d[0], z = c[1] + d[1];
-                if (x < 0 || z < 0 || x >= S || z >= S || seen[x][z] || L.airTop[x][z] < 2) continue;
+                if (x < 0 || z < 0 || x >= S || z >= S || seen[x][z] || L.airTop[x][z] < 2 || L.pit[x][z]) continue;
                 seen[x][z] = true;
                 q.add(new int[]{x, z});
             }
@@ -505,7 +557,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
         int open = 0, reached = 0;
         for (int x = 0; x < S; x++)
             for (int z = 0; z < S; z++)
-                if (L.airTop[x][z] >= 2) { open++; if (seen[x][z]) reached++; }
+                if (L.airTop[x][z] >= 2 && !L.pit[x][z]) { open++; if (seen[x][z]) reached++; }
         if (reached < open)
             for (int x = 0; x < S; x++)
                 for (int z = 0; z < S; z++)
@@ -530,7 +582,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
     private static void writePlan(Layout L, Path file) {
         int S = BackroomsGenerator.SIZE, k = 3;
         java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(S * k, S * k, java.awt.image.BufferedImage.TYPE_INT_RGB);
-        int[] tint = {0xd9c56a, 0xcdbf7c, 0xd7c98e, 0xc9b968, 0xe2d48c, 0xc4b46a, 0xe8da9a, 0xa9c4d8, 0xf0e2a0};
+        int[] tint = {0xd9c56a, 0xcdbf7c, 0xd7c98e, 0xc9b968, 0xe2d48c, 0xc4b46a, 0xe8da9a, 0xa9c4d8, 0xf0e2a0, 0x8f8360};
         for (int x = 0; x < S; x++)
             for (int z = 0; z < S; z++) {
                 int rgb;
@@ -541,6 +593,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
                     for (var d : L.districts) if (d.contains(x, z)) { rgb = tint[d.kind().ordinal()]; if (d.height() == BackroomsGenerator.LOW) rgb = 0x9a8a4a; }
                 }
                 if (L.light[x][z] > 0) rgb = 0xffffff;
+                if (L.pit[x][z]) rgb = 0x000000;
                 for (int a = 0; a < k; a++) for (int b = 0; b < k; b++) img.setRGB(x * k + a, z * k + b, rgb);
             }
         try {

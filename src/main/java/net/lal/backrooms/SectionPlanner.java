@@ -43,6 +43,7 @@ final class SectionPlanner {
     private final boolean[][] busy = new boolean[S][S];   // no decorations here (spawn, doors)
     private final List<District> ds = new ArrayList<>();
     private int sx = -1, sz = -1;
+    private boolean pitfallsChosen;
 
     private SectionPlanner(RandomSource r, Layout L) {
         this.r = r;
@@ -81,6 +82,7 @@ final class SectionPlanner {
         doorsBetweenDistricts();
         clearSpawn();
         connect();
+        pitfalls();
         finish();
     }
 
@@ -122,6 +124,8 @@ final class SectionPlanner {
         }
         if (tall.isEmpty()) tall.add(bySize.getFirst());
 
+        // rare: about one section in four has a Pitfalls district (decided once per section)
+        boolean wantPitfalls = BackroomsGenerator.forcePitfalls || r.nextFloat() < BackroomsGenerator.PITFALLS_CHANCE;
         Kind[] kinds = {Kind.MAZE, Kind.PILLAR_HALL, Kind.PARALLEL_HALLS, Kind.OFFICES, Kind.PARTITIONS, Kind.NESTED, Kind.BIG_ROOM};
         int total = 0;
         for (int wgt : theme.weights()) total += wgt;
@@ -137,6 +141,12 @@ final class SectionPlanner {
                 kind = kinds[k];
                 if ((kind == Kind.MAZE || kind == Kind.PARTITIONS) && r.nextFloat() < theme.lowShare()) height = LOW;
                 else if (kind != Kind.MAZE && kind != Kind.PARALLEL_HALLS && r.nextFloat() < theme.highShare()) height = HIGH;
+            }
+            if (wantPitfalls && !pitfallsChosen && kind != Kind.TALL_HALL && lf[2] - lf[0] >= 17 && lf[3] - lf[1] >= 17
+                    && !(sx >= lf[0] - 2 && sx <= lf[2] + 2 && sz >= lf[1] - 2 && sz <= lf[3] + 2)) {
+                pitfallsChosen = true;
+                kind = Kind.PITFALLS;
+                height = NORMAL;
             }
             District d = new District(lf[0], lf[1], lf[2], lf[3], kind, height);
             int id = ds.size();
@@ -166,7 +176,8 @@ final class SectionPlanner {
     private void build(int id) {
         District d = ds.get(id);
         switch (d.kind()) {
-            case MAZE -> maze(d);
+            case MAZE -> maze(d, r.nextFloat() < 0.6f ? 3 : 4);
+            case PITFALLS -> maze(d, 5);              // wide corridors; the holes come later
             case PILLAR_HALL -> pillars(d, 3 + r.nextInt(3), r.nextFloat() < 0.3f ? 2 : 1, 0.94f);
             case TALL_HALL -> pillars(d, 6, 2, 1f);
             case PARALLEL_HALLS -> parallel(d);
@@ -179,8 +190,7 @@ final class SectionPlanner {
     }
 
     /** A tight maze: corridors 2 (or 3) wide, walls one thick, with a few loops. */
-    private void maze(District d) {
-        int p = r.nextFloat() < 0.6f ? 3 : 4;
+    private void maze(District d, int p) {
         int w = d.x1() - d.x0() + 1, dep = d.z1() - d.z0() + 1;
         int nx = (w + 1) / p, nz = (dep + 1) / p;
         if (nx < 2 || nz < 2) { partitions(d); return; }
@@ -603,6 +613,43 @@ final class SectionPlanner {
         }
     }
 
+    // ------------------------------------------------------------------ the pitfalls
+
+    /**
+     * Holes in the floor of the Pitfalls district: single blocks, 1x2s and 2x2s. Every hole
+     * keeps a full ring of floor around it, so none can cut a route off; they just make
+     * you watch your step.
+     */
+    private void pitfalls() {
+        for (int id = 0; id < ds.size(); id++) {
+            District d = ds.get(id);
+            if (d.kind() != Kind.PITFALLS) continue;
+            int area = (d.x1() - d.x0() + 1) * (d.z1() - d.z0() + 1), want = area / 22;
+            for (int tries = 0, made = 0; tries < want * 30 && made < want; tries++) {
+                int w = r.nextFloat() < 0.6f ? 1 : 2, dep = w == 1 && r.nextFloat() < 0.4f ? 2 : w;
+                if (r.nextBoolean()) { int tmp = w; w = dep; dep = tmp; }
+                int x0 = between(d.x0() + 1, d.x1() - w), z0 = between(d.z0() + 1, d.z1() - dep);
+                boolean ok = true;
+                for (int x = x0 - 1; x <= x0 + w && ok; x++)
+                    for (int z = z0 - 1; z <= z0 + dep && ok; z++)
+                        ok = inside(x, z) && t[x][z] == AIR && did[x][z] == id && !busy[x][z] && !L.pit[x][z]
+                                && (x < x0 || x >= x0 + w || z < z0 || z >= z0 + dep || !ringOfAnother(x, z));
+                if (!ok) continue;
+                for (int x = x0; x < x0 + w; x++) for (int z = z0; z < z0 + dep; z++) L.pit[x][z] = true;
+                made++;
+            }
+        }
+        L.extras.removeIf(e -> L.pit[e[0]][e[2]]);
+    }
+
+    /** Whether a cell is next to an existing hole (its ring must stay floor). */
+    private boolean ringOfAnother(int x, int z) {
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++)
+                if (inside(x + dx, z + dz) && L.pit[x + dx][z + dz]) return true;
+        return false;
+    }
+
     // ------------------------------------------------------------------ output
 
     private void finish() {
@@ -635,7 +682,7 @@ final class SectionPlanner {
         for (District d : ds) {
             int sp = d.kind() == Kind.TALL_HALL ? 6 : d.kind() == Kind.HALLWAY ? 4 : 4 + r.nextInt(3);
             int ox = r.nextInt(sp), oz = r.nextInt(sp);
-            boolean dim = d.kind() != Kind.HALLWAY && r.nextFloat() < theme.darkShare();
+            boolean dim = d.kind() == Kind.PITFALLS || (d.kind() != Kind.HALLWAY && r.nextFloat() < theme.darkShare());
             int id = ds.indexOf(d);
             for (int x = d.x0(); x <= d.x1(); x++)
                 for (int z = d.z0(); z <= d.z1(); z++) {

@@ -46,7 +46,14 @@ public final class BackroomsGenerator {
     public static final int TILE = SIZE - 1;                 // neighbours share their boundary wall
     public static final int NORMAL = 4, LOW = 2, HIGH = 7, TALL = 12;  // blocks of headroom
     /** The kinds of district a section is made of. */
-    public enum Kind { MAZE, PILLAR_HALL, PARALLEL_HALLS, OFFICES, PARTITIONS, NESTED, BIG_ROOM, TALL_HALL, HALLWAY }
+    public enum Kind { MAZE, PILLAR_HALL, PARALLEL_HALLS, OFFICES, PARTITIONS, NESTED, BIG_ROOM, TALL_HALL, HALLWAY, PITFALLS }
+
+    /** Chance a section has a Pitfalls district: dim, wide corridors with holes in the floor. */
+    public static final float PITFALLS_CHANCE = 0.25f;
+    /** Test hook: every section gets a Pitfalls district. */
+    public static volatile boolean forcePitfalls;
+    /** How far the pitfalls drop (less where the world doesn't go that deep). */
+    public static final int PIT_DEPTH = 40;
 
     /** One district, in block coordinates relative to the section corner (interior, inclusive). */
     public record District(int x0, int z0, int x1, int z1, Kind kind, int height) {
@@ -89,6 +96,7 @@ public final class BackroomsGenerator {
         public final int[][] ceil = new int[SIZE][SIZE];     // blocks between floor and ceiling
         public final int[][] airTop = new int[SIZE][SIZE];   // air from the floor up; wallpaper above
         public final int[][] light = new int[SIZE][SIZE];    // 0 none, 1 light, 2 flickering
+        public final boolean[][] pit = new boolean[SIZE][SIZE];   // a pitfall: no floor, a long drop
         public final int[][] cellPaper = new int[CELLS][CELLS];  // index into BackroomsMod.WALLPAPERS
         public Theme theme = THEMES[0];
 
@@ -300,6 +308,7 @@ public final class BackroomsGenerator {
             };
             set(level, p.set(L.origin.getX() + e[0], L.origin.getY() + e[1], L.origin.getZ() + e[2]), s, flags);
         }
+        digPitfalls(level, L, flags);
         frameDoorways(level, L, flags);
         placeOutlets(level, L, flags);
     }
@@ -375,6 +384,32 @@ public final class BackroomsGenerator {
 
     private static int ceilAt(Layout L, int x, int z) {
         return L.ceil[Math.max(0, Math.min(SIZE - 1, x))][Math.max(0, Math.min(SIZE - 1, z))];
+    }
+
+    /**
+     * Opens the pitfalls: each hole drops {@link #PIT_DEPTH} blocks (less if the world
+     * isn't that deep) down a shaft of damp concrete into the dark. Where there isn't room
+     * for a real drop, the floor is left whole.
+     */
+    private static void digPitfalls(ServerLevel level, Layout L, int flags) {
+        int floor = L.origin.getY();
+        int depth = Math.min(PIT_DEPTH, floor - level.getMinY() - 2);
+        if (depth < 10) return;
+        BlockState air = Blocks.AIR.defaultBlockState(), wall = BackroomsMod.PITFALL_WALL.defaultBlockState();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                if (!L.pit[x][z]) continue;
+                for (int y = floor - depth; y <= floor; y++) set(level, p.set(L.origin.getX() + x, y, L.origin.getZ() + z), air, flags);
+                set(level, p.set(L.origin.getX() + x, floor - depth - 1, L.origin.getZ() + z), wall, flags);
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dz = -1; dz <= 1; dz++) {
+                        int nx = x + dx, nz = z + dz;
+                        if ((dx == 0 && dz == 0) || (nx >= 0 && nz >= 0 && nx < SIZE && nz < SIZE && L.pit[nx][nz])) continue;
+                        for (int y = floor - depth - 1; y <= floor - 1; y++)
+                            set(level, p.set(L.origin.getX() + nx, y, L.origin.getZ() + nz), wall, flags);
+                    }
+            }
     }
 
     /** About one wall-side spot in this many gets an outlet. */

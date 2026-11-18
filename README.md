@@ -87,6 +87,13 @@ of districts**. The 201×201 area is cut into rectangles of different sizes (rou
   the ceiling, a raised platform or a run of half wall
 * **12-high pillared hall**: every section has at least one (some have two or three)
 
+* **The Pitfalls** (rare: about one section in four): a dim district of wide corridors
+  with holes in the floor, single blocks up to 2×2, that drop 40 blocks down shafts of
+  damp concrete into pitch darkness (less where the world isn't that deep; with no room
+  at all, the floor stays whole). A fall is almost certainly fatal. Every hole has floor
+  all the way round it, so they never block a route; you just have to watch your step.
+  Momo and The Bacteria won't walk into them.
+
 Then **long straight hallways** (60–150 blocks, 2–3 wide, lit end to end, with
 doorways off their sides) cut across the section; every section has at least one.
 Neighbouring districts are joined by **doorways**, mostly 1×3 or 1×2 and framed in
@@ -103,7 +110,7 @@ best used on flat ground or underground. It is built from the indestructible blo
 so you can't dig your way out in survival.
 
 Three planned sections, top-down (walls dark, doorways orange, lights white, the
-12-high halls blue, 2-high crawls darker):
+12-high halls blue, 2-high crawls darker, pitfalls black):
 
 ![](samples/38_plan_0.png)
 
@@ -475,7 +482,7 @@ One view into each kind of district:
 | ![](samples/62_district_pillar_hall.jpg) | ![](samples/64_district_parallel_halls.jpg) |
 | ![](samples/63_district_nested.jpg) | ![](samples/65_district_partitions.jpg) |
 | ![](samples/67_district_offices.jpg) | ![](samples/68_district_maze.jpg) |
-| ![](samples/66_district_hallway.jpg) | |
+| ![](samples/66_district_hallway.jpg) | ![](samples/56_pitfalls_corridor.jpg) |
 
 ### Momo
 
