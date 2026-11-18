@@ -454,43 +454,56 @@ wall caves in to a low **crawl hole**, and the mill is built out of sight (about
 above). Right-click the hole to crawl through (a moment of darkness and gravel, then you're
 inside); the hole inside the mill's west wall takes you back to where you were standing.
 
-- **10 floors**, 42 x 66 blocks each: brick and concrete walls, a grid of concrete columns
-  and beams, plank upper floors with holes railed off by old pipe, stairs zig-zagging up the
-  south-east corner, and two wooden bucket-elevator legs running up through floors 5 to 10.
-- **Floors 1-4: hallways and storage rooms.** A spine corridor with cross corridors, pipes
-  along their ceilings and a couple of dim bulbs, and 70-odd rooms off them: pipe stores
-  (pipe racks, drums, pipe lengths stood on end), tool rooms (tool racks, workbenches,
-  shelving), general stores (shelves, crates, flour sacks), electrical rooms (panels, motors)
-  and a workshop. Floors 1 and 4 also have a big machine room (blowers with silencer tanks
-  on the ground floor, roller mills on the 4th).
+- **10 floors**, 42 x 66 blocks each: brick and concrete walls with a dark kick plate along
+  the bottom and a painted band along the top, a grid of concrete columns and beams, plank
+  upper floors with holes in them, stairs zig-zagging up the south-east corner behind yellow
+  pipe railings, and two wooden bucket-elevator legs running up through floors 5 to 10.
+  Doorways are trimmed with yellow-painted steel posts and a header.
+- **Floors 1-4: hallways and rooms.** A spine corridor with cross corridors, pipes along their
+  ceilings, and 70-odd rooms off them: pipe stores (shelves of pipe fittings, pipe racks,
+  drums), tool rooms, general stores, electrical rooms, **utility rooms** (cold boilers,
+  tanks, seized valves, risers), **control rooms** (control desks, chairs, lever switches,
+  start/stop stations), a workshop, and the **offices** (the whole west side of floor 2:
+  desks and chairs, filing cabinets, calendars, clocks). Floors 1 and 4 also have a big
+  machine room.
 - **Floors 5-10: big open halls**, each its own department: roller mills, purifiers and dust
   collectors, sifters and hoppers, packing (bagging machines, scales, sacks, crates), bins,
-  and the drive floor at the top (line shafts, belt wheels, motors, the elevator heads),
-  split into two big rooms.
-- Interior only and very dark: about 50 dim bulbs in the whole building (97% of the air is at
-  block light 3 or less). Every window is boarded with **plywood**, a thin (3-pixel)
-  indestructible board that keeps the daylight out.
-- Over 2000 pieces of rusted, seized machinery and junk, 21 kinds, all custom blocks: roller
-  mills, blowers, sifters, gearboxes, tanks, hoppers, panels, purifiers, bagging machines,
-  motors, elevator legs, dust collectors, platform scales, belt wheels, pipe racks, tool
-  racks, workbenches, steel shelving, crates, oil drums and flour sacks, plus rusted pipes
-  and ducts. Using them just clanks. Debris, grit and old flour on the floors.
+  and the drive floor (line shafts, belt wheels, motors, the elevator heads). Dead
+  **forklifts** are parked here and there.
+- **On the walls everywhere:** old outlet boxes, stopped clocks (4:17), lever switches,
+  start/stop button stations, wall shelves, the odd calendar (MARCH 1949).
+- **Sliding doors on the stairs.** Every landing has a big corrugated sliding door, covered
+  in (made-up) graffiti, hanging from a rail in front of a doorway into an area off the
+  stairs. Right-click it and it grinds along its rail, or doesn't: about **3 in 10 are rusted
+  onto their tracks** and never open (a 7 in 10 chance it opens). Behind about **3 in 10 of
+  the ones that open is an asbestos area**: torn red warning tape across the door and more
+  of it fallen on the floor by the doorway, lagged pipes, debris everywhere, and white fibres
+  drifting in the air. Breathe it and you catch **Fisher Mill's Disease**: 1 HP (half a
+  heart) every 10 seconds, starting straight away, and it lasts 3 minutes after you leave
+  (milk cures it). The other areas are utility rooms, control rooms, offices, stores and so on.
+- Interior only and very dark: about 50 dim bulbs and 70 old enamel industrial lamps (only
+  about a third still glowing), every window boarded with indestructible 3-pixel **plywood**.
+- About 3000 pieces of rusted, seized machinery, furniture and junk, 37 kinds, all custom
+  blocks. Using them clanks (or creaks), and they tell you so ("The clock stopped at 4:17.",
+  "The tyres are flat and the controls are rusted solid.").
 - Graffiti on the walls: made-up tags only (FSHR, DUST, RUST, ZEPH, KAYO...).
-- Only Momo comes here, and she's about 1.35x as likely to turn up as in Level 0. The
-  Bacteria never spawn in the mill.
-- The test walks every mill from the crawl hole: every floor is reachable, and nearly all of
-  each floor (a few spots boxed in by shelving, the odd sealed closet).
+- Only Momo comes here (about 1.35x as likely as in Level 0). The Bacteria never spawn here.
+- The test walks six mills from the crawl hole: every floor reachable, and nearly all of
+  each floor; opens every door, checks the rusted ones won't, and stands in an asbestos area
+  to check the disease does its 1 HP every 10 seconds.
 
 | | |
 |---|---|
 | ![](samples/120_mill_crawl_hole_level0.jpg) | ![](samples/123_mill_floor1_hallway.jpg) |
-| ![](samples/124_mill_floor2_hallway.jpg) | ![](samples/126_mill_storage_pipe_rack.jpg) |
-| ![](samples/129_mill_storage_workbench.jpg) | ![](samples/130_mill_floor5_roller_mills.jpg) |
-| ![](samples/131_mill_floor6_purifiers.jpg) | ![](samples/132_mill_floor7_sifters.jpg) |
-| ![](samples/133_mill_floor8_packing.jpg) | ![](samples/134_mill_floor9_bins.jpg) |
-| ![](samples/135_mill_floor10_drive_floor.jpg) | |
+| ![](samples/142_mill_asbestos_door_taped.jpg) | ![](samples/143_mill_asbestos_door_open.jpg) |
+| ![](samples/144_mill_asbestos_area.jpg) | ![](samples/141_mill_industrial_lamp.jpg) |
+| ![](samples/128_mill_storage_desk.jpg) | ![](samples/129_mill_storage_control_desk.jpg) |
+| ![](samples/130_mill_storage_boiler.jpg) | ![](samples/126_mill_storage_pipe_shelf.jpg) |
+| ![](samples/127_mill_storage_tool_rack.jpg) | ![](samples/133_mill_storage_button_station.jpg) |
+| ![](samples/131_mill_storage_forklift.jpg) | ![](samples/134_mill_floor5_roller_mills.jpg) |
+| ![](samples/137_mill_floor8_packing.jpg) | ![](samples/139_mill_floor10_drive_floor.jpg) |
 
-![](samples/137_mill_machines_lineup.jpg)
+![](samples/145_mill_machines_lineup.jpg)
 
 (The inside photos are taken with night vision; without it you see almost nothing.)
 

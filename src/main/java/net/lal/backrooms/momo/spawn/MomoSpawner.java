@@ -92,6 +92,14 @@ public final class MomoSpawner {
         return n;
     }
 
+    /** Far enough off, and never popping into existence right in front of someone at close range. */
+    private static boolean goodSpot(ServerPlayer player, BlockPos at, MomoConfig cfg) {
+        if (at == null) return false;
+        Vec3 pos = Vec3.atBottomCenterOf(at);
+        double d = pos.distanceTo(player.position());
+        return d >= cfg.minSpawnDistance && !(d < 28 && PlayerObservation.inView(player, pos.add(0, 1.35, 0), 64));
+    }
+
     /**
      * The mill is one big open floor with few hallways or doorways to lurk in: somewhere on
      * the player's floor 18-40 blocks off, out of view if possible, else at least far off.
@@ -150,12 +158,9 @@ public final class MomoSpawner {
             at = LurkPointFinder.find(level, player, player.position(), Math.max(cfg.minSpawnDistance, 18), 30,
                     LurkPointFinder.Visibility.HIDDEN, null, r);
         }
-        if (at == null && net.lal.backrooms.mill.FisherMills.inMill(level, player)) at = millSpot(level, player, r);
-        if (at == null) return null;
+        if (!goodSpot(player, at, cfg) && net.lal.backrooms.mill.FisherMills.inMill(level, player)) at = millSpot(level, player, r);
+        if (!goodSpot(player, at, cfg)) return null;
         Vec3 pos = Vec3.atBottomCenterOf(at);
-        if (pos.distanceTo(player.position()) < cfg.minSpawnDistance) return null;
-        // never pop into existence right in front of someone at close range
-        if (pos.distanceTo(player.position()) < 28 && PlayerObservation.inView(player, pos.add(0, 1.35, 0), 64)) return null;
 
         MomoEntity momo = MomoEntities.MOMO.create(level, EntitySpawnReason.EVENT);
         if (momo == null) return null;

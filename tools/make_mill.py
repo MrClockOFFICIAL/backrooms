@@ -5,6 +5,7 @@ names and tags. The graffiti is made-up tags and throw-ups (no real words copied
     python3 tools/make_mill.py
 """
 import json
+import os
 import math
 
 import numpy as np
@@ -376,8 +377,282 @@ for k, (nm, els) in MACH.items():
     item(b)
     names[b] = nm
 
+# ------------------------------------------------------------------ fittings, offices, doors, lamps (second batch)
+def paint(base, n=64, rust_amt=0.25):
+    return rust(n, base=base, amount=rust_amt)
+
+
+save("mill_yellow", paint((212, 172, 40), rust_amt=0.2))
+save("mill_green", paint((62, 92, 70), rust_amt=0.25))
+save("mill_cabinet", paint((96, 100, 74), rust_amt=0.15))
+save("mill_fork", paint((214, 140, 30), rust_amt=0.35))
+
+
+def clock_face(n=64):
+    im = Image.new("RGB", (n, n), (40, 38, 36))
+    d = ImageDraw.Draw(im)
+    c = n / 2
+    d.ellipse([c - 19, c - 19, c + 19, c + 19], fill=(70, 66, 60))
+    d.ellipse([c - 17, c - 17, c + 17, c + 17], fill=(226, 220, 200))
+    for k in range(12):
+        a = k * math.pi / 6
+        d.line([(c + math.sin(a) * 13, c - math.cos(a) * 13), (c + math.sin(a) * 16, c - math.cos(a) * 16)], fill=(30, 30, 30), width=2)
+    for frac, length, wdt in ((4.28 / 12, 9, 3), (17 / 60, 14, 2)):          # stopped at 4:17
+        a = frac * 2 * math.pi
+        d.line([(c, c), (c + math.sin(a) * length, c - math.cos(a) * length)], fill=(20, 20, 20), width=wdt)
+    a = np.asarray(im, float)
+    return a * (1 - 0.25 * np.clip(noise(n, 2) - 0.4, 0, 1))[..., None]      # grime
+
+
+save("mill_clock", clock_face())
+
+
+def calendar(n=64):
+    im = Image.new("RGB", (n, n), (222, 214, 190))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, n, 15], fill=(150, 60, 50))
+    d.text((3, 2), "MARCH", font=font(9), fill=(240, 236, 220))
+    d.text((42, 3), "1949", font=font(8), fill=(240, 236, 220))
+    for row in range(5):
+        for col in range(7):
+            x, y = 3 + col * 8.5, 19 + row * 8.5
+            d.rectangle([x, y, x + 7, y + 7], outline=(150, 140, 120))
+    d.ellipse([3 + 4 * 8.5 - 1, 19 + 2 * 8.5 - 1, 3 + 4 * 8.5 + 9, 19 + 2 * 8.5 + 9], outline=(190, 30, 30), width=1)   # the 18th
+    a = np.asarray(im, float)
+    return a * (1 - 0.3 * np.clip(noise(n, 2) - 0.35, 0, 1))[..., None]
+
+
+save("mill_calendar", calendar())
+
+
+def dial(n=64):
+    im = Image.new("RGB", (n, n), (70, 74, 70))
+    d = ImageDraw.Draw(im)
+    for k in range(4):
+        x = 4 + k * 15
+        d.ellipse([x, 4, x + 11, 15], fill=(220, 214, 196), outline=(20, 20, 20))
+        a = rng.uniform(-1.2, 1.2)
+        d.line([(x + 5.5, 9.5), (x + 5.5 + math.sin(a) * 5, 9.5 - math.cos(a) * 5)], fill=(160, 20, 20), width=1)
+        for j, colr in enumerate([(40, 140, 60), (180, 40, 30), (220, 190, 50)]):
+            d.rectangle([x + 1 + j * 4, 22, x + 3 + j * 4, 25], fill=colr)
+    for k in range(10):
+        x = 3 + k * 6
+        d.rectangle([x, 34, x + 3, 44], fill=(30, 30, 30))
+        d.rectangle([x, 34 + rng.integers(0, 8), x + 3, 37 + rng.integers(0, 8)], fill=(150, 150, 140))
+    return np.asarray(im, float) * (1 - 0.25 * np.clip(noise(n, 2) - 0.4, 0, 1))[..., None]
+
+
+save("mill_dial", dial())
+save("mill_lamp_off", np.ones((16, 16, 3)) * np.array([120, 116, 104]))
+save("mill_lamp_on", np.ones((16, 16, 3)) * np.array([255, 214, 140]))
+
+
+# trim bands on the walls: a dark painted kick plate at the bottom, a painted band at the top
+def band(img, top, h, colour):
+    n = img.shape[0]
+    out = img.copy()
+    rows = slice(0, h) if top else slice(n - h, n)
+    out[rows] = np.array(colour) * (1 + noise(n, 2)[rows] * 0.06)[..., None]
+    edge = h if top else n - h - 1
+    out[edge:edge + 1] *= 0.55
+    return out
+
+
+save("mill_concrete_base", band(concrete(), False, 26, (64, 72, 66)))
+save("mill_concrete_top", band(concrete(), True, 14, (196, 186, 150)))
+save("mill_brick_top", band(brick(), True, 14, (196, 186, 150)))
+
+
+# the sliding door: corrugated sheet metal covered in made-up throw-ups, 2 x 3 blocks
+def sliding_door(wd=64, ht=96):
+    xx = np.arange(wd)
+    ribs = 1 + 0.18 * np.sin(xx * math.pi / 2)[None, :]
+    img = np.ones((ht, wd, 3)) * np.array([150, 152, 150]) * ribs[..., None]
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB")
+    d = ImageDraw.Draw(im)
+    cols = [(225, 110, 40), (120, 190, 220), (110, 60, 140), (25, 25, 28), (235, 235, 230)]
+    for _ in range(9):
+        c = cols[rng.integers(0, len(cols))]
+        x, y, rx, ry = rng.integers(0, wd), rng.integers(0, ht), rng.integers(8, 22), rng.integers(8, 20)
+        d.ellipse([x - rx, y - ry, x + rx, y + ry], fill=c)
+    for _ in range(5):
+        c = cols[rng.integers(0, len(cols))]
+        pts = [(rng.integers(0, wd), rng.integers(0, ht)) for _ in range(4)]
+        d.line(pts, fill=c, width=int(rng.integers(3, 6)))
+    a = np.asarray(im, float) * ribs[..., None]
+    a *= (1 - 0.3 * np.clip(periodic_noise(rng, (ht, wd), 2) - 0.3, 0, 1))[..., None]
+    a[:, :2] *= 0.45; a[:, -2:] *= 0.45; a[:2] *= 0.45; a[-2:] *= 0.45      # frame
+    a[ht // 2 - 4:ht // 2 + 4, wd - 12:wd - 9] = (40, 38, 36)                # handle
+    return a
+
+
+def tape(wd=64, ht=96):
+    im = Image.new("RGBA", (wd, ht), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    # two strips across the door in an X, one torn off half way
+    for (x0, y0, x1, y1) in ((2, 30, 62, 66), (4, 70, 34, 50)):
+        d.line([(x0, y0), (x1, y1)], fill=(20, 10, 10, 255), width=11)
+        d.line([(x0, y0), (x1, y1)], fill=(232, 36, 28, 255), width=8)
+        steps = 8
+        for k in range(steps):
+            t = (k + 0.5) / steps
+            cx, cy = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+            d.rectangle([cx - 1, cy - 1, cx + 1, cy + 1], fill=(240, 240, 235, 255))
+    d.polygon([(30, 50), (36, 46), (38, 54), (33, 57)], fill=(200, 30, 30, 255))         # a ragged torn end
+    return np.asarray(im, float)
+
+
+door = sliding_door()
+tp = tape()
+for part in range(6):
+    col, row = part % 2, part // 2
+    y0 = (2 - row) * 32
+    Image.fromarray(np.clip(door[y0:y0 + 32, col * 32:col * 32 + 32], 0, 255).astype(np.uint8), "RGB").save(B + f"mill_sliding_door_{part}.png")
+    Image.fromarray(np.clip(tp[y0:y0 + 32, col * 32:col * 32 + 32], 0, 255).astype(np.uint8), "RGBA").save(B + f"mill_door_tape_{part}.png")
+
+
+def fallen_tape(n=32):
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for pts in ([(3, 22), (10, 18), (16, 21), (24, 17)], [(14, 8), (20, 12), (27, 9)], [(5, 6), (9, 10)]):
+        d.line(pts, fill=(200, 30, 30, 255), width=3)
+    for x, y in ((8, 19), (19, 19), (21, 11)):
+        d.point((x, y), fill=(240, 240, 235, 255))
+    return im
+
+
+fallen_tape().save(B + "mill_fallen_tape.png")
+icon = Image.new("RGBA", (18, 18), (0, 0, 0, 0))
+di = ImageDraw.Draw(icon)
+di.ellipse([2, 3, 9, 15], fill=(196, 120, 120, 255), outline=(90, 40, 40, 255))        # lungs
+di.ellipse([9, 3, 16, 15], fill=(196, 120, 120, 255), outline=(90, 40, 40, 255))
+for x, y in ((4, 6), (12, 9), (6, 12), (14, 5), (8, 2), (11, 13)):
+    di.point((x, y), fill=(250, 250, 250, 255))
+os.makedirs(R + "textures/mob_effect", exist_ok=True)
+icon.save(R + "textures/mob_effect/fisher_mills_disease.png")
+
+# ---- models
+for b, nm in (("mill_concrete_base", "Stained Concrete (Kick Plate)"), ("mill_concrete_top", "Stained Concrete (Top Band)"),
+              ("mill_brick_top", "Mill Brick (Top Band)")):
+    w(R + f"models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"backrooms:block/{b}"}})
+    w(R + f"blockstates/{b}.json", {"variants": {"": {"model": f"backrooms:block/{b}"}}})
+    item(b)
+    names[b] = nm
+
+mdl("mill_yellow_pipe", {"t": "backrooms:block/mill_yellow"}, [el([6.5, 0, 6.5], [9.5, 16, 9.5], "#t")])
+w(R + "blockstates/mill_yellow_pipe.json", {"variants": {"axis=y": {"model": "backrooms:block/mill_yellow_pipe"},
+                                                        "axis=x": {"model": "backrooms:block/mill_yellow_pipe", "x": 90, "y": 90},
+                                                        "axis=z": {"model": "backrooms:block/mill_yellow_pipe", "x": 90}}})
+item("mill_yellow_pipe")
+names["mill_yellow_pipe"] = "Yellow Pipe"
+
+# sliding door panels (and taped ones), facing north: the sheet against the south side
+variants = {}
+for part in range(6):
+    tx = {"d": f"backrooms:block/mill_sliding_door_{part}", "i": "backrooms:block/mill_rust_iron"}
+    base = [el([0, 0, 13.5], [16, 16, 16], "#d")]
+    mdl(f"mill_sliding_door_{part}", tx, base)
+    t = np.asarray(Image.open(B + f"mill_door_tape_{part}.png"))
+    taped = base + ([{"from": [0, 0, 13.4], "to": [16, 16, 13.4], "faces": {"north": {"texture": "#t"}}}] if t[..., 3].any() else [])
+    mdl(f"mill_sliding_door_{part}_taped", dict(tx, t=f"backrooms:block/mill_door_tape_{part}"), taped)
+    for f, y in ROT.items():
+        for stuck in ("false", "true"):
+            for tpd in ("false", "true"):
+                variants[f"facing={f},part={part},stuck={stuck},taped={tpd}"] = dict(
+                    {"model": f"backrooms:block/mill_sliding_door_{part}" + ("_taped" if tpd == "true" else "")}, **({"y": y} if y else {}))
+w(R + "blockstates/mill_sliding_door.json", {"variants": variants})
+item("mill_sliding_door", "mill_sliding_door_2")
+names["mill_sliding_door"] = "Sliding Door"
+
+mdl("mill_door_rail", {"i": "backrooms:block/mill_rust_iron"},
+    [el([0, 12, 13], [16, 14, 15], "#i"), el([3, 12, 15], [5, 15, 16], "#i"), el([11, 12, 15], [13, 15, 16], "#i"),
+     el([7, 9, 13.5], [9, 12, 14.5], "#i")])
+facing_state("mill_door_rail")
+item("mill_door_rail")
+names["mill_door_rail"] = "Door Rail"
+
+mdl("mill_fallen_tape", {"d": "backrooms:block/mill_fallen_tape"}, [el([0, 0, 0], [16, 0.5, 16], "#d")])
+w(R + "blockstates/mill_fallen_tape.json", {"variants": {"": {"model": "backrooms:block/mill_fallen_tape"}}})
+item("mill_fallen_tape")
+names["mill_fallen_tape"] = "Torn Warning Tape"
+
+w(R + "models/block/asbestos_air.json", {"textures": {"particle": "backrooms:block/mill_debris"}})
+w(R + "blockstates/asbestos_air.json", {"variants": {"": {"model": "backrooms:block/asbestos_air"}}})
+item("asbestos_air", "mill_fallen_tape")
+names["asbestos_air"] = "Asbestos Air"
+
+Y = {"y": "backrooms:block/mill_yellow"}
+mdl("mill_door_trim_post_a", Y, [el([0, 0, 6], [2, 16, 10], "#y")])
+mdl("mill_door_trim_post_b", Y, [el([14, 0, 6], [16, 16, 10], "#y")])
+mdl("mill_door_trim_top", Y, [el([0, 14, 6], [16, 16, 10], "#y")])
+mp = []
+for axis, rot in (("z", {}), ("x", {"y": 90})):
+    for prop, m in (("post_a", "post_a"), ("post_b", "post_b"), ("top", "top")):
+        mp.append({"when": {"axis": axis, prop: "true"}, "apply": dict({"model": f"backrooms:block/mill_door_trim_{m}"}, **rot)})
+w(R + "blockstates/mill_door_trim.json", {"multipart": mp})
+item("mill_door_trim", "mill_door_trim_post_a")
+names["mill_door_trim"] = "Doorway Trim"
+
+for lit in ("off", "on"):
+    mdl(f"mill_industrial_lamp_{lit}", {"g": "backrooms:block/mill_green", "c": "backrooms:block/mill_cord", "b": f"backrooms:block/mill_lamp_{lit}"},
+        [el([7.5, 11, 7.5], [8.5, 16, 8.5], "#c"), el([3, 7, 3], [13, 8.5, 13], "#g"), el([4, 8.5, 4], [12, 10, 12], "#g"),
+         el([6, 10, 6], [10, 11, 10], "#g"), el([6.5, 5.5, 6.5], [9.5, 7, 9.5], "#b")])
+w(R + "blockstates/mill_industrial_lamp.json", {"variants": {"lit=false": {"model": "backrooms:block/mill_industrial_lamp_off"},
+                                                            "lit=true": {"model": "backrooms:block/mill_industrial_lamp_on"}}})
+item("mill_industrial_lamp", "mill_industrial_lamp_off")
+names["mill_industrial_lamp"] = "Industrial Lamp"
+
+Yl, G, Ck, Cal, Dl, Fk, Cb = "#yellow", "#green", "#clock", "#calendar", "#dial", "#fork", "#cabinet"
+TEX.update({"yellow": "backrooms:block/mill_yellow", "green": "backrooms:block/mill_green", "clock": "backrooms:block/mill_clock",
+            "calendar": "backrooms:block/mill_calendar", "dial": "backrooms:block/mill_dial", "fork": "backrooms:block/mill_fork",
+            "cabinet": "backrooms:block/mill_cabinet"})
+MACH2 = {
+    "pipe_shelf": ("Shelf of Pipe Fittings", [el([0, 0, 2], [1, 16, 3], St), el([15, 0, 2], [16, 16, 3], St), el([0, 0, 13], [1, 16, 14], St), el([15, 0, 13], [16, 16, 14], St),
+                                              el([0, 1, 2], [16, 2, 14], St), el([0, 7, 2], [16, 8, 14], St), el([0, 13, 2], [16, 14, 14], St),
+                                              el([0, 2, 4], [16, 4, 6], Pp), el([0, 2, 8], [16, 4, 10], Pp), el([2, 8, 4], [5, 11, 7], Pp),
+                                              el([7, 8, 5], [10, 10, 9], Yl), el([11, 8, 4], [14, 11, 7], I), el([1, 14, 3], [16, 15.5, 5], Pp),
+                                              el([1, 14, 7], [16, 15.5, 9], Pp), el([4, 14, 10], [8, 16, 13], Dr)]),
+    "desk": ("Office Desk", [el([0, 11, 1], [16, 12, 15], Wd), el([10, 0, 2], [15, 11, 14], Wd), el([1, 0, 2], [2, 11, 3], Wd), el([1, 0, 13], [2, 11, 14], Wd),
+                             el([3, 12, 4], [8, 12.3, 9], Cal), el([9, 12, 8], [14, 14, 12], M), el([11, 5, 1.6], [14, 6, 2], I)]),
+    "filing_cabinet": ("Filing Cabinet", [el([2, 0, 3], [14, 16, 14], Cb), el([6, 3, 2.6], [10, 4, 3], I), el([6, 8, 2.6], [10, 9, 3], I),
+                                          el([6, 13, 2.6], [10, 14, 3], I)]),
+    "chair": ("Broken Office Chair", [el([3, 8, 3], [13, 9, 13], Wd), el([3, 0, 3], [4, 8, 4], I), el([12, 0, 3], [13, 8, 4], I),
+                                      el([3, 0, 12], [4, 8, 13], I), el([12, 0, 12], [13, 8, 13], I), el([3, 9, 11.5], [13, 16, 13], Wd)]),
+    "control_desk": ("Control Desk", [el([0, 0, 4], [16, 8, 16], Cb), el([0, 8, 6], [16, 10, 16], Cb), el([0, 10, 9], [16, 12, 16], Cb),
+                                      el([0, 12, 12], [16, 14, 16], Cb), el([1, 8.5, 5.6], [15, 10, 6], Dl), el([1, 10.5, 8.6], [15, 12, 9], Dl),
+                                      el([1, 12.5, 11.6], [15, 14, 12], Dl)]),
+    "boiler": ("Cold Boiler", [el([2, 2, 1], [14, 15, 15], St), el([1, 3, 2], [15, 14, 14], St), el([3, 0, 3], [5, 2, 5], I), el([11, 0, 3], [13, 2, 5], I),
+                               el([3, 0, 11], [5, 2, 13], I), el([11, 0, 11], [13, 2, 13], I), el([6, 10, 0.5], [10, 14, 1], Ck),
+                               el([7, 15, 7], [9, 16, 9], Pp), el([5, 4, 0.6], [11, 8, 1], I)]),
+    "valve": ("Seized Valve", [el([6, 0, 6], [10, 9, 10], Pp), el([3, 9.5, 7.5], [13, 10.5, 8.5], T), el([7.5, 9.5, 3], [8.5, 10.5, 13], T),
+                               el([3, 9, 3], [13, 11, 4], T), el([3, 9, 12], [13, 11, 13], T), el([3, 9, 4], [4, 11, 12], T), el([12, 9, 4], [13, 11, 12], T)]),
+    "forklift": ("Abandoned Forklift", [el([1, 1, 1], [15, 7, 15], Fk), el([1, 1, 11], [15, 9, 15], Fk), el([5, 7, 7], [11, 9, 11], Bl),
+                                        el([5, 9, 10], [11, 13, 11], Bl), el([7, 7, 3], [8, 11, 4], I), el([5, 11, 2.5], [10, 11.5, 4.5], Bl),
+                                        el([1, 7, 1], [2, 16, 2], I), el([14, 7, 1], [15, 16, 2], I), el([1, 9, 13], [2, 16, 14], I), el([14, 9, 13], [15, 16, 14], I),
+                                        el([1, 15, 1], [15, 16, 14], I), el([0, 0, 2], [1, 4, 6], Wh), el([15, 0, 2], [16, 4, 6], Wh),
+                                        el([0, 0, 10], [1, 4, 14], Wh), el([15, 0, 10], [16, 4, 14], Wh)]),
+    "forklift_mast": ("Forklift Mast", [el([2, 0, 13], [4, 16, 15], I), el([12, 0, 13], [14, 16, 15], I), el([2, 14, 13], [14, 15, 15], I),
+                                        el([3, 1, 11.5], [13, 6, 13], I), el([4, 0, 1], [6, 1.5, 12], I), el([10, 0, 1], [12, 1.5, 12], I)]),
+    "outlet": ("Old Outlet Box", [el([5, 3, 14], [11, 10, 16], P), el([6.5, 7, 13.8], [7.5, 8.5, 14], Bl), el([8.5, 7, 13.8], [9.5, 8.5, 14], Bl),
+                                  el([6.5, 4.5, 13.8], [7.5, 6, 14], Bl), el([8.5, 4.5, 13.8], [9.5, 6, 14], Bl), el([7, 10, 15], [9, 16, 16], I)]),
+    "clock": ("Stopped Clock", [el([3, 3, 15], [13, 13, 16], Ck)]),
+    "lever_box": ("Lever Switch", [el([4, 2, 13], [12, 12, 16], P), el([12, 5, 13], [13, 13, 14], I), el([11.5, 13, 12.5], [13.5, 15, 14.5], Bl)]),
+    "button_station": ("Start/Stop Station", [el([5, 3, 14], [11, 13, 16], Yl), el([7, 9, 13.3], [9, 11, 14], G), el([7, 5, 13.3], [9, 7, 14], T)]),
+    "wall_shelf": ("Wall Shelf", [el([0, 6, 9], [16, 7, 16], Wd), el([2, 3, 15], [3, 6, 16], I), el([13, 3, 15], [14, 6, 16], I),
+                                  el([2, 7, 11], [5, 11, 14], Dr), el([7, 7, 10], [13, 10, 15], C), el([13.5, 7, 11], [15.5, 9, 13], Pp)]),
+    "calendar": ("Old Calendar", [el([3, 1, 15.5], [13, 15, 16], Cal)]),
+}
+for k, (nm, els) in MACH2.items():
+    b = "mill_" + k
+    mdl(b, TEX, els)
+    facing_state(b)
+    item(b)
+    names[b] = nm
+
+
 lang = json.load(open(R + "lang/en_us.json"))
 lang.update({"block.backrooms." + b: nm for b, nm in names.items()})
+lang["effect.backrooms.fisher_mills_disease"] = "Fisher Mill's Disease"
 w(R + "lang/en_us.json", lang)
 for t in ("wither_immune.json", "dragon_immune.json"):
     dd = json.load(open(D + t))
