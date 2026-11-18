@@ -206,7 +206,7 @@ Health, speed and damage apply to Momo spawned after a restart.
 
 | Setting | Default | |
 |---|---|---|
-| `configVersion` | 2 | files from older defaults are replaced automatically |
+| `configVersion` | 3 | files from older defaults are replaced automatically |
 | `spawnCheckIntervalTicks` | 400 | ticks between spawn rolls per player |
 | `spawnChance` | 0.08 | chance per roll that something happens |
 | `apparitionChance` | 0.25 | share of those that are only a false sighting |
