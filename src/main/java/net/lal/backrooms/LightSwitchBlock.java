@@ -15,24 +15,28 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 /**
- * A light switch beside a doorway. Flip it and every ceiling light in the room (within
- * {@link #RADIUS} blocks) goes dark, and stays dark until it is flipped back on: then they
- * come back, the flickering ones flickering again. Anything else in the room can still
- * knock out the lights that are on.
+ * A light switch beside a doorway. Only about one in ten of the ones you find is wired to
+ * anything ({@link #WIRED}): flip one of those and every ceiling light in the room (within
+ * {@link #RADIUS} blocks) goes dark, and stays dark until it is flipped back on (then they
+ * come back, the flickering ones flickering again). The rest click and flip and do
+ * nothing. Ones you place yourself are always wired.
  */
 public class LightSwitchBlock extends WallFixtureBlock {
     public static final BooleanProperty ON = BlockStateProperties.POWERED;
+    public static final BooleanProperty WIRED = BooleanProperty.create("wired");
     public static final int RADIUS = 7;
+    /** Share of the switches the generator places that actually work. */
+    public static final float WIRED_CHANCE = 0.1f;
 
     public LightSwitchBlock(BlockBehaviour.Properties props) {
-        super(props, 6.75, 3, 9.25, 7, 0.5);
-        registerDefaultState(defaultBlockState().setValue(ON, true));
+        super(props, 6.75, 3, 9.25, 7, 1.2);
+        registerDefaultState(defaultBlockState().setValue(ON, true).setValue(WIRED, true));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(ON);
+        builder.add(ON, WIRED);
     }
 
     @Override
@@ -41,7 +45,7 @@ public class LightSwitchBlock extends WallFixtureBlock {
             boolean on = !state.getValue(ON);
             server.setBlock(pos, state.setValue(ON, on), Block.UPDATE_ALL);
             server.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.4f, on ? 1.4f : 1.2f);
-            switchRoom(server, pos, on);
+            if (state.getValue(WIRED)) switchRoom(server, pos, on);
         }
         return InteractionResult.SUCCESS;
     }

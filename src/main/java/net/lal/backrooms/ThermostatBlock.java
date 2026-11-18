@@ -35,7 +35,7 @@ public class ThermostatBlock extends WallFixtureBlock {
     public static final BooleanProperty MOMO = BooleanProperty.create("momo");
 
     public ThermostatBlock(BlockBehaviour.Properties props) {
-        super(props, 5.5, 6, 10.5, 10, 1);
+        super(props, 5.3, 5.8, 10.7, 10.2, 1.4);
         registerDefaultState(defaultBlockState().setValue(MOMO, false));
     }
 

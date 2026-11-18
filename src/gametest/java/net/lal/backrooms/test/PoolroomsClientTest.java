@@ -100,6 +100,30 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             });
             System.out.printf(Locale.ROOT, "[pool-test] round-arch pieces: %d%n", arches);
             check(arches >= 6, "barely any round arches in the poolrooms: " + arches);
+            // the poolrooms' own fittings
+            java.util.List<BlockPos> buttons = new java.util.ArrayList<>();
+            int[] fit = server.computeOnServer(s -> {
+                int bt = 0, th = 0, dr = 0;
+                for (BlockPos q : BlockPos.betweenClosed(at.offset(-PoolroomsGenerator.HALF, -PoolroomsGenerator.DROP - 10, -PoolroomsGenerator.HALF),
+                        at.offset(PoolroomsGenerator.HALF, -2, PoolroomsGenerator.HALF))) {
+                    var st = lvl(s).getBlockState(q);
+                    if (st.is(BackroomsMod.POOL_BUTTON)) { bt++; if (buttons.size() < 20) buttons.add(q.immutable()); }
+                    else if (st.is(BackroomsMod.POOL_THERMOSTAT)) th++;
+                    else if (st.is(BackroomsMod.POOL_DRAIN)) dr++;
+                }
+                return new int[]{bt, th, dr};
+            });
+            System.out.printf(Locale.ROOT, "[pool-test] fittings: %d jet buttons, %d pool thermostats, %d drains%n", fit[0], fit[1], fit[2]);
+            check(fit[0] >= 3, "too few pool buttons: " + fit[0]);
+            check(fit[2] >= 1, "no pool drains");
+            BlockPos btn = buttons.getFirst();
+            server.runOnServer(s -> lvl(s).getBlockState(btn).useWithoutItem(lvl(s), player(s),
+                    new BlockHitResult(Vec3.atCenterOf(btn), Direction.UP, btn, false)));
+            boolean down = server.computeOnServer(s -> lvl(s).getBlockState(btn).getValue(net.lal.backrooms.PoolButtonBlock.PRESSED));
+            ctx.waitTicks(50);
+            boolean up = !server.computeOnServer(s -> lvl(s).getBlockState(btn).getValue(net.lal.backrooms.PoolButtonBlock.PRESSED));
+            check(down && up, "the pool button didn't press in and spring back");
+            System.out.println("[pool-test] pool button: pressed in, sprang back, nothing happened");
             int[] reach = server.computeOnServer(s -> reach(lvl(s), at, pw));
             System.out.printf(Locale.ROOT, "[pool-test] from the foot of the stairs, %d of %d open columns are reachable (%d%%)%n",
                     reach[0], reach[1], 100 * reach[0] / Math.max(1, reach[1]));
@@ -155,6 +179,14 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 look(ctx, server, front.getX() + 0.5, front.getY(), front.getZ() + 0.5, Vec3.atCenterOf(archPos).add(0, -1, 0));
                 ctx.waitTicks(5);
                 snap(ctx, sp, "pool_arch");
+            }
+            {
+                BlockPos btn2 = buttons.getFirst();
+                Direction f = server.computeOnServer(s -> lvl(s).getBlockState(btn2).getValue(net.lal.backrooms.WallFixtureBlock.FACING));
+                BlockPos stand = btn2.below().relative(f, 2);
+                look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, Vec3.atCenterOf(btn2));
+                ctx.waitTicks(5);
+                snap(ctx, sp, "pool_button");
             }
             int[] darkSpot = server.computeOnServer(s -> openSpot(lvl(s), at, pw, 0, RandomSource.create(3), true));
             if (darkSpot != null) {

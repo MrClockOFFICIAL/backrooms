@@ -183,22 +183,24 @@ public class GeneratorClientTest implements FabricClientGameTest {
             // light switches beside doorways and the odd thermostat, at their own heights, all on walls
             int[] fx = server.computeOnServer(s -> {
                 var level = s.overworld();
-                int sw = 0, th = 0, loose = 0;
+                int sw = 0, th = 0, loose = 0, wired = 0;
                 for (int x = a.origin.getX() - 1; x <= a.origin.getX() + T + 1; x++)
                     for (int z = a.origin.getZ() - 1; z <= a.origin.getZ() + T + 1; z++) {
                         BlockPos q = new BlockPos(x, FLOOR + 2, z);
                         BlockState st = level.getBlockState(q);
-                        if (st.is(BackroomsMod.LIGHT_SWITCH)) sw++;
+                        if (st.is(BackroomsMod.LIGHT_SWITCH)) { sw++; if (st.getValue(net.lal.backrooms.LightSwitchBlock.WIRED)) wired++; }
                         else if (st.is(BackroomsMod.THERMOSTAT)) th++;
                         else continue;
                         if (!st.canSurvive(level, q)) loose++;
                     }
-                return new int[]{sw, th, loose};
+                return new int[]{sw, th, loose, wired};
             });
             System.out.println("[backrooms-test] section A fixtures: " + fx[0] + " light switches, " + fx[1] + " thermostats (" + fx[2] + " not on a wall)");
             check(fx[0] >= 20 && fx[0] <= 300, "light switch count off: " + fx[0]);
             check(fx[1] >= 1 && fx[1] <= 40, "thermostat count off: " + fx[1]);
             check(fx[2] == 0, fx[2] + " switches/thermostats not on a wall");
+            System.out.println("[backrooms-test] light switches wired to the lights: " + fx[3] + " of " + fx[0]);
+            check(fx[3] > 0 && fx[3] * 100 <= fx[0] * 25, "wrong share of working switches: " + fx[3] + " of " + fx[0]);
 
             // flip a real switch: the room goes dark and stays dark, then comes back
             BlockPos lightSwitch = server.computeOnServer(s -> {
@@ -229,6 +231,19 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 level.getBlockState(lightSwitch).useWithoutItem(level, s.getPlayerList().getPlayers().getFirst(),
                         new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(lightSwitch), Direction.UP, lightSwitch, false));
             };
+            int[] before = server.computeOnServer(litCount::apply);
+            // first as a dud: it flips, the lights don't care
+            server.runOnServer(s -> s.overworld().setBlock(lightSwitch, s.overworld().getBlockState(lightSwitch)
+                    .setValue(net.lal.backrooms.LightSwitchBlock.WIRED, false).setValue(net.lal.backrooms.LightSwitchBlock.ON, true), 3));
+            server.runOnServer(flip::accept);
+            ctx.waitTicks(5);
+            int[] dud = server.computeOnServer(litCount::apply);
+            boolean dudFlipped = !server.computeOnServer(s -> s.overworld().getBlockState(lightSwitch).getValue(net.lal.backrooms.LightSwitchBlock.ON));
+            System.out.println("[backrooms-test] unwired switch: flipped " + dudFlipped + ", lights lit " + before[0] + " -> " + dud[0]);
+            check(dudFlipped && dud[0] >= before[0] - 1, "an unwired switch changed the lights");
+            // then wired
+            server.runOnServer(s -> s.overworld().setBlock(lightSwitch, s.overworld().getBlockState(lightSwitch)
+                    .setValue(net.lal.backrooms.LightSwitchBlock.WIRED, true).setValue(net.lal.backrooms.LightSwitchBlock.ON, true), 3));
             server.runOnServer(flip::accept);
             ctx.waitTicks(200);                                  // long enough for any flicker or restore tick to have fired
             int[] off = server.computeOnServer(litCount::apply);
@@ -374,8 +389,25 @@ public class GeneratorClientTest implements FabricClientGameTest {
                     check(!shape.bounds().contains(0.5, 0.05, 0.5) || shape.toAabbs().stream().noneMatch(bb -> bb.contains(0.5, 0.05, 0.5)), "round arch is solid in the middle");
                     check(shape.toAabbs().stream().anyMatch(bb -> bb.contains(0.05, 0.95, 0.5)), "round arch is hollow at the top corner");
                 });
+                // the fittings, mounted on the solid end of each demo wall (facing the camera side, +z)
+                server.runOnServer(s -> {
+                    var level = s.overworld();
+                    java.util.function.BiConsumer<BlockPos, net.minecraft.world.level.block.state.BlockState> put = (q, st) -> level.setBlock(q, st, 3);
+                    Direction out = Direction.SOUTH;
+                    put.accept(new BlockPos(ax + 14, ay, az + 1), BackroomsMod.WALL_OUTLET.defaultBlockState().setValue(net.lal.backrooms.WallFixtureBlock.FACING, out));
+                    put.accept(new BlockPos(ax + 13, ay + 1, az + 1), BackroomsMod.LIGHT_SWITCH.defaultBlockState().setValue(net.lal.backrooms.WallFixtureBlock.FACING, out));
+                    put.accept(new BlockPos(ax + 14, ay + 1, az + 1), BackroomsMod.THERMOSTAT.defaultBlockState().setValue(net.lal.backrooms.WallFixtureBlock.FACING, out));
+                    put.accept(new BlockPos(ax + 15, ay + 1, az + 1), BackroomsMod.THERMOSTAT.defaultBlockState().setValue(net.lal.backrooms.WallFixtureBlock.FACING, out)
+                            .setValue(net.lal.backrooms.ThermostatBlock.MOMO, true));
+                    put.accept(new BlockPos(ax + 17 + 13, ay + 1, az + 1), BackroomsMod.POOL_BUTTON.defaultBlockState().setValue(net.lal.backrooms.WallFixtureBlock.FACING, out));
+                    put.accept(new BlockPos(ax + 17 + 14, ay + 1, az + 1), BackroomsMod.POOL_THERMOSTAT.defaultBlockState().setValue(net.lal.backrooms.WallFixtureBlock.FACING, out));
+                    put.accept(new BlockPos(ax + 17 + 14, ay - 1, az + 2), BackroomsMod.POOL_DRAIN.defaultBlockState());
+                });
                 server.runCommand("time set noon");
                 server.runCommand("gamemode creative @a");
+                shootAt(ctx, sp, server, "58b_fixtures_level0", ax + 12.6, ay, az + 2.7, new net.minecraft.world.phys.Vec3(ax + 14.4, ay + 1.25, az + 1));
+                shootAt(ctx, sp, server, "58c_fixtures_level0_low", ax + 13.2, ay, az + 2.2, new net.minecraft.world.phys.Vec3(ax + 14.5, ay + 0.4, az + 1));
+                shootAt(ctx, sp, server, "58d_fixtures_pool", ax + 17 + 12.4, ay, az + 2.8, new net.minecraft.world.phys.Vec3(ax + 17 + 14.0, ay + 0.9, az + 1.4));
                 shoot(ctx, sp, server, "58_arch_set", ax + 16.5, ay, az + 14.5, 180, -4);
                 shoot(ctx, sp, server, "59_arch_set_close", ax + 11.0, ay, az + 5.5, 180, -10);
                 server.runCommand("gamemode survival @a");
@@ -488,6 +520,14 @@ public class GeneratorClientTest implements FabricClientGameTest {
         sp.getConnection().waitForChunksRender();
         ctx.takeScreenshot(TestScreenshotOptions.of(name).withSize(W, H).disableCounterPrefix()
                 .withDestinationDir(Path.of("screenshots")));
+    }
+
+    /** A photo from (x, y, z) (feet) looking straight at {@code target}. */
+    private static void shootAt(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, String name,
+                                double x, double y, double z, net.minecraft.world.phys.Vec3 target) {
+        double dx = target.x - x, dy = target.y - (y + 1.62), dz = target.z - z;
+        shoot(ctx, sp, server, name, x, y, z, (float) Math.toDegrees(Math.atan2(-dx, dz)),
+                (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz))));
     }
 
     // ---------------------------------------------------------------- world checks
