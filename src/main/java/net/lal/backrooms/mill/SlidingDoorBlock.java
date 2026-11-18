@@ -34,23 +34,25 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * {@code part / 2}); it sits against the wall face, {@code FACING} toward you. Right-click
  * it and the whole door grinds two blocks along its rail, off the doorway or back over it,
  * unless it's rusted onto the track ({@link #STUCK}). {@link #TAPED}: torn red warning tape
- * across it.
+ * across it. {@link #VARIANT}: bare metal, or one of several coats of graffiti.
  */
 public class SlidingDoorBlock extends HorizontalDirectionalBlock {
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 5);
     public static final BooleanProperty STUCK = BooleanProperty.create("stuck");
     public static final BooleanProperty TAPED = BooleanProperty.create("taped");
-    public static final int WIDTH = 2, HEIGHT = 3;
+    /** Which sheet: 0 is bare rusty metal, 1 to 3 are covered in different graffiti. */
+    public static final IntegerProperty VARIANT = IntegerProperty.create("variant", 0, 3);
+    public static final int WIDTH = 2, HEIGHT = 3, VARIANTS = 4;
 
     public SlidingDoorBlock(BlockBehaviour.Properties props) {
         super(props);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, 0)
-                .setValue(STUCK, false).setValue(TAPED, false));
+                .setValue(STUCK, false).setValue(TAPED, false).setValue(VARIANT, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, PART, STUCK, TAPED);
+        builder.add(FACING, PART, STUCK, TAPED, VARIANT);
     }
 
     @Override

@@ -227,6 +227,11 @@ public class MillClientTest implements FabricClientGameTest {
                 if (a.asbestos()) asb++;
             }
             System.out.printf(Locale.ROOT, "[mill-test] stair doors: %d of %d rusted shut, %d asbestos areas%n", stuck, mill.areas().size(), asb);
+            java.util.Set<Integer> sheets = new java.util.TreeSet<>();
+            for (FisherMillGenerator.Area a : mill.areas())
+                sheets.add(server.computeOnServer(s -> lvl(s).getBlockState(a.door()).getValue(net.lal.backrooms.mill.SlidingDoorBlock.VARIANT)));
+            System.out.println("[mill-test] door sheets used (0 = bare): " + sheets);
+            check(sheets.size() >= 2, "every door has the same sheet");
 
             // an asbestos area (building more mills until one turns up)
             FisherMillGenerator.Area asbestos = mill.areas().stream().filter(FisherMillGenerator.Area::asbestos).findFirst().orElse(null);
@@ -276,7 +281,7 @@ public class MillClientTest implements FabricClientGameTest {
             check(back.equals(stand), "crawling out didn't bring you back to the generator");
             check(!server.computeOnServer(s -> FisherMills.inMill(lvl(s), player(s))), "still in the mill after crawling out");
             // more mills, to be sure every layout can be walked
-            for (int k = 0; k < 5; k++) {
+            for (int k = 0; k < 10; k++) {
                 BlockPos at2 = new BlockPos(2200 + k * 120, 0, 2200);
                 int[][] rr = server.computeOnServer(s -> {
                     FisherMillGenerator.Mill m2 = FisherMillGenerator.generate(lvl(s), at2, Direction.WEST, RandomSource.create());
@@ -312,6 +317,15 @@ public class MillClientTest implements FabricClientGameTest {
             snap(ctx, sp, "mill_machines_lineup");
             look(ctx, server, sx + 3.5, sy + 1, sz - 3.5, new Vec3(sx + 3, sy + 0.5, sz + 0.5));
             snap(ctx, sp, "mill_machines_closeup");
+            // the four door sheets side by side: bare, and three coats of graffiti
+            int dz0 = sz + 12;
+            for (int v = 0; v < net.lal.backrooms.mill.SlidingDoorBlock.VARIANTS; v++)
+                for (int col = 0; col < 2; col++)
+                    for (int row = 0; row < 3; row++)
+                        server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d backrooms:mill_sliding_door[facing=north,part=%d,variant=%d]",
+                                sx + v * 3 + 1 - col, sy + row, dz0, col + 2 * row, v));
+            look(ctx, server, sx + 5.5, sy + 1, dz0 - 9, new Vec3(sx + 5.5, sy + 1.5, dz0 + 0.5));
+            snap(ctx, sp, "mill_sliding_door_sheets");
             hud(ctx, true);
             System.out.println("[mill-test] all checks passed");
         }
