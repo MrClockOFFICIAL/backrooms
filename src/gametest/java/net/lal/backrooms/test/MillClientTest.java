@@ -227,6 +227,26 @@ public class MillClientTest implements FabricClientGameTest {
                 if (a.asbestos()) asb++;
             }
             System.out.printf(Locale.ROOT, "[mill-test] stair doors: %d of %d rusted shut, %d asbestos areas%n", stuck, mill.areas().size(), asb);
+            // the north-west stairwell's doors: one a floor, and every one opens onto the hallway
+            check(mill.stairDoors().size() == FisherMillGenerator.FLOORS, "a north-west stairwell door per floor");
+            for (BlockPos d : mill.stairDoors()) {
+                check(server.computeOnServer(s -> net.lal.backrooms.mill.SlidingDoorBlock.door(lvl(s), d).size()) == 6, "a stairwell door isn't 2 x 3");
+                String msg = server.computeOnServer(s -> net.lal.backrooms.mill.SlidingDoorBlock.slide(lvl(s), d));
+                check(server.computeOnServer(s -> lvl(s).getBlockState(d.west(2)).is(BackroomsMod.SLIDING_DOOR)), "a stairwell door wouldn't open: " + msg);
+                check(server.computeOnServer(s -> lvl(s).getBlockState(d.south()).getCollisionShape(lvl(s), d.south()).isEmpty()), "no way through the stairwell door");
+                server.runOnServer(s -> net.lal.backrooms.mill.SlidingDoorBlock.slide(lvl(s), d.west(2)));
+                check(server.computeOnServer(s -> lvl(s).getBlockState(d).is(BackroomsMod.SLIDING_DOOR)), "a stairwell door didn't shut");
+            }
+            // photos: up the north-west stairwell, its door open onto the hallway, the hallway out to the hall
+            BlockPos nd = mill.stairDoors().get(5);
+            look(ctx, server, fx + 10.5, nd.getY(), fz + 9.5, new Vec3(fx + 4, nd.getY() + 3, fz + 3));
+            snap(ctx, sp, "mill_nw_stairwell");
+            server.runOnServer(s -> net.lal.backrooms.mill.SlidingDoorBlock.slide(lvl(s), nd));
+            look(ctx, server, fx + 4.5, nd.getY(), fz + 10.5, new Vec3(nd.getX() - 0.5, nd.getY() + 1.2, nd.getZ() + 2));
+            snap(ctx, sp, "mill_nw_stairwell_door_open");
+            look(ctx, server, fx + 9.5, nd.getY(), fz + 15.5, new Vec3(fx + 30, nd.getY() + 1.2, fz + 15.5));
+            snap(ctx, sp, "mill_nw_hallway");
+            server.runOnServer(s -> net.lal.backrooms.mill.SlidingDoorBlock.slide(lvl(s), nd.west(2)));
             java.util.Set<Integer> sheets = new java.util.TreeSet<>();
             for (FisherMillGenerator.Area a : mill.areas())
                 sheets.add(server.computeOnServer(s -> lvl(s).getBlockState(a.door()).getValue(net.lal.backrooms.mill.SlidingDoorBlock.VARIANT)));
@@ -317,6 +337,16 @@ public class MillClientTest implements FabricClientGameTest {
             snap(ctx, sp, "mill_machines_lineup");
             look(ctx, server, sx + 3.5, sy + 1, sz - 3.5, new Vec3(sx + 3, sy + 0.5, sz + 0.5));
             snap(ctx, sp, "mill_machines_closeup");
+            // a short flight with its handrail, side on, to see the posts meet the rail
+            int rx = sx + 20, rz = sz + 14;
+            for (int k = 0; k < 5; k++) {
+                server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d backrooms:mill_concrete_stairs[facing=south]", rx, sy + k, rz + k));
+                for (int u = 0; u < k; u++) server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d backrooms:mill_concrete", rx, sy + u, rz + k));
+                server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d backrooms:mill_stair_rail[facing=south,right=false]", rx, sy + k + 1, rz + k));
+            }
+            look(ctx, server, rx + 5.5, sy + 2, rz + 2.5, new Vec3(rx + 0.5, sy + 3, rz + 2.5));
+            snap(ctx, sp, "mill_stair_rail_side");
+
             // the four door sheets side by side: bare, and three coats of graffiti
             int dz0 = sz + 12;
             for (int v = 0; v < net.lal.backrooms.mill.SlidingDoorBlock.VARIANTS; v++)

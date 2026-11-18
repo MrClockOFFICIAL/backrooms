@@ -34,7 +34,7 @@ public class StairRailBlock extends HorizontalDirectionalBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         double x0 = state.getValue(RIGHT) ? 13 : 1;
-        return MachineBlock.rotated(new double[]{x0, 0, 7, x0 + 2, 15, 9}, state.getValue(FACING));
+        return MachineBlock.rotated(new double[]{x0, 0, 7, x0 + 2, 16, 9}, state.getValue(FACING));
     }
 
     @Override
