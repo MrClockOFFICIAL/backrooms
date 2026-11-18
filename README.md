@@ -266,6 +266,57 @@ momo/config/      MomoConfig
 momo/client/      MomoModel, MomoRenderer, MomoRenderState, MomoClient
 ```
 
+## Section themes
+
+Each generated section picks one theme and uses **one wallpaper throughout**, with its own architecture:
+
+| Theme | Wallpaper | Character |
+|---|---|---|
+| Level 0 (most common) | classic chevron | the familiar mix of halls, rooms and mazes |
+| Open office | dots | few walls, wide open floors, pillared rooms |
+| Apartments | floral | dense rooms off narrow, twisting corridors |
+| Corridors | floral stripe | long hallways, very few rooms |
+| High halls | grasscloth | 7-high rooms everywhere |
+| Grand halls | damask | huge rooms and several 12-high halls |
+
+## Poolrooms
+
+**Poolrooms Generator:** place it on a backrooms floor and right-click it. The floor gives
+way and a white tiled **spiral staircase** winds around a central column down into
+a 129×129 poolroom, 12 blocks below. It needs about 24 blocks of room under the
+backrooms floor; it refuses (with a message) if placed off the backrooms floor or
+too close to the bottom of the world.
+
+Every poolroom is different: a maze of tiled halls with arched openings, round
+pillars, vaulted tunnels (some flooded), shallow flooding and **pools 1 to 6 blocks
+deep** in several shapes. One to three **dark poolrooms** zones use deep navy tile,
+dim blue lamps and deeper water. The water colour comes from the biome.
+
+New blocks (all indestructible): Pool Tile (+ stairs, slab), Dark Pool Tile (+ stairs,
+slab), Pool Light (flush panel), Pool Lamp and Dark Pool Lamp (hanging globes).
+
+## The Bacteria
+
+A 3-block-tall, glossy black lumpy mass on four long tangled stilt legs with claws,
+and a fifth limb dangling from the middle. It is aggressive: once it finds you it
+screeches and runs you down (10 damage per hit, 120 health). If it gets stuck in
+the maze it repositions somewhere out of sight closer to you. It spawns a little
+more often than Momo.
+
+**Both entities spawn only in Level 0, never in the poolrooms.** Config:
+`config/backrooms-bacteria.json`. Spawn egg in the Spawn Eggs tab.
+
+## Ambience
+
+* **Level 0:** a looping fluorescent hum and ballast buzz with low room tone and
+  faint beating tones, plus occasional distant oddities (knocking, a reversed chime,
+  a pressure swell, a groan in the walls, a second hum that stops dead).
+* **Poolrooms:** a deep, heavy, near-silent wash with cavernous reverb, water
+  lapping against tile and slow ethereal drones, plus drips and sloshes echoing far off.
+
+Ambience fades between levels as you walk. All sounds are synthesised by
+`tools/make_ambience.py` and `tools/make_bacteria.py`.
+
 ## Textures
 
 All textures are drawn procedurally (NumPy + Pillow) and tile seamlessly block to block.
@@ -357,6 +408,15 @@ the doorways across them are the green marks.
 | ![](samples/67_momo_hunting_front.jpg) | ![](samples/63_momo_hunting.jpg) |
 | ![](samples/64_momo_apparition.jpg) | ![](samples/68_momo_closeup.jpg) |
 | ![](samples/69_momo_closeup_side.jpg) | |
+
+### Poolrooms and The Bacteria
+
+| | |
+|---|---|
+| ![](samples/80_pool_hole_from_backrooms.jpg) | ![](samples/81_pool_spiral_from_below.jpg) |
+| ![](samples/82_pool_hall_1.jpg) | ![](samples/83_pool_hall_2.jpg) |
+| ![](samples/84_pool_hall_3.jpg) | ![](samples/85_dark_poolrooms.jpg) |
+| ![](samples/86_bacteria_portrait.jpg) | ![](samples/87_bacteria_angle.jpg) |
 
 ### Blocks
 

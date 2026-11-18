@@ -12,6 +12,10 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.lal.backrooms.bacteria.BacteriaConfig;
+import net.lal.backrooms.bacteria.BacteriaEntities;
+import net.lal.backrooms.bacteria.BacteriaSounds;
+import net.lal.backrooms.bacteria.BacteriaSpawner;
 import net.lal.backrooms.momo.MomoCommands;
 import net.lal.backrooms.momo.MomoEntities;
 import net.lal.backrooms.momo.config.MomoConfig;
@@ -107,6 +111,39 @@ public final class BackroomsMod implements ModInitializer {
                     .lightLevel(state -> state.getValue(FlickeringLightBlock.LIT) ? 15 : 3)
                     .emissiveRendering(state -> state.getValue(FlickeringLightBlock.LIT)));
 
+    // ---- the Poolrooms: white grid tile, its dark-blue variant, and their lights
+    public static final Block POOL_TILE = register("pool_tile", Block::new,
+            indestructible(MapColor.SNOW, SoundType.STONE));
+    public static final Block POOL_TILE_STAIRS = register("pool_tile_stairs",
+            p -> new IndestructibleStairBlock(POOL_TILE.defaultBlockState(), p), indestructible(MapColor.SNOW, SoundType.STONE));
+    public static final Block POOL_TILE_SLAB = register("pool_tile_slab", SlabBlock::new,
+            indestructible(MapColor.SNOW, SoundType.STONE));
+    public static final Block DARK_POOL_TILE = register("dark_pool_tile", Block::new,
+            indestructible(MapColor.COLOR_BLUE, SoundType.STONE));
+    public static final Block DARK_POOL_TILE_STAIRS = register("dark_pool_tile_stairs",
+            p -> new IndestructibleStairBlock(DARK_POOL_TILE.defaultBlockState(), p), indestructible(MapColor.COLOR_BLUE, SoundType.STONE));
+    public static final Block DARK_POOL_TILE_SLAB = register("dark_pool_tile_slab", SlabBlock::new,
+            indestructible(MapColor.COLOR_BLUE, SoundType.STONE));
+    /** A frosted panel set flush into the tiled ceiling. */
+    public static final Block POOL_LIGHT = register("pool_light", Block::new,
+            indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(state -> 15).emissiveRendering(state -> true));
+    /** A glowing globe hanging from the ceiling. */
+    public static final Block POOL_LAMP = register("pool_lamp", PoolLampBlock::new,
+            indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(state -> 15).emissiveRendering(state -> true)
+                    .noOcclusion());
+    /** The dark poolrooms' only light: a dim, cold blue globe. */
+    public static final Block DARK_POOL_LAMP = register("dark_pool_lamp", PoolLampBlock::new,
+            indestructible(MapColor.COLOR_BLUE, SoundType.GLASS).lightLevel(state -> 6).emissiveRendering(state -> true)
+                    .noOcclusion());
+
+    /** Poolrooms Generator: right-click on a backrooms floor to open a spiral stair down into new poolrooms. */
+    public static final Block POOLROOMS_GENERATOR = register("poolrooms_generator", PoolroomsGeneratorBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .sound(SoundType.STONE)
+                    .strength(1.5F, 6.0F)
+                    .lightLevel(state -> 7));
+
     /** Backrooms Generator: right-click to build (or extend) 201x201 sections of Level 0. Breakable. */
     public static final Block BACKROOMS_GENERATOR = register("backrooms_generator", GeneratorBlock::new,
             BlockBehaviour.Properties.of()
@@ -118,7 +155,9 @@ public final class BackroomsMod implements ModInitializer {
     private static final Block[] CREATIVE_ORDER = {
             LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL, WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH,
             WALLPAPER_DAMASK, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
-            LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR};
+            LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
+            POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
+            POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOLROOMS_GENERATOR};
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
                                   BlockBehaviour.Properties props) {
@@ -142,14 +181,26 @@ public final class BackroomsMod implements ModInitializer {
     @Override
     public void onInitialize() {
         // Momo: config first (her attributes come from it), then sounds, entities, spawner, commands
+        LevelSounds.init();
         MomoConfig.load();
         MomoSounds.init();
         MomoEntities.init();
         ServerTickEvents.END_LEVEL_TICK.register(MomoSpawner::tick);
-        ServerLifecycleEvents.SERVER_STOPPED.register(server -> MomoSoundDirector.clear());
+        // The Bacteria
+        BacteriaConfig.load();
+        BacteriaSounds.init();
+        BacteriaEntities.init();
+        ServerTickEvents.END_LEVEL_TICK.register(BacteriaSpawner::tick);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            MomoSoundDirector.clear();
+            BacteriaSpawner.clear();
+        });
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> MomoCommands.register(dispatcher));
         CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,
-                Identifier.withDefaultNamespace("spawn_eggs"))).register(output -> output.accept(MomoEntities.MOMO_SPAWN_EGG));
+                Identifier.withDefaultNamespace("spawn_eggs"))).register(output -> {
+            output.accept(MomoEntities.MOMO_SPAWN_EGG);
+            output.accept(BacteriaEntities.BACTERIA_SPAWN_EGG);
+        });
 
         ResourceKey<CreativeModeTab> buildingBlocks =
                 ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("building_blocks"));

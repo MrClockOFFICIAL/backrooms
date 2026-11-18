@@ -12,6 +12,15 @@
     "backrooms:level0_carpet_slab",
     "backrooms:level0_ceiling_tile",
     "backrooms:level0_light",
-    "backrooms:level0_flickering_light"
+    "backrooms:level0_flickering_light",
+    "backrooms:pool_tile",
+    "backrooms:pool_tile_stairs",
+    "backrooms:pool_tile_slab",
+    "backrooms:dark_pool_tile",
+    "backrooms:dark_pool_tile_stairs",
+    "backrooms:dark_pool_tile_slab",
+    "backrooms:pool_light",
+    "backrooms:pool_lamp",
+    "backrooms:dark_pool_lamp"
   ]
 }

@@ -34,8 +34,9 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * or a big open room with sparse pillars. Ceiling
  * heights vary: most of it has 4 blocks of headroom, cramped 2-high zones run
  * through it, a few rooms have 7-block ceilings, and every section has a 12-high
- * pillared hall (sometimes two). Walls are papered in patches, each merged room in its
- * own paper, mixing the six wallpapers. Wherever two
+ * pillared hall (sometimes more). Each section is papered in one of six wallpapers,
+ * and the wallpaper sets the architecture ({@link #THEMES}): the classic Level 0 maze, an
+ * open office of pillars, cramped apartments, long corridors, high halls, or grand halls. Wherever two
  * heights meet, the opening drops to the lower ceiling and wallpaper fills above.
  *
  * <p>The structure is described per column (floor, air, wallpaper, ceiling) plus a
@@ -47,10 +48,50 @@ public final class BackroomsGenerator {
     public static final int SIZE = CELLS * PITCH + 1;        // 201 blocks across
     public static final int TILE = SIZE - 1;                 // neighbours share their boundary wall
     public static final int NORMAL = 4, LOW = 2, HIGH = 7, TALL = 12;  // blocks of headroom
-    /** Every section has one 12-high pillared hall; this is the chance of a second. */
-    public static final float SECOND_TALL_HALL_CHANCE = 0.35f;
-    /** Wallpaper patches are this many cells across; each merged room also picks its own. */
-    private static final int PAPER_ZONE = 5;
+    /**
+     * Each section is one wallpaper with its own architecture. Counts are inclusive ranges;
+     * {@code braid} is the share of leftover maze walls knocked out (higher = more open),
+     * {@code fullOpening} the share of openings that are full-width rather than doorways.
+     */
+    public record Theme(String name, int paper, float braid, float fullOpening,
+                        int roomsMin, int roomsMax, int roomSizeMin, int roomSizeMax, Style[] styles,
+                        int hallwaysMin, int hallwaysMax, int bigMin, int bigMax,
+                        int lowMin, int lowMax, int highMin, int highMax, int tallMin, int tallMax) {}
+
+    private static final Style[] ALL_STYLES = {Style.OPEN, Style.PILLARS, Style.ROOM_IN_ROOM,
+            Style.STAIRS_TO_NOWHERE, Style.BEAMS, Style.HALF_WALLS, Style.PLATFORM};
+
+    /** Index = wallpaper index in BackroomsMod.WALLPAPERS. */
+    public static final Theme[] THEMES = {
+            new Theme("Level 0", 0, 0.28f, 0.45f, 40, 59, 2, 4, ALL_STYLES,
+                    0, 1, 0, 1, 16, 27, 3, 5, 1, 2),
+            new Theme("Open office", 1, 0.62f, 0.85f, 24, 34, 2, 5,
+                    new Style[]{Style.PILLARS, Style.PILLARS, Style.OPEN, Style.PLATFORM, Style.HALF_WALLS},
+                    0, 0, 2, 4, 3, 7, 0, 2, 1, 1),
+            new Theme("Apartments", 2, 0.12f, 0.08f, 70, 95, 2, 2,
+                    new Style[]{Style.ROOM_IN_ROOM, Style.HALF_WALLS, Style.OPEN, Style.STAIRS_TO_NOWHERE, Style.BEAMS},
+                    1, 2, 0, 0, 10, 16, 0, 1, 1, 1),
+            new Theme("Corridors", 3, 0.2f, 0.2f, 14, 24, 2, 3, ALL_STYLES,
+                    5, 8, 0, 1, 8, 14, 1, 3, 1, 1),
+            new Theme("High halls", 4, 0.35f, 0.6f, 40, 55, 2, 4,
+                    new Style[]{Style.BEAMS, Style.BEAMS, Style.OPEN, Style.PILLARS, Style.STAIRS_TO_NOWHERE},
+                    0, 1, 1, 2, 0, 4, 14, 22, 1, 2),
+            new Theme("Grand halls", 5, 0.3f, 0.5f, 28, 42, 3, 5,
+                    new Style[]{Style.PILLARS, Style.PLATFORM, Style.STAIRS_TO_NOWHERE, Style.OPEN},
+                    1, 2, 2, 3, 4, 8, 4, 8, 2, 4),
+    };
+
+    private static int between(RandomSource r, int min, int max) {
+        return min + r.nextInt(Math.max(1, max - min + 1));
+    }
+
+    /** The classic Level 0 is the most common section; the others share the rest. */
+    private static Theme randomTheme(RandomSource r) {
+        // scramble the draw: the first outputs of closely seeded generators are correlated
+        long x = r.nextLong() * 0x9E3779B97F4A7C15L;
+        int roll = (int) Math.floorMod(x ^ (x >>> 29), 1000L);
+        return roll < 300 ? THEMES[0] : THEMES[1 + (roll - 300) % (THEMES.length - 1)];
+    }
     private static final int MIN_BOUNDARY_OPENINGS = 3;
 
     /** The most recently built section (lets tests inspect what a right-click produced). */
@@ -59,8 +100,7 @@ public final class BackroomsGenerator {
     public enum Style { OPEN, PILLARS, ROOM_IN_ROOM, STAIRS_TO_NOWHERE, BEAMS, HALF_WALLS, PLATFORM, TALL_HALL,
         LONG_HALLWAY, BIG_ROOM }
 
-    public static final float LONG_HALLWAY_CHANCE = 0.45f;   // per section; a second one is rarer still
-    public static final float BIG_ROOM_CHANCE = 0.35f;       // per section
+
 
     /** A merged group of cells, in cell coordinates (inclusive). */
     public record Room(int i0, int j0, int i1, int j1, Style style) {
@@ -74,6 +114,7 @@ public final class BackroomsGenerator {
         public final int[][] airTop = new int[SIZE][SIZE];   // air from the floor up; wallpaper above
         public final int[][] light = new int[SIZE][SIZE];    // 0 none, 1 light, 2 flickering
         public final int[][] cellPaper = new int[CELLS][CELLS];  // index into BackroomsMod.WALLPAPERS
+        public Theme theme = THEMES[0];
 
         /** The wallpaper for a wall column: that of the cell it borders on its low side. */
         public int paperAt(int x, int z) {
@@ -235,7 +276,8 @@ public final class BackroomsGenerator {
         for (int[] row : h) java.util.Arrays.fill(row, NORMAL);
 
         // cramped 2-high zones that run through the level
-        int lowZones = 16 + r.nextInt(12);
+        Theme theme = L.theme = randomTheme(r);
+        int lowZones = between(r, theme.lowMin(), theme.lowMax());
         for (int k = 0; k < lowZones; k++) {
             boolean alongI = r.nextBoolean();
             int len = 3 + r.nextInt(4), wid = 1 + r.nextInt(2);
@@ -245,7 +287,7 @@ public final class BackroomsGenerator {
         }
 
         // a 12-high pillared hall in every section, sometimes two
-        int halls = 1 + (r.nextFloat() < SECOND_TALL_HALL_CHANCE ? 1 : 0);
+        int halls = Math.max(1, between(r, theme.tallMin(), theme.tallMax()));
         for (int k = 0; k < halls; k++) {
             int wi = 3 + r.nextInt(3), wj = 3 + r.nextInt(3);
             if (tryPlace(L, r, wi, wj, Style.TALL_HALL, 100)) {
@@ -279,17 +321,17 @@ public final class BackroomsGenerator {
         // knock out extra walls so it loops back on itself
         for (int i = 0; i < CELLS; i++)
             for (int j = 0; j < CELLS; j++) {
-                if (i + 1 < CELLS && !eastOpen[i][j] && r.nextFloat() < 0.28f) eastOpen[i][j] = true;
-                if (j + 1 < CELLS && !southOpen[i][j] && r.nextFloat() < 0.28f) southOpen[i][j] = true;
+                if (i + 1 < CELLS && !eastOpen[i][j] && r.nextFloat() < theme.braid()) eastOpen[i][j] = true;
+                if (j + 1 < CELLS && !southOpen[i][j] && r.nextFloat() < theme.braid()) southOpen[i][j] = true;
             }
 
         // rare: long straight hallways and big open rooms (placed first so they get room)
-        if (r.nextFloat() < BIG_ROOM_CHANCE) {
+        for (int k = between(r, theme.bigMin(), theme.bigMax()); k > 0; k--) {
             int wi = 6 + r.nextInt(5), wj = 5 + r.nextInt(4);
             if (r.nextBoolean()) { int t = wi; wi = wj; wj = t; }
             tryPlace(L, r, wi, wj, Style.BIG_ROOM, 200);
         }
-        int hallways = r.nextFloat() < LONG_HALLWAY_CHANCE ? (r.nextFloat() < 0.3f ? 2 : 1) : 0;
+        int hallways = between(r, theme.hallwaysMin(), theme.hallwaysMax());
         for (int k = 0; k < hallways; k++) {
             int len = 14 + r.nextInt(19);
             boolean alongI = r.nextBoolean();
@@ -300,11 +342,11 @@ public final class BackroomsGenerator {
                 for (int i = room.i0; i <= room.i1; i++) for (int j = room.j0; j <= room.j1; j++) h[i][j] = NORMAL;
 
         // merged rooms with their own architecture
-        Style[] styles = {Style.OPEN, Style.PILLARS, Style.ROOM_IN_ROOM, Style.STAIRS_TO_NOWHERE,
-                Style.BEAMS, Style.HALF_WALLS, Style.PLATFORM};
-        int roomCount = 40 + r.nextInt(20);
+        Style[] styles = theme.styles();
+        int roomCount = between(r, theme.roomsMin(), theme.roomsMax());
         for (int k = 0, tries = 0; k < roomCount && tries < 4000; tries++) {
-            int wi = 2 + r.nextInt(3), wj = 2 + r.nextInt(2);
+            int wi = between(r, theme.roomSizeMin(), theme.roomSizeMax());
+            int wj = between(r, theme.roomSizeMin(), Math.max(theme.roomSizeMin(), theme.roomSizeMax() - 1));
             if (r.nextBoolean()) { int t = wi; wi = wj; wj = t; }
             int i0 = r.nextInt(CELLS - wi + 1), j0 = r.nextInt(CELLS - wj + 1);
             Room room = new Room(i0, j0, i0 + wi - 1, j0 + wj - 1, styles[r.nextInt(styles.length)]);
@@ -329,22 +371,14 @@ public final class BackroomsGenerator {
                     : room.style != Style.TALL_HALL && room.style != Style.LONG_HALLWAY && !room.contains(si, sj))
                 ordinary.add(room);
         java.util.Collections.shuffle(ordinary, new java.util.Random(r.nextLong()));
-        int high = 3 + r.nextInt(3);
+        int high = between(r, theme.highMin(), theme.highMax());
         for (Room room : ordinary) {
             if (room.style != Style.BIG_ROOM && high-- <= 0) continue;
             for (int i = room.i0; i <= room.i1; i++) for (int j = room.j0; j <= room.j1; j++) h[i][j] = HIGH;
         }
 
-        // wallpaper: patches across the section, and each merged room picks its own
-        int zones = (CELLS + PAPER_ZONE - 1) / PAPER_ZONE;
-        int[][] zonePaper = new int[zones][zones];
-        for (int[] row : zonePaper) for (int k = 0; k < zones; k++) row[k] = randomPaper(r);
-        for (int i = 0; i < CELLS; i++)
-            for (int j = 0; j < CELLS; j++) L.cellPaper[i][j] = zonePaper[i / PAPER_ZONE][j / PAPER_ZONE];
-        for (Room room : L.rooms) {
-            int paper = randomPaper(r);
-            for (int i = room.i0; i <= room.i1; i++) for (int j = room.j0; j <= room.j1; j++) L.cellPaper[i][j] = paper;
-        }
+        // the whole section is papered in its theme's wallpaper
+        for (int[] row : L.cellPaper) java.util.Arrays.fill(row, theme.paper());
 
         // ---- columns: cell interiors
         for (int i = 0; i < CELLS; i++)
@@ -425,12 +459,6 @@ public final class BackroomsGenerator {
         else east[Math.min(ai, bi)][aj] = true;
     }
 
-    /** The classic chevron paper is the most common; the others share the rest evenly. */
-    private static int randomPaper(RandomSource r) {
-        int n = BackroomsMod.WALLPAPERS.size();
-        return r.nextFloat() < 0.3f ? 0 : 1 + r.nextInt(n - 1);
-    }
-
     private static boolean isHallway(Layout L, int i, int j) {
         Room room = roomAt(L, i, j);
         return room != null && room.style == Style.LONG_HALLWAY;
@@ -473,7 +501,7 @@ public final class BackroomsGenerator {
                                 int hA, int hB, boolean isOpen, boolean inRoom, boolean narrow) {
         int hi = Math.max(hA, hB), lo = (hA < 0 || hB < 0) ? 0 : Math.min(hA, hB);
         int doorFrom = 0, doorTo = -1;
-        boolean full = inRoom || (!narrow && r.nextFloat() < 0.45f);
+        boolean full = inRoom || (!narrow && r.nextFloat() < L.theme.fullOpening());
         if (isOpen && !full) {
             int w = 1 + r.nextInt(2);
             doorFrom = 1 + r.nextInt(5 - w);
@@ -522,6 +550,8 @@ public final class BackroomsGenerator {
                 if (w < 3 || d < 3) return;
                 int bx = x0 + 2 + r.nextInt(Math.max(1, x1 - x0 - 3 - w + 1));
                 int bz = z0 + 2 + r.nextInt(Math.max(1, z1 - z0 - 3 - d + 1));
+                // never seal the box around (or against) the cell the player starts in
+                if (L.spawnI >= 0 && bx <= sx1 + 1 && bx + w - 1 >= sx0 - 1 && bz <= sz1 + 1 && bz + d - 1 >= sz0 - 1) return;
                 for (int x = bx; x < bx + w; x++)
                     for (int z = bz; z < bz + d; z++) {
                         boolean edge = x == bx || z == bz || x == bx + w - 1 || z == bz + d - 1;

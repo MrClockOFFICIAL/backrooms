@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "backrooms:block/dark_pool_tile_slab"
+    },
+    "type=double": {
+      "model": "backrooms:block/dark_pool_tile"
+    },
+    "type=top": {
+      "model": "backrooms:block/dark_pool_tile_slab_top"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "backrooms:backrooms_generator"
+    "backrooms:backrooms_generator",
+    "backrooms:poolrooms_generator"
   ]
 }
