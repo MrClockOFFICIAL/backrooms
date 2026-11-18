@@ -211,6 +211,42 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block POOL_WALL_LIGHT = register("pool_wall_light", Block::new,
             indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 13).emissiveRendering(s -> true));
 
+    // ---- the Fisher Mill
+    public static final Block FISHER_MILL_GENERATOR = register("fisher_mill_generator", net.lal.backrooms.mill.FisherMillGeneratorBlock::new,
+            indestructible(MapColor.COLOR_BROWN, SoundType.STONE));
+    /** A low hole knocked through the bottom of a wall (wallpaper outside, brick inside the mill). */
+    public static final Block CRAWL_HOLE = register("crawl_hole", net.lal.backrooms.mill.CrawlHoleBlock::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block MILL_CRAWL_HOLE = register("mill_crawl_hole", net.lal.backrooms.mill.CrawlHoleBlock::new,
+            indestructible(MapColor.COLOR_RED, SoundType.STONE));
+    public static final Block MILL_BRICK = register("mill_brick", Block::new, indestructible(MapColor.COLOR_RED, SoundType.STONE));
+    public static final Block MILL_CONCRETE = register("mill_concrete", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block MILL_PLANKS = register("mill_planks", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block MILL_STAIRS = register("mill_stairs",
+            p -> new IndestructibleStairBlock(MILL_PLANKS.defaultBlockState(), p), indestructible(MapColor.WOOD, SoundType.WOOD));
+    /** Graffiti: tags and throw-ups sprayed on the brick and the concrete. */
+    public static final List<Block> MILL_GRAFFITI = java.util.stream.IntStream.range(0, 6)
+            .mapToObj(i -> register("mill_graffiti_" + (i + 1), Block::new, indestructible(i < 4 ? MapColor.COLOR_RED : MapColor.STONE, SoundType.STONE)))
+            .toList();
+    /** Plywood nailed over a window: thinner than a slab; a little light leaks round its edges. */
+    public static final Block PLYWOOD = register("plywood", net.lal.backrooms.mill.PlywoodBlock::new,
+            indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion().lightLevel(s -> 3));
+    public static final Block MILL_BULB = register("mill_bulb", net.lal.backrooms.mill.HangingBulbBlock::new,
+            indestructible(MapColor.METAL, SoundType.GLASS).noOcclusion().noCollision().lightLevel(s -> 8).emissiveRendering(s -> true));
+    public static final Block MILL_DEBRIS = register("mill_debris", net.lal.backrooms.mill.DebrisBlock::new,
+            indestructible(MapColor.STONE, SoundType.GRAVEL).noOcclusion().noCollision());
+    public static final Block RUSTED_PIPE = register("rusted_pipe", p -> new net.lal.backrooms.mill.PipeBlock(p, 2.5),
+            indestructible(MapColor.COLOR_ORANGE, SoundType.METAL).noOcclusion());
+    public static final Block MILL_DUCT = register("mill_duct", p -> new net.lal.backrooms.mill.PipeBlock(p, 5),
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    /** The mill's machinery, by kind (rusted, none of it works). */
+    public static final java.util.Map<net.lal.backrooms.mill.MachineBlock.Kind, Block> MACHINES = new java.util.EnumMap<>(net.lal.backrooms.mill.MachineBlock.Kind.class);
+    static {
+        for (var k : net.lal.backrooms.mill.MachineBlock.Kind.values())
+            MACHINES.put(k, register("mill_" + k.name().toLowerCase(java.util.Locale.ROOT), p -> new net.lal.backrooms.mill.MachineBlock(p, k),
+                    indestructible(MapColor.COLOR_ORANGE, SoundType.METAL).noOcclusion()));
+    }
+
     /** Every material that comes in round-arch pieces: the six papers, pool tile, dark pool tile. */
     public static final List<Block> ARCH_MATERIALS;
     /** material -> its arch pieces, indexed by ArchBlock.Shape ordinal */
@@ -302,6 +338,10 @@ public final class BackroomsMod implements ModInitializer {
         CreativeModeTabEvents.modifyOutputEvent(buildingBlocks).register(output -> {
             for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
+            for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
+                    MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT)) output.accept(b.asItem());
+            for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
+            for (Block b : MACHINES.values()) output.accept(b.asItem());
         });
     }
 }

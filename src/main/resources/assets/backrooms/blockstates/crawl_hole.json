@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/crawl_hole"
+  },
+  "facing=east": {
+   "model": "backrooms:block/crawl_hole",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/crawl_hole",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/crawl_hole",
+   "y": 270
+  }
+ }
+}

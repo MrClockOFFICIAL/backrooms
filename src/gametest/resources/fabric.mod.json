@@ -9,7 +9,8 @@
       "net.lal.backrooms.test.WallpaperClientTest",
       "net.lal.backrooms.test.GeneratorClientTest",
       "net.lal.backrooms.test.MomoClientTest",
-      "net.lal.backrooms.test.PoolroomsClientTest"
+      "net.lal.backrooms.test.PoolroomsClientTest",
+      "net.lal.backrooms.test.MillClientTest"
     ]
   },
   "depends": {
