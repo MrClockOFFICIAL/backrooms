@@ -96,10 +96,55 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
             server.computeOnServer(s -> { writeWorldMap(s, Path.of("screenshots", "40_connected_map.png")); return 0; });
 
+            // baseboards on every wall that stands on the floor; outlets now and then, all on a wall
+            int[] trim = server.computeOnServer(s -> {
+                var level = s.overworld();
+                int bare = 0, boards = 0, outlets = 0, loose = 0;
+                for (int x = a.origin.getX(); x <= a.origin.getX() + T; x++)
+                    for (int z = a.origin.getZ(); z <= a.origin.getZ() + T; z++) {
+                        BlockPos q = new BlockPos(x, FLOOR + 1, z);
+                        BlockState st = level.getBlockState(q);
+                        if (BackroomsMod.BASEBOARDS.contains(st.getBlock())) boards++;
+                        else if (BackroomsMod.WALLPAPERS.contains(st.getBlock()) && level.getBlockState(q.below()).is(BackroomsMod.LEVEL0_CARPET)) bare++;
+                        else if (st.is(BackroomsMod.WALL_OUTLET)) {
+                            outlets++;
+                            BlockState wall = level.getBlockState(q.relative(st.getValue(net.lal.backrooms.OutletBlock.FACING).getOpposite()));
+                            if (!BackroomsMod.BASEBOARDS.contains(wall.getBlock())) loose++;
+                        }
+                    }
+                return new int[]{bare, boards, outlets, loose};
+            });
+            System.out.println("[backrooms-test] section A trim: " + trim[1] + " baseboard blocks, " + trim[0] + " walls without one; "
+                    + trim[2] + " outlets (" + trim[3] + " not on a wall)");
+            check(trim[0] == 0, trim[0] + " walls on the floor have no baseboard");
+            check(trim[1] > 2000, "barely any baseboards");
+            check(trim[2] >= 15 && trim[2] <= 400, "outlet count off: " + trim[2]);
+            check(trim[3] == 0, trim[3] + " outlets not attached to a wall");
+
             // ---- photos
             ctx.getInput().pressKey(o -> o.keyToggleGui);
             int fy = FLOOR + 1;
             shoot(ctx, sp, server, "41_section_a_start", a.spawn.getX() + 0.5, fy, a.spawn.getZ() + 0.5, -90, 4);
+            // an outlet, close up: stand 2 blocks in front of the nearest one, looking down at it
+            BlockPos outlet = server.computeOnServer(s -> {
+                BlockPos best = null;
+                for (BlockPos q : BlockPos.betweenClosed(a.spawn.offset(-60, 0, -60), a.spawn.offset(60, 0, 60))) {
+                    BlockPos at = new BlockPos(q.getX(), FLOOR + 1, q.getZ());
+                    if (!s.overworld().getBlockState(at).is(BackroomsMod.WALL_OUTLET)) continue;
+                    Direction f = s.overworld().getBlockState(at).getValue(net.lal.backrooms.OutletBlock.FACING);
+                    BlockPos stand = at.relative(f, 2);
+                    if (!s.overworld().getBlockState(stand).isAir() || !s.overworld().getBlockState(at.relative(f)).isAir()) continue;
+                    if (best == null || at.distManhattan(a.spawn) < best.distManhattan(a.spawn)) best = at.immutable();
+                }
+                return best;
+            });
+            if (outlet != null) {
+                Direction f = server.computeOnServer(s -> s.overworld().getBlockState(outlet).getValue(net.lal.backrooms.OutletBlock.FACING));
+                BlockPos stand = outlet.relative(f, 2);
+                float yaw = f.getOpposite().toYRot();
+                shoot(ctx, sp, server, "48_outlet", stand.getX() + 0.5, fy, stand.getZ() + 0.5, yaw, 38);
+                shoot(ctx, sp, server, "49_baseboards", stand.getX() + 0.5, fy, stand.getZ() + 0.5, yaw + 70, 18);
+            }
             BlockPos ab = findOpening(server, T * 2, true, 0, T);
             if (ab != null) {
                 shoot(ctx, sp, server, "42_through_a_into_b", ab.getX() - 3.5, fy, ab.getZ() + 0.5, -90, 4);

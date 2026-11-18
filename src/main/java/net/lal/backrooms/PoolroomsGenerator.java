@@ -447,6 +447,13 @@ public final class PoolroomsGenerator {
                     }
                 }
             }
+        // outlets whose wall was just cleared away
+        for (int x = c - 8; x <= c + 8; x++)
+            for (int z = c - 8; z <= c + 8; z++) {
+                p.set(P.x0 + x, P.backroomsFloor + 1, P.z0 + z);
+                BlockState s = level.getBlockState(p);
+                if (s.is(BackroomsMod.WALL_OUTLET) && (Math.hypot(x - c, z - c) <= HOLE_R + 1.5 || !s.canSurvive(level, p))) set(level, p, air, flags);
+            }
         for (int[] s : P.stairs) {
             p.set(P.x0 + s[0], s[1], P.z0 + s[2]);
             boolean wet = s[1] <= P.water[s[0]][s[2]];

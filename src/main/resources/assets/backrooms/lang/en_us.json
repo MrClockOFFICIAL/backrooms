@@ -48,5 +48,12 @@
   "subtitles.backrooms.bacteria.hurt": "The Bacteria squeals",
   "subtitles.backrooms.bacteria.death": "The Bacteria collapses",
   "subtitles.backrooms.level0.weird": "Something, far away",
-  "subtitles.backrooms.poolrooms.drip": "Water drips"
+  "subtitles.backrooms.poolrooms.drip": "Water drips",
+  "block.backrooms.level0_wallpaper_baseboard": "Backrooms Level 0 Wallpaper with Baseboard",
+  "block.backrooms.level0_wallpaper_dots_baseboard": "Backrooms Level 0 Wallpaper (Dots) with Baseboard",
+  "block.backrooms.level0_wallpaper_floral_baseboard": "Backrooms Level 0 Wallpaper (Floral) with Baseboard",
+  "block.backrooms.level0_wallpaper_floral_stripe_baseboard": "Backrooms Level 0 Wallpaper (Floral Stripe) with Baseboard",
+  "block.backrooms.level0_wallpaper_grasscloth_baseboard": "Backrooms Level 0 Wallpaper (Grasscloth) with Baseboard",
+  "block.backrooms.level0_wallpaper_damask_baseboard": "Backrooms Level 0 Wallpaper (Damask) with Baseboard",
+  "block.backrooms.wall_outlet": "Wall Outlet"
 }
