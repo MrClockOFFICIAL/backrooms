@@ -497,8 +497,16 @@ inside); the hole inside the mill's west wall takes you back to where you were s
 - About 3000 pieces of rusted, seized machinery, furniture and junk, 37 kinds, all custom
   blocks. Using them clanks (or creaks), and they tell you so ("The clock stopped at 4:17.",
   "The tyres are flat and the controls are rusted solid.").
-- Graffiti on the walls: fat bubble-letter throw-ups (rounded, outlined, with a 3D shadow,
-  shine and drips) in made-up words only (FSHR, DUST, RUST, ZEPH, KAYO, SOKO, VEXA...).
+- **Graffiti everywhere: 100 different pieces**, from one block up to 4 wide by 2 tall,
+  sprayed as decals over whatever wall is behind (brick, concrete, sheet metal), about 800
+  pieces per mill and thickest in the stairwells. Bubble-letter throw-ups, chrome pieces on
+  clouds, blocky 3D letters, hollow outlines never filled in, marker tags and hand-styles,
+  stencils, doodles (eyes, crowns, arrows, smileys, ghosts), splatters, roller strokes, and
+  layers on layers: old faded tags under new pieces, grey buff patches painted over, crew
+  tags across throw-ups. All made-up words (FSHR, KAYO, ZEPH, VOID...) and phrases (WAS HERE,
+  TOO QUIET, COUNT THE FLOORS, NO WAY OUT...). Made by `tools/make_graffiti.py`; every piece:
+
+  ![](samples/graffiti_all.jpg)
 - Only Momo comes here (about 1.35x as likely as in Level 0). The Bacteria never spawn here.
 - The test walks six mills from the crawl hole: every floor reachable, and nearly all of
   each floor; opens every door, checks the rusted ones won't, and stands in an asbestos area

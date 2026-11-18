@@ -56,7 +56,7 @@ public final class FisherMillGenerator {
 
     /** A built mill: its corner, and where its inside crawl hole is. */
     public record Mill(BlockPos min, BlockPos max, BlockPos innerHole, int machines, int boards, int bulbs, int rooms, List<Area> areas,
-                       int stairRails, int stairwellTags, List<BlockPos> stairDoors) {}
+                       int stairRails, int stairwellTags, List<BlockPos> stairDoors, int graffitiPieces) {}
 
     /** Test hook: the last mill built. */
     public static volatile Mill last;
@@ -65,7 +65,7 @@ public final class FisherMillGenerator {
     private final RandomSource r;
     private final int x0, y0, z0;
     private final boolean[][][] reserved = new boolean[W][FLOORS][D];
-    private int machines, boards, bulbs, rooms, rails, stairTags;
+    private int machines, boards, bulbs, rooms, rails, stairTags, decals;
     private final List<Area> areas = new ArrayList<>();
     private final List<BlockPos> stairDoors = new ArrayList<>();
 
@@ -87,7 +87,7 @@ public final class FisherMillGenerator {
         BlockPos in = g.at(1, 1, D / 2);
         FisherMills.get(level).add(pos, facing, in, Direction.EAST, g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1));
         last = new Mill(g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1), in, g.machines, g.boards, g.bulbs, g.rooms, List.copyOf(g.areas), g.rails, g.stairTags,
-                List.copyOf(g.stairDoors));
+                List.copyOf(g.stairDoors), g.decals);
         return last;
     }
 
@@ -143,6 +143,9 @@ public final class FisherMillGenerator {
             graffiti(f);
             lights(f);
             lamps(f);
+            sprayStairwell(f, AX1 + 1, W - 3, HALL_Z, D - 3, 45);                // the stairwells get it worst
+            sprayStairwell(f, 2, NX1, 2, NZ1, 35);
+            spray(f, 2, W - 3, 2, D - 3, 70);                                    // and everywhere else
             debris(f);
         }
         for (Area a : areas) if (a.asbestos()) fillAsbestos(a);
@@ -698,7 +701,7 @@ public final class FisherMillGenerator {
                         if (sheetWall && dy <= 4 && t < 0.18f) {
                             set(wx, b + dy, wz, BackroomsMod.MILL_CORRUGATED.get(r.nextInt(3)).defaultBlockState());
                             stairTags++;
-                        } else if (dy <= 5 && t < 0.5f) {
+                        } else if (dy <= 5 && t < 0.12f) {
                             set(wx, b + dy, wz, concrete ? concreteTag() : brickTag());
                             stairTags++;
                         }
@@ -1038,6 +1041,49 @@ public final class FisherMillGenerator {
         for (int x = 8; x <= W - 6; x += 6)
             for (int z = 9; z <= D - 8; z += 8)
                 if (r.nextFloat() < 0.3f) set(x, b + 1 + r.nextInt(3), z, concreteTag());
+    }
+
+    /** Cells a sliding door slides through: never paint in front of those. */
+    private static boolean slidePath(int x, int z) {
+        return (z == NZ1 && x >= NW_DOOR_X - 2 && x <= NW_DOOR_X + 1) || (x == AX1 + 1 && z >= DOOR_Z - 2 && z <= DOOR_Z + 1);
+    }
+
+    private void sprayStairwell(int f, int x0, int x1, int z0, int z1, int n) {
+        spray(f, x0, x1, z0, z1, n);
+    }
+
+    /**
+     * Sprays about {@code n} graffiti pieces on walls facing into the box: each a decal of
+     * one of the hundred pieces, of whatever size fits the stretch of wall it lands on.
+     */
+    private void spray(int f, int x0, int x1, int z0, int z1, int n) {
+        int b = base(f);
+        for (int t = 0, made = 0; t < n * 12 && made < n; t++) {
+            int[] p = GraffitiPieces.PIECES[r.nextInt(GraffitiPieces.PIECES.length)];
+            int pw = p[0], ph = p[1];
+            int x = x0 + r.nextInt(x1 - x0 + 1), z = z0 + r.nextInt(z1 - z0 + 1);
+            Direction out = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+            Direction right = out.getCounterClockWise();                       // the way across the piece, as you face it
+            int dy0 = 1 + r.nextInt(Math.max(1, FH - 1 - ph));                // its bottom row
+            if (dy0 + ph - 1 > FH - 2) continue;
+            boolean ok = true;
+            for (int c = 0; c < pw && ok; c++)
+                for (int row = 0; row < ph && ok; row++) {
+                    int cx = x + right.getStepX() * c, cz = z + right.getStepZ() * c, y = b + dy0 + row;
+                    if (cx < 2 || cz < 2 || cx > W - 3 || cz > D - 3 || slidePath(cx, cz)) { ok = false; break; }
+                    BlockPos behind = at(cx - out.getStepX(), y, cz - out.getStepZ());
+                    ok = get(cx, y, cz).isAir() && level.getBlockState(behind).isSolidRender();
+                }
+            if (!ok) continue;
+            for (int c = 0; c < pw; c++)
+                for (int row = 0; row < ph; row++) {
+                    int tile = p[2] + (ph - 1 - row) * pw + c;                  // texture rows run from the top
+                    set(x + right.getStepX() * c, b + dy0 + row, z + right.getStepZ() * c, BackroomsMod.GRAFFITI_DECAL.defaultBlockState()
+                            .setValue(GraffitiDecalBlock.FACING, out).setValue(GraffitiDecalBlock.TILE, tile));
+                }
+            decals++;
+            made++;
+        }
     }
 
     /** A tag sprayed on concrete (any of the six styles), or on brick. */

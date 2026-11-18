@@ -180,7 +180,20 @@ public class MillClientTest implements FabricClientGameTest {
             check(concreteSteps >= (FisherMillGenerator.FLOORS - 1) * 14, "the stairs aren't concrete");
             check(server.computeOnServer(s -> count(lvl(s), mill.min(), mill.max(), BackroomsMod.MILL_STAIRS)) == 0, "wooden stairs left");
             check(mill.stairRails() >= (FisherMillGenerator.FLOORS - 1) * 12, "handrails missing");
-            check(mill.stairwellTags() >= FisherMillGenerator.FLOORS * 40, "the stairwell isn't covered in graffiti");
+            check(mill.stairwellTags() >= FisherMillGenerator.FLOORS * 10, "no old tags or sheet metal in the stairwells");
+            int decalBlocks = server.computeOnServer(s -> count(lvl(s), mill.min(), mill.max(), BackroomsMod.GRAFFITI_DECAL));
+            int kindsUsed = server.computeOnServer(s -> {
+                java.util.Set<Integer> tiles = new java.util.HashSet<>();
+                for (BlockPos q : BlockPos.betweenClosed(mill.min(), mill.max())) {
+                    var st = lvl(s).getBlockState(q);
+                    if (st.is(BackroomsMod.GRAFFITI_DECAL)) tiles.add(st.getValue(net.lal.backrooms.mill.GraffitiDecalBlock.TILE));
+                }
+                return tiles.size();
+            });
+            System.out.printf(Locale.ROOT, "[mill-test] graffiti: %d pieces sprayed, %d decal blocks, %d of %d different tiles%n",
+                    mill.graffitiPieces(), decalBlocks, kindsUsed, net.lal.backrooms.mill.GraffitiPieces.TILES);
+            check(mill.graffitiPieces() >= 600, "too little graffiti");
+            check(kindsUsed >= net.lal.backrooms.mill.GraffitiPieces.TILES / 2, "the same few pieces over and over");
             int f2y = fy + 2 * FH + 1;
             look(ctx, server, fx + 34.5, f2y, fz + 59.5, new Vec3(fx + 32.5, fy + FH + 3, fz + 51));     // down the flight from floor 3
             snap(ctx, sp, "mill_stairwell_down");
