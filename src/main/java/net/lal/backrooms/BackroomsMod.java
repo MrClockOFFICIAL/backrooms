@@ -225,7 +225,7 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block MILL_STAIRS = register("mill_stairs",
             p -> new IndestructibleStairBlock(MILL_PLANKS.defaultBlockState(), p), indestructible(MapColor.WOOD, SoundType.WOOD));
     /** Graffiti: tags and throw-ups sprayed on the brick and the concrete. */
-    public static final List<Block> MILL_GRAFFITI = java.util.stream.IntStream.range(0, 6)
+    public static final List<Block> MILL_GRAFFITI = java.util.stream.IntStream.range(0, 10)
             .mapToObj(i -> register("mill_graffiti_" + (i + 1), Block::new, indestructible(i < 4 ? MapColor.COLOR_RED : MapColor.STONE, SoundType.STONE)))
             .toList();
     /** Plywood nailed over a window: thinner than a slab; a little light leaks round its edges. */
@@ -239,6 +239,14 @@ public final class BackroomsMod implements ModInitializer {
             indestructible(MapColor.COLOR_ORANGE, SoundType.METAL).noOcclusion());
     public static final Block MILL_DUCT = register("mill_duct", p -> new net.lal.backrooms.mill.PipeBlock(p, 5),
             indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    /** The stairwell: worn concrete stairs, yellow pipe handrails up the flights, corrugated sheet-metal panels (some tagged). */
+    public static final Block MILL_CONCRETE_STAIRS = register("mill_concrete_stairs",
+            p -> new IndestructibleStairBlock(MILL_CONCRETE.defaultBlockState(), p), indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block STAIR_RAIL = register("mill_stair_rail", net.lal.backrooms.mill.StairRailBlock::new,
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion().noCollision());
+    public static final List<Block> MILL_CORRUGATED = java.util.stream.IntStream.range(0, 3)
+            .mapToObj(i -> register(i == 0 ? "mill_corrugated" : "mill_corrugated_tagged_" + i, Block::new, indestructible(MapColor.METAL, SoundType.METAL)))
+            .toList();
     /** Steel pipe painted safety yellow: stair railings and supports. */
     public static final Block YELLOW_PIPE = register("mill_yellow_pipe", p -> new net.lal.backrooms.mill.PipeBlock(p, 1.5),
             indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
@@ -370,7 +378,8 @@ public final class BackroomsMod implements ModInitializer {
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
             for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
                     MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT, YELLOW_PIPE, MILL_CONCRETE_BASE, MILL_CONCRETE_TOP, MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,
-                    FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP)) output.accept(b.asItem());
+                    FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP, MILL_CONCRETE_STAIRS, STAIR_RAIL)) output.accept(b.asItem());
+            for (Block b : MILL_CORRUGATED) output.accept(b.asItem());
             for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
             for (Block b : MACHINES.values()) output.accept(b.asItem());
         });

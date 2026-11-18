@@ -472,6 +472,11 @@ inside); the hole inside the mill's west wall takes you back to where you were s
   **forklifts** are parked here and there.
 - **On the walls everywhere:** old outlet boxes, stopped clocks (4:17), lever switches,
   start/stop button stations, wall shelves, the odd calendar (MARCH 1949).
+- **The stairwell** (from photos of the real one): walled in, with a framed doorway onto each
+  floor, worn concrete flights and landings, yellow-painted pipe handrails sloping up both
+  sides of every flight, pipes running up the walls, and the walls covered in tags,
+  hand-styles and bubble-letter throw-ups (all made-up words) and sheets of tagged
+  corrugated metal.
 - **Sliding doors on the stairs.** Every landing has a big corrugated sliding door, covered
   in (made-up) graffiti, hanging from a rail in front of a doorway into an area off the
   stairs. Right-click it and it grinds along its rail, or doesn't: about **3 in 10 are rusted
@@ -495,15 +500,17 @@ inside); the hole inside the mill's west wall takes you back to where you were s
 | | |
 |---|---|
 | ![](samples/120_mill_crawl_hole_level0.jpg) | ![](samples/123_mill_floor1_hallway.jpg) |
-| ![](samples/142_mill_asbestos_door_taped.jpg) | ![](samples/143_mill_asbestos_door_open.jpg) |
-| ![](samples/144_mill_asbestos_area.jpg) | ![](samples/141_mill_industrial_lamp.jpg) |
-| ![](samples/128_mill_storage_desk.jpg) | ![](samples/129_mill_storage_control_desk.jpg) |
-| ![](samples/130_mill_storage_boiler.jpg) | ![](samples/126_mill_storage_pipe_shelf.jpg) |
-| ![](samples/127_mill_storage_tool_rack.jpg) | ![](samples/133_mill_storage_button_station.jpg) |
-| ![](samples/131_mill_storage_forklift.jpg) | ![](samples/134_mill_floor5_roller_mills.jpg) |
-| ![](samples/137_mill_floor8_packing.jpg) | ![](samples/139_mill_floor10_drive_floor.jpg) |
+| ![](samples/141_mill_stairwell_down.jpg) | ![](samples/142_mill_stairwell_landing.jpg) |
+| ![](samples/143_mill_stairwell_up.jpg) | ![](samples/145_mill_asbestos_door_taped.jpg) |
+| ![](samples/146_mill_asbestos_door_open.jpg) | ![](samples/147_mill_asbestos_area.jpg) |
+| ![](samples/144_mill_industrial_lamp.jpg) | ![](samples/128_mill_storage_desk.jpg) |
+| ![](samples/129_mill_storage_control_desk.jpg) | ![](samples/130_mill_storage_boiler.jpg) |
+| ![](samples/126_mill_storage_pipe_shelf.jpg) | ![](samples/127_mill_storage_tool_rack.jpg) |
+| ![](samples/133_mill_storage_button_station.jpg) | ![](samples/131_mill_storage_forklift.jpg) |
+| ![](samples/134_mill_floor5_roller_mills.jpg) | ![](samples/137_mill_floor8_packing.jpg) |
+| ![](samples/139_mill_floor10_drive_floor.jpg) |  |
 
-![](samples/145_mill_machines_lineup.jpg)
+![](samples/148_mill_machines_lineup.jpg)
 
 (The inside photos are taken with night vision; without it you see almost nothing.)
 

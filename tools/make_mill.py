@@ -649,6 +649,104 @@ for k, (nm, els) in MACH2.items():
     item(b)
     names[b] = nm
 
+# ------------------------------------------------------------------ the stairwell (third batch, from the stairwell photos)
+def handstyle(base, word, colour=(18, 18, 20), size=0.28):
+    # thin, loopy, leaning hand-style tags in marker/spray, made-up words
+    n = base.shape[0]
+    im = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), "RGB")
+    layer = Image.new("RGBA", (n * 2, n * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for row in range(2):
+        w2 = WORDS[(rng.integers(0, len(WORDS)) + row) % len(WORDS)] if row else word
+        y = n * (0.35 + row * 0.75)
+        d.text((n * 0.15, y), w2, font=font(int(2 * n * size)), fill=colour + (255,), stroke_width=2, stroke_fill=colour + (255,))
+        x0 = n * 0.2
+        pts = [(x0 + i * n * 0.18, y + n * 0.62 + math.sin(i * 1.7) * n * 0.06) for i in range(9)]
+        d.line(pts, fill=colour + (255,), width=4)                      # an underline swoosh
+        d.ellipse([x0 - 16, y + n * 0.5, x0 + 8, y + n * 0.72], outline=colour + (255,), width=4)
+    layer = layer.rotate(rng.uniform(-14, 14), resample=Image.BICUBIC).resize((n, n), Image.LANCZOS)
+    im.paste(layer, (0, 0), layer)
+    return np.asarray(im, float)
+
+
+def bubble(base, word, fill=(232, 232, 226), line=(20, 20, 24), dots=(60, 110, 200)):
+    # fat white bubble letters with a black outline and blue dots, like the big piece on the stairs
+    n = base.shape[0]
+    im = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), "RGB")
+    d = ImageDraw.Draw(im)
+    f = font(int(n * 0.33))
+    d.text((n * 0.06, n * 0.28), word, font=f, fill=fill, stroke_width=max(3, n // 25), stroke_fill=line)
+    a = np.asarray(im, float)
+    mask = (np.abs(a - np.array(fill)).sum(-1) < 80)
+    for _ in range(160):
+        x, y = rng.integers(2, n - 4), rng.integers(2, n - 4)
+        if mask[y, x]:
+            a[y:y + 3, x:x + 3] = dots
+    return a * (1 + noise(n, 1) * 0.04)[..., None]
+
+
+WORDS = ["SOKO", "VEXA", "NUBI", "TROVE", "ZEPH", "KAYO", "MOLT", "OKRA"]
+save("mill_graffiti_7", handstyle(concrete(), "SOKO"))
+save("mill_graffiti_8", handstyle(concrete(), "NUBI", colour=(40, 90, 200)))
+save("mill_graffiti_9", bubble(concrete(), "VEXA"))
+save("mill_graffiti_10", handstyle(concrete(), "MOLT", colour=(46, 130, 70)))
+for k in range(4):
+    simple[f"mill_graffiti_{k + 7}"] = f"Graffitied Concrete ({k + 3})"
+    b = f"mill_graffiti_{k + 7}"
+    w(R + f"models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"backrooms:block/{b}"}})
+    w(R + f"blockstates/{b}.json", {"variants": {"": {"model": f"backrooms:block/{b}"}}})
+    item(b)
+    names[b] = simple[b]
+
+
+def corrugated(n=64):
+    xx = np.arange(n)
+    ribs = 1 + 0.2 * np.sin(xx * math.pi / 2.5)[None, :]
+    a = np.ones((n, n, 3)) * np.array([128, 132, 130]) * ribs[..., None] * (1 + noise(n, 2) * 0.05)[..., None]
+    a *= (1 - 0.3 * np.clip(noise(n, 2) - 0.35, 0, 1))[..., None]         # grime and rust streaks
+    a[:, ::16] *= 0.7                                                       # sheet seams
+    return a
+
+
+save("mill_corrugated", corrugated())
+save("mill_corrugated_tagged_1", handstyle(corrugated(), "TROVE", colour=(232, 232, 226), size=0.24))
+save("mill_corrugated_tagged_2", handstyle(corrugated(), "SOKO", colour=(18, 18, 20)))
+for b, nm in (("mill_corrugated", "Corrugated Sheet Metal"), ("mill_corrugated_tagged_1", "Tagged Sheet Metal (1)"),
+              ("mill_corrugated_tagged_2", "Tagged Sheet Metal (2)")):
+    w(R + f"models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"backrooms:block/{b}"}})
+    w(R + f"blockstates/{b}.json", {"variants": {"": {"model": f"backrooms:block/{b}"}}})
+    item(b)
+    names[b] = nm
+
+# worn concrete steps, scuffed, with old blue paint drips
+st = concrete() * 1.05
+for _ in range(6):
+    x, y = rng.integers(0, 120), rng.integers(0, 120)
+    st[y:y + rng.integers(3, 9), x:x + rng.integers(3, 12)] = st[y:y + 1, x:x + 1] * 0.5 + np.array([70, 110, 170]) * 0.5
+save("mill_stair_concrete", st)
+for suffix in ("", "_inner", "_outer"):
+    m = json.load(open(R + f"models/block/level0_carpet_stairs{suffix}.json"))
+    m["textures"] = {k: "backrooms:block/mill_stair_concrete" for k in m["textures"]}
+    w(R + f"models/block/mill_concrete_stairs{suffix}.json", m)
+st_json = open(R + "blockstates/level0_carpet_stairs.json").read().replace("level0_carpet_stairs", "mill_concrete_stairs")
+open(R + "blockstates/mill_concrete_stairs.json", "w").write(st_json)
+item("mill_concrete_stairs")
+names["mill_concrete_stairs"] = "Worn Concrete Stairs"
+
+# the handrail: a post on the step's edge, and a pipe sloping up at 45 degrees (canonical: going up to the north)
+for side, x0 in (("left", 1), ("right", 13)):
+    mdl(f"mill_stair_rail_{side}", {"y": "backrooms:block/mill_yellow"}, [
+        el([x0, 0, 7], [x0 + 2, 15, 9], "#y"),
+        el([x0, 14, -3.3], [x0 + 2, 16, 19.3], "#y", rot={"origin": [x0 + 1, 15, 8], "axis": "x", "angle": 45}),
+    ])
+variants = {}
+for f, y in ROT.items():
+    for side in ("left", "right"):
+        variants[f"facing={f},right={'true' if side == 'right' else 'false'}"] = dict({"model": f"backrooms:block/mill_stair_rail_{side}"}, **({"y": y} if y else {}))
+w(R + "blockstates/mill_stair_rail.json", {"variants": variants})
+item("mill_stair_rail", "mill_stair_rail_left")
+names["mill_stair_rail"] = "Stair Handrail"
+
 
 lang = json.load(open(R + "lang/en_us.json"))
 lang.update({"block.backrooms." + b: nm for b, nm in names.items()})

@@ -173,6 +173,22 @@ public class MillClientTest implements FabricClientGameTest {
             // the bottom of the stairs, looking up
             look(ctx, server, fx + 31.5, fy + 1, fz + 49.5, new Vec3(fx + 35.5, fy + 4, fz + 56));
             snap(ctx, sp, "mill_stairs");
+            // the stairwell: concrete flights with yellow pipe handrails, walled in, tagged all over
+            int concreteSteps = server.computeOnServer(s -> count(lvl(s), mill.min(), mill.max(), BackroomsMod.MILL_CONCRETE_STAIRS));
+            System.out.printf(Locale.ROOT, "[mill-test] stairwell: %d concrete steps, %d handrail pieces, %d tags and sheets on its walls%n",
+                    concreteSteps, mill.stairRails(), mill.stairwellTags());
+            check(concreteSteps >= (FisherMillGenerator.FLOORS - 1) * 14, "the stairs aren't concrete");
+            check(server.computeOnServer(s -> count(lvl(s), mill.min(), mill.max(), BackroomsMod.MILL_STAIRS)) == 0, "wooden stairs left");
+            check(mill.stairRails() >= (FisherMillGenerator.FLOORS - 1) * 12, "handrails missing");
+            check(mill.stairwellTags() >= FisherMillGenerator.FLOORS * 40, "the stairwell isn't covered in graffiti");
+            int f2y = fy + 2 * FH + 1;
+            look(ctx, server, fx + 34.5, f2y, fz + 59.5, new Vec3(fx + 32.5, fy + FH + 3, fz + 51));     // down the flight from floor 3
+            snap(ctx, sp, "mill_stairwell_down");
+            int f5y = fy + 4 * FH + 1;
+            look(ctx, server, fx + 37.5, f5y, fz + 62.5, new Vec3(fx + 28, f5y + 1.5, fz + 50));         // across the landing to the door and the way out
+            snap(ctx, sp, "mill_stairwell_landing");
+            look(ctx, server, fx + 31.5, f5y, fz + 49.5, new Vec3(fx + 35.5, f5y + 3, fz + 56));          // up the next flight
+            snap(ctx, sp, "mill_stairwell_up");
             // a lamp that still works
             BlockPos lamp = server.computeOnServer(s -> findLitLamp(lvl(s), mill));
             check(lamp != null, "no lit industrial lamps");

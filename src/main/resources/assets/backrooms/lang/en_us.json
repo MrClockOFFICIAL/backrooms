@@ -181,5 +181,14 @@
  "block.backrooms.mill_button_station": "Start/Stop Station",
  "block.backrooms.mill_wall_shelf": "Wall Shelf",
  "block.backrooms.mill_calendar": "Old Calendar",
- "effect.backrooms.fisher_mills_disease": "Fisher Mill's Disease"
+ "effect.backrooms.fisher_mills_disease": "Fisher Mill's Disease",
+ "block.backrooms.mill_graffiti_7": "Graffitied Concrete (3)",
+ "block.backrooms.mill_graffiti_8": "Graffitied Concrete (4)",
+ "block.backrooms.mill_graffiti_9": "Graffitied Concrete (5)",
+ "block.backrooms.mill_graffiti_10": "Graffitied Concrete (6)",
+ "block.backrooms.mill_corrugated": "Corrugated Sheet Metal",
+ "block.backrooms.mill_corrugated_tagged_1": "Tagged Sheet Metal (1)",
+ "block.backrooms.mill_corrugated_tagged_2": "Tagged Sheet Metal (2)",
+ "block.backrooms.mill_concrete_stairs": "Worn Concrete Stairs",
+ "block.backrooms.mill_stair_rail": "Stair Handrail"
 }
