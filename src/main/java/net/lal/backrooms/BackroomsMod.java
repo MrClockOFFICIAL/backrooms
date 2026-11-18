@@ -244,6 +244,8 @@ public final class BackroomsMod implements ModInitializer {
             p -> new IndestructibleStairBlock(MILL_CONCRETE.defaultBlockState(), p), indestructible(MapColor.STONE, SoundType.STONE));
     public static final Block STAIR_RAIL = register("mill_stair_rail", net.lal.backrooms.mill.StairRailBlock::new,
             indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion().noCollision());
+    public static final Block GUARD_RAIL = register("mill_guard_rail", net.lal.backrooms.mill.GuardRailBlock::new,
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
     public static final List<Block> MILL_CORRUGATED = java.util.stream.IntStream.range(0, 3)
             .mapToObj(i -> register(i == 0 ? "mill_corrugated" : "mill_corrugated_tagged_" + i, Block::new, indestructible(MapColor.METAL, SoundType.METAL)))
             .toList();
@@ -378,7 +380,7 @@ public final class BackroomsMod implements ModInitializer {
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
             for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
                     MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT, YELLOW_PIPE, MILL_CONCRETE_BASE, MILL_CONCRETE_TOP, MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,
-                    FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP, MILL_CONCRETE_STAIRS, STAIR_RAIL)) output.accept(b.asItem());
+                    FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP, MILL_CONCRETE_STAIRS, STAIR_RAIL, GUARD_RAIL)) output.accept(b.asItem());
             for (Block b : MILL_CORRUGATED) output.accept(b.asItem());
             for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
             for (Block b : MACHINES.values()) output.accept(b.asItem());

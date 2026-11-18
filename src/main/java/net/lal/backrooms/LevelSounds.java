@@ -5,12 +5,17 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
-/** Ambience for each level (synthesised by tools/make_ambience.py). */
+/** Ambience for each level (synthesised by tools/make_ambience.py and tools/make_mill_sounds.py). */
 public final class LevelSounds {
     public static final SoundEvent LEVEL0_LOOP = register("ambient.backrooms.level0");
     public static final SoundEvent LEVEL0_WEIRD = register("ambient.backrooms.level0.weird");
     public static final SoundEvent POOLROOMS_LOOP = register("ambient.backrooms.poolrooms");
     public static final SoundEvent POOLROOMS_DRIP = register("ambient.backrooms.poolrooms.drip");
+    /** The Fisher Mill: a near-silent loop of wind and room tone, creaks, things falling, and rarely something worse. */
+    public static final SoundEvent MILL_LOOP = register("ambient.backrooms.mill");
+    public static final SoundEvent MILL_CREAK = register("ambient.backrooms.mill.creak");
+    public static final SoundEvent MILL_BANG = register("ambient.backrooms.mill.bang");
+    public static final SoundEvent MILL_CREEPY = register("ambient.backrooms.mill.creepy");
 
     private static SoundEvent register(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);

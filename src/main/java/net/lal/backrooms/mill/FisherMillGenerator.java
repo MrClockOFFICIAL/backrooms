@@ -224,7 +224,7 @@ public final class FisherMillGenerator {
         for (int k = 1; k <= FH; k++)
             for (int q = 0; q < 2; q++)
                 if (get(xs + q, b + k + 1, zs + k - 1).isAir()) {
-                    set(xs + q, b + k + 1, zs + k - 1, rail.setValue(StairRailBlock.RIGHT, q == 0));
+                    set(xs + q, b + k + 1, zs + k - 1, rail.setValue(StairRailBlock.RIGHT, q == 0).setValue(StairRailBlock.TOP, k == FH));
                     rails++;
                 }
         // keep the stairs and their landings clear of machinery
@@ -234,20 +234,14 @@ public final class FisherMillGenerator {
                 reserved[x][f][z] = true;
                 if (f + 1 < FLOORS) reserved[x][f + 1][z] = true;
             }
-        // a railing of yellow pipe on posts round the opening on the floor above
-        BlockState railX = BackroomsMod.YELLOW_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
-        BlockState railZ = BackroomsMod.YELLOW_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
-        BlockState post = BackroomsMod.YELLOW_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        // the guard rail round the opening on the floor above: on its edges, in line with the handrails, joining them at the top step
         int top = b + FH + 1;
-        for (int z = zs + 2; z <= zs + FH - 2; z++)
-            for (int x : new int[]{xs - 1, xs + 2}) {
-                set(x, top + 1, z, railZ);
-                set(x, top, z, (z - zs) % 2 == 0 ? post : air);
-            }
-        for (int x = xs - 1; x <= xs + 2; x++) {
-            set(x, top + 1, zs + 2, railX);
-            set(x, top, zs + 2, x == xs - 1 || x == xs + 2 ? post : air);
+        for (int z = zs + 2; z <= zs + FH - 1; z++) {
+            if (get(xs - 1, top, z).isAir()) set(xs - 1, top, z, BackroomsMod.GUARD_RAIL.defaultBlockState().setValue(GuardRailBlock.FACING, Direction.EAST));
+            if (get(xs + 2, top, z).isAir()) set(xs + 2, top, z, BackroomsMod.GUARD_RAIL.defaultBlockState().setValue(GuardRailBlock.FACING, Direction.WEST));
         }
+        for (int x = xs; x <= xs + 1; x++)
+            if (get(x, top, zs + 2).isAir()) set(x, top, zs + 2, BackroomsMod.GUARD_RAIL.defaultBlockState().setValue(GuardRailBlock.FACING, Direction.SOUTH));
     }
 
     /** The crawl hole, low in the middle of the west wall, with a little clear space in front of it. */

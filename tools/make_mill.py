@@ -463,6 +463,101 @@ save("mill_concrete_top", band(concrete(), True, 14, (196, 186, 150)))
 save("mill_brick_top", band(brick(), True, 14, (196, 186, 150)))
 
 
+# ------------------------------------------------------------------ bubble-letter throw-ups (made-up words), like real graffiti
+BOLD = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+
+
+def _font(size):
+    try:
+        return ImageFont.truetype(BOLD, size)
+    except OSError:
+        return font(size)
+
+
+def _shift(m, dx, dy):
+    out = Image.new("L", m.size, 0)
+    out.paste(m, (dx, dy))
+    return out
+
+
+def _hex(h):
+    h = h.lstrip("#")
+    return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float)
+
+
+# fill top, fill bottom, outline, 3D shadow
+THROW_PALETTES = [("#f4f4ee", "#c4d6f2", "#111114", "#2a58d0"), ("#ffd23a", "#ff6418", "#18181a", "#7a1fb0"),
+                  ("#82f0ff", "#2a86ff", "#101018", "#ff3c9c"), ("#ff80cc", "#c01e86", "#121214", "#18cf88"),
+                  ("#bcff5c", "#34ae38", "#0d0d0f", "#f2f2ec"), ("#ff4c3a", "#a01212", "#efefe6", "#202024"),
+                  ("#ffffff", "#8a8a96", "#101012", "#3050c4"), ("#3a3a3a", "#060606", "#f4f4f0", "#cc2222")]
+
+
+def throwup(base, word, palette, size=0.5, tilt=9, drips=5):
+    """A fat, rounded, outlined bubble-letter piece with a 3D shadow, shine and drips, on the base texture."""
+    n = base.shape[0]
+    S = n * 2
+    top, bottom, line, shade = (_hex(c) for c in palette)
+    # fit the word: crowded together, each letter tipped a little
+    px = int(S * size)
+    while True:
+        f = _font(px)
+        widths = [f.getbbox(ch)[2] - f.getbbox(ch)[0] for ch in word]
+        total = sum(w * 0.88 for w in widths)
+        if total <= S * 0.74 or px < 20:
+            break
+        px -= 4
+    mask = Image.new("L", (S, S), 0)
+    x = (S - total) / 2 - S * 0.02
+    for ch, wd in zip(word, widths):
+        layer = Image.new("L", (S, S), 0)
+        ImageDraw.Draw(layer).text((S / 2, S / 2), ch, font=f, fill=255, anchor="mm")
+        layer = layer.rotate(rng.uniform(-tilt, tilt), resample=Image.BICUBIC)
+        dy = int(rng.uniform(-S * 0.05, S * 0.05))
+        mask.paste(255, (int(x + wd / 2 - S / 2), dy), layer)
+        x += wd * 0.88
+    # puff it up and round every corner: that's what makes it bubbly
+    r = max(3, S // 48) | 1
+    m = mask.filter(ImageFilter.MaxFilter(r)).filter(ImageFilter.GaussianBlur(S / 60)).point(lambda v: 255 if v > 110 else 0)
+    outline = m.filter(ImageFilter.MaxFilter(max(3, S // 32) | 1))
+    d3 = max(3, S // 28)
+    shadow = _shift(outline, d3, d3)
+    M, O, Sh = (np.asarray(im, float)[..., None] / 255 for im in (m, outline, shadow))
+    yy = np.linspace(0, 1, S)[:, None, None]
+    fill = top * (1 - yy) + bottom * yy
+    # shine: a bright rim along the top-left of every letter, and a few highlight dots
+    rim = np.clip(M - np.asarray(_shift(m, S // 60 + 1, S // 60 + 1), float)[..., None] / 255, 0, 1)
+    img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), "RGB").resize((S, S), Image.NEAREST)
+    a = np.asarray(img, float)
+    over = np.asarray(img.filter(ImageFilter.GaussianBlur(S / 40)), float)    # a soft halo of overspray
+    halo = np.asarray(outline.filter(ImageFilter.GaussianBlur(S / 30)), float)[..., None] / 255 * 0.25
+    a = a * (1 - halo) + shade * halo
+    a = a * (1 - Sh) + shade * Sh
+    a = a * (1 - O) + line * O
+    a = a * (1 - M) + fill * M
+    a = a * (1 - rim * 0.85) + np.array([255, 255, 255]) * rim * 0.85
+    pic = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+    dr = ImageDraw.Draw(pic)
+    mm = np.asarray(m) > 0
+    cols = np.where(mm.any(0))[0]
+    for _ in range(4):                                                          # shine dots
+        if len(cols) == 0:
+            break
+        cx = int(rng.choice(cols))
+        cy = int(np.where(mm[:, cx])[0][0]) + S // 22
+        dr.ellipse([cx - S // 70, cy - S // 70, cx + S // 70, cy + S // 70], fill=(255, 255, 255))
+    for _ in range(drips):                                                      # drips off the bottom
+        if len(cols) == 0:
+            break
+        cx = int(rng.choice(cols))
+        cy = int(np.where(mm[:, cx])[0][-1])
+        ln = int(rng.uniform(S * 0.04, S * 0.16))
+        colr = tuple(int(c) for c in bottom)
+        dr.line([(cx, cy - 2), (cx, cy + ln)], fill=colr, width=max(2, S // 70))
+        dr.ellipse([cx - S // 90 - 1, cy + ln - S // 90, cx + S // 90 + 1, cy + ln + S // 90], fill=colr)
+    out = np.asarray(pic.resize((n, n), Image.LANCZOS), float)
+    return out
+
+
 # the sliding door: corrugated sheet metal covered in made-up throw-ups, 2 x 3 blocks
 def sliding_door(wd=64, ht=96, style=1):
     xx = np.arange(wd)
@@ -480,17 +575,12 @@ def sliding_door(wd=64, ht=96, style=1):
             c = cols[rng.integers(0, len(cols))]
             pts = [(rng.integers(0, wd), rng.integers(0, ht)) for _ in range(4)]
             d.line(pts, fill=c, width=int(rng.integers(3, 6)))
-    elif style == 2:    # a few scrawled tags in black and white marker over bare metal
-        for k, word in enumerate(("SOKO", "VEXA", "MOLT", "NUBI")):
-            colr = (20, 20, 22) if k % 2 == 0 else (230, 230, 224)
-            d.text((rng.integers(2, 16), 8 + k * 22), word, font=font(13), fill=colr)
-            d.line([(4, 24 + k * 22), (40 + rng.integers(0, 20), 22 + k * 22)], fill=colr, width=1)
-    elif style == 3:    # big blue and orange bubble letters, half faded
-        f = font(26)
-        for k, word in enumerate(("OK", "RA")):
-            d.text((6, 8 + k * 42), word, font=f, fill=(90, 150, 220), stroke_width=3, stroke_fill=(230, 110, 40))
     a = np.asarray(im, float) * ribs[..., None]
     a *= (1 - 0.3 * np.clip(periodic_noise(rng, (ht, wd), 2) - 0.3, 0, 1))[..., None]
+    if style >= 2:      # bubble-letter throw-ups sprayed across the sheet
+        words = [("SOKO", "ZEPH"), ("OKRA", "VEXA")][style - 2]
+        a[0:64] = throwup(a[0:64], words[0], THROW_PALETTES[(style * 3) % 8], size=0.6)
+        a[32:96] = throwup(a[32:96], words[1], THROW_PALETTES[(style * 3 + 2) % 8], size=0.6)
     a[:, :2] *= 0.45; a[:, -2:] *= 0.45; a[:2] *= 0.45; a[-2:] *= 0.45      # frame
     a[ht // 2 - 4:ht // 2 + 4, wd - 12:wd - 9] = (40, 38, 36)                # handle
     return a
@@ -760,19 +850,40 @@ open(R + "blockstates/mill_concrete_stairs.json", "w").write(st_json)
 item("mill_concrete_stairs")
 names["mill_concrete_stairs"] = "Worn Concrete Stairs"
 
-# the handrail: a post on the step's edge, and a pipe sloping up at 45 degrees (canonical: going up to the north)
+# the handrail: a post on the step's edge, and a pipe sloping up at 45 degrees (canonical: going up to the north);
+# the top piece of a flight stops at its post, where it meets the guard rail round the opening
 for side, x0 in (("left", 1), ("right", 13)):
-    mdl(f"mill_stair_rail_{side}", {"y": "backrooms:block/mill_yellow"}, [
-        el([x0, 0, 7], [x0 + 2, 16, 9], "#y"),                          # the post, up to the top of the rail
-        el([x0, 14, -3.3], [x0 + 2, 16, 19.3], "#y", rot={"origin": [x0 + 1, 15, 8], "axis": "x", "angle": 45}),
-    ])
+    for top in (False, True):
+        pipe = el([x0, 14, 8 if top else -3.3], [x0 + 2, 16, 19.3], "#y", rot={"origin": [x0 + 1, 15, 8], "axis": "x", "angle": 45})
+        mdl(f"mill_stair_rail_{side}" + ("_top" if top else ""), {"y": "backrooms:block/mill_yellow"}, [
+            el([x0, 0, 7], [x0 + 2, 16, 9], "#y"),                          # the post, up to the top of the rail
+            pipe,
+        ])
 variants = {}
 for f, y in ROT.items():
     for side in ("left", "right"):
-        variants[f"facing={f},right={'true' if side == 'right' else 'false'}"] = dict({"model": f"backrooms:block/mill_stair_rail_{side}"}, **({"y": y} if y else {}))
+        for top in ("false", "true"):
+            variants[f"facing={f},right={'true' if side == 'right' else 'false'},top={top}"] = dict(
+                {"model": f"backrooms:block/mill_stair_rail_{side}" + ("_top" if top == "true" else "")}, **({"y": y} if y else {}))
 w(R + "blockstates/mill_stair_rail.json", {"variants": variants})
 item("mill_stair_rail", "mill_stair_rail_left")
+# the guard rail round the opening: rail and posts on the very edge (canonical: the opening is to the north),
+# at the handrail's height and on its line, overhanging the edge by a hair
+mdl("mill_guard_rail", {"y": "backrooms:block/mill_yellow"}, [
+    el([0, 14, -3], [16, 16, -1], "#y"),
+    el([7, 0, -3], [9, 16, -1], "#y"),
+])
+facing_state("mill_guard_rail")
+item("mill_guard_rail")
+names["mill_guard_rail"] = "Guard Rail"
 names["mill_stair_rail"] = "Stair Handrail"
+
+THROW_WORDS = ["FSHR", "DUST", "MLL", "KAYO", "RUST", "ZEPH", "VOID", "OKRA", "SOKO", "VEXA"]
+for k in range(10):
+    base_tex = brick() if k < 4 else concrete()
+    save(f"mill_graffiti_{k + 1}", throwup(base_tex, THROW_WORDS[k], THROW_PALETTES[k % len(THROW_PALETTES)], size=0.5))
+save("mill_corrugated_tagged_1", throwup(corrugated(), "TROV", THROW_PALETTES[6], size=0.42))
+save("mill_corrugated_tagged_2", throwup(corrugated(), "NUBI", THROW_PALETTES[2], size=0.42))
 
 
 lang = json.load(open(R + "lang/en_us.json"))
