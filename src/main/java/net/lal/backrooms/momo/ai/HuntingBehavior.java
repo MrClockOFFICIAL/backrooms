@@ -24,7 +24,7 @@ public class HuntingBehavior implements MomoBehavior {
         RandomSource r = momo.getRandom();
         momo.setFrozen(false);
         momo.setTarget(target);
-        momo.stateDuration = 300 + r.nextInt(500);
+        momo.stateDuration = 400 + r.nextInt(600);
         momo.lostSightTicks = 0;
         momo.attackCooldown = 15;
         MomoSoundDirector.play((ServerLevel) momo.level(), momo.position(), MomoSounds.STINGER, 1.6f, 0.95f + 0.1f * r.nextFloat());
@@ -48,7 +48,7 @@ public class HuntingBehavior implements MomoBehavior {
             momo.broadcastAttack();
             if (momo.doHurtTarget((ServerLevel) momo.level(), target))
                 MomoSoundDirector.play((ServerLevel) momo.level(), momo.position(), MomoSounds.ATTACK, 1f, 0.9f + 0.2f * r.nextFloat());
-            momo.attackCooldown = 20;
+            momo.attackCooldown = 16;
         }
 
         // she keeps the scent while close; only far away and out of sight does she lose you
