@@ -2,8 +2,20 @@ package net.lal.backrooms;
 
 import java.util.function.Function;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.lal.backrooms.momo.MomoCommands;
+import net.lal.backrooms.momo.MomoEntities;
+import net.lal.backrooms.momo.config.MomoConfig;
+import net.lal.backrooms.momo.sound.MomoSoundDirector;
+import net.lal.backrooms.momo.sound.MomoSounds;
+import net.lal.backrooms.momo.spawn.MomoSpawner;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -23,6 +35,7 @@ import net.minecraft.world.level.material.PushReaction;
 
 public final class BackroomsMod implements ModInitializer {
     public static final String MOD_ID = "backrooms";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     /**
      * Shared "indestructible" settings, the same way bedrock does it: a destroy time
@@ -61,10 +74,10 @@ public final class BackroomsMod implements ModInitializer {
             indestructible(MapColor.TERRACOTTA_WHITE, SoundType.STONE));
 
     /** Backrooms Level 0 Light: a flush fluorescent troffer, always on at full brightness. */
-    public static final Block LEVEL0_LIGHT = register("level0_light", Block::new,
+    public static final Block LEVEL0_LIGHT = register("level0_light", LightPanelBlock::new,
             indestructible(MapColor.QUARTZ, SoundType.GLASS)
-                    .lightLevel(state -> 15)
-                    .emissiveRendering(state -> true));
+                    .lightLevel(state -> state.getValue(LightPanelBlock.LIT) ? 15 : 0)
+                    .emissiveRendering(state -> state.getValue(LightPanelBlock.LIT)));
 
     /** Backrooms Level 0 Flickering Light: the same panel with a failing ballast. */
     public static final Block LEVEL0_FLICKERING_LIGHT = register("level0_flickering_light", FlickeringLightBlock::new,
@@ -105,6 +118,16 @@ public final class BackroomsMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        // Momo: config first (her attributes come from it), then sounds, entities, spawner, commands
+        MomoConfig.load();
+        MomoSounds.init();
+        MomoEntities.init();
+        ServerTickEvents.END_LEVEL_TICK.register(MomoSpawner::tick);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> MomoSoundDirector.clear());
+        CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> MomoCommands.register(dispatcher));
+        CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,
+                Identifier.withDefaultNamespace("spawn_eggs"))).register(output -> output.accept(MomoEntities.MOMO_SPAWN_EGG));
+
         ResourceKey<CreativeModeTab> buildingBlocks =
                 ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("building_blocks"));
         CreativeModeTabEvents.modifyOutputEvent(buildingBlocks).register(output -> {

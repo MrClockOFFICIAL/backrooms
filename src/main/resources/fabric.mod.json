@@ -3,12 +3,19 @@
   "id": "backrooms",
   "version": "${version}",
   "name": "Backrooms Level 0 Wallpaper",
-  "description": "Adds indestructible Backrooms Level 0 blocks (wallpaper, carpet with stairs and slab, ceiling tiles, steady and flickering lights) and a Backrooms Generator that builds connected 201x201 sections of Level 0, different every time.",
-  "authors": ["MrClock"],
+  "description": "Adds indestructible Backrooms Level 0 blocks (wallpaper, carpet with stairs and slab, ceiling tiles, steady and flickering lights) and a Backrooms Generator that builds connected 201x201 sections of Level 0, different every time, plus Momo, an intelligent and very rare horror entity that watches, stalks and hunts.",
+  "authors": [
+    "MrClock"
+  ],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["net.lal.backrooms.BackroomsMod"]
+    "main": [
+      "net.lal.backrooms.BackroomsMod"
+    ],
+    "client": [
+      "net.lal.backrooms.momo.client.MomoClient"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.20.0",

@@ -1,0 +1,33 @@
+package net.lal.backrooms.momo.sound;
+
+import net.lal.backrooms.BackroomsMod;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+
+/**
+ * Momo's sound events. Their sounds are defined in assets/backrooms/sounds.json, which
+ * currently points each one at a re-pitched vanilla sound as a placeholder (see the
+ * README for what custom recordings would replace them).
+ */
+public final class MomoSounds {
+    public static final SoundEvent AMBIENT = register("entity.momo.ambient");      // distorted drone near her
+    public static final SoundEvent WHISPER = register("entity.momo.whisper");      // close, breathy
+    public static final SoundEvent FOOTSTEP = register("entity.momo.footstep");    // steps on carpet
+    public static final SoundEvent VANISH = register("entity.momo.vanish");        // she is gone
+    public static final SoundEvent STINGER = register("entity.momo.stinger");      // a hunt begins
+    public static final SoundEvent ATTACK = register("entity.momo.attack");
+    public static final SoundEvent HURT = register("entity.momo.hurt");
+    public static final SoundEvent HEARTBEAT = register("entity.momo.heartbeat");  // she is very close
+    public static final SoundEvent LIGHT_BUZZ = register("entity.momo.light_buzz"); // a light dies around her
+
+    private static SoundEvent register(String path) {
+        Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+    }
+
+    public static void init() {}
+
+    private MomoSounds() {}
+}
