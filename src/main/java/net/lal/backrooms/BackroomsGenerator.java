@@ -54,6 +54,12 @@ public final class BackroomsGenerator {
     public static final float PITFALLS_CHANCE = 0.065f;
     /** Test hook: every section gets a Pitfalls district. */
     public static volatile boolean forcePitfalls;
+    /** Chance a new section has a staircase up or down to another floor of Level 0 (rare). */
+    public static final float STAIRS_CHANCE = 0.12f;
+    /** Test hook: every section gets a staircase. */
+    public static volatile boolean forceStairs;
+    /** Floors of Level 0 stacked in one grid square are this far apart. */
+    public static final int FLOOR_GAP = 16;
     /** How far the pitfalls drop (less where the world doesn't go that deep). */
     public static final int PIT_DEPTH = 40;
 
@@ -147,6 +153,10 @@ public final class BackroomsGenerator {
         public Direction extendedToward;                      // which way, when extended
         public final List<Direction> connected = new ArrayList<>();
         public int boundaryOpenings;
+        /** The other floor reached by this section's staircase, if it has one. */
+        public Layout otherFloor;
+        /** The staircase: {x, z of its foot, ascent direction ordinal, lower floor Y, upper floor Y}, or null. */
+        public int[] staircase;
     }
 
     // extra-block kinds
@@ -217,6 +227,7 @@ public final class BackroomsGenerator {
         if (level.getBlockState(pos).is(BackroomsMod.BACKROOMS_GENERATOR))
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         tiles.add(tx, tz, floorY);
+        if (forceStairs || random.nextFloat() < STAIRS_CHANCE) addFloor(level, L, random, tiles);
         lastGenerated = L;
         return L;
     }
@@ -287,6 +298,134 @@ public final class BackroomsGenerator {
             made++;
         }
         return made;
+    }
+
+    // ------------------------------------------------------------------ other floors
+
+    /**
+     * Rarely: another whole floor of Level 0 in the same grid square, {@link #FLOOR_GAP}
+     * blocks up or down, reached by an enclosed staircase from an open stretch of this one.
+     * Up if this floor has pitfalls (they'd fall into a floor below), or if there's no room
+     * below; down if there's no room above. The other floor is closed off from the
+     * neighbouring sections: the staircase is the only way there.
+     */
+    private static void addFloor(ServerLevel level, Layout M, RandomSource r, BackroomsTiles tiles) {
+        int F = M.origin.getY();
+        boolean pits = false;
+        for (boolean[] row : M.pit) for (boolean v : row) pits |= v;
+        boolean roomUp = F + FLOOR_GAP + TALL + 3 < level.getMaxY(), roomDown = !pits && F - FLOOR_GAP - 4 > level.getMinY();
+        if (!roomUp && !roomDown) return;
+        boolean up = roomUp && (!roomDown || r.nextBoolean());
+        // the stretch it starts from (this floor is the lower one going up, the upper one going down)
+        int[] spot = null;
+        for (int t = 0; t < 4000 && spot == null; t++) {
+            Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+            int x0 = 25 + r.nextInt(SIZE - 50), z0 = 25 + r.nextInt(SIZE - 50);
+            if (M.spawn != null && M.spawn.distManhattan(M.origin.offset(x0, 1, z0)) < 30) continue;
+            if (openStretch(M, x0, z0, dir, up ? -2 : 11, up ? 16 : 19)) spot = new int[]{x0, z0, dir.ordinal()};
+        }
+        if (spot == null) return;
+        Direction dir = Direction.values()[spot[2]];
+        // the other floor: planned like any section, then the stair's end of it cleared and joined up
+        Layout O = plan(r, false, -1, -1, M.tileX * TILE, M.tileZ * TILE, level.getSeed());
+        for (boolean[] row : O.pit) java.util.Arrays.fill(row, false);
+        O.origin = M.origin.above(up ? FLOOR_GAP : -FLOOR_GAP);
+        O.tileX = M.tileX;
+        O.tileZ = M.tileZ;
+        int k0 = up ? 11 : -2, k1 = up ? 19 : 16;
+        Direction side = dir.getClockWise();
+        for (int k = k0; k <= k1; k++)
+            for (int q = -1; q <= 2; q++) {
+                int x = spot[0] + dir.getStepX() * k + side.getStepX() * q, z = spot[1] + dir.getStepZ() * k + side.getStepZ() * q;
+                O.airTop[x][z] = O.ceil[x][z] = NORMAL;
+                final int fx = x, fz = z;
+                O.extras.removeIf(e -> e[0] == fx && e[2] == fz);
+                O.arches.removeIf(e -> e[0] == fx && e[2] == fz);
+            }
+        joinUp(O, spot[0] + dir.getStepX() * (up ? 18 : -1), spot[1] + dir.getStepZ() * (up ? 18 : -1), r);
+        place(level, O);
+        tiles.addLayer(M.tileX, M.tileZ, O.origin.getY());
+        Layout lower = up ? M : O;
+        buildStairs(level, lower, spot[0], spot[1], dir);
+        M.otherFloor = O;
+        M.staircase = new int[]{spot[0], spot[1], dir.ordinal(), lower.origin.getY(), lower.origin.getY() + FLOOR_GAP};
+    }
+
+    /** Columns k0..k1 along {@code dir} from (x0, z0), 4 wide, all open floor with an ordinary ceiling. */
+    private static boolean openStretch(Layout L, int x0, int z0, Direction dir, int k0, int k1) {
+        Direction side = dir.getClockWise();
+        for (int k = k0; k <= k1; k++)
+            for (int q = -1; q <= 2; q++) {
+                int x = x0 + dir.getStepX() * k + side.getStepX() * q, z = z0 + dir.getStepZ() * k + side.getStepZ() * q;
+                if (x < 2 || z < 2 || x >= SIZE - 2 || z >= SIZE - 2) return false;
+                if (L.airTop[x][z] != NORMAL || L.ceil[x][z] != NORMAL || L.pit[x][z]) return false;
+            }
+        return true;
+    }
+
+    /** Make sure everything open on a planned floor can be walked to from (sx, sz): cut doorways where needed. */
+    private static void joinUp(Layout L, int sx, int sz, RandomSource r) {
+        boolean[][] seen = new boolean[SIZE][SIZE];
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        seen[sx][sz] = true;
+        q.add(new int[]{sx, sz});
+        for (int guard = 0; guard < 3000; guard++) {
+            while (!q.isEmpty()) {
+                int[] c = q.poll();
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    int x = c[0] + d.getStepX(), z = c[1] + d.getStepZ();
+                    if (x < 1 || z < 1 || x >= SIZE - 1 || z >= SIZE - 1 || seen[x][z] || L.airTop[x][z] < 2) continue;
+                    seen[x][z] = true;
+                    q.add(new int[]{x, z});
+                }
+            }
+            List<int[]> cand = new ArrayList<>();
+            for (int x = 2; x < SIZE - 2; x++)
+                for (int z = 2; z < SIZE - 2; z++) {
+                    if (L.airTop[x][z] != 0) continue;
+                    if (L.airTop[x - 1][z] >= 2 && L.airTop[x + 1][z] >= 2 && seen[x - 1][z] != seen[x + 1][z]) cand.add(new int[]{x, z, x - 1, z, x + 1, z});
+                    else if (L.airTop[x][z - 1] >= 2 && L.airTop[x][z + 1] >= 2 && seen[x][z - 1] != seen[x][z + 1]) cand.add(new int[]{x, z, x, z - 1, x, z + 1});
+                }
+            if (cand.isEmpty()) break;
+            int[] c = cand.get(r.nextInt(cand.size()));
+            L.airTop[c[0]][c[1]] = Math.max(2, Math.min(3, Math.min(L.airTop[c[2]][c[3]], L.airTop[c[4]][c[5]])));
+            seen[c[0]][c[1]] = true;
+            q.add(new int[]{c[0], c[1]});
+        }
+    }
+
+    /**
+     * The staircase: two wide, sixteen carpet steps up from the lower floor, solid under the
+     * steps, in a shaft of wallpaper with a stepped ceiling (and a light in it), coming up
+     * through the upper floor inside a little walled landing.
+     */
+    private static void buildStairs(ServerLevel level, Layout lower, int x0, int z0, Direction dir) {
+        int F = lower.origin.getY(), flags = Block.UPDATE_CLIENTS;
+        Direction side = dir.getClockWise();
+        BlockState wall = BackroomsMod.WALLPAPERS.get(lower.paperAt(x0, z0)).defaultBlockState();
+        BlockState step = BackroomsMod.LEVEL0_CARPET_STAIRS.defaultBlockState().setValue(StairBlock.FACING, dir);
+        BlockState roof = BackroomsMod.LEVEL0_CEILING_TILE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        java.util.function.BiFunction<Integer, Integer, BlockPos.MutableBlockPos> col = (k, q) -> new BlockPos.MutableBlockPos(
+                lower.origin.getX() + x0 + dir.getStepX() * k + side.getStepX() * q, 0, lower.origin.getZ() + z0 + dir.getStepZ() * k + side.getStepZ() * q);
+        for (int k = 1; k <= FLOOR_GAP; k++) {
+            for (int q = 0; q <= 1; q++) {
+                BlockPos.MutableBlockPos p = col.apply(k, q);
+                for (int y = F + 1; y < F + k; y++) set(level, p.setY(y), wall, flags);
+                set(level, p.setY(F + k), step, flags);
+                for (int y = F + k + 1; y <= F + k + 4; y++) set(level, p.setY(y), air, flags);
+                if (k <= 10) set(level, p.setY(F + k + 5), k == 5 && q == 0 ? BackroomsMod.LEVEL0_LIGHT.defaultBlockState() : roof, flags);
+            }
+            for (int q : new int[]{-1, 2}) {
+                BlockPos.MutableBlockPos p = col.apply(k, q);
+                int top = k <= 10 ? F + k + 5 : F + FLOOR_GAP + 4;
+                for (int y = F + 1; y <= top; y++) set(level, p.setY(y), wall, flags);
+            }
+        }
+        // the landing on the upper floor: a wall across the far side of the stairwell's opening
+        for (int q = -1; q <= 2; q++) {
+            BlockPos.MutableBlockPos p = col.apply(11, q);
+            for (int y = F + FLOOR_GAP + 1; y <= F + FLOOR_GAP + 4; y++) set(level, p.setY(y), wall, flags);
+        }
     }
 
     // ------------------------------------------------------------------ planning

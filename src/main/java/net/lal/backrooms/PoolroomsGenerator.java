@@ -45,7 +45,7 @@ public final class PoolroomsGenerator {
     private static final int STAIR_CLEAR = 9;   // open hall around the staircase
     private static final double COLUMN_R = 1.6, RING_IN = 2.0, RING_OUT = 3.7, HOLE_R = 4.6;
 
-    public static final int L_NONE = 0, L_PANEL = 1, L_LAMP = 2, L_DARK_LAMP = 3;
+    public static final int L_NONE = 0, L_PANEL = 1, L_LAMP = 2, L_DARK_LAMP = 3, L_STRIP = 4;
     /** The dark poolrooms are a lower level, this far below the white walkway, with this much headroom. */
     public static final int DARK_DROP = 15, DARK_HEAD = 6;
     public static final int F_WATERFALL = 0, F_CASCADE = 1, F_MOAT = 2, F_LAP_POOL = 3, F_CANAL = 4, F_DRAIN = 5, F_STAIRWELL = 6, F_PILLAR_POOL = 7;
@@ -74,6 +74,8 @@ public final class PoolroomsGenerator {
         public final List<int[]> sources = new ArrayList<>(), flows = new ArrayList<>();
         /** Dim blue lamps hanging from the dark level's ceiling: {x, z}. */
         public final List<int[]> darkLamps = new ArrayList<>();
+        /** Lights set into the walkway floor beside the water, and underwater in the pool sides: {x, z}. */
+        public final List<int[]> floorLights = new ArrayList<>(), wallLights = new ArrayList<>();
         /** Where the features are, for a look: {kind, x, z}; kinds are the F_ constants. */
         public final List<int[]> features = new ArrayList<>();
         public boolean darkLevel;
@@ -91,7 +93,8 @@ public final class PoolroomsGenerator {
     /** The floor Y of the backrooms section the position stands in, or null if it isn't standing in one. */
     public static Integer backroomsFloorUnder(ServerLevel level, BlockPos pos) {
         BackroomsTiles tiles = BackroomsTiles.get(level);
-        Integer f = tiles.floorY(Math.floorDiv(pos.getX(), BackroomsGenerator.TILE), Math.floorDiv(pos.getZ(), BackroomsGenerator.TILE));
+        int tx = Math.floorDiv(pos.getX(), BackroomsGenerator.TILE), tz = Math.floorDiv(pos.getZ(), BackroomsGenerator.TILE);
+        Integer f = tiles.floorAt(tx, tz, pos.getY() - 1);
         if (f == null || pos.getY() < f + 1 || pos.getY() > f + 3) return null;
         return f;
     }
@@ -101,10 +104,18 @@ public final class PoolroomsGenerator {
         return backroomsFloor - DROP - 10 > level.getMinY();
     }
 
+    /** Another floor of the backrooms just below would be in the way. */
+    public static boolean floorBelow(ServerLevel level, BlockPos pos, int backroomsFloor) {
+        BackroomsTiles tiles = BackroomsTiles.get(level);
+        int tx = Math.floorDiv(pos.getX(), BackroomsGenerator.TILE), tz = Math.floorDiv(pos.getZ(), BackroomsGenerator.TILE);
+        for (int f : tiles.floors(tx, tz)) if (f < backroomsFloor && f > backroomsFloor - DROP - DARK_DROP - 12) return true;
+        return false;
+    }
+
     /** Plans and builds poolrooms under {@code pos} (on a backrooms floor). Null if it isn't on one, or there's no room. */
     public static Plan generate(ServerLevel level, BlockPos pos, RandomSource r) {
         Integer floor = backroomsFloorUnder(level, pos);
-        if (floor == null || !roomBelow(level, floor)) return null;
+        if (floor == null || !roomBelow(level, floor) || floorBelow(level, pos, floor)) return null;
         Plan P = plan(r, floor, floor - DROP - DARK_DROP - 9 > level.getMinY());
         P.x0 = pos.getX() - HALF;
         P.z0 = pos.getZ() - HALF;
@@ -276,22 +287,41 @@ public final class PoolroomsGenerator {
         if (P.darkLevel) drains(P, r);
         P.darkZones = P.darkLevel ? P.darkZones : 0;
 
-        // ---- lights
+        // ---- lights: each cell has its own style of ceiling light: flush panels in a grid,
+        // rows of long strip lights, or hanging globes (in the tall cells)
         for (int i = 0; i < CELLS; i++)
             for (int j = 0; j < CELLS; j++) {
-                int x = i * CELL + 4, z = j * CELL + 4;
-                if (P.airTop[x][z] <= P.floorTop[x][z] + 2) {         // a pillar or wall: shift to the side
-                    x += 2;
-                    if (P.airTop[x][z] <= P.floorTop[x][z] + 2) continue;
+                float f = r.nextFloat();
+                int style = h[i][j] == full ? (f < 0.45f ? 2 : f < 0.75f ? 1 : 0) : (f < 0.5f ? 1 : 0);
+                for (int a = 1; a < CELL; a++)
+                    for (int b = 1; b < CELL; b++) {
+                        int x = i * CELL + a, z = j * CELL + b;
+                        if (P.airTop[x][z] <= P.floorTop[x][z] + 2 || P.light[x][z] != L_NONE) continue;
+                        if (style == 0 && x % 4 == 2 && z % 4 == 2 && r.nextFloat() < 0.85f) P.light[x][z] = L_PANEL;
+                        else if (style == 1 && (b == 2 || b == 5) && (a == 2 || a == 4 || a == 6)) P.light[x][z] = L_STRIP;
+                    }
+                if (style == 2) {
+                    int x = i * CELL + 4, z = j * CELL + 4;
+                    if (P.airTop[x][z] <= P.floorTop[x][z] + 2) x += 2;   // a pillar there: shift to the side
+                    if (P.airTop[x][z] > P.floorTop[x][z] + 2) P.light[x][z] = L_LAMP;
+                    for (int[] d : new int[][]{{-3, -3}, {3, -3}, {-3, 3}, {3, 3}})
+                        if (P.airTop[i * CELL + 4 + d[0]][j * CELL + 4 + d[1]] > P.floorTop[i * CELL + 4 + d[0]][j * CELL + 4 + d[1]] + 2 && r.nextFloat() < 0.5f)
+                            P.light[i * CELL + 4 + d[0]][j * CELL + 4 + d[1]] = L_LAMP;
                 }
-                if (P.airTop[x][z] - pw >= 6 && r.nextFloat() < 0.85f) P.light[x][z] = L_LAMP;
-                else P.light[x][z] = L_PANEL;
             }
-        // a grid of flush ceiling panels: bright, even, white light
-        for (int x = 2; x < SIZE - 2; x += 4)
-            for (int z = 2; z < SIZE - 2; z += 4)
-                if (P.light[x][z] == L_NONE && P.airTop[x][z] > P.floorTop[x][z] + 2 && r.nextFloat() < 0.8f)
-                    P.light[x][z] = L_PANEL;
+        // lights in the floor along the water's edge, and underwater in the sides of the deeper pools
+        for (int x = 2; x < SIZE - 2; x++)
+            for (int z = 2; z < SIZE - 2; z++) {
+                if (P.reserved[x][z] || P.floorTop[x][z] != pw || P.water[x][z] >= pw || P.airTop[x][z] < pw + 2) continue;
+                if (Math.hypot(x - c, z - c) <= HOLE_R + 2) continue;
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                    if (P.water[nx][nz] != pw || P.floorTop[nx][nz] >= pw) continue;
+                    if (Math.floorMod(x + z, 4) == 0 && r.nextFloat() < 0.6f) P.floorLights.add(new int[]{x, z});
+                    else if (P.floorTop[nx][nz] <= pw - 2 && Math.floorMod(3 * x + z, 5) == 0) P.wallLights.add(new int[]{x, z});
+                    break;
+                }
+            }
         for (int k = 0; k < 4; k++) {
             int x = c + (int) Math.round(Math.cos(k * Math.PI / 2 + 0.6) * 7), z = c + (int) Math.round(Math.sin(k * Math.PI / 2 + 0.6) * 7);
             P.light[x][z] = L_LAMP;
@@ -862,6 +892,8 @@ public final class PoolroomsGenerator {
                 if (l == L_PANEL && !hole && at < P.ceiling) set(level, p.set(P.x0 + x, at + 1, P.z0 + z), panel, flags);
                 if ((l == L_LAMP || l == L_DARK_LAMP) && at > wt && at > ft + 2)
                     set(level, p.set(P.x0 + x, at, P.z0 + z), l == L_LAMP ? lamp : darkLamp, flags);
+                if (l == L_STRIP && at > wt && at > ft + 2 && !hole)
+                    set(level, p.set(P.x0 + x, at, P.z0 + z), BackroomsMod.POOL_STRIP_LIGHT.defaultBlockState(), flags);
             }
 
         // round arches, where the opening under them survived the rest of the plan
@@ -878,6 +910,10 @@ public final class PoolroomsGenerator {
         for (int[] l : P.darkLamps)
             set(level, p.set(P.x0 + l[0], P.dAir[l[0]][l[1]], P.z0 + l[1]), darkLamp, flags);
         for (int[] w : P.sources) set(level, p.set(P.x0 + w[0], w[1], P.z0 + w[2]), water, flags);
+        for (int[] f : P.floorLights)
+            set(level, p.set(P.x0 + f[0], P.walkway, P.z0 + f[1]), BackroomsMod.POOL_FLOOR_LIGHT.defaultBlockState(), flags);
+        for (int[] f : P.wallLights)
+            set(level, p.set(P.x0 + f[0], P.walkway - 1, P.z0 + f[1]), BackroomsMod.POOL_WALL_LIGHT.defaultBlockState(), flags);
 
         poolFixtures(level, P, flags);
 

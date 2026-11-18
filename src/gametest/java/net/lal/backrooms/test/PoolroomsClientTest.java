@@ -152,6 +152,22 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 return new int[]{bt, th, dr};
             });
             System.out.printf(Locale.ROOT, "[pool-test] fittings: %d jet buttons, %d pool thermostats, %d drains%n", fit[0], fit[1], fit[2]);
+            int[] lights = server.computeOnServer(s -> {
+                int strip = 0, floorL = 0, under = 0, globe = 0, panel = 0;
+                for (BlockPos q : BlockPos.betweenClosed(at.offset(-PoolroomsGenerator.HALF, -PoolroomsGenerator.DROP - 2, -PoolroomsGenerator.HALF),
+                        at.offset(PoolroomsGenerator.HALF, -2, PoolroomsGenerator.HALF))) {
+                    var st = lvl(s).getBlockState(q);
+                    if (st.is(BackroomsMod.POOL_STRIP_LIGHT)) strip++;
+                    else if (st.is(BackroomsMod.POOL_FLOOR_LIGHT)) floorL++;
+                    else if (st.is(BackroomsMod.POOL_WALL_LIGHT)) under++;
+                    else if (st.is(BackroomsMod.POOL_LAMP)) globe++;
+                    else if (st.is(BackroomsMod.POOL_LIGHT)) panel++;
+                }
+                return new int[]{strip, floorL, under, globe, panel};
+            });
+            System.out.printf(Locale.ROOT, "[pool-test] lights: %d ceiling strips, %d floor lights, %d underwater lights, %d hanging globes, %d flush panels%n",
+                    lights[0], lights[1], lights[2], lights[3], lights[4]);
+            check(lights[0] > 20 && lights[1] > 10 && lights[2] > 3 && lights[3] > 5 && lights[4] > 20, "missing a kind of poolrooms light");
             check(fit[0] >= 3, "too few pool buttons: " + fit[0]);
             check(fit[2] >= 1, "no pool drains");
             BlockPos btn = buttons.getFirst();

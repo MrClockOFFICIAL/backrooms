@@ -14,7 +14,8 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * Which Backrooms sections exist in a dimension, saved with the world. Sections sit
  * on a fixed world grid ({@link BackroomsGenerator#TILE} blocks apart), keyed by
  * grid coordinates, and remember their floor height so new sections next to them
- * can line up and connect.
+ * can line up and connect. A grid square can also have extra floors above or below
+ * its main one (reached by a staircase), stored as {@code "tx,tz@y"}.
  */
 public class BackroomsTiles extends SavedData {
     private static final Codec<BackroomsTiles> CODEC = Codec.unboundedMap(Codec.STRING, Codec.INT)
@@ -41,6 +42,10 @@ public class BackroomsTiles extends SavedData {
         return tx + "," + tz;
     }
 
+    private static String layerKey(int tx, int tz, int y) {
+        return tx + "," + tz + "@" + y;
+    }
+
     public boolean has(int tx, int tz) {
         return floors.containsKey(key(tx, tz));
     }
@@ -55,7 +60,31 @@ public class BackroomsTiles extends SavedData {
         setDirty();
     }
 
+    /** An extra floor above or below a section's main one. */
+    public void addLayer(int tx, int tz, int floorY) {
+        floors.put(layerKey(tx, tz, floorY), floorY);
+        setDirty();
+    }
+
+    /** Every floor in this grid square: the main one and any extra ones. */
+    public java.util.List<Integer> floors(int tx, int tz) {
+        java.util.List<Integer> out = new java.util.ArrayList<>();
+        Integer main = floorY(tx, tz);
+        if (main != null) out.add(main);
+        String prefix = key(tx, tz) + "@";
+        for (var e : floors.entrySet()) if (e.getKey().startsWith(prefix)) out.add(e.getValue());
+        return out;
+    }
+
+    /** The floor whose rooms contain height {@code y} (floor to a 12-high ceiling), or null. */
+    public Integer floorAt(int tx, int tz, double y) {
+        for (int f : floors(tx, tz))
+            if (y >= f && y <= f + BackroomsGenerator.TALL + 2) return f;
+        return null;
+    }
+
+    /** Main sections only (the extra floors aren't counted). */
     public int count() {
-        return floors.size();
+        return (int) floors.keySet().stream().filter(k -> !k.contains("@")).count();
     }
 }
