@@ -2,9 +2,11 @@
 """Generate Momo's entity texture and spawn egg.
 
 The texture follows the UV layout in MomoModel (64x64 texture units) and is drawn at
-4x that resolution (256x256) for detail. Momo is an original design: a gaunt, pale
-figure in a stained, once-yellow nightgown, with long black hair over a hollow-eyed
-face and long grey-tipped fingers. Requires NumPy and Pillow.
+4x that resolution (256x256) for detail: sallow, mottled, veined skin; bulging
+bloodshot eyes in sockets sunk almost to black, with grime running down from them;
+a raw, too-wide smile; a starved body with ribs and spine showing; long wet black
+hair; scaly bird legs ending in black talons. A second texture (momo_eyes.png) holds
+the parts of her eyes that glow in the dark. Requires NumPy and Pillow.
 
     python3 tools/make_momo.py
 """
@@ -19,9 +21,8 @@ OUT = "src/main/resources/assets/backrooms/textures/"
 rng = np.random.default_rng(1404)
 img = np.zeros((H, W, 4), np.float64)
 
-SKIN = np.array([200, 196, 182])
+SKIN = np.array([200, 188, 166])     # sallow, greyish
 HAIR = np.array([17, 15, 15])
-GOWN = np.array([182, 170, 128])
 
 
 def noise(h, w, scale, amp):
@@ -83,117 +84,211 @@ def streaks(rect, color, n, amp=1.0):
         img[a:b, x, :3] = img[a:b, x, :3] * (1 - 0.6 * amp) + np.asarray(color) * 0.6 * amp
 
 
-def stains(rect, n, color=(110, 92, 58), size=(3, 9)):
+def mottle(rect, amount=0.18, scale=3.0, tint=(120, 130, 140)):
+    """Bruised, uneven skin: soft blotches pulled toward a cold grey."""
     x0, y0, x1, y1 = rect
-    yy, xx = np.mgrid[y0:y1, x0:x1]
+    h, w = y1 - y0, x1 - x0
+    if h <= 1 or w <= 1:
+        return
+    m = np.clip(noise(h, w, scale, 1.0), 0, None) * amount
+    img[y0:y1, x0:x1, :3] = img[y0:y1, x0:x1, :3] * (1 - m[..., None]) + np.asarray(tint) * m[..., None]
+
+
+def veins(rect, n, color=(92, 70, 96), length=(8, 22)):
+    """Thin, wandering dark veins."""
+    x0, y0, x1, y1 = rect
     for _ in range(n):
-        cx, cy = rng.uniform(x0, x1), rng.uniform(y0, y1)
-        r = rng.uniform(*size)
-        m = np.exp(-(((xx - cx) ** 2 + (yy - cy) ** 2) / (r * r))) * rng.uniform(0.25, 0.55)
-        img[y0:y1, x0:x1, :3] = img[y0:y1, x0:x1, :3] * (1 - m[..., None]) + np.asarray(color) * m[..., None]
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        ang = rng.uniform(0, np.pi * 2)
+        for _ in range(int(rng.integers(*length))):
+            ix, iy = int(x), int(y)
+            if x0 <= ix < x1 and y0 <= iy < y1:
+                img[iy, ix, :3] = img[iy, ix, :3] * 0.55 + np.asarray(color) * 0.45
+            ang += rng.normal(0, 0.45)
+            x += np.cos(ang)
+            y += np.sin(ang)
 
 
-# ---------------------------------------------------------------- head (face)
-head = box(0, 0, 6, 7, 6, HAIR, grain=0.15)          # sides/back/top are under the hair anyway
+# ---------------------------------------------------------------- head and face
+head = box(0, 0, 7, 8, 7, SKIN, grain=0.05)
+for k in head:
+    mottle(head[k])
+    veins(head[k], 4)
 x0, y0, x1, y1 = head["front"]
-fill(head["front"], SKIN, grain=0.04)
-vgrad(head["front"], 1.02, 0.86)
-fy = lambda t: y0 + int(t * S)
-fx = lambda t: x0 + int(t * S)
+vgrad(head["front"], 1.0, 0.86)
 yy, xx = np.mgrid[y0:y1, x0:x1]
-# sunken cheeks and temples
-for cx in (0.9, 5.1):
-    m = np.exp(-(((xx - fx(cx)) / (1.2 * S)) ** 2 + ((yy - fy(4.6)) / (1.4 * S)) ** 2)) * 0.25
-    img[y0:y1, x0:x1, :3] *= (1 - m)[..., None]
-# hollow black eyes: large, slightly uneven, with dark rings and streaks running down
-for ex, ey, rx, ry in ((1.55, 3.2, 0.95, 1.15), (4.45, 3.1, 1.0, 1.05)):
-    ring = np.exp(-(((xx - fx(ex)) / (1.5 * S)) ** 2 + ((yy - fy(ey)) / (1.35 * S)) ** 2))
-    img[y0:y1, x0:x1, :3] *= (1 - 0.6 * ring)[..., None]
-    eye = (((xx - fx(ex)) / (rx * S)) ** 2 + ((yy - fy(ey)) / (ry * S)) ** 2) < 1
-    img[y0:y1, x0:x1, :3][eye] = (3, 2, 2)
-    # a pinprick of reflected light, off-centre so the gaze feels fixed on you
-    img[fy(ey) - 1:fy(ey) + 1, fx(ex) + (1 if ex < 3 else -2):fx(ex) + (2 if ex < 3 else -1), :3] = (215, 212, 205)
-    for k in range(2):                        # dark streaks down the cheeks
-        sx = fx(ex) + rng.integers(-2, 3)
-        img[fy(ey + ry):fy(min(6.6, ey + ry + 1.6 + rng.random())), sx:sx + 1, :3] *= 0.45
-# faint nose shadow and a thin, too-wide mouth, slightly open in the middle
-img[fy(4.1):fy(4.8), fx(2.9):fx(3.15), :3] *= 0.75
-mouth_y = fy(5.5)
-for x in range(fx(0.7), fx(5.3)):
-    rel = (x - fx(3.0)) / (2.3 * S)
-    sag = int(round(rel * rel * 3))
-    gap = 3 if abs(rel) < 0.35 else 2 if abs(rel) < 0.6 else 1
-    img[mouth_y + sag:mouth_y + sag + gap, x, :3] = (26, 12, 14)
-# hairline across the forehead
-img[y0:fy(1.6), x0:x1, :3] = HAIR * (0.9 + 0.2 * rng.random((fy(1.6) - y0, x1 - x0, 1)))
+U = (xx - x0) / S          # face coordinates in model units, 0..7 across, 0..8 down
+V = (yy - y0) / S
+face = img[y0:y1, x0:x1, :3]
+# hollow cheeks and temples
+for cx in (0.6, 6.4):
+    hollow = np.exp(-(((U - cx) / 0.9) ** 2 + ((V - 5.0) / 1.6) ** 2)) * 0.35
+    face *= (1 - hollow)[..., None]
+# sockets sunk almost to black, with raw red lids around the eyes
+for cx in (1.9, 5.1):
+    d = np.sqrt(((U - cx) / 1.95) ** 2 + ((V - 3.1) / 1.8) ** 2)
+    sock = np.clip(1.25 - d, 0, 1) ** 0.8
+    face[:] = face * (1 - 0.88 * sock[..., None]) + np.array([24, 10, 12]) * (0.88 * sock[..., None])
+    lid = np.exp(-((d - 0.7) / 0.07) ** 2) * 0.35
+    face[:] = face * (1 - lid[..., None]) + np.array([90, 18, 22]) * lid[..., None]
+img[y0:y1, x0:x1, :3] = face
+# grime running down from each eye
+for cx in (1.9, 5.1):
+    for _ in range(3):
+        sx = x0 + int((cx + rng.uniform(-0.9, 0.9)) * S)
+        top, bottom = y0 + int(4.4 * S), y0 + int(rng.uniform(5.6, 7.8) * S)
+        img[top:bottom, sx:sx + 1, :3] *= np.linspace(0.35, 0.8, bottom - top)[:, None, None]
+face = img[y0:y1, x0:x1, :3]
+# nostrils (on the face too: the bottom of the nose is rarely seen)
+for nx in (3.2, 3.8):
+    face[(np.abs(U - nx) < 0.17) & (np.abs(V - 6.55) < 0.14)] = (22, 8, 10)
+# the smile: too wide, cut toward the ears, a dark raw gap between deep red lips
+for px in range(x1 - x0):
+    u = (px + 0.5) / S
+    if u < 0.05 or u > 6.95:
+        continue
+    rel = (u - 3.5) / 3.3
+    vline = 7.2 - 1.75 * rel * rel
+    row = int(vline * S)
+    gap = 3 if abs(rel) < 0.55 else 2 if abs(rel) < 0.85 else 1
+    face[row - 2:row, px] = face[row - 2:row, px] * 0.35 + np.array([110, 26, 36]) * 0.65   # upper lip
+    face[row:row + gap, px] = (16, 4, 6)                                                       # the gap
+    face[row + gap:row + gap + 2, px] = face[row + gap:row + gap + 2, px] * 0.35 + np.array([120, 30, 40]) * 0.65
+# hair parted in the middle, plastered to the forehead
+part = (V < 1.9) & (np.abs(U - 3.5) > 0.2 + V * 0.75)
+face[part] = HAIR * (0.85 + 0.3 * rng.random((int(part.sum()), 1)))
+img[y0:y1, x0:x1, :3] = face
 
-# ---------------------------------------------------------------- hair
-for u, v, w, h, d, n in ((24, 0, 7, 2, 7, 25), (0, 14, 7, 13, 2, 30), (18, 14, 1, 10, 6, 20),
-                         (32, 14, 1, 10, 6, 20), (46, 14, 1, 8, 1, 4), (50, 14, 1, 7, 1, 4)):
-    f = box(u, v, w, h, d, HAIR, grain=0.18, scale=0.8)
+# bulging eyes: yellowed, bloodshot, a dark ring and a huge black pupil, no shine
+eye_fronts = []
+for u in (48, 56):
+    eye = box(u, 15, 3, 3, 1, (208, 196, 168), grain=0.04)
+    ex0, ey0, ex1, ey1 = eye["front"]
+    eye_fronts.append(eye["front"])
+    yy, xx = np.mgrid[ey0:ey1, ex0:ex1]
+    r = np.hypot(xx - (ex0 + ex1) / 2 + 0.5, yy - (ey0 + ey1) / 2 + 0.5) / S
+    e = img[ey0:ey1, ex0:ex1, :3]
+    e[r < 1.45] = (212, 200, 172)
+    for _ in range(9):                               # blood vessels creeping in from the rim
+        a = rng.uniform(0, np.pi * 2)
+        for k in np.linspace(1.45, 0.85, 8):
+            ix = int((ex0 + ex1) / 2 + np.cos(a) * k * S + rng.normal(0, 0.4)) - ex0
+            iy = int((ey0 + ey1) / 2 + np.sin(a) * k * S + rng.normal(0, 0.4)) - ey0
+            if 0 <= ix < ex1 - ex0 and 0 <= iy < ey1 - ey0:
+                e[iy, ix] = (150, 30, 32)
+    e[r < 0.95] = (70, 72, 74)                       # dark grey ring
+    e[r < 0.7] = (6, 5, 5)                           # huge black pupil
+    e[r >= 1.45] = (120, 24, 28)                     # raw red rim
+    for k in ("left", "right", "top", "bottom"):
+        fill(eye[k], (176, 120, 112), grain=0.05)
+
+# nose: small, flat, with dark nostrils underneath
+nose = box(48, 19, 1, 2, 1, SKIN * 0.94, grain=0.04)
+bx0, by0, bx1, by1 = nose["bottom"]
+img[by0 + 1:by1 - 1, bx0:bx0 + 2, :3] = (22, 8, 10)
+img[by0 + 1:by1 - 1, bx1 - 2:bx1, :3] = (22, 8, 10)
+nx0, ny0, nx1, ny1 = nose["front"]
+img[ny1 - 3:ny1, nx0:nx1, :3] *= 0.7
+
+# ---------------------------------------------------------------- hair (long, wet, black)
+for u, v, w, h, d, n in ((28, 0, 8, 2, 8, 30), (0, 15, 8, 14, 2, 40), (20, 15, 1, 13, 6, 22),
+                         (34, 15, 1, 13, 6, 22), (60, 0, 1, 7, 1, 3), (60, 8, 1, 6, 1, 3)):
+    f = box(u, v, w, h, d, HAIR, grain=0.15, scale=0.8)
     for k in ("front", "back", "left", "right"):
-        streaks(f[k], (48, 42, 40), n)
-        if h >= 7:
-            ragged_bottom(f[k], 2.2 * S if h > 9 else 1.2 * S)
+        streaks(f[k], (58, 54, 56), n)
+        if h >= 6:
+            ragged_bottom(f[k], 2.5 * S if h > 9 else 1.2 * S)
 
-# ---------------------------------------------------------------- nightgown
-torso = box(0, 31, 6, 8, 3, GOWN, grain=0.06)
-for k in ("front", "back", "left", "right"):
-    stains(torso[k], 3)
-    vgrad(torso[k], 1.0, 0.9)
-# neckline: a little skin and collarbone at the top of the front
-x0, y0, x1, y1 = torso["front"]
-img[y0:y0 + S, x0 + S:x1 - S, :3] = SKIN * 0.92
-img[y0 + S:y0 + S + 2, x0 + S:x1 - S, :3] *= 0.7
+# ---------------------------------------------------------------- body: starved, ribs and spine
+torso = box(0, 34, 5, 7, 5, SKIN * 0.95, grain=0.05)
+for k in torso:
+    mottle(torso[k], 0.25)
+    veins(torso[k], 3)
+for k in ("front", "left", "right"):
+    x0, y0, x1, y1 = torso[k]
+    vgrad(torso[k], 0.95, 0.75)
+    for i in range(4):                               # ribs
+        ry = y0 + int((2.4 + i * 1.1) * S)
+        for x in range(x0, x1):
+            curve = int(1.5 * np.sin((x - x0) / max(1, x1 - x0) * np.pi))
+            img[ry - curve:ry - curve + 2, x, :3] *= 0.62
+            img[ry - curve - 1, x, :3] = np.minimum(img[ry - curve - 1, x, :3] * 1.12, 255)
+x0, y0, x1, y1 = torso["back"]
+vgrad(torso["back"], 0.95, 0.75)
+mid = (x0 + x1) // 2
+for y in range(y0 + 2, y1 - 2, 5):                   # knobs of the spine
+    img[y:y + 3, mid - 2:mid + 2, :3] = np.minimum(img[y:y + 3, mid - 2:mid + 2, :3] * 1.15, 255)
+    img[y + 3:y + 5, mid - 2:mid + 2, :3] *= 0.6
+neck = box(28, 34, 2, 4, 2, SKIN * 0.9, grain=0.05)
+for k in neck:
+    mottle(neck[k], 0.25)
+    vgrad(neck[k], 0.8, 1.0)
 
-skirt = box(18, 31, 7, 5, 4, GOWN * 0.95, grain=0.07)
-for k in ("front", "back", "left", "right"):
-    stains(skirt[k], 4)
-    vgrad(skirt[k], 1.0, 0.72)
-    ragged_bottom(skirt[k], 1.3 * S)
+# ---------------------------------------------------------------- bird legs, toes, talons
+LEG = np.array([168, 140, 122])
 
-# ---------------------------------------------------------------- arms and legs
+def scales(rect, step=2):
+    x0, y0, x1, y1 = rect
+    for y in range(y0 + int(rng.integers(0, step * 2)), y1, step * 2):
+        img[y:y + 1, x0:x1, :3] *= 0.6
+        for x in range(x0, x1, int(step * 1.5)):
+            off = int(rng.integers(0, 2))
+            img[y:min(y1, y + step * 2), x + off:x + off + 1, :3] *= 0.8
+
 for u in (40, 48):
-    arm = box(u, 31, 2, 15, 2, SKIN * 0.97, grain=0.05)
+    thigh = box(u, 34, 2, 4, 2, SKIN * 0.85, grain=0.05)
     for k in ("front", "back", "left", "right"):
-        x0, y0, x1, y1 = arm[k]
-        vgrad(arm[k], 1.0, 0.82)
-        img[y0 + 6 * S:y0 + 7 * S, x0:x1, :3] *= 0.85            # elbow
-        hand = (x0, y1 - 4 * S, x1, y1)
-        img[hand[1]:hand[3], x0:x1, :3] *= 0.78                    # greyer hands
-        for x in range(x0, x1, 2):                                 # long fingers
-            img[hand[1] + S:hand[3], x, :3] *= 0.75
-        img[y1 - 2:y1, x0:x1, :3] = (30, 26, 26)                   # dark fingertips
-    x0, y0, x1, y1 = arm["bottom"]
-    img[y0:y1, x0:x1, :3] = (34, 30, 30)
-
-for u in (0, 8):
-    leg = box(u, 48, 2, 9, 2, SKIN * 0.9, grain=0.06)
+        mottle(thigh[k], 0.25)
+        vgrad(thigh[k], 1.0, 0.8)
+    shin = box(u, 41, 2, 7, 2, LEG, grain=0.07)
     for k in ("front", "back", "left", "right"):
-        x0, y0, x1, y1 = leg[k]
-        vgrad(leg[k], 0.95, 0.7)
-        img[y1 - 2 * S:y1, x0:x1, :3] *= 0.45                      # filthy bare feet
-    x0, y0, x1, y1 = leg["bottom"]
-    img[y0:y1, x0:x1, :3] = (40, 34, 30)
+        scales(shin[k])
+        vgrad(shin[k], 0.9, 0.75)
+for u, d in ((0, 4), (10, 4), (20, 4), (30, 2)):
+    toe = box(u, 50, 1, 1, d, LEG * 0.9, grain=0.07)
+    for k in toe:
+        scales(toe[k], step=1)
+talon = box(36, 50, 1, 1, 2, (14, 12, 12), grain=0.1)
+x0, y0, x1, y1 = talon["top"]
+img[y0:y1, x0:x0 + 1, :3] = (70, 66, 64)
 
 Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGBA").save(OUT + "entity/momo.png", optimize=True)
 print("wrote", OUT + "entity/momo.png")
 
+# ---------------------------------------------------------------- glowing eyes (fullbright layer)
+glow = np.zeros((H, W, 4), np.float64)
+for ex0, ey0, ex1, ey1 in eye_fronts:
+    yy, xx = np.mgrid[ey0:ey1, ex0:ex1]
+    r = np.hypot(xx - (ex0 + ex1) / 2 + 0.5, yy - (ey0 + ey1) / 2 + 0.5) / S
+    g = glow[ey0:ey1, ex0:ex1]
+    g[..., :3] = np.where((r < 1.45)[..., None], (150, 138, 112), 0)   # the whites, dimly lit
+    g[..., :3] = np.where((r < 0.95)[..., None], (40, 40, 40), g[..., :3])
+    g[..., :3] = np.where((r < 0.7)[..., None], 0, g[..., :3])          # pupils stay black
+    g[..., :3] = np.where((r >= 1.45)[..., None], (110, 10, 12), g[..., :3])
+    g[..., 3] = 255
+Image.fromarray(np.clip(glow, 0, 255).astype(np.uint8), "RGBA").save(OUT + "entity/momo_eyes.png", optimize=True)
+print("wrote", OUT + "entity/momo_eyes.png")
+
 # ---------------------------------------------------------------- spawn egg (32x32)
 n = 32
 yy, xx = np.mgrid[0:n, 0:n] + 0.5
-egg = ((xx - 16) / 10.5) ** 2 + ((yy - 17.5) / (13 if True else 1)) ** 2 * np.where(yy < 17.5, 1.0, 1.25)
+egg = ((xx - 16) / 10.5) ** 2 + ((yy - 17.5) / 13) ** 2 * np.where(yy < 17.5, 1.0, 1.25)
 inside = egg < 1
 e = np.zeros((n, n, 4), np.float64)
-shade = np.clip(1.08 - 0.35 * egg - 0.25 * (xx - 12) / 20, 0.55, 1.1)
-e[..., :3] = np.array([206, 200, 182]) * shade[..., None]
-hair = (yy < 13) | ((np.abs(xx - 16) > 6.5) & (yy < 24))
-e[..., :3] = np.where((hair & inside)[..., None], np.array([22, 19, 19]) * (0.8 + 0.4 * shade[..., None]), e[..., :3])
-for ex in (12.5, 19.5):
-    eye = ((xx - ex) / 1.7) ** 2 + ((yy - 16) / 1.4) ** 2 < 1
-    e[..., :3][eye & inside] = (5, 4, 4)
+shade = np.clip(1.08 - 0.35 * egg - 0.25 * (xx - 12) / 20, 0.5, 1.1)
+e[..., :3] = SKIN * shade[..., None]
+hair = (yy < 11) | ((np.abs(xx - 16) > 7.5) & (yy < 27))
+e[..., :3] = np.where((hair & inside)[..., None], np.array([18, 16, 16]) * (0.8 + 0.4 * shade[..., None]), e[..., :3])
+for ex in (12.3, 19.7):
+    r = np.hypot(xx - ex, yy - 15.5)
+    e[..., :3][(r < 3.6) & inside] = (24, 10, 12)          # sunken black socket
+    e[..., :3][(r < 2.6) & inside] = (208, 196, 168)       # bulging, yellowed eye
+    e[..., :3][(r < 1.8) & inside] = (70, 72, 74)
+    e[..., :3][(r < 1.3) & inside] = (6, 5, 5)
+smile = (np.abs(yy - (23.4 - 0.05 * (xx - 16) ** 2)) < 0.7) & (np.abs(xx - 16) < 9.5) & inside
+e[..., :3][smile] = (40, 6, 10)
 e[..., 3] = inside * 255
 edge = inside & ~(np.pad(inside, 1)[2:, 1:-1] & np.pad(inside, 1)[:-2, 1:-1] & np.pad(inside, 1)[1:-1, 2:] & np.pad(inside, 1)[1:-1, :-2])
-e[..., :3][edge] *= 0.55
+e[..., :3][edge] *= 0.5
 Image.fromarray(np.clip(e, 0, 255).astype(np.uint8), "RGBA").save(OUT + "item/momo_spawn_egg.png", optimize=True)
 print("wrote", OUT + "item/momo_spawn_egg.png")
