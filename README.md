@@ -270,6 +270,19 @@ momo/config/      MomoConfig
 momo/client/      MomoModel, MomoRenderer, MomoRenderState, MomoClient
 ```
 
+## Baseboards and outlets
+
+Every wall that stands on the floor gets a **white baseboard** along its bottom (each
+wallpaper has a "with Baseboard" block that the generator uses for the lowest wall
+block), and now and then you'll find a **wall outlet** low on a wall, just above the
+baseboard: about one wall spot in 140, never two close together (roughly 100-150 per
+section). Outlets are thin plates you can walk through; place them yourself on any
+wall. Both are indestructible like the rest.
+
+| | |
+|---|---|
+| ![](samples/48_outlet.jpg) | ![](samples/49_baseboards.jpg) |
+
 ## Section themes
 
 Each generated section picks one theme and uses **one wallpaper throughout**, with its own architecture:

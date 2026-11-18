@@ -21,6 +21,13 @@
     "backrooms:dark_pool_tile_slab",
     "backrooms:pool_light",
     "backrooms:pool_lamp",
-    "backrooms:dark_pool_lamp"
+    "backrooms:dark_pool_lamp",
+    "backrooms:level0_wallpaper_baseboard",
+    "backrooms:level0_wallpaper_dots_baseboard",
+    "backrooms:level0_wallpaper_floral_baseboard",
+    "backrooms:level0_wallpaper_floral_stripe_baseboard",
+    "backrooms:level0_wallpaper_grasscloth_baseboard",
+    "backrooms:level0_wallpaper_damask_baseboard",
+    "backrooms:wall_outlet"
   ]
 }

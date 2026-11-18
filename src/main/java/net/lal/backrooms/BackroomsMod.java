@@ -80,8 +80,22 @@ public final class BackroomsMod implements ModInitializer {
     public static final List<Block> WALLPAPERS = List.of(LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL,
             WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH, WALLPAPER_DAMASK);
 
+    /**
+     * The same papers with a white baseboard along the bottom; the generator uses them for
+     * the lowest block of every wall that stands on the floor. Same order as WALLPAPERS.
+     */
+    public static final List<Block> BASEBOARDS = WALLPAPERS.stream()
+            .map(w -> register(BuiltInRegistries.BLOCK.getKey(w).getPath() + "_baseboard", Block::new,
+                    indestructible(MapColor.SAND, SoundType.WOOL)))
+            .toList();
+
+    /** A wall outlet, found now and then low on Level 0's walls. */
+    public static final Block WALL_OUTLET = register("wall_outlet", OutletBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
+
+    /** Any wallpaper block, with or without a baseboard. */
     public static boolean isWallpaper(BlockState state) {
-        return WALLPAPERS.contains(state.getBlock());
+        return WALLPAPERS.contains(state.getBlock()) || BASEBOARDS.contains(state.getBlock());
     }
 
     /** Backrooms Level 0 Carpet, plus its stairs and slab. */
@@ -155,7 +169,8 @@ public final class BackroomsMod implements ModInitializer {
     private static final Block[] CREATIVE_ORDER = {
             LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL, WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH,
             WALLPAPER_DAMASK, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
-            LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
+            BASEBOARDS.get(0), BASEBOARDS.get(1), BASEBOARDS.get(2), BASEBOARDS.get(3), BASEBOARDS.get(4), BASEBOARDS.get(5),
+            WALL_OUTLET, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
             POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOLROOMS_GENERATOR};
 

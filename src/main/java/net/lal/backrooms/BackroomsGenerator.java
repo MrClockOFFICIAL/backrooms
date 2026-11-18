@@ -622,6 +622,7 @@ public final class BackroomsGenerator {
     private static void place(ServerLevel level, Layout L) {
         BlockState air = Blocks.AIR.defaultBlockState();
         BlockState[] papers = BackroomsMod.WALLPAPERS.stream().map(Block::defaultBlockState).toArray(BlockState[]::new);
+        BlockState[] boards = BackroomsMod.BASEBOARDS.stream().map(Block::defaultBlockState).toArray(BlockState[]::new);
         BlockState carpet = BackroomsMod.LEVEL0_CARPET.defaultBlockState();
         BlockState ceiling = BackroomsMod.LEVEL0_CEILING_TILE.defaultBlockState();
         BlockState lamp = BackroomsMod.LEVEL0_LIGHT.defaultBlockState();
@@ -635,14 +636,14 @@ public final class BackroomsGenerator {
                 set(level, p.set(L.origin.getX() + x, L.origin.getY(), L.origin.getZ() + z), carpet, flags);
                 for (int dy = 1; dy <= c; dy++)
                     set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z),
-                            dy <= a ? air : papers[L.paperAt(x, z)], flags);
+                            dy <= a ? air : (dy == 1 ? boards : papers)[L.paperAt(x, z)], flags);   // baseboard where a wall meets the floor
                 BlockState top = L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;
                 set(level, p.set(L.origin.getX() + x, L.origin.getY() + c + 1, L.origin.getZ() + z), top, flags);
             }
 
         for (int[] e : L.extras) {
             BlockState s = switch (e[3]) {
-                case K_WALL -> papers[L.paperAt(e[0], e[2])];
+                case K_WALL -> (e[1] == 1 ? boards : papers)[L.paperAt(e[0], e[2])];
                 case K_CARPET -> carpet;
                 case K_STAIRS -> BackroomsMod.LEVEL0_CARPET_STAIRS.defaultBlockState()
                         .setValue(StairBlock.FACING, Direction.values()[e[4]]);
@@ -651,6 +652,44 @@ public final class BackroomsGenerator {
             };
             set(level, p.set(L.origin.getX() + e[0], L.origin.getY() + e[1], L.origin.getZ() + e[2]), s, flags);
         }
+        placeOutlets(level, L, flags);
+    }
+
+    /** About one wall-side spot in this many gets an outlet. */
+    private static final int OUTLET_RARITY = 140;
+
+    /**
+     * Now and then, an outlet low on a wall: on a baseboard, facing an open spot on bare
+     * carpet, never two close together. Also drops any outlet just outside the section
+     * whose wall was opened up by a doorway into this one.
+     */
+    private static void placeOutlets(ServerLevel level, Layout L, int flags) {
+        BlockState outlet = BackroomsMod.WALL_OUTLET.defaultBlockState();
+        java.util.Random r = new java.util.Random(L.origin.asLong() * 31 + System.nanoTime());
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int y = L.origin.getY() + 1;
+        List<BlockPos> placed = new ArrayList<>();
+        for (int x = 1; x < SIZE - 1; x++)
+            for (int z = 1; z < SIZE - 1; z++) {
+                p.set(L.origin.getX() + x, y, L.origin.getZ() + z);
+                if (!level.getBlockState(p).isAir() || !level.getBlockState(p.below()).is(BackroomsMod.LEVEL0_CARPET)) continue;
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    BlockState wall = level.getBlockState(p.relative(d));
+                    if (!BackroomsMod.BASEBOARDS.contains(wall.getBlock()) || r.nextInt(OUTLET_RARITY) != 0) continue;
+                    BlockPos here = p.immutable();
+                    if (placed.stream().anyMatch(q -> q.distManhattan(here) < 6)) break;
+                    level.setBlock(here, outlet.setValue(OutletBlock.FACING, d.getOpposite()), flags);
+                    placed.add(here);
+                    break;
+                }
+            }
+        // outlets in a neighbouring section whose wall just became our doorway
+        for (int k = -1; k <= SIZE; k++)
+            for (int[] c : new int[][]{{-1, k}, {SIZE, k}, {k, -1}, {k, SIZE}}) {
+                p.set(L.origin.getX() + c[0], y, L.origin.getZ() + c[1]);
+                BlockState st = level.getBlockState(p);
+                if (st.is(BackroomsMod.WALL_OUTLET) && !st.canSurvive(level, p)) level.setBlock(p, Blocks.AIR.defaultBlockState(), flags);
+            }
     }
 
     private static void set(ServerLevel level, BlockPos pos, BlockState state, int flags) {
