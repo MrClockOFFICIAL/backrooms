@@ -623,6 +623,7 @@ public final class BackroomsGenerator {
         BlockState air = Blocks.AIR.defaultBlockState();
         BlockState[] papers = BackroomsMod.WALLPAPERS.stream().map(Block::defaultBlockState).toArray(BlockState[]::new);
         BlockState[] boards = BackroomsMod.BASEBOARDS.stream().map(Block::defaultBlockState).toArray(BlockState[]::new);
+        BlockState[] crowns = BackroomsMod.CROWNS.stream().map(Block::defaultBlockState).toArray(BlockState[]::new);
         BlockState carpet = BackroomsMod.LEVEL0_CARPET.defaultBlockState();
         BlockState ceiling = BackroomsMod.LEVEL0_CEILING_TILE.defaultBlockState();
         BlockState lamp = BackroomsMod.LEVEL0_LIGHT.defaultBlockState();
@@ -636,14 +637,14 @@ public final class BackroomsGenerator {
                 set(level, p.set(L.origin.getX() + x, L.origin.getY(), L.origin.getZ() + z), carpet, flags);
                 for (int dy = 1; dy <= c; dy++)
                     set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z),
-                            dy <= a ? air : (dy == 1 ? boards : papers)[L.paperAt(x, z)], flags);   // baseboard where a wall meets the floor
+                            dy <= a ? air : (dy == 1 ? boards : dy == c ? crowns : papers)[L.paperAt(x, z)], flags);   // baseboard at the floor, crown molding at the ceiling
                 BlockState top = L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;
                 set(level, p.set(L.origin.getX() + x, L.origin.getY() + c + 1, L.origin.getZ() + z), top, flags);
             }
 
         for (int[] e : L.extras) {
             BlockState s = switch (e[3]) {
-                case K_WALL -> (e[1] == 1 ? boards : papers)[L.paperAt(e[0], e[2])];
+                case K_WALL -> (e[1] == 1 ? boards : e[1] == L.ceil[e[0]][e[2]] ? crowns : papers)[L.paperAt(e[0], e[2])];
                 case K_CARPET -> carpet;
                 case K_STAIRS -> BackroomsMod.LEVEL0_CARPET_STAIRS.defaultBlockState()
                         .setValue(StairBlock.FACING, Direction.values()[e[4]]);
