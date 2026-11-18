@@ -55,5 +55,7 @@
   "block.backrooms.level0_wallpaper_floral_stripe_baseboard": "Backrooms Level 0 Wallpaper (Floral Stripe) with Baseboard",
   "block.backrooms.level0_wallpaper_grasscloth_baseboard": "Backrooms Level 0 Wallpaper (Grasscloth) with Baseboard",
   "block.backrooms.level0_wallpaper_damask_baseboard": "Backrooms Level 0 Wallpaper (Damask) with Baseboard",
-  "block.backrooms.wall_outlet": "Wall Outlet"
+  "block.backrooms.wall_outlet": "Wall Outlet",
+  "block.backrooms.light_switch": "Light Switch",
+  "block.backrooms.thermostat": "Thermostat"
 }

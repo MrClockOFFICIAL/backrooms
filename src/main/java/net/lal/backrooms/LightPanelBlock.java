@@ -17,20 +17,41 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
  */
 public class LightPanelBlock extends Block {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
+    /** Turned off at a light switch: stays dark until switched back on. */
+    public static final BooleanProperty SWITCHED_OFF = BooleanProperty.create("switched_off");
 
     public LightPanelBlock(BlockBehaviour.Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(LIT, true));
+        registerDefaultState(stateDefinition.any().setValue(LIT, true).setValue(SWITCHED_OFF, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT);
+        builder.add(LIT, SWITCHED_OFF);
     }
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(LIT)) level.setBlock(pos, state.setValue(LIT, true), Block.UPDATE_ALL);
+        if (!state.getValue(LIT) && !state.getValue(SWITCHED_OFF)) level.setBlock(pos, state.setValue(LIT, true), Block.UPDATE_ALL);
+    }
+
+    /** Whether this is a ceiling light a switch controls (steady or flickering). */
+    public static boolean isSwitchable(BlockState state) {
+        return state.getBlock() instanceof LightPanelBlock || state.getBlock() instanceof FlickeringLightBlock;
+    }
+
+    /** A light switch turns this light on or off; returns false if it isn't a light or is already that way. */
+    public static boolean setSwitched(ServerLevel level, BlockPos pos, boolean on) {
+        BlockState state = level.getBlockState(pos);
+        if (!isSwitchable(state) || state.getValue(SWITCHED_OFF) == !on) return false;
+        if (on) {
+            level.setBlock(pos, state.setValue(SWITCHED_OFF, false).setValue(LIT, true), Block.UPDATE_ALL);
+            if (state.getBlock() instanceof FlickeringLightBlock)                 // restart its flicker
+                level.scheduleTick(pos, state.getBlock(), 20 + level.getRandom().nextInt(40));
+        } else {
+            level.setBlock(pos, state.setValue(SWITCHED_OFF, true).setValue(LIT, false), Block.UPDATE_ALL);
+        }
+        return true;
     }
 
     /** Turns a lit panel (steady or flickering) off for {@code ticks}; returns false if there was none. */

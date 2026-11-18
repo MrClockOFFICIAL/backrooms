@@ -93,6 +93,14 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block WALL_OUTLET = register("wall_outlet", OutletBlock::new,
             indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
 
+    /** A light switch beside a doorway: turns the room's ceiling lights off and on. */
+    public static final Block LIGHT_SWITCH = register("light_switch", LightSwitchBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
+
+    /** An old beige thermostat. It is always 72°F. */
+    public static final Block THERMOSTAT = register("thermostat", ThermostatBlock::new,
+            indestructible(MapColor.SAND, SoundType.STONE).noCollision().noOcclusion());
+
     /** Any wallpaper block, with or without a baseboard. */
     public static boolean isWallpaper(BlockState state) {
         return WALLPAPERS.contains(state.getBlock()) || BASEBOARDS.contains(state.getBlock());
@@ -122,7 +130,7 @@ public final class BackroomsMod implements ModInitializer {
     /** Backrooms Level 0 Flickering Light: the same panel with a failing ballast. */
     public static final Block LEVEL0_FLICKERING_LIGHT = register("level0_flickering_light", FlickeringLightBlock::new,
             indestructible(MapColor.QUARTZ, SoundType.GLASS)
-                    .lightLevel(state -> state.getValue(FlickeringLightBlock.LIT) ? 15 : 3)
+                    .lightLevel(state -> state.getValue(FlickeringLightBlock.LIT) ? 15 : state.getValue(LightPanelBlock.SWITCHED_OFF) ? 0 : 3)
                     .emissiveRendering(state -> state.getValue(FlickeringLightBlock.LIT)));
 
     // ---- the Poolrooms: white grid tile, its dark-blue variant, and their lights
@@ -170,7 +178,7 @@ public final class BackroomsMod implements ModInitializer {
             LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL, WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH,
             WALLPAPER_DAMASK, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
             BASEBOARDS.get(0), BASEBOARDS.get(1), BASEBOARDS.get(2), BASEBOARDS.get(3), BASEBOARDS.get(4), BASEBOARDS.get(5),
-            WALL_OUTLET, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
+            WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
             POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOLROOMS_GENERATOR};
 

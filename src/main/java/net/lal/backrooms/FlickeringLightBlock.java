@@ -21,12 +21,12 @@ public class FlickeringLightBlock extends Block {
 
     public FlickeringLightBlock(BlockBehaviour.Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(LIT, true));
+        registerDefaultState(stateDefinition.any().setValue(LIT, true).setValue(LightPanelBlock.SWITCHED_OFF, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT);
+        builder.add(LIT, LightPanelBlock.SWITCHED_OFF);
     }
 
     @Override
@@ -39,6 +39,7 @@ public class FlickeringLightBlock extends Block {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (state.getValue(LightPanelBlock.SWITCHED_OFF)) return;    // switched off: no flicker until switched on
         int next;
         if (state.getValue(LIT)) {
             if (random.nextInt(3) == 0) {
