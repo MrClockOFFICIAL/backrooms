@@ -170,6 +170,48 @@ public class PoolroomsClientTest implements FabricClientGameTest {
 
             server.runCommand("gamemode survival @a");
             server.runOnServer(s -> player(s).setHealth(20));
+            // ---- line-up: all five kinds side by side in daylight, facing the camera, then close-ups
+            {
+                int px = at.getX(), py = floor + 40, pz = at.getZ();   // open sky above the test area (loaded chunks)
+                Vec3 back = server.computeOnServer(s -> player(s).position());
+                server.runCommand(String.format(Locale.ROOT, "fill %d %d %d %d %d %d backrooms:level0_carpet", px - 16, py, pz - 8, px + 16, py, pz + 16));
+                server.runCommand("time set noon");
+                hud(ctx, false);
+                server.runCommand("gamemode creative @a");
+                tp(ctx, server, px + 0.5, py + 1, pz + 13.5, 180, 0);
+                ctx.waitTicks(40);
+                java.util.List<BacteriaEntity> lineup = new java.util.ArrayList<>();
+                BacteriaVariant[] all = BacteriaVariant.values();
+                for (int i = 0; i < all.length; i++) {
+                    final int k = i;
+                    lineup.add(server.computeOnServer(s -> {
+                        BacteriaEntity e = BacteriaEntities.BACTERIA.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                        e.setVariant(all[k]);
+                        e.snapTo(px + 0.5 + (k - 2) * 4.5, py + 1, pz + 0.5, 0, 0);   // yaw 0 faces +z, the camera
+                        e.setYHeadRot(0);
+                        e.setYBodyRot(0);
+                        e.setNoAi(true);
+                        lvl(s).addFreshEntity(e);
+                        return e;
+                    }));
+                }
+                look(ctx, server, px + 0.5, py + 1, pz + 13.5, new Vec3(px + 0.5, py + 1.6, pz + 0.5));
+                ctx.waitTicks(20);
+                snap(ctx, sp, "bacteria_lineup");
+                for (int i = 0; i < all.length; i++) {
+                    BacteriaEntity e = lineup.get(i);
+                    Vec3 c = e.position();
+                    look(ctx, server, c.x + 2.2, py + 1, c.z + 4.2, c.add(0, 1.5, 0));
+                    ctx.waitTicks(6);
+                    snap(ctx, sp, "bacteria_model_" + all[i].id);
+                }
+                server.runOnServer(s -> lineup.forEach(BacteriaEntity::discard));
+                tp(ctx, server, back.x, back.y, back.z, 0, 0);
+                ctx.waitTicks(20);
+                hud(ctx, true);
+                server.runCommand("gamemode survival @a");
+            }
+
             // every kind must run the player down on foot: no teleporting, only walking
             for (BacteriaVariant v : BacteriaVariant.values()) {
                 server.runOnServer(s -> { player(s).setHealth(20); player(s).removeAllEffects(); });
@@ -201,7 +243,16 @@ public class PoolroomsClientTest implements FabricClientGameTest {
     /** {stairs, hole?, column?, water blocks, dark tile, lamps, panels, deepest pool} around the generator. */
     private static int[] survey(ServerLevel level, BlockPos c, int pw, int floor) {
         int[] r = new int[8];
-        r[1] = level.getBlockState(new BlockPos(c.getX() + 3, floor, c.getZ())).isAir() ? 1 : 0;
+        // the hole: most of the ring around the column at floor level is open (air, or the top steps)
+        int open = 0;
+        for (int x = -4; x <= 4; x++)
+            for (int z = -4; z <= 4; z++) {
+                double d = Math.sqrt(x * x + z * z);
+                if (d < 2 || d > 4.3) continue;
+                var st = level.getBlockState(new BlockPos(c.getX() + x, floor, c.getZ() + z));
+                if (st.isAir() || st.is(BackroomsMod.POOL_TILE_STAIRS)) open++;
+            }
+        r[1] = open >= 25 ? 1 : 0;
         r[2] = level.getBlockState(new BlockPos(c.getX(), pw + 4, c.getZ())).is(BackroomsMod.POOL_TILE) ? 1 : 0;
         int h = PoolroomsGenerator.HALF;
         for (int x = -h; x <= h; x++)

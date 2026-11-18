@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "backrooms",
   "version": "${version}",
-  "name": "Backrooms Level 0 Wallpaper",
-  "description": "Adds indestructible Backrooms Level 0 blocks (wallpaper, carpet with stairs and slab, ceiling tiles, steady and flickering lights) and a Backrooms Generator that builds connected 201x201 sections of Level 0, different every time, plus Momo, an intelligent and very rare horror entity that watches, stalks and hunts.",
+  "name": "linusisthebestfr's backrooms mod",
+  "description": "Backrooms Level 0 and the Poolrooms: indestructible wallpapers, carpet, ceiling tiles and lights; a generator that builds connected, themed 201x201 sections of Level 0, different every time; a Poolrooms generator with a spiral staircase, pools and dark poolrooms; level ambience; Momo, who watches, stalks and hunts; and The Bacteria, in five kinds.",
   "authors": [
     "MrClock"
   ],
@@ -23,5 +23,6 @@
     "minecraft": "~26.3",
     "java": ">=25",
     "fabric-api": "*"
-  }
+  },
+  "icon": "assets/backrooms/icon.png"
 }

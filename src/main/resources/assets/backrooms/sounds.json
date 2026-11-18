@@ -344,5 +344,349 @@
         "attenuation_distance": 32
       }
     ]
+  },
+  "entity.bacteria.skitterer.ambient": {
+    "subtitle": "subtitles.backrooms.bacteria.ambient",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/skitterer/ambient1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "backrooms:bacteria/skitterer/ambient2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "backrooms:bacteria/skitterer/ambient3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.bacteria.skitterer.step": {
+    "subtitle": "subtitles.backrooms.bacteria.step",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/skitterer/step1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:bacteria/skitterer/step2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:bacteria/skitterer/step3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.bacteria.skitterer.screech": {
+    "subtitle": "subtitles.backrooms.bacteria.screech",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/skitterer/screech1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "backrooms:bacteria/skitterer/screech2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.bacteria.skitterer.attack": {
+    "subtitle": "subtitles.backrooms.bacteria.attack",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/skitterer/attack1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/skitterer/attack2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/skitterer/attack3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.bacteria.skitterer.hurt": {
+    "subtitle": "subtitles.backrooms.bacteria.hurt",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/skitterer/hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/skitterer/hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.bacteria.skitterer.death": {
+    "subtitle": "subtitles.backrooms.bacteria.death",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/skitterer/death1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.bacteria.hulk.ambient": {
+    "subtitle": "subtitles.backrooms.bacteria.ambient",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/hulk/ambient1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "backrooms:bacteria/hulk/ambient2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "backrooms:bacteria/hulk/ambient3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.bacteria.hulk.step": {
+    "subtitle": "subtitles.backrooms.bacteria.step",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/hulk/step1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:bacteria/hulk/step2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:bacteria/hulk/step3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.bacteria.hulk.screech": {
+    "subtitle": "subtitles.backrooms.bacteria.screech",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/hulk/screech1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "backrooms:bacteria/hulk/screech2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.bacteria.hulk.attack": {
+    "subtitle": "subtitles.backrooms.bacteria.attack",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/hulk/attack1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/hulk/attack2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/hulk/attack3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.bacteria.hulk.hurt": {
+    "subtitle": "subtitles.backrooms.bacteria.hurt",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/hulk/hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/hulk/hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.bacteria.hulk.death": {
+    "subtitle": "subtitles.backrooms.bacteria.death",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/hulk/death1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.bacteria.shade.ambient": {
+    "subtitle": "subtitles.backrooms.bacteria.ambient",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/shade/ambient1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "backrooms:bacteria/shade/ambient2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "backrooms:bacteria/shade/ambient3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.bacteria.shade.step": {
+    "subtitle": "subtitles.backrooms.bacteria.step",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/shade/step1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:bacteria/shade/step2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:bacteria/shade/step3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.bacteria.shade.screech": {
+    "subtitle": "subtitles.backrooms.bacteria.screech",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/shade/screech1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "backrooms:bacteria/shade/screech2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.bacteria.shade.attack": {
+    "subtitle": "subtitles.backrooms.bacteria.attack",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/shade/attack1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/shade/attack2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/shade/attack3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.bacteria.shade.hurt": {
+    "subtitle": "subtitles.backrooms.bacteria.hurt",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/shade/hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/shade/hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.bacteria.shade.death": {
+    "subtitle": "subtitles.backrooms.bacteria.death",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/shade/death1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.bacteria.blight.ambient": {
+    "subtitle": "subtitles.backrooms.bacteria.ambient",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/blight/ambient1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "backrooms:bacteria/blight/ambient2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "backrooms:bacteria/blight/ambient3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.bacteria.blight.step": {
+    "subtitle": "subtitles.backrooms.bacteria.step",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/blight/step1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:bacteria/blight/step2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:bacteria/blight/step3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.bacteria.blight.screech": {
+    "subtitle": "subtitles.backrooms.bacteria.screech",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/blight/screech1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "backrooms:bacteria/blight/screech2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.bacteria.blight.attack": {
+    "subtitle": "subtitles.backrooms.bacteria.attack",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/blight/attack1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/blight/attack2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/blight/attack3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.bacteria.blight.hurt": {
+    "subtitle": "subtitles.backrooms.bacteria.hurt",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/blight/hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:bacteria/blight/hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.bacteria.blight.death": {
+    "subtitle": "subtitles.backrooms.bacteria.death",
+    "sounds": [
+      {
+        "name": "backrooms:bacteria/blight/death1",
+        "attenuation_distance": 32
+      }
+    ]
   }
 }
