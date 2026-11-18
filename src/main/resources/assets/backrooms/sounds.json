@@ -3,10 +3,19 @@
     "subtitle": "subtitles.backrooms.momo.ambient",
     "sounds": [
       {
-        "name": "minecraft:ambient.cave",
-        "type": "event",
-        "pitch": 0.6,
-        "volume": 0.9
+        "name": "backrooms:momo/ambient1",
+        "attenuation_distance": 32,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/ambient2",
+        "attenuation_distance": 32,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/ambient3",
+        "attenuation_distance": 32,
+        "volume": 1.0
       }
     ]
   },
@@ -14,10 +23,39 @@
     "subtitle": "subtitles.backrooms.momo.whisper",
     "sounds": [
       {
-        "name": "minecraft:entity.allay.ambient_without_item",
-        "type": "event",
-        "pitch": 0.35,
-        "volume": 0.8
+        "name": "backrooms:momo/whisper1",
+        "attenuation_distance": 12,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/whisper2",
+        "attenuation_distance": 12,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/whisper3",
+        "attenuation_distance": 12,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/whisper4",
+        "attenuation_distance": 12,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.momo.laugh": {
+    "subtitle": "subtitles.backrooms.momo.laugh",
+    "sounds": [
+      {
+        "name": "backrooms:momo/laugh1",
+        "attenuation_distance": 20,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/laugh2",
+        "attenuation_distance": 20,
+        "volume": 1.0
       }
     ]
   },
@@ -25,9 +63,23 @@
     "subtitle": "subtitles.backrooms.momo.footstep",
     "sounds": [
       {
-        "name": "minecraft:block.wool.step",
-        "type": "event",
-        "pitch": 0.85,
+        "name": "backrooms:momo/footstep1",
+        "attenuation_distance": 16,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/footstep2",
+        "attenuation_distance": 16,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/footstep3",
+        "attenuation_distance": 16,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/footstep4",
+        "attenuation_distance": 16,
         "volume": 1.0
       }
     ]
@@ -36,10 +88,14 @@
     "subtitle": "subtitles.backrooms.momo.vanish",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.deactivate",
-        "type": "event",
-        "pitch": 1.4,
-        "volume": 0.6
+        "name": "backrooms:momo/vanish1",
+        "attenuation_distance": 16,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/vanish2",
+        "attenuation_distance": 16,
+        "volume": 1.0
       }
     ]
   },
@@ -47,15 +103,13 @@
     "subtitle": "subtitles.backrooms.momo.stinger",
     "sounds": [
       {
-        "name": "minecraft:entity.ghast.scream",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "backrooms:momo/stinger1",
+        "attenuation_distance": 48,
         "volume": 1.0
       },
       {
-        "name": "minecraft:block.sculk_shrieker.shriek",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "backrooms:momo/stinger2",
+        "attenuation_distance": 48,
         "volume": 1.0
       }
     ]
@@ -64,9 +118,18 @@
     "subtitle": "subtitles.backrooms.momo.attack",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.bite",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "backrooms:momo/attack1",
+        "attenuation_distance": 16,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/attack2",
+        "attenuation_distance": 16,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/attack3",
+        "attenuation_distance": 16,
         "volume": 1.0
       }
     ]
@@ -75,9 +138,18 @@
     "subtitle": "subtitles.backrooms.momo.hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.allay.hurt",
-        "type": "event",
-        "pitch": 0.4,
+        "name": "backrooms:momo/hurt1",
+        "attenuation_distance": 16,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/hurt2",
+        "attenuation_distance": 16,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/hurt3",
+        "attenuation_distance": 16,
         "volume": 1.0
       }
     ]
@@ -86,9 +158,13 @@
     "subtitle": "subtitles.backrooms.momo.heartbeat",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.heartbeat",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "backrooms:momo/heartbeat1",
+        "attenuation_distance": 8,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/heartbeat2",
+        "attenuation_distance": 8,
         "volume": 1.0
       }
     ]
@@ -97,10 +173,19 @@
     "subtitle": "subtitles.backrooms.momo.light_buzz",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.ambient",
-        "type": "event",
-        "pitch": 2.0,
-        "volume": 0.8
+        "name": "backrooms:momo/light_buzz1",
+        "attenuation_distance": 16,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/light_buzz2",
+        "attenuation_distance": 16,
+        "volume": 1.0
+      },
+      {
+        "name": "backrooms:momo/light_buzz3",
+        "attenuation_distance": 16,
+        "volume": 1.0
       }
     ]
   }

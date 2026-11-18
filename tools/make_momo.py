@@ -3,7 +3,7 @@
 
 The texture follows the UV layout in MomoModel (64x64 texture units) and is drawn at
 4x that resolution (256x256) for detail: sallow, mottled, veined skin; bulging
-bloodshot eyes in sockets sunk almost to black, with grime running down from them;
+white eyes in sockets sunk almost to black, with grime running down from them;
 a raw, too-wide smile; a starved body with ribs and spine showing; long wet black
 hair; scaly bird legs ending in black talons. A second texture (momo_eyes.png) holds
 the parts of her eyes that glow in the dark. Requires NumPy and Pillow.
@@ -124,13 +124,13 @@ face = img[y0:y1, x0:x1, :3]
 for cx in (0.6, 6.4):
     hollow = np.exp(-(((U - cx) / 0.9) ** 2 + ((V - 5.0) / 1.6) ** 2)) * 0.35
     face *= (1 - hollow)[..., None]
-# sockets sunk almost to black, with raw red lids around the eyes
+# sockets sunk almost to black, with a dark lid line around the eyes
 for cx in (1.9, 5.1):
     d = np.sqrt(((U - cx) / 1.95) ** 2 + ((V - 3.1) / 1.8) ** 2)
     sock = np.clip(1.25 - d, 0, 1) ** 0.8
     face[:] = face * (1 - 0.88 * sock[..., None]) + np.array([24, 10, 12]) * (0.88 * sock[..., None])
     lid = np.exp(-((d - 0.7) / 0.07) ** 2) * 0.35
-    face[:] = face * (1 - lid[..., None]) + np.array([90, 18, 22]) * lid[..., None]
+    face[:] = face * (1 - lid[..., None]) + np.array([38, 30, 30]) * lid[..., None]
 img[y0:y1, x0:x1, :3] = face
 # grime running down from each eye
 for cx in (1.9, 5.1):
@@ -159,28 +159,21 @@ part = (V < 1.9) & (np.abs(U - 3.5) > 0.2 + V * 0.75)
 face[part] = HAIR * (0.85 + 0.3 * rng.random((int(part.sum()), 1)))
 img[y0:y1, x0:x1, :3] = face
 
-# bulging eyes: yellowed, bloodshot, a dark ring and a huge black pupil, no shine
+# bulging eyes: off-white, a grey ring and a huge black pupil, no shine
 eye_fronts = []
 for u in (48, 56):
-    eye = box(u, 15, 3, 3, 1, (208, 196, 168), grain=0.04)
+    eye = box(u, 15, 3, 3, 1, (222, 218, 208), grain=0.03)
     ex0, ey0, ex1, ey1 = eye["front"]
     eye_fronts.append(eye["front"])
     yy, xx = np.mgrid[ey0:ey1, ex0:ex1]
     r = np.hypot(xx - (ex0 + ex1) / 2 + 0.5, yy - (ey0 + ey1) / 2 + 0.5) / S
     e = img[ey0:ey1, ex0:ex1, :3]
-    e[r < 1.45] = (212, 200, 172)
-    for _ in range(9):                               # blood vessels creeping in from the rim
-        a = rng.uniform(0, np.pi * 2)
-        for k in np.linspace(1.45, 0.85, 8):
-            ix = int((ex0 + ex1) / 2 + np.cos(a) * k * S + rng.normal(0, 0.4)) - ex0
-            iy = int((ey0 + ey1) / 2 + np.sin(a) * k * S + rng.normal(0, 0.4)) - ey0
-            if 0 <= ix < ex1 - ex0 and 0 <= iy < ey1 - ey0:
-                e[iy, ix] = (150, 30, 32)
+    e[r < 1.45] = (226, 222, 212)
     e[r < 0.95] = (70, 72, 74)                       # dark grey ring
     e[r < 0.7] = (6, 5, 5)                           # huge black pupil
-    e[r >= 1.45] = (120, 24, 28)                     # raw red rim
+    e[r >= 1.45] = (150, 144, 136)                   # shadowed rim
     for k in ("left", "right", "top", "bottom"):
-        fill(eye[k], (176, 120, 112), grain=0.05)
+        fill(eye[k], (204, 198, 188), grain=0.04)
 
 # nose: small, flat, with dark nostrils underneath
 nose = box(48, 19, 1, 2, 1, SKIN * 0.94, grain=0.04)
@@ -261,10 +254,10 @@ for ex0, ey0, ex1, ey1 in eye_fronts:
     yy, xx = np.mgrid[ey0:ey1, ex0:ex1]
     r = np.hypot(xx - (ex0 + ex1) / 2 + 0.5, yy - (ey0 + ey1) / 2 + 0.5) / S
     g = glow[ey0:ey1, ex0:ex1]
-    g[..., :3] = np.where((r < 1.45)[..., None], (150, 138, 112), 0)   # the whites, dimly lit
+    g[..., :3] = np.where((r < 1.45)[..., None], (150, 148, 140), 0)   # the whites, dimly lit
     g[..., :3] = np.where((r < 0.95)[..., None], (40, 40, 40), g[..., :3])
     g[..., :3] = np.where((r < 0.7)[..., None], 0, g[..., :3])          # pupils stay black
-    g[..., :3] = np.where((r >= 1.45)[..., None], (110, 10, 12), g[..., :3])
+    g[..., :3] = np.where((r >= 1.45)[..., None], (60, 58, 54), g[..., :3])
     g[..., 3] = 255
 Image.fromarray(np.clip(glow, 0, 255).astype(np.uint8), "RGBA").save(OUT + "entity/momo_eyes.png", optimize=True)
 print("wrote", OUT + "entity/momo_eyes.png")
@@ -282,7 +275,7 @@ e[..., :3] = np.where((hair & inside)[..., None], np.array([18, 16, 16]) * (0.8 
 for ex in (12.3, 19.7):
     r = np.hypot(xx - ex, yy - 15.5)
     e[..., :3][(r < 3.6) & inside] = (24, 10, 12)          # sunken black socket
-    e[..., :3][(r < 2.6) & inside] = (208, 196, 168)       # bulging, yellowed eye
+    e[..., :3][(r < 2.6) & inside] = (226, 222, 212)       # bulging white eye
     e[..., :3][(r < 1.8) & inside] = (70, 72, 74)
     e[..., :3][(r < 1.3) & inside] = (6, 5, 5)
 smile = (np.abs(yy - (23.4 - 0.05 * (xx - 16) ** 2)) < 0.7) & (np.abs(xx - 16) < 9.5) & inside

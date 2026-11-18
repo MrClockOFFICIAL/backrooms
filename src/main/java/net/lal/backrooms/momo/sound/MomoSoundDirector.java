@@ -5,6 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 
 import net.lal.backrooms.momo.MomoEntity;
+import net.lal.backrooms.momo.ai.MomoState;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.lal.backrooms.momo.config.MomoConfig;
@@ -43,9 +44,12 @@ public final class MomoSoundDirector {
         // distorted drone that grows as she approaches
         if (--momo.ambientTimer <= 0) {
             momo.ambientTimer = cfg.ambientSoundIntervalTicks / 2 + r.nextInt(Math.max(1, cfg.ambientSoundIntervalTicks));
-            play(level, momo.position(), MomoSounds.AMBIENT, 0.25f + 0.9f * closeness, 0.55f + 0.15f * r.nextFloat());
+            play(level, momo.position(), MomoSounds.AMBIENT, 0.25f + 0.9f * closeness, 0.9f + 0.2f * r.nextFloat());
             if (dist < 14 && r.nextInt(3) == 0)
-                play(level, momo.getEyePosition(), MomoSounds.WHISPER, 0.4f + 0.5f * closeness, 0.5f + 0.2f * r.nextFloat());
+                play(level, momo.getEyePosition(), MomoSounds.WHISPER, 0.5f + 0.5f * closeness, 0.9f + 0.2f * r.nextFloat());
+            // rarely, while she follows you out of sight: a low laugh
+            else if (momo.brainState() == MomoState.STALKING && !momo.isInAnyonesView() && dist < 24 && r.nextInt(5) == 0)
+                play(level, momo.getEyePosition(), MomoSounds.LAUGH, 0.6f + 0.4f * closeness, 0.85f + 0.15f * r.nextFloat());
         }
         // heartbeat for the player when she is very close and hunting
         if (momo.isHunting() && dist < 12 && level.getGameTime() % 22 == 0)
@@ -71,18 +75,18 @@ public final class MomoSoundDirector {
         long now = level.getGameTime();
         for (int i = 0; i < steps; i++) {
             Vec3 at = start.add(side.scale(-0.7 * i));
-            queue(level, at, MomoSounds.FOOTSTEP, 0.55f, 0.85f + 0.1f * r.nextFloat(), now + 1 + i * 7L);
+            queue(level, at, MomoSounds.FOOTSTEP, 0.7f, 0.9f + 0.2f * r.nextFloat(), now + 1 + i * 7L);
         }
     }
 
     /** Sounds that carry on briefly where she was, after she is gone. */
     public static void lingerAfterVanish(ServerLevel level, Vec3 at, RandomSource r) {
         long now = level.getGameTime();
-        play(level, at, MomoSounds.VANISH, 0.5f, 0.7f + 0.2f * r.nextFloat());
+        play(level, at, MomoSounds.VANISH, 0.7f, 0.9f + 0.2f * r.nextFloat());
         int steps = 2 + r.nextInt(3);
         for (int i = 0; i < steps; i++)
-            queue(level, at.add(r.nextGaussian() * 2, 0, r.nextGaussian() * 2), MomoSounds.FOOTSTEP, 0.4f, 0.8f, now + 12 + i * 9L);
-        queue(level, at, MomoSounds.AMBIENT, 0.3f, 0.5f, now + 40 + r.nextInt(30));
+            queue(level, at.add(r.nextGaussian() * 2, 0, r.nextGaussian() * 2), MomoSounds.FOOTSTEP, 0.5f, 0.95f, now + 12 + i * 9L);
+        queue(level, at, MomoSounds.AMBIENT, 0.35f, 0.85f, now + 40 + r.nextInt(30));
     }
 
     public static void play(ServerLevel level, Vec3 at, SoundEvent sound, float volume, float pitch) {

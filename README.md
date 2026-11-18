@@ -1,12 +1,13 @@
 # Backrooms Level 0 (Fabric, Minecraft 26.3)
 
-Adds seven indestructible Level 0 building blocks, a **Backrooms Generator** that
+Adds twelve indestructible Level 0 building blocks, a **Backrooms Generator** that
 builds whole sections of Level 0 for you, and **Momo**, the first entity that lives
 in them:
 
 | Block | ID |
 |---|---|
-| Backrooms Level 0 Wallpaper | `backrooms:level0_wallpaper` |
+| Backrooms Level 0 Wallpaper (classic chevron) | `backrooms:level0_wallpaper` |
+| … (Dots), (Floral), (Floral Stripe), (Grasscloth), (Damask) | `backrooms:level0_wallpaper_dots`, `_floral`, `_floral_stripe`, `_grasscloth`, `_damask` |
 | Backrooms Level 0 Carpet | `backrooms:level0_carpet` |
 | Backrooms Level 0 Carpet Stairs | `backrooms:level0_carpet_stairs` |
 | Backrooms Level 0 Carpet Slab | `backrooms:level0_carpet_slab` |
@@ -25,7 +26,7 @@ Find them in the **Building Blocks** creative tab, or e.g. `/give @s backrooms:l
 
 ## Indestructible in survival
 
-All seven building blocks are handled the same way as bedrock (the generator itself is
+All the building blocks are handled the same way as bedrock (the generator itself is
 an ordinary block you can pick back up with a pickaxe):
 
 | | |
@@ -92,9 +93,12 @@ Inside a section:
   (about 1 in 8 sections get two). About 1 in 3 get a **big room** of up to 50×40 blocks
   with a few scattered pillars.
 * **Heights**: most of it has 4 blocks of headroom. 16–27 cramped **2-high zones**
-  run through each section. Rarely (roughly 1 section in 8) there is a
-  **12-high pillared hall**. Where two heights meet, the opening drops to the lower
+  run through each section, a handful of rooms have **7-high ceilings**, and every
+  section has a **12-high pillared hall** (about a third have two). Where two heights meet, the opening drops to the lower
   ceiling with wallpaper above it.
+* **Wallpaper**: the section is papered in patches (and each merged room in its own
+  paper), mixing all six wallpapers. The classic chevron covers about 30%, and each of
+  the other five about 14%.
 * **Lights**: about half the cells get a ceiling light; about 1 in 8 of those
   flickers.
 
@@ -110,7 +114,7 @@ out in survival.
 > 8 damage · notices you from 45 blocks · follows you up to 60 blocks
 
 A starved, bird-bodied figure: a large head hanging at a crooked angle, huge bulging
-bloodshot eyes in sockets sunk almost to black (they glow faintly in the dark, so when
+white eyes with black pupils, in sockets sunk almost to black (they glow faintly in the dark, so when
 the lights die they're what you see first), a small flat nose, a raw smile cut far too
 wide, long wet black hair parted in the middle with strands across her face, a hunched
 body with ribs and spine showing and no arms, and two long scaly bird legs ending in
@@ -224,15 +228,21 @@ Health, speed and damage apply to Momo spawned after a restart.
 count, stage and recent history) · `/momo encounters reset` · `/momo encounters set <n>`
 · `/momo reload`
 
-### Placeholder assets
+### Sounds
 
-Everything works as shipped, but these are stand-ins worth replacing:
+All of Momo's sounds are original, synthesised by `tools/make_momo_sounds.py` into
+`assets/backrooms/sounds/momo/`, with 2–4 variants of each: a wavering distorted drone
+that grows as she approaches, breathy wordless whispers (some reversed), a slow
+broken laugh while she stalks you out of sight, footsteps on carpet with talons
+clicking, a sliding screech when a hunt begins, a wet crunching bite, a distorted
+shriek when hurt, a heartbeat when she's close, a dying ballast buzz when lights fail,
+and a reversed rush of air that cuts off dead when she vanishes. To use your own
+recordings, replace the .ogg files (mono Ogg Vorbis) or edit `sounds.json`.
 
-* **Sounds**: all nine of Momo's sound events (`assets/backrooms/sounds.json`) currently
-  point at re-pitched vanilla sounds (cave ambience, allay, wool steps, ghast scream,
-  sculk shrieker, phantom bite, warden heartbeat, beacon). Custom recordings would sell
-  her much better, especially the drone, whisper, hunt stinger and footsteps. Drop .ogg
-  files into `assets/backrooms/sounds/` and point the entries at them.
+### Assets worth hand-making
+
+Everything works as shipped, but these would benefit from an artist:
+
 * **Model and animation**: a hand-built box model with procedural animation
   (`momo/client/MomoModel.java`): a bird's stride with a head-bob, a low forward
   hunting posture, and a lunging bite. A proper modelled and keyframed version (e.g. made in
@@ -281,6 +291,9 @@ python3 tools/make_carpet.py --seed 7     # different stains
 
 **Generator** (`tools/make_generator.py`): a steel frame around a patch of
 wallpaper with a dark doorway cut into it.
+
+**More wallpapers** (`tools/make_wallpapers.py`, 512×512): dots, floral sprigs, floral
+stripe, grasscloth and damask, in the same faded olive-mustard family.
 
 **Ceiling and lights** (`tools/make_ceiling.py`, 512×512): the yellowed mineral-fibre
 tile with fissures and pinholes, the lit panel (prismatic diffuser over two tubes),
