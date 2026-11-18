@@ -14,7 +14,7 @@ import net.lal.backrooms.BackroomsMod;
 /** Settings for The Bacteria, in {@code config/backrooms-bacteria.json} (written with defaults on first run). */
 public final class BacteriaConfig {
     public int configVersion = 0;
-    public static final int CURRENT_VERSION = 1;
+    public static final int CURRENT_VERSION = 2;
 
     /** Ticks between spawn rolls per player in the backrooms (Level 0 only). */
     public int spawnCheckIntervalTicks = 400;
@@ -37,6 +37,14 @@ public final class BacteriaConfig {
     public int lightFlickerIntervalTicks = 50;
     /** Average ticks between its ambient clicking. */
     public int ambientSoundIntervalTicks = 70;
+
+    /**
+     * How often each kind turns up (relative weights). Stats are the base values above
+     * times the kind's multipliers: skitterer fast and fragile, hulk slow and huge-hitting,
+     * shade silent, blight poisonous.
+     */
+    public java.util.Map<String, Integer> variantWeights = new java.util.LinkedHashMap<>(java.util.Map.of(
+            "common", 40, "skitterer", 22, "hulk", 14, "shade", 14, "blight", 10));
 
     private static BacteriaConfig instance = new BacteriaConfig();
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();

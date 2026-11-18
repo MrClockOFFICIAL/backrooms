@@ -225,6 +225,15 @@ public class MomoClientTest implements FabricClientGameTest {
             server.runCommand("gamemode survival @a");
             MomoConfig.get().vanishWhenApproachedWithin = keep;
 
+            // ---- 8b. a Momo from a spawn egg comes straight for you
+            MomoEntity egg = server.computeOnServer(s -> MomoEntities.MOMO.spawn(lvl(s), BlockPos.containing(hx0 + 10, fy, hz),
+                    net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE));
+            check(egg != null, "spawn egg spawned nothing");
+            ctx.waitTicks(10);
+            check(egg.brainState() == MomoState.HUNTING, "a spawn-egg Momo went " + egg.brainState() + " instead of hunting");
+            server.runOnServer(s -> egg.discard());
+            System.out.println("[momo-test] spawn egg: hunts at once");
+
             // ---- 9. the spawner on its own: chance 1, no apparitions, short interval
             server.runOnServer(s -> {
                 EncounterTracker t = EncounterTracker.get(lvl(s));
@@ -328,8 +337,7 @@ public class MomoClientTest implements FabricClientGameTest {
                 if (EncounterProgression.stalkEscalates(rec, r)) escalate++;
             }
             if (stage == 0) check(n.getOrDefault(MomoState.OBSERVING, 0) == 4000 && escalate == 0, "first encounter must open by watching, never hunt");
-            if (stage == 1) check(n.getOrDefault(MomoState.HUNTING, 0) == 0 && escalate > 0, "2nd encounter: no hunt openings, some escalations");
-            if (stage >= 2) check(n.getOrDefault(MomoState.HUNTING, 0) > 0 && escalate > 0 && escalate < 4000, "3rd+ encounter can't hunt");
+            if (stage >= 1) check(n.getOrDefault(MomoState.HUNTING, 0) > 400 && escalate > 2000, "2nd+ encounter rarely hunts");
             sb.append(String.format(Locale.ROOT, "%n  encounter %d: observe %.0f%% stalk %.0f%% hunt %.0f%%, stalks that become hunts %.0f%%",
                     stage + 1, 100.0 * n.getOrDefault(MomoState.OBSERVING, 0) / 4000, 100.0 * n.getOrDefault(MomoState.STALKING, 0) / 4000,
                     100.0 * n.getOrDefault(MomoState.HUNTING, 0) / 4000, 100.0 * escalate / 4000));

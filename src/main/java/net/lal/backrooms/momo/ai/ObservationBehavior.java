@@ -22,6 +22,10 @@ public class ObservationBehavior implements MomoBehavior {
         momo.getNavigation().stop();
         momo.getLookControl().setLookAt(target, 6, 6);   // turns her head slowly toward you
         if (momo.distanceTo(target) < MomoConfig.get().vanishWhenApproachedWithin) {
+            if (net.lal.backrooms.momo.encounter.EncounterProgression.huntWhenApproached(momo.record(), momo.getRandom())) {
+                momo.outcome = "approached_hunted";
+                return MomoState.HUNTING;
+            }
             momo.outcome = "approached";
             return MomoState.VANISHING;
         }

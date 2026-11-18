@@ -128,6 +128,20 @@ public class MomoEntity extends AbstractMomo {
         teleportTo(to.x, to.y, to.z);
     }
 
+    /** Spawned by a player (spawn egg, /summon, dispenser, spawner): she comes straight for them. */
+    public boolean huntOnAdopt;
+
+    @Override
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level,
+            net.minecraft.world.DifficultyInstance difficulty, net.minecraft.world.entity.EntitySpawnReason reason,
+            net.minecraft.world.entity.SpawnGroupData data) {
+        if (reason == net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE || reason == net.minecraft.world.entity.EntitySpawnReason.COMMAND
+                || reason == net.minecraft.world.entity.EntitySpawnReason.DISPENSER || reason == net.minecraft.world.entity.EntitySpawnReason.SPAWNER
+                || reason == net.minecraft.world.entity.EntitySpawnReason.TRIAL_SPAWNER)
+            huntOnAdopt = true;
+        return super.finalizeSpawn(level, difficulty, reason, data);
+    }
+
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);

@@ -46,6 +46,11 @@ public final class BacteriaSpawner {
     }
 
     public static BacteriaEntity spawnFor(ServerLevel level, ServerPlayer player) {
+        return spawnFor(level, player, null);
+    }
+
+    /** Spawns one (of the given kind, or a random one) out of the player's sight, already hunting them. */
+    public static BacteriaEntity spawnFor(ServerLevel level, ServerPlayer player, BacteriaVariant kind) {
         BacteriaConfig cfg = BacteriaConfig.get();
         List<? extends BacteriaEntity> active = level.getEntities(BacteriaEntities.BACTERIA, e -> e.isAlive());
         if (active.size() >= cfg.maxActive) return null;
@@ -62,6 +67,7 @@ public final class BacteriaSpawner {
         BacteriaEntity b = BacteriaEntities.BACTERIA.create(level, EntitySpawnReason.EVENT);
         if (b == null) return null;
         float yaw = (float) (Math.toDegrees(Math.atan2(player.getZ() - pos.z, player.getX() - pos.x)) - 90);
+        b.setVariant(kind != null ? kind : BacteriaVariant.random(r));
         b.snapTo(pos.x, pos.y, pos.z, yaw, 0);
         level.addFreshEntity(b);
         b.hunt(player);

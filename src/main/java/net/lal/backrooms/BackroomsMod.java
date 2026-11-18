@@ -195,7 +195,10 @@ public final class BackroomsMod implements ModInitializer {
             MomoSoundDirector.clear();
             BacteriaSpawner.clear();
         });
-        CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> MomoCommands.register(dispatcher));
+        CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
+            MomoCommands.register(dispatcher);
+            net.lal.backrooms.bacteria.BacteriaCommands.register(dispatcher);
+        });
         CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,
                 Identifier.withDefaultNamespace("spawn_eggs"))).register(output -> {
             output.accept(MomoEntities.MOMO_SPAWN_EGG);

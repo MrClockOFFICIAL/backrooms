@@ -60,7 +60,10 @@ public class MomoStateManager {
         ServerLevel level = (ServerLevel) momo.level();
         MomoConfig cfg = MomoConfig.get();
         ServerPlayer target = momo.targetPlayer();
-        if (target == null) target = momo.adoptNearestPlayer(cfg.detectionRange);   // e.g. spawned from an egg
+        if (target == null) {
+            target = momo.adoptNearestPlayer(cfg.detectionRange);   // e.g. spawned from an egg
+            if (target != null && !started && momo.huntOnAdopt) state = MomoState.HUNTING;
+        }
         if (!started) switchTo(state);
 
         ticksInState++;
@@ -103,11 +106,11 @@ public class MomoStateManager {
         if (PlayerObservation.couldSee(target, momo.getEyePosition(), range)) mem.rememberPlayer(target.position(), level.getGameTime());
     }
 
-    /** Taking damage: early on she just leaves; later it can provoke a hunt. */
+    /** Taking damage always provokes a hunt. */
     public void onHurt() {
         if (state == MomoState.HUNTING || state == MomoState.VANISHING) return;
-        boolean bold = momo.record().encounters() >= 3 && momo.getRandom().nextFloat() < 0.6f;
-        momo.outcome = bold ? "hurt_hunted" : "hurt";
-        switchTo(bold ? MomoState.HUNTING : MomoState.VANISHING);
+        // she never forgives it: whatever she was doing, she comes for you
+        momo.outcome = "hurt_hunted";
+        switchTo(MomoState.HUNTING);
     }
 }
