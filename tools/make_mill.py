@@ -763,7 +763,7 @@ names["mill_concrete_stairs"] = "Worn Concrete Stairs"
 # the handrail: a post on the step's edge, and a pipe sloping up at 45 degrees (canonical: going up to the north)
 for side, x0 in (("left", 1), ("right", 13)):
     mdl(f"mill_stair_rail_{side}", {"y": "backrooms:block/mill_yellow"}, [
-        el([x0, 0, 7], [x0 + 2, 15, 9], "#y"),
+        el([x0, 0, 7], [x0 + 2, 16, 9], "#y"),                          # the post, up to the top of the rail
         el([x0, 14, -3.3], [x0 + 2, 16, 19.3], "#y", rot={"origin": [x0 + 1, 15, 8], "axis": "x", "angle": 45}),
     ])
 variants = {}

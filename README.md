@@ -477,6 +477,11 @@ inside); the hole inside the mill's west wall takes you back to where you were s
   sides of every flight, pipes running up the walls, and the walls covered in tags,
   hand-styles and bubble-letter throw-ups (all made-up words) and sheets of tagged
   corrugated metal.
+- **Two stairwells.** Besides the one in the south-east corner, a second stairwell runs the
+  whole height of the mill in the north-west corner (same concrete flights and yellow
+  handrails, the posts running up to the rail). Its landings each have a sliding door, and
+  these always open, onto a hallway: the corridors on floors 1-4; on the open upper floors
+  a walled hallway out to the hall, with a room off it.
 - **Sliding doors on the stairs.** Every landing has a big corrugated sliding door, covered
   in (made-up) graffiti, hanging from a rail in front of a doorway into an area off the
   stairs. Doors come in four sheets: bare rusted metal (about a third of them) or one of
@@ -514,6 +519,11 @@ inside); the hole inside the mill's west wall takes you back to where you were s
 ![](samples/148_mill_machines_lineup.jpg)
 
 ![](samples/150_mill_sliding_door_sheets.jpg)
+
+| | |
+|---|---|
+| ![](samples/145_mill_nw_stairwell.jpg) | ![](samples/146_mill_nw_stairwell_door_open.jpg) |
+| ![](samples/147_mill_nw_hallway.jpg) | ![](samples/153_mill_stair_rail_side.jpg) |
 
 (The inside photos are taken with night vision; without it you see almost nothing.)
 
