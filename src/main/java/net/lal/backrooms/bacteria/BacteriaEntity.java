@@ -135,6 +135,10 @@ public class BacteriaEntity extends Monster {
         return v == BacteriaVariant.COMMON ? super.getTypeName() : Component.translatable("entity.backrooms.bacteria." + v.id);
     }
 
+    private BacteriaSounds.Set sounds() {
+        return BacteriaSounds.of(variant());
+    }
+
     private boolean silent() {
         return variant() == BacteriaVariant.SHADE;
     }
@@ -150,7 +154,7 @@ public class BacteriaEntity extends Monster {
         super.setTarget(target);
         if (target != null && before == null && !level().isClientSide() && !screeched && !silent()) {
             screeched = true;
-            playSound(BacteriaSounds.SCREECH, 2.0f, 0.9f + random.nextFloat() * 0.2f);
+            playSound(sounds().screech(), 2.0f, 0.9f + random.nextFloat() * 0.2f);
         }
         if (target == null) screeched = false;
     }
@@ -174,7 +178,7 @@ public class BacteriaEntity extends Monster {
             }
             if (--ambientTimer <= 0) {
                 ambientTimer = cfg.ambientSoundIntervalTicks / 2 + random.nextInt(Math.max(1, cfg.ambientSoundIntervalTicks));
-                level.playSound(null, getX(), getY() + 2.5, getZ(), BacteriaSounds.AMBIENT, SoundSource.HOSTILE,
+                level.playSound(null, getX(), getY() + 2.5, getZ(), sounds().ambient(), SoundSource.HOSTILE,
                         1.0f, 0.85f + random.nextFloat() * 0.3f);
             }
         }
@@ -207,7 +211,7 @@ public class BacteriaEntity extends Monster {
         }
         if (hit) {
             level.broadcastEntityEvent(this, (byte) 4);
-            playSound(BacteriaSounds.ATTACK, silent() ? 0.4f : 1.2f, 0.9f + random.nextFloat() * 0.2f);
+            playSound(sounds().attack(), silent() ? 0.4f : 1.2f, 0.9f + random.nextFloat() * 0.2f);
         }
         return hit;
     }
@@ -239,18 +243,18 @@ public class BacteriaEntity extends Monster {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return BacteriaSounds.HURT;
+        return sounds().hurt();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return BacteriaSounds.DEATH;
+        return sounds().death();
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        float pitch = variant() == BacteriaVariant.HULK ? 0.65f : variant() == BacteriaVariant.SKITTERER ? 1.25f : 0.8f;
-        playSound(BacteriaSounds.STEP, silent() ? 0.08f : 0.6f, pitch + random.nextFloat() * 0.3f);
+        float pitch = 0.85f;   // each kind's steps already sound different
+        playSound(sounds().step(), silent() ? 0.08f : 0.6f, pitch + random.nextFloat() * 0.3f);
     }
 
     @Override

@@ -1,4 +1,4 @@
-# Backrooms Level 0 (Fabric, Minecraft 26.3)
+# linusisthebestfr's backrooms mod (Fabric, Minecraft 26.3)
 
 Adds twelve indestructible Level 0 building blocks, a **Backrooms Generator** that
 builds whole sections of Level 0 for you, and **Momo**, the first entity that lives
@@ -306,9 +306,20 @@ and a fifth limb dangling from the middle. It is aggressive: once it finds you i
 screeches and runs you down. It **always chases on foot**: when vanilla pathfinding
 gives up on a long maze route, it floods the floor out from you and follows the
 shortest walkable way (only through 3-high spaces, so the 2-high crawlspaces are the
-only escape). It never teleports. It spawns a little more often than Momo.
+only escape). It never teleports. It turns up about as often as Momo (roughly one every 8 minutes in Level 0).
 
-It comes in five kinds (stats are multiples of the base values in the config):
+It comes in five kinds, each with **its own model, texture and voice** (stats are
+multiples of the base values in the config):
+
+* **The Bacteria:** a lumpy black mass on a brim, four tangled stilt legs and a dangling limb.
+* **Skittering Bacteria:** a small knotted body slung between six hair-thin legs whose knees
+  arch high above it, with whipping feelers; scuttles in a fast tripod gait. Higher, clickier voice.
+* **Bacteria Hulk:** a huge hunched mass knuckle-walking on massive clawed forelimbs, growths
+  heaped on its back, a sagging maw hung with tendrils; slams both fists down. Deep, heavy voice.
+* **Shade Bacteria:** tall, starved and almost human, arms to the floor, a drooping head that
+  snaps sideways, a ragged veil of strands; glides. Muffled, breathy voice.
+* **Blighted Bacteria:** a bloated, breathing sac of pustules with vent tubes, staggering on five
+  uneven legs, dripping tendrils. Wet, gurgling voice.
 
 | Kind | Look | Health | Speed | Damage | Special |
 |---|---|---|---|---|---|
@@ -433,9 +444,13 @@ the doorways across them are the green marks.
 | ![](samples/80_pool_hole_from_backrooms.jpg) | ![](samples/81_pool_spiral_from_below.jpg) |
 | ![](samples/82_pool_hall_1.jpg) | ![](samples/83_pool_hall_2.jpg) |
 | ![](samples/84_pool_hall_3.jpg) | ![](samples/85_dark_poolrooms.jpg) |
-| ![](samples/86_bacteria_portrait.jpg) | ![](samples/87_bacteria_angle.jpg) |
+![](samples/86_bacteria_lineup.jpg)
 
-![](samples/88_bacteria_variants.jpg)
+| | |
+|---|---|
+| ![](samples/91_bacteria_common.jpg) | ![](samples/87_bacteria_skitterer.jpg) |
+| ![](samples/88_bacteria_hulk.jpg) | ![](samples/89_bacteria_shade.jpg) |
+| ![](samples/90_bacteria_blight.jpg) | |
 
 ### Blocks
 

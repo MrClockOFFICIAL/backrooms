@@ -14,14 +14,14 @@ import net.lal.backrooms.BackroomsMod;
 /** Settings for The Bacteria, in {@code config/backrooms-bacteria.json} (written with defaults on first run). */
 public final class BacteriaConfig {
     public int configVersion = 0;
-    public static final int CURRENT_VERSION = 2;
+    public static final int CURRENT_VERSION = 3;
 
     /** Ticks between spawn rolls per player in the backrooms (Level 0 only). */
     public int spawnCheckIntervalTicks = 400;
     /** Chance per roll (Momo's is 0.08, of which a quarter are only false sightings). */
-    public double spawnChance = 0.09;
+    public double spawnChance = 0.07;
     /** Minimum time between Bacteria for one player. */
-    public int cooldownTicks = 3600;
+    public int cooldownTicks = 4200;
     public int maxActive = 1;
     public double minSpawnDistance = 24;
     public double maxSpawnDistance = 40;

@@ -83,7 +83,10 @@ public final class MomoEnvironment {
     public static void huntBurst(MomoEntity momo) {
         ServerLevel level = (ServerLevel) momo.level();
         RandomSource r = momo.getRandom();
+        boolean any = false;
         for (BlockPos p : nearbyLights(momo, level, 9))
-            if (r.nextInt(3) > 0) LightPanelBlock.disturb(level, p, 10 + r.nextInt(30));
+            if (!any || r.nextInt(3) > 0) {     // at least one always goes: the warning that a hunt has begun
+                any |= LightPanelBlock.disturb(level, p, 10 + r.nextInt(30));
+            }
     }
 }
