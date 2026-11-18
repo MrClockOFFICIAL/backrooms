@@ -57,5 +57,11 @@
   "block.backrooms.level0_wallpaper_damask_baseboard": "Backrooms Level 0 Wallpaper (Damask) with Baseboard",
   "block.backrooms.wall_outlet": "Wall Outlet",
   "block.backrooms.light_switch": "Light Switch",
-  "block.backrooms.thermostat": "Thermostat"
+  "block.backrooms.thermostat": "Thermostat",
+  "block.backrooms.level0_wallpaper_crown": "Backrooms Level 0 Wallpaper with Crown Molding",
+  "block.backrooms.level0_wallpaper_dots_crown": "Backrooms Level 0 Wallpaper (Dots) with Crown Molding",
+  "block.backrooms.level0_wallpaper_floral_crown": "Backrooms Level 0 Wallpaper (Floral) with Crown Molding",
+  "block.backrooms.level0_wallpaper_floral_stripe_crown": "Backrooms Level 0 Wallpaper (Floral Stripe) with Crown Molding",
+  "block.backrooms.level0_wallpaper_grasscloth_crown": "Backrooms Level 0 Wallpaper (Grasscloth) with Crown Molding",
+  "block.backrooms.level0_wallpaper_damask_crown": "Backrooms Level 0 Wallpaper (Damask) with Crown Molding"
 }

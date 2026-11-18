@@ -121,6 +121,28 @@ public class GeneratorClientTest implements FabricClientGameTest {
             check(trim[2] >= 15 && trim[2] <= 400, "outlet count off: " + trim[2]);
             check(trim[3] == 0, trim[3] + " outlets not attached to a wall");
 
+            // crown molding on the top block of every wall that meets the ceiling
+            int[] crown = server.computeOnServer(s -> {
+                var level = s.overworld();
+                int crowns = 0, missing = 0;
+                for (int x = a.origin.getX(); x <= a.origin.getX() + T; x++)
+                    for (int z = a.origin.getZ(); z <= a.origin.getZ() + T; z++)
+                        for (int yy = FLOOR + 2; yy <= FLOOR + 13; yy++) {
+                            BlockPos q = new BlockPos(x, yy, z);
+                            BlockState st = level.getBlockState(q);
+                            if (!BackroomsMod.isWallpaper(st)) continue;
+                            BlockState above = level.getBlockState(q.above());
+                            boolean ceiling = above.is(BackroomsMod.LEVEL0_CEILING_TILE) || above.is(BackroomsMod.LEVEL0_LIGHT)
+                                    || above.is(BackroomsMod.LEVEL0_FLICKERING_LIGHT);
+                            if (BackroomsMod.CROWNS.contains(st.getBlock())) crowns++;
+                            else if (ceiling) missing++;
+                        }
+                return new int[]{crowns, missing};
+            });
+            System.out.println("[backrooms-test] section A crown molding: " + crown[0] + " blocks, " + crown[1] + " wall tops without it");
+            check(crown[0] > 2000, "barely any crown molding");
+            check(crown[1] == 0, crown[1] + " wall tops under the ceiling have no crown molding");
+
             // light switches beside doorways and the odd thermostat, at their own heights, all on walls
             int[] fx = server.computeOnServer(s -> {
                 var level = s.overworld();
@@ -204,6 +226,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 float yaw = f.getOpposite().toYRot();
                 shoot(ctx, sp, server, "48_outlet", stand.getX() + 0.5, fy, stand.getZ() + 0.5, yaw, 38);
                 shoot(ctx, sp, server, "49_baseboards", stand.getX() + 0.5, fy, stand.getZ() + 0.5, yaw + 70, 18);
+                shoot(ctx, sp, server, "52_crown_molding", stand.getX() + 0.5, fy, stand.getZ() + 0.5, yaw + 70, -28);
             }
             for (net.minecraft.world.level.block.Block fixture : new net.minecraft.world.level.block.Block[]{BackroomsMod.LIGHT_SWITCH, BackroomsMod.THERMOSTAT}) {
                 BlockPos fpos = server.computeOnServer(s -> {

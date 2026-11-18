@@ -270,7 +270,7 @@ momo/config/      MomoConfig
 momo/client/      MomoModel, MomoRenderer, MomoRenderState, MomoClient
 ```
 
-## Baseboards, outlets, light switches and thermostats
+## Baseboards, crown molding, outlets, light switches and thermostats
 
 Every wall that stands on the floor gets a **white baseboard** along its bottom (each
 wallpaper has a "with Baseboard" block that the generator uses for the lowest wall
@@ -282,6 +282,12 @@ wall. Both are indestructible like the rest.
 | | |
 |---|---|
 | ![](samples/48_outlet.jpg) | ![](samples/49_baseboards.jpg) |
+
+Every wall also gets a white **crown molding** where it meets the ceiling (fillet,
+cove and bead), running over doorways too: each wallpaper has a "with Crown Molding"
+block for the top block of every wall.
+
+![](samples/52_crown_molding.jpg)
 
 **Light switches** sit beside doorways at switch height. They work: flip one and every
 ceiling light within 7 blocks goes dark and stays dark until you flip it back (flickering

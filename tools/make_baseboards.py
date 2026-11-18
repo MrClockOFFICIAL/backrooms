@@ -123,3 +123,35 @@ a = np.asarray(im, float) * (1 + periodic_noise(rng, (H, W), 3) * 0.02)[..., Non
 a *= 1 - 0.05 * (np.arange(H) / H)[:, None, None]
 Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB").resize((256, 256), Image.LANCZOS).save(B + "thermostat.png", optimize=True)
 print("wrote", B + "thermostat.png")
+
+# ------------------------------------------------------------------ crown molding: the top 2.5/16 of each paper
+def crown_band(n):
+    h = int(round(n * 2.5 / 16))
+    t = np.arange(h) / h                                   # 0 at the ceiling, 1 at the bottom edge
+    prof = np.ones(h)
+    prof[t < 0.12] = 1.03                                  # flat fillet against the ceiling
+    cove = (t >= 0.14) & (t < 0.62)                        # the big concave cove: shadowed at the top, lit below
+    prof[cove] = 0.80 + 0.22 * ((t[cove] - 0.14) / 0.48) ** 0.7
+    prof[(t >= 0.12) & (t < 0.14)] = 0.78                  # crisp line under the fillet
+    prof[(t >= 0.62) & (t < 0.66)] = 0.82                  # step down to the bead
+    bead = (t >= 0.66) & (t < 0.84)
+    prof[bead] = 0.95 + 0.08 * np.sin((t[bead] - 0.66) / 0.18 * np.pi)
+    prof[(t >= 0.84) & (t < 0.9)] = 0.86                   # small cove under the bead
+    prof[t >= 0.9] = 0.99                                  # bottom fillet
+    base = np.array([250, 249, 243], float)
+    grain = periodic_noise(rng, (h, n), 0.6) * 0.01
+    img = base * (prof[:, None] + grain)[..., None]
+    return img, h
+
+
+for name in PAPERS:
+    paper = np.asarray(Image.open(B + name + ".png").convert("RGB"), float)
+    n = paper.shape[0]
+    band, h = crown_band(n)
+    out = paper.copy()
+    out[:h] = band
+    cl = max(2, n // 256)
+    out[h:h + cl] = out[h:h + cl] * 0.6 + np.array([210, 205, 190]) * 0.4     # caulk line
+    out[h + cl:h + 4 * cl] *= np.linspace(0.85, 1.0, 3 * cl)[:, None, None]  # the molding's shadow on the paper
+    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB").save(B + name + "_crown.png", optimize=True)
+    print("wrote", B + name + "_crown.png")
