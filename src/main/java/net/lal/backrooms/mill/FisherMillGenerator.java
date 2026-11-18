@@ -53,7 +53,8 @@ public final class FisherMillGenerator {
     public record Area(BlockPos door, boolean stuck, boolean asbestos, BlockPos min, BlockPos max) {}
 
     /** A built mill: its corner, and where its inside crawl hole is. */
-    public record Mill(BlockPos min, BlockPos max, BlockPos innerHole, int machines, int boards, int bulbs, int rooms, List<Area> areas) {}
+    public record Mill(BlockPos min, BlockPos max, BlockPos innerHole, int machines, int boards, int bulbs, int rooms, List<Area> areas,
+                       int stairRails, int stairwellTags) {}
 
     /** Test hook: the last mill built. */
     public static volatile Mill last;
@@ -62,7 +63,7 @@ public final class FisherMillGenerator {
     private final RandomSource r;
     private final int x0, y0, z0;
     private final boolean[][][] reserved = new boolean[W][FLOORS][D];
-    private int machines, boards, bulbs, rooms;
+    private int machines, boards, bulbs, rooms, rails, stairTags;
     private final List<Area> areas = new ArrayList<>();
 
     private FisherMillGenerator(ServerLevel level, RandomSource r, int x0, int y0, int z0) {
@@ -82,7 +83,7 @@ public final class FisherMillGenerator {
         g.build();
         BlockPos in = g.at(1, 1, D / 2);
         FisherMills.get(level).add(pos, facing, in, Direction.EAST, g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1));
-        last = new Mill(g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1), in, g.machines, g.boards, g.bulbs, g.rooms, List.copyOf(g.areas));
+        last = new Mill(g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1), in, g.machines, g.boards, g.bulbs, g.rooms, List.copyOf(g.areas), g.rails, g.stairTags);
         return last;
     }
 
@@ -126,6 +127,7 @@ public final class FisherMillGenerator {
             }
         }
         for (int f = 0; f < FLOORS; f++) area(f);
+        for (int f = 0; f < FLOORS; f++) stairwell(f);
         for (int f = 0; f < FLOORS; f++) {
             panels(f);
             wallThings(f);
@@ -199,8 +201,8 @@ public final class FisherMillGenerator {
     /** A flight of worn wooden stairs from floor {@code f} up to the next, two wide, with a pipe railing round the top. */
     private void stairs(int f, int xs, int zs) {
         int b = base(f);
-        BlockState step = BackroomsMod.MILL_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH);
-        BlockState under = BackroomsMod.MILL_PLANKS.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        BlockState step = BackroomsMod.MILL_CONCRETE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH);
+        BlockState under = BackroomsMod.MILL_CONCRETE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
         for (int k = 1; k <= FH; k++)
             for (int q = 0; q < 2; q++) {
                 int x = xs + q, z = zs + k - 1;
@@ -208,6 +210,14 @@ public final class FisherMillGenerator {
                 set(x, b + k, z, step);
                 for (int dy = k + 1; dy <= k + 3 && dy < FH * 2; dy++) set(x, b + dy, z, air);
             }
+        // yellow pipe handrails up both edges of the flight (going up south, the west edge is on the right)
+        BlockState rail = BackroomsMod.STAIR_RAIL.defaultBlockState().setValue(StairRailBlock.FACING, Direction.SOUTH);
+        for (int k = 1; k <= FH; k++)
+            for (int q = 0; q < 2; q++)
+                if (get(xs + q, b + k + 1, zs + k - 1).isAir()) {
+                    set(xs + q, b + k + 1, zs + k - 1, rail.setValue(StairRailBlock.RIGHT, q == 0));
+                    rails++;
+                }
         // keep the stairs and their landings clear of machinery
         for (int x = xs - 2; x <= xs + 3; x++)
             for (int z = zs - 3; z <= zs + FH + 2; z++) {
@@ -486,9 +496,9 @@ public final class FisherMillGenerator {
         BlockState s;
         if (dy == 1) s = BackroomsMod.MILL_CONCRETE_BASE.defaultBlockState();
         else if (dy == FH - 1) s = (allConcrete ? BackroomsMod.MILL_CONCRETE_TOP : BackroomsMod.MILL_BRICK_TOP).defaultBlockState();
-        else if (dy == 2 || allConcrete) s = r.nextFloat() < 0.025f ? BackroomsMod.MILL_GRAFFITI.get(4 + r.nextInt(2)).defaultBlockState()
+        else if (dy == 2 || allConcrete) s = r.nextFloat() < 0.025f ? concreteTag()
                 : BackroomsMod.MILL_CONCRETE.defaultBlockState();
-        else s = dy == 3 && r.nextFloat() < 0.025f ? BackroomsMod.MILL_GRAFFITI.get(r.nextInt(4)).defaultBlockState() : BackroomsMod.MILL_BRICK.defaultBlockState();
+        else s = dy == 3 && r.nextFloat() < 0.025f ? brickTag() : BackroomsMod.MILL_BRICK.defaultBlockState();
         set(x, b + dy, z, s);
     }
 
@@ -567,6 +577,59 @@ public final class FisherMillGenerator {
     private void reserveArea(int f) {
         for (int x = AX0; x <= AX1; x++) for (int z = AZ0; z <= AZ1; z++) reserved[x][f][z] = true;
         for (int x = AX1 + 1; x <= AX1 + 2; x++) for (int z = DOOR_Z - 3; z <= DOOR_Z + 2; z++) reserved[x][f][z] = true;
+        // the stairwell's walls and the way in
+        for (int x = AX1; x < W - 2; x++) reserved[x][f][HALL_Z - 1] = true;
+        for (int x = AX1 - 2; x <= AX1; x++) for (int z = HALL_Z; z <= HALL_Z + 2; z++) reserved[x][f][z] = true;
+    }
+
+    /**
+     * The stairwell, like the real one: walled in (on the open upper floors) with a framed
+     * doorway onto the floor, every wall thick with tags and throw-ups, sheets of corrugated
+     * metal, and pipes running up the walls.
+     */
+    private void stairwell(int f) {
+        int b = base(f);
+        if (f >= STORAGE_FLOORS)
+            for (int x = AX1; x < W - 2; x++)
+                for (int dy = 1; dy < FH; dy++) wallBlock(x, b, dy, HALL_Z - 1, true);
+        // the doorway from the floor: a lintel over it, trim round it
+        for (int z = HALL_Z - 1; z <= HALL_Z + 2; z++)
+            for (int dy = 1; dy < FH; dy++) {
+                boolean opening = z >= HALL_Z && dy <= 3;
+                if (opening) set(AX1, b + dy, z, Blocks.AIR.defaultBlockState());
+                else wallBlock(AX1, b, dy, z, true);
+            }
+        for (int z = HALL_Z; z <= HALL_Z + 2; z++) trim(AX1, b, z, Direction.Axis.X);
+        // graffiti and corrugated sheets on every wall facing into the stairwell
+        for (int x = AX1 + 1; x < W - 2; x++)
+            for (int z = HALL_Z; z < D - 2; z++)
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    int wx = x + d.getStepX(), wz = z + d.getStepZ();
+                    boolean onWall = wx == AX1 || wx == W - 2 || wz == HALL_Z - 1 || wz == D - 2;
+                    if (!onWall) continue;
+                    for (int dy = 1; dy < FH; dy++) {
+                        BlockState cur = get(wx, b + dy, wz);
+                        boolean concrete = cur.is(BackroomsMod.MILL_CONCRETE) || cur.is(BackroomsMod.MILL_CONCRETE_BASE) || cur.is(BackroomsMod.MILL_CONCRETE_TOP);
+                        boolean brick = cur.is(BackroomsMod.MILL_BRICK) || cur.is(BackroomsMod.MILL_BRICK_TOP);
+                        if (!concrete && !brick) continue;
+                        float t = r.nextFloat();
+                        if (wz == HALL_Z - 1 && dy <= 4 && t < 0.18f) {
+                            set(wx, b + dy, wz, BackroomsMod.MILL_CORRUGATED.get(r.nextInt(3)).defaultBlockState());
+                            stairTags++;
+                        } else if (dy <= 5 && t < 0.5f) {
+                            set(wx, b + dy, wz, concrete ? concreteTag() : brickTag());
+                            stairTags++;
+                        }
+                    }
+                }
+        // a concrete floor in the stairwell, not boards
+        for (int x = AX1 + 1; x < W - 2; x++)
+            for (int z = HALL_Z; z < D - 2; z++)
+                if (get(x, b, z).is(BackroomsMod.MILL_PLANKS)) set(x, b, z, BackroomsMod.MILL_CONCRETE.defaultBlockState());
+        // pipes up the walls in the corners
+        BlockState pipe = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        for (int[] c : new int[][]{{W - 3, HALL_Z}, {W - 3, D - 3}, {AX1 + 1, D - 3}})
+            for (int dy = 1; dy < FH; dy++) if (get(c[0], b + dy, c[1]).isAir()) set(c[0], b + dy, c[1], pipe);
     }
 
     /**
@@ -889,7 +952,16 @@ public final class FisherMillGenerator {
         }
         for (int x = 8; x <= W - 6; x += 6)
             for (int z = 9; z <= D - 8; z += 8)
-                if (r.nextFloat() < 0.3f) set(x, b + 1 + r.nextInt(3), z, tags.get(4 + r.nextInt(2)).defaultBlockState());
+                if (r.nextFloat() < 0.3f) set(x, b + 1 + r.nextInt(3), z, concreteTag());
+    }
+
+    /** A tag sprayed on concrete (any of the six styles), or on brick. */
+    private BlockState concreteTag() {
+        return BackroomsMod.MILL_GRAFFITI.get(4 + r.nextInt(6)).defaultBlockState();
+    }
+
+    private BlockState brickTag() {
+        return BackroomsMod.MILL_GRAFFITI.get(r.nextInt(4)).defaultBlockState();
     }
 
     /** A few bare bulbs hanging from the ceiling: the only real light. The rest is dark. */
