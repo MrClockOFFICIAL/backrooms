@@ -270,7 +270,7 @@ momo/config/      MomoConfig
 momo/client/      MomoModel, MomoRenderer, MomoRenderState, MomoClient
 ```
 
-## Baseboards and outlets
+## Baseboards, outlets, light switches and thermostats
 
 Every wall that stands on the floor gets a **white baseboard** along its bottom (each
 wallpaper has a "with Baseboard" block that the generator uses for the lowest wall
@@ -282,6 +282,16 @@ wall. Both are indestructible like the rest.
 | | |
 |---|---|
 | ![](samples/48_outlet.jpg) | ![](samples/49_baseboards.jpg) |
+
+**Light switches** sit beside doorways at switch height. They work: flip one and every
+ceiling light within 7 blocks goes dark and stays dark until you flip it back (flickering
+lights start flickering again). Momo and The Bacteria can still knock out the lights
+that are on. **Thermostats** are rare (a handful per section), a little higher up: press
+one and it tells you the temperature. It is always 72°F. Almost always.
+
+| | |
+|---|---|
+| ![](samples/50_light_switch.jpg) | ![](samples/51_thermostat.jpg) |
 
 ## Section themes
 

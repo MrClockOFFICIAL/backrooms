@@ -665,7 +665,7 @@ public final class BackroomsGenerator {
      */
     private static void placeOutlets(ServerLevel level, Layout L, int flags) {
         BlockState outlet = BackroomsMod.WALL_OUTLET.defaultBlockState();
-        java.util.Random r = new java.util.Random(L.origin.asLong() * 31 + System.nanoTime());
+        java.util.Random r = new java.util.Random(L.origin.asLong() * 31 + System.nanoTime());   // different every time
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         int y = L.origin.getY() + 1;
         List<BlockPos> placed = new ArrayList<>();
@@ -683,12 +683,59 @@ public final class BackroomsGenerator {
                     break;
                 }
             }
-        // outlets in a neighbouring section whose wall just became our doorway
+        placeSwitchesAndThermostats(level, L, flags, r, placed);
+        // fixtures in a neighbouring section whose wall just became our doorway
         for (int k = -1; k <= SIZE; k++)
-            for (int[] c : new int[][]{{-1, k}, {SIZE, k}, {k, -1}, {k, SIZE}}) {
-                p.set(L.origin.getX() + c[0], y, L.origin.getZ() + c[1]);
-                BlockState st = level.getBlockState(p);
-                if (st.is(BackroomsMod.WALL_OUTLET) && !st.canSurvive(level, p)) level.setBlock(p, Blocks.AIR.defaultBlockState(), flags);
+            for (int[] c : new int[][]{{-1, k}, {SIZE, k}, {k, -1}, {k, SIZE}})
+                for (int dy = 0; dy <= 1; dy++) {
+                    p.set(L.origin.getX() + c[0], y + dy, L.origin.getZ() + c[1]);
+                    BlockState st = level.getBlockState(p);
+                    if (WallFixtureBlock.isFixture(st) && !st.canSurvive(level, p)) level.setBlock(p, Blocks.AIR.defaultBlockState(), flags);
+                }
+    }
+
+    /** About one doorway side in this many gets a light switch; about one wall spot in this many a thermostat. */
+    private static final int SWITCH_RARITY = 6, THERMOSTAT_RARITY = 1500;
+
+    /**
+     * Light switches go at switch height beside an opening in the wall they're on (the
+     * side of a doorway); thermostats, rarely, anywhere along a wall a little higher up.
+     * Neither goes right above an outlet, and none crowd each other.
+     */
+    private static void placeSwitchesAndThermostats(ServerLevel level, Layout L, int flags, java.util.Random r, List<BlockPos> outlets) {
+        BlockState sw = BackroomsMod.LIGHT_SWITCH.defaultBlockState(), th = BackroomsMod.THERMOSTAT.defaultBlockState();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int y = L.origin.getY() + 1;
+        List<BlockPos> switches = new ArrayList<>(), thermostats = new ArrayList<>();
+        for (int x = 1; x < SIZE - 1; x++)
+            for (int z = 1; z < SIZE - 1; z++) {
+                p.set(L.origin.getX() + x, y, L.origin.getZ() + z);
+                if (!level.getBlockState(p).isAir() || !level.getBlockState(p.above()).isAir()
+                        || !level.getBlockState(p.below()).is(BackroomsMod.LEVEL0_CARPET)) continue;
+                BlockPos foot = p.immutable(), at = foot.above();
+                if (outlets.contains(foot)) continue;
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    if (!BackroomsMod.isWallpaper(level.getBlockState(at.relative(d)))
+                            || !BackroomsMod.isWallpaper(level.getBlockState(foot.relative(d)))) continue;
+                    // a doorway right beside us in this same wall?
+                    boolean besideDoor = false;
+                    for (Direction side : new Direction[]{d.getClockWise(), d.getCounterClockWise()}) {
+                        BlockPos next = foot.relative(side);
+                        if (level.getBlockState(next).isAir() && level.getBlockState(next.relative(d)).isAir()
+                                && level.getBlockState(next.relative(d).above()).isAir()) besideDoor = true;
+                    }
+                    if (besideDoor && r.nextInt(SWITCH_RARITY) == 0 && switches.stream().noneMatch(q -> q.distManhattan(at) < 12)) {
+                        level.setBlock(at, sw.setValue(WallFixtureBlock.FACING, d.getOpposite()), flags);
+                        switches.add(at);
+                        break;
+                    }
+                    if (!besideDoor && r.nextInt(THERMOSTAT_RARITY) == 0 && thermostats.stream().noneMatch(q -> q.distManhattan(at) < 40)
+                            && switches.stream().noneMatch(q -> q.distManhattan(at) < 3)) {
+                        level.setBlock(at, th.setValue(WallFixtureBlock.FACING, d.getOpposite()), flags);
+                        thermostats.add(at);
+                        break;
+                    }
+                }
             }
     }
 

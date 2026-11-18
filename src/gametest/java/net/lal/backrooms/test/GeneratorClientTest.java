@@ -121,6 +121,66 @@ public class GeneratorClientTest implements FabricClientGameTest {
             check(trim[2] >= 15 && trim[2] <= 400, "outlet count off: " + trim[2]);
             check(trim[3] == 0, trim[3] + " outlets not attached to a wall");
 
+            // light switches beside doorways and the odd thermostat, at their own heights, all on walls
+            int[] fx = server.computeOnServer(s -> {
+                var level = s.overworld();
+                int sw = 0, th = 0, loose = 0;
+                for (int x = a.origin.getX() - 1; x <= a.origin.getX() + T + 1; x++)
+                    for (int z = a.origin.getZ() - 1; z <= a.origin.getZ() + T + 1; z++) {
+                        BlockPos q = new BlockPos(x, FLOOR + 2, z);
+                        BlockState st = level.getBlockState(q);
+                        if (st.is(BackroomsMod.LIGHT_SWITCH)) sw++;
+                        else if (st.is(BackroomsMod.THERMOSTAT)) th++;
+                        else continue;
+                        if (!st.canSurvive(level, q)) loose++;
+                    }
+                return new int[]{sw, th, loose};
+            });
+            System.out.println("[backrooms-test] section A fixtures: " + fx[0] + " light switches, " + fx[1] + " thermostats (" + fx[2] + " not on a wall)");
+            check(fx[0] >= 20 && fx[0] <= 300, "light switch count off: " + fx[0]);
+            check(fx[1] >= 1 && fx[1] <= 40, "thermostat count off: " + fx[1]);
+            check(fx[2] == 0, fx[2] + " switches/thermostats not on a wall");
+
+            // flip a real switch: the room goes dark and stays dark, then comes back
+            BlockPos lightSwitch = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(a.spawn.offset(-80, 1, -80), a.spawn.offset(80, 1, 80))) {
+                    BlockPos at = new BlockPos(q.getX(), FLOOR + 2, q.getZ());
+                    if (s.overworld().getBlockState(at).is(BackroomsMod.LIGHT_SWITCH)) {
+                        int lights = 0;
+                        for (BlockPos l : BlockPos.betweenClosed(at.offset(-7, 0, -7), at.offset(7, 13, 7)))
+                            if (net.lal.backrooms.LightPanelBlock.isSwitchable(s.overworld().getBlockState(l))) lights++;
+                        if (lights >= 2) return at.immutable();
+                    }
+                }
+                return null;
+            });
+            check(lightSwitch != null, "no light switch with lights around it");
+            java.util.function.Function<net.minecraft.server.MinecraftServer, int[]> litCount = s -> {
+                int lit = 0, total = 0;
+                for (BlockPos l : BlockPos.betweenClosed(lightSwitch.offset(-7, 0, -7), lightSwitch.offset(7, 13, 7))) {
+                    BlockState st = s.overworld().getBlockState(l);
+                    if (!net.lal.backrooms.LightPanelBlock.isSwitchable(st)) continue;
+                    total++;
+                    if (st.getValue(net.lal.backrooms.LightPanelBlock.LIT)) lit++;
+                }
+                return new int[]{lit, total};
+            };
+            java.util.function.Consumer<net.minecraft.server.MinecraftServer> flip = s -> {
+                var level = s.overworld();
+                level.getBlockState(lightSwitch).useWithoutItem(level, s.getPlayerList().getPlayers().getFirst(),
+                        new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(lightSwitch), Direction.UP, lightSwitch, false));
+            };
+            server.runOnServer(flip::accept);
+            ctx.waitTicks(200);                                  // long enough for any flicker or restore tick to have fired
+            int[] off = server.computeOnServer(litCount::apply);
+            server.runOnServer(flip::accept);
+            ctx.waitTicks(5);
+            int[] on = server.computeOnServer(litCount::apply);
+            boolean upAgain = server.computeOnServer(s -> s.overworld().getBlockState(lightSwitch).getValue(net.lal.backrooms.LightSwitchBlock.ON));
+            System.out.println("[backrooms-test] light switch: off -> " + off[0] + " of " + off[1] + " lights lit after 10 s; on again -> " + on[0] + " lit");
+            check(off[0] == 0, "lights came back on by themselves while switched off: " + off[0]);
+            check(on[0] >= off[1] / 2 && upAgain, "switching back on did not restore the lights");
+
             // ---- photos
             ctx.getInput().pressKey(o -> o.keyToggleGui);
             int fy = FLOOR + 1;
@@ -144,6 +204,25 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 float yaw = f.getOpposite().toYRot();
                 shoot(ctx, sp, server, "48_outlet", stand.getX() + 0.5, fy, stand.getZ() + 0.5, yaw, 38);
                 shoot(ctx, sp, server, "49_baseboards", stand.getX() + 0.5, fy, stand.getZ() + 0.5, yaw + 70, 18);
+            }
+            for (net.minecraft.world.level.block.Block fixture : new net.minecraft.world.level.block.Block[]{BackroomsMod.LIGHT_SWITCH, BackroomsMod.THERMOSTAT}) {
+                BlockPos fpos = server.computeOnServer(s -> {
+                    BlockPos best = null;
+                    for (BlockPos q : BlockPos.betweenClosed(a.origin.offset(1, 0, 1), a.origin.offset(T - 1, 0, T - 1))) {
+                        BlockPos at = new BlockPos(q.getX(), FLOOR + 2, q.getZ());
+                        BlockState st = s.overworld().getBlockState(at);
+                        if (!st.is(fixture)) continue;
+                        BlockPos stand = at.relative(st.getValue(net.lal.backrooms.WallFixtureBlock.FACING), 2).below();
+                        if (!s.overworld().getBlockState(stand).isAir() || !s.overworld().getBlockState(stand.above()).isAir()) continue;
+                        if (best == null || at.distManhattan(a.spawn) < best.distManhattan(a.spawn)) best = at.immutable();
+                    }
+                    return best;
+                });
+                if (fpos == null) continue;
+                Direction f = server.computeOnServer(s -> s.overworld().getBlockState(fpos).getValue(net.lal.backrooms.WallFixtureBlock.FACING));
+                BlockPos stand = fpos.relative(f, 2).below();
+                shoot(ctx, sp, server, fixture == BackroomsMod.LIGHT_SWITCH ? "50_light_switch" : "51_thermostat",
+                        stand.getX() + 0.5, fy, stand.getZ() + 0.5, f.getOpposite().toYRot(), 12);
             }
             BlockPos ab = findOpening(server, T * 2, true, 0, T);
             if (ab != null) {

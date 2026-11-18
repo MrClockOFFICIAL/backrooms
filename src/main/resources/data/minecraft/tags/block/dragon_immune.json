@@ -28,6 +28,8 @@
     "backrooms:level0_wallpaper_floral_stripe_baseboard",
     "backrooms:level0_wallpaper_grasscloth_baseboard",
     "backrooms:level0_wallpaper_damask_baseboard",
-    "backrooms:wall_outlet"
+    "backrooms:wall_outlet",
+    "backrooms:light_switch",
+    "backrooms:thermostat"
   ]
 }
