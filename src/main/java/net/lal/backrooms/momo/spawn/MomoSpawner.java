@@ -44,7 +44,8 @@ public final class MomoSpawner {
             boolean comebackCheck = now % 20 == 0;
             boolean rollCheck = (now + (player.getUUID().hashCode() & 0x7fff)) % interval == 0;
             if (!comebackCheck && !rollCheck) continue;
-            if (player.isSpectator() || !player.isAlive() || !inBackrooms(level, player)) continue;
+            boolean mill = net.lal.backrooms.mill.FisherMills.inMill(level, player);
+            if (player.isSpectator() || !player.isAlive() || !(mill || inBackrooms(level, player))) continue;
             EncounterTracker tracker = EncounterTracker.get(level);
 
             if (comebackCheck) {
@@ -52,16 +53,19 @@ public final class MomoSpawner {
                 if (c != null && hasRoomFor(level, player) && spawnMomo(level, player, c.state(), false) != null)
                     tracker.clearComeback(player.getUUID());
             }
-            if (rollCheck) roll(level, player, tracker, now, level.getRandom());
+            if (rollCheck) roll(level, player, tracker, now, level.getRandom(), mill);
         }
     }
 
-    private static void roll(ServerLevel level, ServerPlayer player, EncounterTracker tracker, long now, RandomSource r) {
+    /** In the Fisher Mill she's a bit more likely to turn up than in the backrooms. */
+    public static final double MILL_CHANCE = 1.35;
+
+    private static void roll(ServerLevel level, ServerPlayer player, EncounterTracker tracker, long now, RandomSource r, boolean mill) {
         MomoConfig cfg = MomoConfig.get();
         int connected = connectedSections(level, player);
-        if (connected < cfg.minConnectedSections) return;
+        if (!mill && connected < cfg.minConnectedSections) return;
         // prefers large, interconnected backrooms: up to 1.5x as likely deep inside a big area
-        double chance = cfg.spawnChance * Math.min(1.5, 0.6 + 0.15 * connected);
+        double chance = mill ? cfg.spawnChance * MILL_CHANCE : cfg.spawnChance * Math.min(1.5, 0.6 + 0.15 * connected);
         if (r.nextDouble() >= chance) return;
         EncounterTracker.Record rec = tracker.get(player.getUUID());
         if (tracker.hasComeback(player.getUUID())) return;
@@ -86,6 +90,28 @@ public final class MomoSpawner {
         int n = 0;
         for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if (tiles.has(tx + dx, tz + dz)) n++;
         return n;
+    }
+
+    /**
+     * The mill is one big open floor with few hallways or doorways to lurk in: somewhere on
+     * the player's floor 18-40 blocks off, out of view if possible, else at least far off.
+     */
+    private static BlockPos millSpot(ServerLevel level, ServerPlayer player, RandomSource r) {
+        var mills = net.lal.backrooms.mill.FisherMills.get(level);
+        BlockPos far = null;
+        for (int i = 0; i < 80; i++) {
+            double a = r.nextDouble() * Math.PI * 2, d = 18 + r.nextDouble() * 22;
+            BlockPos p = BlockPos.containing(player.getX() + Math.cos(a) * d, player.getY(), player.getZ() + Math.sin(a) * d);
+            if (!mills.inside(p.getX() + 0.5, p.getY(), p.getZ() + 0.5)) continue;
+            if (!level.getBlockState(p.below()).isSolidRender()) continue;
+            if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()
+                    || !level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()
+                    || !level.getBlockState(p.above(2)).getCollisionShape(level, p.above(2)).isEmpty()) continue;
+            Vec3 c = Vec3.atBottomCenterOf(p);
+            if (!PlayerObservation.inView(player, c.add(0, 1.35, 0), 64)) return p;
+            if (far == null && c.distanceTo(player.position()) >= 28) far = p;
+        }
+        return far;
     }
 
     /** At most {@code maxActiveMomo} in the level, and never two for the same player. */
@@ -124,6 +150,7 @@ public final class MomoSpawner {
             at = LurkPointFinder.find(level, player, player.position(), Math.max(cfg.minSpawnDistance, 18), 30,
                     LurkPointFinder.Visibility.HIDDEN, null, r);
         }
+        if (at == null && net.lal.backrooms.mill.FisherMills.inMill(level, player)) at = millSpot(level, player, r);
         if (at == null) return null;
         Vec3 pos = Vec3.atBottomCenterOf(at);
         if (pos.distanceTo(player.position()) < cfg.minSpawnDistance) return null;
@@ -146,6 +173,7 @@ public final class MomoSpawner {
         RandomSource r = level.getRandom();
         BlockPos at = LurkPointFinder.hallwayEnd(level, player, 26, 45, r);
         if (at == null) at = LurkPointFinder.find(level, player, player.position(), 24, 40, LurkPointFinder.Visibility.PEEK, null, r);
+        if (at == null && net.lal.backrooms.mill.FisherMills.inMill(level, player)) at = millSpot(level, player, r);
         if (at == null) return null;
         Vec3 pos = Vec3.atBottomCenterOf(at);
         if (PlayerObservation.inView(player, pos.add(0, 1.35, 0), 30)) return null;

@@ -446,6 +446,36 @@ the biome.
 New blocks (all indestructible): Pool Tile (+ stairs, slab), Dark Pool Tile (+ stairs,
 slab), Pool Light (flush panel), Pool Lamp and Dark Pool Lamp (hanging globes).
 
+## The Fisher Mill
+
+A dark, abandoned 1940s flour mill on the other side of a Level 0 wall. Build a
+**Fisher Mill Generator** into a wall at floor level and right-click it while facing it: the
+wall caves in to a low **crawl hole**, and the mill is built out of sight (about 70 blocks
+above). Right-click the hole to crawl through (a moment of darkness and gravel, then you're
+inside); the hole inside the mill's west wall takes you back to where you were standing.
+
+- 3 floors, 42 x 66 blocks: brick and concrete walls, a concrete grid of columns and beams,
+  plank upper floors with holes railed off by old pipe, two stairs, a small office.
+- Interior only and very dark. A dozen dim hanging bulbs make the only lit patches (97% of the
+  air is at block light 3 or less); every window is boarded with **plywood**, a thin
+  (3-pixel) indestructible board that keeps the daylight out.
+- Rusted, seized machinery, all custom blocks that do nothing but clank: roller mills,
+  blowers, sifters, gearboxes, tanks, hoppers and control panels, plus rusted pipes and
+  ducts. Debris, grit and old flour on the floors.
+- Graffiti on the walls: made-up tags only (FSHR, DUST, RUST, ZEPH, KAYO...).
+- Only Momo comes here, and she's about 1.35x as likely to turn up as in Level 0 (she uses
+  the open floor when there are no hallways to lurk in). The Bacteria never spawn in the mill.
+
+| | |
+|---|---|
+| ![](samples/120_mill_crawl_hole_level0.jpg) | ![](samples/121_mill_inside_dark.jpg) |
+| ![](samples/122_mill_inside_ground_floor.jpg) | ![](samples/124_mill_second_floor.jpg) |
+| ![](samples/125_mill_top_floor.jpg) | ![](samples/126_mill_machine_closeup.jpg) |
+
+![](samples/127_mill_machines_lineup.jpg)
+
+(The inside photos besides the first are taken with night vision.)
+
 ## The Bacteria
 
 A 3-block-tall, glossy black lumpy mass on four long tangled stilt legs with claws,

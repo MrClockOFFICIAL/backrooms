@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/plywood"
+  },
+  "facing=east": {
+   "model": "backrooms:block/plywood",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/plywood",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/plywood",
+   "y": 270
+  }
+ }
+}

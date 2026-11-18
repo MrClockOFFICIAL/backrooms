@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "backrooms:block/rusted_pipe"
+  },
+  "axis=x": {
+   "model": "backrooms:block/rusted_pipe",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z": {
+   "model": "backrooms:block/rusted_pipe",
+   "x": 90
+  }
+ }
+}
