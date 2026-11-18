@@ -101,6 +101,10 @@ public final class BackroomsMod implements ModInitializer {
                     p -> new DoorFrameBlock(p, i), indestructible(MapColor.SAND, SoundType.WOOL)))
             .toList();
 
+    /** Damp, stained concrete lining the shafts of the pitfalls. */
+    public static final Block PITFALL_WALL = register("pitfall_wall", Block::new,
+            indestructible(MapColor.COLOR_GRAY, SoundType.STONE));
+
     /** A wall outlet, found now and then low on Level 0's walls. */
     public static final Block WALL_OUTLET = register("wall_outlet", OutletBlock::new,
             indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
@@ -193,7 +197,7 @@ public final class BackroomsMod implements ModInitializer {
             BASEBOARDS.get(0), BASEBOARDS.get(1), BASEBOARDS.get(2), BASEBOARDS.get(3), BASEBOARDS.get(4), BASEBOARDS.get(5),
             CROWNS.get(0), CROWNS.get(1), CROWNS.get(2), CROWNS.get(3), CROWNS.get(4), CROWNS.get(5),
             DOOR_FRAMES.get(0), DOOR_FRAMES.get(1), DOOR_FRAMES.get(2), DOOR_FRAMES.get(3), DOOR_FRAMES.get(4), DOOR_FRAMES.get(5),
-            WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
+            PITFALL_WALL, WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
             POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOLROOMS_GENERATOR};
 

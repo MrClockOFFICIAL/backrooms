@@ -171,3 +171,13 @@ print("wrote", B + "door_casing.png")
 lining = np.array([246, 245, 238], float) * (1 + periodic_noise(rng, (n, n), 1.5) * 0.01)[..., None]
 Image.fromarray(np.clip(lining, 0, 255).astype(np.uint8), "RGB").save(B + "door_lining.png", optimize=True)
 print("wrote", B + "door_lining.png")
+
+# ------------------------------------------------------------------ pitfall wall: damp, stained concrete
+n = 256
+base = 62 + periodic_noise(rng, (n, n), 4) * 9 + periodic_noise(rng, (n, n), 0.8) * 5
+streaks = np.clip(np.repeat(periodic_noise(rng, (n // 8, n), 1.2), 8, axis=0), 0, None) * 10   # water stains running down
+pores = (periodic_noise(rng, (n, n), 0.35) > 1.8) * 18
+tone = base - streaks - pores
+img = np.stack([tone, tone * 0.98, tone * 0.93], -1)
+Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB").save(B + "pitfall_wall.png", optimize=True)
+print("wrote", B + "pitfall_wall.png")
