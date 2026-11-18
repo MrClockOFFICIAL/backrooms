@@ -20,15 +20,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class StairRailBlock extends HorizontalDirectionalBlock {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty RIGHT =
             net.minecraft.world.level.block.state.properties.BooleanProperty.create("right");
+    /** The top piece of the flight: the rail stops at this post, where it meets the guard rail. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty TOP =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("top");
 
     public StairRailBlock(BlockBehaviour.Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(RIGHT, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(RIGHT, false).setValue(TOP, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, RIGHT);
+        builder.add(FACING, RIGHT, TOP);
     }
 
     @Override

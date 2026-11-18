@@ -688,5 +688,85 @@
         "attenuation_distance": 32
       }
     ]
+  },
+  "ambient.backrooms.mill": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/mill_loop",
+        "volume": 1.0,
+        "stream": true
+      }
+    ]
+  },
+  "ambient.backrooms.mill.creak": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/mill_creak1",
+        "volume": 0.55
+      },
+      {
+        "name": "backrooms:ambience/mill_creak2",
+        "volume": 0.55
+      },
+      {
+        "name": "backrooms:ambience/mill_creak3",
+        "volume": 0.55
+      },
+      {
+        "name": "backrooms:ambience/mill_creak4",
+        "volume": 0.55
+      },
+      {
+        "name": "backrooms:ambience/mill_creak5",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.backrooms.mill.creak"
+  },
+  "ambient.backrooms.mill.bang": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/mill_bang1",
+        "volume": 0.7
+      },
+      {
+        "name": "backrooms:ambience/mill_bang2",
+        "volume": 0.7
+      },
+      {
+        "name": "backrooms:ambience/mill_bang3",
+        "volume": 0.7
+      },
+      {
+        "name": "backrooms:ambience/mill_bang4",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.backrooms.mill.bang"
+  },
+  "ambient.backrooms.mill.creepy": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/mill_creepy1",
+        "volume": 0.6
+      },
+      {
+        "name": "backrooms:ambience/mill_creepy2",
+        "volume": 0.6
+      },
+      {
+        "name": "backrooms:ambience/mill_creepy3",
+        "volume": 0.6
+      },
+      {
+        "name": "backrooms:ambience/mill_creepy4",
+        "volume": 0.6
+      },
+      {
+        "name": "backrooms:ambience/mill_creepy5",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.backrooms.mill.creepy"
   }
 }

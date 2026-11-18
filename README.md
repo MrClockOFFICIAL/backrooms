@@ -474,9 +474,9 @@ inside); the hole inside the mill's west wall takes you back to where you were s
   start/stop button stations, wall shelves, the odd calendar (MARCH 1949).
 - **The stairwell** (from photos of the real one): walled in, with a framed doorway onto each
   floor, worn concrete flights and landings, yellow-painted pipe handrails sloping up both
-  sides of every flight, pipes running up the walls, and the walls covered in tags,
-  hand-styles and bubble-letter throw-ups (all made-up words) and sheets of tagged
-  corrugated metal.
+  sides of every flight (they run up into the guard rail round the opening at the top),
+  pipes running up the walls, and the walls covered in bubble-letter throw-ups (all
+  made-up words) and sheets of tagged corrugated metal.
 - **Two stairwells.** Besides the one in the south-east corner, a second stairwell runs the
   whole height of the mill in the north-west corner (same concrete flights and yellow
   handrails, the posts running up to the rail). Its landings each have a sliding door, and
@@ -497,7 +497,8 @@ inside); the hole inside the mill's west wall takes you back to where you were s
 - About 3000 pieces of rusted, seized machinery, furniture and junk, 37 kinds, all custom
   blocks. Using them clanks (or creaks), and they tell you so ("The clock stopped at 4:17.",
   "The tyres are flat and the controls are rusted solid.").
-- Graffiti on the walls: made-up tags only (FSHR, DUST, RUST, ZEPH, KAYO...).
+- Graffiti on the walls: fat bubble-letter throw-ups (rounded, outlined, with a 3D shadow,
+  shine and drips) in made-up words only (FSHR, DUST, RUST, ZEPH, KAYO, SOKO, VEXA...).
 - Only Momo comes here (about 1.35x as likely as in Level 0). The Bacteria never spawn here.
 - The test walks six mills from the crawl hole: every floor reachable, and nearly all of
   each floor; opens every door, checks the rusted ones won't, and stands in an asbestos area
@@ -569,9 +570,16 @@ or `/summon backrooms:bacteria ~ ~ ~ {Variant:2}` (0-4 in the table's order).
   a pressure swell, a groan in the walls, a second hum that stops dead).
 * **Poolrooms:** a deep, heavy, near-silent wash with cavernous reverb, water
   lapping against tile and slow ethereal drones, plus drips and sloshes echoing far off.
+* **The Fisher Mill:** desolate. A very quiet loop of empty-building room tone and wind
+  rushing faintly through the gaps round the boarded windows (now and then it whistles);
+  creaks of wood, beams and rusted hinges every 15-40 seconds; something dropping every
+  minute or three (a thud and a clank, a pipe bouncing and rolling away, a distant crash,
+  a sheet of metal falling flat); and rarely, every 3-8 minutes, something worse: the frame
+  groaning, chains shifting, footsteps a few floors up that stop, a moan in the ducts, a
+  sliding door grinding along its rail somewhere.
 
 Ambience fades between levels as you walk. All sounds are synthesised by
-`tools/make_ambience.py` and `tools/make_bacteria.py`.
+`tools/make_ambience.py`, `tools/make_mill_sounds.py` and `tools/make_bacteria.py`.
 
 ## Textures
 

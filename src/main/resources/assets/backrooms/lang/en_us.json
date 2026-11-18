@@ -190,5 +190,9 @@
  "block.backrooms.mill_corrugated_tagged_1": "Tagged Sheet Metal (1)",
  "block.backrooms.mill_corrugated_tagged_2": "Tagged Sheet Metal (2)",
  "block.backrooms.mill_concrete_stairs": "Worn Concrete Stairs",
- "block.backrooms.mill_stair_rail": "Stair Handrail"
+ "block.backrooms.mill_stair_rail": "Stair Handrail",
+ "subtitles.backrooms.mill.creak": "Something creaks",
+ "subtitles.backrooms.mill.bang": "Something falls",
+ "subtitles.backrooms.mill.creepy": "Something in the mill",
+ "block.backrooms.mill_guard_rail": "Guard Rail"
 }

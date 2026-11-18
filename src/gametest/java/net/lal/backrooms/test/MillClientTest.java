@@ -342,10 +342,19 @@ public class MillClientTest implements FabricClientGameTest {
             for (int k = 0; k < 5; k++) {
                 server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d backrooms:mill_concrete_stairs[facing=south]", rx, sy + k, rz + k));
                 for (int u = 0; u < k; u++) server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d backrooms:mill_concrete", rx, sy + u, rz + k));
-                server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d backrooms:mill_stair_rail[facing=south,right=false]", rx, sy + k + 1, rz + k));
+                server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d backrooms:mill_stair_rail[facing=south,right=true,top=%s]",
+                        rx, sy + k + 1, rz + k, k == 4 ? "true" : "false"));
             }
+            // the floor above alongside the top of the flight, with the guard rail on its edge
+            for (int z = rz + 2; z <= rz + 4; z++) {
+                server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d backrooms:mill_concrete", rx - 1, sy + 4, z));
+                server.runCommand(String.format(Locale.ROOT, "setblock %d %d %d backrooms:mill_guard_rail[facing=east]", rx - 1, sy + 5, z));
+            }
+            server.runCommand(String.format(Locale.ROOT, "fill %d %d %d %d %d %d backrooms:mill_concrete", rx - 1, sy + 4, rz + 5, rx, sy + 4, rz + 7));
             look(ctx, server, rx + 5.5, sy + 2, rz + 2.5, new Vec3(rx + 0.5, sy + 3, rz + 2.5));
             snap(ctx, sp, "mill_stair_rail_side");
+            look(ctx, server, rx + 3.5, sy + 6, rz + 8.5, new Vec3(rx + 0.2, sy + 5.5, rz + 3.5));
+            snap(ctx, sp, "mill_stair_rail_top");
 
             // the four door sheets side by side: bare, and three coats of graffiti
             int dz0 = sz + 12;
