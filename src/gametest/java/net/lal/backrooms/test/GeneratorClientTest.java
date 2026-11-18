@@ -16,7 +16,6 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.lal.backrooms.BackroomsGenerator;
 import net.lal.backrooms.BackroomsGenerator.Layout;
-import net.lal.backrooms.BackroomsGenerator.Room;
 import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.BackroomsTiles;
 import net.minecraft.core.BlockPos;
@@ -305,19 +304,23 @@ public class GeneratorClientTest implements FabricClientGameTest {
             }
             BlockPos bc = findOpening(server, T, false, 2 * T, 3 * T);
             if (bc != null) shoot(ctx, sp, server, "44_through_b_into_c", bc.getX() + 0.5, fy, bc.getZ() - 3.5, 0, 4);
-            for (Room room : d.rooms)
-                if (room.style() == BackroomsGenerator.Style.TALL_HALL) {
-                    int x = d.origin.getX() + room.i0() * BackroomsGenerator.PITCH + 1;
-                    int z = d.origin.getZ() + room.j0() * BackroomsGenerator.PITCH + 1;
-                    shoot(ctx, sp, server, "45_tall_hall", x + 0.5, fy, z + 0.5, -45, -20);
-                }
             shoot(ctx, sp, server, "46_section_d_start", d.spawn.getX() + 0.5, fy, d.spawn.getZ() + 0.5, 180, 4);
-            for (Room room : d.rooms)
-                if (room.i1() > room.i0() && room.j1() > room.j0() && d.height[room.i0()][room.j0()] == BackroomsGenerator.HIGH) {
-                    int x = d.origin.getX() + room.i0() * BackroomsGenerator.PITCH + 1;
-                    int z = d.origin.getZ() + room.j0() * BackroomsGenerator.PITCH + 1;
-                    shoot(ctx, sp, server, "47_high_ceiling_room", x + 0.5, fy, z + 0.5, -45, -12);
-                    break;
+            // one view into each kind of district, from inside its corner looking across it
+            java.util.Set<BackroomsGenerator.Kind> shot = java.util.EnumSet.noneOf(BackroomsGenerator.Kind.class);
+            int n = 60;
+            for (Layout lay : new Layout[]{d, a, b, c})
+                for (var dist : lay.districts) {
+                    if (shot.contains(dist.kind())) continue;
+                    int[] spot = null;
+                    for (int q = 1; q < 6 && spot == null; q++)
+                        for (int x = dist.x0(); x <= dist.x0() + q && spot == null; x++)
+                            for (int z = dist.z0(); z <= dist.z0() + q && spot == null; z++)
+                                if (lay.airTop[x][z] >= 2 && lay.airTop[x][z] == lay.ceil[x][z]) spot = new int[]{x, z};
+                    if (spot == null) continue;
+                    shot.add(dist.kind());
+                    float pitch = dist.height() >= BackroomsGenerator.HIGH ? -18 : 6;
+                    shoot(ctx, sp, server, (n++) + "_district_" + dist.kind().name().toLowerCase(),
+                            lay.origin.getX() + spot[0] + 0.5, fy, lay.origin.getZ() + spot[1] + 0.5, -45, pitch);
                 }
             ctx.getInput().pressKey(o -> o.keyToggleGui);
         }
@@ -451,48 +454,42 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
     // ---------------------------------------------------------------- layout checks
 
-    /** Plan many sections and check every open cell is reachable from the spawn. */
+    /** Plan many sections and check every open column is reachable from the spawn. */
     private static void checkLayouts() {
-        int seeds = 150, tall = 0, highRooms = 0;
-        int[] styleCount = new int[BackroomsGenerator.Style.values().length];
-        int[] paperCells = new int[BackroomsMod.WALLPAPERS.size()];
+        int seeds = 150, tall = 0, high = 0, hallways = 0;
+        int[] kindCount = new int[BackroomsGenerator.Kind.values().length];
         java.util.Map<String, Integer> themeCount = new java.util.TreeMap<>();
         for (int seed = 0; seed < seeds; seed++) {
             int c = BackroomsGenerator.CELLS / 2;
             Layout L = BackroomsGenerator.plan(RandomSource.create(seed), false, c, c);
-            for (Room room : L.rooms) styleCount[room.style().ordinal()]++;
-            long halls = L.rooms.stream().filter(rm -> rm.style() == BackroomsGenerator.Style.TALL_HALL).count();
+            for (var d : L.districts) {
+                kindCount[d.kind().ordinal()]++;
+                if (d.height() == BackroomsGenerator.HIGH) high++;
+            }
+            long halls = L.districts.stream().filter(d -> d.kind() == BackroomsGenerator.Kind.TALL_HALL).count();
             check(halls >= 1, "seed " + seed + ": no 12-high hall");
             tall += halls;
+            hallways += L.hallways.size();
             java.util.Set<Integer> papers = new java.util.HashSet<>();
-            for (int i = 0; i < BackroomsGenerator.CELLS; i++)
-                for (int j = 0; j < BackroomsGenerator.CELLS; j++) {
-                    if (L.height[i][j] == BackroomsGenerator.HIGH) highRooms++;
-                    paperCells[L.cellPaper[i][j]]++;
-                    papers.add(L.cellPaper[i][j]);
-                }
+            for (int[] row : L.cellPaper) for (int v : row) papers.add(v);
             check(papers.size() == 1 && papers.contains(L.theme.paper()), "seed " + seed + ": section not papered in its theme's wallpaper");
             themeCount.merge(L.theme.name(), 1, Integer::sum);
-            int pct = reachablePercent(L, c);
-            if (pct < 100) throw new AssertionError("seed " + seed + ": only " + pct + "% of cells reachable");
+            int pct = reachablePercent(L, c * BackroomsGenerator.PITCH + 2);
+            if (pct < 100) throw new AssertionError("seed " + seed + ": only " + pct + "% of open floor reachable");
+            if (seed < 3) writePlan(L, Path.of("screenshots", "38_plan_seed" + seed + ".png"));
         }
         StringBuilder sb = new StringBuilder();
-        for (var st : BackroomsGenerator.Style.values())
-            sb.append(st.name().toLowerCase()).append('=').append(styleCount[st.ordinal()]).append(' ');
-        StringBuilder pp = new StringBuilder();
-        for (int k = 0; k < paperCells.length; k++)
-            pp.append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(BackroomsMod.WALLPAPERS.get(k)).getPath().replace("level0_wallpaper", "paper")).append('=')
-                    .append(100 * paperCells[k] / (seeds * BackroomsGenerator.CELLS * BackroomsGenerator.CELLS)).append("% ");
-        System.out.println("[backrooms-test] " + seeds + " layouts (201x201): all cells reachable in every one; 12-high halls: "
-                + tall + " (every section has at least one); 7-high cells per section: " + highRooms / seeds
-                + "; rooms by style: " + sb.toString().trim() + "; sections by theme: " + themeCount);
+        for (var k : BackroomsGenerator.Kind.values())
+            sb.append(k.name().toLowerCase()).append('=').append(kindCount[k.ordinal()]).append(' ');
+        System.out.println("[backrooms-test] " + seeds + " layouts (201x201): all open floor reachable in every one; 12-high halls: "
+                + tall + " (every section has at least one); 7-high districts: " + high + "; long hallways: " + hallways
+                + "; districts by kind: " + sb.toString().trim() + "; sections by theme: " + themeCount);
     }
 
-    /** Walkable = at least 2 air above the floor. Counts cells reached by flood fill from the spawn cell. */
-    private static int reachablePercent(Layout L, int spawnCell) {
-        int S = BackroomsGenerator.SIZE, P = BackroomsGenerator.PITCH, C = BackroomsGenerator.CELLS;
+    /** Walkable = at least 2 air above the floor. Percent of walkable columns reached by flood fill from the spawn. */
+    private static int reachablePercent(Layout L, int s) {
+        int S = BackroomsGenerator.SIZE;
         boolean[][] seen = new boolean[S][S];
-        int s = spawnCell * P + 2;
         ArrayDeque<int[]> q = new ArrayDeque<>();
         q.add(new int[]{s, s});
         seen[s][s] = true;
@@ -506,24 +503,51 @@ public class GeneratorClientTest implements FabricClientGameTest {
             }
         }
         int open = 0, reached = 0;
-        for (int i = 0; i < C; i++)
-            for (int j = 0; j < C; j++) {
-                boolean any = false, anyOpen = false;
-                for (int a = 1; a <= 4; a++)
-                    for (int b = 1; b <= 4; b++) {
-                        int x = i * P + a, z = j * P + b;
-                        if (L.airTop[x][z] >= 2) anyOpen = true;
-                        if (seen[x][z]) any = true;
+        for (int x = 0; x < S; x++)
+            for (int z = 0; z < S; z++)
+                if (L.airTop[x][z] >= 2) { open++; if (seen[x][z]) reached++; }
+        if (reached < open)
+            for (int x = 0; x < S; x++)
+                for (int z = 0; z < S; z++)
+                    if (L.airTop[x][z] >= 2 && !seen[x][z]) {
+                        StringBuilder sb = new StringBuilder("[backrooms-test] unreached column " + x + "," + z + ":");
+                        for (int dz = -2; dz <= 2; dz++) {
+                            sb.append("\n   ");
+                            for (int dx = -2; dx <= 2; dx++) {
+                                int xx = x + dx, zz = z + dz;
+                                sb.append(xx < 0 || zz < 0 || xx >= S || zz >= S ? "  .  " : String.format(" %2d/%-2d", L.airTop[xx][zz], L.ceil[xx][zz]));
+                            }
+                        }
+                        for (var d : L.districts) if (d.contains(x, z)) sb.append("\n   in ").append(d);
+                        System.out.println(sb);
+                        x = S;
+                        break;
                     }
-                if (!anyOpen) continue;
-                final int ci = i, cj = j;
-                boolean sealedRoom = L.rooms.stream().anyMatch(rm ->
-                        rm.style() == BackroomsGenerator.Style.ROOM_IN_ROOM
-                                && ci >= rm.i0() && ci <= rm.i1() && cj >= rm.j0() && cj <= rm.j1());
-                if (sealedRoom && !any) continue;
-                open++;
-                if (any) reached++;
+        return (int) (100L * reached / Math.max(1, open));
+    }
+
+    /** A top-down picture of a planned section: walls dark, floor by district kind, doorways orange, lights white. */
+    private static void writePlan(Layout L, Path file) {
+        int S = BackroomsGenerator.SIZE, k = 3;
+        java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(S * k, S * k, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        int[] tint = {0xd9c56a, 0xcdbf7c, 0xd7c98e, 0xc9b968, 0xe2d48c, 0xc4b46a, 0xe8da9a, 0xa9c4d8, 0xf0e2a0};
+        for (int x = 0; x < S; x++)
+            for (int z = 0; z < S; z++) {
+                int rgb;
+                if (L.airTop[x][z] == 0) rgb = 0x3b3326;
+                else if (L.airTop[x][z] < L.ceil[x][z]) rgb = 0xe08a2c;
+                else {
+                    rgb = 0xd9c56a;
+                    for (var d : L.districts) if (d.contains(x, z)) { rgb = tint[d.kind().ordinal()]; if (d.height() == BackroomsGenerator.LOW) rgb = 0x9a8a4a; }
+                }
+                if (L.light[x][z] > 0) rgb = 0xffffff;
+                for (int a = 0; a < k; a++) for (int b = 0; b < k; b++) img.setRGB(x * k + a, z * k + b, rgb);
             }
-        return 100 * reached / Math.max(1, open);
+        try {
+            java.nio.file.Files.createDirectories(file.getParent());
+            javax.imageio.ImageIO.write(img, "png", file.toFile());
+        } catch (java.io.IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

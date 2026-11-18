@@ -1,0 +1,653 @@
+package net.lal.backrooms;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.lal.backrooms.BackroomsGenerator.District;
+import net.lal.backrooms.BackroomsGenerator.Kind;
+import net.lal.backrooms.BackroomsGenerator.Layout;
+import net.lal.backrooms.BackroomsGenerator.Theme;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+
+import static net.lal.backrooms.BackroomsGenerator.HIGH;
+import static net.lal.backrooms.BackroomsGenerator.LOW;
+import static net.lal.backrooms.BackroomsGenerator.NORMAL;
+import static net.lal.backrooms.BackroomsGenerator.SIZE;
+import static net.lal.backrooms.BackroomsGenerator.TALL;
+
+/**
+ * Plans one 201x201 section as a patchwork of districts, the way the Level 0 maps people
+ * draw look: the section is cut into rectangles of different sizes, and each becomes a
+ * different kind of place (a tight maze, a pillar hall, long parallel corridors, a grid
+ * of offices, open floor with scattered partitions, rooms within rooms, a big open room,
+ * a 12-high pillared hall). Long straight hallways run across it. Neighbouring districts
+ * are joined by small doorways (mostly 1x3 or 1x2, rarely wider), and finally everything
+ * is checked to be reachable on foot: any pocket left cut off gets a doorway, or is
+ * filled in. The result is written into the layout's per-column arrays.
+ */
+final class SectionPlanner {
+    private static final byte AIR = 0, WALL = 1, DOOR = 2;
+    private static final int S = SIZE;
+
+    private final RandomSource r;
+    private final Layout L;
+    private final Theme theme;
+    private final byte[][] t = new byte[S][S];
+    private final int[][] h = new int[S][S];       // headroom of open columns
+    private final int[][] dh = new int[S][S];      // headroom of door columns
+    private final int[][] did = new int[S][S];     // district index, -1 for walls
+    private final boolean[][] busy = new boolean[S][S];   // no decorations here (spawn, doors)
+    private final List<District> ds = new ArrayList<>();
+    private int sx = -1, sz = -1;
+
+    private SectionPlanner(RandomSource r, Layout L) {
+        this.r = r;
+        this.L = L;
+        this.theme = L.theme;
+    }
+
+    static void plan(RandomSource r, Layout L, int si, int sj) {
+        SectionPlanner p = new SectionPlanner(r, L);
+        if (si >= 0) {
+            p.sx = si * BackroomsGenerator.PITCH + 2;
+            p.sz = sj * BackroomsGenerator.PITCH + 2;
+        }
+        p.run();
+    }
+
+    private int between(int min, int max) {
+        return min + r.nextInt(Math.max(1, max - min + 1));
+    }
+
+    private boolean inside(int x, int z) {
+        return x > 0 && z > 0 && x < S - 1 && z < S - 1;
+    }
+
+    private void run() {
+        for (byte[] row : t) java.util.Arrays.fill(row, AIR);
+        for (int[] row : did) java.util.Arrays.fill(row, -1);
+        // the closed perimeter (shared with neighbouring sections)
+        for (int k = 0; k < S; k++) { t[0][k] = t[S - 1][k] = t[k][0] = t[k][S - 1] = WALL; }
+
+        List<int[]> leaves = new ArrayList<>();
+        split(1, 1, S - 2, S - 2, leaves, 0);
+        assignDistricts(leaves);
+        for (int i = 0; i < ds.size(); i++) build(i);
+        hallways();
+        doorsBetweenDistricts();
+        clearSpawn();
+        connect();
+        finish();
+    }
+
+    // ------------------------------------------------------------------ partition
+
+    /** Binary space partition; split lines are one-block walls. */
+    private void split(int x0, int z0, int x1, int z1, List<int[]> out, int depth) {
+        int w = x1 - x0 + 1, d = z1 - z0 + 1, min = theme.sizeMin(), max = theme.sizeMax();
+        boolean canX = w >= 2 * min + 1, canZ = d >= 2 * min + 1;
+        boolean big = w > max || d > max;
+        if ((!canX && !canZ) || (!big && depth >= 2 && r.nextFloat() < 0.35f)) {
+            out.add(new int[]{x0, z0, x1, z1});
+            return;
+        }
+        boolean alongX = canX && (!canZ || (w == d ? r.nextBoolean() : w > d));
+        if (alongX) {
+            int s = x0 + min + r.nextInt(w - 2 * min);
+            for (int z = z0; z <= z1; z++) t[s][z] = WALL;
+            split(x0, z0, s - 1, z1, out, depth + 1);
+            split(s + 1, z0, x1, z1, out, depth + 1);
+        } else {
+            int s = z0 + min + r.nextInt(d - 2 * min);
+            for (int x = x0; x <= x1; x++) t[x][s] = WALL;
+            split(x0, z0, x1, s - 1, out, depth + 1);
+            split(x0, s + 1, x1, z1, out, depth + 1);
+        }
+    }
+
+    private void assignDistricts(List<int[]> leaves) {
+        // the 12-high pillared halls go in the biggest districts that suit them
+        List<int[]> bySize = new ArrayList<>(leaves);
+        bySize.sort((a, b) -> Integer.compare((b[2] - b[0]) * (b[3] - b[1]), (a[2] - a[0]) * (a[3] - a[1])));
+        int talls = Math.max(1, between(theme.tallMin(), theme.tallMax()));
+        List<int[]> tall = new ArrayList<>();
+        for (int[] lf : bySize) {
+            if (tall.size() >= talls) break;
+            boolean roomy = lf[2] - lf[0] >= 15 && lf[3] - lf[1] >= 15;
+            if ((roomy && r.nextFloat() < 0.7f) || (tall.isEmpty() && lf == bySize.get(Math.min(bySize.size() - 1, 2)))) tall.add(lf);
+        }
+        if (tall.isEmpty()) tall.add(bySize.getFirst());
+
+        Kind[] kinds = {Kind.MAZE, Kind.PILLAR_HALL, Kind.PARALLEL_HALLS, Kind.OFFICES, Kind.PARTITIONS, Kind.NESTED, Kind.BIG_ROOM};
+        int total = 0;
+        for (int wgt : theme.weights()) total += wgt;
+        for (int[] lf : leaves) {
+            Kind kind;
+            int height = NORMAL;
+            if (tall.contains(lf)) {
+                kind = Kind.TALL_HALL;
+                height = TALL;
+            } else {
+                int roll = r.nextInt(total), k = 0;
+                while (roll >= theme.weights()[k]) roll -= theme.weights()[k++];
+                kind = kinds[k];
+                if ((kind == Kind.MAZE || kind == Kind.PARTITIONS) && r.nextFloat() < theme.lowShare()) height = LOW;
+                else if (kind != Kind.MAZE && kind != Kind.PARALLEL_HALLS && r.nextFloat() < theme.highShare()) height = HIGH;
+            }
+            District d = new District(lf[0], lf[1], lf[2], lf[3], kind, height);
+            int id = ds.size();
+            ds.add(d);
+            for (int x = d.x0(); x <= d.x1(); x++)
+                for (int z = d.z0(); z <= d.z1(); z++) { did[x][z] = id; h[x][z] = height; }
+        }
+    }
+
+    // ------------------------------------------------------------------ districts
+
+    private void wall(int x, int z, District d) {
+        if (x >= d.x0() && x <= d.x1() && z >= d.z0() && z <= d.z1()) t[x][z] = WALL;
+    }
+
+    private void open(int x, int z, District d) {
+        if (x >= d.x0() && x <= d.x1() && z >= d.z0() && z <= d.z1()) t[x][z] = AIR;
+    }
+
+    /** A small doorway (1 wide, 3 or now and then 2 high) in an inner wall. */
+    private void door(int x, int z) {
+        t[x][z] = DOOR;
+        dh[x][z] = r.nextFloat() < 0.25f ? 2 : 3;
+        busy[x][z] = true;
+    }
+
+    private void build(int id) {
+        District d = ds.get(id);
+        switch (d.kind()) {
+            case MAZE -> maze(d);
+            case PILLAR_HALL -> pillars(d, 3 + r.nextInt(3), r.nextFloat() < 0.3f ? 2 : 1, 0.94f);
+            case TALL_HALL -> pillars(d, 6, 2, 1f);
+            case PARALLEL_HALLS -> parallel(d);
+            case OFFICES -> offices(d);
+            case PARTITIONS -> partitions(d);
+            case NESTED -> nested(d);
+            case BIG_ROOM -> bigRoom(d);
+            default -> { }
+        }
+    }
+
+    /** A tight maze: corridors 2 (or 3) wide, walls one thick, with a few loops. */
+    private void maze(District d) {
+        int p = r.nextFloat() < 0.6f ? 3 : 4;
+        int w = d.x1() - d.x0() + 1, dep = d.z1() - d.z0() + 1;
+        int nx = (w + 1) / p, nz = (dep + 1) / p;
+        if (nx < 2 || nz < 2) { partitions(d); return; }
+        for (int i = 0; i < nx - 1; i++) for (int z = d.z0(); z <= d.z1(); z++) wall(d.x0() + i * p + p - 1, z, d);
+        for (int j = 0; j < nz - 1; j++) for (int x = d.x0(); x <= d.x1(); x++) wall(x, d.z0() + j * p + p - 1, d);
+        boolean[][] seen = new boolean[nx][nz];
+        ArrayDeque<int[]> stack = new ArrayDeque<>();
+        int si = r.nextInt(nx), sj = r.nextInt(nz);
+        stack.push(new int[]{si, sj});
+        seen[si][sj] = true;
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        while (!stack.isEmpty()) {
+            int[] c = stack.peek();
+            List<int[]> next = new ArrayList<>();
+            for (int[] dd : dirs) {
+                int ni = c[0] + dd[0], nj = c[1] + dd[1];
+                if (ni >= 0 && nj >= 0 && ni < nx && nj < nz && !seen[ni][nj]) next.add(new int[]{ni, nj});
+            }
+            if (next.isEmpty()) { stack.pop(); continue; }
+            int[] n = next.get(r.nextInt(next.size()));
+            mazeOpen(d, p, nx, nz, c[0], c[1], n[0], n[1]);
+            seen[n[0]][n[1]] = true;
+            stack.push(n);
+        }
+        for (int i = 0; i < nx; i++)
+            for (int j = 0; j < nz; j++) {
+                if (i + 1 < nx && r.nextFloat() < 0.12f) mazeOpen(d, p, nx, nz, i, j, i + 1, j);
+                if (j + 1 < nz && r.nextFloat() < 0.12f) mazeOpen(d, p, nx, nz, i, j, i, j + 1);
+            }
+    }
+
+    private void mazeOpen(District d, int p, int nx, int nz, int ai, int aj, int bi, int bj) {
+        if (ai == bi) {
+            int j = Math.min(aj, bj), v = d.z0() + j * p + p - 1;
+            int u0 = d.x0() + ai * p, u1 = ai == nx - 1 ? d.x1() : u0 + p - 2;
+            for (int x = u0; x <= u1; x++) open(x, v, d);
+        } else {
+            int i = Math.min(ai, bi), u = d.x0() + i * p + p - 1;
+            int v0 = d.z0() + aj * p, v1 = aj == nz - 1 ? d.z1() : v0 + p - 2;
+            for (int z = v0; z <= v1; z++) open(u, z, d);
+        }
+    }
+
+    /** A hall with a regular grid of square pillars; a few are missing. */
+    private void pillars(District d, int spacing, int size, float keep) {
+        for (int x = d.x0() + spacing - 1; x + size - 1 <= d.x1() - 2; x += spacing)
+            for (int z = d.z0() + spacing - 1; z + size - 1 <= d.z1() - 2; z += spacing) {
+                if (r.nextFloat() > keep) continue;
+                for (int a = 0; a < size; a++) for (int b = 0; b < size; b++) wall(x + a, z + b, d);
+            }
+    }
+
+    /** Long parallel corridors with gaps and doorways through the walls between them. */
+    private void parallel(District d) {
+        boolean alongX = d.x1() - d.x0() >= d.z1() - d.z0();
+        int s = 3 + r.nextInt(3);
+        int u0 = alongX ? d.x0() : d.z0(), u1 = alongX ? d.x1() : d.z1();
+        int v0 = alongX ? d.z0() : d.x0(), v1 = alongX ? d.z1() : d.x1();
+        for (int v = v0 + s - 1; v <= v1 - 2; v += s) {
+            for (int u = u0; u <= u1; u++) {
+                if (alongX) wall(u, v, d); else wall(v, u, d);
+            }
+            int u = u0 + 2 + r.nextInt(8);
+            boolean any = false;
+            while (u <= u1 - 1) {
+                boolean asDoor = r.nextFloat() < 0.45f;
+                int gw = asDoor ? 1 : 1 + r.nextInt(3);
+                for (int k = 0; k < gw && u + k <= u1; k++) {
+                    int x = alongX ? u + k : v, z = alongX ? v : u + k;
+                    if (asDoor) door(x, z); else open(x, z, d);
+                }
+                any = true;
+                u += 7 + r.nextInt(16);
+            }
+            if (!any) {
+                int m = (u0 + u1) / 2;
+                if (alongX) open(m, v, d); else open(v, m, d);
+            }
+        }
+    }
+
+    /** A grid of small rooms joined by doorways (a spanning tree of them, plus a few extra). */
+    private void offices(District d) {
+        int rs = 4 + r.nextInt(4), p = rs + 1;
+        int w = d.x1() - d.x0() + 1, dep = d.z1() - d.z0() + 1;
+        int nx = (w + 1) / p, nz = (dep + 1) / p;
+        if (nx < 2 || nz < 2) { partitions(d); return; }
+        for (int i = 0; i < nx - 1; i++) for (int z = d.z0(); z <= d.z1(); z++) wall(d.x0() + i * p + p - 1, z, d);
+        for (int j = 0; j < nz - 1; j++) for (int x = d.x0(); x <= d.x1(); x++) wall(x, d.z0() + j * p + p - 1, d);
+        boolean[][] seen = new boolean[nx][nz];
+        ArrayDeque<int[]> stack = new ArrayDeque<>();
+        stack.push(new int[]{0, 0});
+        seen[0][0] = true;
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        while (!stack.isEmpty()) {
+            int[] c = stack.peek();
+            List<int[]> next = new ArrayList<>();
+            for (int[] dd : dirs) {
+                int ni = c[0] + dd[0], nj = c[1] + dd[1];
+                if (ni >= 0 && nj >= 0 && ni < nx && nj < nz && !seen[ni][nj]) next.add(new int[]{ni, nj});
+            }
+            if (next.isEmpty()) { stack.pop(); continue; }
+            int[] n = next.get(r.nextInt(next.size()));
+            officeDoor(d, p, nx, nz, c[0], c[1], n[0], n[1]);
+            seen[n[0]][n[1]] = true;
+            stack.push(n);
+        }
+        for (int i = 0; i < nx; i++)
+            for (int j = 0; j < nz; j++) {
+                if (i + 1 < nx && r.nextFloat() < 0.25f) officeDoor(d, p, nx, nz, i, j, i + 1, j);
+                if (j + 1 < nz && r.nextFloat() < 0.25f) officeDoor(d, p, nx, nz, i, j, i, j + 1);
+            }
+    }
+
+    private void officeDoor(District d, int p, int nx, int nz, int ai, int aj, int bi, int bj) {
+        if (ai == bi) {
+            int j = Math.min(aj, bj), v = d.z0() + j * p + p - 1;
+            int u0 = d.x0() + ai * p, u1 = ai == nx - 1 ? d.x1() : u0 + p - 2;
+            door(u0 + 1 + r.nextInt(Math.max(1, u1 - u0 - 1)), v);
+        } else {
+            int i = Math.min(ai, bi), u = d.x0() + i * p + p - 1;
+            int v0 = d.z0() + aj * p, v1 = aj == nz - 1 ? d.z1() : v0 + p - 2;
+            door(u, v0 + 1 + r.nextInt(Math.max(1, v1 - v0 - 1)));
+        }
+    }
+
+    /** Open floor broken up by stray walls, L-shapes, T-shapes and the odd little closet. */
+    private void partitions(District d) {
+        int w = d.x1() - d.x0() + 1, dep = d.z1() - d.z0() + 1;
+        int n = Math.max(2, w * dep / 38);
+        for (int k = 0; k < n; k++) {
+            int x = d.x0() + r.nextInt(w), z = d.z0() + r.nextInt(dep);
+            int kind = r.nextInt(10);
+            Direction a = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+            if (kind < 5) line(d, x, z, a, between(3, 9));
+            else if (kind < 8) {
+                int len = between(3, 7);
+                line(d, x, z, a, len);
+                line(d, x + a.getStepX() * (len - 1), z + a.getStepZ() * (len - 1), r.nextBoolean() ? a.getClockWise() : a.getCounterClockWise(), between(3, 6));
+            } else if (kind == 8) {
+                int bw = between(2, 4), bd = between(2, 4);
+                for (int i = -1; i <= bw; i++) { wall(x + i, z - 1, d); wall(x + i, z + bd, d); }
+                for (int j = -1; j <= bd; j++) { wall(x - 1, z + j, d); wall(x + bw, z + j, d); }
+                for (int i = 0; i < bw; i++) for (int j = 0; j < bd; j++) open(x + i, z + j, d);
+                int dx = x + r.nextInt(bw), dz = z + bd;
+                if (dx >= d.x0() && dx <= d.x1() && dz <= d.z1()) door(dx, dz);
+            } else {
+                int len = between(4, 8);
+                line(d, x, z, a, len);
+                int m = len / 2;
+                line(d, x + a.getStepX() * m, z + a.getStepZ() * m, a.getClockWise(), between(2, 5));
+            }
+        }
+        if (r.nextFloat() < 0.3f) feature(d);
+    }
+
+    private void line(District d, int x, int z, Direction dir, int len) {
+        for (int k = 0; k < len; k++) wall(x + dir.getStepX() * k, z + dir.getStepZ() * k, d);
+    }
+
+    /** Rooms within rooms: concentric walls two blocks apart, each with a doorway or two. */
+    private void nested(District d) {
+        for (int o = 2; d.x1() - d.x0() - 2 * o >= 4 && d.z1() - d.z0() - 2 * o >= 4; o += 3) {
+            int x0 = d.x0() + o, x1 = d.x1() - o, z0 = d.z0() + o, z1 = d.z1() - o;
+            for (int x = x0; x <= x1; x++) { wall(x, z0, d); wall(x, z1, d); }
+            for (int z = z0; z <= z1; z++) { wall(x0, z, d); wall(x1, z, d); }
+            int doors = 1 + (r.nextFloat() < 0.4f ? 1 : 0);
+            for (int k = 0; k < doors; k++) {
+                switch (r.nextInt(4)) {
+                    case 0 -> door(between(x0 + 1, x1 - 1), z0);
+                    case 1 -> door(between(x0 + 1, x1 - 1), z1);
+                    case 2 -> door(x0, between(z0 + 1, z1 - 1));
+                    default -> door(x1, between(z0 + 1, z1 - 1));
+                }
+            }
+        }
+    }
+
+    /** A big open room: a few stray pillars, maybe something odd in it. */
+    private void bigRoom(District d) {
+        for (int k = between(0, 4); k > 0; k--) {
+            int x = between(d.x0() + 2, d.x1() - 3), z = between(d.z0() + 2, d.z1() - 3);
+            int s = r.nextFloat() < 0.4f ? 2 : 1;
+            for (int a = 0; a < s; a++) for (int b = 0; b < s; b++) wall(x + a, z + b, d);
+        }
+        if (r.nextFloat() < 0.6f) feature(d);
+    }
+
+    /** Stairs that lead into the ceiling, a raised carpet platform, or a run of half wall. */
+    private void feature(District d) {
+        for (int attempt = 0; attempt < 20; attempt++) {
+            int x = between(d.x0() + 1, d.x1() - 5), z = between(d.z0() + 1, d.z1() - 5);
+            Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+            int kind = r.nextInt(3);
+            List<int[]> cells = new ArrayList<>();
+            int len = kind == 0 ? 3 : kind == 1 ? 4 : between(3, 6);
+            int wid = kind == 1 ? between(3, 4) : 1;
+            for (int k = 0; k < len; k++)
+                for (int q = 0; q < wid; q++)
+                    cells.add(new int[]{x + dir.getStepX() * k + dir.getClockWise().getStepX() * q,
+                            z + dir.getStepZ() * k + dir.getClockWise().getStepZ() * q});
+            boolean ok = true;
+            for (int[] c : cells) ok &= inside(c[0], c[1]) && t[c[0]][c[1]] == AIR && !busy[c[0]][c[1]] && h[c[0]][c[1]] >= NORMAL;
+            if (!ok) continue;
+            for (int k = 0; k < cells.size(); k++) {
+                int[] c = cells.get(k);
+                busy[c[0]][c[1]] = true;
+                switch (kind) {
+                    case 0 -> {   // stairs to nowhere
+                        for (int dy = 1; dy <= k; dy++) L.extras.add(new int[]{c[0], dy, c[1], BackroomsGenerator.K_CARPET, -1});
+                        L.extras.add(new int[]{c[0], k + 1, c[1], BackroomsGenerator.K_STAIRS, dir.ordinal()});
+                    }
+                    case 1 -> L.extras.add(new int[]{c[0], 1, c[1], BackroomsGenerator.K_SLAB, -1});
+                    default -> L.extras.add(new int[]{c[0], 1, c[1], BackroomsGenerator.K_WALL, -1});
+                }
+            }
+            return;
+        }
+    }
+
+    // ------------------------------------------------------------------ long hallways
+
+    private void hallways() {
+        int n = Math.max(1, between(theme.hallMin(), theme.hallMax()));
+        for (int k = 0; k < n; k++) {
+            boolean alongX = k == 0 || r.nextBoolean();      // the first always runs along x
+            int[] best = null;
+            for (int attempt = 0; attempt < 300 && best == null; attempt++) {
+                int width = r.nextFloat() < 0.5f ? 3 : 2;
+                int len = between(k == 0 ? 90 : 60, 150);
+                int a0 = between(3, S - 4 - len), c0 = between(4, S - 5 - width);
+                if (hallwayFits(alongX, a0, a0 + len - 1, c0, width)) best = new int[]{alongX ? 0 : 1, a0, a0 + len - 1, c0, width};
+            }
+            if (best == null) continue;
+            carveHallway(best);
+        }
+    }
+
+    private boolean hallwayFits(boolean alongX, int a0, int a1, int c0, int width) {
+        for (int a = a0; a <= a1; a++)
+            for (int c = c0 - 1; c <= c0 + width; c++) {
+                int x = alongX ? a : c, z = alongX ? c : a;
+                if (!inside(x, z)) return false;
+                if (did[x][z] >= 0 && ds.get(did[x][z]).height() != NORMAL) return false;
+                for (int[] hw : L.hallways)                     // never run alongside another one
+                    if (hw[0] == (alongX ? 0 : 1) && Math.abs(hw[3] - c0) < 8) return false;
+            }
+        return true;
+    }
+
+    private void carveHallway(int[] hw) {
+        boolean alongX = hw[0] == 0;
+        int id = ds.size();
+        int a0 = hw[1], a1 = hw[2], c0 = hw[3], width = hw[4];
+        District d = alongX ? new District(a0, c0, a1, c0 + width - 1, Kind.HALLWAY, NORMAL)
+                : new District(c0, a0, c0 + width - 1, a1, Kind.HALLWAY, NORMAL);
+        ds.add(d);
+        L.hallways.add(hw);
+        for (int a = a0; a <= a1; a++)
+            for (int c = c0 - 1; c <= c0 + width; c++) {
+                int x = alongX ? a : c, z = alongX ? c : a;
+                boolean band = c >= c0 && c < c0 + width;
+                if (band) { t[x][z] = AIR; h[x][z] = NORMAL; did[x][z] = id; busy[x][z] = false; }
+                else if (did[x][z] < 0 || ds.get(did[x][z]).kind() != Kind.HALLWAY) { t[x][z] = WALL; did[x][z] = -1; }
+            }
+        // decorations that ended up in the hallway go
+        L.extras.removeIf(e -> e[0] >= d.x0() && e[0] <= d.x1() && e[2] >= d.z0() && e[2] <= d.z1());
+    }
+
+    // ------------------------------------------------------------------ joining up
+
+    /** Doorways through the walls between neighbouring districts (and into the hallways). */
+    private void doorsBetweenDistricts() {
+        Map<Long, List<int[]>> cand = new HashMap<>();
+        for (int x = 1; x < S - 1; x++)
+            for (int z = 1; z < S - 1; z++) {
+                if (t[x][z] != WALL) continue;
+                for (int axis = 0; axis < 2; axis++) {
+                    int ax = axis == 0 ? x - 1 : x, az = axis == 0 ? z : z - 1;
+                    int bx = axis == 0 ? x + 1 : x, bz = axis == 0 ? z : z + 1;
+                    if (t[ax][az] != AIR || t[bx][bz] != AIR) continue;
+                    int da = did[ax][az], db = did[bx][bz];
+                    if (da < 0 || db < 0 || da == db) continue;
+                    // a straight stretch of wall: the blocks either side along it are wall too
+                    int px = axis == 0 ? x : x - 1, pz = axis == 0 ? z - 1 : z, qx = axis == 0 ? x : x + 1, qz = axis == 0 ? z + 1 : z;
+                    if (t[px][pz] != WALL || t[qx][qz] != WALL) continue;
+                    long key = (long) Math.min(da, db) << 32 | Math.max(da, db);
+                    cand.computeIfAbsent(key, k -> new ArrayList<>()).add(new int[]{x, z, axis});
+                }
+            }
+        for (List<int[]> list : cand.values()) {
+            java.util.Collections.shuffle(list, new java.util.Random(r.nextLong()));
+            int want = Math.min(4, 1 + list.size() / 30);
+            List<int[]> made = new ArrayList<>();
+            for (int[] c : list) {
+                if (made.size() >= want) break;
+                if (made.stream().anyMatch(m -> Math.abs(m[0] - c[0]) + Math.abs(m[1] - c[1]) < 6)) continue;
+                int ax = c[2] == 0 ? c[0] - 1 : c[0], az = c[2] == 0 ? c[1] : c[1] - 1;
+                int bx = c[2] == 0 ? c[0] + 1 : c[0], bz = c[2] == 0 ? c[1] : c[1] + 1;
+                int lo = Math.max(LOW, Math.min(head(ax, az), head(bx, bz)));
+                if (r.nextFloat() < 0.06f) {
+                    // rarely: a wide opening, the full height of the lower side
+                    int stepX = c[2] == 0 ? 0 : 1, stepZ = c[2] == 0 ? 1 : 0;
+                    for (int k = 0; k < 4; k++) {
+                        int x = c[0] + stepX * k, z = c[1] + stepZ * k;
+                        if (!inside(x, z) || t[x][z] != WALL) break;
+                        t[x][z] = DOOR;
+                        dh[x][z] = lo;
+                        busy[x][z] = true;
+                    }
+                } else {
+                    door(c[0], c[1]);
+                    dh[c[0]][c[1]] = Math.min(dh[c[0]][c[1]], lo);
+                    if (r.nextFloat() < 0.15f) {   // now and then two wide
+                        int x = c[0] + (c[2] == 0 ? 0 : 1), z = c[1] + (c[2] == 0 ? 1 : 0);
+                        int ox = x + (c[2] == 0 ? 0 : 1), oz = z + (c[2] == 0 ? 1 : 0);
+                        int sax = c[2] == 0 ? x - 1 : x, saz = c[2] == 0 ? z : z - 1, sbx = c[2] == 0 ? x + 1 : x, sbz = c[2] == 0 ? z : z + 1;
+                        if (inside(ox, oz) && t[x][z] == WALL && t[ox][oz] == WALL && t[sax][saz] == AIR && t[sbx][sbz] == AIR) {
+                            t[x][z] = DOOR;
+                            dh[x][z] = dh[c[0]][c[1]];
+                            busy[x][z] = true;
+                        }
+                    }
+                }
+                made.add(c);
+            }
+        }
+    }
+
+    private void clearSpawn() {
+        if (sx < 0) return;
+        int height = did[sx][sz] >= 0 ? ds.get(did[sx][sz]).height() : NORMAL;
+        int id = did[sx][sz];
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++) {
+                int x = sx + dx, z = sz + dz;
+                if (!inside(x, z)) continue;
+                if (t[x][z] == WALL) {
+                    t[x][z] = AIR;
+                    h[x][z] = Math.max(h[x][z], height);
+                    if (did[x][z] < 0) did[x][z] = id;
+                }
+                if (t[x][z] == DOOR) { t[x][z] = AIR; h[x][z] = Math.max(h[x][z], Math.max(dh[x][z], LOW)); }
+                busy[x][z] = true;
+            }
+        L.extras.removeIf(e -> Math.abs(e[0] - sx) <= 2 && Math.abs(e[2] - sz) <= 2);
+    }
+
+    /** Headroom of an open column: a doorway's own height, or the room's. */
+    private int head(int x, int z) {
+        return t[x][z] == DOOR ? dh[x][z] : t[x][z] == AIR ? h[x][z] : 0;
+    }
+
+    private boolean walkable(int x, int z) {
+        return t[x][z] == AIR ? h[x][z] >= 2 : t[x][z] == DOOR && dh[x][z] >= 2;
+    }
+
+    /**
+     * Everything must be reachable on foot from the start: wherever a wall separates the
+     * reached part from somewhere not yet reached, cut a doorway (preferring straight
+     * walls) and carry on; whatever is still cut off at the end is filled in.
+     */
+    private void connect() {
+        int[] start = startPoint();
+        boolean[][] seen = new boolean[S][S];
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        seen[start[0]][start[1]] = true;
+        q.add(start);
+        flood(seen, q);
+        for (int guard = 0; guard < 5000; guard++) {
+            List<int[]> straight = new ArrayList<>(), any = new ArrayList<>();
+            for (int x = 1; x < S - 1; x++)
+                for (int z = 1; z < S - 1; z++) {
+                    if (t[x][z] != WALL) continue;
+                    for (int axis = 0; axis < 2; axis++) {
+                        int ax = axis == 0 ? x - 1 : x, az = axis == 0 ? z : z - 1;
+                        int bx = axis == 0 ? x + 1 : x, bz = axis == 0 ? z : z + 1;
+                        if (!walkable(ax, az) || !walkable(bx, bz) || seen[ax][az] == seen[bx][bz]) continue;
+                        int px = axis == 0 ? x : x - 1, pz = axis == 0 ? z - 1 : z, qx = axis == 0 ? x : x + 1, qz = axis == 0 ? z + 1 : z;
+                        int[] c = {x, z, ax, az, bx, bz};
+                        if (t[px][pz] == WALL && t[qx][qz] == WALL) straight.add(c); else any.add(c);
+                    }
+                }
+            List<int[]> pool = straight.isEmpty() ? any : straight;
+            if (pool.isEmpty()) break;
+            int[] c = pool.get(r.nextInt(pool.size()));
+            door(c[0], c[1]);
+            dh[c[0]][c[1]] = Math.max(LOW, Math.min(dh[c[0]][c[1]], Math.min(head(c[2], c[3]), head(c[4], c[5]))));
+            seen[c[0]][c[1]] = true;
+            q.add(new int[]{c[0], c[1]});
+            flood(seen, q);
+        }
+        // sealed pockets nobody can reach are filled in
+        for (int x = 1; x < S - 1; x++)
+            for (int z = 1; z < S - 1; z++)
+                if (t[x][z] != WALL && !seen[x][z]) t[x][z] = WALL;
+        L.extras.removeIf(e -> t[e[0]][e[2]] == WALL);
+    }
+
+    private int[] startPoint() {
+        if (sx >= 0) return new int[]{sx, sz};
+        if (!L.hallways.isEmpty()) {
+            int[] hw = L.hallways.getFirst();
+            int a = (hw[1] + hw[2]) / 2;
+            return hw[0] == 0 ? new int[]{a, hw[3]} : new int[]{hw[3], a};
+        }
+        for (int x = S / 2; x < S - 1; x++) if (walkable(x, S / 2)) return new int[]{x, S / 2};
+        return new int[]{S / 2, S / 2};
+    }
+
+    private void flood(boolean[][] seen, ArrayDeque<int[]> q) {
+        while (!q.isEmpty()) {
+            int[] c = q.poll();
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                int x = c[0] + d.getStepX(), z = c[1] + d.getStepZ();
+                if (!inside(x, z) || seen[x][z] || !walkable(x, z)) continue;
+                seen[x][z] = true;
+                q.add(new int[]{x, z});
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ output
+
+    private void finish() {
+        for (int x = 0; x < S; x++)
+            for (int z = 0; z < S; z++) {
+                int max = 0;
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dz = -1; dz <= 1; dz++) {
+                        int nx = x + dx, nz = z + dz;
+                        if (nx < 0 || nz < 0 || nx >= S || nz >= S || t[nx][nz] != AIR) continue;
+                        max = Math.max(max, h[nx][nz]);
+                    }
+                switch (t[x][z]) {
+                    case AIR -> { L.ceil[x][z] = h[x][z]; L.airTop[x][z] = h[x][z]; }
+                    case DOOR -> {   // never taller than the rooms either side of it
+                        int a = Math.min(dh[x][z], Math.max(LOW, max));
+                        L.ceil[x][z] = Math.max(max, a);
+                        L.airTop[x][z] = a;
+                    }
+                    default -> { L.ceil[x][z] = max > 0 ? max : NORMAL; L.airTop[x][z] = 0; }
+                }
+            }
+        lights();
+        L.districts.addAll(ds);
+        for (int[] row : L.cellPaper) java.util.Arrays.fill(row, theme.paper());
+    }
+
+    /** Ceiling lights in a regular grid per district; some districts are dim. */
+    private void lights() {
+        for (District d : ds) {
+            int sp = d.kind() == Kind.TALL_HALL ? 6 : d.kind() == Kind.HALLWAY ? 4 : 4 + r.nextInt(3);
+            int ox = r.nextInt(sp), oz = r.nextInt(sp);
+            boolean dim = d.kind() != Kind.HALLWAY && r.nextFloat() < theme.darkShare();
+            int id = ds.indexOf(d);
+            for (int x = d.x0(); x <= d.x1(); x++)
+                for (int z = d.z0(); z <= d.z1(); z++) {
+                    if (t[x][z] != AIR || did[x][z] != id) continue;
+                    boolean onGrid = d.kind() == Kind.HALLWAY
+                            ? (d.x1() - d.x0() > d.z1() - d.z0() ? (x - d.x0()) % sp == ox && z == (d.z0() + d.z1()) / 2
+                                                                   : (z - d.z0()) % sp == oz && x == (d.x0() + d.x1()) / 2)
+                            : (x - d.x0()) % sp == ox && (z - d.z0()) % sp == oz;
+                    if (!onGrid || (dim && r.nextFloat() < 0.7f)) continue;
+                    L.light[x][z] = r.nextFloat() < 0.08f ? 2 : 1;
+                }
+        }
+        if (sx >= 0) L.light[sx][sz] = 1;
+    }
+}
