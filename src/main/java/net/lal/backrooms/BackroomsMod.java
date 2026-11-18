@@ -72,9 +72,17 @@ public final class BackroomsMod implements ModInitializer {
                     .lightLevel(state -> state.getValue(FlickeringLightBlock.LIT) ? 15 : 3)
                     .emissiveRendering(state -> state.getValue(FlickeringLightBlock.LIT)));
 
+    /** Backrooms Generator: right-click to build a 66x66 section of Level 0 around it. Breakable. */
+    public static final Block BACKROOMS_GENERATOR = register("backrooms_generator", GeneratorBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .sound(SoundType.METAL)
+                    .strength(1.5F, 6.0F)
+                    .lightLevel(state -> 7));
+
     private static final Block[] CREATIVE_ORDER = {
             LEVEL0_WALLPAPER, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
-            LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT};
+            LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR};
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
                                   BlockBehaviour.Properties props) {

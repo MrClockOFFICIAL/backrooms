@@ -1,0 +1,402 @@
+package net.lal.backrooms;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.SlabType;
+
+/**
+ * Builds a 66x66 section of Level 0 around a point.
+ *
+ * <p>The area is a 13x13 grid of 4x4-block cells separated by one-block wall lines.
+ * A randomized depth-first maze carves the hallways, then extra walls are knocked
+ * out so the maze loops back on itself, and groups of cells are merged into rooms.
+ * Rooms get odd architecture: pillar grids, sealed rooms-within-rooms, stairs that
+ * run into the ceiling, hanging beams, half walls and raised platforms. Ceiling
+ * heights vary: most of it has 4 blocks of headroom, cramped 2-high zones run
+ * through it, and very rarely there is a 12-high pillared hall. Wherever two
+ * heights meet, the opening drops to the lower ceiling and wallpaper fills above.
+ *
+ * <p>The structure is described per column (floor, air, wallpaper, ceiling) plus a
+ * list of extra blocks, so the plan can be inspected before or without placing it.
+ */
+public final class BackroomsGenerator {
+    public static final int CELLS = 13;
+    public static final int PITCH = 5;                       // 4 interior + 1 wall line
+    public static final int SIZE = CELLS * PITCH + 1;        // 66 blocks across
+    public static final int NORMAL = 4, LOW = 2, TALL = 12;  // blocks of headroom
+    public static final float TALL_HALL_CHANCE = 0.08f;
+    private static final int SPAWN = CELLS / 2;              // centre cell
+
+    public enum Style { OPEN, PILLARS, ROOM_IN_ROOM, STAIRS_TO_NOWHERE, BEAMS, HALF_WALLS, PLATFORM, TALL_HALL }
+
+    /** A merged group of cells, in cell coordinates (inclusive). */
+    public record Room(int i0, int j0, int i1, int j1, Style style) {
+        boolean contains(int i, int j) { return i >= i0 && i <= i1 && j >= j0 && j <= j1; }
+    }
+
+    /** Everything decided about one generated section; offsets are relative to the floor corner. */
+    public static final class Layout {
+        public final int[][] height = new int[CELLS][CELLS];
+        public final int[][] ceil = new int[SIZE][SIZE];     // blocks between floor and ceiling
+        public final int[][] airTop = new int[SIZE][SIZE];   // air from the floor up; wallpaper above
+        public final int[][] light = new int[SIZE][SIZE];    // 0 none, 1 light, 2 flickering
+        public final List<Room> rooms = new ArrayList<>();
+        public final List<int[]> extras = new ArrayList<>();  // {dx, dy, dz, kind, facingOrdinal}
+        public BlockPos origin;                               // floor block at the (0,0) corner
+        public BlockPos spawn;                                // where the player ends up (feet)
+    }
+
+    // extra-block kinds
+    static final int K_WALL = 0, K_CARPET = 1, K_STAIRS = 2, K_SLAB = 3, K_AIR = 4;
+
+    private BackroomsGenerator() {}
+
+    /** Plans and builds a section centred on {@code centre} (the block the generator occupied). */
+    public static Layout generate(ServerLevel level, BlockPos centre, RandomSource random, boolean forceTallHall) {
+        Layout layout = plan(random, forceTallHall);
+        int off = SPAWN * PITCH + 2;                          // centre cell's interior, nearly centred
+        layout.origin = centre.offset(-off, -1, -off);
+        layout.spawn = centre;
+        place(level, layout);
+        return layout;
+    }
+
+    // ------------------------------------------------------------------ planning
+
+    public static Layout plan(RandomSource r, boolean forceTallHall) {
+        Layout L = new Layout();
+        int[][] h = L.height;
+        for (int[] row : h) java.util.Arrays.fill(row, NORMAL);
+
+        // cramped 2-high zones that run through the level
+        int lowZones = 2 + r.nextInt(3);
+        for (int k = 0; k < lowZones; k++) {
+            boolean alongI = r.nextBoolean();
+            int len = 3 + r.nextInt(4), wid = 1 + r.nextInt(2);
+            int wi = alongI ? len : wid, wj = alongI ? wid : len;
+            int i0 = r.nextInt(CELLS - wi + 1), j0 = r.nextInt(CELLS - wj + 1);
+            for (int i = i0; i < i0 + wi; i++) for (int j = j0; j < j0 + wj; j++) h[i][j] = LOW;
+        }
+
+        // very rarely: a 12-high pillared hall
+        if (forceTallHall || r.nextFloat() < TALL_HALL_CHANCE) {
+            int wi = 3 + r.nextInt(2), wj = 3 + r.nextInt(2);
+            for (int tries = 0; tries < 50; tries++) {
+                int i0 = r.nextInt(CELLS - wi + 1), j0 = r.nextInt(CELLS - wj + 1);
+                Room hall = new Room(i0, j0, i0 + wi - 1, j0 + wj - 1, Style.TALL_HALL);
+                if (hall.contains(SPAWN, SPAWN)) continue;
+                for (int i = hall.i0; i <= hall.i1; i++) for (int j = hall.j0; j <= hall.j1; j++) h[i][j] = TALL;
+                L.rooms.add(hall);
+                break;
+            }
+        }
+        h[SPAWN][SPAWN] = NORMAL;
+
+        // maze: eastOpen[i][j] = wall between (i,j) and (i+1,j); southOpen: (i,j)-(i,j+1)
+        boolean[][] eastOpen = new boolean[CELLS][CELLS], southOpen = new boolean[CELLS][CELLS];
+        boolean[][] seen = new boolean[CELLS][CELLS];
+        Deque<int[]> stack = new ArrayDeque<>();
+        stack.push(new int[]{SPAWN, SPAWN});
+        seen[SPAWN][SPAWN] = true;
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        while (!stack.isEmpty()) {
+            int[] c = stack.peek();
+            List<int[]> next = new ArrayList<>();
+            for (int[] d : dirs) {
+                int ni = c[0] + d[0], nj = c[1] + d[1];
+                if (ni >= 0 && nj >= 0 && ni < CELLS && nj < CELLS && !seen[ni][nj]) next.add(new int[]{ni, nj});
+            }
+            if (next.isEmpty()) { stack.pop(); continue; }
+            int[] n = next.get(r.nextInt(next.size()));
+            open(eastOpen, southOpen, c[0], c[1], n[0], n[1]);
+            seen[n[0]][n[1]] = true;
+            stack.push(n);
+        }
+        // knock out extra walls so it loops back on itself
+        for (int i = 0; i < CELLS; i++)
+            for (int j = 0; j < CELLS; j++) {
+                if (i + 1 < CELLS && !eastOpen[i][j] && r.nextFloat() < 0.28f) eastOpen[i][j] = true;
+                if (j + 1 < CELLS && !southOpen[i][j] && r.nextFloat() < 0.28f) southOpen[i][j] = true;
+            }
+
+        // merged rooms with their own architecture
+        Style[] styles = {Style.OPEN, Style.PILLARS, Style.ROOM_IN_ROOM, Style.STAIRS_TO_NOWHERE,
+                Style.BEAMS, Style.HALF_WALLS, Style.PLATFORM};
+        int roomCount = 4 + r.nextInt(4);
+        for (int k = 0, tries = 0; k < roomCount && tries < 200; tries++) {
+            int wi = 2 + r.nextInt(3), wj = 2 + r.nextInt(2);
+            if (r.nextBoolean()) { int t = wi; wi = wj; wj = t; }
+            int i0 = r.nextInt(CELLS - wi + 1), j0 = r.nextInt(CELLS - wj + 1);
+            Room room = new Room(i0, j0, i0 + wi - 1, j0 + wj - 1, styles[r.nextInt(styles.length)]);
+            boolean overlaps = false;
+            for (Room o : L.rooms)
+                if (room.i0 <= o.i1 + 1 && room.i1 >= o.i0 - 1 && room.j0 <= o.j1 + 1 && room.j1 >= o.j0 - 1) overlaps = true;
+            if (overlaps) continue;
+            L.rooms.add(room);
+            k++;
+        }
+        for (Room room : L.rooms)
+            for (int i = room.i0; i <= room.i1; i++)
+                for (int j = room.j0; j <= room.j1; j++) {
+                    if (i < room.i1) eastOpen[i][j] = true;
+                    if (j < room.j1) southOpen[i][j] = true;
+                }
+
+        // ---- columns: cell interiors
+        for (int i = 0; i < CELLS; i++)
+            for (int j = 0; j < CELLS; j++)
+                for (int a = 1; a <= 4; a++)
+                    for (int b = 1; b <= 4; b++) {
+                        int x = i * PITCH + a, z = j * PITCH + b;
+                        L.ceil[x][z] = h[i][j];
+                        L.airTop[x][z] = h[i][j];
+                    }
+
+        // ---- wall lines between cells (and the closed perimeter)
+        for (int i = 0; i <= CELLS; i++)          // vertical lines at x = i*PITCH
+            for (int j = 0; j < CELLS; j++) {
+                int hA = i > 0 ? h[i - 1][j] : -1, hB = i < CELLS ? h[i][j] : -1;
+                boolean isOpen = i > 0 && i < CELLS && eastOpen[i - 1][j];
+                boolean inRoom = i > 0 && i < CELLS && sameRoom(L, i - 1, j, i, j);
+                segment(L, r, true, i * PITCH, j * PITCH, hA, hB, isOpen, inRoom);
+            }
+        for (int j = 0; j <= CELLS; j++)          // horizontal lines at z = j*PITCH
+            for (int i = 0; i < CELLS; i++) {
+                int hA = j > 0 ? h[i][j - 1] : -1, hB = j < CELLS ? h[i][j] : -1;
+                boolean isOpen = j > 0 && j < CELLS && southOpen[i][j - 1];
+                boolean inRoom = j > 0 && j < CELLS && sameRoom(L, i, j - 1, i, j);
+                segment(L, r, false, j * PITCH, i * PITCH, hA, hB, isOpen, inRoom);
+            }
+
+        // ---- posts where wall lines cross
+        for (int i = 0; i <= CELLS; i++)
+            for (int j = 0; j <= CELLS; j++) {
+                int x = i * PITCH, z = j * PITCH;
+                int max = 0, min = Integer.MAX_VALUE;
+                for (int di = -1; di <= 0; di++)
+                    for (int dj = -1; dj <= 0; dj++) {
+                        int ci = i + di, cj = j + dj;
+                        if (ci < 0 || cj < 0 || ci >= CELLS || cj >= CELLS) continue;
+                        max = Math.max(max, h[ci][cj]);
+                        min = Math.min(min, h[ci][cj]);
+                    }
+                boolean border = i == 0 || j == 0 || i == CELLS || j == CELLS;
+                // the four wall-line columns touching this post
+                boolean allOpen = !border
+                        && L.airTop[x - 1][z] > 0 && L.airTop[x + 1][z] > 0
+                        && L.airTop[x][z - 1] > 0 && L.airTop[x][z + 1] > 0;
+                Room room = border ? null : roomAt(L, i - 1, j - 1);
+                boolean sameRoomAll = room != null && room.contains(i, j) && room.contains(i - 1, j) && room.contains(i, j - 1);
+                boolean keep;
+                if (!allOpen) keep = true;
+                else if (sameRoomAll) keep = room.style == Style.PILLARS || room.style == Style.TALL_HALL;
+                else keep = r.nextFloat() < 0.5f;   // stray pillars in open junctions
+                L.ceil[x][z] = max;
+                L.airTop[x][z] = keep ? 0 : min;
+            }
+
+        // ---- architecture inside rooms
+        for (Room room : L.rooms) decorate(L, r, room);
+
+        // ---- lights in the ceiling grid
+        for (int i = 0; i < CELLS; i++)
+            for (int j = 0; j < CELLS; j++) {
+                Room room = roomAt(L, i, j);
+                boolean tall = room != null && room.style == Style.TALL_HALL;
+                boolean spawnCell = i == SPAWN && j == SPAWN;
+                if (!spawnCell && r.nextFloat() > (tall ? 0.85f : 0.55f)) continue;
+                int x = i * PITCH + 2 + r.nextInt(2), z = j * PITCH + 2 + r.nextInt(2);
+                L.light[x][z] = !spawnCell && r.nextFloat() < 0.12f ? 2 : 1;
+            }
+        return L;
+    }
+
+    private static void open(boolean[][] east, boolean[][] south, int ai, int aj, int bi, int bj) {
+        if (ai == bi) south[ai][Math.min(aj, bj)] = true;
+        else east[Math.min(ai, bi)][aj] = true;
+    }
+
+    private static Room roomAt(Layout L, int i, int j) {
+        for (Room room : L.rooms) if (room.contains(i, j)) return room;
+        return null;
+    }
+
+    private static boolean sameRoom(Layout L, int ai, int aj, int bi, int bj) {
+        Room a = roomAt(L, ai, aj);
+        return a != null && a.contains(bi, bj);
+    }
+
+    /**
+     * One 4-block wall segment. {@code vertical}: the line is at x = {@code line} and runs
+     * along z from {@code start}+1; otherwise it is at z = {@code line} along x.
+     * hA/hB are the two sides' heights (-1 outside the area).
+     */
+    private static void segment(Layout L, RandomSource r, boolean vertical, int line, int start,
+                                int hA, int hB, boolean isOpen, boolean inRoom) {
+        int hi = Math.max(hA, hB), lo = (hA < 0 || hB < 0) ? 0 : Math.min(hA, hB);
+        int doorFrom = 0, doorTo = -1;
+        boolean full = inRoom || r.nextFloat() < 0.45f;
+        if (isOpen && !full) {
+            int w = 1 + r.nextInt(2);
+            doorFrom = 1 + r.nextInt(5 - w);
+            doorTo = doorFrom + w - 1;
+        }
+        for (int k = 1; k <= 4; k++) {
+            int x = vertical ? line : start + k, z = vertical ? start + k : line;
+            L.ceil[x][z] = hi;
+            int air = 0;
+            if (isOpen) air = full ? lo : (k >= doorFrom && k <= doorTo ? Math.min(lo, 3) : 0);
+            L.airTop[x][z] = air;
+        }
+    }
+
+    private static void extra(Layout L, int x, int dy, int z, int kind, Direction facing) {
+        L.extras.add(new int[]{x, dy, z, kind, facing == null ? -1 : facing.ordinal()});
+    }
+
+    private static void decorate(Layout L, RandomSource r, Room room) {
+        // interior block bounds of the merged room (wall lines inside it are open)
+        int x0 = room.i0 * PITCH + 1, x1 = room.i1 * PITCH + 4;
+        int z0 = room.j0 * PITCH + 1, z1 = room.j1 * PITCH + 4;
+        int sx0 = SPAWN * PITCH, sx1 = SPAWN * PITCH + PITCH;      // keep the spawn cell clear
+        java.util.function.BiPredicate<Integer, Integer> free = (x, z) ->
+                !(x >= sx0 && x <= sx1 && z >= sx0 && z <= sx1) && L.airTop[x][z] > 0;
+
+        switch (room.style) {
+            case PILLARS -> {
+                for (int n = 0; n < 3 + r.nextInt(4); n++) {
+                    int x = x0 + 1 + r.nextInt(x1 - x0 - 1), z = z0 + 1 + r.nextInt(z1 - z0 - 1);
+                    if (free.test(x, z)) L.airTop[x][z] = 0;
+                }
+            }
+            case TALL_HALL -> {
+                // thick columns on a grid, rising the full 12 blocks
+                for (int x = x0 + 2; x <= x1 - 2; x += 5)
+                    for (int z = z0 + 2; z <= z1 - 2; z += 5)
+                        for (int dx = 0; dx < 2; dx++)
+                            for (int dz = 0; dz < 2; dz++)
+                                if (free.test(x + dx, z + dz)) L.airTop[x + dx][z + dz] = 0;
+            }
+            case ROOM_IN_ROOM -> {
+                // a sealed box with no way in
+                int w = Math.min(5, x1 - x0 - 3), d = Math.min(5, z1 - z0 - 3);
+                if (w < 3 || d < 3) return;
+                int bx = x0 + 2 + r.nextInt(Math.max(1, x1 - x0 - 3 - w + 1));
+                int bz = z0 + 2 + r.nextInt(Math.max(1, z1 - z0 - 3 - d + 1));
+                for (int x = bx; x < bx + w; x++)
+                    for (int z = bz; z < bz + d; z++) {
+                        boolean edge = x == bx || z == bz || x == bx + w - 1 || z == bz + d - 1;
+                        if (edge && free.test(x, z)) L.airTop[x][z] = 0;
+                    }
+            }
+            case STAIRS_TO_NOWHERE -> {
+                // a short flight that climbs straight into the ceiling
+                int h = Math.min(3, L.ceil[(x0 + x1) / 2][(z0 + z1) / 2] - 1);
+                boolean alongX = r.nextBoolean();
+                int len = h + 1;
+                int sx = x0 + 1 + r.nextInt(Math.max(1, x1 - x0 - len - 1));
+                int sz = z0 + 1 + r.nextInt(Math.max(1, z1 - z0 - len - 1));
+                int width = 2 + r.nextInt(2);
+                Direction up = alongX ? Direction.EAST : Direction.SOUTH;
+                for (int w = 0; w < width; w++)
+                    for (int s = 0; s < len; s++) {
+                        int x = alongX ? sx + s : sx + w, z = alongX ? sz + w : sz + s;
+                        if (!free.test(x, z)) continue;
+                        for (int dy = 1; dy <= Math.min(s, h); dy++) extra(L, x, dy, z, K_CARPET, null);
+                        if (s < h + 1 && s + 1 <= L.airTop[x][z]) extra(L, x, s + 1, z, K_STAIRS, up);
+                    }
+            }
+            case BEAMS -> {
+                // wallpaper beams hanging from the ceiling across the room
+                boolean alongX = r.nextBoolean();
+                int span0 = alongX ? z0 : x0, span1 = alongX ? z1 : x1;
+                int from = alongX ? x0 : z0, to = alongX ? x1 : z1;
+                for (int p = from + 1 + r.nextInt(2); p <= to - 1; p += 3 + r.nextInt(3))
+                    for (int q = span0; q <= span1; q++) {
+                        int x = alongX ? p : q, z = alongX ? q : p;
+                        int top = L.airTop[x][z];
+                        if (top >= 3 && free.test(x, z)) {
+                            extra(L, x, top, z, K_WALL, null);
+                            if (top >= 4 && r.nextBoolean()) extra(L, x, top - 1, z, K_WALL, null);
+                        }
+                    }
+            }
+            case HALF_WALLS -> {
+                for (int n = 0; n < 2 + r.nextInt(3); n++) {
+                    boolean alongX = r.nextBoolean();
+                    int len = 3 + r.nextInt(4), hgt = 1 + r.nextInt(2);
+                    int sx = x0 + r.nextInt(Math.max(1, x1 - x0 - (alongX ? len : 0)));
+                    int sz = z0 + r.nextInt(Math.max(1, z1 - z0 - (alongX ? 0 : len)));
+                    for (int s = 0; s < len; s++) {
+                        int x = alongX ? sx + s : sx, z = alongX ? sz : sz + s;
+                        if (x > x1 || z > z1 || !free.test(x, z)) continue;
+                        for (int dy = 1; dy <= Math.min(hgt, L.airTop[x][z] - 1); dy++) extra(L, x, dy, z, K_WALL, null);
+                    }
+                }
+            }
+            case PLATFORM -> {
+                // a raised carpet platform a half-step up
+                int w = 3 + r.nextInt(Math.max(1, Math.min(4, x1 - x0 - 3)));
+                int d = 3 + r.nextInt(Math.max(1, Math.min(4, z1 - z0 - 3)));
+                int px = x0 + 1 + r.nextInt(Math.max(1, x1 - x0 - w));
+                int pz = z0 + 1 + r.nextInt(Math.max(1, z1 - z0 - d));
+                for (int x = px; x < px + w && x <= x1; x++)
+                    for (int z = pz; z < pz + d && z <= z1; z++)
+                        if (free.test(x, z) && L.airTop[x][z] >= 3) extra(L, x, 1, z, K_SLAB, null);
+            }
+            case OPEN -> { }
+        }
+    }
+
+    // ------------------------------------------------------------------ placing
+
+    private static void place(ServerLevel level, Layout L) {
+        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockState wall = BackroomsMod.LEVEL0_WALLPAPER.defaultBlockState();
+        BlockState carpet = BackroomsMod.LEVEL0_CARPET.defaultBlockState();
+        BlockState ceiling = BackroomsMod.LEVEL0_CEILING_TILE.defaultBlockState();
+        BlockState lamp = BackroomsMod.LEVEL0_LIGHT.defaultBlockState();
+        BlockState flicker = BackroomsMod.LEVEL0_FLICKERING_LIGHT.defaultBlockState();
+        int flags = Block.UPDATE_CLIENTS;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                int c = L.ceil[x][z], a = L.airTop[x][z];
+                set(level, p.set(L.origin.getX() + x, L.origin.getY(), L.origin.getZ() + z), carpet, flags);
+                for (int dy = 1; dy <= c; dy++)
+                    set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z),
+                            dy <= a ? air : wall, flags);
+                BlockState top = L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;
+                set(level, p.set(L.origin.getX() + x, L.origin.getY() + c + 1, L.origin.getZ() + z), top, flags);
+            }
+
+        for (int[] e : L.extras) {
+            BlockState s = switch (e[3]) {
+                case K_WALL -> wall;
+                case K_CARPET -> carpet;
+                case K_STAIRS -> BackroomsMod.LEVEL0_CARPET_STAIRS.defaultBlockState()
+                        .setValue(StairBlock.FACING, Direction.values()[e[4]]);
+                case K_SLAB -> BackroomsMod.LEVEL0_CARPET_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+                default -> air;
+            };
+            set(level, p.set(L.origin.getX() + e[0], L.origin.getY() + e[1], L.origin.getZ() + e[2]), s, flags);
+        }
+    }
+
+    private static void set(ServerLevel level, BlockPos pos, BlockState state, int flags) {
+        if (level.getBlockState(pos) != state) level.setBlock(pos, state, flags);
+    }
+}
