@@ -50,15 +50,33 @@ tags, so they behave like any other stairs and slabs (placement, shapes, double 
 
 ## Backrooms Generator
 
-Place it, then **right-click** it. It builds a 66×66 section of Level 0 centred on
-itself, is used up in the process, and drops you into the middle of it. Every
-section is different.
+Place it, then **right-click** it. It builds a **201×201** section of Level 0 and is
+used up in the process. Every section is planned from fresh randomness, so no two
+layouts are ever the same.
 
-* **Hallways**: the area is a 13×13 grid of 4×4 cells. A maze carver cuts winding
+**Sections connect.** Sections sit on a fixed world grid (one every 200 blocks;
+neighbours share their boundary wall), and the mod remembers which ones exist and
+at what floor height:
+
+* **Used outside the backrooms**, it builds the grid section it stands in and drops
+  you into it (its own cell is kept clear for you). If an existing section is next
+  door, the new one takes that section's floor height, even if you placed the
+  generator higher or lower, and cuts doorways through the shared wall wherever both
+  sides have headroom, so you can walk straight from one to the other.
+* **Used inside the backrooms**, it builds the next section along, on the side whose
+  edge is closest to the generator, and joins it on. You stay where you are.
+* A section joins **every** existing neighbour on the same floor, so filling in a
+  corner connects it on both sides.
+* If all four neighbours of the section you're in already exist, it tells you so
+  and does nothing.
+
+Inside a section:
+
+* **Hallways**: the area is a 40×40 grid of 4×4 cells. A maze carver cuts winding
   hallways and dead ends, then about a quarter of the remaining walls are knocked
   out so routes loop back on themselves. Openings are a random mix of full-width
   gaps and 1–2 block doorways.
-* **Rooms**: 4–7 groups of cells are merged into larger rooms, each with its own
+* **Rooms**: 40–60 groups of cells are merged into larger rooms, each with its own
   architecture:
   * *pillar rooms*: a grid of posts plus stray pillars
   * *room within a room*: a sealed wallpaper box with no way in
@@ -67,18 +85,18 @@ section is different.
   * *half walls*: knee- and waist-high walls in the middle of the floor
   * *platforms*: a raised carpet-slab dais
   * plain open rooms
-* **Heights**: most of it has 4 blocks of headroom. 2–4 cramped **2-high zones**
-  run through each section. Very rarely (about 1 in 12 sections) there is a
+* **Heights**: most of it has 4 blocks of headroom. 16–27 cramped **2-high zones**
+  run through each section. Rarely (roughly 1 section in 8) there is a
   **12-high pillared hall**. Where two heights meet, the opening drops to the lower
   ceiling with wallpaper above it.
 * **Lights**: about half the cells get a ceiling light; about 1 in 8 of those
   flickers.
 
 Everything is reachable from where you start, except the sealed rooms, which are
-meant to be unreachable. The test checks this on 300 random layouts. The section
-replaces whatever was in its footprint up to its ceiling, so it's best used on
-flat ground or underground. It is built from the indestructible blocks, so you
-can't dig your way out in survival.
+meant to be unreachable. A section takes about 0.6 s to build. It replaces whatever
+was in its footprint up to its ceiling, so it's best used on flat ground or
+underground. It is built from the indestructible blocks, so you can't dig your way
+out in survival.
 
 ## Textures
 
@@ -124,9 +142,12 @@ python3 tools/make_ceiling.py
 The client game test builds a small Level 0 maze and an outdoor stair/slab
 showcase, checks that a survival player can't mine any of the blocks, that
 point-blank TNT leaves them intact, and that the flickering light actually blinks.
-A second test right-clicks a real generator, plans 300 random layouts to check
-that everything is reachable, builds a fixed-seed section (with the tall hall
-forced on), draws its floor plan and photographs every room. Screenshots go to
+A second test plans 150 random layouts to check that everything is reachable,
+then builds four sections in one world with real right-clicks: a fresh one, one
+placed 3 blocks higher next to it (which must snap to its floor), one extended from
+inside, and a corner section joining two. It checks they are all different and
+walks the real world to make sure every section can be reached from the first,
+then draws the combined floor plan and takes photos. Screenshots go to
 `build/run/clientGameTest/screenshots/`.
 
 ## Sample screenshots
@@ -135,18 +156,20 @@ Captured in a real 26.3 client by the game tests (`samples/`).
 
 ### Generated sections
 
-Floor plan of the fixed-seed section: walls are dark, 2-high zones orange, the tall
-hall blue, lights white and flickering lights red; the green diamond is where you
-start.
+Floor plan of four connected sections (2×2, 401×401 blocks) read back from the
+world: walls are dark, 2-high zones orange, tall halls blue, lights white and
+flickering lights red. The section seams run through the middle both ways;
+the doorways across them are the green marks.
 
-![](samples/20_layout_map.png)
+![](samples/40_connected_map.png)
 
 | | |
 |---|---|
-| ![](samples/21_generated_view_1.jpg) | ![](samples/24_generated_view_4.jpg) |
-| ![](samples/25_room_tall_hall.jpg) | ![](samples/28_room_stairs_to_nowhere.jpg) |
+| ![](samples/42_through_a_into_b.jpg) | ![](samples/43_through_b_into_a.jpg) |
+| ![](samples/44_through_b_into_c.jpg) | ![](samples/41_section_a_start.jpg) |
+| ![](samples/45_tall_hall.jpg) | ![](samples/28_room_stairs_to_nowhere.jpg) |
 | ![](samples/30_room_room_in_room.jpg) | ![](samples/33_low_zone.jpg) |
-| ![](samples/22_generated_view_2.jpg) | ![](samples/26_room_half_walls.jpg) |
+| ![](samples/25_room_tall_hall.jpg) | ![](samples/26_room_half_walls.jpg) |
 
 ### Blocks
 

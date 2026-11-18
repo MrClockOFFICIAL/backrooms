@@ -17,9 +17,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
- * Builds a 66x66 section of Level 0 around a point.
+ * Builds 201x201 sections of Level 0.
  *
- * <p>The area is a 13x13 grid of 4x4-block cells separated by one-block wall lines.
+ * <p>Sections sit on a fixed world grid {@link #TILE} blocks apart, so neighbouring
+ * sections share a boundary wall. A new section next to existing ones takes their
+ * floor height and cuts doorways through each shared wall wherever both sides have
+ * room for them, so the whole thing joins up however many generators are used.
+ * Every section is planned from fresh randomness, so no two layouts repeat.
+ *
+ * <p>Each section is a 40x40 grid of 4x4-block cells separated by one-block wall lines.
  * A randomized depth-first maze carves the hallways, then extra walls are knocked
  * out so the maze loops back on itself, and groups of cells are merged into rooms.
  * Rooms get odd architecture: pillar grids, sealed rooms-within-rooms, stairs that
@@ -32,12 +38,16 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * list of extra blocks, so the plan can be inspected before or without placing it.
  */
 public final class BackroomsGenerator {
-    public static final int CELLS = 13;
+    public static final int CELLS = 40;
     public static final int PITCH = 5;                       // 4 interior + 1 wall line
-    public static final int SIZE = CELLS * PITCH + 1;        // 66 blocks across
+    public static final int SIZE = CELLS * PITCH + 1;        // 201 blocks across
+    public static final int TILE = SIZE - 1;                 // neighbours share their boundary wall
     public static final int NORMAL = 4, LOW = 2, TALL = 12;  // blocks of headroom
-    public static final float TALL_HALL_CHANCE = 0.08f;
-    private static final int SPAWN = CELLS / 2;              // centre cell
+    public static final float TALL_HALL_CHANCE = 0.15f;      // per 201x201 section
+    private static final int MIN_BOUNDARY_OPENINGS = 3;
+
+    /** The most recently built section (lets tests inspect what a right-click produced). */
+    public static volatile Layout lastGenerated;
 
     public enum Style { OPEN, PILLARS, ROOM_IN_ROOM, STAIRS_TO_NOWHERE, BEAMS, HALF_WALLS, PLATFORM, TALL_HALL }
 
@@ -55,7 +65,13 @@ public final class BackroomsGenerator {
         public final List<Room> rooms = new ArrayList<>();
         public final List<int[]> extras = new ArrayList<>();  // {dx, dy, dz, kind, facingOrdinal}
         public BlockPos origin;                               // floor block at the (0,0) corner
-        public BlockPos spawn;                                // where the player ends up (feet)
+        public BlockPos spawn;                                // where the player ends up (feet), or null
+        public int spawnI = -1, spawnJ = -1;                  // cell kept clear for the player, or -1
+        public int tileX, tileZ;
+        public boolean extended;                              // built next to the one the generator was in
+        public Direction extendedToward;                      // which way, when extended
+        public final List<Direction> connected = new ArrayList<>();
+        public int boundaryOpenings;
     }
 
     // extra-block kinds
@@ -63,25 +79,144 @@ public final class BackroomsGenerator {
 
     private BackroomsGenerator() {}
 
-    /** Plans and builds a section centred on {@code centre} (the block the generator occupied). */
-    public static Layout generate(ServerLevel level, BlockPos centre, RandomSource random, boolean forceTallHall) {
-        Layout layout = plan(random, forceTallHall);
-        int off = SPAWN * PITCH + 2;                          // centre cell's interior, nearly centred
-        layout.origin = centre.offset(-off, -1, -off);
-        layout.spawn = centre;
-        place(level, layout);
-        return layout;
+    /**
+     * Builds the section for a generator at {@code pos}. Outside any section, that is the
+     * grid tile containing {@code pos}, with the generator's cell kept clear as the
+     * spawn. Inside an existing section, it is the unbuilt neighbour whose shared edge is
+     * nearest. Returns null when every neighbour is already built.
+     */
+    public static Layout generate(ServerLevel level, BlockPos pos, RandomSource random, boolean forceTallHall) {
+        BackroomsTiles tiles = BackroomsTiles.get(level);
+        int tx = Math.floorDiv(pos.getX(), TILE), tz = Math.floorDiv(pos.getZ(), TILE);
+        boolean extended = tiles.has(tx, tz);
+        int floorY;
+        int si = -1, sj = -1;
+        Direction extendDir = null;
+        if (extended) {
+            floorY = tiles.floorY(tx, tz);
+            Direction best = null;
+            int bestDist = Integer.MAX_VALUE;
+            int lx = pos.getX() - tx * TILE, lz = pos.getZ() - tz * TILE;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                if (tiles.has(tx + d.getStepX(), tz + d.getStepZ())) continue;
+                int dist = switch (d) {
+                    case EAST -> TILE - lx;
+                    case WEST -> lx;
+                    case SOUTH -> TILE - lz;
+                    default -> lz;
+                };
+                if (dist < bestDist) { bestDist = dist; best = d; }
+            }
+            if (best == null) return null;
+            extendDir = best;
+            tx += best.getStepX();
+            tz += best.getStepZ();
+        } else {
+            // line up with a neighbouring section if there is one, else sit on the generator's floor
+            Integer snapped = null;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                Integer f = tiles.floorY(tx + d.getStepX(), tz + d.getStepZ());
+                if (f != null) { snapped = f; break; }
+            }
+            floorY = snapped != null ? snapped : pos.getY() - 1;
+            si = Math.min(CELLS - 1, Math.max(0, (pos.getX() - tx * TILE - 1) / PITCH));
+            sj = Math.min(CELLS - 1, Math.max(0, (pos.getZ() - tz * TILE - 1) / PITCH));
+        }
+
+        Layout L = plan(random, forceTallHall, si, sj);
+        L.tileX = tx;
+        L.tileZ = tz;
+        L.extended = extended;
+        L.extendedToward = extendDir;
+        L.origin = new BlockPos(tx * TILE, floorY, tz * TILE);
+        if (si >= 0) L.spawn = L.origin.offset(si * PITCH + 2, 1, sj * PITCH + 2);
+
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            Integer f = tiles.floorY(tx + d.getStepX(), tz + d.getStepZ());
+            if (f != null && f == floorY) {
+                L.boundaryOpenings += stitch(level, L, d, random);
+                L.connected.add(d);
+            }
+        }
+        place(level, L);
+        if (level.getBlockState(pos).is(BackroomsMod.BACKROOMS_GENERATOR))
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        tiles.add(tx, tz, floorY);
+        lastGenerated = L;
+        return L;
+    }
+
+    /**
+     * Prepares the boundary shared with an existing neighbour in direction {@code d}:
+     * keeps the wall at least as tall as the neighbour built it, and opens doorways
+     * where both sides have at least 2 blocks of headroom. Returns the openings made.
+     */
+    private static int stitch(ServerLevel level, Layout L, Direction d, RandomSource r) {
+        // local coordinate of the shared line, and of the first column inside the neighbour
+        boolean alongZ = d.getAxis() == Direction.Axis.X;    // east/west boundaries run along z
+        int line = (d == Direction.EAST || d == Direction.SOUTH) ? TILE : 0;
+        int outside = line + (line == 0 ? -1 : 1), inside = line + (line == 0 ? 1 : -1);
+        BlockPos o = L.origin;
+
+        // 1. never lower what the neighbour built on the shared line
+        for (int k = 0; k < SIZE; k++) {
+            int x = alongZ ? line : k, z = alongZ ? k : line;
+            int existing = 0;
+            while (existing < TALL + 1) {
+                BlockState st = level.getBlockState(o.offset(x, existing + 1, z));
+                if (st.is(BackroomsMod.LEVEL0_WALLPAPER) || st.isAir()) existing++;
+                else break;
+            }
+            L.ceil[x][z] = Math.max(L.ceil[x][z], existing);
+            L.airTop[x][z] = 0;
+        }
+
+        // 2. doorways: per cell along the boundary, where both sides are open
+        List<Integer> order = new ArrayList<>();
+        for (int c = 0; c < CELLS; c++) order.add(c);
+        java.util.Collections.shuffle(order, new java.util.Random(r.nextLong()));
+        int made = 0;
+        for (int c : order) {
+            if (made >= MIN_BOUNDARY_OPENINGS && r.nextFloat() > 0.3f) continue;
+            int[] air = new int[5];
+            boolean any = false;
+            for (int k = 1; k <= 4; k++) {
+                int p = c * PITCH + k;
+                int xi = alongZ ? inside : p, zi = alongZ ? p : inside;
+                int xo = alongZ ? outside : p, zo = alongZ ? p : outside;
+                int theirs = 0;
+                while (theirs < TALL && level.getBlockState(o.offset(xo, theirs + 1, zo)).isAir()) theirs++;
+                int ours = L.airTop[xi][zi];
+                for (int[] e : L.extras) if (e[0] == xi && e[2] == zi) ours = Math.min(ours, e[1] - 1);
+                air[k] = Math.min(Math.min(ours, theirs), 3 + (Math.min(ours, theirs) >= NORMAL ? 1 : 0));
+                if (air[k] >= 2) any = true;
+            }
+            if (!any) continue;
+            boolean full = r.nextBoolean();
+            int from = 1 + r.nextInt(3);
+            for (int k = 1; k <= 4; k++) {
+                if (air[k] < 2 || (!full && (k < from || k > from + 1))) continue;
+                int p = c * PITCH + k;
+                int x = alongZ ? line : p, z = alongZ ? p : line;
+                L.airTop[x][z] = air[k];
+            }
+            made++;
+        }
+        return made;
     }
 
     // ------------------------------------------------------------------ planning
 
-    public static Layout plan(RandomSource r, boolean forceTallHall) {
+    /** Plans a section; (si, sj) is the cell to keep clear for the player, or (-1, -1). */
+    public static Layout plan(RandomSource r, boolean forceTallHall, int si, int sj) {
         Layout L = new Layout();
+        L.spawnI = si;
+        L.spawnJ = sj;
         int[][] h = L.height;
         for (int[] row : h) java.util.Arrays.fill(row, NORMAL);
 
         // cramped 2-high zones that run through the level
-        int lowZones = 2 + r.nextInt(3);
+        int lowZones = 16 + r.nextInt(12);
         for (int k = 0; k < lowZones; k++) {
             boolean alongI = r.nextBoolean();
             int len = 3 + r.nextInt(4), wid = 1 + r.nextInt(2);
@@ -96,20 +231,21 @@ public final class BackroomsGenerator {
             for (int tries = 0; tries < 50; tries++) {
                 int i0 = r.nextInt(CELLS - wi + 1), j0 = r.nextInt(CELLS - wj + 1);
                 Room hall = new Room(i0, j0, i0 + wi - 1, j0 + wj - 1, Style.TALL_HALL);
-                if (hall.contains(SPAWN, SPAWN)) continue;
+                if (hall.contains(si, sj)) continue;
                 for (int i = hall.i0; i <= hall.i1; i++) for (int j = hall.j0; j <= hall.j1; j++) h[i][j] = TALL;
                 L.rooms.add(hall);
                 break;
             }
         }
-        h[SPAWN][SPAWN] = NORMAL;
+        if (si >= 0) h[si][sj] = NORMAL;
+        int startI = si >= 0 ? si : r.nextInt(CELLS), startJ = si >= 0 ? sj : r.nextInt(CELLS);
 
         // maze: eastOpen[i][j] = wall between (i,j) and (i+1,j); southOpen: (i,j)-(i,j+1)
         boolean[][] eastOpen = new boolean[CELLS][CELLS], southOpen = new boolean[CELLS][CELLS];
         boolean[][] seen = new boolean[CELLS][CELLS];
         Deque<int[]> stack = new ArrayDeque<>();
-        stack.push(new int[]{SPAWN, SPAWN});
-        seen[SPAWN][SPAWN] = true;
+        stack.push(new int[]{startI, startJ});
+        seen[startI][startJ] = true;
         int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         while (!stack.isEmpty()) {
             int[] c = stack.peek();
@@ -134,8 +270,8 @@ public final class BackroomsGenerator {
         // merged rooms with their own architecture
         Style[] styles = {Style.OPEN, Style.PILLARS, Style.ROOM_IN_ROOM, Style.STAIRS_TO_NOWHERE,
                 Style.BEAMS, Style.HALF_WALLS, Style.PLATFORM};
-        int roomCount = 4 + r.nextInt(4);
-        for (int k = 0, tries = 0; k < roomCount && tries < 200; tries++) {
+        int roomCount = 40 + r.nextInt(20);
+        for (int k = 0, tries = 0; k < roomCount && tries < 4000; tries++) {
             int wi = 2 + r.nextInt(3), wj = 2 + r.nextInt(2);
             if (r.nextBoolean()) { int t = wi; wi = wj; wj = t; }
             int i0 = r.nextInt(CELLS - wi + 1), j0 = r.nextInt(CELLS - wj + 1);
@@ -215,7 +351,7 @@ public final class BackroomsGenerator {
             for (int j = 0; j < CELLS; j++) {
                 Room room = roomAt(L, i, j);
                 boolean tall = room != null && room.style == Style.TALL_HALL;
-                boolean spawnCell = i == SPAWN && j == SPAWN;
+                boolean spawnCell = i == si && j == sj;
                 if (!spawnCell && r.nextFloat() > (tall ? 0.85f : 0.55f)) continue;
                 int x = i * PITCH + 2 + r.nextInt(2), z = j * PITCH + 2 + r.nextInt(2);
                 L.light[x][z] = !spawnCell && r.nextFloat() < 0.12f ? 2 : 1;
@@ -270,9 +406,10 @@ public final class BackroomsGenerator {
         // interior block bounds of the merged room (wall lines inside it are open)
         int x0 = room.i0 * PITCH + 1, x1 = room.i1 * PITCH + 4;
         int z0 = room.j0 * PITCH + 1, z1 = room.j1 * PITCH + 4;
-        int sx0 = SPAWN * PITCH, sx1 = SPAWN * PITCH + PITCH;      // keep the spawn cell clear
+        // keep the spawn cell clear
+        int sx0 = L.spawnI * PITCH, sx1 = sx0 + PITCH, sz0 = L.spawnJ * PITCH, sz1 = sz0 + PITCH;
         java.util.function.BiPredicate<Integer, Integer> free = (x, z) ->
-                !(x >= sx0 && x <= sx1 && z >= sx0 && z <= sx1) && L.airTop[x][z] > 0;
+                !(L.spawnI >= 0 && x >= sx0 && x <= sx1 && z >= sz0 && z <= sz1) && L.airTop[x][z] > 0;
 
         switch (room.style) {
             case PILLARS -> {

@@ -72,7 +72,7 @@ public final class BackroomsMod implements ModInitializer {
                     .lightLevel(state -> state.getValue(FlickeringLightBlock.LIT) ? 15 : 3)
                     .emissiveRendering(state -> state.getValue(FlickeringLightBlock.LIT)));
 
-    /** Backrooms Generator: right-click to build a 66x66 section of Level 0 around it. Breakable. */
+    /** Backrooms Generator: right-click to build (or extend) 201x201 sections of Level 0. Breakable. */
     public static final Block BACKROOMS_GENERATOR = register("backrooms_generator", GeneratorBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_YELLOW)
