@@ -134,6 +134,8 @@ public final class BackroomsGenerator {
             return paper[Math.max(0, Math.min(SIZE - 1, x))][Math.max(0, Math.min(SIZE - 1, z))];
         }
         public final List<District> districts = new ArrayList<>();
+        /** Round-arch pieces: {x, dy, z, ArchBlock.Shape ordinal, facing ordinal}; papered like their column. */
+        public final List<int[]> arches = new ArrayList<>();
         /** The long hallways (60+ blocks): {axis (0 = along x, 1 = along z), from, to, first row/column, width}. */
         public final List<int[]> hallways = new ArrayList<>();
         public final List<int[]> extras = new ArrayList<>();  // {dx, dy, dz, kind, facingOrdinal}
@@ -340,6 +342,15 @@ public final class BackroomsGenerator {
                 default -> air;
             };
             set(level, p.set(L.origin.getX() + e[0], L.origin.getY() + e[1], L.origin.getZ() + e[2]), s, flags);
+        }
+        for (int[] a : L.arches) {
+            BlockPos at = L.origin.offset(a[0], a[1], a[2]);
+            ArchBlock.Shape shape = ArchBlock.Shape.values()[a[3]];
+            BlockState below = level.getBlockState(at.below());
+            // only where the opening under it is really there (or, for a haunch, its base)
+            if (shape == ArchBlock.Shape.HAUNCH ? !BackroomsMod.isArch(below) : !below.isAir()) continue;
+            Block arch = BackroomsMod.arch(BackroomsMod.WALLPAPERS.get(L.paperAt(a[0], a[2])), shape);
+            level.setBlock(at, arch.defaultBlockState().setValue(ArchBlock.FACING, Direction.values()[a[4]]), flags);
         }
         digPitfalls(level, L, flags);
         frameDoorways(level, L, flags);

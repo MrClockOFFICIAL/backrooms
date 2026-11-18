@@ -169,6 +169,17 @@ public class GeneratorClientTest implements FabricClientGameTest {
             check(doors[3] > doors[4] && doors[4] > 0, "door heights not mostly 3 with some 2");
             check(doors[2] == 0, doors[2] + " jambs at the floor without their baseboard");
 
+            // round arches: some hallway doorways and the rare wide openings
+            int arches = server.computeOnServer(s -> {
+                int n = 0;
+                for (Layout lay : new Layout[]{a, b, c, d})
+                    for (int[] e : lay.arches)
+                        if (BackroomsMod.isArch(s.overworld().getBlockState(lay.origin.offset(e[0], e[1], e[2])))) n++;
+                return n;
+            });
+            System.out.println("[backrooms-test] round-arch pieces built in the four sections: " + arches);
+            check(arches >= 2, "no round arches built");
+
             // light switches beside doorways and the odd thermostat, at their own heights, all on walls
             int[] fx = server.computeOnServer(s -> {
                 var level = s.overworld();
@@ -322,6 +333,54 @@ public class GeneratorClientTest implements FabricClientGameTest {
                     shoot(ctx, sp, server, (n++) + "_district_" + dist.kind().name().toLowerCase(),
                             lay.origin.getX() + spot[0] + 0.5, fy, lay.origin.getZ() + spot[1] + 0.5, -45, pitch);
                 }
+            // ---- the arch set: a demo wall in daylight, chevron paper on the left and pool tile on the right
+            {
+                int ax = a.origin.getX() + 60, ay = FLOOR + 60, az = a.origin.getZ() + 60;
+                server.runOnServer(s -> {
+                    var level = s.overworld();
+                    for (int k = 0; k < 2; k++) {
+                        var mat = k == 0 ? BackroomsMod.LEVEL0_WALLPAPER : BackroomsMod.POOL_TILE;
+                        int x0 = ax + k * 17;
+                        for (int x = x0 - 1; x < x0 + 17; x++)                      // floor in front, to stand on
+                            for (int z = az - 3; z <= az + 16; z++)
+                                level.setBlock(new BlockPos(x, ay - 1, z), BackroomsMod.LEVEL0_CARPET.defaultBlockState(), 3);
+                        for (int x = x0; x < x0 + 16; x++) {
+                            for (int y = ay; y < ay + 5; y++) level.setBlock(new BlockPos(x, y, az), mat.defaultBlockState(), 3);
+                        }
+                        java.util.function.BiConsumer<int[], net.minecraft.world.level.block.state.BlockState> put = (q, st) -> level.setBlock(new BlockPos(q[0], q[1], az), st, 3);
+                        java.util.function.BiFunction<net.lal.backrooms.ArchBlock.Shape, Direction, net.minecraft.world.level.block.state.BlockState> piece =
+                                (sh, f) -> BackroomsMod.arch(mat, sh).defaultBlockState().setValue(net.lal.backrooms.ArchBlock.FACING, f);
+                        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+                        // 1 wide, 2 high, round top
+                        put.accept(new int[]{x0 + 2, ay}, air); put.accept(new int[]{x0 + 2, ay + 1}, air);
+                        put.accept(new int[]{x0 + 2, ay + 2}, piece.apply(net.lal.backrooms.ArchBlock.Shape.ROUND, Direction.EAST));
+                        // 2 wide, 3 high
+                        for (int y = 0; y < 3; y++) { put.accept(new int[]{x0 + 5, ay + y}, air); put.accept(new int[]{x0 + 6, ay + y}, air); }
+                        put.accept(new int[]{x0 + 5, ay + 3}, piece.apply(net.lal.backrooms.ArchBlock.Shape.CORNER, Direction.EAST));
+                        put.accept(new int[]{x0 + 6, ay + 3}, piece.apply(net.lal.backrooms.ArchBlock.Shape.CORNER, Direction.WEST));
+                        // 4 wide
+                        for (int y = 0; y < 2; y++) { put.accept(new int[]{x0 + 9, ay + y}, air); put.accept(new int[]{x0 + 12, ay + y}, air); }
+                        for (int y = 0; y < 3; y++) { put.accept(new int[]{x0 + 10, ay + y}, air); put.accept(new int[]{x0 + 11, ay + y}, air); }
+                        put.accept(new int[]{x0 + 9, ay + 2}, piece.apply(net.lal.backrooms.ArchBlock.Shape.BASE, Direction.EAST));
+                        put.accept(new int[]{x0 + 9, ay + 3}, piece.apply(net.lal.backrooms.ArchBlock.Shape.HAUNCH, Direction.EAST));
+                        put.accept(new int[]{x0 + 10, ay + 3}, piece.apply(net.lal.backrooms.ArchBlock.Shape.TOP, Direction.EAST));
+                        put.accept(new int[]{x0 + 11, ay + 3}, piece.apply(net.lal.backrooms.ArchBlock.Shape.TOP, Direction.WEST));
+                        put.accept(new int[]{x0 + 12, ay + 2}, piece.apply(net.lal.backrooms.ArchBlock.Shape.BASE, Direction.WEST));
+                        put.accept(new int[]{x0 + 12, ay + 3}, piece.apply(net.lal.backrooms.ArchBlock.Shape.HAUNCH, Direction.WEST));
+                    }
+                    // a hitbox check: the middle of a 1-wide round arch is open, its corners are solid
+                    var st = level.getBlockState(new BlockPos(ax + 2, ay + 2, az));
+                    var shape = st.getShape(level, new BlockPos(ax + 2, ay + 2, az));
+                    check(!shape.bounds().contains(0.5, 0.05, 0.5) || shape.toAabbs().stream().noneMatch(bb -> bb.contains(0.5, 0.05, 0.5)), "round arch is solid in the middle");
+                    check(shape.toAabbs().stream().anyMatch(bb -> bb.contains(0.05, 0.95, 0.5)), "round arch is hollow at the top corner");
+                });
+                server.runCommand("time set noon");
+                server.runCommand("gamemode creative @a");
+                shoot(ctx, sp, server, "58_arch_set", ax + 16.5, ay, az + 14.5, 180, -4);
+                shoot(ctx, sp, server, "59_arch_set_close", ax + 11.0, ay, az + 5.5, 180, -10);
+                server.runCommand("gamemode survival @a");
+            }
+
             // ---- the pitfalls: a section built high up (so there is room to fall), forced to have them
             BackroomsGenerator.forcePitfalls = true;
             Layout pf;

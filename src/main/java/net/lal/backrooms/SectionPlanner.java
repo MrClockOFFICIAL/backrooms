@@ -512,15 +512,36 @@ final class SectionPlanner {
                 int ax = c[2] == 0 ? c[0] - 1 : c[0], az = c[2] == 0 ? c[1] : c[1] - 1;
                 int bx = c[2] == 0 ? c[0] + 1 : c[0], bz = c[2] == 0 ? c[1] : c[1] + 1;
                 int lo = Math.max(LOW, Math.min(head(ax, az), head(bx, bz)));
+                int stepX = c[2] == 0 ? 0 : 1, stepZ = c[2] == 0 ? 1 : 0;
+                Direction along = c[2] == 0 ? Direction.SOUTH : Direction.EAST;
                 if (r.nextFloat() < 0.06f) {
-                    // rarely: a wide opening, the full height of the lower side
-                    int stepX = c[2] == 0 ? 0 : 1, stepZ = c[2] == 0 ? 1 : 0;
+                    // rarely: a wide opening; where there's room, a big round arch 4 wide
+                    boolean arch = lo >= 4 && straightRun(c[0], c[1], stepX, stepZ, 4);
                     for (int k = 0; k < 4; k++) {
                         int x = c[0] + stepX * k, z = c[1] + stepZ * k;
                         if (!inside(x, z) || t[x][z] != WALL) break;
                         t[x][z] = DOOR;
-                        dh[x][z] = lo;
                         busy[x][z] = true;
+                        boolean outer = k == 0 || k == 3;
+                        dh[x][z] = arch ? (outer ? lo - 2 : lo - 1) : lo;
+                        if (!arch) continue;
+                        Direction f = k < 2 ? along : along.getOpposite();
+                        if (outer) {
+                            L.arches.add(new int[]{x, lo - 1, z, ArchBlock.Shape.BASE.ordinal(), f.ordinal()});
+                            L.arches.add(new int[]{x, lo, z, ArchBlock.Shape.HAUNCH.ordinal(), f.ordinal()});
+                        } else {
+                            L.arches.add(new int[]{x, lo, z, ArchBlock.Shape.TOP.ordinal(), f.ordinal()});
+                        }
+                    }
+                } else if (viaHall && lo >= 4 && r.nextFloat() < 0.18f && straightRun(c[0], c[1], stepX, stepZ, 2)) {
+                    // a round-topped doorway, 2 wide, off a hallway
+                    for (int k = 0; k < 2; k++) {
+                        int x = c[0] + stepX * k, z = c[1] + stepZ * k;
+                        t[x][z] = DOOR;
+                        busy[x][z] = true;
+                        dh[x][z] = Math.min(3, lo - 1);
+                        Direction f = k == 0 ? along : along.getOpposite();
+                        L.arches.add(new int[]{x, dh[x][z] + 1, z, ArchBlock.Shape.CORNER.ordinal(), f.ordinal()});
                     }
                 } else {
                     door(c[0], c[1]);
@@ -539,6 +560,19 @@ final class SectionPlanner {
                 made.add(c);
             }
         }
+    }
+
+    /** {@code n} wall columns in a row from (x, z), open on both sides, with wall at both ends to spring from. */
+    private boolean straightRun(int x, int z, int stepX, int stepZ, int n) {
+        int sideX = stepZ, sideZ = stepX;           // perpendicular to the run
+        for (int k = -1; k <= n; k++) {
+            int cx = x + stepX * k, cz = z + stepZ * k;
+            if (!inside(cx, cz) || t[cx][cz] != WALL) return false;
+            if (k < 0 || k >= n) continue;
+            if (!inside(cx - sideX, cz - sideZ) || !inside(cx + sideX, cz + sideZ)) return false;
+            if (t[cx - sideX][cz - sideZ] != AIR || t[cx + sideX][cz + sideZ] != AIR) return false;
+        }
+        return true;
     }
 
     private void clearSpawn() {

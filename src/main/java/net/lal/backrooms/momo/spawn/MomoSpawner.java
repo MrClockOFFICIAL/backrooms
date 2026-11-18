@@ -118,6 +118,9 @@ public final class MomoSpawner {
             if (at == null)
                 at = LurkPointFinder.find(level, player, player.position(), stage.observeMinDistance, stage.observeMaxDistance,
                         LurkPointFinder.Visibility.PEEK, null, r);
+            if (at == null)   // no doorway to watch from: somewhere out of sight at the same distance
+                at = LurkPointFinder.find(level, player, player.position(), stage.observeMinDistance, stage.observeMaxDistance,
+                        LurkPointFinder.Visibility.HIDDEN, null, r);
         } else {
             at = LurkPointFinder.find(level, player, player.position(), Math.max(cfg.minSpawnDistance, 18), 30,
                     LurkPointFinder.Visibility.HIDDEN, null, r);

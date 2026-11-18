@@ -334,6 +334,30 @@ hostile.
 | ![](samples/50_light_switch.jpg) | ![](samples/51_thermostat.jpg) |
 | ![](samples/57_thermostat_momo.jpg) | |
 
+## Round arches
+
+Every wall material comes with a set of **round-arch pieces**: all six wallpapers, pool
+tile and dark pool tile (40 blocks, all indestructible). The curve is built pixel by
+pixel, so it reads as smooth, and the hitbox follows it.
+
+| Piece | Use |
+|---|---|
+| **Round Arch** | a half circle cut from the bottom: put it over a 1-wide opening |
+| **Arch Corner** | a quarter circle: two facing each other top a 2-wide opening |
+| **Large Arch Base / Haunch / Top** | a big quarter circle in three pieces: two mirrored sets top a 4-wide opening (Base over the outer column at the springline, Haunch above it, Top over the inner column) |
+
+To place one, face the wall: the curve runs toward your right, or toward your left if
+you sneak. So build the left half normally and the right half sneaking.
+
+The generators use them too. In Level 0, some doorways off the hallways are 2-wide
+round arches, and the rare wide openings are big 4-wide arches. In the Poolrooms, the
+arched doorways (2 or 4 wide) and the openings along the vaulted tunnels are proper
+round arches.
+
+| | |
+|---|---|
+| ![](samples/58_arch_set.jpg) | ![](samples/59_arch_set_close.jpg) |
+
 ## Section themes
 
 Each area of the backrooms has a theme, with its own wallpaper and its own mix of districts:

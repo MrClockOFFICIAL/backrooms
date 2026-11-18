@@ -91,6 +91,15 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             check(counts[4] > 50, "no dark poolrooms");
             check(counts[5] + counts[6] > 20, "too few lights");
             check(counts[7] >= 3, "no deep pools");
+            int arches = server.computeOnServer(s -> {
+                int n = 0;
+                for (BlockPos q : BlockPos.betweenClosed(at.offset(-PoolroomsGenerator.HALF, -PoolroomsGenerator.DROP - 2, -PoolroomsGenerator.HALF),
+                        at.offset(PoolroomsGenerator.HALF, 0, PoolroomsGenerator.HALF)))
+                    if (BackroomsMod.isArch(lvl(s).getBlockState(q))) n++;
+                return n;
+            });
+            System.out.printf(Locale.ROOT, "[pool-test] round-arch pieces: %d%n", arches);
+            check(arches >= 6, "barely any round arches in the poolrooms: " + arches);
             int[] reach = server.computeOnServer(s -> reach(lvl(s), at, pw));
             System.out.printf(Locale.ROOT, "[pool-test] from the foot of the stairs, %d of %d open columns are reachable (%d%%)%n",
                     reach[0], reach[1], 100 * reach[0] / Math.max(1, reach[1]));
@@ -126,6 +135,26 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 if (spot == null) break;
                 look(ctx, server, spot[0] + 0.5, spot[1], spot[2] + 0.5, new Vec3(spot[0] + 10 * Math.cos(k * 2.1), spot[1] + 2, spot[2] + 10 * Math.sin(k * 2.1)));
                 snap(ctx, sp, "pool_hall_" + (k + 1));
+            }
+            // a round arch, from 4 blocks in front of it
+            BlockPos archPos = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(at.offset(-40, -PoolroomsGenerator.DROP, -40), at.offset(40, -4, 40))) {
+                    var st = lvl(s).getBlockState(q);
+                    if (st.getBlock() instanceof net.lal.backrooms.ArchBlock ab && ab.shape == net.lal.backrooms.ArchBlock.Shape.CORNER) {
+                        Direction f = st.getValue(net.lal.backrooms.ArchBlock.FACING);
+                        BlockPos front = q.relative(f.getClockWise(), 4).below(3);
+                        if (lvl(s).getBlockState(front).isAir() && lvl(s).getBlockState(front.above()).isAir() && !lvl(s).getBlockState(front.below()).isAir())
+                            return q.immutable();
+                    }
+                }
+                return null;
+            });
+            if (archPos != null) {
+                Direction f = server.computeOnServer(s -> lvl(s).getBlockState(archPos).getValue(net.lal.backrooms.ArchBlock.FACING));
+                BlockPos front = archPos.relative(f.getClockWise(), 4).below(3);
+                look(ctx, server, front.getX() + 0.5, front.getY(), front.getZ() + 0.5, Vec3.atCenterOf(archPos).add(0, -1, 0));
+                ctx.waitTicks(5);
+                snap(ctx, sp, "pool_arch");
             }
             int[] darkSpot = server.computeOnServer(s -> openSpot(lvl(s), at, pw, 0, RandomSource.create(3), true));
             if (darkSpot != null) {
