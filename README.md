@@ -399,6 +399,41 @@ round arches.
 |---|---|
 | ![](samples/58_arch_set.jpg) | ![](samples/59_arch_set_close.jpg) |
 
+## The Potholes
+
+An ultra-rare level, reached only through a **Potholes Generator**
+(`backrooms:potholes_generator`). No generator ever makes one; a supply box has a 1 in
+500 chance of holding one (or take it from the creative tab). Right-click it and the
+ground gives way: a whole new Potholes is built far out in the world, you're dropped
+into the middle of it, and the generator is left as a manhole cover. A manhole beside
+where you land takes you back up; the one you left behind takes you back down.
+
+- A closed lot 200 blocks square, its floor broken pavement, under a concrete roof
+  **50 blocks up**, held up by board-formed concrete **pillars 9 blocks square, about
+  every 20 blocks** (each nudged off the grid a little).
+- The ground: asphalt (plain, cracked, alligator-cracked, patched, worn, with faded
+  painted lines) and patches of concrete slab (plain, cracked, oil-stained), breaking up
+  round the rims of the holes.
+- **Potholes**: about 200 of them, from dips a block across to craters nearly 20 wide
+  and 15 deep. Ragged edges, bowls or sheer shafts, about a third with stagnant water
+  in the bottom. They're cut down through the asphalt, the gravel road base and the
+  broken concrete under it, so their sides show the layers; their edges eat right up
+  to the feet of the pillars.
+- **Obelisks**: thirty-odd, black and veined, shooting up out of the ground on
+  plinths. They're anything from 1 to 9 blocks wide and 5 to 46 high, with stepped
+  pointed caps. **About one in ten is hollow**, with a doorway, masonry storeys every
+  six blocks reached by ladder, a lamp on each storey, and a supply box at the bottom
+  and another at the top.
+- **Light**: dim and orange. Sodium lamps in the roof and on every pillar face, and
+  rusted street lamps here and there across the lot.
+- **Sanity** drains at 0.2 a second down here.
+
+New blocks: `potholes_asphalt`, `_asphalt_cracked`, `_asphalt_gator`, `_asphalt_patched`,
+`_asphalt_worn`, `_asphalt_line`, `_concrete`, `_concrete_cracked`, `_concrete_stained`,
+`_subbase`, `_gravel`, `_rubble`, `_pillar`, `_roof`, `_obelisk`, `_obelisk_inner`,
+`_lamp`, `_manhole` and `_generator` (all `backrooms:potholes_…`), drawn by
+`tools/make_potholes.py`.
+
 ## Section themes
 
 Each area of the backrooms has a theme, with its own wallpaper and its own mix of districts:
@@ -443,6 +478,7 @@ creative and spectator.
 |---|---|
 | In Level 0 | −0.09 |
 | In the Level 0 basement | −0.16 |
+| In the Potholes | −0.2 |
 | In the poolrooms | −0.05 |
 | In the Fisher Mill | −0.12 |
 | In Momo's den | −0.45 |
@@ -465,9 +501,12 @@ As it falls you're told so (at 70, 45, 20 and 0), and:
 
 ## The Level 0 basement
 
-About one section in three has a basement, 9 blocks under its carpet: a second maze
-of bare concrete rooms and hallways, planned like the floor above but all four
-blocks high and closed off at its edges. Water-stained walls, puddles, rusted pipes
+Basements are rare: about one section in twenty-five has one, 9 blocks under its
+carpet. It's a second maze of rooms and hallways, planned like the floor above but all
+four blocks high and closed off at its edges, and it looks like Level 0 gone bad: the
+same chevron wallpaper, but dark, yellowed, blotched with grime and mould and peeling
+back to the plaster; the carpet damp, matted and filthy; the ceiling tiles dingy and
+ringed with old leaks. Walls streaked with water, puddles, rusted pipes
 along the ceilings of the hallways, boilers and tanks piped up to the ceiling,
 valves, drums, crates, pipe racks, now and then a supply box, and only a few bare
 bulbs; it's dark down there. You get in by a two-wide concrete stair from an open
@@ -955,6 +994,21 @@ One view into each kind of district:
 | ![](samples/311_sanity_meter.jpg) | ![](samples/306_basement_stairs_top.jpg) |
 | ![](samples/307_basement_stairs_foot.jpg) | ![](samples/308_basement_hallway.jpg) |
 | ![](samples/309_basement_room.jpg) | ![](samples/310_basement_hallway_dark.jpg) |
+
+### The Potholes
+
+![](samples/400_potholes_plan.png)
+
+Floor plan: pillars pale, obelisks purple (hollow ones marked yellow), potholes darker
+the deeper they are, with water blue; asphalt dark, concrete light, painted lines yellow.
+
+| | |
+|---|---|
+| ![](samples/402_potholes_arrival_lit.jpg) | ![](samples/401_potholes_arrival.jpg) |
+| ![](samples/404_potholes_crater_above.jpg) | ![](samples/403_potholes_crater.jpg) |
+| ![](samples/407_potholes_obelisk_tall.jpg) | ![](samples/406_potholes_roof.jpg) |
+| ![](samples/408_potholes_obelisk_door.jpg) | ![](samples/409_potholes_obelisk_inside.jpg) |
+| ![](samples/405_potholes_across.jpg) | |
 
 ### Momo
 
