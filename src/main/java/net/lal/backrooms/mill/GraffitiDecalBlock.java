@@ -21,15 +21,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class GraffitiDecalBlock extends HorizontalDirectionalBlock {
     public static final IntegerProperty TILE = IntegerProperty.create("tile", 0, GraffitiPieces.TILES - 1);
+    /** Where in its blocks the piece sits (see {@link GraffitiPieces#OFFSETS}), so pieces don't line up with the block grid. */
+    public static final IntegerProperty OFFSET = IntegerProperty.create("offset", 0, GraffitiPieces.OFFSETS.length - 1);
 
     public GraffitiDecalBlock(BlockBehaviour.Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TILE, 0));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TILE, 0).setValue(OFFSET, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, TILE);
+        builder.add(FACING, TILE, OFFSET);
     }
 
     @Override

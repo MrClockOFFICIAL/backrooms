@@ -68,6 +68,10 @@ public final class FisherMillGenerator {
     private int machines, boards, bulbs, rooms, rails, stairTags, decals;
     private final List<Area> areas = new ArrayList<>();
     private final List<BlockPos> stairDoors = new ArrayList<>();
+    /** Every graffiti piece sprayed so far: {piece, x, y, z}. */
+    private final List<int[]> sprayed = new ArrayList<>();
+    /** The same piece is never sprayed closer than this (blocks, walking distance) to another of itself. */
+    public static final int REPEAT_GAP = 20;
 
     private FisherMillGenerator(ServerLevel level, RandomSource r, int x0, int y0, int z0) {
         this.level = level;
@@ -510,9 +514,9 @@ public final class FisherMillGenerator {
         BlockState s;
         if (dy == 1) s = BackroomsMod.MILL_CONCRETE_BASE.defaultBlockState();
         else if (dy == FH - 1) s = (allConcrete ? BackroomsMod.MILL_CONCRETE_TOP : BackroomsMod.MILL_BRICK_TOP).defaultBlockState();
-        else if (dy == 2 || allConcrete) s = r.nextFloat() < 0.025f ? concreteTag()
-                : BackroomsMod.MILL_CONCRETE.defaultBlockState();
-        else s = dy == 3 && r.nextFloat() < 0.025f ? brickTag() : BackroomsMod.MILL_BRICK.defaultBlockState();
+        else if (dy == 2 || allConcrete) s = r.nextFloat() < 0.025f ? tag(true, x, b + dy, z) : null;
+        else s = dy == 3 && r.nextFloat() < 0.025f ? tag(false, x, b + dy, z) : null;
+        if (s == null) s = (dy == 2 || allConcrete ? BackroomsMod.MILL_CONCRETE : BackroomsMod.MILL_BRICK).defaultBlockState();
         set(x, b + dy, z, s);
     }
 
@@ -701,8 +705,8 @@ public final class FisherMillGenerator {
                         if (sheetWall && dy <= 4 && t < 0.18f) {
                             set(wx, b + dy, wz, BackroomsMod.MILL_CORRUGATED.get(r.nextInt(3)).defaultBlockState());
                             stairTags++;
-                        } else if (dy <= 5 && t < 0.12f) {
-                            set(wx, b + dy, wz, concrete ? concreteTag() : brickTag());
+                        } else if (dy <= 5 && t < 0.12f && tag(concrete, wx, b + dy, wz) instanceof BlockState tg) {
+                            set(wx, b + dy, wz, tg);
                             stairTags++;
                         }
                     }
@@ -1024,23 +1028,21 @@ public final class FisherMillGenerator {
     /** Patches of graffiti on the walls and some of the columns. */
     private void graffiti(int f) {
         int b = base(f);
-        List<Block> tags = BackroomsMod.MILL_GRAFFITI;
         for (int t = 0, made = 0; t < 300 && made < 9; t++) {
-            int side = r.nextInt(4), along = 3 + r.nextInt((side < 2 ? W : D) - 8), w = 2 + r.nextInt(3);
-            Block tag = tags.get(r.nextInt(4));
-            for (int k = 0; k < w; k++)
-                for (int dy = 1; dy <= 3; dy++) {
-                    int x = side == 0 ? along + k : side == 1 ? along + k : side == 2 ? 1 : W - 2;
-                    int z = side == 0 ? 1 : side == 1 ? D - 2 : along + k;
-                    if (x < 1 || z < 1 || x > W - 2 || z > D - 2) continue;
-                    BlockState cur = get(x, b + dy, z);
-                    if (cur.is(BackroomsMod.MILL_BRICK) || cur.is(BackroomsMod.MILL_CONCRETE)) set(x, b + dy, z, tag.defaultBlockState());
-                }
+            int side = r.nextInt(4), along = 3 + r.nextInt((side < 2 ? W : D) - 8), dy = 1 + r.nextInt(3);
+            int x = side < 2 ? along : side == 2 ? 1 : W - 2;
+            int z = side == 0 ? 1 : side == 1 ? D - 2 : along;
+            BlockState cur = get(x, b + dy, z);
+            boolean brick = cur.is(BackroomsMod.MILL_BRICK);
+            if ((brick || cur.is(BackroomsMod.MILL_CONCRETE)) && tag(!brick, x, b + dy, z) instanceof BlockState tg) set(x, b + dy, z, tg);
             made++;
         }
         for (int x = 8; x <= W - 6; x += 6)
             for (int z = 9; z <= D - 8; z += 8)
-                if (r.nextFloat() < 0.3f) set(x, b + 1 + r.nextInt(3), z, concreteTag());
+                if (r.nextFloat() < 0.3f) {
+                    int y = b + 1 + r.nextInt(3);
+                    if (tag(true, x, y, z) instanceof BlockState tg) set(x, y, z, tg);
+                }
     }
 
     /** Cells a sliding door slides through: never paint in front of those. */
@@ -1058,41 +1060,62 @@ public final class FisherMillGenerator {
      */
     private void spray(int f, int x0, int x1, int z0, int z1, int n) {
         int b = base(f);
-        for (int t = 0, made = 0; t < n * 12 && made < n; t++) {
-            int[] p = GraffitiPieces.PIECES[r.nextInt(GraffitiPieces.PIECES.length)];
+        for (int t = 0, made = 0; t < n * 14 && made < n; t++) {
+            int pi = r.nextInt(GraffitiPieces.PIECES.length);
+            int[] p = GraffitiPieces.PIECES[pi];
             int pw = p[0], ph = p[1];
+            int off = r.nextInt(GraffitiPieces.OFFSETS.length);
+            int ox = Integer.signum(GraffitiPieces.OFFSETS[off][0]);           // which side it hangs over, if any
             int x = x0 + r.nextInt(x1 - x0 + 1), z = z0 + r.nextInt(z1 - z0 + 1);
             Direction out = Direction.Plane.HORIZONTAL.getRandomDirection(r);
             Direction right = out.getCounterClockWise();                       // the way across the piece, as you face it
             int dy0 = 1 + r.nextInt(Math.max(1, FH - 1 - ph));                // its bottom row
             if (dy0 + ph - 1 > FH - 2) continue;
+            // never the same piece close to another of itself
+            BlockPos here = at(x, b + dy0, z);
+            boolean near = false;
+            for (int[] q : sprayed) if (q[0] == pi && here.distManhattan(new BlockPos(q[1], q[2], q[3])) < REPEAT_GAP) { near = true; break; }
+            if (near) continue;
             boolean ok = true;
-            for (int c = 0; c < pw && ok; c++)
+            for (int c = Math.min(0, ox); c < pw + Math.max(0, ox) && ok; c++)       // its blocks, and the one it overhangs
                 for (int row = 0; row < ph && ok; row++) {
                     int cx = x + right.getStepX() * c, cz = z + right.getStepZ() * c, y = b + dy0 + row;
-                    if (cx < 2 || cz < 2 || cx > W - 3 || cz > D - 3 || slidePath(cx, cz)) { ok = false; break; }
+                    boolean own = c >= 0 && c < pw;
+                    if (cx < 2 || cz < 2 || cx > W - 3 || cz > D - 3 || (own && slidePath(cx, cz))) { ok = false; break; }
                     BlockPos behind = at(cx - out.getStepX(), y, cz - out.getStepZ());
-                    ok = get(cx, y, cz).isAir() && level.getBlockState(behind).isSolidRender();
+                    ok = level.getBlockState(behind).isSolidRender() && (!own || get(cx, y, cz).isAir());
                 }
             if (!ok) continue;
             for (int c = 0; c < pw; c++)
                 for (int row = 0; row < ph; row++) {
                     int tile = p[2] + (ph - 1 - row) * pw + c;                  // texture rows run from the top
                     set(x + right.getStepX() * c, b + dy0 + row, z + right.getStepZ() * c, BackroomsMod.GRAFFITI_DECAL.defaultBlockState()
-                            .setValue(GraffitiDecalBlock.FACING, out).setValue(GraffitiDecalBlock.TILE, tile));
+                            .setValue(GraffitiDecalBlock.FACING, out).setValue(GraffitiDecalBlock.TILE, tile).setValue(GraffitiDecalBlock.OFFSET, off));
                 }
+            sprayed.add(new int[]{pi, here.getX(), here.getY(), here.getZ()});
             decals++;
             made++;
         }
     }
 
-    /** A tag sprayed on concrete (any of the six styles), or on brick. */
-    private BlockState concreteTag() {
-        return BackroomsMod.MILL_GRAFFITI.get(4 + r.nextInt(6)).defaultBlockState();
-    }
+    /** Every old-style tag block placed so far: {tag, x, y, z}. */
+    private final List<int[]> tags = new ArrayList<>();
 
-    private BlockState brickTag() {
-        return BackroomsMod.MILL_GRAFFITI.get(r.nextInt(4)).defaultBlockState();
+    /**
+     * A tag sprayed on concrete (any of the six) or brick (any of the four), one not used
+     * within {@link #REPEAT_GAP} of here; null if every one is (then the wall stays bare).
+     */
+    private BlockState tag(boolean concrete, int x, int y, int z) {
+        int first = concrete ? 4 : 0, n = concrete ? 6 : 4, start = r.nextInt(n);
+        for (int k = 0; k < n; k++) {
+            int i = first + (start + k) % n;
+            boolean near = false;
+            for (int[] q : tags) if (q[0] == i && Math.abs(q[1] - x) + Math.abs(q[2] - y) + Math.abs(q[3] - z) < REPEAT_GAP) { near = true; break; }
+            if (near) continue;
+            tags.add(new int[]{i, x, y, z});
+            return BackroomsMod.MILL_GRAFFITI.get(i).defaultBlockState();
+        }
+        return null;
     }
 
     /** A few bare bulbs hanging from the ceiling: the only real light. The rest is dark. */

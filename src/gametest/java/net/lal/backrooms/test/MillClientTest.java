@@ -194,6 +194,42 @@ public class MillClientTest implements FabricClientGameTest {
                     mill.graffitiPieces(), decalBlocks, kindsUsed, net.lal.backrooms.mill.GraffitiPieces.TILES);
             check(mill.graffitiPieces() >= 600, "too little graffiti");
             check(kindsUsed >= net.lal.backrooms.mill.GraffitiPieces.TILES / 2, "the same few pieces over and over");
+            // no piece near another copy of itself, and they don't all sit square on the grid
+            int[] spacing = server.computeOnServer(s -> {
+                var pieces = net.lal.backrooms.mill.GraffitiPieces.PIECES;
+                java.util.Map<Integer, java.util.List<BlockPos>> firsts = new java.util.HashMap<>();
+                java.util.Set<Integer> offsets = new java.util.HashSet<>();
+                for (BlockPos q : BlockPos.betweenClosed(mill.min(), mill.max())) {
+                    var st = lvl(s).getBlockState(q);
+                    if (!st.is(BackroomsMod.GRAFFITI_DECAL)) continue;
+                    offsets.add(st.getValue(net.lal.backrooms.mill.GraffitiDecalBlock.OFFSET));
+                    int tile = st.getValue(net.lal.backrooms.mill.GraffitiDecalBlock.TILE);
+                    for (int i = 0; i < pieces.length; i++)
+                        if (tile == pieces[i][2] + (pieces[i][1] - 1) * pieces[i][0]) firsts.computeIfAbsent(i, k -> new java.util.ArrayList<>()).add(q.immutable());
+                }
+                int closest = Integer.MAX_VALUE;
+                for (var list : firsts.values())
+                    for (int a = 0; a < list.size(); a++)
+                        for (int c = a + 1; c < list.size(); c++) closest = Math.min(closest, list.get(a).distManhattan(list.get(c)));
+                return new int[]{closest, offsets.size()};
+            });
+            System.out.printf(Locale.ROOT, "[mill-test] graffiti: closest repeat of a piece %d blocks apart; %d different offsets in use%n", spacing[0], spacing[1]);
+            check(spacing[0] >= FisherMillGenerator.REPEAT_GAP - 2, "the same piece sprayed close to itself");
+            check(spacing[1] >= 6, "the pieces all sit the same way on their blocks");
+            int oldGap = server.computeOnServer(s -> {
+                java.util.Map<net.minecraft.world.level.block.Block, java.util.List<BlockPos>> byTag = new java.util.HashMap<>();
+                for (BlockPos q : BlockPos.betweenClosed(mill.min(), mill.max())) {
+                    var bl = lvl(s).getBlockState(q).getBlock();
+                    if (BackroomsMod.MILL_GRAFFITI.contains(bl)) byTag.computeIfAbsent(bl, k -> new java.util.ArrayList<>()).add(q.immutable());
+                }
+                int closest = Integer.MAX_VALUE;
+                for (var list : byTag.values())
+                    for (int a = 0; a < list.size(); a++)
+                        for (int c = a + 1; c < list.size(); c++) closest = Math.min(closest, list.get(a).distManhattan(list.get(c)));
+                return closest;
+            });
+            System.out.printf(Locale.ROOT, "[mill-test] old tag blocks: closest repeat %d blocks apart%n", oldGap);
+            check(oldGap >= FisherMillGenerator.REPEAT_GAP, "the same tag block sprayed close to itself");
             int f2y = fy + 2 * FH + 1;
             look(ctx, server, fx + 34.5, f2y, fz + 59.5, new Vec3(fx + 32.5, fy + FH + 3, fz + 51));     // down the flight from floor 3
             snap(ctx, sp, "mill_stairwell_down");
