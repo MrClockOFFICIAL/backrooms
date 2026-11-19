@@ -1,0 +1,80 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "s": "backrooms:block/supply_box_side",
+  "t": "backrooms:block/supply_box_top",
+  "i": "backrooms:block/supply_box_inside",
+  "f": "backrooms:block/supply_box_flap",
+  "particle": "backrooms:block/supply_box_side"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    12,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#s",
+     "uv": [
+      1,
+      4,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#s",
+     "uv": [
+      1,
+      4,
+      15,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#s",
+     "uv": [
+      1,
+      4,
+      15,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#s",
+     "uv": [
+      1,
+      4,
+      15,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      1,
+      1,
+      15,
+      15
+     ]
+    },
+    "down": {
+     "texture": "#s",
+     "uv": [
+      1,
+      1,
+      15,
+      15
+     ]
+    }
+   }
+  }
+ ]
+}

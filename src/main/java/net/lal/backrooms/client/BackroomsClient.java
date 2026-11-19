@@ -9,5 +9,7 @@ public class BackroomsClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(LevelAmbience::tick);
         ClientTickEvents.END_CLIENT_TICK.register(DiseaseShake::tick);
+        ClientTickEvents.END_CLIENT_TICK.register(SanityHud::tick);
+        SanityHud.register();
     }
 }

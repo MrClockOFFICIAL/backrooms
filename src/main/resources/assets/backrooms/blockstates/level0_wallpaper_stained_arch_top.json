@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "backrooms:block/level0_wallpaper_stained_arch_top"
+  },
+  "facing=south": {
+   "model": "backrooms:block/level0_wallpaper_stained_arch_top",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "backrooms:block/level0_wallpaper_stained_arch_top",
+   "y": 180
+  },
+  "facing=north": {
+   "model": "backrooms:block/level0_wallpaper_stained_arch_top",
+   "y": 270
+  }
+ }
+}
