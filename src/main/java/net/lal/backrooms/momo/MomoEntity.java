@@ -45,7 +45,7 @@ public class MomoEntity extends AbstractMomo {
     public boolean willHunt, resumeHunt;
     public BlockPos lurkTarget;
     public String outcome = "vanished";
-    public int ambientTimer = 40, footstepTimer = 120, lightTimer = 30;
+    public int ambientTimer = 40, footstepTimer = 120, lightTimer = 30, screamTimer = 40, stalkSoundTimer = 60;
     public List<BlockPos> lightCache = List.of();
     public BlockPos lightCacheCentre;
     public int lightCacheRadius;

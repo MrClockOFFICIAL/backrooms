@@ -144,8 +144,12 @@ public class BacteriaEntity extends Monster {
         return variant() == BacteriaVariant.SHADE;
     }
 
+    /** The player it was sent after: it doesn't forget them. */
+    private java.util.UUID prey;
+
     /** Spawned for a player: it already knows where they are. */
     public void hunt(Player player) {
+        prey = player.getUUID();
         setTarget(player);
     }
 
@@ -167,6 +171,10 @@ public class BacteriaEntity extends Monster {
         // leaves when nobody is around, or after a long time with no prey
         Player near = level.getNearestPlayer(this, cfg.leaveRange);
         aloneTicks = near == null ? aloneTicks + 1 : 0;
+        // lost track of its prey somehow: it picks the scent back up while they're anywhere near
+        if (getTarget() == null && prey != null && level.getPlayerByUUID(prey) instanceof Player p && p.isAlive() && !p.isCreative() && !p.isSpectator()
+                && distanceTo(p) < cfg.followRange)
+            setTarget(p);
         idleTicks = getTarget() == null ? idleTicks + 1 : 0;
         if (aloneTicks > 600 || idleTicks > 2400) {
             discard();
@@ -357,6 +365,10 @@ public class BacteriaEntity extends Monster {
                 route.reset();
                 Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(mob.getRandom());
                 nav.moveTo(mob.getX() + side.getStepX() * 2, mob.getY(), mob.getZ() + side.getStepZ() * 2, SPEED);
+                return;
+            }
+            if (stuckChecks >= 2 && mob.getRandom().nextBoolean()) {           // nothing's working: let vanilla try the direct way
+                nav.moveTo(target, SPEED);
                 return;
             }
             BlockPos w = route.next((ServerLevel) mob.level(), mob, target, 3, stuckChecks > 0 ? 1 : 10);

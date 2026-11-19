@@ -51,6 +51,17 @@ public final class MomoSoundDirector {
             else if (momo.brainState() == MomoState.STALKING && !momo.isInAnyonesView() && dist < 24 && r.nextInt(5) == 0)
                 play(level, momo.getEyePosition(), MomoSounds.LAUGH, 0.6f + 0.4f * closeness, 0.85f + 0.15f * r.nextFloat());
         }
+        // hunting: she screams as she comes for you
+        if (momo.isHunting() && --momo.screamTimer <= 0) {
+            momo.screamTimer = 50 + r.nextInt(70);                         // every 2.5-6 s
+            play(level, momo.getEyePosition(), MomoSounds.SCREAM, 1.3f + 0.5f * closeness, 0.92f + 0.16f * r.nextFloat());
+        }
+        // watching or following: quiet breathing and clicking, only heard fairly close
+        MomoState s = momo.brainState();
+        if ((s == MomoState.OBSERVING || s == MomoState.STALKING) && --momo.stalkSoundTimer <= 0) {
+            momo.stalkSoundTimer = 70 + r.nextInt(110);                    // every 3.5-9 s
+            play(level, momo.getEyePosition(), MomoSounds.STALK, 0.18f + 0.3f * closeness, 0.9f + 0.15f * r.nextFloat());
+        }
         // heartbeat for the player when she is very close and hunting
         if (momo.isHunting() && dist < 12 && level.getGameTime() % 22 == 0)
             playTo(target, MomoSounds.HEARTBEAT, 0.6f + 0.4f * closeness, 1f);

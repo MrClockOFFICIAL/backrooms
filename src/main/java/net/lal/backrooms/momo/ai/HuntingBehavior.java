@@ -32,6 +32,8 @@ public class HuntingBehavior implements MomoBehavior {
         momo.stuckTicks = 0;
         momo.bestHuntDistance = momo.distanceTo(target);
         MomoSoundDirector.play((ServerLevel) momo.level(), momo.position(), MomoSounds.STINGER, 1.6f, 0.95f + 0.1f * r.nextFloat());
+        MomoSoundDirector.play((ServerLevel) momo.level(), momo.getEyePosition(), MomoSounds.SCREAM, 1.8f, 0.95f + 0.1f * r.nextFloat());
+        momo.screamTimer = 40 + r.nextInt(40);
         MomoEnvironment.huntBurst(momo);
     }
 
@@ -50,6 +52,7 @@ public class HuntingBehavior implements MomoBehavior {
         double reach = 1.2 + momo.getBbWidth();
         if (momo.attackCooldown <= 0 && momo.distanceToSqr(target) <= reach * reach && momo.hasLineOfSight(target)) {
             momo.broadcastAttack();
+            MomoSoundDirector.play((ServerLevel) momo.level(), momo.getEyePosition(), MomoSounds.ATTACK_SCREAM, 1.6f, 0.95f + 0.1f * r.nextFloat());
             if (momo.doHurtTarget((ServerLevel) momo.level(), target))
                 MomoSoundDirector.play((ServerLevel) momo.level(), momo.position(), MomoSounds.ATTACK, 1f, 0.9f + 0.2f * r.nextFloat());
             momo.attackCooldown = 16;
