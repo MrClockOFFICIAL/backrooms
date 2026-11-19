@@ -170,7 +170,13 @@ public class Level0ClientTest implements FabricClientGameTest {
             // photos of the new districts and wallpapers
             districtShot(ctx, sp, server, cub, Kind.CUBICLES, "cubicle_farm");
             districtShot(ctx, sp, server, zig, Kind.ZIGZAG, "zigzag_halls");
-            districtShot(ctx, sp, server, atr, Kind.ATRIUM, "atrium");
+            var atd = atr.districts.stream().filter(q -> q.kind() == Kind.ATRIUM).max(java.util.Comparator.comparingInt(q -> (q.x1() - q.x0()) * (q.z1() - q.z0()))).orElseThrow();
+            int amx = (atd.x0() + atd.x1()) / 2, amz = (atd.z0() + atd.z1()) / 2;
+            System.out.printf(Locale.ROOT, "[level0] atrium %s: ceiling %d in the middle, %d round the edge%n", atd, atr.ceil[amx][amz], atr.ceil[atd.x0() + 1][amz]);
+            check(atr.ceil[amx][amz] >= BackroomsGenerator.HIGH, "the atrium's middle isn't high");
+            BlockPos aCam = atr.origin.offset(atd.x0() + 1, 1, amz + 1);
+            look(ctx, server, aCam.getX() + 0.5, aCam.getY(), aCam.getZ() + 0.5, Vec3.atCenterOf(atr.origin.offset(atd.x1() - 3, 6, amz)));
+            snap(ctx, sp, "atrium");
             districtShot(ctx, sp, server, wet, null, "water_damage");
 
             // the basement: down the stairs from the floor above, and all of it reachable from their foot
@@ -231,7 +237,8 @@ public class Level0ClientTest implements FabricClientGameTest {
             // sanity: it drains in Level 0, Almond Water restores it, it hurts at zero, and it comes back outside
             ctx.runOnClient(mc -> { if (mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
             BlockPos lit = server.computeOnServer(s -> litSpot(s.overworld(), wet));
-            tp(ctx, server, lit.getX() + 0.5, lit.getY(), lit.getZ() + 0.5, 30, 0);
+            Vec3 litView = server.computeOnServer(s -> furthestView(s.overworld(), lit));
+            look(ctx, server, lit.getX() + 0.5, lit.getY(), lit.getZ() + 0.5, litView.add(0, 0.4, 0));
             server.runCommand("gamemode survival @p");
             server.runOnServer(s -> {
                 ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
