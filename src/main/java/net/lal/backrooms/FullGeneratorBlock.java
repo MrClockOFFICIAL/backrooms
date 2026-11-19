@@ -16,15 +16,21 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Full Backrooms Generator: right-click it and it builds a 200x200 section of the backrooms,
- * and rolls what's in it: 95 in 100 are plain Level 0, 3 in 100 have the poolrooms opening
- * up beneath them, and 2 in 100 have the Fisher Mill, through a crawl hole in a wall.
+ * Full Backrooms Generator: right-click it and it builds 5 x 5 sections of the backrooms
+ * (1000 x 1000 blocks) around it, all joined up, and rolls what's in each one: 95 in 100 are
+ * plain Level 0, 3 in 100 have the poolrooms opening up beneath them, and 2 in 100 have the
+ * Fisher Mill, through a crawl hole in a wall. You're put in the middle one.
  */
 public class FullGeneratorBlock extends Block {
     public enum Kind { LEVEL0, POOLROOMS, FISHER_MILL }
 
-    /** Test hook: what the last one built. */
+    /** Sections a side. */
+    public static final int GRID = 5;
+
+    /** Test hook: what the last section built was. */
     public static volatile Kind last;
+    /** Test hook: what each section of the last grid turned out to be (the middle one first, then outwards). */
+    public static volatile java.util.List<Kind> lastGrid = java.util.List.of();
 
     public FullGeneratorBlock(BlockBehaviour.Properties props) {
         super(props);
@@ -38,11 +44,48 @@ public class FullGeneratorBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel server) player.sendOverlayMessage(Component.literal(generate(server, pos, roll(server.getRandom()), player)));
+        if (level instanceof ServerLevel server) {
+            RandomSource r = server.getRandom();
+            player.sendOverlayMessage(Component.literal(generateGrid(server, pos, i -> roll(r), player)));
+        }
         return InteractionResult.SUCCESS;
     }
 
-    /** Builds the section with {@code kind} in it, and puts the player in it. Returns what to tell them. */
+    /**
+     * Builds the 5 x 5 sections around {@code pos} (any already there are left alone), section
+     * {@code i} (0 the middle, then outwards, each next to one already built so they all line
+     * up) holding {@code kindFor.apply(i)}, and puts the player in the middle. Returns what to tell them.
+     */
+    public static String generateGrid(ServerLevel level, BlockPos pos, java.util.function.IntFunction<Kind> kindFor, Player player) {
+        int tx = Math.floorDiv(pos.getX(), BackroomsGenerator.TILE), tz = Math.floorDiv(pos.getZ(), BackroomsGenerator.TILE);
+        java.util.List<int[]> order = new java.util.ArrayList<>();
+        for (int dx = -GRID / 2; dx <= GRID / 2; dx++) for (int dz = -GRID / 2; dz <= GRID / 2; dz++) order.add(new int[]{dx, dz});
+        order.sort(java.util.Comparator.comparingInt(o -> Math.abs(o[0]) + Math.abs(o[1])));
+        BackroomsTiles tiles = BackroomsTiles.get(level);
+        java.util.List<Kind> built = new java.util.ArrayList<>();
+        String first = null;
+        int pools = 0, mills = 0, made = 0;
+        for (int i = 0; i < order.size(); i++) {
+            int x = tx + order.get(i)[0], z = tz + order.get(i)[1];
+            if (tiles.has(x, z)) continue;
+            BlockPos at = i == 0 ? pos : new BlockPos(x * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2, pos.getY(), z * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2);
+            String msg = generate(level, at, kindFor.apply(i), i == 0 ? player : null);
+            if (i == 0) first = msg;
+            built.add(last);
+            made++;
+            if (last == Kind.POOLROOMS) pools++;
+            if (last == Kind.FISHER_MILL) mills++;
+        }
+        lastGrid = java.util.List.copyOf(built);
+        if (made == 0) return "The backrooms already go on in every direction from here.";
+        String tail = String.format(" (%d sections, %d x %d blocks: %s.)", made, GRID * BackroomsGenerator.TILE, GRID * BackroomsGenerator.TILE,
+                pools + mills == 0 ? "nothing but Level 0" : (pools > 0 ? pools + (pools == 1 ? " way down to the poolrooms" : " ways down to the poolrooms") : "")
+                        + (pools > 0 && mills > 0 ? " and " : "") + (mills > 0 ? mills + (mills == 1 ? " hole into a Fisher Mill" : " holes into Fisher Mills") : "")
+                        + " somewhere out there");
+        return (first != null ? first : "You noclipped out of reality...") + tail;
+    }
+
+    /** Builds one section with {@code kind} in it, and puts the player (if any) in it. Returns what to tell them. */
     public static String generate(ServerLevel level, BlockPos pos, Kind kind, Player player) {
         RandomSource r = level.getRandom();
         BackroomsGenerator.Layout layout = BackroomsGenerator.generate(level, pos, r, false);
