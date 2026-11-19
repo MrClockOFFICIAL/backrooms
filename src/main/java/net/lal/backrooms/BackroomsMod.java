@@ -265,7 +265,7 @@ public final class BackroomsMod implements ModInitializer {
             indestructible(MapColor.COLOR_GREEN, SoundType.MOSS_CARPET).noOcclusion().noCollision());
     public static final Block MOSS_CARPET = register("mill_moss_carpet", net.lal.backrooms.mill.DebrisBlock::new,
             indestructible(MapColor.COLOR_GREEN, SoundType.MOSS_CARPET).noOcclusion().noCollision());
-    public static final Block BLOOD_STAIN = register("mill_blood_stain", net.lal.backrooms.mill.WallDecalBlock::new,
+    public static final Block BLOOD_STAIN = register("mill_blood_stain", net.lal.backrooms.mill.BloodDecalBlock::new,
             indestructible(MapColor.COLOR_RED, SoundType.STONE).noOcclusion().noCollision());
     public static final Block MOMO_POSTER = register("mill_momo_poster", net.lal.backrooms.mill.WallDecalBlock::new,
             indestructible(MapColor.SNOW, SoundType.WOOL).noOcclusion().noCollision());
