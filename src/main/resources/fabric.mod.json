@@ -24,5 +24,8 @@
     "java": ">=25",
     "fabric-api": "*"
   },
-  "icon": "assets/backrooms/icon.png"
+  "icon": "assets/backrooms/icon.png",
+  "mixins": [
+    "backrooms.mixins.json"
+  ]
 }

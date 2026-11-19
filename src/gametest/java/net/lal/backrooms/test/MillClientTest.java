@@ -23,6 +23,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.BlockHitResult;
@@ -366,10 +367,29 @@ public class MillClientTest implements FabricClientGameTest {
             tp(ctx, server, outside.getX() + 0.5, outside.getY(), outside.getZ() + 0.5, 90, 0);
             ctx.waitTicks(40);
             check(server.computeOnServer(s -> player(s).hasEffect(BackroomsMod.FISHER_MILLS_DISEASE)), "the disease should linger after you leave");
+            // and your vision shakes: the camera wobbles off where you're facing (frames for a little film of it)
+            float shakeMax = 0;
+            java.util.Set<Long> seen = new java.util.HashSet<>();
+            for (int k = 0; k < 24; k++) {
+                ctx.waitTicks(2);
+                float[] d = ctx.computeOnClient(mc -> new float[]{Mth.wrapDegrees(mc.gameRenderer.mainCamera().yRot() - mc.player.getYRot()),
+                        mc.gameRenderer.mainCamera().xRot() - mc.player.getXRot()});
+                shakeMax = Math.max(shakeMax, Math.max(Math.abs(d[0]), Math.abs(d[1])));
+                seen.add(Math.round(d[0] * 100) * 100000L + Math.round(d[1] * 100));
+                ctx.takeScreenshot(TestScreenshotOptions.of(String.format("shake_%02d", k)).withSize(800, 450).disableCounterPrefix()
+                        .withDestinationDir(Path.of("screenshots", "shake")));
+            }
+            System.out.printf(Locale.ROOT, "[mill-test] diseased: vision shaking up to %.2f degrees off, %d different positions in 24 frames%n", shakeMax, seen.size());
+            check(shakeMax > 0.3f && seen.size() > 12, "Fisher Mill's Disease should make your vision shake");
             server.runOnServer(s -> player(s).setHealth(20));
             // and old medicine cures it
             server.runOnServer(s -> new net.minecraft.world.item.ItemStack(net.lal.backrooms.mill.MillItems.OLD_MEDICINE).finishUsingItem(lvl(s), player(s)));
             check(!server.computeOnServer(s -> player(s).hasEffect(BackroomsMod.FISHER_MILLS_DISEASE)), "old medicine didn't cure the disease");
+            ctx.waitTicks(40);
+            float still = ctx.computeOnClient(mc -> Math.abs(Mth.wrapDegrees(mc.gameRenderer.mainCamera().yRot() - mc.player.getYRot()))
+                    + Math.abs(mc.gameRenderer.mainCamera().xRot() - mc.player.getXRot()));
+            System.out.printf(Locale.ROOT, "[mill-test] cured: vision %.3f degrees off%n", still);
+            check(still < 0.01f, "your vision should settle once you're cured");
 
             // rusted chests: plenty, each opens once and spills something; ward candles are rare in them
             System.out.printf(Locale.ROOT, "[mill-test] rusted chests: %d%n", mill.chests());
