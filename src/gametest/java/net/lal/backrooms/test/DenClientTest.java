@@ -424,6 +424,77 @@ public class DenClientTest implements FabricClientGameTest {
                     100 * before, SlimeBlobEntity.REGROW);
             server.runCommand("kill @e[type=item]");
 
+            // ---- it crouches to get into low places after you: a tunnel two blocks high off an open floor
+            BlockPos tun = new BlockPos(7000, 100, 7000);
+            tp(ctx, server, tun.getX() + 0.5, tun.getY() + 1, tun.getZ() - 8.5, 0, 0);
+            server.runOnServer(s -> {
+                var stone = Blocks.SMOOTH_STONE.defaultBlockState();
+                var wall = BackroomsMod.MILL_CONCRETE.defaultBlockState();
+                for (int x = -14; x <= 22; x++)
+                    for (int z = -10; z <= 10; z++) {
+                        lvl(s).setBlock(tun.offset(x, -1, z), stone, Block.UPDATE_CLIENTS);
+                        for (int y = 0; y <= 5; y++) lvl(s).setBlock(tun.offset(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    }
+                // the tunnel runs east from x 0: 3 wide (z -1..1), 2 high, roofed and walled
+                for (int x = 0; x <= 22; x++)
+                    for (int z = -2; z <= 2; z++)
+                        for (int y = 0; y <= 2; y++) {
+                            boolean inside = Math.abs(z) <= 1 && y <= 1;
+                            if (!inside) lvl(s).setBlock(tun.offset(x, y, z), wall, Block.UPDATE_CLIENTS);
+                        }
+                // and a doorway three high a little way off, for it to stoop under
+                for (int z = 4; z <= 10; z++) for (int y = 0; y <= 4; y++) lvl(s).setBlock(tun.offset(-6, y, z), wall, Block.UPDATE_CLIENTS);
+                for (int z = 6; z <= 7; z++) for (int y = 0; y <= 2; y++) lvl(s).setBlock(tun.offset(-6, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            });
+            ctx.waitTicks(5);
+            check(server.computeOnServer(s -> SlimeWalkerEntity.headroom(lvl(s), tun.offset(10, 0, 0))) == 2, "the tunnel should be two blocks high");
+            // you, hiding in the tunnel; it, out on the open floor
+            server.runOnServer(s -> { player(s).setHealth(20); player(s).getFoodData().setFoodLevel(17); player(s).getFoodData().setSaturation(0); });
+            tp(ctx, server, tun.getX() + 9.5, tun.getY(), tun.getZ() + 0.5, 90, 0);
+            SlimeWalkerEntity crawler = server.computeOnServer(s -> {
+                SlimeWalkerEntity e = MomoEntities.SLIME_WALKER.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                e.snapTo(tun.getX() - 8.5, tun.getY(), tun.getZ() + 0.5, -90, 0);
+                e.setHome(tun.offset(-8, 0, 0));
+                e.setTarget(player(s));
+                lvl(s).addFreshEntity(e);
+                return e;
+            });
+            boolean crouchedIn = false, entered = false;
+            float hp3 = 20;
+            int t3 = 0;
+            for (; t3 < 600 && hp3 >= 20; t3 += 5) {
+                ctx.waitTicks(5);
+                hp3 = server.computeOnServer(s -> player(s).getHealth());
+                if (crawler.getX() > tun.getX() + 1) { entered = true; crouchedIn |= crawler.isCrouched(); }
+            }
+            System.out.printf(Locale.ROOT, "[den-test] the tunnel: it crouched (%.1f high) and came in after you: %s, hit you after %d ticks (health 20 -> %.1f)%n",
+                    SlimeWalkerEntity.CROUCHED.height(), entered && crouchedIn, t3, hp3);
+            check(entered && crouchedIn, "it should crouch down and come into the tunnel");
+            check(hp3 < 20, "it should reach you in the tunnel");
+            // back out in the open it stands up again
+            server.runOnServer(s -> { crawler.setTarget(null); crawler.snapTo(tun.getX() - 8.5, tun.getY(), tun.getZ() + 0.5, -90, 0); crawler.getNavigation().stop(); });
+            tp(ctx, server, tun.getX() - 8.5, tun.getY() + 6, tun.getZ() - 9.5, 0, 0);
+            ctx.waitTicks(30);
+            check(!crawler.isCrouched(), "it should stand back up when there's room");
+            // photos: crouched at the tunnel mouth, and stooping under the doorway
+            hud(ctx, false);
+            server.runOnServer(s -> { crawler.setNoAi(true); crawler.snapTo(tun.getX() + 1.2, tun.getY(), tun.getZ() + 0.5, -90, 0);
+                crawler.setYHeadRot(-90); crawler.setYBodyRot(-90); });
+            ctx.waitTicks(1);
+            server.runOnServer(s -> crawler.setPose(net.minecraft.world.entity.Pose.CROUCHING));
+            ctx.waitTicks(25);
+            look(ctx, server, tun.getX() - 4.5, tun.getY(), tun.getZ() + 2.5, new Vec3(tun.getX() + 1.2, tun.getY() + 1.0, tun.getZ() + 0.5));
+            snap(ctx, sp, "thing_crouching_into_tunnel");
+            look(ctx, server, tun.getX() - 2.5, tun.getY(), tun.getZ() - 3.5, new Vec3(tun.getX() + 1.2, tun.getY() + 0.9, tun.getZ() + 0.5));
+            snap(ctx, sp, "thing_crouching_side");
+            server.runOnServer(s -> { crawler.setPose(net.minecraft.world.entity.Pose.STANDING);
+                crawler.snapTo(tun.getX() - 5.5, tun.getY(), tun.getZ() + 7.0, -90, 0); crawler.setYHeadRot(-90); crawler.setYBodyRot(-90); });
+            ctx.waitTicks(25);
+            look(ctx, server, tun.getX() + 1.5, tun.getY(), tun.getZ() + 4.5, new Vec3(tun.getX() - 5.5, tun.getY() + 1.6, tun.getZ() + 7));
+            snap(ctx, sp, "thing_stooping_doorway");
+            hud(ctx, true);
+            server.runOnServer(s -> crawler.discard());
+
             // ---- the Full Backrooms Generator: 95 / 3 / 2
             int[] kinds = new int[3];
             RandomSource rr = RandomSource.create(42);

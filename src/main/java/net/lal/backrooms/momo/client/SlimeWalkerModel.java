@@ -114,19 +114,34 @@ public class SlimeWalkerModel extends EntityModel<SlimeWalkerRenderState> {
             foot[i].xRot = -thigh[i].xRot - shin[i].xRot;
             bob += lift;
         }
+        // crouching: knees right up, hips dropped, bent double, head pushed forward, arms reaching ahead
+        float c = s.crouch;
+        if (c > 0) {
+            float drop = 15 * c;
+            pelvis.y += drop;
+            for (int i = 0; i < 3; i++) {
+                thigh[i].y += drop;
+                float up = i == 2 ? 1.0f : -1.1f;             // the front knees come up forward, the back one back
+                thigh[i].xRot = thigh[i].xRot * (1 - 0.6f * c) + up * c;
+                shin[i].xRot += (i == 2 ? -1.9f : 2.0f) * c;
+                foot[i].xRot = -thigh[i].xRot - shin[i].xRot;
+            }
+        }
         float sway = Mth.sin(walk * 0.55f) * 0.07f * speed + Mth.sin(t * 0.04f) * 0.03f;
         pelvis.y += bob * 0.6f * speed;
-        torso.xRot = 0.32f + Mth.sin(t * 0.06f) * 0.03f;          // hunched over, heaving slowly
+        torso.xRot = 0.32f + 0.95f * c + Mth.sin(t * 0.06f) * 0.03f;          // hunched over, heaving slowly; bent double crouched
         torso.zRot = sway;
         // the head hangs, lolling; it turns, slowly, to look at you
         head.yRot = Mth.clamp(s.yRot, -60, 60) * Mth.DEG_TO_RAD * 0.7f;
-        head.xRot = 0.35f + s.xRot * Mth.DEG_TO_RAD * 0.4f;
+        head.xRot = 0.35f - 1.05f * c + s.xRot * Mth.DEG_TO_RAD * 0.4f;     // crouched, it lifts its head to see where it's going
         head.zRot = Mth.sin(t * 0.03f) * 0.22f;
         // arms hang loose and swing out of step
         armL.xRot = -0.32f + Mth.sin(walk * 0.55f + 1) * 0.35f * speed + Mth.sin(t * 0.05f) * 0.05f;
         armR.xRot = -0.32f + Mth.sin(walk * 0.55f + 3) * 0.35f * speed + Mth.sin(t * 0.05f + 2) * 0.05f;
         armL.zRot = -0.08f - Mth.sin(t * 0.07f) * 0.03f;
         armR.zRot = 0.08f + Mth.sin(t * 0.07f + 1) * 0.03f;
+        armL.xRot -= 0.9f * c;                                    // crouched, its arms reach out ahead, pulling it along
+        armR.xRot -= 0.9f * c;
         // a swipe
         if (s.attack > 0) {
             float a = Mth.sin(s.attack * Mth.PI);
