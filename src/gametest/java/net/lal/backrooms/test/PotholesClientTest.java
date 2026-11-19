@@ -28,7 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Potholes: plans (pillars nine square about every twenty blocks, lots of potholes of every
+ * The Potholes: plans (pillars four square about every twenty blocks, lots of potholes of every
  * size and depth, obelisks of every height and width with about one in ten hollow), then the real
  * thing, entered by using a Potholes Generator: the roof fifty up, the pillars to the roof, the
  * holes dug, a hollow obelisk you can walk into, the manholes in and out, and photos.
@@ -108,7 +108,7 @@ public class PotholesClientTest implements FabricClientGameTest {
                     world[0], world[7], world[1], world[2], world[3], world[8], world[4], world[5], world[6]);
             int inner = (PotholesGenerator.SIZE - 4) * (PotholesGenerator.SIZE - 4);
             check(world[0] == inner, "the roof isn't whole");
-            check(world[2] > 60 * 81 && world[3] == world[2], "the pillars don't reach the roof");
+            check(world[2] > 60 * PotholesGenerator.PILLAR * PotholesGenerator.PILLAR && world[3] == world[2], "the pillars don't reach the roof");
             check(world[4] > 2500 && world[5] >= 10, "not enough potholes, or not deep");
             check(world[6] > 50, "no water in the potholes");
             check(world[7] >= 100, "too few lamps");

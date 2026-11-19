@@ -409,7 +409,7 @@ into the middle of it, and the generator is left as a manhole cover. A manhole b
 where you land takes you back up; the one you left behind takes you back down.
 
 - A closed lot 200 blocks square, its floor broken pavement, under a concrete roof
-  **50 blocks up**, held up by board-formed concrete **pillars 9 blocks square, about
+  **50 blocks up**, held up by board-formed concrete **pillars 4 blocks square, about
   every 20 blocks** (each nudged off the grid a little).
 - The ground: asphalt (plain, cracked, alligator-cracked, patched, worn, with faded
   painted lines) and patches of concrete slab (plain, cracked, oil-stained), breaking up

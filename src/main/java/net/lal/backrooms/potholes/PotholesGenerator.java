@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * The Potholes: an ultra-rare level reached only through a Potholes Generator. A vast, closed
  * lot of broken pavement under a concrete roof fifty blocks up, held up by board-formed
- * pillars nine blocks square, about every twenty blocks. The ground is asphalt (plain, cracked,
+ * pillars four blocks square, about every twenty blocks. The ground is asphalt (plain, cracked,
  * alligator-cracked, patched, worn, with faded painted lines) and concrete slabs (plain,
  * cracked, oil-stained), and it is riddled with potholes: lots of them, from shallow dips a
  * couple of blocks across to great craters eighteen wide and fifteen deep, ragged-edged,
@@ -35,7 +35,7 @@ public final class PotholesGenerator {
     public static final int UNDER = 18;              // solid ground under the floor (potholes are cut into it)
     public static final int MAX_DEPTH = 15;
     public static final int FLOOR_Y = 120;
-    public static final int PILLAR = 9, PILLAR_SPACING = 20;
+    public static final int PILLAR = 4, PILLAR_SPACING = 20;
     public static final int ORIGIN = 3_000_000, SPACING = 512;
 
     private PotholesGenerator() {}
@@ -315,7 +315,8 @@ public final class PotholesGenerator {
         // a lamp on each face of each pillar, eight blocks up
         for (int[] pl : P.pillars)
             for (Direction d : Direction.Plane.HORIZONTAL) {
-                int mx = pl[0] + PILLAR / 2 + d.getStepX() * (PILLAR / 2), mz = pl[1] + PILLAR / 2 + d.getStepZ() * (PILLAR / 2);
+                int mx = d.getStepX() > 0 ? pl[0] + PILLAR - 1 : d.getStepX() < 0 ? pl[0] : pl[0] + PILLAR / 2;
+                int mz = d.getStepZ() > 0 ? pl[1] + PILLAR - 1 : d.getStepZ() < 0 ? pl[1] : pl[1] + PILLAR / 2;
                 set(level, p.set(ox + mx, F + 8, oz + mz), lamp);
                 P.lamps++;
             }
