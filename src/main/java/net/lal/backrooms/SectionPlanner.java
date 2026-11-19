@@ -486,7 +486,7 @@ final class SectionPlanner {
                             int px = part % 2 == 0 ? x : x2, pz = part % 2 == 0 ? z : z2;
                             L.extras.add(new int[]{px, 1 + part / 2, pz, BackroomsGenerator.K_SHELVING, out.ordinal(), part, load});
                         }
-                    } else if (roll < 0.62f) {
+                    } else if (out != null && roll < 0.5f) {             // a box against the wall: a few per room
                         L.extras.add(new int[]{x, 1, z, BackroomsGenerator.K_BOX, Direction.Plane.HORIZONTAL.getRandomDirection(r).ordinal()});
                         L.supplyBoxes++;
                     }
