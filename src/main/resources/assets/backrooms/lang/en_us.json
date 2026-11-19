@@ -234,5 +234,11 @@
  "subtitles.backrooms.slime_walker.hurt": "Something groans in pain",
  "subtitles.backrooms.slime_walker.death": "A long groan, collapsing into slime",
  "subtitles.backrooms.slime_walker.step": "Slow, sludgy footsteps",
- "block.backrooms.mill_steel_shelving": "Steel Shelving"
+ "block.backrooms.mill_steel_shelving": "Steel Shelving",
+ "subtitles.backrooms.den.rustle": "Something shifts in the hoard",
+ "subtitles.backrooms.den.drip": "Dripping",
+ "subtitles.backrooms.den.creak": "Shelving creaks",
+ "subtitles.backrooms.den.musicbox": "A music box plays",
+ "subtitles.backrooms.den.hum": "Someone hums",
+ "subtitles.backrooms.den.breath": "Breathing, close"
 }
