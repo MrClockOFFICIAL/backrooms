@@ -731,7 +731,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
     private static void writePlan(Layout L, Path file) {
         int S = BackroomsGenerator.SIZE, k = 3;
         java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(S * k, S * k, java.awt.image.BufferedImage.TYPE_INT_RGB);
-        int[] tint = {0xd9c56a, 0xcdbf7c, 0xd7c98e, 0xc9b968, 0xe2d48c, 0xc4b46a, 0xe8da9a, 0xa9c4d8, 0xf0e2a0, 0x8f8360};
+        int[] tint = {0xd9c56a, 0xcdbf7c, 0xd7c98e, 0xc9b968, 0xe2d48c, 0xc4b46a, 0xe8da9a, 0xa9c4d8, 0xf0e2a0, 0x8f8360, 0xb8d0a0, 0xd8b0c8, 0xc0e0f0, 0xe0a070};
         for (int x = 0; x < S; x++)
             for (int z = 0; z < S; z++) {
                 int rgb;
