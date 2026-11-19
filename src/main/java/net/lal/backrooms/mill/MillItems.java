@@ -1,0 +1,41 @@
+package net.lal.backrooms.mill;
+
+import net.lal.backrooms.BackroomsMod;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.RemoveStatusEffectsConsumeEffect;
+
+/** Things you find in the Fisher Mill's rusted chests. */
+public final class MillItems {
+    /** Stale, hard as a brick, but it fills you up. */
+    public static final Item OLD_BREAD = register("old_bread", new Item.Properties().food(new FoodProperties(5, 0.4f, false)));
+    /** A dented tin, still sealed. Better than it has any right to be. */
+    public static final Item CANNED_PEACHES = register("canned_peaches", new Item.Properties().food(new FoodProperties(7, 0.7f, false)));
+    /** A brown glass bottle of something bitter. Cures Fisher Mill's Disease. */
+    public static final Item OLD_MEDICINE = register("old_medicine", new Item.Properties().stacksTo(8).usingConvertsTo(Items.GLASS_BOTTLE)
+            .component(net.minecraft.core.component.DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.6f).animation(ItemUseAnimation.DRINK)
+                    .sound(SoundEvents.GENERIC_DRINK).hasConsumeParticles(false)
+                    .onConsume(new RemoveStatusEffectsConsumeEffect(BackroomsMod.FISHER_MILLS_DISEASE)).build()));
+    /** A canvas dust respirator. Worn on your head, it keeps the asbestos out, until it wears through. */
+    public static final Item RESPIRATOR = register("respirator", new Item.Properties().stacksTo(1).durability(240).equippable(EquipmentSlot.HEAD));
+
+    private static Item register(String name, Item.Properties props) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, name));
+        return Registry.register(BuiltInRegistries.ITEM, key, new Item(props.setId(key)));
+    }
+
+    public static void init() {}
+
+    private MillItems() {}
+}

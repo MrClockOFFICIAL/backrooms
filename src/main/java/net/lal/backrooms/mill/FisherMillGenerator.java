@@ -35,32 +35,42 @@ import net.minecraft.world.level.block.state.BlockState;
  * wall.
  */
 public final class FisherMillGenerator {
-    public static final int W = 60, D = 96, FLOORS = 10, FH = 7, H = FLOORS * FH + 1;
+    public static final int W = 150, D = 125, FLOORS = 10, FH = 7, H = FLOORS * FH + 1;
     /** Floors below this one are hallways and storage rooms. */
     public static final int STORAGE_FLOORS = 4;
     private static final int RISE_ABOVE = 70;
-    /** The spine corridor (x SX..SX+2), the cross corridors (z c..c+2) and the stair hall's corner. */
-    private static final int SX = 18, HALL_X = W - 13, HALL_Z = D - 18;
-    /** A second spine corridor further east (it stops at the last cross corridor, short of the stairs). */
-    private static final int SX2 = W - 22;
-    /** Cross corridors every 16 or so blocks down to the stair hall; one lines up with the crawl hole. */
+    /** The lower floors' corridors: spines running north-south (x of each, 3 wide), cross corridors east-west (z of each). */
+    private static final int[] SPINES = spread(18, W - 22, 22);
+    private static final int SX = SPINES[0];
+    /** Cross corridors every 16 or so blocks; one lines up with the crawl hole. */
     private static final int[] CROSS = crossCorridors();
     /** Where the bucket-elevator legs run up through the upper floors. */
     private static final int[][] LEGS = {{11, 29}, {25, 21}};
-    /** The area off each stair landing (walls included), its doorway in the east wall, and where the door hangs. */
-    private static final int AX0 = W - 21, AX1 = W - 14, AZ0 = D - 15, AZ1 = D - 3, DOOR_Z = D - 11;
-    /** The north-west stairwell (inside x 2..NX1, z 2..NZ1), its flights, and its door onto the hallway (in the south wall). */
-    private static final int NX1 = 11, NZ1 = 12, NW_EVEN = 3, NW_ODD = 6, NW_ZS = 3, NW_DOOR_X = 9;
     /** Chances: a stair door is rusted shut; an open one leads into an asbestos area. */
     public static final float STUCK_CHANCE = 0.3f, ASBESTOS_CHANCE = 0.3f;
 
-    /** An area behind a sliding door: the door's bottom-left panel, and the area's inside. */
-    public record Area(BlockPos door, boolean stuck, boolean asbestos, BlockPos min, BlockPos max) {}
+    /**
+     * An area behind a sliding door: the door's bottom-left panel ({@code open}: where that
+     * panel goes when the door slides open), the way the door faces, and the area's inside.
+     */
+    public record Area(BlockPos door, BlockPos open, Direction facing, boolean stuck, boolean asbestos, BlockPos min, BlockPos max) {}
+
+    /** A stairwell's door onto its hallway: its bottom-left panel, and where that goes when it's open. */
+    public record StairDoor(BlockPos door, BlockPos open) {}
+
+    /** A stairwell, for the record: the corner its frame starts from (at the ground floor) and its axes. */
+    public record Stairwell(BlockPos origin, Direction across, Direction in) {}
+
+    private static int[] spread(int from, int to, int step) {
+        int n = Math.max(1, Math.round((to - from) / (float) step));
+        int[] c = new int[n + 1];
+        for (int i = 0; i <= n; i++) c[i] = from + (to - from) * i / n;
+        return c;
+    }
 
     private static int[] crossCorridors() {
-        int n = Math.max(2, Math.round((HALL_Z - 14) / 16f));
-        int[] c = new int[n + 1];
-        for (int i = 0; i <= n; i++) c[i] = 14 + (HALL_Z - 14) * i / n;
+        int[] c = spread(14, D - 17, 16);
+        int n = c.length - 1;
         int best = 0;                                                       // the one nearest the crawl hole runs right past it
         for (int i = 1; i < n; i++) if (Math.abs(c[i] + 1 - D / 2) < Math.abs(c[best] + 1 - D / 2)) best = i;
         if (best > 0) c[best] = D / 2 - 1;
@@ -69,7 +79,7 @@ public final class FisherMillGenerator {
 
     /** A built mill: its corner, and where its inside crawl hole is. */
     public record Mill(BlockPos min, BlockPos max, BlockPos innerHole, int machines, int boards, int bulbs, int rooms, List<Area> areas,
-                       int stairRails, int stairwellTags, List<BlockPos> stairDoors, int graffitiPieces) {}
+                       int stairRails, int stairwellTags, List<StairDoor> stairDoors, int graffitiPieces, int chests, List<Stairwell> stairwells) {}
 
     /** Test hook: the last mill built. */
     public static volatile Mill last;
@@ -80,9 +90,59 @@ public final class FisherMillGenerator {
     private final boolean[][][] reserved = new boolean[W][FLOORS][D];
     private int machines, boards, bulbs, rooms, rails, stairTags, decals;
     private final List<Area> areas = new ArrayList<>();
-    private final List<BlockPos> stairDoors = new ArrayList<>();
-    /** Every graffiti piece sprayed so far: {piece, x, y, z}. */
-    private final List<int[]> sprayed = new ArrayList<>();
+    private final List<StairDoor> stairDoors = new ArrayList<>();
+    private int chests;
+    /** Cells in front of a sliding door's path: never paint or put anything there. */
+    private final boolean[][] noPaint = new boolean[W][D];
+
+    /**
+     * One stairwell, laid out in its own frame: {@code lx} across ({@code u}) and {@code lz}
+     * in from the outside wall ({@code v}). Inside: lx 0..9, lz 0..10 (walls at lx -1 and 10,
+     * lz 11; the building's wall behind at lz -1). The flights go up toward +v in two columns
+     * (lx 1..2 from even floors, 4..5 from odd ones). The door onto the hallway is in the
+     * inner wall (lz 11, lx 7..8); the door into the area beside it in the side wall (lx 10,
+     * lz 4..5); the area is lx 11..17, lz 0..10.
+     */
+    private static final class Well {
+        final int ox, oz;
+        final Direction u, v;
+
+        Well(int ox, int oz, Direction v) {
+            this.ox = ox;
+            this.oz = oz;
+            this.v = v;
+            this.u = v.getCounterClockWise();
+        }
+
+        int x(int lx, int lz) {
+            return ox + u.getStepX() * lx + v.getStepX() * lz;
+        }
+
+        int z(int lx, int lz) {
+            return oz + u.getStepZ() * lx + v.getStepZ() * lz;
+        }
+
+        /** A direction in the frame (north = -v, east = +u) in the world. */
+        Direction d(Direction local) {
+            return switch (local) {
+                case EAST -> u;
+                case WEST -> u.getOpposite();
+                case SOUTH -> v;
+                case NORTH -> v.getOpposite();
+                default -> local;
+            };
+        }
+    }
+
+    /** One stairwell in the middle of each side of the building (the west one north of the crawl hole). */
+    private final Well[] wells = {new Well(W / 2 - 5, 2, Direction.SOUTH), new Well(W - 3, D / 2 - 5, Direction.WEST),
+            new Well(W / 2 + 4, D - 3, Direction.NORTH), new Well(2, D / 2 - 8, Direction.EAST)};
+    /** Every graffiti piece sprayed so far, by piece: {x, y, z}. */
+    private final java.util.Map<Integer, List<int[]>> sprayed = new java.util.HashMap<>();
+
+    private List<int[]> sprayedBy(int piece) {
+        return sprayed.computeIfAbsent(piece, k -> new ArrayList<>());
+    }
     /** The same piece is never sprayed closer than this (blocks, walking distance) to another of itself. */
     public static final int REPEAT_GAP = 20;
 
@@ -104,7 +164,8 @@ public final class FisherMillGenerator {
         BlockPos in = g.at(1, 1, D / 2);
         FisherMills.get(level).add(pos, facing, in, Direction.EAST, g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1));
         last = new Mill(g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1), in, g.machines, g.boards, g.bulbs, g.rooms, List.copyOf(g.areas), g.rails, g.stairTags,
-                List.copyOf(g.stairDoors), g.decals);
+                List.copyOf(g.stairDoors), g.decals, g.chests,
+                java.util.Arrays.stream(g.wells).map(w -> new Stairwell(g.at(w.ox, 0, w.oz), w.u, w.v)).toList());
         return last;
     }
 
@@ -132,18 +193,19 @@ public final class FisherMillGenerator {
         shell();
         windows();
         structure();
-        for (int f = 0; f + 1 < FLOORS; f++) stairs(f, f % 2 == 0 ? W - 7 : W - 10, D - 15);
         entrance();
         elevatorLegs();
-        for (int f = 0; f < FLOORS; f++) reserveArea(f);
-        // the north-west stairwell, all the way up, with its doors onto the hallways
-        for (int f = 0; f < FLOORS; f++) reserveNorth(f);
-        for (int f = 0; f + 1 < FLOORS; f++) stairs(f, f % 2 == 0 ? NW_EVEN : NW_ODD, NW_ZS);
-        for (int f = 0; f < FLOORS; f++) northStairwell(f);
+        // the stairwells, one on each side, all the way up, with their doors onto hallways and into the areas beside them
+        for (Well w : wells) {
+            clearColumns(w);
+            for (int f = 0; f < FLOORS; f++) reserveWell(f, w);
+            for (int f = 0; f + 1 < FLOORS; f++) flight(f, w, f % 2 == 0 ? 1 : 4);
+            for (int f = 0; f < FLOORS; f++) buildWell(f, w);
+        }
         for (int f = 0; f < FLOORS; f++) {
             if (f < STORAGE_FLOORS) storageFloor(f);
             else switch (f) {
-                case 4 -> rollerHall(f, 4, W - 7, 4, HALL_Z - 1);
+                case 4 -> rollerHall(f, 4, W - 7, 4, D - 5);
                 case 5 -> purifierHall(f);
                 case 6 -> sifterHall(f);
                 case 7 -> packingHall(f);
@@ -151,17 +213,16 @@ public final class FisherMillGenerator {
                 default -> driveFloor(f);
             }
         }
-        for (int f = 0; f < FLOORS; f++) area(f);
-        for (int f = 0; f < FLOORS; f++) stairwell(f);
-        for (int f = 0; f < FLOORS; f++) dress(f, 2, NX1, 2, NZ1, false);
+        for (Well w : wells) for (int f = 0; f < FLOORS; f++) dressWell(f, w);
         for (int f = 0; f < FLOORS; f++) {
             panels(f);
             wallThings(f);
             graffiti(f);
             lights(f);
             lamps(f);
-            sprayStairwell(f, AX1 + 1, W - 3, HALL_Z, D - 3, 45);                // the stairwells get it worst
-            sprayStairwell(f, 2, NX1, 2, NZ1, 35);
+            hallChests(f);
+            for (Well w : wells) spray(f, Math.min(w.x(0, 0), w.x(9, 10)), Math.max(w.x(0, 0), w.x(9, 10)),
+                    Math.min(w.z(0, 0), w.z(9, 10)), Math.max(w.z(0, 0), w.z(9, 10)), 40);     // the stairwells get it worst
             spray(f, 2, W - 3, 2, D - 3, 70 * W * D / (42 * 66));               // and everywhere else, as much for the size
             debris(f);
         }
@@ -227,41 +288,40 @@ public final class FisherMillGenerator {
         }
     }
 
-    /** A flight of worn wooden stairs from floor {@code f} up to the next, two wide, with a pipe railing round the top. */
-    private void stairs(int f, int xs, int zs) {
-        int b = base(f);
-        BlockState step = BackroomsMod.MILL_CONCRETE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH);
+    /**
+     * A flight of worn concrete stairs in a stairwell, from floor {@code f} up to the next, two
+     * wide (columns lx {@code xs}..{@code xs}+1), with yellow pipe handrails up both edges and a
+     * guard rail round the opening on the floor above, joined at the top step.
+     */
+    private void flight(int f, Well w, int xs) {
+        int b = base(f), zs = 1;
+        Direction up = w.v;
+        BlockState step = BackroomsMod.MILL_CONCRETE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, up);
         BlockState under = BackroomsMod.MILL_CONCRETE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
         for (int k = 1; k <= FH; k++)
             for (int q = 0; q < 2; q++) {
-                int x = xs + q, z = zs + k - 1;
+                int x = w.x(xs + q, zs + k - 1), z = w.z(xs + q, zs + k - 1);
                 for (int dy = 1; dy < k; dy++) set(x, b + dy, z, under);
                 set(x, b + k, z, step);
                 for (int dy = k + 1; dy <= k + 3 && dy < FH * 2; dy++) set(x, b + dy, z, air);
             }
-        // yellow pipe handrails up both edges of the flight (going up south, the west edge is on the right)
-        BlockState rail = BackroomsMod.STAIR_RAIL.defaultBlockState().setValue(StairRailBlock.FACING, Direction.SOUTH);
+        BlockState rail = BackroomsMod.STAIR_RAIL.defaultBlockState().setValue(StairRailBlock.FACING, up);
         for (int k = 1; k <= FH; k++)
-            for (int q = 0; q < 2; q++)
-                if (get(xs + q, b + k + 1, zs + k - 1).isAir()) {
-                    set(xs + q, b + k + 1, zs + k - 1, rail.setValue(StairRailBlock.RIGHT, q == 0).setValue(StairRailBlock.TOP, k == FH));
+            for (int q = 0; q < 2; q++) {
+                int x = w.x(xs + q, zs + k - 1), z = w.z(xs + q, zs + k - 1);
+                if (get(x, b + k + 1, z).isAir()) {
+                    set(x, b + k + 1, z, rail.setValue(StairRailBlock.RIGHT, q == 0).setValue(StairRailBlock.TOP, k == FH));
                     rails++;
                 }
-        // keep the stairs and their landings clear of machinery
-        for (int x = xs - 2; x <= xs + 3; x++)
-            for (int z = zs - 3; z <= zs + FH + 2; z++) {
-                if (x < 0 || z < 0 || x >= W || z >= D) continue;
-                reserved[x][f][z] = true;
-                if (f + 1 < FLOORS) reserved[x][f + 1][z] = true;
             }
-        // the guard rail round the opening on the floor above: on its edges, in line with the handrails, joining them at the top step
         int top = b + FH + 1;
-        for (int z = zs + 2; z <= zs + FH - 1; z++) {
-            if (get(xs - 1, top, z).isAir()) set(xs - 1, top, z, BackroomsMod.GUARD_RAIL.defaultBlockState().setValue(GuardRailBlock.FACING, Direction.EAST));
-            if (get(xs + 2, top, z).isAir()) set(xs + 2, top, z, BackroomsMod.GUARD_RAIL.defaultBlockState().setValue(GuardRailBlock.FACING, Direction.WEST));
+        BlockState guard = BackroomsMod.GUARD_RAIL.defaultBlockState();
+        for (int lz = zs + 2; lz <= zs + FH - 1; lz++) {
+            if (get(w.x(xs - 1, lz), top, w.z(xs - 1, lz)).isAir()) set(w.x(xs - 1, lz), top, w.z(xs - 1, lz), guard.setValue(GuardRailBlock.FACING, w.d(Direction.EAST)));
+            if (get(w.x(xs + 2, lz), top, w.z(xs + 2, lz)).isAir()) set(w.x(xs + 2, lz), top, w.z(xs + 2, lz), guard.setValue(GuardRailBlock.FACING, w.d(Direction.WEST)));
         }
-        for (int x = xs; x <= xs + 1; x++)
-            if (get(x, top, zs + 2).isAir()) set(x, top, zs + 2, BackroomsMod.GUARD_RAIL.defaultBlockState().setValue(GuardRailBlock.FACING, Direction.SOUTH));
+        for (int lx = xs; lx <= xs + 1; lx++)
+            if (get(w.x(lx, zs + 2), top, w.z(lx, zs + 2)).isAir()) set(w.x(lx, zs + 2), top, w.z(lx, zs + 2), guard.setValue(GuardRailBlock.FACING, up));
     }
 
     /** The crawl hole, low in the middle of the west wall, with a little clear space in front of it. */
@@ -312,19 +372,35 @@ public final class FisherMillGenerator {
      */
     private void storageFloor(int f) {
         int b = base(f);
-        boolean bigEast = f == 0 || f == 3;
+        // floors 1 and 4 have one big machine room in the middle, where the corridors don't go
+        boolean big = f == 0 || f == 3;
+        int bx0 = SPINES[Math.min(1, SPINES.length - 1)] + 3, bx1 = SPINES[Math.min(3, SPINES.length - 1)] - 1;
+        int bz0 = CROSS[Math.min(1, CROSS.length - 1)] + 3, bz1 = CROSS[Math.min(3, CROSS.length - 1)] - 1;
+        java.util.function.BiPredicate<Integer, Integer> inBig = (x, z) -> big && x >= bx0 && x <= bx1 && z >= bz0 && z <= bz1;
         char[][] plan = new char[W][D];
         for (int x = 2; x < W - 2; x++) for (int z = 2; z < D - 2; z++) plan[x][z] = ROOM;
-        int last = CROSS[CROSS.length - 1];
-        for (int x = SX; x <= SX + 2; x++) for (int z = 2; z < D - 2; z++) plan[x][z] = HALL;
-        if (!bigEast) for (int x = SX2; x <= SX2 + 2; x++) for (int z = 2; z <= last + 2; z++) plan[x][z] = HALL;
+        for (int sx : SPINES)
+            for (int x = sx; x <= sx + 2; x++) for (int z = 2; z < D - 2; z++) if (!inBig.test(x, z)) plan[x][z] = HALL;
         for (int c : CROSS)
-            for (int z = c; z <= c + 2; z++)
-                for (int x = 2; x < W - 2; x++)
-                    if (x < SX || !bigEast || c == last) plan[x][z] = HALL;          // the last one always reaches the stairs
-        for (int x = HALL_X; x < W - 2; x++) for (int z = HALL_Z; z < D - 2; z++) plan[x][z] = STAIR;
-        for (int x = AX0; x <= AX1; x++) for (int z = AZ0; z <= AZ1; z++) plan[x][z] = AREA;
-        for (int x = 2; x <= NX1 + 1; x++) for (int z = 2; z <= NZ1 + 1; z++) plan[x][z] = AREA;     // the north-west stairwell
+            for (int z = c; z <= c + 2; z++) for (int x = 2; x < W - 2; x++) if (!inBig.test(x, z)) plan[x][z] = HALL;
+        // the stairwells and their areas aren't rooms; a corridor runs from each stairwell's door to the nearest corridor
+        for (Well w : wells)
+            for (int lx = -1; lx <= 18; lx++)
+                for (int lz = -1; lz <= 11; lz++) {
+                    int x = w.x(lx, lz), z = w.z(lx, lz);
+                    if (x >= 2 && z >= 2 && x < W - 2 && z < D - 2) plan[x][z] = AREA;
+                }
+        for (Well w : wells)
+            for (int lz = 12; lz < 60; lz++) {
+                boolean reached = false, blocked = false;
+                for (int lx = 6; lx <= 9; lx++) {
+                    int x = w.x(lx, lz), z = w.z(lx, lz);
+                    if (x < 2 || z < 2 || x >= W - 2 || z >= D - 2 || plan[x][z] == AREA) blocked = true;
+                    else if (plan[x][z] == HALL) reached = true;
+                }
+                if (reached || blocked) break;
+                for (int lx = 6; lx <= 9; lx++) plan[w.x(lx, lz)][w.z(lx, lz)] = HALL;
+            }
 
         // the blocks between the corridors, split into rooms
         int[] bands = new int[2 * CROSS.length + 2];
@@ -334,14 +410,18 @@ public final class FisherMillGenerator {
             bands[2 * i + 2] = CROSS[i] + 3;
         }
         bands[bands.length - 1] = D - 3;
-        for (int i = 0; i < bands.length; i += 2) {
-            boolean lastBand = i == bands.length - 2;
-            split(plan, 2, SX - 1, bands[i], bands[i + 1], 2);
-            if (!bigEast && !lastBand) {
-                split(plan, SX + 3, SX2 - 1, bands[i], bands[i + 1], 2);
-                split(plan, SX2 + 3, W - 3, bands[i], bands[i + 1], 2);
-            } else if (lastBand) split(plan, SX + 3, W - 3, bands[i], bands[i + 1], 2);
+        int[] cols = new int[2 * SPINES.length + 2];
+        cols[0] = 2;
+        for (int i = 0; i < SPINES.length; i++) {
+            cols[2 * i + 1] = SPINES[i] - 1;
+            cols[2 * i + 2] = SPINES[i] + 3;
         }
+        cols[cols.length - 1] = W - 3;
+        for (int i = 0; i < bands.length; i += 2)
+            for (int j = 0; j < cols.length; j += 2) {
+                if (inBig.test(cols[j], bands[i]) && inBig.test(cols[j + 1], bands[i + 1])) continue;     // the big room: one room
+                split(plan, cols[j], cols[j + 1], bands[i], bands[i + 1], 2);
+            }
         // a wall wherever a room meets a corridor
         for (int x = 2; x < W - 2; x++)
             for (int z = 2; z < D - 2; z++) {
@@ -385,8 +465,8 @@ public final class FisherMillGenerator {
         for (int i = 1; i <= cells.size(); i++) {
             List<int[]> spots = doorSpots(plan, id, i, null);
             if (spots.isEmpty()) continue;
-            boolean big = cells.get(i - 1).size() > 150;
-            for (int k = 0; k < (big ? 3 : 1) && !spots.isEmpty(); k++) door(plan, f, spots.remove(r.nextInt(spots.size())), big);
+            boolean large = cells.get(i - 1).size() > 150;
+            for (int k = 0; k < (large ? 3 : 1) && !spots.isEmpty(); k++) door(plan, f, spots.remove(r.nextInt(spots.size())), large);
             linked[i] = true;
         }
         for (boolean changed = true; changed; ) {
@@ -447,8 +527,8 @@ public final class FisherMillGenerator {
             if (use == Use.MACHINES) {
                 int xa = W, xb = 0, za = D, zb = 0;
                 for (int[] c : room) { xa = Math.min(xa, c[0]); xb = Math.max(xb, c[0]); za = Math.min(za, c[1]); zb = Math.max(zb, c[1]); }
-                if (f == 0) blowerHall(f, xa + 2, xb - 2, za + 2, Math.min(zb, HALL_Z) - 3);
-                else rollerHall(f, xa + 2, xb - 3, za + 2, Math.min(zb, HALL_Z) - 3);
+                if (f == 0) blowerHall(f, xa + 2, xb - 2, za + 2, zb - 2);
+                else rollerHall(f, xa + 2, xb - 3, za + 2, zb - 2);
             } else furnish(f, room, use);
         }
     }
@@ -565,6 +645,7 @@ public final class FisherMillGenerator {
             if (reserved[x][f][z] || isColumn(x, z)) continue;
             Direction away = awayFromWall(x, b, z);
             float t = r.nextFloat(), u = r.nextFloat();
+            if (away != null && r.nextFloat() < (use == Use.ASBESTOS ? 0.06f : 0.011f) && chest(f, x, z, away)) continue;
             if (away != null) {
                 Kind k = switch (use) {
                     case PIPES -> t < 0.35f ? Kind.PIPE_SHELF : t < 0.55f ? Kind.PIPE_RACK : t < 0.6f ? Kind.DRUM : null;
@@ -614,98 +695,124 @@ public final class FisherMillGenerator {
         }
     }
 
-    // ------------------------------------------------------------------ the areas off the stair landings
+    // ------------------------------------------------------------------ the stairwells, their hallways and their areas
 
-    /** The north-west stairwell, and on the open upper floors the hallway and room beside it. */
-    private void reserveNorth(int f) {
-        int xe = f >= STORAGE_FLOORS ? SX : NX1 + 1, ze = f >= STORAGE_FLOORS ? CROSS[0] + 3 : NZ1 + 1;
-        for (int x = 2; x <= xe; x++) for (int z = 2; z <= ze; z++) reserved[x][f][z] = true;
+    private void res(int f, int x, int z) {
+        if (x >= 0 && z >= 0 && x < W && z < D) reserved[x][f][z] = true;
     }
 
-    /**
-     * The north-west stairwell runs up the whole mill. Each landing has a sliding door (they
-     * all open) onto a hallway: the corridors on the lower floors; on the open upper floors a
-     * walled hallway out to the hall, with a room off it.
-     */
-    private void northStairwell(int f) {
-        int b = base(f);
-        BlockState air = Blocks.AIR.defaultBlockState();
-        for (int dy = 1; dy < FH; dy++) {
-            for (int z = 2; z <= NZ1 + 1; z++) wallBlock(NX1 + 1, b, dy, z, true);
-            for (int x = 2; x <= NX1; x++) wallBlock(x, b, dy, NZ1 + 1, true);
-        }
-        for (int x = NW_DOOR_X; x <= NW_DOOR_X + 1; x++) {
-            for (int dy = 1; dy <= 3; dy++) set(x, b + dy, NZ1 + 1, air);
-            trim(x, b, NZ1 + 1, Direction.Axis.Z);
-        }
-        // the door hangs inside, on the stairwell side, and slides west along its rail
-        Direction facing = Direction.NORTH;
-        int sheet = r.nextFloat() < 0.35f ? 0 : 1 + r.nextInt(SlidingDoorBlock.VARIANTS - 1);
+    /** The stairwell and the area beside it, and on the open floors the hallway out of it, kept clear of everything else. */
+    private void reserveWell(int f, Well w) {
+        for (int lx = -1; lx <= 18; lx++) for (int lz = -1; lz <= 11; lz++) res(f, w.x(lx, lz), w.z(lx, lz));
+        if (f >= STORAGE_FLOORS) for (int lx = 5; lx <= 10; lx++) for (int lz = 12; lz <= 21; lz++) res(f, w.x(lx, lz), w.z(lx, lz));
+        // nothing painted or put in a sliding door's way
+        for (int lx = 5; lx <= 8; lx++) noPaint[w.x(lx, 10)][w.z(lx, 10)] = true;
+        for (int lz = 2; lz <= 5; lz++) noPaint[w.x(9, lz)][w.z(9, lz)] = true;
+    }
+
+    /** No columns standing in a stairwell or its area. */
+    private void clearColumns(Well w) {
+        for (int lx = 0; lx <= 17; lx++)
+            for (int lz = 0; lz <= 10; lz++) {
+                int x = w.x(lx, lz), z = w.z(lx, lz);
+                if (!isColumn(x, z)) continue;
+                for (int f = 0; f < FLOORS; f++) for (int dy = 1; dy < FH - 1; dy++) set(x, base(f) + dy, z, Blocks.AIR.defaultBlockState());
+            }
+    }
+
+    /** Hangs a 2 x 3 sliding door: panels in cells c0 (left as you face it) and c1, on a rail running on to r0 and r1. */
+    private void hangDoor(int b, int[] c0, int[] c1, int[] r0, int[] r1, Direction facing, boolean stuck, boolean taped, int sheet) {
+        int[][] cells = {c0, c1};
         for (int col = 0; col < 2; col++)
             for (int row = 0; row < 3; row++)
-                set(NW_DOOR_X + 1 - col, b + 1 + row, NZ1, BackroomsMod.SLIDING_DOOR.defaultBlockState().setValue(SlidingDoorBlock.FACING, facing)
-                        .setValue(SlidingDoorBlock.PART, col + 2 * row).setValue(SlidingDoorBlock.VARIANT, sheet));
-        for (int x = NW_DOOR_X - 2; x <= NW_DOOR_X + 1; x++)
-            set(x, b + 4, NZ1, BackroomsMod.DOOR_RAIL.defaultBlockState().setValue(DoorRailBlock.FACING, facing));
-        stairDoors.add(at(NW_DOOR_X + 1, b + 1, NZ1));
-        if (f < STORAGE_FLOORS) return;                                         // below, the door opens onto the corridors
-
-        // a hallway from the door out to the hall, and a room off it
-        int hz0 = CROSS[0], hz1 = CROSS[0] + 2;
-        for (int x = 2; x <= SX; x++) {
-            for (int z = hz0; z <= hz1; z++) for (int dy = 1; dy < FH - 1; dy++) if (!isColumn(x, z)) set(x, b + dy, z, air);
-            for (int dy = 1; dy < FH; dy++) {
-                wallBlock(x, b, dy, hz1 + 1, false);
-                if (x > NX1) wallBlock(x, b, dy, hz0 - 1, false);
-            }
-        }
-        for (int z = 2; z < hz0; z++) for (int dy = 1; dy < FH; dy++) wallBlock(SX, b, dy, z, false);
-        List<int[]> room = new ArrayList<>();
-        for (int x = NX1 + 2; x < SX; x++)
-            for (int z = 2; z < hz0 - 1; z++) {
-                for (int dy = 1; dy < FH - 1; dy++) if (!isColumn(x, z)) set(x, b + dy, z, air);
-                room.add(new int[]{x, z});
-            }
-        int dx = (NX1 + 2 + SX - 1) / 2;
-        for (int dy = 1; dy <= 3; dy++) set(dx, b + dy, hz0 - 1, air);
-        trim(dx, b, hz0 - 1, Direction.Axis.Z);
-        BlockState pz = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
-        for (int x = 2; x <= SX; x++) if (get(x, b + FH - 2, hz0).isAir()) set(x, b + FH - 2, hz0, pz);     // a pipe along the hallway ceiling
-        for (int[] c : room) reserved[c[0]][f][c[1]] = false;
-        reserved[dx][f][hz0 - 2] = true;
-        furnish(f, room, randomUse());
-        for (int[] c : room) reserved[c[0]][f][c[1]] = true;
-        rooms++;
+                set(cells[col][0], b + 1 + row, cells[col][1], BackroomsMod.SLIDING_DOOR.defaultBlockState().setValue(SlidingDoorBlock.FACING, facing)
+                        .setValue(SlidingDoorBlock.PART, col + 2 * row).setValue(SlidingDoorBlock.STUCK, stuck)
+                        .setValue(SlidingDoorBlock.TAPED, taped).setValue(SlidingDoorBlock.VARIANT, sheet));
+        for (int[] c : new int[][]{c0, c1, r0, r1})
+            set(c[0], b + 4, c[1], BackroomsMod.DOOR_RAIL.defaultBlockState().setValue(DoorRailBlock.FACING, facing));
     }
 
-    /** Keeps the area, its door, and the door's slide clear of everything else. */
-    private void reserveArea(int f) {
-        for (int x = AX0; x <= AX1; x++) for (int z = AZ0; z <= AZ1; z++) reserved[x][f][z] = true;
-        for (int x = AX1 + 1; x <= AX1 + 2; x++) for (int z = DOOR_Z - 3; z <= DOOR_Z + 2; z++) reserved[x][f][z] = true;
-        // the stairwell's walls and the way in
-        for (int x = AX1; x < W - 2; x++) reserved[x][f][HALL_Z - 1] = true;
-        for (int x = AX1 - 2; x <= AX1; x++) for (int z = HALL_Z; z <= HALL_Z + 2; z++) reserved[x][f][z] = true;
+    private int sheet() {
+        return r.nextFloat() < 0.35f ? 0 : 1 + r.nextInt(SlidingDoorBlock.VARIANTS - 1);
     }
 
     /**
-     * The stairwell, like the real one: walled in (on the open upper floors) with a framed
-     * doorway onto the floor, every wall thick with tags and throw-ups, sheets of corrugated
-     * metal, and pipes running up the walls.
+     * A stairwell's walls on one floor, its sliding door onto the hallway (they always open),
+     * its sliding door into the area beside it (some rusted shut, some taped off, asbestos
+     * behind), the area itself, and on the open upper floors a walled hallway out to the hall.
      */
-    private void stairwell(int f) {
+    private void buildWell(int f, Well w) {
         int b = base(f);
-        if (f >= STORAGE_FLOORS)
-            for (int x = AX1; x < W - 2; x++)
-                for (int dy = 1; dy < FH; dy++) wallBlock(x, b, dy, HALL_Z - 1, true);
-        // the doorway from the floor: a lintel over it, trim round it
-        for (int z = HALL_Z - 1; z <= HALL_Z + 2; z++)
-            for (int dy = 1; dy < FH; dy++) {
-                boolean opening = z >= HALL_Z && dy <= 3;
-                if (opening) set(AX1, b + dy, z, Blocks.AIR.defaultBlockState());
-                else wallBlock(AX1, b, dy, z, true);
+        BlockState air = Blocks.AIR.defaultBlockState();
+        for (int lx = -1; lx <= 18; lx++)
+            for (int lz = 0; lz <= 11; lz++) {
+                boolean wall = (lx == -1 || lx == 10 || lx == 18) || lz == 11;
+                if (!wall) continue;
+                for (int dy = 1; dy < FH; dy++) wallBlock(w.x(lx, lz), b, dy, w.z(lx, lz), true);
             }
-        for (int z = HALL_Z; z <= HALL_Z + 2; z++) trim(AX1, b, z, Direction.Axis.X);
-        dress(f, AX1 + 1, W - 3, HALL_Z, D - 3, true);
+        Direction across = w.u, in = w.v;
+        // the door onto the hallway
+        for (int lx = 7; lx <= 8; lx++) {
+            for (int dy = 1; dy <= 3; dy++) set(w.x(lx, 11), b + dy, w.z(lx, 11), air);
+            trim(w.x(lx, 11), b, w.z(lx, 11), in.getAxis());
+        }
+        hangDoor(b, new int[]{w.x(8, 10), w.z(8, 10)}, new int[]{w.x(7, 10), w.z(7, 10)}, new int[]{w.x(6, 10), w.z(6, 10)},
+                new int[]{w.x(5, 10), w.z(5, 10)}, w.d(Direction.NORTH), false, false, sheet());
+        stairDoors.add(new StairDoor(at(w.x(8, 10), b + 1, w.z(8, 10)), at(w.x(6, 10), b + 1, w.z(6, 10))));
+        // the door into the area
+        for (int lz = 4; lz <= 5; lz++) {
+            for (int dy = 1; dy <= 3; dy++) set(w.x(10, lz), b + dy, w.z(10, lz), air);
+            trim(w.x(10, lz), b, w.z(10, lz), across.getAxis());
+        }
+        boolean stuck = r.nextFloat() < STUCK_CHANCE, asbestos = !stuck && r.nextFloat() < ASBESTOS_CHANCE;
+        Direction facing = w.d(Direction.WEST);
+        hangDoor(b, new int[]{w.x(9, 4), w.z(9, 4)}, new int[]{w.x(9, 5), w.z(9, 5)}, new int[]{w.x(9, 3), w.z(9, 3)},
+                new int[]{w.x(9, 2), w.z(9, 2)}, facing, stuck, asbestos, sheet());
+        if (asbestos)
+            for (int lz = 4; lz <= 5; lz++) set(w.x(8, lz), b + 1, w.z(8, lz), BackroomsMod.FALLEN_TAPE.defaultBlockState());
+        // the area
+        List<int[]> room = new ArrayList<>();
+        int ax0 = W, ax1 = 0, az0 = D, az1 = 0;
+        for (int lx = 11; lx <= 17; lx++)
+            for (int lz = 0; lz <= 10; lz++) {
+                int x = w.x(lx, lz), z = w.z(lx, lz);
+                for (int dy = 1; dy < FH - 1; dy++) set(x, b + dy, z, air);
+                room.add(new int[]{x, z});
+                ax0 = Math.min(ax0, x); ax1 = Math.max(ax1, x); az0 = Math.min(az0, z); az1 = Math.max(az1, z);
+            }
+        for (int[] c : room) reserved[c[0]][f][c[1]] = false;
+        for (int lz = 4; lz <= 5; lz++) reserved[w.x(11, lz)][f][w.z(11, lz)] = true;   // keep the way in clear
+        Use use;
+        if (asbestos) {
+            use = Use.ASBESTOS;
+            BlockState lag = BackroomsMod.MILL_DUCT.defaultBlockState().setValue(RotatedPillarBlock.AXIS, in.getAxis());
+            for (int lx : new int[]{12, 16})
+                for (int lz = 0; lz <= 10; lz++) set(w.x(lx, lz), b + FH - 2, w.z(lx, lz), lag);
+        } else {
+            Use[] uses = {Use.UTILITY, Use.CONTROL, Use.PIPES, Use.STORE, Use.OFFICE, Use.ELECTRICAL};
+            use = uses[r.nextInt(uses.length)];
+        }
+        furnish(f, room, use);
+        if (asbestos)
+            for (int[] c : room)
+                if (get(c[0], b + 1, c[1]).isAir() && r.nextFloat() < 0.55f) set(c[0], b + 1, c[1], BackroomsMod.MILL_DEBRIS.defaultBlockState());
+        for (int[] c : room) reserved[c[0]][f][c[1]] = true;
+        areas.add(new Area(at(w.x(9, 4), b + 1, w.z(9, 4)), at(w.x(9, 2), b + 1, w.z(9, 2)), facing, stuck, asbestos,
+                at(ax0, b + 1, az0), at(ax1, b + FH - 1, az1)));
+        rooms++;
+        if (f < STORAGE_FLOORS) return;                                         // below, the door opens onto the corridors
+
+        // a walled hallway from the door out to the hall, a pipe along its ceiling
+        BlockState pipe = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, in.getAxis());
+        for (int lz = 12; lz <= 20; lz++) {
+            for (int lx = 6; lx <= 9; lx++) {
+                int x = w.x(lx, lz), z = w.z(lx, lz);
+                if (!isColumn(x, z)) for (int dy = 1; dy < FH - 1; dy++) set(x, b + dy, z, air);
+            }
+            for (int lx : new int[]{5, 10}) for (int dy = 1; dy < FH; dy++) wallBlock(w.x(lx, lz), b, dy, w.z(lx, lz), false);
+            set(w.x(6, lz), b + FH - 2, w.z(6, lz), pipe);
+        }
+        for (int lx = 6; lx <= 9; lx++) trim(w.x(lx, 20), b, w.z(lx, 20), in.getAxis());
     }
 
     /**
@@ -726,7 +833,7 @@ public final class FisherMillGenerator {
                         boolean brick = cur.is(BackroomsMod.MILL_BRICK) || cur.is(BackroomsMod.MILL_BRICK_TOP);
                         if (!concrete && !brick) continue;
                         float t = r.nextFloat();
-                        boolean sheetWall = southEast ? wz == z0 - 1 : wx == x1 + 1;
+                        boolean sheetWall = true;
                         if (sheetWall && dy <= 4 && t < 0.18f) {
                             set(wx, b + dy, wz, BackroomsMod.MILL_CORRUGATED.get(r.nextInt(3)).defaultBlockState());
                             stairTags++;
@@ -740,69 +847,20 @@ public final class FisherMillGenerator {
         for (int x = x0; x <= x1; x++)
             for (int z = z0; z <= z1; z++)
                 if (get(x, b, z).is(BackroomsMod.MILL_PLANKS)) set(x, b, z, BackroomsMod.MILL_CONCRETE.defaultBlockState());
-        // pipes up the walls in the corners
-        BlockState pipe = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
-        int[][] corners = southEast ? new int[][]{{x1, z0}, {x1, z1}, {x0, z1}} : new int[][]{{x1, z0}, {x1, z1}};
-        for (int[] c : corners)
-            for (int dy = 1; dy < FH; dy++) if (get(c[0], b + dy, c[1]).isAir()) set(c[0], b + dy, c[1], pipe);
     }
 
-    /**
-     * A walled-off area beside the stairs, behind a big corrugated sliding door on a rail
-     * (like the ones in the old mill). Some doors are rusted shut; behind some of the rest
-     * is an asbestos area, the door taped off with red tape that's been torn and fallen.
-     */
-    private void area(int f) {
+    /** A stairwell's walls covered in tags and sheets of metal, a concrete floor, pipes up two corners. */
+    private void dressWell(int f, Well w) {
+        int x0 = Math.min(w.x(0, 0), w.x(9, 10)), x1 = Math.max(w.x(0, 0), w.x(9, 10));
+        int z0 = Math.min(w.z(0, 0), w.z(9, 10)), z1 = Math.max(w.z(0, 0), w.z(9, 10));
+        dress(f, x0, x1, z0, z1, true);
         int b = base(f);
-        BlockState air = Blocks.AIR.defaultBlockState();
-        for (int x = AX0; x <= AX1; x++)
-            for (int z = AZ0; z <= AZ1; z++) {
-                boolean wall = x == AX0 || x == AX1 || z == AZ0;
-                for (int dy = 1; dy < FH; dy++) {
-                    if (wall) wallBlock(x, b, dy, z, true);
-                    else if (!isColumn(x, z) && dy < FH - 1) set(x, b + dy, z, air);
-                }
+        BlockState pipe = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        for (int[] c : new int[][]{{9, 0}, {0, 10}})
+            for (int dy = 1; dy < FH; dy++) {
+                int x = w.x(c[0], c[1]), z = w.z(c[0], c[1]);
+                if (get(x, b + dy, z).isAir()) set(x, b + dy, z, pipe);
             }
-        for (int z = DOOR_Z; z <= DOOR_Z + 1; z++) for (int dy = 1; dy <= 3; dy++) set(AX1, b + dy, z, air);
-        for (int z = DOOR_Z; z <= DOOR_Z + 1; z++) trim(AX1, b, z, Direction.Axis.X);
-
-        boolean stuck = r.nextFloat() < STUCK_CHANCE, asbestos = !stuck && r.nextFloat() < ASBESTOS_CHANCE;
-        // the door, hung in front of the doorway (the stair side), facing east; column 0 is the south one
-        Direction facing = Direction.EAST;
-        int sheet = r.nextFloat() < 0.35f ? 0 : 1 + r.nextInt(SlidingDoorBlock.VARIANTS - 1);   // about a third are bare metal
-        for (int col = 0; col < 2; col++)
-            for (int row = 0; row < 3; row++)
-                set(AX1 + 1, b + 1 + row, DOOR_Z + 1 - col, BackroomsMod.SLIDING_DOOR.defaultBlockState().setValue(SlidingDoorBlock.FACING, facing)
-                        .setValue(SlidingDoorBlock.PART, col + 2 * row).setValue(SlidingDoorBlock.STUCK, stuck).setValue(SlidingDoorBlock.TAPED, asbestos)
-                        .setValue(SlidingDoorBlock.VARIANT, sheet));
-        for (int z = DOOR_Z - 2; z <= DOOR_Z + 1; z++)
-            set(AX1 + 1, b + 4, z, BackroomsMod.DOOR_RAIL.defaultBlockState().setValue(DoorRailBlock.FACING, facing));
-        if (asbestos) {
-            set(AX1 + 2, b + 1, DOOR_Z + 1, BackroomsMod.FALLEN_TAPE.defaultBlockState());
-            set(AX1 + 2, b + 1, DOOR_Z, BackroomsMod.FALLEN_TAPE.defaultBlockState());
-        }
-
-        List<int[]> room = new ArrayList<>();
-        for (int x = AX0 + 1; x < AX1; x++) for (int z = AZ0 + 1; z <= AZ1; z++) room.add(new int[]{x, z});
-        for (int[] c : room) reserved[c[0]][f][c[1]] = false;
-        for (int z = DOOR_Z; z <= DOOR_Z + 1; z++) reserved[AX1 - 1][f][z] = true;             // keep the way in clear
-        Use use;
-        if (asbestos) {
-            use = Use.ASBESTOS;
-            // lagged pipes along the ceiling, and asbestos everywhere
-            BlockState lag = BackroomsMod.MILL_DUCT.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
-            for (int x : new int[]{AX0 + 2, AX1 - 2})
-                for (int z = AZ0 + 1; z <= AZ1; z++) if (get(x, b + FH - 2, z).isAir()) set(x, b + FH - 2, z, lag);
-        } else {
-            Use[] uses = {Use.UTILITY, Use.CONTROL, Use.PIPES, Use.STORE, Use.OFFICE, Use.ELECTRICAL};
-            use = uses[r.nextInt(uses.length)];
-        }
-        furnish(f, room, use);
-        if (asbestos)
-            for (int[] c : room)
-                if (get(c[0], b + 1, c[1]).isAir() && r.nextFloat() < 0.55f) set(c[0], b + 1, c[1], BackroomsMod.MILL_DEBRIS.defaultBlockState());
-        for (int[] c : room) reserved[c[0]][f][c[1]] = true;
-        areas.add(new Area(at(AX1 + 1, b + 1, DOOR_Z + 1), stuck, asbestos, at(AX0 + 1, b + 1, AZ0 + 1), at(AX1 - 1, b + FH - 1, AZ1)));
     }
 
     /** The fibre-filled air of an asbestos area, from chest height up. */
@@ -821,7 +879,7 @@ public final class FisherMillGenerator {
     /** Outlets, clocks, levers, start/stop stations, shelves and the odd calendar on the walls of every floor. */
     private void wallThings(int f) {
         int b = base(f);
-        for (int t = 0, made = 0; t < 600 && made < 30; t++) {
+        for (int t = 0, made = 0; t < 4000 && made < 30 * W * D / 5760; t++) {
             int x = 2 + r.nextInt(W - 4), z = 2 + r.nextInt(D - 4);
             if (reserved[x][f][z] || nearColumn(x, z, 2)) continue;     // a column and a fitting either side could close a hallway
             float k = r.nextFloat();
@@ -841,11 +899,36 @@ public final class FisherMillGenerator {
     /** Old enamel-shaded lamps hanging from the ceiling: most dead, about a third still glowing dimly. */
     private void lamps(int f) {
         int b = base(f), y = b + FH - 1;
-        for (int t = 0, made = 0; t < 400 && made < 12; t++) {
+        for (int t = 0, made = 0; t < 3000 && made < 12 * W * D / 5760; t++) {
             int x = 3 + r.nextInt(W - 6), z = 3 + r.nextInt(D - 6);
             if (!get(x, y, z).isAir() || !get(x, y - 1, z).isAir() || !get(x, y + 1, z).isSolidRender()) continue;
             set(x, y, z, BackroomsMod.INDUSTRIAL_LAMP.defaultBlockState().setValue(IndustrialLampBlock.LIT, r.nextFloat() < 0.3f));
             made++;
+        }
+    }
+
+    /** A rusted chest against a wall, its front to the room. */
+    private boolean chest(int f, int x, int z, Direction facing) {
+        if (!free(x, f, z)) return false;
+        set(x, base(f) + 1, z, BackroomsMod.RUSTED_CHEST.defaultBlockState().setValue(RustedChestBlock.FACING, facing));
+        reserved[x][f][z] = true;
+        chests++;
+        return true;
+    }
+
+    /** A few rusted chests left against the walls of the open floors and corridors too. */
+    private void hallChests(int f) {
+        int b = base(f);
+        for (int t = 0, made = 0; t < 600 && made < 3 * W * D / 5760; t++) {
+            int x = 3 + r.nextInt(W - 6), z = 3 + r.nextInt(D - 6);
+            if (reserved[x][f][z] || noPaint[x][z]) continue;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                int wx = x - d.getStepX(), wz = z - d.getStepZ();
+                if (!isColumn(wx, wz) && get(wx, b + 1, wz).isSolidRender() && get(wx, b + 2, wz).isSolidRender()) {
+                    if (chest(f, x, z, d)) made++;
+                    break;
+                }
+            }
         }
     }
 
@@ -911,7 +994,7 @@ public final class FisherMillGenerator {
     private void purifierHall(int f) {
         int b = base(f);
         for (int x = 5; x < W - 6; x += 7)
-            for (int z = 5; z < HALL_Z - 2; z++) {
+            for (int z = 5; z < D - 6; z++) {
                 if (z % 4 == 0) continue;
                 if (machine(Kind.PURIFIER, x, f, z, Direction.EAST) && z % 4 == 2) column(x, z, b + 2, b + FH - 1, BackroomsMod.MILL_DUCT);
             }
@@ -929,7 +1012,7 @@ public final class FisherMillGenerator {
             machine(Kind.SIFTER, W - 3, f, z, Direction.WEST);
         }
         for (int x = 9; x < W - 8; x += 5)
-            for (int z = 7; z < HALL_Z - 3; z += 6)
+            for (int z = 7; z < D - 7; z += 6)
                 if (machine(Kind.HOPPER, x, f, z, Direction.NORTH)) column(x, z, b + 2, b + FH - 1, BackroomsMod.MILL_DUCT);
         holes(f);
         place(f, 3, W - 4, 3, D - 4, 8, Kind.GEARBOX, Kind.SIFTER, Kind.BELT_WHEEL);
@@ -938,7 +1021,7 @@ public final class FisherMillGenerator {
     /** The packing floor: bagging machines under ducts, each with a scale, sacks and crates piled up. */
     private void packingHall(int f) {
         int b = base(f);
-        for (int z = 5; z < HALL_Z - 3; z += 4)
+        for (int z = 5; z < D - 7; z += 4)
             for (int x = 8; x < W - 10; x += 18)
                 if (machine(Kind.BAG_PACKER, x, f, z, Direction.EAST)) {
                     column(x, z, b + 2, b + FH - 1, BackroomsMod.MILL_DUCT);
@@ -954,18 +1037,18 @@ public final class FisherMillGenerator {
         }
         holes(f);
         place(f, 3, W - 4, 3, D - 4, 4, Kind.DRUM, Kind.SHELF, Kind.MOTOR);
-        forklifts(f, 3, W - 4, 3, HALL_Z - 2, 3);
+        forklifts(f, 3, W - 4, 3, D - 6, 3);
     }
 
     /** Bins: a grid of hoppers on ducts, dust collectors, motors. */
     private void binHall(int f) {
         int b = base(f);
         for (int x = 5; x < W - 5; x += 4)
-            for (int z = 5; z < HALL_Z - 3; z += 5)
+            for (int z = 5; z < D - 7; z += 5)
                 if (machine(Kind.HOPPER, x, f, z, Direction.NORTH)) column(x, z, b + 2, b + FH - 1, BackroomsMod.MILL_DUCT);
         holes(f);
         place(f, 3, W - 4, 3, D - 4, 12, Kind.DUST_COLLECTOR, Kind.MOTOR, Kind.TANK);
-        forklifts(f, 3, W - 4, 3, HALL_Z - 2, 1);
+        forklifts(f, 3, W - 4, 3, D - 6, 1);
     }
 
     /**
@@ -1070,15 +1153,6 @@ public final class FisherMillGenerator {
                 }
     }
 
-    /** Cells a sliding door slides through: never paint in front of those. */
-    private static boolean slidePath(int x, int z) {
-        return (z == NZ1 && x >= NW_DOOR_X - 2 && x <= NW_DOOR_X + 1) || (x == AX1 + 1 && z >= DOOR_Z - 2 && z <= DOOR_Z + 1);
-    }
-
-    private void sprayStairwell(int f, int x0, int x1, int z0, int z1, int n) {
-        spray(f, x0, x1, z0, z1, n);
-    }
-
     /**
      * Sprays about {@code n} graffiti pieces on walls facing into the box: each a decal of
      * one of the hundred pieces, of whatever size fits the stretch of wall it lands on.
@@ -1099,14 +1173,14 @@ public final class FisherMillGenerator {
             // never the same piece close to another of itself
             BlockPos here = at(x, b + dy0, z);
             boolean near = false;
-            for (int[] q : sprayed) if (q[0] == pi && here.distManhattan(new BlockPos(q[1], q[2], q[3])) < REPEAT_GAP) { near = true; break; }
+            for (int[] q : sprayedBy(pi)) if (here.distManhattan(new BlockPos(q[0], q[1], q[2])) < REPEAT_GAP) { near = true; break; }
             if (near) continue;
             boolean ok = true;
             for (int c = Math.min(0, ox); c < pw + Math.max(0, ox) && ok; c++)       // its blocks, and the one it overhangs
                 for (int row = 0; row < ph && ok; row++) {
                     int cx = x + right.getStepX() * c, cz = z + right.getStepZ() * c, y = b + dy0 + row;
                     boolean own = c >= 0 && c < pw;
-                    if (cx < 2 || cz < 2 || cx > W - 3 || cz > D - 3 || (own && slidePath(cx, cz))) { ok = false; break; }
+                    if (cx < 2 || cz < 2 || cx > W - 3 || cz > D - 3 || (own && noPaint[cx][cz])) { ok = false; break; }
                     BlockPos behind = at(cx - out.getStepX(), y, cz - out.getStepZ());
                     ok = level.getBlockState(behind).isSolidRender() && (!own || get(cx, y, cz).isAir());
                 }
@@ -1117,14 +1191,18 @@ public final class FisherMillGenerator {
                     set(x + right.getStepX() * c, b + dy0 + row, z + right.getStepZ() * c, BackroomsMod.GRAFFITI_DECAL.defaultBlockState()
                             .setValue(GraffitiDecalBlock.FACING, out).setValue(GraffitiDecalBlock.TILE, tile).setValue(GraffitiDecalBlock.OFFSET, off));
                 }
-            sprayed.add(new int[]{pi, here.getX(), here.getY(), here.getZ()});
+            sprayedBy(pi).add(new int[]{here.getX(), here.getY(), here.getZ()});
             decals++;
             made++;
         }
     }
 
-    /** Every old-style tag block placed so far: {tag, x, y, z}. */
-    private final List<int[]> tags = new ArrayList<>();
+    /** Every old-style tag block placed so far, by tag: {x, y, z}. */
+    private final java.util.Map<Integer, List<int[]>> tags = new java.util.HashMap<>();
+
+    private List<int[]> tagsBy(int tag) {
+        return tags.computeIfAbsent(tag, k -> new ArrayList<>());
+    }
 
     /**
      * A tag sprayed on concrete (any of the six) or brick (any of the four), one not used
@@ -1135,9 +1213,9 @@ public final class FisherMillGenerator {
         for (int k = 0; k < n; k++) {
             int i = first + (start + k) % n;
             boolean near = false;
-            for (int[] q : tags) if (q[0] == i && Math.abs(q[1] - x) + Math.abs(q[2] - y) + Math.abs(q[3] - z) < REPEAT_GAP) { near = true; break; }
+            for (int[] q : tagsBy(i)) if (Math.abs(q[0] - x) + Math.abs(q[1] - y) + Math.abs(q[2] - z) < REPEAT_GAP) { near = true; break; }
             if (near) continue;
-            tags.add(new int[]{i, x, y, z});
+            tagsBy(i).add(new int[]{x, y, z});
             return BackroomsMod.MILL_GRAFFITI.get(i).defaultBlockState();
         }
         return null;
@@ -1147,7 +1225,7 @@ public final class FisherMillGenerator {
     private void lights(int f) {
         int b = base(f);
         BlockState bulb = BackroomsMod.MILL_BULB.defaultBlockState();
-        for (int t = 0, made = 0; t < 300 && made < 6; t++) {
+        for (int t = 0, made = 0; t < 2000 && made < 6 * W * D / 5760; t++) {
             int x = 4 + r.nextInt(W - 8), z = 4 + r.nextInt(D - 8);
             int y = b + FH - 1;
             if (!get(x, y, z).isAir() || !get(x, y - 1, z).isAir() || !get(x, y + 1, z).isSolidRender()) continue;

@@ -197,5 +197,11 @@
  "block.backrooms.mill_guard_rail": "Guard Rail",
  "block.backrooms.graffiti_decal": "Graffiti",
  "subtitles.backrooms.momo.scream": "Momo screams",
- "subtitles.backrooms.momo.stalk": "Something breathes"
+ "subtitles.backrooms.momo.stalk": "Something breathes",
+ "block.backrooms.mill_rusted_chest": "Rusted Chest",
+ "block.backrooms.ward_candle": "Ward Candle",
+ "item.backrooms.old_bread": "Old Bread",
+ "item.backrooms.canned_peaches": "Canned Peaches",
+ "item.backrooms.old_medicine": "Old Medicine",
+ "item.backrooms.respirator": "Dust Respirator"
 }
