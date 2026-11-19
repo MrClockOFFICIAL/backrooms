@@ -596,8 +596,17 @@ mill's basements. They're sealed: the stairs are the only way in or out.
 - Rarely, on the walls down there, a **picture of Momo**, printed out and stuck up.
 - **Momo's den**: one per mill, in the south-west corner of the muddy basement, behind a
   sliding door with **PLEASE NO DONT OPEN** painted on it. There's no graffiti in it at all.
-  Inside: her **hoard** piled all over the floor and on shelves up the walls, **blood**
-  everywhere, her **nest** at the back, one lamp, and 6 to 9 **momolings**.
+  It isn't a box: 22 by 19, its **walls wander in and out** (bulges and alcoves up to three
+  blocks deep), a corner or two is cut off in a stair-stepped diagonal, **lumps and spurs of
+  wall stand about inside**, and chunks of the **ceiling hang low** in places (different every
+  mill). Her **nest** is in the deepest part, the furthest you can get from the door, with her
+  chest beside it facing back the way you came. Rusty **pipes** run across the ceiling (two
+  layers of them) and up the walls. **Steel Shelving** units (new block: grey steel, slotted
+  angle posts, six lipped shelves, X bracing on the ends and across the back, two blocks wide
+  and two tall) stand against the walls, crammed with her hoard; little wall shelves too.
+  **Clutter** everywhere: her **hoard** heaped over half the floor, crates (some stacked),
+  drums, sacks, broken chairs, filing cabinets and debris, all kept off the way to the
+  chest. One lamp, and 6 to 9 **momolings**.
 - **The blood: 50 different stains** (`tools/make_blood.py`), in fresh red, dark or dried
   brown, of very different sizes: 24 a block or less (from a few drops to a whole splash),
   12 two blocks wide (long smears, arcs of flung droplets), 8 two blocks tall (handprints
@@ -628,22 +637,23 @@ mill's basements. They're sealed: the stairs are the only way in or out.
 
 | | |
 |---|---|
-| ![](samples/171_basement_muddy.jpg) | ![](samples/172_basement_generator_room.jpg) |
-| ![](samples/173_basement_supply_closet.jpg) | ![](samples/177_basement_flooded.jpg) |
-| ![](samples/175_basement_hallway.jpg) | ![](samples/174_basement_equipment_room.jpg) |
-| ![](samples/176_basement_crawlspace.jpg) | |
-| ![](samples/178_basement_momo_picture.jpg) | ![](samples/162_den_door.jpg) |
-| ![](samples/163_den_inside.jpg) | ![](samples/167_den_from_the_nest.jpg) |
-| ![](samples/164_den_chest_and_nest.jpg) | ![](samples/165_den_momolings.jpg) |
-| ![](samples/168_den_blood_wall.jpg) | |
-| ![](samples/166_den_momoling_closeup.jpg) | ![](samples/169_momolings_lineup.jpg) |
-| ![](samples/186_momoling_level0.jpg) | ![](samples/170_momolings_lineup_low.jpg) |
+| ![](samples/173_basement_muddy.jpg) | ![](samples/174_basement_generator_room.jpg) |
+| ![](samples/175_basement_supply_closet.jpg) | ![](samples/178_basement_flooded.jpg) |
+| ![](samples/175_basement_hallway.jpg) | ![](samples/176_basement_equipment_room.jpg) |
+| ![](samples/177_basement_crawlspace.jpg) | |
+| ![](samples/179_basement_momo_picture.jpg) | ![](samples/162_den_door.jpg) |
+| ![](samples/163_den_inside.jpg) | ![](samples/169_den_from_the_nest.jpg) |
+| ![](samples/164_den_chest_and_nest.jpg) | ![](samples/167_den_momolings.jpg) |
+| ![](samples/170_den_blood_wall.jpg) | ![](samples/165_den_steel_shelving.jpg) |
+| ![](samples/166_den_shape.jpg) | |
+| ![](samples/168_den_momoling_closeup.jpg) | ![](samples/171_momolings_lineup.jpg) |
+| ![](samples/187_momoling_level0.jpg) | ![](samples/172_momolings_lineup_low.jpg) |
 
 Momo with her momolings:
 
 | | |
 |---|---|
-| ![](samples/187_momo_and_momolings.jpg) | ![](samples/188_momo_and_momolings_close.jpg) |
+| ![](samples/188_momo_and_momolings.jpg) | ![](samples/189_momo_and_momolings_close.jpg) |
 
 ### The blob
 
@@ -673,11 +683,11 @@ it dies, and slow footsteps that sink in and suck free. It's **slower and weaker
 
 | | |
 |---|---|
-| ![](samples/179_basement_blob.jpg) | ![](samples/180_basement_blob_close.jpg) |
-| ![](samples/181_basement_blob_thing.jpg) | ![](samples/182_basement_blob_thing_up.jpg) |
-| ![](samples/189_blob_and_thing_level0.jpg) | ![](samples/190_blob_level0_close.jpg) |
-| ![](samples/191_thing_level0_up.jpg) | ![](samples/183_thing_crouching_into_tunnel.jpg) |
-| ![](samples/184_thing_crouching_side.jpg) | ![](samples/185_thing_stooping_doorway.jpg) |
+| ![](samples/180_basement_blob.jpg) | ![](samples/181_basement_blob_close.jpg) |
+| ![](samples/182_basement_blob_thing.jpg) | ![](samples/183_basement_blob_thing_up.jpg) |
+| ![](samples/190_blob_and_thing_level0.jpg) | ![](samples/191_blob_level0_close.jpg) |
+| ![](samples/192_thing_level0_up.jpg) | ![](samples/184_thing_crouching_into_tunnel.jpg) |
+| ![](samples/185_thing_crouching_side.jpg) | ![](samples/186_thing_stooping_doorway.jpg) |
 
 (Photos with night vision again. The bright patches at the far ends of the basement photos
 are just the edge of the test client's short render distance.)
@@ -693,7 +703,7 @@ are left alone. It's a lot of building: the game stops for a minute or so while 
 (about 75 seconds on the slow test machine). The test rolls it 100,000 times
 (94.95% / 2.98% / 2.07%) and builds a full 5 x 5 grid.
 
-![](samples/192_full_generator_mill_hole.jpg)
+![](samples/193_full_generator_mill_hole.jpg)
 
 ## The Bacteria
 

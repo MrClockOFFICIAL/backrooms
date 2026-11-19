@@ -265,6 +265,8 @@ public final class BackroomsMod implements ModInitializer {
             indestructible(MapColor.COLOR_GREEN, SoundType.MOSS_CARPET).noOcclusion().noCollision());
     public static final Block MOSS_CARPET = register("mill_moss_carpet", net.lal.backrooms.mill.DebrisBlock::new,
             indestructible(MapColor.COLOR_GREEN, SoundType.MOSS_CARPET).noOcclusion().noCollision());
+    public static final Block STEEL_SHELVING = register("mill_steel_shelving", net.lal.backrooms.mill.SteelShelvingBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     public static final Block BLOOD_STAIN = register("mill_blood_stain", net.lal.backrooms.mill.BloodDecalBlock::new,
             indestructible(MapColor.COLOR_RED, SoundType.STONE).noOcclusion().noCollision());
     public static final Block MOMO_POSTER = register("mill_momo_poster", net.lal.backrooms.mill.WallDecalBlock::new,
@@ -415,7 +417,7 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
                     MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT, YELLOW_PIPE, MILL_CONCRETE_BASE, MILL_CONCRETE_TOP, MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,
                     FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP, MILL_CONCRETE_STAIRS, STAIR_RAIL, GUARD_RAIL, GRAFFITI_DECAL, RUSTED_CHEST, WARD_CANDLE,
-                    MILL_MUD, MILL_MOSSY_CONCRETE, MILL_MOSSY_BRICK, MOSS_DRAPE, HANGING_MOSS, MOSS_CARPET, BLOOD_STAIN, MOMO_POSTER,
+                    MILL_MUD, MILL_MOSSY_CONCRETE, MILL_MOSSY_BRICK, MOSS_DRAPE, HANGING_MOSS, MOSS_CARPET, BLOOD_STAIN, STEEL_SHELVING, MOMO_POSTER,
                     MOMO_HOARD, MOMO_NEST, DEN_CHEST)) output.accept(b.asItem());
             for (var item : List.of(net.lal.backrooms.mill.MillItems.OLD_BREAD, net.lal.backrooms.mill.MillItems.CANNED_PEACHES,
                     net.lal.backrooms.mill.MillItems.OLD_MEDICINE, net.lal.backrooms.mill.MillItems.RESPIRATOR,

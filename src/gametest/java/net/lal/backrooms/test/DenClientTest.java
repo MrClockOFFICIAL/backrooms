@@ -141,7 +141,9 @@ public class DenClientTest implements FabricClientGameTest {
             check(server.computeOnServer(s -> lvl(s).getBlockState(door.door()).getValue(SlidingDoorBlock.VARIANT)) == SlidingDoorBlock.DEN_SHEET,
                     "the den door doesn't say PLEASE NO DONT OPEN");
             BlockPos chest = mill.denChest();
-            AABB den = new AABB(chest).inflate(16, 3, 14);
+            BlockPos doorAt = mill.denDoor().door();                          // the den: behind its door, 22 x 19
+            AABB den = new AABB(doorAt.getX() - 10, doorAt.getY(), doorAt.getZ() + 2, doorAt.getX() + 13, doorAt.getY() + 5, doorAt.getZ() + 21);
+            Direction chestFace = server.computeOnServer(s -> lvl(s).getBlockState(chest).getValue(MomoDenChestBlock.FACING));
             int[] d = server.computeOnServer(s -> {
                 int blood = 0, hoard = 0, nest = 0, graffiti = 0;
                 for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(den.minX, den.minY, den.minZ), BlockPos.containing(den.maxX, den.maxY, den.maxZ))) {
@@ -159,6 +161,22 @@ public class DenClientTest implements FabricClientGameTest {
                     d[0], d[1], d[2], d[3], lings.size(), minH, maxH);
             check(d[0] >= 20 && d[1] >= 20 && d[2] == 9, "the den is missing its blood, hoard or nest");
             check(d[3] == 0, "graffiti in Momo's den");
+            // steel shelving, pipes, clutter, and walls that aren't just a box
+            int[] fit = server.computeOnServer(s -> {
+                int shelves = 0, pipes = 0, junk = 0, inner = 0;
+                for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(den.minX, den.minY, den.minZ), BlockPos.containing(den.maxX - 1, den.maxY, den.maxZ - 1))) {
+                    var st = lvl(s).getBlockState(q);
+                    if (st.is(BackroomsMod.STEEL_SHELVING) && st.getValue(net.lal.backrooms.mill.SteelShelvingBlock.PART) == 0) shelves++;
+                    else if (st.is(BackroomsMod.RUSTED_PIPE)) pipes++;
+                    else if (st.getBlock() instanceof net.lal.backrooms.mill.MachineBlock || st.is(BackroomsMod.MILL_DEBRIS)) junk++;
+                    if (q.getY() == doorAt.getY() + 1 && (st.is(BackroomsMod.MILL_CONCRETE) || st.is(BackroomsMod.MILL_BRICK) || st.is(BackroomsMod.MILL_MOSSY_CONCRETE) || st.is(BackroomsMod.MILL_MOSSY_BRICK)))
+                        inner++;                                       // wall inside the den's outline
+                }
+                return new int[]{shelves, pipes, junk, inner};
+            });
+            System.out.printf(Locale.ROOT, "[den-test] den: %d steel shelving units, %d pipe blocks, %d bits of clutter, %d columns of wall standing inside its outline%n", fit[0], fit[1], fit[2], fit[3]);
+            check(fit[0] >= 3 && fit[1] >= 30 && fit[2] >= 25, "the den needs its shelving, pipes and clutter");
+            check(fit[3] >= 40, "the den's walls should have some shape to them");
             // the blood: lots of different stains, of different sizes, off the block grid, and no stain twice within 12 blocks
             int[] bl = server.computeOnServer(s -> {
                 java.util.Map<Integer, List<BlockPos>> byPiece = new java.util.HashMap<>();
@@ -205,8 +223,26 @@ public class DenClientTest implements FabricClientGameTest {
             server.runOnServer(s -> SlidingDoorBlock.slide(lvl(s), door.door()));
             look(ctx, server, dd.getX() - 0.5, dd.getY(), dd.getZ() + 2.5, Vec3.atCenterOf(chest).add(0, 0.5, 0));
             snap(ctx, sp, "den_inside");
-            look(ctx, server, chest.getX() - 2.5, chest.getY(), chest.getZ() - 2.5, Vec3.atCenterOf(chest));
+            BlockPos chestCam = chest.relative(chestFace, 3).relative(chestFace.getClockWise());
+            look(ctx, server, chestCam.getX() + 0.5, chestCam.getY(), chestCam.getZ() + 0.5, Vec3.atCenterOf(chest));
             snap(ctx, sp, "den_chest_and_nest");
+            // a shelving unit, and the shape of the place from one corner
+            Vec3[] shelfView = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(den.minX, doorAt.getY(), den.minZ), BlockPos.containing(den.maxX, doorAt.getY(), den.maxZ))) {
+                    var st = lvl(s).getBlockState(q);
+                    if (!st.is(BackroomsMod.STEEL_SHELVING) || st.getValue(net.lal.backrooms.mill.SteelShelvingBlock.PART) != 0) continue;
+                    Direction out = st.getValue(net.lal.backrooms.mill.SteelShelvingBlock.FACING);
+                    for (int dist = 4; dist >= 2; dist--) {
+                        BlockPos cam = q.relative(out, dist).relative(out.getCounterClockWise());
+                        if (passable(lvl(s), cam) && passable(lvl(s), cam.above()))
+                            return new Vec3[]{Vec3.atBottomCenterOf(cam), Vec3.atCenterOf(q.relative(out.getCounterClockWise())).add(0, 0.9, 0).relative(out.getCounterClockWise(), -0.5)};
+                    }
+                }
+                return null;
+            });
+            if (shelfView != null) { look(ctx, server, shelfView[0].x, shelfView[0].y, shelfView[0].z, shelfView[1]); snap(ctx, sp, "den_steel_shelving"); }
+            look(ctx, server, dd.getX() + 9.5, dd.getY(), dd.getZ() + 3.5, new Vec3(dd.getX() - 4, dd.getY() + 1.5, dd.getZ() + 14));
+            snap(ctx, sp, "den_shape");
             if (!lings.isEmpty()) {
                 // the biggest of them, from a few steps off and then up close
                 MomolingEntity one = lings.stream().max(java.util.Comparator.comparingDouble(e -> e.getBbHeight())).get();
@@ -327,7 +363,8 @@ public class DenClientTest implements FabricClientGameTest {
             hud(ctx, true);
 
             // ---- the lock: bare fists only, five punches
-            tp(ctx, server, chest.getX() + 0.5, chest.getY(), chest.getZ() - 1.5, 0, 30);
+            BlockPos atChest = chest.relative(chestFace);
+            tp(ctx, server, atChest.getX() + 0.5, atChest.getY(), atChest.getZ() + 0.5, chestFace.getOpposite().toYRot(), 30);
             server.runOnServer(s -> {
                 player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.STICK));
                 MomoDenChestBlock.punch(lvl(s).getBlockState(chest), lvl(s), chest, player(s));
@@ -342,7 +379,7 @@ public class DenClientTest implements FabricClientGameTest {
             // ---- open it: her treasures, then five seconds, then her
             server.runOnServer(s -> {
                 player(s).setHealth(20);
-                lvl(s).getBlockState(chest).useWithoutItem(lvl(s), player(s), new BlockHitResult(Vec3.atCenterOf(chest), Direction.NORTH, chest, false));
+                lvl(s).getBlockState(chest).useWithoutItem(lvl(s), player(s), new BlockHitResult(Vec3.atCenterOf(chest), chestFace, chest, false));
             });
             ctx.waitTicks(4);
             var loot = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(chest).inflate(3)).stream()
@@ -389,9 +426,8 @@ public class DenClientTest implements FabricClientGameTest {
             check(hp >= 18.9f && hp <= 19.1f, "a momoling's bite should take 1 HP");
 
             // wall chalk marks a wall
-            BlockPos wallAt = chest.south();                                   // the den's back wall
             BlockPos markAt = server.computeOnServer(s -> {
-                BlockPos face = wallAt.west(3);
+                BlockPos face = doorAt.south().east(3);                        // the den's front wall, beside its door
                 BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(face).add(0, 0, -0.5), Direction.NORTH, face, false);
                 player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MillItems.WALL_CHALK));
                 lvl(s).setBlock(face.north(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
@@ -422,6 +458,8 @@ public class DenClientTest implements FabricClientGameTest {
             System.out.printf(Locale.ROOT, "[den-test] %d blobs beating in the muddy basement, at least %.0f blocks apart%n", allBlobs, apart);
             check(allBlobs == FisherMillGenerator.BLOBS, "the blobs aren't all there");
             BlockPos blobAt = mill.blobs().getFirst();
+            tp(ctx, server, blobAt.getX() + 0.5, mill.min().getY() + 1, blobAt.getZ() + 0.5, 0, 0);          // (back to the first)
+            ctx.waitTicks(30);
             var blobs = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeBlobEntity.class, new AABB(blobAt).inflate(2)));
             check(blobs.size() == 1 && blobs.getFirst().isGrown(), "the blob isn't there");
             SlimeBlobEntity blob = blobs.getFirst();
