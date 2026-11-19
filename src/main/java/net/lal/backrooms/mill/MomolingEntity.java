@@ -71,7 +71,7 @@ public class MomolingEntity extends AbstractMomo {
         return angry;
     }
 
-    /** A quarter of a block to a full block tall (she is 1.5). */
+    /** A quarter of a block to three quarters of a block tall (she is 1.5). */
     public void setHeightBlocks(double blocks) {
         getAttribute(Attributes.SCALE).setBaseValue(blocks / 1.5);
         refreshDimensions();
