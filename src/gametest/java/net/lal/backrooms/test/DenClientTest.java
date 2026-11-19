@@ -226,12 +226,41 @@ public class DenClientTest implements FabricClientGameTest {
             clearStill(server);
             look(ctx, server, mill.min().getX() + 40.5, b1 + 1, mill.min().getZ() + 30.5, new Vec3(mill.min().getX() + 70, b1 + 1.5, mill.min().getZ() + 60));
             snap(ctx, sp, "basement_muddy");
-            for (var kind : new net.lal.backrooms.mill.MachineBlock.Kind[]{net.lal.backrooms.mill.MachineBlock.Kind.GENERATOR, net.lal.backrooms.mill.MachineBlock.Kind.SHELF}) {
+            for (var kind : new net.lal.backrooms.mill.MachineBlock.Kind[]{net.lal.backrooms.mill.MachineBlock.Kind.GENERATOR, net.lal.backrooms.mill.MachineBlock.Kind.SHELF,
+                    net.lal.backrooms.mill.MachineBlock.Kind.BOILER}) {
                 Vec3[] view = server.computeOnServer(s -> roomView(lvl(s), player(s), lo.atY(b1 + 1), hi.atY(b1 + 1), BackroomsMod.MACHINES.get(kind)));
                 if (view == null) { System.out.println("[den-test] no view of a " + kind); continue; }
                 look(ctx, server, view[0].x, view[0].y, view[0].z, view[1]);
-                snap(ctx, sp, kind == net.lal.backrooms.mill.MachineBlock.Kind.GENERATOR ? "basement_generator_room" : "basement_supply_closet");
+                snap(ctx, sp, switch (kind) { case GENERATOR -> "basement_generator_room"; case SHELF -> "basement_supply_closet"; default -> "basement_equipment_room"; });
             }
+            // a hallway: a long straight run, walled both sides
+            Vec3[] hall = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(lo.offset(4, 0, 4).atY(b1 + 1), hi.offset(-30, 0, -4).atY(b1 + 1))) {
+                    boolean ok = true;
+                    for (int i = 0; i < 16 && ok; i++) {
+                        BlockPos hc = q.east(i);
+                        ok = SlimeWalkerEntity.headroom(lvl(s), hc) >= 4 && SlimeWalkerEntity.headroom(lvl(s), hc.north()) >= 4 && SlimeWalkerEntity.headroom(lvl(s), hc.south()) >= 4
+                                && !passable(lvl(s), hc.north(2).above()) && !passable(lvl(s), hc.south(2).above());
+                    }
+                    if (ok) return new Vec3[]{Vec3.atBottomCenterOf(q.west(4)), Vec3.atCenterOf(q.east(30)).add(0, 1, 0)};
+                }
+                return null;
+            });
+            if (hall != null) { look(ctx, server, hall[0].x, hall[0].y, hall[0].z, hall[1]); snap(ctx, sp, "basement_hallway"); }
+            // a crawlspace: two blocks high, seen from the open floor beside it
+            Vec3[] crawl = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(lo.offset(3, 0, 3).atY(b1 + 1), hi.offset(-3, 0, -3).atY(b1 + 1))) {
+                    if (SlimeWalkerEntity.headroom(lvl(s), q) != 2) continue;
+                    for (Direction dir : Direction.Plane.HORIZONTAL) {
+                        BlockPos cam = q.relative(dir, 4);
+                        boolean clear = true;
+                        for (int i = 1; i <= 4 && clear; i++) clear = SlimeWalkerEntity.headroom(lvl(s), q.relative(dir, i)) >= (i == 1 ? 2 : 4);
+                        if (clear) return new Vec3[]{Vec3.atBottomCenterOf(cam), Vec3.atCenterOf(q).add(0, 0.3, 0)};
+                    }
+                }
+                return null;
+            });
+            if (crawl != null) { look(ctx, server, crawl[0].x, crawl[0].y, crawl[0].z, crawl[1]); snap(ctx, sp, "basement_crawlspace"); }
             look(ctx, server, mill.min().getX() + 40.5, b2 + 3, mill.min().getZ() + 30.5, new Vec3(mill.min().getX() + 70, b2 + 2, mill.min().getZ() + 60));
             snap(ctx, sp, "basement_flooded");
             BlockPos poster = server.computeOnServer(s -> {

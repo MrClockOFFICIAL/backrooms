@@ -848,38 +848,204 @@ public final class FisherMillGenerator {
     }
 
     /**
-     * The muddy basement is laid out like Level 0: a piece of a Level 0 floor plan (its districts:
-     * mazes, pillar halls, parallel halls, offices, partitions, nested rooms, big rooms, and the
-     * hallways between them), its walls in damp concrete and brick, its low places (two and three
-     * blocks high: crawlspaces, low doorways) under a low concrete ceiling. Corridors are carved
-     * from the stairwell's door and from Momo's, and anything cut off is joined back on. Then each
-     * district gets its use: offices and nested rooms are supply closets, partitions and big rooms
-     * generator rooms, pillar halls equipment; the mazes and hallways are left bare, like Level 0.
+     * The muddy basement: hallways and rooms, like the floors above, with Level 0 in among them.
+     * The same grid of hallways as upstairs (three wide, pipes along the ceilings), a corridor
+     * from the stairwell's door and one up to Momo's door. A few big stretches (two or three
+     * blocks each way, no hallways through them) and about three in ten of the other blocks are
+     * filled with a piece of a Level 0 floor plan (mazes,
+     * pillar halls, parallel halls, offices, partitions, nested rings of rooms, big rooms, and
+     * Level 0's crawlspaces and low doorways under a low concrete ceiling) opening onto the
+     * hallways through doorways of their own; the rest are walled rooms with trimmed doorways
+     * (supply closets, generator rooms, equipment rooms). Anything left cut off is joined back on.
      */
     private void basementRooms() {
         int f = -1, b = base(f);
         Well w = wells[0];
-        int iw = W - 4, id = D - 4;                                       // the interior: x 2..W-3, z 2..D-3
+        int iw = W - 4, id = D - 4;
         int S = net.lal.backrooms.BackroomsGenerator.SIZE;
         net.lal.backrooms.BackroomsGenerator.Layout L = net.lal.backrooms.BackroomsGenerator.plan(r, false, -1, -1,
                 x0 - 4000, z0 - 4000, level.getSeed() ^ 0x5EEDL);
         int ox = 1 + r.nextInt(S - 2 - iw), oz = 1 + r.nextInt(S - 2 - id);
+        final char LZ = 'L';                                              // a Level 0 column: its headroom says wall or not
+        char[][] plan = new char[W][D];
         int[][] head = new int[W][D];
         for (int x = 2; x < W - 2; x++)
             for (int z = 2; z < D - 2; z++) {
-                if (basementKeptOut(x, z)) { head[x][z] = -1; continue; }
+                if (basementKeptOut(x, z)) { plan[x][z] = AREA; head[x][z] = -1; continue; }
+                plan[x][z] = LZ;
                 int a = L.airTop[ox + x - 2][oz + z - 2];
                 head[x][z] = a <= 0 ? 0 : Math.min(a, FH - 1);
             }
-        // corridors out of the stairwell's door and up to her door, four wide, full height
-        for (int lz = 12; lz <= 17; lz++)
-            for (int lx = 5; lx <= 10; lx++) {
+        int[] bands = new int[2 * CROSS.length + 2];
+        bands[0] = 2;
+        for (int i = 0; i < CROSS.length; i++) { bands[2 * i + 1] = CROSS[i] - 1; bands[2 * i + 2] = CROSS[i] + 3; }
+        bands[bands.length - 1] = D - 3;
+        int[] cols = new int[2 * SPINES.length + 2];
+        cols[0] = 2;
+        for (int i = 0; i < SPINES.length; i++) { cols[2 * i + 1] = SPINES[i] - 1; cols[2 * i + 2] = SPINES[i] + 3; }
+        cols[cols.length - 1] = W - 3;
+        int rows = CROSS.length + 1, ncols = SPINES.length + 1;
+        // a few big stretches of Level 0: 2 x 2 or 3 x 2 blocks with no hallways through them
+        int[][] zone = new int[rows][ncols];
+        List<int[]> zones = new ArrayList<>();
+        for (int t = 0; t < 60 && zones.size() < 4; t++) {
+            int zw = r.nextBoolean() ? 3 : 2, zh = 2;
+            int i0 = r.nextInt(rows - zh + 1), j0 = r.nextInt(ncols - zw + 1);
+            boolean free = true;
+            for (int i = i0; i < i0 + zh; i++) for (int j = j0; j < j0 + zw; j++) if (zone[i][j] != 0) free = false;
+            if (!free) continue;
+            zones.add(new int[]{i0, j0, i0 + zh - 1, j0 + zw - 1});
+            for (int i = i0; i < i0 + zh; i++) for (int j = j0; j < j0 + zw; j++) zone[i][j] = zones.size();
+        }
+        // which block row (or -1 - n for the n-th cross hallway) a z is in, and block column for an x
+        java.util.function.IntUnaryOperator rowOf = z -> {
+            for (int i = 0; i < rows; i++) if (z >= bands[2 * i] && z <= bands[2 * i + 1]) return i;
+            for (int m = 0; m < CROSS.length; m++) if (z >= CROSS[m] && z <= CROSS[m] + 2) return -1 - m;
+            return Integer.MIN_VALUE;
+        };
+        java.util.function.IntUnaryOperator colOf = x -> {
+            for (int j = 0; j < ncols; j++) if (x >= cols[2 * j] && x <= cols[2 * j + 1]) return j;
+            for (int m = 0; m < SPINES.length; m++) if (x >= SPINES[m] && x <= SPINES[m] + 2) return -1 - m;
+            return Integer.MIN_VALUE;
+        };
+        java.util.function.BiPredicate<int[], int[]> sameZone = (rs, cs) -> {     // all these blocks in one zone
+            int zid = zone[rs[0]][cs[0]];
+            if (zid == 0) return false;
+            for (int i : rs) for (int j : cs) if (zone[i][j] != zid) return false;
+            return true;
+        };
+        // the hallways (not through the big stretches of Level 0)
+        for (int k = 0; k < SPINES.length; k++)
+            for (int x = SPINES[k]; x <= SPINES[k] + 2; x++)
+                for (int z = 2; z < D - 2; z++) {
+                    if (plan[x][z] == AREA) continue;
+                    int ro = rowOf.applyAsInt(z);
+                    boolean inside = ro >= 0 ? sameZone.test(new int[]{ro}, new int[]{k, k + 1})
+                            : ro != Integer.MIN_VALUE && sameZone.test(new int[]{-1 - ro, -ro}, new int[]{k, k + 1});
+                    if (!inside) plan[x][z] = HALL;
+                }
+        for (int m = 0; m < CROSS.length; m++)
+            for (int z = CROSS[m]; z <= CROSS[m] + 2; z++)
+                for (int x = 2; x < W - 2; x++) {
+                    if (plan[x][z] == AREA) continue;
+                    int co = colOf.applyAsInt(x);
+                    boolean inside = co >= 0 ? sameZone.test(new int[]{m, m + 1}, new int[]{co})
+                            : co != Integer.MIN_VALUE && sameZone.test(new int[]{m, m + 1}, new int[]{-1 - co, -co});
+                    if (!inside) plan[x][z] = HALL;
+                }
+        for (int lz = 12; lz < 60; lz++) {                                 // from the stairwell's door
+            boolean reached = false, blocked = false;
+            for (int lx = 6; lx <= 9; lx++) {
                 int x = w.x(lx, lz), z = w.z(lx, lz);
-                if (x >= 2 && z >= 2 && x < W - 2 && z < D - 2 && head[x][z] >= 0) { head[x][z] = FH - 1; res(f, x, z); }
+                if (x < 2 || z < 2 || x >= W - 2 || z >= D - 2 || plan[x][z] == AREA) blocked = true;
+                else if (plan[x][z] == HALL) reached = true;
             }
-        for (int z = DEN_Z0 - 3; z >= DEN_Z0 - 9; z--)
-            for (int x = DEN_DOOR_X - 3; x <= DEN_DOOR_X + 2; x++) if (head[x][z] >= 0) { head[x][z] = FH - 1; res(f, x, z); }
-        // join up anything cut off (cropping a plan can strand bits of it): dig the cheapest way through to the rest
+            if (reached || blocked) break;
+            for (int lx = 6; lx <= 9; lx++) plan[w.x(lx, lz)][w.z(lx, lz)] = HALL;
+        }
+        for (int z = DEN_Z0 - 3; z > 2; z--) {                             // up to her door
+            boolean reached = false;
+            for (int x = DEN_DOOR_X - 2; x <= DEN_DOOR_X + 1; x++) if (plan[x][z] == HALL) reached = true;
+            if (reached) break;
+            for (int x = DEN_DOOR_X - 2; x <= DEN_DOOR_X + 1; x++) plan[x][z] = HALL;
+        }
+        // a wall along every hallway (and round the stairwell and the den)
+        for (int x = 2; x < W - 2; x++)
+            for (int z = 2; z < D - 2; z++) {
+                if (plan[x][z] == HALL || plan[x][z] == AREA) continue;
+                boolean edge = false;
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dz = -1; dz <= 1; dz++) {
+                        char n = plan[x + dx][z + dz];
+                        if (n == HALL || n == AREA) edge = true;
+                    }
+                if (edge) plan[x][z] = WALL;
+            }
+        // the blocks between the hallways: the big stretches of Level 0, then each other block walled rooms or a little piece of Level 0
+        List<int[]> level0Blocks = new ArrayList<>();
+        for (int[] zn : zones) level0Blocks.add(new int[]{cols[2 * zn[1]], cols[2 * zn[3] + 1], bands[2 * zn[0]], bands[2 * zn[2] + 1]});
+        for (int i = 0; i < bands.length; i += 2)
+            for (int j = 0; j < cols.length; j += 2) {
+                int xa = cols[j], xb = cols[j + 1], za = bands[i], zb = bands[i + 1];
+                if (xb - xa < 4 || zb - za < 4 || zone[i / 2][j / 2] != 0) continue;
+                if (r.nextFloat() < 0.7f) {
+                    for (int x = xa; x <= xb; x++) for (int z = za; z <= zb; z++) if (plan[x][z] == LZ) plan[x][z] = ROOM;
+                    split(plan, xa, xb, za, zb, 2);
+                } else level0Blocks.add(new int[]{xa, xb, za, zb});
+            }
+        // the walled rooms: find them, and give each a doorway (to a hallway, or into a room that has one)
+        int[][] ids = new int[W][D];
+        List<List<int[]>> cells = new ArrayList<>();
+        for (int x = 2; x < W - 2; x++)
+            for (int z = 2; z < D - 2; z++) {
+                if (plan[x][z] != ROOM || ids[x][z] != 0) continue;
+                List<int[]> room = new ArrayList<>();
+                ArrayDeque<int[]> todo = new ArrayDeque<>();
+                int n = cells.size() + 1;
+                ids[x][z] = n;
+                todo.add(new int[]{x, z});
+                while (!todo.isEmpty()) {
+                    int[] c = todo.poll();
+                    room.add(c);
+                    for (Direction d : Direction.Plane.HORIZONTAL) {
+                        int nx = c[0] + d.getStepX(), nz = c[1] + d.getStepZ();
+                        if (plan[nx][nz] == ROOM && ids[nx][nz] == 0) { ids[nx][nz] = n; todo.add(new int[]{nx, nz}); }
+                    }
+                }
+                cells.add(room);
+            }
+        boolean[] linked = new boolean[cells.size() + 1];
+        for (int i = 1; i <= cells.size(); i++) {
+            List<int[]> spots = doorSpots(plan, ids, i, null);
+            if (spots.isEmpty()) continue;
+            door(plan, f, spots.get(r.nextInt(spots.size())), cells.get(i - 1).size() > 150);
+            linked[i] = true;
+        }
+        for (boolean changed = true; changed; ) {
+            changed = false;
+            for (int i = 1; i <= cells.size(); i++) {
+                if (linked[i]) continue;
+                List<int[]> spots = doorSpots(plan, ids, i, linked);
+                if (spots.isEmpty()) continue;
+                door(plan, f, spots.get(r.nextInt(spots.size())), false);
+                linked[i] = changed = true;
+            }
+        }
+        // the Level 0 blocks: doorways onto the hallways round them (more for the big stretches)
+        for (int[] bl : level0Blocks) {
+            int doors = (bl[1] - bl[0]) * (bl[3] - bl[2]) > 600 ? 6 : 3;
+            List<int[]> spots = new ArrayList<>();
+            for (int x = bl[0] - 1; x <= bl[1] + 1; x++)
+                for (int z = bl[2] - 1; z <= bl[3] + 1; z++) {
+                    if (x < 3 || z < 3 || x >= W - 3 || z >= D - 3 || plan[x][z] != WALL) continue;
+                    for (int[] a : new int[][]{{1, 0}, {0, 1}}) {
+                        int dx = a[0], dz = a[1];
+                        char p1 = plan[x - dx][z - dz], p2 = plan[x + dx][z + dz];
+                        boolean in1 = p1 == LZ && head[x - dx][z - dz] >= 3, in2 = p2 == LZ && head[x + dx][z + dz] >= 3;
+                        if (plan[x + dz][z + dx] == WALL && plan[x - dz][z - dx] == WALL && (in1 && p2 == HALL || in2 && p1 == HALL))
+                            spots.add(new int[]{x, z, dx, dz});
+                    }
+                }
+            java.util.Collections.shuffle(spots, new java.util.Random(r.nextLong()));
+            List<int[]> made = new ArrayList<>();
+            for (int[] sp : spots) {
+                if (made.size() >= doors) break;
+                if (made.stream().anyMatch(m -> Math.abs(m[0] - sp[0]) + Math.abs(m[1] - sp[1]) < 12)) continue;
+                door(plan, f, sp, true);
+                made.add(sp);
+            }
+        }
+        // headroom from the plan
+        for (int x = 2; x < W - 2; x++)
+            for (int z = 2; z < D - 2; z++)
+                switch (plan[x][z]) {
+                    case 'C' -> { head[x][z] = FH - 1; res(f, x, z); }          // hallways: kept clear
+                    case 'R' -> head[x][z] = FH - 1;
+                    case 'W' -> head[x][z] = 0;
+                    case 'D' -> head[x][z] = 3;
+                    default -> { }
+                }
+        // join up anything cut off: dig the cheapest way through to the rest
         int sx = w.x(7, 13), sz = w.z(7, 13);
         for (int pass = 0; pass < 200; pass++) {
             boolean[][] reached = new boolean[W][D];
@@ -899,11 +1065,10 @@ public final class FisherMillGenerator {
             for (int x = 2; x < W - 2 && lost == null; x++)
                 for (int z = 2; z < D - 2 && lost == null; z++) if (head[x][z] >= 2 && !reached[x][z]) lost = new int[]{x, z};
             if (lost == null) break;
-            // 0-1 search from the lost bit: open ground free, walls cost one; dig the walls on the way
             int[][] cost = new int[W][D];
             int[][][] from = new int[W][D][];
             for (int[] row : cost) java.util.Arrays.fill(row, Integer.MAX_VALUE);
-            java.util.ArrayDeque<int[]> dq = new java.util.ArrayDeque<>();
+            ArrayDeque<int[]> dq = new ArrayDeque<>();
             cost[lost[0]][lost[1]] = 0;
             dq.add(lost);
             int[] hit = null;
@@ -920,20 +1085,16 @@ public final class FisherMillGenerator {
                     if (step == 0) dq.addFirst(new int[]{nx, nz}); else dq.addLast(new int[]{nx, nz});
                 }
             }
-            if (hit == null) {                                            // can't be joined on: fill it in
+            if (hit == null) {
                 for (int x = 2; x < W - 2; x++) for (int z = 2; z < D - 2; z++) if (head[x][z] >= 2 && !reached[x][z]) head[x][z] = 0;
                 continue;
             }
             for (int[] c = hit; c != null; c = from[c[0]][c[1]])
-                for (int dx = 0; dx <= 1; dx++)                           // two wide
-                    for (int dz = 0; dz <= 1; dz++) {
-                        int x = Math.min(W - 3, c[0] + dx), z = Math.min(D - 3, c[1] + dz);
-                        if (head[x][z] >= 0 && head[x][z] < 3) head[x][z] = 3;
-                    }
+                if (head[c[0]][c[1]] >= 0 && head[c[0]][c[1]] < 3) { head[c[0]][c[1]] = 3; res(f, c[0], c[1]); }
         }
         baseHead = head;
 
-        // build it: walls, and low ceilings over the low places
+        // build it
         BlockState air = Blocks.AIR.defaultBlockState();
         for (int x = 2; x < W - 2; x++)
             for (int z = 2; z < D - 2; z++) {
@@ -941,35 +1102,50 @@ public final class FisherMillGenerator {
                 if (h < 0) continue;
                 for (int dy = 1; dy < FH; dy++) {
                     if (dy <= h) set(x, b + dy, z, air);
-                    else if (h > 0 && dy > h) set(x, b + dy, z, dampConcrete());               // a low ceiling, or a lintel
+                    else if (h > 0) set(x, b + dy, z, dampConcrete());                         // a low ceiling, or a lintel
                     else if (dy == 1) set(x, b + dy, z, BackroomsMod.MILL_CONCRETE_BASE.defaultBlockState());
                     else if (dy == FH - 1) set(x, b + dy, z, BackroomsMod.MILL_CONCRETE_TOP.defaultBlockState());
                     else set(x, b + dy, z, dy <= 2 ? dampConcrete() : dampBrick());
                 }
             }
-
-        // and what's in each district
-        for (var dist : L.districts) {
-            Use use = switch (dist.kind()) {
-                case OFFICES, NESTED -> Use.SUPPLY;
-                case PARTITIONS, BIG_ROOM, TALL_HALL -> Use.GENERATOR;
-                case PILLAR_HALL -> r.nextBoolean() ? Use.UTILITY : Use.ELECTRICAL;
-                case PARALLEL_HALLS -> Use.PIPES;
-                default -> null;                                          // mazes and hallways: bare, like Level 0
-            };
-            if (use == null) continue;
-            List<int[]> cells = new ArrayList<>();
+        for (int x = 2; x < W - 2; x++)
+            for (int z = 2; z < D - 2; z++)
+                if (plan[x][z] == DOOR)
+                    trim(x, b, z, plan[x - 1][z] == WALL || plan[x + 1][z] == WALL ? Direction.Axis.Z : Direction.Axis.X);
+        BlockState px = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
+        for (int c : CROSS)
             for (int x = 2; x < W - 2; x++)
-                for (int z = 2; z < D - 2; z++) {
-                    if (!dist.contains(ox + x - 2, oz + z - 2) || head[x][z] < 4 || !roomy(head, x, z)) continue;
-                    cells.add(new int[]{x, z});
-                }
-            if (cells.size() < 12) continue;
+                if (plan[x][c] == HALL && get(x, b + FH - 2, c).isAir()) set(x, b + FH - 2, c, px);
+
+        // what's in the walled rooms
+        for (List<int[]> room : cells) {
             rooms++;
-            furnish(f, cells, use);
+            float t = r.nextFloat();
+            Use use = room.size() < 40 ? Use.SUPPLY
+                    : room.size() > 150 ? Use.GENERATOR
+                    : t < 0.2f ? Use.SUPPLY : t < 0.55f ? Use.GENERATOR : t < 0.72f ? Use.UTILITY : t < 0.86f ? Use.ELECTRICAL : t < 0.94f ? Use.PIPES : Use.TOOLS;
+            furnish(f, room, use);
             if (use == Use.GENERATOR) generators++;
             else if (use == Use.SUPPLY) closets++;
         }
+        // and in the Level 0 blocks, by what kind of district each bit is
+        for (int[] bl : level0Blocks)
+            for (var dist : L.districts) {
+                Use use = switch (dist.kind()) {
+                    case OFFICES, NESTED -> Use.SUPPLY;
+                    case PARTITIONS, BIG_ROOM, TALL_HALL -> Use.GENERATOR;
+                    case PILLAR_HALL -> Use.UTILITY;
+                    case PARALLEL_HALLS -> Use.PIPES;
+                    default -> null;                                      // mazes and hallways: bare, like Level 0
+                };
+                if (use == null) continue;
+                List<int[]> here = new ArrayList<>();
+                for (int x = bl[0]; x <= bl[1]; x++)
+                    for (int z = bl[2]; z <= bl[3]; z++)
+                        if (plan[x][z] == LZ && dist.contains(ox + x - 2, oz + z - 2) && head[x][z] >= 4 && roomy(head, x, z)) here.add(new int[]{x, z});
+                if (here.size() < 12) continue;
+                furnish(f, here, use);
+            }
     }
 
     /** Somewhere with room round it (not a narrow passage), so furniture there can't block the way. */

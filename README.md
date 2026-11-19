@@ -564,26 +564,30 @@ inside); the hole inside the mill's west wall takes you back to where you were s
 The north stairwell carries on down past the ground floor, two more flights, into the
 mill's basements. They're sealed: the stairs are the only way in or out.
 
-- **The muddy basement** (floor -1): a floor of thick mud over the whole 150 x 125, **laid out
-  like Level 0**: each mill's basement is a piece of a Level 0 floor plan (different every
-  time), with its districts (mazes, pillar halls, parallel halls, offices, partitions, nested
-  rings of rooms, big rooms) and the hallways between them, built in damp concrete and brick
-  with moss on some of the blocks (about 1 in 10), the odd drape of it down a wall, moss
-  hanging off the ceiling here and there and patches of it on the mud. Level 0's **low places**
-  come with it: **crawlspaces two blocks high** and **low doorways three high**, under a low
-  concrete ceiling. A corridor runs from the stairwell and another up to Momo's door, and
-  anything the cropping cut off is joined back on, so you can walk to all of it (the test
-  checks 90%+ is reachable from the stairs; it's about 97%).
-  - **Supply closets** (the offices and the nested rooms): rusty shelves, shelves of pipe
-    fittings, crates, sacks and drums.
-  - **Generator rooms** (the partitions and big rooms): rows of **dead diesel generators**
-    (engine, alternator, day tank, exhaust stack and gauges; pull the cord and it coughs once
-    and dies), switch panels, fuel drums and tanks, lever switches on the walls.
-  - **Equipment** (the pillar halls and parallel halls): cold boilers, tanks, seized valves,
-    pipe racks, motors and electrical panels.
-  - The mazes and hallways are left bare, like Level 0. Furniture only goes where there's room
-    round it, never in a narrow passage. Rusted chests turn up down here too. Only four lamps
-    still light, so it's very nearly black.
+- **The muddy basement** (floor -1): a floor of thick mud over the whole 150 x 125, with
+  **hallways and rooms** like the floors above, and **Level 0 in among them**. The same grid of
+  hallways as upstairs (three wide, rusty pipes along the ceilings), a corridor from the
+  stairwell and another up to Momo's door. Between the hallways:
+  - **Walled rooms** with trimmed doorways (about seven blocks in ten):
+    - **Supply closets** (every small room, and more): rusty shelves, shelves of pipe fittings,
+      crates, sacks and drums.
+    - **Generator rooms**: rows of **dead diesel generators** (engine, alternator, day tank,
+      exhaust stack and gauges; pull the cord and it coughs once and dies), switch panels,
+      fuel drums and tanks, lever switches on the walls.
+    - **Equipment rooms**: cold boilers, tanks, seized valves, pipe racks, motors and
+      electrical panels.
+  - **Level 0**: a few big stretches (two or three blocks each way, no hallways through them)
+    and the other blocks are each a piece of a Level 0 floor plan, different every mill: mazes,
+    pillar halls, parallel halls, offices, partitions, nested rings of rooms, big rooms, with
+    Level 0's **crawlspaces two blocks high** and **low doorways three high** under a low
+    concrete ceiling, opening onto the hallways through doorways. Offices and nested rooms are
+    supply closets, partitions and big rooms generator rooms, pillar and parallel halls
+    equipment; mazes are left bare, like Level 0.
+  - Damp concrete and brick, moss on some of the blocks (about 1 in 10), the odd drape of it
+    down a wall, moss hanging here and there and patches of it on the mud. Furniture never
+    blocks a narrow passage, anything cut off is joined back on (the test checks 90%+ of the
+    floor can be walked to from the stairs; it's about 95%), rusted chests turn up down here
+    too, and only four lamps still light, so it's very nearly black.
 
   ![](samples/basement_floor_plans.png)
 
@@ -617,18 +621,20 @@ mill's basements. They're sealed: the stairs are the only way in or out.
 | | |
 |---|---|
 | ![](samples/170_basement_muddy.jpg) | ![](samples/171_basement_generator_room.jpg) |
-| ![](samples/172_basement_supply_closet.jpg) | ![](samples/173_basement_flooded.jpg) |
-| ![](samples/174_basement_momo_picture.jpg) | ![](samples/162_den_door.jpg) |
+| ![](samples/172_basement_supply_closet.jpg) | ![](samples/176_basement_flooded.jpg) |
+| ![](samples/174_basement_hallway.jpg) | ![](samples/173_basement_equipment_room.jpg) |
+| ![](samples/175_basement_crawlspace.jpg) | |
+| ![](samples/177_basement_momo_picture.jpg) | ![](samples/162_den_door.jpg) |
 | ![](samples/163_den_inside.jpg) | ![](samples/167_den_from_the_nest.jpg) |
 | ![](samples/164_den_chest_and_nest.jpg) | ![](samples/165_den_momolings.jpg) |
 | ![](samples/166_den_momoling_closeup.jpg) | ![](samples/168_momolings_lineup.jpg) |
-| ![](samples/182_momoling_level0.jpg) | ![](samples/169_momolings_lineup_low.jpg) |
+| ![](samples/185_momoling_level0.jpg) | ![](samples/169_momolings_lineup_low.jpg) |
 
 Momo with her momolings:
 
 | | |
 |---|---|
-| ![](samples/183_momo_and_momolings.jpg) | ![](samples/184_momo_and_momolings_close.jpg) |
+| ![](samples/186_momo_and_momolings.jpg) | ![](samples/187_momo_and_momolings_close.jpg) |
 
 ### The blob
 
@@ -658,11 +664,11 @@ it dies, and slow footsteps that sink in and suck free. It's **slower and weaker
 
 | | |
 |---|---|
-| ![](samples/175_basement_blob.jpg) | ![](samples/176_basement_blob_close.jpg) |
-| ![](samples/177_basement_blob_thing.jpg) | ![](samples/178_basement_blob_thing_up.jpg) |
-| ![](samples/185_blob_and_thing_level0.jpg) | ![](samples/186_blob_level0_close.jpg) |
-| ![](samples/187_thing_level0_up.jpg) | ![](samples/179_thing_crouching_into_tunnel.jpg) |
-| ![](samples/180_thing_crouching_side.jpg) | ![](samples/181_thing_stooping_doorway.jpg) |
+| ![](samples/178_basement_blob.jpg) | ![](samples/179_basement_blob_close.jpg) |
+| ![](samples/180_basement_blob_thing.jpg) | ![](samples/181_basement_blob_thing_up.jpg) |
+| ![](samples/188_blob_and_thing_level0.jpg) | ![](samples/189_blob_level0_close.jpg) |
+| ![](samples/190_thing_level0_up.jpg) | ![](samples/182_thing_crouching_into_tunnel.jpg) |
+| ![](samples/183_thing_crouching_side.jpg) | ![](samples/184_thing_stooping_doorway.jpg) |
 
 (Photos with night vision again. The bright patches at the far ends of the basement photos
 are just the edge of the test client's short render distance.)
@@ -678,7 +684,7 @@ are left alone. It's a lot of building: the game stops for a minute or so while 
 (about 75 seconds on the slow test machine). The test rolls it 100,000 times
 (94.95% / 2.98% / 2.07%) and builds a full 5 x 5 grid.
 
-![](samples/188_full_generator_mill_hole.jpg)
+![](samples/191_full_generator_mill_hole.jpg)
 
 ## The Bacteria
 
