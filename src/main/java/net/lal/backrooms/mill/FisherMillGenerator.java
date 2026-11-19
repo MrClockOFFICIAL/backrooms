@@ -80,7 +80,7 @@ public final class FisherMillGenerator {
     /** A built mill: its corner, and where its inside crawl hole is. */
     public record Mill(BlockPos min, BlockPos max, BlockPos innerHole, int machines, int boards, int bulbs, int rooms, List<Area> areas,
                        int stairRails, int stairwellTags, List<StairDoor> stairDoors, int graffitiPieces, int chests, List<Stairwell> stairwells,
-                       BlockPos basementMin, BlockPos denChest, StairDoor denDoor, int momolings, int basementClosets, int basementGeneratorRooms) {}
+                       BlockPos basementMin, BlockPos denChest, StairDoor denDoor, int momolings, int basementClosets, int basementGeneratorRooms, BlockPos blob) {}
 
     /** Test hook: the last mill built. */
     public static volatile Mill last;
@@ -93,6 +93,7 @@ public final class FisherMillGenerator {
     private final List<Area> areas = new ArrayList<>();
     private final List<StairDoor> stairDoors = new ArrayList<>();
     private int chests, momolings, posters, closets, generators;
+    private BlockPos blob;
     private BlockPos denChest;
     private StairDoor denDoor;
     /** Cells in front of a sliding door's path: never paint or put anything there. */
@@ -169,7 +170,7 @@ public final class FisherMillGenerator {
         last = new Mill(g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1), in, g.machines, g.boards, g.bulbs, g.rooms, List.copyOf(g.areas), g.rails, g.stairTags,
                 List.copyOf(g.stairDoors), g.decals, g.chests,
                 java.util.Arrays.stream(g.wells).map(w -> new Stairwell(g.at(w.ox, 0, w.oz), w.u, w.v)).toList(),
-                g.at(0, -2 * FH, 0), g.denChest, g.denDoor, g.momolings, g.closets, g.generators);
+                g.at(0, -2 * FH, 0), g.denChest, g.denDoor, g.momolings, g.closets, g.generators, g.blob);
         return last;
     }
 
@@ -240,6 +241,40 @@ public final class FisherMillGenerator {
             debris(f);
         }
         for (Area a : areas) if (a.asbestos()) fillAsbestos(a);        sealBasement();
+        blob();
+    }
+
+    /**
+     * The blob: one to a mill, in the middle of a corridor crossing in the muddy basement, well
+     * away from the stairs and from Momo's door. It beats like a heart; punch it and see.
+     */
+    private void blob() {
+        int b = base(-1);
+        Well w = wells[0];
+        int wx = w.x(7, 12), wz = w.z(7, 12);
+        List<int[]> spots = new ArrayList<>();
+        for (int sx : SPINES)
+            for (int c : CROSS) {
+                int x = sx + 1, z = c + 1;
+                if (Math.hypot(x - wx, z - wz) < 30 || Math.hypot(x - DEN_DOOR_X, z - DEN_Z0) < 25) continue;
+                boolean clear = true;
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dz = -1; dz <= 1; dz++)
+                        for (int dy = 1; dy <= 2; dy++) {
+                            BlockState st = get(x + dx, b + dy, z + dz);
+                            if (!st.isAir() && !st.is(BackroomsMod.MOSS_CARPET)) clear = false;
+                        }
+                if (clear) spots.add(new int[]{x, z});
+            }
+        if (spots.isEmpty()) return;
+        int[] at = spots.get(r.nextInt(spots.size()));
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) set(at[0] + dx, b + 1, at[1] + dz, Blocks.AIR.defaultBlockState());
+        SlimeBlobEntity e = net.lal.backrooms.momo.MomoEntities.SLIME_BLOB.create(level, net.minecraft.world.entity.EntitySpawnReason.STRUCTURE);
+        if (e == null) return;
+        blob = at(at[0], b + 1, at[1]);
+        e.snapTo(blob.getX() + 0.5, blob.getY(), blob.getZ() + 0.5, r.nextFloat() * 360, 0);
+        e.setHome(blob);
+        level.addFreshEntity(e);
     }
 
     /** Whatever got cut through the outside wall up top, the basements stay shut: nothing gets in or out but the stairs. */

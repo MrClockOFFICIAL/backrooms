@@ -890,5 +890,88 @@
         "attenuation_distance": 24
       }
     ]
+  },
+  "entity.slime_blob.heartbeat": {
+    "subtitle": "subtitles.backrooms.slime_blob.heartbeat",
+    "sounds": [
+      {
+        "name": "backrooms:blob/heartbeat",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "entity.slime_blob.burst": {
+    "subtitle": "subtitles.backrooms.slime_blob.burst",
+    "sounds": [
+      {
+        "name": "backrooms:blob/burst",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.slime_blob.melt": {
+    "subtitle": "subtitles.backrooms.slime_blob.melt",
+    "sounds": [
+      {
+        "name": "backrooms:blob/melt",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.slime_walker.ambient": {
+    "subtitle": "subtitles.backrooms.slime_walker.ambient",
+    "sounds": [
+      {
+        "name": "backrooms:blob/walker_ambient1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:blob/walker_ambient2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:blob/walker_ambient3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.slime_walker.hurt": {
+    "subtitle": "subtitles.backrooms.slime_walker.hurt",
+    "sounds": [
+      {
+        "name": "backrooms:blob/walker_hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:blob/walker_hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.slime_walker.death": {
+    "subtitle": "subtitles.backrooms.slime_walker.death",
+    "sounds": [
+      {
+        "name": "backrooms:blob/walker_death",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.slime_walker.step": {
+    "subtitle": "subtitles.backrooms.slime_walker.step",
+    "sounds": [
+      {
+        "name": "backrooms:blob/walker_step1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:blob/walker_step2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:blob/walker_step3",
+        "attenuation_distance": 16
+      }
+    ]
   }
 }

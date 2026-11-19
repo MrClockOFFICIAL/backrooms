@@ -16,6 +16,8 @@ import net.lal.backrooms.mill.MillItems;
 import net.lal.backrooms.mill.MomoDenChestBlock;
 import net.lal.backrooms.mill.MomolingEntity;
 import net.lal.backrooms.mill.SlidingDoorBlock;
+import net.lal.backrooms.mill.SlimeBlobEntity;
+import net.lal.backrooms.mill.SlimeWalkerEntity;
 import net.lal.backrooms.momo.MomoEntities;
 import net.lal.backrooms.momo.MomoEntity;
 import net.lal.backrooms.momo.config.MomoConfig;
@@ -305,6 +307,118 @@ public class DenClientTest implements FabricClientGameTest {
             });
             check(server.computeOnServer(s -> lvl(s).getBlockState(markAt).is(BackroomsMod.CHALK_MARK)), "the chalk didn't mark the wall");
 
+            // ---- the blob in the muddy basement, and the thing inside it
+            for (String id : new String[]{"entity.slime_blob.heartbeat", "entity.slime_blob.burst", "entity.slime_blob.melt", "entity.slime_walker.ambient",
+                    "entity.slime_walker.hurt", "entity.slime_walker.death", "entity.slime_walker.step"})
+                check(ctx.computeOnClient(mc -> mc.getSoundManager().getSoundEvent(net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", id)) != null),
+                        "sound not loaded: " + id);
+            BlockPos blobAt = mill.blob();
+            check(blobAt != null && blobAt.getY() == b1 + 1, "no blob in the muddy basement");
+            var blobs = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeBlobEntity.class, new AABB(blobAt).inflate(2)));
+            check(blobs.size() == 1 && blobs.getFirst().isGrown(), "the blob isn't there");
+            SlimeBlobEntity blob = blobs.getFirst();
+            server.runOnServer(s -> player(s).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY));
+            // it doesn't take hurt from anything else
+            server.runOnServer(s -> blob.hurtServer(lvl(s), lvl(s).damageSources().generic(), 50));
+            check(server.computeOnServer(s -> blob.isAlive() && lvl(s).getEntitiesOfClass(SlimeWalkerEntity.class, new AABB(blobAt).inflate(6)).isEmpty()),
+                    "the blob should only burst for a punch");
+            // photos: the blob, swollen on a beat and between beats
+            hud(ctx, false);
+            Direction open = server.computeOnServer(s -> {
+                for (Direction dir : Direction.Plane.HORIZONTAL)
+                    if (lvl(s).getBlockState(blobAt.relative(dir, 4)).isAir() && lvl(s).getBlockState(blobAt.relative(dir, 4).above()).isAir()
+                            && lvl(s).getBlockState(blobAt.relative(dir, 2)).isAir()) return dir;
+                return Direction.NORTH;
+            });
+            BlockPos camAt = blobAt.relative(open, 4);
+            look(ctx, server, camAt.getX() + 0.5, camAt.getY(), camAt.getZ() + 0.5, Vec3.atBottomCenterOf(blobAt).add(0, 0.4, 0));
+            snap(ctx, sp, "basement_blob");
+            BlockPos close = blobAt.relative(open, 2).relative(open.getClockWise());
+            look(ctx, server, close.getX() + 0.5, close.getY(), close.getZ() + 0.5, Vec3.atBottomCenterOf(blobAt).add(0, 0.3, 0));
+            snap(ctx, sp, "basement_blob_close");
+            hud(ctx, true);
+
+            // punch it: the thing comes out
+            tp(ctx, server, camAt.getX() + 0.5, camAt.getY(), camAt.getZ() + 0.5, 0, 0);
+            server.runOnServer(s -> {
+                player(s).setHealth(20);
+                blob.hurtServer(lvl(s), lvl(s).damageSources().playerAttack(player(s)), 1);
+            });
+            ctx.waitTicks(3);
+            var walkers = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeWalkerEntity.class, new AABB(blobAt).inflate(6)));
+            check(!blob.isAlive() && walkers.size() == 1, "punching the blob should burst it and let the thing out");
+            SlimeWalkerEntity walker = walkers.getFirst();
+            double wSpeed = walker.getAttributeValue(Attributes.MOVEMENT_SPEED), wDmg = walker.getAttributeValue(Attributes.ATTACK_DAMAGE);
+            System.out.printf(Locale.ROOT, "[den-test] the blob burst: the thing is out (hitbox %.1f tall, drawn 4; speed %.2f, %.0f damage, %.0f health; Momo: 0.32, 8, 150)%n",
+                    walker.getBbHeight(), wSpeed, wDmg, walker.getMaxHealth());
+            check(wSpeed < 0.32 && wDmg < 8 && walker.getMaxHealth() < 150, "it should be slower and weaker than Momo");
+            // photos of it (held still)
+            server.runOnServer(s -> walker.setNoAi(true));
+            ctx.waitTicks(2);
+            hud(ctx, false);
+            Vec3 wp = walker.position();
+            BlockPos far = blobAt.relative(open, 6);
+            look(ctx, server, far.getX() + 0.5, far.getY(), far.getZ() + 0.5, wp.add(0, 2.2, 0));
+            server.runOnServer(s -> { walker.setYRot(open.toYRot()); walker.setYHeadRot(open.toYRot()); walker.setYBodyRot(open.toYRot()); });
+            ctx.waitTicks(3);
+            snap(ctx, sp, "basement_blob_thing");
+            BlockPos sideAt = blobAt.relative(open, 4).relative(open.getClockWise(), 1);
+            look(ctx, server, sideAt.getX() + 0.5, sideAt.getY(), sideAt.getZ() + 0.5, wp.add(0, 3.2, 0));
+            snap(ctx, sp, "basement_blob_thing_up");
+            hud(ctx, true);
+            // it comes for you
+            server.runOnServer(s -> { walker.setNoAi(false); walker.setTarget(player(s)); player(s).setHealth(20); });
+            tp(ctx, server, camAt.getX() + 0.5, camAt.getY(), camAt.getZ() + 0.5, 0, 0);
+            float hp2 = 20;
+            int t2 = 0;
+            for (; t2 < 400 && hp2 >= 20; t2 += 5) {
+                ctx.waitTicks(5);
+                hp2 = server.computeOnServer(s -> player(s).getHealth());
+            }
+            System.out.printf(Locale.ROOT, "[den-test] it caught up and hit after %d ticks: health 20 -> %.1f%n", t2, hp2);
+            check(hp2 < 20 && hp2 >= 14.9f, "the thing should hit for 5");
+
+            // get away from it: two minutes, and it melts down into a new blob where it is
+            server.runOnServer(s -> player(s).setHealth(20));
+            BlockPos hide = server.computeOnServer(s -> {                    // on the ground floor above it: out of sight, but near enough that it keeps ticking
+                for (int r = 0; r < 20; r++)
+                    for (BlockPos q : BlockPos.betweenClosed(blobAt.offset(-r, 0, -r).atY(mill.min().getY() + 1), blobAt.offset(r, 0, r).atY(mill.min().getY() + 1)))
+                        if (standable(lvl(s), q)) return q.immutable();
+                return blobAt.atY(mill.min().getY() + 1);
+            });
+            tp(ctx, server, hide.getX() + 0.5, hide.getY(), hide.getZ() + 0.5, 0, 0);
+            server.runOnServer(s -> walker.setLostTicks(SlimeWalkerEntity.GIVE_UP - 40));
+            ctx.waitTicks(30);
+            check(walker.isAlive(), "it gave up too soon");
+            ctx.waitTicks(30);
+            Vec3 meltAt = walker.position();
+            var melted = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeBlobEntity.class, new AABB(BlockPos.containing(meltAt)).inflate(2)));
+            check(!walker.isAlive() && melted.size() == 1 && !melted.getFirst().isGrown(), "it should melt into a new blob when it loses you");
+            SlimeBlobEntity reborn = melted.getFirst();
+            check(reborn.home().equals(blobAt), "the new blob should remember the first one's spot");
+            ctx.waitTicks(SlimeWalkerEntity.MELT + 10);
+            check(reborn.isGrown(), "the melted blob should finish forming");
+            System.out.printf(Locale.ROOT, "[den-test] lost it: it melted into a new blob %.0f blocks from the first, beating in %d ticks%n",
+                    Math.sqrt(meltAt.distanceToSqr(Vec3.atBottomCenterOf(blobAt))), SlimeWalkerEntity.MELT);
+
+            // burst that one and kill what comes out: a new blob starts growing back at the first one's spot
+            tp(ctx, server, reborn.getX() + 3, reborn.getY(), reborn.getZ(), 90, 0);
+            server.runOnServer(s -> reborn.hurtServer(lvl(s), lvl(s).damageSources().playerAttack(player(s)), 1));
+            ctx.waitTicks(3);
+            var second = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeWalkerEntity.class, new AABB(BlockPos.containing(meltAt)).inflate(6)));
+            check(second.size() == 1, "the new blob should burst too");
+            server.runOnServer(s -> second.getFirst().hurtServer(lvl(s), lvl(s).damageSources().playerAttack(player(s)), 500));
+            ctx.waitTicks(25);
+            var regrow = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeBlobEntity.class, new AABB(blobAt).inflate(1)));
+            check(!second.getFirst().isAlive() && regrow.size() == 1 && regrow.getFirst().grownFraction() < 0.05f,
+                    "killing it should start a new blob growing where the first one was");
+            float before = regrow.getFirst().grownFraction();
+            server.runOnServer(s -> regrow.getFirst().hurtServer(lvl(s), lvl(s).damageSources().playerAttack(player(s)), 1));
+            check(regrow.getFirst().isAlive(), "a blob that's still growing can't be burst");
+            System.out.printf(Locale.ROOT, "[den-test] killed it: a new blob is growing back at the first one's spot (%.0f%% grown; %d ticks to go)%n",
+                    100 * before, SlimeBlobEntity.REGROW);
+            server.runCommand("kill @e[type=item]");
+
             // ---- the Full Backrooms Generator: 95 / 3 / 2
             int[] kinds = new int[3];
             RandomSource rr = RandomSource.create(42);
@@ -345,6 +459,21 @@ public class DenClientTest implements FabricClientGameTest {
                 Vec3 low = me.add(look.scale(1.0)).add(side.scale(-0.9));
                 look(ctx, server, low.x, me.y, low.z, her.add(side.scale(0.3)).add(0, 0.6, 0));
                 snap(ctx, sp, "momo_and_momolings_close");
+                clearStill(server);
+                // the blob and the thing that comes out of it, out under the lights
+                Vec3 blobSpot = me.add(look.scale(2.8)).add(side.scale(-0.9));
+                Vec3 thingSpot = me.add(look.scale(3.6)).add(side.scale(1.0));
+                spawnStill(server, MomoEntities.SLIME_BLOB, blobSpot.x, me.y, blobSpot.z, yaw, 0);
+                spawnStill(server, MomoEntities.SLIME_WALKER, thingSpot.x, me.y, thingSpot.z, yaw + 20, 0);
+                ctx.waitTicks(3);
+                Vec3 back = me.add(look.scale(-0.8));
+                look(ctx, server, back.x, me.y, back.z, me.add(look.scale(4)).add(0, 1.4, 0));
+                snap(ctx, sp, "blob_and_thing_level0");
+                Vec3 nearBlob = me.add(look.scale(0.6));
+                look(ctx, server, nearBlob.x, me.y, nearBlob.z, blobSpot.add(0, 0.4, 0));
+                snap(ctx, sp, "blob_level0_close");
+                look(ctx, server, me.x, me.y, me.z, thingSpot.add(0, 2.6, 0));
+                snap(ctx, sp, "thing_level0_up");
                 hud(ctx, true);
                 clearStill(server);
             }
@@ -422,7 +551,7 @@ public class DenClientTest implements FabricClientGameTest {
     }
 
     /** Puts a still (no AI) Momo or momoling down for a photo, facing {@code yaw}; a momoling {@code height} blocks tall. */
-    private static void spawnStill(TestServerContext server, net.minecraft.world.entity.EntityType<? extends net.lal.backrooms.momo.AbstractMomo> type,
+    private static void spawnStill(TestServerContext server, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type,
                                    double x, double y, double z, float yaw, double height) {
         server.runOnServer(s -> {
             var e = type.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
