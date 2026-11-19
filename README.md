@@ -576,8 +576,9 @@ mill's basements. They're sealed: the stairs are the only way in or out.
   Inside: her **hoard** piled all over the floor and on shelves up the walls, **blood stains**
   (smears, hand prints, drips) everywhere, her **nest** at the back, one lamp, and 6 to 9
   **momolings**.
-- **Momolings** are her babies: little Momos between a quarter of a block and a full block
-  tall. They're passive and potter about squeaking: cute, squeaky little noises, higher the
+- **Momolings** are her babies: little Momos between a quarter and three quarters of a block
+  tall: big square heads, black hair down the sides, bulging eyes and a wide smile, boxy little
+  bodies and chunky scaly bird legs. They're passive and potter about squeaking: cute, squeaky little noises, higher the
   smaller they are, and never quite the same pitch twice.
 - **The rusted chest** next to the nest is padlocked, and the lock's rusted through: punch
   it **five times with your bare fist** to knock it off (with anything in your hand you
@@ -601,7 +602,7 @@ mill's basements. They're sealed: the stairs are the only way in or out.
 | ![](samples/163_den_momolings.jpg) | ![](samples/164_den_momoling_closeup.jpg) |
 | ![](samples/166_momolings_lineup.jpg) | ![](samples/167_momolings_lineup_low.jpg) |
 | ![](samples/168_basement_muddy.jpg) | ![](samples/169_basement_flooded.jpg) |
-| ![](samples/170_basement_momo_picture.jpg) | |
+| ![](samples/170_basement_momo_picture.jpg) | ![](samples/171_momoling_level0.jpg) |
 
 (Photos with night vision again. The bright patches at the far ends of the basement photos
 are just the edge of the test client's short render distance.)
@@ -614,7 +615,7 @@ the backrooms, and what you get is rolled for each one: **95% Level 0, 3% the Po
 you). It drops you in, and tells you what you found. The test rolls it 100,000 times
 (94.95% / 2.98% / 2.07%) and builds each kind once.
 
-![](samples/171_full_generator_mill_hole.jpg)
+![](samples/172_full_generator_mill_hole.jpg)
 
 ## The Bacteria
 

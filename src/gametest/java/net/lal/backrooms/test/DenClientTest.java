@@ -122,7 +122,7 @@ public class DenClientTest implements FabricClientGameTest {
             check(d[0] >= 20 && d[1] >= 20 && d[2] == 9, "the den is missing its blood, hoard or nest");
             check(d[3] == 0, "graffiti in Momo's den");
             check(lings.size() >= 6 && lings.size() <= 9, "momolings: wrong number");
-            check(minH >= 0.24 && maxH <= 1.01, "momolings should be a quarter of a block to a block tall");
+            check(minH >= 0.24 && maxH <= 0.76, "momolings should be a quarter of a block to three quarters of a block tall");
             check(lings.stream().noneMatch(MomolingEntity::isAngry) && lings.stream().allMatch(m -> m.getTarget() == null), "momolings should be passive");
             check(server.computeOnServer(s -> lvl(s).getBlockState(chest).getValue(MomoDenChestBlock.LOCKED)), "the den chest isn't locked");
 
@@ -143,15 +143,19 @@ public class DenClientTest implements FabricClientGameTest {
             look(ctx, server, chest.getX() - 2.5, chest.getY(), chest.getZ() - 2.5, Vec3.atCenterOf(chest));
             snap(ctx, sp, "den_chest_and_nest");
             if (!lings.isEmpty()) {
-                Vec3 m = lings.getFirst().position();
-                look(ctx, server, m.x + 2, chest.getY(), m.z - 2, m.add(0, 0.4, 0));
-                snap(ctx, sp, "den_momolings");
-                // up close to one of them
+                // the biggest of them, from a few steps off and then up close
                 MomolingEntity one = lings.stream().max(java.util.Comparator.comparingDouble(e -> e.getBbHeight())).get();
                 server.runOnServer(s -> one.setNoAi(true));
-                ctx.waitTicks(2);
+                Vec3 m = one.position();
+                look(ctx, server, m.x + 2.5, m.y, m.z + 3, m.add(0, 0.4, 0));
+                snap(ctx, sp, "den_momolings");
+                server.runOnServer(s -> {
+                    one.setNoAi(true);
+                    one.setYRot(0); one.setYHeadRot(0); one.setYBodyRot(0);    // facing south, at the camera
+                });
+                ctx.waitTicks(4);
                 Vec3 o = one.position();
-                Vec3 face = Vec3.directionFromRotation(0, one.getYRot()).scale(1.3);
+                Vec3 face = new Vec3(0.25, 0, 1.3);
                 look(ctx, server, o.x + face.x, o.y, o.z + face.z, o.add(0, one.getBbHeight() * 0.7, 0));
                 snap(ctx, sp, "den_momoling_closeup");
                 server.runOnServer(s -> one.setNoAi(false));
@@ -164,7 +168,7 @@ public class DenClientTest implements FabricClientGameTest {
             server.runOnServer(s -> {
                 for (BlockPos q : BlockPos.betweenClosed(row.offset(-5, 0, -6), row.offset(5, 2, 1)))
                     lvl(s).setBlock(q, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-                double[] hs = {0.25, 0.5, 0.75, 1.0};
+                double[] hs = {0.25, 0.4, 0.55, 0.75};
                 for (int i = 0; i < hs.length; i++) {
                     MomolingEntity e = MomoEntities.MOMOLING.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                     e.setNoAi(true);
@@ -291,6 +295,29 @@ public class DenClientTest implements FabricClientGameTest {
                 String msg = server.computeOnServer(s -> FullGeneratorBlock.generate(lvl(s), at, kind, player(s)));
                 System.out.printf(Locale.ROOT, "[den-test] full generator, %s: built %s (\"%s\")%n", kind, FullGeneratorBlock.last, msg);
                 check(FullGeneratorBlock.last == kind, "the full generator didn't build " + kind);
+                if (kind == FullGeneratorBlock.Kind.LEVEL0) {
+                    // a momoling out in the lights of Level 0, where you can see it properly
+                    ctx.waitTicks(10);
+                    Vec3 me = server.computeOnServer(s -> player(s).position());
+                    Vec3 look = server.computeOnServer(s -> player(s).getLookAngle().multiply(1, 0, 1).normalize());
+                    Vec3 spot = me.add(look.scale(1.25));
+                    server.runOnServer(s -> {
+                        MomolingEntity e = MomoEntities.MOMOLING.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                        e.setNoAi(true);
+                        e.setHeightBlocks(0.75);
+                        e.setPos(spot.x, me.y, spot.z);
+                        float yaw = (float) Math.toDegrees(Math.atan2(look.x, -look.z));
+                        e.setYRot(yaw); e.setYHeadRot(yaw); e.setYBodyRot(yaw);
+                        e.addTag("lineup");
+                        lvl(s).addFreshEntity(e);
+                    });
+                    Vec3 cam = me.add(look.scale(0.05)).add(look.z * 0.35, 0, -look.x * 0.35);
+                    look(ctx, server, cam.x, me.y, cam.z, spot.add(0, 0.45, 0));
+                    hud(ctx, false);
+                    snap(ctx, sp, "momoling_level0");
+                    hud(ctx, true);
+                    server.runCommand("kill @e[tag=lineup]");
+                }
                 if (kind == FullGeneratorBlock.Kind.FISHER_MILL) {
                     ctx.waitTicks(10);
                     hud(ctx, false);
