@@ -46,10 +46,10 @@ public final class Sanity {
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "sanity"),
             b -> b.persistent(Codec.FLOAT).initializer(() -> MAX).syncWith(ByteBufCodecs.FLOAT, AttachmentSyncPredicate.targetOnly()));
 
-    public enum Place { NONE, LEVEL0, BASEMENT, POOLROOMS, MILL, DEN }
+    public enum Place { NONE, LEVEL0, BASEMENT, POOLROOMS, MILL, DEN, POTHOLES }
 
     /** Sanity lost per second in each place (before the dark, threats and sickness). */
-    public static final float[] DRAIN = {0, 0.09f, 0.16f, 0.05f, 0.12f, 0.45f};
+    public static final float[] DRAIN = {0, 0.09f, 0.16f, 0.05f, 0.12f, 0.45f, 0.2f};
     public static final float REGEN = 0.5f, DARK = 0.12f, MOMO = 0.5f, MOMO_HUNTING = 1.2f, BACTERIA = 0.6f, LIFEFORM = 0.5f, GHOST = 0.3f, SICK = 0.12f;
     /** How much a bottle of Almond Water gives back. */
     public static final float ALMOND_WATER = 35;
@@ -82,6 +82,7 @@ public final class Sanity {
             BlockState s = level.getBlockState(at.below(dy));
             if (s.is(BackroomsMod.LEVEL0_CARPET) || s.is(BackroomsMod.LEVEL0_CARPET_SLAB) || s.is(BackroomsMod.LEVEL0_CARPET_STAIRS)) return Place.LEVEL0;
             if (s.is(BackroomsMod.BASEMENT_FLOOR) || s.is(BackroomsMod.BASEMENT_PUDDLE)) return Place.BASEMENT;
+            if (BackroomsMod.POTHOLES_BLOCKS.contains(s.getBlock())) return Place.POTHOLES;
             if (s.is(BackroomsMod.POOL_TILE) || s.is(BackroomsMod.DARK_POOL_TILE) || s.is(BackroomsMod.POOL_TILE_STAIRS) || s.is(BackroomsMod.DARK_POOL_TILE_STAIRS))
                 return Place.POOLROOMS;
             if (s.is(BackroomsMod.MILL_PLANKS) || s.is(BackroomsMod.MILL_CONCRETE) || s.is(BackroomsMod.MILL_MUD) || s.is(BackroomsMod.MILL_CONCRETE_STAIRS)

@@ -192,14 +192,14 @@ for i in range(2):                                     # a hairline crack
     for _ in range(9):
         floor[y % 16, x % 16, :3] *= 0.7
         x += rng.integers(0, 2); y += rng.integers(-1, 2)
-save(floor, B + "basement_floor.png")
+# (basement_floor.png is drawn by tools/make_basement_grime.py: grimy Level 0)
 
 wall = concrete(16, (150, 148, 140), 0.08)
 for y in (0, 8):                                       # block courses
     wall[y, :, :3] *= 0.84
 for y, x0 in ((0, 0), (8, 8)):
     wall[y:y + 8, x0 % 16, :3] *= 0.84
-save(wall, B + "basement_wall.png")
+# (basement_wall.png is drawn by tools/make_basement_grime.py: grimy Level 0)
 
 stained = wall.copy()
 drip = blur((rng.random((16, 16)) < 0.18).astype(float), 1)
@@ -211,11 +211,11 @@ for x in range(16):
 stain = np.array([92, 82, 56])
 stained[..., :3] = stained[..., :3] * (1 - tide[..., None] * 0.85) + stain * tide[..., None] * 0.85
 stained[15, :, :3] *= 0.8
-save(stained, B + "basement_wall_stained.png")
+# (basement_wall_stained.png is drawn by tools/make_basement_grime.py: grimy Level 0)
 
 ceil = concrete(16, (104, 102, 98), 0.08)
 ceil[:, 7, :3] *= 0.82                                 # a form-board seam
-save(ceil, B + "basement_ceiling.png")
+# (basement_ceiling.png is drawn by tools/make_basement_grime.py: grimy Level 0)
 
 puddle = np.zeros((16, 16, 4))
 shape = blur(rng.random((16, 16)), 3)

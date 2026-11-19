@@ -219,6 +219,24 @@
   "backrooms:basement_floor",
   "backrooms:basement_wall",
   "backrooms:basement_wall_stained",
-  "backrooms:basement_ceiling"
+  "backrooms:basement_ceiling",
+  "backrooms:potholes_asphalt",
+  "backrooms:potholes_asphalt_cracked",
+  "backrooms:potholes_asphalt_gator",
+  "backrooms:potholes_asphalt_patched",
+  "backrooms:potholes_asphalt_worn",
+  "backrooms:potholes_asphalt_line",
+  "backrooms:potholes_concrete",
+  "backrooms:potholes_concrete_cracked",
+  "backrooms:potholes_concrete_stained",
+  "backrooms:potholes_subbase",
+  "backrooms:potholes_gravel",
+  "backrooms:potholes_rubble",
+  "backrooms:potholes_pillar",
+  "backrooms:potholes_roof",
+  "backrooms:potholes_obelisk",
+  "backrooms:potholes_obelisk_inner",
+  "backrooms:potholes_lamp",
+  "backrooms:potholes_manhole"
  ]
 }

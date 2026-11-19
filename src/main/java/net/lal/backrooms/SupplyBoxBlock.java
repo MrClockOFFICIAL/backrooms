@@ -82,10 +82,14 @@ public class SupplyBoxBlock extends HorizontalDirectionalBlock {
         return InteractionResult.SUCCESS;
     }
 
-    /** What's in a box: one to three things, about half of them Almond Water. */
+    /** One box in this many has a Potholes Generator in it. */
+    public static final int POTHOLES_ODDS = 500;
+
+    /** What's in a box: one to three things, about half of them Almond Water (and, once in a blue moon, a Potholes Generator). */
     public static List<ItemStack> roll(RandomSource r) {
         List<ItemStack> out = new ArrayList<>();
         int n = 1 + r.nextInt(3);
+        if (r.nextInt(POTHOLES_ODDS) == 0) out.add(new ItemStack(BackroomsMod.POTHOLES_GENERATOR));   // ultra rare
         for (int i = 0; i < n; i++) {
             int t = r.nextInt(100);
             if (t < 50) out.add(new ItemStack(SanityItems.ALMOND_WATER, 1 + r.nextInt(2)));
