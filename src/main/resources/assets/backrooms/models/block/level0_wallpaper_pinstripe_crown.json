@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "backrooms:block/level0_wallpaper_pinstripe_crown",
+    "top": "backrooms:block/level0_wallpaper_pinstripe",
+    "bottom": "backrooms:block/level0_wallpaper_pinstripe"
+  }
+}

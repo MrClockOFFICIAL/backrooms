@@ -48,7 +48,7 @@ public final class BackroomsGenerator {
     public static final int TILE = SIZE - 1;                 // neighbours share their boundary wall
     public static final int NORMAL = 4, LOW = 2, HIGH = 7, TALL = 12;  // blocks of headroom
     /** The kinds of district a section is made of. */
-    public enum Kind { MAZE, PILLAR_HALL, PARALLEL_HALLS, OFFICES, PARTITIONS, NESTED, BIG_ROOM, TALL_HALL, HALLWAY, PITFALLS }
+    public enum Kind { MAZE, PILLAR_HALL, PARALLEL_HALLS, OFFICES, PARTITIONS, NESTED, BIG_ROOM, TALL_HALL, HALLWAY, PITFALLS, CUBICLES, ZIGZAG, ATRIUM, STOCKROOMS }
 
     /** Chance a section has a Pitfalls district (about 10 sections in 150): dim, wide corridors with holes in the floor. */
     public static final float PITFALLS_CHANCE = 0.065f;
@@ -56,6 +56,11 @@ public final class BackroomsGenerator {
     public static volatile boolean forcePitfalls;
     /** Chance a new section has a staircase up or down to another floor of Level 0 (rare). */
     public static final float STAIRS_CHANCE = 0.12f;
+    /** About one section in two has stockrooms, where the loot is. */
+    public static final float STOCKROOM_CHANCE = 0.5f;
+    public static volatile boolean forceStockrooms;
+    /** Test hook: every district in this theme (index into {@link #THEMES}), or -1. */
+    public static volatile int forceTheme = -1;
     /** Test hook: every section gets a staircase. */
     public static volatile boolean forceStairs;
     /** Floors of Level 0 stacked in one grid square are this far apart. */
@@ -70,21 +75,27 @@ public final class BackroomsGenerator {
 
     /**
      * Each section is one wallpaper with its own architecture: {@code weights} are the
-     * relative odds of MAZE, PILLAR_HALL, PARALLEL_HALLS, OFFICES, PARTITIONS, NESTED and
-     * BIG_ROOM districts; districts are {@code sizeMin}-{@code sizeMax} blocks across.
+     * relative odds of MAZE, PILLAR_HALL, PARALLEL_HALLS, OFFICES, PARTITIONS, NESTED, BIG_ROOM,
+     * CUBICLES, ZIGZAG and ATRIUM districts; districts are {@code sizeMin}-{@code sizeMax} blocks
+     * across. (STOCKROOMS, where the loot is, are picked separately: about one section in two.)
      */
     public record Theme(String name, int paper, int[] weights, int tallMin, int tallMax, float highShare,
                         float lowShare, float darkShare, int sizeMin, int sizeMax, int hallMin, int hallMax) {}
 
     /** Index = wallpaper index in BackroomsMod.WALLPAPERS. */
     public static final Theme[] THEMES = {
-            //                                  maze pill par off part nest big
-            new Theme("Level 0", 0, new int[]{3, 2, 2, 2, 4, 1, 1}, 1, 2, 0.12f, 0.08f, 0.12f, 16, 55, 1, 2),
-            new Theme("Open office", 1, new int[]{1, 4, 1, 2, 4, 0, 2}, 1, 1, 0.12f, 0.03f, 0.08f, 22, 65, 1, 1),
-            new Theme("Apartments", 2, new int[]{2, 0, 1, 6, 2, 3, 0}, 1, 1, 0.05f, 0.08f, 0.15f, 15, 40, 1, 2),
-            new Theme("Corridors", 3, new int[]{4, 1, 6, 1, 1, 1, 0}, 1, 1, 0.05f, 0.1f, 0.12f, 16, 50, 2, 3),
-            new Theme("High halls", 4, new int[]{1, 3, 1, 1, 2, 1, 2}, 1, 2, 0.5f, 0.0f, 0.08f, 20, 60, 1, 1),
-            new Theme("Grand halls", 5, new int[]{0, 3, 1, 1, 1, 1, 3}, 2, 3, 0.25f, 0.0f, 0.05f, 26, 70, 1, 2),
+            //                                  maze pill par off part nest big cub zig atr
+            new Theme("Level 0", 0, new int[]{3, 2, 2, 2, 4, 1, 1, 1, 1, 1}, 1, 2, 0.12f, 0.08f, 0.12f, 16, 55, 1, 2),
+            new Theme("Open office", 1, new int[]{1, 4, 1, 2, 4, 0, 2, 3, 0, 1}, 1, 1, 0.12f, 0.03f, 0.08f, 22, 65, 1, 1),
+            new Theme("Apartments", 2, new int[]{2, 0, 1, 6, 2, 3, 0, 0, 1, 0}, 1, 1, 0.05f, 0.08f, 0.15f, 15, 40, 1, 2),
+            new Theme("Corridors", 3, new int[]{4, 1, 6, 1, 1, 1, 0, 0, 3, 0}, 1, 1, 0.05f, 0.1f, 0.12f, 16, 50, 2, 3),
+            new Theme("High halls", 4, new int[]{1, 3, 1, 1, 2, 1, 2, 0, 1, 2}, 1, 2, 0.5f, 0.0f, 0.08f, 20, 60, 1, 1),
+            new Theme("Grand halls", 5, new int[]{0, 3, 1, 1, 1, 1, 3, 0, 0, 3}, 2, 3, 0.25f, 0.0f, 0.05f, 26, 70, 1, 2),
+            // and four more, on the new papers
+            new Theme("Zigzags", 6, new int[]{2, 1, 2, 1, 1, 1, 0, 0, 6, 0}, 1, 1, 0.1f, 0.08f, 0.12f, 18, 55, 1, 2),
+            new Theme("Cubicle farm", 7, new int[]{0, 2, 1, 2, 2, 0, 1, 7, 0, 1}, 1, 1, 0.08f, 0.0f, 0.1f, 22, 60, 1, 2),
+            new Theme("Atriums", 8, new int[]{0, 3, 1, 1, 1, 1, 2, 1, 1, 5}, 1, 2, 0.35f, 0.0f, 0.06f, 24, 65, 1, 1),
+            new Theme("Water damage", 9, new int[]{3, 1, 2, 2, 4, 1, 1, 0, 1, 0}, 1, 1, 0.05f, 0.15f, 0.35f, 16, 50, 1, 2),
     };
 
     /** Theme regions are roughly this many blocks across. */
@@ -104,6 +115,7 @@ public final class BackroomsGenerator {
      * Level 0 regions are the most common (about 30%).
      */
     public static Theme themeAt(long seed, int x, int z) {
+        if (forceTheme >= 0) return THEMES[forceTheme];
         double wx = x + 24 * Math.sin(z / 41.0 + (seed & 63)) + 12 * Math.sin(z / 17.0);
         double wz = z + 24 * Math.sin(x / 47.0 + (seed >> 6 & 63)) + 12 * Math.sin(x / 19.0);
         int cx = Math.floorDiv((int) Math.floor(wx), REGION), cz = Math.floorDiv((int) Math.floor(wz), REGION);
@@ -144,7 +156,9 @@ public final class BackroomsGenerator {
         public final List<int[]> arches = new ArrayList<>();
         /** The long hallways (60+ blocks): {axis (0 = along x, 1 = along z), from, to, first row/column, width}. */
         public final List<int[]> hallways = new ArrayList<>();
-        public final List<int[]> extras = new ArrayList<>();  // {dx, dy, dz, kind, facingOrdinal}
+        public final List<int[]> extras = new ArrayList<>();  // {dx, dy, dz, kind, facingOrdinal(, part, load)}
+        /** Supply boxes in the stockrooms. */
+        public int supplyBoxes;
         public BlockPos origin;                               // floor block at the (0,0) corner
         public BlockPos spawn;                                // where the player ends up (feet), or null
         public int spawnI = -1, spawnJ = -1;                  // cell kept clear for the player, or -1
@@ -157,10 +171,12 @@ public final class BackroomsGenerator {
         public Layout otherFloor;
         /** The staircase: {x, z of its foot, ascent direction ordinal, lower floor Y, upper floor Y}, or null. */
         public int[] staircase;
+        /** The basement under this section, if it has one. */
+        public Level0Basement.Built basement;
     }
 
     // extra-block kinds
-    static final int K_WALL = 0, K_CARPET = 1, K_STAIRS = 2, K_SLAB = 3, K_AIR = 4;
+    static final int K_WALL = 0, K_CARPET = 1, K_STAIRS = 2, K_SLAB = 3, K_AIR = 4, K_BOX = 5, K_SHELVING = 6;
 
     private BackroomsGenerator() {}
 
@@ -227,7 +243,10 @@ public final class BackroomsGenerator {
         if (level.getBlockState(pos).is(BackroomsMod.BACKROOMS_GENERATOR))
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         tiles.add(tx, tz, floorY);
-        if (forceStairs || random.nextFloat() < STAIRS_CHANCE) addFloor(level, L, random, tiles);
+        // about one section in three has a basement under it (and then no other floor below it)
+        boolean basement = (Level0Basement.force || random.nextFloat() < Level0Basement.CHANCE) && Level0Basement.fits(level, L);
+        if (forceStairs || random.nextFloat() < STAIRS_CHANCE) addFloor(level, L, random, tiles, !basement);
+        if (basement) L.basement = Level0Basement.build(level, L, random);
         lastGenerated = L;
         return L;
     }
@@ -309,11 +328,11 @@ public final class BackroomsGenerator {
      * below; down if there's no room above. The other floor is closed off from the
      * neighbouring sections: the staircase is the only way there.
      */
-    private static void addFloor(ServerLevel level, Layout M, RandomSource r, BackroomsTiles tiles) {
+    private static void addFloor(ServerLevel level, Layout M, RandomSource r, BackroomsTiles tiles, boolean mayGoDown) {
         int F = M.origin.getY();
         boolean pits = false;
         for (boolean[] row : M.pit) for (boolean v : row) pits |= v;
-        boolean roomUp = F + FLOOR_GAP + TALL + 3 < level.getMaxY(), roomDown = !pits && F - FLOOR_GAP - 4 > level.getMinY();
+        boolean roomUp = F + FLOOR_GAP + TALL + 3 < level.getMaxY(), roomDown = mayGoDown && !pits && F - FLOOR_GAP - 4 > level.getMinY();
         if (!roomUp && !roomDown) return;
         boolean up = roomUp && (!roomDown || r.nextBoolean());
         // the stretch it starts from (this floor is the lower one going up, the upper one going down)
@@ -364,7 +383,7 @@ public final class BackroomsGenerator {
     }
 
     /** Make sure everything open on a planned floor can be walked to from (sx, sz): cut doorways where needed. */
-    private static void joinUp(Layout L, int sx, int sz, RandomSource r) {
+    static void joinUp(Layout L, int sx, int sz, RandomSource r) {
         boolean[][] seen = new boolean[SIZE][SIZE];
         ArrayDeque<int[]> q = new ArrayDeque<>();
         seen[sx][sz] = true;
@@ -479,6 +498,9 @@ public final class BackroomsGenerator {
                 case K_STAIRS -> BackroomsMod.LEVEL0_CARPET_STAIRS.defaultBlockState()
                         .setValue(StairBlock.FACING, Direction.values()[e[4]]);
                 case K_SLAB -> BackroomsMod.LEVEL0_CARPET_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+                case K_BOX -> BackroomsMod.SUPPLY_BOX.defaultBlockState().setValue(SupplyBoxBlock.FACING, Direction.values()[e[4]]);
+                case K_SHELVING -> BackroomsMod.STEEL_SHELVING.defaultBlockState().setValue(net.lal.backrooms.mill.SteelShelvingBlock.FACING, Direction.values()[e[4]])
+                        .setValue(net.lal.backrooms.mill.SteelShelvingBlock.PART, e[5]).setValue(net.lal.backrooms.mill.SteelShelvingBlock.LOAD, e[6]);
                 default -> air;
             };
             set(level, p.set(L.origin.getX() + e[0], L.origin.getY() + e[1], L.origin.getZ() + e[2]), s, flags);

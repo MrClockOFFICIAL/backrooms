@@ -97,6 +97,7 @@ final class SectionPlanner {
         connect();
         pitfalls();
         finish();
+        stock();
     }
 
     // ------------------------------------------------------------------ partition
@@ -189,7 +190,18 @@ final class SectionPlanner {
 
         // rare: about one section in fifteen has a Pitfalls district (decided once per section)
         boolean wantPitfalls = BackroomsGenerator.forcePitfalls || r.nextFloat() < BackroomsGenerator.PITFALLS_CHANCE;
-        Kind[] kinds = {Kind.MAZE, Kind.PILLAR_HALL, Kind.PARALLEL_HALLS, Kind.OFFICES, Kind.PARTITIONS, Kind.NESTED, Kind.BIG_ROOM};
+        Kind[] kinds = {Kind.MAZE, Kind.PILLAR_HALL, Kind.PARALLEL_HALLS, Kind.OFFICES, Kind.PARTITIONS, Kind.NESTED, Kind.BIG_ROOM,
+                Kind.CUBICLES, Kind.ZIGZAG, Kind.ATRIUM};
+        // about one section in two has stockrooms (where the loot is): one middling district, not by the spawn
+        int[] stock = null;
+        if (r.nextFloat() < BackroomsGenerator.STOCKROOM_CHANCE || BackroomsGenerator.forceStockrooms)
+            for (int[] lf : leaves) {
+                int w = lf[2] - lf[0] + 1, dep = lf[3] - lf[1] + 1;
+                if (tall.contains(lf) || w < 13 || dep < 13 || w > 45 || dep > 45) continue;
+                if (sx >= lf[0] - 2 && sx <= lf[2] + 2 && sz >= lf[1] - 2 && sz <= lf[3] + 2) continue;
+                stock = lf;
+                break;
+            }
         for (int[] lf : leaves) {
             Theme th = themeAt((lf[0] + lf[2]) / 2, (lf[1] + lf[3]) / 2);
             int total = 0;
@@ -206,7 +218,8 @@ final class SectionPlanner {
                 if ((kind == Kind.MAZE || kind == Kind.PARTITIONS) && r.nextFloat() < th.lowShare()) height = LOW;
                 else if (kind != Kind.MAZE && kind != Kind.PARALLEL_HALLS && r.nextFloat() < th.highShare()) height = HIGH;
             }
-            if (wantPitfalls && !pitfallsChosen && kind != Kind.TALL_HALL && lf[2] - lf[0] >= 17 && lf[3] - lf[1] >= 17
+            if (lf == stock) { kind = Kind.STOCKROOMS; height = NORMAL; }
+            if (wantPitfalls && !pitfallsChosen && kind != Kind.TALL_HALL && kind != Kind.STOCKROOMS && lf[2] - lf[0] >= 17 && lf[3] - lf[1] >= 17
                     && !(sx >= lf[0] - 2 && sx <= lf[2] + 2 && sz >= lf[1] - 2 && sz <= lf[3] + 2)) {
                 pitfallsChosen = true;
                 kind = Kind.PITFALLS;
@@ -250,6 +263,10 @@ final class SectionPlanner {
             case PARTITIONS -> partitions(d);
             case NESTED -> nested(d);
             case BIG_ROOM -> bigRoom(d);
+            case CUBICLES -> cubicles(d);
+            case ZIGZAG -> zigzag(d);
+            case ATRIUM -> atrium(d);
+            case STOCKROOMS -> offices(d, 5 + r.nextInt(2));          // small storerooms; stocked at the end, once every doorway is cut
             default -> { }
         }
     }
@@ -339,7 +356,11 @@ final class SectionPlanner {
 
     /** A grid of small rooms joined by doorways (a spanning tree of them, plus a few extra). */
     private void offices(District d) {
-        int rs = 4 + r.nextInt(4), p = rs + 1;
+        offices(d, 4 + r.nextInt(4));
+    }
+
+    private void offices(District d, int rs) {
+        int p = rs + 1;
         int w = d.x1() - d.x0() + 1, dep = d.z1() - d.z0() + 1;
         int nx = (w + 1) / p, nz = (dep + 1) / p;
         if (nx < 2 || nz < 2) { partitions(d); return; }
@@ -380,6 +401,109 @@ final class SectionPlanner {
             int v0 = d.z0() + aj * p, v1 = aj == nz - 1 ? d.z1() : v0 + p - 2;
             door(u, v0 + 1 + r.nextInt(Math.max(1, v1 - v0 - 1)));
         }
+    }
+
+    /**
+     * A cubicle farm: back-to-back rows of cubicles, three by three, with partitions two blocks
+     * high (wallpaper, under the room's full ceiling), each open onto an aisle two wide.
+     */
+    private void cubicles(District d) {
+        int x0 = d.x0() + 1, x1 = d.x1() - 1, z0 = d.z0() + 1, z1 = d.z1() - 1;
+        for (int z = z0; z + 6 <= z1; z += 9) {                         // a group: a row, a spine, a row, then an aisle
+            for (int x = x0; x <= x1; x++) {
+                int along = (x - x0) % 4;
+                for (int k = 0; k < 7; k++) {
+                    int zz = z + k;
+                    boolean spine = k == 3, divider = along == 3 && k != 3;
+                    if ((spine || divider) && !busy[x][zz] && t[x][zz] == AIR && x < x1)
+                        for (int dy = 1; dy <= 2; dy++) L.extras.add(new int[]{x, dy, zz, BackroomsGenerator.K_WALL, -1});
+                }
+            }
+        }
+    }
+
+    /**
+     * Zigzag halls: walls two thick running diagonally across the district in stair steps, four
+     * blocks apart, so the halls between them zigzag along; gaps here and there join them up.
+     */
+    private void zigzag(District d) {
+        int p = 6;
+        boolean flip = r.nextBoolean();
+        for (int x = d.x0(); x <= d.x1(); x++)
+            for (int z = d.z0(); z <= d.z1(); z++) {
+                int u = flip ? (x - d.x0()) + (z - d.z0()) : (x - d.x0()) - (z - d.z0()) + 1000 * p;
+                if (u % p < 2) wall(x, z, d);
+            }
+        // gaps through each diagonal wall, every so often, and along the edges
+        for (int x = d.x0(); x <= d.x1(); x++)
+            for (int z = d.z0(); z <= d.z1(); z++) {
+                if (t[x][z] != WALL) continue;
+                int along = flip ? x - z : x + z;
+                if (Math.floorMod(along * 7 + (flip ? x : z) * 0, 13) < 2 && r.nextFloat() < 0.8f) open(x, z, d);
+            }
+    }
+
+    /**
+     * An atrium: a great open room whose middle rises high (seven or twelve blocks), ringed by a
+     * colonnade of square pillars, with a normal-height ceiling over the walk round the edge.
+     */
+    private void atrium(District d) {
+        int m = 4;                                                        // the walk round the edge
+        int cx0 = d.x0() + m, cx1 = d.x1() - m, cz0 = d.z0() + m, cz1 = d.z1() - m;
+        if (cx1 - cx0 < 4 || cz1 - cz0 < 4) { bigRoom(d); return; }
+        int high = r.nextFloat() < 0.5f ? HIGH : TALL;
+        for (int x = cx0; x <= cx1; x++) for (int z = cz0; z <= cz1; z++) h[x][z] = high;
+        for (int x = d.x0(); x <= d.x1(); x++)
+            for (int z = d.z0(); z <= d.z1(); z++) if (x < cx0 || x > cx1 || z < cz0 || z > cz1) h[x][z] = NORMAL;
+        // the colonnade: pillars on the edge of the high middle, every third block
+        for (int x = cx0; x <= cx1; x += 3) { wall(x, cz0, d); wall(x, cz1, d); }
+        for (int z = cz0; z <= cz1; z += 3) { wall(cx0, z, d); wall(cx1, z, d); }
+    }
+
+    /**
+     * Stock the stockrooms, once every doorway has been cut: steel shelving units against the
+     * walls (two wide, two high, crammed), and taped-up supply boxes, never in front of a door.
+     */
+    private void stock() {
+        for (District d : ds) {
+            if (d.kind() != Kind.STOCKROOMS) continue;
+            for (int x = d.x0(); x <= d.x1(); x++)
+                for (int z = d.z0(); z <= d.z1(); z++) {
+                    if (t[x][z] != AIR || busy[x][z] || nearDoor(x, z) || L.ceil[x][z] < 3 || taken(x, z)) continue;
+                    Direction out = null;
+                    for (Direction dir : Direction.Plane.HORIZONTAL) {
+                        int wx = x - dir.getStepX(), wz = z - dir.getStepZ();
+                        if (t[wx][wz] == WALL) { out = dir; break; }
+                    }
+                    float roll = r.nextFloat();
+                    if (out != null && roll < 0.45f) {                  // a shelving unit, if there's room for its other half
+                        Direction right = out.getCounterClockWise();
+                        int x2 = x + right.getStepX(), z2 = z + right.getStepZ();
+                        if (x2 < d.x0() || x2 > d.x1() || z2 < d.z0() || z2 > d.z1() || t[x2][z2] != AIR || busy[x2][z2] || nearDoor(x2, z2) || taken(x2, z2)
+                                || t[x2 - out.getStepX()][z2 - out.getStepZ()] != WALL || L.ceil[x2][z2] < 3) continue;
+                        int load = r.nextFloat() < 0.6f ? 2 : 1;
+                        for (int part = 0; part < 4; part++) {
+                            int px = part % 2 == 0 ? x : x2, pz = part % 2 == 0 ? z : z2;
+                            L.extras.add(new int[]{px, 1 + part / 2, pz, BackroomsGenerator.K_SHELVING, out.ordinal(), part, load});
+                        }
+                    } else if (roll < 0.62f) {
+                        L.extras.add(new int[]{x, 1, z, BackroomsGenerator.K_BOX, Direction.Plane.HORIZONTAL.getRandomDirection(r).ordinal()});
+                        L.supplyBoxes++;
+                    }
+                }
+        }
+    }
+
+    private boolean nearDoor(int x, int z) {
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++)
+                if (inside(x + dx, z + dz) && t[x + dx][z + dz] == DOOR) return true;
+        return false;
+    }
+
+    private boolean taken(int x, int z) {
+        for (int[] e : L.extras) if (e[0] == x && e[2] == z) return true;
+        return false;
     }
 
     /** Open floor broken up by stray walls, L-shapes, T-shapes and the odd little closet. */

@@ -75,10 +75,15 @@ public final class BackroomsMod implements ModInitializer {
             indestructible(MapColor.SAND, SoundType.WOOL));
     public static final Block WALLPAPER_DAMASK = register("level0_wallpaper_damask", Block::new,
             indestructible(MapColor.SAND, SoundType.WOOL));
+    /** And four more (tools/make_wallpapers2.py): argyle, pinstripe, trellis, and water-stained. */
+    public static final Block WALLPAPER_ARGYLE = register("level0_wallpaper_argyle", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_PINSTRIPE = register("level0_wallpaper_pinstripe", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_TRELLIS = register("level0_wallpaper_trellis", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_STAINED = register("level0_wallpaper_stained", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
 
     /** Every wallpaper, the classic chevron first. */
     public static final List<Block> WALLPAPERS = List.of(LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL,
-            WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH, WALLPAPER_DAMASK);
+            WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH, WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED);
 
     /**
      * The same papers with a white baseboard along the bottom; the generator uses them for
@@ -100,6 +105,17 @@ public final class BackroomsMod implements ModInitializer {
             .mapToObj(i -> register(BuiltInRegistries.BLOCK.getKey(WALLPAPERS.get(i)).getPath() + "_door_frame",
                     p -> new DoorFrameBlock(p, i), indestructible(MapColor.SAND, SoundType.WOOL)))
             .toList();
+
+    /** A taped-up cardboard box in Level 0's stockrooms: open it once for Almond Water and the like. */
+    public static final Block SUPPLY_BOX = register("supply_box", SupplyBoxBlock::new,
+            indestructible(MapColor.WOOD, SoundType.WOOL).noOcclusion());
+    /** Level 0's basement: stained concrete floor, painted block walls, bare concrete ceiling, puddles. */
+    public static final Block BASEMENT_FLOOR = register("basement_floor", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block BASEMENT_WALL = register("basement_wall", Block::new, indestructible(MapColor.COLOR_LIGHT_GRAY, SoundType.STONE));
+    public static final Block BASEMENT_WALL_STAINED = register("basement_wall_stained", Block::new, indestructible(MapColor.COLOR_LIGHT_GRAY, SoundType.STONE));
+    public static final Block BASEMENT_CEILING = register("basement_ceiling", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block BASEMENT_PUDDLE = register("basement_puddle", net.lal.backrooms.mill.DebrisBlock::new,
+            indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().noCollision());
 
     /** Damp, stained concrete lining the shafts of the pitfalls. */
     public static final Block PITFALL_WALL = register("pitfall_wall", Block::new,
@@ -353,10 +369,14 @@ public final class BackroomsMod implements ModInitializer {
 
     private static final Block[] CREATIVE_ORDER = {
             LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL, WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH,
-            WALLPAPER_DAMASK, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
+            WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
             BASEBOARDS.get(0), BASEBOARDS.get(1), BASEBOARDS.get(2), BASEBOARDS.get(3), BASEBOARDS.get(4), BASEBOARDS.get(5),
+            BASEBOARDS.get(6), BASEBOARDS.get(7), BASEBOARDS.get(8), BASEBOARDS.get(9),
             CROWNS.get(0), CROWNS.get(1), CROWNS.get(2), CROWNS.get(3), CROWNS.get(4), CROWNS.get(5),
+            CROWNS.get(6), CROWNS.get(7), CROWNS.get(8), CROWNS.get(9),
             DOOR_FRAMES.get(0), DOOR_FRAMES.get(1), DOOR_FRAMES.get(2), DOOR_FRAMES.get(3), DOOR_FRAMES.get(4), DOOR_FRAMES.get(5),
+            DOOR_FRAMES.get(6), DOOR_FRAMES.get(7), DOOR_FRAMES.get(8), DOOR_FRAMES.get(9),
+            SUPPLY_BOX, BASEMENT_FLOOR, BASEMENT_WALL, BASEMENT_WALL_STAINED, BASEMENT_CEILING, BASEMENT_PUDDLE,
             PITFALL_WALL, WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
             POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOL_STRIP_LIGHT, POOL_FLOOR_LIGHT, POOL_WALL_LIGHT,
@@ -395,8 +415,13 @@ public final class BackroomsMod implements ModInitializer {
         BacteriaSounds.init();
         BacteriaEntities.init();
         ServerTickEvents.END_LEVEL_TICK.register(BacteriaSpawner::tick);
+        // sanity, and what restores it
+        net.lal.backrooms.sanity.Sanity.init();
+        net.lal.backrooms.sanity.SanityItems.init();
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             MomoSoundDirector.clear();
+            net.lal.backrooms.sanity.Sanity.clear();
             BacteriaSpawner.clear();
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
@@ -422,7 +447,8 @@ public final class BackroomsMod implements ModInitializer {
             for (var item : List.of(net.lal.backrooms.mill.MillItems.OLD_BREAD, net.lal.backrooms.mill.MillItems.CANNED_PEACHES,
                     net.lal.backrooms.mill.MillItems.OLD_MEDICINE, net.lal.backrooms.mill.MillItems.RESPIRATOR,
                     net.lal.backrooms.mill.MillItems.MOMOS_BELL, net.lal.backrooms.mill.MillItems.WALL_CHALK,
-                    net.lal.backrooms.mill.MillItems.LOST_COMPASS)) output.accept(item);
+                    net.lal.backrooms.mill.MillItems.LOST_COMPASS, net.lal.backrooms.sanity.SanityItems.ALMOND_WATER,
+                    net.lal.backrooms.sanity.SanityItems.CRACKERS)) output.accept(item);
             for (Block b : MILL_CORRUGATED) output.accept(b.asItem());
             for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
             for (Block b : MACHINES.values()) output.accept(b.asItem());
