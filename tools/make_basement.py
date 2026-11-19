@@ -119,40 +119,8 @@ for v in range(4):
 decal_set("mill_moss_drape", "mill_moss_drape", 4, "Moss")
 
 
-def blood(v):
-    n = 64
-    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    dark, red = (70, 6, 6, 235), (110, 12, 10, 225)
-    if v == 0:      # a smear
-        for k in range(6):
-            y = 20 + k * 3
-            d.line([(6, y), (58, y + rng.integers(-6, 6))], fill=red if k % 2 else dark, width=4)
-    elif v == 1:    # a splash with drips
-        d.ellipse([18, 14, 46, 38], fill=red)
-        for _ in range(14):
-            a, r = rng.uniform(0, 2 * math.pi), rng.uniform(14, 26)
-            x, y = 32 + math.cos(a) * r, 26 + math.sin(a) * r
-            d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=red)
-        for x in (24, 31, 40):
-            d.line([(x, 34), (x, 34 + rng.integers(12, 28))], fill=dark, width=2)
-    elif v == 2:    # a handprint, dragged down
-        d.ellipse([22, 16, 40, 34], fill=dark)
-        for k, (dx, ln) in enumerate(((-9, 12), (-4, 16), (1, 17), (6, 15), (12, 9))):
-            d.line([(31 + dx, 18), (31 + dx * 1.3, 18 - ln)], fill=dark, width=4)
-        for x in range(24, 40, 3):
-            d.line([(x, 34), (x, 34 + rng.integers(8, 26))], fill=red, width=2)
-    else:           # long drips from above
-        for x in range(4, 60, 5):
-            ln = rng.integers(10, 60)
-            d.line([(x, 0), (x, ln)], fill=red if x % 2 else dark, width=2)
-            d.ellipse([x - 2, ln - 2, x + 2, ln + 2], fill=dark)
-    return np.asarray(im.filter(ImageFilter.GaussianBlur(0.4)), float)
-
-
-for v in range(4):
-    save(f"mill_blood_stain_{v}", blood(v), "RGBA")
-decal_set("mill_blood_stain", "mill_blood_stain", 4, "Blood Stain")
+# blood stains: made by tools/make_blood.py (fifty of them, at offsets, like the graffiti)
+names["mill_blood_stain"] = "Blood Stain"
 
 
 def momo_portrait(v, n=128):

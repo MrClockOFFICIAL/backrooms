@@ -1264,21 +1264,16 @@ public final class FisherMillGenerator {
         hangDoor(b, new int[]{DEN_DOOR_X + 1, dz - 1}, new int[]{DEN_DOOR_X, dz - 1}, new int[]{DEN_DOOR_X - 1, dz - 1},
                 new int[]{DEN_DOOR_X - 2, dz - 1}, Direction.NORTH, false, false, SlidingDoorBlock.DEN_SHEET);
         denDoor = new StairDoor(at(DEN_DOOR_X + 1, b + 1, dz - 1), at(DEN_DOOR_X - 1, b + 1, dz - 1));
-        // blood on the walls; shelves crammed with her things
+        // shelves crammed with her things, then blood all over the walls
         for (int x = DEN_X0; x <= DEN_X1; x++)
             for (int z = DEN_Z0; z <= DEN_Z1; z++)
                 for (Direction d : Direction.Plane.HORIZONTAL) {
                     int wx = x - d.getStepX(), wz = z - d.getStepZ();
                     if (!(wx < DEN_X0 || wx > DEN_X1 || wz < DEN_Z0 || wz > DEN_Z1)) continue;
-                    for (int dy = 1; dy <= 4; dy++) {
-                        if (!get(x, b + dy, z).isAir()) continue;
-                        float t = r.nextFloat();
-                        if (dy == 2 && t < 0.3f)
-                            set(x, b + dy, z, BackroomsMod.MACHINES.get(Kind.WALL_SHELF).defaultBlockState().setValue(MachineBlock.FACING, d));
-                        else if (t < 0.45f)
-                            set(x, b + dy, z, BackroomsMod.BLOOD_STAIN.defaultBlockState().setValue(WallDecalBlock.FACING, d).setValue(WallDecalBlock.VARIANT, r.nextInt(4)));
-                    }
+                    if (get(x, b + 2, z).isAir() && r.nextFloat() < 0.3f)
+                        set(x, b + 2, z, BackroomsMod.MACHINES.get(Kind.WALL_SHELF).defaultBlockState().setValue(MachineBlock.FACING, d));
                 }
+        bleed(b, 70);
         // the nest at the back, her chest beside it
         int nx = (DEN_X0 + DEN_X1) / 2 - 1;
         for (int x = nx; x <= nx + 2; x++)
@@ -1307,6 +1302,56 @@ public final class FisherMillGenerator {
             level.addFreshEntity(m);
             momolings++;
             k++;
+        }
+    }
+
+    /** Blood stains placed so far, by stain: {x, y, z}. */
+    private final java.util.Map<Integer, List<int[]>> bled = new java.util.HashMap<>();
+    /** The same stain never closer than this (blocks) to another of itself. */
+    public static final int BLOOD_REPEAT_GAP = 12;
+
+    /**
+     * Blood on the den's walls: up to {@code n} stains, each one of the fifty (see BloodPieces),
+     * one to four blocks of it, at one of eight offsets within its blocks so they don't line up,
+     * and never the same stain within 12 blocks of another of itself.
+     */
+    private void bleed(int b, int n) {
+        for (int t = 0, made = 0; t < n * 30 && made < n; t++) {
+            int pi = r.nextInt(BloodPieces.PIECES.length);
+            int[] p = BloodPieces.PIECES[pi];
+            int pw = p[0], ph = p[1];
+            int off = r.nextInt(BloodPieces.OFFSETS.length);
+            int ox = Integer.signum(BloodPieces.OFFSETS[off][0]);
+            int x = DEN_X0 + r.nextInt(DEN_X1 - DEN_X0 + 1), z = DEN_Z0 + r.nextInt(DEN_Z1 - DEN_Z0 + 1);
+            Direction out = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+            Direction right = out.getCounterClockWise();
+            int dy0 = 1 + r.nextInt(Math.max(1, FH - 1 - ph));
+            if (dy0 + ph - 1 > FH - 2) continue;
+            BlockPos here = at(x, b + dy0, z);
+            boolean near = false;
+            for (int[] q : bled.computeIfAbsent(pi, k -> new ArrayList<>()))
+                if (Math.sqrt(here.distSqr(new BlockPos(q[0], q[1], q[2]))) < BLOOD_REPEAT_GAP) { near = true; break; }
+            if (near) continue;
+            boolean ok = true;
+            for (int c = Math.min(0, ox); c < pw + Math.max(0, ox) && ok; c++)
+                for (int row = 0; row < ph && ok; row++) {
+                    int cx = x + right.getStepX() * c, cz = z + right.getStepZ() * c, y = b + dy0 + row;
+                    boolean own = c >= 0 && c < pw;
+                    if (cx < DEN_X0 || cz < DEN_Z0 || cx > DEN_X1 || cz > DEN_Z1) { ok = false; break; }
+                    BlockPos behind = at(cx - out.getStepX(), y, cz - out.getStepZ());
+                    int bx = cx - out.getStepX(), bz = cz - out.getStepZ();
+                    boolean denWall = bx < DEN_X0 || bx > DEN_X1 || bz < DEN_Z0 || bz > DEN_Z1;          // on the den's own walls
+                    ok = denWall && level.getBlockState(behind).isSolidRender() && (!own || get(cx, y, cz).isAir());
+                }
+            if (!ok) continue;
+            for (int c = 0; c < pw; c++)
+                for (int row = 0; row < ph; row++) {
+                    int tile = p[2] + (ph - 1 - row) * pw + c;
+                    set(x + right.getStepX() * c, b + dy0 + row, z + right.getStepZ() * c, BackroomsMod.BLOOD_STAIN.defaultBlockState()
+                            .setValue(BloodDecalBlock.FACING, out).setValue(BloodDecalBlock.TILE, tile).setValue(BloodDecalBlock.OFFSET, off));
+                }
+            bled.get(pi).add(new int[]{here.getX(), here.getY(), here.getZ()});
+            made++;
         }
     }
 

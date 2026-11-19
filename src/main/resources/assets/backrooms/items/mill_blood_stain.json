@@ -1,6 +1,1 @@
-{
- "model": {
-  "type": "minecraft:model",
-  "model": "backrooms:block/mill_blood_stain_0"
- }
-}
+{"model": {"type": "minecraft:model", "model": "backrooms:block/blood/bt_000_0"}}

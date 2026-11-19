@@ -1,6 +1,8 @@
 package net.lal.backrooms.test;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -11,6 +13,8 @@ import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptio
 import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.FullGeneratorBlock;
 import net.lal.backrooms.bacteria.BacteriaConfig;
+import net.lal.backrooms.mill.BloodDecalBlock;
+import net.lal.backrooms.mill.BloodPieces;
 import net.lal.backrooms.mill.FisherMillGenerator;
 import net.lal.backrooms.mill.MillItems;
 import net.lal.backrooms.mill.MomoDenChestBlock;
@@ -155,6 +159,33 @@ public class DenClientTest implements FabricClientGameTest {
                     d[0], d[1], d[2], d[3], lings.size(), minH, maxH);
             check(d[0] >= 20 && d[1] >= 20 && d[2] == 9, "the den is missing its blood, hoard or nest");
             check(d[3] == 0, "graffiti in Momo's den");
+            // the blood: lots of different stains, of different sizes, off the block grid, and no stain twice within 12 blocks
+            int[] bl = server.computeOnServer(s -> {
+                java.util.Map<Integer, List<BlockPos>> byPiece = new java.util.HashMap<>();
+                java.util.Set<Integer> offsets = new java.util.HashSet<>();
+                for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(den.minX, den.minY, den.minZ), BlockPos.containing(den.maxX, den.maxY, den.maxZ))) {
+                    var st = lvl(s).getBlockState(q);
+                    if (!st.is(BackroomsMod.BLOOD_STAIN)) continue;
+                    byPiece.computeIfAbsent(BloodPieces.pieceOf(st.getValue(BloodDecalBlock.TILE)), k -> new ArrayList<>()).add(q.immutable());
+                    offsets.add(st.getValue(BloodDecalBlock.OFFSET));
+                }
+                int multi = 0, tooClose = 0;
+                for (var e : byPiece.entrySet()) {
+                    int[] p = BloodPieces.PIECES[e.getKey()];
+                    if (p[0] * p[1] > 1) multi++;
+                    List<BlockPos> qs = e.getValue();
+                    for (int i = 0; i < qs.size(); i++)
+                        for (int j = i + 1; j < qs.size(); j++) {
+                            double dd = Math.sqrt(qs.get(i).distSqr(qs.get(j)));
+                            if (dd > 2.9 && dd < FisherMillGenerator.BLOOD_REPEAT_GAP - 1.5) tooClose++;      // blocks of one stain are within 1.5 of each other
+                        }
+                }
+                return new int[]{byPiece.size(), offsets.size(), multi, tooClose};
+            });
+            System.out.printf(Locale.ROOT, "[den-test] blood: %d different stains of the 50 (%d of them bigger than a block), at %d different offsets; %d repeats too close%n",
+                    bl[0], bl[2], bl[1], bl[3]);
+            check(bl[0] >= 20 && bl[2] >= 5 && bl[1] >= 5, "the den should have lots of different blood stains, of different sizes, off the block grid");
+            check(bl[3] == 0, "the same blood stain within 12 blocks of itself");
             check(lings.size() >= 6 && lings.size() <= 9, "momolings: wrong number");
             check(minH >= 0.24 && maxH <= 0.76, "momolings should be a quarter of a block to three quarters of a block tall");
             check(lings.stream().noneMatch(MomolingEntity::isAngry) && lings.stream().allMatch(m -> m.getTarget() == null), "momolings should be passive");
@@ -197,6 +228,25 @@ public class DenClientTest implements FabricClientGameTest {
             // the whole den, from the nest end looking back at the door
             look(ctx, server, chest.getX() + 0.5, chest.getY() + 1, chest.getZ() - 0.5, Vec3.atCenterOf(dd).add(0, -0.5, 0));
             snap(ctx, sp, "den_from_the_nest");
+            BlockPos wallCam = server.computeOnServer(s -> {                // the wall with the most blood on it, from 3 blocks off
+                BlockPos best = null;
+                int most = 0;
+                for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(den.minX, chest.getY(), den.minZ), BlockPos.containing(den.maxX, chest.getY(), den.maxZ))) {
+                    var st = lvl(s).getBlockState(q.above());
+                    if (!st.is(BackroomsMod.BLOOD_STAIN)) continue;
+                    Direction out = st.getValue(BloodDecalBlock.FACING);
+                    int n = 0;
+                    for (int k = -3; k <= 3; k++) for (int y = 0; y <= 3; y++) if (lvl(s).getBlockState(q.relative(out.getClockWise(), k).above(y)).is(BackroomsMod.BLOOD_STAIN)) n++;
+                    if (n > most && passable(lvl(s), q.relative(out, 3)) && passable(lvl(s), q.relative(out, 3).above())) { most = n; best = q.above().immutable(); }
+                }
+                return best;
+            });
+            if (wallCam != null) {
+                Direction out = server.computeOnServer(s -> lvl(s).getBlockState(wallCam).getValue(BloodDecalBlock.FACING));
+                BlockPos cam = wallCam.relative(out, 3).below();
+                look(ctx, server, cam.getX() + 0.5, cam.getY(), cam.getZ() + 0.5, Vec3.atCenterOf(wallCam).add(0, 0.6, 0));
+                snap(ctx, sp, "den_blood_wall");
+            }
             // a lineup outside the door: momolings from a quarter of a block to a block, and Momo herself
             BlockPos row = dd.north(5);
             server.runOnServer(s -> {
@@ -383,9 +433,11 @@ public class DenClientTest implements FabricClientGameTest {
             // photos: the blob, swollen on a beat and between beats
             hud(ctx, false);
             Direction open = server.computeOnServer(s -> {
-                for (Direction dir : Direction.Plane.HORIZONTAL)
-                    if (lvl(s).getBlockState(blobAt.relative(dir, 4)).isAir() && lvl(s).getBlockState(blobAt.relative(dir, 4).above()).isAir()
-                            && lvl(s).getBlockState(blobAt.relative(dir, 2)).isAir()) return dir;
+                for (Direction dir : Direction.Plane.HORIZONTAL) {          // a clear straight run out from it, full height
+                    boolean clear = true;
+                    for (int i = 2; i <= 6 && clear; i++) clear = SlimeWalkerEntity.headroom(lvl(s), blobAt.relative(dir, i)) >= 4;
+                    if (clear) return dir;
+                }
                 return Direction.NORTH;
             });
             BlockPos camAt = blobAt.relative(open, 4);

@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "textures": {"b": "backrooms:block/blood/bt_003", "particle": "backrooms:block/blood/bt_003"}, "elements": [{"from": [4, 5, 15.872], "to": [20, 21, 15.872], "faces": {"north": {"texture": "#b", "uv": [0, 0, 16, 16]}}}]}
