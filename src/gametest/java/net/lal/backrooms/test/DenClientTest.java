@@ -248,6 +248,7 @@ public class DenClientTest implements FabricClientGameTest {
                     "ambient.backrooms.den.musicbox", "ambient.backrooms.den.hum", "ambient.backrooms.den.breath"})
                 check(ctx.computeOnClient(mc -> mc.getSoundManager().getSoundEvent(net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", id)) != null),
                         "sound not loaded: " + id);
+            tp(ctx, server, chestCam.getX() + 0.5, chestCam.getY(), chestCam.getZ() + 0.5, 0, 0);    // by her chest: deep in the den
             ctx.waitTicks(25);
             var inDen = ctx.computeOnClient(mc -> net.lal.backrooms.client.LevelAmbience.current());
             BlockPos outside = mill.stairwells().getFirst().origin().relative(mill.stairwells().getFirst().in(), 14)
