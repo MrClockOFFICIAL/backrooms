@@ -597,9 +597,11 @@ mill's basements. They're sealed: the stairs are the only way in or out.
 | | |
 |---|---|
 | ![](samples/160_den_door.jpg) | ![](samples/161_den_inside.jpg) |
-| ![](samples/162_den_chest_and_nest.jpg) | ![](samples/163_den_momolings.jpg) |
-| ![](samples/164_basement_muddy.jpg) | ![](samples/165_basement_flooded.jpg) |
-| ![](samples/166_basement_momo_picture.jpg) | |
+| ![](samples/162_den_chest_and_nest.jpg) | ![](samples/165_den_from_the_nest.jpg) |
+| ![](samples/163_den_momolings.jpg) | ![](samples/164_den_momoling_closeup.jpg) |
+| ![](samples/166_momolings_lineup.jpg) | ![](samples/167_momolings_lineup_low.jpg) |
+| ![](samples/168_basement_muddy.jpg) | ![](samples/169_basement_flooded.jpg) |
+| ![](samples/170_basement_momo_picture.jpg) | |
 
 (Photos with night vision again. The bright patches at the far ends of the basement photos
 are just the edge of the test client's short render distance.)
@@ -612,7 +614,7 @@ the backrooms, and what you get is rolled for each one: **95% Level 0, 3% the Po
 you). It drops you in, and tells you what you found. The test rolls it 100,000 times
 (94.95% / 2.98% / 2.07%) and builds each kind once.
 
-![](samples/167_full_generator_mill_hole.jpg)
+![](samples/171_full_generator_mill_hole.jpg)
 
 ## The Bacteria
 

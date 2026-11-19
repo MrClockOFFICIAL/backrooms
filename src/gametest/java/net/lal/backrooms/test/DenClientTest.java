@@ -146,7 +146,46 @@ public class DenClientTest implements FabricClientGameTest {
                 Vec3 m = lings.getFirst().position();
                 look(ctx, server, m.x + 2, chest.getY(), m.z - 2, m.add(0, 0.4, 0));
                 snap(ctx, sp, "den_momolings");
+                // up close to one of them
+                MomolingEntity one = lings.stream().max(java.util.Comparator.comparingDouble(e -> e.getBbHeight())).get();
+                server.runOnServer(s -> one.setNoAi(true));
+                ctx.waitTicks(2);
+                Vec3 o = one.position();
+                Vec3 face = Vec3.directionFromRotation(0, one.getYRot()).scale(1.3);
+                look(ctx, server, o.x + face.x, o.y, o.z + face.z, o.add(0, one.getBbHeight() * 0.7, 0));
+                snap(ctx, sp, "den_momoling_closeup");
+                server.runOnServer(s -> one.setNoAi(false));
             }
+            // the whole den, from the nest end looking back at the door
+            look(ctx, server, chest.getX() + 0.5, chest.getY() + 1, chest.getZ() - 0.5, Vec3.atCenterOf(dd).add(0, -0.5, 0));
+            snap(ctx, sp, "den_from_the_nest");
+            // a lineup outside the door: momolings from a quarter of a block to a block, and Momo herself
+            BlockPos row = dd.north(5);
+            server.runOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(row.offset(-5, 0, -6), row.offset(5, 2, 1)))
+                    lvl(s).setBlock(q, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                double[] hs = {0.25, 0.5, 0.75, 1.0};
+                for (int i = 0; i < hs.length; i++) {
+                    MomolingEntity e = MomoEntities.MOMOLING.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                    e.setNoAi(true);
+                    e.setHeightBlocks(hs[i]);
+                    e.setPos(row.getX() - 3.5 + i * 1.6, row.getY(), row.getZ() + 0.5);
+                    e.setYRot(180); e.setYHeadRot(180); e.setYBodyRot(180);
+                    e.addTag("lineup");
+                    lvl(s).addFreshEntity(e);
+                }
+                MomoEntity m = MomoEntities.MOMO.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                m.setNoAi(true);
+                m.setPos(row.getX() + 3.3, row.getY(), row.getZ() + 0.5);
+                m.setYRot(180); m.setYHeadRot(180); m.setYBodyRot(180);
+                m.addTag("lineup");
+                lvl(s).addFreshEntity(m);
+            });
+            look(ctx, server, row.getX() + 0.5, row.getY(), row.getZ() - 4.5, new Vec3(row.getX() + 0.5, row.getY() + 0.7, row.getZ() + 0.5));
+            snap(ctx, sp, "momolings_lineup");
+            look(ctx, server, row.getX() - 2.2, row.getY(), row.getZ() - 1.4, new Vec3(row.getX() - 2.4, row.getY() + 0.3, row.getZ() + 0.5));
+            snap(ctx, sp, "momolings_lineup_low");
+            server.runCommand("kill @e[tag=lineup]");
             look(ctx, server, mill.min().getX() + 40.5, b1 + 1, mill.min().getZ() + 30.5, new Vec3(mill.min().getX() + 70, b1 + 1.5, mill.min().getZ() + 60));
             snap(ctx, sp, "basement_muddy");
             look(ctx, server, mill.min().getX() + 40.5, b2 + 3, mill.min().getZ() + 30.5, new Vec3(mill.min().getX() + 70, b2 + 2, mill.min().getZ() + 60));
@@ -213,6 +252,8 @@ public class DenClientTest implements FabricClientGameTest {
             server.runOnServer(s -> {
                 player(s).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                 player(s).setHealth(20);
+                player(s).getFoodData().setFoodLevel(17);                       // no healing back up while we count
+                player(s).getFoodData().setSaturation(0);
                 ling.anger(player(s));
                 player(s).teleportTo(ling.getX() + 0.8, ling.getY(), ling.getZ());
             });
