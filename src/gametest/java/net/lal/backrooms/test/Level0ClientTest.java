@@ -228,6 +228,21 @@ public class Level0ClientTest implements FabricClientGameTest {
                 look(ctx, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, target);
                 snap(ctx, sp, v[0] == hall ? "basement_hallway" : "basement_room");
             }
+            BlockPos puddle = server.computeOnServer(s -> {
+                for (BlockPos q : find(s.overworld(), cub, st -> st.is(BackroomsMod.BASEMENT_PUDDLE), b.floorY() - cub.origin.getY() + 1))
+                    for (Direction d : Direction.Plane.HORIZONTAL)
+                        if (standable(s.overworld(), q.relative(d, 2)) && standable(s.overworld(), q.relative(d, 1))) return q.relative(d, 2).immutable();
+                return null;
+            });
+            if (puddle != null) {
+                BlockPos at = server.computeOnServer(s -> {
+                    for (Direction d : Direction.Plane.HORIZONTAL)
+                        if (s.overworld().getBlockState(puddle.relative(d, -2)).is(BackroomsMod.BASEMENT_PUDDLE)) return puddle.relative(d, -2);
+                    return puddle;
+                });
+                look(ctx, server, puddle.getX() + 0.5, puddle.getY(), puddle.getZ() + 0.5, Vec3.atBottomCenterOf(at));
+                snap(ctx, sp, "basement_puddle");
+            }
             server.runCommand("effect clear @p minecraft:night_vision");
             if (hall != null) {
                 Vec3 target = server.computeOnServer(s -> furthestView(s.overworld(), hall));

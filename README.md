@@ -511,7 +511,8 @@ back to the plaster; the carpet damp, matted and filthy; the ceiling tiles dingy
 ringed with old leaks. The grime is in small blotches that carry on across the seams
 between blocks (every texture tiles, and its edges match every other variant's), and
 each block is one of six variants with its grime in different places, picked at random,
-so no pattern repeats. Walls streaked with water, puddles, rusted pipes
+so no pattern repeats. Walls streaked with water, puddles (high-resolution, soft-edged
+pools of still water with a dull sheen and drip ripples, four shapes, one to a spot), rusted pipes
 along the ceilings of the hallways, boilers and tanks piped up to the ceiling,
 valves, drums, crates, pipe racks, now and then a supply box, and only a few bare
 bulbs; it's dark down there. You get in by a two-wide concrete stair from an open
@@ -996,9 +997,10 @@ One view into each kind of district:
 | ![](samples/302_cubicle_farm.jpg) | ![](samples/303_zigzag_halls.jpg) |
 | ![](samples/304_atrium.jpg) | ![](samples/305_water_damage.jpg) |
 | ![](samples/300_stockroom.jpg) | ![](samples/301_supply_box_opened.jpg) |
-| ![](samples/311_sanity_meter.jpg) | ![](samples/306_basement_stairs_top.jpg) |
+| ![](samples/312_sanity_meter.jpg) | ![](samples/306_basement_stairs_top.jpg) |
 | ![](samples/307_basement_stairs_foot.jpg) | ![](samples/308_basement_hallway.jpg) |
-| ![](samples/309_basement_room.jpg) | ![](samples/310_basement_hallway_dark.jpg) |
+| ![](samples/309_basement_room.jpg) | ![](samples/311_basement_hallway_dark.jpg) |
+| ![](samples/310_basement_puddle.jpg) | |
 
 ### The Potholes
 

@@ -224,7 +224,7 @@ blob = shape + (1 - np.hypot(xx - 7.5, yy - 7.5) / 9) * 0.6
 m = blob > np.quantile(blob, 0.45)
 puddle[m] = (70, 84, 90, 140)
 puddle[m & (rng.random((16, 16)) < 0.08)] = (190, 200, 205, 170)      # glints
-save(puddle, B + "basement_puddle.png")
+# (the puddle is drawn by tools/make_basement_grime.py) save(puddle, B + "basement_puddle.png")
 
 for name in ("basement_floor", "basement_wall", "basement_wall_stained", "basement_ceiling"):
     w(R + f"models/block/{name}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"backrooms:block/{name}"}})
@@ -233,7 +233,7 @@ for name in ("basement_floor", "basement_wall", "basement_wall_stained", "baseme
 w(R + "models/block/basement_puddle.json", {"parent": "minecraft:block/block", "ambientocclusion": False,
                                           "textures": {"p": "backrooms:block/basement_puddle", "particle": "backrooms:block/basement_puddle"},
                                           "elements": [cube([0, 0, 0], [16, 0.25, 16], {"up": face("#p"), "down": face("#p")})]})
-w(R + "blockstates/basement_puddle.json", {"variants": {"": {"model": "backrooms:block/basement_puddle"}}})
+# (the puddle is drawn by tools/make_basement_grime.py) w(R + "blockstates/basement_puddle.json", {"variants": {"": {"model": "backrooms:block/basement_puddle"}}})
 w(R + "models/item/basement_puddle.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "backrooms:block/basement_puddle"}})
 w(R + "items/basement_puddle.json", {"model": {"type": "minecraft:model", "model": "backrooms:item/basement_puddle"}})
 
