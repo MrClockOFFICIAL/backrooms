@@ -101,7 +101,21 @@ public class DenClientTest implements FabricClientGameTest {
             System.out.printf(Locale.ROOT, "[den-test] basement walls: %d plain, %d mossy (%.0f%%); %d supply closets, %d generator rooms, %d generators, %d shelves%n",
                     w[0], w[1], 100.0 * w[1] / (w[0] + w[1]), mill.basementClosets(), mill.basementGeneratorRooms(), w[2], w[3]);
             check(w[1] > 0 && w[1] < (w[0] + w[1]) * 0.25, "the walls should only be mossy here and there");
-            check(mill.basementClosets() >= 10 && mill.basementGeneratorRooms() >= 5 && w[2] >= 20 && w[3] >= 40, "the muddy basement needs its closets and generator rooms");
+            check(mill.basementClosets() >= 1 && mill.basementGeneratorRooms() >= 1 && w[2] >= 6 && w[3] >= 10, "the muddy basement needs its closets and generator rooms");
+            // laid out like Level 0: walls in districts, low places (2 and 3 high), and you can walk to nearly all of it
+            int[] plan = server.computeOnServer(s -> basementPlan(lvl(s), mill, b1, Path.of("screenshots", String.format("%02d_basement_floor_plan.png", shot))));
+            shot++;
+            System.out.printf(Locale.ROOT, "[den-test] muddy basement plan: %d open columns (%d of them 2 high, %d 3 high), %d wall, %d furnished; %d of %d open columns reachable from the stairs (%d%%)%n",
+                    plan[0], plan[1], plan[2], plan[3], plan[4], plan[5], plan[0], plan[5] * 100 / Math.max(1, plan[0]));
+            check(plan[3] > 2500, "the muddy basement should have walls like Level 0, not be open");
+            check(plan[1] + plan[2] > 30, "the muddy basement should have Level 0's low places");
+            check(plan[5] * 100 >= plan[0] * 90, "too much of the muddy basement is cut off");
+            // and another mill's, to show they differ
+            FisherMillGenerator.Mill mill2 = server.computeOnServer(s -> FisherMillGenerator.generate(lvl(s), new BlockPos(5000, 0, 5600), Direction.WEST, RandomSource.create()));
+            check(mill2 != null, "no second mill");
+            int b1b = mill2.min().getY() - FisherMillGenerator.FH;
+            server.computeOnServer(s -> basementPlan(lvl(s), mill2, b1b, Path.of("screenshots", String.format("%02d_basement_floor_plan_2.png", shot))));
+            shot++;
             check(c[4] >= 4 && c[4] <= 10, "pictures of Momo should be rare but there");
             check(c[5] <= 8, "too much light down there");
             int leaks = server.computeOnServer(s -> {
@@ -313,11 +327,21 @@ public class DenClientTest implements FabricClientGameTest {
                 check(ctx.computeOnClient(mc -> mc.getSoundManager().getSoundEvent(net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", id)) != null),
                         "sound not loaded: " + id);
             check(mill.blobs().size() == FisherMillGenerator.BLOBS, "there should be five blobs in the muddy basement, not " + mill.blobs().size());
-            int allBlobs = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeBlobEntity.class, AABB.encapsulatingFullBlocks(lo.atY(b1), hi.atY(b1 + 3))).size());
+            // (they're spread across the basement, further apart than the test's view distance: go and look at each)
+            int allBlobs = 0;
+            for (BlockPos bp : mill.blobs()) {
+                tp(ctx, server, bp.getX() + 0.5, mill.min().getY() + 1, bp.getZ() + 0.5, 0, 0);
+                ctx.waitTicks(30);
+                boolean there = server.computeOnServer(s -> {
+                    var e = lvl(s).getEntitiesOfClass(SlimeBlobEntity.class, new AABB(bp).inflate(2));
+                    return e.size() == 1 && e.getFirst().isGrown() && bp.getY() == b1 + 1 && SlimeWalkerEntity.headroom(lvl(s), bp) >= 4;
+                });
+                if (there) allBlobs++;
+            }
             double apart = Double.MAX_VALUE;
             for (BlockPos p1 : mill.blobs()) for (BlockPos p2 : mill.blobs()) if (p1 != p2) apart = Math.min(apart, Math.sqrt(p1.distSqr(p2)));
             System.out.printf(Locale.ROOT, "[den-test] %d blobs beating in the muddy basement, at least %.0f blocks apart%n", allBlobs, apart);
-            check(allBlobs == FisherMillGenerator.BLOBS && mill.blobs().stream().allMatch(p -> p.getY() == b1 + 1), "the blobs aren't all there");
+            check(allBlobs == FisherMillGenerator.BLOBS, "the blobs aren't all there");
             BlockPos blobAt = mill.blobs().getFirst();
             var blobs = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeBlobEntity.class, new AABB(blobAt).inflate(2)));
             check(blobs.size() == 1 && blobs.getFirst().isGrown(), "the blob isn't there");
@@ -451,6 +475,7 @@ public class DenClientTest implements FabricClientGameTest {
             // you, hiding in the tunnel; it, out on the open floor
             server.runOnServer(s -> { player(s).setHealth(20); player(s).getFoodData().setFoodLevel(17); player(s).getFoodData().setSaturation(0); });
             tp(ctx, server, tun.getX() + 9.5, tun.getY(), tun.getZ() + 0.5, 90, 0);
+            server.runOnServer(s -> { player(s).resetFallDistance(); player(s).setHealth(20); });
             SlimeWalkerEntity crawler = server.computeOnServer(s -> {
                 SlimeWalkerEntity e = MomoEntities.SLIME_WALKER.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                 e.snapTo(tun.getX() - 8.5, tun.getY(), tun.getZ() + 0.5, -90, 0);
@@ -462,7 +487,7 @@ public class DenClientTest implements FabricClientGameTest {
             boolean crouchedIn = false, entered = false;
             float hp3 = 20;
             int t3 = 0;
-            for (; t3 < 600 && hp3 >= 20; t3 += 5) {
+            for (; t3 < 600 && hp3 > 16; t3 += 5) {
                 ctx.waitTicks(5);
                 hp3 = server.computeOnServer(s -> player(s).getHealth());
                 if (crawler.getX() > tun.getX() + 1) { entered = true; crouchedIn |= crawler.isCrouched(); }
@@ -470,7 +495,7 @@ public class DenClientTest implements FabricClientGameTest {
             System.out.printf(Locale.ROOT, "[den-test] the tunnel: it crouched (%.1f high) and came in after you: %s, hit you after %d ticks (health 20 -> %.1f)%n",
                     SlimeWalkerEntity.CROUCHED.height(), entered && crouchedIn, t3, hp3);
             check(entered && crouchedIn, "it should crouch down and come into the tunnel");
-            check(hp3 < 20, "it should reach you in the tunnel");
+            check(hp3 <= 16, "it should reach you in the tunnel");
             // back out in the open it stands up again
             server.runOnServer(s -> { crawler.setTarget(null); crawler.snapTo(tun.getX() - 8.5, tun.getY(), tun.getZ() + 0.5, -90, 0); crawler.getNavigation().stop(); });
             tp(ctx, server, tun.getX() - 8.5, tun.getY() + 6, tun.getZ() - 9.5, 0, 0);
@@ -626,6 +651,87 @@ public class DenClientTest implements FabricClientGameTest {
             }
         }
         return new boolean[]{one, two, seen.contains(goal)};
+    }
+
+    /**
+     * Draws the muddy basement's floor plan from the world, 5 pixels a block: walls dark, open floor
+     * sand, 3-high places tan, 2-high crawlspaces orange, furniture brown, the stairwell blue, Momo's
+     * den red, lamps yellow, blobs white. Returns {open, 2-high, 3-high, wall, furnished, reachable}.
+     */
+    private static int[] basementPlan(ServerLevel level, FisherMillGenerator.Mill m, int b1, Path out) {
+        int x0 = m.min().getX(), z0 = m.min().getZ(), w = m.max().getX() - x0 + 1, d = m.max().getZ() - z0 + 1, k = 5;
+        java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(w * k, d * k, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        int open = 0, low2 = 0, low3 = 0, wall = 0, furn = 0;
+        boolean[][] walk = new boolean[w][d];
+        var den = new AABB(m.denChest()).inflate(15, 2, 14);
+        for (int x = 0; x < w; x++)
+            for (int z = 0; z < d; z++) {
+                BlockPos p = new BlockPos(x0 + x, b1 + 1, z0 + z);
+                var a = level.getBlockState(p);
+                int rgb;
+                boolean solid1 = !passable(level, p) && !(a.getBlock() instanceof net.lal.backrooms.mill.MachineBlock) && !a.is(BackroomsMod.RUSTED_CHEST);
+                if (solid1 || !passable(level, p.above()) && !(a.getBlock() instanceof net.lal.backrooms.mill.MachineBlock)) { rgb = 0x3a3a3c; wall++; }
+                else {
+                    int h = 0;
+                    while (h < 6 && passable(level, p.above(h))) h++;
+                    if (a.getBlock() instanceof net.lal.backrooms.mill.MachineBlock || a.is(BackroomsMod.RUSTED_CHEST)) { rgb = 0x8a6a48; furn++; }
+                    else if (h <= 2) { rgb = 0xe0893a; low2++; }
+                    else if (h == 3) { rgb = 0xc9b27a; low3++; }
+                    else rgb = 0xe8dcb0;
+                    open++;
+                    walk[x][z] = h >= 2 && passable(level, p) ;
+                    for (int y = 1; y <= 6; y++) {
+                        var top = level.getBlockState(p.above(y));
+                        if (top.is(BackroomsMod.INDUSTRIAL_LAMP) && top.getValue(net.lal.backrooms.mill.IndustrialLampBlock.LIT)) rgb = 0xffe14a;
+                    }
+                }
+                if (den.contains(Vec3.atCenterOf(p))) rgb = blend(rgb, 0xb02020);
+                for (var sw : m.stairwells().subList(0, 1)) {
+                    BlockPos o = sw.origin();
+                    int lx = (x0 + x - o.getX()) * sw.across().getStepX() + (z0 + z - o.getZ()) * sw.across().getStepZ();
+                    int lz = (x0 + x - o.getX()) * sw.in().getStepX() + (z0 + z - o.getZ()) * sw.in().getStepZ();
+                    if (lx >= -1 && lx <= 10 && lz >= -1 && lz <= 11) rgb = blend(rgb, 0x3060c0);
+                }
+                for (int a2 = 0; a2 < k; a2++) for (int b2 = 0; b2 < k; b2++) img.setRGB(x * k + a2, z * k + b2, rgb);
+            }
+        for (BlockPos bp : m.blobs()) {
+            int cx = (bp.getX() - x0) * k + k / 2, cz = (bp.getZ() - z0) * k + k / 2;
+            for (int a2 = -6; a2 <= 6; a2++) for (int b2 = -4; b2 <= 4; b2++)
+                if (a2 * a2 / 36.0 + b2 * b2 / 16.0 <= 1 && cx + a2 >= 0 && cz + b2 >= 0 && cx + a2 < w * k && cz + b2 < d * k) img.setRGB(cx + a2, cz + b2, 0xffffff);
+        }
+        // how much can you walk to, from the foot of the stairs
+        var sw = m.stairwells().getFirst();
+        BlockPos start = sw.origin().relative(sw.in(), 13).relative(sw.across(), 7);
+        int reach = 0;
+        boolean[][] seen = new boolean[w][d];
+        java.util.ArrayDeque<int[]> q = new java.util.ArrayDeque<>();
+        int sx = start.getX() - x0, sz = start.getZ() - z0;
+        if (sx >= 0 && sz >= 0 && sx < w && sz < d && walk[sx][sz]) { seen[sx][sz] = true; q.add(new int[]{sx, sz}); }
+        while (!q.isEmpty()) {
+            int[] c = q.poll();
+            reach++;
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                int nx = c[0] + dir.getStepX(), nz = c[1] + dir.getStepZ();
+                if (nx < 0 || nz < 0 || nx >= w || nz >= d || seen[nx][nz] || !walk[nx][nz]) continue;
+                seen[nx][nz] = true;
+                q.add(new int[]{nx, nz});
+            }
+        }
+        // anything open you can't walk to (furniture you can't pass counts as blocking, so the den behind its door is excluded)
+        int walkable = 0;
+        for (int x = 0; x < w; x++) for (int z = 0; z < d; z++) if (walk[x][z]) walkable++;
+        try {
+            java.nio.file.Files.createDirectories(out.getParent());
+            javax.imageio.ImageIO.write(img, "png", out.toFile());
+        } catch (java.io.IOException e) {
+            throw new RuntimeException(e);
+        }
+        return new int[]{walkable, low2, low3, wall, furn, reach};
+    }
+
+    private static int blend(int a, int b) {
+        int r = ((a >> 16 & 255) + (b >> 16 & 255)) / 2, g = ((a >> 8 & 255) + (b >> 8 & 255)) / 2, bl = ((a & 255) + (b & 255)) / 2;
+        return r << 16 | g << 8 | bl;
     }
 
     /** Puts a still (no AI) Momo or momoling down for a photo, facing {@code yaw}; a momoling {@code height} blocks tall. */
