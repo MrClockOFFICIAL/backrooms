@@ -27,7 +27,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * The thing inside the blob: about four blocks tall, dripping with slime, on three legs.
+ * The thing inside the blob: about four blocks tall, faceless, coated head to toe in layer on
+ * layer of slime, on three legs. It groans: slow, deep and sludgy.
  * Slower than Momo and weaker (60 health, 2.5 hearts a hit), but it doesn't give up easily.
  * Get away from it (out of sight, or 40 blocks off) for two minutes and it gives up and melts
  * back down into a blob where it stands. Kill it and a new blob slowly grows back where the
@@ -138,7 +139,12 @@ public class SlimeWalkerEntity extends Monster {
 
     @Override
     public int getAmbientSoundInterval() {
-        return 120;
+        return 160;            // long, slow groans, with a while between them
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return 0.82f + random.nextFloat() * 0.12f;        // always deep
     }
 
     @Override

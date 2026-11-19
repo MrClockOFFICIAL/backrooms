@@ -2,7 +2,7 @@
 """Textures for the pulsing blob (slime_blob.png, and slime_blob_glow.png: its veins, glimmering
 faintly in the dark) and the thing inside it (slime_walker.png). Glistening white and grey
 slime: mottled off-white and cool greys, darker veins, wet sheens; the thing is dark grey
-underneath and the white slime runs down it in streaks and drips. Follows the UV layouts in BlobModel and
+underneath, faceless, coated head to toe in two shells of the same slime. Follows the UV layouts in BlobModel and
 SlimeWalkerModel. Requires NumPy and Pillow.
 
     python3 tools/make_blob.py
@@ -63,32 +63,53 @@ glow = np.zeros((H, W, 4), np.uint8)
 glow[v > 0] = (70, 72, 78, 255)                          # a faint pale glimmer in the dark
 Image.fromarray(glow, "RGBA").save(OUT + "slime_blob_glow.png")
 
-# ---- the thing (128 x 128): a dark grey body, the blob's white slime running down it
-H, W = 128 * S, 128 * S
-col, _ = slime(H, W, dark=0.42)
-for _ in range(220):                                     # streaks of slime running down
-    x = rng.integers(0, W)
-    y0 = rng.integers(0, H)
+# ---- the thing (256 x 256 texture units): no face, coated head to toe in slime, layer on layer.
+# Top left (128 x 128): its body, dark grey under white slime. Bottom left: the inner shell of slime
+# over every part, nearly whole. Top right: the outer shell, sheets and clumps with gaps, drips running down.
+H = W = 256 * S
+img = np.zeros((H, W, 4), np.float64)
+U = lambda a: int(a * S)
+n = 128 * S
+body, _ = slime(n, n, dark=0.42)
+for _ in range(260):                                     # streaks of slime running down
+    x = rng.integers(0, n)
+    y0 = rng.integers(0, n)
     ln = rng.integers(6, 40)
     c = np.array([214, 214, 210]) * rng.uniform(0.75, 1.1)
-    for y in range(y0, min(H, y0 + ln)):
-        col[y, x] = col[y, x] * 0.3 + c * 0.7
-        if rng.random() < 0.3 and x + 1 < W:
-            col[y, x + 1] = col[y, x + 1] * 0.5 + c * 0.5
-U = lambda a: int(a * S)
-# drips and fingertips: bright wet slime
-col[U(0):U(20), U(104):U(116)] = col[U(0):U(20), U(104):U(116)] * 0.3 + np.array([226, 226, 222]) * 0.7
-# the face: the front of the head (box 72,0  7x9x7 -> front at 79..86, 7..16)
-fx0, fy0 = U(79), U(7)
-face = col[fy0:fy0 + U(9), fx0:fx0 + U(7)]
-fy, fx = np.mgrid[0:face.shape[0], 0:face.shape[1]] / S
-for cx in (1.9, 5.1):                                    # sunken eye holes, a glint deep in each
-    d = np.hypot((fx - cx) / 1.1, (fy - 3.2) / 1.4)
-    face[d < 1] = face[d < 1] * 0.1
-    g = np.hypot(fx - cx, fy - 3.4) < 0.35
-    face[g] = (200, 200, 196)
-mouth = (np.abs(fx - 3.5) < 1.6 + 0.3 * np.sin(fy * 3)) & (fy > 5.6) & (fy < 8.6)    # a long, gaping mouth
-face[mouth] = face[mouth] * 0.08
-col[fy0:fy0 + U(9), fx0:fx0 + U(7)] = face
-Image.fromarray(np.clip(col, 0, 255).astype(np.uint8), "RGB").convert("RGBA").save(OUT + "slime_walker.png")
+    for y in range(y0, min(n, y0 + ln)):
+        body[y, x] = body[y, x] * 0.3 + c * 0.7
+        if x + 1 < n and rng.random() < 0.3:
+            body[y, x + 1] = body[y, x + 1] * 0.5 + c * 0.5
+body[U(0):U(20), U(104):U(116)] = body[U(0):U(20), U(104):U(116)] * 0.3 + np.array([226, 226, 222]) * 0.7    # drips and fingers
+img[:n, :n, :3] = body
+img[:n, :n, 3] = 255
+
+
+def shell(cover, bright, scale, drips):
+    """A sheet of slime with gaps: `cover` of it there, the rest see-through (to the layer under it),
+    the lower edges of each patch running down in drips."""
+    col, _ = slime(n, n, dark=bright)
+    solid = (nz(n, n, scale) * 0.5 + 0.5) < cover
+    for _ in range(drips):                               # drips running down off the edges of the patches
+        x, y = rng.integers(0, n), rng.integers(0, n - 2)
+        if not solid[y, x]:
+            continue
+        for k in range(rng.integers(3, 18)):
+            if y + k >= n:
+                break
+            solid[y + k, x] = True
+            if rng.random() < 0.25 and x + 1 < n:
+                solid[y + k, x + 1] = True
+    gloss = (rng.random((n, n)) < 0.01) & solid
+    col[gloss] = (250, 250, 252)
+    return col, solid
+
+
+inner, inner_on = shell(0.86, 0.92, 4, 900)
+img[n:, :n, :3] = inner
+img[n:, :n, 3] = np.where(inner_on, 255, 0)
+outer, outer_on = shell(0.5, 1.08, 6, 1600)
+img[:n, n:, :3] = outer
+img[:n, n:, 3] = np.where(outer_on, 255, 0)
+Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGBA").save(OUT + "slime_walker.png")
 print("wrote slime_blob.png, slime_blob_glow.png, slime_walker.png")

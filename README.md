@@ -630,9 +630,10 @@ a heart**: a big swell and a smaller one straight after (lub-dub), 50 times a mi
 you can hear it thumping before you see it. They don't move, and nothing hurts them.
 
 **Punch it** and it bursts open, and **the thing inside** climbs out after you: about four
-blocks tall, hunched, dark grey and dripping with the blob's white slime, long thin arms hanging past its hips, its head
-lolling, walking on **three legs** (two splayed in front, one behind, one leg at a time). It
-gurgles as it breathes and squelches as it walks. It's **slower and weaker than Momo**
+blocks tall, hunched, **faceless**, coated head to toe in **layer on layer of the blob's white slime** (a skin of it, then sheets and clumps over that, drips hanging off everywhere), long thin arms hanging past its hips, its head
+lolling, walking on **three legs** (two splayed in front, one behind, one leg at a time). It has its own voice:
+**slow, deep, sludgy groans**, a groan when you hurt it, a long one collapsing into slime when
+it dies, and slow footsteps that sink in and suck free. It's **slower and weaker than Momo**
 (60 health against her 150, 2.5 hearts a hit against her 4, speed 0.22 against her 0.32).
 - **Get away from it** (out of its sight, or 40 blocks off) and if it's lost you for **two
   minutes** it gives up and **melts down into a new blob**, right where it stands.

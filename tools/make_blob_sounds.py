@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The pulsing blob and the thing inside it: a wet, low heartbeat (lub-dub), the blob bursting,
-melting back down, and the three-legged thing's gurgling breath, squelching hurt, collapse and
-wet footsteps. All synthesised here.
+melting back down, and the three-legged thing's own voice: slow, deep, sludgy groans, a groan
+when it's hurt, a long groan collapsing into slime when it dies, and slow sucking footsteps. All synthesised here.
 
     python3 tools/make_blob_sounds.py
 """
@@ -14,8 +14,8 @@ import make_momo_sounds as snd
 SR = snd.SR
 rng = np.random.default_rng(4242)
 snd.OUT = "src/main/resources/assets/backrooms/sounds/blob"
-t_axis, noise, band, drive, env_ad, reverb, place, save = (
-    snd.t_axis, snd.noise, snd.band, snd.drive, snd.env_ad, snd.reverb, snd.place, snd.save)
+t_axis, noise, band, drive, env_ad, reverb, place, save, formants, vowel_track, pulse_train = (
+    snd.t_axis, snd.noise, snd.band, snd.drive, snd.env_ad, snd.reverb, snd.place, snd.save, snd.formants, snd.vowel_track, snd.pulse_train)
 
 
 def thump(d, f0, f1, wet=0.25):
@@ -66,29 +66,44 @@ def melt():
     save("melt", reverb(x, 1.0, 0.3, 1500), peak=0.85)
 
 
-def ambient(v):
-    d = 2.2
+def groan(d, f0, f1, seq, rough=0.3, attack=0.35):
+    """A slow, deep groan through a throat full of slime: a low buzz that sags in pitch, wobbles
+    and catches, shaped into a moaning vowel, with sludge bubbling through it."""
     tt = t_axis(d)
-    breath = band(noise(d), 120, 900) * (0.5 - 0.5 * np.cos(2 * np.pi * tt / d * (1 + v % 2)))      # in, out
-    gurgle = bubbles(d, 18 + 6 * v, 90, 260)
-    x = breath * 0.7 + gurgle * 0.8 + band(noise(d), 40, 120) * 0.3
-    save(f"walker_ambient{v + 1}", reverb(drive(x, 1.3), 0.9, 0.3, 1200), peak=0.8)
+    f = np.interp(tt, [0, d * 0.3, d], [f0, f0 * 1.04, f1])
+    f = f * (1 + 0.025 * np.sin(2 * np.pi * 3.1 * tt) + 0.04 * band(noise(d), 1, 12) * rough)     # wobble, catches
+    buzz = pulse_train(f) + 0.35 * noise(d) * (0.4 + 0.6 * rough)
+    voice = formants(buzz, vowel_track(seq, d, bws=(130, 190, 260), gains=(1.0, 0.55, 0.25)))
+    env = np.clip(tt / attack, 0, 1) * np.clip((d - tt) / (d * 0.35), 0, 1) ** 0.8
+    voice = drive(band(voice, 35, 2200) * env, 1.8)
+    sludge = bubbles(d, int(d * 9), 60, 190) * 0.55 * env + band(noise(d), 60, 400) * 0.15 * env
+    return voice + sludge
+
+
+def ambient(v):
+    d = [3.6, 4.2, 3.2][v]
+    x = groan(d, [72, 64, 80][v], [50, 44, 58][v], [["u", "o", "a", "o", "u"], ["o", "a", "u"], ["u", "a", "o", "u"]][v], rough=0.3 + 0.15 * v)
+    save(f"walker_ambient{v + 1}", reverb(x, 1.6, 0.35, 1100), peak=0.85)
 
 
 def hurt(v):
-    x = place(0.7, [(0.0, squelch(0.45, 200, 2500, 9, 1.2)), (0.02, thump(0.3, 90 + 15 * v, 45, 0.5)), (0.2, bubbles(0.4, 6, 200, 500) * 0.6)])
-    save(f"walker_hurt{v + 1}", reverb(x, 0.6, 0.2, 2200), peak=0.9)
+    g = groan(1.3, 95 + 10 * v, 58, ["a", "o", "u"], rough=0.7, attack=0.05)
+    x = place(1.6, [(0.0, squelch(0.6, 120, 1400, 5, 1.1)), (0.05, g)])
+    save(f"walker_hurt{v + 1}", reverb(x, 1.0, 0.3, 1400), peak=0.9)
 
 
 def death():
-    x = place(2.4, [(0.0, squelch(1.0, 150, 2000, 3, 1.2)), (0.3, thump(0.6, 60, 25, 0.8)), (0.6, thump(0.5, 50, 22, 0.9) * 0.9),
-                    (0.8, bubbles(1.5, 22, 110, 350) * 0.7), (1.0, squelch(1.2, 100, 900, 2.5, 0.7))])
-    save("walker_death", reverb(drive(x, 1.4), 1.2, 0.3, 1800), peak=0.95)
+    g = groan(4.4, 82, 30, ["a", "o", "u", "u"], rough=0.6, attack=0.1)
+    x = place(5.6, [(0.0, g), (0.2, squelch(1.8, 90, 900, 1.6, 0.9)), (2.6, thump(0.8, 55, 22, 0.9)),
+                    (2.9, bubbles(2.5, 30, 70, 260) * 0.8), (3.2, squelch(2.2, 80, 700, 1.4, 0.8))])
+    save("walker_death", reverb(x, 1.8, 0.35, 1200), peak=0.95)
 
 
 def step(v):
-    x = place(0.4, [(0.0, squelch(0.25, 200, 1800, 16, 1.0)), (0.0, thump(0.18, 75 + 10 * v, 40, 0.4) * 0.6)])
-    save(f"walker_step{v + 1}", reverb(x, 0.4, 0.15, 2000), peak=0.75)
+    """A slow, sludgy footstep: the foot sinking in, then pulling free with a suck."""
+    x = place(0.9, [(0.0, squelch(0.4, 90, 900, 5, 1.0)), (0.0, thump(0.3, 60 + 8 * v, 32, 0.5) * 0.7),
+                    (0.38, squelch(0.35, 180, 1600, 10, 0.6)), (0.45, bubbles(0.4, 5, 90, 240) * 0.5)])
+    save(f"walker_step{v + 1}", reverb(x, 0.6, 0.2, 1500), peak=0.75)
 
 
 if __name__ == "__main__":
@@ -121,10 +136,10 @@ if __name__ == "__main__":
         "subtitles.backrooms.slime_blob.heartbeat": "Something beats",
         "subtitles.backrooms.slime_blob.burst": "Blob bursts open",
         "subtitles.backrooms.slime_blob.melt": "Something melts down",
-        "subtitles.backrooms.slime_walker.ambient": "Wet gurgling breath",
-        "subtitles.backrooms.slime_walker.hurt": "Slime squelches",
-        "subtitles.backrooms.slime_walker.death": "Something collapses into slime",
-        "subtitles.backrooms.slime_walker.step": "Wet footsteps",
+        "subtitles.backrooms.slime_walker.ambient": "Something groans, deep and wet",
+        "subtitles.backrooms.slime_walker.hurt": "Something groans in pain",
+        "subtitles.backrooms.slime_walker.death": "A long groan, collapsing into slime",
+        "subtitles.backrooms.slime_walker.step": "Slow, sludgy footsteps",
     })
     with open(R + "lang/en_us.json", "w") as fh:
         fh.write(json.dumps(lang, indent=1, ensure_ascii=False))
