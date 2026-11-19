@@ -22,6 +22,7 @@ public class SlimeWalkerRenderer extends MobRenderer<SlimeWalkerEntity, SlimeWal
     public void extractRenderState(SlimeWalkerEntity walker, SlimeWalkerRenderState state, float partialTick) {
         super.extractRenderState(walker, state, partialTick);
         state.attack = walker.getSwingAnimation(partialTick);
+        state.crouch = net.minecraft.util.Mth.lerp(partialTick, walker.crouchAnimO, walker.crouchAnim);
     }
 
     @Override

@@ -635,6 +635,12 @@ lolling, walking on **three legs** (two splayed in front, one behind, one leg at
 **slow, deep, sludgy groans**, a groan when you hurt it, a long one collapsing into slime when
 it dies, and slow footsteps that sink in and suck free. It's **slower and weaker than Momo**
 (60 health against her 150, 2.5 hearts a hit against her 4, speed 0.22 against her 0.32).
+- **Hiding somewhere low won't save you.** Duck into a space two blocks high and it crouches
+  right down (knees up, bent double, head lifted, arms reaching ahead, pulling itself along)
+  and comes in after you, a little slower. It also crouches when the ceiling drops to two
+  blocks where it's going, or when it can't find a way to you standing up, and it stands back
+  up once there's room. Under a three-block ceiling, like a doorway, it stoops to duck its
+  head.
 - **Get away from it** (out of its sight, or 40 blocks off) and if it's lost you for **two
   minutes** it gives up and **melts down into a new blob**, right where it stands.
 - **Kill it** and a new blob slowly **grows back where the first one was**, over two minutes.
@@ -645,7 +651,8 @@ it dies, and slow footsteps that sink in and suck free. It's **slower and weaker
 | ![](samples/173_basement_blob.jpg) | ![](samples/174_basement_blob_close.jpg) |
 | ![](samples/175_basement_blob_thing.jpg) | ![](samples/176_basement_blob_thing_up.jpg) |
 | ![](samples/180_blob_and_thing_level0.jpg) | ![](samples/181_blob_level0_close.jpg) |
-| ![](samples/182_thing_level0_up.jpg) | |
+| ![](samples/182_thing_level0_up.jpg) | ![](samples/184_thing_crouching_into_tunnel.jpg) |
+| ![](samples/185_thing_crouching_side.jpg) | ![](samples/186_thing_stooping_doorway.jpg) |
 
 (Photos with night vision again. The bright patches at the far ends of the basement photos
 are just the edge of the test client's short render distance.)
@@ -661,7 +668,7 @@ are left alone. It's a lot of building: the game stops for a minute or so while 
 (about 75 seconds on the slow test machine). The test rolls it 100,000 times
 (94.95% / 2.98% / 2.07%) and builds a full 5 x 5 grid.
 
-![](samples/183_full_generator_mill_hole.jpg)
+![](samples/187_full_generator_mill_hole.jpg)
 
 ## The Bacteria
 
