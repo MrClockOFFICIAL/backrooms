@@ -1,7 +1,24 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/basement_ceiling"
-  }
+  "": [
+   {
+    "model": "backrooms:block/basement_ceiling"
+   },
+   {
+    "model": "backrooms:block/basement_ceiling_1"
+   },
+   {
+    "model": "backrooms:block/basement_ceiling_2"
+   },
+   {
+    "model": "backrooms:block/basement_ceiling_3"
+   },
+   {
+    "model": "backrooms:block/basement_ceiling_4"
+   },
+   {
+    "model": "backrooms:block/basement_ceiling_5"
+   }
+  ]
  }
 }

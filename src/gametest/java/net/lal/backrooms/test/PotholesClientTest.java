@@ -132,7 +132,7 @@ public class PotholesClientTest implements FabricClientGameTest {
                     for (int z = hollow.z0(); z < hollow.z0() + hollow.d(); z++)
                         for (int k = 1; k <= hollow.h(); k++) {
                             BlockState b = lv.getBlockState(origin.offset(x, k, z));
-                            if (b.is(Blocks.LADDER)) ladders++;
+                            if (b.is(BackroomsMod.POTHOLES_LADDER)) ladders++;
                             if (b.is(BackroomsMod.SUPPLY_BOX)) boxes++;
                             if (b.is(BackroomsMod.POTHOLES_LAMP)) lampsIn++;
                         }
@@ -190,6 +190,25 @@ public class PotholesClientTest implements FabricClientGameTest {
             snap(ctx, sp, "potholes_obelisk_door");
             look(ctx, server, within.getX() + 0.5 - hollow.door().getStepX() * 0.0, within.getY(), within.getZ() + 0.5, Vec3.atCenterOf(within.relative(hollow.door().getOpposite(), 2).above(3)));
             snap(ctx, sp, "potholes_obelisk_inside");
+            BlockPos rung = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(origin.offset(hollow.x0(), 1, hollow.z0()), origin.offset(hollow.x0() + hollow.w(), 3, hollow.z0() + hollow.d())))
+                    if (s.overworld().getBlockState(q).is(BackroomsMod.POTHOLES_LADDER)) return q.immutable();
+                return null;
+            });
+            if (rung != null) {
+                Direction face = server.computeOnServer(s -> s.overworld().getBlockState(rung).getValue(net.minecraft.world.level.block.LadderBlock.FACING));
+                // from the side, a block and a half off, so the rails, brackets and round rungs show
+                BlockPos eye = server.computeOnServer(s -> {
+                    for (Direction side : new Direction[]{face.getClockWise(), face.getCounterClockWise()}) {
+                        BlockPos q = rung.relative(face, 1).relative(side, 1);
+                        if (passable(s.overworld(), q) && passable(s.overworld(), q.above())) return q;
+                    }
+                    return rung.relative(face, 2);
+                });
+                look(ctx, server, eye.getX() + 0.5 - face.getStepX() * 0.3, rung.getY() - 0.6, eye.getZ() + 0.5 - face.getStepZ() * 0.3,
+                        Vec3.atCenterOf(rung).add(0, 1.2, 0).add(Vec3.atLowerCornerOf(face.getOpposite().getUnitVec3i()).scale(0.3)));
+                snap(ctx, sp, "potholes_metal_ladder");
+            }
             ctx.runOnClient(mc -> { if (mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
 
             // and out again by the manhole, and back down by the one left where the generator was
