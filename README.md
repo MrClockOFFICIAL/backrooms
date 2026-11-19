@@ -422,7 +422,9 @@ where you land takes you back up; the one you left behind takes you back down.
 - **Obelisks**: thirty-odd, black and veined, shooting up out of the ground on
   plinths. They're anything from 1 to 9 blocks wide and 5 to 46 high, with stepped
   pointed caps. **About one in ten is hollow**, with a doorway, masonry storeys every
-  six blocks reached by ladder, a lamp on each storey, and a supply box at the bottom
+  six blocks reached by a **metal ladder** (`backrooms:potholes_ladder`: a full 3D model of
+  galvanised square rails, round knurled rungs, and brackets bolted to plates on the
+  wall; climbable like any ladder), a lamp on each storey, and a supply box at the bottom
   and another at the top.
 - **Light**: dim and orange. Sodium lamps in the roof and on every pillar face, and
   rusted street lamps here and there across the lot.
@@ -506,7 +508,10 @@ carpet. It's a second maze of rooms and hallways, planned like the floor above b
 four blocks high and closed off at its edges, and it looks like Level 0 gone bad: the
 same chevron wallpaper, but dark, yellowed, blotched with grime and mould and peeling
 back to the plaster; the carpet damp, matted and filthy; the ceiling tiles dingy and
-ringed with old leaks. Walls streaked with water, puddles, rusted pipes
+ringed with old leaks. The grime is in small blotches that carry on across the seams
+between blocks (every texture tiles, and its edges match every other variant's), and
+each block is one of six variants with its grime in different places, picked at random,
+so no pattern repeats. Walls streaked with water, puddles, rusted pipes
 along the ceilings of the hallways, boilers and tanks piped up to the ceiling,
 valves, drums, crates, pipe racks, now and then a supply box, and only a few bare
 bulbs; it's dark down there. You get in by a two-wide concrete stair from an open
@@ -1008,7 +1013,7 @@ the deeper they are, with water blue; asphalt dark, concrete light, painted line
 | ![](samples/404_potholes_crater_above.jpg) | ![](samples/403_potholes_crater.jpg) |
 | ![](samples/407_potholes_obelisk_tall.jpg) | ![](samples/406_potholes_roof.jpg) |
 | ![](samples/408_potholes_obelisk_door.jpg) | ![](samples/409_potholes_obelisk_inside.jpg) |
-| ![](samples/405_potholes_across.jpg) | |
+| ![](samples/405_potholes_across.jpg) | ![](samples/410_potholes_metal_ladder.jpg) |
 
 ### Momo
 

@@ -142,7 +142,10 @@ public final class BackroomsMod implements ModInitializer {
     /** Potholes Generator: right-click it to break through into the Potholes (ultra rare: never made by the generators). */
     public static final Block POTHOLES_GENERATOR = register("potholes_generator", net.lal.backrooms.potholes.PotholesGeneratorBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.STONE).strength(1.5F, 6.0F).lightLevel(s -> 6));
-    public static final List<Block> POTHOLES_BLOCKS = List.of(POTHOLES_GENERATOR, POTHOLES_MANHOLE, POTHOLES_ASPHALT, POTHOLES_ASPHALT_CRACKED,
+    /** A galvanised steel ladder, bolted off the wall on brackets: inside the hollow obelisks. */
+    public static final Block POTHOLES_LADDER = register("potholes_ladder", net.minecraft.world.level.block.LadderBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final List<Block> POTHOLES_BLOCKS = List.of(POTHOLES_GENERATOR, POTHOLES_MANHOLE, POTHOLES_LADDER, POTHOLES_ASPHALT, POTHOLES_ASPHALT_CRACKED,
             POTHOLES_ASPHALT_GATOR, POTHOLES_ASPHALT_PATCHED, POTHOLES_ASPHALT_WORN, POTHOLES_ASPHALT_LINE, POTHOLES_CONCRETE,
             POTHOLES_CONCRETE_CRACKED, POTHOLES_CONCRETE_STAINED, POTHOLES_SUBBASE, POTHOLES_GRAVEL, POTHOLES_RUBBLE, POTHOLES_PILLAR,
             POTHOLES_ROOF, POTHOLES_OBELISK, POTHOLES_OBELISK_INNER, POTHOLES_LAMP);

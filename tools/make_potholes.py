@@ -280,3 +280,69 @@ for t in ("wither_immune.json", "dragon_immune.json"):
             dd["values"].append("backrooms:" + n)
     open(p, "w").write(json.dumps(dd, indent=1))
 print(len(CUBES) + 2, "potholes blocks written")
+
+
+# ------------------------------------------------------------------ the metal ladder (inside the hollow obelisks)
+def ladder_textures():
+    M = 32
+    yy2, xx2 = np.mgrid[0:M, 0:M]
+    # the rails: galvanised steel, brushed lengthwise, scuffed, with a few rust blooms
+    rail = np.ones((M, M, 3)) * np.array([150, 154, 158], float)
+    rail *= (0.9 + rng.random((1, M)) * 0.2)[..., None]                    # brushing runs along the rail
+    rail *= (1 + (rng.random((M, M)) - 0.5) * 0.08)[..., None]
+    for _ in range(5):
+        cx, cy, r = rng.integers(0, M), rng.integers(0, M), rng.integers(1, 4)
+        m = np.hypot(xx2 - cx, yy2 - cy) < r
+        rail[m] = rail[m] * 0.4 + np.array([128, 70, 34]) * 0.6
+    rail[:, :2] *= 0.75; rail[:, -2:] *= 0.75                               # the edges catch less light
+    Image.fromarray(np.clip(rail, 0, 255).astype(np.uint8), "RGB").save(B + "potholes_ladder.png")
+    # the rungs: darker steel, knurled for grip, worn shiny in the middle where feet go
+    rung = np.ones((M, M, 3)) * np.array([112, 116, 120], float)
+    knurl = ((xx2 + yy2) % 4 == 0) | ((xx2 - yy2) % 4 == 0)
+    rung[knurl] *= 0.7
+    worn = np.abs(xx2 - M / 2) < 7
+    rung[worn] = rung[worn] * 0.6 + np.array([186, 190, 194]) * 0.4
+    Image.fromarray(np.clip(rung, 0, 255).astype(np.uint8), "RGB").save(B + "potholes_ladder_rung.png")
+
+
+def ladder_model():
+    def box(fr, to, tex, rot=None, faces=("north", "south", "east", "west", "up", "down")):
+        e = {"from": fr, "to": to, "faces": {f: {"texture": tex} for f in faces}}
+        if rot:
+            e["rotation"] = rot
+        return e
+    els = []
+    for x0 in (1.5, 12.5):                                           # the two rails
+        els.append(box([x0, 0, 13], [x0 + 2, 16, 14.5], "#rail"))
+    for y in (1.5, 5.5, 9.5, 13.5):                                  # four rungs a block, round bars (a square and the same turned 45°)
+        els.append(box([3.5, y, 13.15], [12.5, y + 1.2, 14.35], "#rung", faces=("north", "south", "up", "down")))
+        els.append(box([3.5, y, 13.15], [12.5, y + 1.2, 14.35], "#rung", {"angle": 45, "axis": "x", "origin": [8, y + 0.6, 13.75]},
+                       faces=("north", "south", "up", "down")))
+    for x0 in (1.5, 12.5):                                           # brackets standing the rails off the wall, bolted to plates
+        for y in (3, 11):
+            els.append(box([x0 + 0.5, y, 14.5], [x0 + 1.5, y + 1, 15.6], "#rail"))
+            els.append(box([x0 - 0.5, y - 1, 15.6], [x0 + 2.5, y + 2, 16], "#rail", faces=("north", "east", "west", "up", "down")))
+            for by in (y - 0.5, y + 1.0):
+                els.append(box([x0 + 0.5, by, 15.3], [x0 + 1.5, by + 0.5, 15.6], "#rung", faces=("north", "east", "west", "up", "down")))
+    w(R + "models/block/potholes_ladder.json", {"parent": "minecraft:block/block", "ambientocclusion": False,
+                                               "textures": {"rail": "backrooms:block/potholes_ladder", "rung": "backrooms:block/potholes_ladder_rung",
+                                                            "particle": "backrooms:block/potholes_ladder"}, "elements": els})
+    w(R + "blockstates/potholes_ladder.json", {"variants": {f"facing={d}": ({"model": "backrooms:block/potholes_ladder", "y": y} if y else {"model": "backrooms:block/potholes_ladder"})
+                                                           for d, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+    w(R + "items/potholes_ladder.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/potholes_ladder"}})
+    lang = json.load(open(R + "lang/en_us.json"))
+    lang["block.backrooms.potholes_ladder"] = "Metal Ladder"
+    open(R + "lang/en_us.json", "w").write(json.dumps(lang, indent=1, ensure_ascii=False))
+    p = "src/main/resources/data/minecraft/tags/block/climbable.json"
+    w(p, {"replace": False, "values": ["backrooms:potholes_ladder"]})
+    for t in ("wither_immune.json", "dragon_immune.json"):
+        q = "src/main/resources/data/minecraft/tags/block/" + t
+        dd = json.load(open(q))
+        if "backrooms:potholes_ladder" not in dd["values"]:
+            dd["values"].append("backrooms:potholes_ladder")
+        open(q, "w").write(json.dumps(dd, indent=1))
+
+
+ladder_textures()
+ladder_model()
+print("metal ladder written")

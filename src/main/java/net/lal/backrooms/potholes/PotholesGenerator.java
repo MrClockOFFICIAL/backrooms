@@ -379,7 +379,7 @@ public final class PotholesGenerator {
         }
         set(level, p.set(P.origin.getX() + (ix0 + ix1) / 2, F + top, P.origin.getZ() + (iz0 + iz1) / 2), lamp);
         // the ladder, up the back wall to the top storey
-        BlockState ladder = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, ladderWall.getOpposite());
+        BlockState ladder = BackroomsMod.POTHOLES_LADDER.defaultBlockState().setValue(LadderBlock.FACING, ladderWall.getOpposite());
         for (int k = 1; k <= lastFloor + 1; k++) set(level, p.set(P.origin.getX() + lx, F + k, P.origin.getZ() + lz), ladder);
         // the doorway, two wide and three high, through both walls, in the middle of the door side
         int mx = o.x0() + o.w() / 2, mz = o.z0() + o.d() / 2;
