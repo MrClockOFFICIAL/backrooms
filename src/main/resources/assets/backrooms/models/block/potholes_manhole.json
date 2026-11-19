@@ -1,0 +1,29 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "m": "backrooms:block/potholes_manhole",
+  "particle": "backrooms:block/potholes_manhole"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    1,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#m"
+    },
+    "down": {
+     "texture": "#m"
+    }
+   }
+  }
+ ]
+}

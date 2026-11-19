@@ -117,6 +117,40 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block BASEMENT_PUDDLE = register("basement_puddle", net.lal.backrooms.mill.DebrisBlock::new,
             indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().noCollision());
 
+    // ---- the Potholes: concrete and asphalt, pillars, obelisks, sodium lamps
+    public static final Block POTHOLES_ASPHALT = stone("potholes_asphalt", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_ASPHALT_CRACKED = stone("potholes_asphalt_cracked", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_ASPHALT_GATOR = stone("potholes_asphalt_gator", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_ASPHALT_PATCHED = stone("potholes_asphalt_patched", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_ASPHALT_WORN = stone("potholes_asphalt_worn", MapColor.COLOR_GRAY);
+    public static final Block POTHOLES_ASPHALT_LINE = stone("potholes_asphalt_line", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_CONCRETE = stone("potholes_concrete", MapColor.STONE);
+    public static final Block POTHOLES_CONCRETE_CRACKED = stone("potholes_concrete_cracked", MapColor.STONE);
+    public static final Block POTHOLES_CONCRETE_STAINED = stone("potholes_concrete_stained", MapColor.STONE);
+    public static final Block POTHOLES_SUBBASE = stone("potholes_subbase", MapColor.STONE);
+    public static final Block POTHOLES_GRAVEL = stone("potholes_gravel", MapColor.STONE);
+    public static final Block POTHOLES_RUBBLE = stone("potholes_rubble", MapColor.COLOR_GRAY);
+    public static final Block POTHOLES_PILLAR = stone("potholes_pillar", MapColor.STONE);
+    public static final Block POTHOLES_ROOF = stone("potholes_roof", MapColor.COLOR_GRAY);
+    public static final Block POTHOLES_OBELISK = stone("potholes_obelisk", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_OBELISK_INNER = stone("potholes_obelisk_inner", MapColor.COLOR_GRAY);
+    public static final Block POTHOLES_LAMP = register("potholes_lamp", Block::new,
+            indestructible(MapColor.COLOR_ORANGE, SoundType.GLASS).lightLevel(s -> 15).emissiveRendering(s -> true));
+    /** A manhole cover: in the Potholes, the way back out; where you used the generator, the way back in. */
+    public static final Block POTHOLES_MANHOLE = register("potholes_manhole", net.lal.backrooms.potholes.ManholeBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    /** Potholes Generator: right-click it to break through into the Potholes (ultra rare: never made by the generators). */
+    public static final Block POTHOLES_GENERATOR = register("potholes_generator", net.lal.backrooms.potholes.PotholesGeneratorBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.STONE).strength(1.5F, 6.0F).lightLevel(s -> 6));
+    public static final List<Block> POTHOLES_BLOCKS = List.of(POTHOLES_GENERATOR, POTHOLES_MANHOLE, POTHOLES_ASPHALT, POTHOLES_ASPHALT_CRACKED,
+            POTHOLES_ASPHALT_GATOR, POTHOLES_ASPHALT_PATCHED, POTHOLES_ASPHALT_WORN, POTHOLES_ASPHALT_LINE, POTHOLES_CONCRETE,
+            POTHOLES_CONCRETE_CRACKED, POTHOLES_CONCRETE_STAINED, POTHOLES_SUBBASE, POTHOLES_GRAVEL, POTHOLES_RUBBLE, POTHOLES_PILLAR,
+            POTHOLES_ROOF, POTHOLES_OBELISK, POTHOLES_OBELISK_INNER, POTHOLES_LAMP);
+
+    private static Block stone(String name, MapColor color) {
+        return register(name, Block::new, indestructible(color, SoundType.STONE));
+    }
+
     /** Damp, stained concrete lining the shafts of the pitfalls. */
     public static final Block PITFALL_WALL = register("pitfall_wall", Block::new,
             indestructible(MapColor.COLOR_GRAY, SoundType.STONE));
@@ -449,6 +483,7 @@ public final class BackroomsMod implements ModInitializer {
                     net.lal.backrooms.mill.MillItems.MOMOS_BELL, net.lal.backrooms.mill.MillItems.WALL_CHALK,
                     net.lal.backrooms.mill.MillItems.LOST_COMPASS, net.lal.backrooms.sanity.SanityItems.ALMOND_WATER,
                     net.lal.backrooms.sanity.SanityItems.CRACKERS)) output.accept(item);
+            for (Block b : POTHOLES_BLOCKS) output.accept(b.asItem());
             for (Block b : MILL_CORRUGATED) output.accept(b.asItem());
             for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
             for (Block b : MACHINES.values()) output.accept(b.asItem());
