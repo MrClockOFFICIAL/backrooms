@@ -145,6 +145,12 @@ public class MomoEntity extends AbstractMomo {
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        // a ward candle burning near: she won't stay
+        if (!vanished && tickCount % 20 == 0 && net.lal.backrooms.mill.WardCandleBlock.wardNear(level, blockPosition())) {
+            outcome = "warded";
+            vanishNow();
+            return;
+        }
         if (!vanished) brain.tick();
     }
 

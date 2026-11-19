@@ -247,6 +247,11 @@ public final class BackroomsMod implements ModInitializer {
     /** Graffiti decals: a hundred pieces of all sizes, sprayed over whatever wall is behind. */
     public static final Block GRAFFITI_DECAL = register("graffiti_decal", net.lal.backrooms.mill.GraffitiDecalBlock::new,
             indestructible(MapColor.NONE, SoundType.STONE).noOcclusion().noCollision());
+    /** A rusted steel chest with something useful inside; and the rare ward candle, which keeps Momo away. */
+    public static final Block RUSTED_CHEST = register("mill_rusted_chest", net.lal.backrooms.mill.RustedChestBlock::new,
+            indestructible(MapColor.COLOR_BROWN, SoundType.METAL).noOcclusion());
+    public static final Block WARD_CANDLE = register("ward_candle", net.lal.backrooms.mill.WardCandleBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3f).sound(SoundType.CANDLE).noOcclusion().lightLevel(s -> 12));
     public static final Block GUARD_RAIL = register("mill_guard_rail", net.lal.backrooms.mill.GuardRailBlock::new,
             indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
     public static final List<Block> MILL_CORRUGATED = java.util.stream.IntStream.range(0, 3)
@@ -353,6 +358,7 @@ public final class BackroomsMod implements ModInitializer {
     public void onInitialize() {
         // Momo: config first (her attributes come from it), then sounds, entities, spawner, commands
         LevelSounds.init();
+        net.lal.backrooms.mill.MillItems.init();
         MomoConfig.load();
         MomoSounds.init();
         MomoEntities.init();
@@ -383,7 +389,9 @@ public final class BackroomsMod implements ModInitializer {
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
             for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
                     MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT, YELLOW_PIPE, MILL_CONCRETE_BASE, MILL_CONCRETE_TOP, MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,
-                    FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP, MILL_CONCRETE_STAIRS, STAIR_RAIL, GUARD_RAIL, GRAFFITI_DECAL)) output.accept(b.asItem());
+                    FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP, MILL_CONCRETE_STAIRS, STAIR_RAIL, GUARD_RAIL, GRAFFITI_DECAL, RUSTED_CHEST, WARD_CANDLE)) output.accept(b.asItem());
+            for (var item : List.of(net.lal.backrooms.mill.MillItems.OLD_BREAD, net.lal.backrooms.mill.MillItems.CANNED_PEACHES,
+                    net.lal.backrooms.mill.MillItems.OLD_MEDICINE, net.lal.backrooms.mill.MillItems.RESPIRATOR)) output.accept(item);
             for (Block b : MILL_CORRUGATED) output.accept(b.asItem());
             for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
             for (Block b : MACHINES.values()) output.accept(b.asItem());

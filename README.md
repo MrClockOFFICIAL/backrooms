@@ -463,13 +463,13 @@ wall caves in to a low **crawl hole**, and the mill is built out of sight (about
 above). Right-click the hole to crawl through (a moment of darkness and gravel, then you're
 inside); the hole inside the mill's west wall takes you back to where you were standing.
 
-- **10 floors**, 60 x 96 blocks each: brick and concrete walls with a dark kick plate along
+- **10 floors**, 150 x 125 blocks each: brick and concrete walls with a dark kick plate along
   the bottom and a painted band along the top, a grid of concrete columns and beams, plank
   upper floors with holes in them, stairs zig-zagging up the south-east corner behind yellow
   pipe railings, and two wooden bucket-elevator legs running up through floors 5 to 10.
   Doorways are trimmed with yellow-painted steel posts and a header.
-- **Floors 1-4: hallways and rooms.** Two spine corridors with five cross corridors, pipes along their
-  ceilings, and 130-odd rooms off them: pipe stores (shelves of pipe fittings, pipe racks,
+- **Floors 1-4: hallways and rooms.** Six spine corridors and seven cross corridors, pipes along their
+  ceilings, and over 600 rooms off them: pipe stores (shelves of pipe fittings, pipe racks,
   drums), tool rooms, general stores, electrical rooms, **utility rooms** (cold boilers,
   tanks, seized valves, risers), **control rooms** (control desks, chairs, lever switches,
   start/stop stations), a workshop, and the **offices** (the whole west side of floor 2:
@@ -486,12 +486,12 @@ inside); the hole inside the mill's west wall takes you back to where you were s
   sides of every flight (they run up into the guard rail round the opening at the top),
   pipes running up the walls, and the walls covered in bubble-letter throw-ups (all
   made-up words) and sheets of tagged corrugated metal.
-- **Two stairwells.** Besides the one in the south-east corner, a second stairwell runs the
-  whole height of the mill in the north-west corner (same concrete flights and yellow
-  handrails, the posts running up to the rail). Its landings each have a sliding door, and
-  these always open, onto a hallway: the corridors on floors 1-4; on the open upper floors
-  a walled hallway out to the hall, with a room off it.
-- **Sliding doors on the stairs.** Every landing has a big corrugated sliding door, covered
+- **Four stairwells, one in the middle of each side**, running the whole height of the mill:
+  concrete flights with yellow handrails up into the guard rail round each opening. Each
+  landing has two sliding doors: one onto a hallway (these always open: on floors 1-4 a
+  corridor runs from it to the rest, on the open floors above a walled hallway leads out to
+  the hall), and one into the area beside the stairwell (below).
+- **Sliding doors into the areas.** Every landing has a big corrugated sliding door, covered
   in (made-up) graffiti, hanging from a rail in front of a doorway into an area off the
   stairs. Doors come in four sheets: bare rusted metal (about a third of them) or one of
   three coats of graffiti. Right-click it and it grinds along its rail, or doesn't: about **3 in 10 are rusted
@@ -519,6 +519,16 @@ inside); the hole inside the mill's west wall takes you back to where you were s
   TOO QUIET, COUNT THE FLOORS, NO WAY OUT...). Made by `tools/make_graffiti.py`; every piece:
 
   ![](samples/graffiti_all.jpg)
+- **Rusted chests**, a couple of hundred of them, against the walls of rooms and halls (more
+  in the asbestos areas). Pry one open, once, and whatever's inside tumbles out:
+  - **Old Bread** (stale, but it fills you up) and **Canned Peaches** (better than you'd think).
+  - **Old Medicine**: a brown bottle of something bitter; drinking it cures Fisher Mill's Disease.
+  - **Dust Respirator**: wear it on your head and the asbestos can't get you; it slowly wears out.
+  - Torches, iron nuggets, string, paper.
+  - Rarely (about one chest in 25), a **Ward Candle**: a fat yellowed candle in an iron dish.
+    Place it and it burns; **Momo won't appear within 10 blocks of it, and if she comes that
+    close she's simply gone.** It can be picked back up.
+  ![](samples/153_mill_chest_and_ward_candle.jpg)
 - Only Momo comes here (about 1.35x as likely as in Level 0). The Bacteria never spawn here.
 - The test walks six mills from the crawl hole: every floor reachable, and nearly all of
   each floor; opens every door, checks the rusted ones won't, and stands in an asbestos area

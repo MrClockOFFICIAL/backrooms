@@ -160,6 +160,8 @@ public final class MomoSpawner {
         }
         if (!goodSpot(player, at, cfg) && net.lal.backrooms.mill.FisherMills.inMill(level, player)) at = millSpot(level, player, r);
         if (!goodSpot(player, at, cfg)) return null;
+        // never anywhere near a ward candle, nor near anyone sheltering by one
+        if (net.lal.backrooms.mill.WardCandleBlock.wardNear(level, at) || net.lal.backrooms.mill.WardCandleBlock.wardNear(level, player.blockPosition())) return null;
         Vec3 pos = Vec3.atBottomCenterOf(at);
 
         MomoEntity momo = MomoEntities.MOMO.create(level, EntitySpawnReason.EVENT);

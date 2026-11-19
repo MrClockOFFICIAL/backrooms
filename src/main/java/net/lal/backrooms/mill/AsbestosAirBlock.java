@@ -44,6 +44,11 @@ public class AsbestosAirBlock extends Block {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effects, boolean precise) {
         if (level.isClientSide() || !(entity instanceof ServerPlayer player) || player.isCreative() || player.isSpectator()) return;
+        var mask = player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
+        if (mask.is(MillItems.RESPIRATOR)) {                                   // the respirator keeps it out, and slowly clogs
+            if (player.tickCount % 40 == 0) mask.hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.HEAD);
+            return;
+        }
         MobEffectInstance cur = player.getEffect(BackroomsMod.FISHER_MILLS_DISEASE);
         if (cur == null) player.sendOverlayMessage(Component.literal("The air is full of white fibres. Your chest tightens..."));
         // top it back up, keeping the 10-second rhythm of the damage
