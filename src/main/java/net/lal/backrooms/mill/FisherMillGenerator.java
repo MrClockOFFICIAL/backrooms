@@ -92,7 +92,7 @@ public final class FisherMillGenerator {
     private int machines, boards, bulbs, rooms, rails, stairTags, decals;
     private final List<Area> areas = new ArrayList<>();
     private final List<StairDoor> stairDoors = new ArrayList<>();
-    private int chests, momolings, posters, closets, generators;
+    private int chests, momolings, posters, closets, generators, shelving;
     private final List<BlockPos> blobs = new ArrayList<>();
     /** Blobs to a muddy basement. */
     public static final int BLOBS = 5;
@@ -792,7 +792,7 @@ public final class FisherMillGenerator {
     }
 
     /** Momo's den, in the muddy basement's south-west corner: inside x DEN_X0..DEN_X1, z DEN_Z0..DEN_Z1, the door in its north wall. */
-    private static final int DEN_X0 = 6, DEN_X1 = 19, DEN_Z0 = D - 17, DEN_Z1 = D - 6, DEN_DOOR_X = 12;
+    private static final int DEN_X0 = 3, DEN_X1 = 24, DEN_Z0 = D - 22, DEN_Z1 = D - 4, DEN_DOOR_X = 12;
 
     private static boolean inDen(int x, int z) {
         return x >= DEN_X0 - 1 && x <= DEN_X1 + 1 && z >= DEN_Z0 - 2 && z <= DEN_Z1 + 1;
@@ -1264,45 +1264,268 @@ public final class FisherMillGenerator {
         hangDoor(b, new int[]{DEN_DOOR_X + 1, dz - 1}, new int[]{DEN_DOOR_X, dz - 1}, new int[]{DEN_DOOR_X - 1, dz - 1},
                 new int[]{DEN_DOOR_X - 2, dz - 1}, Direction.NORTH, false, false, SlidingDoorBlock.DEN_SHEET);
         denDoor = new StairDoor(at(DEN_DOOR_X + 1, b + 1, dz - 1), at(DEN_DOOR_X - 1, b + 1, dz - 1));
-        // shelves crammed with her things, then blood all over the walls
-        for (int x = DEN_X0; x <= DEN_X1; x++)
-            for (int z = DEN_Z0; z <= DEN_Z1; z++)
-                for (Direction d : Direction.Plane.HORIZONTAL) {
-                    int wx = x - d.getStepX(), wz = z - d.getStepZ();
-                    if (!(wx < DEN_X0 || wx > DEN_X1 || wz < DEN_Z0 || wz > DEN_Z1)) continue;
-                    if (get(x, b + 2, z).isAir() && r.nextFloat() < 0.3f)
-                        set(x, b + 2, z, BackroomsMod.MACHINES.get(Kind.WALL_SHELF).defaultBlockState().setValue(MachineBlock.FACING, d));
-                }
-        bleed(b, 70);
-        // the nest at the back, her chest beside it
-        int nx = (DEN_X0 + DEN_X1) / 2 - 1;
-        for (int x = nx; x <= nx + 2; x++)
-            for (int z = DEN_Z1 - 2; z <= DEN_Z1; z++) set(x, b + 1, z, BackroomsMod.MOMO_NEST.defaultBlockState().setValue(PileBlock.VARIANT, r.nextInt(4)));
-        denChest = at(nx + 4, b + 1, DEN_Z1);
-        set(nx + 4, b + 1, DEN_Z1, BackroomsMod.DEN_CHEST.defaultBlockState().setValue(MomoDenChestBlock.FACING, Direction.NORTH));
-        // her hoard, heaped everywhere but the way in
-        for (int x = DEN_X0; x <= DEN_X1; x++)
-            for (int z = DEN_Z0; z <= DEN_Z1; z++) {
-                if (Math.abs(x - DEN_DOOR_X - 0.5) < 1.6 && z < DEN_Z1 - 2) continue;              // a path in
-                if (!get(x, b + 1, z).isAir() || r.nextFloat() > 0.42f) continue;
-                set(x, b + 1, z, BackroomsMod.MOMO_HOARD.defaultBlockState().setValue(PileBlock.VARIANT, r.nextInt(4)));
+
+        // its shape: not a box. The walls wander in and out, a corner is cut off in steps, lumps of wall
+        // stand about inside, and the ceiling hangs low in places. Kept in local coordinates, 0..dw-1 x 0..dd-1.
+        int dw = DEN_X1 - DEN_X0 + 1, dd = DEN_Z1 - DEN_Z0 + 1;
+        int ex = DEN_DOOR_X - DEN_X0;                                    // the way in, at the north wall
+        boolean[][] solid = null;
+        int[][] dist = null;
+        int[] spot = null;
+        for (int attempt = 0; attempt < 60; attempt++) {
+            solid = attempt < 59 ? denShape(dw, dd, ex) : new boolean[dw][dd];     // (a plain box, if nothing works out)
+            dist = denDistances(solid, dw, dd, ex);
+            int reached = 0;
+            for (int x = 0; x < dw; x++) for (int z = 0; z < dd; z++) if (!solid[x][z]) { if (dist[x][z] >= 0) reached++; else solid[x][z] = true; }  // fill in cut-off bits
+            if (reached < dw * dd * 0.45) continue;
+            spot = denNestSpot(solid, dist, dw, dd);
+            if (spot != null) break;
+        }
+        int[][] low = new int[dw][dd];                                   // ceiling hanging down this many blocks
+        for (int k = 0, n = 3 + r.nextInt(3); k < n; k++) {
+            int x0 = r.nextInt(dw - 3), z0 = 3 + r.nextInt(dd - 5), sw = 2 + r.nextInt(5), sd = 2 + r.nextInt(4), depth = 1 + r.nextInt(3);
+            for (int x = x0; x < Math.min(dw, x0 + sw); x++) for (int z = z0; z < Math.min(dd, z0 + sd); z++) low[x][z] = Math.max(low[x][z], depth);
+        }
+        for (int x = 0; x < dw; x++)
+            for (int z = 0; z < dd; z++) {
+                int wx = DEN_X0 + x, wz = DEN_Z0 + z;
+                if (solid[x][z]) for (int dy = 1; dy < FH; dy++) set(wx, b + dy, wz, r.nextFloat() < 0.3f ? dampBrick() : dampConcrete());
+                else for (int dy = FH - low[x][z]; dy < FH; dy++) set(wx, b + dy, wz, dampConcrete());
             }
-        set((DEN_X0 + DEN_X1) / 2, b + FH - 1, (DEN_Z0 + DEN_Z1) / 2, BackroomsMod.INDUSTRIAL_LAMP.defaultBlockState().setValue(IndustrialLampBlock.LIT, true));
+
+        // the nest in the deepest part, furthest from the door; her chest beside it
+        int bx = spot[0], bz = spot[1], cx = spot[2], cz = spot[3];
+        Direction chestFace = Direction.from2DDataValue(spot[4]);
+        boolean[][] keep = new boolean[dw][dd];                          // the nest, the chest and the way to them: nothing else goes here
+        for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) {
+            keep[bx + i][bz + j] = true;
+            set(DEN_X0 + bx + i, b + 1, DEN_Z0 + bz + j, BackroomsMod.MOMO_NEST.defaultBlockState().setValue(PileBlock.VARIANT, r.nextInt(4)));
+        }
+        denChest = at(DEN_X0 + cx, b + 1, DEN_Z0 + cz);
+        set(DEN_X0 + cx, b + 1, DEN_Z0 + cz, BackroomsMod.DEN_CHEST.defaultBlockState().setValue(MomoDenChestBlock.FACING, chestFace));
+        // keep the way from the door to the chest clear (and a cell either side of it)
+        keep[cx][cz] = true;
+        for (int x = cx + chestFace.getStepX(), z = cz + chestFace.getStepZ(); dist[x][z] > 0; ) {
+            for (int a = -1; a <= 1; a++) for (int c = -1; c <= 1; c++) if (x + a >= 0 && z + c >= 0 && x + a < dw && z + c < dd) keep[x + a][z + c] = true;
+            int nx = x, nz = z;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                int fx = x + d.getStepX(), fz = z + d.getStepZ();
+                if (fx >= 0 && fz >= 0 && fx < dw && fz < dd && dist[fx][fz] >= 0 && dist[fx][fz] < dist[nx][nz]) { nx = fx; nz = fz; }
+            }
+            if (nx == x && nz == z) break;
+            x = nx;
+            z = nz;
+        }
+        for (int a = -1; a <= 2; a++) for (int c = 0; c <= 1; c++) if (ex + a >= 0 && ex + a < dw) keep[ex + a][c] = true;     // just inside the door
+
+        // pipes: runs across the ceiling, and up the walls
+        BlockState pipeX = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
+        BlockState pipeZ = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
+        BlockState pipeY = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        for (int k = 0; k < 3; k++) {
+            int zz = 1 + r.nextInt(dd - 2);
+            for (int x = 0; x < dw; x++) if (get(DEN_X0 + x, b + FH - 1, DEN_Z0 + zz).isAir()) set(DEN_X0 + x, b + FH - 1, DEN_Z0 + zz, pipeX);
+        }
+        for (int k = 0; k < 2; k++) {
+            int xx = 1 + r.nextInt(dw - 2), y = b + FH - 1 - (k == 0 ? 0 : 1);
+            for (int z = 0; z < dd; z++) if (get(DEN_X0 + xx, y, DEN_Z0 + z).isAir()) set(DEN_X0 + xx, y, DEN_Z0 + z, pipeZ);
+        }
+        for (int t = 0, made = 0; t < 400 && made < 9; t++) {
+            int x = r.nextInt(dw), z = r.nextInt(dd);
+            if (solid[x][z] || keep[x][z] || denWallDir(solid, dw, dd, x, z) == null) continue;
+            for (int dy = 1; dy < FH; dy++) if (get(DEN_X0 + x, b + dy, DEN_Z0 + z).isAir()) set(DEN_X0 + x, b + dy, DEN_Z0 + z, pipeY);
+            keep[x][z] = true;
+            made++;
+        }
+
+        // steel shelving units against the walls, mostly crammed with her things
+        for (int t = 0, made = 0; t < 600 && made < 6; t++) {
+            int x = r.nextInt(dw), z = r.nextInt(dd);
+            Direction out = denWallDir(solid, dw, dd, x, z);
+            if (out == null || solid[x][z] || keep[x][z]) continue;
+            Direction right = out.getCounterClockWise();
+            int x2 = x + right.getStepX(), z2 = z + right.getStepZ();
+            if (x2 < 0 || z2 < 0 || x2 >= dw || z2 >= dd || solid[x2][z2] || keep[x2][z2] || denWallDir(solid, dw, dd, x2, z2) != out) continue;
+            boolean free = true;
+            for (int[] c : new int[][]{{x, z}, {x2, z2}}) for (int dy = 1; dy <= 2; dy++) free &= get(DEN_X0 + c[0], b + dy, DEN_Z0 + c[1]).isAir();
+            if (!free) continue;
+            int load = r.nextFloat() < 0.7f ? 2 : 1;
+            BlockPos bl = at(DEN_X0 + x, b + 1, DEN_Z0 + z);
+            for (int p = 0; p < 4; p++)
+                level.setBlock(SteelShelvingBlock.partPos(bl, out, p), BackroomsMod.STEEL_SHELVING.defaultBlockState()
+                        .setValue(SteelShelvingBlock.FACING, out).setValue(SteelShelvingBlock.PART, p).setValue(SteelShelvingBlock.LOAD, load), Block.UPDATE_CLIENTS);
+            keep[x][z] = keep[x2][z2] = true;
+            shelving++;
+            made++;
+        }
+        // little wall shelves crammed with her things
+        for (int x = 0; x < dw; x++)
+            for (int z = 0; z < dd; z++) {
+                Direction out = denWallDir(solid, dw, dd, x, z);
+                if (out == null || solid[x][z] || r.nextFloat() > 0.22f || !get(DEN_X0 + x, b + 3, DEN_Z0 + z).isAir()) continue;
+                set(DEN_X0 + x, b + 3, DEN_Z0 + z, BackroomsMod.MACHINES.get(Kind.WALL_SHELF).defaultBlockState().setValue(MachineBlock.FACING, out));
+            }
+        bleed(b, 110);
+        // clutter: her hoard heaped everywhere, crates (some stacked), drums, sacks, broken chairs, debris
+        Kind[] junk = {Kind.CRATE, Kind.CRATE, Kind.DRUM, Kind.SACKS, Kind.CHAIR, Kind.FILING_CABINET, Kind.CRATE};
+        BlockState debris = BackroomsMod.MILL_DEBRIS.defaultBlockState();
+        for (int x = 0; x < dw; x++)
+            for (int z = 0; z < dd; z++) {
+                int wx = DEN_X0 + x, wz = DEN_Z0 + z;
+                if (solid[x][z] || !get(wx, b + 1, wz).isAir()) continue;
+                if (keep[x][z]) { if (r.nextFloat() < 0.15f) set(wx, b + 1, wz, debris); continue; }
+                float t = r.nextFloat();
+                if (t < 0.55f) set(wx, b + 1, wz, BackroomsMod.MOMO_HOARD.defaultBlockState().setValue(PileBlock.VARIANT, r.nextInt(4)));
+                else if (t < 0.68f) {
+                    Kind k = junk[r.nextInt(junk.length)];
+                    set(wx, b + 1, wz, BackroomsMod.MACHINES.get(k).defaultBlockState().setValue(MachineBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r)));
+                    if (k == Kind.CRATE && r.nextFloat() < 0.5f && get(wx, b + 2, wz).isAir())
+                        set(wx, b + 2, wz, BackroomsMod.MACHINES.get(Kind.CRATE).defaultBlockState().setValue(MachineBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r)));
+                } else if (t < 0.78f) set(wx, b + 1, wz, debris);
+            }
+        // one lamp, near the middle, under open ceiling
+        for (int rad = 0; rad < 10; rad++) {
+            boolean done = false;
+            for (int x = dw / 2 - rad; x <= dw / 2 + rad && !done; x++)
+                for (int z = dd / 2 - rad; z <= dd / 2 + rad && !done; z++) {
+                    if (x < 0 || z < 0 || x >= dw || z >= dd || solid[x][z] || low[x][z] > 0) continue;
+                    if (!get(DEN_X0 + x, b + FH - 1, DEN_Z0 + z).isAir() && !get(DEN_X0 + x, b + FH - 1, DEN_Z0 + z).is(BackroomsMod.RUSTED_PIPE)) continue;
+                    set(DEN_X0 + x, b + FH - 1, DEN_Z0 + z, BackroomsMod.INDUSTRIAL_LAMP.defaultBlockState().setValue(IndustrialLampBlock.LIT, true));
+                    done = true;
+                }
+            if (done) break;
+        }
         // her young
         int n = 6 + r.nextInt(4);
-        for (int k = 0, tries = 0; k < n && tries < 200; tries++) {
-            int x = DEN_X0 + r.nextInt(DEN_X1 - DEN_X0 + 1), z = DEN_Z0 + r.nextInt(DEN_Z1 - DEN_Z0 + 1);
-            BlockPos at = at(x, b + 1, z);
+        for (int k = 0, tries = 0; k < n && tries < 400; tries++) {
+            int x = r.nextInt(dw), z = r.nextInt(dd);
+            if (solid[x][z]) continue;
+            BlockPos at = at(DEN_X0 + x, b + 1, DEN_Z0 + z);
             if (!level.getBlockState(at.above()).isAir()) continue;
+            BlockState here = level.getBlockState(at);
+            if (!(here.isAir() || here.is(BackroomsMod.MOMO_HOARD) || here.is(BackroomsMod.MILL_DEBRIS))) continue;
             MomolingEntity m = net.lal.backrooms.momo.MomoEntities.MOMOLING.create(level, net.minecraft.world.entity.EntitySpawnReason.STRUCTURE);
             if (m == null) break;
             m.setHeightBlocks(0.25 + r.nextDouble() * 0.5);
-            m.snapTo(at.getX() + 0.5, at.getY() + (level.getBlockState(at).isAir() ? 0 : 0.4), at.getZ() + 0.5, r.nextFloat() * 360, 0);
+            m.snapTo(at.getX() + 0.5, at.getY() + (here.isAir() ? 0 : 0.4), at.getZ() + 0.5, r.nextFloat() * 360, 0);
             m.setPersistenceRequired();
             level.addFreshEntity(m);
             momolings++;
             k++;
         }
+    }
+
+    /**
+     * The den's shape, in local cells (true = wall): the walls wander in and out by up to three
+     * blocks (with the odd alcove), one or two corners cut off in steps, and lumps of wall
+     * standing about inside. The way in (at the north wall, around {@code ex}) is left clear.
+     */
+    private boolean[][] denShape(int dw, int dd, int ex) {
+        boolean[][] s = new boolean[dw][dd];
+        // the four walls, each a wandering depth
+        for (int side = 0; side < 4; side++) {
+            int len = side % 2 == 0 ? dw : dd, depth = r.nextInt(2);
+            for (int i = 0; i < len; i++) {
+                float t = r.nextFloat();
+                if (t < 0.18f) depth = Math.min(3, depth + 1);
+                else if (t < 0.36f) depth = Math.max(0, depth - 1);
+                else if (t < 0.4f) depth = 0;                              // an alcove
+                for (int k = 0; k < depth; k++) {
+                    int x, z;
+                    switch (side) {
+                        case 0 -> { x = i; z = k; }                       // north
+                        case 1 -> { x = dw - 1 - k; z = i; }              // east
+                        case 2 -> { x = i; z = dd - 1 - k; }              // south
+                        default -> { x = k; z = i; }                      // west
+                    }
+                    if (side == 0 && Math.abs(i - ex - 0.5) < 3.5) continue;   // the way in
+                    s[x][z] = true;
+                }
+            }
+        }
+        // a corner or two cut off in steps
+        for (int k = 0, n = 1 + r.nextInt(2); k < n; k++) {
+            int c = 1 + r.nextInt(3), size = 4 + r.nextInt(4);            // not the north-west/north-east by the door at random: any but 0
+            for (int i = 0; i < size; i++)
+                for (int j = 0; j < size - i; j++) {
+                    int x = (c == 1 || c == 2) ? dw - 1 - i : i, z = (c >= 2) ? dd - 1 - j : j;
+                    if (z <= 2 && Math.abs(x - ex - 0.5) < 4.5) continue;
+                    s[x][z] = true;
+                }
+        }
+        // lumps of wall standing about inside: blocks, L shapes, odd spurs
+        for (int k = 0, n = 2 + r.nextInt(3); k < n; k++) {
+            int x0 = 3 + r.nextInt(dw - 7), z0 = 4 + r.nextInt(dd - 8), a = 1 + r.nextInt(3), c = 1 + r.nextInt(3);
+            for (int x = x0; x < x0 + a; x++) for (int z = z0; z < z0 + c; z++) s[x][z] = true;
+            if (r.nextBoolean()) {                                         // and a spur off it
+                int len = 2 + r.nextInt(3);
+                boolean along = r.nextBoolean();
+                for (int i = 0; i < len; i++) {
+                    int x = along ? x0 + a + i : x0, z = along ? z0 : z0 + c + i;
+                    if (x < dw - 1 && z < dd - 1) s[x][z] = true;
+                }
+            }
+        }
+        return s;
+    }
+
+    /** {nest x, nest z, chest x, chest z, chest facing} in the den's local cells: the reachable 3 x 3 furthest from the door, the chest beside it facing back the way in; or null. */
+    private static int[] denNestSpot(boolean[][] solid, int[][] dist, int dw, int dd) {
+        int bx = -1, bz = -1, best = -1;
+        for (int x = 0; x + 2 < dw; x++)
+            for (int z = 0; z + 2 < dd; z++) {
+                boolean ok = true;
+                int far = Integer.MAX_VALUE;
+                for (int i = 0; i < 3 && ok; i++)
+                    for (int j = 0; j < 3 && ok; j++) {
+                        ok = !solid[x + i][z + j] && dist[x + i][z + j] >= 0;
+                        if (ok) far = Math.min(far, dist[x + i][z + j]);
+                    }
+                if (ok && far > best) { best = far; bx = x; bz = z; }
+            }
+        if (bx < 0) return null;
+        int cx = -1, cz = -1, face = 0, cBest = -1;
+        for (int i = -1; i <= 3; i++)
+            for (int j = -1; j <= 3; j++) {
+                if (i >= 0 && i < 3 && j >= 0 && j < 3) continue;
+                if (Math.abs(i - 1) == 2 && Math.abs(j - 1) == 2) continue;
+                int x = bx + i, z = bz + j;
+                if (x < 0 || z < 0 || x >= dw || z >= dd || solid[x][z] || dist[x][z] < 0) continue;
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    int fx = x + d.getStepX(), fz = z + d.getStepZ();
+                    if (fx < 0 || fz < 0 || fx >= dw || fz >= dd || solid[fx][fz] || dist[fx][fz] < 0 || dist[fx][fz] >= dist[x][z]) continue;
+                    if (fx >= bx && fx < bx + 3 && fz >= bz && fz < bz + 3) continue;          // not facing into the nest
+                    if (dist[x][z] > cBest) { cBest = dist[x][z]; cx = x; cz = z; face = d.get2DDataValue(); }
+                }
+            }
+        return cx < 0 ? null : new int[]{bx, bz, cx, cz, face};
+    }
+
+    /** Steps from just inside the den's door to each open cell (-1: can't get there). */
+    private static int[][] denDistances(boolean[][] solid, int dw, int dd, int ex) {
+        int[][] dist = new int[dw][dd];
+        for (int[] row : dist) java.util.Arrays.fill(row, -1);
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        for (int x = ex; x <= ex + 1; x++) if (!solid[x][0]) { dist[x][0] = 0; q.add(new int[]{x, 0}); }
+        while (!q.isEmpty()) {
+            int[] c = q.poll();
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                int x = c[0] + d.getStepX(), z = c[1] + d.getStepZ();
+                if (x < 0 || z < 0 || x >= dw || z >= dd || solid[x][z] || dist[x][z] >= 0) continue;
+                dist[x][z] = dist[c[0]][c[1]] + 1;
+                q.add(new int[]{x, z});
+            }
+        }
+        return dist;
+    }
+
+    /** If an open den cell has wall right behind it, the way out from that wall. */
+    private static Direction denWallDir(boolean[][] solid, int dw, int dd, int x, int z) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            int wx = x - d.getStepX(), wz = z - d.getStepZ();
+            if (wx < 0 || wz < 0 || wx >= dw || wz >= dd || solid[wx][wz]) return d;
+        }
+        return null;
     }
 
     /** Blood stains placed so far, by stain: {x, y, z}. */
@@ -1339,9 +1562,10 @@ public final class FisherMillGenerator {
                     boolean own = c >= 0 && c < pw;
                     if (cx < DEN_X0 || cz < DEN_Z0 || cx > DEN_X1 || cz > DEN_Z1) { ok = false; break; }
                     BlockPos behind = at(cx - out.getStepX(), y, cz - out.getStepZ());
-                    int bx = cx - out.getStepX(), bz = cz - out.getStepZ();
-                    boolean denWall = bx < DEN_X0 || bx > DEN_X1 || bz < DEN_Z0 || bz > DEN_Z1;          // on the den's own walls
-                    ok = denWall && level.getBlockState(behind).isSolidRender() && (!own || get(cx, y, cz).isAir());
+                    BlockState wall = level.getBlockState(behind);
+                    boolean masonry = wall.is(BackroomsMod.MILL_CONCRETE) || wall.is(BackroomsMod.MILL_BRICK)
+                            || wall.is(BackroomsMod.MILL_MOSSY_CONCRETE) || wall.is(BackroomsMod.MILL_MOSSY_BRICK);
+                    ok = masonry && (!own || get(cx, y, cz).isAir());
                 }
             if (!ok) continue;
             for (int c = 0; c < pw; c++)

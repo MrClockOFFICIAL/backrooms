@@ -233,5 +233,6 @@
  "subtitles.backrooms.slime_walker.ambient": "Something groans, deep and wet",
  "subtitles.backrooms.slime_walker.hurt": "Something groans in pain",
  "subtitles.backrooms.slime_walker.death": "A long groan, collapsing into slime",
- "subtitles.backrooms.slime_walker.step": "Slow, sludgy footsteps"
+ "subtitles.backrooms.slime_walker.step": "Slow, sludgy footsteps",
+ "block.backrooms.mill_steel_shelving": "Steel Shelving"
 }
