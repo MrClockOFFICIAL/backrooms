@@ -152,4 +152,56 @@ for name in ("basement_wall", "basement_wall_stained", "basement_floor", "baseme
             variants.append(m)
     with open(R + f"blockstates/{name}.json", "w") as fh:
         json.dump({"variants": {"": variants}}, fh, indent=1)
+
+# ------------------------------------------------------------------ puddles
+def puddle():
+    """A puddle film, 256 across: dark, still water with soft edges, a faint reflection of the
+    ceiling, a few slow ripple rings and a damp darker rim. Its outline is irregular in the middle
+    of the block but shared at the edges with every other variant, so puddles side by side run
+    into one another instead of stopping at the block's edge."""
+    # a pool somewhere off-centre, its outline wobbled by noise, always clear of the block's edges
+    cx, cy = N / 2 + rng.integers(-30, 31), N / 2 + rng.integers(-30, 31)
+    rx, ry = rng.integers(55, 95), rng.integers(45, 85)
+    r0 = np.hypot((XX - cx) / rx, (YY - cy) / ry)
+    shape = 1 - r0 + (tile_noise(4, 3) - 0.5) * 0.7
+    if rng.random() < 0.6:                                               # often a smaller pool beside it
+        sx, sy, sr = cx + rng.integers(-70, 71), cy + rng.integers(-70, 71), rng.integers(20, 40)
+        shape = np.maximum(shape, 1 - np.hypot(XX - sx, YY - sy) / sr + (tile_noise(6, 2) - 0.5) * 0.5)
+    fade = np.clip(np.minimum(np.minimum(XX, N - 1 - XX), np.minimum(YY, N - 1 - YY)) / 22.0, 0, 1)
+    shape = shape * fade - (1 - fade) * 0.5
+    cover = np.clip((shape - 0.0) / 0.12, 0, 1)                          # soft edge
+    shape = shape + 0.42
+    a = np.zeros((N, N, 4))
+    depth = np.clip((shape - 0.42) / 0.35, 0, 1)
+    base = np.array([34, 36, 32]) * (1 - depth[..., None]) + np.array([22, 28, 30]) * depth[..., None]
+    sheen = tile_noise(2, 2)                                              # a broad, dull reflection
+    col = base + (sheen[..., None] - 0.5) * np.array([40, 44, 48]) * depth[..., None]
+    for _ in range(rng.integers(1, 4)):                                   # ripples, where it drips from above
+        cx, cy, r = rng.integers(50, N - 50), rng.integers(50, N - 50), rng.integers(8, 30)
+        d = wrapped_dist(cx, cy)
+        for k in range(3):
+            ring = np.abs(d - r - k * 9) < 1.2
+            col[ring] += 22 - k * 6
+    glint = (rng.random((N, N)) < 0.0003) & (depth > 0.3)               # the odd speck of light on the surface
+    col[glint] = (150, 156, 160)
+    rim = (cover > 0) & (cover < 0.6)
+    col[rim] *= 0.7
+    a[..., :3] = col
+    a[..., 3] = cover * 200 + (cover > 0) * 30                          # see-through, but not much
+    a[..., 3] = np.clip(a[..., 3], 0, 230)
+    return a
+
+
+pud_variants = []
+for v in range(4):
+    suffix = "" if v == 0 else f"_{v}"
+    Image.fromarray(np.clip(puddle(), 0, 255).astype(np.uint8), "RGBA").save(B + "basement_puddle" + suffix + ".png")
+    with open(R + f"models/block/basement_puddle{suffix}.json", "w") as fh:
+        json.dump({"parent": "minecraft:block/block", "ambientocclusion": False,
+                   "textures": {"p": f"backrooms:block/basement_puddle{suffix}", "particle": f"backrooms:block/basement_puddle{suffix}"},
+                   "elements": [{"from": [0, 0, 0], "to": [16, 0.25, 16], "faces": {"up": {"texture": "#p"}, "down": {"texture": "#p"}}}]}, fh, indent=1)
+    pud_variants.append({"model": f"backrooms:block/basement_puddle{suffix}"})
+with open(R + "blockstates/basement_puddle.json", "w") as fh:
+    json.dump({"variants": {"": pud_variants}}, fh, indent=1)
+
 print(f"basement: grimy Level 0, {VARIANTS} variants of each block, all tiling")

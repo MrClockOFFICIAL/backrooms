@@ -173,10 +173,14 @@ public final class Level0Basement {
                 set(level, p, pipe, flags);
             }
         }
-        // puddles, in patches
+        // puddles, here and there, never two side by side (each is a pool of its own)
         for (int x = 1; x < S - 1; x++)
             for (int z = 1; z < S - 1; z++)
-                if (P.airTop[x][z] >= 2 && noise(seed + 3, x / 2, z / 2) < 0.07f)
+                if (P.airTop[x][z] >= 2 && noise(seed + 3, x, z) < 0.025f
+                        && !level.getBlockState(p.set(ox + x - 1, B + 1, oz + z)).is(BackroomsMod.BASEMENT_PUDDLE)
+                        && !level.getBlockState(p.set(ox + x, B + 1, oz + z - 1)).is(BackroomsMod.BASEMENT_PUDDLE)
+                        && !level.getBlockState(p.set(ox + x - 1, B + 1, oz + z - 1)).is(BackroomsMod.BASEMENT_PUDDLE)
+                        && !level.getBlockState(p.set(ox + x + 1, B + 1, oz + z - 1)).is(BackroomsMod.BASEMENT_PUDDLE))
                     set(level, p.set(ox + x, B + 1, oz + z), BackroomsMod.BASEMENT_PUDDLE.defaultBlockState(), flags);
         // boilers, tanks, valves, drums and crates against the walls of the rooms, and the odd supply box
         MachineBlock.Kind[] junk = {MachineBlock.Kind.BOILER, MachineBlock.Kind.BOILER, MachineBlock.Kind.TANK, MachineBlock.Kind.TANK,
