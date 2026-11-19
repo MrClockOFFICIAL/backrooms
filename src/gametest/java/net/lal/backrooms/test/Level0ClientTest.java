@@ -366,7 +366,7 @@ public class Level0ClientTest implements FabricClientGameTest {
         BlockPos cam = null;
         for (int r = 0; r < 20 && cam == null; r++)
             for (int[] c : new int[][]{{d.x0() + 1 + r, d.z0() + 1 + r}, {d.x1() - 1 - r, d.z1() - 1 - r}, {d.x0() + 1 + r, d.z1() - 1 - r}, {d.x1() - 1 - r, d.z0() + 1 + r}})
-                if (L.airTop[c[0]][c[1]] >= 3 && L.extras.stream().noneMatch(e -> e[0] == c[0] && e[2] == c[2])) { cam = L.origin.offset(c[0], 1, c[1]); break; }
+                if (L.airTop[c[0]][c[1]] >= 3 && L.extras.stream().noneMatch(e -> e[0] == c[0] && e[2] == c[1])) { cam = L.origin.offset(c[0], 1, c[1]); break; }
         if (cam == null) cam = L.origin.offset(cx, 1, cz);
         BlockPos at = cam;
         double up = kind == Kind.ATRIUM ? 5 : 1.4;
