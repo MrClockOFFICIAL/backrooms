@@ -496,7 +496,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
                     + "; floors in this square: " + stairInfo[4]);
             check(stairInfo[0] == 2 * BackroomsGenerator.FLOOR_GAP && stairInfo[1] == 2 * BackroomsGenerator.FLOOR_GAP, "the staircase is broken");
             check(stairInfo[2] == 1 && stairInfo[3] == 1, "the staircase doesn't start and end on a floor");
-            check(stairInfo[4] == 2, "the other floor isn't registered");
+            check(stairInfo[4] == 2 + (st.basement != null ? 1 : 0), "the other floor isn't registered");
             int fyLow = lowY + 1;
             BlockPos foot = scol.apply(-2, 0);
             BlockPos topLook = scol.apply(9, 0);
