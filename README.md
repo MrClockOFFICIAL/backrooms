@@ -517,7 +517,11 @@ inside); the hole inside the mill's west wall takes you back to where you were s
   of it fallen on the floor by the doorway, lagged pipes, debris everywhere, and white fibres
   drifting in the air. Breathe it and you catch **Fisher Mill's Disease**: 1 HP (half a
   heart) every 10 seconds, starting straight away, and it lasts 3 minutes after you leave
-  (milk cures it). The other areas are utility rooms, control rooms, offices, stores and so on.
+  (milk cures it). While you have it **your vision shakes**: an uneven wobble that eases in as you catch it,
+  jolts harder each time it hurts you, and settles once you're cured.
+
+  ![](samples/fisher_mills_disease_shake.gif)
+ The other areas are utility rooms, control rooms, offices, stores and so on.
 - Interior only and very dark: about 50 dim bulbs and 70 old enamel industrial lamps (only
   about a third still glowing), every window boarded with indestructible 3-pixel **plywood**.
 - About 3000 pieces of rusted, seized machinery, furniture and junk, 37 kinds, all custom
