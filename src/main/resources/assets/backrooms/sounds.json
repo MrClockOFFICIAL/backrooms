@@ -973,5 +973,112 @@
         "attenuation_distance": 16
       }
     ]
+  },
+  "ambient.backrooms.den": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/den_loop",
+        "volume": 1.0,
+        "stream": true
+      }
+    ]
+  },
+  "ambient.backrooms.den.rustle": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/den_rustle1",
+        "volume": 0.6
+      },
+      {
+        "name": "backrooms:ambience/den_rustle2",
+        "volume": 0.6
+      },
+      {
+        "name": "backrooms:ambience/den_rustle3",
+        "volume": 0.6
+      },
+      {
+        "name": "backrooms:ambience/den_rustle4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.backrooms.den.rustle"
+  },
+  "ambient.backrooms.den.drip": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/den_drip1",
+        "volume": 0.5
+      },
+      {
+        "name": "backrooms:ambience/den_drip2",
+        "volume": 0.5
+      },
+      {
+        "name": "backrooms:ambience/den_drip3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.backrooms.den.drip"
+  },
+  "ambient.backrooms.den.creak": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/den_creak1",
+        "volume": 0.5
+      },
+      {
+        "name": "backrooms:ambience/den_creak2",
+        "volume": 0.5
+      },
+      {
+        "name": "backrooms:ambience/den_creak3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.backrooms.den.creak"
+  },
+  "ambient.backrooms.den.musicbox": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/den_musicbox1",
+        "volume": 0.45
+      },
+      {
+        "name": "backrooms:ambience/den_musicbox2",
+        "volume": 0.45
+      },
+      {
+        "name": "backrooms:ambience/den_musicbox3",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.backrooms.den.musicbox"
+  },
+  "ambient.backrooms.den.hum": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/den_hum1",
+        "volume": 0.35
+      },
+      {
+        "name": "backrooms:ambience/den_hum2",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.backrooms.den.hum"
+  },
+  "ambient.backrooms.den.breath": {
+    "sounds": [
+      {
+        "name": "backrooms:ambience/den_breath1",
+        "volume": 0.55
+      },
+      {
+        "name": "backrooms:ambience/den_breath2",
+        "volume": 0.55
+      }
+    ],
+    "subtitle": "subtitles.backrooms.den.breath"
   }
 }

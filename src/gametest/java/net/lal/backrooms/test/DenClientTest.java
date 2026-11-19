@@ -243,6 +243,21 @@ public class DenClientTest implements FabricClientGameTest {
             if (shelfView != null) { look(ctx, server, shelfView[0].x, shelfView[0].y, shelfView[0].z, shelfView[1]); snap(ctx, sp, "den_steel_shelving"); }
             look(ctx, server, dd.getX() + 9.5, dd.getY(), dd.getZ() + 3.5, new Vec3(dd.getX() - 4, dd.getY() + 1.5, dd.getZ() + 14));
             snap(ctx, sp, "den_shape");
+            // the den's own ambience
+            for (String id : new String[]{"ambient.backrooms.den", "ambient.backrooms.den.rustle", "ambient.backrooms.den.drip", "ambient.backrooms.den.creak",
+                    "ambient.backrooms.den.musicbox", "ambient.backrooms.den.hum", "ambient.backrooms.den.breath"})
+                check(ctx.computeOnClient(mc -> mc.getSoundManager().getSoundEvent(net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", id)) != null),
+                        "sound not loaded: " + id);
+            ctx.waitTicks(25);
+            var inDen = ctx.computeOnClient(mc -> net.lal.backrooms.client.LevelAmbience.current());
+            BlockPos outside = mill.stairwells().getFirst().origin().relative(mill.stairwells().getFirst().in(), 14)
+                    .relative(mill.stairwells().getFirst().across(), 7).atY(b1 + 1);
+            tp(ctx, server, outside.getX() + 0.5, outside.getY(), outside.getZ() + 0.5, 0, 0);
+            ctx.waitTicks(25);
+            var inBasement = ctx.computeOnClient(mc -> net.lal.backrooms.client.LevelAmbience.current());
+            System.out.printf(Locale.ROOT, "[den-test] ambience: in the den -> %s, out in the basement by the stairs -> %s%n", inDen, inBasement);
+            check(inDen == net.lal.backrooms.client.LevelAmbience.Place.DEN, "the den should have its own ambience");
+            check(inBasement != net.lal.backrooms.client.LevelAmbience.Place.DEN, "the den's ambience shouldn't play out in the basement");
             if (!lings.isEmpty()) {
                 // the biggest of them, from a few steps off and then up close
                 MomolingEntity one = lings.stream().max(java.util.Comparator.comparingDouble(e -> e.getBbHeight())).get();

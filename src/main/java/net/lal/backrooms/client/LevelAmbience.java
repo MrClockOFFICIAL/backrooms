@@ -22,17 +22,21 @@ import net.minecraft.world.level.block.state.BlockState;
  * other out, and every so often adds a one-off sound from a random direction: strange
  * distant noises in Level 0, drips and sloshes in the poolrooms. In the Fisher Mill: a
  * near-silent loop of wind and room tone, creaks every so often, something falling now and
- * then, and rarely something worse. Uses the Ambient/Environment
+ * then, and rarely something worse. In Momo's den, its own: a close, airless loop with
+ * something breathing, a fly and the lamp's buzz; her hoard shifting, drips, the shelving
+ * creaking, a music box winding down, faint humming, and a breath right behind you. Uses the Ambient/Environment
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN }
 
-    private static Loop level0, pools, mill;
+    private static Loop level0, pools, mill, den;
     private static Place place = Place.NONE;
     private static int checkTimer, oneShotTimer = 200;
     /** The mill's one-off sounds, each on its own clock: creaks now and then, a bang less often, the creepy ones rarely. */
     private static int creakTimer = 200, bangTimer = 900, creepyTimer = 3000;
+    /** Momo's den's, likewise: the hoard shifting, drips, the shelving, a music box, humming, a breath behind you. */
+    private static int rustleTimer = 120, dripTimer = 60, denCreakTimer = 300, musicTimer = 600, humTimer = 1800, breathTimer = 2400;
 
     private LevelAmbience() {}
 
@@ -44,7 +48,7 @@ public final class LevelAmbience {
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) {
             place = Place.NONE;
-            level0 = pools = mill = null;
+            level0 = pools = mill = den = null;
             return;
         }
         if (--checkTimer <= 0) {
@@ -54,6 +58,22 @@ public final class LevelAmbience {
         level0 = keep(mc, level0, LevelSounds.LEVEL0_LOOP, place == Place.LEVEL0, 0.55f);
         pools = keep(mc, pools, LevelSounds.POOLROOMS_LOOP, place == Place.POOLROOMS, 0.75f);
         mill = keep(mc, mill, LevelSounds.MILL_LOOP, place == Place.MILL, 0.6f);
+        den = keep(mc, den, LevelSounds.DEN_LOOP, place == Place.DEN, 0.75f);
+
+        if (place == Place.DEN) {
+            RandomSource r = p.getRandom();
+            if (--rustleTimer <= 0) { rustleTimer = 200 + r.nextInt(300); distant(mc, LevelSounds.DEN_RUSTLE, r, 3, 8); }       // every 10-25 s
+            if (--dripTimer <= 0) { dripTimer = 120 + r.nextInt(180); distant(mc, LevelSounds.DEN_DRIP, r, 2, 6); }              // every 6-15 s
+            if (--denCreakTimer <= 0) { denCreakTimer = 400 + r.nextInt(400); distant(mc, LevelSounds.DEN_CREAK, r, 3, 8); }     // every 20-40 s
+            if (--musicTimer <= 0) { musicTimer = 1200 + r.nextInt(1200); distant(mc, LevelSounds.DEN_MUSICBOX, r, 4, 9); }      // every 1-2 minutes
+            if (--humTimer <= 0) { humTimer = 1800 + r.nextInt(2400); distant(mc, LevelSounds.DEN_HUM, r, 6, 12); }              // every 1.5-3.5 minutes
+            if (--breathTimer <= 0) {                                                                                             // every 2-4 minutes, right behind you
+                breathTimer = 2400 + r.nextInt(2400);
+                double back = Math.toRadians(p.getYRot() + 90 + 180);
+                mc.getSoundManager().play(SimpleSoundInstance.forAmbientMood(LevelSounds.DEN_BREATH, r, Math.cos(back) * 1.2, 0.4, Math.sin(back) * 1.2));
+            }
+            return;
+        }
 
         if (place == Place.MILL) {
             RandomSource r = p.getRandom();
@@ -104,6 +124,7 @@ public final class LevelAmbience {
     static Place detect(Level level, BlockPos at) {
         // standing on backrooms carpet is Level 0, even right above the poolrooms
         if (isLevel0Floor(level, at)) return Place.LEVEL0;
+        if (isDen(level, at)) return Place.DEN;
         if (isMill(level, at)) return Place.MILL;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int dy = -8; dy <= 14; dy++) {
@@ -120,6 +141,20 @@ public final class LevelAmbience {
             if (!s.isAir()) break;
         }
         return Place.NONE;
+    }
+
+    /** In Momo's den: her hoard, her nest or her chest all round (they're nowhere else), and no way to see past them. */
+    static boolean isDen(Level level, BlockPos at) {
+        int hoard = 0;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -5; dx <= 5; dx++)
+            for (int dz = -5; dz <= 5; dz++)
+                for (int dy = -1; dy <= 1; dy++) {
+                    BlockState s = level.getBlockState(m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz));
+                    if (s.is(BackroomsMod.MOMO_NEST) || s.is(BackroomsMod.DEN_CHEST)) return true;
+                    if (s.is(BackroomsMod.MOMO_HOARD) && ++hoard >= 8) return true;
+                }
+        return false;
     }
 
     /** Standing on the mill's floorboards, concrete or stairs (none of which are used anywhere else). */

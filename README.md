@@ -755,8 +755,18 @@ or `/summon backrooms:bacteria ~ ~ ~ {Variant:2}` (0-4 in the table's order).
   groaning, chains shifting, footsteps a few floors up that stop, a moan in the ducts, a
   sliding door grinding along its rail somewhere.
 
+* **Momo's den:** its own ambience, close, airless and wrong. A muffled, dead little room
+  with something large breathing slowly, a fly drifting about the hoard and the one lamp
+  buzzing; the hoard shifting every 10-25 seconds (cloth and paper, small things clinking,
+  now and then a toy's squeak); drips onto the steel shelves or into a puddle every 6-15
+  seconds; the shelving creaking and pipes ticking every 20-40 seconds; every minute or two a
+  music box somewhere in the hoard plays a few out-of-tune notes, winding down and sagging on
+  the last one; every couple of minutes, very faint, someone hums an off-key lullaby; and
+  every few minutes a slow breath right behind you. It starts as you step in among her
+  things and fades back to the mill's when you leave (`tools/make_den_sounds.py`).
+
 Ambience fades between levels as you walk. All sounds are synthesised by
-`tools/make_ambience.py`, `tools/make_mill_sounds.py` and `tools/make_bacteria.py`.
+`tools/make_ambience.py`, `tools/make_mill_sounds.py`, `tools/make_den_sounds.py` and `tools/make_bacteria.py`.
 
 ## Textures
 

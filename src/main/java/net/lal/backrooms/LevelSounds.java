@@ -16,6 +16,14 @@ public final class LevelSounds {
     public static final SoundEvent MILL_CREAK = register("ambient.backrooms.mill.creak");
     public static final SoundEvent MILL_BANG = register("ambient.backrooms.mill.bang");
     public static final SoundEvent MILL_CREEPY = register("ambient.backrooms.mill.creepy");
+    /** Momo's den: its own close, airless loop, and its own one-off sounds. */
+    public static final SoundEvent DEN_LOOP = register("ambient.backrooms.den");
+    public static final SoundEvent DEN_RUSTLE = register("ambient.backrooms.den.rustle");
+    public static final SoundEvent DEN_DRIP = register("ambient.backrooms.den.drip");
+    public static final SoundEvent DEN_CREAK = register("ambient.backrooms.den.creak");
+    public static final SoundEvent DEN_MUSICBOX = register("ambient.backrooms.den.musicbox");
+    public static final SoundEvent DEN_HUM = register("ambient.backrooms.den.hum");
+    public static final SoundEvent DEN_BREATH = register("ambient.backrooms.den.breath");
 
     private static SoundEvent register(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);
