@@ -35,7 +35,7 @@ public final class MomoEntities {
     /** The pulsing blob in the Fisher Mill's muddy basement, and the three-legged thing inside it. */
     public static final EntityType<net.lal.backrooms.mill.SlimeBlobEntity> SLIME_BLOB = register("slime_blob",
             EntityType.Builder.of(net.lal.backrooms.mill.SlimeBlobEntity::new, MobCategory.MONSTER)
-                    .sized(1.6f, 1.1f).eyeHeight(0.8f)
+                    .sized(2.4f, 0.6f).eyeHeight(0.4f)
                     .clientTrackingRange(8));
 
     public static final EntityType<net.lal.backrooms.mill.SlimeWalkerEntity> SLIME_WALKER = register("slime_walker",

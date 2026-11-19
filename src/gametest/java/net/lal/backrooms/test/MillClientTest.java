@@ -94,6 +94,11 @@ public class MillClientTest implements FabricClientGameTest {
             check(mill.bulbs() >= 30 && mill.bulbs() <= 400, "bulb count off");
 
             int[] survey = server.computeOnServer(s -> survey(lvl(s), mill));
+            // the lighting engine can still be catching up with a freshly built mill (it lags when the server is busy): give it time
+            for (int wait = 0; wait < 30 && survey[4] > 0; wait++) {
+                ctx.waitTicks(20);
+                survey = server.computeOnServer(s -> survey(lvl(s), mill));
+            }
             System.out.printf(Locale.ROOT, "[mill-test] kinds of machine %d, plywood %d, interior air %d, dark %d%% (block<=3, sky 0), sky-lit %d%n",
                     survey[0], survey[1], survey[2], survey[3] * 100 / Math.max(1, survey[2]), survey[4]);
             check(survey[0] >= 30, "not enough kinds of machinery and fittings");
