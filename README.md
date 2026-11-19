@@ -498,8 +498,11 @@ inside); the hole inside the mill's west wall takes you back to where you were s
   blocks. Using them clanks (or creaks), and they tell you so ("The clock stopped at 4:17.",
   "The tyres are flat and the controls are rusted solid.").
 - **Graffiti everywhere: 100 different pieces**, from one block up to 4 wide by 2 tall,
-  sprayed as decals over whatever wall is behind (brick, concrete, sheet metal), about 800
-  pieces per mill and thickest in the stairwells. Bubble-letter throw-ups, chrome pieces on
+  sprayed as decals over whatever wall is behind (brick, concrete, sheet metal), about 650
+  pieces per mill and thickest in the stairwells. Each sits at one of eight offsets within its
+  blocks (so they don't line up with the block grid, and only where the wall carries on under
+  the overhang), and the same piece is never sprayed within 20 blocks of another of itself
+  (nor are the old single-block tags). Bubble-letter throw-ups, chrome pieces on
   clouds, blocky 3D letters, hollow outlines never filled in, marker tags and hand-styles,
   stencils, doodles (eyes, crowns, arrows, smileys, ghosts), splatters, roller strokes, and
   layers on layers: old faded tags under new pieces, grey buff patches painted over, crew
