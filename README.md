@@ -274,8 +274,17 @@ that grows as she approaches, breathy wordless whispers (some reversed), a slow
 broken laugh while she stalks you out of sight, footsteps on carpet with talons
 clicking, a sliding screech when a hunt begins, a wet crunching bite, a distorted
 shriek when hurt, a heartbeat when she's close, a dying ballast buzz when lights fail,
-and a reversed rush of air that cuts off dead when she vanishes. To use your own
-recordings, replace the .ogg files (mono Ogg Vorbis) or edit `sounds.json`.
+and a reversed rush of air that cuts off dead when she vanishes.
+
+She **screams** when she hunts: a long, rising, distorted shriek of several voices at
+once as the hunt begins, again every few seconds while she chases you (heard up to 48
+blocks off), and a short, sharp shriek each time she lunges at you. While she's only
+**watching or stalking** (her first two stages) she isn't silent either, just quiet: every
+few seconds, ragged breathing, a clicking in her throat, a wet rattle, a long creaking
+exhale or a whispered hum, heard only within about 12 blocks. These are made by
+`tools/make_momo_screams.py`.
+
+To use your own recordings, replace the .ogg files (mono Ogg Vorbis) or edit `sounds.json`.
 
 ### Assets worth hand-making
 
@@ -454,13 +463,13 @@ wall caves in to a low **crawl hole**, and the mill is built out of sight (about
 above). Right-click the hole to crawl through (a moment of darkness and gravel, then you're
 inside); the hole inside the mill's west wall takes you back to where you were standing.
 
-- **10 floors**, 42 x 66 blocks each: brick and concrete walls with a dark kick plate along
+- **10 floors**, 60 x 96 blocks each: brick and concrete walls with a dark kick plate along
   the bottom and a painted band along the top, a grid of concrete columns and beams, plank
   upper floors with holes in them, stairs zig-zagging up the south-east corner behind yellow
   pipe railings, and two wooden bucket-elevator legs running up through floors 5 to 10.
   Doorways are trimmed with yellow-painted steel posts and a header.
-- **Floors 1-4: hallways and rooms.** A spine corridor with cross corridors, pipes along their
-  ceilings, and 70-odd rooms off them: pipe stores (shelves of pipe fittings, pipe racks,
+- **Floors 1-4: hallways and rooms.** Two spine corridors with five cross corridors, pipes along their
+  ceilings, and 130-odd rooms off them: pipe stores (shelves of pipe fittings, pipe racks,
   drums), tool rooms, general stores, electrical rooms, **utility rooms** (cold boilers,
   tanks, seized valves, risers), **control rooms** (control desks, chairs, lever switches,
   start/stop stations), a workshop, and the **offices** (the whole west side of floor 2:

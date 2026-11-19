@@ -48,6 +48,13 @@ public class MillClientTest implements FabricClientGameTest {
             server.runCommand("difficulty normal");
             server.runCommand("gamemode survival @p");
 
+            // Momo's screams and stalking sounds, and the mill's ambience, are all loaded
+            for (String id : new String[]{"entity.momo.scream", "entity.momo.attack_scream", "entity.momo.stalk", "ambient.backrooms.mill",
+                    "ambient.backrooms.mill.creak", "ambient.backrooms.mill.bang", "ambient.backrooms.mill.creepy"}) {
+                boolean loaded = ctx.computeOnClient(mc -> mc.getSoundManager().getSoundEvent(
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", id)) != null);
+                check(loaded, "sound not loaded: " + id);
+            }
             BlockPos gen = new BlockPos(1500, 0, 1500);
             tp(ctx, server, 1500.5, 0, 1502.5, 180, 0);
             BackroomsGenerator.Layout L = server.computeOnServer(s -> BackroomsGenerator.generate(s.overworld(), gen, RandomSource.create(), false));
@@ -148,7 +155,7 @@ public class MillClientTest implements FabricClientGameTest {
             snap(ctx, sp, "mill_inside_dark");
             server.runCommand("effect give @p minecraft:night_vision infinite 0 true");
             snap(ctx, sp, "mill_inside_ground_floor");
-            int FH = FisherMillGenerator.FH;
+            int FH = FisherMillGenerator.FH, MW = FisherMillGenerator.W, MD = FisherMillGenerator.D;
             for (int f = 0; f < 3; f++) {                                     // down the hallways
                 int y = fy + f * FH + 1;
                 look(ctx, server, fx + 19.5, y, fz + 3.5, new Vec3(fx + 19.5, y + 1.3, fz + 40));
@@ -167,11 +174,11 @@ public class MillClientTest implements FabricClientGameTest {
             String[] halls = {"roller_mills", "purifiers", "sifters", "packing", "bins", "drive_floor"};
             for (int f = FisherMillGenerator.STORAGE_FLOORS; f < FisherMillGenerator.FLOORS; f++) {
                 int y = fy + f * FH + 1;
-                look(ctx, server, fx + 3.5, y, fz + 3.5, new Vec3(fx + 24, y + 1, fz + 34));
+                look(ctx, server, fx + 3.5, y, fz + 3.5, new Vec3(fx + MW * 0.57, y + 1, fz + MD * 0.5));
                 snap(ctx, sp, "mill_floor" + (f + 1) + "_" + halls[f - FisherMillGenerator.STORAGE_FLOORS]);
             }
             // the bottom of the stairs, looking up
-            look(ctx, server, fx + 31.5, fy + 1, fz + 49.5, new Vec3(fx + 35.5, fy + 4, fz + 56));
+            look(ctx, server, fx + MW - 10.5, fy + 1, fz + MD - 16.5, new Vec3(fx + MW - 6.5, fy + 4, fz + MD - 10));
             snap(ctx, sp, "mill_stairs");
             // the stairwell: concrete flights with yellow pipe handrails, walled in, tagged all over
             int concreteSteps = server.computeOnServer(s -> count(lvl(s), mill.min(), mill.max(), BackroomsMod.MILL_CONCRETE_STAIRS));
@@ -231,12 +238,12 @@ public class MillClientTest implements FabricClientGameTest {
             System.out.printf(Locale.ROOT, "[mill-test] old tag blocks: closest repeat %d blocks apart%n", oldGap);
             check(oldGap >= FisherMillGenerator.REPEAT_GAP, "the same tag block sprayed close to itself");
             int f2y = fy + 2 * FH + 1;
-            look(ctx, server, fx + 34.5, f2y, fz + 59.5, new Vec3(fx + 32.5, fy + FH + 3, fz + 51));     // down the flight from floor 3
+            look(ctx, server, fx + MW - 7.5, f2y, fz + MD - 6.5, new Vec3(fx + MW - 9.5, fy + FH + 3, fz + MD - 15));     // down the flight from floor 3
             snap(ctx, sp, "mill_stairwell_down");
             int f5y = fy + 4 * FH + 1;
-            look(ctx, server, fx + 37.5, f5y, fz + 62.5, new Vec3(fx + 28, f5y + 1.5, fz + 50));         // across the landing to the door and the way out
+            look(ctx, server, fx + MW - 4.5, f5y, fz + MD - 3.5, new Vec3(fx + MW - 14, f5y + 1.5, fz + MD - 16));         // across the landing to the door and the way out
             snap(ctx, sp, "mill_stairwell_landing");
-            look(ctx, server, fx + 31.5, f5y, fz + 49.5, new Vec3(fx + 35.5, f5y + 3, fz + 56));          // up the next flight
+            look(ctx, server, fx + MW - 10.5, f5y, fz + MD - 16.5, new Vec3(fx + MW - 6.5, f5y + 3, fz + MD - 10));          // up the next flight
             snap(ctx, sp, "mill_stairwell_up");
             // a lamp that still works
             BlockPos lamp = server.computeOnServer(s -> findLitLamp(lvl(s), mill));

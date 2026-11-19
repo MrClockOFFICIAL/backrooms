@@ -382,6 +382,8 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 System.out.printf(Locale.ROOT, "[pool-test] The Bacteria (%s): spawned %.1f blocks away out of sight, walked to and hit the player after %d ticks"
                         + " (health 20 -> %.1f, closest %.1f, largest move in one tick %.2f)%n", v.id, d0, ticks, hp, closest, maxStep);
                 check(maxStep < 1.5, v + " jumped " + maxStep + " blocks in one tick (teleported?)");
+                if (hp >= 20f) server.runOnServer(s -> System.out.println("[pool-test] stuck " + v + " at " + b.position() + ", player at "
+                        + player(s).position() + ", target " + b.getTarget() + ", path " + b.getNavigation().getPath()));
                 check(hp < 20f, "The Bacteria (" + v + ") never reached the player");
                 server.runOnServer(s -> b.discard());
             }
