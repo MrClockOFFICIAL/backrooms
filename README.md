@@ -622,15 +622,15 @@ Momo with her momolings:
 
 ### The blob
 
-Somewhere in every muddy basement, in the middle of a corridor crossing well away from the
-stairs and from Momo's door, there's a **blob**: a lumpy heap of glistening dark-red flesh
-and slime, veins glowing faintly in the dark, about a block high and a block and a half
-across. It **beats like a heart**: a big swell and a smaller one straight after (lub-dub),
-50 times a minute, and you can hear it thumping before you see it. It doesn't move, and
-nothing hurts it.
+Every muddy basement has **five blobs**, each in the middle of a corridor crossing, spread
+out (50-odd blocks apart) and well away from the stairs and from Momo's door: wide, low,
+lumpy spreads of glistening **white and grey slime**, about two and a half blocks across
+and only half a block high, darker veins glimmering faintly in the dark. Each **beats like
+a heart**: a big swell and a smaller one straight after (lub-dub), 50 times a minute, and
+you can hear it thumping before you see it. They don't move, and nothing hurts them.
 
 **Punch it** and it bursts open, and **the thing inside** climbs out after you: about four
-blocks tall, hunched, dripping with slime, long thin arms hanging past its hips, its head
+blocks tall, hunched, dark grey and dripping with the blob's white slime, long thin arms hanging past its hips, its head
 lolling, walking on **three legs** (two splayed in front, one behind, one leg at a time). It
 gurgles as it breathes and squelches as it walks. It's **slower and weaker than Momo**
 (60 health against her 150, 2.5 hearts a hit against her 4, speed 0.22 against her 0.32).

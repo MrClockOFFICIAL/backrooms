@@ -14,7 +14,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 /**
- * The blob: a lumpy, glistening mound about a block high and a block and a half across, that
+ * The blob: a wide, low, lumpy spread of glistening white and grey slime, two and a half
+ * blocks across and only half a block high, that
  * swells on every heartbeat: a big beat, then a smaller one just after (lub-dub), the lumps
  * on it throbbing a moment behind.
  */
@@ -22,15 +23,15 @@ public class BlobModel extends EntityModel<BlobRenderState> {
     public static final ModelLayerLocation LAYER =
             new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "slime_blob"), "main");
 
-    /** The main masses: x, y, z, turn, and the box (from x, y, z; size x, y, z). Off-centre and turned, so it's a heap, not a cake. */
+    /** The main masses: x, y, z, turn, and the box (from x, y, z; size x, y, z). Off-centre and turned, so it's a spreading heap. */
     private static final float[][] MASSES = {
-            {0, 0, 0, 0.15f, -11, -5, -10, 22, 5, 20},
-            {-1, 0, 0.5f, -0.35f, -8, -10, -7, 15, 6, 14},
-            {1.5f, 0, -1.5f, 0.6f, -5, -13.5f, -4, 9, 5, 9}};
+            {0, 0, 0, 0.12f, -16, -3, -15, 32, 3, 30},
+            {-1.5f, 0, 1, -0.3f, -12, -5.5f, -11, 23, 4, 21},
+            {2, 0, -1.5f, 0.55f, -7, -7.5f, -6, 13, 3, 12}};
     /** Lumps bulging out of it: x, y, z of the middle, and size. */
     private static final float[][] LUMPS = {
-            {-11, -3, -4, 1.1f}, {10, -3.5f, 3, 1.0f}, {-3, -3, 10, 0.95f}, {5, -3, -10, 0.9f}, {-8, -7, 6, 0.85f}, {7, -8, -4, 0.8f},
-            {2, -12, 4, 0.7f}, {-5, -11, -5, 0.65f}, {11, -2, -6, 0.7f}, {-12, -2, 6, 0.75f}};
+            {-16, -1.5f, -5, 1.1f}, {15, -1.5f, 4, 1.05f}, {-4, -1.5f, 15, 1.0f}, {6, -1.5f, -15, 1.0f}, {-12, -3.5f, 9, 0.9f}, {11, -3.5f, -9, 0.9f},
+            {13, -1.5f, 12, 0.85f}, {-13, -1.5f, -12, 0.85f}, {2, -6.5f, 5, 0.75f}, {-6, -6, -5, 0.7f}, {0, -3.5f, -13, 0.8f}, {-2, -3.5f, 13, 0.8f}};
 
     private final ModelPart heart;
     private final ModelPart[] masses = new ModelPart[MASSES.length];
@@ -46,7 +47,7 @@ public class BlobModel extends EntityModel<BlobRenderState> {
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition heart = mesh.getRoot().addOrReplaceChild("heart", CubeListBuilder.create(), PartPose.offset(0, 24, 0));
-        int[][] uv = {{0, 0}, {0, 28}, {70, 28}};
+        int[][] uv = {{0, 0}, {0, 34}, {0, 60}};
         for (int i = 0; i < MASSES.length; i++) {
             float[] m = MASSES[i];
             heart.addOrReplaceChild("mass" + i, CubeListBuilder.create().texOffs(uv[i][0], uv[i][1]).addBox(m[4], m[5], m[6], m[7], m[8], m[9]),
@@ -54,10 +55,10 @@ public class BlobModel extends EntityModel<BlobRenderState> {
         }
         for (int i = 0; i < LUMPS.length; i++) {
             float[] l = LUMPS[i];
-            heart.addOrReplaceChild("lump" + i, CubeListBuilder.create().texOffs(92, 0).addBox(-3.5f, -3, -3.5f, 7, 6, 7),
+            heart.addOrReplaceChild("lump" + i, CubeListBuilder.create().texOffs(52, 60).addBox(-3.5f, -2, -3.5f, 7, 4, 7),
                     PartPose.offsetAndRotation(l[0], l[1], l[2], (i % 3 - 1) * 0.25f, i * 0.9f, (i % 2 == 0 ? 0.2f : -0.15f)));
         }
-        return LayerDefinition.create(mesh, 128, 64);
+        return LayerDefinition.create(mesh, 128, 128);
     }
 
     /** The beat, 0 to 1: a big swell, then a smaller one straight after. */

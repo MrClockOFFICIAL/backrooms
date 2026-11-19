@@ -312,8 +312,13 @@ public class DenClientTest implements FabricClientGameTest {
                     "entity.slime_walker.hurt", "entity.slime_walker.death", "entity.slime_walker.step"})
                 check(ctx.computeOnClient(mc -> mc.getSoundManager().getSoundEvent(net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", id)) != null),
                         "sound not loaded: " + id);
-            BlockPos blobAt = mill.blob();
-            check(blobAt != null && blobAt.getY() == b1 + 1, "no blob in the muddy basement");
+            check(mill.blobs().size() == FisherMillGenerator.BLOBS, "there should be five blobs in the muddy basement, not " + mill.blobs().size());
+            int allBlobs = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeBlobEntity.class, AABB.encapsulatingFullBlocks(lo.atY(b1), hi.atY(b1 + 3))).size());
+            double apart = Double.MAX_VALUE;
+            for (BlockPos p1 : mill.blobs()) for (BlockPos p2 : mill.blobs()) if (p1 != p2) apart = Math.min(apart, Math.sqrt(p1.distSqr(p2)));
+            System.out.printf(Locale.ROOT, "[den-test] %d blobs beating in the muddy basement, at least %.0f blocks apart%n", allBlobs, apart);
+            check(allBlobs == FisherMillGenerator.BLOBS && mill.blobs().stream().allMatch(p -> p.getY() == b1 + 1), "the blobs aren't all there");
+            BlockPos blobAt = mill.blobs().getFirst();
             var blobs = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeBlobEntity.class, new AABB(blobAt).inflate(2)));
             check(blobs.size() == 1 && blobs.getFirst().isGrown(), "the blob isn't there");
             SlimeBlobEntity blob = blobs.getFirst();
@@ -429,8 +434,10 @@ public class DenClientTest implements FabricClientGameTest {
             // one Level 0 section, for photos of her babies out under the lights
             BlockPos at0 = new BlockPos(9000, 0, 9000);
             tp(ctx, server, at0.getX() + 0.5, 1, at0.getZ() + 0.5, 0, 0);
-            server.runOnServer(s -> FullGeneratorBlock.generate(lvl(s), at0, FullGeneratorBlock.Kind.LEVEL0, player(s)));
-            check(FullGeneratorBlock.last == FullGeneratorBlock.Kind.LEVEL0, "no Level 0 section");
+            // (a big open hall, so there's room to stand back)
+            BlockPos hallSpawn = server.computeOnServer(s -> net.lal.backrooms.BackroomsGenerator.generate(lvl(s), at0, RandomSource.create(7), true).spawn);
+            check(hallSpawn != null, "no Level 0 section");
+            tp(ctx, server, hallSpawn.getX() + 0.5, hallSpawn.getY(), hallSpawn.getZ() + 0.5, 0, 0);
             ctx.waitTicks(10);
             {
                 Vec3 me = server.computeOnServer(s -> player(s).position());
