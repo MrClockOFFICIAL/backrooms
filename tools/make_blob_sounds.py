@@ -132,7 +132,7 @@ if __name__ == "__main__":
     lang = json.load(open(R + "lang/en_us.json"))
     lang.update({
         "entity.backrooms.slime_blob": "Pulsing Blob",
-        "entity.backrooms.slime_walker": "The Thing in the Blob",
+        "entity.backrooms.slime_walker": "The Fisher Mill Lifeform",
         "subtitles.backrooms.slime_blob.heartbeat": "Something beats",
         "subtitles.backrooms.slime_blob.burst": "Blob bursts open",
         "subtitles.backrooms.slime_blob.melt": "Something melts down",
