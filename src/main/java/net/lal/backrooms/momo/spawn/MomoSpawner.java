@@ -34,6 +34,7 @@ public final class MomoSpawner {
 
     public static void tick(ServerLevel level) {
         MomoSoundDirector.tickQueue(level);
+        net.lal.backrooms.mill.MomoDen.tick(level);
         long now = level.getGameTime();
         MomoConfig cfg = MomoConfig.get();
         List<ServerPlayer> players = level.players();

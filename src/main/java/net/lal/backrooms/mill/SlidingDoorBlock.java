@@ -41,8 +41,10 @@ public class SlidingDoorBlock extends HorizontalDirectionalBlock {
     public static final BooleanProperty STUCK = BooleanProperty.create("stuck");
     public static final BooleanProperty TAPED = BooleanProperty.create("taped");
     /** Which sheet: 0 is bare rusty metal, 1 to 3 are covered in different graffiti. */
-    public static final IntegerProperty VARIANT = IntegerProperty.create("variant", 0, 3);
+    public static final IntegerProperty VARIANT = IntegerProperty.create("variant", 0, 4);
     public static final int WIDTH = 2, HEIGHT = 3, VARIANTS = 4;
+    /** The sheet on Momo's den door, painted PLEASE NO DONT OPEN. */
+    public static final int DEN_SHEET = 4;
 
     public SlidingDoorBlock(BlockBehaviour.Properties props) {
         super(props);

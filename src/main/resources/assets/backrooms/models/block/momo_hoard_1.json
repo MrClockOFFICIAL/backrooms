@@ -1,0 +1,175 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "hoard_leather": "backrooms:block/hoard_leather",
+  "hoard_fabric": "backrooms:block/hoard_fabric",
+  "hoard_fabric2": "backrooms:block/hoard_fabric2",
+  "hoard_glass": "backrooms:block/hoard_glass",
+  "hoard_toy": "backrooms:block/hoard_toy",
+  "hoard_toy2": "backrooms:block/hoard_toy2",
+  "hoard_doll": "backrooms:block/hoard_doll",
+  "particle": "backrooms:block/hoard_leather"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    6,
+    4,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_toy"
+    },
+    "south": {
+     "texture": "#hoard_toy"
+    },
+    "east": {
+     "texture": "#hoard_toy"
+    },
+    "west": {
+     "texture": "#hoard_toy"
+    },
+    "up": {
+     "texture": "#hoard_toy"
+    },
+    "down": {
+     "texture": "#hoard_toy"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    0,
+    8
+   ],
+   "to": [
+    12,
+    3,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_toy2"
+    },
+    "south": {
+     "texture": "#hoard_toy2"
+    },
+    "east": {
+     "texture": "#hoard_toy2"
+    },
+    "west": {
+     "texture": "#hoard_toy2"
+    },
+    "up": {
+     "texture": "#hoard_toy2"
+    },
+    "down": {
+     "texture": "#hoard_toy2"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    2,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_doll"
+    },
+    "south": {
+     "texture": "#hoard_doll"
+    },
+    "east": {
+     "texture": "#hoard_doll"
+    },
+    "west": {
+     "texture": "#hoard_doll"
+    },
+    "up": {
+     "texture": "#hoard_doll"
+    },
+    "down": {
+     "texture": "#hoard_doll"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    2,
+    3
+   ],
+   "to": [
+    12,
+    5,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_doll"
+    },
+    "south": {
+     "texture": "#hoard_doll"
+    },
+    "east": {
+     "texture": "#hoard_doll"
+    },
+    "west": {
+     "texture": "#hoard_doll"
+    },
+    "up": {
+     "texture": "#hoard_doll"
+    },
+    "down": {
+     "texture": "#hoard_doll"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    0,
+    9
+   ],
+   "to": [
+    6,
+    6,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_fabric2"
+    },
+    "south": {
+     "texture": "#hoard_fabric2"
+    },
+    "east": {
+     "texture": "#hoard_fabric2"
+    },
+    "west": {
+     "texture": "#hoard_fabric2"
+    },
+    "up": {
+     "texture": "#hoard_fabric2"
+    },
+    "down": {
+     "texture": "#hoard_fabric2"
+    }
+   }
+  }
+ ]
+}

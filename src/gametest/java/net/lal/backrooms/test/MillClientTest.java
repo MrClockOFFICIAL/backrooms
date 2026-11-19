@@ -57,18 +57,21 @@ public class MillClientTest implements FabricClientGameTest {
             }
             BlockPos gen = new BlockPos(1500, 0, 1500);
             tp(ctx, server, 1500.5, 0, 1502.5, 180, 0);
-            BackroomsGenerator.Layout L = server.computeOnServer(s -> BackroomsGenerator.generate(s.overworld(), gen, RandomSource.create(), false));
-
-            // a wall east of the spawn point, at floor level
-            BlockPos[] wall = server.computeOnServer(s -> {
-                BlockPos p = L.spawn;
-                for (int i = 1; i < 40; i++) {
-                    BlockPos q = p.east(i);
-                    if (!lvl(s).getBlockState(q).isAir() && !lvl(s).getBlockState(q.above()).isAir())
-                        return new BlockPos[]{q, q.west()};
-                }
-                return null;
-            });
+            // a wall east of the spawn point, at floor level (a big open hall can have none in reach: then another layout)
+            BlockPos[] wall = null;
+            for (int seed = 0; wall == null && seed < 8; seed++) {
+                long sd = 1234 + seed;
+                wall = server.computeOnServer(s -> {
+                    BackroomsGenerator.Layout L = BackroomsGenerator.generate(s.overworld(), gen, RandomSource.create(sd), false);
+                    BlockPos p = L.spawn;
+                    for (int i = 1; i < 40; i++) {
+                        BlockPos q = p.east(i);
+                        if (!lvl(s).getBlockState(q).isAir() && !lvl(s).getBlockState(q.above()).isAir())
+                            return new BlockPos[]{q, q.west()};
+                    }
+                    return null;
+                });
+            }
             check(wall != null, "no wall east of the spawn");
             BlockPos w = wall[0], stand = wall[1];
             tp(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, -90, 0);   // facing east, at the wall

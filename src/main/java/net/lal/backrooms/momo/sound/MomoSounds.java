@@ -24,7 +24,11 @@ public final class MomoSounds {
     public static final SoundEvent LIGHT_BUZZ = register("entity.momo.light_buzz"); // a light dies around her
     public static final SoundEvent SCREAM = register("entity.momo.scream");        // while she hunts you
     public static final SoundEvent ATTACK_SCREAM = register("entity.momo.attack_scream"); // as she lunges
-    public static final SoundEvent STALK = register("entity.momo.stalk");          // quiet: breathing, clicking, while she watches or follows
+    public static final SoundEvent STALK = register("entity.momo.stalk");
+    /** Her young: little squeaks, a hurt squeal, and an angry chittering when the den's been robbed. */
+    public static final SoundEvent MOMOLING_SQUEAK = register("entity.momoling.squeak");
+    public static final SoundEvent MOMOLING_HURT = register("entity.momoling.hurt");
+    public static final SoundEvent MOMOLING_ANGRY = register("entity.momoling.angry");          // quiet: breathing, clicking, while she watches or follows
 
     private static SoundEvent register(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);

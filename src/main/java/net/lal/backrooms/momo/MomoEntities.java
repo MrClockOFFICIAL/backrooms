@@ -26,6 +26,12 @@ public final class MomoEntities {
                     .clientTrackingRange(8)
                     .noSave().noSummon());
 
+    /** Her young, in her den in the Fisher Mill's basement (saved with the world, unlike her). */
+    public static final EntityType<net.lal.backrooms.mill.MomolingEntity> MOMOLING = register("momoling",
+            EntityType.Builder.of(net.lal.backrooms.mill.MomolingEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.5f).eyeHeight(1.35f)
+                    .clientTrackingRange(8));
+
     public static final Item MOMO_SPAWN_EGG = registerEgg();
 
     private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
@@ -41,6 +47,7 @@ public final class MomoEntities {
     public static void init() {
         FabricDefaultAttributeRegistry.register(MOMO, AbstractMomo.createAttributes());
         FabricDefaultAttributeRegistry.register(MOMO_APPARITION, AbstractMomo.createAttributes());
+        FabricDefaultAttributeRegistry.register(MOMOLING, net.lal.backrooms.mill.MomolingEntity.createAttributes());
     }
 
     private MomoEntities() {}

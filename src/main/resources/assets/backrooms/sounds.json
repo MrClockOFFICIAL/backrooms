@@ -831,5 +831,64 @@
         "attenuation_distance": 12
       }
     ]
+  },
+  "entity.momoling.squeak": {
+    "subtitle": "subtitles.backrooms.momoling.squeak",
+    "sounds": [
+      {
+        "name": "backrooms:momo/momoling_squeak1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:momo/momoling_squeak2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:momo/momoling_squeak3",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:momo/momoling_squeak4",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:momo/momoling_squeak5",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:momo/momoling_squeak6",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.momoling.hurt": {
+    "subtitle": "subtitles.backrooms.momoling.hurt",
+    "sounds": [
+      {
+        "name": "backrooms:momo/momoling_hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "backrooms:momo/momoling_hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.momoling.angry": {
+    "subtitle": "subtitles.backrooms.momoling.angry",
+    "sounds": [
+      {
+        "name": "backrooms:momo/momoling_angry1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:momo/momoling_angry2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "backrooms:momo/momoling_angry3",
+        "attenuation_distance": 24
+      }
+    ]
   }
 }
