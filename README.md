@@ -629,7 +629,7 @@ and only half a block high, darker veins glimmering faintly in the dark. Each **
 a heart**: a big swell and a smaller one straight after (lub-dub), 50 times a minute, and
 you can hear it thumping before you see it. They don't move, and nothing hurts them.
 
-**Punch it** and it bursts open, and **the thing inside** climbs out after you: about four
+**Punch it** and it bursts open, and the thing inside, **The Fisher Mill Lifeform**, climbs out after you: about four
 blocks tall, hunched, **faceless**, coated head to toe in **layer on layer of the blob's white slime** (a skin of it, then sheets and clumps over that, drips hanging off everywhere), long thin arms hanging past its hips, its head
 lolling, walking on **three legs** (two splayed in front, one behind, one leg at a time). It has its own voice:
 **slow, deep, sludgy groans**, a groan when you hurt it, a long one collapsing into slime when
