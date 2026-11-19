@@ -41,6 +41,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.Level0Basement.never = true;                 // poolrooms go where a basement would
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {

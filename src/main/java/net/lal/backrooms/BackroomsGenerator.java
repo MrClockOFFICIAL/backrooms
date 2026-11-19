@@ -244,7 +244,7 @@ public final class BackroomsGenerator {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         tiles.add(tx, tz, floorY);
         // about one section in three has a basement under it (and then no other floor below it)
-        boolean basement = (Level0Basement.force || random.nextFloat() < Level0Basement.CHANCE) && Level0Basement.fits(level, L);
+        boolean basement = !Level0Basement.never && (Level0Basement.force || random.nextFloat() < Level0Basement.CHANCE) && Level0Basement.fits(level, L);
         if (forceStairs || random.nextFloat() < STAIRS_CHANCE) addFloor(level, L, random, tiles, !basement);
         if (basement) L.basement = Level0Basement.build(level, L, random);
         lastGenerated = L;
