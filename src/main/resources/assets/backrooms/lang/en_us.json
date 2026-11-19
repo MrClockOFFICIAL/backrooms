@@ -230,8 +230,8 @@
  "subtitles.backrooms.slime_blob.heartbeat": "Something beats",
  "subtitles.backrooms.slime_blob.burst": "Blob bursts open",
  "subtitles.backrooms.slime_blob.melt": "Something melts down",
- "subtitles.backrooms.slime_walker.ambient": "Wet gurgling breath",
- "subtitles.backrooms.slime_walker.hurt": "Slime squelches",
- "subtitles.backrooms.slime_walker.death": "Something collapses into slime",
- "subtitles.backrooms.slime_walker.step": "Wet footsteps"
+ "subtitles.backrooms.slime_walker.ambient": "Something groans, deep and wet",
+ "subtitles.backrooms.slime_walker.hurt": "Something groans in pain",
+ "subtitles.backrooms.slime_walker.death": "A long groan, collapsing into slime",
+ "subtitles.backrooms.slime_walker.step": "Slow, sludgy footsteps"
 }

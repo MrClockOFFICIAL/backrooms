@@ -5,6 +5,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -14,7 +15,8 @@ import net.minecraft.util.Mth;
 
 /**
  * The thing from the blob: about 63 model pixels (four blocks) tall, hunched, its head
- * hanging, long thin arms down past its hips, slime dripping off it everywhere, on three legs:
+ * hanging, long thin arms down past its hips, on three legs, and no face: it's coated head to
+ * toe in two shells of slime, sheets and clumps over a skin of it, with drips hanging everywhere. Three legs:
  * two in front, splayed, and one behind. It walks like a tripod, one leg at a time.
  */
 public class SlimeWalkerModel extends EntityModel<SlimeWalkerRenderState> {
@@ -41,25 +43,36 @@ public class SlimeWalkerModel extends EntityModel<SlimeWalkerRenderState> {
         }
     }
 
+    /** Two shells of slime over a part, a little bigger each time: the inner one (its texture 128 below the part's) mostly
+     *  whole, the outer one (128 to the right) in clumps and sheets with gaps, so it's slime over slime. */
+    private static void slime(PartDefinition part, int u, int v, float x, float y, float z, int w, int h, int d, float inner, float outer) {
+        part.addOrReplaceChild("slime_in", CubeListBuilder.create().texOffs(u, v + 128).addBox(x, y, z, w, h, d, new CubeDeformation(inner)), PartPose.ZERO);
+        if (outer > 0)
+            part.addOrReplaceChild("slime_out", CubeListBuilder.create().texOffs(u + 128, v).addBox(x, y, z, w, h, d, new CubeDeformation(outer)), PartPose.ZERO);
+    }
+
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition pelvis = root.addOrReplaceChild("pelvis",
                 CubeListBuilder.create().texOffs(0, 0).addBox(-5, -2, -4.5f, 10, 4, 9), PartPose.offset(0, HIP, 0.5f));
+        slime(pelvis, 0, 0, -5, -2, -4.5f, 10, 4, 9, 0.4f, 0.9f);
         PartDefinition torso = pelvis.addOrReplaceChild("torso",
                 CubeListBuilder.create().texOffs(40, 0).addBox(-4.5f, -22, -3, 9, 22, 6), PartPose.offset(0, -1.5f, 0));
+        slime(torso, 40, 0, -4.5f, -22, -3, 9, 22, 6, 0.45f, 1.0f);
         // slime lumps clinging to its back and shoulders
         torso.addOrReplaceChild("lump_a", CubeListBuilder.create().texOffs(60, 64).addBox(-3, -2.5f, -2.5f, 6, 5, 5), PartPose.offsetAndRotation(2, -18, 3, 0.2f, 0.4f, 0));
         torso.addOrReplaceChild("lump_b", CubeListBuilder.create().texOffs(60, 64).addBox(-3, -2.5f, -2.5f, 6, 5, 5), PartPose.offsetAndRotation(-3, -9, 3, -0.3f, -0.2f, 0.1f));
         torso.addOrReplaceChild("lump_c", CubeListBuilder.create().texOffs(60, 64).addBox(-3, -2.5f, -2.5f, 6, 5, 5), PartPose.offsetAndRotation(-4.5f, -21, 0, 0, 0.5f, 0.3f));
         PartDefinition head = torso.addOrReplaceChild("head",
                 CubeListBuilder.create().texOffs(72, 0).addBox(-3.5f, -9, -5, 7, 9, 7), PartPose.offset(0, -22, -0.5f));
+        slime(head, 72, 0, -3.5f, -9, -5, 7, 9, 7, 0.5f, 1.1f);           // no face: just slime, layer on layer
         // drips: off the chin, off the arms, off the belly
-        float[][] headDrips = {{-2.5f, -4.5f, 6}, {1.0f, -4.6f, 9}, {2.6f, -3.5f, 4}, {-0.5f, 1.2f, 5}};
+        float[][] headDrips = {{-2.5f, -5.6f, 6}, {1.0f, -5.7f, 10}, {2.8f, -5.2f, 4}, {-0.5f, 2.6f, 5}, {-3.6f, -1, 7}, {3.6f, -2, 8}, {0.2f, -6, 3}};
         for (int i = 0; i < headDrips.length; i++)
             head.addOrReplaceChild("drip" + i, CubeListBuilder.create().texOffs(104, 0).addBox(-0.5f, 0, -0.5f, 1, headDrips[i][2], 1),
                     PartPose.offset(headDrips[i][0], 0, headDrips[i][1]));
-        float[][] bodyDrips = {{-3, -3.4f, 7}, {2, -3.4f, 5}, {3.6f, -1, 8}, {-1, 3.4f, 6}};
+        float[][] bodyDrips = {{-3, -4.4f, 7}, {2, -4.4f, 5}, {4.6f, -1, 8}, {-1, 4.4f, 6}, {-4.8f, 1, 9}, {0.5f, -4.4f, 11}, {3, 4.4f, 4}};
         for (int i = 0; i < bodyDrips.length; i++)
             torso.addOrReplaceChild("drip" + i, CubeListBuilder.create().texOffs(104, 0).addBox(-0.5f, 0, -0.5f, 1, bodyDrips[i][2], 1),
                     PartPose.offset(bodyDrips[i][0], -4, bodyDrips[i][1]));
@@ -67,18 +80,21 @@ public class SlimeWalkerModel extends EntityModel<SlimeWalkerRenderState> {
             float x = side == 0 ? 5.5f : -5.5f;
             PartDefinition arm = torso.addOrReplaceChild(side == 0 ? "arm_l" : "arm_r",
                     CubeListBuilder.create().texOffs(side * 10, 32).addBox(-1, 0, -1, 2, 26, 2), PartPose.offset(x, -20.5f, -0.5f));
+            slime(arm, side * 10, 32, -1, 0, -1, 2, 26, 2, 0.35f, 0.75f);
             arm.addOrReplaceChild("drip", CubeListBuilder.create().texOffs(104, 0).addBox(-0.5f, 0, -0.5f, 1, 7, 1), PartPose.offset(0, 26, 0));
             arm.addOrReplaceChild("fingers", CubeListBuilder.create().texOffs(104, 12).addBox(-1.5f, 0, -1.5f, 3, 4, 3), PartPose.offset(0, 24.5f, 0));
         }
         for (int i = 0; i < 3; i++) {
             PartDefinition t = root.addOrReplaceChild("thigh" + i,
                     CubeListBuilder.create().texOffs(20 + i * 14, 32).addBox(-1.5f, 0, -1.5f, 3, 17, 3), PartPose.offset(LEGS[i][0], HIP, LEGS[i][1]));
+            slime(t, 20 + i * 14, 32, -1.5f, 0, -1.5f, 3, 17, 3, 0.35f, 0.8f);
             PartDefinition sh = t.addOrReplaceChild("shin",
                     CubeListBuilder.create().texOffs(62 + i * 14, 32).addBox(-1.5f, 0, -1.5f, 3, 15, 3), PartPose.offset(0, 17, 0));
+            slime(sh, 62 + i * 14, 32, -1.5f, 0, -1.5f, 3, 15, 3, 0.35f, 0.7f);
             sh.addOrReplaceChild("foot",
                     CubeListBuilder.create().texOffs(i * 20, 64).addBox(-2, 0, -3.5f, 4, 1, 5), PartPose.offset(0, 15, 0));
         }
-        return LayerDefinition.create(mesh, 128, 128);
+        return LayerDefinition.create(mesh, 256, 256);
     }
 
     @Override
