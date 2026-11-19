@@ -82,7 +82,24 @@ public class DenClientTest implements FabricClientGameTest {
                     c[0], c[1], c[2], c[3], c[4], c[5]);
             check(c[0] > 10000, "the upper basement isn't muddy");
             check(c[1] > 20000, "the lower basement isn't flooded");
-            check(c[2] > 1500 && c[3] > 100, "not enough moss");
+            check(c[2] > 300 && c[3] > 50, "not enough moss");
+            // moss on some of the walls, not all of them; and rooms, not just columns
+            int[] w = server.computeOnServer(s -> {
+                int plain = 0, mossy = 0, gens = 0, shelves = 0;
+                for (BlockPos q : BlockPos.betweenClosed(lo, hi)) {
+                    var st = lvl(s).getBlockState(q);
+                    if (st.is(BackroomsMod.MILL_MOSSY_BRICK) || st.is(BackroomsMod.MILL_MOSSY_CONCRETE)) mossy++;
+                    else if (st.is(BackroomsMod.MILL_BRICK) || st.is(BackroomsMod.MILL_CONCRETE)) plain++;
+                    else if (q.getY() > b1 && st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.mill.MachineBlock.Kind.GENERATOR))) gens++;
+                    else if (q.getY() > b1 && (st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.mill.MachineBlock.Kind.SHELF))
+                            || st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.mill.MachineBlock.Kind.PIPE_SHELF)))) shelves++;
+                }
+                return new int[]{plain, mossy, gens, shelves};
+            });
+            System.out.printf(Locale.ROOT, "[den-test] basement walls: %d plain, %d mossy (%.0f%%); %d supply closets, %d generator rooms, %d generators, %d shelves%n",
+                    w[0], w[1], 100.0 * w[1] / (w[0] + w[1]), mill.basementClosets(), mill.basementGeneratorRooms(), w[2], w[3]);
+            check(w[1] > 0 && w[1] < (w[0] + w[1]) * 0.25, "the walls should only be mossy here and there");
+            check(mill.basementClosets() >= 10 && mill.basementGeneratorRooms() >= 5 && w[2] >= 20 && w[3] >= 40, "the muddy basement needs its closets and generator rooms");
             check(c[4] >= 4 && c[4] <= 10, "pictures of Momo should be rare but there");
             check(c[5] <= 8, "too much light down there");
             int leaks = server.computeOnServer(s -> {
@@ -94,9 +111,10 @@ public class DenClientTest implements FabricClientGameTest {
             });
             check(leaks == 0, leaks + " holes in the basement's outside wall");
             // you can walk down there from the way in
-            boolean[] down = server.computeOnServer(s -> reachesBasements(lvl(s), mill, b1, b2));
-            System.out.printf(Locale.ROOT, "[den-test] walking from the crawl hole: muddy basement %s, flooded basement %s%n", down[0], down[1]);
+            boolean[] down = server.computeOnServer(s -> reachesBasements(lvl(s), mill, b1, b2, mill.denDoor().door().north()));
+            System.out.printf(Locale.ROOT, "[den-test] walking from the crawl hole: muddy basement %s, flooded basement %s, Momo's door %s%n", down[0], down[1], down[2]);
             check(down[0] && down[1], "the basements can't be reached");
+            check(down[2], "you can't get to Momo's door through the basement's rooms");
 
             // ---- the den
             var door = mill.denDoor();
@@ -189,9 +207,15 @@ public class DenClientTest implements FabricClientGameTest {
             snap(ctx, sp, "momolings_lineup");
             look(ctx, server, row.getX() - 2.2, row.getY(), row.getZ() - 1.4, new Vec3(row.getX() - 2.4, row.getY() + 0.3, row.getZ() + 0.5));
             snap(ctx, sp, "momolings_lineup_low");
-            server.runCommand("kill @e[tag=lineup]");
+            clearStill(server);
             look(ctx, server, mill.min().getX() + 40.5, b1 + 1, mill.min().getZ() + 30.5, new Vec3(mill.min().getX() + 70, b1 + 1.5, mill.min().getZ() + 60));
             snap(ctx, sp, "basement_muddy");
+            for (var kind : new net.lal.backrooms.mill.MachineBlock.Kind[]{net.lal.backrooms.mill.MachineBlock.Kind.GENERATOR, net.lal.backrooms.mill.MachineBlock.Kind.SHELF}) {
+                Vec3[] view = server.computeOnServer(s -> roomView(lvl(s), player(s), lo.atY(b1 + 1), hi.atY(b1 + 1), BackroomsMod.MACHINES.get(kind)));
+                if (view == null) { System.out.println("[den-test] no view of a " + kind); continue; }
+                look(ctx, server, view[0].x, view[0].y, view[0].z, view[1]);
+                snap(ctx, sp, kind == net.lal.backrooms.mill.MachineBlock.Kind.GENERATOR ? "basement_generator_room" : "basement_supply_closet");
+            }
             look(ctx, server, mill.min().getX() + 40.5, b2 + 3, mill.min().getZ() + 30.5, new Vec3(mill.min().getX() + 70, b2 + 2, mill.min().getZ() + 60));
             snap(ctx, sp, "basement_flooded");
             BlockPos poster = server.computeOnServer(s -> {
@@ -288,64 +312,94 @@ public class DenClientTest implements FabricClientGameTest {
             System.out.printf(Locale.ROOT, "[den-test] full generator rolls: Level 0 %.2f%%, poolrooms %.2f%%, Fisher Mill %.2f%%%n",
                     kinds[0] / 1000.0, kinds[1] / 1000.0, kinds[2] / 1000.0);
             check(Math.abs(kinds[0] - 95000) < 600 && Math.abs(kinds[1] - 3000) < 350 && Math.abs(kinds[2] - 2000) < 300, "the odds are off");
-            int k = 0;
-            for (FullGeneratorBlock.Kind kind : FullGeneratorBlock.Kind.values()) {
-                BlockPos at = new BlockPos(9000 + k++ * 400, 0, 9000);
-                tp(ctx, server, at.getX() + 0.5, 1, at.getZ() + 0.5, 0, 0);
-                String msg = server.computeOnServer(s -> FullGeneratorBlock.generate(lvl(s), at, kind, player(s)));
-                System.out.printf(Locale.ROOT, "[den-test] full generator, %s: built %s (\"%s\")%n", kind, FullGeneratorBlock.last, msg);
-                check(FullGeneratorBlock.last == kind, "the full generator didn't build " + kind);
-                if (kind == FullGeneratorBlock.Kind.LEVEL0) {
-                    // a momoling out in the lights of Level 0, where you can see it properly
-                    ctx.waitTicks(10);
-                    Vec3 me = server.computeOnServer(s -> player(s).position());
-                    Vec3 look = server.computeOnServer(s -> player(s).getLookAngle().multiply(1, 0, 1).normalize());
-                    Vec3 spot = me.add(look.scale(1.25));
-                    server.runOnServer(s -> {
-                        MomolingEntity e = MomoEntities.MOMOLING.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-                        e.setNoAi(true);
-                        e.setHeightBlocks(0.75);
-                        e.setPos(spot.x, me.y, spot.z);
-                        float yaw = (float) Math.toDegrees(Math.atan2(look.x, -look.z));
-                        e.setYRot(yaw); e.setYHeadRot(yaw); e.setYBodyRot(yaw);
-                        e.addTag("lineup");
-                        lvl(s).addFreshEntity(e);
-                    });
-                    Vec3 cam = me.add(look.scale(0.05)).add(look.z * 0.35, 0, -look.x * 0.35);
-                    look(ctx, server, cam.x, me.y, cam.z, spot.add(0, 0.45, 0));
-                    hud(ctx, false);
-                    snap(ctx, sp, "momoling_level0");
-                    hud(ctx, true);
-                    server.runCommand("kill @e[tag=lineup]");
+            // one Level 0 section, for photos of her babies out under the lights
+            BlockPos at0 = new BlockPos(9000, 0, 9000);
+            tp(ctx, server, at0.getX() + 0.5, 1, at0.getZ() + 0.5, 0, 0);
+            server.runOnServer(s -> FullGeneratorBlock.generate(lvl(s), at0, FullGeneratorBlock.Kind.LEVEL0, player(s)));
+            check(FullGeneratorBlock.last == FullGeneratorBlock.Kind.LEVEL0, "no Level 0 section");
+            ctx.waitTicks(10);
+            {
+                Vec3 me = server.computeOnServer(s -> player(s).position());
+                Vec3 look = server.computeOnServer(s -> player(s).getLookAngle().multiply(1, 0, 1).normalize());
+                Vec3 side = new Vec3(look.z, 0, -look.x);
+                float yaw = (float) Math.toDegrees(Math.atan2(look.x, -look.z));
+                // a momoling on its own, close up
+                Vec3 spot = me.add(look.scale(1.25));
+                spawnStill(server, MomoEntities.MOMOLING, spot.x, me.y, spot.z, yaw, 0.75);
+                Vec3 cam = me.add(look.scale(0.05)).add(side.scale(0.35));
+                look(ctx, server, cam.x, me.y, cam.z, spot.add(0, 0.45, 0));
+                hud(ctx, false);
+                snap(ctx, sp, "momoling_level0");
+                clearStill(server);
+                // Momo with her momolings round her feet
+                Vec3 her = me.add(look.scale(3.2));
+                spawnStill(server, MomoEntities.MOMO, her.x, me.y, her.z, yaw, 0);
+                double[][] kids = {{-1.1, -0.6, 0.6}, {1.0, -0.7, 0.45}, {-0.5, -1.3, 0.3}, {0.6, -1.4, 0.7}, {1.7, 0.1, 0.55}, {-1.8, 0.2, 0.4}};
+                for (double[] kd : kids) {
+                    Vec3 p = her.add(side.scale(kd[0])).add(look.scale(kd[1]));
+                    spawnStill(server, MomoEntities.MOMOLING, p.x, me.y, p.z, yaw + (float) (kd[0] * 12), kd[2]);
                 }
-                if (kind == FullGeneratorBlock.Kind.FISHER_MILL) {
-                    ctx.waitTicks(10);
-                    hud(ctx, false);
-                    BlockPos p = server.computeOnServer(s -> player(s).blockPosition());
-                    BlockPos hole = server.computeOnServer(s -> {
-                        for (BlockPos q : BlockPos.betweenClosed(p.offset(-45, -1, -45), p.offset(45, 2, 45)))
-                            if (lvl(s).getBlockState(q).is(BackroomsMod.CRAWL_HOLE)) return q.immutable();
-                        return null;
-                    });
-                    check(hole != null, "no crawl hole into the mill");
-                    look(ctx, server, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, Vec3.atCenterOf(hole));
-                    snap(ctx, sp, "full_generator_mill_hole");
-                    hud(ctx, true);
-                }
+                ctx.waitTicks(3);
+                look(ctx, server, me.x, me.y, me.z, her.add(0, 0.7, 0));
+                snap(ctx, sp, "momo_and_momolings");
+                Vec3 low = me.add(look.scale(1.0)).add(side.scale(-0.9));
+                look(ctx, server, low.x, me.y, low.z, her.add(side.scale(0.3)).add(0, 0.6, 0));
+                snap(ctx, sp, "momo_and_momolings_close");
+                hud(ctx, true);
+                clearStill(server);
             }
+
+            // ---- the full generator: 5 x 5 sections, 1000 x 1000 (the middle one forced to a mill, the next to the poolrooms, for the test)
+            BlockPos gridAt = new BlockPos(20100, 0, 20100);
+            tp(ctx, server, gridAt.getX() + 0.5, 1, gridAt.getZ() + 0.5, 0, 0);
+            long t0 = System.nanoTime();
+            String gridMsg = server.computeOnServer(s -> FullGeneratorBlock.generateGrid(lvl(s), gridAt,
+                    i -> i == 0 ? FullGeneratorBlock.Kind.FISHER_MILL : i == 1 ? FullGeneratorBlock.Kind.POOLROOMS : FullGeneratorBlock.Kind.LEVEL0, player(s)));
+            var grid = FullGeneratorBlock.lastGrid;
+            int tx = Math.floorDiv(gridAt.getX(), net.lal.backrooms.BackroomsGenerator.TILE), tz = Math.floorDiv(gridAt.getZ(), net.lal.backrooms.BackroomsGenerator.TILE);
+            int tilesBuilt = server.computeOnServer(s -> {
+                var tiles = net.lal.backrooms.BackroomsTiles.get(lvl(s));
+                int n = 0;
+                for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) if (tiles.has(tx + dx, tz + dz)) n++;
+                return n;
+            });
+            System.out.printf(Locale.ROOT, "[den-test] full generator: %d sections (%d in the 5x5 around it), %d with the poolrooms, %d with a mill, in %.1f s: \"%s\"%n",
+                    grid.size(), tilesBuilt, grid.stream().filter(g -> g == FullGeneratorBlock.Kind.POOLROOMS).count(),
+                    grid.stream().filter(g -> g == FullGeneratorBlock.Kind.FISHER_MILL).count(), (System.nanoTime() - t0) / 1e9, gridMsg);
+            check(grid.size() == 25 && tilesBuilt == 25, "the full generator should build 5 x 5 sections");
+            check(grid.get(0) == FullGeneratorBlock.Kind.FISHER_MILL && grid.get(1) == FullGeneratorBlock.Kind.POOLROOMS, "the full generator didn't build what it rolled");
+            // all the same floor, joined up
+            check(server.computeOnServer(s -> {
+                var tiles = net.lal.backrooms.BackroomsTiles.get(lvl(s));
+                Integer y0 = tiles.floorY(tx, tz);
+                for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) if (!y0.equals(tiles.floorY(tx + dx, tz + dz))) return false;
+                return true;
+            }), "the sections aren't all on one floor");
+            ctx.waitTicks(10);
+            hud(ctx, false);
+            BlockPos p = server.computeOnServer(s -> player(s).blockPosition());
+            BlockPos hole = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(p.offset(-45, -1, -45), p.offset(45, 2, 45)))
+                    if (lvl(s).getBlockState(q).is(BackroomsMod.CRAWL_HOLE)) return q.immutable();
+                return null;
+            });
+            check(hole != null, "no crawl hole into the mill");
+            look(ctx, server, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, Vec3.atCenterOf(hole));
+            snap(ctx, sp, "full_generator_mill_hole");
+            hud(ctx, true);
             System.out.println("[den-test] all checks passed");
         }
     }
 
     /** Walks the mill from the inner crawl hole (steps, stairs, drops; water counts as floor) and says whether it gets to each basement. */
-    private static boolean[] reachesBasements(ServerLevel level, FisherMillGenerator.Mill m, int b1, int b2) {
+    private static boolean[] reachesBasements(ServerLevel level, FisherMillGenerator.Mill m, int b1, int b2, BlockPos goal) {
         java.util.Set<BlockPos> seen = new java.util.HashSet<>();
         java.util.ArrayDeque<BlockPos> todo = new java.util.ArrayDeque<>();
         BlockPos start = m.innerHole().east();
         seen.add(start);
         todo.add(start);
         boolean one = false, two = false;
-        while (!todo.isEmpty() && !(one && two)) {
+        while (!todo.isEmpty() && !(one && two && seen.contains(goal))) {
             BlockPos p = todo.poll();
             if (p.getY() == b1 + 1) one = true;
             if (p.getY() <= b2 + 3 && p.getY() > b2) two = true;
@@ -364,7 +418,53 @@ public class DenClientTest implements FabricClientGameTest {
                 if (to != null && seen.add(to)) todo.add(to);
             }
         }
-        return new boolean[]{one, two};
+        return new boolean[]{one, two, seen.contains(goal)};
+    }
+
+    /** Puts a still (no AI) Momo or momoling down for a photo, facing {@code yaw}; a momoling {@code height} blocks tall. */
+    private static void spawnStill(TestServerContext server, net.minecraft.world.entity.EntityType<? extends net.lal.backrooms.momo.AbstractMomo> type,
+                                   double x, double y, double z, float yaw, double height) {
+        server.runOnServer(s -> {
+            var e = type.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            e.setNoAi(true);
+            if (e instanceof MomolingEntity m) m.setHeightBlocks(height);
+            e.setPos(x, y, z);
+            e.setYRot(yaw);
+            e.setYHeadRot(yaw);
+            e.setYBodyRot(yaw);
+            e.addTag("lineup");
+            lvl(s).addFreshEntity(e);
+        });
+    }
+
+    /** A spot to stand and look at one of {@code block} in the muddy basement: 2 to 4 blocks off, a clear line of sight, and the most of its kind in view. */
+    private static Vec3[] roomView(ServerLevel level, ServerPlayer pl, BlockPos lo, BlockPos hi, Block block) {
+        Vec3[] best = null;
+        int bestScore = 0, looked = 0;
+        for (BlockPos q : BlockPos.betweenClosed(lo, hi)) {
+            if (!level.getBlockState(q).is(block) || looked++ > 400) continue;
+            Vec3 target = Vec3.atCenterOf(q);
+            for (int dx = -4; dx <= 4; dx++)
+                for (int dz = -4; dz <= 4; dz++) {
+                    if (Math.abs(dx) + Math.abs(dz) < 3) continue;
+                    BlockPos st = q.offset(dx, 0, dz);
+                    if (!standable(level, st)) continue;
+                    Vec3 eye = new Vec3(st.getX() + 0.5, st.getY() + 1.62, st.getZ() + 0.5);
+                    var hit = level.clip(new net.minecraft.world.level.ClipContext(eye, target, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                            net.minecraft.world.level.ClipContext.Fluid.NONE, pl));
+                    if (!hit.getBlockPos().equals(q)) continue;
+                    int score = 0;
+                    for (BlockPos n : BlockPos.betweenClosed(q.offset(-3, 0, -3), q.offset(3, 0, 3))) if (level.getBlockState(n).is(block)) score++;
+                    if (score > bestScore) { bestScore = score; best = new Vec3[]{new Vec3(st.getX() + 0.5, st.getY(), st.getZ() + 0.5), target}; }
+                }
+        }
+        return best;
+    }
+
+    /** Takes the photo models away without a puff of death particles. */
+    private static void clearStill(TestServerContext server) {
+        server.runOnServer(s -> lvl(s).getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.Entity.class),
+                e -> e.entityTags().contains("lineup")).forEach(net.minecraft.world.entity.Entity::discard));
     }
 
     private static boolean passable(ServerLevel level, BlockPos p) {

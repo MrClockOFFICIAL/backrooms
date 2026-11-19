@@ -64,6 +64,7 @@ public class MachineBlock extends HorizontalDirectionalBlock {
         BOILER(new double[][]{{1, 0, 1, 15, 16, 15}}),
         VALVE(new double[][]{{6, 0, 6, 10, 10, 10}, {3, 9, 7, 13, 11, 9}}),
         FORKLIFT(new double[][]{{1, 0, 1, 15, 16, 15}}),
+        GENERATOR(new double[][]{{0, 0, 1, 16, 12, 15}, {10, 12, 9, 12, 16, 11}}),
         FORKLIFT_MAST(new double[][]{{2, 0, 12, 14, 16, 16}, {3, 0, 0, 13, 2, 12}}),
         // things on the walls (mounted {@code wallY} blocks above the floor, back against the wall)
         OUTLET(1, new double[][]{{5, 3, 14, 11, 10, 16}, {7, 10, 15, 9, 16, 16}}),
@@ -157,6 +158,8 @@ public class MachineBlock extends HorizontalDirectionalBlock {
                 case DESK, FILING_CABINET -> new String[]{"The drawers are stuck. Old paper inside, too damp to read.", "Empty, apart from mouse droppings."};
                 case CHAIR -> new String[]{"The seat's split. You don't want to sit on it."};
                 case VALVE -> new String[]{"The wheel won't turn.", "It's seized shut."};
+                case GENERATOR -> new String[]{"You yank the pull-cord. It coughs once, and dies.", "The fuel tank is dry. It smells of old diesel.",
+                        "The switch says AUTO. Nothing happens."};
                 default -> kind.storage ? JUNK : NOTHING;
             };
             player.sendOverlayMessage(Component.literal(lines[r.nextInt(lines.length)]));

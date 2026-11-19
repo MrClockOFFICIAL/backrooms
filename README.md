@@ -564,12 +564,21 @@ inside); the hole inside the mill's west wall takes you back to where you were s
 The north stairwell carries on down past the ground floor, two more flights, into the
 mill's basements. They're sealed: the stairs are the only way in or out.
 
-- **The muddy basement** (floor -1): a floor of thick mud over the whole 150 x 125, mossy
-  brick and concrete walls and columns, moss growing up the walls in drapes and patches,
-  moss hanging off the ceiling, carpets of it on the mud, and wrecked machinery left to rot.
-  Only four lamps still light, so it's very nearly black.
-- **The flooded basement** (floor -2), under that: the same rooms, two blocks deep in still
-  water. Two lamps.
+- **The muddy basement** (floor -1): a floor of thick mud over the whole 150 x 125, laid out
+  like the floors above: corridors on the same grid (pipes along their ceilings, one from the
+  stairwell, one up to Momo's door) with rooms off them. Damp concrete and brick walls with
+  moss on some of the blocks (about 1 in 10), the odd drape of it down a wall, moss hanging
+  off the ceiling here and there, patches of it on the mud.
+  - **Supply closets** (every small room, and more): rusty shelves, shelves of pipe fittings,
+    crates, sacks and drums.
+  - **Generator rooms**: rows of **dead diesel generators** (new block: engine, alternator,
+    day tank, exhaust stack and gauges; pull the cord and it coughs once and dies), switch
+    panels, fuel drums and tanks, lever switches on the walls.
+  - **Equipment rooms**: cold boilers, tanks, seized valves, pipe racks, motors and electrical
+    panels.
+  - Rusted chests turn up down here too. Only four lamps still light, so it's very nearly black.
+- **The flooded basement** (floor -2), under that: open, just the columns and wrecked
+  machinery left to rot, two blocks deep in still water. Two lamps.
 - Rarely, on the walls down there, a **picture of Momo**, printed out and stuck up.
 - **Momo's den**: one per mill, in the south-west corner of the muddy basement, behind a
   sliding door with **PLEASE NO DONT OPEN** painted on it. There's no graffiti in it at all.
@@ -597,25 +606,35 @@ mill's basements. They're sealed: the stairs are the only way in or out.
 
 | | |
 |---|---|
-| ![](samples/160_den_door.jpg) | ![](samples/161_den_inside.jpg) |
-| ![](samples/162_den_chest_and_nest.jpg) | ![](samples/165_den_from_the_nest.jpg) |
-| ![](samples/163_den_momolings.jpg) | ![](samples/164_den_momoling_closeup.jpg) |
-| ![](samples/166_momolings_lineup.jpg) | ![](samples/167_momolings_lineup_low.jpg) |
-| ![](samples/168_basement_muddy.jpg) | ![](samples/169_basement_flooded.jpg) |
-| ![](samples/170_basement_momo_picture.jpg) | ![](samples/171_momoling_level0.jpg) |
+| ![](samples/168_basement_muddy.jpg) | ![](samples/169_basement_generator_room.jpg) |
+| ![](samples/170_basement_supply_closet.jpg) | ![](samples/171_basement_flooded.jpg) |
+| ![](samples/172_basement_momo_picture.jpg) | ![](samples/160_den_door.jpg) |
+| ![](samples/161_den_inside.jpg) | ![](samples/165_den_from_the_nest.jpg) |
+| ![](samples/162_den_chest_and_nest.jpg) | ![](samples/163_den_momolings.jpg) |
+| ![](samples/164_den_momoling_closeup.jpg) | ![](samples/166_momolings_lineup.jpg) |
+| ![](samples/173_momoling_level0.jpg) | ![](samples/167_momolings_lineup_low.jpg) |
+
+Momo with her momolings:
+
+| | |
+|---|---|
+| ![](samples/174_momo_and_momolings.jpg) | ![](samples/175_momo_and_momolings_close.jpg) |
 
 (Photos with night vision again. The bright patches at the far ends of the basement photos
 are just the edge of the test client's short render distance.)
 
 ## Full Backrooms Generator
 
-Place a **Full Backrooms Generator** and right-click it. It builds one 200 x 200 section of
-the backrooms, and what you get is rolled for each one: **95% Level 0, 3% the Poolrooms
-(the floor gives way into them), 2% a Fisher Mill** (with a crawl hole in a wall near
-you). It drops you in, and tells you what you found. The test rolls it 100,000 times
-(94.95% / 2.98% / 2.07%) and builds each kind once.
+Place a **Full Backrooms Generator** and right-click it. It builds **5 x 5 sections of the
+backrooms, 1000 x 1000 blocks**, all on one floor and joined up, with you in the middle one.
+What's in each section is rolled separately: **95% Level 0, 3% the Poolrooms (the floor
+gives way into them), 2% a Fisher Mill** (with a crawl hole in a wall). It tells you how
+many ways down to the poolrooms and holes into mills are out there. Sections already built
+are left alone. It's a lot of building: the game stops for a minute or so while it works
+(about 75 seconds on the slow test machine). The test rolls it 100,000 times
+(94.95% / 2.98% / 2.07%) and builds a full 5 x 5 grid.
 
-![](samples/172_full_generator_mill_hole.jpg)
+![](samples/176_full_generator_mill_hole.jpg)
 
 ## The Bacteria
 
