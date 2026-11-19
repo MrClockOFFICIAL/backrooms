@@ -7,7 +7,7 @@ in them:
 | Block | ID |
 |---|---|
 | Backrooms Level 0 Wallpaper (classic chevron) | `backrooms:level0_wallpaper` |
-| … (Dots), (Floral), (Floral Stripe), (Grasscloth), (Damask) | `backrooms:level0_wallpaper_dots`, `_floral`, `_floral_stripe`, `_grasscloth`, `_damask` |
+| … (Dots), (Floral), (Floral Stripe), (Grasscloth), (Damask), (Argyle), (Pinstripe), (Trellis), (Stained) | `backrooms:level0_wallpaper_dots`, `_floral`, `_floral_stripe`, `_grasscloth`, `_damask`, `_argyle`, `_pinstripe`, `_trellis`, `_stained` |
 | Backrooms Level 0 Carpet | `backrooms:level0_carpet` |
 | Backrooms Level 0 Carpet Stairs | `backrooms:level0_carpet_stairs` |
 | Backrooms Level 0 Carpet Slab | `backrooms:level0_carpet_slab` |
@@ -411,6 +411,70 @@ Each area of the backrooms has a theme, with its own wallpaper and its own mix o
 | Corridors | floral stripe | parallel halls and mazes, and 2-3 long hallways |
 | High halls | grasscloth | half the halls and rooms have 7-high ceilings |
 | Grand halls | damask | huge districts, big rooms and two or three 12-high halls |
+| Zigzags | argyle | zigzag halls: diagonal walls in stair steps |
+| Cubicle farm | pinstripe | cubicle farms, pillar halls and offices |
+| Atriums | trellis | atriums and big open rooms; a third of the rest 7 high |
+| Water damage | stained | mazes and partitions, low ceilings, a third of it dark |
+
+Three kinds of district came with them, and appear (less often) in the older themes too:
+
+- **Cubicle farms**: rows of three-by-three cubicles, back to back, with partitions
+  two blocks high (wallpaper, under the room's full ceiling) and aisles between.
+- **Zigzag halls**: walls two thick running diagonally in stair steps, so the halls
+  between them zigzag; gaps here and there join neighbouring halls.
+- **Atriums**: a great room whose middle rises 7 or 12 blocks high, ringed by a
+  colonnade, with an ordinary ceiling over the walk round the edge.
+
+## Stockrooms, Almond Water and sanity
+
+About one section in two has a **stockroom** district: small storerooms lined with
+steel shelving units (crammed) and taped-up **supply boxes** (`backrooms:supply_box`).
+Open a box (use it) and its contents spill out, once: one to three things, about
+half of them **Almond Water** (`backrooms:almond_water`), otherwise crackers
+(`backrooms:crackers`), torches, wall chalk, paper or string. Opened boxes stay open
+and empty. The Level 0 basement has the odd box too.
+
+**Sanity** runs from 100 down to 0 and shows as a bar labelled SANITY in the
+bottom-left corner while you're in the backrooms (and until it's full again once
+you're out). It is synced to its player only, saved with them, and ignored in
+creative and spectator.
+
+| What | Per second |
+|---|---|
+| In Level 0 | −0.09 |
+| In the Level 0 basement | −0.16 |
+| In the poolrooms | −0.05 |
+| In the Fisher Mill | −0.12 |
+| In Momo's den | −0.45 |
+| In the dark (light level 4 or less) | −0.12 more |
+| Momo around (hunting) | −0.5 (−1.2) |
+| The Bacteria within 24 blocks | −0.6 |
+| The Fisher Mill Lifeform near | −0.5 |
+| A false sighting within 48 blocks | −0.3 |
+| Fisher Mill's Disease | −0.12 |
+| Anywhere else | +0.5 |
+| A bottle of Almond Water | +35 at once (and 2 food) |
+
+As it falls you're told so (at 70, 45, 20 and 0), and:
+
+- below 60: whispers and footsteps behind you that aren't there (only you hear them);
+- below 40: your view starts to sway, more the lower it goes;
+- below 35: false sightings of Momo, now and then;
+- below 20: darkness and nausea come and go;
+- at 0: it hurts you, a heart every 8 seconds, until you drink something.
+
+## The Level 0 basement
+
+About one section in three has a basement, 9 blocks under its carpet: a second maze
+of bare concrete rooms and hallways, planned like the floor above but all four
+blocks high and closed off at its edges. Water-stained walls, puddles, rusted pipes
+along the ceilings of the hallways, boilers and tanks piped up to the ceiling,
+valves, drums, crates, pipe racks, now and then a supply box, and only a few bare
+bulbs; it's dark down there. You get in by a two-wide concrete stair from an open
+stretch of Level 0, in a little stairwell walled in that area's wallpaper; its top
+step is flush with the carpet. A section with a basement never also gets a floor
+below it (it can still get one above).
+
 
 ## Poolrooms
 
@@ -846,7 +910,11 @@ then draws the combined floor plan and takes photos. A third test covers Momo: t
 progression odds, then in real backrooms with a long hallway: a sighting at the
 hallway's far end, look detection, vanishing when approached, freezing while stalked,
 a hunt that navigates the maze and hurts the player, lights failing around her, dying
-with no animation, a comeback, a false sighting, and the spawner on its own. Screenshots go to
+with no animation, a comeback, a false sighting, and the spawner on its own. The Level 0
+test checks the new districts over 120 plans, builds one section in each new theme
+(two with stockrooms and a basement), opens supply boxes, walks the basement stairs
+both ways, and runs sanity down and back up (draining, Almond Water, hurting at zero,
+recovering outside, the meter on screen). Screenshots go to
 `build/run/clientGameTest/screenshots/`.
 
 ## Sample screenshots
@@ -876,6 +944,17 @@ One view into each kind of district:
 | ![](samples/63_district_nested.jpg) | ![](samples/65_district_partitions.jpg) |
 | ![](samples/67_district_offices.jpg) | ![](samples/68_district_maze.jpg) |
 | ![](samples/66_district_hallway.jpg) | ![](samples/56_pitfalls_corridor.jpg) |
+
+### Level 0's new areas, stockrooms, sanity and the basement
+
+| | |
+|---|---|
+| ![](samples/302_cubicle_farm.jpg) | ![](samples/303_zigzag_halls.jpg) |
+| ![](samples/304_atrium.jpg) | ![](samples/305_water_damage.jpg) |
+| ![](samples/300_stockroom.jpg) | ![](samples/301_supply_box_opened.jpg) |
+| ![](samples/311_sanity_meter.jpg) | ![](samples/306_basement_stairs_top.jpg) |
+| ![](samples/307_basement_stairs_foot.jpg) | ![](samples/308_basement_hallway.jpg) |
+| ![](samples/309_basement_room.jpg) | ![](samples/310_basement_hallway_dark.jpg) |
 
 ### Momo
 
