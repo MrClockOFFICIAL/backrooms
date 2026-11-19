@@ -10,7 +10,8 @@
       "net.lal.backrooms.test.GeneratorClientTest",
       "net.lal.backrooms.test.MomoClientTest",
       "net.lal.backrooms.test.PoolroomsClientTest",
-      "net.lal.backrooms.test.MillClientTest"
+      "net.lal.backrooms.test.MillClientTest",
+      "net.lal.backrooms.test.DenClientTest"
     ]
   },
   "depends": {

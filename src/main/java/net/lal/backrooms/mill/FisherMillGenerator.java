@@ -79,7 +79,8 @@ public final class FisherMillGenerator {
 
     /** A built mill: its corner, and where its inside crawl hole is. */
     public record Mill(BlockPos min, BlockPos max, BlockPos innerHole, int machines, int boards, int bulbs, int rooms, List<Area> areas,
-                       int stairRails, int stairwellTags, List<StairDoor> stairDoors, int graffitiPieces, int chests, List<Stairwell> stairwells) {}
+                       int stairRails, int stairwellTags, List<StairDoor> stairDoors, int graffitiPieces, int chests, List<Stairwell> stairwells,
+                       BlockPos basementMin, BlockPos denChest, StairDoor denDoor, int momolings) {}
 
     /** Test hook: the last mill built. */
     public static volatile Mill last;
@@ -91,7 +92,9 @@ public final class FisherMillGenerator {
     private int machines, boards, bulbs, rooms, rails, stairTags, decals;
     private final List<Area> areas = new ArrayList<>();
     private final List<StairDoor> stairDoors = new ArrayList<>();
-    private int chests;
+    private int chests, momolings, posters;
+    private BlockPos denChest;
+    private StairDoor denDoor;
     /** Cells in front of a sliding door's path: never paint or put anything there. */
     private final boolean[][] noPaint = new boolean[W][D];
 
@@ -158,14 +161,15 @@ public final class FisherMillGenerator {
     public static Mill generate(ServerLevel level, BlockPos pos, Direction facing, RandomSource r) {
         int y = pos.getY() + RISE_ABOVE;
         if (y + H + 2 > level.getMaxY()) y = pos.getY() - 30 - H;
-        if (y + H + 2 > level.getMaxY() || y - 2 < level.getMinY()) return null;
+        if (y + H + 2 > level.getMaxY() || y - 2 * FH - 2 < level.getMinY()) return null;
         FisherMillGenerator g = new FisherMillGenerator(level, r, pos.getX() - W / 2, y, pos.getZ() - D / 2);
         g.build();
         BlockPos in = g.at(1, 1, D / 2);
-        FisherMills.get(level).add(pos, facing, in, Direction.EAST, g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1));
+        FisherMills.get(level).add(pos, facing, in, Direction.EAST, g.at(0, -2 * FH, 0), g.at(W - 1, H - 1, D - 1));
         last = new Mill(g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1), in, g.machines, g.boards, g.bulbs, g.rooms, List.copyOf(g.areas), g.rails, g.stairTags,
                 List.copyOf(g.stairDoors), g.decals, g.chests,
-                java.util.Arrays.stream(g.wells).map(w -> new Stairwell(g.at(w.ox, 0, w.oz), w.u, w.v)).toList());
+                java.util.Arrays.stream(g.wells).map(w -> new Stairwell(g.at(w.ox, 0, w.oz), w.u, w.v)).toList(),
+                g.at(0, -2 * FH, 0), g.denChest, g.denDoor, g.momolings);
         return last;
     }
 
@@ -195,6 +199,7 @@ public final class FisherMillGenerator {
         structure();
         entrance();
         elevatorLegs();
+        basementShell();
         // the stairwells, one on each side, all the way up, with their doors onto hallways and into the areas beside them
         for (Well w : wells) {
             clearColumns(w);
@@ -202,6 +207,13 @@ public final class FisherMillGenerator {
             for (int f = 0; f + 1 < FLOORS; f++) flight(f, w, f % 2 == 0 ? 1 : 4);
             for (int f = 0; f < FLOORS; f++) buildWell(f, w);
         }
+        // the north stairwell also goes down: to the muddy basement, and the flooded one under it
+        flight(-2, wells[0], 1);
+        flight(-1, wells[0], 4);
+        for (int f = -2; f <= -1; f++) basementWell(f, wells[0]);
+        den();
+        for (int f = -2; f <= -1; f++) basementDressing(f);
+        flood();
         for (int f = 0; f < FLOORS; f++) {
             if (f < STORAGE_FLOORS) storageFloor(f);
             else switch (f) {
@@ -226,7 +238,16 @@ public final class FisherMillGenerator {
             spray(f, 2, W - 3, 2, D - 3, 70 * W * D / (42 * 66));               // and everywhere else, as much for the size
             debris(f);
         }
-        for (Area a : areas) if (a.asbestos()) fillAsbestos(a);
+        for (Area a : areas) if (a.asbestos()) fillAsbestos(a);        sealBasement();
+    }
+
+    /** Whatever got cut through the outside wall up top, the basements stay shut: nothing gets in or out but the stairs. */
+    private void sealBasement() {
+        BlockState brick = BackroomsMod.MILL_MOSSY_BRICK.defaultBlockState();
+        for (int x = 0; x < W; x++)
+            for (int z = 0; z < D; z++)
+                if (x == 0 || z == 0 || x == W - 1 || z == D - 1)
+                    for (int y = -2 * FH; y < 0; y++) set(x, y, z, brick);
     }
 
     // ------------------------------------------------------------------ the building
@@ -708,6 +729,202 @@ public final class FisherMillGenerator {
         // nothing painted or put in a sliding door's way
         for (int lx = 5; lx <= 8; lx++) noPaint[w.x(lx, 10)][w.z(lx, 10)] = true;
         for (int lz = 2; lz <= 5; lz++) noPaint[w.x(9, lz)][w.z(9, lz)] = true;
+    }
+
+    // ------------------------------------------------------------------ the basements
+
+    /** Whether (x, z) is in a stairwell's box or the area beside it. */
+    private static boolean inWell(Well w, int x, int z) {
+        int dx = x - w.ox, dz = z - w.oz;
+        int lx = dx * w.u.getStepX() + dz * w.u.getStepZ(), lz = dx * w.v.getStepX() + dz * w.v.getStepZ();
+        return lx >= -1 && lx <= 18 && lz >= -1 && lz <= 11;
+    }
+
+    /** Momo's den, in the muddy basement's south-west corner: inside x DEN_X0..DEN_X1, z DEN_Z0..DEN_Z1, the door in its north wall. */
+    private static final int DEN_X0 = 6, DEN_X1 = 19, DEN_Z0 = D - 17, DEN_Z1 = D - 6, DEN_DOOR_X = 12;
+
+    private static boolean inDen(int x, int z) {
+        return x >= DEN_X0 - 1 && x <= DEN_X1 + 1 && z >= DEN_Z0 - 2 && z <= DEN_Z1 + 1;
+    }
+
+    /**
+     * Two basements under the mill: the muddy one (floor -1), mud underfoot, and the flooded
+     * one under it (floor -2), two blocks of black water. Damp brick and concrete, with moss
+     * growing up every wall, columns, and hardly any light.
+     */
+    private void basementShell() {
+        BlockState brick = BackroomsMod.MILL_MOSSY_BRICK.defaultBlockState(), conc = BackroomsMod.MILL_MOSSY_CONCRETE.defaultBlockState();
+        BlockState mud = BackroomsMod.MILL_MUD.defaultBlockState(), floor = BackroomsMod.MILL_CONCRETE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        for (int x = 0; x < W; x++)
+            for (int z = 0; z < D; z++)
+                for (int y = -2 * FH; y < 0; y++) {
+                    boolean outer = x == 0 || z == 0 || x == W - 1 || z == D - 1, inner = x == 1 || z == 1 || x == W - 2 || z == D - 2;
+                    BlockState s;
+                    if (outer) s = brick;
+                    else if (y == -2 * FH) s = floor;
+                    else if (y == -FH) s = mud;
+                    else if (inner) s = r.nextFloat() < 0.3f ? brick : conc;
+                    else s = air;
+                    set(x, y, z, s);
+                }
+        for (int f = -2; f <= -1; f++) {
+            int b = base(f);
+            for (int x = 2; x < W - 2; x++)
+                for (int z = 2; z < D - 2; z++)
+                    if (isColumn(x, z) && !inWell(wells[0], x, z) && !inDen(x, z))
+                        for (int dy = 1; dy < FH; dy++) set(x, b + dy, z, conc);
+        }
+    }
+
+    /** The north stairwell's walls down in the basements, with a plain doorway out. */
+    private void basementWell(int f, Well w) {
+        int b = base(f);
+        BlockState conc = BackroomsMod.MILL_MOSSY_CONCRETE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        for (int lx = -1; lx <= 10; lx++)
+            for (int lz = 0; lz <= 11; lz++) {
+                if (!(lx == -1 || lx == 10 || lz == 11)) continue;
+                for (int dy = 1; dy < FH; dy++) set(w.x(lx, lz), b + dy, w.z(lx, lz), conc);
+            }
+        for (int lx = 7; lx <= 8; lx++) {
+            for (int dy = 1; dy <= 3; dy++) set(w.x(lx, 11), b + dy, w.z(lx, 11), air);
+            trim(w.x(lx, 11), b, w.z(lx, 11), w.v.getAxis());
+        }
+    }
+
+    /** Moss on the walls and hanging from the ceiling, moss on the mud, the odd printed picture of her, junk, two or three dim lamps. */
+    private void basementDressing(int f) {
+        int b = base(f);
+        boolean muddy = f == -1;
+        for (int x = 2; x < W - 2; x++)
+            for (int z = 2; z < D - 2; z++) {
+                boolean den = muddy && inDen(x, z);
+                if (den || inWell(wells[0], x, z)) continue;
+                for (int dy = 1; dy <= FH - 2; dy++) {
+                    if (!get(x, b + dy, z).isAir()) continue;
+                    Direction away = null;
+                    for (Direction d : Direction.Plane.HORIZONTAL)
+                        if (get(x - d.getStepX(), b + dy, z - d.getStepZ()).isSolidRender()) { away = d; break; }
+                    if (away != null && r.nextFloat() < 0.16f)
+                        set(x, b + dy, z, BackroomsMod.MOSS_DRAPE.defaultBlockState().setValue(WallDecalBlock.FACING, away).setValue(WallDecalBlock.VARIANT, r.nextInt(4)));
+                }
+                if (get(x, b + FH - 1, z).isAir() && get(x, b + FH, z).isSolidRender() && r.nextFloat() < 0.05f)
+                    set(x, b + FH - 1, z, BackroomsMod.HANGING_MOSS.defaultBlockState().setValue(PileBlock.VARIANT, r.nextInt(4)));
+                if (muddy && get(x, b + 1, z).isAir() && r.nextFloat() < 0.14f) set(x, b + 1, z, BackroomsMod.MOSS_CARPET.defaultBlockState());
+            }
+        // junk left to rot
+        Kind[] junk = {Kind.DRUM, Kind.CRATE, Kind.SACKS, Kind.TANK, Kind.PIPE_RACK, Kind.BOILER, Kind.VALVE};
+        for (int t = 0, made = 0; t < 4000 && made < 140; t++) {
+            int x = 3 + r.nextInt(W - 6), z = 3 + r.nextInt(D - 6);
+            if ((muddy && inDen(x, z)) || inWell(wells[0], x, z) || isColumn(x, z)) continue;
+            BlockState here = get(x, b + 1, z);
+            if (!(here.isAir() || here.is(BackroomsMod.MOSS_CARPET)) || !get(x, b + 2, z).isAir()) continue;
+            set(x, b + 1, z, BackroomsMod.MACHINES.get(junk[r.nextInt(junk.length)]).defaultBlockState()
+                    .setValue(MachineBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r)));
+            machines++;
+            made++;
+        }
+        // printed pictures of her, taped to the walls: rare
+        for (int t = 0, made = 0; t < 3000 && made < 4; t++) {
+            int x = 3 + r.nextInt(W - 6), z = 3 + r.nextInt(D - 6), y = b + 2;
+            if ((muddy && inDen(x, z)) || !get(x, y, z).isAir() && !get(x, y, z).is(BackroomsMod.MOSS_DRAPE)) continue;
+            for (Direction d : Direction.Plane.HORIZONTAL)
+                if (get(x - d.getStepX(), y, z - d.getStepZ()).isSolidRender() && !isColumn(x - d.getStepX(), z - d.getStepZ())) {
+                    set(x, y, z, BackroomsMod.MOMO_POSTER.defaultBlockState().setValue(WallDecalBlock.FACING, d).setValue(WallDecalBlock.VARIANT, r.nextInt(4)));
+                    posters++;
+                    made++;
+                    break;
+                }
+        }
+        // barely any light
+        for (int t = 0, made = 0; t < 3000 && made < (muddy ? 4 : 2); t++) {
+            int x = 4 + r.nextInt(W - 8), z = 4 + r.nextInt(D - 8), y = b + FH - 1;
+            if ((muddy && inDen(x, z)) || !get(x, y, z).isAir() || !get(x, y - 1, z).isAir() || !get(x, y + 1, z).isSolidRender()) continue;
+            set(x, y, z, BackroomsMod.INDUSTRIAL_LAMP.defaultBlockState().setValue(IndustrialLampBlock.LIT, true));
+            made++;
+        }
+    }
+
+    /** The lower basement is flooded: two blocks of standing water everywhere. */
+    private void flood() {
+        int b = base(-2);
+        BlockState water = Blocks.WATER.defaultBlockState();
+        for (int x = 2; x < W - 2; x++)
+            for (int z = 2; z < D - 2; z++)
+                for (int dy = 1; dy <= 2; dy++) {
+                    BlockState s = get(x, b + dy, z);
+                    if (s.isAir()) set(x, b + dy, z, water);
+                    else if (s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED))
+                        set(x, b + dy, z, s.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, true));
+                }
+    }
+
+    /**
+     * Momo's den: one to a mill, in the muddy basement, behind a sliding door painted PLEASE
+     * NO DONT OPEN. No graffiti in here: blood on the walls, her hoard heaped on the floor
+     * and crammed on shelves, her nest, her momolings, and a padlocked chest.
+     */
+    private void den() {
+        int b = base(-1);
+        BlockState conc = BackroomsMod.MILL_MOSSY_CONCRETE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        for (int x = DEN_X0 - 1; x <= DEN_X1 + 1; x++)
+            for (int z = DEN_Z0 - 1; z <= DEN_Z1 + 1; z++) {
+                boolean wall = x == DEN_X0 - 1 || x == DEN_X1 + 1 || z == DEN_Z0 - 1 || z == DEN_Z1 + 1;
+                for (int dy = 1; dy < FH; dy++) set(x, b + dy, z, wall ? conc : air);
+            }
+        // the door, outside it: PLEASE NO DONT OPEN
+        int dz = DEN_Z0 - 1;
+        for (int x = DEN_DOOR_X; x <= DEN_DOOR_X + 1; x++) {
+            for (int dy = 1; dy <= 3; dy++) set(x, b + dy, dz, air);
+            trim(x, b, dz, Direction.Axis.Z);
+        }
+        for (int x = DEN_DOOR_X - 2; x <= DEN_DOOR_X + 1; x++) for (int dy = 1; dy <= 4; dy++) set(x, b + dy, dz - 1, air);
+        hangDoor(b, new int[]{DEN_DOOR_X + 1, dz - 1}, new int[]{DEN_DOOR_X, dz - 1}, new int[]{DEN_DOOR_X - 1, dz - 1},
+                new int[]{DEN_DOOR_X - 2, dz - 1}, Direction.NORTH, false, false, SlidingDoorBlock.DEN_SHEET);
+        denDoor = new StairDoor(at(DEN_DOOR_X + 1, b + 1, dz - 1), at(DEN_DOOR_X - 1, b + 1, dz - 1));
+        // blood on the walls; shelves crammed with her things
+        for (int x = DEN_X0; x <= DEN_X1; x++)
+            for (int z = DEN_Z0; z <= DEN_Z1; z++)
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    int wx = x - d.getStepX(), wz = z - d.getStepZ();
+                    if (!(wx < DEN_X0 || wx > DEN_X1 || wz < DEN_Z0 || wz > DEN_Z1)) continue;
+                    for (int dy = 1; dy <= 4; dy++) {
+                        if (!get(x, b + dy, z).isAir()) continue;
+                        float t = r.nextFloat();
+                        if (dy == 2 && t < 0.3f)
+                            set(x, b + dy, z, BackroomsMod.MACHINES.get(Kind.WALL_SHELF).defaultBlockState().setValue(MachineBlock.FACING, d));
+                        else if (t < 0.45f)
+                            set(x, b + dy, z, BackroomsMod.BLOOD_STAIN.defaultBlockState().setValue(WallDecalBlock.FACING, d).setValue(WallDecalBlock.VARIANT, r.nextInt(4)));
+                    }
+                }
+        // the nest at the back, her chest beside it
+        int nx = (DEN_X0 + DEN_X1) / 2 - 1;
+        for (int x = nx; x <= nx + 2; x++)
+            for (int z = DEN_Z1 - 2; z <= DEN_Z1; z++) set(x, b + 1, z, BackroomsMod.MOMO_NEST.defaultBlockState().setValue(PileBlock.VARIANT, r.nextInt(4)));
+        denChest = at(nx + 4, b + 1, DEN_Z1);
+        set(nx + 4, b + 1, DEN_Z1, BackroomsMod.DEN_CHEST.defaultBlockState().setValue(MomoDenChestBlock.FACING, Direction.NORTH));
+        // her hoard, heaped everywhere but the way in
+        for (int x = DEN_X0; x <= DEN_X1; x++)
+            for (int z = DEN_Z0; z <= DEN_Z1; z++) {
+                if (Math.abs(x - DEN_DOOR_X - 0.5) < 1.6 && z < DEN_Z1 - 2) continue;              // a path in
+                if (!get(x, b + 1, z).isAir() || r.nextFloat() > 0.42f) continue;
+                set(x, b + 1, z, BackroomsMod.MOMO_HOARD.defaultBlockState().setValue(PileBlock.VARIANT, r.nextInt(4)));
+            }
+        set((DEN_X0 + DEN_X1) / 2, b + FH - 1, (DEN_Z0 + DEN_Z1) / 2, BackroomsMod.INDUSTRIAL_LAMP.defaultBlockState().setValue(IndustrialLampBlock.LIT, true));
+        // her young
+        int n = 6 + r.nextInt(4);
+        for (int k = 0, tries = 0; k < n && tries < 200; tries++) {
+            int x = DEN_X0 + r.nextInt(DEN_X1 - DEN_X0 + 1), z = DEN_Z0 + r.nextInt(DEN_Z1 - DEN_Z0 + 1);
+            BlockPos at = at(x, b + 1, z);
+            if (!level.getBlockState(at.above()).isAir()) continue;
+            MomolingEntity m = net.lal.backrooms.momo.MomoEntities.MOMOLING.create(level, net.minecraft.world.entity.EntitySpawnReason.STRUCTURE);
+            if (m == null) break;
+            m.setHeightBlocks(0.25 + r.nextDouble() * 0.75);
+            m.snapTo(at.getX() + 0.5, at.getY() + (level.getBlockState(at).isAir() ? 0 : 0.4), at.getZ() + 0.5, r.nextFloat() * 360, 0);
+            m.setPersistenceRequired();
+            level.addFreshEntity(m);
+            momolings++;
+            k++;
+        }
     }
 
     /** No columns standing in a stairwell or its area. */

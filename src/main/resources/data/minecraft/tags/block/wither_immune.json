@@ -165,6 +165,18 @@
   "backrooms:mill_stair_rail",
   "backrooms:mill_guard_rail",
   "backrooms:graffiti_decal",
-  "backrooms:mill_rusted_chest"
+  "backrooms:mill_rusted_chest",
+  "backrooms:mill_mud",
+  "backrooms:mill_mossy_concrete",
+  "backrooms:mill_mossy_brick",
+  "backrooms:mill_moss_drape",
+  "backrooms:mill_blood_stain",
+  "backrooms:mill_momo_poster",
+  "backrooms:chalk_mark",
+  "backrooms:mill_hanging_moss",
+  "backrooms:mill_moss_carpet",
+  "backrooms:momo_hoard",
+  "backrooms:momo_nest",
+  "backrooms:momo_den_chest"
  ]
 }

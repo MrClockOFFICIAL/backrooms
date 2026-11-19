@@ -577,7 +577,18 @@ def sliding_door(wd=64, ht=96, style=1):
             d.line(pts, fill=c, width=int(rng.integers(3, 6)))
     a = np.asarray(im, float) * ribs[..., None]
     a *= (1 - 0.3 * np.clip(periodic_noise(rng, (ht, wd), 2) - 0.3, 0, 1))[..., None]
-    if style >= 2:      # bubble-letter throw-ups sprayed across the sheet
+    if style == 4:      # Momo's den: a desperate warning, brushed on in red, dripping
+        im2 = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+        d2 = ImageDraw.Draw(im2)
+        f2 = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", 16) if os.path.exists("/usr/share/fonts/opentype/inter/Inter-Black.otf") else font(16)
+        for k, word in enumerate(("PLEASE", "NO", "DONT", "OPEN")):
+            y = 8 + k * 21
+            d2.text((wd / 2 + rng.uniform(-2, 2), y + 8), word, font=f2, fill=(170, 18, 14), anchor="mm")
+            for _ in range(4):                                                  # drips
+                x = int(rng.uniform(10, wd - 10))
+                d2.line([(x, y + 14), (x, y + 14 + rng.integers(3, 10))], fill=(150, 14, 10), width=1)
+        a = np.asarray(im2, float)
+    elif style >= 2:      # bubble-letter throw-ups sprayed across the sheet
         words = [("SOKO", "ZEPH"), ("OKRA", "VEXA")][style - 2]
         a[0:64] = throwup(a[0:64], words[0], THROW_PALETTES[(style * 3) % 8], size=0.6)
         a[32:96] = throwup(a[32:96], words[1], THROW_PALETTES[(style * 3 + 2) % 8], size=0.6)
@@ -603,7 +614,7 @@ def tape(wd=64, ht=96):
 
 
 tp = tape()
-DOOR_VARIANTS = 4
+DOOR_VARIANTS = 5
 for v in range(DOOR_VARIANTS):
     door = sliding_door(style=v)
     if v == 0:                                                              # bare: just more rust

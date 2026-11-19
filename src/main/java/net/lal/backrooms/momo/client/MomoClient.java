@@ -15,6 +15,7 @@ public class MomoClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(MomoModel.LAYER, MomoModel::createLayer);
         EntityRendererRegistry.register(MomoEntities.MOMO, MomoRenderer::new);
         EntityRendererRegistry.register(MomoEntities.MOMO_APPARITION, MomoRenderer::new);
+        EntityRendererRegistry.register(MomoEntities.MOMOLING, MomoRenderer::new);
         ModelLayerRegistry.registerModelLayer(BacteriaModel.LAYER, BacteriaModel::createLayer);
         ModelLayerRegistry.registerModelLayer(net.lal.backrooms.bacteria.client.SkittererModel.LAYER, net.lal.backrooms.bacteria.client.SkittererModel::createLayer);
         ModelLayerRegistry.registerModelLayer(net.lal.backrooms.bacteria.client.HulkModel.LAYER, net.lal.backrooms.bacteria.client.HulkModel::createLayer);

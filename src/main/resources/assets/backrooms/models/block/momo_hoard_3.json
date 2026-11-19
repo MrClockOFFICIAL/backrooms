@@ -1,0 +1,111 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "hoard_leather": "backrooms:block/hoard_leather",
+  "hoard_fabric": "backrooms:block/hoard_fabric",
+  "hoard_fabric2": "backrooms:block/hoard_fabric2",
+  "hoard_glass": "backrooms:block/hoard_glass",
+  "hoard_toy": "backrooms:block/hoard_toy",
+  "hoard_toy2": "backrooms:block/hoard_toy2",
+  "hoard_doll": "backrooms:block/hoard_doll",
+  "particle": "backrooms:block/hoard_leather"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    10,
+    3,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_fabric"
+    },
+    "south": {
+     "texture": "#hoard_fabric"
+    },
+    "east": {
+     "texture": "#hoard_fabric"
+    },
+    "west": {
+     "texture": "#hoard_fabric"
+    },
+    "up": {
+     "texture": "#hoard_fabric"
+    },
+    "down": {
+     "texture": "#hoard_fabric"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0,
+    6
+   ],
+   "to": [
+    15,
+    4,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_fabric2"
+    },
+    "south": {
+     "texture": "#hoard_fabric2"
+    },
+    "east": {
+     "texture": "#hoard_fabric2"
+    },
+    "west": {
+     "texture": "#hoard_fabric2"
+    },
+    "up": {
+     "texture": "#hoard_fabric2"
+    },
+    "down": {
+     "texture": "#hoard_fabric2"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    3,
+    3
+   ],
+   "to": [
+    9,
+    5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_fabric"
+    },
+    "south": {
+     "texture": "#hoard_fabric"
+    },
+    "east": {
+     "texture": "#hoard_fabric"
+    },
+    "west": {
+     "texture": "#hoard_fabric"
+    },
+    "up": {
+     "texture": "#hoard_fabric"
+    },
+    "down": {
+     "texture": "#hoard_fabric"
+    }
+   }
+  }
+ ]
+}

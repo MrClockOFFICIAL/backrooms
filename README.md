@@ -15,6 +15,7 @@ in them:
 | Backrooms Level 0 Light | `backrooms:level0_light` |
 | Backrooms Level 0 Flickering Light | `backrooms:level0_flickering_light` |
 | Backrooms Generator | `backrooms:backrooms_generator` |
+| Full Backrooms Generator | `backrooms:full_backrooms_generator` |
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
@@ -557,6 +558,61 @@ inside); the hole inside the mill's west wall takes you back to where you were s
 | ![](samples/147_mill_nw_hallway.jpg) | ![](samples/153_mill_stair_rail_side.jpg) |
 
 (The inside photos are taken with night vision; without it you see almost nothing.)
+
+### The basements and Momo's den
+
+The north stairwell carries on down past the ground floor, two more flights, into the
+mill's basements. They're sealed: the stairs are the only way in or out.
+
+- **The muddy basement** (floor -1): a floor of thick mud over the whole 150 x 125, mossy
+  brick and concrete walls and columns, moss growing up the walls in drapes and patches,
+  moss hanging off the ceiling, carpets of it on the mud, and wrecked machinery left to rot.
+  Only four lamps still light, so it's very nearly black.
+- **The flooded basement** (floor -2), under that: the same rooms, two blocks deep in still
+  water. Two lamps.
+- Rarely, on the walls down there, a **picture of Momo**, printed out and stuck up.
+- **Momo's den**: one per mill, in the south-west corner of the muddy basement, behind a
+  sliding door with **PLEASE NO DONT OPEN** painted on it. There's no graffiti in it at all.
+  Inside: her **hoard** piled all over the floor and on shelves up the walls, **blood stains**
+  (smears, hand prints, drips) everywhere, her **nest** at the back, one lamp, and 6 to 9
+  **momolings**.
+- **Momolings** are her babies: little Momos between a quarter of a block and a full block
+  tall. They're passive and potter about squeaking: cute, squeaky little noises, higher the
+  smaller they are, and never quite the same pitch twice.
+- **The rusted chest** next to the nest is padlocked, and the lock's rusted through: punch
+  it **five times with your bare fist** to knock it off (with anything in your hand you
+  can't get at it). Then open it and her treasures spill out... and **you have 5 seconds**.
+  Then Momo comes for you, screaming, and every momoling in the den turns on you too. Their
+  bites are only **1 HP**, but there are a lot of them, though they're far slower than she is.
+- **What's in the chest** (items made for the mill):
+  - **Momo's Bell**: a tarnished little bell. Ring it and Momo is simply gone, any ghosts of
+    her within 48 blocks vanish, and angry momolings settle down. 3 rings, then it cracks;
+    10-second cooldown.
+  - **Wall Chalk**: right-click a wall to draw an arrow on it (pointing left or right of
+    where you clicked, or an X if you're sneaking). Mark your way through the mill; 48 marks.
+  - **Lost Compass**: right-click it and it tells you which way and how far the nearest
+    crawl hole out of the mill is.
+  - A **Ward Candle**, and sometimes Old Medicine and Canned Peaches.
+
+| | |
+|---|---|
+| ![](samples/160_den_door.jpg) | ![](samples/161_den_inside.jpg) |
+| ![](samples/162_den_chest_and_nest.jpg) | ![](samples/163_den_momolings.jpg) |
+| ![](samples/164_basement_muddy.jpg) | ![](samples/165_basement_flooded.jpg) |
+| ![](samples/166_basement_momo_picture.jpg) | |
+
+(Photos with night vision again. The bright patches at the far ends of the basement photos
+are just the edge of the test client's short render distance.)
+
+## Full Backrooms Generator
+
+Place a **Full Backrooms Generator** and right-click it. It builds one 200 x 200 section of
+the backrooms, and what you get is rolled for each one: **95% Level 0, 3% the Poolrooms
+(the floor gives way into them), 2% a Fisher Mill** (with a crawl hole in a wall near
+you). It drops you in, and tells you what you found. The test rolls it 100,000 times
+(94.95% / 2.98% / 2.07%) and builds each kind once.
+
+![](samples/167_full_generator_mill_hole.jpg)
 
 ## The Bacteria
 

@@ -30,9 +30,18 @@ public final class MillItems {
     /** A canvas dust respirator. Worn on your head, it keeps the asbestos out, until it wears through. */
     public static final Item RESPIRATOR = register("respirator", new Item.Properties().stacksTo(1).durability(240).equippable(EquipmentSlot.HEAD));
 
+    /** From Momo's den. */
+    public static final Item MOMOS_BELL = register("momos_bell", new Item.Properties().stacksTo(1).durability(3), DenItems.Bell::new);
+    public static final Item WALL_CHALK = register("wall_chalk", new Item.Properties().stacksTo(1).durability(48), DenItems.Chalk::new);
+    public static final Item LOST_COMPASS = register("lost_compass", new Item.Properties().stacksTo(1), DenItems.Compass::new);
+
     private static Item register(String name, Item.Properties props) {
+        return register(name, props, Item::new);
+    }
+
+    private static Item register(String name, Item.Properties props, java.util.function.Function<Item.Properties, Item> make) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, name));
-        return Registry.register(BuiltInRegistries.ITEM, key, new Item(props.setId(key)));
+        return Registry.register(BuiltInRegistries.ITEM, key, make.apply(props.setId(key)));
     }
 
     public static void init() {}

@@ -1,0 +1,348 @@
+package net.lal.backrooms.test;
+
+import java.nio.file.Path;
+import java.util.Locale;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+import net.lal.backrooms.BackroomsMod;
+import net.lal.backrooms.FullGeneratorBlock;
+import net.lal.backrooms.bacteria.BacteriaConfig;
+import net.lal.backrooms.mill.FisherMillGenerator;
+import net.lal.backrooms.mill.MillItems;
+import net.lal.backrooms.mill.MomoDenChestBlock;
+import net.lal.backrooms.mill.MomolingEntity;
+import net.lal.backrooms.mill.SlidingDoorBlock;
+import net.lal.backrooms.momo.MomoEntities;
+import net.lal.backrooms.momo.MomoEntity;
+import net.lal.backrooms.momo.config.MomoConfig;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * The Fisher Mill's basements (muddy, then flooded), Momo's den (the door, blood, hoard,
+ * nest, momolings, the padlocked chest and what happens when you rob it, the den's items),
+ * and the Full Backrooms Generator.
+ */
+public class DenClientTest implements FabricClientGameTest {
+    private static final int W = 1600, H = 900;
+    private int shot = 160;
+
+    @Override
+    public void runTest(ClientGameTestContext ctx) {
+        MomoConfig.get().spawnChance = 0;
+        BacteriaConfig.get().spawnChance = 0;
+        try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
+            sp.getConnection().waitForChunksRender();
+            TestServerContext server = sp.getServer();
+            server.runCommand("time set 6000");
+            server.runCommand("difficulty normal");
+            server.runCommand("gamemode survival @p");
+            for (String id : new String[]{"entity.momoling.squeak", "entity.momoling.hurt", "entity.momoling.angry"})
+                check(ctx.computeOnClient(mc -> mc.getSoundManager().getSoundEvent(net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", id)) != null),
+                        "sound not loaded: " + id);
+
+            // ---- a mill, with its basements and its den
+            BlockPos gen = new BlockPos(5000, 0, 5000);
+            tp(ctx, server, 5000.5, 1, 4990.5, 0, 0);
+            FisherMillGenerator.Mill mill = server.computeOnServer(s -> FisherMillGenerator.generate(lvl(s), gen, Direction.WEST, RandomSource.create()));
+            check(mill != null, "no mill");
+            int b1 = mill.min().getY() - FisherMillGenerator.FH, b2 = mill.min().getY() - 2 * FisherMillGenerator.FH;
+            BlockPos lo = mill.basementMin(), hi = new BlockPos(mill.max().getX(), mill.min().getY() - 1, mill.max().getZ());
+            int[] c = server.computeOnServer(s -> {
+                int mud = 0, water = 0, moss = 0, hanging = 0, posters = 0, lit = 0;
+                for (BlockPos q : BlockPos.betweenClosed(lo, hi)) {
+                    var st = lvl(s).getBlockState(q);
+                    if (q.getY() == b1 && st.is(BackroomsMod.MILL_MUD)) mud++;
+                    else if (st.is(Blocks.WATER) && q.getY() <= b2 + 2) water++;
+                    else if (st.is(BackroomsMod.MOSS_DRAPE)) moss++;
+                    else if (st.is(BackroomsMod.HANGING_MOSS)) hanging++;
+                    else if (st.is(BackroomsMod.MOMO_POSTER)) posters++;
+                    else if (st.is(BackroomsMod.INDUSTRIAL_LAMP) && st.getValue(net.lal.backrooms.mill.IndustrialLampBlock.LIT)) lit++;
+                }
+                return new int[]{mud, water, moss, hanging, posters, lit};
+            });
+            System.out.printf(Locale.ROOT, "[den-test] basements: %d mud, %d water, %d moss on the walls, %d hanging, %d pictures of her, %d lamps lit%n",
+                    c[0], c[1], c[2], c[3], c[4], c[5]);
+            check(c[0] > 10000, "the upper basement isn't muddy");
+            check(c[1] > 20000, "the lower basement isn't flooded");
+            check(c[2] > 1500 && c[3] > 100, "not enough moss");
+            check(c[4] >= 4 && c[4] <= 10, "pictures of Momo should be rare but there");
+            check(c[5] <= 8, "too much light down there");
+            int leaks = server.computeOnServer(s -> {
+                int n = 0;
+                for (BlockPos q : BlockPos.betweenClosed(lo, hi))
+                    if ((q.getX() == lo.getX() || q.getX() == hi.getX() || q.getZ() == lo.getZ() || q.getZ() == hi.getZ())
+                            && !lvl(s).getBlockState(q).isSolidRender()) n++;
+                return n;
+            });
+            check(leaks == 0, leaks + " holes in the basement's outside wall");
+            // you can walk down there from the way in
+            boolean[] down = server.computeOnServer(s -> reachesBasements(lvl(s), mill, b1, b2));
+            System.out.printf(Locale.ROOT, "[den-test] walking from the crawl hole: muddy basement %s, flooded basement %s%n", down[0], down[1]);
+            check(down[0] && down[1], "the basements can't be reached");
+
+            // ---- the den
+            var door = mill.denDoor();
+            check(server.computeOnServer(s -> lvl(s).getBlockState(door.door()).getValue(SlidingDoorBlock.VARIANT)) == SlidingDoorBlock.DEN_SHEET,
+                    "the den door doesn't say PLEASE NO DONT OPEN");
+            BlockPos chest = mill.denChest();
+            AABB den = new AABB(chest).inflate(16, 3, 14);
+            int[] d = server.computeOnServer(s -> {
+                int blood = 0, hoard = 0, nest = 0, graffiti = 0;
+                for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(den.minX, den.minY, den.minZ), BlockPos.containing(den.maxX, den.maxY, den.maxZ))) {
+                    var st = lvl(s).getBlockState(q);
+                    if (st.is(BackroomsMod.BLOOD_STAIN)) blood++;
+                    else if (st.is(BackroomsMod.MOMO_HOARD)) hoard++;
+                    else if (st.is(BackroomsMod.MOMO_NEST)) nest++;
+                    else if (st.is(BackroomsMod.GRAFFITI_DECAL) || BackroomsMod.MILL_GRAFFITI.contains(st.getBlock())) graffiti++;
+                }
+                return new int[]{blood, hoard, nest, graffiti};
+            });
+            var lings = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(MomolingEntity.class, den.inflate(4)));
+            double minH = lings.stream().mapToDouble(m -> m.getBbHeight()).min().orElse(0), maxH = lings.stream().mapToDouble(m -> m.getBbHeight()).max().orElse(0);
+            System.out.printf(Locale.ROOT, "[den-test] den: %d blood stains, %d piles of hoard, %d of nest, %d graffiti; %d momolings %.2f to %.2f blocks tall%n",
+                    d[0], d[1], d[2], d[3], lings.size(), minH, maxH);
+            check(d[0] >= 20 && d[1] >= 20 && d[2] == 9, "the den is missing its blood, hoard or nest");
+            check(d[3] == 0, "graffiti in Momo's den");
+            check(lings.size() >= 6 && lings.size() <= 9, "momolings: wrong number");
+            check(minH >= 0.24 && maxH <= 1.01, "momolings should be a quarter of a block to a block tall");
+            check(lings.stream().noneMatch(MomolingEntity::isAngry) && lings.stream().allMatch(m -> m.getTarget() == null), "momolings should be passive");
+            check(server.computeOnServer(s -> lvl(s).getBlockState(chest).getValue(MomoDenChestBlock.LOCKED)), "the den chest isn't locked");
+
+            // the door opens
+            server.runOnServer(s -> SlidingDoorBlock.slide(lvl(s), door.door()));
+            check(server.computeOnServer(s -> lvl(s).getBlockState(door.open()).is(BackroomsMod.SLIDING_DOOR)), "the den door won't open");
+
+            // photos (night vision, it's black down there)
+            hud(ctx, false);
+            server.runCommand("effect give @p minecraft:night_vision infinite 0 true");
+            BlockPos dd = door.door();
+            look(ctx, server, dd.getX() - 0.5, dd.getY(), dd.getZ() - 4.5, Vec3.atCenterOf(dd).add(-0.5, 0.8, 0));
+            server.runOnServer(s -> SlidingDoorBlock.slide(lvl(s), door.open()));
+            snap(ctx, sp, "den_door");
+            server.runOnServer(s -> SlidingDoorBlock.slide(lvl(s), door.door()));
+            look(ctx, server, dd.getX() - 0.5, dd.getY(), dd.getZ() + 2.5, Vec3.atCenterOf(chest).add(0, 0.5, 0));
+            snap(ctx, sp, "den_inside");
+            look(ctx, server, chest.getX() - 2.5, chest.getY(), chest.getZ() - 2.5, Vec3.atCenterOf(chest));
+            snap(ctx, sp, "den_chest_and_nest");
+            if (!lings.isEmpty()) {
+                Vec3 m = lings.getFirst().position();
+                look(ctx, server, m.x + 2, chest.getY(), m.z - 2, m.add(0, 0.4, 0));
+                snap(ctx, sp, "den_momolings");
+            }
+            look(ctx, server, mill.min().getX() + 40.5, b1 + 1, mill.min().getZ() + 30.5, new Vec3(mill.min().getX() + 70, b1 + 1.5, mill.min().getZ() + 60));
+            snap(ctx, sp, "basement_muddy");
+            look(ctx, server, mill.min().getX() + 40.5, b2 + 3, mill.min().getZ() + 30.5, new Vec3(mill.min().getX() + 70, b2 + 2, mill.min().getZ() + 60));
+            snap(ctx, sp, "basement_flooded");
+            BlockPos poster = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(lo, hi))
+                    if (q.getY() > b1 && lvl(s).getBlockState(q).is(BackroomsMod.MOMO_POSTER)) return q.immutable();
+                return null;
+            });
+            if (poster != null) {
+                Direction f = server.computeOnServer(s -> lvl(s).getBlockState(poster).getValue(net.lal.backrooms.mill.WallDecalBlock.FACING));
+                BlockPos cam = poster.relative(f, 2).below();
+                look(ctx, server, cam.getX() + 0.5, cam.getY(), cam.getZ() + 0.5, Vec3.atCenterOf(poster));
+                snap(ctx, sp, "basement_momo_picture");
+            }
+            hud(ctx, true);
+
+            // ---- the lock: bare fists only, five punches
+            tp(ctx, server, chest.getX() + 0.5, chest.getY(), chest.getZ() - 1.5, 0, 30);
+            server.runOnServer(s -> {
+                player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.STICK));
+                MomoDenChestBlock.punch(lvl(s).getBlockState(chest), lvl(s), chest, player(s));
+            });
+            check(server.computeOnServer(s -> lvl(s).getBlockState(chest).getValue(MomoDenChestBlock.HITS)) == 0, "a stick shouldn't do anything to the lock");
+            server.runOnServer(s -> player(s).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY));
+            for (int k = 0; k < MomoDenChestBlock.PUNCHES - 1; k++) server.runOnServer(s -> MomoDenChestBlock.punch(lvl(s).getBlockState(chest), lvl(s), chest, player(s)));
+            check(server.computeOnServer(s -> lvl(s).getBlockState(chest).getValue(MomoDenChestBlock.LOCKED)), "the lock broke too easily");
+            server.runOnServer(s -> MomoDenChestBlock.punch(lvl(s).getBlockState(chest), lvl(s), chest, player(s)));
+            check(!server.computeOnServer(s -> lvl(s).getBlockState(chest).getValue(MomoDenChestBlock.LOCKED)), "five punches didn't knock the lock off");
+
+            // ---- open it: her treasures, then five seconds, then her
+            server.runOnServer(s -> {
+                player(s).setHealth(20);
+                lvl(s).getBlockState(chest).useWithoutItem(lvl(s), player(s), new BlockHitResult(Vec3.atCenterOf(chest), Direction.NORTH, chest, false));
+            });
+            ctx.waitTicks(4);
+            var loot = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(chest).inflate(3)).stream()
+                    .map(e -> e.getItem().getItem()).toList());
+            check(loot.contains(MillItems.MOMOS_BELL) && loot.contains(MillItems.WALL_CHALK) && loot.contains(MillItems.LOST_COMPASS), "the den chest is missing its treasures");
+            server.runCommand("kill @e[type=item]");
+            ctx.waitTicks(60);
+            check(server.computeOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive()).size()) == 0, "she came before the five seconds were up");
+            ctx.waitTicks(50);
+            var momos = server.computeOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive()));
+            check(!momos.isEmpty() && momos.getFirst().isHunting(), "Momo didn't come for the thief");
+            var angry = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(MomolingEntity.class, den.inflate(8)));
+            check(angry.stream().allMatch(MomolingEntity::isAngry), "the momolings didn't turn");
+            double lingSpeed = angry.getFirst().getAttributeValue(Attributes.MOVEMENT_SPEED), momoSpeed = momos.getFirst().getAttributeValue(Attributes.MOVEMENT_SPEED);
+            System.out.printf(Locale.ROOT, "[den-test] Momo came hunting; %d momolings angry (speed %.2f against her %.2f)%n", angry.size(), lingSpeed, momoSpeed);
+            check(lingSpeed < momoSpeed * 0.6, "momolings should be much slower than her");
+
+            // Momo's bell sends her away and settles them
+            server.runOnServer(s -> {
+                player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MillItems.MOMOS_BELL));
+                player(s).getMainHandItem().use(lvl(s), player(s), InteractionHand.MAIN_HAND);
+            });
+            ctx.waitTicks(5);
+            check(server.computeOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive()).size()) == 0, "the bell didn't send her away");
+            check(server.computeOnServer(s -> lvl(s).getEntitiesOfClass(MomolingEntity.class, den.inflate(8)).stream().noneMatch(MomolingEntity::isAngry)),
+                    "the bell didn't settle the momolings");
+
+            // an angry momoling nips: 1 HP
+            MomolingEntity ling = angry.getFirst();
+            server.runOnServer(s -> {
+                player(s).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                player(s).setHealth(20);
+                ling.anger(player(s));
+                player(s).teleportTo(ling.getX() + 0.8, ling.getY(), ling.getZ());
+            });
+            float hp = 20;
+            for (int t = 0; t < 200 && hp >= 20; t += 5) {
+                ctx.waitTicks(5);
+                hp = server.computeOnServer(s -> player(s).getHealth());
+            }
+            System.out.printf(Locale.ROOT, "[den-test] bitten by a momoling: health 20 -> %.1f%n", hp);
+            check(hp >= 18.9f && hp <= 19.1f, "a momoling's bite should take 1 HP");
+
+            // wall chalk marks a wall
+            BlockPos wallAt = chest.south();                                   // the den's back wall
+            BlockPos markAt = server.computeOnServer(s -> {
+                BlockPos face = wallAt.west(3);
+                BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(face).add(0, 0, -0.5), Direction.NORTH, face, false);
+                player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MillItems.WALL_CHALK));
+                lvl(s).setBlock(face.north(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                new ItemStack(MillItems.WALL_CHALK).useOn(new UseOnContext(player(s), InteractionHand.MAIN_HAND, hit));
+                return face.north();
+            });
+            check(server.computeOnServer(s -> lvl(s).getBlockState(markAt).is(BackroomsMod.CHALK_MARK)), "the chalk didn't mark the wall");
+
+            // ---- the Full Backrooms Generator: 95 / 3 / 2
+            int[] kinds = new int[3];
+            RandomSource rr = RandomSource.create(42);
+            for (int k = 0; k < 100000; k++) kinds[FullGeneratorBlock.roll(rr).ordinal()]++;
+            System.out.printf(Locale.ROOT, "[den-test] full generator rolls: Level 0 %.2f%%, poolrooms %.2f%%, Fisher Mill %.2f%%%n",
+                    kinds[0] / 1000.0, kinds[1] / 1000.0, kinds[2] / 1000.0);
+            check(Math.abs(kinds[0] - 95000) < 600 && Math.abs(kinds[1] - 3000) < 350 && Math.abs(kinds[2] - 2000) < 300, "the odds are off");
+            int k = 0;
+            for (FullGeneratorBlock.Kind kind : FullGeneratorBlock.Kind.values()) {
+                BlockPos at = new BlockPos(9000 + k++ * 400, 0, 9000);
+                tp(ctx, server, at.getX() + 0.5, 1, at.getZ() + 0.5, 0, 0);
+                String msg = server.computeOnServer(s -> FullGeneratorBlock.generate(lvl(s), at, kind, player(s)));
+                System.out.printf(Locale.ROOT, "[den-test] full generator, %s: built %s (\"%s\")%n", kind, FullGeneratorBlock.last, msg);
+                check(FullGeneratorBlock.last == kind, "the full generator didn't build " + kind);
+                if (kind == FullGeneratorBlock.Kind.FISHER_MILL) {
+                    ctx.waitTicks(10);
+                    hud(ctx, false);
+                    BlockPos p = server.computeOnServer(s -> player(s).blockPosition());
+                    BlockPos hole = server.computeOnServer(s -> {
+                        for (BlockPos q : BlockPos.betweenClosed(p.offset(-45, -1, -45), p.offset(45, 2, 45)))
+                            if (lvl(s).getBlockState(q).is(BackroomsMod.CRAWL_HOLE)) return q.immutable();
+                        return null;
+                    });
+                    check(hole != null, "no crawl hole into the mill");
+                    look(ctx, server, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, Vec3.atCenterOf(hole));
+                    snap(ctx, sp, "full_generator_mill_hole");
+                    hud(ctx, true);
+                }
+            }
+            System.out.println("[den-test] all checks passed");
+        }
+    }
+
+    /** Walks the mill from the inner crawl hole (steps, stairs, drops; water counts as floor) and says whether it gets to each basement. */
+    private static boolean[] reachesBasements(ServerLevel level, FisherMillGenerator.Mill m, int b1, int b2) {
+        java.util.Set<BlockPos> seen = new java.util.HashSet<>();
+        java.util.ArrayDeque<BlockPos> todo = new java.util.ArrayDeque<>();
+        BlockPos start = m.innerHole().east();
+        seen.add(start);
+        todo.add(start);
+        boolean one = false, two = false;
+        while (!todo.isEmpty() && !(one && two)) {
+            BlockPos p = todo.poll();
+            if (p.getY() == b1 + 1) one = true;
+            if (p.getY() <= b2 + 3 && p.getY() > b2) two = true;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos n = p.relative(d);
+                if (n.getX() <= m.min().getX() || n.getX() >= m.max().getX() || n.getZ() <= m.min().getZ() || n.getZ() >= m.max().getZ()) continue;
+                if (n.getY() > m.min().getY() + 2) continue;                     // only the ground floor and below
+                BlockPos to = null;
+                if (standable(level, n)) to = n;
+                else if (standable(level, n.above()) && passable(level, p.above(2))) to = n.above();
+                else if (passable(level, n) && passable(level, n.above())) {
+                    BlockPos q = n.below();
+                    while (q.getY() > b2 && passable(level, q) && !standable(level, q)) q = q.below();
+                    if (standable(level, q)) to = q;
+                }
+                if (to != null && seen.add(to)) todo.add(to);
+            }
+        }
+        return new boolean[]{one, two};
+    }
+
+    private static boolean passable(ServerLevel level, BlockPos p) {
+        var st = level.getBlockState(p);
+        if (st.getBlock() instanceof SlidingDoorBlock && !st.getValue(SlidingDoorBlock.STUCK)) return true;
+        var shape = st.getCollisionShape(level, p);
+        return shape.isEmpty() || shape.max(Direction.Axis.Y) <= 0.1;
+    }
+
+    private static boolean standable(ServerLevel level, BlockPos p) {
+        return passable(level, p) && passable(level, p.above()) && (!passable(level, p.below()) || level.getBlockState(p.below()).is(Blocks.WATER));
+    }
+
+    private static void hud(ClientGameTestContext ctx, boolean shown) {
+        ctx.runOnClient(mc -> {
+            if (mc.gui.hud.isHidden() == shown) mc.gui.hud.toggle();
+        });
+    }
+
+    private static void check(boolean ok, String msg) {
+        if (!ok) throw new AssertionError(msg);
+    }
+
+    private static ServerLevel lvl(MinecraftServer s) {
+        return s.overworld();
+    }
+
+    private static ServerPlayer player(MinecraftServer s) {
+        return s.getPlayerList().getPlayers().getFirst();
+    }
+
+    private static void tp(ClientGameTestContext ctx, TestServerContext server, double x, double y, double z, float yaw, float pitch) {
+        server.runCommand(String.format(Locale.ROOT, "tp @p %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch));
+        ctx.waitTicks(3);
+    }
+
+    private static void look(ClientGameTestContext ctx, TestServerContext server, double x, double y, double z, Vec3 at) {
+        double dx = at.x - x, dy = at.y - (y + 1.62), dz = at.z - z;
+        tp(ctx, server, x, y, z, (float) Math.toDegrees(Math.atan2(-dx, dz)),
+                (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz))));
+    }
+
+    private void snap(ClientGameTestContext ctx, TestSingleplayerContext sp, String name) {
+        ctx.waitTicks(15);
+        sp.getConnection().waitForChunksRender();
+        ctx.takeScreenshot(TestScreenshotOptions.of(String.format("%02d_%s", shot++, name)).withSize(W, H)
+                .disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
+    }
+}

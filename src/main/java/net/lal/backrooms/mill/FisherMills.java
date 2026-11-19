@@ -76,6 +76,17 @@ public class FisherMills extends SavedData {
         return get(level).inside(e);
     }
 
+    /** The nearest crawl hole (in or out of any mill) to {@code at}, or null if there are none. */
+    public BlockPos nearestHole(BlockPos at) {
+        BlockPos best = null;
+        for (List<Integer> m : mills)
+            for (int i : new int[]{0, 4}) {
+                BlockPos h = new BlockPos(m.get(i), m.get(i + 1), m.get(i + 2));
+                if (best == null || h.distSqr(at) < best.distSqr(at)) best = h;
+            }
+        return best;
+    }
+
     public int count() {
         return mills.size();
     }
