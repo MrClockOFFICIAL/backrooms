@@ -29,6 +29,8 @@ public final class Level0Basement {
     /** About one section in three has a basement. */
     public static final float CHANCE = 0.35f;
     public static volatile boolean force;
+    /** Test hook: no basements at all (for tests that build poolrooms under a section). */
+    public static volatile boolean never;
 
     private Level0Basement() {}
 
