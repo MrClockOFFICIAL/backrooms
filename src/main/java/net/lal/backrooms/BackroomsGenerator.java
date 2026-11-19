@@ -491,6 +491,18 @@ public final class BackroomsGenerator {
                 set(level, p.set(L.origin.getX() + x, L.origin.getY() + c + 1, L.origin.getZ() + z), top, flags);
             }
 
+        // where a ceiling drops next to a higher one (round an atrium's high middle), wall up the step between them
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                int c = L.ceil[x][z], top = c;
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                    if (nx >= 0 && nz >= 0 && nx < SIZE && nz < SIZE && L.airTop[nx][nz] > 0) top = Math.max(top, L.ceil[nx][nz]);
+                }
+                for (int dy = c + 2; dy <= top + 1; dy++)
+                    set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z), papers[L.paperAt(x, z)], flags);
+            }
+
         for (int[] e : L.extras) {
             BlockState s = switch (e[3]) {
                 case K_WALL -> (e[1] == 1 ? boards : e[1] == L.ceil[e[0]][e[2]] ? crowns : papers)[L.paperAt(e[0], e[2])];
