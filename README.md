@@ -415,8 +415,24 @@ Each area of the backrooms has a theme, with its own wallpaper and its own mix o
 ## Poolrooms
 
 **Poolrooms Generator:** place it on a backrooms floor and right-click it. The floor gives
-way and a white tiled **spiral staircase** winds around a central column down into
-a 129×129 poolroom, 12 blocks below. It needs about 24 blocks of room under the
+way in a 9×9 square hole and a white tiled **spiral staircase** goes down around a central
+column into a 129×129 poolroom, 12 blocks below. It's a square spiral, three blocks wide, a
+full turn: the top landing (a corner) is flush with the backrooms floor, then a straight
+flight of three steps down each side to a landing at the next corner, every stair in a
+flight facing up it and the top step of each flight level with the landing above, so it
+walks **both ways** without jumping. The bottom landing is level with the poolrooms
+walkway, with a tiled path from it across the pool round the column's foot to dry floor.
+The stairwells down to the dark level likewise start with a step flush with the walkway.
+The test (`PoolStairsClientTest`) walks it like a player, down and back up, and climbs
+every stairwell back out of the dark level.
+
+| | |
+|---|---|
+| ![](samples/201_pool_spiral_down_the_hole.jpg) | ![](samples/200_pool_spiral_from_hole.jpg) |
+| ![](samples/202_pool_spiral_side_1.jpg) | ![](samples/203_pool_spiral_side_2.jpg) |
+| ![](samples/204_pool_spiral_side_3.jpg) | ![](samples/206_pool_stairwell_down.jpg) |
+
+ It needs about 24 blocks of room under the
 backrooms floor (36 for the dark level underneath); it refuses (with a message) if placed off the backrooms floor or
 too close to the bottom of the world.
 

@@ -248,7 +248,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 snap(ctx, sp, "pool_button");
             }
             // one look at each kind of water feature, from a dry spot nearby
-            String[] names = {"waterfall", "cascade", "moat", "lap_pool", "canal", "drain", "stairwell", "pillar_pool"};
+            String[] names = {"waterfall", "cascade", "moat", "lap_pool", "canal", "drain", "stairwell", "pillar_pool", "spiral_foot"};
             java.util.Set<Integer> shot = new java.util.HashSet<>();
             for (int[] f : plan.features) {
                 if (!shot.add(f[0])) continue;

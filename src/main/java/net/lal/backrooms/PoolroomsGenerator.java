@@ -43,12 +43,12 @@ public final class PoolroomsGenerator {
     /** The poolrooms walkway is this many blocks below the backrooms floor. */
     public static final int DROP = 12;
     private static final int STAIR_CLEAR = 9;   // open hall around the staircase
-    private static final double COLUMN_R = 1.6, RING_IN = 2.0, RING_OUT = 3.7, HOLE_R = 4.6;
+    private static final double COLUMN_R = 1.6, HOLE_R = 5.7;      // HOLE_R: round the square hole's corners
 
     public static final int L_NONE = 0, L_PANEL = 1, L_LAMP = 2, L_DARK_LAMP = 3, L_STRIP = 4;
     /** The dark poolrooms are a lower level, this far below the white walkway, with this much headroom. */
     public static final int DARK_DROP = 15, DARK_HEAD = 6;
-    public static final int F_WATERFALL = 0, F_CASCADE = 1, F_MOAT = 2, F_LAP_POOL = 3, F_CANAL = 4, F_DRAIN = 5, F_STAIRWELL = 6, F_PILLAR_POOL = 7;
+    public static final int F_WATERFALL = 0, F_CASCADE = 1, F_MOAT = 2, F_LAP_POOL = 3, F_CANAL = 4, F_DRAIN = 5, F_STAIRWELL = 6, F_PILLAR_POOL = 7, F_SPIRAL_FOOT = 8;
     /** Test hook: the last plan built. */
     public static volatile Plan lastPlan;
 
@@ -808,7 +808,7 @@ public final class PoolroomsGenerator {
             for (int k = 1; k <= steps; k++)
                 for (int q = 0; q <= 1; q++) {
                     int x = sx + dir.getStepX() * k + side.getStepX() * q, z = sz + dir.getStepZ() * k + side.getStepZ() * q;
-                    int y = pw - k;
+                    int y = pw - k + 1;                                         // the top step level with the walkway, so it climbs out
                     P.carves.add(new int[]{x, z, y + 1, y + 4});
                     P.stairs.add(new int[]{x, y, z, dir.getOpposite().ordinal(), 1});
                 }
@@ -849,26 +849,62 @@ public final class PoolroomsGenerator {
                 }
     }
 
-    /** Steps winding down around the column    /** Steps winding down around the column, from the backrooms floor into the pool. */
+    /** The hole and the stairs go round the column in a square, 9 x 9 (the column's 3 x 3 in the middle). */
+    public static final int HOLE_HALF = 4;
+
+    /** In the hole: within the 9 x 9 square round the column, but not the column itself. */
+    static boolean inHole(int x, int z, int c) {
+        int m = Math.max(Math.abs(x - c), Math.abs(z - c));
+        return m <= HOLE_HALF && m > 1;
+    }
+
+    /**
+     * The staircase down from the hole: a square spiral round the column, three blocks wide, a
+     * full turn. The top landing (a corner) is flush with the backrooms floor; from each landing
+     * a straight flight of three steps goes down one side to a landing at the next corner (the
+     * flight's top step level with the landing above, so it walks both ways), and so on round
+     * all four sides to a bottom landing level with the walkway, under the top one, with a
+     * tiled path from it across the pool round the column's foot to dry floor. Every stair in a
+     * flight faces up it. Landings and the path are tile ({@link Plan#stairs} entries with facing -1).
+     */
     private static void spiral(Plan P, RandomSource r, int c) {
-        int top = P.backroomsFloor, bottom = P.walkway - 1;
-        int steps = top - bottom + 1;                            // 14
-        int perTurn = 16;
-        double a0 = r.nextDouble() * Math.PI * 2;
-        for (int x = c - 4; x <= c + 4; x++)
-            for (int z = c - 4; z <= c + 4; z++) {
-                double dx = x - c, dz = z - c, d = Math.hypot(dx, dz);
-                if (d < RING_IN || d > RING_OUT) continue;
-                double a = Math.atan2(dz, dx);
-                double frac = ((a - a0) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) / (2 * Math.PI);
-                int k = (int) (frac * perTurn);
-                if (k >= steps) continue;
-                // up the stairs = against the direction of travel (decreasing angle)
-                double tx = Math.sin(a), tz = -Math.cos(a);
-                Direction facing = Math.abs(tx) > Math.abs(tz) ? (tx > 0 ? Direction.EAST : Direction.WEST)
-                        : (tz > 0 ? Direction.SOUTH : Direction.NORTH);
-                P.stairs.add(new int[]{x, top - k, z, facing.ordinal()});
+        int top = P.backroomsFloor, pw = P.walkway;
+        int[][] corners = {{1, -1}, {1, 1}, {-1, 1}, {-1, -1}};   // (sign x, sign z): NE, SE, SW, NW
+        int start = r.nextInt(4), turn = r.nextBoolean() ? 1 : 3;
+        int y = top, q = 0;
+        int[] cn = corners[start];
+        while (true) {
+            cn = corners[(start + q * turn) % 4];
+            for (int i = 2; i <= 4; i++)                            // the landing, 3 x 3
+                for (int j = 2; j <= 4; j++) P.stairs.add(new int[]{c + cn[0] * i, y, c + cn[1] * j, -1});
+            if (y <= pw) break;
+            int[] nx = corners[(start + (q + 1) * turn) % 4];
+            boolean alongZ = cn[0] == nx[0];                        // the flight runs along z (an east or west side), or along x
+            Direction down = alongZ ? (nx[1] > cn[1] ? Direction.SOUTH : Direction.NORTH) : (nx[0] > cn[0] ? Direction.EAST : Direction.WEST);
+            Direction up = down.getOpposite();
+            int steps = Math.min(3, y - pw);
+            for (int k = 0; k < steps; k++) {
+                int a = (down == Direction.SOUTH || down == Direction.EAST) ? -1 + k : 1 - k;   // across the side's middle, going down
+                for (int w = 2; w <= 4; w++) {
+                    int x = alongZ ? c + cn[0] * w : c + a, z = alongZ ? c + a : c + cn[1] * w;
+                    P.stairs.add(new int[]{x, y - k, z, up.ordinal()});
+                }
             }
+            y -= steps;
+            q++;
+        }
+        // the bottom landing is level with the walkway: a path from it across the pool to dry floor
+        int ox = cn[0], oz = cn[1];
+        for (int d = 5; d <= STAIR_CLEAR; d++) {
+            boolean dry = false;
+            for (int w = 2; w <= 3; w++) {
+                int x = c + ox * d, z = c + oz * w;
+                if (P.floorTop[x][z] >= pw && P.water[x][z] == Integer.MIN_VALUE) { dry = true; continue; }
+                P.stairs.add(new int[]{x, pw, z, -1});
+            }
+            if (dry) break;
+        }
+        P.features.add(new int[]{F_SPIRAL_FOOT, c + ox * 3, c + oz * 3});
     }
 
     // ------------------------------------------------------------------ placing
@@ -890,7 +926,7 @@ public final class PoolroomsGenerator {
                 int dft = P.dFloor[x][z], dat = P.dAir[x][z], dwt = P.dWater[x][z];
                 boolean darkRoom = dat > dft;
                 double dc = Math.hypot(x - c, z - c);
-                boolean hole = dc <= HOLE_R && dc > COLUMN_R;
+                boolean hole = inHole(x, z, c);
                 for (int y = bottom; y <= sealTop; y++) {
                     BlockState t = y <= blueBelow ? dark : tile;
                     BlockState s;
@@ -955,6 +991,10 @@ public final class PoolroomsGenerator {
                 }
         for (int[] s : P.stairs) {
             p.set(P.x0 + s[0], s[1], P.z0 + s[2]);
+            if (s[3] < 0) {                                                       // a landing, or the path off the bottom one
+                set(level, p, tile, flags);
+                continue;
+            }
             boolean wet = s.length == 4 && s[1] <= P.water[s[0]][s[2]];   // only the spiral's steps stand in water
             set(level, p, BackroomsMod.POOL_TILE_STAIRS.defaultBlockState()
                     .setValue(StairBlock.FACING, Direction.values()[s[3]])
