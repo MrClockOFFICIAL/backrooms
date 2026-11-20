@@ -157,6 +157,7 @@ public class MomoClientTest implements FabricClientGameTest {
             double startD = server.computeOnServer(s -> m3.distanceTo(player(s)));
             boolean startHidden = server.computeOnServer(s -> !PlayerObservation.couldSee(player(s), m3.getEyePosition(), 64));
             int dark = server.computeOnServer(s -> countDarkLights(lvl(s), m3.blockPosition(), 9));
+            int lightsNear = server.computeOnServer(s -> countLights(lvl(s), m3.blockPosition(), 9));
             int ticks = 0;
             double closest = startD;
             while (ticks < 900 && server.computeOnServer(s -> player(s).getHealth()) >= 20f && m3.isAlive()) {
@@ -167,9 +168,9 @@ public class MomoClientTest implements FabricClientGameTest {
             System.out.printf(Locale.ROOT, "[momo-test] hunt: closest approach %.1f blocks, still hunting: %s%n", closest, m3.isAlive());
             float hp = server.computeOnServer(s -> player(s).getHealth());
             System.out.println("[momo-test] hunt: started " + String.format(Locale.ROOT, "%.1f", startD) + " blocks away (hidden: " + startHidden
-                    + "), reached and hit the player after " + ticks + " ticks; health 20 -> " + hp + "; lights knocked out at hunt start: " + dark);
+                    + "), reached and hit the player after " + ticks + " ticks; health 20 -> " + hp + "; lights knocked out at hunt start: " + dark + " of " + lightsNear + " round her");
             check(hp < 20f, "hunt never reached the player");
-            check(dark > 0, "no lights disturbed at hunt start");
+            check(dark > 0 || lightsNear == 0, "no lights disturbed at hunt start (" + lightsNear + " lights round her)");
             // a look at her mid-hunt
             server.runOnServer(s -> { player(s).setHealth(20); });
             server.runCommand("gamemode creative @a");
@@ -318,6 +319,19 @@ public class MomoClientTest implements FabricClientGameTest {
             if ((st.getBlock() instanceof LightPanelBlock || st.getBlock() instanceof FlickeringLightBlock)
                     && !st.getValue(LightPanelBlock.LIT)) n++;
         }
+        return n;
+    }
+
+    /** Every ceiling light round here (as Momo looks for them: the first thing above, in each column). */
+    private static int countLights(ServerLevel level, BlockPos at, int r) {
+        int n = 0;
+        for (int dx = -r; dx <= r; dx++)
+            for (int dz = -r; dz <= r; dz++)
+                for (int dy = 2; dy <= 13; dy++) {
+                    var st = level.getBlockState(at.offset(dx, dy, dz));
+                    if (st.getBlock() instanceof LightPanelBlock || st.getBlock() instanceof FlickeringLightBlock) { n++; break; }
+                    if (!st.isAir()) break;
+                }
         return n;
     }
 
