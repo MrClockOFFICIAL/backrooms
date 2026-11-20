@@ -55,6 +55,6 @@ public class PotholesGeneratorBlock extends Block {
     public static void enter(ServerLevel potholes, int index, Player player) {
         BlockPos spawn = PotholesGenerator.spawnOf(index);
         PotholesBuilder.buildAround(potholes, index, spawn, ARRIVAL_RADIUS);
-        player.teleportTo(potholes, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, java.util.Set.of(), player.getYRot(), 0, false);
+        net.lal.backrooms.BackroomsDims.send(player, potholes, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, player.getYRot());
     }
 }

@@ -80,7 +80,8 @@ public final class FisherMillGenerator {
     /** A built mill: its corner, and where its inside crawl hole is. */
     public record Mill(BlockPos min, BlockPos max, BlockPos innerHole, int machines, int boards, int bulbs, int rooms, List<Area> areas,
                        int stairRails, int stairwellTags, List<StairDoor> stairDoors, int graffitiPieces, int chests, List<Stairwell> stairwells,
-                       BlockPos basementMin, BlockPos denChest, StairDoor denDoor, int momolings, int basementClosets, int basementGeneratorRooms, List<BlockPos> blobs) {}
+                       BlockPos basementMin, BlockPos denChest, StairDoor denDoor, int momolings, int basementClosets, int basementGeneratorRooms, List<BlockPos> blobs,
+                       BlockPos sewerGrate) {}
 
     /** Test hook: the last mill built. */
     public static volatile Mill last;
@@ -94,6 +95,8 @@ public final class FisherMillGenerator {
     private final List<StairDoor> stairDoors = new ArrayList<>();
     private int chests, momolings, posters, closets, generators, shelving;
     private final List<BlockPos> blobs = new ArrayList<>();
+    /** The sewer grate under the flooded basement's water: the way down to the Potholes. */
+    private BlockPos sewerGrate;
     /** Blobs to a muddy basement. */
     public static final int BLOBS = 5;
     private BlockPos denChest;
@@ -172,7 +175,7 @@ public final class FisherMillGenerator {
         last = new Mill(g.at(0, 0, 0), g.at(W - 1, H - 1, D - 1), in, g.machines, g.boards, g.bulbs, g.rooms, List.copyOf(g.areas), g.rails, g.stairTags,
                 List.copyOf(g.stairDoors), g.decals, g.chests,
                 java.util.Arrays.stream(g.wells).map(w -> new Stairwell(g.at(w.ox, 0, w.oz), w.u, w.v)).toList(),
-                g.at(0, -2 * FH, 0), g.denChest, g.denDoor, g.momolings, g.closets, g.generators, List.copyOf(g.blobs));
+                g.at(0, -2 * FH, 0), g.denChest, g.denDoor, g.momolings, g.closets, g.generators, List.copyOf(g.blobs), g.sewerGrate);
         return last;
     }
 
@@ -1239,6 +1242,17 @@ public final class FisherMillGenerator {
                     else if (s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED))
                         set(x, b + dy, z, s.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, true));
                 }
+        // one sewer grate, somewhere out in the open under the water
+        for (int t = 0; t < 2000 && sewerGrate == null; t++) {
+            int x = 6 + r.nextInt(W - 12), z = 6 + r.nextInt(D - 12);
+            boolean open = true;
+            for (int dx = -1; dx <= 1 && open; dx++)
+                for (int dz = -1; dz <= 1; dz++)
+                    if (!get(x + dx, b + 1, z + dz).is(Blocks.WATER) || !get(x + dx, b + 2, z + dz).is(Blocks.WATER) || get(x + dx, b, z + dz).isAir()) { open = false; break; }
+            if (!open) continue;
+            set(x, b + 1, z, BackroomsMod.SEWER_GRATE.defaultBlockState().setValue(net.lal.backrooms.potholes.SewerGrateBlock.WATERLOGGED, true));
+            sewerGrate = at(x, b + 1, z);
+        }
     }
 
     /**

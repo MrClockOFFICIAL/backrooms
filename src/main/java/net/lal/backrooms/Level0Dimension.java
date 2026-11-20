@@ -1,0 +1,117 @@
+package net.lal.backrooms;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
+
+/**
+ * Level 0's own dimension (with the poolrooms under it). Ways in from outside: a Backrooms
+ * Generator or a Full Backrooms Generator used anywhere else builds Level 0 at the same spot in
+ * this dimension and puts you there; {@code /backrooms} drops you somewhere random in it.
+ *
+ * <p>Once you're in, it goes on: whenever someone walks within {@link #REACH} blocks of the edge
+ * of the backrooms, the next section along is built (one at a time, a couple of seconds apart),
+ * so Level 0 never runs out.
+ */
+public final class Level0Dimension {
+    /** How near the edge of what's built you have to come for the next section to be built. */
+    public static final int REACH = 48;
+    /** Ticks between new sections (each takes a moment to build). */
+    public static final int GAP = 40;
+    /** Test hook: no sections built on the walk. */
+    public static volatile boolean paused;
+
+    private static final Map<UUID, Long> lastBuilt = new HashMap<>();
+    private static long lastAny;
+
+    private Level0Dimension() {}
+
+    public static ServerLevel level(MinecraftServer server) {
+        return server.getLevel(BackroomsDims.LEVEL0);
+    }
+
+    /**
+     * Puts a player into Level 0 at {@code pos} (same coordinates, in Level 0's dimension): into
+     * the section already there, or a new one built for them. Returns the layout built, or null if
+     * there was one already.
+     */
+    public static BackroomsGenerator.Layout enter(Player player, BlockPos pos, RandomSource r) {
+        ServerLevel L0 = level(player.level().getServer());
+        BackroomsTiles tiles = BackroomsTiles.get(L0);
+        int tx = Math.floorDiv(pos.getX(), BackroomsGenerator.TILE), tz = Math.floorDiv(pos.getZ(), BackroomsGenerator.TILE);
+        if (tiles.has(tx, tz)) {
+            BlockPos spot = openSpot(L0, tx, tz, r);
+            BackroomsDims.send(player, L0, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, player.getYRot());
+            return null;
+        }
+        BackroomsGenerator.Layout L = BackroomsGenerator.generate(L0, pos, r, false);
+        BlockPos spawn = L.spawn != null ? L.spawn : openSpot(L0, tx, tz, r);
+        BackroomsDims.send(player, L0, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, player.getYRot());
+        return L;
+    }
+
+    /** Somewhere to stand in a built section: on its floor (any of its floors), with headroom. */
+    public static BlockPos openSpot(ServerLevel L0, int tx, int tz, RandomSource r) {
+        BackroomsTiles tiles = BackroomsTiles.get(L0);
+        Integer floor = tiles.floorY(tx, tz);
+        int y = floor == null ? 64 : floor + 1;
+        for (int t = 0; t < 400; t++) {
+            int x = tx * BackroomsGenerator.TILE + 3 + r.nextInt(BackroomsGenerator.TILE - 6), z = tz * BackroomsGenerator.TILE + 3 + r.nextInt(BackroomsGenerator.TILE - 6);
+            BlockPos p = new BlockPos(x, y, z);
+            L0.getChunk(p);
+            if (L0.getBlockState(p).isAir() && L0.getBlockState(p.above()).isAir() && L0.getBlockState(p.below()).is(BackroomsMod.LEVEL0_CARPET)) return p;
+        }
+        return new BlockPos(tx * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2, y, tz * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2);
+    }
+
+    /**
+     * A random part of Level 0: a random section among those within {@code spread} sections of the
+     * middle (built for you if it isn't yet), and a random open spot in it.
+     */
+    public static BlockPos randomSpot(ServerLevel L0, RandomSource r, int spread) {
+        BackroomsTiles tiles = BackroomsTiles.get(L0);
+        int tx = r.nextInt(2 * spread + 1) - spread, tz = r.nextInt(2 * spread + 1) - spread;
+        if (!tiles.has(tx, tz)) {
+            // line it up with a neighbour if there is one, else a floor at the usual height
+            BlockPos at = new BlockPos(tx * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2, 65, tz * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2);
+            BackroomsGenerator.generate(L0, at, r, false);
+        }
+        return openSpot(L0, tx, tz, r);
+    }
+
+    /** Once a tick: build the next section along for anyone nearing the edge of what's built. */
+    public static void tick(MinecraftServer server) {
+        if (paused) return;
+        ServerLevel L0 = level(server);
+        if (L0 == null || L0.players().isEmpty()) return;
+        long now = L0.getGameTime();
+        if (now - lastAny < GAP) return;
+        BackroomsTiles tiles = BackroomsTiles.get(L0);
+        for (ServerPlayer p : L0.players()) {
+            if (p.isSpectator()) continue;
+            int tx = Math.floorDiv(p.getBlockX(), BackroomsGenerator.TILE), tz = Math.floorDiv(p.getBlockZ(), BackroomsGenerator.TILE);
+            Integer f = tiles.floorY(tx, tz);
+            if (f == null || Math.abs(p.getY() - f) > BackroomsGenerator.TALL + 2) continue;        // not on this section's main floor
+            int lx = p.getBlockX() - tx * BackroomsGenerator.TILE, lz = p.getBlockZ() - tz * BackroomsGenerator.TILE;
+            boolean near = (lx < REACH && !tiles.has(tx - 1, tz)) || (lx > BackroomsGenerator.TILE - REACH && !tiles.has(tx + 1, tz))
+                    || (lz < REACH && !tiles.has(tx, tz - 1)) || (lz > BackroomsGenerator.TILE - REACH && !tiles.has(tx, tz + 1));
+            if (!near) continue;
+            BackroomsGenerator.generate(L0, p.blockPosition(), L0.getRandom(), false);              // the unbuilt side nearest them
+            lastAny = now;
+            lastBuilt.put(p.getUUID(), now);
+            return;
+        }
+    }
+
+    public static void clear() {
+        lastBuilt.clear();
+        lastAny = 0;
+    }
+}

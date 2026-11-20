@@ -153,6 +153,9 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block OBELISK_EMBER = register("obelisk_ember", net.lal.backrooms.potholes.EmberBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.AMETHYST).strength(0.2f).noOcclusion().noCollision()
                     .lightLevel(s -> 13).emissiveRendering(s -> true));
+    /** A rusted sewer grate in the floor of a mill's flooded basement: the way down to the Potholes. */
+    public static final Block SEWER_GRATE = register("sewer_grate", net.lal.backrooms.potholes.SewerGrateBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     public static final List<Block> POTHOLES_BLOCKS = List.of(POTHOLES_GENERATOR, POTHOLES_MANHOLE, POTHOLES_LADDER, POTHOLES_ASPHALT, POTHOLES_ASPHALT_CRACKED,
             POTHOLES_ASPHALT_GATOR, POTHOLES_ASPHALT_PATCHED, POTHOLES_ASPHALT_WORN, POTHOLES_ASPHALT_LINE, POTHOLES_CONCRETE,
             POTHOLES_CONCRETE_CRACKED, POTHOLES_CONCRETE_STAINED, POTHOLES_SUBBASE, POTHOLES_GRAVEL, POTHOLES_RUBBLE, POTHOLES_PILLAR,
@@ -463,6 +466,8 @@ public final class BackroomsMod implements ModInitializer {
         // sanity, and what restores it
         net.lal.backrooms.sanity.Sanity.init();
         net.lal.backrooms.potholes.ObeliskItems.init();
+        BackroomsDims.init();
+        ServerTickEvents.END_SERVER_TICK.register(Level0Dimension::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.PotholesBuilder::tick);
         net.lal.backrooms.sanity.SanityItems.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
@@ -470,11 +475,13 @@ public final class BackroomsMod implements ModInitializer {
             MomoSoundDirector.clear();
             net.lal.backrooms.sanity.Sanity.clear();
             net.lal.backrooms.potholes.PotholesBuilder.clear();
+            Level0Dimension.clear();
             BacteriaSpawner.clear();
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
             MomoCommands.register(dispatcher);
             net.lal.backrooms.bacteria.BacteriaCommands.register(dispatcher);
+            BackroomsCommands.register(dispatcher);
         });
         CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,
                 Identifier.withDefaultNamespace("spawn_eggs"))).register(output -> {
@@ -498,7 +505,7 @@ public final class BackroomsMod implements ModInitializer {
                     net.lal.backrooms.mill.MillItems.LOST_COMPASS, net.lal.backrooms.sanity.SanityItems.ALMOND_WATER,
                     net.lal.backrooms.sanity.SanityItems.CRACKERS)) output.accept(item);
             for (Block b : POTHOLES_BLOCKS) output.accept(b.asItem());
-            for (Block b : List.of(OBELISK_RELIQUARY, OBELISK_GLYPH)) output.accept(b.asItem());
+            for (Block b : List.of(OBELISK_RELIQUARY, OBELISK_GLYPH, SEWER_GRATE)) output.accept(b.asItem());
             for (var item : net.lal.backrooms.potholes.ObeliskItems.ALL) output.accept(item);
             for (Block b : MILL_CORRUGATED) output.accept(b.asItem());
             for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
