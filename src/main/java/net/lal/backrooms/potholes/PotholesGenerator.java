@@ -13,6 +13,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.lal.backrooms.potholes.GlyphBlock;
+import net.lal.backrooms.potholes.ReliquaryBlock;
 
 /**
  * The Potholes: an ultra-rare level reached only through a Potholes Generator. A vast, closed
@@ -50,6 +52,8 @@ public final class PotholesGenerator {
         public final List<Pothole> potholes = new ArrayList<>();
         public final List<Obelisk> obelisks = new ArrayList<>();
         public final List<int[]> posts = new ArrayList<>();          // street lamps: {x, z, height}
+        /** The strange rooms inside the hollow obelisks: {centre x, floor dy (first air), centre z, kind, ceiling dy}. */
+        public final List<int[]> rooms = new ArrayList<>();
         public final int[][] hole = new int[SIZE][SIZE];         // how deep the ground is dug out, per column
         public final int[][] water = new int[SIZE][SIZE];        // water surface (blocks below the floor) or 0
         public final int[][] occ = new int[SIZE][SIZE];          // 0 open, 1 pillar, 2 obelisk, 3 wall
@@ -94,7 +98,7 @@ public final class PotholesGenerator {
         int hollow = 0;
         for (int t = 0; t < 4000 && P.obelisks.size() < want; t++) {
             boolean interior = hollow * 10 + r.nextInt(10) < P.obelisks.size() + 1;       // about one in ten, never none
-            int w = interior ? 7 + r.nextInt(3) : pickWidth(r);
+            int w = interior ? 9 + r.nextInt(3) : pickWidth(r);
             int d = interior ? w : Math.max(1, w + (r.nextFloat() < 0.3f ? r.nextInt(3) - 1 : 0));
             int h = interior ? 18 + r.nextInt(26) : pickHeight(r, w);
             int x0 = 3 + r.nextInt(S - 6 - w), z0 = 3 + r.nextInt(S - 6 - d);
@@ -381,24 +385,155 @@ public final class PotholesGenerator {
         // the ladder, up the back wall to the top storey
         BlockState ladder = BackroomsMod.POTHOLES_LADDER.defaultBlockState().setValue(LadderBlock.FACING, ladderWall.getOpposite());
         for (int k = 1; k <= lastFloor + 1; k++) set(level, p.set(P.origin.getX() + lx, F + k, P.origin.getZ() + lz), ladder);
-        // the doorway, two wide and three high, through both walls, in the middle of the door side
+        // the doorway, two wide and three high, through the liner, the stone and the plinth, in the middle of the door side
         int mx = o.x0() + o.w() / 2, mz = o.z0() + o.d() / 2;
         Direction side = o.door().getClockWise();
+        boolean pos = o.door().getStepX() + o.door().getStepZ() > 0;
         for (int t = 0; t <= 2; t++) {
-            // from the liner out through the stone to the plinth
-            int wx = mx + o.door().getStepX() * (o.w() / 2 - 1 + t), wz = mz + o.door().getStepZ() * (o.d() / 2 - 1 + t);
+            int wx = mx, wz = mz;
+            if (o.door().getAxis() == Direction.Axis.X) wx = pos ? o.x0() + o.w() - 2 + t : o.x0() + 1 - t;
+            else wz = pos ? o.z0() + o.d() - 2 + t : o.z0() + 1 - t;
             for (int q = 0; q <= 1; q++)
-                for (int k = 1; k <= 3; k++) {
-                    int bx = wx + side.getStepX() * q, bz = wz + side.getStepZ() * q;
-                    if (bx >= o.x0() - 1 && bx <= o.x0() + o.w() && bz >= o.z0() - 1 && bz <= o.z0() + o.d())
-                        set(level, p.set(P.origin.getX() + bx, F + k, P.origin.getZ() + bz), air);
-                }
+                for (int k = 1; k <= 3; k++)
+                    set(level, p.set(P.origin.getX() + wx + side.getStepX() * q, F + k, P.origin.getZ() + wz + side.getStepZ() * q), air);
         }
-        // a supply box at the bottom, and one at the top for whoever climbs
+        // a supply box at the bottom (the top storey has a reliquary instead)
         BlockState box = BackroomsMod.SUPPLY_BOX.defaultBlockState().setValue(SupplyBoxBlock.FACING, o.door());
         // in the other corner along the ladder's wall, out of the way of the doorway
         int bx = ladderWall.getAxis() == Direction.Axis.X ? lx : ix1, bz = ladderWall.getAxis() == Direction.Axis.X ? iz1 : lz;
         set(level, p.set(P.origin.getX() + bx, F + 1, P.origin.getZ() + bz), box);
-        if (lastFloor >= 6) set(level, p.set(P.origin.getX() + bx, F + lastFloor + 1, P.origin.getZ() + bz), box);
+
+        // and in every storey, something strange: the top is always a shrine with a reliquary
+        Room room = new Room(level, P, ix0, iz0, ix1, iz1, lx, lz, o.door(), r);
+        room.keep(bx, bz);
+        for (int q = 0; q <= 1; q++) {                                            // the way in from the doorway stays clear
+            int fx = mx + side.getStepX() * q, fz = mz + side.getStepZ() * q;
+            if (o.door().getAxis() == Direction.Axis.X) fx = pos ? ix1 : ix0; else fz = pos ? iz1 : iz0;
+            room.keep(fx, fz);
+            room.keep(fx - o.door().getStepX(), fz - o.door().getStepZ());
+        }
+        List<int[]> storeys = new ArrayList<>();                                  // {first air, ceiling}
+        int b = 1;
+        for (int k = 6; k <= lastFloor; k += 6) { storeys.add(new int[]{b, k}); b = k + 1; }
+        storeys.add(new int[]{b, top});
+        for (int si = 0; si < storeys.size(); si++) {
+            int[] st = storeys.get(si);
+            int kind = si == storeys.size() - 1 ? ROOM_SHRINE : si == 0 ? ROOM_ENTRY
+                    : new int[]{ROOM_GLYPHS, ROOM_INVERTED, ROOM_SHRINE, ROOM_EMBERS}[r.nextInt(4)];
+            room.build(kind, st[0], st[1], si == 0);
+            P.rooms.add(new int[]{(ix0 + ix1) / 2, st[0], (iz0 + iz1) / 2, kind, st[1]});
+        }
+    }
+
+    public static final int ROOM_ENTRY = 0, ROOM_SHRINE = 1, ROOM_GLYPHS = 2, ROOM_INVERTED = 3, ROOM_EMBERS = 4;
+    public static final String[] ROOM_NAMES = {"entry", "shrine", "glyphs", "inverted", "embers"};
+
+    /**
+     * The strange rooms inside a hollow obelisk, storey by storey.
+     * <ul>
+     * <li><b>entry</b>: the ground floor: a supply box, and a few glyphs high on the walls;</li>
+     * <li><b>shrine</b>: a pedestal in the middle with a reliquary on it, a ring of glyphs, embers in the corners up by the ceiling;</li>
+     * <li><b>glyphs</b>: every wall covered in glowing glyphs, floor to ceiling;</li>
+     * <li><b>inverted</b>: the road is on the ceiling: asphalt and a painted line overhead, a street lamp hanging upside down
+     * from it, and the floor is the Potholes' roof concrete;</li>
+     * <li><b>embers</b>: sodium embers hanging in the air, unsupported, all through the room.</li>
+     * </ul>
+     */
+    private static final class Room {
+        final ServerLevel level;
+        final Plan P;
+        final int ix0, iz0, ix1, iz1, lx, lz, F;
+        final Direction door;
+        final RandomSource r;
+        final java.util.Set<Long> kept = new java.util.HashSet<>();
+        final BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+
+        Room(ServerLevel level, Plan P, int ix0, int iz0, int ix1, int iz1, int lx, int lz, Direction door, RandomSource r) {
+            this.level = level; this.P = P; this.ix0 = ix0; this.iz0 = iz0; this.ix1 = ix1; this.iz1 = iz1; this.lx = lx; this.lz = lz;
+            this.door = door; this.r = r; this.F = P.origin.getY();
+            keep(lx, lz);
+        }
+
+        void keep(int x, int z) {
+            kept.add(((long) x << 32) | (z & 0xffffffffL));
+        }
+
+        boolean free(int x, int z) {
+            return !kept.contains(((long) x << 32) | (z & 0xffffffffL));
+        }
+
+        BlockPos at(int x, int dy, int z) {
+            return p.set(P.origin.getX() + x, F + dy, P.origin.getZ() + z);
+        }
+
+        /** Glyphs on the walls between heights y0 and y1, each spot with this chance (never on the ladder, nor in the doorway). */
+        void glyphs(int y0, int y1, float chance, boolean ground) {
+            for (int x = ix0; x <= ix1; x++)
+                for (int z = iz0; z <= iz1; z++) {
+                    if (x == lx && z == lz) continue;
+                    for (Direction d : Direction.Plane.HORIZONTAL) {
+                        int wx = x - d.getStepX(), wz = z - d.getStepZ();
+                        if (wx >= ix0 && wx <= ix1 && wz >= iz0 && wz <= iz1) continue;          // not against a wall this way
+                        if (ground && d == door.getOpposite() && Math.abs((x + z) - ((ix0 + ix1) / 2 + (iz0 + iz1) / 2)) <= 2) continue;
+                        for (int y = y0; y <= y1; y++) {
+                            if (r.nextFloat() >= chance || !level.getBlockState(at(x, y, z)).isAir()) continue;
+                            if (ground && y <= 3 && !free(x, z)) continue;
+                            level.setBlock(at(x, y, z), BackroomsMod.OBELISK_GLYPH.defaultBlockState().setValue(GlyphBlock.FACING, d)
+                                    .setValue(GlyphBlock.GLYPH, r.nextInt(GlyphBlock.KINDS)), FLAGS);
+                        }
+                        break;
+                    }
+                }
+        }
+
+        void build(int kind, int b, int c, boolean ground) {
+            int cx = (ix0 + ix1) / 2, cz = (iz0 + iz1) / 2;
+            BlockState ember = BackroomsMod.OBELISK_EMBER.defaultBlockState();
+            switch (kind) {
+                case ROOM_ENTRY -> glyphs(b + 3, c - 1, 0.35f, true);
+                case ROOM_SHRINE -> {
+                    level.setBlock(at(cx, b, cz), BackroomsMod.POTHOLES_OBELISK.defaultBlockState(), FLAGS);
+                    level.setBlock(at(cx, b + 1, cz), BackroomsMod.OBELISK_RELIQUARY.defaultBlockState().setValue(ReliquaryBlock.FACING, door), FLAGS);
+                    glyphs(b + 1, b + 2, 0.5f, false);
+                    for (int[] k : new int[][]{{ix0, iz0}, {ix0, iz1}, {ix1, iz0}, {ix1, iz1}})
+                        if (free(k[0], k[1]) && level.getBlockState(at(k[0], c - 1, k[1])).isAir()) level.setBlock(at(k[0], c - 1, k[1]), ember, FLAGS);
+                }
+                case ROOM_GLYPHS -> {
+                    glyphs(b, c - 1, 0.6f, false);
+                    if (r.nextFloat() < 0.3f) level.setBlock(at(cx, b, cz), BackroomsMod.OBELISK_RELIQUARY.defaultBlockState().setValue(ReliquaryBlock.FACING, door), FLAGS);
+                }
+                case ROOM_INVERTED -> {
+                    // the road overhead: asphalt and a line along the middle, except the ladder's hole and the lamp
+                    for (int x = ix0; x <= ix1; x++)
+                        for (int z = iz0; z <= iz1; z++) {
+                            if (x == lx && z == lz) continue;
+                            BlockState above = level.getBlockState(at(x, c, z));
+                            if (!above.is(BackroomsMod.POTHOLES_LAMP))
+                                level.setBlock(at(x, c, z), (door.getAxis() == Direction.Axis.X ? z == cz : x == cx)
+                                        ? BackroomsMod.POTHOLES_ASPHALT_LINE.defaultBlockState() : BackroomsMod.POTHOLES_ASPHALT_CRACKED.defaultBlockState(), FLAGS);
+                            BlockState below = level.getBlockState(at(x, b - 1, z));
+                            if (!below.is(BackroomsMod.POTHOLES_LAMP) && !below.is(BackroomsMod.POTHOLES_LADDER))
+                                level.setBlock(at(x, b - 1, z), BackroomsMod.POTHOLES_ROOF.defaultBlockState(), FLAGS);
+                        }
+                    // a street lamp hanging upside down from it
+                    int hx = cx + 1 <= ix1 && free(cx + 1, cz + 1) ? cx + 1 : cx - 1, hz = cz + 1 <= iz1 ? cz + 1 : cz - 1;
+                    BlockState pipe = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, Direction.Axis.Y);
+                    level.setBlock(at(hx, c - 1, hz), pipe, FLAGS);
+                    level.setBlock(at(hx, c - 2, hz), BackroomsMod.POTHOLES_LAMP.defaultBlockState(), FLAGS);
+                    glyphs(b, b + 1, 0.2f, false);
+                }
+                case ROOM_EMBERS -> {
+                    int n = 4 + r.nextInt(5);
+                    for (int t = 0; t < 40 && n > 0; t++) {
+                        int x = ix0 + r.nextInt(ix1 - ix0 + 1), z = iz0 + r.nextInt(iz1 - iz0 + 1), y = b + 1 + r.nextInt(Math.max(1, c - b - 2));
+                        if (!free(x, z) || !level.getBlockState(at(x, y, z)).isAir()) continue;
+                        level.setBlock(at(x, y, z), ember, FLAGS);
+                        n--;
+                    }
+                    glyphs(b, c - 1, 0.15f, false);
+                }
+                default -> { }
+            }
+        }
     }
 }

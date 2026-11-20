@@ -146,6 +146,102 @@ public class PotholesClientTest implements FabricClientGameTest {
             check(walksIn, "can't walk into the hollow obelisk");
             check(inside[0] >= 6 && inside[1] >= 1 && inside[2] >= 1, "the hollow obelisk is bare");
 
+            // the strange rooms: every hollow obelisk has some, and a shrine with a reliquary at the top
+            java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
+            for (int[] rm : plan.rooms) kinds.merge(PotholesGenerator.ROOM_NAMES[rm[3]], 1, Integer::sum);
+            int[] strange = server.computeOnServer(s -> {
+                ServerLevel lv = s.overworld();
+                int rel = 0, glyphs = 0, embers = 0;
+                for (Obelisk o : plan.obelisks) {
+                    if (!o.interior()) continue;
+                    for (BlockPos q : BlockPos.betweenClosed(origin.offset(o.x0(), 1, o.z0()), origin.offset(o.x0() + o.w() - 1, o.h(), o.z0() + o.d() - 1))) {
+                        BlockState b = lv.getBlockState(q);
+                        if (b.is(BackroomsMod.OBELISK_RELIQUARY)) rel++;
+                        if (b.is(BackroomsMod.OBELISK_GLYPH)) glyphs++;
+                        if (b.is(BackroomsMod.OBELISK_EMBER)) embers++;
+                    }
+                }
+                return new int[]{rel, glyphs, embers};
+            });
+            long hollows = plan.obelisks.stream().filter(Obelisk::interior).count();
+            System.out.printf(Locale.ROOT, "[potholes] %d hollow obelisks, %d rooms: %s; %d reliquaries, %d glyphs, %d embers%n",
+                    hollows, plan.rooms.size(), kinds, strange[0], strange[1], strange[2]);
+            check(strange[0] >= hollows && strange[1] >= hollows * 6 && strange[2] >= hollows, "the obelisks' rooms aren't strange enough");
+            check(kinds.getOrDefault("shrine", 0) >= hollows, "a hollow obelisk has no shrine");
+
+            // open a reliquary: one or two relics come out; and each relic does its thing
+            BlockPos rq = server.computeOnServer(s -> {
+                for (int[] rm : plan.rooms) {
+                    if (rm[3] != PotholesGenerator.ROOM_SHRINE) continue;
+                    BlockPos q = origin.offset(rm[0], rm[1] + 1, rm[2]);
+                    if (s.overworld().getBlockState(q).is(BackroomsMod.OBELISK_RELIQUARY)) return q;
+                }
+                return null;
+            });
+            check(rq != null, "no reliquary on a shrine's pedestal");
+            String relics = server.computeOnServer(s -> {
+                ServerLevel lv = s.overworld();
+                ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
+                lv.getBlockState(rq).useWithoutItem(lv, p, new BlockHitResult(Vec3.atCenterOf(rq), Direction.UP, rq, false));
+                StringBuilder sb = new StringBuilder();
+                for (var e : lv.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(rq).inflate(2))) {
+                    check(net.lal.backrooms.potholes.ObeliskItems.ALL.contains(e.getItem().getItem()), "a reliquary gave " + e.getItem());
+                    sb.append(e.getItem().getCount()).append(' ').append(e.getItem().getHoverName().getString()).append("; ");
+                    e.discard();
+                }
+                check(lv.getBlockState(rq).getValue(net.lal.backrooms.potholes.ReliquaryBlock.OPEN), "the reliquary didn't open");
+                return sb.toString();
+            });
+            System.out.println("[potholes] a reliquary held: " + relics);
+            check(!relics.isEmpty(), "the reliquary was empty");
+            String[] uses = server.computeOnServer(s -> {
+                ServerLevel lv = s.overworld();
+                ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
+                var items = net.lal.backrooms.potholes.ObeliskItems.class;
+                String[] out = new String[5];
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                // the shard: says which way the exit is
+                BlockPos exit = PotholesData.get(lv).spawn(0).offset(2, 0, 0);
+                out[0] = net.lal.backrooms.potholes.ObeliskItems.describe(p.blockPosition(), exit);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.lal.backrooms.potholes.ObeliskItems.WAYFINDING_SHARD));
+                p.getMainHandItem().use(lv, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                // the humming stone: a pig nearby starts to glow
+                var pig = net.minecraft.world.entity.EntityTypes.PIG.create(lv, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                pig.snapTo(p.getX() + 5, p.getY(), p.getZ(), 0, 0);
+                lv.addFreshEntity(pig);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.lal.backrooms.potholes.ObeliskItems.HUMMING_STONE));
+                p.getMainHandItem().use(lv, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                out[1] = "pig glowing " + pig.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING) + ", on cooldown " + p.getCooldowns().isOnCooldown(p.getMainHandItem());
+                check(pig.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING), "the humming stone didn't light up the pig");
+                pig.discard();
+                // the vial: sanity, night vision, no darkness
+                Sanity.set(p, 40);
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 200));
+                new net.minecraft.world.item.ItemStack(net.lal.backrooms.potholes.ObeliskItems.STILLWATER_VIAL).finishUsingItem(lv, p);
+                out[2] = "sanity 40 -> " + Sanity.get(p) + ", night vision " + p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION)
+                        + ", darkness " + p.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS);
+                check(Sanity.get(p) >= 64 && p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION) && !p.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS), "the vial didn't work");
+                // the feather: slow falling
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.lal.backrooms.potholes.ObeliskItems.HOLLOW_FEATHER));
+                p.getMainHandItem().use(lv, p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                out[3] = "slow falling " + p.hasEffect(net.minecraft.world.effect.MobEffects.SLOW_FALLING);
+                check(p.hasEffect(net.minecraft.world.effect.MobEffects.SLOW_FALLING), "the feather didn't work");
+                // the ember: set on the floor beside you, it glows
+                BlockPos floor = p.blockPosition().below().relative(Direction.WEST, 2);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.lal.backrooms.potholes.ObeliskItems.SODIUM_EMBER, 3));
+                p.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(p, net.minecraft.world.InteractionHand.MAIN_HAND,
+                        new BlockHitResult(Vec3.atCenterOf(floor).add(0, 0.5, 0), Direction.UP, floor, false)));
+                out[4] = "ember placed " + lv.getBlockState(floor.above()).is(BackroomsMod.OBELISK_EMBER) + ", light " + BackroomsMod.OBELISK_EMBER.defaultBlockState().getLightEmission()
+                        + ", " + p.getMainHandItem().getCount() + " left";
+                check(lv.getBlockState(floor.above()).is(BackroomsMod.OBELISK_EMBER) && p.getMainHandItem().getCount() == 2, "the ember didn't go down");
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                p.removeEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                return out;
+            });
+            System.out.println("[potholes] relics: shard -> the way out is " + uses[0] + "; stone -> " + uses[1] + "; vial -> " + uses[2]
+                    + "; feather -> " + uses[3] + "; ember -> " + uses[4]);
+
             // sanity knows where you are
             String place = server.computeOnServer(s -> Sanity.place(s.overworld(), s.getPlayerList().getPlayers().getFirst()).name());
             System.out.println("[potholes] sanity place: " + place);
@@ -208,6 +304,21 @@ public class PotholesClientTest implements FabricClientGameTest {
                 look(ctx, server, eye.getX() + 0.5 - face.getStepX() * 0.3, rung.getY() - 0.6, eye.getZ() + 0.5 - face.getStepZ() * 0.3,
                         Vec3.atCenterOf(rung).add(0, 1.2, 0).add(Vec3.atLowerCornerOf(face.getOpposite().getUnitVec3i()).scale(0.3)));
                 snap(ctx, sp, "potholes_metal_ladder");
+            }
+            // one of each kind of strange room
+            java.util.Set<Integer> shot = new java.util.HashSet<>();
+            for (int[] rm : plan.rooms) {
+                if (rm[3] == PotholesGenerator.ROOM_ENTRY || !shot.add(rm[3])) continue;
+                Obelisk o = plan.obelisks.stream().filter(q -> q.interior() && rm[0] >= q.x0() && rm[0] < q.x0() + q.w() && rm[2] >= q.z0() && rm[2] < q.z0() + q.d()).findFirst().orElseThrow();
+                // stand in a corner of the room by the doorway's side, looking across and a little up
+                Direction in = o.door().getOpposite();
+                int ix0 = o.x0() + 2, iz0 = o.z0() + 2, ix1 = o.x0() + o.w() - 3, iz1 = o.z0() + o.d() - 3;
+                int cx = in.getStepX() > 0 ? ix0 : in.getStepX() < 0 ? ix1 : (rm[0] == ix0 ? ix1 : ix0);
+                int cz = in.getStepZ() > 0 ? iz0 : in.getStepZ() < 0 ? iz1 : iz0;
+                BlockPos cam = origin.offset(cx, rm[1], cz);
+                double up = rm[3] == PotholesGenerator.ROOM_INVERTED ? 3.5 : 1.6;
+                look(ctx, server, cam.getX() + 0.5, cam.getY(), cam.getZ() + 0.5, new Vec3(origin.getX() + rm[0] + 0.5 + in.getStepX() * 1.5, rm[1] + origin.getY() + up, origin.getZ() + rm[2] + 0.5 + in.getStepZ() * 1.5));
+                snap(ctx, sp, "potholes_room_" + PotholesGenerator.ROOM_NAMES[rm[3]]);
             }
             ctx.runOnClient(mc -> { if (mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
 

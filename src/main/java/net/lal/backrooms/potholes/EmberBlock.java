@@ -10,7 +10,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A sodium ember: a small orange coal that floats where it's set, and never goes out. */
 public class EmberBlock extends Block {
-    private static final VoxelShape SHAPE = Block.box(5, 5, 5, 11, 11, 11);
+    private static final VoxelShape SHAPE = Block.box(6, 6, 6, 10, 10, 10);
 
     public EmberBlock(BlockBehaviour.Properties props) {
         super(props);

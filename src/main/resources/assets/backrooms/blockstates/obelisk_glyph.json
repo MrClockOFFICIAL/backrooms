@@ -1,0 +1,124 @@
+{
+ "variants": {
+  "facing=north,glyph=0": {
+   "model": "backrooms:block/obelisk_glyph_0"
+  },
+  "facing=north,glyph=1": {
+   "model": "backrooms:block/obelisk_glyph_1"
+  },
+  "facing=north,glyph=2": {
+   "model": "backrooms:block/obelisk_glyph_2"
+  },
+  "facing=north,glyph=3": {
+   "model": "backrooms:block/obelisk_glyph_3"
+  },
+  "facing=north,glyph=4": {
+   "model": "backrooms:block/obelisk_glyph_4"
+  },
+  "facing=north,glyph=5": {
+   "model": "backrooms:block/obelisk_glyph_5"
+  },
+  "facing=north,glyph=6": {
+   "model": "backrooms:block/obelisk_glyph_6"
+  },
+  "facing=north,glyph=7": {
+   "model": "backrooms:block/obelisk_glyph_7"
+  },
+  "facing=east,glyph=0": {
+   "model": "backrooms:block/obelisk_glyph_0",
+   "y": 90
+  },
+  "facing=east,glyph=1": {
+   "model": "backrooms:block/obelisk_glyph_1",
+   "y": 90
+  },
+  "facing=east,glyph=2": {
+   "model": "backrooms:block/obelisk_glyph_2",
+   "y": 90
+  },
+  "facing=east,glyph=3": {
+   "model": "backrooms:block/obelisk_glyph_3",
+   "y": 90
+  },
+  "facing=east,glyph=4": {
+   "model": "backrooms:block/obelisk_glyph_4",
+   "y": 90
+  },
+  "facing=east,glyph=5": {
+   "model": "backrooms:block/obelisk_glyph_5",
+   "y": 90
+  },
+  "facing=east,glyph=6": {
+   "model": "backrooms:block/obelisk_glyph_6",
+   "y": 90
+  },
+  "facing=east,glyph=7": {
+   "model": "backrooms:block/obelisk_glyph_7",
+   "y": 90
+  },
+  "facing=south,glyph=0": {
+   "model": "backrooms:block/obelisk_glyph_0",
+   "y": 180
+  },
+  "facing=south,glyph=1": {
+   "model": "backrooms:block/obelisk_glyph_1",
+   "y": 180
+  },
+  "facing=south,glyph=2": {
+   "model": "backrooms:block/obelisk_glyph_2",
+   "y": 180
+  },
+  "facing=south,glyph=3": {
+   "model": "backrooms:block/obelisk_glyph_3",
+   "y": 180
+  },
+  "facing=south,glyph=4": {
+   "model": "backrooms:block/obelisk_glyph_4",
+   "y": 180
+  },
+  "facing=south,glyph=5": {
+   "model": "backrooms:block/obelisk_glyph_5",
+   "y": 180
+  },
+  "facing=south,glyph=6": {
+   "model": "backrooms:block/obelisk_glyph_6",
+   "y": 180
+  },
+  "facing=south,glyph=7": {
+   "model": "backrooms:block/obelisk_glyph_7",
+   "y": 180
+  },
+  "facing=west,glyph=0": {
+   "model": "backrooms:block/obelisk_glyph_0",
+   "y": 270
+  },
+  "facing=west,glyph=1": {
+   "model": "backrooms:block/obelisk_glyph_1",
+   "y": 270
+  },
+  "facing=west,glyph=2": {
+   "model": "backrooms:block/obelisk_glyph_2",
+   "y": 270
+  },
+  "facing=west,glyph=3": {
+   "model": "backrooms:block/obelisk_glyph_3",
+   "y": 270
+  },
+  "facing=west,glyph=4": {
+   "model": "backrooms:block/obelisk_glyph_4",
+   "y": 270
+  },
+  "facing=west,glyph=5": {
+   "model": "backrooms:block/obelisk_glyph_5",
+   "y": 270
+  },
+  "facing=west,glyph=6": {
+   "model": "backrooms:block/obelisk_glyph_6",
+   "y": 270
+  },
+  "facing=west,glyph=7": {
+   "model": "backrooms:block/obelisk_glyph_7",
+   "y": 270
+  }
+ }
+}
