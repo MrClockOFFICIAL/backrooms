@@ -404,23 +404,36 @@ round arches.
 An ultra-rare level, reached only through a **Potholes Generator**
 (`backrooms:potholes_generator`). No generator ever makes one; a supply box has a 1 in
 500 chance of holding one (or take it from the creative tab). Right-click it and the
-ground gives way: a whole new Potholes is built far out in the world, you're dropped
-into the middle of it, and the generator is left as a manhole cover. A manhole beside
-where you land takes you back up; the one you left behind takes you back down.
+ground gives way: a new Potholes opens in the **Potholes dimension** (`backrooms:potholes`),
+you're dropped into the middle of it, and the generator is left as a manhole cover. A
+manhole beside where you land takes you back up to where you came from (any dimension);
+the one you left behind takes you back down. Each generator used makes a new Potholes,
+each in its own square of the dimension.
 
-- A closed lot 200 blocks square, its floor broken pavement, under a concrete roof
+- **It's huge**: a closed lot **2048 blocks square** (four million square blocks), walled
+  all round. That's far too much to build at once, so it's **built around you as you
+  explore**: the 49 chunks round the way in before you arrive (about a second), then
+  every chunk within 7 of anyone inside, nearest first, a few each tick on a time budget
+  (heading straight for the far wall, a thousand blocks out, it keeps up: 135 chunks in
+  two seconds). Everything follows from the world's seed, so every chunk comes out the
+  same whoever builds it and whenever, and joins its neighbours seamlessly. Past what's
+  built is empty void, but the dimension has **no sky and thick, dark, warm-tinted fog**
+  that closes in after about 80 blocks, so you never see the edge of what's built;
+  only dim orange lamps fading into the murk.
+- Its floor is broken pavement, under a concrete roof
   **50 blocks up**, held up by board-formed concrete **pillars 4 blocks square, about
   every 20 blocks** (each nudged off the grid a little).
 - The ground: asphalt (plain, cracked, alligator-cracked, patched, worn, with faded
   painted lines) and patches of concrete slab (plain, cracked, oil-stained), breaking up
   round the rims of the holes.
-- **Potholes**: about 200 of them, from dips a block across to craters nearly 20 wide
+- **Potholes**: one or two in every 14-block square (about 18,000 in all), from dips a block across to craters nearly 20 wide
   and 15 deep. Ragged edges, bowls or sheer shafts, about a third with stagnant water
   in the bottom. They're cut down through the asphalt, the gravel road base and the
   broken concrete under it, so their sides show the layers; their edges eat right up
   to the feet of the pillars.
-- **Obelisks**: thirty-odd, black and veined, shooting up out of the ground on
-  plinths. They're anything from 1 to 9 blocks wide and 5 to 46 high, with stepped
+- **Obelisks**: one in most 36-block squares (about 2,600 in all; a pillar gives way where
+  one stands), black and veined, shooting up out of the ground on plinths. They're
+  anything from 1 to 11 blocks wide and 5 to 46 high, with stepped
   pointed caps. **About one in ten is hollow**, with a doorway, masonry storeys every
   six blocks reached by a **metal ladder** (`backrooms:potholes_ladder`: a full 3D model of
   galvanised square rails, round knurled rungs, and brackets bolted to plates on the
@@ -818,8 +831,9 @@ you can hear it thumping before you see it. They don't move, and nothing hurts t
 blocks tall, hunched, **faceless**, coated head to toe in **layer on layer of the blob's white slime** (a skin of it, then sheets and clumps over that, drips hanging off everywhere), long thin arms hanging past its hips, its head
 lolling, walking on **three legs** (two splayed in front, one behind, one leg at a time). It has its own voice:
 **slow, deep, sludgy groans**, a groan when you hurt it, a long one collapsing into slime when
-it dies, and slow footsteps that sink in and suck free. It's **slower and weaker than Momo**
-(60 health against her 150, 2.5 hearts a hit against her 4, speed 0.22 against her 0.32).
+it dies, and slow footsteps that sink in and suck free. It's **weaker than Momo and nearly as
+fast** (60 health against her 150, 2.5 hearts a hit against her 4, speed 0.30 against her 0.32:
+faster than you walk; sprint to get away).
 - **Hiding somewhere low won't save you.** Duck into a space two blocks high and it crouches
   right down (knees up, bent double, head lifted, arms reaching ahead, pulling itself along)
   and comes in after you, a little slower. It also crouches when the ceiling drops to two
@@ -1027,18 +1041,19 @@ One view into each kind of district:
 
 ![](samples/400_potholes_plan.png)
 
-Floor plan: pillars pale, obelisks purple (hollow ones marked yellow), potholes darker
-the deeper they are, with water blue; asphalt dark, concrete light, painted lines yellow.
+A 300×300 corner of the layout: pillars pale, obelisks purple (hollow ones gold), street
+lamps orange, potholes darker the deeper they are, with water blue.
 
 | | |
 |---|---|
 | ![](samples/402_potholes_arrival_lit.jpg) | ![](samples/401_potholes_arrival.jpg) |
-| ![](samples/404_potholes_crater_above.jpg) | ![](samples/403_potholes_crater.jpg) |
-| ![](samples/407_potholes_obelisk_tall.jpg) | ![](samples/406_potholes_roof.jpg) |
+| ![](samples/405_potholes_crater_above.jpg) | ![](samples/404_potholes_crater.jpg) |
+| ![](samples/406_potholes_obelisk_tall.jpg) | ![](samples/403_potholes_roof.jpg) |
 | ![](samples/408_potholes_obelisk_door.jpg) | ![](samples/409_potholes_obelisk_inside.jpg) |
-| ![](samples/405_potholes_across.jpg) | ![](samples/410_potholes_metal_ladder.jpg) |
-| ![](samples/413_potholes_room_shrine.jpg) | ![](samples/412_potholes_room_glyphs.jpg) |
-| ![](samples/414_potholes_room_inverted.jpg) | ![](samples/411_potholes_room_embers.jpg) |
+| ![](samples/407_potholes_across.jpg) | ![](samples/410_potholes_metal_ladder.jpg) |
+| ![](samples/410_potholes_room_shrine.jpg) | ![](samples/411_potholes_room_glyphs.jpg) |
+| ![](samples/412_potholes_room_inverted.jpg) | ![](samples/413_potholes_room_embers.jpg) |
+| ![](samples/414_potholes_east_wall.jpg) | ![](samples/415_potholes_fog.jpg) |
 
 ### Momo
 
