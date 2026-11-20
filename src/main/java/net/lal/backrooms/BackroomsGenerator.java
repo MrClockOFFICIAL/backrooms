@@ -378,6 +378,7 @@ public final class BackroomsGenerator {
                 int x = x0 + dir.getStepX() * k + side.getStepX() * q, z = z0 + dir.getStepZ() * k + side.getStepZ() * q;
                 if (x < 2 || z < 2 || x >= SIZE - 2 || z >= SIZE - 2) return false;
                 if (L.airTop[x][z] != NORMAL || L.ceil[x][z] != NORMAL || L.pit[x][z]) return false;
+                for (int[] e : L.extras) if (e[0] == x && e[2] == z) return false;          // a free-standing wall, shelving, a box...
             }
         return true;
     }
