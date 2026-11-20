@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.0.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.01.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
@@ -27,10 +27,50 @@ Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is name
 
 | Version | What changed |
 |---|---|
+| 1.01 | Each level has its own dimension: Level 0 with the poolrooms (built on ahead of you as you walk), the Fisher Mill, and the Potholes. Crawl holes match the wallpaper of the wall they are in. A sewer grate under the flooded basement's water leads to the Potholes. New commands: `/backroomshelp` and `/backrooms` (with `exit`, `where`, `hint`, `sanity`, `go`, `kit` and `generators`). |
 | 1.0 | The jar renamed (it was `backrooms-wallpaper-1.0.0.jar`); everything up to here: Level 0 and its generators, Momo, the poolrooms, The Bacteria, the Fisher Mill and its basements, Momo's den, The Fisher Mill Lifeform, sanity and Almond Water, Level 0's basement, and the Potholes (2048 blocks square, in its own dimension) |
 
 Requires Fabric Loader ≥ 0.20, Fabric API (built against `0.166.2+26.3`) and Java 25.
 Find them in the **Building Blocks** creative tab, or e.g. `/give @s backrooms:level0_carpet`.
+
+## Dimensions
+
+Each level is its own dimension:
+
+| Dimension | What's in it | Ways in |
+|---|---|---|
+| `backrooms:level0` | Level 0, its basements, and the poolrooms under it | A Backrooms Generator or Full Backrooms Generator used anywhere else builds Level 0 at the same coordinates in this dimension and puts you there; `/backrooms` drops you somewhere random in it |
+| `backrooms:fisher_mill` | The Fisher Mills: each one in its own square, 1024 blocks apart | The crawl hole a Fisher Mill Generator knocks through a wall |
+| `backrooms:potholes` | The Potholes, 2048 blocks square each | A Potholes Generator, or the sewer grate under the water in a mill's flooded basement |
+
+- **Level 0 goes on forever.** When you walk within 48 blocks of the edge of what's built, the next section is built, one every two seconds.
+- **The crawl holes are linked in pairs.** Crawl through the hole in the Level 0 wall and you come out of the hole at the foot of the mill's wall, in the mill dimension. Crawl back through that one and you're back in Level 0. The holes match the wall around them: the hole is drawn on that wall's own baseboard and wallpaper, for each of the ten wallpapers.
+- **The sewer grate.** Each mill's flooded basement has one iron grate set into the floor, under the water. Use it and the water takes you down the drain into a Potholes. The manhole in that Potholes brings you back up beside the grate.
+- **Getting home.** The first time you step into the backrooms from the outside world, your spot is saved. `/backrooms exit` takes you back there (or to the world spawn).
+- Worlds from before 1.01 keep what was already built in them.
+
+## Commands
+
+Anyone can use these:
+
+| Command | What it does |
+|---|---|
+| `/backroomshelp [commands\|levels\|creatures\|survival\|items]` | Lists the commands, with advice on the levels, the creatures, staying sane, and the items, plus a random hint |
+| `/backrooms` | Noclip: drops you into a random part of Level 0, in its own dimension. If that part isn't built yet, it is built first |
+| `/backrooms exit` | Takes you back to where you came into the backrooms from |
+| `/backrooms where` | Tells you which level you're in. It also gives Level 0's section and theme, and how many sections around you are built. It names the nearest crawl hole, the Potholes manhole, or the crawl hole out of the mill, with its distance and direction. Then your sanity |
+| `/backrooms hint` | A random hint |
+| `/backrooms sanity` | Your sanity, and how you're holding up |
+
+Operators only:
+
+| Command | What it does |
+|---|---|
+| `/backrooms sanity set <0-100> [players]` | Sets sanity |
+| `/backrooms go <level0\|poolrooms\|mill\|potholes>` | Takes you straight to that level. `poolrooms` builds a fresh section with the poolrooms opened under it, and `mill` builds a mill if there isn't one yet |
+| `/backrooms kit` | Almond Water, crackers, Wall Chalk, Ward Candles, Sodium Embers, Stillwater Vials, a Hollow Feather and a Humming Stone |
+| `/backrooms generators` | One of every generator block |
+| `/momo ...`, `/bacteria ...` | As before |
 
 ## Indestructible in survival
 
