@@ -68,7 +68,7 @@ public final class MillPortal {
             int index = links.count();
             m = FisherMillGenerator.generate(mills, new BlockPos(index * SPACING, GROUND, 0), Direction.EAST, r);
             if (m == null) return null;
-            links.add(level.dimension(), wall, toward, m.innerHole());
+            links.add(level.dimension(), wall, toward, m.innerHole(), m.sewerGrate());
         }
         level.setBlock(wall, BackroomsMod.CRAWL_HOLE.defaultBlockState().setValue(CrawlHoleBlock.FACING, toward).setValue(CrawlHoleBlock.PAPER, paper), Block.UPDATE_ALL);
         return m;
@@ -107,7 +107,7 @@ public final class MillPortal {
         public static final SavedDataType<Links> TYPE = new SavedDataType<>(
                 Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "mill_links"), Links::new, CODEC, null);
 
-        /** "outer dimension|x|y|z|facing|inner x|y|z". */
+        /** "outer dimension|x|y|z|facing|inner x|y|z", then "|sewer grate x|y|z" if the mill has one. */
         private final List<String> entries;
 
         public Links() {
@@ -126,9 +126,10 @@ public final class MillPortal {
             return entries.size();
         }
 
-        void add(ResourceKey<Level> dim, BlockPos hole, Direction facing, BlockPos inner) {
+        void add(ResourceKey<Level> dim, BlockPos hole, Direction facing, BlockPos inner, BlockPos grate) {
             entries.add(dim.identifier() + "|" + hole.getX() + "|" + hole.getY() + "|" + hole.getZ() + "|" + facing.getName()
-                    + "|" + inner.getX() + "|" + inner.getY() + "|" + inner.getZ());
+                    + "|" + inner.getX() + "|" + inner.getY() + "|" + inner.getZ()
+                    + (grate == null ? "" : "|" + grate.getX() + "|" + grate.getY() + "|" + grate.getZ()));
             setDirty();
         }
 
@@ -163,6 +164,12 @@ public final class MillPortal {
         public BlockPos inner(int i) {
             String[] p = e(i);
             return new BlockPos(Integer.parseInt(p[5]), Integer.parseInt(p[6]), Integer.parseInt(p[7]));
+        }
+
+        /** The sewer grate in this mill's flooded basement, or null (none, or a mill from before they were recorded). */
+        public BlockPos grate(int i) {
+            String[] p = e(i);
+            return p.length < 11 ? null : new BlockPos(Integer.parseInt(p[8]), Integer.parseInt(p[9]), Integer.parseInt(p[10]));
         }
     }
 }

@@ -38,6 +38,7 @@ import net.minecraft.world.level.ItemLike;
  * <li>{@code /backrooms}: noclip into a random part of Level 0;</li>
  * <li>{@code /backrooms exit}: back to where you came into the backrooms from;</li>
  * <li>{@code /backrooms where}: which level you're in, how you're holding up, and the nearest way on or out;</li>
+ * <li>{@code /backrooms locate [kind]}: the nearest level teleporter (crawl hole, sewer grate, manhole, generator);</li>
  * <li>{@code /backrooms hint}: a random hint;</li>
  * <li>{@code /backrooms sanity}: your sanity; {@code /backrooms sanity set <0-100> [players]} (operators);</li>
  * <li>{@code /backrooms go <level0|poolrooms|mill|potholes>} (operators): straight to any level;</li>
@@ -64,6 +65,7 @@ public final class BackroomsCommands {
             "A Humming Stone shows you everything alive nearby, through the walls.",
             "A Hollow Feather lets you drop into the deepest pothole without a scratch.",
             "Lost? /backrooms where tells you which level you're in and the nearest way on.",
+            "/backrooms locate finds the nearest crawl hole, sewer grate, manhole or generator, and says where it goes.",
             "/backrooms exit takes you back to where you came in, if you've had enough.",
             "Level 0 goes on forever: walk towards its edge and more of it is built ahead of you.",
             "A section with a stair going down in its floor has a basement. It's rarer than the poolrooms.",
@@ -89,6 +91,11 @@ public final class BackroomsCommands {
             return 1;
         }));
         root.then(Commands.literal("where").executes(BackroomsCommands::where));
+        root.then(Commands.literal("locate")
+                .executes(c -> locate(c, "any"))
+                .then(Commands.argument("kind", StringArgumentType.word())
+                        .suggests((c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); return b.buildFuture(); })
+                        .executes(c -> locate(c, StringArgumentType.getString(c, "kind")))));
         root.then(Commands.literal("hint").executes(c -> {
             String h = HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)];
             c.getSource().sendSuccess(() -> Component.literal("Hint: " + h).withStyle(ChatFormatting.YELLOW), false);
@@ -157,6 +164,7 @@ public final class BackroomsCommands {
                     "/backrooms: noclip into a random part of Level 0.",
                     "/backrooms exit: back to where you came in from.",
                     "/backrooms where: which level you're in, how you're holding up, and the nearest way on or out.",
+                    "/backrooms locate [any|crawl_hole|sewer_grate|manhole|generator]: the nearest level teleporter: where it is, which way, and where it goes.",
                     "/backrooms hint: a random hint.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
                     "Operators: /backrooms go <level0|poolrooms|mill|potholes>, /backrooms kit, /backrooms generators, /momo ..., /bacteria ...",
@@ -243,6 +251,41 @@ public final class BackroomsCommands {
         if (BackroomsDims.isBackrooms(lv)) sb.append(p.getAttached(BackroomsDims.RETURN_POINT) != null ? " /backrooms exit takes you back." : "");
         c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
         return 1;
+    }
+
+    /** The nearest level teleporter (of a kind, or any), and the next few after it. */
+    private static int locate(CommandContext<CommandSourceStack> c, String kind) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel lv = (ServerLevel) p.level();
+        List<net.minecraft.world.level.block.Block> only = null;
+        if (!kind.equals("any")) {
+            only = Teleporters.KINDS.get(kind);
+            if (only == null) {
+                c.getSource().sendFailure(Component.literal("No such kind: " + kind + ". Try any, " + String.join(", ", Teleporters.KINDS.keySet()) + "."));
+                return 0;
+            }
+        }
+        List<Teleporters.Found> found = Teleporters.find(lv, p.blockPosition(), only);
+        String what = kind.equals("any") ? "level teleporter" : kind.replace('_', ' ');
+        if (found.isEmpty()) {
+            c.getSource().sendFailure(Component.literal("No " + what + " anywhere near, in " + BackroomsDims.name(lv.dimension()) + "."
+                    + (lv.dimension() == BackroomsDims.LEVEL0 ? " Try walking on: crawl holes are low in the walls." : "")));
+            return 0;
+        }
+        MutableComponent out = Component.literal("Nearest " + what + ": ").withStyle(ChatFormatting.GOLD);
+        for (int i = 0; i < Math.min(4, found.size()); i++) {
+            Teleporters.Found f = found.get(i);
+            if (i == 1) out.append(Component.literal("\nAlso:").withStyle(ChatFormatting.GRAY));
+            BlockPos q = f.pos();
+            String at = q.getX() + " " + q.getY() + " " + q.getZ();
+            out.append(Component.literal((i == 0 ? "" : "\n - ") + f.what() + ", " + ObeliskItems.describe(p.blockPosition(), q) + " ")
+                    .withStyle(i == 0 ? ChatFormatting.WHITE : ChatFormatting.GRAY));
+            out.append(Component.literal("[" + at + "]").withStyle(s -> s.withColor(ChatFormatting.GREEN)
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent.SuggestCommand("/tp @s " + at))
+                    .withHoverEvent(new net.minecraft.network.chat.HoverEvent.ShowText(Component.literal("Click to fill in a /tp there")))));
+        }
+        c.getSource().sendSuccess(() -> out, false);
+        return found.size();
     }
 
     /** Operators: straight to a level. */
