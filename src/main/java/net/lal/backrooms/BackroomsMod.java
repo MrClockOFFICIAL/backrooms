@@ -173,6 +173,9 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block WALL_OUTLET = register("wall_outlet", OutletBlock::new,
             indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
 
+    /** Where a loose outlet burst off the wall: a hole in the baseboard, in the wall's own paper. */
+    public static final Block OUTLET_HOLE = register("outlet_hole", OutletHoleBlock::new, indestructible(MapColor.SAND, SoundType.WOOL));
+
     /** A light switch beside a doorway: turns the room's ceiling lights off and on. */
     public static final Block LIGHT_SWITCH = register("light_switch", LightSwitchBlock::new,
             indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
