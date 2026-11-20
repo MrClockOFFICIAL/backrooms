@@ -255,6 +255,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
                 check(holes.get(0).what().contains("back to Level 0"), "locate's way out: " + holes.get(0).what());
                 var grates = Teleporters.find(mill, at, Teleporters.KINDS.get("sewer_grate"));
                 check(!grates.isEmpty() && grates.get(0).pos().equals(FisherMillGenerator.last.sewerGrate()), "locate didn't find the sewer grate: " + (grates.isEmpty() ? "none" : grates.get(0)));
+                net.lal.backrooms.mill.MillItems.LOST_COMPASS.use(mill, player(s), net.minecraft.world.InteractionHand.MAIN_HAND);
                 System.out.println("[backrooms-test] locate in the mill: " + holes.get(0).what() + "; " + grates.get(0).what() + " " + net.lal.backrooms.potholes.ObeliskItems.describe(at, grates.get(0).pos()));
             });
             // and back out
