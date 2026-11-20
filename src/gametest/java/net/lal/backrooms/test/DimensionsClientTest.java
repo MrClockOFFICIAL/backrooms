@@ -46,6 +46,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         Sanity.paused = true;
         Level0Dimension.paused = false;
+        MillPortal.inPlace = false;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
 
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
