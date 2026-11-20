@@ -46,7 +46,11 @@ public class FullGeneratorBlock extends Block {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server) {
             RandomSource r = server.getRandom();
-            player.sendOverlayMessage(Component.literal(generateGrid(server, pos, i -> roll(r), player)));
+            // outside Level 0, it builds the grid at the same spot in Level 0's dimension, and takes you there
+            ServerLevel L0 = Level0Dimension.level(server.getServer());
+            ServerLevel target = L0 != null && !server.dimension().equals(BackroomsDims.LEVEL0) ? L0 : server;
+            if (target != server) server.removeBlock(pos, false);
+            player.sendOverlayMessage(Component.literal(generateGrid(target, pos, i -> roll(r), player)));
         }
         return InteractionResult.SUCCESS;
     }
@@ -112,15 +116,14 @@ public class FullGeneratorBlock extends Block {
                 }
                 if (wall == null) continue;
                 Direction toward = d.getOpposite();
-                if (FisherMillGenerator.generate(level, wall, toward, r) == null) break;
-                level.setBlock(wall, BackroomsMod.CRAWL_HOLE.defaultBlockState().setValue(CrawlHoleBlock.FACING, toward), Block.UPDATE_ALL);
+                if (net.lal.backrooms.mill.MillPortal.open(level, wall, toward, r) == null) break;
                 spawn = wall.relative(toward);
                 msg = "You noclipped out of reality... There's a low, dark hole in the wall here. It smells of old flour.";
                 last = Kind.FISHER_MILL;
                 break;
             }
         }
-        if (!layout.extended && player != null) player.teleportTo(spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5);
+        if (!layout.extended && player != null) BackroomsDims.send(player, level, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, player.getYRot());
         return msg;
     }
 }

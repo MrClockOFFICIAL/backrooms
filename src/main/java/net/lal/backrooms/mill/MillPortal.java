@@ -1,0 +1,165 @@
+package net.lal.backrooms.mill;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.mojang.serialization.Codec;
+
+import net.lal.backrooms.BackroomsDims;
+import net.lal.backrooms.BackroomsMod;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+
+/**
+ * The Fisher Mill is a dimension of its own: each mill stands in its own square of it, far apart,
+ * and its only way in is the crawl hole knocked through a wall (in Level 0, or wherever the
+ * Fisher Mill Generator was used). Crawl through it and you come out of the hole at the bottom of
+ * the mill's wall; crawl back through that one and you're back where you were.
+ *
+ * <p>The pairs of holes are saved with the world (in the overworld's data), one entry per mill:
+ * the outer hole's dimension, position and facing, and the inner hole's position in the mill's
+ * dimension. Worlds without the mill dimension build the mill where it always was, above the
+ * hole, in the same world.
+ */
+public final class MillPortal {
+    /** Each mill has its own square of the mill dimension, this far apart along x. */
+    public static final int SPACING = 1024;
+    /** The ground the mill is built against (as if the hole were at this height). */
+    public static final int GROUND = 40;
+
+    private MillPortal() {}
+
+    public static ServerLevel millLevel(MinecraftServer server) {
+        return server.getLevel(BackroomsDims.MILL);
+    }
+
+    /**
+     * Opens a crawl hole at {@code wall} (facing {@code toward}, the side it opens onto) into a new
+     * Fisher Mill. Returns the mill, or null if there's no room for it.
+     */
+    public static FisherMillGenerator.Mill open(ServerLevel level, BlockPos wall, Direction toward, RandomSource r) {
+        int paper = CrawlHoleBlock.paperOf(level, wall, toward);
+        ServerLevel mills = millLevel(level.getServer());
+        FisherMillGenerator.Mill m;
+        if (mills == null || level == mills) {
+            m = FisherMillGenerator.generate(level, wall, toward, r);              // the old way: right above the hole, in this world
+            if (m == null) return null;
+        } else {
+            Links links = Links.get(level.getServer());
+            int index = links.count();
+            m = FisherMillGenerator.generate(mills, new BlockPos(index * SPACING, GROUND, 0), Direction.EAST, r);
+            if (m == null) return null;
+            links.add(level.dimension(), wall, toward, m.innerHole());
+        }
+        level.setBlock(wall, BackroomsMod.CRAWL_HOLE.defaultBlockState().setValue(CrawlHoleBlock.FACING, toward).setValue(CrawlHoleBlock.PAPER, paper), Block.UPDATE_ALL);
+        return m;
+    }
+
+    /** Crawls through a hole linked across dimensions; false if this hole isn't one. */
+    public static boolean crawl(ServerLevel level, ServerPlayer player, BlockPos hole) {
+        Links links = Links.get(level.getServer());
+        MinecraftServer server = level.getServer();
+        int i = links.outer(level.dimension(), hole);
+        ServerLevel to;
+        BlockPos at;
+        Direction face;
+        if (i >= 0) {                                             // into the mill
+            to = millLevel(server);
+            at = links.inner(i).relative(Direction.EAST);
+            face = Direction.EAST;
+        } else if (level.dimension() == BackroomsDims.MILL && (i = links.byInner(hole)) >= 0) {   // back out
+            to = server.getLevel(links.outerDim(i));
+            at = links.outerPos(i).relative(links.outerFacing(i));
+            face = links.outerFacing(i);
+        } else return false;
+        if (to == null) return false;
+        level.playSound(null, hole, SoundEvents.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.7f);
+        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
+        player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 2, false, false));
+        BackroomsDims.send(player, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, face.toYRot());
+        to.playSound(null, at, SoundEvents.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.6f);
+        player.sendOverlayMessage(Component.literal("You crawl through the hole in the wall..."));
+        return true;
+    }
+
+    /** The linked pairs of holes. */
+    public static class Links extends SavedData {
+        private static final Codec<Links> CODEC = Codec.STRING.listOf().xmap(Links::new, l -> l.entries);
+        public static final SavedDataType<Links> TYPE = new SavedDataType<>(
+                Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "mill_links"), Links::new, CODEC, null);
+
+        /** "outer dimension|x|y|z|facing|inner x|y|z". */
+        private final List<String> entries;
+
+        public Links() {
+            this(new ArrayList<>());
+        }
+
+        private Links(List<String> e) {
+            entries = new ArrayList<>(e);
+        }
+
+        public static Links get(MinecraftServer server) {
+            return server.overworld().getDataStorage().computeIfAbsent(TYPE);
+        }
+
+        public int count() {
+            return entries.size();
+        }
+
+        void add(ResourceKey<Level> dim, BlockPos hole, Direction facing, BlockPos inner) {
+            entries.add(dim.identifier() + "|" + hole.getX() + "|" + hole.getY() + "|" + hole.getZ() + "|" + facing.getName()
+                    + "|" + inner.getX() + "|" + inner.getY() + "|" + inner.getZ());
+            setDirty();
+        }
+
+        private String[] e(int i) {
+            return entries.get(i).split("\\|");
+        }
+
+        public int outer(ResourceKey<Level> dim, BlockPos hole) {
+            String key = dim.identifier() + "|" + hole.getX() + "|" + hole.getY() + "|" + hole.getZ() + "|";
+            for (int i = 0; i < entries.size(); i++) if (entries.get(i).startsWith(key)) return i;
+            return -1;
+        }
+
+        public int byInner(BlockPos inner) {
+            for (int i = 0; i < entries.size(); i++) if (inner(i).equals(inner)) return i;
+            return -1;
+        }
+
+        public ResourceKey<Level> outerDim(int i) {
+            return ResourceKey.create(Registries.DIMENSION, Identifier.parse(e(i)[0]));
+        }
+
+        public BlockPos outerPos(int i) {
+            String[] p = e(i);
+            return new BlockPos(Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]));
+        }
+
+        public Direction outerFacing(int i) {
+            return Direction.byName(e(i)[4]);
+        }
+
+        public BlockPos inner(int i) {
+            String[] p = e(i);
+            return new BlockPos(Integer.parseInt(p[5]), Integer.parseInt(p[6]), Integer.parseInt(p[7]));
+        }
+    }
+}

@@ -26,12 +26,11 @@ public class FisherMillGeneratorBlock extends Block {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server) {
             Direction toward = Direction.fromYRot(player.getYRot()).getOpposite();    // the hole opens toward you
-            FisherMillGenerator.Mill mill = FisherMillGenerator.generate(server, pos, toward, server.getRandom());
+            FisherMillGenerator.Mill mill = MillPortal.open(server, pos, toward, server.getRandom());
             if (mill == null) {
                 player.sendOverlayMessage(Component.literal("There's no room for it here (it needs about 30 blocks of height)."));
                 return InteractionResult.SUCCESS;
             }
-            server.setBlock(pos, BackroomsMod.CRAWL_HOLE.defaultBlockState().setValue(CrawlHoleBlock.FACING, toward), Block.UPDATE_ALL);
             player.sendOverlayMessage(Component.literal("The wall crumbles into a low, dark hole. It smells of old flour."));
         }
         return InteractionResult.SUCCESS;

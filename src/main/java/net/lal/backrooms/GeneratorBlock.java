@@ -25,6 +25,14 @@ public class GeneratorBlock extends Block {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server) {
+            // outside Level 0's dimension, it takes you there: the same spot, in Level 0
+            ServerLevel L0 = Level0Dimension.level(server.getServer());
+            if (L0 != null && !server.dimension().equals(BackroomsDims.LEVEL0)) {
+                server.removeBlock(pos, false);
+                Level0Dimension.enter(player, pos, server.getRandom());
+                player.sendOverlayMessage(Component.literal("You noclipped out of reality..."));
+                return InteractionResult.SUCCESS;
+            }
             BackroomsGenerator.Layout layout = BackroomsGenerator.generate(server, pos, server.getRandom(), false);
             if (layout == null) {
                 player.sendOverlayMessage(Component.literal("The backrooms already surround this section on every side."));
