@@ -434,8 +434,8 @@ public class DenClientTest implements FabricClientGameTest {
                 ling.anger(player(s));
                 // bring it to an open spot right beside the player (where the player is it can surely reach)
                 BlockPos at = player(s).blockPosition();
-                for (Direction d : Direction.Plane.HORIZONTAL) {
-                    BlockPos q = at.relative(d);
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    BlockPos q = at.relative(dir);
                     if (lvl(s).getBlockState(q).getCollisionShape(lvl(s), q).isEmpty() && !lvl(s).getBlockState(q.below()).getCollisionShape(lvl(s), q.below()).isEmpty()) {
                         ling.teleportTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5);
                         break;
@@ -446,6 +446,10 @@ public class DenClientTest implements FabricClientGameTest {
             for (int t = 0; t < 200 && hp >= 20; t += 5) {
                 ctx.waitTicks(5);
                 hp = server.computeOnServer(s -> player(s).getHealth());
+                if (t % 40 == 0) System.out.println("[den-test] bite: " + server.computeOnServer(s -> String.format(Locale.ROOT,
+                        "dist %.2f, angry %s, target %s, alive %s, ling at %s, player at %s, mode %s",
+                        ling.distanceTo(player(s)), ling.isAngry(), ling.getTarget() == null ? "none" : ling.getTarget().getName().getString(), ling.isAlive(),
+                        ling.blockPosition().toShortString(), player(s).blockPosition().toShortString(), player(s).gameMode())));
             }
             System.out.printf(Locale.ROOT, "[den-test] bitten by a momoling: health 20 -> %.1f%n", hp);
             check(hp >= 18.9f && hp <= 19.1f, "a momoling's bite should take 1 HP");
