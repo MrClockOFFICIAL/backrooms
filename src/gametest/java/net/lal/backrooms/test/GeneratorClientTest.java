@@ -40,6 +40,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
+        net.lal.backrooms.Level0Dimension.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;   // keep Momo out of this test
         checkLayouts();
 
@@ -71,15 +72,16 @@ public class GeneratorClientTest implements FabricClientGameTest {
             check(c.connected.equals(java.util.List.of(Direction.NORTH)), "C: connected " + c.connected);
 
             // D: the corner tile (1,1), touching A (north) and C (east); tall hall forced for photos
-            server.runCommand("tp @p 300.5 -60 300.5 0 0");
+            server.runCommand("execute in backrooms:level0 run setblock 300 -61 300 barrier keep");
+            server.runCommand("execute in backrooms:level0 run tp @p 300.5 -60 300.5 0 0");
             ctx.waitTicks(20);
             Layout d = server.computeOnServer(s -> BackroomsGenerator.generate(
-                    s.overworld(), new BlockPos(300, -60, 300), RandomSource.create(), true));
+                    L0(s), new BlockPos(300, -60, 300), RandomSource.create(), true));
             check(d.tileX == 1 && d.tileZ == 1 && d.connected.size() == 2, "D: connected " + d.connected);
             System.out.println("[backrooms-test] boundary openings: A|B=" + b.boundaryOpenings
                     + " B|C=" + c.boundaryOpenings + " (A|D + C|D)=" + d.boundaryOpenings);
 
-            int tiles = server.computeOnServer(s -> BackroomsTiles.get(s.overworld()).count());
+            int tiles = server.computeOnServer(s -> BackroomsTiles.get(L0(s)).count());
             check(tiles == 4, "registry has " + tiles + " sections");
 
             // every layout is different
@@ -98,7 +100,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
             // baseboards on every wall that stands on the floor; outlets now and then, all on a wall
             int[] trim = server.computeOnServer(s -> {
-                var level = s.overworld();
+                var level = L0(s);
                 int bare = 0, boards = 0, outlets = 0, loose = 0;
                 for (int x = a.origin.getX(); x <= a.origin.getX() + T; x++)
                     for (int z = a.origin.getZ(); z <= a.origin.getZ() + T; z++) {
@@ -123,7 +125,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
             // crown molding on the top block of every wall that meets the ceiling
             int[] crown = server.computeOnServer(s -> {
-                var level = s.overworld();
+                var level = L0(s);
                 int crowns = 0, missing = 0;
                 for (int x = a.origin.getX(); x <= a.origin.getX() + T; x++)
                     for (int z = a.origin.getZ(); z <= a.origin.getZ() + T; z++)
@@ -146,7 +148,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
             // doorways: framed, mostly 1 wide and 2-3 high; bigger openings are rare
             int[] doors = server.computeOnServer(s -> {
-                var level = s.overworld();
+                var level = L0(s);
                 int heads = 0, jambs = 0, base = 0, tall3 = 0, tall2 = 0;
                 for (int x = a.origin.getX(); x <= a.origin.getX() + T; x++)
                     for (int z = a.origin.getZ(); z <= a.origin.getZ() + T; z++)
@@ -175,7 +177,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 int n = 0;
                 for (Layout lay : new Layout[]{a, b, c, d})
                     for (int[] e : lay.arches)
-                        if (BackroomsMod.isArch(s.overworld().getBlockState(lay.origin.offset(e[0], e[1], e[2])))) n++;
+                        if (BackroomsMod.isArch(L0(s).getBlockState(lay.origin.offset(e[0], e[1], e[2])))) n++;
                 return n;
             });
             System.out.println("[backrooms-test] round-arch pieces built in the four sections: " + arches);
@@ -183,7 +185,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
             // light switches beside doorways and the odd thermostat, at their own heights, all on walls
             int[] fx = server.computeOnServer(s -> {
-                var level = s.overworld();
+                var level = L0(s);
                 int sw = 0, th = 0, loose = 0, wired = 0;
                 for (int x = a.origin.getX() - 1; x <= a.origin.getX() + T + 1; x++)
                     for (int z = a.origin.getZ() - 1; z <= a.origin.getZ() + T + 1; z++) {
@@ -207,10 +209,10 @@ public class GeneratorClientTest implements FabricClientGameTest {
             BlockPos lightSwitch = server.computeOnServer(s -> {
                 for (BlockPos q : BlockPos.betweenClosed(a.spawn.offset(-80, 1, -80), a.spawn.offset(80, 1, 80))) {
                     BlockPos at = new BlockPos(q.getX(), FLOOR + 2, q.getZ());
-                    if (s.overworld().getBlockState(at).is(BackroomsMod.LIGHT_SWITCH)) {
+                    if (L0(s).getBlockState(at).is(BackroomsMod.LIGHT_SWITCH)) {
                         int lights = 0;
                         for (BlockPos l : BlockPos.betweenClosed(at.offset(-7, 0, -7), at.offset(7, 13, 7)))
-                            if (net.lal.backrooms.LightPanelBlock.isSwitchable(s.overworld().getBlockState(l))) lights++;
+                            if (net.lal.backrooms.LightPanelBlock.isSwitchable(L0(s).getBlockState(l))) lights++;
                         if (lights >= 2) return at.immutable();
                     }
                 }
@@ -220,7 +222,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
             java.util.function.Function<net.minecraft.server.MinecraftServer, int[]> litCount = s -> {
                 int lit = 0, total = 0;
                 for (BlockPos l : BlockPos.betweenClosed(lightSwitch.offset(-7, 0, -7), lightSwitch.offset(7, 13, 7))) {
-                    BlockState st = s.overworld().getBlockState(l);
+                    BlockState st = L0(s).getBlockState(l);
                     if (!net.lal.backrooms.LightPanelBlock.isSwitchable(st)) continue;
                     total++;
                     if (st.getValue(net.lal.backrooms.LightPanelBlock.LIT)) lit++;
@@ -228,22 +230,22 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 return new int[]{lit, total};
             };
             java.util.function.Consumer<net.minecraft.server.MinecraftServer> flip = s -> {
-                var level = s.overworld();
+                var level = L0(s);
                 level.getBlockState(lightSwitch).useWithoutItem(level, s.getPlayerList().getPlayers().getFirst(),
                         new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(lightSwitch), Direction.UP, lightSwitch, false));
             };
             int[] before = server.computeOnServer(litCount::apply);
             // first as a dud: it flips, the lights don't care
-            server.runOnServer(s -> s.overworld().setBlock(lightSwitch, s.overworld().getBlockState(lightSwitch)
+            server.runOnServer(s -> L0(s).setBlock(lightSwitch, L0(s).getBlockState(lightSwitch)
                     .setValue(net.lal.backrooms.LightSwitchBlock.WIRED, false).setValue(net.lal.backrooms.LightSwitchBlock.ON, true), 3));
             server.runOnServer(flip::accept);
             ctx.waitTicks(5);
             int[] dud = server.computeOnServer(litCount::apply);
-            boolean dudFlipped = !server.computeOnServer(s -> s.overworld().getBlockState(lightSwitch).getValue(net.lal.backrooms.LightSwitchBlock.ON));
+            boolean dudFlipped = !server.computeOnServer(s -> L0(s).getBlockState(lightSwitch).getValue(net.lal.backrooms.LightSwitchBlock.ON));
             System.out.println("[backrooms-test] unwired switch: flipped " + dudFlipped + ", lights lit " + before[0] + " -> " + dud[0]);
             check(dudFlipped && dud[0] >= before[0] - 1, "an unwired switch changed the lights");
             // then wired
-            server.runOnServer(s -> s.overworld().setBlock(lightSwitch, s.overworld().getBlockState(lightSwitch)
+            server.runOnServer(s -> L0(s).setBlock(lightSwitch, L0(s).getBlockState(lightSwitch)
                     .setValue(net.lal.backrooms.LightSwitchBlock.WIRED, true).setValue(net.lal.backrooms.LightSwitchBlock.ON, true), 3));
             server.runOnServer(flip::accept);
             ctx.waitTicks(200);                                  // long enough for any flicker or restore tick to have fired
@@ -251,7 +253,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
             server.runOnServer(flip::accept);
             ctx.waitTicks(5);
             int[] on = server.computeOnServer(litCount::apply);
-            boolean upAgain = server.computeOnServer(s -> s.overworld().getBlockState(lightSwitch).getValue(net.lal.backrooms.LightSwitchBlock.ON));
+            boolean upAgain = server.computeOnServer(s -> L0(s).getBlockState(lightSwitch).getValue(net.lal.backrooms.LightSwitchBlock.ON));
             System.out.println("[backrooms-test] light switch: off -> " + off[0] + " of " + off[1] + " lights lit after 10 s; on again -> " + on[0] + " lit");
             check(off[0] == 0, "lights came back on by themselves while switched off: " + off[0]);
             check(on[0] >= off[1] / 2 && upAgain, "switching back on did not restore the lights");
@@ -265,16 +267,16 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 BlockPos best = null;
                 for (BlockPos q : BlockPos.betweenClosed(a.spawn.offset(-60, 0, -60), a.spawn.offset(60, 0, 60))) {
                     BlockPos at = new BlockPos(q.getX(), FLOOR + 1, q.getZ());
-                    if (!s.overworld().getBlockState(at).is(BackroomsMod.WALL_OUTLET)) continue;
-                    Direction f = s.overworld().getBlockState(at).getValue(net.lal.backrooms.OutletBlock.FACING);
+                    if (!L0(s).getBlockState(at).is(BackroomsMod.WALL_OUTLET)) continue;
+                    Direction f = L0(s).getBlockState(at).getValue(net.lal.backrooms.OutletBlock.FACING);
                     BlockPos stand = at.relative(f, 2);
-                    if (!s.overworld().getBlockState(stand).isAir() || !s.overworld().getBlockState(at.relative(f)).isAir()) continue;
+                    if (!L0(s).getBlockState(stand).isAir() || !L0(s).getBlockState(at.relative(f)).isAir()) continue;
                     if (best == null || at.distManhattan(a.spawn) < best.distManhattan(a.spawn)) best = at.immutable();
                 }
                 return best;
             });
             if (outlet != null) {
-                Direction f = server.computeOnServer(s -> s.overworld().getBlockState(outlet).getValue(net.lal.backrooms.OutletBlock.FACING));
+                Direction f = server.computeOnServer(s -> L0(s).getBlockState(outlet).getValue(net.lal.backrooms.OutletBlock.FACING));
                 BlockPos stand = outlet.relative(f, 2);
                 float yaw = f.getOpposite().toYRot();
                 shoot(ctx, sp, server, "48_outlet", stand.getX() + 0.5, fy, stand.getZ() + 0.5, yaw, 38);
@@ -286,19 +288,19 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 BlockPos best = null;
                 for (BlockPos q : BlockPos.betweenClosed(a.origin.offset(2, 0, 2), a.origin.offset(T - 2, 0, T - 2))) {
                     BlockPos at = new BlockPos(q.getX(), FLOOR + 4, q.getZ());
-                    BlockState st = s.overworld().getBlockState(at);
+                    BlockState st = L0(s).getBlockState(at);
                     if (!(st.getBlock() instanceof net.lal.backrooms.DoorFrameBlock) || st.getValue(net.lal.backrooms.DoorFrameBlock.PART) != net.lal.backrooms.DoorFrameBlock.Part.HEAD) continue;
                     Direction across = st.getValue(net.lal.backrooms.DoorFrameBlock.FACING).getClockWise();
                     boolean clear = true;
-                    for (int k = 1; k <= 3; k++) clear &= s.overworld().getBlockState(at.relative(across, k).below(2)).isAir()
-                            && s.overworld().getBlockState(at.relative(across, k).below(3)).isAir();
+                    for (int k = 1; k <= 3; k++) clear &= L0(s).getBlockState(at.relative(across, k).below(2)).isAir()
+                            && L0(s).getBlockState(at.relative(across, k).below(3)).isAir();
                     if (!clear) continue;
                     if (best == null || at.distManhattan(a.spawn) < best.distManhattan(a.spawn)) best = at.immutable();
                 }
                 return best;
             });
             if (head != null) {
-                Direction across = server.computeOnServer(s -> s.overworld().getBlockState(head).getValue(net.lal.backrooms.DoorFrameBlock.FACING).getClockWise());
+                Direction across = server.computeOnServer(s -> L0(s).getBlockState(head).getValue(net.lal.backrooms.DoorFrameBlock.FACING).getClockWise());
                 BlockPos stand = head.relative(across, 3).below(3);
                 shoot(ctx, sp, server, "53_doorway", stand.getX() + 0.5, fy, stand.getZ() + 0.5, across.getOpposite().toYRot(), 2);
                 BlockPos side = head.relative(across, 2).relative(across.getClockWise(), 2).below(3);
@@ -310,16 +312,16 @@ public class GeneratorClientTest implements FabricClientGameTest {
                     BlockPos best = null;
                     for (BlockPos q : BlockPos.betweenClosed(a.origin.offset(1, 0, 1), a.origin.offset(T - 1, 0, T - 1))) {
                         BlockPos at = new BlockPos(q.getX(), FLOOR + 2, q.getZ());
-                        BlockState st = s.overworld().getBlockState(at);
+                        BlockState st = L0(s).getBlockState(at);
                         if (!st.is(fixture)) continue;
                         BlockPos stand = at.relative(st.getValue(net.lal.backrooms.WallFixtureBlock.FACING), 2).below();
-                        if (!s.overworld().getBlockState(stand).isAir() || !s.overworld().getBlockState(stand.above()).isAir()) continue;
+                        if (!L0(s).getBlockState(stand).isAir() || !L0(s).getBlockState(stand.above()).isAir()) continue;
                         if (best == null || at.distManhattan(a.spawn) < best.distManhattan(a.spawn)) best = at.immutable();
                     }
                     return best;
                 });
                 if (fpos == null) continue;
-                Direction f = server.computeOnServer(s -> s.overworld().getBlockState(fpos).getValue(net.lal.backrooms.WallFixtureBlock.FACING));
+                Direction f = server.computeOnServer(s -> L0(s).getBlockState(fpos).getValue(net.lal.backrooms.WallFixtureBlock.FACING));
                 BlockPos stand = fpos.relative(f, 2).below();
                 shoot(ctx, sp, server, fixture == BackroomsMod.LIGHT_SWITCH ? "50_light_switch" : "51_thermostat",
                         stand.getX() + 0.5, fy, stand.getZ() + 0.5, f.getOpposite().toYRot(), 12);
@@ -353,7 +355,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
             {
                 int ax = a.origin.getX() + 60, ay = FLOOR + 60, az = a.origin.getZ() + 60;
                 server.runOnServer(s -> {
-                    var level = s.overworld();
+                    var level = L0(s);
                     for (int k = 0; k < 2; k++) {
                         var mat = k == 0 ? BackroomsMod.LEVEL0_WALLPAPER : BackroomsMod.POOL_TILE;
                         int x0 = ax + k * 17;
@@ -392,7 +394,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
                 });
                 // the fittings, mounted on the solid end of each demo wall (facing the camera side, +z)
                 server.runOnServer(s -> {
-                    var level = s.overworld();
+                    var level = L0(s);
                     java.util.function.BiConsumer<BlockPos, net.minecraft.world.level.block.state.BlockState> put = (q, st) -> level.setBlock(q, st, 3);
                     Direction out = Direction.SOUTH;
                     put.accept(new BlockPos(ax + 14, ay, az + 1), BackroomsMod.WALL_OUTLET.defaultBlockState().setValue(net.lal.backrooms.WallFixtureBlock.FACING, out));
@@ -418,12 +420,12 @@ public class GeneratorClientTest implements FabricClientGameTest {
             BackroomsGenerator.forcePitfalls = true;
             Layout pf;
             try {
-                pf = server.computeOnServer(s -> BackroomsGenerator.generate(s.overworld(), new BlockPos(2100, 60, 2100), RandomSource.create(), false));
+                pf = server.computeOnServer(s -> BackroomsGenerator.generate(L0(s), new BlockPos(2100, 60, 2100), RandomSource.create(), false));
             } finally {
                 BackroomsGenerator.forcePitfalls = false;
             }
             int[] pitInfo = server.computeOnServer(s -> {
-                var level = s.overworld();
+                var level = L0(s);
                 int holes = 0, bad = 0, py = pf.origin.getY();
                 for (int x = 0; x < BackroomsGenerator.SIZE; x++)
                     for (int z = 0; z < BackroomsGenerator.SIZE; z++) {
@@ -465,7 +467,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
             BackroomsGenerator.forceStairs = true;
             Layout st;
             try {
-                st = server.computeOnServer(s -> BackroomsGenerator.generate(s.overworld(), new BlockPos(2500, 40, 2500), RandomSource.create(), false));
+                st = server.computeOnServer(s -> BackroomsGenerator.generate(L0(s), new BlockPos(2500, 40, 2500), RandomSource.create(), false));
             } finally {
                 BackroomsGenerator.forceStairs = false;
             }
@@ -476,7 +478,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
             Layout lowL = lowY == st.origin.getY() ? st : st.otherFloor;
             java.util.function.BiFunction<Integer, Integer, BlockPos> scol = (k, q) -> lowL.origin.offset(sc[0] + sdir.getStepX() * k + sside.getStepX() * q, 0, sc[1] + sdir.getStepZ() * k + sside.getStepZ() * q).atY(0);
             int[] stairInfo = server.computeOnServer(s -> {
-                var level = s.overworld();
+                var level = L0(s);
                 int steps = 0, clear = 0;
                 for (int k = 1; k <= BackroomsGenerator.FLOOR_GAP; k++)
                     for (int q = 0; q <= 1; q++) {
@@ -516,14 +518,16 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
     /** Places a generator at pos and right-clicks it as the player, like a real use. */
     private static Layout rightClick(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, BlockPos pos) {
-        server.runCommand(String.format(Locale.ROOT, "tp @p %d.5 %d %d.5", pos.getX(), pos.getY(), pos.getZ() - 2));
+        // Level 0's dimension is empty air until it's built: something to stand on meanwhile (the build overwrites it)
+        server.runCommand(String.format(Locale.ROOT, "execute in backrooms:level0 run setblock %d %d %d barrier keep", pos.getX(), pos.getY() - 1, pos.getZ() - 2));
+        server.runCommand(String.format(Locale.ROOT, "execute in backrooms:level0 run tp @p %d.5 %d %d.5", pos.getX(), pos.getY(), pos.getZ() - 2));
         ctx.waitTicks(20);
-        server.runCommand("setblock " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " backrooms:backrooms_generator");
+        server.runCommand("execute in backrooms:level0 run setblock " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " backrooms:backrooms_generator");
         ctx.waitTicks(2);
         long t0 = System.nanoTime();
         Layout[] out = new Layout[1];
         server.runOnServer(s -> {
-            var level = s.overworld();
+            var level = L0(s);
             var player = s.getPlayerList().getPlayers().getFirst();
             var state = level.getBlockState(pos);
             check(state.is(BackroomsMod.BACKROOMS_GENERATOR), "generator not placed at " + pos);
@@ -550,7 +554,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
     /** Finds a doorway on a boundary line: x = line (alongZ) or z = line, scanning from..to. */
     private static BlockPos findOpening(TestServerContext server, int line, boolean alongZ, int from, int to) {
         return server.computeOnServer(s -> {
-            var level = s.overworld();
+            var level = L0(s);
             for (int k = from + 3; k < to - 3; k++) {
                 BlockPos p = alongZ ? new BlockPos(line, FLOOR + 1, k) : new BlockPos(k, FLOOR + 1, line);
                 if (level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir()) return p;
@@ -561,7 +565,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
     private static void shoot(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server,
                               String name, double x, double y, double z, float yaw, float pitch) {
-        server.runCommand(String.format(Locale.ROOT, "tp @p %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch));
+        server.runCommand(String.format(Locale.ROOT, "execute in backrooms:level0 run tp @p %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch));
         ctx.waitTicks(20);
         sp.getConnection().waitForChunksRender();
         ctx.takeScreenshot(TestScreenshotOptions.of(name).withSize(W, H).disableCounterPrefix()
@@ -587,7 +591,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
     /** Flood fill over walkable columns in the 2x2 block of sections; returns columns reached per section A,B,C,D. */
     private static int[] flood(MinecraftServer s, BlockPos start) {
-        var level = s.overworld();
+        var level = L0(s);
         int x0 = T, z0 = 0, n = 2 * T + 1;
         boolean[][] seen = new boolean[n][n];
         ArrayDeque<int[]> q = new ArrayDeque<>();
@@ -611,7 +615,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
     /** Top-down plan of the four sections read back from the world. */
     private static void writeWorldMap(MinecraftServer s, Path out) {
-        var level = s.overworld();
+        var level = L0(s);
         int x0 = T, z0 = 0, n = 2 * T + 1, k = 2;
         BufferedImage img = new BufferedImage(n * k, n * k, BufferedImage.TYPE_INT_RGB);
         for (int x = 0; x < n; x++)
@@ -752,5 +756,9 @@ public class GeneratorClientTest implements FabricClientGameTest {
         } catch (java.io.IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private static net.minecraft.server.level.ServerLevel L0(net.minecraft.server.MinecraftServer s) {
+        return s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
     }
 }
