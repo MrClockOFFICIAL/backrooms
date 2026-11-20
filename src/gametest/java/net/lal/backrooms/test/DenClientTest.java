@@ -432,7 +432,15 @@ public class DenClientTest implements FabricClientGameTest {
                 player(s).getFoodData().setFoodLevel(17);                       // no healing back up while we count
                 player(s).getFoodData().setSaturation(0);
                 ling.anger(player(s));
-                player(s).teleportTo(ling.getX() + 0.8, ling.getY(), ling.getZ());
+                // bring it to an open spot right beside the player (where the player is it can surely reach)
+                BlockPos at = player(s).blockPosition();
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    BlockPos q = at.relative(d);
+                    if (lvl(s).getBlockState(q).getCollisionShape(lvl(s), q).isEmpty() && !lvl(s).getBlockState(q.below()).getCollisionShape(lvl(s), q.below()).isEmpty()) {
+                        ling.teleportTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5);
+                        break;
+                    }
+                }
             });
             float hp = 20;
             for (int t = 0; t < 200 && hp >= 20; t += 5) {
