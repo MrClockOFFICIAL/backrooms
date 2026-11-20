@@ -14,7 +14,8 @@
       "net.lal.backrooms.test.MillClientTest",
       "net.lal.backrooms.test.DenClientTest",
       "net.lal.backrooms.test.Level0ClientTest",
-      "net.lal.backrooms.test.PotholesClientTest"
+      "net.lal.backrooms.test.PotholesClientTest",
+      "net.lal.backrooms.test.DimensionsClientTest"
     ]
   },
   "depends": {
