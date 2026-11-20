@@ -19,8 +19,15 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/backrooms-wallpaper-1.0.0.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.0.jar   <- put in .minecraft/mods/ with Fabric API
 ```
+
+Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
+`linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one in your mods folder.
+
+| Version | What changed |
+|---|---|
+| 1.0 | The jar renamed (it was `backrooms-wallpaper-1.0.0.jar`); everything up to here: Level 0 and its generators, Momo, the poolrooms, The Bacteria, the Fisher Mill and its basements, Momo's den, The Fisher Mill Lifeform, sanity and Almond Water, Level 0's basement, and the Potholes (2048 blocks square, in its own dimension) |
 
 Requires Fabric Loader ≥ 0.20, Fabric API (built against `0.166.2+26.3`) and Java 25.
 Find them in the **Building Blocks** creative tab, or e.g. `/give @s backrooms:level0_carpet`.
