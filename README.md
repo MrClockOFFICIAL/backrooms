@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.02.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.03.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
@@ -27,6 +27,7 @@ Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is name
 
 | Version | What changed |
 |---|---|
+| 1.03 | Every custom item is a 3D model, animated (see "Items" below). Loose outlets: one outlet in a thousand trembles; punch it and it bursts, leaving a hole with a momoling crawling out. `/backroomskit` gives 10 Almond Water and 10 steak; operators can loosen an outlet with `/backrooms loosen` |
 | 1.02 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|generator]` finds the nearest level teleporter block |
 | 1.01 | Each level has its own dimension: Level 0 with the poolrooms (built on ahead of you as you walk), the Fisher Mill, and the Potholes. Crawl holes match the wallpaper of the wall they are in. A sewer grate under the flooded basement's water leads to the Potholes. New commands: `/backroomshelp` and `/backrooms` (with `exit`, `where`, `hint`, `sanity`, `go`, `kit` and `generators`). |
 | 1.0 | The jar renamed (it was `backrooms-wallpaper-1.0.0.jar`); everything up to here: Level 0 and its generators, Momo, the poolrooms, The Bacteria, the Fisher Mill and its basements, Momo's den, The Fisher Mill Lifeform, sanity and Almond Water, Level 0's basement, and the Potholes (2048 blocks square, in its own dimension) |
@@ -50,6 +51,33 @@ Each level is its own dimension:
 - **Getting home.** The first time you step into the backrooms from the outside world, your spot is saved. `/backrooms exit` takes you back there (or to the world spawn).
 - Worlds from before 1.01 keep what was already built in them.
 
+## Items
+
+Every custom item is a small 3D model with moving parts or moving textures:
+
+| Item | Model | What moves |
+|---|---|---|
+| Almond Water | Corked bottle of milky liquid with an almond label | The liquid ripples; it goes down as you drink |
+| Stillwater Vial | Slim stoppered vial | The water glows and slowly brightens and dims; it goes down as you drink |
+| Old Medicine | Flat brown pharmacy bottle with a rusting cap | Bubbles rise; it goes down as you drink |
+| Crackers | Stack of three crackers | One goes with each bite, and the last gets bitten |
+| Old Bread | Split loaf | The mould creeps and recedes; the loaf gets shorter as you eat, showing the crumb |
+| Canned Peaches | Opened tin with its lid peeled back and peach halves in syrup | The syrup glints; it goes down as you eat |
+| Respirator | Half-mask with two filters and straps (also shown when worn) | The filters and the valve breathe |
+| Momo's Bell | Brass hand bell on a wooden handle | Light slides over the brass, the clapper sways, and it cracks as it's used up |
+| Wall Chalk | Stick of chalk in a paper band | It wears down as you use it |
+| Lost Compass | Open pocket compass with a hinged lid | The needle spins, lost |
+| Wayfinding Shard | Glowing crystal cluster on a lump of rock | The glow pulses |
+| Humming Stone | Rounded stone with winding grooves | The grooves glow and fade, and it trembles faintly |
+| Hollow Feather | Pale feather | A sheen slides along it, and it drifts in your hand |
+| Sodium Ember | Glowing lump with a small flame | The flame flickers and the ember pulses |
+
+The models come from `tools/make_item_models.py`.
+
+## Loose outlets
+
+About one outlet in a thousand in Level 0 is loose: something is behind it. When you're within about 14 blocks, it trembles now and then, a quick shiver of the plate with a faint scratching. Punch it and it bursts off the wall. You get a spray of sparks, a ragged hole in the baseboard (in that wall's own paper, with old wiring hanging out), and a small momoling squeezes out, angry with whoever punched it. Ordinary outlets don't react to punching.
+
 ## Commands
 
 Anyone can use these:
@@ -61,6 +89,7 @@ Anyone can use these:
 | `/backrooms exit` | Takes you back to where you came into the backrooms from |
 | `/backrooms where` | Tells you which level you're in. It also gives Level 0's section and theme, and how many sections around you are built. It names the nearest crawl hole, the Potholes manhole, or the crawl hole out of the mill, with its distance and direction. Then your sanity |
 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|generator]` | Finds the nearest level teleporter block: crawl holes, sewer grates, manholes, and generator blocks left standing. It says what it is, where it goes, how far and which way, and gives its coordinates; click them to fill in a `/tp`. It also lists the next few. It finds the linked crawl holes, mill sewer grates and Potholes manholes anywhere in your dimension, and any teleporter in the loaded chunks within 256 blocks |
+| `/backroomskit` | Gives you 10 Almond Water and 10 steak |
 | `/backrooms hint` | A random hint |
 | `/backrooms sanity` | Your sanity, and how you're holding up |
 
@@ -72,6 +101,7 @@ Operators only:
 | `/backrooms go <level0\|poolrooms\|mill\|potholes>` | Takes you straight to that level. `poolrooms` builds a fresh section with the poolrooms opened under it, and `mill` builds a mill if there isn't one yet |
 | `/backrooms kit` | Almond Water, crackers, Wall Chalk, Ward Candles, Sodium Embers, Stillwater Vials, a Hollow Feather and a Humming Stone |
 | `/backrooms generators` | One of every generator block |
+| `/backrooms loosen` | Makes the outlet you're looking at (or the nearest within 8 blocks) a loose one |
 | `/momo ...`, `/bacteria ...` | As before |
 
 ## Indestructible in survival

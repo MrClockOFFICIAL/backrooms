@@ -1,6 +1,28 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "backrooms:item/stillwater_vial"
+  "type": "minecraft:range_dispatch",
+  "property": "minecraft:use_duration",
+  "remaining": false,
+  "scale": 0.041666666666666664,
+  "entries": [
+   {
+    "threshold": 0.3333333333333333,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/stillwater_vial_1"
+    }
+   },
+   {
+    "threshold": 0.6666666666666666,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/stillwater_vial_2"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "backrooms:item/stillwater_vial_0"
+  }
  }
 }
