@@ -69,6 +69,7 @@ public final class BackroomsCommands {
             "/backrooms exit takes you back to where you came in, if you've had enough.",
             "Level 0 goes on forever: walk towards its edge and more of it is built ahead of you.",
             "A section with a stair going down in its floor has a basement. It's rarer than the poolrooms.",
+            "Now and then an outlet in Level 0 trembles, as if something's scratching behind it. Punch it if you dare.",
             "Supply boxes open once. Check them all; one in five hundred holds a Potholes Generator.",
     };
 
@@ -78,6 +79,9 @@ public final class BackroomsCommands {
                 .then(Commands.argument("topic", StringArgumentType.word())
                         .suggests((c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); })
                         .executes(c -> help(c, StringArgumentType.getString(c, "topic")))));
+
+        d.register(Commands.literal("backroomskit").executes(c -> give(c, "10 Almond Water and 10 steak",
+                new ItemStack(SanityItems.ALMOND_WATER, 10), new ItemStack(net.minecraft.world.item.Items.COOKED_BEEF, 10))));
 
         var root = Commands.literal("backrooms").executes(BackroomsCommands::noclip);
         root.then(Commands.literal("exit").executes(c -> {
@@ -121,6 +125,7 @@ public final class BackroomsCommands {
                 new ItemStack(SanityItems.ALMOND_WATER, 6), new ItemStack(SanityItems.CRACKERS, 6), new ItemStack(MillItems.WALL_CHALK),
                 new ItemStack(BackroomsMod.WARD_CANDLE, 2), new ItemStack(ObeliskItems.SODIUM_EMBER, 6), new ItemStack(ObeliskItems.STILLWATER_VIAL, 2),
                 new ItemStack(ObeliskItems.HOLLOW_FEATHER), new ItemStack(ObeliskItems.HUMMING_STONE))));
+        root.then(Commands.literal("loosen").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(BackroomsCommands::loosen));
         root.then(Commands.literal("generators").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "every generator",
                 stack(BackroomsMod.BACKROOMS_GENERATOR), stack(BackroomsMod.FULL_BACKROOMS_GENERATOR), stack(BackroomsMod.POOLROOMS_GENERATOR),
                 stack(BackroomsMod.FISHER_MILL_GENERATOR), stack(BackroomsMod.POTHOLES_GENERATOR))));
@@ -166,8 +171,9 @@ public final class BackroomsCommands {
                     "/backrooms where: which level you're in, how you're holding up, and the nearest way on or out.",
                     "/backrooms locate [any|crawl_hole|sewer_grate|manhole|generator]: the nearest level teleporter: where it is, which way, and where it goes.",
                     "/backrooms hint: a random hint.",
+                    "/backroomskit: 10 Almond Water and 10 steak.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
-                    "Operators: /backrooms go <level0|poolrooms|mill|potholes>, /backrooms kit, /backrooms generators, /momo ..., /bacteria ...",
+                    "Operators: /backrooms go <level0|poolrooms|mill|potholes>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /momo ..., /bacteria ...",
                     "More: /backroomshelp levels | creatures | survival | items");
         };
         MutableComponent out = Component.literal("=== The backrooms: " + topic + " ===").withStyle(ChatFormatting.GOLD);
@@ -286,6 +292,27 @@ public final class BackroomsCommands {
         }
         c.getSource().sendSuccess(() -> out, false);
         return found.size();
+    }
+
+    /** Operators: the outlet you're looking at (or the nearest, within 8 blocks) turns loose: something's behind it now. */
+    private static int loosen(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel lv = (ServerLevel) p.level();
+        BlockPos best = null;
+        var hit = p.pick(8, 1, false);
+        if (hit instanceof net.minecraft.world.phys.BlockHitResult bh && lv.getBlockState(bh.getBlockPos()).is(BackroomsMod.WALL_OUTLET)) best = bh.getBlockPos();
+        if (best == null)
+            for (BlockPos q : BlockPos.betweenClosed(p.blockPosition().offset(-8, -4, -8), p.blockPosition().offset(8, 4, 8)))
+                if (lv.getBlockState(q).is(BackroomsMod.WALL_OUTLET) && (best == null || q.distSqr(p.blockPosition()) < best.distSqr(p.blockPosition()))) best = q.immutable();
+        if (best == null) {
+            c.getSource().sendFailure(Component.literal("No outlet within 8 blocks."));
+            return 0;
+        }
+        lv.setBlock(best, lv.getBlockState(best).setValue(OutletBlock.LOOSE, true), net.minecraft.world.level.block.Block.UPDATE_ALL);
+        lv.scheduleTick(best, BackroomsMod.WALL_OUTLET, 10);
+        BlockPos at = best;
+        c.getSource().sendSuccess(() -> Component.literal("The outlet at " + at.toShortString() + " is loose now. Watch it. Then punch it."), false);
+        return 1;
     }
 
     /** Operators: straight to a level. */

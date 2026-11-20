@@ -61,6 +61,8 @@ public final class BackroomsGenerator {
     public static volatile boolean forceStockrooms;
     /** Test hook: every district in this theme (index into {@link #THEMES}), or -1. */
     public static volatile int forceTheme = -1;
+    /** Test hook: every outlet is a loose one. */
+    public static volatile boolean forceLooseOutlets;
     /** Test hook: every section gets a staircase. */
     public static volatile boolean forceStairs;
     /** Floors of Level 0 stacked in one grid square are this far apart. */
@@ -654,7 +656,8 @@ public final class BackroomsGenerator {
                     if (!BackroomsMod.BASEBOARDS.contains(wall.getBlock()) || r.nextInt(OUTLET_RARITY) != 0) continue;
                     BlockPos here = p.immutable();
                     if (placed.stream().anyMatch(q -> q.distManhattan(here) < 6)) break;
-                    level.setBlock(here, outlet.setValue(OutletBlock.FACING, d.getOpposite()), flags);
+                    level.setBlock(here, outlet.setValue(OutletBlock.FACING, d.getOpposite())
+                            .setValue(OutletBlock.LOOSE, forceLooseOutlets || r.nextInt(OutletBlock.LOOSE_RARITY) == 0), flags);
                     placed.add(here);
                     break;
                 }
