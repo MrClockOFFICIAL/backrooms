@@ -69,7 +69,7 @@ public class SlimeWalkerEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 60)                   // Momo: 150
-                .add(Attributes.MOVEMENT_SPEED, 0.22)             // Momo: 0.32
+                .add(Attributes.MOVEMENT_SPEED, 0.30)             // Momo: 0.32
                 .add(Attributes.ATTACK_DAMAGE, 5)                 // Momo: 8
                 .add(Attributes.FOLLOW_RANGE, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)

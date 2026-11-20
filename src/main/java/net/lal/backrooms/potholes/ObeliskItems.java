@@ -66,10 +66,10 @@ public final class ObeliskItems {
         public InteractionResult use(Level level, Player player, InteractionHand hand) {
             if (level instanceof ServerLevel server) {
                 PotholesData data = PotholesData.get(server);
-                int i = data.containing(player.blockPosition());
+                int i = data.containing(level, player.blockPosition());
                 if (i < 0) player.sendOverlayMessage(Component.literal("The shard lies still and cold. It only knows the Potholes."));
                 else {
-                    BlockPos exit = data.spawn(i).offset(2, 0, 0);
+                    BlockPos exit = PotholesGenerator.exitOf(i);
                     player.sendOverlayMessage(Component.literal("The shard tugs toward the way out: " + describe(player.blockPosition(), exit) + "."));
                     server.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 0.7f);
                 }

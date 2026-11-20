@@ -1,7 +1,10 @@
 package net.lal.backrooms.potholes;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.SupplyBoxBlock;
@@ -12,149 +15,415 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.lal.backrooms.potholes.GlyphBlock;
-import net.lal.backrooms.potholes.ReliquaryBlock;
 
 /**
- * The Potholes: an ultra-rare level reached only through a Potholes Generator. A vast, closed
- * lot of broken pavement under a concrete roof fifty blocks up, held up by board-formed
- * pillars four blocks square, about every twenty blocks. The ground is asphalt (plain, cracked,
- * alligator-cracked, patched, worn, with faded painted lines) and concrete slabs (plain,
- * cracked, oil-stained), and it is riddled with potholes: lots of them, from shallow dips a
- * couple of blocks across to great craters eighteen wide and fifteen deep, ragged-edged,
- * bowl-shaped or sheer, some with stagnant water in the bottom, cut down through the asphalt,
- * the gravel road base and the broken concrete under it. Black obelisks shoot up out of the
- * ground between the pillars, from a few blocks to nearly the roof, thin as a post or seven
- * wide, with pointed tops; about one in ten is hollow, with a doorway, storeys reached by
- * ladder, lamps, and a supply box at the bottom and the top. Sodium lamps in the roof and on the
- * pillars give it a dim orange light. Each one is built far out in the world, away from
- * everything; manhole covers lead in and back out.
+ * The Potholes: an ultra-rare level reached only through a Potholes Generator, in a dimension of
+ * its own. A closed lot of broken pavement {@link #SIZE} blocks square (thousands of blocks across)
+ * under a concrete roof fifty blocks up, held up by board-formed pillars four blocks square,
+ * about every twenty blocks. The ground is asphalt (plain, cracked, alligator-cracked, patched,
+ * worn, with faded painted lines) and concrete slabs (plain, cracked, oil-stained), riddled with
+ * potholes from shallow dips to craters eighteen wide and fifteen deep, some with stagnant water
+ * in the bottom. Black obelisks shoot up between the pillars, from a few blocks to nearly the
+ * roof; about one in ten is hollow, with a doorway, storeys reached by a metal ladder, and a strange
+ * room on every storey. Sodium lamps in the roof, on the pillars and on rusted street lamps give
+ * it a dim orange light; past them, thick dark fog.
+ *
+ * <p>It's far too big to build in one go, so it is built a chunk at a time around whoever is in
+ * it ({@link PotholesBuilder}). Everything in it follows from its seed: any chunk can be built on
+ * its own, in any order, and comes out the same, joining its neighbours exactly. Features are
+ * laid out on grids of cells (pillars every 20, obelisks one per 36-block cell, potholes one or
+ * two per 14-block cell, street lamps one per 24), each worked out from its cell's own hash.
  */
 public final class PotholesGenerator {
-    public static final int SIZE = 200;              // blocks across, walls included
+    public static final int SIZE = 2048;             // blocks across, walls included
     public static final int HEADROOM = 50;           // floor to roof
     public static final int UNDER = 18;              // solid ground under the floor (potholes are cut into it)
     public static final int MAX_DEPTH = 15;
-    public static final int FLOOR_Y = 120;
+    public static final int FLOOR_Y = 100;
     public static final int PILLAR = 4, PILLAR_SPACING = 20;
-    public static final int ORIGIN = 3_000_000, SPACING = 512;
+    public static final int OB_CELL = 36, HOLE_CELL = 14, POST_CELL = 24, WALL = 2;
+    /** Each Potholes has its own square of the dimension, this far apart along x. */
+    public static final int SPACING = 4096;
 
     private PotholesGenerator() {}
 
     public record Pothole(int x, int z, double r, int depth, double steep, int water, double[] wobble) {}
     public record Obelisk(int x0, int z0, int w, int d, int h, boolean interior, Direction door) {}
 
-    public static final class Plan {
-        public BlockPos origin;                       // the (0, 0) corner, at floor level
-        public BlockPos spawn, exit;                  // feet; the manhole out
-        public final List<int[]> pillars = new ArrayList<>();      // {x0, z0} of each 9x9 pillar
-        public final List<Pothole> potholes = new ArrayList<>();
-        public final List<Obelisk> obelisks = new ArrayList<>();
-        public final List<int[]> posts = new ArrayList<>();          // street lamps: {x, z, height}
-        /** The strange rooms inside the hollow obelisks: {centre x, floor dy (first air), centre z, kind, ceiling dy}. */
-        public final List<int[]> rooms = new ArrayList<>();
-        public final int[][] hole = new int[SIZE][SIZE];         // how deep the ground is dug out, per column
-        public final int[][] water = new int[SIZE][SIZE];        // water surface (blocks below the floor) or 0
-        public final int[][] occ = new int[SIZE][SIZE];          // 0 open, 1 pillar, 2 obelisk, 3 wall
-        public final Block[][] surface = new Block[SIZE][SIZE];
-        public int lamps;
-
-        public BlockPos world(int x, int dy, int z) {
-            return origin.offset(x, dy, z);
-        }
-
-        public boolean inside(double x, double z) {
-            return x >= origin.getX() && z >= origin.getZ() && x < origin.getX() + SIZE && z < origin.getZ() + SIZE;
-        }
-    }
-
     public static BlockPos originOf(int index) {
-        return new BlockPos(ORIGIN + index * SPACING, FLOOR_Y, ORIGIN);
+        return new BlockPos(index * SPACING, FLOOR_Y, 0);
     }
 
-    // ------------------------------------------------------------------ planning
+    public static BlockPos spawnOf(int index) {
+        return originOf(index).offset(SIZE / 2, 1, SIZE / 2);
+    }
 
-    public static Plan plan(RandomSource r, BlockPos origin) {
-        Plan P = new Plan();
-        P.origin = origin;
-        int S = SIZE, c = S / 2;
-        for (int i = 0; i < S; i++) for (int k = 0; k < 2; k++) { P.occ[i][k] = P.occ[i][S - 1 - k] = P.occ[k][i] = P.occ[S - 1 - k][i] = 3; }
+    public static BlockPos exitOf(int index) {
+        return spawnOf(index).offset(2, 0, 0);
+    }
 
-        // the pillars, about every twenty blocks, each nudged a little off the grid
-        for (int i = 0; i * PILLAR_SPACING + 10 < S; i++)
-            for (int j = 0; j * PILLAR_SPACING + 10 < S; j++) {
-                int cx = 10 + i * PILLAR_SPACING + r.nextInt(7) - 3, cz = 10 + j * PILLAR_SPACING + r.nextInt(7) - 3;
-                int x0 = Math.max(2, Math.min(S - 2 - PILLAR, cx - PILLAR / 2)), z0 = Math.max(2, Math.min(S - 2 - PILLAR, cz - PILLAR / 2));
-                if (Math.abs(cx - c) <= 6 && Math.abs(cz - c) <= 6) continue;            // never on top of the way in
-                P.pillars.add(new int[]{x0, z0});
-                for (int x = x0; x < x0 + PILLAR; x++) for (int z = z0; z < z0 + PILLAR; z++) P.occ[x][z] = 1;
+    // ------------------------------------------------------------------ hashing
+
+    static long mix(long z) {
+        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+        return z ^ (z >>> 31);
+    }
+
+    static double hash(long seed, int x, int z) {
+        return (mix(seed ^ (x * 0x9E3779B97F4A7C15L) ^ (z * 0xC2B2AE3D27D4EB4FL)) >>> 11) / (double) (1L << 53);
+    }
+
+    static long cellSeed(long seed, long salt, int i, int j) {
+        return mix(seed ^ salt ^ (i * 0x9E3779B97F4A7C15L) ^ (j * 0xC2B2AE3D27D4EB4FL));
+    }
+
+    /** A tiny, cheap random sequence from a seed (for the per-column lookups, which run millions of times). */
+    static final class Rand {
+        long s;
+
+        Rand(long seed) {
+            s = seed;
+        }
+
+        int nextInt(int n) {
+            s += 0x9E3779B97F4A7C15L;
+            return (int) Math.floorMod(mix(s), (long) n);
+        }
+
+        float nextFloat() {
+            s += 0x9E3779B97F4A7C15L;
+            return (mix(s) >>> 40) / (float) (1L << 24);
+        }
+
+        boolean nextBoolean() {
+            return nextInt(2) == 0;
+        }
+    }
+
+    /** Smooth value noise in [0, 1). */
+    static double noise(long seed, int x, int z, int scale) {
+        double fx = x / (double) scale, fz = z / (double) scale;
+        int ix = (int) Math.floor(fx), iz = (int) Math.floor(fz);
+        double tx = fx - ix, tz = fz - iz;
+        tx = tx * tx * (3 - 2 * tx);
+        tz = tz * tz * (3 - 2 * tz);
+        double a = hash(seed, ix, iz), b = hash(seed, ix + 1, iz), c = hash(seed, ix, iz + 1), d = hash(seed, ix + 1, iz + 1);
+        return (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz;
+    }
+
+    // ------------------------------------------------------------------ the layout
+
+    /** One Potholes: what's where, worked out from its seed on demand (and remembered). Local coordinates: 0 to SIZE - 1. */
+    public static final class World {
+        public final long seed;
+        public final int index;
+        public final BlockPos origin;
+        final int c = SIZE / 2;
+        private final Map<Long, Obelisk> obelisks = new HashMap<>();
+        private final Map<Long, Pothole[]> holes = new HashMap<>();
+        private final Map<Long, int[]> posts = new HashMap<>();
+        private final Map<Long, Canvas> canvases = new LinkedHashMap<>(64, 0.75f, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<Long, Canvas> e) {
+                return size() > 48;
             }
-        P.spawn = origin.offset(c, 1, c);
-        P.exit = origin.offset(c + 2, 1, c);
+        };
+        private static final Obelisk NONE = new Obelisk(0, 0, 0, 0, 0, false, Direction.NORTH);
+        private static final int[] NO_POST = new int[0];
+        private static final Pothole[] NO_HOLES = new Pothole[0];
 
-        // obelisks: all sizes; about one in ten hollow
-        int want = 26 + r.nextInt(12);
-        int hollow = 0;
-        for (int t = 0; t < 4000 && P.obelisks.size() < want; t++) {
-            boolean interior = hollow * 10 + r.nextInt(10) < P.obelisks.size() + 1;       // about one in ten, never none
+        public World(long seed, int index) {
+            this.seed = seed;
+            this.index = index;
+            this.origin = originOf(index);
+        }
+
+        public boolean inside(int x, int z) {
+            return x >= 0 && z >= 0 && x < SIZE && z < SIZE;
+        }
+
+        public boolean wall(int x, int z) {
+            return x < WALL || z < WALL || x >= SIZE - WALL || z >= SIZE - WALL;
+        }
+
+        private final Map<Long, int[]> pillars = new HashMap<>();
+
+        /** The pillar of grid cell (i, j): {x0, z0}, or null (none by the way in, none past the walls, none where an obelisk stands). */
+        public synchronized int[] pillar(int i, int j) {
+            long key = ((long) i << 32) | (j & 0xffffffffL);
+            int[] p = pillars.get(key);
+            if (p == null) {
+                p = makePillar(i, j);
+                if (p == null) p = NO_POST;
+                pillars.put(key, p);
+            }
+            return p.length == 0 ? null : p;
+        }
+
+        private int[] makePillar(int i, int j) {
+            if (i < 0 || j < 0) return null;
+            Rand r = new Rand(cellSeed(seed, 0x50111A5L, i, j));
+            int cx = 10 + i * PILLAR_SPACING + r.nextInt(7) - 3, cz = 10 + j * PILLAR_SPACING + r.nextInt(7) - 3;
+            int x0 = cx - PILLAR / 2, z0 = cz - PILLAR / 2;
+            if (x0 < WALL || z0 < WALL || x0 + PILLAR > SIZE - WALL || z0 + PILLAR > SIZE - WALL) return null;
+            if (Math.abs(cx - c) <= 6 && Math.abs(cz - c) <= 6) return null;
+            // an obelisk (and three blocks round it) takes the pillar's place
+            for (int a = Math.floorDiv(x0 - 3, OB_CELL); a <= Math.floorDiv(x0 + PILLAR + 2, OB_CELL); a++)
+                for (int b = Math.floorDiv(z0 - 3, OB_CELL); b <= Math.floorDiv(z0 + PILLAR + 2, OB_CELL); b++) {
+                    Obelisk o = obelisk(a, b);
+                    if (o != null && x0 + PILLAR + 3 > o.x0() && x0 - 3 < o.x0() + o.w() && z0 + PILLAR + 3 > o.z0() && z0 - 3 < o.z0() + o.d()) return null;
+                }
+            return new int[]{x0, z0};
+        }
+
+        /** (A cell's pillar always lies within its own 20-block cell: x0 is 5 to 11 blocks in.) */
+        public boolean pillarAt(int x, int z) {
+            int[] p = pillar(Math.floorDiv(x, PILLAR_SPACING), Math.floorDiv(z, PILLAR_SPACING));
+            return p != null && x >= p[0] && x < p[0] + PILLAR && z >= p[1] && z < p[1] + PILLAR;
+        }
+
+        private boolean pillarNear(int x0, int z0, int x1, int z1) {
+            for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) if (pillarAt(x, z)) return true;
+            return false;
+        }
+
+        /** The obelisk of cell (i, j) (it sits wholly inside its cell, three blocks clear of the edge), or null. */
+        public synchronized Obelisk obelisk(int i, int j) {
+            long key = ((long) i << 32) | (j & 0xffffffffL);
+            Obelisk o = obelisks.get(key);
+            if (o == null) {
+                o = makeObelisk(i, j);
+                obelisks.put(key, o == null ? NONE : o);
+            }
+            return o == NONE ? null : o;
+        }
+
+        private Obelisk makeObelisk(int i, int j) {
+            if (i < 0 || j < 0) return null;
+            RandomSource r = RandomSource.create(cellSeed(seed, 0x0BE115CL, i, j));
+            if (r.nextFloat() > 0.8f) return null;
+            boolean interior = r.nextFloat() < 0.1f;
             int w = interior ? 9 + r.nextInt(3) : pickWidth(r);
             int d = interior ? w : Math.max(1, w + (r.nextFloat() < 0.3f ? r.nextInt(3) - 1 : 0));
             int h = interior ? 18 + r.nextInt(26) : pickHeight(r, w);
-            int x0 = 3 + r.nextInt(S - 6 - w), z0 = 3 + r.nextInt(S - 6 - d);
-            if (!clear(P, x0 - 3, z0 - 3, x0 + w + 2, z0 + d + 2) || near(x0, z0, w, d, c, c, 8)) continue;
+            int x0 = i * OB_CELL + 4 + r.nextInt(Math.max(1, OB_CELL - 8 - w)), z0 = j * OB_CELL + 4 + r.nextInt(Math.max(1, OB_CELL - 8 - d));
             Direction door = Direction.Plane.HORIZONTAL.getRandomDirection(r);
-            P.obelisks.add(new Obelisk(x0, z0, w, d, h, interior, door));
-            if (interior) hollow++;
-            for (int x = x0; x < x0 + w; x++) for (int z = z0; z < z0 + d; z++) P.occ[x][z] = 2;
-            if (interior) {                                                          // keep the doorstep firm
-                int fx = x0 + w / 2 + door.getStepX() * (w / 2 + 1), fz = z0 + d / 2 + door.getStepZ() * (d / 2 + 1);
-                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) P.occ[fx + dx][fz + dz] = Math.max(P.occ[fx + dx][fz + dz], 4);
-            }
+            if (x0 - 3 < WALL || z0 - 3 < WALL || x0 + w + 3 > SIZE - WALL || z0 + d + 3 > SIZE - WALL) return null;
+            if (near(x0, z0, w, d, c, c, 10)) return null;
+            return new Obelisk(x0, z0, w, d, h, interior, door);
         }
 
-        // street lamps: a rusted post with a sodium lamp on top, about every twenty-odd blocks
-        for (int i = 0; i * 24 + 14 < S; i++)
-            for (int j = 0; j * 24 + 14 < S; j++) {
-                for (int t = 0; t < 12; t++) {
-                    int x = 14 + i * 24 + r.nextInt(9) - 4, z = 14 + j * 24 + r.nextInt(9) - 4;
-                    if (!clear(P, x - 1, z - 1, x + 1, z + 1)) continue;
-                    P.posts.add(new int[]{x, z, 5 + r.nextInt(3)});
-                    P.occ[x][z] = 5;
-                    break;
+        /** The obelisk whose footprint, widened by m (up to 3), takes in (x, z). */
+        public Obelisk obeliskNear(int x, int z, int m) {
+            Obelisk o = obelisk(Math.floorDiv(x, OB_CELL), Math.floorDiv(z, OB_CELL));
+            if (o == null || x < o.x0() - m || x >= o.x0() + o.w() + m || z < o.z0() - m || z >= o.z0() + o.d() + m) return null;
+            return o;
+        }
+
+        /** Where a hollow obelisk's doorstep is: {x, z}, or null. */
+        static int[] doorstep(Obelisk o) {
+            if (o == null || !o.interior()) return null;
+            return new int[]{o.x0() + o.w() / 2 + o.door().getStepX() * (o.w() / 2 + 1), o.z0() + o.d() / 2 + o.door().getStepZ() * (o.d() / 2 + 1)};
+        }
+
+        /** The street lamp of cell (i, j): {x, z, height}, or null. */
+        public synchronized int[] post(int i, int j) {
+            long key = ((long) i << 32) | (j & 0xffffffffL);
+            int[] p = posts.get(key);
+            if (p == null) {
+                p = makePost(i, j);
+                if (p == null) p = NO_POST;
+                posts.put(key, p);
+            }
+            return p.length == 0 ? null : p;
+        }
+
+        private int[] makePost(int i, int j) {
+            if (i < 0 || j < 0) return null;
+            RandomSource r = RandomSource.create(cellSeed(seed, 0x9057L, i, j));
+            int x = 14 + i * POST_CELL + r.nextInt(9) - 4, z = 14 + j * POST_CELL + r.nextInt(9) - 4;
+            if (x < WALL + 2 || z < WALL + 2 || x >= SIZE - WALL - 2 || z >= SIZE - WALL - 2) return null;
+            if (pillarNear(x - 1, z - 1, x + 1, z + 1) || obeliskNear(x, z, 2) != null || Math.hypot(x - c, z - c) < 4) return null;
+            return new int[]{x, z, 5 + r.nextInt(3)};
+        }
+
+        /** (A cell's street lamp is 10 to 18 blocks into its cell.) */
+        public boolean postAt(int x, int z) {
+            int[] p = post(Math.floorDiv(x - 10, POST_CELL), Math.floorDiv(z - 10, POST_CELL));
+            return p != null && p[0] == x && p[1] == z;
+        }
+
+        /** What stands on this column: 0 open, 1 pillar, 2 obelisk, 3 wall, 4 a hollow obelisk's doorstep, 5 a street lamp. */
+        public int occ(int x, int z) {
+            if (!inside(x, z) || wall(x, z)) return 3;
+            if (pillarAt(x, z)) return 1;
+            Obelisk o = obeliskNear(x, z, 3);
+            if (o != null) {
+                if (x >= o.x0() && x < o.x0() + o.w() && z >= o.z0() && z < o.z0() + o.d()) return 2;
+                int[] ds = doorstep(o);
+                if (ds != null && Math.abs(x - ds[0]) <= 1 && Math.abs(z - ds[1]) <= 1) return 4;
+            }
+            if (postAt(x, z)) return 5;
+            return 0;
+        }
+
+        /** The potholes of cell (i, j): one, often two, of every size. */
+        public synchronized Pothole[] potholes(int i, int j) {
+            long key = ((long) i << 32) | (j & 0xffffffffL);
+            Pothole[] h = holes.get(key);
+            if (h == null) {
+                h = makeHoles(i, j);
+                holes.put(key, h);
+            }
+            return h;
+        }
+
+        private Pothole[] makeHoles(int i, int j) {
+            if (i < 0 || j < 0) return NO_HOLES;
+            RandomSource r = RandomSource.create(cellSeed(seed, 0x407E5L, i, j));
+            List<Pothole> out = new ArrayList<>();
+            int n = (r.nextFloat() < 0.85f ? 1 : 0) + (r.nextFloat() < 0.3f ? 1 : 0);
+            for (int k = 0; k < n; k++) {
+                double rad = 1.0 + 9.0 * Math.pow(r.nextDouble(), 2.3);               // mostly small, a few huge
+                int depth = (int) Math.round(Math.min(MAX_DEPTH, 1 + rad * (0.45 + r.nextDouble() * 1.3) + r.nextInt(2)));
+                double steep = r.nextFloat() < 0.25f ? 5 + r.nextDouble() * 4 : 1.2 + r.nextDouble() * 2.5;
+                int water = depth >= 3 && r.nextFloat() < 0.3f ? 1 + r.nextInt(Math.min(3, depth - 1)) : 0;
+                double[] wob = {r.nextDouble() * 0.28, r.nextDouble() * 6.3, r.nextDouble() * 0.16, r.nextDouble() * 6.3, r.nextDouble() * 0.09, r.nextDouble() * 6.3};
+                int x = i * HOLE_CELL + r.nextInt(HOLE_CELL), z = j * HOLE_CELL + r.nextInt(HOLE_CELL);
+                int reach = (int) Math.ceil(rad * 1.6) + 1, core = (int) Math.min(3, Math.ceil(rad * 0.5));
+                if (x - reach < WALL + 1 || z - reach < WALL + 1 || x + reach >= SIZE - WALL - 1 || z + reach >= SIZE - WALL - 1) continue;
+                if (Math.hypot(x - c, z - c) < reach + 6) continue;
+                boolean clear = true;
+                for (int dx = -core; dx <= core && clear; dx++) for (int dz = -core; dz <= core; dz++) if (occ(x + dx, z + dz) != 0) { clear = false; break; }
+                if (!clear) continue;
+                // keep clear of hollow obelisks' doorways
+                for (int a = -1; a <= 1 && clear; a++)
+                    for (int b = -1; b <= 1; b++) {
+                        int[] ds = doorstep(obelisk(Math.floorDiv(x, OB_CELL) + a, Math.floorDiv(z, OB_CELL) + b));
+                        if (ds != null && Math.hypot(ds[0] - x, ds[1] - z) < reach + 2) { clear = false; break; }
+                    }
+                if (clear) out.add(new Pothole(x, z, rad, depth, steep, water, wob));
+            }
+            return out.toArray(NO_HOLES);
+        }
+
+        /** {depth dug out, water surface (blocks below the floor, or 0)} for one column. */
+        public int[] dug(int x, int z) {
+            if (occ(x, z) != 0) return new int[]{0, 0};
+            int depth = 0, water = 0;
+            int i0 = Math.floorDiv(x, HOLE_CELL), j0 = Math.floorDiv(z, HOLE_CELL);
+            for (int i = i0 - 2; i <= i0 + 2; i++)
+                for (int j = j0 - 2; j <= j0 + 2; j++)
+                    for (Pothole h : potholes(i, j)) {
+                        double dx = x - h.x(), dz = z - h.z(), dist = Math.hypot(dx, dz);
+                        if (dist > h.r() * 1.6) continue;
+                        double R = edge(h, Math.atan2(dz, dx));
+                        if (dist >= R) continue;
+                        int d = (int) Math.ceil(h.depth() * (1 - Math.pow(dist / R, h.steep())));
+                        if (d <= 0) continue;
+                        depth = Math.max(depth, d);
+                        if (h.water() > 0) water = Math.max(water, h.depth() - h.water());
+                    }
+            return new int[]{depth, water};
+        }
+
+        /** Every pothole whose cell is in this square of cells (for tests and photos). */
+        public List<Pothole> potholesIn(int x0, int z0, int x1, int z1) {
+            List<Pothole> out = new ArrayList<>();
+            for (int i = Math.floorDiv(x0, HOLE_CELL); i <= Math.floorDiv(x1, HOLE_CELL); i++)
+                for (int j = Math.floorDiv(z0, HOLE_CELL); j <= Math.floorDiv(z1, HOLE_CELL); j++)
+                    out.addAll(List.of(potholes(i, j)));
+            return out;
+        }
+
+        public List<Obelisk> obelisksIn(int x0, int z0, int x1, int z1) {
+            List<Obelisk> out = new ArrayList<>();
+            for (int i = Math.floorDiv(x0, OB_CELL); i <= Math.floorDiv(x1, OB_CELL); i++)
+                for (int j = Math.floorDiv(z0, OB_CELL); j <= Math.floorDiv(z1, OB_CELL); j++) {
+                    Obelisk o = obelisk(i, j);
+                    if (o != null) out.add(o);
                 }
-            }
-
-        // potholes: lots, of every size and shape
-        int holes = 170 + r.nextInt(70);
-        for (int t = 0; t < 6000 && P.potholes.size() < holes; t++) {
-            double u = r.nextDouble();
-            double rad = 1.0 + 9.0 * Math.pow(u, 2.3);                           // mostly small, a few huge
-            int depth = (int) Math.round(Math.min(MAX_DEPTH, 1 + rad * (0.45 + r.nextDouble() * 1.3) + r.nextInt(2)));
-            double steep = r.nextFloat() < 0.25f ? 5 + r.nextDouble() * 4 : 1.2 + r.nextDouble() * 2.5;   // sheer shafts, or bowls
-            int water = depth >= 3 && r.nextFloat() < 0.3f ? 1 + r.nextInt(Math.min(3, depth - 1)) : 0;
-            double[] wob = {r.nextDouble() * 0.28, r.nextDouble() * 6.3, r.nextDouble() * 0.16, r.nextDouble() * 6.3, r.nextDouble() * 0.09, r.nextDouble() * 6.3};
-            int x = 3 + r.nextInt(S - 6), z = 3 + r.nextInt(S - 6);
-            int reach = (int) Math.ceil(rad * 1.45) + 1, core = (int) Math.min(3, Math.ceil(rad * 0.5));
-            // only its middle has to be clear: its edges can eat right up to the foot of a pillar (they never go under one)
-            if (x - reach < 3 || z - reach < 3 || x + reach >= S - 3 || z + reach >= S - 3) continue;
-            if (!clear(P, x - core, z - core, x + core, z + core) || Math.hypot(x - c, z - c) < reach + 6) continue;
-            if (nearHollowDoor(P, x, z, reach)) continue;
-            Pothole h = new Pothole(x, z, rad, depth, steep, water, wob);
-            P.potholes.add(h);
-            dig(P, h);
+            return out;
         }
 
-        // what the ground is made of
-        surface(P, r);
-        return P;
-    }
+        public List<int[]> pillarsIn(int x0, int z0, int x1, int z1) {
+            List<int[]> out = new ArrayList<>();
+            for (int i = Math.floorDiv(x0, PILLAR_SPACING); i <= Math.floorDiv(x1, PILLAR_SPACING); i++)
+                for (int j = Math.floorDiv(z0, PILLAR_SPACING); j <= Math.floorDiv(z1, PILLAR_SPACING); j++) {
+                    int[] p = pillar(i, j);
+                    if (p != null) out.add(p);
+                }
+            return out;
+        }
 
-    private static boolean nearHollowDoor(Plan P, int x, int z, int reach) {
-        for (int dx = -reach; dx <= reach; dx++)
-            for (int dz = -reach; dz <= reach; dz++)
-                if (P.occ[x + dx][z + dz] == 4) return true;
-        return false;
+        public List<int[]> postsIn(int x0, int z0, int x1, int z1) {
+            List<int[]> out = new ArrayList<>();
+            for (int i = Math.floorDiv(x0 - 10, POST_CELL); i <= Math.floorDiv(x1 - 10, POST_CELL); i++)
+                for (int j = Math.floorDiv(z0 - 10, POST_CELL); j <= Math.floorDiv(z1 - 10, POST_CELL); j++) {
+                    int[] p = post(i, j);
+                    if (p != null && p[0] >= x0 && p[0] <= x1 && p[1] >= z0 && p[1] <= z1) out.add(p);
+                }
+            return out;
+        }
+
+        /** Fresh patching: a few rectangles per 40-block cell. */
+        boolean patched(int x, int z) {
+            for (int a = -1; a <= 0; a++)
+                for (int b = -1; b <= 0; b++) {
+                    int i = Math.floorDiv(x, 40) + a, j = Math.floorDiv(z, 40) + b;
+                    Rand r = new Rand(cellSeed(seed, 0xBA7C4L, i, j));
+                    int n = r.nextInt(4);
+                    for (int k = 0; k < n; k++) {
+                        int px = i * 40 + r.nextInt(40), pz = j * 40 + r.nextInt(40), w = 2 + r.nextInt(7), d = 2 + r.nextInt(7);
+                        if (x >= px && x < px + w && z >= pz && z < pz + d) return true;
+                    }
+                }
+            return false;
+        }
+
+        /** Faded painted lines: a dashed line through some 160-block cells, one way or the other. */
+        boolean painted(int x, int z) {
+            int i = Math.floorDiv(x, 160), j = Math.floorDiv(z, 160);
+            Rand r = new Rand(cellSeed(seed, 0x11AE5L, i, j));
+            if (r.nextFloat() > 0.55f) return false;
+            boolean alongX = r.nextBoolean();
+            int at = 6 + r.nextInt(148), from = r.nextInt(60), to = from + 40 + r.nextInt(100);
+            int along = alongX ? x - i * 160 : z - j * 160, across = alongX ? z - j * 160 : x - i * 160;
+            return across == at && along >= from && along < to && Math.floorMod(along, 6) < 4;
+        }
+
+        /** The block on top of the ground here. */
+        Block surface(int x, int z, boolean rim) {
+            boolean concrete = noise(seed, x, z, 34) > 0.68;
+            double v = noise(seed + 1, x, z, 11), f = hash(seed + 2, x, z);
+            if (concrete) {
+                if (rim || f < 0.12) return BackroomsMod.POTHOLES_CONCRETE_CRACKED;
+                if (noise(seed + 3, x, z, 9) > 0.72) return BackroomsMod.POTHOLES_CONCRETE_STAINED;
+                return BackroomsMod.POTHOLES_CONCRETE;
+            }
+            if (patched(x, z)) return BackroomsMod.POTHOLES_ASPHALT_PATCHED;
+            if (rim) return f < 0.55 ? BackroomsMod.POTHOLES_ASPHALT_GATOR : BackroomsMod.POTHOLES_ASPHALT_CRACKED;
+            if (painted(x, z)) return BackroomsMod.POTHOLES_ASPHALT_LINE;
+            if (v > 0.74) return BackroomsMod.POTHOLES_ASPHALT_GATOR;
+            if (v < 0.2) return BackroomsMod.POTHOLES_ASPHALT_WORN;
+            if (f < 0.14) return BackroomsMod.POTHOLES_ASPHALT_CRACKED;
+            return BackroomsMod.POTHOLES_ASPHALT;
+        }
+
+        /** A hollow obelisk, built in memory (the same whichever chunk asks first). */
+        public synchronized Canvas canvas(Obelisk o) {
+            long key = ((long) o.x0() << 32) | (o.z0() & 0xffffffffL);
+            Canvas cv = canvases.get(key);
+            if (cv == null) {
+                cv = new Canvas();
+                buildObelisk(cv, this, o);
+                canvases.put(key, cv);
+            }
+            return cv;
+        }
     }
 
     private static int pickWidth(RandomSource r) {
@@ -168,12 +437,6 @@ public final class PotholesGenerator {
         return Math.min(HEADROOM - 3, Math.max(h, w + 3));
     }
 
-    private static boolean clear(Plan P, int x0, int z0, int x1, int z1) {
-        if (x0 < 2 || z0 < 2 || x1 >= SIZE - 2 || z1 >= SIZE - 2) return false;
-        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) if (P.occ[x][z] != 0) return false;
-        return true;
-    }
-
     private static boolean near(int x0, int z0, int w, int d, int cx, int cz, int m) {
         return cx >= x0 - m && cx < x0 + w + m && cz >= z0 - m && cz < z0 + d + m;
     }
@@ -184,191 +447,168 @@ public final class PotholesGenerator {
         return h.r() * (1 + k[0] * Math.sin(ang + k[1]) + k[2] * Math.sin(2 * ang + k[3]) + k[4] * Math.sin(5 * ang + k[5]));
     }
 
-    private static void dig(Plan P, Pothole h) {
-        int reach = (int) Math.ceil(h.r() * 1.45) + 1;
-        for (int x = h.x() - reach; x <= h.x() + reach; x++)
-            for (int z = h.z() - reach; z <= h.z() + reach; z++) {
-                double dx = x - h.x(), dz = z - h.z(), dist = Math.hypot(dx, dz), R = edge(h, Math.atan2(dz, dx));
-                if (dist >= R || P.occ[x][z] != 0) continue;
-                double t = dist / R;
-                int d = (int) Math.ceil(h.depth() * (1 - Math.pow(t, h.steep())));
-                if (d <= 0) continue;
-                P.hole[x][z] = Math.max(P.hole[x][z], d);
-                if (h.water() > 0) P.water[x][z] = Math.max(P.water[x][z], h.depth() - h.water());   // the water's surface, below the floor
-            }
-    }
+    // ------------------------------------------------------------------ building a chunk
 
-    private static void surface(Plan P, RandomSource r) {
-        long seed = r.nextLong();
-        int S = SIZE;
-        // patches of fresh patching, and a few faded painted lines
-        boolean[][] patch = new boolean[S][S], line = new boolean[S][S];
-        for (int i = 0; i < 45; i++) {
-            int x0 = r.nextInt(S), z0 = r.nextInt(S), w = 2 + r.nextInt(7), d = 2 + r.nextInt(7);
-            for (int x = x0; x < Math.min(S, x0 + w); x++) for (int z = z0; z < Math.min(S, z0 + d); z++) patch[x][z] = true;
-        }
-        for (int i = 0; i < 6; i++) {
-            boolean alongX = r.nextBoolean();
-            int at = 6 + r.nextInt(S - 12), from = r.nextInt(S / 2), to = from + 40 + r.nextInt(S - 40);
-            for (int k = from; k < Math.min(S, to); k++)
-                if (Math.floorMod(k, 6) < 4) { if (alongX) line[k][at] = true; else line[at][k] = true; }
-        }
-        // which columns are near a pothole's rim (the ground there breaks up)
-        boolean[][] rim = new boolean[S][S];
-        for (int x = 1; x < S - 1; x++)
-            for (int z = 1; z < S - 1; z++)
-                if (P.hole[x][z] == 0)
-                    for (int dx = -2; dx <= 2 && !rim[x][z]; dx++)
-                        for (int dz = -2; dz <= 2; dz++)
-                            if (x + dx >= 0 && z + dz >= 0 && x + dx < S && z + dz < S && P.hole[x + dx][z + dz] > 0) { rim[x][z] = true; break; }
-        for (int x = 0; x < S; x++)
-            for (int z = 0; z < S; z++) {
-                boolean concrete = noise(seed, x, z, 34) > 0.68;
-                double v = noise(seed + 1, x, z, 11), f = hash(seed + 2, x, z);
-                Block b;
-                if (concrete) {
-                    if (rim[x][z] || f < 0.12) b = BackroomsMod.POTHOLES_CONCRETE_CRACKED;
-                    else if (noise(seed + 3, x, z, 9) > 0.72) b = BackroomsMod.POTHOLES_CONCRETE_STAINED;
-                    else b = BackroomsMod.POTHOLES_CONCRETE;
-                } else {
-                    if (patch[x][z]) b = BackroomsMod.POTHOLES_ASPHALT_PATCHED;
-                    else if (rim[x][z]) b = f < 0.55 ? BackroomsMod.POTHOLES_ASPHALT_GATOR : BackroomsMod.POTHOLES_ASPHALT_CRACKED;
-                    else if (line[x][z]) b = BackroomsMod.POTHOLES_ASPHALT_LINE;
-                    else if (v > 0.74) b = BackroomsMod.POTHOLES_ASPHALT_GATOR;
-                    else if (v < 0.2) b = BackroomsMod.POTHOLES_ASPHALT_WORN;
-                    else if (f < 0.14) b = BackroomsMod.POTHOLES_ASPHALT_CRACKED;
-                    else b = BackroomsMod.POTHOLES_ASPHALT;
-                }
-                P.surface[x][z] = b;
-            }
-    }
+    /** Never set off neighbours or fluids: each chunk is built whole, and water sits still in its holes. */
+    static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SKIP_ON_PLACE;
 
-    private static double hash(long seed, int x, int z) {
-        long h = seed ^ (x * 0x9E3779B97F4A7C15L) ^ (z * 0xC2B2AE3D27D4EB4FL);
-        h ^= h >>> 31;
-        h *= 0xBF58476D1CE4E5B9L;
-        h ^= h >>> 29;
-        return (h >>> 11) / (double) (1L << 53);
-    }
-
-    /** Smooth value noise in [0, 1). */
-    private static double noise(long seed, int x, int z, int scale) {
-        double fx = x / (double) scale, fz = z / (double) scale;
-        int ix = (int) Math.floor(fx), iz = (int) Math.floor(fz);
-        double tx = fx - ix, tz = fz - iz;
-        tx = tx * tx * (3 - 2 * tx);
-        tz = tz * tz * (3 - 2 * tz);
-        double a = hash(seed, ix, iz), b = hash(seed, ix + 1, iz), c = hash(seed, ix, iz + 1), d = hash(seed, ix + 1, iz + 1);
-        return (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz;
-    }
-
-    // ------------------------------------------------------------------ building
-
-    /** The last one built (for tests). */
-    public static volatile Plan lastBuilt;
-
-    /** Plans and builds Potholes number {@code index}. */
-    public static Plan generate(ServerLevel level, int index, RandomSource r) {
-        Plan P = plan(r, originOf(index));
-        build(level, P, r);
-        lastBuilt = P;
-        return P;
-    }
-
-    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
-
-    private static void set(ServerLevel level, BlockPos p, BlockState s) {
-        level.setBlock(p, s, FLAGS);
-    }
-
-    public static void build(ServerLevel level, Plan P, RandomSource r) {
-        int S = SIZE, F = P.origin.getY();
+    /** Builds one chunk of a Potholes (world chunk coordinates). Returns the number of lamps placed (for tests). */
+    public static int buildChunk(ServerLevel level, World W, int chunkX, int chunkZ) {
+        int ox = W.origin.getX(), oz = W.origin.getZ(), F = W.origin.getY();
+        int lx0 = chunkX * 16 - ox, lz0 = chunkZ * 16 - oz;                       // local corner of this chunk
+        if (lx0 + 16 <= 0 || lz0 + 16 <= 0 || lx0 >= SIZE || lz0 >= SIZE) return 0;
+        level.getChunk(chunkX, chunkZ);
         BlockState air = Blocks.AIR.defaultBlockState(), water = Blocks.WATER.defaultBlockState();
         BlockState gravel = BackroomsMod.POTHOLES_GRAVEL.defaultBlockState(), sub = BackroomsMod.POTHOLES_SUBBASE.defaultBlockState();
         BlockState rubble = BackroomsMod.POTHOLES_RUBBLE.defaultBlockState(), roof = BackroomsMod.POTHOLES_ROOF.defaultBlockState();
         BlockState wall = BackroomsMod.POTHOLES_PILLAR.defaultBlockState(), lamp = BackroomsMod.POTHOLES_LAMP.defaultBlockState();
         BlockState asphalt = BackroomsMod.POTHOLES_ASPHALT.defaultBlockState(), concrete = BackroomsMod.POTHOLES_CONCRETE.defaultBlockState();
+        // the ground: what's dug out, with a margin so the rims can be seen across the chunk's edge
+        int M = 2, N = 16 + 2 * M;
+        int[][] hole = new int[N][N], wl = new int[N][N], occ = new int[N][N];
+        for (int a = 0; a < N; a++)
+            for (int b = 0; b < N; b++) {
+                int x = lx0 + a - M, z = lz0 + b - M;
+                occ[a][b] = W.occ(x, z);
+                int[] dg = occ[a][b] == 0 ? W.dug(x, z) : new int[]{0, 0};
+                hole[a][b] = dg[0];
+                wl[a][b] = dg[1];
+            }
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        int ox = P.origin.getX(), oz = P.origin.getZ();
-        for (int x = 0; x < S; x++)
-            for (int z = 0; z < S; z++) {
-                int occ = P.occ[x][z];
-                Block top = P.surface[x][z];
+        int lamps = 0;
+        for (int a = M; a < M + 16; a++)
+            for (int b = M; b < M + 16; b++) {
+                int x = lx0 + a - M, z = lz0 + b - M;
+                if (!W.inside(x, z)) continue;
+                int o = occ[a][b], h = hole[a][b], wtr = wl[a][b];
+                boolean rim = false;
+                if (h == 0)
+                    for (int da = -2; da <= 2 && !rim; da++) for (int db = -2; db <= 2; db++) if (hole[a + da][b + db] > 0) { rim = true; break; }
+                Block top = W.surface(x, z, rim);
                 boolean isConcrete = top == BackroomsMod.POTHOLES_CONCRETE || top == BackroomsMod.POTHOLES_CONCRETE_CRACKED || top == BackroomsMod.POTHOLES_CONCRETE_STAINED;
-                int hole = P.hole[x][z], wl = P.water[x][z];
                 for (int dy = -UNDER; dy <= HEADROOM + 2; dy++) {
                     BlockState s;
-                    if (occ == 3) s = dy > HEADROOM ? roof : wall;
+                    if (o == 3) s = dy > HEADROOM ? roof : wall;
                     else if (dy > HEADROOM) {
-                        boolean lit = dy == HEADROOM + 1 && Math.floorMod(x - 8, 16) == 0 && Math.floorMod(z - 8, 16) == 0 && occ != 1;
+                        boolean lit = dy == HEADROOM + 1 && Math.floorMod(x - 8, 16) == 0 && Math.floorMod(z - 8, 16) == 0 && o != 1;
                         s = lit ? lamp : roof;
-                        if (lit) P.lamps++;
-                    } else if (dy > 0) s = occ == 1 ? wall : air;
+                        if (lit) lamps++;
+                    } else if (dy > 0) s = o == 1 ? wall : air;
                     else {
                         int below = -dy;                                                  // 0 is the floor block
-                        if (below < hole) s = wl > 0 && below >= wl ? water : air;         // dug out (and maybe flooded)
-                        else if (hole > 0 && below == hole) s = rubble;                    // the bottom of a hole
+                        if (below < h) s = wtr > 0 && below >= wtr ? water : air;          // dug out (and maybe flooded)
+                        else if (h > 0 && below == h) s = rubble;                          // the bottom of a hole
                         else if (below == 0) s = top.defaultBlockState();
                         else if (isConcrete ? below <= 3 : below <= 1) s = isConcrete ? concrete : asphalt;
                         else if (below <= (isConcrete ? 5 : 4)) s = gravel;
                         else s = sub;
                     }
-                    set(level, p.set(ox + x, F + dy, oz + z), s);
+                    level.setBlock(p.set(ox + x, F + dy, oz + z), s, FLAGS);
                 }
             }
         // a lamp on each face of each pillar, eight blocks up
-        for (int[] pl : P.pillars)
+        for (int[] pl : W.pillarsIn(lx0 - PILLAR_SPACING, lz0 - PILLAR_SPACING, lx0 + 16 + PILLAR_SPACING, lz0 + 16 + PILLAR_SPACING))
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 int mx = d.getStepX() > 0 ? pl[0] + PILLAR - 1 : d.getStepX() < 0 ? pl[0] : pl[0] + PILLAR / 2;
                 int mz = d.getStepZ() > 0 ? pl[1] + PILLAR - 1 : d.getStepZ() < 0 ? pl[1] : pl[1] + PILLAR / 2;
-                set(level, p.set(ox + mx, F + 8, oz + mz), lamp);
-                P.lamps++;
+                if (mx >= lx0 && mx < lx0 + 16 && mz >= lz0 && mz < lz0 + 16) { level.setBlock(p.set(ox + mx, F + 8, oz + mz), lamp, FLAGS); lamps++; }
             }
-        for (Obelisk o : P.obelisks) obelisk(level, P, o, r);
-        BlockState post = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, Direction.Axis.Y);
-        for (int[] l : P.posts) {
-            for (int k = 1; k <= l[2]; k++) set(level, p.set(ox + l[0], F + k, oz + l[1]), post);
-            set(level, p.set(ox + l[0], F + l[2] + 1, oz + l[1]), lamp);
-            P.lamps++;
+        // street lamps
+        BlockState post = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        for (int[] l : W.postsIn(lx0, lz0, lx0 + 15, lz0 + 15)) {
+            for (int k = 1; k <= l[2]; k++) level.setBlock(p.set(ox + l[0], F + k, oz + l[1]), post, FLAGS);
+            level.setBlock(p.set(ox + l[0], F + l[2] + 1, oz + l[1]), lamp, FLAGS);
+            lamps++;
         }
-        set(level, P.exit.below(), BackroomsMod.POTHOLES_ASPHALT.defaultBlockState());
-        set(level, P.exit, BackroomsMod.POTHOLES_MANHOLE.defaultBlockState());
+        // obelisks (each cell's one sits wholly in its cell, but may cross this chunk's edges)
+        for (Obelisk o : W.obelisksIn(lx0 - OB_CELL, lz0 - OB_CELL, lx0 + 16, lz0 + 16)) {
+            if (o.x0() - 1 >= lx0 + 16 || o.x0() + o.w() + 1 <= lx0 || o.z0() - 1 >= lz0 + 16 || o.z0() + o.d() + 1 <= lz0) continue;
+            Canvas cv = W.canvas(o);
+            for (var e : cv.blocks.entrySet()) {
+                long k = e.getKey();
+                int x = Canvas.x(k), y = Canvas.y(k), z = Canvas.z(k);
+                if (x < lx0 || x >= lx0 + 16 || z < lz0 || z >= lz0 + 16) continue;
+                if (y == 1 && !cv.isObelisk(o, x, z) && hole[x - lx0 + M][z - lz0 + M] > 0) continue;   // no plinth over a hole
+                level.setBlock(p.set(ox + x, F + y, oz + z), e.getValue(), FLAGS);
+                if (e.getValue().is(BackroomsMod.POTHOLES_LAMP)) lamps++;
+            }
+        }
+        // the manhole out, by the way in
+        BlockPos exit = exitOf(W.index);
+        if (exit.getX() >> 4 == chunkX && exit.getZ() >> 4 == chunkZ) {
+            level.setBlock(exit.below(), asphalt, FLAGS);
+            level.setBlock(exit, BackroomsMod.POTHOLES_MANHOLE.defaultBlockState(), FLAGS);
+        }
+        return lamps;
     }
 
-    /** An obelisk: a plinth, a shaft, a pointed cap; hollow ones get a doorway, storeys, ladders and lamps. */
-    private static void obelisk(ServerLevel level, Plan P, Obelisk o, RandomSource r) {
-        int F = P.origin.getY();
+    // ------------------------------------------------------------------ obelisks, in memory
+
+    /** Blocks keyed by local position, with the strange rooms recorded too. */
+    public static final class Canvas {
+        public final Map<Long, BlockState> blocks = new HashMap<>();
+        /** {centre x, floor dy (first air), centre z, kind, ceiling dy} for each storey. */
+        public final List<int[]> rooms = new ArrayList<>();
+
+        static long key(int x, int y, int z) {
+            return ((long) (x & 0x3FFFFF) << 42) | ((long) (z & 0x3FFFFF) << 20) | (y & 0xFFFFF);
+        }
+
+        static int x(long k) {
+            return (int) (k >>> 42);
+        }
+
+        static int z(long k) {
+            return (int) ((k >>> 20) & 0x3FFFFF);
+        }
+
+        static int y(long k) {
+            int y = (int) (k & 0xFFFFF);
+            return y >= 0x80000 ? y - 0x100000 : y;
+        }
+
+        void set(int x, int y, int z, BlockState s) {
+            blocks.put(key(x, y, z), s);
+        }
+
+        BlockState get(int x, int y, int z) {
+            return blocks.getOrDefault(key(x, y, z), y > 0 ? Blocks.AIR.defaultBlockState() : BackroomsMod.POTHOLES_ASPHALT.defaultBlockState());
+        }
+
+        boolean isObelisk(Obelisk o, int x, int z) {
+            return x >= o.x0() && x < o.x0() + o.w() && z >= o.z0() && z < o.z0() + o.d();
+        }
+    }
+
+    /** An obelisk: a plinth, a shaft, a pointed cap; hollow ones get a doorway, storeys, ladders, lamps and strange rooms. */
+    static void buildObelisk(Canvas cv, World W, Obelisk o) {
+        RandomSource r = RandomSource.create(cellSeed(W.seed, 0x1A51DEL, o.x0(), o.z0()));
         BlockState stone = BackroomsMod.POTHOLES_OBELISK.defaultBlockState(), inner = BackroomsMod.POTHOLES_OBELISK_INNER.defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState(), lamp = BackroomsMod.POTHOLES_LAMP.defaultBlockState();
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         int cap = Math.max(1, (Math.min(o.w(), o.d()) + 1) / 2), shaft = Math.max(1, o.h() - cap);
-        // the foundation, down into the ground, and a plinth one block out round the bottom (for the wider ones)
         for (int x = o.x0(); x < o.x0() + o.w(); x++)
             for (int z = o.z0(); z < o.z0() + o.d(); z++)
-                for (int dy = -4; dy <= 0; dy++) set(level, p.set(P.origin.getX() + x, F + dy, P.origin.getZ() + z), stone);
+                for (int dy = -4; dy <= 0; dy++) cv.set(x, dy, z, stone);
         if (Math.min(o.w(), o.d()) >= 3)
             for (int x = o.x0() - 1; x <= o.x0() + o.w(); x++)
-                for (int z = o.z0() - 1; z <= o.z0() + o.d(); z++)
-                    if (P.hole[x][z] == 0) set(level, p.set(P.origin.getX() + x, F + 1, P.origin.getZ() + z), stone);
+                for (int z = o.z0() - 1; z <= o.z0() + o.d(); z++) cv.set(x, 1, z, stone);
         for (int k = 1; k <= o.h(); k++) {
             int in = k <= shaft ? 0 : k - shaft;                                      // the cap narrows a block a layer
             if (in * 2 >= Math.min(o.w(), o.d())) in = (Math.min(o.w(), o.d()) - 1) / 2;
             for (int x = o.x0() + in; x < o.x0() + o.w() - in; x++)
-                for (int z = o.z0() + in; z < o.z0() + o.d() - in; z++)
-                    set(level, p.set(P.origin.getX() + x, F + k, P.origin.getZ() + z), stone);
+                for (int z = o.z0() + in; z < o.z0() + o.d() - in; z++) cv.set(x, k, z, stone);
         }
         if (!o.interior()) return;
 
         // hollow: one block of stone round it, masonry inside, a storey every six blocks
-        int top = shaft - 1;                                                          // the top storey's ceiling
+        int top = shaft - 1;
         int x0 = o.x0() + 1, z0 = o.z0() + 1, x1 = o.x0() + o.w() - 2, z1 = o.z0() + o.d() - 2;
         for (int k = 1; k < top; k++)
             for (int x = x0; x <= x1; x++)
                 for (int z = z0; z <= z1; z++) {
                     boolean liner = x == x0 || x == x1 || z == z0 || z == z1;
-                    set(level, p.set(P.origin.getX() + x, F + k, P.origin.getZ() + z), liner ? inner : air);
+                    cv.set(x, k, z, liner ? inner : air);
                 }
-        // the room inside the liner is air; the liner itself is masonry (two thick walls in all)
         int ix0 = x0 + 1, iz0 = z0 + 1, ix1 = x1 - 1, iz1 = z1 - 1;
         Direction ladderWall = o.door().getOpposite();
         int lx = ladderWall.getAxis() == Direction.Axis.X ? (ladderWall == Direction.EAST ? ix1 : ix0) : ix0;
@@ -378,14 +618,13 @@ public final class PotholesGenerator {
             lastFloor = k;
             for (int x = ix0; x <= ix1; x++)
                 for (int z = iz0; z <= iz1; z++)
-                    if (!(x == lx && z == lz)) set(level, p.set(P.origin.getX() + x, F + k, P.origin.getZ() + z), inner);
-            set(level, p.set(P.origin.getX() + (ix0 + ix1) / 2, F + k, P.origin.getZ() + (iz0 + iz1) / 2), lamp);   // a lamp in each ceiling
+                    if (!(x == lx && z == lz)) cv.set(x, k, z, inner);
+            cv.set((ix0 + ix1) / 2, k, (iz0 + iz1) / 2, lamp);
         }
-        set(level, p.set(P.origin.getX() + (ix0 + ix1) / 2, F + top, P.origin.getZ() + (iz0 + iz1) / 2), lamp);
-        // the ladder, up the back wall to the top storey
+        cv.set((ix0 + ix1) / 2, top, (iz0 + iz1) / 2, lamp);
         BlockState ladder = BackroomsMod.POTHOLES_LADDER.defaultBlockState().setValue(LadderBlock.FACING, ladderWall.getOpposite());
-        for (int k = 1; k <= lastFloor + 1; k++) set(level, p.set(P.origin.getX() + lx, F + k, P.origin.getZ() + lz), ladder);
-        // the doorway, two wide and three high, through the liner, the stone and the plinth, in the middle of the door side
+        for (int k = 1; k <= lastFloor + 1; k++) cv.set(lx, k, lz, ladder);
+        // the doorway, two wide and three high, through the liner, the stone and the plinth
         int mx = o.x0() + o.w() / 2, mz = o.z0() + o.d() / 2;
         Direction side = o.door().getClockWise();
         boolean pos = o.door().getStepX() + o.door().getStepZ() > 0;
@@ -394,25 +633,22 @@ public final class PotholesGenerator {
             if (o.door().getAxis() == Direction.Axis.X) wx = pos ? o.x0() + o.w() - 2 + t : o.x0() + 1 - t;
             else wz = pos ? o.z0() + o.d() - 2 + t : o.z0() + 1 - t;
             for (int q = 0; q <= 1; q++)
-                for (int k = 1; k <= 3; k++)
-                    set(level, p.set(P.origin.getX() + wx + side.getStepX() * q, F + k, P.origin.getZ() + wz + side.getStepZ() * q), air);
+                for (int k = 1; k <= 3; k++) cv.set(wx + side.getStepX() * q, k, wz + side.getStepZ() * q, air);
         }
-        // a supply box at the bottom (the top storey has a reliquary instead)
-        BlockState box = BackroomsMod.SUPPLY_BOX.defaultBlockState().setValue(SupplyBoxBlock.FACING, o.door());
-        // in the other corner along the ladder's wall, out of the way of the doorway
+        // a supply box at the bottom, in the far corner along the ladder's wall
         int bx = ladderWall.getAxis() == Direction.Axis.X ? lx : ix1, bz = ladderWall.getAxis() == Direction.Axis.X ? iz1 : lz;
-        set(level, p.set(P.origin.getX() + bx, F + 1, P.origin.getZ() + bz), box);
+        cv.set(bx, 1, bz, BackroomsMod.SUPPLY_BOX.defaultBlockState().setValue(SupplyBoxBlock.FACING, o.door()));
 
         // and in every storey, something strange: the top is always a shrine with a reliquary
-        Room room = new Room(level, P, ix0, iz0, ix1, iz1, lx, lz, o.door(), r);
+        Room room = new Room(cv, ix0, iz0, ix1, iz1, lx, lz, o.door(), r);
         room.keep(bx, bz);
-        for (int q = 0; q <= 1; q++) {                                            // the way in from the doorway stays clear
+        for (int q = 0; q <= 1; q++) {
             int fx = mx + side.getStepX() * q, fz = mz + side.getStepZ() * q;
             if (o.door().getAxis() == Direction.Axis.X) fx = pos ? ix1 : ix0; else fz = pos ? iz1 : iz0;
             room.keep(fx, fz);
             room.keep(fx - o.door().getStepX(), fz - o.door().getStepZ());
         }
-        List<int[]> storeys = new ArrayList<>();                                  // {first air, ceiling}
+        List<int[]> storeys = new ArrayList<>();
         int b = 1;
         for (int k = 6; k <= lastFloor; k += 6) { storeys.add(new int[]{b, k}); b = k + 1; }
         storeys.add(new int[]{b, top});
@@ -421,7 +657,7 @@ public final class PotholesGenerator {
             int kind = si == storeys.size() - 1 ? ROOM_SHRINE : si == 0 ? ROOM_ENTRY
                     : new int[]{ROOM_GLYPHS, ROOM_INVERTED, ROOM_SHRINE, ROOM_EMBERS}[r.nextInt(4)];
             room.build(kind, st[0], st[1], si == 0);
-            P.rooms.add(new int[]{(ix0 + ix1) / 2, st[0], (iz0 + iz1) / 2, kind, st[1]});
+            cv.rooms.add(new int[]{(ix0 + ix1) / 2, st[0], (iz0 + iz1) / 2, kind, st[1]});
         }
     }
 
@@ -440,17 +676,15 @@ public final class PotholesGenerator {
      * </ul>
      */
     private static final class Room {
-        final ServerLevel level;
-        final Plan P;
-        final int ix0, iz0, ix1, iz1, lx, lz, F;
+        final Canvas cv;
+        final int ix0, iz0, ix1, iz1, lx, lz;
         final Direction door;
         final RandomSource r;
         final java.util.Set<Long> kept = new java.util.HashSet<>();
-        final BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 
-        Room(ServerLevel level, Plan P, int ix0, int iz0, int ix1, int iz1, int lx, int lz, Direction door, RandomSource r) {
-            this.level = level; this.P = P; this.ix0 = ix0; this.iz0 = iz0; this.ix1 = ix1; this.iz1 = iz1; this.lx = lx; this.lz = lz;
-            this.door = door; this.r = r; this.F = P.origin.getY();
+        Room(Canvas cv, int ix0, int iz0, int ix1, int iz1, int lx, int lz, Direction door, RandomSource r) {
+            this.cv = cv; this.ix0 = ix0; this.iz0 = iz0; this.ix1 = ix1; this.iz1 = iz1; this.lx = lx; this.lz = lz;
+            this.door = door; this.r = r;
             keep(lx, lz);
         }
 
@@ -462,24 +696,18 @@ public final class PotholesGenerator {
             return !kept.contains(((long) x << 32) | (z & 0xffffffffL));
         }
 
-        BlockPos at(int x, int dy, int z) {
-            return p.set(P.origin.getX() + x, F + dy, P.origin.getZ() + z);
-        }
-
-        /** Glyphs on the walls between heights y0 and y1, each spot with this chance (never on the ladder, nor in the doorway). */
         void glyphs(int y0, int y1, float chance, boolean ground) {
             for (int x = ix0; x <= ix1; x++)
                 for (int z = iz0; z <= iz1; z++) {
                     if (x == lx && z == lz) continue;
                     for (Direction d : Direction.Plane.HORIZONTAL) {
                         int wx = x - d.getStepX(), wz = z - d.getStepZ();
-                        if (wx >= ix0 && wx <= ix1 && wz >= iz0 && wz <= iz1) continue;          // not against a wall this way
-                        if (ground && d == door.getOpposite() && Math.abs((x + z) - ((ix0 + ix1) / 2 + (iz0 + iz1) / 2)) <= 2) continue;
+                        if (wx >= ix0 && wx <= ix1 && wz >= iz0 && wz <= iz1) continue;
                         for (int y = y0; y <= y1; y++) {
-                            if (r.nextFloat() >= chance || !level.getBlockState(at(x, y, z)).isAir()) continue;
+                            if (r.nextFloat() >= chance || !cv.get(x, y, z).isAir()) continue;
                             if (ground && y <= 3 && !free(x, z)) continue;
-                            level.setBlock(at(x, y, z), BackroomsMod.OBELISK_GLYPH.defaultBlockState().setValue(GlyphBlock.FACING, d)
-                                    .setValue(GlyphBlock.GLYPH, r.nextInt(GlyphBlock.KINDS)), FLAGS);
+                            cv.set(x, y, z, BackroomsMod.OBELISK_GLYPH.defaultBlockState().setValue(GlyphBlock.FACING, d)
+                                    .setValue(GlyphBlock.GLYPH, r.nextInt(GlyphBlock.KINDS)));
                         }
                         break;
                     }
@@ -492,42 +720,38 @@ public final class PotholesGenerator {
             switch (kind) {
                 case ROOM_ENTRY -> glyphs(b + 3, c - 1, 0.35f, true);
                 case ROOM_SHRINE -> {
-                    level.setBlock(at(cx, b, cz), BackroomsMod.POTHOLES_OBELISK.defaultBlockState(), FLAGS);
-                    level.setBlock(at(cx, b + 1, cz), BackroomsMod.OBELISK_RELIQUARY.defaultBlockState().setValue(ReliquaryBlock.FACING, door), FLAGS);
+                    cv.set(cx, b, cz, BackroomsMod.POTHOLES_OBELISK.defaultBlockState());
+                    cv.set(cx, b + 1, cz, BackroomsMod.OBELISK_RELIQUARY.defaultBlockState().setValue(ReliquaryBlock.FACING, door));
                     glyphs(b + 1, b + 2, 0.5f, false);
                     for (int[] k : new int[][]{{ix0, iz0}, {ix0, iz1}, {ix1, iz0}, {ix1, iz1}})
-                        if (free(k[0], k[1]) && level.getBlockState(at(k[0], c - 1, k[1])).isAir()) level.setBlock(at(k[0], c - 1, k[1]), ember, FLAGS);
+                        if (free(k[0], k[1]) && cv.get(k[0], c - 1, k[1]).isAir()) cv.set(k[0], c - 1, k[1], ember);
                 }
                 case ROOM_GLYPHS -> {
                     glyphs(b, c - 1, 0.6f, false);
-                    if (r.nextFloat() < 0.3f) level.setBlock(at(cx, b, cz), BackroomsMod.OBELISK_RELIQUARY.defaultBlockState().setValue(ReliquaryBlock.FACING, door), FLAGS);
+                    if (r.nextFloat() < 0.3f) cv.set(cx, b, cz, BackroomsMod.OBELISK_RELIQUARY.defaultBlockState().setValue(ReliquaryBlock.FACING, door));
                 }
                 case ROOM_INVERTED -> {
-                    // the road overhead: asphalt and a line along the middle, except the ladder's hole and the lamp
                     for (int x = ix0; x <= ix1; x++)
                         for (int z = iz0; z <= iz1; z++) {
                             if (x == lx && z == lz) continue;
-                            BlockState above = level.getBlockState(at(x, c, z));
-                            if (!above.is(BackroomsMod.POTHOLES_LAMP))
-                                level.setBlock(at(x, c, z), (door.getAxis() == Direction.Axis.X ? z == cz : x == cx)
-                                        ? BackroomsMod.POTHOLES_ASPHALT_LINE.defaultBlockState() : BackroomsMod.POTHOLES_ASPHALT_CRACKED.defaultBlockState(), FLAGS);
-                            BlockState below = level.getBlockState(at(x, b - 1, z));
+                            if (!cv.get(x, c, z).is(BackroomsMod.POTHOLES_LAMP))
+                                cv.set(x, c, z, (door.getAxis() == Direction.Axis.X ? z == cz : x == cx)
+                                        ? BackroomsMod.POTHOLES_ASPHALT_LINE.defaultBlockState() : BackroomsMod.POTHOLES_ASPHALT_CRACKED.defaultBlockState());
+                            BlockState below = cv.get(x, b - 1, z);
                             if (!below.is(BackroomsMod.POTHOLES_LAMP) && !below.is(BackroomsMod.POTHOLES_LADDER))
-                                level.setBlock(at(x, b - 1, z), BackroomsMod.POTHOLES_ROOF.defaultBlockState(), FLAGS);
+                                cv.set(x, b - 1, z, BackroomsMod.POTHOLES_ROOF.defaultBlockState());
                         }
-                    // a street lamp hanging upside down from it
                     int hx = cx + 1 <= ix1 && free(cx + 1, cz + 1) ? cx + 1 : cx - 1, hz = cz + 1 <= iz1 ? cz + 1 : cz - 1;
-                    BlockState pipe = BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, Direction.Axis.Y);
-                    level.setBlock(at(hx, c - 1, hz), pipe, FLAGS);
-                    level.setBlock(at(hx, c - 2, hz), BackroomsMod.POTHOLES_LAMP.defaultBlockState(), FLAGS);
+                    cv.set(hx, c - 1, hz, BackroomsMod.RUSTED_PIPE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
+                    cv.set(hx, c - 2, hz, BackroomsMod.POTHOLES_LAMP.defaultBlockState());
                     glyphs(b, b + 1, 0.2f, false);
                 }
                 case ROOM_EMBERS -> {
                     int n = 4 + r.nextInt(5);
                     for (int t = 0; t < 40 && n > 0; t++) {
                         int x = ix0 + r.nextInt(ix1 - ix0 + 1), z = iz0 + r.nextInt(iz1 - iz0 + 1), y = b + 1 + r.nextInt(Math.max(1, c - b - 2));
-                        if (!free(x, z) || !level.getBlockState(at(x, y, z)).isAir()) continue;
-                        level.setBlock(at(x, y, z), ember, FLAGS);
+                        if (!free(x, z) || !cv.get(x, y, z).isAir()) continue;
+                        cv.set(x, y, z, ember);
                         n--;
                     }
                     glyphs(b, c - 1, 0.15f, false);

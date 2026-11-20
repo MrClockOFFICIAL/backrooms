@@ -463,11 +463,13 @@ public final class BackroomsMod implements ModInitializer {
         // sanity, and what restores it
         net.lal.backrooms.sanity.Sanity.init();
         net.lal.backrooms.potholes.ObeliskItems.init();
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.PotholesBuilder::tick);
         net.lal.backrooms.sanity.SanityItems.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             MomoSoundDirector.clear();
             net.lal.backrooms.sanity.Sanity.clear();
+            net.lal.backrooms.potholes.PotholesBuilder.clear();
             BacteriaSpawner.clear();
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {

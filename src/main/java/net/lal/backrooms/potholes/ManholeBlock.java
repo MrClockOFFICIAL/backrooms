@@ -36,22 +36,24 @@ public class ManholeBlock extends Block {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
         PotholesData data = PotholesData.get(server);
-        int in = data.containing(pos), entered = data.enteredAt(pos);
-        BlockPos to;
-        String msg;
+        int in = data.containing(level, pos), entered = data.enteredAt(level, pos);
         if (in >= 0) {
-            to = data.entry(in);
-            msg = "You haul the cover aside and climb. Daylight, or what passes for it.";
+            ServerLevel back = server.getServer().getLevel(data.entryDimension(in));
+            if (back == null) back = server.getServer().overworld();
+            BlockPos to = data.entry(in);
+            server.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 0.8f, 0.6f);
+            player.teleportTo(back, to.getX() + 0.5, to.getY() + 0.1, to.getZ() + 0.5, java.util.Set.of(), player.getYRot(), 0, false);
+            player.sendOverlayMessage(Component.literal("You haul the cover aside and climb. Daylight, or what passes for it."));
         } else if (entered >= 0) {
-            to = data.spawn(entered);
-            msg = "Down again, into the dark lot under the roof.";
-        } else {
-            player.sendOverlayMessage(Component.literal("It's welded shut."));
-            return InteractionResult.SUCCESS;
-        }
-        server.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 0.8f, 0.6f);
-        player.teleportTo(to.getX() + 0.5, to.getY() + 0.1, to.getZ() + 0.5);
-        player.sendOverlayMessage(Component.literal(msg));
+            ServerLevel potholes = server.getServer().getLevel(PotholesData.DIMENSION);
+            if (potholes == null) {
+                player.sendOverlayMessage(Component.literal("It's welded shut."));
+                return InteractionResult.SUCCESS;
+            }
+            server.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 0.8f, 0.6f);
+            PotholesGeneratorBlock.enter(potholes, entered, player);
+            player.sendOverlayMessage(Component.literal("Down again, into the dark lot under the roof."));
+        } else player.sendOverlayMessage(Component.literal("It's welded shut."));
         return InteractionResult.SUCCESS;
     }
 }
