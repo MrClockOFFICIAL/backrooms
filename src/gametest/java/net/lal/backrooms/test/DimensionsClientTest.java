@@ -13,6 +13,7 @@ import net.lal.backrooms.BackroomsGenerator;
 import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.BackroomsTiles;
 import net.lal.backrooms.Level0Dimension;
+import net.lal.backrooms.Teleporters;
 import net.lal.backrooms.mill.CrawlHoleBlock;
 import net.lal.backrooms.mill.FisherMillGenerator;
 import net.lal.backrooms.mill.MillPortal;
@@ -198,6 +199,14 @@ public class DimensionsClientTest implements FabricClientGameTest {
             ctx.waitTicks(20);
             settle(ctx, sp);
             shot(ctx, "dimension_crawl_hole_paper" + paper);
+            // /backrooms locate finds it
+            server.runCommand("execute as @p at @p run backrooms locate");
+            server.runOnServer(s -> {
+                var f = Teleporters.find(L0(s), player(s).blockPosition(), Teleporters.KINDS.get("crawl_hole"));
+                check(!f.isEmpty() && f.get(0).pos().equals(hole), "locate didn't find the crawl hole: " + (f.isEmpty() ? "none" : f.get(0)));
+                check(f.get(0).what().contains("into the Fisher Mill"), "locate's crawl hole: " + f.get(0).what());
+                System.out.println("[backrooms-test] locate in Level 0: " + f.get(0).what() + " at " + f.get(0).pos().toShortString() + " (" + f.size() + " crawl holes known)");
+            });
             // and one in each of the other wallpapers, side by side, for the photo
             server.runOnServer(s -> {
                 for (int x = 2996; x <= 3024; x++) for (int z = 3000; z <= 3010; z++)                // a floor to stand on, out in the empty air
@@ -236,6 +245,18 @@ public class DimensionsClientTest implements FabricClientGameTest {
             ctx.waitTicks(60);
             settle(ctx, sp);
             shot(ctx, "dimension_mill_inside");
+            server.runCommand("execute as @p at @p run backrooms locate");
+            server.runCommand("execute as @p at @p run backrooms locate sewer_grate");
+            server.runOnServer(s -> {
+                ServerLevel mill = MillPortal.millLevel(s);
+                BlockPos at = player(s).blockPosition();
+                var holes = Teleporters.find(mill, at, Teleporters.KINDS.get("crawl_hole"));
+                check(!holes.isEmpty() && holes.get(0).pos().equals(FisherMillGenerator.last.innerHole()), "locate didn't find the way out: " + (holes.isEmpty() ? "none" : holes.get(0)));
+                check(holes.get(0).what().contains("back to Level 0"), "locate's way out: " + holes.get(0).what());
+                var grates = Teleporters.find(mill, at, Teleporters.KINDS.get("sewer_grate"));
+                check(!grates.isEmpty() && grates.get(0).pos().equals(FisherMillGenerator.last.sewerGrate()), "locate didn't find the sewer grate: " + (grates.isEmpty() ? "none" : grates.get(0)));
+                System.out.println("[backrooms-test] locate in the mill: " + holes.get(0).what() + "; " + grates.get(0).what() + " " + net.lal.backrooms.potholes.ObeliskItems.describe(at, grates.get(0).pos()));
+            });
             // and back out
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
@@ -275,6 +296,13 @@ public class DimensionsClientTest implements FabricClientGameTest {
             ctx.waitTicks(60);
             settle(ctx, sp);
             shot(ctx, "dimension_potholes_from_grate");
+            server.runCommand("execute as @p at @p run backrooms locate manhole");
+            server.runOnServer(s -> {
+                ServerLevel ph = s.getLevel(PotholesData.DIMENSION);
+                var f = Teleporters.find(ph, player(s).blockPosition(), Teleporters.KINDS.get("manhole"));
+                check(!f.isEmpty() && f.get(0).what().contains("out of the Potholes"), "locate didn't find the manhole: " + (f.isEmpty() ? "none" : f.get(0)));
+                System.out.println("[backrooms-test] locate in the Potholes: " + f.get(0).what() + " at " + f.get(0).pos().toShortString());
+            });
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
                 ServerLevel ph = s.getLevel(PotholesData.DIMENSION);

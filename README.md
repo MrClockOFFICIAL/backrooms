@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.01.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.02.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
@@ -27,6 +27,7 @@ Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is name
 
 | Version | What changed |
 |---|---|
+| 1.02 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|generator]` finds the nearest level teleporter block |
 | 1.01 | Each level has its own dimension: Level 0 with the poolrooms (built on ahead of you as you walk), the Fisher Mill, and the Potholes. Crawl holes match the wallpaper of the wall they are in. A sewer grate under the flooded basement's water leads to the Potholes. New commands: `/backroomshelp` and `/backrooms` (with `exit`, `where`, `hint`, `sanity`, `go`, `kit` and `generators`). |
 | 1.0 | The jar renamed (it was `backrooms-wallpaper-1.0.0.jar`); everything up to here: Level 0 and its generators, Momo, the poolrooms, The Bacteria, the Fisher Mill and its basements, Momo's den, The Fisher Mill Lifeform, sanity and Almond Water, Level 0's basement, and the Potholes (2048 blocks square, in its own dimension) |
 
@@ -59,6 +60,7 @@ Anyone can use these:
 | `/backrooms` | Noclip: drops you into a random part of Level 0, in its own dimension. If that part isn't built yet, it is built first |
 | `/backrooms exit` | Takes you back to where you came into the backrooms from |
 | `/backrooms where` | Tells you which level you're in. It also gives Level 0's section and theme, and how many sections around you are built. It names the nearest crawl hole, the Potholes manhole, or the crawl hole out of the mill, with its distance and direction. Then your sanity |
+| `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|generator]` | Finds the nearest level teleporter block: crawl holes, sewer grates, manholes, and generator blocks left standing. It says what it is, where it goes, how far and which way, and gives its coordinates; click them to fill in a `/tp`. It also lists the next few. It finds the linked crawl holes, mill sewer grates and Potholes manholes anywhere in your dimension, and any teleporter in the loaded chunks within 256 blocks |
 | `/backrooms hint` | A random hint |
 | `/backrooms sanity` | Your sanity, and how you're holding up |
 
