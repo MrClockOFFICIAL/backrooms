@@ -145,6 +145,14 @@ public final class BackroomsMod implements ModInitializer {
     /** A galvanised steel ladder, bolted off the wall on brackets: inside the hollow obelisks. */
     public static final Block POTHOLES_LADDER = register("potholes_ladder", net.minecraft.world.level.block.LadderBlock::new,
             indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    /** Inside the hollow obelisks: stone caskets of strange things, glowing glyphs on the walls, and embers that never go out. */
+    public static final Block OBELISK_RELIQUARY = register("obelisk_reliquary", net.lal.backrooms.potholes.ReliquaryBlock::new,
+            indestructible(MapColor.COLOR_BLACK, SoundType.STONE).noOcclusion().lightLevel(s -> s.getValue(net.lal.backrooms.potholes.ReliquaryBlock.OPEN) ? 0 : 4));
+    public static final Block OBELISK_GLYPH = register("obelisk_glyph", net.lal.backrooms.potholes.GlyphBlock::new,
+            indestructible(MapColor.COLOR_LIGHT_BLUE, SoundType.STONE).noOcclusion().noCollision().lightLevel(s -> 6).emissiveRendering(s -> true));
+    public static final Block OBELISK_EMBER = register("obelisk_ember", net.lal.backrooms.potholes.EmberBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.AMETHYST).strength(0.2f).noOcclusion().noCollision()
+                    .lightLevel(s -> 13).emissiveRendering(s -> true));
     public static final List<Block> POTHOLES_BLOCKS = List.of(POTHOLES_GENERATOR, POTHOLES_MANHOLE, POTHOLES_LADDER, POTHOLES_ASPHALT, POTHOLES_ASPHALT_CRACKED,
             POTHOLES_ASPHALT_GATOR, POTHOLES_ASPHALT_PATCHED, POTHOLES_ASPHALT_WORN, POTHOLES_ASPHALT_LINE, POTHOLES_CONCRETE,
             POTHOLES_CONCRETE_CRACKED, POTHOLES_CONCRETE_STAINED, POTHOLES_SUBBASE, POTHOLES_GRAVEL, POTHOLES_RUBBLE, POTHOLES_PILLAR,
@@ -454,6 +462,7 @@ public final class BackroomsMod implements ModInitializer {
         ServerTickEvents.END_LEVEL_TICK.register(BacteriaSpawner::tick);
         // sanity, and what restores it
         net.lal.backrooms.sanity.Sanity.init();
+        net.lal.backrooms.potholes.ObeliskItems.init();
         net.lal.backrooms.sanity.SanityItems.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
@@ -487,6 +496,8 @@ public final class BackroomsMod implements ModInitializer {
                     net.lal.backrooms.mill.MillItems.LOST_COMPASS, net.lal.backrooms.sanity.SanityItems.ALMOND_WATER,
                     net.lal.backrooms.sanity.SanityItems.CRACKERS)) output.accept(item);
             for (Block b : POTHOLES_BLOCKS) output.accept(b.asItem());
+            for (Block b : List.of(OBELISK_RELIQUARY, OBELISK_GLYPH)) output.accept(b.asItem());
+            for (var item : net.lal.backrooms.potholes.ObeliskItems.ALL) output.accept(item);
             for (Block b : MILL_CORRUGATED) output.accept(b.asItem());
             for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
             for (Block b : MACHINES.values()) output.accept(b.asItem());
