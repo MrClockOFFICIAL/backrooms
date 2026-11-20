@@ -424,8 +424,29 @@ where you land takes you back up; the one you left behind takes you back down.
   pointed caps. **About one in ten is hollow**, with a doorway, masonry storeys every
   six blocks reached by a **metal ladder** (`backrooms:potholes_ladder`: a full 3D model of
   galvanised square rails, round knurled rungs, and brackets bolted to plates on the
-  wall; climbable like any ladder), a lamp on each storey, and a supply box at the bottom
-  and another at the top.
+  wall; climbable like any ladder), a lamp on each storey, a supply box at the bottom,
+  and a strange room on every storey (below).
+- **Strange rooms**: every storey of a hollow obelisk is one of these (hollow ones are 9-11
+  blocks wide, so the rooms are 5-7 across):
+  - *entry* (the ground floor): a supply box, and glyphs high on the walls;
+  - *shrine* (always the top storey, sometimes others): a pedestal in the middle with a
+    **reliquary** on it, a ring of glowing glyphs, sodium embers up in the corners;
+  - *glyphs*: every wall covered in faintly glowing glyphs, floor to ceiling (eight
+    made-up shapes, no real script), sometimes a reliquary on the floor;
+  - *inverted*: the road is on the ceiling, cracked asphalt with a painted line down the
+    middle and a street lamp hanging upside down from it, and the floor is roof concrete;
+  - *embers*: sodium embers hanging unsupported in the air all through the room.
+- **Relics**: open a reliquary (`backrooms:obelisk_reliquary`, once) for one or two of:
+
+  | Relic | What it does |
+  |---|---|
+  | Wayfinding Shard | in the Potholes, use it: it tells you which way the manhole out is, how far, and how far up or down |
+  | Humming Stone | use it: everything living within 32 blocks glows through walls and the dark for 10 s (every 30 s) |
+  | Stillwater Vial | drink it: +25 sanity, night vision for 45 s, and darkness and nausea cleared (leaves the bottle) |
+  | Hollow Feather | use it: slow falling for 20 s, for the potholes and the obelisks' heights (every minute) |
+  | Sodium Ember | set it on any surface (2-4 of them): a small orange glow, light 13, that never goes out |
+
+  ![](samples/415_obelisk_relics.png)
 - **Light**: dim and orange. Sodium lamps in the roof and on every pillar face, and
   rusted street lamps here and there across the lot.
 - **Sanity** drains at 0.2 a second down here.
@@ -1016,6 +1037,8 @@ the deeper they are, with water blue; asphalt dark, concrete light, painted line
 | ![](samples/407_potholes_obelisk_tall.jpg) | ![](samples/406_potholes_roof.jpg) |
 | ![](samples/408_potholes_obelisk_door.jpg) | ![](samples/409_potholes_obelisk_inside.jpg) |
 | ![](samples/405_potholes_across.jpg) | ![](samples/410_potholes_metal_ladder.jpg) |
+| ![](samples/413_potholes_room_shrine.jpg) | ![](samples/412_potholes_room_glyphs.jpg) |
+| ![](samples/414_potholes_room_inverted.jpg) | ![](samples/411_potholes_room_embers.jpg) |
 
 ### Momo
 

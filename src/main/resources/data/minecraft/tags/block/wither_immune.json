@@ -238,6 +238,8 @@
   "backrooms:potholes_obelisk_inner",
   "backrooms:potholes_lamp",
   "backrooms:potholes_manhole",
-  "backrooms:potholes_ladder"
+  "backrooms:potholes_ladder",
+  "backrooms:obelisk_reliquary",
+  "backrooms:obelisk_glyph"
  ]
 }

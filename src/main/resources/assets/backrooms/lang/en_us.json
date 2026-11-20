@@ -304,5 +304,13 @@
  "block.backrooms.potholes_lamp": "Sodium Lamp",
  "block.backrooms.potholes_generator": "Potholes Generator",
  "block.backrooms.potholes_manhole": "Manhole",
- "block.backrooms.potholes_ladder": "Metal Ladder"
+ "block.backrooms.potholes_ladder": "Metal Ladder",
+ "block.backrooms.obelisk_reliquary": "Reliquary",
+ "block.backrooms.obelisk_glyph": "Glowing Glyph",
+ "block.backrooms.obelisk_ember": "Sodium Ember",
+ "item.backrooms.wayfinding_shard": "Wayfinding Shard",
+ "item.backrooms.humming_stone": "Humming Stone",
+ "item.backrooms.stillwater_vial": "Stillwater Vial",
+ "item.backrooms.hollow_feather": "Hollow Feather",
+ "item.backrooms.sodium_ember": "Sodium Ember"
 }
