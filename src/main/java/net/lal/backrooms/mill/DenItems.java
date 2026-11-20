@@ -98,7 +98,9 @@ public final class DenItems {
         @Override
         public InteractionResult use(Level level, Player player, InteractionHand hand) {
             if (level instanceof ServerLevel server) {
-                BlockPos way = FisherMills.get(server).nearestHole(player.blockPosition());
+                // the nearest crawl hole: the way out, inside a mill (its own dimension, or an old mill built in place)
+                var holes = net.lal.backrooms.Teleporters.find(server, player.blockPosition(), net.lal.backrooms.Teleporters.KINDS.get("crawl_hole"));
+                BlockPos way = holes.isEmpty() ? FisherMills.get(server).nearestHole(player.blockPosition()) : holes.getFirst().pos();
                 if (way == null) player.sendOverlayMessage(Component.literal("The needle spins and spins. There's no way out near here."));
                 else {
                     double dx = way.getX() + 0.5 - player.getX(), dz = way.getZ() + 0.5 - player.getZ();
