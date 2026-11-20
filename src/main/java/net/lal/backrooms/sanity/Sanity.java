@@ -111,7 +111,11 @@ public final class Sanity {
         return -d;
     }
 
+    /** Test hook: sanity stands still (for tests of other things, which run long enough for it to bite). */
+    public static volatile boolean paused;
+
     public static void tick(MinecraftServer server) {
+        if (paused) return;
         if (server.getTickCount() % 20 != 0) return;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (p.isCreative() || p.isSpectator() || !p.isAlive()) continue;

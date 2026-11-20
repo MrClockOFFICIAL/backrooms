@@ -47,6 +47,7 @@ public class PotholesClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.sanity.Sanity.paused = true;
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         checkLayouts();

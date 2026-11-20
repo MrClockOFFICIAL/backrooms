@@ -39,6 +39,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;   // keep Momo out of this test
         checkLayouts();
 
