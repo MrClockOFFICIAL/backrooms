@@ -43,6 +43,9 @@ public final class MillPortal {
     /** The ground the mill is built against (as if the hole were at this height). */
     public static final int GROUND = 40;
 
+    /** Test hook: build mills in place, above the hole, as before they had a dimension of their own. */
+    public static volatile boolean inPlace;
+
     private MillPortal() {}
 
     public static ServerLevel millLevel(MinecraftServer server) {
@@ -57,7 +60,7 @@ public final class MillPortal {
         int paper = CrawlHoleBlock.paperOf(level, wall, toward);
         ServerLevel mills = millLevel(level.getServer());
         FisherMillGenerator.Mill m;
-        if (mills == null || level == mills) {
+        if (inPlace || mills == null || level == mills) {
             m = FisherMillGenerator.generate(level, wall, toward, r);              // the old way: right above the hole, in this world
             if (m == null) return null;
         } else {

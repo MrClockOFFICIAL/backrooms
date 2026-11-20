@@ -53,6 +53,7 @@ public class DenClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
+        net.lal.backrooms.mill.MillPortal.inPlace = true;   // the mill built over the hole, in the test world
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
