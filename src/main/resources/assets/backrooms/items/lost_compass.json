@@ -1,6 +1,119 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "backrooms:item/lost_compass"
+  "type": "minecraft:range_dispatch",
+  "property": "minecraft:compass",
+  "target": "none",
+  "wobble": true,
+  "entries": [
+   {
+    "threshold": 0.0625,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_1"
+    }
+   },
+   {
+    "threshold": 0.125,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_2"
+    }
+   },
+   {
+    "threshold": 0.1875,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_3"
+    }
+   },
+   {
+    "threshold": 0.25,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_4"
+    }
+   },
+   {
+    "threshold": 0.3125,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_5"
+    }
+   },
+   {
+    "threshold": 0.375,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_6"
+    }
+   },
+   {
+    "threshold": 0.4375,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_7"
+    }
+   },
+   {
+    "threshold": 0.5,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_8"
+    }
+   },
+   {
+    "threshold": 0.5625,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_9"
+    }
+   },
+   {
+    "threshold": 0.625,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_10"
+    }
+   },
+   {
+    "threshold": 0.6875,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_11"
+    }
+   },
+   {
+    "threshold": 0.75,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_12"
+    }
+   },
+   {
+    "threshold": 0.8125,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_13"
+    }
+   },
+   {
+    "threshold": 0.875,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_14"
+    }
+   },
+   {
+    "threshold": 0.9375,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/lost_compass_15"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "backrooms:item/lost_compass_0"
+  }
  }
 }

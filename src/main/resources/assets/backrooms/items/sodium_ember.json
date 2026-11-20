@@ -1,6 +1,35 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "backrooms:item/sodium_ember"
+  "type": "minecraft:range_dispatch",
+  "property": "minecraft:time",
+  "source": "random",
+  "wobble": true,
+  "entries": [
+   {
+    "threshold": 0.25,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/sodium_ember_1"
+    }
+   },
+   {
+    "threshold": 0.5,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/sodium_ember_2"
+    }
+   },
+   {
+    "threshold": 0.75,
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/sodium_ember_3"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "backrooms:item/sodium_ember_0"
+  }
  }
 }
