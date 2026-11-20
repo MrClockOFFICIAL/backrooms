@@ -734,8 +734,18 @@ public class DenClientTest implements FabricClientGameTest {
             BlockPos gridAt = new BlockPos(20100, 0, 20100);
             tp(ctx, server, gridAt.getX() + 0.5, 1, gridAt.getZ() + 0.5, 0, 0);
             long t0 = System.nanoTime();
-            String gridMsg = server.computeOnServer(s -> FullGeneratorBlock.generateGrid(lvl(s), gridAt,
-                    i -> i == 0 ? FullGeneratorBlock.Kind.FISHER_MILL : i == 1 ? FullGeneratorBlock.Kind.POOLROOMS : FullGeneratorBlock.Kind.LEVEL0, player(s)));
+            // nothing under the sections that would leave the poolrooms no room (a staircase down, a basement)
+            net.lal.backrooms.BackroomsGenerator.noStairs = true;
+            boolean wasNever = net.lal.backrooms.Level0Basement.never;
+            net.lal.backrooms.Level0Basement.never = true;
+            String gridMsg;
+            try {
+                gridMsg = server.computeOnServer(s -> FullGeneratorBlock.generateGrid(lvl(s), gridAt,
+                        i -> i == 0 ? FullGeneratorBlock.Kind.FISHER_MILL : i == 1 ? FullGeneratorBlock.Kind.POOLROOMS : FullGeneratorBlock.Kind.LEVEL0, player(s)));
+            } finally {
+                net.lal.backrooms.BackroomsGenerator.noStairs = false;
+                net.lal.backrooms.Level0Basement.never = wasNever;
+            }
             var grid = FullGeneratorBlock.lastGrid;
             int tx = Math.floorDiv(gridAt.getX(), net.lal.backrooms.BackroomsGenerator.TILE), tz = Math.floorDiv(gridAt.getZ(), net.lal.backrooms.BackroomsGenerator.TILE);
             int tilesBuilt = server.computeOnServer(s -> {

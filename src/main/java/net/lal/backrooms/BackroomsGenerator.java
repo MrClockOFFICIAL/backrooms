@@ -61,6 +61,8 @@ public final class BackroomsGenerator {
     public static volatile boolean forceStockrooms;
     /** Test hook: every district in this theme (index into {@link #THEMES}), or -1. */
     public static volatile int forceTheme = -1;
+    /** Test hook: no staircases to other floors. */
+    public static volatile boolean noStairs;
     /** Test hook: every outlet is a loose one. */
     public static volatile boolean forceLooseOutlets;
     /** Test hook: every section gets a staircase. */
@@ -247,7 +249,7 @@ public final class BackroomsGenerator {
         tiles.add(tx, tz, floorY);
         // about one section in three has a basement under it (and then no other floor below it)
         boolean basement = !Level0Basement.never && (Level0Basement.force || random.nextFloat() < Level0Basement.CHANCE) && Level0Basement.fits(level, L);
-        if (forceStairs || random.nextFloat() < STAIRS_CHANCE) addFloor(level, L, random, tiles, !basement);
+        if (forceStairs || (!noStairs && random.nextFloat() < STAIRS_CHANCE)) addFloor(level, L, random, tiles, !basement);
         if (basement) L.basement = Level0Basement.build(level, L, random);
         lastGenerated = L;
         return L;
