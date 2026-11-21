@@ -92,6 +92,22 @@ public class MillClientTest implements FabricClientGameTest {
             check(server.computeOnServer(s -> lvl(s).getBlockState(w).is(BackroomsMod.CRAWL_HOLE)
                     && lvl(s).getBlockState(w).getValue(net.lal.backrooms.mill.CrawlHoleBlock.FACING) == Direction.WEST), "the generator didn't become a crawl hole facing you");
             check(mill.machines() >= 400, "too little machinery");
+            System.out.println("[mill-test] full-size forklifts: " + net.lal.backrooms.mill.FisherMillGenerator.lastForklifts);
+            check(net.lal.backrooms.mill.FisherMillGenerator.lastForklifts >= 2, "no full-size forklifts");
+            // a photo of one, from in front of its forks
+            BlockPos fork = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(mill.min(), mill.max()))
+                    if (lvl(s).getBlockState(q).is(BackroomsMod.BIG_FORKLIFT)
+                            && lvl(s).getBlockState(q).getValue(net.lal.backrooms.level94.VehicleBlock.Forklift.PART) == 0) return q.immutable();
+                return null;
+            });
+            if (fork != null) {
+                Direction fd = server.computeOnServer(s -> lvl(s).getBlockState(fork).getValue(net.lal.backrooms.level94.VehicleBlock.FACING));
+                Vec3 eye = Vec3.atBottomCenterOf(fork.relative(fd, 4).relative(fd.getClockWise(), 2));
+                server.runCommand("effect give @p night_vision 60 0 true");
+                look(ctx, server, eye.x, eye.y, eye.z, Vec3.atCenterOf(fork.relative(fd.getOpposite(), 1)).add(0, 0.3, 0));
+                snap(ctx, sp, "forklift_full_size");
+            }
             check(mill.rooms() >= 30, "too few rooms off the hallways");
             check(mill.boards() >= 20, "too few boarded windows");
             check(mill.bulbs() >= 30 && mill.bulbs() <= 400, "bulb count off");
@@ -174,7 +190,7 @@ public class MillClientTest implements FabricClientGameTest {
             }
             int[] room = {0};
             for (MachineBlock.Kind k : new MachineBlock.Kind[]{MachineBlock.Kind.PIPE_SHELF, MachineBlock.Kind.TOOL_RACK, MachineBlock.Kind.DESK,
-                    MachineBlock.Kind.CONTROL_DESK, MachineBlock.Kind.BOILER, MachineBlock.Kind.FORKLIFT, MachineBlock.Kind.CLOCK, MachineBlock.Kind.BUTTON_STATION}) {
+                    MachineBlock.Kind.CONTROL_DESK, MachineBlock.Kind.BOILER, MachineBlock.Kind.CLOCK, MachineBlock.Kind.BUTTON_STATION}) {
                 BlockPos[] cam = server.computeOnServer(s -> roomShot(lvl(s), mill, k));
                 if (cam == null) { System.out.println("[mill-test] no camera spot for " + k); continue; }
                 look(ctx, server, cam[0].getX() + 0.5, cam[0].getY(), cam[0].getZ() + 0.5, Vec3.atCenterOf(cam[1]));

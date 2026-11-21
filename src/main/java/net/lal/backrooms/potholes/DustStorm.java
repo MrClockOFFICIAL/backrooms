@@ -49,8 +49,58 @@ public final class DustStorm {
 
     private DustStorm() {}
 
+    /** The wall of dust, as a thing in the world (see {@link DustWallEntity}). */
+    public static final net.minecraft.world.entity.EntityType<DustWallEntity> WALL = net.minecraft.core.Registry.register(
+            net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE,
+            ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "dust_wall")),
+            net.minecraft.world.entity.EntityType.Builder.<DustWallEntity>of(DustWallEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(1, 1).noSave().noSummon().clientTrackingRange(10).updateInterval(1)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "dust_wall"))));
+    private static final java.util.Map<java.util.UUID, DustWallEntity> walls = new java.util.HashMap<>();
+
     public static void init() {
         PayloadTypeRegistry.clientboundPlay().register(StormPayload.TYPE, StormPayload.CODEC);
+    }
+
+    /** Keeps each player's wall of dust where the storm's front is, level with them sideways. */
+    private static void moveWalls(ServerLevel level, float front) {
+        for (ServerPlayer p : level.players()) {
+            float dist = along(p.blockPosition()) + (float) (along(p) - Math.floor(along(p))) - front;
+            if (dist > 900 || dist < -60) {
+                DustWallEntity w = walls.remove(p.getUUID());
+                if (w != null) w.discard();
+                continue;
+            }
+            DustWallEntity w = walls.get(p.getUUID());
+            if (w == null || w.isRemoved() || w.level() != level) {
+                w = WALL.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
+                if (w == null) continue;
+                w.owner = p.getUUID();
+                walls.put(p.getUUID(), w);
+                place(w, p, dist);
+                level.addFreshEntity(w);
+            } else place(w, p, dist);
+            w.touched = level.getGameTime();
+        }
+    }
+
+    private static void place(DustWallEntity w, ServerPlayer p, float dist) {
+        float k = (float) Math.max(-DustWallEntity.NEAR, Math.min(DustWallEntity.NEAR, dist));
+        double x = p.getX() - dir.getStepX() * k, z = p.getZ() - dir.getStepZ() * k;
+        w.setPos(x, PotholesGenerator.FLOOR_Y + 1, z);
+        w.setYRot(dir.toYRot());
+        w.set(dist - k, dir.get2DDataValue());
+    }
+
+    /** Along the storm's way, to the fraction of a block. */
+    static double along(ServerPlayer p) {
+        double lx = p.getX() - Math.floorDiv(p.getBlockX(), PotholesGenerator.SPACING) * (double) PotholesGenerator.SPACING, lz = p.getZ();
+        return switch (dir) {
+            case EAST -> lx;
+            case WEST -> PotholesGenerator.SIZE - lx;
+            case SOUTH -> lz;
+            default -> PotholesGenerator.SIZE - lz;
+        };
     }
 
     public static Phase phase() {
@@ -79,6 +129,8 @@ public final class DustStorm {
     /** Ends any storm now. */
     public static void stop(ServerLevel level) {
         phase = Phase.NONE;
+        walls.values().forEach(DustWallEntity::discard);
+        walls.clear();
         next = level.getGameTime() + GAP_MIN;
         for (ServerPlayer p : level.players()) ServerPlayNetworking.send(p, new StormPayload(0, 999, 0, 0, false));
     }
@@ -115,6 +167,7 @@ public final class DustStorm {
             for (ServerPlayer p : level.players()) p.sendSystemMessage(Component.literal("The dust storm is here, rolling in from the " + dir.getOpposite().getName() + "."));
         }
         float front = front(now);
+        if (phase == Phase.ROLLING) moveWalls(level, front);
         if (phase == Phase.ROLLING && front - THICKNESS > PotholesGenerator.SIZE + MARGIN) {
             phase = Phase.NONE;
             next = now + GAP_MIN + r.nextInt(GAP_MAX - GAP_MIN);
@@ -159,6 +212,7 @@ public final class DustStorm {
     }
 
     public static void clear() {
+        walls.clear();
         phase = Phase.NONE;
         next = -1;
     }

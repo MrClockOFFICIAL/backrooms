@@ -98,4 +98,33 @@ public abstract class VehicleBlock extends HorizontalDirectionalBlock {
             builder.add(FACING, PART);
         }
     }
+
+    /** The Fisher Mill's rusted forklift: 2 x 3 (forks, mast, cab). Dead: it goes nowhere. */
+    public static class Forklift extends VehicleBlock {
+        public static final IntegerProperty PART = IntegerProperty.create("part", 0, 5);
+
+        public Forklift(BlockBehaviour.Properties props) {
+            super(props, 2, 3);
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, 0));
+        }
+
+        @Override
+        protected IntegerProperty part() {
+            return PART;
+        }
+
+        @Override
+        protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
+            builder.add(FACING, PART);
+        }
+
+        @Override
+        protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.player.Player player,
+                                                                       net.minecraft.world.phys.BlockHitResult hit) {
+            if (!level.isClientSide())
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(level.getRandom().nextBoolean()
+                        ? "The tyres are flat and the controls are rusted solid." : "No key. It's not going anywhere."));
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+    }
 }

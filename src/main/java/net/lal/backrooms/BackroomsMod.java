@@ -182,6 +182,10 @@ public final class BackroomsMod implements ModInitializer {
         return register("level0_" + name, p -> new PropBlock(p, height), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     }
 
+    /** The Fisher Mill's forklifts: full size (2 x 3 blocks), dead and rusted where they were left. */
+    public static final Block BIG_FORKLIFT = register("mill_big_forklift", net.lal.backrooms.level94.VehicleBlock.Forklift::new,
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
+
     /** Where a loose outlet burst off the wall: a hole in the baseboard, in the wall's own paper. */
     public static final Block OUTLET_HOLE = register("outlet_hole", OutletHoleBlock::new, indestructible(MapColor.SAND, SoundType.WOOL));
 
@@ -428,7 +432,7 @@ public final class BackroomsMod implements ModInitializer {
     }
 
     private static final Block[] CREATIVE_ORDER = {
-            LEVEL0_CHAIR, LEVEL0_OFFICE_CHAIR, LEVEL0_FOLDING_TABLE, LEVEL0_OFFICE_DESK, LEVEL0_FILING_CABINET, LEVEL0_FLOOR_LAMP,
+            BIG_FORKLIFT, LEVEL0_CHAIR, LEVEL0_OFFICE_CHAIR, LEVEL0_FOLDING_TABLE, LEVEL0_OFFICE_DESK, LEVEL0_FILING_CABINET, LEVEL0_FLOOR_LAMP,
             LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL, WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH,
             WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
             BASEBOARDS.get(0), BASEBOARDS.get(1), BASEBOARDS.get(2), BASEBOARDS.get(3), BASEBOARDS.get(4), BASEBOARDS.get(5),

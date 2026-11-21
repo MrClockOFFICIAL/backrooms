@@ -63,6 +63,17 @@ def crates_tex(f, rng, p):
 
 crates = S.cell("crates", crates_tex)
 lamp = S.cell("lamp", lambda f, rng, p: fill((255, 240, 190), p))
+# the Fisher Mill's forklift: faded industrial yellow, scabbed with rust
+def rusty(f, rng, p):
+    a = solid((196, 160, 58), 18, 0.2, felt=0.1)(f, rng, p)
+    from modelkit import soft_noise
+    n = soft_noise(rng, p, 3)
+    a[n > 0.66, :3] = (120, 70, 40)
+    a[n > 0.8, :3] = (86, 46, 28)
+    return a
+fk_yellow = S.cell("fk_yellow", rusty)
+fk_steel = c("fk_steel", (92, 94, 96), amt=20, edge=0.25)
+fk_seat = c("fk_seat", (40, 36, 34), amt=10)
 S.save()
 
 
@@ -100,6 +111,26 @@ def van_boxes():
     for z0 in (5, 73):
         for x0, x1 in ((0, 4), (28, 32)):
             e.append(((x0, 0, z0), (x1, 12, z0 + 12), {"east": tyr, "west": tyr, "north": black, "south": black, "up": black, "down": black}))
+    return e
+
+
+def forklift_boxes():
+    """The mill's forklift: 32 wide, 48 long (the forks out front, z 0..17), 32 tall to the top of the mast."""
+    y, st, bl, seat = fk_yellow, fk_steel, black, fk_seat
+    e = [((7, 0.5, 0), (11, 2, 18), st), ((21, 0.5, 0), (25, 2, 18), st),            # the forks, lowered
+         ((6, 0.5, 15), (26, 10, 17.5), st),                                          # the carriage
+         ((5, 0, 17), (8, 32, 19.5), st), ((24, 0, 17), (27, 32, 19.5), st),          # the mast's rails
+         ((5, 29, 17), (27, 31, 19.5), st), ((5, 14, 17), (27, 15.5, 19.5), st),
+         ((3, 3, 19.5), (29, 14, 46), y),                                             # the body
+         ((4, 14, 36), (28, 20, 47), y),                                              # the counterweight, at the back
+         ((11, 14, 27), (21, 16, 34), seat), ((11, 16, 32), (21, 24, 34.5), seat),    # the seat
+         ((14, 14, 21), (18, 22, 24), bl), ((12, 22, 21), (20, 23, 23), bl),          # the steering column and wheel
+         ((4, 14, 20), (6, 31, 22), bl), ((26, 14, 20), (28, 31, 22), bl),            # the overhead guard's posts
+         ((4, 14, 37), (6, 31, 39), bl), ((26, 14, 37), (28, 31, 39), bl),
+         ((4, 31, 20), (28, 32, 39), bl)]
+    for z0 in (20, 36):
+        for x0, x1 in ((0, 4), (28, 32)):
+            e.append(((x0, 0, z0), (x1, 9, z0 + 9), {"east": tyr, "west": tyr, "north": bl, "south": bl, "up": bl, "down": bl}))
     return e
 
 
@@ -153,5 +184,6 @@ def vehicle(name, title, boxes, cx, cz):
 for k, cell in body.items():
     vehicle(f"l94_car_{k}", f"Old Car ({k.title()})", car_boxes(cell), 2, 5)
 vehicle("l94_milk_van", "Milk Van", van_boxes(), 2, 6)
+vehicle("mill_big_forklift", "Rusted Forklift", forklift_boxes(), 2, 3)
 w(R + "lang/en_us.json", lang)
 print("vehicles done")

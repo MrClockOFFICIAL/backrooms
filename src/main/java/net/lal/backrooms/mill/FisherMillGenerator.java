@@ -165,6 +165,7 @@ public final class FisherMillGenerator {
 
     /** Builds a mill for a generator at {@code pos} whose hole will open toward {@code facing}. Null if there's no room. */
     public static Mill generate(ServerLevel level, BlockPos pos, Direction facing, RandomSource r) {
+        lastForklifts = 0;
         int y = pos.getY() + RISE_ABOVE;
         if (y + H + 2 > level.getMaxY()) y = pos.getY() - 30 - H;
         if (y + H + 2 > level.getMaxY() || y - 2 * FH - 2 < level.getMinY()) return null;
@@ -1815,16 +1816,30 @@ public final class FisherMillGenerator {
         }
     }
 
-    /** Dead forklifts parked wherever they were left: the body, and the mast and forks in front of it. */
+    /** Test hook: how many full-size forklifts the last mill got. */
+    public static volatile int lastForklifts;
+
+    /** Dead forklifts, full size (2 wide, 3 long, 2 tall), parked wherever they were left, forks down, with room in front of them. */
     private void forklifts(int f, int xa, int xb, int za, int zb, int n) {
-        for (int t = 0, made = 0; t < 300 && made < n; t++) {
+        net.lal.backrooms.level94.VehicleBlock fork = (net.lal.backrooms.level94.VehicleBlock) BackroomsMod.BIG_FORKLIFT;
+        for (int t = 0, made = 0; t < 400 && made < n; t++) {
             int x = xa + r.nextInt(Math.max(1, xb - xa)), z = za + r.nextInt(Math.max(1, zb - za));
-            Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
-            int mx = x + d.getStepX(), mz = z + d.getStepZ();
-            if (!free(x, f, z) || !free(mx, f, mz) || !clearAround(mx, f, mz)) continue;
-            machine(Kind.FORKLIFT, x, f, z, d);
-            machine(Kind.FORKLIFT_MAST, mx, f, mz, d);
+            Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r), right = d.getClockWise(), back = d.getOpposite();
+            boolean ok = true;
+            for (int j = 0; j < fork.length && ok; j++)
+                for (int i = 0; i < fork.width && ok; i++) {
+                    int cx = x + right.getStepX() * i + back.getStepX() * j, cz = z + right.getStepZ() * i + back.getStepZ() * j;
+                    ok = free(cx, f, cz) && clearAround(cx, f, cz);
+                }
+            int fx = x + d.getStepX(), fz = z + d.getStepZ();                          // and room to stand in front of the forks
+            if (!ok || !free(fx, f, fz)) continue;
+            net.lal.backrooms.level94.VehicleBlock.place(level, at(x, base(f) + 1, z), d, fork, Block.UPDATE_CLIENTS);
+            for (int j = 0; j < fork.length; j++)
+                for (int i = 0; i < fork.width; i++)
+                    reserved[x + right.getStepX() * i + back.getStepX() * j][f + 2][z + right.getStepZ() * i + back.getStepZ() * j] = true;
+            machines += 6;
             made++;
+            lastForklifts++;
         }
     }
 
