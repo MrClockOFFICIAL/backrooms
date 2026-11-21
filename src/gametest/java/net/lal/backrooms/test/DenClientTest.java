@@ -435,13 +435,16 @@ public class DenClientTest implements FabricClientGameTest {
                 ling.anger(player(s));
                 // bring it to an open spot right beside the player (where the player is it can surely reach)
                 BlockPos at = player(s).blockPosition();
-                for (Direction dir : Direction.Plane.HORIZONTAL) {
-                    BlockPos q = at.relative(dir);
-                    if (lvl(s).getBlockState(q).getCollisionShape(lvl(s), q).isEmpty() && !lvl(s).getBlockState(q.below()).getCollisionShape(lvl(s), q.below()).isEmpty()) {
-                        ling.teleportTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5);
-                        break;
-                    }
-                }
+                BlockPos spot = null;
+                for (int r = 1; r <= 3 && spot == null; r++)                        // the nearest open spot round the player (furniture can be in the way)
+                    for (BlockPos q : BlockPos.betweenClosed(at.offset(-r, -1, -r), at.offset(r, 1, r)))
+                        if (lvl(s).getBlockState(q).getCollisionShape(lvl(s), q).isEmpty() && lvl(s).getBlockState(q.above()).getCollisionShape(lvl(s), q.above()).isEmpty()
+                                && !lvl(s).getBlockState(q.below()).getCollisionShape(lvl(s), q.below()).isEmpty() && !q.equals(at)) {
+                            spot = q.immutable();
+                            break;
+                        }
+                if (spot == null) spot = at;
+                ling.teleportTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
             });
             float hp = 20;
             for (int t = 0; t < 200 && hp >= 20; t += 5) {
