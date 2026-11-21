@@ -47,7 +47,8 @@ public class Level0ClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
-        net.lal.backrooms.sanity.Sanity.paused = false;   // this one tests it
+        net.lal.backrooms.sanity.Sanity.paused = false;
+        net.lal.backrooms.client.MomoJumpscare.paused = true;   // its sanity photos without a face in them   // this one tests it
         MomoConfig.get().spawnChance = 0;
         Level0Basement.never = false;
         BacteriaConfig.get().spawnChance = 0;

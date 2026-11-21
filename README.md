@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.04.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.05.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
@@ -27,6 +27,7 @@ Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is name
 
 | Version | What changed |
 |---|---|
+| 1.05 | Momo's head only wobbles a little while she chases you, with the odd small twitch, instead of shaking. Below 25 sanity, Momo's face jumps out at you on your screen now and then, with a scream |
 | 1.04 | Fix: the Lost Compass points to the right crawl hole inside mills in the Fisher Mill dimension |
 | 1.03 | Every custom item is a 3D model, animated (see "Items" below). Loose outlets: one outlet in a thousand trembles; punch it and it bursts, leaving a hole with a momoling crawling out. `/backroomskit` gives 10 Almond Water and 10 steak; operators can loosen an outlet with `/backrooms loosen` |
 | 1.02 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|generator]` finds the nearest level teleporter block |
@@ -74,6 +75,10 @@ Every custom item is a small 3D model with moving parts or moving textures:
 | Sodium Ember | Glowing lump with a small flame | The flame flickers and the ember pulses |
 
 The models come from `tools/make_item_models.py`.
+
+## Low-sanity jumpscares
+
+When your sanity is under 25, Momo's face now and then lunges out at you on your own screen. It cuts to black, then her face (built from her own textures) rushes closer and shakes, with a red pulse, static lines and a scream. It lasts under a second and nothing is really there. At 25 the next one comes after 30 seconds to 2 minutes; near 0, after 15 seconds to 1 minute. It doesn't happen in creative or spectator mode.
 
 ## Loose outlets
 

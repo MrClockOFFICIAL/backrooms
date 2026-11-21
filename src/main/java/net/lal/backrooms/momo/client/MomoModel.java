@@ -21,7 +21,7 @@ import net.minecraft.util.Mth;
  *
  * <p>All animation is procedural and driven by her synced state:
  * <ul>
- *   <li>always: head tracks the player at a crooked tilt, with frequent violent twitches
+ *   <li>always: head tracks the player at a crooked tilt, with frequent violent twitches (only small ones while she chases)
  *       and, every so often, a sudden owl-like turn of the head</li>
  *   <li>observing / frozen: perfectly rigid</li>
  *   <li>stalking: a bird's stride in jerky stop-motion, with a forward head-jab</li>
@@ -131,10 +131,10 @@ public class MomoModel extends EntityModel<MomoRenderState> {
                 reach = 3f;
                 stride = 1.1f;
                 rate = 1.0f;
-                // violent shaking of the head as she comes at you
-                headYaw += Mth.sin(t * 3.1f) * 0.22f;
-                headPitch += Mth.sin(t * 4.3f + 1) * 0.12f;
-                tilt = Mth.sin(t * 1.7f) * 0.5f;
+                // a slight, uneasy wobble of the head as she comes at you
+                headYaw += Mth.sin(t * 1.3f) * 0.05f;
+                headPitch += Mth.sin(t * 1.9f + 1) * 0.03f;
+                tilt = 0.3f + Mth.sin(t * 0.8f) * 0.08f;
             }
             case VANISHING -> { lean = 0.3f; headPitch = -1.2f; tilt = 0.9f; }
             default -> lean = 0.45f;        // standing: hunched forward like the sculpture
@@ -155,6 +155,7 @@ public class MomoModel extends EntityModel<MomoRenderState> {
 
         // frequent violent twitches, and now and then a sudden owl-like turn of the head
         float tw = twitch(t, s.seed, 47) + twitch(t, s.seed * 7 + 13, 71) * 0.7f;
+        if (s.momoState == MomoState.HUNTING) tw *= 0.25f;                  // only the odd small twitch while she chases
         float snapPhase = (t + s.seed * 53 % 400) % 260;
         float snap = snapPhase < 14 ? (snapPhase < 2 ? snapPhase / 2 : snapPhase > 12 ? (14 - snapPhase) / 2 : 1) : 0;
         if (s.momoState == MomoState.HUNTING) snap = 0;
