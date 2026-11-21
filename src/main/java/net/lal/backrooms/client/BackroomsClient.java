@@ -11,5 +11,7 @@ public class BackroomsClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(DiseaseShake::tick);
         ClientTickEvents.END_CLIENT_TICK.register(SanityHud::tick);
         SanityHud.register();
+        ClientTickEvents.END_CLIENT_TICK.register(MomoJumpscare::tick);
+        MomoJumpscare.register();
     }
 }
