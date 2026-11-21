@@ -173,6 +173,8 @@ public final class BackroomsGenerator {
         public int boundaryOpenings;
         /** The other floor reached by this section's staircase, if it has one. */
         public Layout otherFloor;
+        /** Where the odd door to Level 94 is, if this section has one. */
+        public BlockPos oddDoor;
         /** How many pieces of stray furniture were left about. */
         public int props;
         /** The staircase: {x, z of its foot, ascent direction ordinal, lower floor Y, upper floor Y}, or null. */
@@ -537,6 +539,36 @@ public final class BackroomsGenerator {
         frameDoorways(level, L, flags);
         placeOutlets(level, L, flags);
         placeProps(level, L, flags);
+        if (forceOddDoor || new java.util.Random(L.origin.asLong() ^ System.nanoTime()).nextInt(ODD_DOOR_RARITY) == 0) placeOddDoor(level, L, flags);
+    }
+
+    /** About one section in this many has the odd door to Level 94 somewhere on a wall. */
+    public static final int ODD_DOOR_RARITY = 40;
+    /** Test hook: every section gets the odd door. */
+    public static volatile boolean forceOddDoor;
+
+    /** The odd door: mint green, with a round window, set against a wall at least three high, with room in front. */
+    private static void placeOddDoor(ServerLevel level, Layout L, int flags) {
+        java.util.Random r = new java.util.Random(L.origin.asLong() * 31 + System.nanoTime());
+        int y = L.origin.getY() + 1;
+        for (int t = 0; t < 600; t++) {
+            BlockPos p = new BlockPos(L.origin.getX() + 3 + r.nextInt(SIZE - 6), y, L.origin.getZ() + 3 + r.nextInt(SIZE - 6));
+            if (!open(level, p) || !level.getBlockState(p.above(2)).isAir()) continue;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos w = p.relative(d);
+                boolean wall = true;
+                for (int k = 0; k < 3 && wall; k++) {
+                    Block b = level.getBlockState(w.above(k)).getBlock();
+                    wall = BackroomsMod.WALLPAPERS.contains(b) || BackroomsMod.BASEBOARDS.contains(b);
+                }
+                Direction out = d.getOpposite();
+                if (!wall || !open(level, p.relative(out)) || !open(level, p.relative(out, 2))) continue;
+                level.setBlock(p, net.lal.backrooms.level94.Level94Blocks.DOOR.defaultBlockState().setValue(net.lal.backrooms.level94.DecorBlock.FACING, out), flags);
+                level.setBlock(p.above(), Blocks.AIR.defaultBlockState(), flags);
+                L.oddDoor = p;
+                return;
+            }
+        }
     }
 
     /** How many pieces of stray furniture a section gets: between these. */

@@ -37,7 +37,7 @@ public final class BackroomsDims {
     public static void init() {}
 
     public static boolean isBackrooms(ResourceKey<Level> dim) {
-        return dim == LEVEL0 || dim == MILL || dim == PotholesData.DIMENSION;
+        return dim == LEVEL0 || dim == MILL || dim == PotholesData.DIMENSION || dim == net.lal.backrooms.level94.Level94.KEY;
     }
 
     public static boolean isBackrooms(Level level) {
@@ -54,6 +54,7 @@ public final class BackroomsDims {
         if (dim == LEVEL0) return "Level 0";
         if (dim == MILL) return "the Fisher Mill";
         if (dim == PotholesData.DIMENSION) return "the Potholes";
+        if (dim == net.lal.backrooms.level94.Level94.KEY) return "Level 94";
         if (dim == Level.OVERWORLD) return "the Overworld";
         if (dim == Level.NETHER) return "the Nether";
         if (dim == Level.END) return "the End";

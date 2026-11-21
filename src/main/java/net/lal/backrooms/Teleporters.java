@@ -33,6 +33,7 @@ public final class Teleporters {
         KINDS.put("crawl_hole", List.of(BackroomsMod.CRAWL_HOLE, BackroomsMod.MILL_CRAWL_HOLE));
         KINDS.put("sewer_grate", List.of(BackroomsMod.SEWER_GRATE));
         KINDS.put("manhole", List.of(BackroomsMod.POTHOLES_MANHOLE));
+        KINDS.put("door", List.of(net.lal.backrooms.level94.Level94Blocks.DOOR));
         KINDS.put("generator", List.of(BackroomsMod.BACKROOMS_GENERATOR, BackroomsMod.FULL_BACKROOMS_GENERATOR, BackroomsMod.POOLROOMS_GENERATOR,
                 BackroomsMod.FISHER_MILL_GENERATOR, BackroomsMod.POTHOLES_GENERATOR));
     }
@@ -56,6 +57,8 @@ public final class Teleporters {
             if (level.dimension() == BackroomsDims.MILL && i >= 0) return "the crawl hole out of the mill, back to " + BackroomsDims.name(links.outerDim(i));
             return b == BackroomsMod.MILL_CRAWL_HOLE ? "the crawl hole out of the mill" : "a crawl hole into the Fisher Mill";
         }
+        if (b == net.lal.backrooms.level94.Level94Blocks.DOOR)
+            return level.dimension() == net.lal.backrooms.level94.Level94.KEY ? "the odd door, back out of Level 94" : "an odd mint-green door, to Level 94";
         if (b == BackroomsMod.SEWER_GRATE) return "a sewer grate, down to the Potholes";
         if (b == BackroomsMod.POTHOLES_MANHOLE)
             return level.dimension() == PotholesData.DIMENSION ? "the manhole out of the Potholes" : "a manhole down into the Potholes";
@@ -86,6 +89,10 @@ public final class Teleporters {
             }
         }
         PotholesData data = PotholesData.get(level.getServer());
+        if (level.dimension() == net.lal.backrooms.level94.Level94.KEY) {
+            BlockPos d = net.lal.backrooms.level94.Level94.Data.get(level).door();
+            if (d != null) recorded.add(d);
+        }
         for (int i = 0; i < data.count(); i++) {
             if (level.dimension() == PotholesData.DIMENSION) recorded.add(PotholesGenerator.exitOf(i));
             if (data.entryDimension(i) == level.dimension()) recorded.add(data.entry(i));

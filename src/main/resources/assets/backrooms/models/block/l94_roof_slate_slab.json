@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "backrooms:block/l94_roof_slate",
+  "top": "backrooms:block/l94_roof_slate",
+  "side": "backrooms:block/l94_roof_slate"
+ }
+}
