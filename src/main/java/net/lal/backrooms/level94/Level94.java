@@ -153,7 +153,7 @@ public final class Level94 {
                 nextTune = tuneEnds + TUNE_MIN + L.getRandom().nextInt(TUNE_MAX - TUNE_MIN);
                 tunesPlayed++;
             }
-        } else if (!noSpawns && now % 60 == 0) {
+        } else if (!noSpawns && now % 40 == 0) {
             spawnAnimations(L);
         }
     }
@@ -173,14 +173,14 @@ public final class Level94 {
     }
 
     /** Somewhere out of sight, 24-48 blocks from a player, on open ground. */
-    static void spawnAnimations(ServerLevel L) {
+    public static void spawnAnimations(ServerLevel L) {
         List<AnimationEntity> all = L.getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(400));
         if (all.size() >= MAX_ANIMATIONS) return;
         RandomSource r = L.getRandom();
         for (ServerPlayer p : L.players()) {
             if (p.isSpectator() || p.isCreative()) continue;
             long near = all.stream().filter(a -> a.distanceTo(p) < 64).count();
-            if (near >= MAX_NEAR || r.nextInt(3) != 0) continue;
+            if (near >= MAX_NEAR || r.nextInt(2) != 0) continue;
             for (int t = 0; t < 12; t++) {
                 double a = r.nextDouble() * Math.PI * 2, dist = 24 + r.nextDouble() * 24;
                 int x = (int) (p.getX() + Math.cos(a) * dist), z = (int) (p.getZ() + Math.sin(a) * dist);
@@ -197,6 +197,12 @@ public final class Level94 {
                 break;
             }
         }
+    }
+
+    /** For tests and the curious: the clock and the music's schedule. */
+    public static String debug(ServerLevel L) {
+        return "clock " + L.getDefaultClockTime() + " night " + isNight(L) + " game " + L.getGameTime() + " nextTune " + nextTune + " wasNight " + wasNight
+                + " built " + Data.get(L).built() + " players " + L.players().size();
     }
 
     public static void clear() {

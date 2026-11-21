@@ -13,7 +13,7 @@
       "destroy_on_use": false
     },
     "minecraft:visual/ambient_light_color": "#0a0a0a",
-    "minecraft:visual/cloud_color": "#f4f0e6",
+    "minecraft:visual/cloud_color": "#ccf4f0e6",
     "minecraft:visual/cloud_height": 190.0,
     "minecraft:visual/fog_color": "#d8e4ee",
     "minecraft:visual/fog_start_distance": 60.0,

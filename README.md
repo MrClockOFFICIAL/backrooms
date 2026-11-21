@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.05.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.06.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
@@ -27,10 +27,11 @@ Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is name
 
 | Version | What changed |
 |---|---|
+| 1.06 | Level 94: a hand-made 1930s town (fountain of Almond Water, milk vans of Almond Milk, siren poles that play a happy tune by day, hills, a floating castle), reached through a rare mint-green door in Level 0. At night the music stops and the Animations come out. Level 0 now has stray furniture: chairs, desks, filing cabinets and lamps, some clipped into walls, sunk into the carpet or knocked over |
 | 1.05 | Momo's head only wobbles a little while she chases you, with the odd small twitch, instead of shaking. Below 25 sanity, Momo's face jumps out at you on your screen now and then, with a scream |
 | 1.04 | Fix: the Lost Compass points to the right crawl hole inside mills in the Fisher Mill dimension |
 | 1.03 | Every custom item is a 3D model, animated (see "Items" below). Loose outlets: one outlet in a thousand trembles; punch it and it bursts, leaving a hole with a momoling crawling out. `/backroomskit` gives 10 Almond Water and 10 steak; operators can loosen an outlet with `/backrooms loosen` |
-| 1.02 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|generator]` finds the nearest level teleporter block |
+| 1.02 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|door\|generator]` finds the nearest level teleporter block |
 | 1.01 | Each level has its own dimension: Level 0 with the poolrooms (built on ahead of you as you walk), the Fisher Mill, and the Potholes. Crawl holes match the wallpaper of the wall they are in. A sewer grate under the flooded basement's water leads to the Potholes. New commands: `/backroomshelp` and `/backrooms` (with `exit`, `where`, `hint`, `sanity`, `go`, `kit` and `generators`). |
 | 1.0 | The jar renamed (it was `backrooms-wallpaper-1.0.0.jar`); everything up to here: Level 0 and its generators, Momo, the poolrooms, The Bacteria, the Fisher Mill and its basements, Momo's den, The Fisher Mill Lifeform, sanity and Almond Water, Level 0's basement, and the Potholes (2048 blocks square, in its own dimension) |
 
@@ -45,6 +46,7 @@ Each level is its own dimension:
 |---|---|---|
 | `backrooms:level0` | Level 0, its basements, and the poolrooms under it | A Backrooms Generator or Full Backrooms Generator used anywhere else builds Level 0 at the same coordinates in this dimension and puts you there; `/backrooms` drops you somewhere random in it |
 | `backrooms:fisher_mill` | The Fisher Mills: each one in its own square, 1024 blocks apart | The crawl hole a Fisher Mill Generator knocks through a wall |
+| `backrooms:level94` | Level 94: a little 1930s town, its hills and the floating castle | The odd mint-green door, found now and then on a wall in Level 0 |
 | `backrooms:potholes` | The Potholes, 2048 blocks square each | A Potholes Generator, or the sewer grate under the water in a mill's flooded basement |
 
 - **Level 0 goes on forever.** When you walk within 48 blocks of the edge of what's built, the next section is built, one every two seconds.
@@ -76,6 +78,38 @@ Every custom item is a small 3D model with moving parts or moving textures:
 
 The models come from `tools/make_item_models.py`.
 
+## Level 94
+
+Level 94 is a large, sunny little town that looks hand-made. Everything is soft and grainy, like felt, clay and painted card on a stop-motion set. While you're there, an old-film grain flickers over the picture at twelve frames a second, with a sepia cast and a dark vignette.
+
+**Getting there.** The only way in is an odd mint-green door with a round porthole window, set into a wall in Level 0. About one section in 40 has one. Walk through it and you come out on the town square. The same door stands on the north side of the square, in a little white arch, and takes you back to where you came in. Operators can use `/backrooms go level94`, and `/backrooms locate door` finds the nearest one.
+
+**The town.** It is built the first time anyone goes in, and takes a few seconds:
+
+- **The square** has a big stone fountain flowing with Almond Water. Wade in, or fill a glass bottle from it for a bottle of Almond Water.
+- **Streets** cross at the square, and a ring road runs round the town. They have sidewalks, stop signs at the corners, and 20 siren poles.
+- **Houses** are tiny two-storey clapboard houses in cream, butter yellow, powder blue, pink, white and mint. They have white trim, shingled gable roofs, brick chimneys, mullioned windows you can see in through, picket fences and paths. Inside is 1930s to 1950s furniture: wingback armchairs, davenport sofas, console radios, rounded refrigerators, dinette tables and fringed lamps that are lit at night.
+- **Vehicles**: 1930s cars in maroon, bottle green, cream, black and blue are parked along the kerbs, along with milk vans. Use a milk van to take a bottle of **Almond Milk**. Each van holds 4 bottles and slowly restocks. Almond Milk clears every effect off you, like milk, and gives +20 sanity.
+- **Round hills** ring the town, mown in rings. They have lollipop trees, a house or two, and a water tower on the tallest.
+- **The floating castle** hangs in the sky north of the square. It has white walls, red roofs and four turrets, and stands on an upside-down cone of mirror.
+
+**Day.** The town is completely safe by day: there are no entities at all. Every 1.5 to 3.5 minutes, the siren poles play a jaunty 1930s tune on a steam calliope, with oom-pah bass, through crackly horn speakers.
+
+**Night** (when the clock is between 13000 and 23000) works like this:
+
+- The siren poles let out one long wail, and the music stops completely.
+- **The Animations** come out. They are old rubber-hose cartoon figures come loose from their film: bendy noodle arms, big white gloves, big shoes, little bowler hats and painted grins. They move in jerky stop-motion "on twos".
+- There are three kinds: **the Grinner**, with a pale face, pie-cut eyes and a huge grin; **the Sack**, a stitched burlap head with button eyes; and **the Inkblot**, all ink with a white mask.
+- They wander and giggle until one sees you. Then it shrieks and comes at you flat out, arms flailing. It hits hard (7 damage, and it slows you) and has 30 health.
+- Up to 4 can be near any one player, and up to 12 can be out at once. They appear out of sight, 24 to 48 blocks away.
+- **At sunrise** they all vanish in a puff of smoke.
+
+Furniture, cars, signs, siren poles and the doors are also in the creative tab. All of it can't be broken in survival, like the rest of the backrooms.
+
+## Level 0's stray furniture
+
+Each Level 0 section has 4 to 14 pieces of furniture left where they don't belong: stacking chairs, office chairs, folding tables, metal office desks, filing cabinets and floor lamps. Against a wall, most are clipped halfway into it at a skew. Out in the open, they stand about, now and then knocked over or sunk into the carpet. They're only placed where they can't block a way through.
+
 ## Low-sanity jumpscares
 
 When your sanity is under 25, Momo's face now and then lunges out at you on your own screen. It cuts to black, then her face (built from her own textures) rushes closer and shakes, with a red pulse, static lines and a scream. It lasts under a second and nothing is really there. At 25 the next one comes after 30 seconds to 2 minutes; near 0, after 15 seconds to 1 minute. It doesn't happen in creative or spectator mode.
@@ -94,7 +128,7 @@ Anyone can use these:
 | `/backrooms` | Noclip: drops you into a random part of Level 0, in its own dimension. If that part isn't built yet, it is built first |
 | `/backrooms exit` | Takes you back to where you came into the backrooms from |
 | `/backrooms where` | Tells you which level you're in. It also gives Level 0's section and theme, and how many sections around you are built. It names the nearest crawl hole, the Potholes manhole, or the crawl hole out of the mill, with its distance and direction. Then your sanity |
-| `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|generator]` | Finds the nearest level teleporter block: crawl holes, sewer grates, manholes, and generator blocks left standing. It says what it is, where it goes, how far and which way, and gives its coordinates; click them to fill in a `/tp`. It also lists the next few. It finds the linked crawl holes, mill sewer grates and Potholes manholes anywhere in your dimension, and any teleporter in the loaded chunks within 256 blocks |
+| `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|door\|generator]` | Finds the nearest level teleporter block: crawl holes, sewer grates, manholes, and generator blocks left standing. It says what it is, where it goes, how far and which way, and gives its coordinates; click them to fill in a `/tp`. It also lists the next few. It finds the linked crawl holes, mill sewer grates and Potholes manholes anywhere in your dimension, and any teleporter in the loaded chunks within 256 blocks |
 | `/backroomskit` | Gives you 10 Almond Water and 10 steak |
 | `/backrooms hint` | A random hint |
 | `/backrooms sanity` | Your sanity, and how you're holding up |
@@ -104,7 +138,7 @@ Operators only:
 | Command | What it does |
 |---|---|
 | `/backrooms sanity set <0-100> [players]` | Sets sanity |
-| `/backrooms go <level0\|poolrooms\|mill\|potholes>` | Takes you straight to that level. `poolrooms` builds a fresh section with the poolrooms opened under it, and `mill` builds a mill if there isn't one yet |
+| `/backrooms go <level0\|poolrooms\|mill\|potholes\|level94>` | Takes you straight to that level. `poolrooms` builds a fresh section with the poolrooms opened under it, and `mill` builds a mill if there isn't one yet |
 | `/backrooms kit` | Almond Water, crackers, Wall Chalk, Ward Candles, Sodium Embers, Stillwater Vials, a Hollow Feather and a Humming Stone |
 | `/backrooms generators` | One of every generator block |
 | `/backrooms loosen` | Makes the outlet you're looking at (or the nearest within 8 blocks) a loose one |
