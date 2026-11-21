@@ -53,6 +53,29 @@ public final class Level94 {
     public static volatile boolean noSpawns, noMusic;
 
     private static long nextTune = -1, tuneEnds;
+    /** The town being built, a little every tick, while anyone's there. */
+    private static Level94Town building;
+    /** Test hook: no building in the background. */
+    public static volatile boolean pauseBuilding;
+
+    /** The town's builder, picking up where it left off. */
+    static Level94Town builder(ServerLevel L) {
+        if (building == null) {
+            building = new Level94Town(L, L.getSeed() ^ 0x94L);
+            building.skipTo(Data.get(L).progress());
+        }
+        return building;
+    }
+
+    /** Test hook: builds the rest of the town now. */
+    public static Level94Town finishBuilding(ServerLevel L) {
+        Level94Town t = builder(L);
+        t.runAll();
+        Data.get(L).setProgress(t.done());
+        for (BlockPos c : t.cellars) Data.get(L).addCellar(c);
+        t.cellars.clear();
+        return t;
+    }
     private static Boolean wasNight;
     /** Test hook: how many tunes have started. */
     public static int tunesPlayed;
@@ -91,12 +114,14 @@ public final class Level94 {
             return false;
         }
         Data d = Data.get(L);
+        Level94Town t = builder(L);
         if (!d.built()) {
             long t0 = System.nanoTime();
-            Level94Town.Town town = Level94Town.build(L, L.getSeed() ^ 0x94L);
-            d.setBuilt(town);
-            BackroomsMod.LOGGER.info("Built Level 94 in {} ms: {} houses, {} cars, {} milk vans, {} siren poles", (System.nanoTime() - t0) / 1_000_000,
-                    town.houses().size(), town.cars(), town.vans(), town.sirens().size());
+            t.runFirst();                                                       // the square and the streets round it, before you arrive
+            d.setBuilt(t.town());
+            d.setProgress(t.done());
+            BackroomsMod.LOGGER.info("Level 94: built the middle of town in {} ms ({} of {} jobs; the rest goes up while you're there)",
+                    (System.nanoTime() - t0) / 1_000_000, t.done(), t.total());
         }
         BlockPos at = d.spawn();
         L.playSound(null, at, SoundEvents.WOODEN_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 1.2f);
@@ -139,6 +164,16 @@ public final class Level94 {
         Data d = Data.get(L);
         if (!d.built()) return;
         long now = L.getGameTime();
+        // the rest of the town goes up while you're here, a little at a time
+        if (!pauseBuilding && d.progress() >= 0 && !(building != null && building.finished())) {
+            Level94Town t = builder(L);
+            if (!t.finished()) {
+                t.run(12_000_000L);
+                for (BlockPos c : t.cellars) d.addCellar(c);
+                t.cellars.clear();
+                if (now % 20 == 0 || t.finished()) d.setProgress(t.done());
+            }
+        }
         boolean night = isNight(L);
         if (wasNight != null && night != wasNight) {
             if (night) dusk(L, d);
@@ -148,7 +183,9 @@ public final class Level94 {
         if (!night) {
             if (nextTune < 0) nextTune = now + 200;
             if (now >= nextTune && !noMusic) {
-                for (BlockPos p : d.sirens()) L.playSound(null, p.above(2), Level94Sounds.SIREN_TUNE, SoundSource.RECORDS, 5.0f, 1.0f);
+                for (BlockPos p : d.sirens())                                   // the poles anyone can hear
+                    if (L.getNearestPlayer(p.getX(), p.getY(), p.getZ(), 120, false) != null)
+                        L.playSound(null, p.above(2), Level94Sounds.SIREN_TUNE, SoundSource.RECORDS, 5.0f, 1.0f);
                 tuneEnds = now + TUNE_LENGTH;
                 nextTune = tuneEnds + TUNE_MIN + L.getRandom().nextInt(TUNE_MAX - TUNE_MIN);
                 tunesPlayed++;
@@ -161,7 +198,9 @@ public final class Level94 {
     /** Nightfall: one long wail from the poles, the music stops, and the Animations start to come out. */
     private static void dusk(ServerLevel L, Data d) {
         for (ServerPlayer p : L.players()) p.connection.send(new net.minecraft.network.protocol.game.ClientboundStopSoundPacket(Level94Sounds.SIREN_TUNE.location(), SoundSource.RECORDS));
-        for (BlockPos p : d.sirens()) L.playSound(null, p.above(2), Level94Sounds.DUSK_SIREN, SoundSource.AMBIENT, 5.0f, 1.0f);
+        for (BlockPos p : d.sirens())
+            if (L.getNearestPlayer(p.getX(), p.getY(), p.getZ(), 160, false) != null)
+                L.playSound(null, p.above(2), Level94Sounds.DUSK_SIREN, SoundSource.AMBIENT, 5.0f, 1.0f);
         for (ServerPlayer p : L.players()) p.sendOverlayMessage(Component.literal("The music stops. Something giggles, far off. Get inside."));
         nextTune = -1;
     }
@@ -206,6 +245,7 @@ public final class Level94 {
     }
 
     public static void clear() {
+        building = null;
         nextTune = -1;
         tuneEnds = 0;
         wasNight = null;
@@ -236,14 +276,15 @@ public final class Level94 {
         }
 
         void setBuilt(Level94Town.Town t) {
+            int prog = progress();
             entries.clear();
             entries.add("built");
+            entries.add("progress|" + prog);
             entries.add(enc("spawn", t.spawn()));
             entries.add(enc("door", t.door()));
             entries.add(enc("fountain", t.fountain()));
             entries.add(enc("castle", t.castle()));
             for (BlockPos p : t.sirens()) entries.add(enc("siren", p));
-            for (BlockPos p : t.cellars()) entries.add(enc("cellar", p));
             if (t.ladderFoot() != null) entries.add(enc("ladder", t.ladderFoot()));
             setDirty();
         }
@@ -280,6 +321,25 @@ public final class Level94 {
         public BlockPos castle() {
             List<BlockPos> s = all("castle");
             return s.isEmpty() ? null : s.getFirst();
+        }
+
+        public int progress() {
+            for (String e : entries) if (e.startsWith("progress|")) return Integer.parseInt(e.substring(9));
+            return 0;
+        }
+
+        void setProgress(int n) {
+            entries.removeIf(e -> e.startsWith("progress|"));
+            entries.add("progress|" + n);
+            setDirty();
+        }
+
+        void addCellar(BlockPos p) {
+            String e = enc("cellar", p);
+            if (!entries.contains(e)) {
+                entries.add(e);
+                setDirty();
+            }
         }
 
         public List<BlockPos> cellars() {

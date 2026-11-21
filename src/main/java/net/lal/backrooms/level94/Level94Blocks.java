@@ -122,7 +122,7 @@ public final class Level94Blocks {
     }
 
     private static Block car(String colour) {
-        return register("l94_car_" + colour, p -> new DecorBlock(p, 2, 0, 0, 14, 16, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+        return register("l94_car_" + colour, VehicleBlock.Car::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     }
 
     private static Block furniture(String name, double h) {

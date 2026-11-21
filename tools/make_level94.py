@@ -527,8 +527,7 @@ def car_els(body):
     return e
 
 
-for k, (nm, cell) in enumerate(carc.items()):
-    facing_block(f"l94_car_{nm}", f"Old Car ({nm.title()})", car_els(cell), 0.35)
+# (the cars and the milk van are full size now: see make_level94_vehicles.py)
 
 
 # --- the milk van: a tall rounded box with Almond Milk painted on the side, crates of bottles in the back
@@ -545,7 +544,7 @@ def van_els():
     return e
 
 
-facing_block("l94_milk_van", "Milk Van", van_els(), 0.35)
+
 
 # --- the fountain's spout: a little fluted finial, with Almond Water spilling from it
 facing_block("l94_fountain_spout", "Fountain Spout", [box((6, 0, 6), (10, 8, 10), fountain_c), box((4.5, 8, 4.5), (11.5, 9.5, 11.5), fountain_c),

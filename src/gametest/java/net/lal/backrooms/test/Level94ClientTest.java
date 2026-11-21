@@ -108,6 +108,11 @@ public class Level94ClientTest implements FabricClientGameTest {
                 d.useWithoutItem(L0(s), p, new BlockHitResult(Vec3.atCenterOf(L.oddDoor), out, L.oddDoor, false));
                 check(p.level().dimension() == Level94.KEY, "the door didn't go to Level 94: " + p.level().dimension());
                 ServerLevel L94 = L94(s);
+                long t0 = System.nanoTime();
+                var town = Level94.finishBuilding(L94);                            // (normally the rest goes up over the next minute or so)
+                System.out.printf(Locale.ROOT, "[l94-test] built the whole town (%d jobs) in %.1f s: %d houses, %d cars, %d milk vans%n",
+                        town.total(), (System.nanoTime() - t0) / 1e9, town.houseCount, town.cars, town.vans);
+                check(town.houseCount >= 200 && town.cars >= 40 && town.vans >= 8, "a small town");
                 Level94.Data data = Level94.Data.get(L94);
                 check(data.built(), "Level 94 not built");
                 check(data.sirens().size() >= 10, "only " + data.sirens().size() + " siren poles");

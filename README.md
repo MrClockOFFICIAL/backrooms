@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.07.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.08.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
@@ -27,6 +27,7 @@ Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is name
 
 | Version | What changed |
 |---|---|
+| 1.08 | Level 94 is much bigger: a whole town about 480 blocks across (a grid of streets, hundreds of houses, parks with hills), in a wide ring of hills, 800 blocks across in all. It is built a bit at a time while you're there. Cars and milk vans are full size: cars are 2 x 5 blocks, vans 2 x 6 |
 | 1.07 | Level 94: rooms and fixtures inside the houses (parlour, kitchen, bedroom, bathroom), root cellars dug into the hills, the castle's throne room and great hall (library, armoury) with a rope ladder up to it, and new items (Tin Whistle, Film Splicer, Clay Mallet, Picnic Basket, Pocket Sunbeam) in hutches, drawers, cellars and coffers. The Potholes: ambience, and dust storms every few minutes that kill you in seconds unless you're down a deep pothole or inside an obelisk |
 | 1.06 | Level 94: a hand-made 1930s town (fountain of Almond Water, milk vans of Almond Milk, siren poles that play a happy tune by day, hills, a floating castle), reached through a rare mint-green door in Level 0. At night the music stops and the Animations come out. Level 0 now has stray furniture: chairs, desks, filing cabinets and lamps, some clipped into walls, sunk into the carpet or knocked over |
 | 1.05 | Momo's head only wobbles a little while she chases you, with the odd small twitch, instead of shaking. Below 25 sanity, Momo's face jumps out at you on your screen now and then, with a scream |
@@ -108,12 +109,23 @@ Level 94 is a large, sunny little town that looks hand-made. Everything is soft 
 
 **Getting there.** The only way in is an odd mint-green door with a round porthole window, set into a wall in Level 0. About one section in 40 has one. Walk through it and you come out on the town square. The same door stands on the north side of the square, in a little white arch, and takes you back to where you came in. Operators can use `/backrooms go level94`, and `/backrooms locate door` finds the nearest one.
 
-**The town.** It is built the first time anyone goes in, and takes a few seconds:
+**The town.** Level 94 is about 800 blocks across:
+
+- The town itself is about 480 blocks across: a grid of streets 60 blocks apart, eight blocks each way, with hundreds of houses facing the streets.
+- About one block in six is a park: a mown hill and trees.
+- All round the town is a wide ring of more than 40 rounded hills.
+- The middle of town, within about 140 blocks of the square, is built the first time anyone goes in, which takes a few seconds.
+- The rest goes up a bit at a time while anyone is there, about a minute or two for all of it, nearest first. If the server stops partway, it carries on from where it left off.
+
+What's in it:
 
 - **The square** has a big stone fountain flowing with Almond Water. Wade in, or fill a glass bottle from it for a bottle of Almond Water.
-- **Streets** cross at the square, and a ring road runs round the town. They have sidewalks, stop signs at the corners, and 20 siren poles.
+- **Streets** have sidewalks, stop signs at every crossing, and a siren pole at every other crossing.
 - **Houses** are tiny two-storey clapboard houses in cream, butter yellow, powder blue, pink, white and mint. They have white trim, shingled gable roofs, brick chimneys, mullioned windows you can see in through, picket fences and paths. Inside is 1930s to 1950s furniture: wingback armchairs, davenport sofas, console radios, rounded refrigerators, dinette tables and fringed lamps that are lit at night.
-- **Vehicles**: 1930s cars in maroon, bottle green, cream, black and blue are parked along the kerbs, along with milk vans. Use a milk van to take a bottle of **Almond Milk**. Each van holds 4 bottles and slowly restocks. Almond Milk clears every effect off you, like milk, and gives +20 sanity.
+- **Vehicles** are full size and parked along the kerbs.
+  - 1930s sedans are 2 blocks wide, 5 long and about 1.7 tall, in maroon, bottle green, cream, black and blue. Each has a long hood, a chrome grille and headlamps, sweeping fenders, running boards, whitewall tyres and a spare on the back.
+  - Milk vans are 2 wide, 6 long and 2 tall, with Almond Milk painted on the sides and crates of bottles in the open back. Use any part of a van to take a bottle of **Almond Milk**. Each van holds 4 bottles and slowly restocks. Almond Milk clears every effect off you, like milk, and gives +20 sanity.
+  - Placed from the creative tab, a car or van fills its whole size if there's room.
 - **Round hills** ring the town, mown in rings. They have lollipop trees, a house or two, and a water tower on the tallest.
 - **The floating castle** hangs in the sky north of the square. It has white walls, red roofs and four turrets, and stands on an upside-down cone of mirror.
 
