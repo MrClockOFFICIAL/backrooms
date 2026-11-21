@@ -31,7 +31,7 @@ Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is name
 | 1.05 | Momo's head only wobbles a little while she chases you, with the odd small twitch, instead of shaking. Below 25 sanity, Momo's face jumps out at you on your screen now and then, with a scream |
 | 1.04 | Fix: the Lost Compass points to the right crawl hole inside mills in the Fisher Mill dimension |
 | 1.03 | Every custom item is a 3D model, animated (see "Items" below). Loose outlets: one outlet in a thousand trembles; punch it and it bursts, leaving a hole with a momoling crawling out. `/backroomskit` gives 10 Almond Water and 10 steak; operators can loosen an outlet with `/backrooms loosen` |
-| 1.02 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|door\|generator]` finds the nearest level teleporter block |
+| 1.02 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|generator]` finds the nearest level teleporter block |
 | 1.01 | Each level has its own dimension: Level 0 with the poolrooms (built on ahead of you as you walk), the Fisher Mill, and the Potholes. Crawl holes match the wallpaper of the wall they are in. A sewer grate under the flooded basement's water leads to the Potholes. New commands: `/backroomshelp` and `/backrooms` (with `exit`, `where`, `hint`, `sanity`, `go`, `kit` and `generators`). |
 | 1.0 | The jar renamed (it was `backrooms-wallpaper-1.0.0.jar`); everything up to here: Level 0 and its generators, Momo, the poolrooms, The Bacteria, the Fisher Mill and its basements, Momo's den, The Fisher Mill Lifeform, sanity and Almond Water, Level 0's basement, and the Potholes (2048 blocks square, in its own dimension) |
 
