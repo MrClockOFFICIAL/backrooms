@@ -28,14 +28,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES }
 
-    private static Loop level0, pools, mill, den;
+    private static Loop level0, pools, mill, den, potholes;
     private static Place place = Place.NONE;
     private static int checkTimer, oneShotTimer = 200;
     /** The mill's one-off sounds, each on its own clock: creaks now and then, a bang less often, the creepy ones rarely. */
     private static int creakTimer = 200, bangTimer = 900, creepyTimer = 3000;
     /** Momo's den's, likewise: the hoard shifting, drips, the shelving, a music box, humming, a breath behind you. */
+    /** The Potholes', likewise: gusts, far-off clangs, a sputtering lamp, distant rumbles. */
+    private static int gustTimer = 200, clangTimer = 600, buzzTimer = 400, rumbleTimer = 1200;
     private static int rustleTimer = 120, dripTimer = 60, denCreakTimer = 300, musicTimer = 600, humTimer = 1800, breathTimer = 2400;
 
     private LevelAmbience() {}
@@ -48,7 +50,7 @@ public final class LevelAmbience {
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) {
             place = Place.NONE;
-            level0 = pools = mill = den = null;
+            level0 = pools = mill = den = potholes = null;
             return;
         }
         if (--checkTimer <= 0) {
@@ -59,6 +61,16 @@ public final class LevelAmbience {
         pools = keep(mc, pools, LevelSounds.POOLROOMS_LOOP, place == Place.POOLROOMS, 0.75f);
         mill = keep(mc, mill, LevelSounds.MILL_LOOP, place == Place.MILL, 0.6f);
         den = keep(mc, den, LevelSounds.DEN_LOOP, place == Place.DEN, 0.75f);
+        potholes = keep(mc, potholes, LevelSounds.POTHOLES_LOOP, place == Place.POTHOLES, 0.6f);
+
+        if (place == Place.POTHOLES) {
+            RandomSource r = p.getRandom();
+            if (--gustTimer <= 0) { gustTimer = 300 + r.nextInt(500); distant(mc, LevelSounds.POTHOLES_GUST, r, 8, 24); }         // every 15-40 s
+            if (--clangTimer <= 0) { clangTimer = 900 + r.nextInt(1500); distant(mc, LevelSounds.POTHOLES_CLANG, r, 20, 40); }    // every 45 s-2 min
+            if (--buzzTimer <= 0) { buzzTimer = 500 + r.nextInt(900); distant(mc, LevelSounds.POTHOLES_BUZZ, r, 6, 16); }         // every 25-70 s
+            if (--rumbleTimer <= 0) { rumbleTimer = 1500 + r.nextInt(2400); distant(mc, LevelSounds.POTHOLES_RUMBLE, r, 20, 40); } // every 1-3 min
+            return;
+        }
 
         if (place == Place.DEN) {
             RandomSource r = p.getRandom();
@@ -122,6 +134,7 @@ public final class LevelAmbience {
 
     /** Looks below and above the player for the blocks each level is made of. */
     static Place detect(Level level, BlockPos at) {
+        if (level.dimension() == net.lal.backrooms.potholes.PotholesData.DIMENSION) return Place.POTHOLES;
         // standing on backrooms carpet is Level 0, even right above the poolrooms
         if (isLevel0Floor(level, at)) return Place.LEVEL0;
         if (isDen(level, at)) return Place.DEN;
@@ -178,10 +191,10 @@ public final class LevelAmbience {
     }
 
     /** A looping, non-positional ambience track that fades toward a target volume. */
-    static final class Loop extends AbstractTickableSoundInstance {
-        float target;
+    public static final class Loop extends AbstractTickableSoundInstance {
+        public float target;
 
-        Loop(SoundEvent event, float target) {
+        public Loop(SoundEvent event, float target) {
             super(event, SoundSource.AMBIENT, SoundInstance.createUnseededRandom());
             this.target = target;
             this.volume = 0.01f;

@@ -1177,5 +1177,82 @@
     "attenuation_distance": 16
    }
   ]
+ },
+ "ambient.backrooms.potholes": {
+  "subtitle": "subtitles.backrooms.potholes.loop",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/potholes_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.potholes.gust": {
+  "subtitle": "subtitles.backrooms.potholes.gust",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/potholes_gust1"
+   },
+   {
+    "name": "backrooms:ambience/potholes_gust2"
+   },
+   {
+    "name": "backrooms:ambience/potholes_gust3"
+   }
+  ]
+ },
+ "ambient.backrooms.potholes.clang": {
+  "subtitle": "subtitles.backrooms.potholes.clang",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/potholes_clang1"
+   },
+   {
+    "name": "backrooms:ambience/potholes_clang2"
+   },
+   {
+    "name": "backrooms:ambience/potholes_clang3"
+   }
+  ]
+ },
+ "ambient.backrooms.potholes.buzz": {
+  "subtitle": "subtitles.backrooms.potholes.buzz",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/potholes_buzz1"
+   },
+   {
+    "name": "backrooms:ambience/potholes_buzz2"
+   }
+  ]
+ },
+ "ambient.backrooms.potholes.rumble": {
+  "subtitle": "subtitles.backrooms.potholes.rumble",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/potholes_rumble1"
+   },
+   {
+    "name": "backrooms:ambience/potholes_rumble2"
+   }
+  ]
+ },
+ "ambient.backrooms.potholes.storm_warning": {
+  "subtitle": "subtitles.backrooms.potholes.storm_warning",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/storm_warning",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.potholes.storm": {
+  "subtitle": "subtitles.backrooms.potholes.storm",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/storm",
+    "stream": true
+   }
+  ]
  }
 }

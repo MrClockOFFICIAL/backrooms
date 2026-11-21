@@ -243,6 +243,8 @@ public final class Level94 {
             entries.add(enc("fountain", t.fountain()));
             entries.add(enc("castle", t.castle()));
             for (BlockPos p : t.sirens()) entries.add(enc("siren", p));
+            for (BlockPos p : t.cellars()) entries.add(enc("cellar", p));
+            if (t.ladderFoot() != null) entries.add(enc("ladder", t.ladderFoot()));
             setDirty();
         }
 
@@ -277,6 +279,15 @@ public final class Level94 {
 
         public BlockPos castle() {
             List<BlockPos> s = all("castle");
+            return s.isEmpty() ? null : s.getFirst();
+        }
+
+        public List<BlockPos> cellars() {
+            return all("cellar");
+        }
+
+        public BlockPos ladderFoot() {
+            List<BlockPos> s = all("ladder");
             return s.isEmpty() ? null : s.getFirst();
         }
 

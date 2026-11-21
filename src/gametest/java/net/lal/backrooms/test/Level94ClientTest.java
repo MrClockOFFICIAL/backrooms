@@ -162,6 +162,67 @@ public class Level94ClientTest implements FabricClientGameTest {
                 view(ctx, sp, server, Vec3.atBottomCenterOf(stand).add(0, 0.2, 0), Vec3.atCenterOf(inside), "l94_house_inside");
             }
 
+            // 2b. the insides: rooms and fixtures in the houses, cellars in the hills, the castle's rooms, the rope ladder up
+            int[] fx = server.computeOnServer(s -> {
+                int[] n = new int[8];
+                for (BlockPos q : BlockPos.betweenClosed(-60, G, -60, 60, G + 6, 60)) {
+                    BlockState st = L94(s).getBlockState(q);
+                    if (st.is(Level94Blocks.STOVE)) n[0]++;
+                    if (st.is(Level94Blocks.FIREPLACE)) n[1]++;
+                    if (st.is(Level94Blocks.BED)) n[2]++;
+                    if (st.is(Level94Blocks.BATHTUB)) n[3]++;
+                    if (st.is(Level94Blocks.CUPBOARD) || st.is(Level94Blocks.DRESSER)) n[4]++;
+                    if (st.is(net.minecraft.world.level.block.Blocks.LADDER)) n[5]++;
+                }
+                return n;
+            });
+            System.out.printf(Locale.ROOT, "[l94-test] houses' insides: %d ranges, %d fireplaces, %d beds, %d tubs, %d hutches/dressers, %d ladder rungs%n",
+                    fx[0], fx[1], fx[2], fx[3], fx[4], fx[5]);
+            check(fx[0] >= 10 && fx[1] >= 10 && fx[2] >= 10 && fx[3] >= 10 && fx[4] >= 20 && fx[5] >= 50, "houses' insides missing");
+            List<BlockPos> cellars = server.computeOnServer(s -> Level94.Data.get(L94(s)).cellars());
+            BlockPos ladderFoot = server.computeOnServer(s -> Level94.Data.get(L94(s)).ladderFoot());
+            System.out.println("[l94-test] cellars at " + cellars + "; rope ladder down at " + ladderFoot);
+            check(!cellars.isEmpty(), "no cellars in the hills");
+            check(ladderFoot != null, "no rope ladder");
+            server.runOnServer(s -> {
+                ServerLevel LL = L94(s);
+                BlockState lad = LL.getBlockState(ladderFoot);
+                check(lad.is(Level94Blocks.ROPE_LADDER) && lad.is(net.minecraft.tags.BlockTags.CLIMBABLE), "the rope ladder isn't climbable: " + lad);
+                int rungs = 0;
+                for (int y = ladderFoot.getY(); y < 200; y++) if (LL.getBlockState(ladderFoot.atY(y)).is(Level94Blocks.ROPE_LADDER)) rungs++;
+                BlockPos c = Level94.Data.get(LL).castle();
+                check(rungs > 70, "the rope ladder doesn't reach: " + rungs);
+                check(LL.getBlockState(c.offset(0, 0, -4)).is(Level94Blocks.THRONE), "no throne in the castle");
+                int coffers = 0;
+                for (BlockPos q : BlockPos.betweenClosed(c.offset(-5, 0, -5), c.offset(5, 12, 5))) if (LL.getBlockState(q).is(Level94Blocks.COFFER)) coffers++;
+                check(coffers >= 2, "no coffers in the castle");
+            });
+            // photos of the insides
+            room(ctx, sp, server, Level94Blocks.STOVE, "l94_room_kitchen");
+            room(ctx, sp, server, Level94Blocks.FIREPLACE, "l94_room_parlour");
+            room(ctx, sp, server, Level94Blocks.BED, "l94_room_bedroom");
+            room(ctx, sp, server, Level94Blocks.BATHTUB, "l94_room_bathroom");
+            room(ctx, sp, server, Level94Blocks.PRESERVES_SHELF, "l94_room_cellar");
+            BlockPos cel = cellars.getFirst();
+            view(ctx, sp, server, Vec3.atBottomCenterOf(cel).add(0, 0.2, 0).add(Vec3.atLowerCornerOf(towardOrigin(cel)).scale(-4)), Vec3.atCenterOf(cel).add(0, 1, 0), "l94_cellar_entrance");
+            view(ctx, sp, server, Vec3.atBottomCenterOf(castle).add(0, 0.1, 4), Vec3.atCenterOf(castle).add(0, 1, -4), "l94_castle_throne_room");
+            view(ctx, sp, server, Vec3.atBottomCenterOf(castle).add(3, 8.1, 3), Vec3.atCenterOf(castle).add(-2, 8.5, -2), "l94_castle_great_hall");
+            view(ctx, sp, server, Vec3.atBottomCenterOf(ladderFoot).add(3, 0, 6), Vec3.atCenterOf(ladderFoot).add(0, 40, 0), "l94_rope_ladder");
+            // loot: a cellar's preserves, a castle coffer
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                ServerLevel LL = L94(s);
+                BlockPos c = Level94.Data.get(LL).castle();
+                for (BlockPos q : BlockPos.betweenClosed(c.offset(-5, 0, -5), c.offset(5, 12, 5)))
+                    if (LL.getBlockState(q).is(Level94Blocks.COFFER)) {
+                        LL.getBlockState(q).useWithoutItem(LL, p, new BlockHitResult(Vec3.atCenterOf(q), Direction.UP, q, false));
+                        check(LL.getBlockState(q).getValue(net.lal.backrooms.level94.LootFixtureBlock.OPENED), "the coffer didn't open");
+                        break;
+                    }
+                check(p.getInventory().countItem(net.lal.backrooms.level94.Level94Items.POCKET_SUNBEAM) >= 1, "no Pocket Sunbeam from the coffer");
+                check(p.getInventory().countItem(net.lal.backrooms.level94.Level94Items.TIN_WHISTLE) >= 1, "no Tin Whistle from the coffer");
+            });
+
             // 3. a bottle of Almond Milk from a milk van; Almond Water from the fountain
             BlockPos van = server.computeOnServer(s -> {
                 for (BlockPos q : BlockPos.betweenClosed(-80, G, -80, 80, G, 80)) if (L94(s).getBlockState(q).is(Level94Blocks.MILK_VAN)) return q.immutable();
@@ -238,6 +299,31 @@ public class Level94ClientTest implements FabricClientGameTest {
             }
             check(chased, "the Animation never came after you");
 
+            // 5b. the tools: the whistle freezes them, the splicer cuts one out, the sunbeam clears them away
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                ServerLevel LL = L94(s);
+                LL.getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(300)).forEach(a -> a.discard());
+                for (int k = 0; k < 3; k++) {
+                    AnimationEntity a = Level94Entities.ANIMATION.create(LL, EntitySpawnReason.COMMAND);
+                    a.snapTo(p.getX() + 3 + k, p.getY(), p.getZ() - 4, 0, 0);
+                    LL.addFreshEntity(a);
+                }
+                new ItemStack(net.lal.backrooms.level94.Level94Items.TIN_WHISTLE).use(LL, p, InteractionHand.MAIN_HAND);
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.lal.backrooms.level94.Level94Items.TIN_WHISTLE));
+                p.getMainHandItem().use(LL, p, InteractionHand.MAIN_HAND);
+                List<AnimationEntity> them = LL.getEntitiesOfClass(AnimationEntity.class, new AABB(p.blockPosition()).inflate(30));
+                check(them.size() == 3 && them.stream().allMatch(AnimationEntity::isFrozen), "the whistle didn't freeze them");
+                ItemStack splicer = new ItemStack(net.lal.backrooms.level94.Level94Items.FILM_SPLICER);
+                p.setItemInHand(InteractionHand.MAIN_HAND, splicer);
+                splicer.getItem().interactLivingEntity(splicer, p, them.getFirst(), InteractionHand.MAIN_HAND);
+                check(them.getFirst().isRemoved() && splicer.getDamageValue() == 1, "the splicer didn't cut it out");
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.lal.backrooms.level94.Level94Items.POCKET_SUNBEAM));
+                p.getMainHandItem().use(LL, p, InteractionHand.MAIN_HAND);
+                check(LL.getEntitiesOfClass(AnimationEntity.class, new AABB(p.blockPosition()).inflate(30)).isEmpty(), "the sunbeam didn't clear them");
+                System.out.println("[l94-test] whistle froze 3; splicer cut 1; sunbeam cleared the rest");
+            });
+
             // 6. sunrise: they're gone
             server.runCommand("time set 1000");
             ctx.waitTicks(30);
@@ -265,6 +351,33 @@ public class Level94ClientTest implements FabricClientGameTest {
             });
             System.out.println("[l94-test] level 94 OK");
         }
+    }
+
+    /** A photo of the room with the nearest one of these in it, from inside, a couple of blocks off it. */
+    private static void room(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, net.minecraft.world.level.block.Block b, String name) {
+        Vec3[] cam = server.computeOnServer(s -> {
+            ServerLevel L = L94(s);
+            for (BlockPos q : BlockPos.betweenClosed(-130, Level94Town.GROUND - 2, -130, 130, Level94Town.GROUND + 40, 130)) {
+                if (!L.getBlockState(q).is(b)) continue;
+                Direction f = L.getBlockState(q).getValue(net.lal.backrooms.level94.DecorBlock.FACING);
+                for (int k = 3; k >= 1; k--)
+                    for (int side = 0; side <= 1; side++) {
+                        BlockPos e = q.relative(f, k).relative(f.getClockWise(), side);
+                        if (L.getBlockState(e).isAir() && L.getBlockState(e.above()).isAir() || L.getBlockState(e).is(Level94Blocks.RUG) && L.getBlockState(e.above()).isAir())
+                            return new Vec3[]{Vec3.atBottomCenterOf(e).add(0, L.getBlockState(e).is(Level94Blocks.RUG) ? 0.1 : 0, 0), Vec3.atCenterOf(q)};
+                    }
+            }
+            return null;
+        });
+        if (cam == null) {
+            System.out.println("[l94-test] nowhere to photograph " + name + " from");
+            return;
+        }
+        view(ctx, sp, server, cam[0], cam[1], name);
+    }
+
+    private static BlockPos towardOrigin(BlockPos p) {
+        return Math.abs(p.getX()) > Math.abs(p.getZ()) ? new BlockPos(-Integer.signum(p.getX()), 0, 0) : new BlockPos(0, 0, -Integer.signum(p.getZ()));
     }
 
     private static void view(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, Vec3 eye, Vec3 at, String name) {

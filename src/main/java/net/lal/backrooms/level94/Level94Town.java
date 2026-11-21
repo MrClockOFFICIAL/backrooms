@@ -46,7 +46,8 @@ public final class Level94Town {
     private static final int FLAGS = Block.UPDATE_CLIENTS;
 
     /** What got built where. */
-    public record Town(BlockPos spawn, BlockPos door, BlockPos fountain, List<BlockPos> sirens, List<BlockPos> houses, BlockPos castle, int cars, int vans) {}
+    public record Town(BlockPos spawn, BlockPos door, BlockPos fountain, List<BlockPos> sirens, List<BlockPos> houses, BlockPos castle, int cars, int vans,
+                       List<BlockPos> cellars, BlockPos ladderFoot) {}
 
     private final ServerLevel level;
     private final RandomSource r;
@@ -86,7 +87,7 @@ public final class Level94Town {
         streetFurniture();
         BlockPos castle = castle(0, 150, -78);
         BlockPos spawn = door.south(3);
-        return new Town(spawn, door, fountain, List.copyOf(sirens), List.copyOf(houses), castle, cars, vans);
+        return new Town(spawn, door, fountain, List.copyOf(sirens), List.copyOf(houses), castle, cars, vans, List.copyOf(cellars), ladderFoot);
     }
 
     // ------------------------------------------------------------------ the lawns: mown in stripes
@@ -146,7 +147,61 @@ public final class Level94Town {
                 }
                 house(ox, top, oz, 7, 7, Direction.SOUTH, false);
             } else tree(h.x + r.nextInt(5) - 2, top, h.z + r.nextInt(5) - 2, 4 + r.nextInt(2));
+            if (h.h >= 14 && h.rad >= 22) cellar(h);
         }
+    }
+
+    /** Test hook / for the curious: where the cellars' doors are. */
+    private final List<BlockPos> cellars = new ArrayList<>();
+
+    /**
+     * A root cellar dug into a hill: a timbered tunnel in from the side facing the town, to a plank
+     * room in the hill's heart, lit by hanging lanterns, with barrels, shelves of preserves, a
+     * workbench with tools on it, and a rug.
+     */
+    private void cellar(Hill h) {
+        int cx = h.x, cz = h.z, y = GROUND;
+        BlockState planks = Blocks.SPRUCE_PLANKS.defaultBlockState(), log = LOG.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        // the room: 9 x 9 outside, 4 high inside
+        for (int dx = -4; dx <= 4; dx++)
+            for (int dz = -4; dz <= 4; dz++)
+                for (int dy = -1; dy <= 4; dy++) {
+                    boolean shell = Math.abs(dx) == 4 || Math.abs(dz) == 4 || dy == -1 || dy == 4;
+                    boolean post = Math.abs(dx) == 4 && Math.abs(dz) == 4;
+                    set(cx + dx, y + dy, cz + dz, post ? log : shell ? planks : air);
+                }
+        // the tunnel out, toward the town
+        Direction out = Math.abs(cx) > Math.abs(cz) ? (cx > 0 ? Direction.WEST : Direction.EAST) : (cz > 0 ? Direction.NORTH : Direction.SOUTH);
+        Direction side = out.getClockWise();
+        BlockPos p = new BlockPos(cx, y, cz).relative(out, 4);
+        for (int k = 0; k < 60; k++) {
+            boolean outside = hillHeight(p.getX(), p.getZ()) < 3;
+            for (int s2 = -1; s2 <= 1; s2++)
+                for (int dy = -1; dy <= 3; dy++) {
+                    BlockPos q = p.relative(side, s2).above(dy);
+                    boolean inside = s2 == 0 && dy >= 0 && dy <= 1;
+                    if (outside && !inside && dy >= 0) continue;
+                    set(q, inside ? air : (k % 4 == 0 && s2 != 0 && dy < 3) || (k % 4 == 0 && dy == 2) ? log : planks);
+                }
+            if (outside) {
+                set(p.below(), Level94Blocks.SIDEWALK.defaultBlockState());
+                cellars.add(p.immutable());
+                break;
+            }
+            if (k % 6 == 3) set(p.above(1), LANTERN.defaultBlockState().setValue(DecorBlock.FACING, out));
+            p = p.relative(out);
+        }
+        // inside
+        Direction in = out.getOpposite();
+        BlockPos c = new BlockPos(cx, y, cz);
+        for (int dz = -3; dz <= 3; dz += 2) place(c.relative(in, 3).relative(side, dz), r.nextBoolean() ? PRESERVES_SHELF : BARREL, out);
+        place(c.relative(side, 3), WORKBENCH, side.getOpposite());
+        place(c.relative(side, 3).relative(in, -1), BARREL, side.getOpposite());
+        place(c.relative(side, -3), PRESERVES_SHELF, side);
+        place(c.relative(side, -3).relative(in, 1), BARREL, side);
+        place(c, RUG, out);
+        set(c.above(3), LANTERN.defaultBlockState().setValue(DecorBlock.FACING, out));
+        set(c.relative(in, 2).above(3), LANTERN.defaultBlockState().setValue(DecorBlock.FACING, out));
     }
 
     private void waterTower(int cx, int y0, int cz) {
@@ -360,24 +415,7 @@ public final class Level94Town {
         // a brick chimney
         int cx = ridgeX ? x1 - 1 : x0 + 1, cz = ridgeX ? z0 + 1 : z1 - 1;
         for (int yy = top + 1; yy <= top + span / 2 + 3; yy++) set(cx, yy, cz, BRICK.defaultBlockState());
-        // furniture: a few 1930s-50s pieces inside, against the walls
-        List<Block> pieces = new ArrayList<>(FURNITURE);
-        java.util.Collections.shuffle(pieces, new java.util.Random(r.nextLong()));
-        int placed = 0;
-        for (int t = 0; t < 30 && placed < 4; t++) {
-            int x = x0 + 1 + r.nextInt(wx - 2), z = z0 + 1 + r.nextInt(wz - 2);
-            BlockPos p = new BlockPos(x, y, z);
-            if (!level.getBlockState(p).isAir() || p.distManhattan(doorway) < 3 || p.equals(swing)) continue;
-            Direction toward = null;                                            // its back to the nearest wall, facing into the room
-            if (x == x0 + 1) toward = Direction.EAST;
-            else if (x == x1 - 1) toward = Direction.WEST;
-            else if (z == z0 + 1) toward = Direction.SOUTH;
-            else if (z == z1 - 1) toward = Direction.NORTH;
-            Block piece = pieces.get(placed % pieces.size());
-            if (toward == null && piece != ROUND_TABLE) continue;
-            set(p, piece.defaultBlockState().setValue(DecorBlock.FACING, toward == null ? Direction.NORTH : toward));
-            placed++;
-        }
+        interior(x0, y, z0, wx, wz, face);
         if (yard) {
             // a picket fence along the front of the yard, with a gap for the path; the path itself
             BlockPos out = doorway.relative(face);
@@ -396,6 +434,78 @@ public final class Level94Town {
             }
         }
         houses.add(new BlockPos(x0, y, z0));
+    }
+
+    /**
+     * The rooms of a little house. Downstairs, a parlour at the front (a fireplace, an armchair or
+     * sofa, a radio or piano, a rug, a picture and a clock on the walls, a lamp hanging from the
+     * ceiling) and the kitchen at the back (range, sink, hutch, refrigerator, a dinette table),
+     * through a doorway in a plank partition. A ladder in the parlour's back corner goes up through
+     * a hatch to a bedroom at the front (a quilted bed, a nightstand with its lamp, a chest of
+     * drawers) and a bathroom at the back (a clawfoot tub, a pedestal sink, a toilet).
+     */
+    private void interior(int x0, int y, int z0, int wx, int wz, Direction face) {
+        int W = face.getAxis() == Direction.Axis.Z ? wx : wz, D = face.getAxis() == Direction.Axis.Z ? wz : wx;
+        Direction right = face.getClockWise(), back = face.getOpposite(), left = right.getOpposite();
+        BlockPos origin = switch (face) {                                       // (u, v) = (0, 0): the front wall's left end, from inside
+            case NORTH -> new BlockPos(x0, y, z0);
+            case SOUTH -> new BlockPos(x0 + wx - 1, y, z0 + wz - 1);
+            case WEST -> new BlockPos(x0, y, z0 + wz - 1);
+            default -> new BlockPos(x0 + wx - 1, y, z0);
+        };
+        java.util.function.BiFunction<Integer, Integer, BlockPos> at = (u, v) -> origin.relative(right, u).relative(back, v);
+        int pv = D / 2, mid = W / 2;
+        BlockState planks = Blocks.SPRUCE_PLANKS.defaultBlockState();
+        // the partitions, downstairs and up, each with a doorway in the middle
+        for (int u = 1; u <= W - 2; u++)
+            for (int dy : new int[]{0, 1, 2, 3, 5, 6, 7}) {
+                BlockPos q = at.apply(u, pv).above(dy);
+                boolean door = u == mid && (dy == 0 || dy == 1 || dy == 5 || dy == 6);
+                set(q, door ? Blocks.AIR.defaultBlockState() : planks);
+            }
+        java.util.function.Function<Block, BlockState> f = b -> b.defaultBlockState();
+        // the ladder up, in the parlour's back left corner, through a hatch
+        BlockPos lad = at.apply(1, pv - 1);
+        for (int dy = 0; dy <= 5; dy++)
+            set(lad.above(dy), Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, right));
+        // ---- the parlour
+        place(at.apply(W - 2, 1), FIREPLACE, left);
+        place(at.apply(W - 2, pv - 1), r.nextBoolean() ? PIANO : RADIO, left);
+        place(at.apply(1, 1), r.nextBoolean() ? ARMCHAIR : STANDING_LAMP, right);
+        if (W >= 8) place(at.apply(2, 1), ARMCHAIR, back);
+        place(at.apply(mid, Math.max(1, pv - 1)), RUG, face);
+        wall(at.apply(1, 1).above(2), left, PICTURE, right);
+        wall(at.apply(mid, pv - 1).above(2), back, WALL_CLOCK, face);
+        set(at.apply(mid, Math.max(1, pv / 2)).above(3), f.apply(CEILING_LAMP).setValue(DecorBlock.FACING, face));
+        // ---- the kitchen, along the back wall
+        int kv = D - 2;
+        Block[] kit = {STOVE, SINK_COUNTER, CUPBOARD, ICEBOX};
+        for (int k = 0; k < kit.length && 1 + k <= W - 2; k++) place(at.apply(1 + k, kv), kit[k], face);
+        if (kv - 1 > pv) place(at.apply(W - 2, kv - 1), ROUND_TABLE, face);
+        set(at.apply(mid, kv).above(3), f.apply(CEILING_LAMP).setValue(DecorBlock.FACING, face));
+        // ---- upstairs
+        int y2 = 5;
+        place(at.apply(W - 2, 1).above(y2), BED, face);                          // foot to the front, head against the partition
+        place(at.apply(W - 3, pv - 1).above(y2), NIGHTSTAND, face);
+        place(at.apply(2, 1).above(y2), DRESSER, back);
+        place(at.apply(mid, 1).above(y2), RUG, face);
+        wall(at.apply(2, 1).above(y2 + 1), face, PICTURE, back);
+        place(at.apply(1, kv).above(y2), BATHTUB, right);                        // along the back wall
+        place(at.apply(W - 2, kv).above(y2), TOILET, face);
+        place(at.apply(W - 2, pv + 1).above(y2), PEDESTAL_SINK, left);
+    }
+
+    /** A piece of furniture, if the spot's free (or just a rug or lamp). */
+    private void place(BlockPos p, Block b, Direction facing) {
+        BlockState here = level.getBlockState(p);
+        if (!here.isAir() && !here.is(RUG)) return;
+        set(p, b.defaultBlockState().setValue(DecorBlock.FACING, facing));
+    }
+
+    /** Something hung on the wall in direction {@code wallDir} from p (p itself being in the room). */
+    private void wall(BlockPos p, Direction wallDir, Block b, Direction facing) {
+        if (!level.getBlockState(p).isAir() || level.getBlockState(p.relative(wallDir)).isAir()) return;
+        set(p, b.defaultBlockState().setValue(DecorBlock.FACING, facing));
     }
 
     // ------------------------------------------------------------------ cars, vans, siren poles, stop signs
@@ -506,7 +616,63 @@ public final class Level94Town {
                 for (int dy = 0; dy < 7; dy++) set(cx + side[0], y + dy, cz + side[1], CASTLE_WALL.defaultBlockState());
                 if (Math.floorMod(a, 2) == 0) set(cx + side[0], y + 7, cz + side[1], CASTLE_WALL.defaultBlockState());
             }
+        castleRooms(cx, y, cz);
+        // a rope ladder hangs from the rim of the island all the way down to the ground, just off the north street
+        int lx = cx + 4, lz = cz + R;
+        for (int ly = GROUND; ly <= base + 1; ly++) set(lx, ly, lz, ROPE_LADDER.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
+        set(lx, base, lz - 1, GRASS.defaultBlockState());
+        ladderFoot = new BlockPos(lx, GROUND, lz);
         return new BlockPos(cx, y, cz);
+    }
+
+    /** Where the rope ladder up to the castle comes down. */
+    private BlockPos ladderFoot;
+
+    /**
+     * Inside the castle. A gate in the south curtain wall, a door in the keep's south side. Downstairs
+     * the throne room: a red carpet from the door to a gold throne, suits of armour down both walls,
+     * candelabras, tapestries. A ladder up to the great hall above: a long banquet table, candelabras;
+     * the library along one wall, the armoury (weapon racks, and coffers with things in them) along the other.
+     */
+    private void castleRooms(int cx, int y, int cz) {
+        BlockState air = Blocks.AIR.defaultBlockState(), stone = CASTLE_WALL.defaultBlockState();
+        for (int dy = 0; dy <= 2; dy++) {
+            set(cx, y + dy, cz + 8, air);                                        // the gate
+            set(cx, y + dy, cz + 5, air);                                        // the keep's door
+        }
+        for (int dx = -4; dx <= 4; dx++)
+            for (int dz = -4; dz <= 4; dz++) {
+                set(cx + dx, y - 1, cz + dz, stone);                             // the throne room's floor
+                set(cx + dx, y + 7, cz + dz, Blocks.SPRUCE_PLANKS.defaultBlockState());   // the great hall's
+            }
+        // ---- the throne room
+        for (int dz = -3; dz <= 4; dz++) set(cx, y, cz + dz, Blocks.CARPET.red().defaultBlockState());
+        place(new BlockPos(cx, y, cz - 4), THRONE, Direction.SOUTH);
+        for (int dz = -2; dz <= 3; dz += 2) {
+            place(new BlockPos(cx - 4, y, cz + dz), SUIT_OF_ARMOR, Direction.EAST);
+            place(new BlockPos(cx + 4, y, cz + dz), SUIT_OF_ARMOR, Direction.WEST);
+        }
+        for (int dx : new int[]{-2, 2}) place(new BlockPos(cx + dx, y, cz - 4), CANDELABRA, Direction.SOUTH);
+        for (int dz : new int[]{-3, 0, 3}) {
+            wall(new BlockPos(cx - 4, y + 4, cz + dz), Direction.WEST, TAPESTRY, Direction.EAST);
+            wall(new BlockPos(cx + 4, y + 4, cz + dz), Direction.EAST, TAPESTRY, Direction.WEST);
+        }
+        wall(new BlockPos(cx, y + 4, cz - 4), Direction.NORTH, TAPESTRY, Direction.SOUTH);
+        // the ladder up, in the south-east corner
+        for (int dy = 0; dy <= 8; dy++)
+            set(cx + 4, y + dy, cz + 3, Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, Direction.WEST));
+        // ---- the great hall
+        int y2 = y + 8;
+        place(new BlockPos(cx, y2, cz), BANQUET_TABLE, Direction.NORTH);
+        for (int dz : new int[]{-3, 3}) place(new BlockPos(cx, y2, cz + dz), CANDELABRA, Direction.NORTH);
+        for (int dz = -4; dz <= 4; dz++) place(new BlockPos(cx - 4, y2, cz + dz), BOOKSHELF, Direction.EAST);       // the library
+        place(new BlockPos(cx + 4, y2, cz - 4), WEAPON_RACK, Direction.WEST);                                   // the armoury
+        place(new BlockPos(cx + 4, y2, cz - 3), WEAPON_RACK, Direction.WEST);
+        place(new BlockPos(cx + 4, y2, cz - 1), COFFER, Direction.WEST);
+        place(new BlockPos(cx + 4, y2, cz + 1), COFFER, Direction.WEST);
+        place(new BlockPos(cx + 3, y2, cz - 4), SUIT_OF_ARMOR, Direction.SOUTH);
+        place(new BlockPos(cx - 2, y2, cz - 4), COFFER, Direction.SOUTH);
+        for (int dz : new int[]{-2, 2}) set(new BlockPos(cx + 2, y2 + 4, cz + dz), CEILING_LAMP.defaultBlockState().setValue(DecorBlock.FACING, Direction.NORTH));
     }
 
     private void box(int x0, int y0, int z0, int x1, int y1, int z1, BlockState s, boolean hollow) {
