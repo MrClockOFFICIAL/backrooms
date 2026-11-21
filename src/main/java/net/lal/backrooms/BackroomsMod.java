@@ -50,7 +50,7 @@ public final class BackroomsMod implements ModInitializer {
      * or pull it, it drops nothing, and mobs can't spawn on it. The blocks are also
      * tagged wither_immune / dragon_immune in data/minecraft/tags/block.
      */
-    private static BlockBehaviour.Properties indestructible(MapColor color, SoundType sound) {
+    public static BlockBehaviour.Properties indestructible(MapColor color, SoundType sound) {
         return BlockBehaviour.Properties.of()
                 .mapColor(color)
                 .sound(sound)
@@ -443,7 +443,7 @@ public final class BackroomsMod implements ModInitializer {
             POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOL_STRIP_LIGHT, POOL_FLOOR_LIGHT, POOL_WALL_LIGHT,
             POOL_THERMOSTAT, POOL_BUTTON, POOL_DRAIN, POOLROOMS_GENERATOR};
 
-    private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
+    public static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
                                   BlockBehaviour.Properties props) {
         Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
@@ -466,6 +466,10 @@ public final class BackroomsMod implements ModInitializer {
     public void onInitialize() {
         // Momo: config first (her attributes come from it), then sounds, entities, spawner, commands
         LevelSounds.init();
+        net.lal.backrooms.level94.Level94Blocks.init();
+        net.lal.backrooms.level94.Level94Sounds.init();
+        net.lal.backrooms.level94.Level94Entities.init();
+        net.lal.backrooms.level94.Level94.init();
         net.lal.backrooms.mill.MillItems.init();
         MomoConfig.load();
         MomoSounds.init();
@@ -481,6 +485,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.potholes.ObeliskItems.init();
         BackroomsDims.init();
         ServerTickEvents.END_SERVER_TICK.register(Level0Dimension::tick);
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level94.Level94::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.PotholesBuilder::tick);
         net.lal.backrooms.sanity.SanityItems.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
@@ -489,6 +494,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.sanity.Sanity.clear();
             net.lal.backrooms.potholes.PotholesBuilder.clear();
             Level0Dimension.clear();
+            net.lal.backrooms.level94.Level94.clear();
             BacteriaSpawner.clear();
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
@@ -506,6 +512,9 @@ public final class BackroomsMod implements ModInitializer {
                 ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("building_blocks"));
         CreativeModeTabEvents.modifyOutputEvent(buildingBlocks).register(output -> {
             for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
+            for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
+            output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_MILK);
+            output.accept(net.lal.backrooms.level94.Level94Entities.ANIMATION_SPAWN_EGG);
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
             for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
                     MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT, YELLOW_PIPE, MILL_CONCRETE_BASE, MILL_CONCRETE_TOP, MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,

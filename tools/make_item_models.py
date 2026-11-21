@@ -744,7 +744,32 @@ def sodium_ember():
     item_def("sodium_ember", wobble(tongues))
 
 
-for fn in (almond_water, stillwater_vial, old_medicine, crackers, old_bread, canned_peaches, respirator, momos_bell, wall_chalk,
+def almond_milk():
+    S = Sheet("almond_milk_3d", frames=8, frametime=3)
+    milk = (246, 243, 234)
+    full, mid, low = (S.cell(k, liquid_side(milk, lv, tint=(236, 240, 242), glass_a=110)) for k, lv in [("full", 0.92), ("mid", 0.55), ("low", 0.22)])
+    top = S.cell("top", glass((236, 240, 242), 140))
+    foil = S.cell("foil", solid((196, 206, 220), 22, 0.2))
+
+    def mk(a, x, y):                                                       # a blue band with an almond on it
+        a[..., :3] = (90, 132, 190)
+        m = (((x - 8) / 3.4) ** 2 + ((y - 8) / 2.2) ** 2) < 1
+        a[m, :3] = (176, 120, 72)
+        a[(y < 2) | (y > 13), :3] = (240, 240, 236)
+    lab = S.cell("label", label((90, 132, 190), mk))
+    S.save()
+    ms = []
+    for side in (full, mid, low):                                          # a squat, wide-mouthed 1930s milk bottle
+        ms.append([box((5, 0, 5), (11, 7.5, 11), {"north": side, "south": side, "east": side, "west": side, "up": top, "down": top}),
+                   box((5.5, 7.5, 5.5), (10.5, 9, 10.5), top),
+                   box((6.25, 9, 6.25), (9.75, 11, 9.75), top),
+                   box((6, 11, 6), (10, 12, 10), foil),
+                   box((4.9, 2, 4.9), (11.1, 5, 11.1), {"north": lab, "south": lab, "east": lab, "west": lab})])
+    disp = display(12, 6)
+    item_def("almond_milk", use_stages(32, [model(f"almond_milk_{k}", S, e, disp) for k, e in enumerate(ms)]))
+
+
+for fn in (almond_milk, almond_water, stillwater_vial, old_medicine, crackers, old_bread, canned_peaches, respirator, momos_bell, wall_chalk,
            lost_compass, wayfinding_shard, humming_stone, hollow_feather, sodium_ember):
     fn()
     print("made", fn.__name__)

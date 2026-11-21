@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/l94_car_black"
+  },
+  "facing=east": {
+   "model": "backrooms:block/l94_car_black",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/l94_car_black",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/l94_car_black",
+   "y": 270
+  }
+ }
+}
