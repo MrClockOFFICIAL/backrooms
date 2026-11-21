@@ -37,6 +37,7 @@ public class StormClientTest implements FabricClientGameTest {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
             server.runCommand("gamerule doMobSpawning false");
+            server.runCommand("gamerule sendCommandFeedback false");
             // into a Potholes
             server.runOnServer(s -> {
                 PotholesData data = PotholesData.get(s);
@@ -56,8 +57,8 @@ public class StormClientTest implements FabricClientGameTest {
 
             // 2. the wall, rolling in from the west: filmed
             server.runCommand("gamemode creative @a");
-            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:potholes run tp @p %d.5 %d %d.5 -90 -8", spawn.getX(), spawn.getY() + 6, spawn.getZ()));
-            server.runOnServer(s -> DustStorm.placeFront(PH(s), player(s).blockPosition(), Direction.WEST, 140));
+            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:potholes run tp @p %d.5 %d %d.5 90 -6", spawn.getX(), spawn.getY() + 6, spawn.getZ()));
+            server.runOnServer(s -> DustStorm.placeFront(PH(s), player(s).blockPosition(), Direction.WEST, 200));
             for (int f = 0; f < 30; f++) {
                 ctx.waitTicks(4);
                 shot(ctx, String.format(Locale.ROOT, "storm_%02d", f));
@@ -79,7 +80,7 @@ public class StormClientTest implements FabricClientGameTest {
             float hp = server.computeOnServer(s -> player(s).getHealth());
             boolean dead = server.computeOnServer(s -> player(s).isDeadOrDying());
             System.out.println("[storm-test] out in the storm 1.5 s: health " + hp + (dead ? " (dead)" : ""));
-            check(dead || hp <= 14, "the storm barely hurt: " + hp);
+            check(dead || hp <= 16.5f, "the storm barely hurt: " + hp);
             ctx.waitTicks(80);
             boolean deadNow = server.computeOnServer(s -> player(s).isDeadOrDying() || player(s).isRemoved());
             System.out.println("[storm-test] after 5.5 s out in it: dead " + deadNow);

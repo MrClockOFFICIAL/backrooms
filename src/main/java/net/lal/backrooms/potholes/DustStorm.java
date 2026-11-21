@@ -36,7 +36,7 @@ public final class DustStorm {
     /** Ticks between storms (from the end of one to the warning of the next). */
     public static final int GAP_MIN = 3600, GAP_MAX = 7200;
     /** Damage every 10 ticks, out in it. */
-    public static final float DAMAGE_PER_HALF_SECOND = 2.0f;
+    public static final float DAMAGE_PER_HALF_SECOND = 2.5f;
 
     public enum Phase { NONE, WARNING, ROLLING }
 
@@ -132,7 +132,9 @@ public final class DustStorm {
             boolean inside = phase == Phase.ROLLING && dist <= 0 && dist > -THICKNESS;
             boolean safe = sheltered(level, p.blockPosition());
             ServerPlayNetworking.send(p, new StormPayload(phase.ordinal(), inside ? Math.max(-THICKNESS, dist) : dist, dir.getStepX(), dir.getStepZ(), safe));
-            if (inside && !safe && !p.isCreative() && !p.isSpectator()) p.hurtServer(level, dust, DAMAGE_PER_HALF_SECOND);
+            if (inside && !safe && !p.isCreative() && !p.isSpectator()) {
+                p.hurtServer(level, dust, DAMAGE_PER_HALF_SECOND);              // (in the bypasses_cooldown tag: the grit does not let up)
+            }
         }
     }
 

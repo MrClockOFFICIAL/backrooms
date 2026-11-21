@@ -94,11 +94,54 @@ public final class StormClient {
         }
     }
 
+    /**
+     * The wall of dust on its way: a towering brown cliff across the whole horizon on the side it's
+     * coming from, growing taller as it closes in (drawn where a wall {@link #WALL_HEIGHT} high,
+     * that far off, would stand in your view).
+     */
+    private static void wall(GuiGraphicsExtractor g, Minecraft mc, int W, int H) {
+        StormPayload s = last;
+        LocalPlayer p = mc.player;
+        if (p == null || s.phase() != 2 || s.distance() <= 0 || s.distance() > 420) return;
+        // which way the storm is, from you (it travels along dir, so it's coming from -dir)
+        double toward = Math.toDegrees(Math.atan2(s.dirX(), -s.dirZ()));              // yaw facing the storm
+        float rel = Mth.wrapDegrees((float) (toward - p.getYRot()));
+        if (Math.abs(rel) > 100) return;                                               // it's behind you
+        double fov = mc.options.fov().get(), half = Math.toRadians(fov / 2);
+        double pxPerRad = (H / 2.0) / Math.tan(half);
+        int horizon = (int) (H / 2.0 - Math.tan(Math.toRadians(p.getXRot())) * pxPerRad);    // looking up puts the horizon lower
+        double d = s.distance();
+        double eye = p.getEyeY() - (net.lal.backrooms.potholes.PotholesGenerator.FLOOR_Y + 1);     // how high above the lot you are
+        int top = (int) (horizon - (WALL_HEIGHT - eye) / d * pxPerRad);
+        top = Math.max(0, top);
+        int bottom = Math.min(H, (int) (horizon + Math.max(1, eye) / d * pxPerRad));          // standing on the lot, at that distance
+        float a = (float) Mth.clamp(0.55 + 0.45 * (1 - d / 420), 0, 0.97) * (float) Math.min(1, (100 - Math.abs(rel)) / 25.0);
+        if (bottom <= top) return;
+        // edges where the wall's sides fall off the screen at an angle
+        int x0 = rel > 60 ? (int) (W * (rel - 60) / 40.0) : 0, x1 = rel < -60 ? (int) (W * (1 - (-rel - 60) / 40.0)) : W;
+        g.fill(x0, top, x1, bottom, ((int) (a * 255)) << 24 | 0x6e5236);
+        g.fill(x0, top, x1, Math.min(bottom, top + Math.max(2, (bottom - top) / 6)), ((int) (a * 200)) << 24 | 0x8c6c48);   // a paler, billowing crest
+        long frame = mc.level == null ? 0 : mc.level.getGameTime();
+        RandomSource r = RandomSource.create(frame / 3);
+        for (int i = 0; i < 18; i++) {                                                   // billows along the crest
+            int bx = x0 + r.nextInt(Math.max(1, x1 - x0)), bw = 20 + r.nextInt(60), bh = 4 + r.nextInt(Math.max(5, (bottom - top) / 5));
+            g.fill(bx, top - bh / 2, Math.min(x1, bx + bw), top + bh / 2, ((int) (a * 180)) << 24 | 0x7a5c3e);
+        }
+        int u = (int) ((frame * 23) % 256);
+        for (int x = x0 - u; x < x1; x += 256)
+            for (int y = top; y < bottom; y += 256)
+                g.blit(RenderPipelines.GUI_TEXTURED, GRAIN, x, y, 0, 0, 256, Math.min(256, bottom - y), 256, 256, 256, 256, ((int) (a * 150)) << 24 | 0xC8A070);
+    }
+
+    /** How tall the dust wall stands (blocks): right up to the Potholes' roof. */
+    private static final double WALL_HEIGHT = 50;
+
     private static void overlay(GuiGraphicsExtractor g, DeltaTracker delta) {
-        float t = thickness(delta.getGameTimeDeltaPartialTick(false));
-        if (t <= 0.01f) return;
         Minecraft mc = Minecraft.getInstance();
         int W = g.guiWidth(), H = g.guiHeight();
+        wall(g, mc, W, H);
+        float t = thickness(delta.getGameTimeDeltaPartialTick(false));
+        if (t <= 0.01f) return;
         g.fill(0, 0, W, H, ((int) (t * 235)) << 24 | 0x7a5c3a);
         long frame = mc.level == null ? 0 : mc.level.getGameTime();
         int u = (int) ((frame * 37) % 256), v = (int) ((frame * 11) % 256);

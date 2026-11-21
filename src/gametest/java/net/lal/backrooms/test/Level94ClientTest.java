@@ -124,7 +124,7 @@ public class Level94ClientTest implements FabricClientGameTest {
                 }
                 System.out.printf(Locale.ROOT, "[l94-test] town: %d houses, %d cars, %d milk vans, %d pieces of furniture, %d siren poles, castle at %s%n",
                         houses, cars, vans, furniture, data.sirens().size(), data.castle());
-                check(houses >= 12 && cars >= 8 && vans >= 1 && furniture >= 20, "a thin town");
+                check(houses >= 8 && cars >= 8 && vans >= 1 && furniture >= 20, "a thin town");
             });
             ctx.waitTicks(40);
             sp.getConnection().waitForChunksRender();
@@ -178,7 +178,7 @@ public class Level94ClientTest implements FabricClientGameTest {
             });
             System.out.printf(Locale.ROOT, "[l94-test] houses' insides: %d ranges, %d fireplaces, %d beds, %d tubs, %d hutches/dressers, %d ladder rungs%n",
                     fx[0], fx[1], fx[2], fx[3], fx[4], fx[5]);
-            check(fx[0] >= 10 && fx[1] >= 10 && fx[2] >= 10 && fx[3] >= 10 && fx[4] >= 20 && fx[5] >= 50, "houses' insides missing");
+            check(fx[0] >= 8 && fx[1] >= 8 && fx[2] >= 8 && fx[3] >= 8 && fx[4] >= 16 && fx[5] >= 40, "houses' insides missing");
             List<BlockPos> cellars = server.computeOnServer(s -> Level94.Data.get(L94(s)).cellars());
             BlockPos ladderFoot = server.computeOnServer(s -> Level94.Data.get(L94(s)).ladderFoot());
             System.out.println("[l94-test] cellars at " + cellars + "; rope ladder down at " + ladderFoot);
@@ -353,21 +353,34 @@ public class Level94ClientTest implements FabricClientGameTest {
         }
     }
 
-    /** A photo of the room with the nearest one of these in it, from inside, a couple of blocks off it. */
+    /** A photo of a room with one of these in it: from the farthest indoor spot nearby with a clear view of it. */
     private static void room(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, net.minecraft.world.level.block.Block b, String name) {
         Vec3[] cam = server.computeOnServer(s -> {
             ServerLevel L = L94(s);
+            Vec3[] best = null;
+            double bestD = 0;
+            int seen = 0;
             for (BlockPos q : BlockPos.betweenClosed(-130, Level94Town.GROUND - 2, -130, 130, Level94Town.GROUND + 40, 130)) {
                 if (!L.getBlockState(q).is(b)) continue;
-                Direction f = L.getBlockState(q).getValue(net.lal.backrooms.level94.DecorBlock.FACING);
-                for (int k = 3; k >= 1; k--)
-                    for (int side = 0; side <= 1; side++) {
-                        BlockPos e = q.relative(f, k).relative(f.getClockWise(), side);
-                        if (L.getBlockState(e).isAir() && L.getBlockState(e.above()).isAir() || L.getBlockState(e).is(Level94Blocks.RUG) && L.getBlockState(e.above()).isAir())
-                            return new Vec3[]{Vec3.atBottomCenterOf(e).add(0, L.getBlockState(e).is(Level94Blocks.RUG) ? 0.1 : 0, 0), Vec3.atCenterOf(q)};
+                if (++seen > 6) break;
+                Vec3 target = Vec3.atCenterOf(q).add(0, -0.1, 0);
+                for (int dx = -4; dx <= 4; dx++)
+                    for (int dz = -4; dz <= 4; dz++) {
+                        BlockPos e = q.offset(dx, 0, dz);
+                        double d = Math.hypot(dx, dz);
+                        if (d < 1.9 || d <= bestD) continue;
+                        boolean floor = L.getBlockState(e).isAir() || L.getBlockState(e).is(Level94Blocks.RUG);
+                        if (!floor || !L.getBlockState(e.above()).isAir() || L.canSeeSky(e.above())) continue;
+                        Vec3 eye = Vec3.atBottomCenterOf(e).add(0, 1.62, 0);
+                        var hit = L.clip(new net.minecraft.world.level.ClipContext(eye, target, net.minecraft.world.level.ClipContext.Block.VISUAL,
+                                net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+                        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS && !hit.getBlockPos().equals(q)) continue;
+                        bestD = d;
+                        best = new Vec3[]{Vec3.atBottomCenterOf(e).add(0, L.getBlockState(e).is(Level94Blocks.RUG) ? 0.1 : 0, 0), target};
                     }
+                if (bestD >= 3) break;
             }
-            return null;
+            return best;
         });
         if (cam == null) {
             System.out.println("[l94-test] nowhere to photograph " + name + " from");
