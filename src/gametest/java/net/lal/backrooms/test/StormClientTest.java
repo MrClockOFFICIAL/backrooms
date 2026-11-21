@@ -63,6 +63,15 @@ public class StormClientTest implements FabricClientGameTest {
                 ctx.waitTicks(4);
                 shot(ctx, String.format(Locale.ROOT, "storm_%02d", f));
             }
+            int wallsSeen = server.computeOnServer(s -> PH(s).getEntitiesOfClass(net.lal.backrooms.potholes.DustWallEntity.class,
+                    new net.minecraft.world.phys.AABB(player(s).blockPosition()).inflate(200)).size());
+            int wallsClient = ctx.computeOnClient(c -> {
+                int n = 0;
+                for (var e : c.level.entitiesForRendering()) if (e instanceof net.lal.backrooms.potholes.DustWallEntity) n++;
+                return n;
+            });
+            System.out.println("[storm-test] dust walls in the world: " + wallsSeen + " (server), " + wallsClient + " (client)");
+            check(wallsSeen == 1 && wallsClient == 1, "no wall of dust in the world");
             float d = StormClient.last().distance();
             System.out.println("[storm-test] front " + d + " blocks off after filming; client phase " + StormClient.last().phase());
             check(StormClient.last().phase() == 2 && d < 140, "the storm isn't rolling in: " + StormClient.last());
