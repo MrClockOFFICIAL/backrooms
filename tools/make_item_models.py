@@ -769,7 +769,114 @@ def almond_milk():
     item_def("almond_milk", use_stages(32, [model(f"almond_milk_{k}", S, e, disp) for k, e in enumerate(ms)]))
 
 
-for fn in (almond_milk, almond_water, stillwater_vial, old_medicine, crackers, old_bread, canned_peaches, respirator, momos_bell, wall_chalk,
+def tin_whistle():
+    S = Sheet("tin_whistle_3d", frames=8, frametime=3)
+
+    def tin(f, rng):
+        y, x = grid()
+        a = fill((176, 182, 190))
+        a[..., :3] += grain(rng, 14)
+        gl = np.abs(x - (2 + f * 1.6) % P) < 1.2                            # a glint running along the tin
+        a[gl, :3] = 235
+        return shade_edges(a, 0.2)
+    t = S.cell("tin", tin)
+    red = S.cell("red", solid((180, 40, 36), 12))
+    hole = S.cell("hole", lambda f, rng: (lambda a, y, x: (a.__setitem__((((x.astype(int) % 5) == 2) & (np.abs(y - 7.5) < 1.5), slice(0, 3)), 30), a)[1])(tin(f, rng), *grid()))
+    S.save()
+    el = [box((7, 1, 7), (9, 14, 9), {"north": hole, "south": t, "east": t, "west": t, "up": t, "down": t}),
+          box((7.25, 14, 6.5), (8.75, 16, 9), red), box((6.75, 0, 6.75), (9.25, 1, 9.25), t)]
+    item_def("tin_whistle", model("tin_whistle", S, el, display(16, 3, "stick")))
+
+
+def film_splicer():
+    S = Sheet("film_splicer_3d", frames=8, frametime=2)
+    steel = S.cell("steel", solid((150, 154, 160), 14, 0.2))
+
+    def film(f, rng):
+        y, x = grid()
+        a = fill((40, 34, 30), 240)
+        off = f * 2
+        frames = ((y + off) % 8) < 6
+        a[frames & (np.abs(x - 7.5) < 4), :3] = (200, 180, 140)            # little frames, scrolling through
+        a[(np.abs(x - 7.5) > 5.5) & (((y + off) % 3) < 1), :3] = (230, 226, 210)   # sprocket holes
+        return a
+    fm = S.cell("film", film)
+    knob = S.cell("knob", solid((170, 40, 36), 12))
+    S.save()
+    el = [box((3, 0, 4), (13, 1.5, 12), steel), box((4, 1.5, 6.5), (12, 2, 9.5), {"up": fm, "north": fm, "south": fm, "east": fm, "west": fm}),
+          box((4, 2, 5), (5, 6, 6), steel), box((4, 5, 5), (13, 6, 6), steel, rot("z", -22.5, [4.5, 5.5, 5.5])),
+          box((11, 6, 4.5), (13, 8, 6.5), knob)]
+    item_def("film_splicer", model("film_splicer", S, el, display(8, 10, "flat")))
+
+
+def clay_mallet():
+    S = Sheet("clay_mallet_3d", frames=8, frametime=4)
+
+    def clay(f, rng):
+        a = fill((214, 104, 104))
+        a[..., :3] += grain(rng, 16) + (soft_noise(rng)[..., None] - 0.5) * 30
+        a[..., :3] *= 1 + 0.04 * math.sin(f / 8 * 2 * math.pi)
+        return shade_edges(a, 0.15)
+    head = S.cell("clay", clay)
+    wood = S.cell("wood", solid((150, 110, 70), 14))
+    band = S.cell("band", solid((90, 90, 96), 10))
+    S.save()
+    sq = []
+    for k, (sx, sy) in enumerate(((0, 0), (0.4, -0.3), (-0.2, 0.2))):           # the head squashes and springs back, cartoon-soft
+        el = [box((7.25, 0, 7.25), (8.75, 11, 8.75), wood),
+              box((3 - sx, 11 + sy, 5 + sx), (13 + sx, 17 - sy, 11 - sx), head),
+              box((7, 10.5, 7), (9, 11.5, 9), band)]
+        sq.append(model(f"clay_mallet_{k}", S, el, display(17, 10, "stick")))
+    item_def("clay_mallet", wobble([sq[0], sq[1], sq[0], sq[2]]))
+
+
+def picnic_basket():
+    S = Sheet("picnic_basket_3d")
+
+    def wicker(f, rng):
+        y, x = grid()
+        a = fill((190, 146, 86))
+        a[(((x.astype(int) + (y.astype(int) // 3) * 2) % 4) < 2), :3] *= 0.8
+        a[..., :3] += grain(rng, 14)
+        return shade_edges(a, 0.15)
+    wk = S.cell("wicker", wicker)
+    cloth = S.cell("cloth", lambda f, rng: (lambda a, y, x: (a.__setitem__(((((x // 3) + (y // 3)) % 2) == 0, slice(0, 3)), (200, 50, 50)), a)[1])(
+        solid((240, 236, 226), 8, 0.1)(f, rng), *grid()))
+    bread = S.cell("bread", solid((206, 160, 96), 16))
+    S.save()
+    ms = []
+    for k, lid in enumerate((2.5, 1.5, 0.5)):
+        el = [box((3, 0, 4), (13, 7, 12), wk), box((3.5, 7, 4.5), (12.5, 7 + lid, 11.5), cloth),
+              box((4, 7, 7.5), (5, 13, 8.5), wk), box((11, 7, 7.5), (12, 13, 8.5), wk), box((4, 12, 7.5), (12, 13, 8.5), wk)]
+        if lid > 1:
+            el.append(box((9, 7, 5), (12, 9.5, 7), bread))
+        ms.append(el)
+    disp = display(13, 10)
+    item_def("picnic_basket", use_stages(32, [model(f"picnic_basket_{k}", S, e, disp) for k, e in enumerate(ms)]))
+
+
+def pocket_sunbeam():
+    S = Sheet("pocket_sunbeam_3d", frames=12, frametime=2)
+
+    def light(f, rng):
+        y, x = grid()
+        b = 0.75 + 0.25 * math.sin(f / 12 * 2 * math.pi)
+        a = fill((255, 220 * b + 30, 120 * b), 220)
+        r = np.hypot(x - 7.5, y - 7.5)
+        a[..., :3] += (8 - np.minimum(r, 8))[..., None] * 6
+        rays = (np.abs(np.sin(np.arctan2(y - 7.5, x - 7.5) * 4 + f * 0.5)) > 0.9)
+        a[rays, :3] = 255
+        return a
+    lt = S.cell("light", light)
+    gl = S.cell("glass", glass((240, 236, 210), 90))
+    lid = S.cell("lid", solid((180, 150, 80), 18, 0.2))
+    S.save()
+    el = [box((6, 1, 6), (10, 8, 10), lt, light=15), box((5, 0, 5), (11, 9, 11), gl),
+          box((5.5, 9, 5.5), (10.5, 10.5, 10.5), lid), box((6.5, 10.5, 6.5), (9.5, 11, 9.5), lid)]
+    item_def("pocket_sunbeam", model("pocket_sunbeam", S, el, display(11, 6)))
+
+
+for fn in (tin_whistle, film_splicer, clay_mallet, picnic_basket, pocket_sunbeam, almond_milk, almond_water, stillwater_vial, old_medicine, crackers, old_bread, canned_peaches, respirator, momos_bell, wall_chalk,
            lost_compass, wayfinding_shard, humming_stone, hollow_feather, sodium_ember):
     fn()
     print("made", fn.__name__)

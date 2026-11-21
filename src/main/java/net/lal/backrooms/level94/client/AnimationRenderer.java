@@ -28,6 +28,11 @@ public class AnimationRenderer extends MobRenderer<AnimationEntity, AnimationRen
         s.variant = e.getVariant();
         s.chasing = e.isChasing();
         s.seed = e.getId();
+        s.frozen = e.isFrozen();
+        if (s.frozen) {                                                     // stuck on one frame
+            s.ageInTicks = e.getId() * 7;
+            s.walkAnimationSpeed = 0;
+        }
     }
 
     @Override

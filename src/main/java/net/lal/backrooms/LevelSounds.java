@@ -25,6 +25,16 @@ public final class LevelSounds {
     public static final SoundEvent DEN_HUM = register("ambient.backrooms.den.hum");
     public static final SoundEvent DEN_BREATH = register("ambient.backrooms.den.breath");
 
+    /** The Potholes: wind over a huge empty lot under a roof, the sodium lamps' buzz; gusts, far-off clangs, a lamp sputtering, distant rumbles. */
+    public static final SoundEvent POTHOLES_LOOP = register("ambient.backrooms.potholes");
+    public static final SoundEvent POTHOLES_GUST = register("ambient.backrooms.potholes.gust");
+    public static final SoundEvent POTHOLES_CLANG = register("ambient.backrooms.potholes.clang");
+    public static final SoundEvent POTHOLES_BUZZ = register("ambient.backrooms.potholes.buzz");
+    public static final SoundEvent POTHOLES_RUMBLE = register("ambient.backrooms.potholes.rumble");
+    /** The dust storm: the warning (a long low roar from far away), and the storm itself (a roaring, hissing wind, looping). */
+    public static final SoundEvent STORM_WARNING = register("ambient.backrooms.potholes.storm_warning");
+    public static final SoundEvent STORM_LOOP = register("ambient.backrooms.potholes.storm");
+
     private static SoundEvent register(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

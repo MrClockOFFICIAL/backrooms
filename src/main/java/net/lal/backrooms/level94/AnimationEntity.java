@@ -39,7 +39,9 @@ public class AnimationEntity extends Monster {
     public static final int VARIANTS = 3;
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(AnimationEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_CHASING = SynchedEntityData.defineId(AnimationEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_FROZEN = SynchedEntityData.defineId(AnimationEntity.class, EntityDataSerializers.BOOLEAN);
     private LivingEntity lastTarget;
+    private int frozenTicks;
 
     public AnimationEntity(EntityType<? extends AnimationEntity> type, Level level) {
         super(type, level);
@@ -61,6 +63,7 @@ public class AnimationEntity extends Monster {
         super.defineSynchedData(b);
         b.define(DATA_VARIANT, 0);
         b.define(DATA_CHASING, false);
+        b.define(DATA_FROZEN, false);
     }
 
     public int getVariant() {
@@ -69,6 +72,20 @@ public class AnimationEntity extends Monster {
 
     public void setVariant(int v) {
         entityData.set(DATA_VARIANT, Math.floorMod(v, VARIANTS));
+    }
+
+    /** The Tin Whistle: stuck on one frame for a while, not moving, not chasing. */
+    public void freeze(int ticks) {
+        frozenTicks = Math.max(frozenTicks, ticks);
+        setNoAi(true);
+        setTarget(null);
+        getNavigation().stop();
+        setDeltaMovement(0, getDeltaMovement().y, 0);
+        entityData.set(DATA_FROZEN, true);
+    }
+
+    public boolean isFrozen() {
+        return entityData.get(DATA_FROZEN);
     }
 
     public boolean isChasing() {
@@ -90,6 +107,10 @@ public class AnimationEntity extends Monster {
     public void tick() {
         super.tick();
         if (level() instanceof ServerLevel server) {
+            if (frozenTicks > 0 && --frozenTicks == 0) {
+                setNoAi(false);
+                entityData.set(DATA_FROZEN, false);
+            }
             LivingEntity t = getTarget();
             boolean chasing = t != null && t.isAlive();
             entityData.set(DATA_CHASING, chasing);

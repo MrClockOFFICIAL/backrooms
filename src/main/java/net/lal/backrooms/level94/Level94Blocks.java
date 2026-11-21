@@ -72,11 +72,46 @@ public final class Level94Blocks {
     public static final List<Block> FURNITURE = List.of(ARMCHAIR, SOFA, RADIO, ICEBOX, ROUND_TABLE, STANDING_LAMP);
     public static final Block DOOR = register("l94_door", Level94DoorBlock::new, indestructible(MapColor.COLOR_LIGHT_GREEN, SoundType.WOOD).noOcclusion());
 
+    // ---- insides: the houses' rooms, the hill cellars, the castle
+    public static final Block STOVE = fx("l94_stove", 2, 14), SINK_COUNTER = fx("l94_sink_counter", 0, 14), PIANO = fx("l94_piano", 4, 16),
+            BOOKSHELF = fx("l94_bookshelf", 9, 16), BED = fx("l94_bed", 0, 9), BATHTUB = fx("l94_bathtub", 0, 9), PEDESTAL_SINK = fx("l94_pedestal_sink", 5, 13),
+            TOILET = fx("l94_toilet", 3, 15), BARREL = fx("l94_barrel", 2, 14), WORKBENCH = fx("l94_workbench", 1, 14), THRONE = fx("l94_throne", 1, 16),
+            BANQUET_TABLE = fx("l94_banquet_table", 0, 12.5), SUIT_OF_ARMOR = fx("l94_suit_of_armor", 4, 16), WEAPON_RACK = fx("l94_weapon_rack", 13, 16);
+    public static final Block FIREPLACE = register("l94_fireplace", p -> new DecorBlock(p, 0, 0, 8, 16, 16, 16), indestructible(MapColor.COLOR_RED, SoundType.STONE).noOcclusion().lightLevel(s -> 13));
+    public static final Block NIGHTSTAND = register("l94_nightstand", p -> new DecorBlock(p, 3, 0, 3, 13, 10, 13), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion().lightLevel(s -> 12));
+    public static final Block CANDELABRA = register("l94_candelabra", p -> new DecorBlock.Ghost(p, 3, 0, 6, 13, 16, 10), indestructible(MapColor.GOLD, SoundType.METAL).noOcclusion().lightLevel(s -> 14));
+    public static final Block CEILING_LAMP = register("l94_ceiling_lamp", p -> new DecorBlock.Ghost(p, 4, 5, 4, 12, 16, 12), indestructible(MapColor.SAND, SoundType.GLASS).noOcclusion().lightLevel(s -> 15));
+    public static final Block LANTERN = register("l94_lantern", p -> new DecorBlock.Ghost(p, 5, 4, 5, 11, 16, 11), indestructible(MapColor.METAL, SoundType.LANTERN).noOcclusion().lightLevel(s -> 14));
+    public static final Block WALL_CLOCK = ghost("l94_wall_clock", 3, 2, 14, 13, 14, 16), PICTURE = ghost("l94_picture", 2, 3, 15, 14, 13, 16),
+            TAPESTRY = ghost("l94_tapestry", 1, 0, 15, 15, 14, 16), RUG = ghost("l94_rug", 0, 0, 0, 16, 0.6, 16);
+    public static final Block CUPBOARD = loot("l94_cupboard", LootFixtureBlock.Kind.HUTCH, 1, 0, 4, 15, 16, 15),
+            DRESSER = loot("l94_dresser", LootFixtureBlock.Kind.DRESSER, 1, 0, 5, 15, 15, 15),
+            PRESERVES_SHELF = loot("l94_preserves_shelf", LootFixtureBlock.Kind.CELLAR, 1, 0, 8, 15, 16, 15),
+            COFFER = loot("l94_coffer", LootFixtureBlock.Kind.COFFER, 1, 0, 3, 15, 12, 13);
+    public static final Block ROPE_LADDER = register("l94_rope_ladder", RopeLadderBlock::new, indestructible(MapColor.WOOD, SoundType.WOOL).noOcclusion());
+    public static final List<Block> INTERIOR = List.of(STOVE, SINK_COUNTER, CUPBOARD, FIREPLACE, PIANO, BOOKSHELF, WALL_CLOCK, PICTURE, RUG, CEILING_LAMP, BED, DRESSER,
+            NIGHTSTAND, BATHTUB, PEDESTAL_SINK, TOILET, BARREL, PRESERVES_SHELF, WORKBENCH, LANTERN, THRONE, BANQUET_TABLE, CANDELABRA, TAPESTRY, SUIT_OF_ARMOR,
+            WEAPON_RACK, COFFER, ROPE_LADDER);
+
+    private static Block fx(String name, double inset, double h) {
+        return register(name, p -> new DecorBlock(p, 1, 0, inset, 15, h, 16), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
+    }
+
+    private static Block ghost(String name, double x0, double y0, double z0, double x1, double y1, double z1) {
+        return register(name, p -> new DecorBlock.Ghost(p, x0, y0, z0, x1, y1, z1), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
+    }
+
+    private static Block loot(String name, LootFixtureBlock.Kind kind, double x0, double y0, double z0, double x1, double y1, double z1) {
+        return register(name, p -> new LootFixtureBlock(p, kind, x0, y0, z0, x1, y1, z1), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
+    }
+
     public static final List<Block> ALL = List.of(GRASS, GRASS_DARK, DIRT, ROAD, SIDEWALK, SIDING_CREAM, SIDING_YELLOW, SIDING_BLUE, SIDING_PINK, SIDING_WHITE,
             SIDING_GREEN, TRIM, ROOF_BROWN, ROOF_RED, ROOF_SLATE, ROOF_BROWN_STAIRS, ROOF_RED_STAIRS, ROOF_SLATE_STAIRS, ROOF_BROWN_SLAB, ROOF_RED_SLAB,
             ROOF_SLATE_SLAB, WINDOW, HOUSE_DOOR, HOUSE_DOOR_TOP, BRICK, FOUNTAIN_STONE, CASTLE_WALL, CASTLE_WINDOW, CASTLE_ROOF, MIRROR, LEAVES, LOG, TANK,
             POST, ALMOND_WATER, FOUNTAIN_SPOUT, PICKET_FENCE, STOP_SIGN, SIREN_POLE, CAR_MAROON, CAR_GREEN, CAR_CREAM, CAR_BLACK, CAR_BLUE, MILK_VAN,
-            ARMCHAIR, SOFA, RADIO, ICEBOX, ROUND_TABLE, STANDING_LAMP, DOOR);
+            ARMCHAIR, SOFA, RADIO, ICEBOX, ROUND_TABLE, STANDING_LAMP, DOOR, STOVE, SINK_COUNTER, CUPBOARD, FIREPLACE, PIANO, BOOKSHELF, WALL_CLOCK,
+            PICTURE, RUG, CEILING_LAMP, BED, DRESSER, NIGHTSTAND, BATHTUB, PEDESTAL_SINK, TOILET, BARREL, PRESERVES_SHELF, WORKBENCH, LANTERN, THRONE,
+            BANQUET_TABLE, CANDELABRA, TAPESTRY, SUIT_OF_ARMOR, WEAPON_RACK, COFFER, ROPE_LADDER);
 
     private static Block stairs(String name, Block base) {
         return register(name, p -> new BackroomsMod.IndestructibleStairBlock(base.defaultBlockState(), p), indestructible(MapColor.COLOR_BROWN, SoundType.WOOD));

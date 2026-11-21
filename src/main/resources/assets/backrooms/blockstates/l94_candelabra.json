@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/l94_candelabra"
+  },
+  "facing=east": {
+   "model": "backrooms:block/l94_candelabra",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/l94_candelabra",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/l94_candelabra",
+   "y": 270
+  }
+ }
+}

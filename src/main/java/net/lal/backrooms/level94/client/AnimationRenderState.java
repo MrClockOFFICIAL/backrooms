@@ -4,5 +4,5 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 public class AnimationRenderState extends LivingEntityRenderState {
     public int variant, seed;
-    public boolean chasing;
+    public boolean chasing, frozen;
 }

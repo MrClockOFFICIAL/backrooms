@@ -468,6 +468,7 @@ public final class BackroomsMod implements ModInitializer {
         LevelSounds.init();
         net.lal.backrooms.level94.Level94Blocks.init();
         net.lal.backrooms.level94.Level94Sounds.init();
+        net.lal.backrooms.level94.Level94Items.init();
         net.lal.backrooms.level94.Level94Entities.init();
         net.lal.backrooms.level94.Level94.init();
         net.lal.backrooms.mill.MillItems.init();
@@ -486,6 +487,8 @@ public final class BackroomsMod implements ModInitializer {
         BackroomsDims.init();
         ServerTickEvents.END_SERVER_TICK.register(Level0Dimension::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level94.Level94::tick);
+        net.lal.backrooms.potholes.DustStorm.init();
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.DustStorm::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.PotholesBuilder::tick);
         net.lal.backrooms.sanity.SanityItems.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
@@ -495,6 +498,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.potholes.PotholesBuilder.clear();
             Level0Dimension.clear();
             net.lal.backrooms.level94.Level94.clear();
+            net.lal.backrooms.potholes.DustStorm.clear();
             BacteriaSpawner.clear();
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
@@ -515,6 +519,7 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
             output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_MILK);
             output.accept(net.lal.backrooms.level94.Level94Entities.ANIMATION_SPAWN_EGG);
+            for (var it : net.lal.backrooms.level94.Level94Items.ALL) output.accept(it);
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
             for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
                     MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT, YELLOW_PIPE, MILL_CONCRETE_BASE, MILL_CONCRETE_TOP, MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,

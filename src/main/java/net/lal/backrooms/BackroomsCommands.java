@@ -73,6 +73,9 @@ public final class BackroomsCommands {
             "Somewhere in Level 0 there's a mint-green door with a round window. It goes somewhere sunny. Don't stay out after dark.",
             "In Level 94, the milk vans have Almond Milk: it clears every effect off you, like milk, and steadies your mind.",
             "In Level 94 you can fill a glass bottle with Almond Water from the fountain in the square.",
+            "In the Potholes, when the air goes still and a roar starts far off, a dust storm is coming: get 4+ blocks down a pothole, or inside a hollow obelisk, fast.",
+            "Level 94's houses have kitchens, parlours, bedrooms and bathrooms. Check the hutches and chests of drawers: Tin Whistles, Film Splicers, Pocket Sunbeams.",
+            "There's a rope ladder hanging from Level 94's floating castle down to the street. The coffers in its great hall are worth the climb.",
             "Supply boxes open once. Check them all; one in five hundred holds a Potholes Generator.",
     };
 
@@ -128,6 +131,21 @@ public final class BackroomsCommands {
                 new ItemStack(SanityItems.ALMOND_WATER, 6), new ItemStack(SanityItems.CRACKERS, 6), new ItemStack(MillItems.WALL_CHALK),
                 new ItemStack(BackroomsMod.WARD_CANDLE, 2), new ItemStack(ObeliskItems.SODIUM_EMBER, 6), new ItemStack(ObeliskItems.STILLWATER_VIAL, 2),
                 new ItemStack(ObeliskItems.HOLLOW_FEATHER), new ItemStack(ObeliskItems.HUMMING_STONE))));
+        root.then(Commands.literal("storm").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
+            ServerLevel ph = c.getSource().getServer().getLevel(PotholesData.DIMENSION);
+            if (ph == null || ph.players().isEmpty()) {
+                c.getSource().sendFailure(Component.literal("Nobody's in the Potholes for a storm to roll over."));
+                return 0;
+            }
+            if (net.lal.backrooms.potholes.DustStorm.phase() != net.lal.backrooms.potholes.DustStorm.Phase.NONE) {
+                net.lal.backrooms.potholes.DustStorm.stop(ph);
+                c.getSource().sendSuccess(() -> Component.literal("The dust storm dies away."), true);
+                return 1;
+            }
+            net.lal.backrooms.potholes.DustStorm.start(ph, net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(ph.getRandom()));
+            c.getSource().sendSuccess(() -> Component.literal("A dust storm is coming. (Again to stop it.)"), true);
+            return 1;
+        }));
         root.then(Commands.literal("loosen").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(BackroomsCommands::loosen));
         root.then(Commands.literal("generators").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "every generator",
                 stack(BackroomsMod.BACKROOMS_GENERATOR), stack(BackroomsMod.FULL_BACKROOMS_GENERATOR), stack(BackroomsMod.POOLROOMS_GENERATOR),
@@ -178,7 +196,7 @@ public final class BackroomsCommands {
                     "/backrooms hint: a random hint.",
                     "/backroomskit: 10 Almond Water and 10 steak.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
-                    "Operators: /backrooms go <level0|poolrooms|mill|potholes|level94>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /momo ..., /bacteria ...",
+                    "Operators: /backrooms go <level0|poolrooms|mill|potholes|level94>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
                     "More: /backroomshelp levels | creatures | survival | items");
         };
         MutableComponent out = Component.literal("=== The backrooms: " + topic + " ===").withStyle(ChatFormatting.GOLD);
