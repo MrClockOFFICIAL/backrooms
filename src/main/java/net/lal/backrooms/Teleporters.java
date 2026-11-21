@@ -58,7 +58,7 @@ public final class Teleporters {
             return b == BackroomsMod.MILL_CRAWL_HOLE ? "the crawl hole out of the mill" : "a crawl hole into the Fisher Mill";
         }
         if (b == net.lal.backrooms.level94.Level94Blocks.DOOR)
-            return level.dimension() == net.lal.backrooms.level94.Level94.KEY ? "the odd door, back out of Level 94" : "an odd mint-green door, to Level 94";
+            return level.dimension() == net.lal.backrooms.level94.Level94.KEY ? "the odd door, back out of the Dreamed Hills" : "an odd mint-green door, to the Dreamed Hills (Level 94)";
         if (b == BackroomsMod.SEWER_GRATE) return "a sewer grate, down to the Potholes";
         if (b == BackroomsMod.POTHOLES_MANHOLE)
             return level.dimension() == PotholesData.DIMENSION ? "the manhole out of the Potholes" : "a manhole down into the Potholes";

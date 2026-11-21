@@ -579,7 +579,7 @@ facing_block("l94_standing_lamp", "Fringed Lamp", [
     box((3.5, 20, 3.5), (12.5, 28, 12.5), shade_c), box((3, 19, 3), (13, 20, 13), shade_c)], 0.6)
 
 # --- the odd door: mint green, round porthole window, in a white frame; two blocks tall
-facing_block("l94_door", "Odd Door", [
+facing_block("l94_door", "Door to the Dreamed Hills", [
     box((1, 0, 13.5), (15, 31, 15.25), {"north": door_c, "south": door_c, "east": white, "west": white, "up": white, "down": white}),
     box((0, 0, 13), (1, 32, 16), white), box((15, 0, 13), (16, 32, 16), white), box((0, 31, 13), (16, 32, 16), white),
     box((11.5, 13.5, 12.5), (13, 15, 13.5), brass)], 0.5)

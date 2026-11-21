@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.08.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.09.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
@@ -27,6 +27,7 @@ Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is name
 
 | Version | What changed |
 |---|---|
+| 1.09 | Level 94 is now called the Dreamed Hills. `/backrooms go dreamed_hills` (or `level94`) takes you there. The Door to the Dreamed Hills is in the creative tab and in `/backrooms generators`, works wherever it is placed, and still appears naturally in about one Level 0 section in 40 |
 | 1.08 | Level 94 is much bigger: a whole town about 480 blocks across (a grid of streets, hundreds of houses, parks with hills), in a wide ring of hills, 800 blocks across in all. It is built a bit at a time while you're there. Cars and milk vans are full size: cars are 2 x 5 blocks, vans 2 x 6 |
 | 1.07 | Level 94: rooms and fixtures inside the houses (parlour, kitchen, bedroom, bathroom), root cellars dug into the hills, the castle's throne room and great hall (library, armoury) with a rope ladder up to it, and new items (Tin Whistle, Film Splicer, Clay Mallet, Picnic Basket, Pocket Sunbeam) in hutches, drawers, cellars and coffers. The Potholes: ambience, and dust storms every few minutes that kill you in seconds unless you're down a deep pothole or inside an obelisk |
 | 1.06 | Level 94: a hand-made 1930s town (fountain of Almond Water, milk vans of Almond Milk, siren poles that play a happy tune by day, hills, a floating castle), reached through a rare mint-green door in Level 0. At night the music stops and the Animations come out. Level 0 now has stray furniture: chairs, desks, filing cabinets and lamps, some clipped into walls, sunk into the carpet or knocked over |
@@ -48,7 +49,7 @@ Each level is its own dimension:
 |---|---|---|
 | `backrooms:level0` | Level 0, its basements, and the poolrooms under it | A Backrooms Generator or Full Backrooms Generator used anywhere else builds Level 0 at the same coordinates in this dimension and puts you there; `/backrooms` drops you somewhere random in it |
 | `backrooms:fisher_mill` | The Fisher Mills: each one in its own square, 1024 blocks apart | The crawl hole a Fisher Mill Generator knocks through a wall |
-| `backrooms:level94` | Level 94: a little 1930s town, its hills and the floating castle | The odd mint-green door, found now and then on a wall in Level 0 |
+| `backrooms:level94` | The Dreamed Hills (Level 94): a little 1930s town, its hills and the floating castle | The Door to the Dreamed Hills, a mint-green door found now and then on a wall in Level 0 (or placed from the creative tab, anywhere) |
 | `backrooms:potholes` | The Potholes, 2048 blocks square each | A Potholes Generator, or the sewer grate under the water in a mill's flooded basement |
 
 - **Level 0 goes on forever.** When you walk within 48 blocks of the edge of what's built, the next section is built, one every two seconds.
@@ -103,11 +104,14 @@ To survive, get to shelter:
 
 Sheltered, the dust is only a haze, the wind is muffled, and you're safe. Operators can start or stop one with `/backrooms storm`.
 
-## Level 94
+## The Dreamed Hills (Level 94)
 
 Level 94 is a large, sunny little town that looks hand-made. Everything is soft and grainy, like felt, clay and painted card on a stop-motion set. While you're there, an old-film grain flickers over the picture at twelve frames a second, with a sepia cast and a dark vignette.
 
-**Getting there.** The only way in is an odd mint-green door with a round porthole window, set into a wall in Level 0. About one section in 40 has one. Walk through it and you come out on the town square. The same door stands on the north side of the square, in a little white arch, and takes you back to where you came in. Operators can use `/backrooms go level94`, and `/backrooms locate door` finds the nearest one.
+**Getting there.** The way in is the **Door to the Dreamed Hills**, a mint-green door with a round porthole window.
+
+- About one Level 0 section in 40 has one, set into a wall.
+- It's also in the creative tab, and `/backrooms generators` gives you one. Placed anywhere, in any dimension, it opens onto the Dreamed Hills. Walk through it and you come out on the town square. The same door stands on the north side of the square, in a little white arch, and takes you back to where you came in. Operators can use `/backrooms go dreamed_hills` (or `/backrooms go level94`), and `/backrooms locate door` finds the nearest door.
 
 **The town.** Level 94 is about 800 blocks across:
 
@@ -204,9 +208,9 @@ Operators only:
 | Command | What it does |
 |---|---|
 | `/backrooms sanity set <0-100> [players]` | Sets sanity |
-| `/backrooms go <level0\|poolrooms\|mill\|potholes\|level94>` | Takes you straight to that level. `poolrooms` builds a fresh section with the poolrooms opened under it, and `mill` builds a mill if there isn't one yet |
+| `/backrooms go <level0\|poolrooms\|mill\|potholes\|dreamed_hills>` | Takes you straight to that level. `poolrooms` builds a fresh section with the poolrooms opened under it, and `mill` builds a mill if there isn't one yet |
 | `/backrooms kit` | Almond Water, crackers, Wall Chalk, Ward Candles, Sodium Embers, Stillwater Vials, a Hollow Feather and a Humming Stone |
-| `/backrooms generators` | One of every generator block |
+| `/backrooms generators` | One of every generator block, and a Door to the Dreamed Hills |
 | `/backrooms storm` | Starts a dust storm in the Potholes, or stops the one that's going |
 | `/backrooms loosen` | Makes the outlet you're looking at (or the nearest within 8 blocks) a loose one |
 | `/momo ...`, `/bacteria ...` | As before |

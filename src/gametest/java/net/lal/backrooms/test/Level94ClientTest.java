@@ -378,6 +378,29 @@ public class Level94ClientTest implements FabricClientGameTest {
                 check(p.level().dimension() == BackroomsDims.LEVEL0, "the door back didn't go to Level 0: " + p.level().dimension());
                 check(p.blockPosition().distManhattan(L.oddDoor) <= 3, "came back at " + p.blockPosition() + ", door at " + L.oddDoor);
             });
+            // /backrooms go dreamed_hills, from the overworld; and a door placed by hand (from the creative tab) in the overworld
+            server.runCommand("execute in minecraft:overworld run tp @p 0.5 -60 0.5");
+            ctx.waitTicks(5);
+            server.runCommand("execute as @p at @p run backrooms go dreamed_hills");
+            ctx.waitTicks(5);
+            check(server.computeOnServer(s -> player(s).level().dimension()) == Level94.KEY, "/backrooms go dreamed_hills didn't go there");
+            server.runCommand("execute in minecraft:overworld run tp @p 4.5 -60 0.5 180 0");
+            ctx.waitTicks(5);
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                ServerLevel ow = s.overworld();
+                BlockPos at = new BlockPos(4, -60, -2);
+                ItemStack door = new ItemStack(Level94Blocks.DOOR);
+                check(door.getHoverName().getString().equals("Door to the Dreamed Hills"), "the door's name: " + door.getHoverName().getString());
+                p.setItemInHand(InteractionHand.MAIN_HAND, door);
+                door.useOn(new net.minecraft.world.item.context.UseOnContext(p, InteractionHand.MAIN_HAND,
+                        new BlockHitResult(Vec3.atCenterOf(at.below()), Direction.UP, at.below(), false)));
+                BlockState placed = ow.getBlockState(at);
+                check(placed.is(Level94Blocks.DOOR), "the door didn't place from the item: " + placed);
+                placed.useWithoutItem(ow, p, new BlockHitResult(Vec3.atCenterOf(at), Direction.SOUTH, at, false));
+                check(p.level().dimension() == Level94.KEY, "the placed door didn't open onto the Dreamed Hills");
+                System.out.println("[l94-test] /backrooms go dreamed_hills works; a door placed by hand in the overworld opens onto the Dreamed Hills");
+            });
             System.out.println("[l94-test] level 94 OK");
         }
     }
