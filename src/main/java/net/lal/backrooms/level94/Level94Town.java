@@ -139,13 +139,13 @@ public final class Level94Town {
             if (h == tallest) continue;
             int top = GROUND + hillHeight(h.x, h.z);
             if (r.nextInt(3) == 0) {
-                int ox = h.x - 3, oz = h.z - 3;
-                for (int x = ox - 1; x <= ox + 8; x++) for (int z = oz - 1; z <= oz + 8; z++) {    // a level pad for it
+                int ox = h.x - 4, oz = h.z - 4;
+                for (int x = ox - 1; x <= ox + 10; x++) for (int z = oz - 1; z <= oz + 10; z++) {    // a level pad for it
                     for (int y = top; y < top + 12; y++) set(x, y, z, Blocks.AIR.defaultBlockState());
                     set(x, top - 1, z, GRASS.defaultBlockState());
                     for (int y = GROUND; y < top - 1; y++) if (get(x, y, z).isAir()) set(x, y, z, DIRT.defaultBlockState());
                 }
-                house(ox, top, oz, 7, 7, Direction.SOUTH, false);
+                house(ox, top, oz, 9, 9, Direction.SOUTH, false);
             } else tree(h.x + r.nextInt(5) - 2, top, h.z + r.nextInt(5) - 2, 4 + r.nextInt(2));
             if (h.h >= 14 && h.rad >= 22) cellar(h);
         }
@@ -319,7 +319,7 @@ public final class Level94Town {
         }
         for (int[] s : spots) {
             Direction face = Direction.values()[s[2]];
-            int w = 7 + r.nextInt(2), d = 7 + r.nextInt(2);
+            int w = 9 + r.nextInt(2), d = 9 + r.nextInt(2);
             // the house's box: its front wall 3 back from the lot's street edge
             Direction back = face.getOpposite();
             int fx = s[0] + back.getStepX() * 3, fz = s[1] + back.getStepZ() * 3;
@@ -583,7 +583,7 @@ public final class Level94Town {
                 if (Math.hypot(dx, dz) <= R) set(cx + dx, base, cz + dz, GRASS.defaultBlockState());
         int y = base + 1;
         // the keep: 11 x 11, 14 high, windows, a hipped red roof
-        box(cx - 5, y, cz - 5, cx + 5, y + 13, cz + 5, CASTLE_WALL.defaultBlockState(), true);
+        box(cx - 5, y - 1, cz - 5, cx + 5, y + 13, cz + 5, CASTLE_WALL.defaultBlockState(), true);
         for (int k = 0; k <= 6; k++)
             for (int dx = -6 + k; dx <= 6 - k; dx++)
                 for (int dz = -6 + k; dz <= 6 - k; dz++)

@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.06.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.07.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
@@ -27,6 +27,7 @@ Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is name
 
 | Version | What changed |
 |---|---|
+| 1.07 | Level 94: rooms and fixtures inside the houses (parlour, kitchen, bedroom, bathroom), root cellars dug into the hills, the castle's throne room and great hall (library, armoury) with a rope ladder up to it, and new items (Tin Whistle, Film Splicer, Clay Mallet, Picnic Basket, Pocket Sunbeam) in hutches, drawers, cellars and coffers. The Potholes: ambience, and dust storms every few minutes that kill you in seconds unless you're down a deep pothole or inside an obelisk |
 | 1.06 | Level 94: a hand-made 1930s town (fountain of Almond Water, milk vans of Almond Milk, siren poles that play a happy tune by day, hills, a floating castle), reached through a rare mint-green door in Level 0. At night the music stops and the Animations come out. Level 0 now has stray furniture: chairs, desks, filing cabinets and lamps, some clipped into walls, sunk into the carpet or knocked over |
 | 1.05 | Momo's head only wobbles a little while she chases you, with the odd small twitch, instead of shaking. Below 25 sanity, Momo's face jumps out at you on your screen now and then, with a scream |
 | 1.04 | Fix: the Lost Compass points to the right crawl hole inside mills in the Fisher Mill dimension |
@@ -78,6 +79,29 @@ Every custom item is a small 3D model with moving parts or moving textures:
 
 The models come from `tools/make_item_models.py`.
 
+## The Potholes: ambience and dust storms
+
+The Potholes have their own ambience:
+
+- A constant loop of wind over the empty lot, with the sodium lamps humming.
+- Now and then, a gust of wind.
+- A metallic clang far off, echoing off the roof.
+- A lamp sputtering.
+- A distant rumble.
+
+**Dust storms.** Every 3 to 6 minutes, a dust storm comes:
+
+1. **The warning.** The air goes still and a roar starts far off. A message tells you which way it's coming from.
+2. **The wall.** Half a minute later, a wall of dust appears at that edge of the lot. It rises right up to the roof, and you can see it on the horizon. It rolls across the whole lot at about 25 blocks a second, and is about 420 blocks thick, so it takes roughly 17 seconds to pass over you.
+3. **Inside it.** Everything turns thick and brown, grit streams past and the wind howls. Out in the open, it kills you in about five seconds, whatever armour you wear.
+
+To survive, get to shelter:
+
+- **Down a deep pothole:** at least 4 blocks below where you'd stand on the lot.
+- **Inside a hollow obelisk:** obelisk walls on every side and obelisk stone overhead.
+
+Sheltered, the dust is only a haze, the wind is muffled, and you're safe. Operators can start or stop one with `/backrooms storm`.
+
 ## Level 94
 
 Level 94 is a large, sunny little town that looks hand-made. Everything is soft and grainy, like felt, clay and painted card on a stop-motion set. While you're there, an old-film grain flickers over the picture at twelve frames a second, with a sepia cast and a dark vignette.
@@ -92,6 +116,36 @@ Level 94 is a large, sunny little town that looks hand-made. Everything is soft 
 - **Vehicles**: 1930s cars in maroon, bottle green, cream, black and blue are parked along the kerbs, along with milk vans. Use a milk van to take a bottle of **Almond Milk**. Each van holds 4 bottles and slowly restocks. Almond Milk clears every effect off you, like milk, and gives +20 sanity.
 - **Round hills** ring the town, mown in rings. They have lollipop trees, a house or two, and a water tower on the tallest.
 - **The floating castle** hangs in the sky north of the square. It has white walls, red roofs and four turrets, and stands on an upside-down cone of mirror.
+
+**Insides.**
+
+- **Houses.** Each house has a parlour at the front and a kitchen at the back, divided by a plank wall with a doorway.
+  - The parlour has a brick fireplace with a fire in it, an armchair or lamp, a piano or console radio, a braided rug, a painted picture and a wall clock, and a ceiling lamp.
+  - The kitchen has an enamel range, a sink, a hutch and a rounded refrigerator along the back wall, and a dinette table.
+  - A ladder in the parlour's corner climbs through a hatch to a bedroom (quilted bed, nightstand with a lamp, chest of drawers, rug) and a bathroom (clawfoot tub, pedestal sink, toilet).
+- **Root cellars.** The bigger hills have a cellar dug into the side facing the town: a timbered tunnel with hanging lanterns leads into a plank room with barrels, shelves of preserves, a workbench and a rug.
+- **The castle.** A **rope ladder** hangs from the floating castle's rim all the way down to the street north of the square. It's a long climb.
+  - Go in through the gate and the keep's door to the **throne room**: a red carpet up to a gold throne, suits of armour along both walls, candelabras and tapestries.
+  - A ladder goes up to the **great hall**: a long banquet table and candelabras, the **library** (a wall of bookcases) and the **armoury** (weapon racks, a suit of armour, and coffers).
+
+**Things to find.** Each container can be opened once:
+
+| Where | What's inside |
+|---|---|
+| Kitchen hutches | Almond Milk, Picnic Baskets, sometimes a Tin Whistle |
+| Chests of drawers | Tin Whistles, Film Splicers, Pocket Sunbeams, Almond Water |
+| Cellar shelves of preserves | Picnic Baskets, Clay Mallets, Film Splicers, Almond Milk |
+| Castle coffers | Pocket Sunbeams, Film Splicers, Tin Whistles, Clay Mallets |
+
+| Item | What it does |
+|---|---|
+| Tin Whistle | Freezes every Animation within 24 blocks on its frame for 6 seconds. 30-second cooldown |
+| Film Splicer | Use it on an Animation to cut it out of the film for good. 3 uses |
+| Clay Mallet | A soft cartoon mallet that hits like a stone sword. Animations it hits go flying |
+| Picnic Basket | Very filling food, and +15 sanity |
+| Pocket Sunbeam | A jar of bottled daylight. Every Animation within 16 blocks vanishes, as at sunrise. Single use |
+
+All of them are 3D models with something animated, like the other items.
 
 **Day.** The town is completely safe by day: there are no entities at all. Every 1.5 to 3.5 minutes, the siren poles play a jaunty 1930s tune on a steam calliope, with oom-pah bass, through crackly horn speakers.
 
@@ -141,6 +195,7 @@ Operators only:
 | `/backrooms go <level0\|poolrooms\|mill\|potholes\|level94>` | Takes you straight to that level. `poolrooms` builds a fresh section with the poolrooms opened under it, and `mill` builds a mill if there isn't one yet |
 | `/backrooms kit` | Almond Water, crackers, Wall Chalk, Ward Candles, Sodium Embers, Stillwater Vials, a Hollow Feather and a Humming Stone |
 | `/backrooms generators` | One of every generator block |
+| `/backrooms storm` | Starts a dust storm in the Potholes, or stops the one that's going |
 | `/backrooms loosen` | Makes the outlet you're looking at (or the nearest within 8 blocks) a loose one |
 | `/momo ...`, `/bacteria ...` | As before |
 
