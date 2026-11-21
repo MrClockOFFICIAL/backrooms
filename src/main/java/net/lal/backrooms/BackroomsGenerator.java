@@ -173,6 +173,8 @@ public final class BackroomsGenerator {
         public int boundaryOpenings;
         /** The other floor reached by this section's staircase, if it has one. */
         public Layout otherFloor;
+        /** How many pieces of stray furniture were left about. */
+        public int props;
         /** The staircase: {x, z of its foot, ascent direction ordinal, lower floor Y, upper floor Y}, or null. */
         public int[] staircase;
         /** The basement under this section, if it has one. */
@@ -534,6 +536,62 @@ public final class BackroomsGenerator {
         digPitfalls(level, L, flags);
         frameDoorways(level, L, flags);
         placeOutlets(level, L, flags);
+        placeProps(level, L, flags);
+    }
+
+    /** How many pieces of stray furniture a section gets: between these. */
+    static final int PROPS_MIN = 4, PROPS_MAX = 14;
+
+    /**
+     * Furniture left where it doesn't belong: chairs, desks, filing cabinets, lamps. Against a
+     * wall, most are clipped halfway into it at a skew; out in the open they stand about, now
+     * and then knocked over or sunk into the carpet. Never in a narrow passage, so nothing's blocked.
+     */
+    private static void placeProps(ServerLevel level, Layout L, int flags) {
+        java.util.Random r = new java.util.Random(L.origin.asLong() * 17 + System.nanoTime());
+        int want = PROPS_MIN + r.nextInt(PROPS_MAX - PROPS_MIN + 1), y = L.origin.getY() + 1;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        List<BlockPos> placed = new ArrayList<>();
+        for (int t = 0; t < want * 40 && placed.size() < want; t++) {
+            p.set(L.origin.getX() + 3 + r.nextInt(SIZE - 6), y, L.origin.getZ() + 3 + r.nextInt(SIZE - 6));
+            if (!open(level, p)) continue;
+            BlockPos here = p.immutable();
+            if (L.spawn != null && L.spawn.distManhattan(here) < 4) continue;
+            if (placed.stream().anyMatch(q -> q.distManhattan(here) < 5)) continue;
+            Direction wall = null;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                Block b = level.getBlockState(here.relative(d)).getBlock();
+                if (BackroomsMod.WALLPAPERS.contains(b) || BackroomsMod.BASEBOARDS.contains(b)) { wall = d; break; }
+            }
+            PropBlock.Style style;
+            Direction facing;
+            if (wall != null) {
+                // against a wall: the room in front of it, and to both sides, must be open
+                Direction out = wall.getOpposite();
+                if (!open(level, here.relative(out)) || !open(level, here.relative(out, 2)) || !open(level, here.relative(out.getClockWise()))
+                        || !open(level, here.relative(out.getCounterClockWise()))) continue;
+                style = r.nextInt(4) != 0 ? PropBlock.Style.CLIPPED : PropBlock.Style.STANDING;
+                facing = out;
+            } else {
+                // out in the open: only in a roomy spot, so it never blocks a way through
+                boolean roomy = true;
+                for (int dx = -2; dx <= 2 && roomy; dx++)
+                    for (int dz = -2; dz <= 2 && roomy; dz++) roomy = open(level, here.offset(dx, 0, dz));
+                if (!roomy) continue;
+                int k = r.nextInt(10);
+                style = k < 6 ? PropBlock.Style.STANDING : k < 8 ? PropBlock.Style.TOPPLED : PropBlock.Style.SUNK;
+                facing = Direction.Plane.HORIZONTAL.getRandomDirection(net.minecraft.util.RandomSource.create(r.nextLong()));
+            }
+            Block prop = BackroomsMod.LEVEL0_PROPS.get(r.nextInt(BackroomsMod.LEVEL0_PROPS.size()));
+            level.setBlock(here, prop.defaultBlockState().setValue(PropBlock.FACING, facing).setValue(PropBlock.STYLE, style), flags);
+            placed.add(here);
+        }
+        L.props = placed.size();
+    }
+
+    /** Bare carpet with nothing on it, and headroom. */
+    private static boolean open(ServerLevel level, BlockPos p) {
+        return level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir() && level.getBlockState(p.below()).is(BackroomsMod.LEVEL0_CARPET);
     }
 
     /**
