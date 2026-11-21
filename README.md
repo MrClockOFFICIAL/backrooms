@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.09.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.09.01.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
@@ -30,6 +30,7 @@ named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one i
 
 | Version | What changed |
 |---|---|
+| 1.09.01 | Fix: the poolrooms' lighting. Rooms dug out under you stayed black on screen because the new light never reached your game; now it does. The tall halls are lit right down to the floor, and the dark poolrooms' blue lamps are bright enough to see a little by |
 | 1.09 | Level 94 is now called the Dreamed Hills. `/backrooms go dreamed_hills` (or `level94`) takes you there. The Door to the Dreamed Hills is in the creative tab and in `/backrooms generators`, works wherever it is placed, and still appears naturally in about one Level 0 section in 40 |
 | 1.08 | Level 94 is much bigger: a whole town about 480 blocks across (a grid of streets, hundreds of houses, parks with hills), in a wide ring of hills, 800 blocks across in all. It is built a bit at a time while you're there. Cars and milk vans are full size: cars are 2 x 5 blocks, vans 2 x 6 |
 | 1.07 | Level 94: rooms and fixtures inside the houses (parlour, kitchen, bedroom, bathroom), root cellars dug into the hills, the castle's throne room and great hall (library, armoury) with a rope ladder up to it, and new items (Tin Whistle, Film Splicer, Clay Mallet, Picnic Basket, Pocket Sunbeam) in hutches, drawers, cellars and coffers. The Potholes: ambience, and dust storms every few minutes that kill you in seconds unless you're down a deep pothole or inside an obelisk |
@@ -807,6 +808,9 @@ the biome.
 
 New blocks (all indestructible): Pool Tile (+ stairs, slab), Dark Pool Tile (+ stairs,
 slab), Pool Light (flush panel), Pool Lamp and Dark Pool Lamp (hanging globes).
+Under each light in the tall halls, an unseen glow (Poolrooms Glow) sits three blocks above
+the floor or water, so the light reaches where you stand. You can't see or touch it, a block
+you place takes its place, and it is kept clear of running water.
 
 ## The Fisher Mill
 

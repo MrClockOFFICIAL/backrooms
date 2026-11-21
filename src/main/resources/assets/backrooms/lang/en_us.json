@@ -425,5 +425,6 @@
  "subtitles.backrooms.potholes.storm": "The dust storm howls",
  "death.attack.backrooms.dust_storm": "%1$s was scoured away by the dust storm",
  "death.attack.backrooms.dust_storm.player": "%1$s was scoured away by the dust storm while fighting %2$s",
- "block.backrooms.mill_big_forklift": "Rusted Forklift"
+ "block.backrooms.mill_big_forklift": "Rusted Forklift",
+ "block.backrooms.pool_glow": "Poolrooms Glow"
 }

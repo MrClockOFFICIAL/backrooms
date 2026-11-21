@@ -82,6 +82,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             long ms = (System.nanoTime() - t0) / 1_000_000;
             ctx.waitTicks(20);
             int pw = floor - PoolroomsGenerator.DROP;
+            lightReport(ctx, server, "20 ticks after building");
 
             int[] counts = server.computeOnServer(s -> survey(lvl(s), at, pw, floor));
             System.out.printf(Locale.ROOT, "[pool-test] built in %d ms: stairs=%d hole=%s column=%s water=%d darkTile=%d lamps=%d panels=%d deepest=%d%n",
@@ -210,6 +211,11 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             hud(ctx, false);
             server.runCommand("gamemode creative @a");
             ctx.waitTicks(600);   // let the light engine catch up with ~1000 new light sources
+            int[][] lit = lightReport(ctx, server, "after 600 ticks");
+            // what you see must match the server, and the white halls must be lit where you stand
+            check(lit[2][0] > 1000 && Math.abs(lit[2][3] - lit[0][3]) <= 5, "the client's light doesn't match the server's: " + lit[2][3] + " vs " + lit[0][3]);
+            check(lit[0][3] >= 90 && lit[0][1] * 20 < lit[0][0], "the white poolrooms are too dark: average " + lit[0][3] / 10.0 + ", " + lit[0][1] + " spots at 4 or less");
+            check(lit[1][3] >= 15 && lit[1][3] <= 60, "the dark poolrooms should be dim, not black or bright: average " + lit[1][3] / 10.0);
             look(ctx, server, at.getX() + 6.5, floor + 1, at.getZ() + 0.5, Vec3.atCenterOf(at).add(0, -6, 0));
             snap(ctx, sp, "pool_hole_from_backrooms");
             look(ctx, server, at.getX() + 8.5, pw + 1, at.getZ() + 0.5, Vec3.atCenterOf(at).add(0, 5, 0));
@@ -512,6 +518,44 @@ public class PoolroomsClientTest implements FabricClientGameTest {
 
     private static void check(boolean ok, String msg) {
         if (!ok) throw new AssertionError(msg);
+    }
+
+    /**
+     * Block light where you stand in the poolrooms (one block above each dry floor column, white
+     * level and dark level apart), on the server and as the client sees it: {columns, at 4 or
+     * less, 5..8, average x10} for each.
+     */
+    static int[] lightSurvey(Plan P, java.util.function.ToIntFunction<BlockPos> light, java.util.function.Predicate<BlockPos> loaded, boolean darkLevel) {
+        int n = 0, black = 0, dim = 0;
+        long sum = 0;
+        for (int x = 1; x < PoolroomsGenerator.SIZE - 1; x++)
+            for (int z = 1; z < PoolroomsGenerator.SIZE - 1; z++) {
+                int f = darkLevel ? P.dFloor[x][z] : P.floorTop[x][z], a = darkLevel ? P.dAir[x][z] : P.airTop[x][z];
+                int w = darkLevel ? P.dWater[x][z] : P.water[x][z];
+                if (a < f + 2 || w > f) continue;
+                BlockPos q = P.world(x, f + 1, z);
+                if (!loaded.test(q)) continue;
+                int l = light.applyAsInt(q);
+                n++; sum += l;
+                if (l <= 4) black++; else if (l <= 8) dim++;
+            }
+        return new int[]{n, black, dim, n == 0 ? 0 : (int) (sum * 10 / n)};
+    }
+
+    static int[][] lightReport(ClientGameTestContext ctx, TestServerContext server, String when) {
+        Plan P = PoolroomsGenerator.lastPlan;
+        int[][] out = new int[4][];
+        out[0] = server.computeOnServer(s -> lightSurvey(P, q -> lvl(s).getBrightness(net.minecraft.world.level.LightLayer.BLOCK, q), q -> true, false));
+        out[1] = server.computeOnServer(s -> lightSurvey(P, q -> lvl(s).getBrightness(net.minecraft.world.level.LightLayer.BLOCK, q), q -> true, true));
+        out[2] = ctx.computeOnClient(mc -> lightSurvey(P, q -> mc.level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, q),
+                q -> mc.level.getChunkSource().hasChunk(q.getX() >> 4, q.getZ() >> 4), false));
+        out[3] = ctx.computeOnClient(mc -> lightSurvey(P, q -> mc.level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, q),
+                q -> mc.level.getChunkSource().hasChunk(q.getX() >> 4, q.getZ() >> 4), true));
+        String[] what = {"server white", "server dark", "client white", "client dark"};
+        for (int i = 0; i < 4; i++)
+            System.out.printf(Locale.ROOT, "[pool-light] %s, %s: %d spots, %d at light <=4, %d at 5..8, average %.1f%n",
+                    when, what[i], out[i][0], out[i][1], out[i][2], out[i][3] / 10.0);
+        return out;
     }
 
     private static ServerLevel lvl(MinecraftServer s) {
