@@ -252,7 +252,7 @@ public final class BackroomsMod implements ModInitializer {
                     .noOcclusion());
     /** The dark poolrooms' only light: a dim, cold blue globe. */
     public static final Block DARK_POOL_LAMP = register("dark_pool_lamp", PoolLampBlock::new,
-            indestructible(MapColor.COLOR_BLUE, SoundType.GLASS).lightLevel(state -> 6).emissiveRendering(state -> true)
+            indestructible(MapColor.COLOR_BLUE, SoundType.GLASS).lightLevel(state -> 11).emissiveRendering(state -> true)
                     .noOcclusion());
 
     /** Poolrooms Generator: right-click on a backrooms floor to open a spiral stair down into new poolrooms. */
@@ -287,6 +287,10 @@ public final class BackroomsMod implements ModInitializer {
     /** A long fluorescent strip under the poolrooms ceiling. */
     public static final Block POOL_STRIP_LIGHT = register("pool_strip_light", PoolStripLightBlock::new,
             indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 14).emissiveRendering(s -> true).noOcclusion().noCollision());
+    /** Unseen light a few blocks above the poolrooms floor under each high ceiling light (see PoolGlowBlock). */
+    public static final Block POOL_GLOW = register("pool_glow", PoolGlowBlock::new,
+            BlockBehaviour.Properties.of().replaceable().noCollision().noLootTable().noOcclusion().lightLevel(s -> 15)
+                    .isValidSpawn((state, level, pos, type) -> false));
     /** A glowing square lens set into the floor tiles. */
     public static final Block POOL_FLOOR_LIGHT = register("pool_floor_light", Block::new,
             indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 11).emissiveRendering(s -> true));

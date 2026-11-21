@@ -45,6 +45,8 @@ public final class PoolroomsGenerator {
     private static final int STAIR_CLEAR = 9;   // open hall around the staircase
     private static final double COLUMN_R = 1.6, HOLE_R = 5.7;      // HOLE_R: round the square hole's corners
 
+    /** The unseen light carried down under the tall halls' ceiling lights sits this far above the floor (or the water). */
+    public static final int GLOW_UP = 3;
     public static final int L_NONE = 0, L_PANEL = 1, L_LAMP = 2, L_DARK_LAMP = 3, L_STRIP = 4;
     /** The dark poolrooms are a lower level, this far below the white walkway, with this much headroom. */
     public static final int DARK_DROP = 15, DARK_HEAD = 6;
@@ -920,6 +922,15 @@ public final class PoolroomsGenerator {
         int c = HALF;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 
+        // running water (waterfalls, spills, drains) must have a clear way down: no glow near it
+        boolean[][] running = new boolean[SIZE][SIZE];
+        for (List<int[]> list : List.of(P.sources, P.flows))
+            for (int[] w : list)
+                for (int dx = -2; dx <= 2; dx++)
+                    for (int dz = -2; dz <= 2; dz++) {
+                        int x = w[0] + dx, z = w[2] + dz;
+                        if (x >= 0 && z >= 0 && x < SIZE && z < SIZE) running[x][z] = true;
+                    }
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++) {
                 int ft = P.floorTop[x][z], at = P.airTop[x][z], wt = P.water[x][z];
@@ -943,6 +954,12 @@ public final class PoolroomsGenerator {
                     set(level, p.set(P.x0 + x, at, P.z0 + z), l == L_LAMP ? lamp : darkLamp, flags);
                 if (l == L_STRIP && at > wt && at > ft + 2 && !hole)
                     set(level, p.set(P.x0 + x, at, P.z0 + z), BackroomsMod.POOL_STRIP_LIGHT.defaultBlockState(), flags);
+                // the tall halls' ceiling lights are too far up to light the floor: carry their glow
+                // down with an unseen light a few blocks above the floor (or the water) under each
+                int surface = Math.max(ft, wt), gy = surface + GLOW_UP;
+                boolean ceilingLit = l == L_PANEL ? !hole && at < P.ceiling : l != L_NONE && at > wt && at > ft + 2 && !(l == L_STRIP && hole);
+                if (ceilingLit && l != L_DARK_LAMP && at - surface > GLOW_UP + 1 && !hole && !running[x][z])
+                    set(level, p.set(P.x0 + x, gy, P.z0 + z), BackroomsMod.POOL_GLOW.defaultBlockState(), flags);
             }
 
         // round arches, where the opening under them survived the rest of the plan
@@ -1003,6 +1020,29 @@ public final class PoolroomsGenerator {
         // set the waterfalls, spills and drains running (everything else is still water, held in)
         for (List<int[]> list : List.of(P.sources, P.flows))
             for (int[] w : list) level.scheduleTick(new BlockPos(P.x0 + w[0], w[1], P.z0 + w[2]), net.minecraft.world.level.material.Fluids.WATER, 2);
+        resendLight(level, P);
+    }
+
+    /**
+     * The poolrooms are dug out under chunks players already have, and the light worked out on the
+     * server for the new rooms never reached them: everything stayed black on screen. Once the
+     * light engine has caught up with each chunk, send the chunk again, light and all.
+     */
+    private static void resendLight(ServerLevel level, Plan P) {
+        var chunks = level.getChunkSource();
+        var light = chunks.getLightEngine();
+        for (int cx = (P.x0 - 1) >> 4; cx <= (P.x0 + SIZE) >> 4; cx++)
+            for (int cz = (P.z0 - 1) >> 4; cz <= (P.z0 + SIZE) >> 4; cz++) {
+                final int fx = cx, fz = cz;
+                light.waitForPendingTasks(cx, cz).thenRunAsync(() -> {
+                    var pos = new net.minecraft.world.level.ChunkPos(fx, fz);
+                    var players = chunks.chunkMap.getPlayers(pos, false);
+                    var chunk = chunks.getChunkNow(fx, fz);
+                    if (players.isEmpty() || chunk == null) return;
+                    var packet = new net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket(chunk, chunks.getLightEngine(), null, null);
+                    for (var pl : players) pl.connection.send(packet);
+                }, level.getServer());
+            }
     }
 
     private static void set(ServerLevel level, BlockPos pos, BlockState state, int flags) {
