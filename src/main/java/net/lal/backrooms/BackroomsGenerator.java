@@ -572,7 +572,7 @@ public final class BackroomsGenerator {
     }
 
     /** How many pieces of stray furniture a section gets: between these. */
-    static final int PROPS_MIN = 4, PROPS_MAX = 14;
+    public static final int PROPS_MIN = 4, PROPS_MAX = 14;
 
     /**
      * Furniture left where it doesn't belong: chairs, desks, filing cabinets, lamps. Against a
