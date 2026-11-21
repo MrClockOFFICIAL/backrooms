@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "backrooms:block/pool_strip_light"
+  },
+  "axis=z": {
+   "model": "backrooms:block/pool_strip_light",
+   "y": 90
+  }
+ }
+}

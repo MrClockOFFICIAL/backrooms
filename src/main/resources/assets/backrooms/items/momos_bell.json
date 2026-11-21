@@ -1,0 +1,114 @@
+{
+ "model": {
+  "type": "minecraft:range_dispatch",
+  "property": "minecraft:damage",
+  "normalize": true,
+  "entries": [
+   {
+    "threshold": 0.3333333333333333,
+    "model": {
+     "type": "minecraft:range_dispatch",
+     "property": "minecraft:time",
+     "source": "random",
+     "wobble": true,
+     "entries": [
+      {
+       "threshold": 0.25,
+       "model": {
+        "type": "minecraft:model",
+        "model": "backrooms:item/momos_bell_1_0"
+       }
+      },
+      {
+       "threshold": 0.5,
+       "model": {
+        "type": "minecraft:model",
+        "model": "backrooms:item/momos_bell_1_1"
+       }
+      },
+      {
+       "threshold": 0.75,
+       "model": {
+        "type": "minecraft:model",
+        "model": "backrooms:item/momos_bell_1_2"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "backrooms:item/momos_bell_1_1"
+     }
+    }
+   },
+   {
+    "threshold": 0.6666666666666666,
+    "model": {
+     "type": "minecraft:range_dispatch",
+     "property": "minecraft:time",
+     "source": "random",
+     "wobble": true,
+     "entries": [
+      {
+       "threshold": 0.25,
+       "model": {
+        "type": "minecraft:model",
+        "model": "backrooms:item/momos_bell_2_0"
+       }
+      },
+      {
+       "threshold": 0.5,
+       "model": {
+        "type": "minecraft:model",
+        "model": "backrooms:item/momos_bell_2_1"
+       }
+      },
+      {
+       "threshold": 0.75,
+       "model": {
+        "type": "minecraft:model",
+        "model": "backrooms:item/momos_bell_2_2"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "backrooms:item/momos_bell_2_1"
+     }
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:range_dispatch",
+   "property": "minecraft:time",
+   "source": "random",
+   "wobble": true,
+   "entries": [
+    {
+     "threshold": 0.25,
+     "model": {
+      "type": "minecraft:model",
+      "model": "backrooms:item/momos_bell_0_0"
+     }
+    },
+    {
+     "threshold": 0.5,
+     "model": {
+      "type": "minecraft:model",
+      "model": "backrooms:item/momos_bell_0_1"
+     }
+    },
+    {
+     "threshold": 0.75,
+     "model": {
+      "type": "minecraft:model",
+      "model": "backrooms:item/momos_bell_0_2"
+     }
+    }
+   ],
+   "fallback": {
+    "type": "minecraft:model",
+    "model": "backrooms:item/momos_bell_0_1"
+   }
+  }
+ }
+}

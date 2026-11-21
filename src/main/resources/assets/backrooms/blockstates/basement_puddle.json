@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/basement_puddle"
+   },
+   {
+    "model": "backrooms:block/basement_puddle_1"
+   },
+   {
+    "model": "backrooms:block/basement_puddle_2"
+   },
+   {
+    "model": "backrooms:block/basement_puddle_3"
+   }
+  ]
+ }
+}

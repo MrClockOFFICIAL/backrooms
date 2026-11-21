@@ -1,0 +1,213 @@
+package net.lal.backrooms.momo;
+
+import java.util.List;
+import java.util.UUID;
+
+import net.lal.backrooms.momo.ai.MomoMemory;
+import net.lal.backrooms.momo.ai.MomoState;
+import net.lal.backrooms.momo.ai.MomoStateManager;
+import net.lal.backrooms.momo.encounter.EncounterTracker;
+import net.lal.backrooms.momo.sound.MomoSoundDirector;
+import net.lal.backrooms.momo.sound.MomoSounds;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Momo. Euclid-class, high threat. A pale, bird-bodied figure about 1.5 blocks tall,
+ * with bulging eyes, a too-wide smile and long black hair, standing on scaly taloned
+ * bird legs. She mostly watches, sometimes follows, and only occasionally hunts. All behaviour is
+ * server-side in {@link MomoStateManager}; clients only see the synced state.
+ *
+ * <p>She is bound to one player (her target) per encounter. She is never saved: if
+ * her chunk unloads or the server stops she is simply gone, and the encounter
+ * history (kept in {@link EncounterTracker}) decides when she comes back.
+ */
+public class MomoEntity extends AbstractMomo {
+    public final MomoMemory memory = new MomoMemory();
+    private final MomoStateManager brain = new MomoStateManager(this);
+    private UUID targetId;
+    private int encounterIndex = -1;
+    private boolean observedNow, inAnyonesView;
+
+    // working state for the behaviours (transient)
+    public int stateDuration, huntAt, lurkWait, visibleLimit, lostSightTicks, attackCooldown, stuckTicks;
+    public double bestHuntDistance;
+    public boolean willHunt, resumeHunt;
+    public BlockPos lurkTarget;
+    public String outcome = "vanished";
+    public int ambientTimer = 40, footstepTimer = 120, lightTimer = 30, screamTimer = 40, stalkSoundTimer = 60;
+    public List<BlockPos> lightCache = List.of();
+    public BlockPos lightCacheCentre;
+    public int lightCacheRadius;
+    private boolean vanished;
+
+    public MomoEntity(EntityType<? extends MomoEntity> type, Level level) {
+        super(type, level);
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+    }
+
+    /** Starts an encounter with {@code target} in the given state. */
+    public void begin(ServerPlayer target, MomoState opening) {
+        targetId = target.getUUID();
+        encounterIndex = EncounterTracker.get((ServerLevel) level()).get(targetId).encounters();
+        memory.rememberPlayer(target.position(), level().getGameTime());
+        brain.switchTo(opening);
+    }
+
+    public ServerPlayer targetPlayer() {
+        if (targetId == null) return null;
+        Player p = level().getPlayerByUUID(targetId);
+        return p instanceof ServerPlayer sp ? sp : null;
+    }
+
+    /** Without a target (spawn egg), she latches on to the nearest player in range. */
+    public ServerPlayer adoptNearestPlayer(double range) {
+        Player p = level().getNearestPlayer(this, range);
+        if (p instanceof ServerPlayer sp && !sp.isSpectator()) {
+            targetId = sp.getUUID();
+            return sp;
+        }
+        return null;
+    }
+
+    /**
+     * The target's encounter history as it stood when this encounter began, so the whole
+     * encounter plays by the same progression stage (the stored count already includes
+     * this encounter once it has started).
+     */
+    public EncounterTracker.Record record() {
+        ServerPlayer t = targetPlayer();
+        if (t == null) return EncounterTracker.Record.empty();
+        EncounterTracker.Record r = EncounterTracker.get((ServerLevel) level()).get(t.getUUID());
+        if (encounterIndex < 0) encounterIndex = r.encounters();
+        return new EncounterTracker.Record(encounterIndex, r.lastEncounter(), r.lastApparition(), r.history(), r.recentSpawns());
+    }
+
+    public MomoState brainState() {
+        return brain.state();
+    }
+
+    public int ticksInState() {
+        return brain.ticksInState();
+    }
+
+    public void forceState(MomoState s) {
+        brain.switchTo(s);
+    }
+
+    public boolean isObservedNow() {
+        return observedNow;
+    }
+
+    public boolean isInAnyonesView() {
+        return inAnyonesView;
+    }
+
+    public void setObservedNow(boolean looked, boolean inView) {
+        observedNow = looked;
+        inAnyonesView = inView;
+    }
+
+    /** Instant, silent move to a spot nobody is watching. */
+    public void relocate(Vec3 to) {
+        getNavigation().stop();
+        teleportTo(to.x, to.y, to.z);
+    }
+
+    /** Spawned by a player (spawn egg, /summon, dispenser, spawner): she comes straight for them. */
+    public boolean huntOnAdopt;
+
+    @Override
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level,
+            net.minecraft.world.DifficultyInstance difficulty, net.minecraft.world.entity.EntitySpawnReason reason,
+            net.minecraft.world.entity.SpawnGroupData data) {
+        if (reason == net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE || reason == net.minecraft.world.entity.EntitySpawnReason.COMMAND
+                || reason == net.minecraft.world.entity.EntitySpawnReason.DISPENSER || reason == net.minecraft.world.entity.EntitySpawnReason.SPAWNER
+                || reason == net.minecraft.world.entity.EntitySpawnReason.TRIAL_SPAWNER)
+            huntOnAdopt = true;
+        return super.finalizeSpawn(level, difficulty, reason, data);
+    }
+
+    @Override
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
+        // a ward candle burning near: she won't stay
+        if (!vanished && tickCount % 20 == 0 && net.lal.backrooms.mill.WardCandleBlock.wardNear(level, blockPosition())) {
+            outcome = "warded";
+            vanishNow();
+            return;
+        }
+        if (!vanished) brain.tick();
+    }
+
+    /** Gone: no death animation, the sounds linger, the encounter is recorded. */
+    public void vanishNow() {
+        if (vanished || !(level() instanceof ServerLevel level)) return;
+        vanished = true;
+        MomoSoundDirector.lingerAfterVanish(level, position(), getRandom());
+        ServerPlayer t = targetPlayer();
+        if (t != null) {
+            EncounterTracker tracker = EncounterTracker.get(level);
+            tracker.finishEncounter(t.getUUID(), outcome, level.getGameTime());
+            if (resumeHunt)
+                tracker.scheduleComeback(t.getUUID(), MomoState.HUNTING, level.getGameTime() + 100 + getRandom().nextInt(200));
+        }
+        discard();
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        boolean hurt = super.hurtServer(level, source, amount);
+        if (hurt && isAlive() && source.getEntity() instanceof Player) brain.onHurt();
+        return hurt;
+    }
+
+    @Override
+    protected void tickDeath() {
+        // no death animation: killed, she just isn't there any more
+        if (!level().isClientSide()) {
+            outcome = "killed";
+            vanishNow();
+        }
+    }
+
+    @Override
+    public void checkDespawn() {
+        if (level().getDifficulty() == Difficulty.PEACEFUL) discard();
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return null;   // the sound director handles her presence
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return MomoSounds.HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return null;
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {
+        // barely audible: you hear her mostly through the footsteps the director places
+        playSound(MomoSounds.FOOTSTEP, 0.12f, 0.9f);
+    }
+}

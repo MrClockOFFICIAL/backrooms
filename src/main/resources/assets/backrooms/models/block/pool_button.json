@@ -1,0 +1,349 @@
+{
+ "textures": {
+  "plate": "backrooms:block/pool_button",
+  "cap": "backrooms:block/pool_button_cap",
+  "particle": "backrooms:block/pool_button"
+ },
+ "elements": [
+  {
+   "from": [
+    6.5,
+    4,
+    15.5
+   ],
+   "to": [
+    9.5,
+    7,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#plate"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      16
+     ],
+     "texture": "#plate"
+    },
+    "west": {
+     "uv": [
+      15.5,
+      0,
+      16,
+      16
+     ],
+     "texture": "#plate"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.5
+     ],
+     "texture": "#plate"
+    },
+    "down": {
+     "uv": [
+      0,
+      15.5,
+      16,
+      16
+     ],
+     "texture": "#plate"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#plate",
+     "cullface": "south"
+    }
+   }
+  },
+  {
+   "from": [
+    7.3,
+    4.8,
+    14.9
+   ],
+   "to": [
+    8.7,
+    6.2,
+    15.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "west": {
+     "uv": [
+      15.5,
+      0,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.5
+     ],
+     "texture": "#cap"
+    },
+    "down": {
+     "uv": [
+      0,
+      15.5,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    }
+   }
+  },
+  {
+   "from": [
+    7.6,
+    4.5,
+    14.9
+   ],
+   "to": [
+    8.4,
+    6.5,
+    15.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "west": {
+     "uv": [
+      15.5,
+      0,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.5
+     ],
+     "texture": "#cap"
+    },
+    "down": {
+     "uv": [
+      0,
+      15.5,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    5.1,
+    14.9
+   ],
+   "to": [
+    9.0,
+    5.9,
+    15.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "west": {
+     "uv": [
+      15.5,
+      0,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.5
+     ],
+     "texture": "#cap"
+    },
+    "down": {
+     "uv": [
+      0,
+      15.5,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#cap"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    -2,
+    0
+   ],
+   "scale": [
+    1.6,
+    1.6,
+    1.6
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ]
+  },
+  "ground": {
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    135,
+    0
+   ],
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ }
+}

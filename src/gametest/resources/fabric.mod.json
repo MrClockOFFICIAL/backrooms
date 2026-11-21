@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "backrooms-test",
+  "version": "1.0.0",
+  "name": "Backrooms Wallpaper client test",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "net.lal.backrooms.test.WallpaperClientTest",
+      "net.lal.backrooms.test.GeneratorClientTest",
+      "net.lal.backrooms.test.MomoClientTest",
+      "net.lal.backrooms.test.PoolroomsClientTest",
+      "net.lal.backrooms.test.PoolStairsClientTest",
+      "net.lal.backrooms.test.MillClientTest",
+      "net.lal.backrooms.test.DenClientTest",
+      "net.lal.backrooms.test.Level0ClientTest",
+      "net.lal.backrooms.test.PotholesClientTest",
+      "net.lal.backrooms.test.DimensionsClientTest",
+      "net.lal.backrooms.test.ItemsClientTest",
+      "net.lal.backrooms.test.ScareClientTest",
+      "net.lal.backrooms.test.Level94ClientTest",
+      "net.lal.backrooms.test.StormClientTest"
+    ]
+  },
+  "depends": {
+    "backrooms": "*"
+  }
+}

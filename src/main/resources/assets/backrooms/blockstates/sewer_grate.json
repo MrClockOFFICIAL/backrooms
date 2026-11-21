@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "waterlogged=false": {
+   "model": "backrooms:block/sewer_grate"
+  },
+  "waterlogged=true": {
+   "model": "backrooms:block/sewer_grate"
+  }
+ }
+}

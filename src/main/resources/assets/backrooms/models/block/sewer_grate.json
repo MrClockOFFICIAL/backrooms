@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "g": "backrooms:block/sewer_grate",
+  "particle": "backrooms:block/sewer_grate"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    1.5,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#g"
+    },
+    "down": {
+     "texture": "#g"
+    },
+    "north": {
+     "texture": "#g"
+    },
+    "south": {
+     "texture": "#g"
+    },
+    "east": {
+     "texture": "#g"
+    },
+    "west": {
+     "texture": "#g"
+    }
+   }
+  }
+ ]
+}

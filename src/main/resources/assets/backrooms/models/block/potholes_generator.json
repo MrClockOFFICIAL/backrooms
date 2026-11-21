@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "backrooms:block/potholes_generator",
+  "bottom": "backrooms:block/potholes_subbase",
+  "side": "backrooms:block/potholes_asphalt_cracked"
+ }
+}

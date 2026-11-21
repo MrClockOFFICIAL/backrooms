@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,powered=true,wired=true": {
+   "model": "backrooms:block/light_switch"
+  },
+  "facing=north,powered=true,wired=false": {
+   "model": "backrooms:block/light_switch"
+  },
+  "facing=north,powered=false,wired=true": {
+   "model": "backrooms:block/light_switch_off"
+  },
+  "facing=north,powered=false,wired=false": {
+   "model": "backrooms:block/light_switch_off"
+  },
+  "facing=east,powered=true,wired=true": {
+   "model": "backrooms:block/light_switch",
+   "y": 90
+  },
+  "facing=east,powered=true,wired=false": {
+   "model": "backrooms:block/light_switch",
+   "y": 90
+  },
+  "facing=east,powered=false,wired=true": {
+   "model": "backrooms:block/light_switch_off",
+   "y": 90
+  },
+  "facing=east,powered=false,wired=false": {
+   "model": "backrooms:block/light_switch_off",
+   "y": 90
+  },
+  "facing=south,powered=true,wired=true": {
+   "model": "backrooms:block/light_switch",
+   "y": 180
+  },
+  "facing=south,powered=true,wired=false": {
+   "model": "backrooms:block/light_switch",
+   "y": 180
+  },
+  "facing=south,powered=false,wired=true": {
+   "model": "backrooms:block/light_switch_off",
+   "y": 180
+  },
+  "facing=south,powered=false,wired=false": {
+   "model": "backrooms:block/light_switch_off",
+   "y": 180
+  },
+  "facing=west,powered=true,wired=true": {
+   "model": "backrooms:block/light_switch",
+   "y": 270
+  },
+  "facing=west,powered=true,wired=false": {
+   "model": "backrooms:block/light_switch",
+   "y": 270
+  },
+  "facing=west,powered=false,wired=true": {
+   "model": "backrooms:block/light_switch_off",
+   "y": 270
+  },
+  "facing=west,powered=false,wired=false": {
+   "model": "backrooms:block/light_switch_off",
+   "y": 270
+  }
+ }
+}

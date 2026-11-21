@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Generate the momoling texture (textures/entity/momoling.png).
+
+Follows the UV layout in MomolingModel (64x64 texture units, drawn 4x for detail): a
+big square head of pale skin with round bulging eyes ringed in brown, a little nose and
+a wide red smile, black hair over the top and hanging down both sides and the back,
+a boxy beige body, and chunky scaly legs in a brown-and-grey check with three-toed feet.
+
+    python3 tools/make_momoling.py
+"""
+import numpy as np
+from PIL import Image
+
+S = 4
+W = H = 64 * S
+rng = np.random.default_rng(77)
+img = np.zeros((H, W, 4), np.float64)
+
+SKIN = np.array([222, 205, 178])
+BODY = np.array([216, 198, 168])
+HAIR = np.array([20, 18, 18])
+SCALE_A, SCALE_B = np.array([150, 128, 104]), np.array([110, 102, 96])
+TALON = np.array([60, 52, 46])
+
+
+def faces(u, v, w, h, d):
+    f = {
+        "top": (u + d, v, u + d + w, v + d),
+        "bottom": (u + d + w, v, u + d + w + w, v + d),
+        "right": (u, v + d, u + d, v + d + h),
+        "front": (u + d, v + d, u + d + w, v + d + h),
+        "left": (u + d + w, v + d, u + d + w + d, v + d + h),
+        "back": (u + d + w + d, v + d, u + d + w + d + w, v + d + h),
+    }
+    return {k: tuple(int(round(c * S)) for c in r) for k, r in f.items()}
+
+
+def fill(rect, color, grain=0.04):
+    x0, y0, x1, y1 = rect
+    if x1 <= x0 or y1 <= y0:
+        return
+    shade = 1 + rng.normal(0, grain, (y1 - y0, x1 - x0))
+    img[y0:y1, x0:x1, :3] = np.asarray(color, float)[None, None, :] * shade[..., None]
+    img[y0:y1, x0:x1, 3] = 255
+
+
+def box(u, v, w, h, d, color, **kw):
+    fs = faces(u, v, w, h, d)
+    for r in fs.values():
+        fill(r, color, **kw)
+    return fs
+
+
+def hair(fs):
+    """Black hair with a few faint lighter strands running down."""
+    for r in fs.values():
+        x0, y0, x1, y1 = r
+        for x in range(x0, x1):
+            if rng.random() < 0.3:
+                img[y0:y1, x, :3] *= 1 + rng.random() * 1.2
+            img[y0:y1, x, :3] = np.clip(img[y0:y1, x, :3], 0, 70)
+
+
+def checker(fs, cell=1.0):
+    """Scaly legs: a check of light brown and grey, each scale a little shaded."""
+    c = int(cell * S)
+    for r in fs.values():
+        x0, y0, x1, y1 = r
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                k = ((x - x0) // c + (y - y0) // c) % 2
+                col = SCALE_A if k else SCALE_B
+                edge = (x - x0) % c == c - 1 or (y - y0) % c == c - 1
+                img[y, x, :3] = col * (0.72 if edge else 1.0) * (1 + rng.normal(0, 0.04))
+                img[y, x, 3] = 255
+
+
+# ---- head (u0 v0, 8x8x7): skin, with the face on the front
+head = box(0, 0, 8, 8, 7, SKIN, grain=0.025)
+for k in ("top", "back", "left", "right"):          # hair covers these anyway
+    fill(head[k], HAIR)
+fx0, fy0, fx1, fy1 = head["front"]
+yy, xx = np.mgrid[0:fy1 - fy0, 0:fx1 - fx0] / S        # face coords in units, 0..8
+face = img[fy0:fy1, fx0:fx1]
+# soft pink cheeks
+for cx in (1.7, 6.3):
+    d = np.hypot(xx - cx, yy - 5.0)
+    face[..., :3] = np.where((d < 1.1)[..., None], face[..., :3] * [1.0, 0.9, 0.88], face[..., :3])
+# a faint shadow round the eye sockets, under the eyes that stick out of them
+for cx in (2.0, 6.0):
+    d = np.hypot(xx - cx, yy - 3.0)
+    face[..., :3] = np.where(((d > 1.5) & (d < 1.8))[..., None], face[..., :3] * 0.86, face[..., :3])
+# the smile: wide, curving up at the corners, dark inside with red lips
+for x in np.arange(0.9, 7.1, 1 / S):
+    t = (x - 4) / 3.1
+    yc = 5.75 + 0.75 * (1 - t * t)
+    th = 0.55 * (1 - 0.6 * t * t) + 0.12
+    px = int(x * S)
+    for y in np.arange(yc - th - 0.3, yc + th + 0.3, 1 / S):
+        py = int(y * S)
+        if not (0 <= py < fy1 - fy0 and 0 <= px < fx1 - fx0):
+            continue
+        if abs(y - yc) <= th:
+            face[py, px, :3] = [95, 22, 28] if abs(y - yc) < th - 0.22 else [176, 62, 62]
+        else:
+            face[py, px, :3] *= 0.85                    # a faint crease along the lips
+# a hairline fringe across the very top
+face[: int(0.75 * S), :, :3] = HAIR
+
+# ---- body (30,0 7x7x6): boxy, beige, darker underneath and down the sides
+body = box(30, 0, 7, 7, 6, BODY, grain=0.03)
+for k in ("front", "back", "left", "right"):
+    x0, y0, x1, y1 = body[k]
+    img[y0:y1, x0:x1, :3] *= np.linspace(1.04, 0.86, y1 - y0)[:, None, None]
+fill(body["bottom"], BODY * 0.75)
+
+# ---- hair: top cap, back, both sides, fringe
+hair(box(0, 15, 9, 2, 9, HAIR))
+hair(box(36, 15, 9, 11, 2, HAIR))
+hair(box(0, 28, 1, 12, 8, HAIR))
+hair(box(18, 28, 1, 12, 8, HAIR))
+hair(box(36, 28, 8, 1, 1, HAIR))
+
+# ---- eyes (36,30 and 44,30; 3x3x1): white, big dark iris, ringed brown
+for u in (36, 44):
+    e = box(u, 30, 3, 3, 1, SKIN * 0.95)
+    x0, y0, x1, y1 = e["front"]
+    ey, ex = np.mgrid[0:y1 - y0, 0:x1 - x0] + 0.5
+    c = (x1 - x0) / 2
+    d = np.hypot(ex - c, ey - c)
+    eye = img[y0:y1, x0:x1]
+    eye[..., :3] = np.where((d < 5.2)[..., None], [236, 230, 218], eye[..., :3])
+    eye[..., :3] = np.where((d < 3.0)[..., None], [70, 78, 58], eye[..., :3])
+    eye[..., :3] = np.where((d < 1.6)[..., None], [12, 12, 12], eye[..., :3])
+    eye[3, 4, :3] = eye[4, 4, :3] = [255, 255, 255]          # a little shine
+    edge = (d >= 5.2)
+    eye[..., :3] = np.where(edge[..., None], [128, 72, 56], eye[..., :3])
+
+# ---- nose (52,30 1x2x1) and neck (56,30 2x2x2)
+box(52, 30, 1, 2, 1, SKIN * 0.9)
+box(56, 30, 2, 2, 2, SKIN * 0.88)
+
+# ---- legs (36,34 and 44,34; 2x7x2): scaly check
+checker(faces(36, 34, 2, 7, 2))
+checker(faces(44, 34, 2, 7, 2))
+# ---- toes (0,48 / 8,48 / 16,48; 1x1x3), back toe (24,48; 1x1x2), talons (32,48; 1x1x1)
+for u in (0, 8, 16):
+    checker(faces(u, 48, 1, 1, 3), cell=1.0)
+checker(faces(24, 48, 1, 1, 2), cell=1.0)
+box(32, 48, 1, 1, 1, TALON)
+
+Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGBA").save(
+    "src/main/resources/assets/backrooms/textures/entity/momoling.png")
+print("wrote momoling.png")

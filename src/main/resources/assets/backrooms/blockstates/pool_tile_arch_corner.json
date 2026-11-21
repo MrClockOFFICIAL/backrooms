@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "backrooms:block/pool_tile_arch_corner"
+  },
+  "facing=south": {
+   "model": "backrooms:block/pool_tile_arch_corner",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "backrooms:block/pool_tile_arch_corner",
+   "y": 180
+  },
+  "facing=north": {
+   "model": "backrooms:block/pool_tile_arch_corner",
+   "y": 270
+  }
+ }
+}

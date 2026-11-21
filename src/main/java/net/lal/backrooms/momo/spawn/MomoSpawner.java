@@ -1,0 +1,198 @@
+package net.lal.backrooms.momo.spawn;
+
+import java.util.List;
+
+import net.lal.backrooms.BackroomsGenerator;
+import net.lal.backrooms.BackroomsTiles;
+import net.lal.backrooms.momo.MomoApparition;
+import net.lal.backrooms.momo.MomoEntities;
+import net.lal.backrooms.momo.MomoEntity;
+import net.lal.backrooms.momo.ai.LurkPointFinder;
+import net.lal.backrooms.momo.ai.MomoState;
+import net.lal.backrooms.momo.ai.PlayerObservation;
+import net.lal.backrooms.momo.config.MomoConfig;
+import net.lal.backrooms.momo.encounter.EncounterProgression;
+import net.lal.backrooms.momo.encounter.EncounterTracker;
+import net.lal.backrooms.momo.sound.MomoSoundDirector;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Decides when and where Momo turns up. Runs once per level tick but only does work on
+ * each player's spawn roll (every {@code spawnCheckIntervalTicks}, staggered per player)
+ * and for due comebacks. She only ever appears to players standing inside generated
+ * backrooms, preferably where several sections connect, never closer than
+ * {@code minSpawnDistance}, never inside their field of view at close range, and never
+ * twice in the same spot in a row.
+ */
+public final class MomoSpawner {
+    private MomoSpawner() {}
+
+    public static void tick(ServerLevel level) {
+        MomoSoundDirector.tickQueue(level);
+        net.lal.backrooms.mill.MomoDen.tick(level);
+        long now = level.getGameTime();
+        MomoConfig cfg = MomoConfig.get();
+        List<ServerPlayer> players = level.players();
+        if (players.isEmpty()) return;
+        int interval = Math.max(20, cfg.spawnCheckIntervalTicks);
+
+        for (ServerPlayer player : players) {
+            boolean comebackCheck = now % 20 == 0;
+            boolean rollCheck = (now + (player.getUUID().hashCode() & 0x7fff)) % interval == 0;
+            if (!comebackCheck && !rollCheck) continue;
+            boolean mill = net.lal.backrooms.mill.FisherMills.inMill(level, player);
+            if (player.isSpectator() || !player.isAlive() || !(mill || inBackrooms(level, player))) continue;
+            EncounterTracker tracker = EncounterTracker.get(level);
+
+            if (comebackCheck) {
+                EncounterTracker.Comeback c = tracker.dueComeback(player.getUUID(), now);
+                if (c != null && hasRoomFor(level, player) && spawnMomo(level, player, c.state(), false) != null)
+                    tracker.clearComeback(player.getUUID());
+            }
+            if (rollCheck) roll(level, player, tracker, now, level.getRandom(), mill);
+        }
+    }
+
+    /** In the Fisher Mill she's a bit more likely to turn up than in the backrooms. */
+    public static final double MILL_CHANCE = 1.35;
+
+    private static void roll(ServerLevel level, ServerPlayer player, EncounterTracker tracker, long now, RandomSource r, boolean mill) {
+        MomoConfig cfg = MomoConfig.get();
+        int connected = connectedSections(level, player);
+        if (!mill && connected < cfg.minConnectedSections) return;
+        // prefers large, interconnected backrooms: up to 1.5x as likely deep inside a big area
+        double chance = mill ? cfg.spawnChance * MILL_CHANCE : cfg.spawnChance * Math.min(1.5, 0.6 + 0.15 * connected);
+        if (r.nextDouble() >= chance) return;
+        EncounterTracker.Record rec = tracker.get(player.getUUID());
+        if (tracker.hasComeback(player.getUUID())) return;
+        if (r.nextDouble() < cfg.apparitionChance) {
+            if (now - rec.lastApparition() >= cfg.apparitionCooldownTicks) spawnApparition(level, player);
+            return;
+        }
+        if (now - rec.lastEncounter() < cfg.encounterCooldownTicks || !hasRoomFor(level, player)) return;
+        spawnMomo(level, player, EncounterProgression.openingState(rec, r), true);
+    }
+
+    /** Standing on the floor of a generated section. */
+    public static boolean inBackrooms(ServerLevel level, ServerPlayer player) {
+        BackroomsTiles tiles = BackroomsTiles.get(level);
+        int tx = Math.floorDiv(player.getBlockX(), BackroomsGenerator.TILE), tz = Math.floorDiv(player.getBlockZ(), BackroomsGenerator.TILE);
+        return tiles.floorAt(tx, tz, player.getY()) != null;
+    }
+
+    private static int connectedSections(ServerLevel level, ServerPlayer player) {
+        BackroomsTiles tiles = BackroomsTiles.get(level);
+        int tx = Math.floorDiv(player.getBlockX(), BackroomsGenerator.TILE), tz = Math.floorDiv(player.getBlockZ(), BackroomsGenerator.TILE);
+        int n = 0;
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if (tiles.has(tx + dx, tz + dz)) n++;
+        return n;
+    }
+
+    /** Far enough off, and never popping into existence right in front of someone at close range. */
+    private static boolean goodSpot(ServerPlayer player, BlockPos at, MomoConfig cfg) {
+        if (at == null) return false;
+        Vec3 pos = Vec3.atBottomCenterOf(at);
+        double d = pos.distanceTo(player.position());
+        return d >= cfg.minSpawnDistance && !(d < 28 && PlayerObservation.inView(player, pos.add(0, 1.35, 0), 64));
+    }
+
+    /**
+     * The mill is one big open floor with few hallways or doorways to lurk in: somewhere on
+     * the player's floor 18-40 blocks off, out of view if possible, else at least far off.
+     */
+    private static BlockPos millSpot(ServerLevel level, ServerPlayer player, RandomSource r) {
+        var mills = net.lal.backrooms.mill.FisherMills.get(level);
+        BlockPos far = null;
+        for (int i = 0; i < 80; i++) {
+            double a = r.nextDouble() * Math.PI * 2, d = 18 + r.nextDouble() * 22;
+            BlockPos p = BlockPos.containing(player.getX() + Math.cos(a) * d, player.getY(), player.getZ() + Math.sin(a) * d);
+            if (!mills.inside(p.getX() + 0.5, p.getY(), p.getZ() + 0.5)) continue;
+            if (!level.getBlockState(p.below()).isSolidRender()) continue;
+            if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()
+                    || !level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()
+                    || !level.getBlockState(p.above(2)).getCollisionShape(level, p.above(2)).isEmpty()) continue;
+            Vec3 c = Vec3.atBottomCenterOf(p);
+            if (!PlayerObservation.inView(player, c.add(0, 1.35, 0), 64)) return p;
+            if (far == null && c.distanceTo(player.position()) >= 28) far = p;
+        }
+        return far;
+    }
+
+    /** At most {@code maxActiveMomo} in the level, and never two for the same player. */
+    public static boolean hasRoomFor(ServerLevel level, ServerPlayer player) {
+        List<? extends MomoEntity> active = level.getEntities(MomoEntities.MOMO, e -> e.isAlive());
+        if (active.size() >= MomoConfig.get().maxActiveMomo) return false;
+        for (MomoEntity m : active) if (player.equals(m.targetPlayer())) return false;
+        return true;
+    }
+
+    /**
+     * Brings Momo to this player in the given state. {@code countsAsEncounter} is false for
+     * a comeback (it continues the previous encounter). Returns null if no spot was found.
+     */
+    public static MomoEntity spawnMomo(ServerLevel level, ServerPlayer player, MomoState state, boolean countsAsEncounter) {
+        RandomSource r = level.getRandom();
+        EncounterTracker tracker = EncounterTracker.get(level);
+        EncounterTracker.Record rec = tracker.get(player.getUUID());
+        MomoConfig cfg = MomoConfig.get();
+        MomoConfig.Stage stage = EncounterProgression.stage(rec);
+        BlockPos at = null;
+
+        if (state == MomoState.OBSERVING) {
+            // the far end of a hallway, ideally one the player isn't facing
+            for (int i = 0; i < 3 && at == null; i++) {
+                BlockPos end = LurkPointFinder.hallwayEnd(level, player, stage.observeMinDistance, stage.observeMaxDistance, r);
+                if (end != null && !tracker.spawnedNear(player.getUUID(), end, 10)) at = end;
+            }
+            if (at == null)
+                at = LurkPointFinder.find(level, player, player.position(), stage.observeMinDistance, stage.observeMaxDistance,
+                        LurkPointFinder.Visibility.PEEK, null, r);
+            if (at == null)   // no doorway to watch from: somewhere out of sight at the same distance
+                at = LurkPointFinder.find(level, player, player.position(), stage.observeMinDistance, stage.observeMaxDistance,
+                        LurkPointFinder.Visibility.HIDDEN, null, r);
+        } else {
+            at = LurkPointFinder.find(level, player, player.position(), Math.max(cfg.minSpawnDistance, 18), 30,
+                    LurkPointFinder.Visibility.HIDDEN, null, r);
+        }
+        if (!goodSpot(player, at, cfg) && net.lal.backrooms.mill.FisherMills.inMill(level, player)) at = millSpot(level, player, r);
+        if (!goodSpot(player, at, cfg)) return null;
+        // never anywhere near a ward candle, nor near anyone sheltering by one
+        if (net.lal.backrooms.mill.WardCandleBlock.wardNear(level, at) || net.lal.backrooms.mill.WardCandleBlock.wardNear(level, player.blockPosition())) return null;
+        Vec3 pos = Vec3.atBottomCenterOf(at);
+
+        MomoEntity momo = MomoEntities.MOMO.create(level, EntitySpawnReason.EVENT);
+        if (momo == null) return null;
+        float yaw = (float) (Math.toDegrees(Math.atan2(player.getZ() - pos.z, player.getX() - pos.x)) - 90);
+        momo.snapTo(pos.x, pos.y, pos.z, yaw, 0);
+        momo.setYHeadRot(yaw);
+        level.addFreshEntity(momo);
+        momo.begin(player, state);
+        if (countsAsEncounter) tracker.startEncounter(player.getUUID(), at, level.getGameTime());
+        return momo;
+    }
+
+    /** A false sighting at a distance, visible only to this player. */
+    public static MomoApparition spawnApparition(ServerLevel level, ServerPlayer player) {
+        RandomSource r = level.getRandom();
+        BlockPos at = LurkPointFinder.hallwayEnd(level, player, 26, 45, r);
+        if (at == null) at = LurkPointFinder.find(level, player, player.position(), 24, 40, LurkPointFinder.Visibility.PEEK, null, r);
+        if (at == null && net.lal.backrooms.mill.FisherMills.inMill(level, player)) at = millSpot(level, player, r);
+        if (at == null) return null;
+        Vec3 pos = Vec3.atBottomCenterOf(at);
+        if (PlayerObservation.inView(player, pos.add(0, 1.35, 0), 30)) return null;
+        MomoApparition ghost = MomoEntities.MOMO_APPARITION.create(level, EntitySpawnReason.EVENT);
+        if (ghost == null) return null;
+        float yaw = (float) (Math.toDegrees(Math.atan2(player.getZ() - pos.z, player.getX() - pos.x)) - 90);
+        ghost.snapTo(pos.x, pos.y, pos.z, yaw, 0);
+        ghost.bind(player, 160 + r.nextInt(240), 14 + r.nextInt(6));
+        ghost.syncState(MomoState.OBSERVING);
+        level.addFreshEntity(ghost);
+        EncounterTracker.get(level).noteApparition(player.getUUID(), level.getGameTime());
+        return ghost;
+    }
+}

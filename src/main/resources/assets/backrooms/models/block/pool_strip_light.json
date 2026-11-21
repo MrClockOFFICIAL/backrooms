@@ -1,0 +1,93 @@
+{
+ "textures": {
+  "housing": "backrooms:block/pool_strip_housing",
+  "diffuser": "backrooms:block/pool_strip_diffuser",
+  "particle": "backrooms:block/pool_strip_housing"
+ },
+ "elements": [
+  {
+   "from": [
+    0.5,
+    14,
+    5.5
+   ],
+   "to": [
+    15.5,
+    16,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#housing"
+    },
+    "south": {
+     "texture": "#housing"
+    },
+    "east": {
+     "texture": "#housing"
+    },
+    "west": {
+     "texture": "#housing"
+    },
+    "up": {
+     "texture": "#housing",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#housing"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    13,
+    6
+   ],
+   "to": [
+    15,
+    14,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#diffuser"
+    },
+    "south": {
+     "texture": "#diffuser"
+    },
+    "east": {
+     "texture": "#diffuser"
+    },
+    "west": {
+     "texture": "#diffuser"
+    },
+    "up": {
+     "texture": "#diffuser"
+    },
+    "down": {
+     "texture": "#diffuser"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    -6,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  }
+ }
+}

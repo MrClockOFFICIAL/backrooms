@@ -1,0 +1,139 @@
+{
+ "variants": {
+  "facing=east,part=jamb,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_none"
+  },
+  "facing=east,part=jamb,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_baseboard"
+  },
+  "facing=east,part=jamb,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_crown"
+  },
+  "facing=east,part=head,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_none"
+  },
+  "facing=east,part=head,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_baseboard"
+  },
+  "facing=east,part=head,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_crown"
+  },
+  "facing=east,part=corner,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_none"
+  },
+  "facing=east,part=corner,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_baseboard"
+  },
+  "facing=east,part=corner,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_crown"
+  },
+  "facing=south,part=jamb,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_none",
+   "y": 90
+  },
+  "facing=south,part=jamb,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_baseboard",
+   "y": 90
+  },
+  "facing=south,part=jamb,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_crown",
+   "y": 90
+  },
+  "facing=south,part=head,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_none",
+   "y": 90
+  },
+  "facing=south,part=head,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_baseboard",
+   "y": 90
+  },
+  "facing=south,part=head,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_crown",
+   "y": 90
+  },
+  "facing=south,part=corner,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_none",
+   "y": 90
+  },
+  "facing=south,part=corner,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_baseboard",
+   "y": 90
+  },
+  "facing=south,part=corner,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_crown",
+   "y": 90
+  },
+  "facing=west,part=jamb,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_none",
+   "y": 180
+  },
+  "facing=west,part=jamb,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_baseboard",
+   "y": 180
+  },
+  "facing=west,part=jamb,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_crown",
+   "y": 180
+  },
+  "facing=west,part=head,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_none",
+   "y": 180
+  },
+  "facing=west,part=head,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_baseboard",
+   "y": 180
+  },
+  "facing=west,part=head,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_crown",
+   "y": 180
+  },
+  "facing=west,part=corner,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_none",
+   "y": 180
+  },
+  "facing=west,part=corner,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_baseboard",
+   "y": 180
+  },
+  "facing=west,part=corner,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_crown",
+   "y": 180
+  },
+  "facing=north,part=jamb,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_none",
+   "y": 270
+  },
+  "facing=north,part=jamb,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_baseboard",
+   "y": 270
+  },
+  "facing=north,part=jamb,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_jamb_crown",
+   "y": 270
+  },
+  "facing=north,part=head,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_none",
+   "y": 270
+  },
+  "facing=north,part=head,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_baseboard",
+   "y": 270
+  },
+  "facing=north,part=head,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_head_crown",
+   "y": 270
+  },
+  "facing=north,part=corner,trim=none": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_none",
+   "y": 270
+  },
+  "facing=north,part=corner,trim=baseboard": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_baseboard",
+   "y": 270
+  },
+  "facing=north,part=corner,trim=crown": {
+   "model": "backrooms:block/level0_wallpaper_grasscloth_door_frame_corner_crown",
+   "y": 270
+  }
+ }
+}

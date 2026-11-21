@@ -1,2 +1,1283 @@
-# backrooms
-Minecraft mod
+# linusisthebestfr's backrooms mod (Fabric, Minecraft 26.3)
+
+Adds twelve indestructible Level 0 building blocks, a **Backrooms Generator** that
+builds whole sections of Level 0 for you, and **Momo**, the first entity that lives
+in them:
+
+| Block | ID |
+|---|---|
+| Backrooms Level 0 Wallpaper (classic chevron) | `backrooms:level0_wallpaper` |
+| … (Dots), (Floral), (Floral Stripe), (Grasscloth), (Damask), (Argyle), (Pinstripe), (Trellis), (Stained) | `backrooms:level0_wallpaper_dots`, `_floral`, `_floral_stripe`, `_grasscloth`, `_damask`, `_argyle`, `_pinstripe`, `_trellis`, `_stained` |
+| Backrooms Level 0 Carpet | `backrooms:level0_carpet` |
+| Backrooms Level 0 Carpet Stairs | `backrooms:level0_carpet_stairs` |
+| Backrooms Level 0 Carpet Slab | `backrooms:level0_carpet_slab` |
+| Backrooms Level 0 Ceiling Tile | `backrooms:level0_ceiling_tile` |
+| Backrooms Level 0 Light | `backrooms:level0_light` |
+| Backrooms Level 0 Flickering Light | `backrooms:level0_flickering_light` |
+| Backrooms Generator | `backrooms:backrooms_generator` |
+| Full Backrooms Generator | `backrooms:full_backrooms_generator` |
+| Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
+
+```
+build/libs/linusisthebestfr-backrooms-mod-1.09.jar   <- put in .minecraft/mods/ with Fabric API
+```
+
+Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
+`linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one in your mods folder.
+
+| Version | What changed |
+|---|---|
+| 1.09 | Level 94 is now called the Dreamed Hills. `/backrooms go dreamed_hills` (or `level94`) takes you there. The Door to the Dreamed Hills is in the creative tab and in `/backrooms generators`, works wherever it is placed, and still appears naturally in about one Level 0 section in 40 |
+| 1.08 | Level 94 is much bigger: a whole town about 480 blocks across (a grid of streets, hundreds of houses, parks with hills), in a wide ring of hills, 800 blocks across in all. It is built a bit at a time while you're there. Cars and milk vans are full size: cars are 2 x 5 blocks, vans 2 x 6 |
+| 1.07 | Level 94: rooms and fixtures inside the houses (parlour, kitchen, bedroom, bathroom), root cellars dug into the hills, the castle's throne room and great hall (library, armoury) with a rope ladder up to it, and new items (Tin Whistle, Film Splicer, Clay Mallet, Picnic Basket, Pocket Sunbeam) in hutches, drawers, cellars and coffers. The Potholes: ambience, and dust storms every few minutes that kill you in seconds unless you're down a deep pothole or inside an obelisk |
+| 1.06 | Level 94: a hand-made 1930s town (fountain of Almond Water, milk vans of Almond Milk, siren poles that play a happy tune by day, hills, a floating castle), reached through a rare mint-green door in Level 0. At night the music stops and the Animations come out. Level 0 now has stray furniture: chairs, desks, filing cabinets and lamps, some clipped into walls, sunk into the carpet or knocked over |
+| 1.05 | Momo's head only wobbles a little while she chases you, with the odd small twitch, instead of shaking. Below 25 sanity, Momo's face jumps out at you on your screen now and then, with a scream |
+| 1.04 | Fix: the Lost Compass points to the right crawl hole inside mills in the Fisher Mill dimension |
+| 1.03 | Every custom item is a 3D model, animated (see "Items" below). Loose outlets: one outlet in a thousand trembles; punch it and it bursts, leaving a hole with a momoling crawling out. `/backroomskit` gives 10 Almond Water and 10 steak; operators can loosen an outlet with `/backrooms loosen` |
+| 1.02 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|generator]` finds the nearest level teleporter block |
+| 1.01 | Each level has its own dimension: Level 0 with the poolrooms (built on ahead of you as you walk), the Fisher Mill, and the Potholes. Crawl holes match the wallpaper of the wall they are in. A sewer grate under the flooded basement's water leads to the Potholes. New commands: `/backroomshelp` and `/backrooms` (with `exit`, `where`, `hint`, `sanity`, `go`, `kit` and `generators`). |
+| 1.0 | The jar renamed (it was `backrooms-wallpaper-1.0.0.jar`); everything up to here: Level 0 and its generators, Momo, the poolrooms, The Bacteria, the Fisher Mill and its basements, Momo's den, The Fisher Mill Lifeform, sanity and Almond Water, Level 0's basement, and the Potholes (2048 blocks square, in its own dimension) |
+
+Requires Fabric Loader ≥ 0.20, Fabric API (built against `0.166.2+26.3`) and Java 25.
+Find them in the **Building Blocks** creative tab, or e.g. `/give @s backrooms:level0_carpet`.
+
+## Dimensions
+
+Each level is its own dimension:
+
+| Dimension | What's in it | Ways in |
+|---|---|---|
+| `backrooms:level0` | Level 0, its basements, and the poolrooms under it | A Backrooms Generator or Full Backrooms Generator used anywhere else builds Level 0 at the same coordinates in this dimension and puts you there; `/backrooms` drops you somewhere random in it |
+| `backrooms:fisher_mill` | The Fisher Mills: each one in its own square, 1024 blocks apart | The crawl hole a Fisher Mill Generator knocks through a wall |
+| `backrooms:level94` | The Dreamed Hills (Level 94): a little 1930s town, its hills and the floating castle | The Door to the Dreamed Hills, a mint-green door found now and then on a wall in Level 0 (or placed from the creative tab, anywhere) |
+| `backrooms:potholes` | The Potholes, 2048 blocks square each | A Potholes Generator, or the sewer grate under the water in a mill's flooded basement |
+
+- **Level 0 goes on forever.** When you walk within 48 blocks of the edge of what's built, the next section is built, one every two seconds.
+- **The crawl holes are linked in pairs.** Crawl through the hole in the Level 0 wall and you come out of the hole at the foot of the mill's wall, in the mill dimension. Crawl back through that one and you're back in Level 0. The holes match the wall around them: the hole is drawn on that wall's own baseboard and wallpaper, for each of the ten wallpapers.
+- **The sewer grate.** Each mill's flooded basement has one iron grate set into the floor, under the water. Use it and the water takes you down the drain into a Potholes. The manhole in that Potholes brings you back up beside the grate.
+- **Getting home.** The first time you step into the backrooms from the outside world, your spot is saved. `/backrooms exit` takes you back there (or to the world spawn).
+- Worlds from before 1.01 keep what was already built in them.
+
+## Items
+
+Every custom item is a small 3D model with moving parts or moving textures:
+
+| Item | Model | What moves |
+|---|---|---|
+| Almond Water | Corked bottle of milky liquid with an almond label | The liquid ripples; it goes down as you drink |
+| Stillwater Vial | Slim stoppered vial | The water glows and slowly brightens and dims; it goes down as you drink |
+| Old Medicine | Flat brown pharmacy bottle with a rusting cap | Bubbles rise; it goes down as you drink |
+| Crackers | Stack of three crackers | One goes with each bite, and the last gets bitten |
+| Old Bread | Split loaf | The mould creeps and recedes; the loaf gets shorter as you eat, showing the crumb |
+| Canned Peaches | Opened tin with its lid peeled back and peach halves in syrup | The syrup glints; it goes down as you eat |
+| Respirator | Half-mask with two filters and straps (also shown when worn) | The filters and the valve breathe |
+| Momo's Bell | Brass hand bell on a wooden handle | Light slides over the brass, the clapper sways, and it cracks as it's used up |
+| Wall Chalk | Stick of chalk in a paper band | It wears down as you use it |
+| Lost Compass | Open pocket compass with a hinged lid | The needle spins, lost |
+| Wayfinding Shard | Glowing crystal cluster on a lump of rock | The glow pulses |
+| Humming Stone | Rounded stone with winding grooves | The grooves glow and fade, and it trembles faintly |
+| Hollow Feather | Pale feather | A sheen slides along it, and it drifts in your hand |
+| Sodium Ember | Glowing lump with a small flame | The flame flickers and the ember pulses |
+
+The models come from `tools/make_item_models.py`.
+
+## The Potholes: ambience and dust storms
+
+The Potholes have their own ambience:
+
+- A constant loop of wind over the empty lot, with the sodium lamps humming.
+- Now and then, a gust of wind.
+- A metallic clang far off, echoing off the roof.
+- A lamp sputtering.
+- A distant rumble.
+
+**Dust storms.** Every 3 to 6 minutes, a dust storm comes:
+
+1. **The warning.** The air goes still and a roar starts far off. A message tells you which way it's coming from.
+2. **The wall.** Half a minute later, a wall of dust appears at that edge of the lot. It rises right up to the roof, and you can see it on the horizon. It rolls across the whole lot at about 25 blocks a second, and is about 420 blocks thick, so it takes roughly 17 seconds to pass over you.
+3. **Inside it.** Everything turns thick and brown, grit streams past and the wind howls. Out in the open, it kills you in about five seconds, whatever armour you wear.
+
+To survive, get to shelter:
+
+- **Down a deep pothole:** at least 4 blocks below where you'd stand on the lot.
+- **Inside a hollow obelisk:** obelisk walls on every side and obelisk stone overhead.
+
+Sheltered, the dust is only a haze, the wind is muffled, and you're safe. Operators can start or stop one with `/backrooms storm`.
+
+## The Dreamed Hills (Level 94)
+
+Level 94 is a large, sunny little town that looks hand-made. Everything is soft and grainy, like felt, clay and painted card on a stop-motion set. While you're there, an old-film grain flickers over the picture at twelve frames a second, with a sepia cast and a dark vignette.
+
+**Getting there.** The way in is the **Door to the Dreamed Hills**, a mint-green door with a round porthole window.
+
+- About one Level 0 section in 40 has one, set into a wall.
+- It's also in the creative tab, and `/backrooms generators` gives you one. Placed anywhere, in any dimension, it opens onto the Dreamed Hills. Walk through it and you come out on the town square. The same door stands on the north side of the square, in a little white arch, and takes you back to where you came in. Operators can use `/backrooms go dreamed_hills` (or `/backrooms go level94`), and `/backrooms locate door` finds the nearest door.
+
+**The town.** Level 94 is about 800 blocks across:
+
+- The town itself is about 480 blocks across: a grid of streets 60 blocks apart, eight blocks each way, with hundreds of houses facing the streets.
+- About one block in six is a park: a mown hill and trees.
+- All round the town is a wide ring of more than 40 rounded hills.
+- The middle of town, within about 140 blocks of the square, is built the first time anyone goes in, which takes a few seconds.
+- The rest goes up a bit at a time while anyone is there, about a minute or two for all of it, nearest first. If the server stops partway, it carries on from where it left off.
+
+What's in it:
+
+- **The square** has a big stone fountain flowing with Almond Water. Wade in, or fill a glass bottle from it for a bottle of Almond Water.
+- **Streets** have sidewalks, stop signs at every crossing, and a siren pole at every other crossing.
+- **Houses** are tiny two-storey clapboard houses in cream, butter yellow, powder blue, pink, white and mint. They have white trim, shingled gable roofs, brick chimneys, mullioned windows you can see in through, picket fences and paths. Inside is 1930s to 1950s furniture: wingback armchairs, davenport sofas, console radios, rounded refrigerators, dinette tables and fringed lamps that are lit at night.
+- **Vehicles** are full size and parked along the kerbs.
+  - 1930s sedans are 2 blocks wide, 5 long and about 1.7 tall, in maroon, bottle green, cream, black and blue. Each has a long hood, a chrome grille and headlamps, sweeping fenders, running boards, whitewall tyres and a spare on the back.
+  - Milk vans are 2 wide, 6 long and 2 tall, with Almond Milk painted on the sides and crates of bottles in the open back. Use any part of a van to take a bottle of **Almond Milk**. Each van holds 4 bottles and slowly restocks. Almond Milk clears every effect off you, like milk, and gives +20 sanity.
+  - Placed from the creative tab, a car or van fills its whole size if there's room.
+- **Round hills** ring the town, mown in rings. They have lollipop trees, a house or two, and a water tower on the tallest.
+- **The floating castle** hangs in the sky north of the square. It has white walls, red roofs and four turrets, and stands on an upside-down cone of mirror.
+
+**Insides.**
+
+- **Houses.** Each house has a parlour at the front and a kitchen at the back, divided by a plank wall with a doorway.
+  - The parlour has a brick fireplace with a fire in it, an armchair or lamp, a piano or console radio, a braided rug, a painted picture and a wall clock, and a ceiling lamp.
+  - The kitchen has an enamel range, a sink, a hutch and a rounded refrigerator along the back wall, and a dinette table.
+  - A ladder in the parlour's corner climbs through a hatch to a bedroom (quilted bed, nightstand with a lamp, chest of drawers, rug) and a bathroom (clawfoot tub, pedestal sink, toilet).
+- **Root cellars.** The bigger hills have a cellar dug into the side facing the town: a timbered tunnel with hanging lanterns leads into a plank room with barrels, shelves of preserves, a workbench and a rug.
+- **The castle.** A **rope ladder** hangs from the floating castle's rim all the way down to the street north of the square. It's a long climb.
+  - Go in through the gate and the keep's door to the **throne room**: a red carpet up to a gold throne, suits of armour along both walls, candelabras and tapestries.
+  - A ladder goes up to the **great hall**: a long banquet table and candelabras, the **library** (a wall of bookcases) and the **armoury** (weapon racks, a suit of armour, and coffers).
+
+**Things to find.** Each container can be opened once:
+
+| Where | What's inside |
+|---|---|
+| Kitchen hutches | Almond Milk, Picnic Baskets, sometimes a Tin Whistle |
+| Chests of drawers | Tin Whistles, Film Splicers, Pocket Sunbeams, Almond Water |
+| Cellar shelves of preserves | Picnic Baskets, Clay Mallets, Film Splicers, Almond Milk |
+| Castle coffers | Pocket Sunbeams, Film Splicers, Tin Whistles, Clay Mallets |
+
+| Item | What it does |
+|---|---|
+| Tin Whistle | Freezes every Animation within 24 blocks on its frame for 6 seconds. 30-second cooldown |
+| Film Splicer | Use it on an Animation to cut it out of the film for good. 3 uses |
+| Clay Mallet | A soft cartoon mallet that hits like a stone sword. Animations it hits go flying |
+| Picnic Basket | Very filling food, and +15 sanity |
+| Pocket Sunbeam | A jar of bottled daylight. Every Animation within 16 blocks vanishes, as at sunrise. Single use |
+
+All of them are 3D models with something animated, like the other items.
+
+**Day.** The town is completely safe by day: there are no entities at all. Every 1.5 to 3.5 minutes, the siren poles play a jaunty 1930s tune on a steam calliope, with oom-pah bass, through crackly horn speakers.
+
+**Night** (when the clock is between 13000 and 23000) works like this:
+
+- The siren poles let out one long wail, and the music stops completely.
+- **The Animations** come out. They are old rubber-hose cartoon figures come loose from their film: bendy noodle arms, big white gloves, big shoes, little bowler hats and painted grins. They move in jerky stop-motion "on twos".
+- There are three kinds: **the Grinner**, with a pale face, pie-cut eyes and a huge grin; **the Sack**, a stitched burlap head with button eyes; and **the Inkblot**, all ink with a white mask.
+- They wander and giggle until one sees you. Then it shrieks and comes at you flat out, arms flailing. It hits hard (7 damage, and it slows you) and has 30 health.
+- Up to 4 can be near any one player, and up to 12 can be out at once. They appear out of sight, 24 to 48 blocks away.
+- **At sunrise** they all vanish in a puff of smoke.
+
+Furniture, cars, signs, siren poles and the doors are also in the creative tab. All of it can't be broken in survival, like the rest of the backrooms.
+
+## Level 0's stray furniture
+
+Each Level 0 section has 4 to 14 pieces of furniture left where they don't belong: stacking chairs, office chairs, folding tables, metal office desks, filing cabinets and floor lamps. Against a wall, most are clipped halfway into it at a skew. Out in the open, they stand about, now and then knocked over or sunk into the carpet. They're only placed where they can't block a way through.
+
+## Low-sanity jumpscares
+
+When your sanity is under 25, Momo's face now and then lunges out at you on your own screen. It cuts to black, then her face (built from her own textures) rushes closer and shakes, with a red pulse, static lines and a scream. It lasts under a second and nothing is really there. At 25 the next one comes after 30 seconds to 2 minutes; near 0, after 15 seconds to 1 minute. It doesn't happen in creative or spectator mode.
+
+## Loose outlets
+
+About one outlet in a thousand in Level 0 is loose: something is behind it. When you're within about 14 blocks, it trembles now and then, a quick shiver of the plate with a faint scratching. Punch it and it bursts off the wall. You get a spray of sparks, a ragged hole in the baseboard (in that wall's own paper, with old wiring hanging out), and a small momoling squeezes out, angry with whoever punched it. Ordinary outlets don't react to punching.
+
+## Commands
+
+Anyone can use these:
+
+| Command | What it does |
+|---|---|
+| `/backroomshelp [commands\|levels\|creatures\|survival\|items]` | Lists the commands, with advice on the levels, the creatures, staying sane, and the items, plus a random hint |
+| `/backrooms` | Noclip: drops you into a random part of Level 0, in its own dimension. If that part isn't built yet, it is built first |
+| `/backrooms exit` | Takes you back to where you came into the backrooms from |
+| `/backrooms where` | Tells you which level you're in. It also gives Level 0's section and theme, and how many sections around you are built. It names the nearest crawl hole, the Potholes manhole, or the crawl hole out of the mill, with its distance and direction. Then your sanity |
+| `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|door\|generator]` | Finds the nearest level teleporter block: crawl holes, sewer grates, manholes, and generator blocks left standing. It says what it is, where it goes, how far and which way, and gives its coordinates; click them to fill in a `/tp`. It also lists the next few. It finds the linked crawl holes, mill sewer grates and Potholes manholes anywhere in your dimension, and any teleporter in the loaded chunks within 256 blocks |
+| `/backroomskit` | Gives you 10 Almond Water and 10 steak |
+| `/backrooms hint` | A random hint |
+| `/backrooms sanity` | Your sanity, and how you're holding up |
+
+Operators only:
+
+| Command | What it does |
+|---|---|
+| `/backrooms sanity set <0-100> [players]` | Sets sanity |
+| `/backrooms go <level0\|poolrooms\|mill\|potholes\|dreamed_hills>` | Takes you straight to that level. `poolrooms` builds a fresh section with the poolrooms opened under it, and `mill` builds a mill if there isn't one yet |
+| `/backrooms kit` | Almond Water, crackers, Wall Chalk, Ward Candles, Sodium Embers, Stillwater Vials, a Hollow Feather and a Humming Stone |
+| `/backrooms generators` | One of every generator block, and a Door to the Dreamed Hills |
+| `/backrooms storm` | Starts a dust storm in the Potholes, or stops the one that's going |
+| `/backrooms loosen` | Makes the outlet you're looking at (or the nearest within 8 blocks) a loose one |
+| `/momo ...`, `/bacteria ...` | As before |
+
+## Indestructible in survival
+
+All the building blocks are handled the same way as bedrock (the generator itself is
+an ordinary block you can pick back up with a pickaxe):
+
+| | |
+|---|---|
+| Mining | destroy time `-1`, so survival players never make progress (creative can still remove them) |
+| Explosions | blast resistance 3,600,000: TNT, creepers, end crystals do nothing |
+| Pistons | `PushReaction.IMMOVEABLE`, can't be pushed or pulled |
+| Wither / Ender Dragon | in `#minecraft:wither_immune` and `#minecraft:dragon_immune` |
+| Drops | no loot table, so they can't be harvested even by exploits that force a break |
+| Mob spawning | mobs can't spawn on them |
+
+The stairs and slab are also in the vanilla `#minecraft:stairs` / `#minecraft:slabs`
+tags, so they behave like any other stairs and slabs (placement, shapes, double slabs).
+
+## Ceiling and lights
+
+* **Ceiling Tile**: one drop-ceiling tile per block. Each edge carries half a T-bar,
+  so a ceiling of them forms a continuous grid.
+* **Light**: a flush fluorescent panel that fits the same grid. Light level 15,
+  rendered unshaded so it glows.
+* **Flickering Light**: the same panel with a failing ballast. Mostly on (light 15),
+  it cuts out for a few ticks at a time (light 3), often stuttering several times
+  before settling. It runs on its own scheduled ticks, so no redstone is needed.
+
+## Backrooms Generator
+
+Place it, then **right-click** it. It builds a **201×201** section of Level 0 and is
+used up in the process. Every section is planned from fresh randomness, so no two
+layouts are ever the same.
+
+**Sections connect.** Sections sit on a fixed world grid (one every 200 blocks;
+neighbours share their boundary wall), and the mod remembers which ones exist and
+at what floor height:
+
+* **Used outside the backrooms**, it builds the grid section it stands in and drops
+  you into it (its own cell is kept clear for you). If an existing section is next
+  door, the new one takes that section's floor height, even if you placed the
+  generator higher or lower, and cuts doorways through the shared wall wherever both
+  sides have headroom, so you can walk straight from one to the other.
+* **Used inside the backrooms**, it builds the next section along, on the side whose
+  edge is closest to the generator, and joins it on. You stay where you are.
+* A section joins **every** existing neighbour on the same floor, so filling in a
+  corner connects it on both sides.
+* If all four neighbours of the section you're in already exist, it tells you so
+  and does nothing.
+
+Inside a section, the layout works like the hand-drawn maps of Level 0: a **patchwork
+of districts**. The 201×201 area is cut into rectangles of different sizes (roughly
+15–70 blocks across), and each one becomes its own kind of place:
+
+* **Maze**: tight winding corridors 2–3 wide, with a few loops
+* **Pillar hall**: open floor with a regular grid of square pillars
+* **Parallel halls**: long corridors side by side, with gaps and doorways between them
+* **Offices**: a grid of small rooms joined by doorways
+* **Partitions**: open floor scattered with stray walls, L- and T-shapes and little closets
+* **Rooms within rooms**: concentric walls two blocks apart, a doorway or two in each
+* **Big room**: a huge open room, maybe with a few stray pillars, stairs that climb into
+  the ceiling, a raised platform or a run of half wall
+* **12-high pillared hall**: every section has at least one (some have two or three)
+
+* **The Pitfalls** (rare: about one section in fifteen): a dim district of wide corridors
+  with holes in the floor, single blocks up to 2×2, that drop 40 blocks down shafts of
+  damp concrete into pitch darkness (less where the world isn't that deep; with no room
+  at all, the floor stays whole). A fall is almost certainly fatal. Every hole has floor
+  all the way round it, so they never block a route; you just have to watch your step.
+  Momo and The Bacteria won't walk into them.
+
+Most of the cuts between districts are **hallways**: corridors 2–3 wide with a wall
+either side, running between the districts and joining up like streets (where one
+ends against another they meet in a T). Every section has one running right across
+it. Rooms open off the hallways through **doorways**, mostly 1×3 or 1×2 and framed in
+white; doors straight from one district into the next are only occasional, so you
+spend a lot of time in corridors. Most districts have 4 blocks of headroom; some mazes
+and partition areas are cramped **2-high crawls**, and some halls and rooms have
+**7-high ceilings**. Lights sit in a grid in each district and along the middle of each
+hallway (about 1 in 12 flickers), and some districts are dim, with most of their
+lights missing.
+
+**Themes are areas, not sections.** The six themes (below) come in big, irregular
+regions about 220 blocks across, laid over the whole world. A section usually spans
+two or three of them, so its districts change wallpaper and character from one area
+to the next, and because the regions belong to the world, the wallpaper and
+architecture carry straight on across the seam into the next section instead of
+changing at every edge.
+
+**Other floors** (rare: about one section in eight): somewhere in the section, an
+enclosed staircase, two wide and sixteen steps, climbs up through the ceiling (or
+leads down) to **another whole floor of Level 0** sixteen blocks above or below, with
+its own layout, wallpaper and everything else. It comes out inside a little walled
+landing. The other floor is cut off from the neighbouring sections: the staircase is
+the only way there and back. (It goes up if the section has pitfalls, and wherever
+there's room.)
+
+| | |
+|---|---|
+| ![](samples/60_staircase_up.jpg) | ![](samples/61_staircase_down.jpg) |
+
+**Everything is reachable** on foot from where you start: once the districts are
+laid out, any pocket that ended up cut off gets a doorway, or is filled in if it
+can't. The game tests check this on 150 random sections. A section takes about a
+second to build. It replaces whatever was in its footprint up to its ceiling, so it's
+best used on flat ground or underground. It is built from the indestructible blocks,
+so you can't dig your way out in survival.
+
+Three planned sections, top-down (walls dark, doorways orange, lights white, the
+12-high halls blue, 2-high crawls darker, pitfalls black):
+
+![](samples/38_plan_0.png)
+
+| | |
+|---|---|
+| ![](samples/38_plan_1.png) | ![](samples/38_plan_2.png) |
+
+## Momo
+
+> **Classification:** Euclid · **Threat:** High · 150 HP · 1.5 blocks tall · speed 0.32 ·
+> 8 damage · notices you from 45 blocks · follows you up to 60 blocks
+
+A starved, bird-bodied figure: a large head hanging at a crooked angle, huge bulging
+white eyes with black pupils, in sockets sunk almost to black (they glow faintly in the dark, so when
+the lights die they're what you see first), a small flat nose, a raw smile cut far too
+wide, long wet black hair parted in the middle with strands across her face, a hunched
+body with ribs and spine showing and no arms, and two long scaly bird legs ending in
+black talons. She moves in jerky stop-motion, twitches violently, and every so often
+snaps her head around like an owl. She lives only in generated backrooms and turns up every few minutes. She is not a
+normal hostile mob. The first time she only watches; after that she hunts more and
+more often, so whenever you see her you can't tell which it will be. **Hit her and she
+always hunts you.** A Momo from a spawn egg or `/summon` comes straight for the nearest player.
+
+### How she behaves
+
+She has four states, each its own module (`momo/ai/`):
+
+1. **Observing**: she appears at the far end of a long hallway, usually one behind you,
+   so she is there when you turn around. She stands completely still and watches, her
+   head slowly turning to follow you. Walk toward her and she is gone before you get
+   within 8 blocks (from the 2nd encounter on, she may lunge at you instead). When the
+   watch ends, she either leaves or starts to follow.
+2. **Stalking**: she shadows your general position from places you can't see, using the
+   corridors, and now and then picks a doorway or corner where you might glimpse her.
+   Look straight at her and she **freezes**. Stare long enough and she leaves, or, later
+   on, snaps into a hunt. When you look away she moves on, sometimes walking and sometimes
+   just *being somewhere else*. She never stays in view for long.
+3. **Hunting**: the lights around her die, there is a scream, and she runs you down
+   through the maze (ordinary pathfinding, so doors and corridors work), head thrust low
+   and forward, and lunges to bite: 8 damage a bite. Hunts don't last: she gives up if she loses you (out of sight *and* more than
+   16 blocks away for 11 s), when the hunt runs its course (20–50 s), or at random. When a
+   hunt breaks off there's a 55% chance she **comes back hunting** from somewhere else a
+   few seconds later.
+4. **Vanishing**: a moment of stillness and she is simply not there. There is no death
+   animation, even if you kill her; footsteps and a drone carry on briefly where she
+   stood. She then goes dormant until the encounter cooldown passes.
+
+**How she knows you're looking:** she checks whether she is within about 22° of the
+centre of your view with nothing solid in between (a dot product plus one raycast).
+Anywhere in your view, within about 60°, counts as "visible", which she avoids.
+
+**Memory:** each Momo remembers where she last saw you and the corners she already
+used. Across encounters, the world remembers your encounter count, how recent
+encounters ended and where she appeared, so she never shows up in the same spot twice
+in a row. If you keep charging at her she gets bolder; after a hunt she tends to come
+back stalking.
+
+**False sightings:** sometimes what you see far down a hallway is only an apparition.
+It looks identical, but it is sent only to you (nobody else can see it). It has no AI,
+can't be hit and makes no sound, and it is gone when you get within about 15 blocks.
+
+**The environment:** around her, ceiling lights stutter and cut out for a moment. They
+always come back on by themselves, even if the chunk unloads mid-flicker, and no block
+is ever broken. A distorted drone grows louder as she gets closer, with whispers when
+she is near. Footsteps sound in the corridor next to yours, and a heartbeat plays when
+she is hunting close by. During a hunt you may get a few seconds of Darkness.
+
+### Encounter progression
+
+Your Nth encounter uses stage N (the last stage repeats):
+
+| Encounter | How it opens | Watching turns into following | Follows that become hunts | Opens with a hunt |
+|---|---|---|---|---|
+| 1st | watching from 28–42 blocks | 45% | never | never |
+| 2nd | watching 18–30 (35%), following (41%) or hunting (24%) | 75% | 73% | 24% |
+| 3rd | watching (19%), following (35%) or hunting (45%) | 90% | 90% | 45% |
+| 4th+ | watching (9%), following (31%) or hunting (60%) | 95% | 90% | 60% |
+
+Staring her down while she follows, or walking up to her while she watches, can also
+make her snap into a hunt from the 2nd encounter on. Hurting her always starts a hunt.
+Every number above is in the config. (Old config files are replaced with these
+defaults automatically.) She can't hurt players in Creative mode, so test in Survival.
+
+### Spawning
+
+Every 20 s, each player standing inside generated backrooms gets one roll (8%, a bit
+higher deep inside a large connected area, lower in a lone section). Of the rolls that
+succeed, a quarter are only a false sighting. A real encounter needs the
+cooldown (2.5 minutes) since the last one, at most one active Momo per player, and at most
+`maxActiveMomo` in the world. She never appears within 18 blocks of you, and never
+pops into existence in your field of view at close range. In practice that's roughly
+one real encounter every 5 minutes spent in the backrooms.
+
+She is never saved to disk. If her chunk unloads, her target logs off or wanders more
+than 60 blocks away, or the server stops, she simply vanishes and the history decides
+when she returns. All behaviour runs on the server: clients only receive her current
+state for animation, so she works the same in multiplayer.
+
+### Config: `config/backrooms-momo.json`
+
+Created with defaults on first launch. Edit it and use `/momo reload`, or restart.
+Health, speed and damage apply to Momo spawned after a restart.
+
+| Setting | Default | |
+|---|---|---|
+| `configVersion` | 3 | files from older defaults are replaced automatically |
+| `spawnCheckIntervalTicks` | 400 | ticks between spawn rolls per player |
+| `spawnChance` | 0.08 | chance per roll that something happens |
+| `apparitionChance` | 0.25 | share of those that are only a false sighting |
+| `encounterCooldownTicks` | 3000 | minimum time between real encounters |
+| `apparitionCooldownTicks` | 2400 | minimum time between false sightings |
+| `maxActiveMomo` | 1 | in the whole world |
+| `minSpawnDistance` | 18 | |
+| `minConnectedSections` | 1 | require a larger backrooms before she appears |
+| `maxHealth` / `movementSpeed` / `attackDamage` | 150 / 0.32 / 8 | |
+| `detectionRange` / `stalkingRange` | 45 / 60 | |
+| `vanishWhenApproachedWithin` | 8 | while she is watching |
+| `huntProbability` | 0.6 | base chance a stalk escalates (× stage multiplier) |
+| `resumeHuntChance` | 0.55 | chance a broken-off hunt resumes from elsewhere |
+| `huntRandomBreakOffChancePerTick` | 0.0006 | |
+| `huntLoseTrackTicks` | 220 | |
+| `ambientSoundIntervalTicks` | 90 | drone/whisper frequency |
+| `footstepIntervalTicks` | 160 | phantom footsteps frequency |
+| `lightFlickerIntervalTicks` | 70 | light disturbance frequency |
+| `darknessChance` | 0.3 | per disturbance during a hunt |
+| `stages[]` | (see the table above) | the progression, one entry per encounter |
+
+### Commands (operators)
+
+`/momo spawn observe|stalk|hunt` · `/momo apparition` · `/momo status` (your encounter
+count, stage and recent history) · `/momo encounters reset` · `/momo encounters set <n>`
+· `/momo reload`
+
+### Sounds
+
+All of Momo's sounds are original, synthesised by `tools/make_momo_sounds.py` into
+`assets/backrooms/sounds/momo/`, with 2–4 variants of each: a wavering distorted drone
+that grows as she approaches, breathy wordless whispers (some reversed), a slow
+broken laugh while she stalks you out of sight, footsteps on carpet with talons
+clicking, a sliding screech when a hunt begins, a wet crunching bite, a distorted
+shriek when hurt, a heartbeat when she's close, a dying ballast buzz when lights fail,
+and a reversed rush of air that cuts off dead when she vanishes.
+
+She **screams** when she hunts: a long, rising, distorted shriek of several voices at
+once as the hunt begins, again every few seconds while she chases you (heard up to 48
+blocks off), and a short, sharp shriek each time she lunges at you. While she's only
+**watching or stalking** (her first two stages) she isn't silent either, just quiet: every
+few seconds, ragged breathing, a clicking in her throat, a wet rattle, a long creaking
+exhale or a whispered hum, heard only within about 12 blocks. These are made by
+`tools/make_momo_screams.py`.
+
+To use your own recordings, replace the .ogg files (mono Ogg Vorbis) or edit `sounds.json`.
+
+### Assets worth hand-making
+
+Everything works as shipped, but these would benefit from an artist:
+
+* **Model and animation**: a hand-built box model with procedural animation
+  (`momo/client/MomoModel.java`): a bird's stride with a head-bob, a low forward
+  hunting posture, and a lunging bite. A proper modelled and keyframed version (e.g. made in
+  Blockbench) would be a big step up.
+* **Texture**: generated by `tools/make_momo.py` at 256×256 on the model's UV layout,
+  plus `momo_eyes.png`, the fullbright glow layer for her eyes. Hand-painting it would help.
+
+### Code layout
+
+```
+momo/MomoEntities, MomoEntity, MomoApparition, AbstractMomo   registration, entity, false sighting
+momo/ai/          MomoStateManager, Observation/Stalking/Hunting/DisappearanceBehavior,
+                  PlayerObservation (look detection), MomoMemory, LurkPointFinder
+momo/encounter/   EncounterTracker (saved per-player history), EncounterProgression
+momo/effects/     MomoEnvironment (lights, darkness)
+momo/sound/       MomoSounds (registration), MomoSoundDirector (rate-limited audio)
+momo/spawn/       MomoSpawner
+momo/config/      MomoConfig
+momo/client/      MomoModel, MomoRenderer, MomoRenderState, MomoClient
+```
+
+## Doorways, baseboards, crown molding, outlets, light switches and thermostats
+
+Every wall that stands on the floor gets a **white baseboard** along its bottom (each
+wallpaper has a "with Baseboard" block that the generator uses for the lowest wall
+block), and now and then you'll find a **wall outlet** low on a wall, just above the
+baseboard: about one wall spot in 140, never two close together (roughly 100-150 per
+section). Outlets are thin plates you can walk through; place them yourself on any
+wall. Both are indestructible like the rest.
+
+| | |
+|---|---|
+| ![](samples/48_outlet.jpg) | ![](samples/49_baseboards.jpg) |
+
+**Doorways** are mostly 1 wide and 3 high (about a quarter are only 2 high), now and
+then 2 wide; wide-open walls are rare. Every doorway has a white **casing**: trim that
+stands proud of the wall on both sides, running up the jambs and across the head, with
+the inside of the frame lined in white (the "Door Frame" block of each wallpaper). The
+Bacteria are 2.9 blocks tall, so a 2-high doorway is somewhere they can't follow you;
+they only ever turn up where they can walk to you.
+
+| | |
+|---|---|
+| ![](samples/53_doorway.jpg) | ![](samples/54_doorway_angle.jpg) |
+
+Every wall also gets a white **crown molding** where it meets the ceiling (fillet,
+cove and bead), running over doorways too: each wallpaper has a "with Crown Molding"
+block for the top block of every wall.
+
+![](samples/52_crown_molding.jpg)
+
+**Light switches** sit beside doorways at switch height. Only about **one in ten** of the
+ones you find is wired to anything: flip one of those and every ceiling light within 7
+blocks goes dark and stays dark until you flip it back (flickering lights start
+flickering again). The rest click and flip and do nothing. Switches you place yourself
+always work. Momo and The Bacteria can still knock out the lights
+that are on. **Thermostats** are rare (a handful per section), a little higher up: press
+one and it tells you the temperature. It is always 72°F. Almost always. While Momo is
+nearby and only watching or following you, the thermostats around her and around you
+read **MOMO** instead, and go back to 72° a couple of seconds after she leaves or turns
+hostile.
+
+| | |
+|---|---|
+| ![](samples/50_light_switch.jpg) | ![](samples/51_thermostat.jpg) |
+| ![](samples/57_thermostat_momo.jpg) | ![](samples/58b_fixtures_level0.jpg) |
+
+The outlet, switch and thermostats are proper little 3D models: the receptacles stand
+out from the outlet plate with a screw between them, the switch has a recessed slot
+with a toggle that tilts up or down, and the thermostat is a raised body on a back
+plate with its screen set into a bezel and three push buttons.
+
+## Poolrooms fittings
+
+The poolrooms have their own fittings (all indestructible, all in the creative tab):
+
+* **Pool Jet Buttons**: stainless plates with a red push button, on the walls beside the
+  pools. They press in with a clunk and spring back. *Nothing happens.* (Almost always.)
+* **Pool Thermostats**: white-and-teal waterproof units, rare. Press one for the water
+  temperature: 82°F, nearly always.
+* **Pool Drains**: round slotted grates at the bottom of the deeper pools.
+
+![](samples/58d_fixtures_pool.jpg)
+
+## Round arches
+
+Every wall material comes with a set of **round-arch pieces**: all six wallpapers, pool
+tile and dark pool tile (40 blocks, all indestructible). The curve is built pixel by
+pixel, so it reads as smooth, and the hitbox follows it.
+
+| Piece | Use |
+|---|---|
+| **Round Arch** | a half circle cut from the bottom: put it over a 1-wide opening |
+| **Arch Corner** | a quarter circle: two facing each other top a 2-wide opening |
+| **Large Arch Base / Haunch / Top** | a big quarter circle in three pieces: two mirrored sets top a 4-wide opening (Base over the outer column at the springline, Haunch above it, Top over the inner column) |
+
+To place one, face the wall: the curve runs toward your right, or toward your left if
+you sneak. So build the left half normally and the right half sneaking.
+
+The generators use them too. In Level 0, some doorways off the hallways are 2-wide
+round arches, and the rare wide openings are big 4-wide arches. In the Poolrooms, the
+arched doorways (2 or 4 wide) and the openings along the vaulted tunnels are proper
+round arches.
+
+| | |
+|---|---|
+| ![](samples/58_arch_set.jpg) | ![](samples/59_arch_set_close.jpg) |
+
+## The Potholes
+
+An ultra-rare level, reached only through a **Potholes Generator**
+(`backrooms:potholes_generator`). No generator ever makes one; a supply box has a 1 in
+500 chance of holding one (or take it from the creative tab). Right-click it and the
+ground gives way: a new Potholes opens in the **Potholes dimension** (`backrooms:potholes`),
+you're dropped into the middle of it, and the generator is left as a manhole cover. A
+manhole beside where you land takes you back up to where you came from (any dimension);
+the one you left behind takes you back down. Each generator used makes a new Potholes,
+each in its own square of the dimension.
+
+- **It's huge**: a closed lot **2048 blocks square** (four million square blocks), walled
+  all round. That's far too much to build at once, so it's **built around you as you
+  explore**: the 49 chunks round the way in before you arrive (about a second), then
+  every chunk within 7 of anyone inside, nearest first, a few each tick on a time budget
+  (heading straight for the far wall, a thousand blocks out, it keeps up: 135 chunks in
+  two seconds). Everything follows from the world's seed, so every chunk comes out the
+  same whoever builds it and whenever, and joins its neighbours seamlessly. Past what's
+  built is empty void, but the dimension has **no sky and thick, dark, warm-tinted fog**
+  that closes in after about 80 blocks, so you never see the edge of what's built;
+  only dim orange lamps fading into the murk.
+- Its floor is broken pavement, under a concrete roof
+  **50 blocks up**, held up by board-formed concrete **pillars 4 blocks square, about
+  every 20 blocks** (each nudged off the grid a little).
+- The ground: asphalt (plain, cracked, alligator-cracked, patched, worn, with faded
+  painted lines) and patches of concrete slab (plain, cracked, oil-stained), breaking up
+  round the rims of the holes.
+- **Potholes**: one or two in every 14-block square (about 18,000 in all), from dips a block across to craters nearly 20 wide
+  and 15 deep. Ragged edges, bowls or sheer shafts, about a third with stagnant water
+  in the bottom. They're cut down through the asphalt, the gravel road base and the
+  broken concrete under it, so their sides show the layers; their edges eat right up
+  to the feet of the pillars.
+- **Obelisks**: one in most 36-block squares (about 2,600 in all; a pillar gives way where
+  one stands), black and veined, shooting up out of the ground on plinths. They're
+  anything from 1 to 11 blocks wide and 5 to 46 high, with stepped
+  pointed caps. **About one in ten is hollow**, with a doorway, masonry storeys every
+  six blocks reached by a **metal ladder** (`backrooms:potholes_ladder`: a full 3D model of
+  galvanised square rails, round knurled rungs, and brackets bolted to plates on the
+  wall; climbable like any ladder), a lamp on each storey, a supply box at the bottom,
+  and a strange room on every storey (below).
+- **Strange rooms**: every storey of a hollow obelisk is one of these (hollow ones are 9-11
+  blocks wide, so the rooms are 5-7 across):
+  - *entry* (the ground floor): a supply box, and glyphs high on the walls;
+  - *shrine* (always the top storey, sometimes others): a pedestal in the middle with a
+    **reliquary** on it, a ring of glowing glyphs, sodium embers up in the corners;
+  - *glyphs*: every wall covered in faintly glowing glyphs, floor to ceiling (eight
+    made-up shapes, no real script), sometimes a reliquary on the floor;
+  - *inverted*: the road is on the ceiling, cracked asphalt with a painted line down the
+    middle and a street lamp hanging upside down from it, and the floor is roof concrete;
+  - *embers*: sodium embers hanging unsupported in the air all through the room.
+- **Relics**: open a reliquary (`backrooms:obelisk_reliquary`, once) for one or two of:
+
+  | Relic | What it does |
+  |---|---|
+  | Wayfinding Shard | in the Potholes, use it: it tells you which way the manhole out is, how far, and how far up or down |
+  | Humming Stone | use it: everything living within 32 blocks glows through walls and the dark for 10 s (every 30 s) |
+  | Stillwater Vial | drink it: +25 sanity, night vision for 45 s, and darkness and nausea cleared (leaves the bottle) |
+  | Hollow Feather | use it: slow falling for 20 s, for the potholes and the obelisks' heights (every minute) |
+  | Sodium Ember | set it on any surface (2-4 of them): a small orange glow, light 13, that never goes out |
+
+  ![](samples/415_obelisk_relics.png)
+- **Light**: dim and orange. Sodium lamps in the roof and on every pillar face, and
+  rusted street lamps here and there across the lot.
+- **Sanity** drains at 0.2 a second down here.
+
+New blocks: `potholes_asphalt`, `_asphalt_cracked`, `_asphalt_gator`, `_asphalt_patched`,
+`_asphalt_worn`, `_asphalt_line`, `_concrete`, `_concrete_cracked`, `_concrete_stained`,
+`_subbase`, `_gravel`, `_rubble`, `_pillar`, `_roof`, `_obelisk`, `_obelisk_inner`,
+`_lamp`, `_manhole` and `_generator` (all `backrooms:potholes_…`), drawn by
+`tools/make_potholes.py`.
+
+## Section themes
+
+Each area of the backrooms has a theme, with its own wallpaper and its own mix of districts:
+
+| Theme | Wallpaper | Character |
+|---|---|---|
+| Level 0 (most common) | classic chevron | a bit of everything; lots of partitions and mazes |
+| Open office | dots | pillar halls, partitions and big rooms; very open |
+| Apartments | floral | office grids and rooms within rooms; small districts |
+| Corridors | floral stripe | parallel halls and mazes, and 2-3 long hallways |
+| High halls | grasscloth | half the halls and rooms have 7-high ceilings |
+| Grand halls | damask | huge districts, big rooms and two or three 12-high halls |
+| Zigzags | argyle | zigzag halls: diagonal walls in stair steps |
+| Cubicle farm | pinstripe | cubicle farms, pillar halls and offices |
+| Atriums | trellis | atriums and big open rooms; a third of the rest 7 high |
+| Water damage | stained | mazes and partitions, low ceilings, a third of it dark |
+
+Three kinds of district came with them, and appear (less often) in the older themes too:
+
+- **Cubicle farms**: rows of three-by-three cubicles, back to back, with partitions
+  two blocks high (wallpaper, under the room's full ceiling) and aisles between.
+- **Zigzag halls**: walls two thick running diagonally in stair steps, so the halls
+  between them zigzag; gaps here and there join neighbouring halls.
+- **Atriums**: a great room whose middle rises 7 or 12 blocks high, ringed by a
+  colonnade, with an ordinary ceiling over the walk round the edge.
+
+## Stockrooms, Almond Water and sanity
+
+About one section in two has a **stockroom** district: small storerooms lined with
+steel shelving units (crammed) and taped-up **supply boxes** (`backrooms:supply_box`).
+Open a box (use it) and its contents spill out, once: one to three things, about
+half of them **Almond Water** (`backrooms:almond_water`), otherwise crackers
+(`backrooms:crackers`), torches, wall chalk, paper or string. Opened boxes stay open
+and empty. The Level 0 basement has the odd box too.
+
+**Sanity** runs from 100 down to 0 and shows as a bar labelled SANITY in the
+bottom-left corner while you're in the backrooms (and until it's full again once
+you're out). It is synced to its player only, saved with them, and ignored in
+creative and spectator.
+
+| What | Per second |
+|---|---|
+| In Level 0 | −0.09 |
+| In the Level 0 basement | −0.16 |
+| In the Potholes | −0.2 |
+| In the poolrooms | −0.05 |
+| In the Fisher Mill | −0.12 |
+| In Momo's den | −0.45 |
+| In the dark (light level 4 or less) | −0.12 more |
+| Momo around (hunting) | −0.5 (−1.2) |
+| The Bacteria within 24 blocks | −0.6 |
+| The Fisher Mill Lifeform near | −0.5 |
+| A false sighting within 48 blocks | −0.3 |
+| Fisher Mill's Disease | −0.12 |
+| Anywhere else | +0.5 |
+| A bottle of Almond Water | +35 at once (and 2 food) |
+
+As it falls you're told so (at 70, 45, 20 and 0), and:
+
+- below 60: whispers and footsteps behind you that aren't there (only you hear them);
+- below 40: your view starts to sway, more the lower it goes;
+- below 35: false sightings of Momo, now and then;
+- below 20: darkness and nausea come and go;
+- at 0: it hurts you, a heart every 8 seconds, until you drink something.
+
+## The Level 0 basement
+
+Basements are rare: about one section in twenty-five has one, 9 blocks under its
+carpet. It's a second maze of rooms and hallways, planned like the floor above but all
+four blocks high and closed off at its edges, and it looks like Level 0 gone bad: the
+same chevron wallpaper, but dark, yellowed, blotched with grime and mould and peeling
+back to the plaster; the carpet damp, matted and filthy; the ceiling tiles dingy and
+ringed with old leaks. The grime is in small blotches that carry on across the seams
+between blocks (every texture tiles, and its edges match every other variant's), and
+each block is one of six variants with its grime in different places, picked at random,
+so no pattern repeats. Walls streaked with water, puddles (high-resolution, soft-edged
+pools of still water with a dull sheen and drip ripples, four shapes, one to a spot), rusted pipes
+along the ceilings of the hallways, boilers and tanks piped up to the ceiling,
+valves, drums, crates, pipe racks, now and then a supply box, and only a few bare
+bulbs; it's dark down there. You get in by a two-wide concrete stair from an open
+stretch of Level 0, in a little stairwell walled in that area's wallpaper; its top
+step is flush with the carpet. A section with a basement never also gets a floor
+below it (it can still get one above).
+
+
+## Poolrooms
+
+**Poolrooms Generator:** place it on a backrooms floor and right-click it. The floor gives
+way in a 9×9 square hole and a white tiled **spiral staircase** goes down around a central
+column into a 129×129 poolroom, 12 blocks below. It's a square spiral, three blocks wide, a
+full turn: the top landing (a corner) is flush with the backrooms floor, then a straight
+flight of three steps down each side to a landing at the next corner, every stair in a
+flight facing up it and the top step of each flight level with the landing above, so it
+walks **both ways** without jumping. The bottom landing is level with the poolrooms
+walkway, with a tiled path from it across the pool round the column's foot to dry floor.
+The stairwells down to the dark level likewise start with a step flush with the walkway.
+The test (`PoolStairsClientTest`) walks it like a player, down and back up, and climbs
+every stairwell back out of the dark level.
+
+| | |
+|---|---|
+| ![](samples/201_pool_spiral_down_the_hole.jpg) | ![](samples/200_pool_spiral_from_hole.jpg) |
+| ![](samples/202_pool_spiral_side_1.jpg) | ![](samples/203_pool_spiral_side_2.jpg) |
+| ![](samples/204_pool_spiral_side_3.jpg) | ![](samples/206_pool_stairwell_down.jpg) |
+
+ It needs about 24 blocks of room under the
+backrooms floor (36 for the dark level underneath); it refuses (with a message) if placed off the backrooms floor or
+too close to the bottom of the world.
+
+Every poolroom is different: a maze of white-tiled halls with round-arched openings and
+round pillars, and **water only where water belongs**: sunk into the floor in pools,
+moats and canals (or held up in a raised basin), never loose on a walkway.
+
+* **Pools** 1 to 5 deep in several shapes, and in the big halls one of:
+  * a **lap pool** filling the hall, wading-depth at one end and five deep at the other,
+    with dark lane lines on the bottom
+  * a **cascade**: a raised basin behind a tiled rim, spilling over a notch in its lip as
+    a waterfall into a sunken pool
+  * a **moated island** with a bridge out to it and a lamp hanging over it
+  * a round pool with a thick **pillar** standing in the middle
+* **Canals**: long straight channels, 2 deep, running through culverts under the walls,
+  with bridges every so often; and **vaulted tunnels** with a canal down the middle and
+  dry walkways either side
+* **Waterfalls** pouring out of spouts high in the walls into the pools below
+* **Lights** of several kinds: each area has its own ceiling lights (a grid of flush
+  panels, rows of long **strip lights**, or hanging globes in the tall halls), there are
+  **floor lights** set into the walkway along the water's edge, and **underwater
+  lights** in the sides of the deeper pools
+
+**The dark poolrooms are underneath.** Fifteen blocks below the white level, one to three
+caverns in dark blue tile, with round pillars and deep dark pools, lit only by a few
+dim blue lamps. You get down by **stairwells** that open in the white floor (the tile
+turns dark blue on the way down), and the white pools above pour down into the dark
+ones through **drains**. The dark level needs about 36 blocks of room under the
+backrooms floor; with less, you get just the white level. The water colour comes from
+the biome.
+
+| | |
+|---|---|
+| ![](samples/87_pool_pillar_pool.jpg) | ![](samples/90_pool_drain.jpg) |
+| ![](samples/95_lights_82_pool_hall_1.jpg) | ![](samples/95_lights_87_pool_pillar_pool.jpg) |
+
+New blocks (all indestructible): Pool Tile (+ stairs, slab), Dark Pool Tile (+ stairs,
+slab), Pool Light (flush panel), Pool Lamp and Dark Pool Lamp (hanging globes).
+
+## The Fisher Mill
+
+A dark, abandoned 1940s flour mill on the other side of a Level 0 wall. Build a
+**Fisher Mill Generator** into a wall at floor level and right-click it while facing it: the
+wall caves in to a low **crawl hole**, and the mill is built out of sight (about 70 blocks
+above). Right-click the hole to crawl through (a moment of darkness and gravel, then you're
+inside); the hole inside the mill's west wall takes you back to where you were standing.
+
+- **10 floors**, 150 x 125 blocks each: brick and concrete walls with a dark kick plate along
+  the bottom and a painted band along the top, a grid of concrete columns and beams, plank
+  upper floors with holes in them, stairs zig-zagging up the south-east corner behind yellow
+  pipe railings, and two wooden bucket-elevator legs running up through floors 5 to 10.
+  Doorways are trimmed with yellow-painted steel posts and a header.
+- **Floors 1-4: hallways and rooms.** Six spine corridors and seven cross corridors, pipes along their
+  ceilings, and over 600 rooms off them: pipe stores (shelves of pipe fittings, pipe racks,
+  drums), tool rooms, general stores, electrical rooms, **utility rooms** (cold boilers,
+  tanks, seized valves, risers), **control rooms** (control desks, chairs, lever switches,
+  start/stop stations), a workshop, and the **offices** (the whole west side of floor 2:
+  desks and chairs, filing cabinets, calendars, clocks). Floors 1 and 4 also have a big
+  machine room.
+- **Floors 5-10: big open halls**, each its own department: roller mills, purifiers and dust
+  collectors, sifters and hoppers, packing (bagging machines, scales, sacks, crates), bins,
+  and the drive floor (line shafts, belt wheels, motors, the elevator heads). Dead
+  **forklifts** are parked here and there.
+- **On the walls everywhere:** old outlet boxes, stopped clocks (4:17), lever switches,
+  start/stop button stations, wall shelves, the odd calendar (MARCH 1949).
+- **The stairwell** (from photos of the real one): walled in, with a framed doorway onto each
+  floor, worn concrete flights and landings, yellow-painted pipe handrails sloping up both
+  sides of every flight (they run up into the guard rail round the opening at the top),
+  pipes running up the walls, and the walls covered in bubble-letter throw-ups (all
+  made-up words) and sheets of tagged corrugated metal.
+- **Four stairwells, one in the middle of each side**, running the whole height of the mill:
+  concrete flights with yellow handrails up into the guard rail round each opening. Each
+  landing has two sliding doors: one onto a hallway (these always open: on floors 1-4 a
+  corridor runs from it to the rest, on the open floors above a walled hallway leads out to
+  the hall), and one into the area beside the stairwell (below).
+- **Sliding doors into the areas.** Every landing has a big corrugated sliding door, covered
+  in (made-up) graffiti, hanging from a rail in front of a doorway into an area off the
+  stairs. Doors come in four sheets: bare rusted metal (about a third of them) or one of
+  three coats of graffiti. Right-click it and it grinds along its rail, or doesn't: about **3 in 10 are rusted
+  onto their tracks** and never open (a 7 in 10 chance it opens). Behind about **3 in 10 of
+  the ones that open is an asbestos area**: torn red warning tape across the door and more
+  of it fallen on the floor by the doorway, lagged pipes, debris everywhere, and white fibres
+  drifting in the air. Breathe it and you catch **Fisher Mill's Disease**: 1 HP (half a
+  heart) every 10 seconds, starting straight away, and it lasts 3 minutes after you leave
+  (milk cures it). While you have it **your vision shakes**: an uneven wobble that eases in as you catch it,
+  jolts harder each time it hurts you, and settles once you're cured.
+
+  ![](samples/fisher_mills_disease_shake.gif)
+ The other areas are utility rooms, control rooms, offices, stores and so on.
+- Interior only and very dark: about 50 dim bulbs and 70 old enamel industrial lamps (only
+  about a third still glowing), every window boarded with indestructible 3-pixel **plywood**.
+- About 3000 pieces of rusted, seized machinery, furniture and junk, 37 kinds, all custom
+  blocks. Using them clanks (or creaks), and they tell you so ("The clock stopped at 4:17.",
+  "The tyres are flat and the controls are rusted solid.").
+- **Graffiti everywhere: 100 different pieces**, from one block up to 4 wide by 2 tall,
+  sprayed as decals over whatever wall is behind (brick, concrete, sheet metal), about 650
+  pieces per mill and thickest in the stairwells. Each sits at one of eight offsets within its
+  blocks (so they don't line up with the block grid, and only where the wall carries on under
+  the overhang), and the same piece is never sprayed within 20 blocks of another of itself
+  (nor are the old single-block tags). Bubble-letter throw-ups, chrome pieces on
+  clouds, blocky 3D letters, hollow outlines never filled in, marker tags and hand-styles,
+  stencils, doodles (eyes, crowns, arrows, smileys, ghosts), splatters, roller strokes, and
+  layers on layers: old faded tags under new pieces, grey buff patches painted over, crew
+  tags across throw-ups. All made-up words (FSHR, KAYO, ZEPH, VOID...) and phrases (WAS HERE,
+  TOO QUIET, COUNT THE FLOORS, NO WAY OUT...). Made by `tools/make_graffiti.py`; every piece:
+
+  ![](samples/graffiti_all.jpg)
+- **Rusted chests**, a couple of hundred of them, against the walls of rooms and halls (more
+  in the asbestos areas). Pry one open, once, and whatever's inside tumbles out:
+  - **Old Bread** (stale, but it fills you up) and **Canned Peaches** (better than you'd think).
+  - **Old Medicine**: a brown bottle of something bitter; drinking it cures Fisher Mill's Disease.
+  - **Dust Respirator**: wear it on your head and the asbestos can't get you; it slowly wears out.
+  - Torches, iron nuggets, string, paper.
+  - Rarely (about one chest in 25), a **Ward Candle**: a fat yellowed candle in an iron dish.
+    Place it and it burns; **Momo won't appear within 10 blocks of it, and if she comes that
+    close she's simply gone.** It can be picked back up.
+  ![](samples/153_mill_chest_and_ward_candle.jpg)
+- Only Momo comes here (about 1.35x as likely as in Level 0). The Bacteria never spawn here.
+- The test walks six mills from the crawl hole: every floor reachable, and nearly all of
+  each floor; opens every door, checks the rusted ones won't, and stands in an asbestos area
+  to check the disease does its 1 HP every 10 seconds.
+
+| | |
+|---|---|
+| ![](samples/120_mill_crawl_hole_level0.jpg) | ![](samples/123_mill_floor1_hallway.jpg) |
+| ![](samples/141_mill_stairwell_down.jpg) | ![](samples/142_mill_stairwell_landing.jpg) |
+| ![](samples/143_mill_stairwell_up.jpg) | ![](samples/145_mill_asbestos_door_taped.jpg) |
+| ![](samples/146_mill_asbestos_door_open.jpg) | ![](samples/147_mill_asbestos_area.jpg) |
+| ![](samples/144_mill_industrial_lamp.jpg) | ![](samples/128_mill_storage_desk.jpg) |
+| ![](samples/129_mill_storage_control_desk.jpg) | ![](samples/130_mill_storage_boiler.jpg) |
+| ![](samples/126_mill_storage_pipe_shelf.jpg) | ![](samples/127_mill_storage_tool_rack.jpg) |
+| ![](samples/133_mill_storage_button_station.jpg) | ![](samples/131_mill_storage_forklift.jpg) |
+| ![](samples/134_mill_floor5_roller_mills.jpg) | ![](samples/137_mill_floor8_packing.jpg) |
+| ![](samples/139_mill_floor10_drive_floor.jpg) |  |
+
+![](samples/148_mill_machines_lineup.jpg)
+
+![](samples/150_mill_sliding_door_sheets.jpg)
+
+| | |
+|---|---|
+| ![](samples/145_mill_nw_stairwell.jpg) | ![](samples/146_mill_nw_stairwell_door_open.jpg) |
+| ![](samples/147_mill_nw_hallway.jpg) | ![](samples/153_mill_stair_rail_side.jpg) |
+
+(The inside photos are taken with night vision; without it you see almost nothing.)
+
+### The basements and Momo's den
+
+The north stairwell carries on down past the ground floor, two more flights, into the
+mill's basements. They're sealed: the stairs are the only way in or out.
+
+- **The muddy basement** (floor -1): a floor of thick mud over the whole 150 x 125, with
+  **hallways and rooms** like the floors above, and **Level 0 in among them**. The same grid of
+  hallways as upstairs (three wide, rusty pipes along the ceilings), a corridor from the
+  stairwell and another up to Momo's door. Between the hallways:
+  - **Walled rooms** with trimmed doorways (about seven blocks in ten):
+    - **Supply closets** (every small room, and more): rusty shelves, shelves of pipe fittings,
+      crates, sacks and drums.
+    - **Generator rooms**: rows of **dead diesel generators** (engine, alternator, day tank,
+      exhaust stack and gauges; pull the cord and it coughs once and dies), switch panels,
+      fuel drums and tanks, lever switches on the walls.
+    - **Equipment rooms**: cold boilers, tanks, seized valves, pipe racks, motors and
+      electrical panels.
+  - **Level 0**: a few big stretches (two or three blocks each way, no hallways through them)
+    and the other blocks are each a piece of a Level 0 floor plan, different every mill: mazes,
+    pillar halls, parallel halls, offices, partitions, nested rings of rooms, big rooms, with
+    Level 0's **crawlspaces two blocks high** and **low doorways three high** under a low
+    concrete ceiling, opening onto the hallways through doorways. Offices and nested rooms are
+    supply closets, partitions and big rooms generator rooms, pillar and parallel halls
+    equipment; mazes are left bare, like Level 0.
+  - Damp concrete and brick, moss on some of the blocks (about 1 in 10), the odd drape of it
+    down a wall, moss hanging here and there and patches of it on the mud. Furniture never
+    blocks a narrow passage, anything cut off is joined back on (the test checks 90%+ of the
+    floor can be walked to from the stairs; it's about 95%), rusted chests turn up down here
+    too, and only four lamps still light, so it's very nearly black.
+
+  ![](samples/basement_floor_plans.png)
+
+- **The flooded basement** (floor -2), under that: open, just the columns and wrecked
+  machinery left to rot, two blocks deep in still water. Two lamps.
+- Rarely, on the walls down there, a **picture of Momo**, printed out and stuck up.
+- **Momo's den**: one per mill, in the south-west corner of the muddy basement, behind a
+  sliding door with **PLEASE NO DONT OPEN** painted on it. There's no graffiti in it at all.
+  It isn't a box: 22 by 19, its **walls wander in and out** (bulges and alcoves up to three
+  blocks deep), a corner or two is cut off in a stair-stepped diagonal, **lumps and spurs of
+  wall stand about inside**, and chunks of the **ceiling hang low** in places (different every
+  mill). Her **nest** is in the deepest part, the furthest you can get from the door, with her
+  chest beside it facing back the way you came. Rusty **pipes** run across the ceiling (two
+  layers of them) and up the walls. **Steel Shelving** units (new block: grey steel, slotted
+  angle posts, six lipped shelves, X bracing on the ends and across the back, two blocks wide
+  and two tall) stand against the walls, crammed with her hoard; little wall shelves too.
+  **Clutter** everywhere: her **hoard** heaped over half the floor, crates (some stacked),
+  drums, sacks, broken chairs, filing cabinets and debris, all kept off the way to the
+  chest. One lamp, and 6 to 9 **momolings**.
+- **The blood: 50 different stains** (`tools/make_blood.py`), in fresh red, dark or dried
+  brown, of very different sizes: 24 a block or less (from a few drops to a whole splash),
+  12 two blocks wide (long smears, arcs of flung droplets), 8 two blocks tall (handprints
+  dragged down the wall, long drips, finger trails) and 6 two by two (big splashes). Each one
+  sits at one of eight offsets within its blocks, so they don't line up with the block grid,
+  and **the same stain is never within 12 blocks of another of itself** (the test checks
+  every den; a den uses around 35 to 40 different ones). Every stain:
+
+  ![](samples/blood_all.png)
+- **Momolings** are her babies: little Momos between a quarter and three quarters of a block
+  tall: big square heads, black hair down the sides, bulging eyes and a wide smile, boxy little
+  bodies and chunky scaly bird legs. They're passive and potter about squeaking: cute, squeaky little noises, higher the
+  smaller they are, and never quite the same pitch twice.
+- **The rusted chest** next to the nest is padlocked, and the lock's rusted through: punch
+  it **five times with your bare fist** to knock it off (with anything in your hand you
+  can't get at it). Then open it and her treasures spill out... and **you have 5 seconds**.
+  Then Momo comes for you, screaming, and every momoling in the den turns on you too. Their
+  bites are only **1 HP**, but there are a lot of them, though they're far slower than she is.
+- **What's in the chest** (items made for the mill):
+  - **Momo's Bell**: a tarnished little bell. Ring it and Momo is simply gone, any ghosts of
+    her within 48 blocks vanish, and angry momolings settle down. 3 rings, then it cracks;
+    10-second cooldown.
+  - **Wall Chalk**: right-click a wall to draw an arrow on it (pointing left or right of
+    where you clicked, or an X if you're sneaking). Mark your way through the mill; 48 marks.
+  - **Lost Compass**: right-click it and it tells you which way and how far the nearest
+    crawl hole out of the mill is.
+  - A **Ward Candle**, and sometimes Old Medicine and Canned Peaches.
+
+| | |
+|---|---|
+| ![](samples/173_basement_muddy.jpg) | ![](samples/174_basement_generator_room.jpg) |
+| ![](samples/175_basement_supply_closet.jpg) | ![](samples/178_basement_flooded.jpg) |
+| ![](samples/175_basement_hallway.jpg) | ![](samples/176_basement_equipment_room.jpg) |
+| ![](samples/177_basement_crawlspace.jpg) | |
+| ![](samples/179_basement_momo_picture.jpg) | ![](samples/162_den_door.jpg) |
+| ![](samples/163_den_inside.jpg) | ![](samples/169_den_from_the_nest.jpg) |
+| ![](samples/164_den_chest_and_nest.jpg) | ![](samples/167_den_momolings.jpg) |
+| ![](samples/170_den_blood_wall.jpg) | ![](samples/165_den_steel_shelving.jpg) |
+| ![](samples/166_den_shape.jpg) | |
+| ![](samples/168_den_momoling_closeup.jpg) | ![](samples/171_momolings_lineup.jpg) |
+| ![](samples/187_momoling_level0.jpg) | ![](samples/172_momolings_lineup_low.jpg) |
+
+Momo with her momolings:
+
+| | |
+|---|---|
+| ![](samples/188_momo_and_momolings.jpg) | ![](samples/189_momo_and_momolings_close.jpg) |
+
+### The blob
+
+Every muddy basement has **five blobs**, each in the middle of a corridor crossing, spread
+out (50-odd blocks apart) and well away from the stairs and from Momo's door: wide, low,
+lumpy spreads of glistening **white and grey slime**, about two and a half blocks across
+and only half a block high, darker veins glimmering faintly in the dark. Each **beats like
+a heart**: a big swell and a smaller one straight after (lub-dub), 50 times a minute, and
+you can hear it thumping before you see it. They don't move, and nothing hurts them.
+
+**Punch it** and it bursts open, and the thing inside, **The Fisher Mill Lifeform**, climbs out after you: about four
+blocks tall, hunched, **faceless**, coated head to toe in **layer on layer of the blob's white slime** (a skin of it, then sheets and clumps over that, drips hanging off everywhere), long thin arms hanging past its hips, its head
+lolling, walking on **three legs** (two splayed in front, one behind, one leg at a time). It has its own voice:
+**slow, deep, sludgy groans**, a groan when you hurt it, a long one collapsing into slime when
+it dies, and slow footsteps that sink in and suck free. It's **weaker than Momo and nearly as
+fast** (60 health against her 150, 2.5 hearts a hit against her 4, speed 0.30 against her 0.32:
+faster than you walk; sprint to get away).
+- **Hiding somewhere low won't save you.** Duck into a space two blocks high and it crouches
+  right down (knees up, bent double, head lifted, arms reaching ahead, pulling itself along)
+  and comes in after you, a little slower. It also crouches when the ceiling drops to two
+  blocks where it's going, or when it can't find a way to you standing up, and it stands back
+  up once there's room. Under a three-block ceiling, like a doorway, it stoops to duck its
+  head.
+- **Get away from it** (out of its sight, or 40 blocks off) and if it's lost you for **two
+  minutes** it gives up and **melts down into a new blob**, right where it stands.
+- **Kill it** and a new blob slowly **grows back where the first one was**, over two minutes.
+  A blob that's still growing (or still melting into shape) can't be burst.
+
+| | |
+|---|---|
+| ![](samples/180_basement_blob.jpg) | ![](samples/181_basement_blob_close.jpg) |
+| ![](samples/182_basement_blob_thing.jpg) | ![](samples/183_basement_blob_thing_up.jpg) |
+| ![](samples/190_blob_and_thing_level0.jpg) | ![](samples/191_blob_level0_close.jpg) |
+| ![](samples/192_thing_level0_up.jpg) | ![](samples/184_thing_crouching_into_tunnel.jpg) |
+| ![](samples/185_thing_crouching_side.jpg) | ![](samples/186_thing_stooping_doorway.jpg) |
+
+(Photos with night vision again. The bright patches at the far ends of the basement photos
+are just the edge of the test client's short render distance.)
+
+## Full Backrooms Generator
+
+Place a **Full Backrooms Generator** and right-click it. It builds **5 x 5 sections of the
+backrooms, 1000 x 1000 blocks**, all on one floor and joined up, with you in the middle one.
+What's in each section is rolled separately: **95% Level 0, 3% the Poolrooms (the floor
+gives way into them), 2% a Fisher Mill** (with a crawl hole in a wall). It tells you how
+many ways down to the poolrooms and holes into mills are out there. Sections already built
+are left alone. It's a lot of building: the game stops for a minute or so while it works
+(about 75 seconds on the slow test machine). The test rolls it 100,000 times
+(94.95% / 2.98% / 2.07%) and builds a full 5 x 5 grid.
+
+![](samples/193_full_generator_mill_hole.jpg)
+
+## The Bacteria
+
+A 3-block-tall, glossy black lumpy mass on four long tangled stilt legs with claws,
+and a fifth limb dangling from the middle. It is aggressive: once it finds you it
+screeches and runs you down. It **always chases on foot**: when vanilla pathfinding
+gives up on a long maze route, it floods the floor out from you and follows the
+shortest walkable way (only through 3-high spaces, so the 2-high crawlspaces are the
+only escape). It never teleports. It turns up about as often as Momo (roughly one every 8 minutes in Level 0).
+
+It comes in five kinds, each with **its own model, texture and voice** (stats are
+multiples of the base values in the config):
+
+* **The Bacteria:** a lumpy black mass on a brim, four tangled stilt legs and a dangling limb.
+* **Skittering Bacteria:** a small knotted body slung between six hair-thin legs whose knees
+  arch high above it, with whipping feelers; scuttles in a fast tripod gait. Higher, clickier voice.
+* **Bacteria Hulk:** a huge hunched mass knuckle-walking on massive clawed forelimbs, growths
+  heaped on its back, a sagging maw hung with tendrils; slams both fists down. Deep, heavy voice.
+* **Shade Bacteria:** tall, starved and almost human, arms to the floor, a drooping head that
+  snaps sideways, a ragged veil of strands; glides. Muffled, breathy voice.
+* **Blighted Bacteria:** a bloated, breathing sac of pustules with vent tubes, staggering on five
+  uneven legs, dripping tendrils. Wet, gurgling voice.
+
+| Kind | Look | Health | Speed | Damage | Special |
+|---|---|---|---|---|---|
+| The Bacteria (40%) | glossy black | 120 | 0.27 | 10 | |
+| Skittering Bacteria (22%) | rust brown, scratched | 66 | 0.36 | 6 | small, attacks almost twice as fast |
+| Bacteria Hulk (14%) | black, veined red | 228 | 0.22 | 16 | can't be knocked back, knocks you flying |
+| Shade Bacteria (14%) | ash pale | 96 | 0.30 | 9 | silent: no screech, no clicking, doesn't disturb lights |
+| Blighted Bacteria (10%) | green-black, pustules | 120 | 0.26 | 7 | Poison II and Nausea on hit |
+
+**Both entities spawn only in Level 0, never in the poolrooms.** Config:
+`config/backrooms-bacteria.json` (base stats and `variantWeights`). Spawn egg in the
+Spawn Eggs tab (random kind). Operators: `/bacteria spawn [common|skitterer|hulk|shade|blight]`,
+or `/summon backrooms:bacteria ~ ~ ~ {Variant:2}` (0-4 in the table's order).
+
+## Ambience
+
+* **Level 0:** a looping fluorescent hum and ballast buzz with low room tone and
+  faint beating tones, plus occasional distant oddities (knocking, a reversed chime,
+  a pressure swell, a groan in the walls, a second hum that stops dead).
+* **Poolrooms:** a deep, heavy, near-silent wash with cavernous reverb, water
+  lapping against tile and slow ethereal drones, plus drips and sloshes echoing far off.
+* **The Fisher Mill:** desolate. A very quiet loop of empty-building room tone and wind
+  rushing faintly through the gaps round the boarded windows (now and then it whistles);
+  creaks of wood, beams and rusted hinges every 15-40 seconds; something dropping every
+  minute or three (a thud and a clank, a pipe bouncing and rolling away, a distant crash,
+  a sheet of metal falling flat); and rarely, every 3-8 minutes, something worse: the frame
+  groaning, chains shifting, footsteps a few floors up that stop, a moan in the ducts, a
+  sliding door grinding along its rail somewhere.
+
+* **Momo's den:** its own ambience, close, airless and wrong. A muffled, dead little room
+  with something large breathing slowly, a fly drifting about the hoard and the one lamp
+  buzzing; the hoard shifting every 10-25 seconds (cloth and paper, small things clinking,
+  now and then a toy's squeak); drips onto the steel shelves or into a puddle every 6-15
+  seconds; the shelving creaking and pipes ticking every 20-40 seconds; every minute or two a
+  music box somewhere in the hoard plays a few out-of-tune notes, winding down and sagging on
+  the last one; every couple of minutes, very faint, someone hums an off-key lullaby; and
+  every few minutes a slow breath right behind you. It starts as you step in among her
+  things and fades back to the mill's when you leave (`tools/make_den_sounds.py`).
+
+Ambience fades between levels as you walk. All sounds are synthesised by
+`tools/make_ambience.py`, `tools/make_mill_sounds.py`, `tools/make_den_sounds.py` and `tools/make_bacteria.py`.
+
+## Textures
+
+All textures are drawn procedurally (NumPy + Pillow) and tile seamlessly block to block.
+
+**Wallpaper** (`tools/make_texture.py`, 1024×1024): straight stripe bands with small
+arrow cut-outs, and double chevrons staggered between them whose arms run out to
+join the stripe lines, on slightly aged paper. 4 stripe columns per block.
+
+```sh
+python3 tools/make_texture.py                          # 1024x1024, 4 columns per block (default)
+python3 tools/make_texture.py --repeats 4 --size 2048  # 8 columns per block
+python3 tools/make_texture.py --seed 7                 # different paper grain
+```
+
+**Carpet** (`tools/make_carpet.py`, 512×512): damp mustard-tan loop-pile office
+carpet with per-tuft colour variation and faint water stains with tide lines.
+The stairs and slab use the same texture.
+
+```sh
+python3 tools/make_carpet.py              # 512x512 (default)
+python3 tools/make_carpet.py --seed 7     # different stains
+```
+
+**Momo** (`tools/make_momo.py`): her 256×256 entity texture and spawn egg.
+
+**Generator** (`tools/make_generator.py`): a steel frame around a patch of
+wallpaper with a dark doorway cut into it.
+
+**More wallpapers** (`tools/make_wallpapers.py`, 512×512): dots, floral sprigs, floral
+stripe, grasscloth and damask, in the same faded olive-mustard family.
+
+**Ceiling and lights** (`tools/make_ceiling.py`, 512×512): the yellowed mineral-fibre
+tile with fissures and pinholes, the lit panel (prismatic diffuser over two tubes),
+and the panel's unlit frame used while flickering.
+
+```sh
+python3 tools/make_ceiling.py
+```
+
+## Building and testing
+
+```sh
+./gradlew build                 # the mod jar
+./gradlew runClientGameTest     # in-game test + screenshots (needs a display or xvfb-run)
+```
+
+The client game test builds a small Level 0 maze and an outdoor stair/slab
+showcase, checks that a survival player can't mine any of the blocks, that
+point-blank TNT leaves them intact, and that the flickering light actually blinks.
+A second test plans 150 random layouts to check that everything is reachable,
+then builds four sections in one world with real right-clicks: a fresh one, one
+placed 3 blocks higher next to it (which must snap to its floor), one extended from
+inside, and a corner section joining two. It checks they are all different and
+walks the real world to make sure every section can be reached from the first,
+then draws the combined floor plan and takes photos. A third test covers Momo: the
+progression odds, then in real backrooms with a long hallway: a sighting at the
+hallway's far end, look detection, vanishing when approached, freezing while stalked,
+a hunt that navigates the maze and hurts the player, lights failing around her, dying
+with no animation, a comeback, a false sighting, and the spawner on its own. The Level 0
+test checks the new districts over 120 plans, builds one section in each new theme
+(two with stockrooms and a basement), opens supply boxes, walks the basement stairs
+both ways, and runs sanity down and back up (draining, Almond Water, hurting at zero,
+recovering outside, the meter on screen). Screenshots go to
+`build/run/clientGameTest/screenshots/`.
+
+## Sample screenshots
+
+Captured in a real 26.3 client by the game tests (`samples/`).
+
+### Generated sections
+
+Floor plan of four connected sections (2×2, 401×401 blocks) read back from the
+world: walls are dark, 2-high areas orange, tall halls blue, lights white and
+flickering lights red. The section seams run through the middle both ways;
+the doorways across them are the green marks.
+
+![](samples/40_connected_map.png)
+
+| | |
+|---|---|
+| ![](samples/42_through_a_into_b.jpg) | ![](samples/43_through_b_into_a.jpg) |
+| ![](samples/44_through_b_into_c.jpg) | ![](samples/41_section_a_start.jpg) |
+
+One view into each kind of district:
+
+| | |
+|---|---|
+| ![](samples/60_district_tall_hall.jpg) | ![](samples/61_district_big_room.jpg) |
+| ![](samples/62_district_pillar_hall.jpg) | ![](samples/64_district_parallel_halls.jpg) |
+| ![](samples/63_district_nested.jpg) | ![](samples/65_district_partitions.jpg) |
+| ![](samples/67_district_offices.jpg) | ![](samples/68_district_maze.jpg) |
+| ![](samples/66_district_hallway.jpg) | ![](samples/56_pitfalls_corridor.jpg) |
+
+### Level 0's new areas, stockrooms, sanity and the basement
+
+| | |
+|---|---|
+| ![](samples/302_cubicle_farm.jpg) | ![](samples/303_zigzag_halls.jpg) |
+| ![](samples/304_atrium.jpg) | ![](samples/305_water_damage.jpg) |
+| ![](samples/300_stockroom.jpg) | ![](samples/301_supply_box_opened.jpg) |
+| ![](samples/312_sanity_meter.jpg) | ![](samples/306_basement_stairs_top.jpg) |
+| ![](samples/307_basement_stairs_foot.jpg) | ![](samples/308_basement_hallway.jpg) |
+| ![](samples/309_basement_room.jpg) | ![](samples/311_basement_hallway_dark.jpg) |
+| ![](samples/310_basement_puddle.jpg) | |
+
+### The Potholes
+
+![](samples/400_potholes_plan.png)
+
+A 300×300 corner of the layout: pillars pale, obelisks purple (hollow ones gold), street
+lamps orange, potholes darker the deeper they are, with water blue.
+
+| | |
+|---|---|
+| ![](samples/402_potholes_arrival_lit.jpg) | ![](samples/401_potholes_arrival.jpg) |
+| ![](samples/405_potholes_crater_above.jpg) | ![](samples/404_potholes_crater.jpg) |
+| ![](samples/406_potholes_obelisk_tall.jpg) | ![](samples/403_potholes_roof.jpg) |
+| ![](samples/408_potholes_obelisk_door.jpg) | ![](samples/409_potholes_obelisk_inside.jpg) |
+| ![](samples/407_potholes_across.jpg) | ![](samples/410_potholes_metal_ladder.jpg) |
+| ![](samples/410_potholes_room_shrine.jpg) | ![](samples/411_potholes_room_glyphs.jpg) |
+| ![](samples/412_potholes_room_inverted.jpg) | ![](samples/413_potholes_room_embers.jpg) |
+| ![](samples/414_potholes_east_wall.jpg) | ![](samples/415_potholes_fog.jpg) |
+
+### Momo
+
+| | |
+|---|---|
+| ![](samples/60_momo_observing_hallway_end.jpg) | ![](samples/61_momo_observing_close.jpg) |
+| ![](samples/65_momo_portrait.jpg) | ![](samples/66_momo_portrait_side.jpg) |
+| ![](samples/67_momo_hunting_front.jpg) | ![](samples/63_momo_hunting.jpg) |
+| ![](samples/64_momo_apparition.jpg) | ![](samples/68_momo_closeup.jpg) |
+| ![](samples/69_momo_closeup_side.jpg) | |
+
+### Poolrooms and The Bacteria
+
+| | |
+|---|---|
+| ![](samples/80_pool_hole_from_backrooms.jpg) | ![](samples/81_pool_spiral_from_below.jpg) |
+| ![](samples/82_pool_hall_1.jpg) | ![](samples/83_pool_hall_2.jpg) |
+| ![](samples/84_pool_hall_3.jpg) | |
+![](samples/86_bacteria_lineup.jpg)
+
+| | |
+|---|---|
+| ![](samples/91_bacteria_common.jpg) | ![](samples/87_bacteria_skitterer.jpg) |
+| ![](samples/88_bacteria_hulk.jpg) | ![](samples/89_bacteria_shade.jpg) |
+| ![](samples/90_bacteria_blight.jpg) | |
+
+### Blocks
+
+| | |
+|---|---|
+| ![](samples/01_level0_hallway.jpg) | ![](samples/02_level0_corridor.jpg) |
+| ![](samples/08_carpet_floor.jpg) | ![](samples/04_level0_maze.jpg) |
+| ![](samples/09_stairs_slabs.jpg) | ![](samples/10_stairs_slabs_front.jpg) |
+| ![](samples/11_stairs_slabs_after_tnt.jpg) | ![](samples/06_tnt_after.jpg) |
+| ![](samples/12_ceiling.jpg) | ![](samples/13_ceiling_hallway.jpg) |
+| ![](samples/14_flicker_on.jpg) | ![](samples/15_flicker_off.jpg) |
+| ![](samples/03_wall_closeup.jpg) | ![](samples/07_survival_hud.jpg) |

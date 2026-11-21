@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lit=true,switched_off=false": {
+      "model": "backrooms:block/level0_light"
+    },
+    "lit=true,switched_off=true": {
+      "model": "backrooms:block/level0_light"
+    },
+    "lit=false,switched_off=false": {
+      "model": "backrooms:block/level0_light_off"
+    },
+    "lit=false,switched_off=true": {
+      "model": "backrooms:block/level0_light_off"
+    }
+  }
+}
