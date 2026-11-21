@@ -1,0 +1,46 @@
+package net.lal.backrooms;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+
+/** Ambience for each level (synthesised by tools/make_ambience.py and tools/make_mill_sounds.py). */
+public final class LevelSounds {
+    public static final SoundEvent LEVEL0_LOOP = register("ambient.backrooms.level0");
+    public static final SoundEvent LEVEL0_WEIRD = register("ambient.backrooms.level0.weird");
+    public static final SoundEvent POOLROOMS_LOOP = register("ambient.backrooms.poolrooms");
+    public static final SoundEvent POOLROOMS_DRIP = register("ambient.backrooms.poolrooms.drip");
+    /** The Fisher Mill: a near-silent loop of wind and room tone, creaks, things falling, and rarely something worse. */
+    public static final SoundEvent MILL_LOOP = register("ambient.backrooms.mill");
+    public static final SoundEvent MILL_CREAK = register("ambient.backrooms.mill.creak");
+    public static final SoundEvent MILL_BANG = register("ambient.backrooms.mill.bang");
+    public static final SoundEvent MILL_CREEPY = register("ambient.backrooms.mill.creepy");
+    /** Momo's den: its own close, airless loop, and its own one-off sounds. */
+    public static final SoundEvent DEN_LOOP = register("ambient.backrooms.den");
+    public static final SoundEvent DEN_RUSTLE = register("ambient.backrooms.den.rustle");
+    public static final SoundEvent DEN_DRIP = register("ambient.backrooms.den.drip");
+    public static final SoundEvent DEN_CREAK = register("ambient.backrooms.den.creak");
+    public static final SoundEvent DEN_MUSICBOX = register("ambient.backrooms.den.musicbox");
+    public static final SoundEvent DEN_HUM = register("ambient.backrooms.den.hum");
+    public static final SoundEvent DEN_BREATH = register("ambient.backrooms.den.breath");
+
+    /** The Potholes: wind over a huge empty lot under a roof, the sodium lamps' buzz; gusts, far-off clangs, a lamp sputtering, distant rumbles. */
+    public static final SoundEvent POTHOLES_LOOP = register("ambient.backrooms.potholes");
+    public static final SoundEvent POTHOLES_GUST = register("ambient.backrooms.potholes.gust");
+    public static final SoundEvent POTHOLES_CLANG = register("ambient.backrooms.potholes.clang");
+    public static final SoundEvent POTHOLES_BUZZ = register("ambient.backrooms.potholes.buzz");
+    public static final SoundEvent POTHOLES_RUMBLE = register("ambient.backrooms.potholes.rumble");
+    /** The dust storm: the warning (a long low roar from far away), and the storm itself (a roaring, hissing wind, looping). */
+    public static final SoundEvent STORM_WARNING = register("ambient.backrooms.potholes.storm_warning");
+    public static final SoundEvent STORM_LOOP = register("ambient.backrooms.potholes.storm");
+
+    private static SoundEvent register(String path) {
+        Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+    }
+
+    public static void init() {}
+
+    private LevelSounds() {}
+}

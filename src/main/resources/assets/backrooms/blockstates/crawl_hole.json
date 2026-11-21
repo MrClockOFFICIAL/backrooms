@@ -1,0 +1,154 @@
+{
+ "variants": {
+  "facing=north,paper=0": {
+   "model": "backrooms:block/crawl_hole"
+  },
+  "facing=north,paper=1": {
+   "model": "backrooms:block/crawl_hole_1"
+  },
+  "facing=north,paper=2": {
+   "model": "backrooms:block/crawl_hole_2"
+  },
+  "facing=north,paper=3": {
+   "model": "backrooms:block/crawl_hole_3"
+  },
+  "facing=north,paper=4": {
+   "model": "backrooms:block/crawl_hole_4"
+  },
+  "facing=north,paper=5": {
+   "model": "backrooms:block/crawl_hole_5"
+  },
+  "facing=north,paper=6": {
+   "model": "backrooms:block/crawl_hole_6"
+  },
+  "facing=north,paper=7": {
+   "model": "backrooms:block/crawl_hole_7"
+  },
+  "facing=north,paper=8": {
+   "model": "backrooms:block/crawl_hole_8"
+  },
+  "facing=north,paper=9": {
+   "model": "backrooms:block/crawl_hole_9"
+  },
+  "facing=east,paper=0": {
+   "model": "backrooms:block/crawl_hole",
+   "y": 90
+  },
+  "facing=east,paper=1": {
+   "model": "backrooms:block/crawl_hole_1",
+   "y": 90
+  },
+  "facing=east,paper=2": {
+   "model": "backrooms:block/crawl_hole_2",
+   "y": 90
+  },
+  "facing=east,paper=3": {
+   "model": "backrooms:block/crawl_hole_3",
+   "y": 90
+  },
+  "facing=east,paper=4": {
+   "model": "backrooms:block/crawl_hole_4",
+   "y": 90
+  },
+  "facing=east,paper=5": {
+   "model": "backrooms:block/crawl_hole_5",
+   "y": 90
+  },
+  "facing=east,paper=6": {
+   "model": "backrooms:block/crawl_hole_6",
+   "y": 90
+  },
+  "facing=east,paper=7": {
+   "model": "backrooms:block/crawl_hole_7",
+   "y": 90
+  },
+  "facing=east,paper=8": {
+   "model": "backrooms:block/crawl_hole_8",
+   "y": 90
+  },
+  "facing=east,paper=9": {
+   "model": "backrooms:block/crawl_hole_9",
+   "y": 90
+  },
+  "facing=south,paper=0": {
+   "model": "backrooms:block/crawl_hole",
+   "y": 180
+  },
+  "facing=south,paper=1": {
+   "model": "backrooms:block/crawl_hole_1",
+   "y": 180
+  },
+  "facing=south,paper=2": {
+   "model": "backrooms:block/crawl_hole_2",
+   "y": 180
+  },
+  "facing=south,paper=3": {
+   "model": "backrooms:block/crawl_hole_3",
+   "y": 180
+  },
+  "facing=south,paper=4": {
+   "model": "backrooms:block/crawl_hole_4",
+   "y": 180
+  },
+  "facing=south,paper=5": {
+   "model": "backrooms:block/crawl_hole_5",
+   "y": 180
+  },
+  "facing=south,paper=6": {
+   "model": "backrooms:block/crawl_hole_6",
+   "y": 180
+  },
+  "facing=south,paper=7": {
+   "model": "backrooms:block/crawl_hole_7",
+   "y": 180
+  },
+  "facing=south,paper=8": {
+   "model": "backrooms:block/crawl_hole_8",
+   "y": 180
+  },
+  "facing=south,paper=9": {
+   "model": "backrooms:block/crawl_hole_9",
+   "y": 180
+  },
+  "facing=west,paper=0": {
+   "model": "backrooms:block/crawl_hole",
+   "y": 270
+  },
+  "facing=west,paper=1": {
+   "model": "backrooms:block/crawl_hole_1",
+   "y": 270
+  },
+  "facing=west,paper=2": {
+   "model": "backrooms:block/crawl_hole_2",
+   "y": 270
+  },
+  "facing=west,paper=3": {
+   "model": "backrooms:block/crawl_hole_3",
+   "y": 270
+  },
+  "facing=west,paper=4": {
+   "model": "backrooms:block/crawl_hole_4",
+   "y": 270
+  },
+  "facing=west,paper=5": {
+   "model": "backrooms:block/crawl_hole_5",
+   "y": 270
+  },
+  "facing=west,paper=6": {
+   "model": "backrooms:block/crawl_hole_6",
+   "y": 270
+  },
+  "facing=west,paper=7": {
+   "model": "backrooms:block/crawl_hole_7",
+   "y": 270
+  },
+  "facing=west,paper=8": {
+   "model": "backrooms:block/crawl_hole_8",
+   "y": 270
+  },
+  "facing=west,paper=9": {
+   "model": "backrooms:block/crawl_hole_9",
+   "y": 270
+  }
+ }
+}

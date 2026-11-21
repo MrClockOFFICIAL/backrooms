@@ -1,0 +1,24 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/basement_wall_stained"
+   },
+   {
+    "model": "backrooms:block/basement_wall_stained_1"
+   },
+   {
+    "model": "backrooms:block/basement_wall_stained_2"
+   },
+   {
+    "model": "backrooms:block/basement_wall_stained_3"
+   },
+   {
+    "model": "backrooms:block/basement_wall_stained_4"
+   },
+   {
+    "model": "backrooms:block/basement_wall_stained_5"
+   }
+  ]
+ }
+}

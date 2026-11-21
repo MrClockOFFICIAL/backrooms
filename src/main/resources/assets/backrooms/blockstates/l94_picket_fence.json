@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "backrooms:block/l94_picket_fence"
+  },
+  "axis=z": {
+   "model": "backrooms:block/l94_picket_fence",
+   "y": 90
+  }
+ }
+}

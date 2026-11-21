@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,open=false": {
+   "model": "backrooms:block/obelisk_reliquary"
+  },
+  "facing=north,open=true": {
+   "model": "backrooms:block/obelisk_reliquary_open"
+  },
+  "facing=east,open=false": {
+   "model": "backrooms:block/obelisk_reliquary",
+   "y": 90
+  },
+  "facing=east,open=true": {
+   "model": "backrooms:block/obelisk_reliquary_open",
+   "y": 90
+  },
+  "facing=south,open=false": {
+   "model": "backrooms:block/obelisk_reliquary",
+   "y": 180
+  },
+  "facing=south,open=true": {
+   "model": "backrooms:block/obelisk_reliquary_open",
+   "y": 180
+  },
+  "facing=west,open=false": {
+   "model": "backrooms:block/obelisk_reliquary",
+   "y": 270
+  },
+  "facing=west,open=true": {
+   "model": "backrooms:block/obelisk_reliquary_open",
+   "y": 270
+  }
+ }
+}

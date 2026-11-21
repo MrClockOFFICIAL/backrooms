@@ -1,0 +1,22 @@
+{
+  "type": "backrooms:level94",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "backrooms:level94",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "backrooms:l94_dirt",
+          "height": 63
+        },
+        {
+          "block": "backrooms:l94_grass",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

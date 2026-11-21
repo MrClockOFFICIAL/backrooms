@@ -1,0 +1,152 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "hoard_leather": "backrooms:block/hoard_leather",
+  "hoard_fabric": "backrooms:block/hoard_fabric",
+  "hoard_fabric2": "backrooms:block/hoard_fabric2",
+  "hoard_glass": "backrooms:block/hoard_glass",
+  "hoard_toy": "backrooms:block/hoard_toy",
+  "hoard_toy2": "backrooms:block/hoard_toy2",
+  "hoard_doll": "backrooms:block/hoard_doll",
+  "particle": "backrooms:block/hoard_leather"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    3
+   ],
+   "to": [
+    4,
+    7,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_glass"
+    },
+    "south": {
+     "texture": "#hoard_glass"
+    },
+    "east": {
+     "texture": "#hoard_glass"
+    },
+    "west": {
+     "texture": "#hoard_glass"
+    },
+    "up": {
+     "texture": "#hoard_glass"
+    },
+    "down": {
+     "texture": "#hoard_glass"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    0,
+    6
+   ],
+   "to": [
+    8,
+    6,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_glass"
+    },
+    "south": {
+     "texture": "#hoard_glass"
+    },
+    "east": {
+     "texture": "#hoard_glass"
+    },
+    "west": {
+     "texture": "#hoard_glass"
+    },
+    "up": {
+     "texture": "#hoard_glass"
+    },
+    "down": {
+     "texture": "#hoard_glass"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    0,
+    2
+   ],
+   "to": [
+    12,
+    8,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_glass"
+    },
+    "south": {
+     "texture": "#hoard_glass"
+    },
+    "east": {
+     "texture": "#hoard_glass"
+    },
+    "west": {
+     "texture": "#hoard_glass"
+    },
+    "up": {
+     "texture": "#hoard_glass"
+    },
+    "down": {
+     "texture": "#hoard_glass"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    0,
+    10
+   ],
+   "to": [
+    13,
+    2,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hoard_glass"
+    },
+    "south": {
+     "texture": "#hoard_glass"
+    },
+    "east": {
+     "texture": "#hoard_glass"
+    },
+    "west": {
+     "texture": "#hoard_glass"
+    },
+    "up": {
+     "texture": "#hoard_glass"
+    },
+    "down": {
+     "texture": "#hoard_glass"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     1,
+     11
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  }
+ ]
+}

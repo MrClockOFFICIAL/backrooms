@@ -1,0 +1,546 @@
+package net.lal.backrooms;
+
+import java.util.List;
+
+import java.util.function.Function;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.lal.backrooms.bacteria.BacteriaConfig;
+import net.lal.backrooms.bacteria.BacteriaEntities;
+import net.lal.backrooms.bacteria.BacteriaSounds;
+import net.lal.backrooms.bacteria.BacteriaSpawner;
+import net.lal.backrooms.momo.MomoCommands;
+import net.lal.backrooms.momo.MomoEntities;
+import net.lal.backrooms.momo.config.MomoConfig;
+import net.lal.backrooms.momo.sound.MomoSoundDirector;
+import net.lal.backrooms.momo.sound.MomoSounds;
+import net.lal.backrooms.momo.spawn.MomoSpawner;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+
+public final class BackroomsMod implements ModInitializer {
+    public static final String MOD_ID = "backrooms";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+    /**
+     * Shared "indestructible" settings, the same way bedrock does it: a destroy time
+     * of -1 means survival players can never mine it (creative players still can),
+     * the huge explosion resistance stops TNT/creepers/crystals, pistons can't push
+     * or pull it, it drops nothing, and mobs can't spawn on it. The blocks are also
+     * tagged wither_immune / dragon_immune in data/minecraft/tags/block.
+     */
+    public static BlockBehaviour.Properties indestructible(MapColor color, SoundType sound) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(color)
+                .sound(sound)
+                .strength(-1.0F, 3_600_000.0F)
+                .noLootTable()
+                .pushReaction(PushReaction.IMMOVEABLE)
+                .isValidSpawn((state, level, pos, type) -> false);
+    }
+
+    /** Backrooms Level 0 Wallpaper. */
+    public static final Block LEVEL0_WALLPAPER = register("level0_wallpaper", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+
+    /** More Level 0 papers; the generator mixes all six. */
+    public static final Block WALLPAPER_DOTS = register("level0_wallpaper_dots", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_FLORAL = register("level0_wallpaper_floral", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_FLORAL_STRIPE = register("level0_wallpaper_floral_stripe", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_GRASSCLOTH = register("level0_wallpaper_grasscloth", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_DAMASK = register("level0_wallpaper_damask", Block::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    /** And four more (tools/make_wallpapers2.py): argyle, pinstripe, trellis, and water-stained. */
+    public static final Block WALLPAPER_ARGYLE = register("level0_wallpaper_argyle", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_PINSTRIPE = register("level0_wallpaper_pinstripe", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_TRELLIS = register("level0_wallpaper_trellis", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_STAINED = register("level0_wallpaper_stained", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+
+    /** Every wallpaper, the classic chevron first. */
+    public static final List<Block> WALLPAPERS = List.of(LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL,
+            WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH, WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED);
+
+    /**
+     * The same papers with a white baseboard along the bottom; the generator uses them for
+     * the lowest block of every wall that stands on the floor. Same order as WALLPAPERS.
+     */
+    public static final List<Block> BASEBOARDS = WALLPAPERS.stream()
+            .map(w -> register(BuiltInRegistries.BLOCK.getKey(w).getPath() + "_baseboard", Block::new,
+                    indestructible(MapColor.SAND, SoundType.WOOL)))
+            .toList();
+
+    /** The same papers with a white crown molding along the top, for the top block of every wall. */
+    public static final List<Block> CROWNS = WALLPAPERS.stream()
+            .map(w -> register(BuiltInRegistries.BLOCK.getKey(w).getPath() + "_crown", Block::new,
+                    indestructible(MapColor.SAND, SoundType.WOOL)))
+            .toList();
+
+    /** Door frames in each paper: walls with white casing around a doorway. Same order as WALLPAPERS. */
+    public static final List<Block> DOOR_FRAMES = java.util.stream.IntStream.range(0, WALLPAPERS.size())
+            .mapToObj(i -> register(BuiltInRegistries.BLOCK.getKey(WALLPAPERS.get(i)).getPath() + "_door_frame",
+                    p -> new DoorFrameBlock(p, i), indestructible(MapColor.SAND, SoundType.WOOL)))
+            .toList();
+
+    /** A taped-up cardboard box in Level 0's stockrooms: open it once for Almond Water and the like. */
+    public static final Block SUPPLY_BOX = register("supply_box", SupplyBoxBlock::new,
+            indestructible(MapColor.WOOD, SoundType.WOOL).noOcclusion());
+    /** Level 0's basement: stained concrete floor, painted block walls, bare concrete ceiling, puddles. */
+    public static final Block BASEMENT_FLOOR = register("basement_floor", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block BASEMENT_WALL = register("basement_wall", Block::new, indestructible(MapColor.COLOR_LIGHT_GRAY, SoundType.STONE));
+    public static final Block BASEMENT_WALL_STAINED = register("basement_wall_stained", Block::new, indestructible(MapColor.COLOR_LIGHT_GRAY, SoundType.STONE));
+    public static final Block BASEMENT_CEILING = register("basement_ceiling", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block BASEMENT_PUDDLE = register("basement_puddle", net.lal.backrooms.mill.DebrisBlock::new,
+            indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().noCollision());
+
+    // ---- the Potholes: concrete and asphalt, pillars, obelisks, sodium lamps
+    public static final Block POTHOLES_ASPHALT = stone("potholes_asphalt", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_ASPHALT_CRACKED = stone("potholes_asphalt_cracked", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_ASPHALT_GATOR = stone("potholes_asphalt_gator", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_ASPHALT_PATCHED = stone("potholes_asphalt_patched", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_ASPHALT_WORN = stone("potholes_asphalt_worn", MapColor.COLOR_GRAY);
+    public static final Block POTHOLES_ASPHALT_LINE = stone("potholes_asphalt_line", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_CONCRETE = stone("potholes_concrete", MapColor.STONE);
+    public static final Block POTHOLES_CONCRETE_CRACKED = stone("potholes_concrete_cracked", MapColor.STONE);
+    public static final Block POTHOLES_CONCRETE_STAINED = stone("potholes_concrete_stained", MapColor.STONE);
+    public static final Block POTHOLES_SUBBASE = stone("potholes_subbase", MapColor.STONE);
+    public static final Block POTHOLES_GRAVEL = stone("potholes_gravel", MapColor.STONE);
+    public static final Block POTHOLES_RUBBLE = stone("potholes_rubble", MapColor.COLOR_GRAY);
+    public static final Block POTHOLES_PILLAR = stone("potholes_pillar", MapColor.STONE);
+    public static final Block POTHOLES_ROOF = stone("potholes_roof", MapColor.COLOR_GRAY);
+    public static final Block POTHOLES_OBELISK = stone("potholes_obelisk", MapColor.COLOR_BLACK);
+    public static final Block POTHOLES_OBELISK_INNER = stone("potholes_obelisk_inner", MapColor.COLOR_GRAY);
+    public static final Block POTHOLES_LAMP = register("potholes_lamp", Block::new,
+            indestructible(MapColor.COLOR_ORANGE, SoundType.GLASS).lightLevel(s -> 15).emissiveRendering(s -> true));
+    /** A manhole cover: in the Potholes, the way back out; where you used the generator, the way back in. */
+    public static final Block POTHOLES_MANHOLE = register("potholes_manhole", net.lal.backrooms.potholes.ManholeBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    /** Potholes Generator: right-click it to break through into the Potholes (ultra rare: never made by the generators). */
+    public static final Block POTHOLES_GENERATOR = register("potholes_generator", net.lal.backrooms.potholes.PotholesGeneratorBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.STONE).strength(1.5F, 6.0F).lightLevel(s -> 6));
+    /** A galvanised steel ladder, bolted off the wall on brackets: inside the hollow obelisks. */
+    public static final Block POTHOLES_LADDER = register("potholes_ladder", net.minecraft.world.level.block.LadderBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    /** Inside the hollow obelisks: stone caskets of strange things, glowing glyphs on the walls, and embers that never go out. */
+    public static final Block OBELISK_RELIQUARY = register("obelisk_reliquary", net.lal.backrooms.potholes.ReliquaryBlock::new,
+            indestructible(MapColor.COLOR_BLACK, SoundType.STONE).noOcclusion().lightLevel(s -> s.getValue(net.lal.backrooms.potholes.ReliquaryBlock.OPEN) ? 0 : 4));
+    public static final Block OBELISK_GLYPH = register("obelisk_glyph", net.lal.backrooms.potholes.GlyphBlock::new,
+            indestructible(MapColor.COLOR_LIGHT_BLUE, SoundType.STONE).noOcclusion().noCollision().lightLevel(s -> 6).emissiveRendering(s -> true));
+    public static final Block OBELISK_EMBER = register("obelisk_ember", net.lal.backrooms.potholes.EmberBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.AMETHYST).strength(0.2f).noOcclusion().noCollision()
+                    .lightLevel(s -> 13).emissiveRendering(s -> true));
+    /** A rusted sewer grate in the floor of a mill's flooded basement: the way down to the Potholes. */
+    public static final Block SEWER_GRATE = register("sewer_grate", net.lal.backrooms.potholes.SewerGrateBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final List<Block> POTHOLES_BLOCKS = List.of(POTHOLES_GENERATOR, POTHOLES_MANHOLE, POTHOLES_LADDER, POTHOLES_ASPHALT, POTHOLES_ASPHALT_CRACKED,
+            POTHOLES_ASPHALT_GATOR, POTHOLES_ASPHALT_PATCHED, POTHOLES_ASPHALT_WORN, POTHOLES_ASPHALT_LINE, POTHOLES_CONCRETE,
+            POTHOLES_CONCRETE_CRACKED, POTHOLES_CONCRETE_STAINED, POTHOLES_SUBBASE, POTHOLES_GRAVEL, POTHOLES_RUBBLE, POTHOLES_PILLAR,
+            POTHOLES_ROOF, POTHOLES_OBELISK, POTHOLES_OBELISK_INNER, POTHOLES_LAMP);
+
+    private static Block stone(String name, MapColor color) {
+        return register(name, Block::new, indestructible(color, SoundType.STONE));
+    }
+
+    /** Damp, stained concrete lining the shafts of the pitfalls. */
+    public static final Block PITFALL_WALL = register("pitfall_wall", Block::new,
+            indestructible(MapColor.COLOR_GRAY, SoundType.STONE));
+
+    /** A wall outlet, found now and then low on Level 0's walls. */
+    public static final Block WALL_OUTLET = register("wall_outlet", OutletBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
+
+    /** Furniture left in Level 0 where it doesn't belong: standing, clipped into walls, sunk, knocked over. */
+    public static final Block LEVEL0_CHAIR = prop("chair", 18), LEVEL0_OFFICE_CHAIR = prop("office_chair", 21), LEVEL0_FOLDING_TABLE = prop("folding_table", 12.5),
+            LEVEL0_OFFICE_DESK = prop("office_desk", 12.5), LEVEL0_FILING_CABINET = prop("filing_cabinet", 16), LEVEL0_FLOOR_LAMP = prop("floor_lamp", 16);
+    public static final List<Block> LEVEL0_PROPS = List.of(LEVEL0_CHAIR, LEVEL0_OFFICE_CHAIR, LEVEL0_FOLDING_TABLE, LEVEL0_OFFICE_DESK, LEVEL0_FILING_CABINET, LEVEL0_FLOOR_LAMP);
+
+    private static Block prop(String name, double height) {
+        return register("level0_" + name, p -> new PropBlock(p, height), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    }
+
+    /** The Fisher Mill's forklifts: full size (2 x 3 blocks), dead and rusted where they were left. */
+    public static final Block BIG_FORKLIFT = register("mill_big_forklift", net.lal.backrooms.level94.VehicleBlock.Forklift::new,
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
+
+    /** Where a loose outlet burst off the wall: a hole in the baseboard, in the wall's own paper. */
+    public static final Block OUTLET_HOLE = register("outlet_hole", OutletHoleBlock::new, indestructible(MapColor.SAND, SoundType.WOOL));
+
+    /** A light switch beside a doorway: turns the room's ceiling lights off and on. */
+    public static final Block LIGHT_SWITCH = register("light_switch", LightSwitchBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
+
+    /** An old beige thermostat. It is always 72°F. */
+    public static final Block THERMOSTAT = register("thermostat", ThermostatBlock::new,
+            indestructible(MapColor.SAND, SoundType.STONE).noCollision().noOcclusion());
+
+    /** Any wallpaper block, with or without a baseboard. */
+    public static boolean isWallpaper(BlockState state) {
+        return WALLPAPERS.contains(state.getBlock()) || BASEBOARDS.contains(state.getBlock()) || CROWNS.contains(state.getBlock())
+                || state.getBlock() instanceof DoorFrameBlock;
+    }
+
+    /** Backrooms Level 0 Carpet, plus its stairs and slab. */
+    public static final Block LEVEL0_CARPET = register("level0_carpet", Block::new,
+            indestructible(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
+
+    public static final Block LEVEL0_CARPET_STAIRS = register("level0_carpet_stairs",
+            p -> new IndestructibleStairBlock(LEVEL0_CARPET.defaultBlockState(), p),
+            indestructible(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
+
+    public static final Block LEVEL0_CARPET_SLAB = register("level0_carpet_slab", SlabBlock::new,
+            indestructible(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
+
+    /** Backrooms Level 0 Ceiling Tile: a mineral-fibre drop-ceiling tile in its T-bar grid. */
+    public static final Block LEVEL0_CEILING_TILE = register("level0_ceiling_tile", Block::new,
+            indestructible(MapColor.TERRACOTTA_WHITE, SoundType.STONE));
+
+    /** Backrooms Level 0 Light: a flush fluorescent troffer, always on at full brightness. */
+    public static final Block LEVEL0_LIGHT = register("level0_light", LightPanelBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS)
+                    .lightLevel(state -> state.getValue(LightPanelBlock.LIT) ? 15 : 0)
+                    .emissiveRendering(state -> state.getValue(LightPanelBlock.LIT)));
+
+    /** Backrooms Level 0 Flickering Light: the same panel with a failing ballast. */
+    public static final Block LEVEL0_FLICKERING_LIGHT = register("level0_flickering_light", FlickeringLightBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS)
+                    .lightLevel(state -> state.getValue(FlickeringLightBlock.LIT) ? 15 : state.getValue(LightPanelBlock.SWITCHED_OFF) ? 0 : 3)
+                    .emissiveRendering(state -> state.getValue(FlickeringLightBlock.LIT)));
+
+    // ---- the Poolrooms: white grid tile, its dark-blue variant, and their lights
+    public static final Block POOL_TILE = register("pool_tile", Block::new,
+            indestructible(MapColor.SNOW, SoundType.STONE));
+    public static final Block POOL_TILE_STAIRS = register("pool_tile_stairs",
+            p -> new IndestructibleStairBlock(POOL_TILE.defaultBlockState(), p), indestructible(MapColor.SNOW, SoundType.STONE));
+    public static final Block POOL_TILE_SLAB = register("pool_tile_slab", SlabBlock::new,
+            indestructible(MapColor.SNOW, SoundType.STONE));
+    public static final Block DARK_POOL_TILE = register("dark_pool_tile", Block::new,
+            indestructible(MapColor.COLOR_BLUE, SoundType.STONE));
+    public static final Block DARK_POOL_TILE_STAIRS = register("dark_pool_tile_stairs",
+            p -> new IndestructibleStairBlock(DARK_POOL_TILE.defaultBlockState(), p), indestructible(MapColor.COLOR_BLUE, SoundType.STONE));
+    public static final Block DARK_POOL_TILE_SLAB = register("dark_pool_tile_slab", SlabBlock::new,
+            indestructible(MapColor.COLOR_BLUE, SoundType.STONE));
+    /** A frosted panel set flush into the tiled ceiling. */
+    public static final Block POOL_LIGHT = register("pool_light", Block::new,
+            indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(state -> 15).emissiveRendering(state -> true));
+    /** A glowing globe hanging from the ceiling. */
+    public static final Block POOL_LAMP = register("pool_lamp", PoolLampBlock::new,
+            indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(state -> 15).emissiveRendering(state -> true)
+                    .noOcclusion());
+    /** The dark poolrooms' only light: a dim, cold blue globe. */
+    public static final Block DARK_POOL_LAMP = register("dark_pool_lamp", PoolLampBlock::new,
+            indestructible(MapColor.COLOR_BLUE, SoundType.GLASS).lightLevel(state -> 6).emissiveRendering(state -> true)
+                    .noOcclusion());
+
+    /** Poolrooms Generator: right-click on a backrooms floor to open a spiral stair down into new poolrooms. */
+    public static final Block POOLROOMS_GENERATOR = register("poolrooms_generator", PoolroomsGeneratorBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .sound(SoundType.STONE)
+                    .strength(1.5F, 6.0F)
+                    .lightLevel(state -> 7));
+
+    /** Full Backrooms Generator: right-click to build a 200x200 section: 95% Level 0, 3% with the poolrooms below, 2% with the Fisher Mill. */
+    public static final Block FULL_BACKROOMS_GENERATOR = register("full_backrooms_generator", FullGeneratorBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).sound(SoundType.METAL).strength(1.5f));
+    /** Backrooms Generator: right-click to build (or extend) 201x201 sections of Level 0. Breakable. */
+    public static final Block BACKROOMS_GENERATOR = register("backrooms_generator", GeneratorBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .sound(SoundType.METAL)
+                    .strength(1.5F, 6.0F)
+                    .lightLevel(state -> 7));
+
+    /** The poolrooms' water thermostat. The water is always 82°F. */
+    public static final Block POOL_THERMOSTAT = register("pool_thermostat", PoolThermostatBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.STONE).noCollision().noOcclusion());
+    /** A stainless pool-jet button that does nothing. */
+    public static final Block POOL_BUTTON = register("pool_button", PoolButtonBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noCollision().noOcclusion());
+    /** A round drain grate at the bottom of a pool. */
+    public static final Block POOL_DRAIN = register("pool_drain", Block::new,
+            indestructible(MapColor.QUARTZ, SoundType.STONE));
+
+    /** A long fluorescent strip under the poolrooms ceiling. */
+    public static final Block POOL_STRIP_LIGHT = register("pool_strip_light", PoolStripLightBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 14).emissiveRendering(s -> true).noOcclusion().noCollision());
+    /** A glowing square lens set into the floor tiles. */
+    public static final Block POOL_FLOOR_LIGHT = register("pool_floor_light", Block::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 11).emissiveRendering(s -> true));
+    /** A round underwater light set into the side of a pool. */
+    public static final Block POOL_WALL_LIGHT = register("pool_wall_light", Block::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 13).emissiveRendering(s -> true));
+
+    // ---- the Fisher Mill
+    public static final Block FISHER_MILL_GENERATOR = register("fisher_mill_generator", net.lal.backrooms.mill.FisherMillGeneratorBlock::new,
+            indestructible(MapColor.COLOR_BROWN, SoundType.STONE));
+    /** A low hole knocked through the bottom of a wall (wallpaper outside, brick inside the mill). */
+    public static final Block CRAWL_HOLE = register("crawl_hole", net.lal.backrooms.mill.CrawlHoleBlock::new,
+            indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block MILL_CRAWL_HOLE = register("mill_crawl_hole", net.lal.backrooms.mill.CrawlHoleBlock::new,
+            indestructible(MapColor.COLOR_RED, SoundType.STONE));
+    public static final Block MILL_BRICK = register("mill_brick", Block::new, indestructible(MapColor.COLOR_RED, SoundType.STONE));
+    public static final Block MILL_CONCRETE = register("mill_concrete", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block MILL_PLANKS = register("mill_planks", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block MILL_STAIRS = register("mill_stairs",
+            p -> new IndestructibleStairBlock(MILL_PLANKS.defaultBlockState(), p), indestructible(MapColor.WOOD, SoundType.WOOD));
+    /** Graffiti: tags and throw-ups sprayed on the brick and the concrete. */
+    public static final List<Block> MILL_GRAFFITI = java.util.stream.IntStream.range(0, 10)
+            .mapToObj(i -> register("mill_graffiti_" + (i + 1), Block::new, indestructible(i < 4 ? MapColor.COLOR_RED : MapColor.STONE, SoundType.STONE)))
+            .toList();
+    /** Plywood nailed over a window: thinner than a slab; a little light leaks round its edges. */
+    public static final Block PLYWOOD = register("plywood", net.lal.backrooms.mill.PlywoodBlock::new,
+            indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion().lightLevel(s -> 3));
+    public static final Block MILL_BULB = register("mill_bulb", net.lal.backrooms.mill.HangingBulbBlock::new,
+            indestructible(MapColor.METAL, SoundType.GLASS).noOcclusion().noCollision().lightLevel(s -> 8).emissiveRendering(s -> true));
+    public static final Block MILL_DEBRIS = register("mill_debris", net.lal.backrooms.mill.DebrisBlock::new,
+            indestructible(MapColor.STONE, SoundType.GRAVEL).noOcclusion().noCollision());
+    public static final Block RUSTED_PIPE = register("rusted_pipe", p -> new net.lal.backrooms.mill.PipeBlock(p, 2.5),
+            indestructible(MapColor.COLOR_ORANGE, SoundType.METAL).noOcclusion());
+    public static final Block MILL_DUCT = register("mill_duct", p -> new net.lal.backrooms.mill.PipeBlock(p, 5),
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    /** The stairwell: worn concrete stairs, yellow pipe handrails up the flights, corrugated sheet-metal panels (some tagged). */
+    public static final Block MILL_CONCRETE_STAIRS = register("mill_concrete_stairs",
+            p -> new IndestructibleStairBlock(MILL_CONCRETE.defaultBlockState(), p), indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block STAIR_RAIL = register("mill_stair_rail", net.lal.backrooms.mill.StairRailBlock::new,
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion().noCollision());
+    /** Graffiti decals: a hundred pieces of all sizes, sprayed over whatever wall is behind. */
+    public static final Block GRAFFITI_DECAL = register("graffiti_decal", net.lal.backrooms.mill.GraffitiDecalBlock::new,
+            indestructible(MapColor.NONE, SoundType.STONE).noOcclusion().noCollision());
+    /** A rusted steel chest with something useful inside; and the rare ward candle, which keeps Momo away. */
+    public static final Block RUSTED_CHEST = register("mill_rusted_chest", net.lal.backrooms.mill.RustedChestBlock::new,
+            indestructible(MapColor.COLOR_BROWN, SoundType.METAL).noOcclusion());
+    public static final Block WARD_CANDLE = register("ward_candle", net.lal.backrooms.mill.WardCandleBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3f).sound(SoundType.CANDLE).noOcclusion().lightLevel(s -> 12));
+    // ---- the Fisher Mill's basements, and Momo's den
+    public static final Block MILL_MUD = register("mill_mud", Block::new, indestructible(MapColor.DIRT, SoundType.MUD));
+    public static final Block MILL_MOSSY_CONCRETE = register("mill_mossy_concrete", Block::new, indestructible(MapColor.COLOR_GREEN, SoundType.STONE));
+    public static final Block MILL_MOSSY_BRICK = register("mill_mossy_brick", Block::new, indestructible(MapColor.COLOR_GREEN, SoundType.STONE));
+    public static final Block MOSS_DRAPE = register("mill_moss_drape", net.lal.backrooms.mill.WallDecalBlock::new,
+            indestructible(MapColor.COLOR_GREEN, SoundType.MOSS_CARPET).noOcclusion().noCollision());
+    public static final Block HANGING_MOSS = register("mill_hanging_moss", p -> new net.lal.backrooms.mill.PileBlock(p, Block.box(2, 0, 2, 14, 16, 14)),
+            indestructible(MapColor.COLOR_GREEN, SoundType.MOSS_CARPET).noOcclusion().noCollision());
+    public static final Block MOSS_CARPET = register("mill_moss_carpet", net.lal.backrooms.mill.DebrisBlock::new,
+            indestructible(MapColor.COLOR_GREEN, SoundType.MOSS_CARPET).noOcclusion().noCollision());
+    public static final Block STEEL_SHELVING = register("mill_steel_shelving", net.lal.backrooms.mill.SteelShelvingBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block BLOOD_STAIN = register("mill_blood_stain", net.lal.backrooms.mill.BloodDecalBlock::new,
+            indestructible(MapColor.COLOR_RED, SoundType.STONE).noOcclusion().noCollision());
+    public static final Block MOMO_POSTER = register("mill_momo_poster", net.lal.backrooms.mill.WallDecalBlock::new,
+            indestructible(MapColor.SNOW, SoundType.WOOL).noOcclusion().noCollision());
+    public static final Block CHALK_MARK = register("chalk_mark", net.lal.backrooms.mill.WallDecalBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).instabreak().sound(SoundType.SAND).noOcclusion().noCollision());
+    public static final Block MOMO_HOARD = register("momo_hoard", p -> new net.lal.backrooms.mill.PileBlock(p, Block.box(0, 0, 0, 16, 6, 16)),
+            indestructible(MapColor.COLOR_BROWN, SoundType.WOOL).noOcclusion());
+    public static final Block MOMO_NEST = register("momo_nest", p -> new net.lal.backrooms.mill.PileBlock(p, Block.box(0, 0, 0, 16, 5, 16)),
+            indestructible(MapColor.COLOR_BROWN, SoundType.WOOL).noOcclusion());
+    public static final Block DEN_CHEST = register("momo_den_chest", net.lal.backrooms.mill.MomoDenChestBlock::new,
+            indestructible(MapColor.COLOR_BROWN, SoundType.METAL).noOcclusion());
+    public static final Block GUARD_RAIL = register("mill_guard_rail", net.lal.backrooms.mill.GuardRailBlock::new,
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
+    public static final List<Block> MILL_CORRUGATED = java.util.stream.IntStream.range(0, 3)
+            .mapToObj(i -> register(i == 0 ? "mill_corrugated" : "mill_corrugated_tagged_" + i, Block::new, indestructible(MapColor.METAL, SoundType.METAL)))
+            .toList();
+    /** Steel pipe painted safety yellow: stair railings and supports. */
+    public static final Block YELLOW_PIPE = register("mill_yellow_pipe", p -> new net.lal.backrooms.mill.PipeBlock(p, 1.5),
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
+    /** Wall blocks with a trim band: a dark kick plate along the bottom of the walls, a painted band along the top. */
+    public static final Block MILL_CONCRETE_BASE = register("mill_concrete_base", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block MILL_CONCRETE_TOP = register("mill_concrete_top", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block MILL_BRICK_TOP = register("mill_brick_top", Block::new, indestructible(MapColor.COLOR_RED, SoundType.STONE));
+    /** A big corrugated sliding door on a rail, and the rail. */
+    public static final Block SLIDING_DOOR = register("mill_sliding_door", net.lal.backrooms.mill.SlidingDoorBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block DOOR_RAIL = register("mill_door_rail", net.lal.backrooms.mill.DoorRailBlock::new,
+            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().noCollision());
+    /** Torn red warning tape lying on the floor by an asbestos area's door. */
+    public static final Block FALLEN_TAPE = register("mill_fallen_tape", net.lal.backrooms.mill.DebrisBlock::new,
+            indestructible(MapColor.COLOR_RED, SoundType.WOOL).noOcclusion().noCollision());
+    /** The invisible, fibre-filled air of an asbestos area. */
+    public static final Block ASBESTOS_AIR = register("asbestos_air", net.lal.backrooms.mill.AsbestosAirBlock::new,
+            indestructible(MapColor.NONE, SoundType.WOOL).noOcclusion().noCollision());
+    /** Steel trim in the doorways. */
+    public static final Block DOOR_TRIM = register("mill_door_trim", net.lal.backrooms.mill.DoorTrimBlock::new,
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion().noCollision());
+    /** An abandoned industrial lamp: most dead, a few dimly lit. */
+    public static final Block INDUSTRIAL_LAMP = register("mill_industrial_lamp", net.lal.backrooms.mill.IndustrialLampBlock::new,
+            indestructible(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion().noCollision()
+                    .lightLevel(s -> s.getValue(net.lal.backrooms.mill.IndustrialLampBlock.LIT) ? 7 : 0)
+                    .emissiveRendering(s -> s.getValue(net.lal.backrooms.mill.IndustrialLampBlock.LIT)));
+    /** Fisher Mill's Disease: caught in the asbestos areas, 1 HP every 10 seconds. */
+    public static final net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> FISHER_MILLS_DISEASE = Registry.registerForHolder(
+            net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(MOD_ID, "fisher_mills_disease"),
+            new net.lal.backrooms.mill.FisherMillsDisease());
+    /** The mill's machinery, by kind (rusted, none of it works). */
+    public static final java.util.Map<net.lal.backrooms.mill.MachineBlock.Kind, Block> MACHINES = new java.util.EnumMap<>(net.lal.backrooms.mill.MachineBlock.Kind.class);
+    static {
+        for (var k : net.lal.backrooms.mill.MachineBlock.Kind.values())
+            MACHINES.put(k, register("mill_" + k.name().toLowerCase(java.util.Locale.ROOT), p -> new net.lal.backrooms.mill.MachineBlock(p, k),
+                    indestructible(MapColor.COLOR_ORANGE, SoundType.METAL).noOcclusion()));
+    }
+
+    /** Every material that comes in round-arch pieces: the six papers, pool tile, dark pool tile. */
+    public static final List<Block> ARCH_MATERIALS;
+    /** material -> its arch pieces, indexed by ArchBlock.Shape ordinal */
+    private static final java.util.Map<Block, Block[]> ARCHES = new java.util.LinkedHashMap<>();
+    static {
+        List<Block> mats = new java.util.ArrayList<>(WALLPAPERS);
+        mats.add(POOL_TILE);
+        mats.add(DARK_POOL_TILE);
+        ARCH_MATERIALS = List.copyOf(mats);
+        for (Block m : ARCH_MATERIALS) {
+            Block[] set = new Block[ArchBlock.Shape.values().length];
+            boolean pool = m == POOL_TILE || m == DARK_POOL_TILE;
+            for (ArchBlock.Shape sh : ArchBlock.Shape.values())
+                set[sh.ordinal()] = register(BuiltInRegistries.BLOCK.getKey(m).getPath() + "_" + sh.suffix(), p -> new ArchBlock(p, sh),
+                        indestructible(pool ? MapColor.QUARTZ : MapColor.SAND, pool ? SoundType.STONE : SoundType.WOOL).noOcclusion());
+            ARCHES.put(m, set);
+        }
+    }
+
+    /** The arch piece of this shape in this material (null if the material has none). */
+    public static Block arch(Block material, ArchBlock.Shape shape) {
+        Block[] set = ARCHES.get(material);
+        return set == null ? null : set[shape.ordinal()];
+    }
+
+    public static boolean isArch(BlockState state) {
+        return state.getBlock() instanceof ArchBlock;
+    }
+
+    private static final Block[] CREATIVE_ORDER = {
+            BIG_FORKLIFT, LEVEL0_CHAIR, LEVEL0_OFFICE_CHAIR, LEVEL0_FOLDING_TABLE, LEVEL0_OFFICE_DESK, LEVEL0_FILING_CABINET, LEVEL0_FLOOR_LAMP,
+            LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL, WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH,
+            WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
+            BASEBOARDS.get(0), BASEBOARDS.get(1), BASEBOARDS.get(2), BASEBOARDS.get(3), BASEBOARDS.get(4), BASEBOARDS.get(5),
+            BASEBOARDS.get(6), BASEBOARDS.get(7), BASEBOARDS.get(8), BASEBOARDS.get(9),
+            CROWNS.get(0), CROWNS.get(1), CROWNS.get(2), CROWNS.get(3), CROWNS.get(4), CROWNS.get(5),
+            CROWNS.get(6), CROWNS.get(7), CROWNS.get(8), CROWNS.get(9),
+            DOOR_FRAMES.get(0), DOOR_FRAMES.get(1), DOOR_FRAMES.get(2), DOOR_FRAMES.get(3), DOOR_FRAMES.get(4), DOOR_FRAMES.get(5),
+            DOOR_FRAMES.get(6), DOOR_FRAMES.get(7), DOOR_FRAMES.get(8), DOOR_FRAMES.get(9),
+            SUPPLY_BOX, BASEMENT_FLOOR, BASEMENT_WALL, BASEMENT_WALL_STAINED, BASEMENT_CEILING, BASEMENT_PUDDLE,
+            PITFALL_WALL, WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
+            POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
+            POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOL_STRIP_LIGHT, POOL_FLOOR_LIGHT, POOL_WALL_LIGHT,
+            POOL_THERMOSTAT, POOL_BUTTON, POOL_DRAIN, POOLROOMS_GENERATOR};
+
+    public static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
+                                  BlockBehaviour.Properties props) {
+        Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+        Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(props.setId(blockKey)));
+
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+        Item.Properties itemProps = new Item.Properties().setId(itemKey).useBlockDescriptionPrefix();
+        Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, itemProps));
+        return block;
+    }
+
+    /** StairBlock's constructor is protected, so expose it through a subclass. */
+    public static final class IndestructibleStairBlock extends StairBlock {
+        public IndestructibleStairBlock(BlockState base, BlockBehaviour.Properties props) {
+            super(base, props);
+        }
+    }
+
+    @Override
+    public void onInitialize() {
+        // Momo: config first (her attributes come from it), then sounds, entities, spawner, commands
+        LevelSounds.init();
+        net.lal.backrooms.level94.Level94Blocks.init();
+        net.lal.backrooms.level94.Level94Sounds.init();
+        net.lal.backrooms.level94.Level94Items.init();
+        net.lal.backrooms.level94.Level94Entities.init();
+        net.lal.backrooms.level94.Level94.init();
+        net.lal.backrooms.mill.MillItems.init();
+        MomoConfig.load();
+        MomoSounds.init();
+        MomoEntities.init();
+        ServerTickEvents.END_LEVEL_TICK.register(MomoSpawner::tick);
+        // The Bacteria
+        BacteriaConfig.load();
+        BacteriaSounds.init();
+        BacteriaEntities.init();
+        ServerTickEvents.END_LEVEL_TICK.register(BacteriaSpawner::tick);
+        // sanity, and what restores it
+        net.lal.backrooms.sanity.Sanity.init();
+        net.lal.backrooms.potholes.ObeliskItems.init();
+        BackroomsDims.init();
+        ServerTickEvents.END_SERVER_TICK.register(Level0Dimension::tick);
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level94.Level94::tick);
+        net.lal.backrooms.potholes.DustStorm.init();
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.DustStorm::tick);
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.PotholesBuilder::tick);
+        net.lal.backrooms.sanity.SanityItems.init();
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            MomoSoundDirector.clear();
+            net.lal.backrooms.sanity.Sanity.clear();
+            net.lal.backrooms.potholes.PotholesBuilder.clear();
+            Level0Dimension.clear();
+            net.lal.backrooms.level94.Level94.clear();
+            net.lal.backrooms.potholes.DustStorm.clear();
+            BacteriaSpawner.clear();
+        });
+        CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
+            MomoCommands.register(dispatcher);
+            net.lal.backrooms.bacteria.BacteriaCommands.register(dispatcher);
+            BackroomsCommands.register(dispatcher);
+        });
+        CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,
+                Identifier.withDefaultNamespace("spawn_eggs"))).register(output -> {
+            output.accept(MomoEntities.MOMO_SPAWN_EGG);
+            output.accept(BacteriaEntities.BACTERIA_SPAWN_EGG);
+        });
+
+        ResourceKey<CreativeModeTab> buildingBlocks =
+                ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("building_blocks"));
+        CreativeModeTabEvents.modifyOutputEvent(buildingBlocks).register(output -> {
+            for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
+            for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
+            output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_MILK);
+            output.accept(net.lal.backrooms.level94.Level94Entities.ANIMATION_SPAWN_EGG);
+            for (var it : net.lal.backrooms.level94.Level94Items.ALL) output.accept(it);
+            for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
+            for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
+                    MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT, YELLOW_PIPE, MILL_CONCRETE_BASE, MILL_CONCRETE_TOP, MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,
+                    FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP, MILL_CONCRETE_STAIRS, STAIR_RAIL, GUARD_RAIL, GRAFFITI_DECAL, RUSTED_CHEST, WARD_CANDLE,
+                    MILL_MUD, MILL_MOSSY_CONCRETE, MILL_MOSSY_BRICK, MOSS_DRAPE, HANGING_MOSS, MOSS_CARPET, BLOOD_STAIN, STEEL_SHELVING, MOMO_POSTER,
+                    MOMO_HOARD, MOMO_NEST, DEN_CHEST)) output.accept(b.asItem());
+            for (var item : List.of(net.lal.backrooms.mill.MillItems.OLD_BREAD, net.lal.backrooms.mill.MillItems.CANNED_PEACHES,
+                    net.lal.backrooms.mill.MillItems.OLD_MEDICINE, net.lal.backrooms.mill.MillItems.RESPIRATOR,
+                    net.lal.backrooms.mill.MillItems.MOMOS_BELL, net.lal.backrooms.mill.MillItems.WALL_CHALK,
+                    net.lal.backrooms.mill.MillItems.LOST_COMPASS, net.lal.backrooms.sanity.SanityItems.ALMOND_WATER,
+                    net.lal.backrooms.sanity.SanityItems.CRACKERS)) output.accept(item);
+            for (Block b : POTHOLES_BLOCKS) output.accept(b.asItem());
+            for (Block b : List.of(OBELISK_RELIQUARY, OBELISK_GLYPH, SEWER_GRATE)) output.accept(b.asItem());
+            for (var item : net.lal.backrooms.potholes.ObeliskItems.ALL) output.accept(item);
+            for (Block b : MILL_CORRUGATED) output.accept(b.asItem());
+            for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
+            for (Block b : MACHINES.values()) output.accept(b.asItem());
+        });
+    }
+}

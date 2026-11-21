@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/mill_calendar"
+  },
+  "facing=east": {
+   "model": "backrooms:block/mill_calendar",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/mill_calendar",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/mill_calendar",
+   "y": 270
+  }
+ }
+}

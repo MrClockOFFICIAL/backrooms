@@ -1,0 +1,409 @@
+package net.lal.backrooms;
+
+import java.util.List;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+
+import net.lal.backrooms.mill.FisherMills;
+import net.lal.backrooms.mill.MillItems;
+import net.lal.backrooms.mill.MillPortal;
+import net.lal.backrooms.potholes.ObeliskItems;
+import net.lal.backrooms.potholes.PotholesData;
+import net.lal.backrooms.potholes.PotholesGenerator;
+import net.lal.backrooms.potholes.PotholesGeneratorBlock;
+import net.lal.backrooms.sanity.Sanity;
+import net.lal.backrooms.sanity.SanityItems;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+
+/**
+ * The backrooms' commands.
+ * <ul>
+ * <li>{@code /backroomshelp [commands|levels|creatures|survival|items]}: what the commands do, and advice and hints;</li>
+ * <li>{@code /backrooms}: noclip into a random part of Level 0;</li>
+ * <li>{@code /backrooms exit}: back to where you came into the backrooms from;</li>
+ * <li>{@code /backrooms where}: which level you're in, how you're holding up, and the nearest way on or out;</li>
+ * <li>{@code /backrooms locate [kind]}: the nearest level teleporter (crawl hole, sewer grate, manhole, generator);</li>
+ * <li>{@code /backrooms hint}: a random hint;</li>
+ * <li>{@code /backrooms sanity}: your sanity; {@code /backrooms sanity set <0-100> [players]} (operators);</li>
+ * <li>{@code /backrooms go <level0|poolrooms|mill|potholes>} (operators): straight to any level;</li>
+ * <li>{@code /backrooms kit} and {@code /backrooms generators} (operators): supplies, and every generator block.</li>
+ * </ul>
+ */
+public final class BackroomsCommands {
+    private BackroomsCommands() {}
+
+    static final String[] HINTS = {
+            "Almond Water steadies your mind: +35 sanity. Stockrooms in Level 0 have boxes of it.",
+            "If Momo is at the end of a hallway, keep looking at her. She can't move while you watch.",
+            "A Ward Candle keeps Momo away from the spot it burns on, and from anyone sheltering by it.",
+            "Momo's Bell sends her away, and settles her momolings.",
+            "The dark eats your sanity faster. Stay under the lights, or carry Sodium Embers.",
+            "Pitfalls drop a long way. Watch the floor in the darker districts.",
+            "The poolrooms are under Level 0. Look for a hole in the floor with a spiral stair down it.",
+            "Crawl holes low in Level 0's walls lead into the Fisher Mill. It smells of old flour.",
+            "Under the Fisher Mill, the lower basement is flooded. Something is set in its floor, under the water.",
+            "Don't punch the white blobs in the muddy basement unless you're ready to run. Sprint: the Lifeform is nearly as fast as Momo.",
+            "Fisher Mill's Disease makes your view shake. Old Medicine helps.",
+            "In the Potholes, a Wayfinding Shard points to the manhole out.",
+            "About one obelisk in ten in the Potholes is hollow. Climb to the top: there's a reliquary up there.",
+            "A Humming Stone shows you everything alive nearby, through the walls.",
+            "A Hollow Feather lets you drop into the deepest pothole without a scratch.",
+            "Lost? /backrooms where tells you which level you're in and the nearest way on.",
+            "/backrooms locate finds the nearest crawl hole, sewer grate, manhole or generator, and says where it goes.",
+            "/backrooms exit takes you back to where you came in, if you've had enough.",
+            "Level 0 goes on forever: walk towards its edge and more of it is built ahead of you.",
+            "A section with a stair going down in its floor has a basement. It's rarer than the poolrooms.",
+            "Now and then an outlet in Level 0 trembles, as if something's scratching behind it. Punch it if you dare.",
+            "Somewhere in Level 0 there's a mint-green door with a round window. It goes to the Dreamed Hills, somewhere sunny. Don't stay out after dark.",
+            "In the Dreamed Hills (Level 94), the milk vans have Almond Milk: it clears every effect off you, like milk, and steadies your mind.",
+            "In the Dreamed Hills you can fill a glass bottle with Almond Water from the fountain in the square.",
+            "In the Potholes, when the air goes still and a roar starts far off, a dust storm is coming: get 4+ blocks down a pothole, or inside a hollow obelisk, fast.",
+            "The Dreamed Hills' houses have kitchens, parlours, bedrooms and bathrooms. Check the hutches and chests of drawers: Tin Whistles, Film Splicers, Pocket Sunbeams.",
+            "There's a rope ladder hanging from the Dreamed Hills' floating castle down to the street. The coffers in its great hall are worth the climb.",
+            "Supply boxes open once. Check them all; one in five hundred holds a Potholes Generator.",
+    };
+
+    public static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("backroomshelp")
+                .executes(c -> help(c, "commands"))
+                .then(Commands.argument("topic", StringArgumentType.word())
+                        .suggests((c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); })
+                        .executes(c -> help(c, StringArgumentType.getString(c, "topic")))));
+
+        d.register(Commands.literal("backroomskit").executes(c -> give(c, "10 Almond Water and 10 steak",
+                new ItemStack(SanityItems.ALMOND_WATER, 10), new ItemStack(net.minecraft.world.item.Items.COOKED_BEEF, 10))));
+
+        var root = Commands.literal("backrooms").executes(BackroomsCommands::noclip);
+        root.then(Commands.literal("exit").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            if (!BackroomsDims.isBackrooms(p.level())) {
+                c.getSource().sendFailure(Component.literal("You're not in the backrooms."));
+                return 0;
+            }
+            String to = BackroomsDims.leave(p);
+            c.getSource().sendSuccess(() -> Component.literal("You wake up, back in " + to + ". Was it a dream?"), false);
+            return 1;
+        }));
+        root.then(Commands.literal("where").executes(BackroomsCommands::where));
+        root.then(Commands.literal("locate")
+                .executes(c -> locate(c, "any"))
+                .then(Commands.argument("kind", StringArgumentType.word())
+                        .suggests((c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); return b.buildFuture(); })
+                        .executes(c -> locate(c, StringArgumentType.getString(c, "kind")))));
+        root.then(Commands.literal("hint").executes(c -> {
+            String h = HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)];
+            c.getSource().sendSuccess(() -> Component.literal("Hint: " + h).withStyle(ChatFormatting.YELLOW), false);
+            return 1;
+        }));
+        root.then(Commands.literal("sanity")
+                .executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    float s = Sanity.get(p);
+                    c.getSource().sendSuccess(() -> Component.literal(String.format("Sanity: %.0f / 100 (%s)", s, sanityWord(s))), false);
+                    return Math.round(s);
+                })
+                .then(Commands.literal("set").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("value", FloatArgumentType.floatArg(0, 100))
+                                .executes(c -> setSanity(c, List.of(c.getSource().getPlayerOrException())))
+                                .then(Commands.argument("players", EntityArgument.players())
+                                        .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
+        var go = Commands.literal("go").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+        for (String where : List.of("level0", "poolrooms", "mill", "potholes", "level94", "dreamed_hills"))
+            go.then(Commands.literal(where).executes(c -> go(c, where)));
+        root.then(go);
+        root.then(Commands.literal("kit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "a survival kit",
+                new ItemStack(SanityItems.ALMOND_WATER, 6), new ItemStack(SanityItems.CRACKERS, 6), new ItemStack(MillItems.WALL_CHALK),
+                new ItemStack(BackroomsMod.WARD_CANDLE, 2), new ItemStack(ObeliskItems.SODIUM_EMBER, 6), new ItemStack(ObeliskItems.STILLWATER_VIAL, 2),
+                new ItemStack(ObeliskItems.HOLLOW_FEATHER), new ItemStack(ObeliskItems.HUMMING_STONE))));
+        root.then(Commands.literal("storm").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
+            ServerLevel ph = c.getSource().getServer().getLevel(PotholesData.DIMENSION);
+            if (ph == null || ph.players().isEmpty()) {
+                c.getSource().sendFailure(Component.literal("Nobody's in the Potholes for a storm to roll over."));
+                return 0;
+            }
+            if (net.lal.backrooms.potholes.DustStorm.phase() != net.lal.backrooms.potholes.DustStorm.Phase.NONE) {
+                net.lal.backrooms.potholes.DustStorm.stop(ph);
+                c.getSource().sendSuccess(() -> Component.literal("The dust storm dies away."), true);
+                return 1;
+            }
+            net.lal.backrooms.potholes.DustStorm.start(ph, net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(ph.getRandom()));
+            c.getSource().sendSuccess(() -> Component.literal("A dust storm is coming. (Again to stop it.)"), true);
+            return 1;
+        }));
+        root.then(Commands.literal("loosen").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(BackroomsCommands::loosen));
+        root.then(Commands.literal("generators").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "every generator",
+                stack(BackroomsMod.BACKROOMS_GENERATOR), stack(BackroomsMod.FULL_BACKROOMS_GENERATOR), stack(BackroomsMod.POOLROOMS_GENERATOR),
+                stack(BackroomsMod.FISHER_MILL_GENERATOR), stack(BackroomsMod.POTHOLES_GENERATOR), stack(net.lal.backrooms.level94.Level94Blocks.DOOR))));
+        d.register(root);
+    }
+
+    private static ItemStack stack(ItemLike i) {
+        return new ItemStack(i);
+    }
+
+    static String sanityWord(float s) {
+        return s >= 80 ? "steady" : s >= 60 ? "uneasy" : s >= 40 ? "rattled" : s >= 20 ? "slipping" : s > 0 ? "coming apart" : "gone";
+    }
+
+    // ------------------------------------------------------------------ /backroomshelp
+
+    private static int help(CommandContext<CommandSourceStack> c, String topic) {
+        List<String> lines = switch (topic) {
+            case "levels" -> List.of(
+                    "Level 0 (its own dimension, with the poolrooms): endless yellow rooms in ten themes. It's built ahead of you as you walk. Look out for stockrooms (supplies), pitfalls, staircases to other floors, and the rare basement.",
+                    "The Poolrooms: under a hole in Level 0's floor, down a spiral stair. White tile, water, and a dark level below. The Bacteria live here.",
+                    "The Fisher Mill (its own dimension): through a crawl hole low in a Level 0 wall. Ten floors of old machinery, two basements (muddy, and flooded), and Momo's den.",
+                    "The Dreamed Hills, Level 94 (its own dimension): through an odd mint-green door, found now and then on a wall in Level 0 (or /backrooms go dreamed_hills). A little hand-made 1930s town with a fountain of Almond Water, milk vans of Almond Milk, round hills and a castle floating overhead. Safe by day, when the siren poles play their happy tune. At night the music stops, and the Animations come out.",
+                    "The Potholes (its own dimension, ultra rare): through a Potholes Generator, or the sewer grate under the flooded basement's water. 2048 blocks of broken pavement under a roof 50 up, and obelisks, some hollow.");
+            case "creatures" -> List.of(
+                    "Momo: watches from the end of hallways, stalks you, then hunts. Look at her and she freezes. Lights die around her. Ward Candles and her bell keep her off.",
+                    "Momolings: Momo's little ones, in her den. Rob the den and they get angry, and she comes.",
+                    "The Bacteria (poolrooms): five kinds. The Skitterer is fast, the Hulk hits hard and can't be knocked back, the Shade hides in the dark, the Blight poisons.",
+                    "The Animations (the Dreamed Hills, at night only): old rubber-hose cartoon figures, jerking along in stop-motion. They wander and giggle until one sees you; then it shrieks and comes at you fast, and hits hard. At sunrise they vanish.",
+                    "The blob (muddy basement): white, pulsing like a heartbeat. Harmless, until you punch it.",
+                    "The Fisher Mill Lifeform: what climbs out of the blob. Four blocks tall, three legs, nearly as fast as Momo. It crouches to follow you into low spaces.");
+            case "survival" -> List.of(
+                    "Watch your sanity (bottom left). It drains in the backrooms, faster in the dark and near creatures; it recovers outside.",
+                    "Below 60 you hear things; below 40 the view sways; below 35 you see Momo where she isn't; below 20, darkness and nausea; at 0 it hurts.",
+                    "Almond Water (+35) and Stillwater Vials (+25) bring it back. Supply boxes and reliquaries hold them.",
+                    "Keep a light: Sodium Embers last forever. Mark your way with Wall Chalk.",
+                    "Hint: " + HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)]);
+            case "items" -> List.of(
+                    "Almond Water (+35 sanity), Crackers, Wall Chalk (marks walls), Ward Candle (keeps Momo away), Momo's Bell (sends her off), Old Medicine (for Fisher Mill's Disease).",
+                    "From the Potholes' reliquaries: Wayfinding Shard (points to the way out), Humming Stone (shows everything alive nearby), Stillwater Vial (+25 sanity, night vision), Hollow Feather (slow falling), Sodium Ember (a light that never goes out).",
+                    "Generators: Backrooms Generator (a section of Level 0), Full Backrooms Generator (5 x 5 sections), Poolrooms Generator, Fisher Mill Generator (a crawl hole), Potholes Generator.");
+            default -> List.of(
+                    "/backrooms: noclip into a random part of Level 0.",
+                    "/backrooms exit: back to where you came in from.",
+                    "/backrooms where: which level you're in, how you're holding up, and the nearest way on or out.",
+                    "/backrooms locate [any|crawl_hole|sewer_grate|manhole|door|generator]: the nearest level teleporter: where it is, which way, and where it goes.",
+                    "/backrooms hint: a random hint.",
+                    "/backroomskit: 10 Almond Water and 10 steak.",
+                    "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
+                    "Operators: /backrooms go <level0|poolrooms|mill|potholes|dreamed_hills>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
+                    "More: /backroomshelp levels | creatures | survival | items");
+        };
+        MutableComponent out = Component.literal("=== The backrooms: " + topic + " ===").withStyle(ChatFormatting.GOLD);
+        for (String l : lines) out.append(Component.literal("\n" + l).withStyle(ChatFormatting.WHITE));
+        c.getSource().sendSuccess(() -> out, false);
+        return 1;
+    }
+
+    // ------------------------------------------------------------------ /backrooms
+
+    /** Noclip: a random part of Level 0. */
+    private static int noclip(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel L0 = Level0Dimension.level(c.getSource().getServer());
+        if (L0 == null) {
+            c.getSource().sendFailure(Component.literal("This world has no Level 0 dimension."));
+            return 0;
+        }
+        BlockPos at = Level0Dimension.randomSpot(L0, p.getRandom(), 25);
+        BackroomsDims.send(p, L0, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getRandom().nextFloat() * 360);
+        c.getSource().sendSuccess(() -> Component.literal("You noclipped out of reality..."), false);
+        return 1;
+    }
+
+    private static int setSanity(CommandContext<CommandSourceStack> c, List<ServerPlayer> players) {
+        float v = FloatArgumentType.getFloat(c, "value");
+        for (ServerPlayer p : players) Sanity.set(p, v);
+        c.getSource().sendSuccess(() -> Component.literal("Set sanity to " + Math.round(v) + " for " + players.size() + (players.size() == 1 ? " player." : " players.")), true);
+        return players.size();
+    }
+
+    private static int give(CommandContext<CommandSourceStack> c, String what, ItemStack... stacks) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        for (ItemStack s : stacks) if (!p.getInventory().add(s.copy())) p.spawnAtLocation((ServerLevel) p.level(), s.copy());
+        c.getSource().sendSuccess(() -> Component.literal("Gave you " + what + "."), false);
+        return 1;
+    }
+
+    private static int where(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel lv = (ServerLevel) p.level();
+        Sanity.Place place = Sanity.place(lv, p);
+        String level = switch (place) {
+            case LEVEL0 -> "Level 0";
+            case BASEMENT -> "Level 0's basement";
+            case POOLROOMS -> "the Poolrooms";
+            case MILL -> "the Fisher Mill";
+            case DEN -> "Momo's den";
+            case POTHOLES -> "the Potholes";
+            default -> BackroomsDims.isBackrooms(lv) ? "somewhere in " + BackroomsDims.name(lv.dimension()) + " (between places)" : BackroomsDims.name(lv.dimension());
+        };
+        StringBuilder sb = new StringBuilder("You're in " + level + ".");
+        if (lv.dimension() == BackroomsDims.LEVEL0) {
+            int tx = Math.floorDiv(p.getBlockX(), BackroomsGenerator.TILE), tz = Math.floorDiv(p.getBlockZ(), BackroomsGenerator.TILE);
+            int n = 0;
+            for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) if (BackroomsTiles.get(lv).has(tx + dx, tz + dz)) n++;
+            sb.append(" Section ").append(tx).append(", ").append(tz).append(" (").append(BackroomsGenerator.themeAt(lv.getSeed(), p.getBlockX(), p.getBlockZ()).name())
+                    .append("); ").append(n).append(" of the 25 sections round here are built.");
+            MillPortal.Links links = MillPortal.Links.get(lv.getServer());
+            BlockPos best = null;
+            for (int i = 0; i < links.count(); i++)
+                if (links.outerDim(i) == lv.dimension() && (best == null || links.outerPos(i).distSqr(p.blockPosition()) < best.distSqr(p.blockPosition()))) best = links.outerPos(i);
+            if (best != null && best.distSqr(p.blockPosition()) < 1000 * 1000)
+                sb.append(" The nearest crawl hole into the Fisher Mill is ").append(ObeliskItems.describe(p.blockPosition(), best)).append(".");
+        } else if (lv.dimension() == PotholesData.DIMENSION) {
+            int i = PotholesData.get(lv).containing(lv, p.blockPosition());
+            if (i >= 0) sb.append(" Potholes number ").append(i).append("; the manhole out is ").append(ObeliskItems.describe(p.blockPosition(), PotholesGenerator.exitOf(i))).append(".");
+        } else if (lv.dimension() == BackroomsDims.MILL) {
+            MillPortal.Links links = MillPortal.Links.get(lv.getServer());
+            BlockPos best = null;
+            for (int i = 0; i < links.count(); i++)
+                if (best == null || links.inner(i).distSqr(p.blockPosition()) < best.distSqr(p.blockPosition())) best = links.inner(i);
+            if (best == null) {
+                FisherMills mills = FisherMills.get(lv);
+                best = mills.nearestHole(p.blockPosition());
+            }
+            if (best != null) sb.append(" The crawl hole out is ").append(ObeliskItems.describe(p.blockPosition(), best)).append(".");
+        }
+        float s = Sanity.get(p);
+        sb.append(String.format(" Sanity %.0f (%s).", s, sanityWord(s)));
+        if (BackroomsDims.isBackrooms(lv)) sb.append(p.getAttached(BackroomsDims.RETURN_POINT) != null ? " /backrooms exit takes you back." : "");
+        c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+        return 1;
+    }
+
+    /** The nearest level teleporter (of a kind, or any), and the next few after it. */
+    private static int locate(CommandContext<CommandSourceStack> c, String kind) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel lv = (ServerLevel) p.level();
+        List<net.minecraft.world.level.block.Block> only = null;
+        if (!kind.equals("any")) {
+            only = Teleporters.KINDS.get(kind);
+            if (only == null) {
+                c.getSource().sendFailure(Component.literal("No such kind: " + kind + ". Try any, " + String.join(", ", Teleporters.KINDS.keySet()) + "."));
+                return 0;
+            }
+        }
+        List<Teleporters.Found> found = Teleporters.find(lv, p.blockPosition(), only);
+        String what = kind.equals("any") ? "level teleporter" : kind.replace('_', ' ');
+        if (found.isEmpty()) {
+            c.getSource().sendFailure(Component.literal("No " + what + " anywhere near, in " + BackroomsDims.name(lv.dimension()) + "."
+                    + (lv.dimension() == BackroomsDims.LEVEL0 ? " Try walking on: crawl holes are low in the walls." : "")));
+            return 0;
+        }
+        MutableComponent out = Component.literal("Nearest " + what + ": ").withStyle(ChatFormatting.GOLD);
+        for (int i = 0; i < Math.min(4, found.size()); i++) {
+            Teleporters.Found f = found.get(i);
+            if (i == 1) out.append(Component.literal("\nAlso:").withStyle(ChatFormatting.GRAY));
+            BlockPos q = f.pos();
+            String at = q.getX() + " " + q.getY() + " " + q.getZ();
+            out.append(Component.literal((i == 0 ? "" : "\n - ") + f.what() + ", " + ObeliskItems.describe(p.blockPosition(), q) + " ")
+                    .withStyle(i == 0 ? ChatFormatting.WHITE : ChatFormatting.GRAY));
+            out.append(Component.literal("[" + at + "]").withStyle(s -> s.withColor(ChatFormatting.GREEN)
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent.SuggestCommand("/tp @s " + at))
+                    .withHoverEvent(new net.minecraft.network.chat.HoverEvent.ShowText(Component.literal("Click to fill in a /tp there")))));
+        }
+        c.getSource().sendSuccess(() -> out, false);
+        return found.size();
+    }
+
+    /** Operators: the outlet you're looking at (or the nearest, within 8 blocks) turns loose: something's behind it now. */
+    private static int loosen(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel lv = (ServerLevel) p.level();
+        BlockPos best = null;
+        var hit = p.pick(8, 1, false);
+        if (hit instanceof net.minecraft.world.phys.BlockHitResult bh && lv.getBlockState(bh.getBlockPos()).is(BackroomsMod.WALL_OUTLET)) best = bh.getBlockPos();
+        if (best == null)
+            for (BlockPos q : BlockPos.betweenClosed(p.blockPosition().offset(-8, -4, -8), p.blockPosition().offset(8, 4, 8)))
+                if (lv.getBlockState(q).is(BackroomsMod.WALL_OUTLET) && (best == null || q.distSqr(p.blockPosition()) < best.distSqr(p.blockPosition()))) best = q.immutable();
+        if (best == null) {
+            c.getSource().sendFailure(Component.literal("No outlet within 8 blocks."));
+            return 0;
+        }
+        lv.setBlock(best, lv.getBlockState(best).setValue(OutletBlock.LOOSE, true), net.minecraft.world.level.block.Block.UPDATE_ALL);
+        lv.scheduleTick(best, BackroomsMod.WALL_OUTLET, 10);
+        BlockPos at = best;
+        c.getSource().sendSuccess(() -> Component.literal("The outlet at " + at.toShortString() + " is loose now. Watch it. Then punch it."), false);
+        return 1;
+    }
+
+    /** Operators: straight to a level. */
+    private static int go(CommandContext<CommandSourceStack> c, String where) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        var server = c.getSource().getServer();
+        ServerLevel L0 = Level0Dimension.level(server);
+        RandomSource r = p.getRandom();
+        if (L0 == null) {
+            c.getSource().sendFailure(Component.literal("This world has no backrooms dimensions."));
+            return 0;
+        }
+        switch (where) {
+            case "level0" -> {
+                BlockPos at = Level0Dimension.randomSpot(L0, r, 25);
+                BackroomsDims.send(p, L0, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0);
+            }
+            case "poolrooms" -> {
+                // a fresh section, a little way out, with the poolrooms opened up under it
+                for (int t = 0; t < 30; t++) {
+                    int tx = r.nextInt(81) - 40, tz = r.nextInt(81) - 40;
+                    if (BackroomsTiles.get(L0).has(tx, tz)) continue;
+                    BlockPos at = new BlockPos(tx * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2, 65, tz * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2);
+                    BackroomsGenerator.Layout L = BackroomsGenerator.generate(L0, at, r, false);
+                    if (L == null || L.spawn == null) continue;
+                    PoolroomsGenerator.Plan P = PoolroomsGenerator.generate(L0, L.spawn, r);
+                    if (P == null) continue;
+                    BlockPos land = P.centre.atY(P.walkway + 1);
+                    for (int[] f : P.features) if (f[0] == PoolroomsGenerator.F_SPIRAL_FOOT) { land = P.world(f[1], P.walkway + 1, f[2]); break; }
+                    BackroomsDims.send(p, L0, land.getX() + 0.5, land.getY(), land.getZ() + 0.5, 0);
+                    break;
+                }
+            }
+            case "mill" -> {
+                MillPortal.Links links = MillPortal.Links.get(server);
+                if (links.count() == 0) {
+                    // a crawl hole into a new mill, in a new section of Level 0
+                    BlockPos at = new BlockPos((r.nextInt(81) - 40) * BackroomsGenerator.TILE + 100, 65, (r.nextInt(81) - 40) * BackroomsGenerator.TILE + 100);
+                    FullGeneratorBlock.generate(L0, at, FullGeneratorBlock.Kind.FISHER_MILL, null);
+                }
+                if (links.count() == 0) {
+                    c.getSource().sendFailure(Component.literal("Couldn't find room for a mill."));
+                    return 0;
+                }
+                BlockPos in = links.inner(r.nextInt(links.count())).east();
+                BackroomsDims.send(p, MillPortal.millLevel(server), in.getX() + 0.5, in.getY(), in.getZ() + 0.5, net.minecraft.core.Direction.EAST.toYRot());
+            }
+            case "level94", "dreamed_hills" -> {
+                if (!net.lal.backrooms.level94.Level94.enter(p)) {
+                    c.getSource().sendFailure(Component.literal("This world has no Dreamed Hills."));
+                    return 0;
+                }
+            }
+            case "potholes" -> {
+                ServerLevel ph = server.getLevel(PotholesData.DIMENSION);
+                PotholesData data = PotholesData.get(server);
+                int index;
+                if (data.count() > 0) index = r.nextInt(data.count());
+                else {
+                    index = data.nextIndex();
+                    data.add(p.level().dimension(), p.blockPosition());
+                }
+                BackroomsDims.noteEntry(p);
+                PotholesGeneratorBlock.enter(ph, index, p);
+            }
+            default -> { return 0; }
+        }
+        c.getSource().sendSuccess(() -> Component.literal("Off to " + where + "."), false);
+        return 1;
+    }
+}

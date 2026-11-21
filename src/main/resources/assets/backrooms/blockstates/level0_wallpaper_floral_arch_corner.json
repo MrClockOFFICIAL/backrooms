@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "backrooms:block/level0_wallpaper_floral_arch_corner"
+  },
+  "facing=south": {
+   "model": "backrooms:block/level0_wallpaper_floral_arch_corner",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "backrooms:block/level0_wallpaper_floral_arch_corner",
+   "y": 180
+  },
+  "facing=north": {
+   "model": "backrooms:block/level0_wallpaper_floral_arch_corner",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "z",
+    "post_a": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill_door_trim_post_a"
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "post_b": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill_door_trim_post_b"
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "top": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill_door_trim_top"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "post_a": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill_door_trim_post_a",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "post_b": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill_door_trim_post_b",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "top": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill_door_trim_top",
+    "y": 90
+   }
+  }
+ ]
+}

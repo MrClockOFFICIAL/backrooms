@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "backrooms:block/level0_wallpaper_trellis_crown",
+    "top": "backrooms:block/level0_wallpaper_trellis",
+    "bottom": "backrooms:block/level0_wallpaper_trellis"
+  }
+}

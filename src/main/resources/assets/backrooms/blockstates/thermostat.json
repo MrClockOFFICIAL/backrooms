@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,momo=false": {
+      "model": "backrooms:block/thermostat"
+    },
+    "facing=north,momo=true": {
+      "model": "backrooms:block/thermostat_momo"
+    },
+    "facing=east,momo=false": {
+      "model": "backrooms:block/thermostat",
+      "y": 90
+    },
+    "facing=east,momo=true": {
+      "model": "backrooms:block/thermostat_momo",
+      "y": 90
+    },
+    "facing=south,momo=false": {
+      "model": "backrooms:block/thermostat",
+      "y": 180
+    },
+    "facing=south,momo=true": {
+      "model": "backrooms:block/thermostat_momo",
+      "y": 180
+    },
+    "facing=west,momo=false": {
+      "model": "backrooms:block/thermostat",
+      "y": 270
+    },
+    "facing=west,momo=true": {
+      "model": "backrooms:block/thermostat_momo",
+      "y": 270
+    }
+  }
+}

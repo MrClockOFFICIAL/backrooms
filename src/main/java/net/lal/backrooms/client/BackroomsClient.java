@@ -1,0 +1,20 @@
+package net.lal.backrooms.client;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+
+/** Client setup for the levels themselves (ambience). Entities are set up in MomoClient. */
+public class BackroomsClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        ClientTickEvents.END_CLIENT_TICK.register(LevelAmbience::tick);
+        ClientTickEvents.END_CLIENT_TICK.register(DiseaseShake::tick);
+        ClientTickEvents.END_CLIENT_TICK.register(SanityHud::tick);
+        SanityHud.register();
+        net.lal.backrooms.level94.client.Level94Client.init();
+        StormClient.init();
+        ClientTickEvents.END_CLIENT_TICK.register(StormClient::tick);
+        ClientTickEvents.END_CLIENT_TICK.register(MomoJumpscare::tick);
+        MomoJumpscare.register();
+    }
+}

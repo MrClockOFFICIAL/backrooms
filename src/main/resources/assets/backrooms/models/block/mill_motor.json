@@ -1,0 +1,181 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "iron": "backrooms:block/mill_rust_iron",
+  "wood": "backrooms:block/mill_wood",
+  "tank": "backrooms:block/mill_tank",
+  "motor": "backrooms:block/mill_motor",
+  "panel": "backrooms:block/mill_panel",
+  "wheel": "backrooms:block/mill_wheel",
+  "sack": "backrooms:block/mill_sack",
+  "crate": "backrooms:block/mill_crate",
+  "steel": "backrooms:block/mill_steel",
+  "peg": "backrooms:block/mill_pegboard",
+  "drum": "backrooms:block/mill_drum",
+  "belt": "backrooms:block/mill_belt",
+  "pipe": "backrooms:block/rusted_pipe",
+  "particle": "backrooms:block/mill_rust_iron"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    3
+   ],
+   "to": [
+    14,
+    2,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron"
+    },
+    "south": {
+     "texture": "#iron"
+    },
+    "east": {
+     "texture": "#iron"
+    },
+    "west": {
+     "texture": "#iron"
+    },
+    "up": {
+     "texture": "#iron"
+    },
+    "down": {
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    2,
+    4
+   ],
+   "to": [
+    13,
+    9,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#motor"
+    },
+    "south": {
+     "texture": "#motor"
+    },
+    "east": {
+     "texture": "#motor"
+    },
+    "west": {
+     "texture": "#motor"
+    },
+    "up": {
+     "texture": "#motor"
+    },
+    "down": {
+     "texture": "#motor"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    3,
+    5
+   ],
+   "to": [
+    13.5,
+    8,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#motor"
+    },
+    "south": {
+     "texture": "#motor"
+    },
+    "east": {
+     "texture": "#motor"
+    },
+    "west": {
+     "texture": "#motor"
+    },
+    "up": {
+     "texture": "#motor"
+    },
+    "down": {
+     "texture": "#motor"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    5,
+    7.5
+   ],
+   "to": [
+    16,
+    6,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron"
+    },
+    "south": {
+     "texture": "#iron"
+    },
+    "east": {
+     "texture": "#iron"
+    },
+    "west": {
+     "texture": "#iron"
+    },
+    "up": {
+     "texture": "#iron"
+    },
+    "down": {
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    9,
+    6
+   ],
+   "to": [
+    9,
+    10,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#panel"
+    },
+    "south": {
+     "texture": "#panel"
+    },
+    "east": {
+     "texture": "#panel"
+    },
+    "west": {
+     "texture": "#panel"
+    },
+    "up": {
+     "texture": "#panel"
+    },
+    "down": {
+     "texture": "#panel"
+    }
+   }
+  }
+ ]
+}

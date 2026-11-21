@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "textures": {"g": "backrooms:block/graffiti/gt_116", "particle": "backrooms:block/graffiti/gt_116"}, "elements": [{"from": [-6, 6, 15.795], "to": [10, 22, 15.795], "faces": {"north": {"texture": "#g", "uv": [0, 0, 16, 16]}}}]}

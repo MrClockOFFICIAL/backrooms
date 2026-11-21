@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "backrooms:block/level0_wallpaper_arch_haunch"
+  },
+  "facing=south": {
+   "model": "backrooms:block/level0_wallpaper_arch_haunch",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "backrooms:block/level0_wallpaper_arch_haunch",
+   "y": 180
+  },
+  "facing=north": {
+   "model": "backrooms:block/level0_wallpaper_arch_haunch",
+   "y": 270
+  }
+ }
+}
