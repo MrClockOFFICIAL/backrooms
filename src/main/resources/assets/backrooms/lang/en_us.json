@@ -314,5 +314,11 @@
  "item.backrooms.hollow_feather": "Hollow Feather",
  "item.backrooms.sodium_ember": "Sodium Ember",
  "block.backrooms.sewer_grate": "Sewer Grate",
- "block.backrooms.outlet_hole": "Outlet Hole"
+ "block.backrooms.outlet_hole": "Outlet Hole",
+ "block.backrooms.level0_chair": "Stacking Chair",
+ "block.backrooms.level0_office_chair": "Office Chair",
+ "block.backrooms.level0_folding_table": "Folding Table",
+ "block.backrooms.level0_office_desk": "Office Desk",
+ "block.backrooms.level0_filing_cabinet": "Filing Cabinet",
+ "block.backrooms.level0_floor_lamp": "Floor Lamp"
 }
