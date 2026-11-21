@@ -167,6 +167,30 @@ public class Level94ClientTest implements FabricClientGameTest {
                 view(ctx, sp, server, Vec3.atBottomCenterOf(stand).add(0, 0.2, 0), Vec3.atCenterOf(inside), "l94_house_inside");
             }
 
+            // full-size vehicles, and the whole (much bigger) town from the air
+            BlockPos car = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(-100, G, -100, 100, G, 100)) {
+                    BlockState st = L94(s).getBlockState(q);
+                    if (Level94Blocks.CARS.contains(st.getBlock()) && st.getValue(net.lal.backrooms.level94.VehicleBlock.Car.PART) == 0) return q.immutable();
+                }
+                return null;
+            });
+            check(car != null, "no full-size car");
+            Direction cf = server.computeOnServer(s -> L94(s).getBlockState(car).getValue(net.lal.backrooms.level94.VehicleBlock.FACING));
+            Vec3 carMid = Vec3.atBottomCenterOf(car.relative(cf.getOpposite(), 2)).add(Vec3.atLowerCornerOf(cf.getClockWise().getUnitVec3i()).scale(0.5));
+            view(ctx, sp, server, carMid.add(Vec3.atLowerCornerOf(cf.getClockWise().getUnitVec3i()).scale(7)).add(Vec3.atLowerCornerOf(cf.getUnitVec3i()).scale(3)),
+                    carMid.add(0, 0.8, 0), "l94_car_full_size");
+            view(ctx, sp, server, carMid.add(Vec3.atLowerCornerOf(cf.getUnitVec3i()).scale(8)).add(0, 1, 0), carMid.add(0, 0.8, 0), "l94_car_front");
+            ctx.runOnClient(c -> c.options.renderDistance().set(16));
+            view(ctx, sp, server, new Vec3(0, G + 75, 150), new Vec3(0, G, 10), "l94_town_from_the_air");
+            for (int f = 0; f < 72; f++) {
+                double a = f / 72.0 * Math.PI * 2;
+                tpLook(server, "backrooms:level94", new Vec3(Math.sin(a) * 130, G + 60, Math.cos(a) * 130), new Vec3(0, G, 0));
+                ctx.waitTicks(3);
+                ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "fly_%02d", f)).withSize(W, H).disableCounterPrefix()
+                        .withDestinationDir(Path.of("screenshots/l94")));
+            }
+
             // 2b. the insides: rooms and fixtures in the houses, cellars in the hills, the castle's rooms, the rope ladder up
             int[] fx = server.computeOnServer(s -> {
                 int[] n = new int[8];

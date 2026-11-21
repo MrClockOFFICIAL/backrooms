@@ -57,12 +57,16 @@ public class StormClientTest implements FabricClientGameTest {
 
             // 2. the wall, rolling in from the west: filmed
             server.runCommand("gamemode creative @a");
-            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:potholes run tp @p %d.5 %d %d.5 90 -6", spawn.getX(), spawn.getY() + 6, spawn.getZ()));
-            server.runOnServer(s -> DustStorm.placeFront(PH(s), player(s).blockPosition(), Direction.WEST, 200));
-            for (int f = 0; f < 30; f++) {
-                ctx.waitTicks(4);
+            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:potholes run tp @p %d.5 %d %d.5 90 10", spawn.getX(), spawn.getY() + 10, spawn.getZ()));
+            server.runCommand("effect give @p night_vision 120 0 true");
+            server.runOnServer(s -> DustStorm.placeFront(PH(s), player(s).blockPosition(), Direction.WEST, 125));
+            for (int f = 0; f < 70; f++) {
+                ctx.waitTicks(2);
                 shot(ctx, String.format(Locale.ROOT, "storm_%02d", f));
             }
+            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:potholes run tp @p %d.5 %d %d.5 90 4", spawn.getX(), spawn.getY() + 14, spawn.getZ()));
+            server.runOnServer(s -> DustStorm.placeFront(PH(s), player(s).blockPosition(), Direction.WEST, 60));
+            ctx.waitTicks(5);
             int wallsSeen = server.computeOnServer(s -> PH(s).getEntitiesOfClass(net.lal.backrooms.potholes.DustWallEntity.class,
                     new net.minecraft.world.phys.AABB(player(s).blockPosition()).inflate(200)).size());
             int wallsClient = ctx.computeOnClient(c -> {
@@ -74,7 +78,7 @@ public class StormClientTest implements FabricClientGameTest {
             check(wallsSeen == 1 && wallsClient == 1, "no wall of dust in the world");
             float d = StormClient.last().distance();
             System.out.println("[storm-test] front " + d + " blocks off after filming; client phase " + StormClient.last().phase());
-            check(StormClient.last().phase() == 2 && d < 140, "the storm isn't rolling in: " + StormClient.last());
+            check(StormClient.last().phase() == 2 && d < 125, "the storm isn't rolling in: " + StormClient.last());
 
             // 3. out in it: it strips you away
             server.runCommand("gamemode survival @a");
