@@ -33,7 +33,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.AABB;
 
 /**
- * Level 94: a little hand-made town, reached only through the odd mint-green door found (rarely)
+ * The Dreamed Hills (Level 94): a little hand-made town, reached only through the odd mint-green door found (rarely)
  * in Level 0's walls. By day it's safe: no entities at all, and the siren poles play a happy,
  * cartoony tune now and then. At nightfall the music stops for good with one long wail from the
  * poles, and the Animations come out: they wander the dark streets, and if one sees you it comes
@@ -120,7 +120,7 @@ public final class Level94 {
             t.runFirst();                                                       // the square and the streets round it, before you arrive
             d.setBuilt(t.town());
             d.setProgress(t.done());
-            BackroomsMod.LOGGER.info("Level 94: built the middle of town in {} ms ({} of {} jobs; the rest goes up while you're there)",
+            BackroomsMod.LOGGER.info("The Dreamed Hills (Level 94): built the middle of town in {} ms ({} of {} jobs; the rest goes up while you're there)",
                     (System.nanoTime() - t0) / 1_000_000, t.done(), t.total());
         }
         BlockPos at = d.spawn();
@@ -128,8 +128,8 @@ public final class Level94 {
         BackroomsDims.send(player, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180);
         L.playSound(null, at, SoundEvents.WOODEN_DOOR_CLOSE, SoundSource.BLOCKS, 1.0f, 1.2f);
         player.sendOverlayMessage(Component.literal(isNight(L)
-                ? "A town, under the stars. Everything's very still. Somewhere, something giggles."
-                : "Sunshine, a little town, a fountain. Everything looks hand-made, like a toy. Level 94."));
+                ? "The Dreamed Hills, under the stars. Everything's very still. Somewhere, something giggles."
+                : "Sunshine, a little town, a fountain. Everything looks hand-made, like a toy. The Dreamed Hills."));
         return true;
     }
 
