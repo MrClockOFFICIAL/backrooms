@@ -22,8 +22,11 @@ in them:
 build/libs/linusisthebestfr-backrooms-mod-1.09.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
-Versions go up by 0.01 with every update (1.0, 1.01, 1.02, ...); the jar is named
-`linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one in your mods folder.
+Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
+1.11, ...). Minor fixes and bug patches to an update add a third number that counts up from it
+(1.10.01, 1.10.02, ...), and the next feature update starts again at two numbers. Releases up
+to 1.09 were all numbered by the first rule, so 1.04 (a fix) has no third number. The jar is
+named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one in your mods folder.
 
 | Version | What changed |
 |---|---|
