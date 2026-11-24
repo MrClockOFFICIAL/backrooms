@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/pr_first_aid"
+  },
+  "facing=east": {
+   "model": "backrooms:block/pr_first_aid",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/pr_first_aid",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/pr_first_aid",
+   "y": 270
+  }
+ }
+}

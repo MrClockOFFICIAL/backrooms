@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/pr_depth_high"
+  },
+  "facing=east": {
+   "model": "backrooms:block/pr_depth_high",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/pr_depth_high",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/pr_depth_high",
+   "y": 270
+  }
+ }
+}

@@ -131,7 +131,7 @@ public final class BackroomsCommands {
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
         var go = Commands.literal("go").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-        for (String where : List.of("level0", "poolrooms", "level1", "mill", "potholes", "motion", "level94", "dreamed_hills"))
+        for (String where : List.of("level0", "poolrooms", "deep_pools", "level1", "mill", "potholes", "motion", "level94", "dreamed_hills"))
             go.then(Commands.literal(where).executes(c -> go(c, where)));
         root.then(go);
         root.then(Commands.literal("kit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "a survival kit",
@@ -207,7 +207,7 @@ public final class BackroomsCommands {
                     "/backrooms hint: a random hint.",
                     "/backroomskit: 10 crackers, 10 Almond Water and a flashlight.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
-                    "Operators: /backrooms go <level0|poolrooms|level1|mill|potholes|motion>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
+                    "Operators: /backrooms go <level0|poolrooms|deep_pools|level1|mill|potholes|motion>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
                     "More: /backroomshelp levels | creatures | survival | items");
         };
         MutableComponent out = Component.literal("=== The backrooms: " + topic + " ===").withStyle(ChatFormatting.GOLD);
@@ -393,6 +393,12 @@ public final class BackroomsCommands {
                 }
                 BlockPos in = links.inner(r.nextInt(links.count())).east();
                 BackroomsDims.send(p, MillPortal.millLevel(server), in.getX() + 0.5, in.getY(), in.getZ() + 0.5, net.minecraft.core.Direction.EAST.toYRot());
+            }
+            case "deep_pools" -> {
+                if (!net.lal.backrooms.pools.Poolrooms.enter(p)) {
+                    c.getSource().sendFailure(Component.literal("This world has no poolrooms dimension."));
+                    return 0;
+                }
             }
             case "level1" -> {
                 if (!net.lal.backrooms.level1.Level1.enter(p)) {

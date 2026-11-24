@@ -31,7 +31,7 @@ public final class BacteriaSpawner {
         int interval = Math.max(20, cfg.spawnCheckIntervalTicks);
         for (ServerPlayer player : level.players()) {
             if ((now + (player.getUUID().hashCode() >>> 3 & 0x7fff) + interval / 2) % interval != 0) continue;
-            if (player.isSpectator() || player.isCreative() || !MomoSpawner.inBackrooms(level, player)) continue;
+            if (player.isSpectator() || player.isCreative() || !(MomoSpawner.inBackrooms(level, player) || net.lal.backrooms.pools.Poolrooms.bacteriaHere(level, player))) continue;
             if (now - LAST.getOrDefault(player.getUUID(), Long.MIN_VALUE / 2) < cfg.cooldownTicks) continue;
             if (level.getRandom().nextDouble() >= cfg.spawnChance) continue;
             if (spawnFor(level, player) != null) LAST.put(player.getUUID(), now);
