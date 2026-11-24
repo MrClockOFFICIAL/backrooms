@@ -218,8 +218,10 @@ public class Level1ClientTest implements FabricClientGameTest {
                 p.getInventory().clearContent();
             });
             view(ctx, sp, server, new Vec3(crate.getX() + 0.5, crate.getY() + 1, crate.getZ() - 3.5), Vec3.atCenterOf(crate).add(0, 0.5, 0), "l1_gild_crates_opened");
+            view(ctx, sp, server, new Vec3(gx - 20.5, gy, gz + 6.5), new Vec3(gx + 20, gy + 1.5, gz + 2), "l1_gild_before_blackout");
             server.runOnServer(s -> Level1.startBlackout(L1(s), 200));
             ctx.waitTicks(10);
+            view(ctx, sp, server, new Vec3(gx - 20.5, gy, gz + 6.5), new Vec3(gx + 20, gy + 1.5, gz + 2), "l1_gild_blackout");
             int gl = server.computeOnServer(s -> {
                 int n = 0;
                 for (BlockPos q : BlockPos.betweenClosed(gx - 20, gy + 4, gz - 20, gx + 20, gy + 4, gz + 20))
