@@ -47,7 +47,7 @@ public class MomoClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
         // an old config file left in the run directory must have been replaced by the new defaults
-        check(MomoConfig.get().configVersion == MomoConfig.CURRENT_VERSION && MomoConfig.get().spawnChance == 0.03
+        check(MomoConfig.get().configVersion == MomoConfig.CURRENT_VERSION && MomoConfig.get().spawnChance == 0.4
                 || MomoConfig.get().spawnChance == 0, "config not migrated: version " + MomoConfig.get().configVersion);
         System.out.println("[momo-test] config version " + MomoConfig.get().configVersion);
         checkProgression();

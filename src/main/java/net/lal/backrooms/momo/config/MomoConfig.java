@@ -28,15 +28,15 @@ public final class MomoConfig {
      * and read as 0).
      */
     public int configVersion = 0;
-    public static final int CURRENT_VERSION = 4;
+    public static final int CURRENT_VERSION = 5;
 
     public int spawnCheckIntervalTicks = 600;
     /** Chance per roll that something happens (a real encounter or a false sighting). */
-    public double spawnChance = 0.03;
+    public double spawnChance = 0.4;
     /** Of those, the share that are only a distant apparition. */
     public double apparitionChance = 0.25;
     /** Minimum time between real encounters for one player. */
-    public int encounterCooldownTicks = 9000;
+    public int encounterCooldownTicks = 6000;
     /** Minimum time between false sightings for one player. */
     public int apparitionCooldownTicks = 2400;
     public int maxActiveMomo = 1;
