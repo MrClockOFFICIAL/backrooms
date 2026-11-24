@@ -153,7 +153,7 @@ public class Level94ClientTest implements FabricClientGameTest {
             int G = Level94Town.GROUND;
 
             // the sights, by day, framed like the old photos of the place
-            ctx.runOnClient(c -> c.options.renderDistance().set(12));
+            ctx.runOnClient(c -> c.options.renderDistance().set(8));
             view(ctx, sp, server, new Vec3(13.5, G + 2, 7.5), new Vec3(0, G + 2.5, 0), "motion_fountain_plaza");
             view(ctx, sp, server, new Vec3(-3.5, G, 22.5), new Vec3(Level94Town.ROAD + 4, G + 2.4, Level94Town.PLAZA + 11.5), "motion_welcome_billboard");
             view(ctx, sp, server, new Vec3(0.5, G + 0.3, 30.5), new Vec3(0.5, G + 9, 110), "motion_road_between_hills");
@@ -190,17 +190,17 @@ public class Level94ClientTest implements FabricClientGameTest {
                 BlockPos h = town.riverSpots.getFirst();
                 view(ctx, sp, server, Vec3.atCenterOf(h).add(12, 6, 12), Vec3.atCenterOf(h), "motion_river");
             }
-            view(ctx, sp, server, new Vec3(0, G + 90, 170), new Vec3(0, G, 10), "motion_from_the_air");
-            for (int f = 0; f < 72; f++) {
-                double a = f / 72.0 * Math.PI * 2;
-                tpLook(server, "backrooms:level94", new Vec3(Math.sin(a) * 150, G + 70, Math.cos(a) * 150), new Vec3(0, G + 10, 0));
+            view(ctx, sp, server, new Vec3(0, G + 70, 110), new Vec3(0, G, 0), "motion_from_the_air");
+            for (int f = 0; f < 40; f++) {
+                double a = f / 40.0 * Math.PI * 2;
+                tpLook(server, "backrooms:level94", new Vec3(Math.sin(a) * 95, G + 55, Math.cos(a) * 95), new Vec3(0, G + 10, 0));
                 ctx.waitTicks(3);
                 ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "fly_%02d", f)).withSize(W, H).disableCounterPrefix()
                         .withDestinationDir(Path.of("screenshots/l94")));
             }
             // a drive down the road south of the plaza, at eye height
-            for (int f = 0; f < 60; f++) {
-                double z = 22 + f * 1.2;
+            for (int f = 0; f < 36; f++) {
+                double z = 22 + f * 2.0;
                 tpLook(server, "backrooms:level94", new Vec3(1.5, G + 0.3, z), new Vec3(1.5, G + 4, z + 40));
                 ctx.waitTicks(2);
                 ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "drive_%02d", f)).withSize(W, H).disableCounterPrefix()
