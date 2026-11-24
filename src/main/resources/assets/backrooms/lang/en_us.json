@@ -439,5 +439,9 @@
  "block.backrooms.l94_no_outlet_sign": "No Outlet Sign",
  "block.backrooms.l94_curve_sign": "Curve Ahead Sign",
  "block.backrooms.l94_guardrail": "Guardrail",
- "block.backrooms.l94_billboard": "Welcome Billboard"
+ "block.backrooms.l94_billboard": "Welcome Billboard",
+ "item.backrooms.flashlight": "Flashlight",
+ "item.backrooms.battery": "Battery",
+ "block.backrooms.old_lantern": "Old Lantern",
+ "block.backrooms.held_light": "Flashlight Glow"
 }

@@ -499,6 +499,8 @@ public final class BackroomsMod implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.DustStorm::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.PotholesBuilder::tick);
         net.lal.backrooms.sanity.SanityItems.init();
+        net.lal.backrooms.lights.Lights.init();
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.lights.Lights::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             MomoSoundDirector.clear();
@@ -506,6 +508,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.potholes.PotholesBuilder.clear();
             Level0Dimension.clear();
             net.lal.backrooms.level94.Level94.clear();
+            net.lal.backrooms.lights.Lights.clear();
             net.lal.backrooms.potholes.DustStorm.clear();
             BacteriaSpawner.clear();
         });
@@ -526,6 +529,9 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
             for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
             output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_MILK);
+            output.accept(net.lal.backrooms.lights.Lights.FLASHLIGHT);
+            output.accept(net.lal.backrooms.lights.Lights.BATTERY);
+            output.accept(net.lal.backrooms.lights.Lights.LANTERN);
             output.accept(net.lal.backrooms.level94.Level94Entities.ANIMATION_SPAWN_EGG);
             for (var it : net.lal.backrooms.level94.Level94Items.ALL) output.accept(it);
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());

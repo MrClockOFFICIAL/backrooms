@@ -18,7 +18,10 @@ import net.lal.backrooms.mill.MomolingEntity;
 import net.lal.backrooms.momo.MomoEntities;
 import net.lal.backrooms.sanity.Sanity;
 import net.lal.backrooms.sanity.SanityItems;
+import net.lal.backrooms.lights.Lights;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +39,7 @@ import net.minecraft.world.phys.AABB;
 public class ItemsClientTest implements FabricClientGameTest {
     private static final int W = 1600, H = 900;
     static final List<String> ITEMS = List.of("almond_water", "stillwater_vial", "old_medicine", "crackers", "old_bread", "canned_peaches", "respirator",
-            "momos_bell", "wall_chalk", "lost_compass", "wayfinding_shard", "humming_stone", "hollow_feather", "sodium_ember");
+            "momos_bell", "wall_chalk", "lost_compass", "wayfinding_shard", "humming_stone", "hollow_feather", "sodium_ember", "flashlight", "battery", "old_lantern");
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
@@ -58,8 +61,85 @@ public class ItemsClientTest implements FabricClientGameTest {
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
                 check(p.getInventory().countItem(SanityItems.ALMOND_WATER) == 10, "kit almond water: " + p.getInventory().countItem(SanityItems.ALMOND_WATER));
-                check(p.getInventory().countItem(Items.COOKED_BEEF) == 10, "kit steak: " + p.getInventory().countItem(Items.COOKED_BEEF));
+                check(p.getInventory().countItem(SanityItems.CRACKERS) == 10, "kit crackers: " + p.getInventory().countItem(SanityItems.CRACKERS));
+                check(p.getInventory().countItem(Lights.FLASHLIGHT) == 1, "kit flashlight: " + p.getInventory().countItem(Lights.FLASHLIGHT));
             });
+            server.runCommand("clear @a");
+
+            // 1b. the flashlight and the lantern, in a pitch-dark room
+            server.runCommand("fill 100 -61 100 124 -54 124 black_concrete hollow");
+            server.runCommand("tp @p 104.5 -60 112.5 -90 4");
+            server.runCommand("gamemode survival @a");
+            server.runCommand("effect give @p resistance 99999 255 true");
+            ctx.waitTicks(10);
+            BlockPos lit = new BlockPos(122, -59, 112);
+            int dark = server.computeOnServer(s -> s.overworld().getMaxLocalRawBrightness(lit));
+            hud(ctx, false);
+            shot(ctx, "flashlight_off_in_the_dark");
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                ItemStack f = new ItemStack(Lights.FLASHLIGHT);
+                p.setItemInHand(InteractionHand.MAIN_HAND, f);
+                f.use(s.overworld(), p, InteractionHand.MAIN_HAND);
+                check(Lights.isOn(f), "the flashlight didn't switch on");
+            });
+            ctx.waitTicks(12);
+            int beam = server.computeOnServer(s -> s.overworld().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, lit));
+            int lights = Lights.litCount();
+            shot(ctx, "flashlight_on_in_the_dark");
+            System.out.printf(Locale.ROOT, "[items-test] flashlight: light on the far wall %d -> %d with the beam on (%d unseen lights following it)%n", dark, beam, lights);
+            check(dark <= 1 && beam >= 12 && lights >= 2, "the beam doesn't light the wall");
+            // turn and the light goes with you
+            server.runCommand("tp @p 104.5 -60 112.5 0 4");
+            ctx.waitTicks(15);
+            int after = server.computeOnServer(s -> s.overworld().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, lit));
+            check(after <= 2, "the old spot stayed lit after turning away: " + after);
+            // the battery runs flat; a fresh one brings it back
+            server.runOnServer(s -> player(s).getMainHandItem().setDamageValue(Lights.BATTERY_SECONDS - 3));
+            ctx.waitTicks(50);
+            boolean flat = server.computeOnServer(s -> !Lights.isOn(player(s).getMainHandItem()));
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                p.getInventory().add(new ItemStack(Lights.BATTERY));
+                p.setShiftKeyDown(true);
+                p.getMainHandItem().use(s.overworld(), p, InteractionHand.MAIN_HAND);
+                p.setShiftKeyDown(false);
+                check(p.getMainHandItem().getDamageValue() == 0 && p.getInventory().countItem(Lights.BATTERY) == 0, "the battery didn't go in");
+            });
+            check(flat, "the flashlight never ran flat");
+            System.out.println("[items-test] flashlight: ran flat and switched off; a battery from the inventory made it good as new");
+            // the lantern: light all round you while you hold it
+            server.runCommand("tp @p 112.5 -60 112.5 0 20");
+            server.runOnServer(s -> player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Lights.LANTERN)));
+            ctx.waitTicks(12);
+            int lantern = server.computeOnServer(s -> s.overworld().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, BlockPos.containing(player(s).getEyePosition())));
+            shot(ctx, "lantern_held_in_the_dark");
+            check(lantern >= 13, "the lantern doesn't light round you: " + lantern);
+            System.out.println("[items-test] lantern: light at your eyes " + lantern + " while held");
+            // an Animation caught in the beam gives up and fades away
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                ItemStack f = new ItemStack(Lights.FLASHLIGHT);
+                Lights.setOn(f, true);
+                p.setItemInHand(InteractionHand.MAIN_HAND, f);
+                var a = net.lal.backrooms.level94.Level94Entities.ANIMATION.create(s.overworld(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                a.snapTo(120.5, -60, 112.5, 90, 0);
+                a.setNoAi(true);
+                s.overworld().addFreshEntity(a);
+            });
+            server.runCommand("tp @p 106.5 -60 112.5 -90 0");
+            ctx.waitTicks(20);
+            shot(ctx, "flashlight_on_an_animation");
+            ctx.waitTicks(80);
+            int still = server.computeOnServer(s -> s.overworld().getEntitiesOfClass(net.lal.backrooms.level94.AnimationEntity.class,
+                    new net.minecraft.world.phys.AABB(new BlockPos(112, -60, 112)).inflate(20), e -> e.isAlive()).size());
+            check(still == 0, "the Animation stood in the beam and stayed");
+            System.out.println("[items-test] an Animation in the beam for 2 s gave up and faded away");
+            server.runOnServer(s -> player(s).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY));
+            ctx.waitTicks(15);
+            check(Lights.litCount() == 0, "lights left behind: " + Lights.litCount());
+            hud(ctx, true);
+            server.runCommand("gamemode creative @a");
             server.runCommand("clear @a");
 
             // 2. a little white room to look at the items in
@@ -197,6 +277,10 @@ public class ItemsClientTest implements FabricClientGameTest {
 
     private static ServerPlayer player(MinecraftServer s) {
         return s.getPlayerList().getPlayers().getFirst();
+    }
+
+    private static void hud(ClientGameTestContext ctx, boolean on) {
+        ctx.runOnClient(mc -> { if (mc.gui.hud.isHidden() == on) mc.gui.hud.toggle(); });
     }
 
     private static void shot(ClientGameTestContext ctx, String name) {
