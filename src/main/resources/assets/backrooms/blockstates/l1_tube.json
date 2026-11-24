@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "axis=x,lit=true": {
+   "model": "backrooms:block/l1_tube"
+  },
+  "axis=x,lit=false": {
+   "model": "backrooms:block/l1_tube_off"
+  },
+  "axis=z,lit=true": {
+   "model": "backrooms:block/l1_tube",
+   "y": 90
+  },
+  "axis=z,lit=false": {
+   "model": "backrooms:block/l1_tube_off",
+   "y": 90
+  }
+ }
+}

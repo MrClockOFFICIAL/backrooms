@@ -181,6 +181,8 @@ public final class BackroomsGenerator {
         public int[] staircase;
         /** The basement under this section, if it has one. */
         public Level0Basement.Built basement;
+        /** The steel door at the foot of the stairwell down to Level 1, if this section has one. */
+        public BlockPos level1Door;
     }
 
     // extra-block kinds
@@ -253,8 +255,12 @@ public final class BackroomsGenerator {
         tiles.add(tx, tz, floorY);
         // about one section in three has a basement under it (and then no other floor below it)
         boolean basement = !Level0Basement.never && (Level0Basement.force || random.nextFloat() < Level0Basement.CHANCE) && Level0Basement.fits(level, L);
-        if (forceStairs || (!noStairs && random.nextFloat() < STAIRS_CHANCE)) addFloor(level, L, random, tiles, !basement);
+        // rarer still, where there's no basement: a stairwell down to Level 1
+        boolean level1 = !basement && !Level0Basement.never && (Level0Basement.forceLevel1 || random.nextFloat() < Level0Basement.LEVEL1_CHANCE)
+                && Level0Basement.fits(level, L);
+        if (forceStairs || (!noStairs && random.nextFloat() < STAIRS_CHANCE)) addFloor(level, L, random, tiles, !basement && !level1);
         if (basement) L.basement = Level0Basement.build(level, L, random);
+        if (level1) L.level1Door = Level0Basement.buildLevel1Stair(level, L, random);
         lastGenerated = L;
         return L;
     }

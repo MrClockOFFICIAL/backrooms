@@ -33,9 +33,9 @@ public final class Teleporters {
         KINDS.put("crawl_hole", List.of(BackroomsMod.CRAWL_HOLE, BackroomsMod.MILL_CRAWL_HOLE));
         KINDS.put("sewer_grate", List.of(BackroomsMod.SEWER_GRATE));
         KINDS.put("manhole", List.of(BackroomsMod.POTHOLES_MANHOLE));
-        KINDS.put("door", List.of(net.lal.backrooms.level94.Level94Blocks.DOOR));
+        KINDS.put("door", List.of(net.lal.backrooms.level94.Level94Blocks.DOOR, net.lal.backrooms.level1.Level1Blocks.STAIR_DOOR));
         KINDS.put("generator", List.of(BackroomsMod.BACKROOMS_GENERATOR, BackroomsMod.FULL_BACKROOMS_GENERATOR, BackroomsMod.POOLROOMS_GENERATOR,
-                BackroomsMod.FISHER_MILL_GENERATOR, BackroomsMod.POTHOLES_GENERATOR));
+                BackroomsMod.FISHER_MILL_GENERATOR, BackroomsMod.POTHOLES_GENERATOR, net.lal.backrooms.level1.Level1Blocks.GENERATOR));
     }
 
     private Teleporters() {}
@@ -62,6 +62,9 @@ public final class Teleporters {
         if (b == BackroomsMod.SEWER_GRATE) return "a sewer grate, down to the Potholes";
         if (b == BackroomsMod.POTHOLES_MANHOLE)
             return level.dimension() == PotholesData.DIMENSION ? "the manhole out of the Potholes" : "a manhole down into the Potholes";
+        if (b == net.lal.backrooms.level1.Level1Blocks.STAIR_DOOR)
+            return level.dimension() == net.lal.backrooms.level1.Level1.KEY ? "a stairwell door (back up to Level 0)" : "a steel stairwell door (down to Level 1)";
+        if (b == net.lal.backrooms.level1.Level1Blocks.GENERATOR) return "a Level 1 Generator (down to Level 1)";
         if (b == BackroomsMod.BACKROOMS_GENERATOR) return "a Backrooms Generator (into Level 0)";
         if (b == BackroomsMod.FULL_BACKROOMS_GENERATOR) return "a Full Backrooms Generator (into Level 0)";
         if (b == BackroomsMod.POOLROOMS_GENERATOR) return "a Poolrooms Generator (down to the poolrooms)";

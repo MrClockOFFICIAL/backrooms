@@ -43,6 +43,7 @@ public final class SanityItems {
         public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
             if (!level.isClientSide() && entity instanceof Player p) {
                 Sanity.add(p, Sanity.ALMOND_WATER);
+                net.lal.backrooms.level1.Thirst.add(p, net.lal.backrooms.level1.Thirst.ALMOND_WATER);
                 p.sendOverlayMessage(Component.literal("Sweet, a little milky. Your thoughts settle."));
             }
             return super.finishUsingItem(stack, level, entity);
@@ -58,6 +59,7 @@ public final class SanityItems {
         public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
             if (!level.isClientSide() && entity instanceof Player p) {
                 Sanity.add(p, 20);
+                net.lal.backrooms.level1.Thirst.add(p, net.lal.backrooms.level1.Thirst.ALMOND_MILK);
                 p.sendOverlayMessage(Component.literal("Creamy and sweet, like Sunday morning in 1934."));
             }
             return super.finishUsingItem(stack, level, entity);

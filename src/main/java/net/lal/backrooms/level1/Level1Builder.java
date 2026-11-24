@@ -1,0 +1,518 @@
+package net.lal.backrooms.level1;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
+
+import net.lal.backrooms.level94.DecorBlock;
+import net.lal.backrooms.level94.VehicleBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.SlabType;
+
+/**
+ * Builds Level 1, a cell at a time: an endless multi-storey concrete parking garage, {@link #FLOORS}
+ * floors deep, every floor the same and never quite the same.
+ *
+ * <p>The grid is the same everywhere (worked out from world coordinates, so cells join up without
+ * seams): square pillars every 8 blocks along x, in rows every 20 along z; between the rows, a bay of
+ * parking spaces either side of a 6-wide aisle, with fluorescent tubes over the aisles and the bays.
+ * What varies goes by region (3 x 3 cells): the pillars (bare, or painted with a yellow kick band and
+ * the floor's letter), the signs' script (EXIT, or one nobody can read), and what's slung under the
+ * ceiling (ducts, red sprinkler pipes, cable trays). Each cell has a stairwell up and down through all
+ * the floors; some have a ramp; some floors have walls across them, with doors that go nowhere, signs
+ * that point at nothing, outlets that still work and padlocked maintenance lockers. Puddles lie where
+ * the pipes leak. Here and there a dead car, no badges, no plates.
+ */
+public final class Level1Builder {
+    public static final int CELL = 48, FLOORS = 4, BASE = 64, STOREY = 6;
+    /** Rows of pillars every ROW along z; pillars every 8 along x. */
+    public static final int ROW = 20;
+    private static final int FLAGS = Block.UPDATE_CLIENTS;
+
+    private final ServerLevel level;
+    private final long seed;
+    private final Deque<Runnable> work = new ArrayDeque<>();
+    private boolean busy;
+    private int ci, cj;
+    /** What's been built, for tests and the curious. */
+    public int cellsBuilt, cars, stairwells, ramps, walls, lockers, stairDoors, puddles, outlets, signs;
+    public final List<BlockPos> carSpots = new ArrayList<>(), stairDoorSpots = new ArrayList<>(), lockerSpots = new ArrayList<>(),
+            rampSpots = new ArrayList<>(), stairwellSpots = new ArrayList<>(), outletSpots = new ArrayList<>();
+    /** Per cell being built: rectangles (x0, z0, x1, z1, floor or -1 for all) to keep clear of cars, walls and clutter. */
+    private final List<int[]> reserved = new ArrayList<>();
+
+    public Level1Builder(ServerLevel level, long seed) {
+        this.level = level;
+        this.seed = seed;
+    }
+
+    public ServerLevel level() {
+        return level;
+    }
+
+    /** Feet height on floor f (0 at the bottom). */
+    public static int floorY(int f) {
+        return BASE + f * STOREY;
+    }
+
+    /** Which floor a height is on (clamped). */
+    public static int floorOf(double y) {
+        return Math.max(0, Math.min(FLOORS - 1, (int) Math.floor((y - BASE) / STOREY)));
+    }
+
+    public static int cellOf(double v) {
+        return Math.floorDiv((int) Math.floor(v), CELL);
+    }
+
+    // ------------------------------------------------------------------ randomness, fixed by place
+
+    long hash(int a, int b, int salt) {
+        long h = seed * 0x9E3779B97F4A7C15L + a * 0xC2B2AE3D27D4EB4FL + b * 0x165667B19E3779F9L + salt * 0x27D4EB2F165667C5L;
+        h ^= h >>> 31;
+        h *= 0xBF58476D1CE4E5B9L;
+        h ^= h >>> 27;
+        h *= 0x94D049BB133111EBL;
+        return h ^ (h >>> 31);
+    }
+
+    double unit(int a, int b, int salt) {
+        return (hash(a, b, salt) >>> 11) * 0x1.0p-53;
+    }
+
+    /** The region (3 x 3 cells) a cell is in, and its style. */
+    private int regionStyle(int i, int j, int salt, int n) {
+        return (int) Math.floorMod(hash(Math.floorDiv(i, 3), Math.floorDiv(j, 3), salt), n);
+    }
+
+    /** 0 bare pillars, 1 painted and lettered. */
+    public int pillarStyle(int x, int z) {
+        return regionStyle(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL), 11, 2);
+    }
+
+    /** Whether the signs here are in the script nobody can read. */
+    public boolean glyphRegion(int x, int z) {
+        return regionStyle(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL), 12, 3) == 0;
+    }
+
+    /** What runs under the ceiling here: bit 1 ducts, bit 2 sprinkler pipes, bit 4 cable trays. */
+    private int overhead(int x, int z) {
+        return 1 + regionStyle(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL), 13, 7);
+    }
+
+    public static boolean isPillar(int x, int z) {
+        return Math.floorMod(x, 8) < 2 && Math.floorMod(z, ROW) < 2;
+    }
+
+    /** Where the fluorescent tubes hang (the floor's tube row, if the stairwell or a ramp hasn't taken it). */
+    public static boolean isTubeSpot(int x, int z) {
+        int mx = Math.floorMod(x, 8), mz = Math.floorMod(z, ROW);
+        return mx >= 3 && mx <= 5 && (mz == 4 || mz == 10 || mz == 16);
+    }
+
+    /** Tubes that are dead for good (about one in twelve). */
+    public boolean deadTube(int x, int y, int z) {
+        return unit(Math.floorDiv(x, 8), z * 7 + y, 21) < 0.08;
+    }
+
+    // ------------------------------------------------------------------ a cell at a time
+
+    public boolean busy() {
+        return busy;
+    }
+
+    public int[] current() {
+        return busy ? new int[]{ci, cj} : null;
+    }
+
+    public void startCell(int i, int j) {
+        work.clear();
+        reserved.clear();
+        ci = i;
+        cj = j;
+        busy = true;
+        int x0 = i * CELL, z0 = j * CELL;
+        work.add(() -> plan(i, j));
+        for (int f = 0; f <= FLOORS; f++) {
+            final int ff = f;
+            work.add(() -> slab(x0, z0, ff));
+        }
+        for (int f = 0; f < FLOORS; f++) {
+            final int ff = f;
+            work.add(() -> floor(i, j, ff));
+        }
+        work.add(() -> carve(i, j));
+        for (int f = 0; f < FLOORS; f++) {
+            final int ff = f;
+            work.add(() -> clutter(i, j, ff));
+        }
+    }
+
+    public boolean run(long nanos) {
+        long until = System.nanoTime() + nanos;
+        while (!work.isEmpty() && System.nanoTime() < until) work.poll().run();
+        if (busy && work.isEmpty()) {
+            busy = false;
+            cellsBuilt++;
+            resendLight(ci * CELL - 16, cj * CELL - 16, (ci + 1) * CELL + 16, (cj + 1) * CELL + 16);
+            return true;
+        }
+        return false;
+    }
+
+    public void buildCell(int i, int j) {
+        startCell(i, j);
+        run(Long.MAX_VALUE / 4);
+    }
+
+    private void set(int x, int y, int z, BlockState s) {
+        level.setBlock(new BlockPos(x, y, z), s, FLAGS);
+    }
+
+    private BlockState get(int x, int y, int z) {
+        return level.getBlockState(new BlockPos(x, y, z));
+    }
+
+    private void resendLight(int minX, int minZ, int maxX, int maxZ) {
+        var chunks = level.getChunkSource();
+        var light = chunks.getLightEngine();
+        for (int cx = minX >> 4; cx <= maxX >> 4; cx++)
+            for (int cz = minZ >> 4; cz <= maxZ >> 4; cz++) {
+                final int fx = cx, fz = cz;
+                light.waitForPendingTasks(cx, cz).thenRunAsync(() -> {
+                    var pos = new net.minecraft.world.level.ChunkPos(fx, fz);
+                    var players = chunks.chunkMap.getPlayers(pos, false);
+                    var chunk = chunks.getChunkNow(fx, fz);
+                    if (players.isEmpty() || chunk == null) return;
+                    var packet = new net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket(chunk, chunks.getLightEngine(), null, null);
+                    for (var pl : players) pl.connection.send(packet);
+                }, level.getServer());
+            }
+    }
+
+    // ------------------------------------------------------------------ the plan: the stairwell, a ramp
+
+    /** The stairwell's corner in a cell: its west wall's x, and its first step's z. */
+    public int[] stairwell(int i, int j) {
+        int k = (int) Math.floorMod(hash(i, j, 1), 5);                       // which gap between pillar columns
+        int x = i * CELL + 8 * k + 1;
+        int z = j * CELL + 6 + (int) Math.floorMod(hash(i, j, 2), CELL - 18);
+        return new int[]{x, z};
+    }
+
+    /** A ramp, in about a third of cells: its west end's x, its aisle's north edge z, and the floor it climbs from. Null for none. */
+    public int[] ramp(int i, int j) {
+        if (unit(i, j, 3) > 0.35) return null;
+        int z = j * CELL;
+        int aisle = z + Math.floorMod(9 - z, ROW);                            // the first aisle (ROW 9..12) in the cell
+        if (aisle + 4 > (j + 1) * CELL) aisle -= ROW;
+        if (aisle < j * CELL) return null;
+        int[] sw = stairwell(i, j);
+        int x = i * CELL + 2 + (int) Math.floorMod(hash(i, j, 4), CELL - 16);
+        if (x <= sw[0] + 8 && x + 12 >= sw[0] - 1 && aisle <= sw[1] + 8 && aisle + 4 >= sw[1] - 2) return null;   // the stairwell's in the way
+        return new int[]{x, aisle, (int) Math.floorMod(hash(i, j, 5), FLOORS - 1)};
+    }
+
+    /** Whether the cell has a stairwell door back up to Level 0 (always at the start, else about one cell in four). */
+    public boolean hasStairDoor(int i, int j) {
+        return (i == 0 && j == 0) || unit(i, j, 6) < 0.25;
+    }
+
+    private void plan(int i, int j) {
+        int[] sw = stairwell(i, j);
+        reserved.add(new int[]{sw[0] - 2, sw[1] - 3, sw[0] + 9, sw[1] + 9, -1});
+        int[] r = ramp(i, j);
+        if (r != null) {
+            reserved.add(new int[]{r[0] - 2, r[1] - 1, r[0] + 13, r[1] + 4, r[2]});
+            reserved.add(new int[]{r[0] - 2, r[1] - 1, r[0] + 13, r[1] + 4, r[2] + 1});
+        }
+    }
+
+    private boolean isReserved(int x, int z, int f) {
+        for (int[] r : reserved)
+            if ((r[4] < 0 || r[4] == f) && x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3]) return true;
+        return false;
+    }
+
+    // ------------------------------------------------------------------ the slabs between floors
+
+    /** Slab n is under floor n (slab FLOORS is the roof); the bottom one's two thick. */
+    private void slab(int x0, int z0, int n) {
+        int y = floorY(n) - 1;
+        BlockState c = Level1Blocks.CONCRETE.defaultBlockState(), ceil = Level1Blocks.CEILING.defaultBlockState();
+        for (int x = x0; x < x0 + CELL; x++)
+            for (int z = z0; z < z0 + CELL; z++) {
+                set(x, y, z, n == 0 ? c : n == FLOORS ? ceil : c);
+                if (n == 0) set(x, y - 1, z, c);
+                if (n == FLOORS) set(x, y + 1, z, c);
+            }
+    }
+
+    // ------------------------------------------------------------------ one floor: pillars, lines, lights, what's overhead
+
+    private void floor(int i, int j, int f) {
+        int x0 = i * CELL, z0 = j * CELL, y = floorY(f), top = y + 4;
+        int style = pillarStyle(x0, z0), over = overhead(x0, z0);
+        BlockState line = Level1Blocks.FLOOR_LINE.defaultBlockState();
+        for (int x = x0; x < x0 + CELL; x++)
+            for (int z = z0; z < z0 + CELL; z++) {
+                int mx = Math.floorMod(x, 8), mz = Math.floorMod(z, ROW);
+                if (isPillar(x, z)) {
+                    for (int dy = 0; dy <= 4; dy++) {
+                        Block b = Level1Blocks.PILLAR;
+                        if (style == 1 && dy == 0) b = Level1Blocks.PILLAR_PAINTED;
+                        if (style == 1 && dy == 2) b = Level1Blocks.PILLAR_LETTERS.get(f);
+                        set(x, y + dy, z, b.defaultBlockState());
+                    }
+                    continue;
+                }
+                // the parking lines: across the bays (between the spaces), and a dashed line down the aisle
+                boolean bay = (mz >= 2 && mz <= 7) || mz >= 14;
+                if (bay && (mx == 4 || mx == 7)) set(x, y - 1, z, line.setValue(Level1Blocks.AxisCube.AXIS, Direction.Axis.Z));
+                else if (mz == 10 && Math.floorMod(x, 6) < 3) set(x, y - 1, z, line.setValue(Level1Blocks.AxisCube.AXIS, Direction.Axis.X));
+                // under the ceiling
+                if (isTubeSpot(x, z))
+                    set(x, top, z, Level1Blocks.TUBE.defaultBlockState().setValue(Level1Blocks.Tube.AXIS, Direction.Axis.X)
+                            .setValue(Level1Blocks.Tube.LIT, !deadTube(x, top, z)));
+                else if ((over & 1) != 0 && (mz == 7 || mz == 13) && mz == (Math.floorMod(j + f, 2) == 0 ? 7 : 13))
+                    set(x, top, z, Level1Blocks.DUCT.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.X));
+                else if ((over & 2) != 0 && mz == 12)
+                    set(x, top, z, Level1Blocks.SPRINKLER_PIPE.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.X));
+                else if ((over & 4) != 0 && mx == 6 && mz > 1)
+                    set(x, top, z, Level1Blocks.CABLE_TRAY.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.Z));
+            }
+    }
+
+    // ------------------------------------------------------------------ the stairwell and the ramp
+
+    private void carve(int i, int j) {
+        int[] sw = stairwell(i, j);
+        stairwell(sw[0], sw[1], hasStairDoor(i, j));
+        int[] r = ramp(i, j);
+        if (r != null) ramp(r[0], r[1], r[2]);
+    }
+
+    private BlockState wall(int x, int y, int z) {
+        double u = unit(x * 31 + y, z, 31);
+        return (u < 0.12 ? Level1Blocks.WALL_CRACKED : u < 0.2 ? Level1Blocks.WALL_CRACK2 : Level1Blocks.WALL).defaultBlockState();
+    }
+
+    private BlockState stair(Direction up) {
+        return Level1Blocks.CONCRETE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, up);
+    }
+
+    /**
+     * A switchback stairwell through every floor. {@code wx} is its west wall; inside it, the flight up
+     * is 2 wide (wx+1..wx+2) climbing south from z0, then a landing (z0+3..z0+5), then the flight back
+     * north (wx+4..wx+6) up into the floor above, with a wall (wx+3) between the flights. Its north side
+     * is open, on every floor. On its back, the steel door up to Level 0 (if it has one).
+     */
+    private void stairwell(int wx, int z0, boolean door) {
+        stairwells++;
+        stairwellSpots.add(new BlockPos(wx, floorY(0), z0));
+        BlockState air = Blocks.AIR.defaultBlockState(), conc = Level1Blocks.CONCRETE.defaultBlockState();
+        for (int f = 0; f < FLOORS; f++) {
+            int y = floorY(f);
+            for (int x = wx; x <= wx + 7; x++)                                   // clear it out (not the pillars by its door)
+                for (int z = z0 - 1; z <= z0 + 6; z++)
+                    if (z >= z0 || !isPillar(x, z))
+                        for (int dy = 0; dy <= 4; dy++) set(x, y + dy, z, air);
+            for (int dy = 0; dy <= 4; dy++) {                                    // the walls
+                for (int z = z0; z <= z0 + 6; z++) {
+                    set(wx, y + dy, z, wall(wx, y + dy, z));
+                    set(wx + 7, y + dy, z, wall(wx + 7, y + dy, z));
+                }
+                for (int x = wx; x <= wx + 7; x++) set(x, y + dy, z0 + 6, wall(x, y + dy, z0 + 6));
+                for (int z = z0; z <= z0 + 2; z++) set(wx + 3, y + dy, z, wall(wx + 3, y + dy, z));
+            }
+            set(wx + 2, y + 4, z0 - 1, Level1Blocks.TUBE.defaultBlockState().setValue(Level1Blocks.Tube.AXIS, Direction.Axis.X));
+            if (f == FLOORS - 1) continue;                                       // the top floor: only the way down
+            for (int k = 0; k < 3; k++)                                          // the flight up, south
+                for (int x = wx + 1; x <= wx + 2; x++) {
+                    set(x, y + k, z0 + k, stair(Direction.SOUTH));
+                    for (int d = 0; d < k; d++) set(x, y + d, z0 + k, conc);
+                }
+            for (int x = wx + 1; x <= wx + 6; x++)                               // the landing
+                for (int z = z0 + 3; z <= z0 + 5; z++)
+                    for (int dy = 0; dy <= 2; dy++) set(x, y + dy, z, conc);
+            for (int x = wx + 4; x <= wx + 6; x++) {                             // the flight up, north, into the floor above
+                set(x, y + 3, z0 + 2, stair(Direction.NORTH));
+                set(x, y + 4, z0 + 1, stair(Direction.NORTH));
+                set(x, y + 5, z0, stair(Direction.NORTH));
+                set(x, y + 5, z0 + 1, air);
+                set(x, y + 5, z0 + 2, air);
+            }
+            set(wx + 1, y + 4, z0, Level1Blocks.TUBE.defaultBlockState().setValue(Level1Blocks.Tube.AXIS, Direction.Axis.Z));
+        }
+        if (door) {                                                              // the door back up, on the back wall's outside, on every floor
+            for (int f = 0; f < FLOORS; f++) {
+                int y = floorY(f);
+                BlockPos d = new BlockPos(wx + 3, y, z0 + 7);
+                set(d.getX(), y, d.getZ(), Level1Blocks.STAIR_DOOR.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
+                set(d.getX(), y + 1, d.getZ(), air);
+                set(wx + 5, y + 3, z0 + 7, (glyphRegion(wx, z0) ? Level1Blocks.GLYPH_LEFT : Level1Blocks.EXIT_LEFT).defaultBlockState()
+                        .setValue(DecorBlock.FACING, Direction.SOUTH));
+                stairDoorSpots.add(d);
+                stairDoors++;
+            }
+        }
+        for (int f = 0; f < FLOORS; f++) {                                       // a locker or an outlet on the side walls, now and then
+            int y = floorY(f);
+            if (unit(wx, z0 + f, 7) < 0.4 && get(wx - 1, y, z0 + 3).isAir() && !isPillar(wx - 1, z0 + 3)) {
+                set(wx - 1, y, z0 + 3, Level1Blocks.LOCKER.defaultBlockState().setValue(DecorBlock.FACING, Direction.WEST));
+                lockerSpots.add(new BlockPos(wx - 1, y, z0 + 3));
+                lockers++;
+            }
+            if (unit(wx, z0 + f, 8) < 0.5 && get(wx + 8, y, z0 + 4).isAir() && !isPillar(wx + 8, z0 + 4)) {
+                set(wx + 8, y, z0 + 4, Level1Blocks.OUTLET.defaultBlockState().setValue(DecorBlock.FACING, Direction.EAST));
+                outletSpots.add(new BlockPos(wx + 8, y, z0 + 4));
+                outlets++;
+            }
+        }
+    }
+
+    /**
+     * A ramp up from floor f to the one above, climbing east along an aisle: 4 wide, 12 long, a half
+     * block a step (slabs and blocks), solid underneath; the floor above opened over it, with a curb round
+     * the opening.
+     */
+    private void ramp(int x0, int z0, int f) {
+        ramps++;
+        int y = floorY(f), yu = floorY(f + 1);
+        rampSpots.add(new BlockPos(x0, y, z0));
+        BlockState conc = Level1Blocks.CONCRETE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        BlockState slab = Level1Blocks.CONCRETE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+        for (int k = 0; k < 12; k++)
+            for (int z = z0; z < z0 + 4; z++) {
+                int x = x0 + k, h = k / 2;                                         // rises half a block a step
+                for (int dy = 0; dy < 5; dy++) set(x, y + dy, z, air);
+                for (int d = 0; d < h; d++) set(x, y + d, z, conc);
+                set(x, y + h, z, k % 2 == 0 ? slab : conc);
+                if (k >= 2 && k <= 9) set(x, yu - 1, z, air);                     // the floor above, opened over it
+            }
+        for (int k = 1; k <= 10; k++) {                                            // a curb round the opening, up there
+            set(x0 + k, yu, z0 - 1, conc);
+            set(x0 + k, yu, z0 + 4, conc);
+        }
+        for (int z = z0; z < z0 + 4; z++) set(x0 + 1, yu, z, conc);
+        for (int k = 6; k < 10; k++) {                                             // and a low rail along the ramp's high sides
+            int h = k / 2;
+            for (int z : new int[]{z0 - 1, z0 + 4})
+                if (get(x0 + k, y + h + 1, z).isAir()) set(x0 + k, y + h + 1, z, slab);
+        }
+    }
+
+    // ------------------------------------------------------------------ walls, doors, signs, outlets, lockers, puddles, cars
+
+    private void clutter(int i, int j, int f) {
+        int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
+        // a wall across the floor on the cell's west edge (a pillar column), now and then, with gaps to get through
+        if (unit(i * 4 + f, j, 9) < 0.3) {
+            walls++;
+            int x = x0;
+            for (int z = z0; z < z0 + CELL; z++) {
+                int mz = Math.floorMod(z, ROW);
+                if (isReserved(x, z, f) || (mz >= 8 && mz <= 13 && unit(x, z / ROW + f, 10) < 0.7)) continue;
+                for (int dy = 0; dy <= 4; dy++) set(x, y + dy, z, isPillar(x, z) ? get(x, y + dy, z) : wall(x, y + dy, z));
+            }
+            for (int z = z0 + 1; z < z0 + CELL - 1; z++) {                    // what's on it, on its east face
+                int mz = Math.floorMod(z, ROW);
+                if (!isWall(x, y, z) || isPillar(x, z) || isReserved(x + 1, z, f) || !get(x + 1, y, z).isAir()) continue;
+                double u = unit(x + f * 97, z, 14);
+                Direction face = Direction.EAST;
+                if (u < 0.05) {
+                    set(x + 1, y, z, Level1Blocks.DOOR.defaultBlockState().setValue(DecorBlock.FACING, face));
+                } else if (u < 0.09 && mz >= 2 && mz <= 7) {
+                    set(x + 1, y, z, Level1Blocks.LOCKER.defaultBlockState().setValue(DecorBlock.FACING, face));
+                    lockerSpots.add(new BlockPos(x + 1, y, z));
+                    lockers++;
+                } else if (u < 0.16) {
+                    set(x + 1, y, z, Level1Blocks.OUTLET.defaultBlockState().setValue(DecorBlock.FACING, face));
+                    outletSpots.add(new BlockPos(x + 1, y, z));
+                    outlets++;
+                }
+                if (unit(x + f * 31, z, 15) < 0.08) sign(x + 1, y + 3, z, face);
+            }
+        }
+        // signs on the pillars, facing the aisles: arrows to exits that aren't there
+        for (int x = x0; x < x0 + CELL; x += 8)
+            for (int z = z0; z < z0 + CELL; z++) {
+                int mz = Math.floorMod(z, ROW);
+                if (mz != 1 || !isPillar(x, z) || isReserved(x, z + 1, f)) continue;
+                double u = unit(x, z + f * 1000, 16);
+                if (u < 0.22 && get(x, y + 3, z + 1).isAir()) sign(x + (u < 0.11 ? 0 : 1), y + 3, z + 1, Direction.SOUTH);
+                else if (u < 0.45 && get(x + 1, y, z + 1).isAir()) {
+                    set(x + 1, y, z + 1, Level1Blocks.OUTLET.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
+                    outletSpots.add(new BlockPos(x + 1, y, z + 1));
+                    outlets++;
+                }
+            }
+        // puddles: under the leaking pipes, and wherever the floor dips
+        for (int x = x0; x < x0 + CELL; x++)
+            for (int z = z0; z < z0 + CELL; z++) {
+                if (isReserved(x, z, f) || isPillar(x, z) || !get(x, y, z).isAir() || get(x, y - 1, z).isAir()) continue;
+                double blob = blob(x, z, f);
+                if (blob > 0.62) {
+                    set(x, y, z, Level1Blocks.PUDDLE.defaultBlockState());
+                    puddles++;
+                }
+            }
+        // the cars: in the bays, now and then; one in a while left skewed across the aisle, as if it crashed and was left
+        for (int x = x0; x < x0 + CELL; x++)
+            for (int z = z0; z < z0 + CELL; z++) {
+                int mx = Math.floorMod(x, 8), mz = Math.floorMod(z, ROW);
+                if (mx != 2 && mx != 5) continue;
+                if (mz == 3 && unit(x, z * 4 + f, 17) < 0.07) car(x, y, z, Direction.NORTH, f);
+                else if (mz == 18 && unit(x, z * 4 + f, 18) < 0.07) car(x + 1, y, z, Direction.SOUTH, f);
+                else if (mz == 9 && mx == 2 && unit(x, z * 4 + f, 19) < 0.015) car(x, y, z, unit(x, z, 20) < 0.5 ? Direction.EAST : Direction.WEST, f);
+            }
+    }
+
+    private boolean isWall(int x, int y, int z) {
+        BlockState s = get(x, y, z);
+        return s.is(Level1Blocks.WALL) || s.is(Level1Blocks.WALL_CRACKED) || s.is(Level1Blocks.WALL_CRACK2);
+    }
+
+    private void sign(int x, int y, int z, Direction face) {
+        boolean g = glyphRegion(x, z), left = unit(x, z * 3 + y, 22) < 0.5;
+        Block b = g ? (left ? Level1Blocks.GLYPH_LEFT : Level1Blocks.GLYPH_RIGHT) : (left ? Level1Blocks.EXIT_LEFT : Level1Blocks.EXIT_RIGHT);
+        set(x, y, z, b.defaultBlockState().setValue(DecorBlock.FACING, face));
+        signs++;
+    }
+
+    /** Smooth-ish noise, 0..1, for where the puddles lie: bigger under the sprinkler pipes' row. */
+    private double blob(int x, int z, int f) {
+        double v = 0;
+        int gx = Math.floorDiv(x, 5), gz = Math.floorDiv(z, 5);
+        double fx = Math.floorMod(x, 5) / 5.0, fz = Math.floorMod(z, 5) / 5.0;
+        double a = unit(gx, gz * 7 + f, 23), b = unit(gx + 1, gz * 7 + f, 23), c = unit(gx, (gz + 1) * 7 + f, 23), d = unit(gx + 1, (gz + 1) * 7 + f, 23);
+        v = (a * (1 - fx) + b * fx) * (1 - fz) + (c * (1 - fx) + d * fx) * fz;
+        int mz = Math.floorMod(z, ROW);
+        if ((overhead(x, z) & 2) != 0 && mz >= 11 && mz <= 13) v += 0.12;
+        return v + unit(x, z + f * 977, 24) * 0.08;
+    }
+
+    private void car(int x, int y, int z, Direction facing, int f) {
+        Block b = Level1Blocks.CARS.get((int) Math.floorMod(hash(x, z, 25 + f), 4));
+        VehicleBlock v = (VehicleBlock) b;
+        Direction right = facing.getClockWise(), back = facing.getOpposite();
+        for (int jj = 0; jj < v.length; jj++)
+            for (int ii = 0; ii < v.width; ii++) {
+                BlockPos q = new BlockPos(x, y, z).relative(right, ii).relative(back, jj);
+                if (isReserved(q.getX(), q.getZ(), f) || isPillar(q.getX(), q.getZ())) return;
+                BlockState s = get(q.getX(), y, q.getZ());
+                if (!s.isAir() && !s.is(Level1Blocks.PUDDLE)) return;
+                if (!get(q.getX(), y + 1, q.getZ()).isAir()) return;
+            }
+        VehicleBlock.place(level, new BlockPos(x, y, z), facing, v, FLAGS);
+        carSpots.add(new BlockPos(x, y, z));
+        cars++;
+    }
+}

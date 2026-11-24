@@ -1,0 +1,358 @@
+package net.lal.backrooms.test;
+
+import java.nio.file.Path;
+import java.util.Locale;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+import net.lal.backrooms.BackroomsDims;
+import net.lal.backrooms.BackroomsGenerator;
+import net.lal.backrooms.Level0Basement;
+import net.lal.backrooms.level1.Level1;
+import net.lal.backrooms.level1.Level1Blocks;
+import net.lal.backrooms.level1.Level1Builder;
+import net.lal.backrooms.level1.Level1Items;
+import net.lal.backrooms.level1.Thirst;
+import net.lal.backrooms.level1.client.Level1Client;
+import net.lal.backrooms.level94.DecorBlock;
+import net.lal.backrooms.lights.Lights;
+import net.lal.backrooms.sanity.Sanity;
+import net.lal.backrooms.sanity.SanityItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Level 1: the stairwell down from Level 0 and its steel door; the garage (floors, pillars lettered by
+ * floor, tubes, ducts and pipes, puddles, dead cars, stairwells, ramps, walls with doors, signs,
+ * outlets and lockers); the heat, the fog and the blackouts; thirst; the outlets charging a
+ * flashlight, scrap off the cars, the crowbar on a locker, puddle water and Hydrolitis; and back up.
+ */
+public class Level1ClientTest implements FabricClientGameTest {
+    private static final int W = 854, H = 480;
+
+    @Override
+    public void runTest(ClientGameTestContext ctx) {
+        Sanity.paused = true;
+        Thirst.paused = true;
+        Level1.noEvents = true;
+        net.lal.backrooms.Level0Dimension.paused = true;
+        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
+
+        try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
+            sp.getConnection().waitForChunksRender();
+            TestServerContext server = sp.getServer();
+            server.runCommand("gamerule doMobSpawning false");
+            server.runCommand("effect give @p resistance 99999 255 true");
+            server.runCommand("effect give @p saturation 99999 5 true");
+
+            // 1. a Level 0 section with the stairwell down, and the door at its foot
+            Level0Basement.forceLevel1 = true;
+            BackroomsGenerator.Layout L;
+            try {
+                L = server.computeOnServer(s -> BackroomsGenerator.generate(L0(s), new BlockPos(1400, 60, 1400), RandomSource.create(11), false));
+            } finally {
+                Level0Basement.forceLevel1 = false;
+            }
+            check(L.level1Door != null, "no stairwell down to Level 1 in the section");
+            BlockPos door0 = L.level1Door;
+            Direction out0 = server.computeOnServer(s -> L0(s).getBlockState(door0).getValue(DecorBlock.FACING));
+            check(server.computeOnServer(s -> L0(s).getBlockState(door0).is(Level1Blocks.STAIR_DOOR)), "no steel door at the foot of the stairs");
+            System.out.printf(Locale.ROOT, "[l1-test] Level 0 stairwell door at %s facing %s%n", door0.toShortString(), out0);
+            // photos: from the top of the stairs, looking down; and the door at the foot
+            BlockPos top = door0.relative(out0, 3 + Level0Basement.DEPTH).above(Level0Basement.DEPTH);
+            tpLook(server, "backrooms:level0", Vec3.atBottomCenterOf(top.relative(out0, 2)), Vec3.atCenterOf(door0));
+            shot(ctx, sp, "l1_level0_stairs_down");
+            tpLook(server, "backrooms:level0", Vec3.atBottomCenterOf(door0.relative(out0, 3)), Vec3.atCenterOf(door0).add(0, 0.5, 0));
+            shot(ctx, sp, "l1_level0_stair_door");
+
+            // 2. through it: Level 1, by the first stairwell's door
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                L0(s).getBlockState(door0).useWithoutItem(L0(s), p, new BlockHitResult(Vec3.atCenterOf(door0), out0, door0, false));
+                check(p.level().dimension() == Level1.KEY, "the door didn't go to Level 1: " + p.level().dimension());
+            });
+            ctx.waitTicks(40);
+            sp.getConnection().waitForChunksRender();
+            shot(ctx, sp, "l1_arrival");
+            Level1.pauseBuilding = true;
+            Level1Builder b = server.computeOnServer(s -> {
+                ServerLevel L1 = L1(s);
+                long t0 = System.nanoTime();
+                Level1Builder t = Level1.buildAround(L1, 0, 0, 2);
+                System.out.printf(Locale.ROOT, "[l1-test] built %d cells in %.1f s: %d stairwells, %d ramps, %d cars, %d walls, %d lockers, %d stair doors, "
+                                + "%d puddles, %d outlets, %d signs%n", t.cellsBuilt, (System.nanoTime() - t0) / 1e9, t.stairwells, t.ramps, t.cars, t.walls, t.lockers,
+                        t.stairDoors, t.puddles, t.outlets, t.signs);
+                check(Level1.Data.get(L1).cellCount() >= 25, "only " + Level1.Data.get(L1).cellCount() + " cells");
+                check(t.stairwells >= 25, "only " + t.stairwells + " stairwells");
+                check(t.ramps >= 2, "only " + t.ramps + " ramps");
+                check(t.cars >= 6, "only " + t.cars + " cars");
+                check(t.lockers >= 4, "only " + t.lockers + " lockers");
+                check(t.stairDoors >= 4, "only " + t.stairDoors + " stairwell doors back up");
+                check(t.puddles >= 200, "only " + t.puddles + " puddle blocks");
+                check(t.outlets >= 20, "only " + t.outlets + " outlets");
+                check(t.signs >= 10, "only " + t.signs + " signs");
+                // every floor's pillars are where they should be, and lettered ones carry their floor's letter
+                for (int f = 0; f < Level1Builder.FLOORS; f++) {
+                    BlockState pil = L1.getBlockState(new BlockPos(8, Level1Builder.floorY(f) + 2, 0));
+                    check(pil.is(Level1Blocks.PILLAR) || pil.is(Level1Blocks.PILLAR_LETTERS.get(f)) || pil.getBlock() == Level1Blocks.WALL
+                            || pil.is(Level1Blocks.WALL_CRACKED) || pil.is(Level1Blocks.WALL_CRACK2), "floor " + f + ": no pillar at 8,0 but " + pil);
+                }
+                return t;
+            });
+            check(server.computeOnServer(s -> player(s).getY()) >= Level1Builder.floorY(0), "arrived below the bottom floor");
+
+            // 3. photos round the garage
+            BlockPos sw = server.computeOnServer(s -> b.stairwellSpots.getFirst());
+            int y0 = Level1Builder.floorY(1);
+            view(ctx, sp, server, new Vec3(-20.5, y0, 9.5), new Vec3(30, y0 + 1.5, 11), "l1_aisle");
+            view(ctx, sp, server, new Vec3(-40.5, y0, 3.5), new Vec3(10, y0 + 2, 25), "l1_bays");
+            view(ctx, sp, server, new Vec3(4.5, y0 + 1, 7.5), new Vec3(8.5, y0 + 2.5, 1.0), "l1_pillar_letter");
+            for (int f = 0; f < Level1Builder.FLOORS; f += 3)
+                view(ctx, sp, server, new Vec3(-12.5, Level1Builder.floorY(f), 30.5), new Vec3(20, Level1Builder.floorY(f) + 1.5, -10), "l1_floor_" + "ABCD".charAt(f));
+            for (int k = 0; k < Math.min(3, b.carSpots.size()); k++) {
+                BlockPos c = b.carSpots.get(k);
+                BlockState st = server.computeOnServer(s -> L1(s).getBlockState(c));
+                Direction f = st.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING);
+                Vec3 eye = Vec3.atBottomCenterOf(c.relative(f, 4).relative(f.getClockWise(), 3));
+                view(ctx, sp, server, eye, Vec3.atCenterOf(c.relative(f.getOpposite(), 1)), "l1_car_" + k);
+            }
+            BlockPos swd = sw;
+            view(ctx, sp, server, new Vec3(swd.getX() + 2.5, Level1Builder.floorY(1), swd.getZ() - 5.5),
+                    new Vec3(swd.getX() + 3.5, Level1Builder.floorY(1) + 1.5, swd.getZ() + 3), "l1_stairwell");
+            view(ctx, sp, server, new Vec3(swd.getX() + 1.5, Level1Builder.floorY(1) + 1, swd.getZ() + 1.5),
+                    new Vec3(swd.getX() + 1.5, Level1Builder.floorY(1) + 3, swd.getZ() + 4), "l1_stairwell_inside");
+            if (!b.rampSpots.isEmpty()) {
+                BlockPos r = b.rampSpots.getFirst();
+                view(ctx, sp, server, new Vec3(r.getX() - 7.5, r.getY(), r.getZ() + 2), new Vec3(r.getX() + 12, r.getY() + 4, r.getZ() + 2), "l1_ramp");
+            }
+            if (!b.stairDoorSpots.isEmpty()) {
+                BlockPos d = b.stairDoorSpots.get(1 % b.stairDoorSpots.size());
+                view(ctx, sp, server, new Vec3(d.getX() + 0.5, d.getY(), d.getZ() + 5.5), Vec3.atCenterOf(d).add(0, 0.5, 0), "l1_stair_door");
+            }
+            BlockPos locker = b.lockerSpots.getFirst();
+            Direction lf = server.computeOnServer(s -> L1(s).getBlockState(locker).getValue(DecorBlock.FACING));
+            view(ctx, sp, server, Vec3.atBottomCenterOf(locker.relative(lf, 3)), Vec3.atCenterOf(locker).add(0, 0.4, 0), "l1_locker");
+            BlockPos outlet = b.outletSpots.getFirst();
+            Direction of = server.computeOnServer(s -> L1(s).getBlockState(outlet).getValue(DecorBlock.FACING));
+            view(ctx, sp, server, Vec3.atBottomCenterOf(outlet.relative(of, 2)).add(0, -1, 0), Vec3.atCenterOf(outlet), "l1_outlet");
+            BlockPos puddle = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(-40, y0, -40, 40, y0, 40))
+                    if (L1(s).getBlockState(q).is(Level1Blocks.PUDDLE) && L1(s).getBlockState(q.east()).is(Level1Blocks.PUDDLE)
+                            && L1(s).getBlockState(q.south()).is(Level1Blocks.PUDDLE)) return q.immutable();
+                return null;
+            });
+            check(puddle != null, "no puddles on floor B");
+            view(ctx, sp, server, Vec3.atBottomCenterOf(puddle).add(-4, 0, -4), Vec3.atBottomCenterOf(puddle), "l1_puddles");
+            // a walk down the aisle, for a GIF
+            for (int i = 0; i < 24; i++)
+                view(ctx, sp, server, new Vec3(-40.5 + i * 1.5, y0, 10.5), new Vec3(0 + i * 1.5 + 20, y0 + 1.6, 10.5), String.format(Locale.ROOT, "l1_walk_%02d", i));
+
+            // 4. the blackout
+            Vec3 bv = new Vec3(-20.5, y0, 9.5), bl = new Vec3(30, y0 + 1.5, 11);
+            server.runOnServer(s -> Level1.startBlackout(L1(s), 400));
+            ctx.waitTicks(10);
+            String dbg = server.computeOnServer(s -> Level1.debug(L1(s)));
+            System.out.println("[l1-test] blackout: " + dbg);
+            check(server.computeOnServer(s -> Level1.blackout()), "no blackout");
+            int lit = server.computeOnServer(s -> litTubes(L1(s), player(s).blockPosition(), 24));
+            check(lit == 0, lit + " tubes still lit in the blackout");
+            view(ctx, sp, server, bv, bl, "l1_blackout");
+            check(Level1Client.blackout(), "the client didn't hear about the blackout");
+            server.runOnServer(s -> Level1.endBlackout(L1(s)));
+            ctx.waitTicks(10);
+            int relit = server.computeOnServer(s -> litTubes(L1(s), player(s).blockPosition(), 24));
+            check(relit > 10, "only " + relit + " tubes back on after the blackout");
+            view(ctx, sp, server, bv, bl, "l1_after_blackout");
+
+            // 5. thirst, the heat and the fog
+            server.runCommand("gamemode survival");
+            server.runOnServer(s -> Thirst.set(player(s), 70));
+            server.runOnServer(s -> Level1.startHeat(L1(s), 1200));
+            ctx.waitTicks(330);
+            float temp = server.computeOnServer(s -> Level1.temperature(L1(s).getGameTime()));
+            check(temp > 48, "the heat spike only got to " + temp);
+            check(Level1Client.last().temperature() > 46, "the client thinks it's " + Level1Client.last().temperature());
+            float hot = Thirst.rate(temp, 0), cool = Thirst.rate(Level1.COOL, 0), foggy = Thirst.rate(Level1.COOL, 1);
+            check(hot > cool * 2.5f && foggy > cool * 1.9f, "thirst rates: cool " + cool + " hot " + hot + " fog " + foggy);
+            Thirst.paused = false;
+            float t0 = server.computeOnServer(s -> Thirst.get(player(s)));
+            ctx.waitTicks(200);
+            float t1 = server.computeOnServer(s -> Thirst.get(player(s)));
+            System.out.printf(Locale.ROOT, "[l1-test] heat %.1f: thirst %.2f -> %.2f in 10 s%n", temp, t0, t1);
+            check(t1 < t0 - 1.5f, "thirst barely dropped in the heat: " + t0 + " -> " + t1);
+            view(ctx, sp, server, bv, bl, "l1_heat");
+            server.runOnServer(s -> Level1.startFog(L1(s), 1200));
+            ctx.waitTicks(220);
+            view(ctx, sp, server, bv, bl, "l1_fog");
+            check(Level1Client.last().fog() > 0.9f, "the client's fog is " + Level1Client.last().fog());
+            server.runOnServer(s -> Level1.clear());
+            Thirst.paused = true;
+            // drinking
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                Thirst.set(p, 30);
+                new ItemStack(SanityItems.ALMOND_WATER).finishUsingItem(L1(s), p);
+                check(Math.abs(Thirst.get(p) - 70) < 0.5f, "Almond Water left thirst at " + Thirst.get(p));
+            });
+            // empty: slow, and then it hurts
+            Thirst.paused = false;
+            server.runOnServer(s -> Thirst.set(player(s), 0));
+            server.runCommand("effect clear @p resistance");
+            float hp0 = server.computeOnServer(s -> player(s).getHealth());
+            ctx.waitTicks(220);
+            boolean slow = server.computeOnServer(s -> player(s).hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS));
+            float hp1 = server.computeOnServer(s -> player(s).getHealth());
+            check(slow, "not slowed with no thirst left");
+            check(hp1 < hp0, "no damage with no thirst left: " + hp0 + " -> " + hp1);
+            Thirst.paused = true;
+            server.runCommand("effect give @p resistance 99999 255 true");
+            server.runCommand("effect give @p instant_health 1 5 true");
+            server.runOnServer(s -> Thirst.set(player(s), 80));
+
+            // 6. puddle water: a bottle from a puddle, and drinking it
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE));
+                L1(s).getBlockState(puddle).useItemOn(p.getMainHandItem(), L1(s), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(puddle), Direction.UP, puddle, false));
+                check(p.getMainHandItem().is(Level1Items.PUDDLE_WATER), "no puddle water from the puddle: " + p.getMainHandItem());
+                Thirst.set(p, 50);
+                Sanity.set(p, 80);
+                p.getMainHandItem().finishUsingItem(L1(s), p);
+                check(Math.abs(Thirst.get(p) - 75) < 0.5f, "puddle water left thirst at " + Thirst.get(p));
+                check(p.hasEffect(Level1Items.HYDROLITIS), "no Hydrolitis from puddle water");
+                check(p.hasEffect(net.minecraft.world.effect.MobEffects.NAUSEA) && p.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "no nausea and poison from puddle water");
+                check(Sanity.get(p) <= 70.5f, "puddle water didn't hurt sanity: " + Sanity.get(p));
+                p.removeAllEffects();
+            });
+            server.runCommand("effect give @p resistance 99999 255 true");
+
+            // 7. an outlet charges a flashlight
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                ItemStack fl = new ItemStack(Lights.FLASHLIGHT);
+                fl.setDamageValue(fl.getMaxDamage() - 5);
+                p.setItemInHand(InteractionHand.MAIN_HAND, fl);
+                L1(s).getBlockState(outlet).useItemOn(fl, L1(s), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(outlet), of, outlet, false));
+                check(p.getMainHandItem().getDamageValue() == 0, "the outlet didn't charge the flashlight: " + p.getMainHandItem().getDamageValue());
+            });
+
+            // 8. scrap off a car, by hand and with a crowbar; a crowbar on a locker
+            BlockPos car = b.carSpots.getFirst();
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                p.getInventory().clearContent();
+                p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                BlockState cs = L1(s).getBlockState(car);
+                cs.useWithoutItem(L1(s), p, new BlockHitResult(Vec3.atCenterOf(car), Direction.UP, car, false));
+                check(p.getInventory().countItem(Level1Items.SCRAP_ALLOY) == 1, "no scrap by hand: " + p.getInventory().countItem(Level1Items.SCRAP_ALLOY));
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Level1Items.CROWBAR));
+                cs.useItemOn(p.getMainHandItem(), L1(s), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(car), Direction.UP, car, false));
+                check(p.getInventory().countItem(Level1Items.SCRAP_ALLOY) == 3, "the crowbar didn't get two more: " + p.getInventory().countItem(Level1Items.SCRAP_ALLOY));
+                cs.useItemOn(p.getMainHandItem(), L1(s), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(car), Direction.UP, car, false));
+                check(p.getInventory().countItem(Level1Items.SCRAP_ALLOY) == 3, "more than three off one car");
+                check(p.getMainHandItem().getDamageValue() == 1, "the crowbar didn't wear: " + p.getMainHandItem().getDamageValue());
+                // the crowbar on a locker
+                BlockState ls = L1(s).getBlockState(locker);
+                ls.useWithoutItem(L1(s), p, new BlockHitResult(Vec3.atCenterOf(locker), lf, locker, false));
+                check(!L1(s).getBlockState(locker).getValue(Level1Blocks.Locker.OPENED), "opened without a crowbar");
+                int before = p.getInventory().countItem(SanityItems.ALMOND_WATER);
+                ls.useItemOn(p.getMainHandItem(), L1(s), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(locker), lf, locker, false));
+                check(L1(s).getBlockState(locker).getValue(Level1Blocks.Locker.OPENED), "the crowbar didn't open the locker");
+                check(p.getInventory().countItem(SanityItems.ALMOND_WATER) > before, "nothing in the locker");
+                // the recipes
+                var rm = s.getRecipeManager();
+                check(rm.byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", "crowbar"))).isPresent(), "no crowbar recipe");
+                check(rm.byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", "alloy_pipe"))).isPresent(), "no alloy pipe recipe");
+                p.getInventory().clearContent();
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Level1Items.CROWBAR));
+                p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Level1Items.SCRAP_ALLOY, 3));
+            });
+            view(ctx, sp, server, Vec3.atBottomCenterOf(locker.relative(lf, 3)), Vec3.atCenterOf(locker).add(0, 0.4, 0), "l1_locker_opened");
+            // the HUD: thirst and the thermometer, in survival
+            server.runOnServer(s -> Thirst.set(player(s), 42));
+            view(ctx, sp, server, bv, bl, "l1_hud");
+
+            // 9. back up through a stairwell door
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                BlockPos d = b.stairDoorSpots.getFirst();
+                L1(s).getBlockState(d).useWithoutItem(L1(s), p, new BlockHitResult(Vec3.atCenterOf(d), Direction.SOUTH, d, false));
+                check(p.level().dimension() == BackroomsDims.LEVEL0, "the stairwell door didn't go back to Level 0: " + p.level().dimension());
+                check(p.blockPosition().distManhattan(door0.relative(out0)) <= 2, "came back up somewhere else: " + p.blockPosition().toShortString());
+            });
+            ctx.waitTicks(20);
+            System.out.println("[l1-test] all good");
+        } finally {
+            Sanity.paused = false;
+            Thirst.paused = false;
+            Level1.noEvents = false;
+            Level1.pauseBuilding = false;
+            net.lal.backrooms.Level0Dimension.paused = false;
+            net.lal.backrooms.client.MomoJumpscare.paused = false;
+        }
+    }
+
+    private static int litTubes(ServerLevel L, BlockPos c, int r) {
+        int n = 0;
+        for (BlockPos q : BlockPos.betweenClosed(c.getX() - r, Level1Builder.floorY(0), c.getZ() - r, c.getX() + r, Level1Builder.floorY(Level1Builder.FLOORS - 1) + 4, c.getZ() + r))
+            if (Level1Builder.isTubeSpot(q.getX(), q.getZ())) {
+                BlockState s = L.getBlockState(q);
+                if (s.is(Level1Blocks.TUBE) && s.getValue(Level1Blocks.Tube.LIT)) n++;
+            }
+        return n;
+    }
+
+    private static void view(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, Vec3 eye, Vec3 at, String name) {
+        tpLook(server, "backrooms:level1", eye, at);
+        shot(ctx, sp, name);
+    }
+
+    private static void tpLook(TestServerContext server, String dim, Vec3 eye, Vec3 at) {
+        double dx = at.x - eye.x, dy = at.y - (eye.y + 1.62), dz = at.z - eye.z;
+        float yaw = (float) (Math.toDegrees(Math.atan2(-dx, dz)));
+        float pitch = (float) (-Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz))));
+        server.runCommand(String.format(Locale.ROOT, "execute in %s run tp @p %.2f %.2f %.2f %.1f %.1f", dim, eye.x, eye.y, eye.z, yaw, pitch));
+    }
+
+    private static void shot(ClientGameTestContext ctx, TestSingleplayerContext sp, String name) {
+        ctx.waitTicks(20);
+        try {
+            sp.getConnection().waitForChunksRender();
+        } catch (AssertionError e) {
+            ctx.waitTicks(40);
+        }
+        ctx.takeScreenshot(TestScreenshotOptions.of(name).withSize(W, H).disableCounterPrefix().withDestinationDir(Path.of("screenshots/l1")));
+    }
+
+    private static ServerPlayer player(MinecraftServer s) {
+        return s.getPlayerList().getPlayers().getFirst();
+    }
+
+    private static ServerLevel L0(MinecraftServer s) {
+        return s.getLevel(BackroomsDims.LEVEL0);
+    }
+
+    private static ServerLevel L1(MinecraftServer s) {
+        return s.getLevel(Level1.KEY);
+    }
+
+    private static void check(boolean ok, String msg) {
+        if (!ok) throw new AssertionError(msg);
+    }
+}

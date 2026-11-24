@@ -1,0 +1,21 @@
+package net.lal.backrooms.level1;
+
+import net.lal.backrooms.BackroomsMod;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+
+/** Level 1's state, for one player, twice a second: their thirst, the temperature, how thick the fog is (0-1), and whether the lights are out. */
+public record Level1Payload(float thirst, float temperature, float fog, boolean blackout) implements CustomPacketPayload {
+    public static final Type<Level1Payload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, Level1Payload> CODEC = StreamCodec.composite(
+            ByteBufCodecs.FLOAT, Level1Payload::thirst, ByteBufCodecs.FLOAT, Level1Payload::temperature, ByteBufCodecs.FLOAT, Level1Payload::fog,
+            ByteBufCodecs.BOOL, Level1Payload::blackout, Level1Payload::new);
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+}

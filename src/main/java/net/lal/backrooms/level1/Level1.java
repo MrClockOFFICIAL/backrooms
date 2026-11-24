@@ -1,0 +1,441 @@
+package net.lal.backrooms.level1;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import com.mojang.serialization.Codec;
+
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.lal.backrooms.BackroomsDims;
+import net.lal.backrooms.BackroomsMod;
+import net.lal.backrooms.Level0Dimension;
+import net.lal.backrooms.LevelSounds;
+import net.lal.backrooms.level94.DecorBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+
+/**
+ * Level 1: an endless concrete parking garage, a few floors deep, reached down a stairwell found (rarely)
+ * in Level 0's basement-less sections, through a steel door at its foot. It's warm down here (27
+ * degrees), and now and then the heat spikes to 50; the puddles steam off into a thick grey fog; and
+ * every few minutes the power goes and the tubes die, all at once, for half a minute or so. You get
+ * thirsty ({@link Thirst}). The stairwells' doors back up to Level 0 are on their back walls, here and
+ * there. The garage is built a cell at a time around wherever anyone is ({@link Level1Builder}).
+ */
+public final class Level1 {
+    public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1"));
+    /** "dimension|x|y|z|yaw": where you came down from, to go back to. */
+    public static final AttachmentType<String> CAME_FROM = AttachmentRegistry.create(
+            Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1_came_from"), b -> b.persistent(Codec.STRING));
+    public static final float COOL = 27, HOT = 50;
+    /** Scrap Alloy a car gives before it's stripped. */
+    public static final int SCRAP_PER_CAR = 3;
+    public static final int BUILD_RADIUS = 2;
+    /** Test hooks. */
+    public static volatile boolean noEvents, pauseBuilding;
+
+    private static Level1Builder building;
+    private static long nextFog = -1, fogStart, fogEnd, nextHeat = -1, heatStart, heatEnd, nextBlackout = -1, blackoutEnd;
+    private static boolean blackout;
+    /** The tubes the blackout has put out, to light again after; and ones in chunks that weren't loaded when it ended. */
+    private static final Set<Long> darkened = new HashSet<>(), relight = new HashSet<>();
+    /** Test hook: how many blackouts, heat spikes and fogs there've been. */
+    public static int blackouts, heatSpikes, fogs;
+    /** The client's last idea of the heat, for the puddles' steam (set by the client, read by the puddles there). */
+    public static volatile float clientHeat = COOL, clientFog;
+
+    private Level1() {}
+
+    public static void init() {
+        PayloadTypeRegistry.clientboundPlay().register(Level1Payload.TYPE, Level1Payload.CODEC);
+        Level1Blocks.init();
+        Level1Items.init();
+    }
+
+    public static ServerLevel level(MinecraftServer server) {
+        return server.getLevel(KEY);
+    }
+
+    public static Level1Builder builder(ServerLevel L) {
+        if (building == null || building.level() != L) building = new Level1Builder(L, L.getSeed() ^ 0x1L);
+        return building;
+    }
+
+    /** Test hook: builds every cell within this many cells of (x, z) now. */
+    public static Level1Builder buildAround(ServerLevel L, int x, int z, int radius) {
+        Level1Builder b = builder(L);
+        Data d = Data.get(L);
+        int ci = Level1Builder.cellOf(x), cj = Level1Builder.cellOf(z);
+        for (int i = ci - radius; i <= ci + radius; i++)
+            for (int j = cj - radius; j <= cj + radius; j++)
+                if (!d.hasCell(i, j)) {
+                    b.buildCell(i, j);
+                    d.addCell(i, j);
+                }
+        return b;
+    }
+
+    private static int[] nextCell(ServerLevel L, Data d) {
+        int[] best = null;
+        double bd = Double.MAX_VALUE;
+        for (ServerPlayer p : L.players()) {
+            int ci = Level1Builder.cellOf(p.getX()), cj = Level1Builder.cellOf(p.getZ());
+            for (int i = ci - BUILD_RADIUS; i <= ci + BUILD_RADIUS; i++)
+                for (int j = cj - BUILD_RADIUS; j <= cj + BUILD_RADIUS; j++) {
+                    if (d.hasCell(i, j)) continue;
+                    double dx = (i + 0.5) * Level1Builder.CELL - p.getX(), dz = (j + 0.5) * Level1Builder.CELL - p.getZ();
+                    double dist = dx * dx + dz * dz;
+                    if (dist < bd) { bd = dist; best = new int[]{i, j}; }
+                }
+        }
+        return best;
+    }
+
+    // ------------------------------------------------------------------ getting there and back
+
+    /** The steel stairwell door: down into Level 1 from anywhere else; back up, from Level 1. */
+    public static void useDoor(ServerLevel level, ServerPlayer player, BlockPos door, BlockState state) {
+        if (level.dimension() == KEY) {
+            leave(player);
+            return;
+        }
+        Direction out = state.getValue(DecorBlock.FACING);
+        BlockPos front = door.relative(out);
+        player.setAttached(CAME_FROM, level.dimension().identifier() + "|" + front.getX() + "|" + front.getY() + "|" + front.getZ() + "|" + (int) out.toYRot());
+        enter(player);
+    }
+
+    /** Where you come out: in front of one of the first stairwell's doors, on any floor. */
+    public static BlockPos arrival(ServerLevel L, int floor) {
+        int[] sw = builder(L).stairwell(0, 0);
+        return new BlockPos(sw[0] + 3, Level1Builder.floorY(floor), sw[1] + 8);
+    }
+
+    /** Into Level 1, out of a stairwell door, on a floor picked at random (the garage is built round it the first time). */
+    public static boolean enter(ServerPlayer player) {
+        ServerLevel L = level(player.level().getServer());
+        if (L == null) {
+            player.sendOverlayMessage(Component.literal("The door opens onto bare concrete. Nothing behind it."));
+            return false;
+        }
+        Data d = Data.get(L);
+        if (!d.built()) {
+            long t0 = System.nanoTime();
+            buildAround(L, 0, 0, 1);
+            d.setBuilt();
+            BackroomsMod.LOGGER.info("Level 1: built round the first stairwell in {} ms; the rest goes up around you as you go", (System.nanoTime() - t0) / 1_000_000);
+        }
+        BlockPos at = arrival(L, player.getRandom().nextInt(Level1Builder.FLOORS));
+        L.playSound(null, at, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 0.8f);
+        if (Thirst.get(player) < 60) Thirst.set(player, 60);
+        BackroomsDims.send(player, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0);
+        L.playSound(null, at, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.0f, 0.8f);
+        player.sendOverlayMessage(Component.literal("Concrete, pillars, the buzz of the tubes; warm, damp air. Level 1. Floor "
+                + "ABCD".charAt(Level1Builder.floorOf(at.getY())) + "."));
+        return true;
+    }
+
+    /** Back up the stairs, to where you came down (or somewhere in Level 0). */
+    public static void leave(ServerPlayer player) {
+        MinecraftServer server = player.level().getServer();
+        String s = player.getAttached(CAME_FROM);
+        ServerLevel to = null;
+        BlockPos at = null;
+        float yaw = player.getYRot();
+        if (s != null) {
+            String[] p = s.split("\\|");
+            to = server.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(p[0])));
+            at = new BlockPos(Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]));
+            if (p.length > 4) yaw = Integer.parseInt(p[4]);
+        }
+        if (to == null) {
+            to = Level0Dimension.level(server);
+            if (to == null) to = server.overworld();
+            at = to.dimension() == BackroomsDims.LEVEL0 ? Level0Dimension.randomSpot(to, player.getRandom(), 25) : to.getRespawnData().pos();
+        }
+        player.removeAttached(CAME_FROM);
+        BackroomsDims.send(player, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw);
+        player.sendOverlayMessage(Component.literal("Up the stairs, through the door. The yellow hum again, and it's cooler."));
+    }
+
+    // ------------------------------------------------------------------ the cars' scrap
+
+    /** Pries Scrap Alloy off a dead car: one piece by hand, two with a crowbar; three goes in all and it's stripped. */
+    public static void pryScrap(ServerLevel L, Player player, BlockPos origin, boolean crowbar) {
+        Data d = Data.get(L);
+        int taken = d.scrapTaken(origin);
+        if (taken >= SCRAP_PER_CAR) {
+            player.sendOverlayMessage(Component.literal("Stripped. There's nothing left on it that'll come off."));
+            return;
+        }
+        int n = Math.min(crowbar ? 2 : 1, SCRAP_PER_CAR - taken);
+        d.setScrapTaken(origin, taken + n);
+        ItemStack s = new ItemStack(Level1Items.SCRAP_ALLOY, n);
+        if (!player.getInventory().add(s)) player.spawnAtLocation(L, s);
+        if (crowbar) {
+            ItemStack bar = player.getMainHandItem().is(Level1Items.CROWBAR) ? player.getMainHandItem() : player.getOffhandItem();
+            bar.hurtAndBreak(1, player, bar == player.getMainHandItem() ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
+        }
+        L.playSound(null, origin, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f, crowbar ? 1.4f : 1.8f);
+        player.sendOverlayMessage(Component.literal(crowbar
+                ? "The crowbar bites under a panel and it tears off: " + n + " Scrap Alloy. Light, grey, very hard. Not steel."
+                : "A loose panel comes away in your hands: Scrap Alloy. Light, grey, very hard. Not steel. The rest won't budge by hand."));
+    }
+
+    // ------------------------------------------------------------------ the heat, the fog, the blackouts
+
+    /** How hot it is, 27 to 50 degrees. */
+    public static float temperature(long now) {
+        return COOL + (HOT - COOL) * ramp(now, heatStart, heatEnd, 300);
+    }
+
+    /** How thick the fog is, 0 to 1. */
+    public static float fog(long now) {
+        return ramp(now, fogStart, fogEnd, 200);
+    }
+
+    public static boolean blackout() {
+        return blackout;
+    }
+
+    private static float ramp(long now, long start, long end, int edge) {
+        if (now < start || now >= end) return 0;
+        float in = (now - start) / (float) edge, out = (end - now) / (float) edge;
+        return Mth.clamp(Math.min(in, out), 0, 1);
+    }
+
+    public static void tick(MinecraftServer server) {
+        ServerLevel L = level(server);
+        if (L == null) return;
+        long now = L.getGameTime();
+        boolean anyone = !L.players().isEmpty();
+        if (anyone && Data.get(L).built() && !pauseBuilding) {
+            Data d = Data.get(L);
+            Level1Builder b = builder(L);
+            if (!b.busy()) {
+                int[] c = nextCell(L, d);
+                if (c != null) b.startCell(c[0], c[1]);
+            }
+            if (b.busy()) {
+                int[] c = b.current();
+                if (b.run(10_000_000L)) d.addCell(c[0], c[1]);
+            }
+        }
+        RandomSource r = L.getRandom();
+        if (nextFog < 0) {
+            nextFog = now + 3600 + r.nextInt(3600);
+            nextHeat = now + 4800 + r.nextInt(4800);
+            nextBlackout = now + 3600 + r.nextInt(4800);
+        }
+        if (anyone && !noEvents) {
+            if (now >= nextHeat && now >= heatEnd) startHeat(L, 900 + r.nextInt(900));
+            if (now >= nextFog && now >= fogEnd) startFog(L, 1200 + r.nextInt(600));
+            if (now >= nextBlackout && !blackout) startBlackout(L, 400 + r.nextInt(600));
+        }
+        if (heatEnd > 0 && now == heatEnd && r.nextBoolean() && now >= fogEnd) startFog(L, 900 + r.nextInt(600));   // the puddles, steamed off
+        if (blackout) {
+            if (now >= blackoutEnd) endBlackout(L);
+            else if (now % 40 == 0) for (ServerPlayer p : L.players()) darken(L, p.blockPosition());
+        }
+        if (now % 100 == 0 && !relight.isEmpty()) relightPending(L);
+        float temp = temperature(now), fog = fog(now);
+        if (now % 20 == 0)
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) Thirst.second(p.level(), p, p.level() == L, temp, fog);
+        if (now % 10 == 0)
+            for (ServerPlayer p : L.players())
+                ServerPlayNetworking.send(p, new Level1Payload(Thirst.get(p), temp + (float) Math.sin(now / 300.0 + p.getId()) * 0.6f, fog, blackout));
+    }
+
+    public static void startHeat(ServerLevel L, int ticks) {
+        long now = L.getGameTime();
+        heatStart = now;
+        heatEnd = now + ticks;
+        nextHeat = heatEnd + 4800 + L.getRandom().nextInt(4800);
+        heatSpikes++;
+        for (ServerPlayer p : L.players()) p.sendOverlayMessage(Component.literal("The air goes thick and hot, all at once. The concrete's warm to the touch."));
+    }
+
+    public static void startFog(ServerLevel L, int ticks) {
+        long now = L.getGameTime();
+        fogStart = now;
+        fogEnd = now + ticks;
+        nextFog = fogEnd + 3600 + L.getRandom().nextInt(3600);
+        fogs++;
+        for (ServerPlayer p : L.players()) p.sendOverlayMessage(Component.literal("The puddles are steaming. A grey fog rolls in, low and thick."));
+    }
+
+    public static void startBlackout(ServerLevel L, int ticks) {
+        long now = L.getGameTime();
+        blackout = true;
+        blackoutEnd = now + ticks;
+        nextBlackout = blackoutEnd + 3600 + L.getRandom().nextInt(4800);
+        blackouts++;
+        for (ServerPlayer p : L.players()) {
+            darken(L, p.blockPosition());
+            L.playSound(null, p.blockPosition(), LevelSounds.LEVEL1_POWER_DOWN, SoundSource.AMBIENT, 1.5f, 1.0f);
+        }
+    }
+
+    public static void endBlackout(ServerLevel L) {
+        blackout = false;
+        for (long k : darkened) {
+            BlockPos p = BlockPos.of(k);
+            if (L.isLoaded(p)) light(L, p);
+            else relight.add(k);
+        }
+        darkened.clear();
+        for (ServerPlayer p : L.players()) L.playSound(null, p.blockPosition(), LevelSounds.LEVEL1_POWER_UP, SoundSource.AMBIENT, 1.2f, 1.0f);
+    }
+
+    private static void light(ServerLevel L, BlockPos p) {
+        BlockState s = L.getBlockState(p);
+        if (s.is(Level1Blocks.TUBE) && !builder(L).deadTube(p.getX(), p.getY(), p.getZ())) L.setBlock(p, s.setValue(Level1Blocks.Tube.LIT, true), Block.UPDATE_CLIENTS);
+    }
+
+    private static void relightPending(ServerLevel L) {
+        for (var it = relight.iterator(); it.hasNext(); ) {
+            BlockPos p = BlockPos.of(it.next());
+            if (L.isLoaded(p)) {
+                light(L, p);
+                it.remove();
+            }
+        }
+    }
+
+    /** Puts out the tubes within 48 blocks of here, on every floor. */
+    private static void darken(ServerLevel L, BlockPos c) {
+        int R = 48;
+        for (int x = c.getX() - R; x <= c.getX() + R; x++)
+            for (int z = c.getZ() - R; z <= c.getZ() + R; z++) {
+                if (!Level1Builder.isTubeSpot(x, z)) continue;
+                for (int f = 0; f < Level1Builder.FLOORS; f++) {
+                    BlockPos p = new BlockPos(x, Level1Builder.floorY(f) + 4, z);
+                    if (!L.isLoaded(p)) continue;
+                    BlockState s = L.getBlockState(p);
+                    if (s.is(Level1Blocks.TUBE) && s.getValue(Level1Blocks.Tube.LIT)) {
+                        L.setBlock(p, s.setValue(Level1Blocks.Tube.LIT, false), Block.UPDATE_CLIENTS);
+                        darkened.add(p.asLong());
+                    }
+                }
+            }
+    }
+
+    /** For tests and the curious. */
+    public static String debug(ServerLevel L) {
+        long now = L.getGameTime();
+        return "temp " + temperature(now) + " fog " + fog(now) + " blackout " + blackout + " darkened " + darkened.size() + " cells " + Data.get(L).cellCount()
+                + " blackouts " + blackouts + " heat " + heatSpikes + " fogs " + fogs;
+    }
+
+    public static void clear() {
+        building = null;
+        nextFog = nextHeat = nextBlackout = -1;
+        fogStart = fogEnd = heatStart = heatEnd = blackoutEnd = 0;
+        blackout = false;
+        darkened.clear();
+        relight.clear();
+    }
+
+    // ------------------------------------------------------------------ what's been built, and stripped
+
+    public static class Data extends SavedData {
+        private static final Codec<Data> CODEC = Codec.STRING.listOf().xmap(Data::new, d -> d.entries);
+        public static final SavedDataType<Data> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1"), Data::new, CODEC, null);
+        private final List<String> entries;
+        private Set<Long> cells;
+
+        public Data() {
+            this(new ArrayList<>());
+        }
+
+        private Data(List<String> e) {
+            entries = new ArrayList<>(e);
+        }
+
+        public static Data get(ServerLevel L) {
+            return L.getDataStorage().computeIfAbsent(TYPE);
+        }
+
+        public boolean built() {
+            return entries.contains("built");
+        }
+
+        void setBuilt() {
+            if (!built()) {
+                entries.add("built");
+                setDirty();
+            }
+        }
+
+        private Set<Long> cells() {
+            if (cells == null) {
+                cells = new HashSet<>();
+                for (String e : entries)
+                    if (e.startsWith("cell|")) {
+                        String[] s = e.split("\\|");
+                        cells.add(key(Integer.parseInt(s[1]), Integer.parseInt(s[2])));
+                    }
+            }
+            return cells;
+        }
+
+        private static long key(int i, int j) {
+            return ((long) i << 32) | (j & 0xffffffffL);
+        }
+
+        public boolean hasCell(int i, int j) {
+            return cells().contains(key(i, j));
+        }
+
+        public int cellCount() {
+            return cells().size();
+        }
+
+        void addCell(int i, int j) {
+            if (cells().add(key(i, j))) {
+                entries.add("cell|" + i + "|" + j);
+                setDirty();
+            }
+        }
+
+        private static String scrapKey(BlockPos p) {
+            return "scrap|" + p.getX() + "|" + p.getY() + "|" + p.getZ() + "|";
+        }
+
+        public int scrapTaken(BlockPos car) {
+            String k = scrapKey(car);
+            for (String e : entries) if (e.startsWith(k)) return Integer.parseInt(e.substring(k.length()));
+            return 0;
+        }
+
+        void setScrapTaken(BlockPos car, int n) {
+            String k = scrapKey(car);
+            entries.removeIf(e -> e.startsWith(k));
+            entries.add(k + n);
+            setDirty();
+        }
+    }
+}
