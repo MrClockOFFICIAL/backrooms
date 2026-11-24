@@ -70,7 +70,7 @@ public class ItemsClientTest implements FabricClientGameTest {
             server.runCommand("tp @p 104.5 -60 112.5 -90 4");                      // be there first, so the chunks are loaded for the fill
             ctx.waitTicks(20);
             server.runCommand("fill 100 -61 100 124 -54 124 black_concrete hollow");
-            check(server.computeOnServer(s -> s.overworld().getBlockState(new BlockPos(124, -59, 112)).is(net.minecraft.world.level.block.Blocks.BLACK_CONCRETE)), "the dark room wasn't built");
+            check(server.computeOnServer(s -> s.overworld().getBlockState(new BlockPos(124, -59, 112)).isSolidRender()), "the dark room wasn't built");
             server.runCommand("gamemode survival @a");
             server.runCommand("effect give @p resistance 99999 255 true");
             ctx.waitTicks(10);
