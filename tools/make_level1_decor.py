@@ -207,14 +207,14 @@ for f, y in ROT.items():
             m = f"backrooms:block/l1_thermostat_{slot}_{dgt}"
             parts.append({"when": {"facing": f, slot: str(dgt)}, "apply": {"model": m} | rot})
     for unit, ch in (("false", "C"), ("true", "F")):
-        parts.append({"when": {"facing": f, "fahrenheit": unit}, "apply": {"model": f"backrooms:block/l1_thermostat_unit_{ch}"} | rot})
+        parts.append({"when": {"facing": f, "fahrenheit": unit}, "apply": {"model": f"backrooms:block/l1_thermostat_unit_{ch.lower()}"} | rot})
 for slot in ("hundreds", "tens", "ones"):
     for dgt in (range(1, 2) if slot == "hundreds" else range(10)):
         x0, x1 = SLOTS[slot]
         model(f"l1_thermostat_{slot}_{dgt}", D, [box((x0, 8.3, 14.6), (x1, 10.7, 14.7), {"north": G[str(dgt)]}, light=10, shade=False)])
 for ch in "CF":
     x0, x1 = SLOTS["unit"]
-    model(f"l1_thermostat_unit_{ch}", D, [box((x0, 8.3, 14.6), (x1, 10.7, 14.7), {"north": G[ch]}, light=10, shade=False)])
+    model(f"l1_thermostat_unit_{ch.lower()}", D, [box((x0, 8.3, 14.6), (x1, 10.7, 14.7), {"north": G[ch]}, light=10, shade=False)])
 w(R + "blockstates/l1_thermostat.json", {"multipart": parts})
 simple_item("l1_thermostat", case, "Thermostat")
 

@@ -330,7 +330,7 @@ public class WorkerEntity extends PathfinderMob {
 
     /** Walking to its next job, it goes straight through whoever's in the way. */
     private void shove(ServerLevel L) {
-        for (Player p : L.getEntitiesOfClass(Player.class, getBoundingBox().inflate(0.25, 0, 0.25), p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
+        for (Player p : L.getEntitiesOfClass(Player.class, getBoundingBox().inflate(0.45, 0, 0.45), p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
             if (!cooled(p, 30)) continue;
             Vec3 to = p.position().subtract(position()).multiply(1, 0, 1);
             if (to.lengthSqr() < 1e-4) to = Vec3.directionFromRotation(0, getYRot() + 90);

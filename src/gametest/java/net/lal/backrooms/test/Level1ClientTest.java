@@ -50,6 +50,7 @@ public class Level1ClientTest implements FabricClientGameTest {
         Thirst.paused = true;
         Level1.noEvents = true;
         Level1.noWorkers = true;
+        Level1.noSmilers = true;
         net.lal.backrooms.Level0Dimension.paused = true;
         net.lal.backrooms.client.MomoJumpscare.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
@@ -285,6 +286,7 @@ public class Level1ClientTest implements FabricClientGameTest {
             });
             server.runCommand("gamemode survival");
             Level1.noWorkers = false;
+            Level1.noSmilers = false;
             BlockPos firstScaf = ob.scaffoldSpots.stream().filter(q -> q.getY() == oy + 3).findFirst().orElse(ob.scaffoldSpots.getFirst());
             Vec3 oEye = Vec3.atBottomCenterOf(firstScaf.below(3)).add(-9, 0, -7), oAt = Vec3.atCenterOf(firstScaf).add(4, -1, 4);
             tpLook(server, "backrooms:level1", oEye, oAt);
@@ -355,7 +357,16 @@ public class Level1ClientTest implements FabricClientGameTest {
                 L1(s).addFreshEntity(w);
                 w.walkTo(to);
             });
-            ctx.waitTicks(120);
+            for (int k = 0; k < 20 && WorkerEntity.shoves == 0; k++) {               // keep stepping into its way
+                server.runOnServer(s -> {
+                    var ws = WorkerEntity.near(L1(s), player(s), 40);
+                    if (ws.isEmpty()) return;
+                    WorkerEntity w = ws.getFirst();
+                    Vec3 ahead = w.position().add(w.getDeltaMovement().multiply(1, 0, 1).normalize().scale(0.7));
+                    player(s).teleportTo(L1(s), ahead.x, w.getY(), ahead.z, java.util.Set.of(), player(s).getYRot(), 0, false);
+                });
+                ctx.waitTicks(10);
+            }
             check(WorkerEntity.shoves > 0, "the walking worker never shoved through");
             // up on the scaffolding, something comes down on whoever's under it
             BlockPos scaf = ob.scaffoldSpots.stream().filter(q -> q.getY() == oy + 3).findFirst().orElse(ob.scaffoldSpots.getFirst());
@@ -416,6 +427,130 @@ public class Level1ClientTest implements FabricClientGameTest {
             BlockPos fneon = fb.neonSpots.stream().filter(q -> q.getY() == fy + 3).findFirst().orElse(fb.neonSpots.getFirst());
             Direction fnf = server.computeOnServer(s -> L1(s).getBlockState(fneon).getValue(DecorBlock.FACING));
             view(ctx, sp, server, Vec3.atBottomCenterOf(fneon.below(3).relative(fnf, 5)), Vec3.atCenterOf(fneon).add(0, -1, 0), "l1_fabled_neon");
+
+            // 3f. the wall fittings: thermostats (Celsius and Fahrenheit, the only way to read the temperature), switches, alarms, the rest
+            server.runOnServer(s -> {
+                System.out.printf(Locale.ROOT, "[l1-test] fittings: %d thermostats, %d others%n", b.thermostats, b.fittings);
+                check(b.thermostats >= 20, "only " + b.thermostats + " thermostats");
+                check(b.fittings >= 50, "only " + b.fittings + " other fittings");
+                long f = b.thermostatSpots.stream().filter(q -> L1(s).getBlockState(q).is(net.lal.backrooms.level1.Level1Decor.THERMOSTAT)
+                        && L1(s).getBlockState(q).getValue(net.lal.backrooms.level1.Level1Decor.Thermostat.FAHRENHEIT)).count();
+                check(f > 0 && f < b.thermostatSpots.size(), f + " of " + b.thermostatSpots.size() + " thermostats in Fahrenheit");
+            });
+            ctx.waitTicks(80);
+            BlockPos[] thermo = new BlockPos[2];
+            server.runOnServer(s -> {
+                for (BlockPos q : b.thermostatSpots) {
+                    BlockState st = L1(s).getBlockState(q);
+                    if (!st.is(net.lal.backrooms.level1.Level1Decor.THERMOSTAT) || q.getY() != Level1Builder.floorY(1) + 1) continue;
+                    boolean fh = st.getValue(net.lal.backrooms.level1.Level1Decor.Thermostat.FAHRENHEIT);
+                    int want = net.lal.backrooms.level1.Level1Decor.Thermostat.reading(Level1.temperatureAt(L1(s), q), fh);
+                    int shown = net.lal.backrooms.level1.Level1Decor.Thermostat.shown(st);
+                    if (Math.abs(want - shown) > 1 && L1(s).isLoaded(q)) System.out.println("[l1-test] thermostat at " + q.toShortString() + " shows " + shown + " wants " + want);
+                    if (thermo[fh ? 1 : 0] == null && Math.abs(want - shown) <= 1) thermo[fh ? 1 : 0] = q;
+                }
+                check(thermo[0] != null && thermo[1] != null, "no live thermostats in both scales on floor B");
+            });
+            for (int k = 0; k < 2; k++) {
+                BlockPos q = thermo[k];
+                Direction tf = server.computeOnServer(s -> L1(s).getBlockState(q).getValue(DecorBlock.FACING));
+                view(ctx, sp, server, Vec3.atBottomCenterOf(q.relative(tf, 2)).add(0, -1, 0), Vec3.atCenterOf(q), k == 0 ? "l1_thermostat_c" : "l1_thermostat_f");
+            }
+            BlockPos sw0 = b.switchSpots.stream().filter(q -> q.getY() == Level1Builder.floorY(1) + 1).findFirst().orElse(b.switchSpots.getFirst());
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                BlockState st = L1(s).getBlockState(sw0);
+                st.useWithoutItem(L1(s), p, new BlockHitResult(Vec3.atCenterOf(sw0), Direction.UP, sw0, false));
+                check(!L1(s).getBlockState(sw0).getValue(net.lal.backrooms.level1.Level1Decor.LightSwitch.ON), "the switch didn't flip");
+                L1(s).getBlockState(sw0).useWithoutItem(L1(s), p, new BlockHitResult(Vec3.atCenterOf(sw0), Direction.UP, sw0, false));
+                check(L1(s).getBlockState(sw0).getValue(net.lal.backrooms.level1.Level1Decor.LightSwitch.ON), "the switch didn't flip back");
+                if (!b.alarmSpots.isEmpty()) {
+                    BlockPos al = b.alarmSpots.getFirst();
+                    L1(s).getBlockState(al).useWithoutItem(L1(s), p, new BlockHitResult(Vec3.atCenterOf(al), Direction.UP, al, false));
+                    check(L1(s).getBlockState(al).getValue(net.lal.backrooms.level1.Level1Decor.FireAlarm.PULLED), "the alarm didn't pull");
+                }
+            });
+            Direction swf = server.computeOnServer(s -> L1(s).getBlockState(sw0).getValue(DecorBlock.FACING));
+            view(ctx, sp, server, Vec3.atBottomCenterOf(sw0.relative(swf, 4).relative(swf.getClockWise(), 1)).add(0, -1, 0), Vec3.atCenterOf(sw0), "l1_fittings");
+
+            // 3g. the items: a thermometer, a key fob, a glow stick, a pocket fan
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Level1Items.THERMOMETER));
+                p.getMainHandItem().use(L1(s), p, InteractionHand.MAIN_HAND);
+                BlockPos car = b.carSpots.getFirst();
+                p.teleportTo(L1(s), car.getX() + 0.5, car.getY(), car.getZ() + 6.5, java.util.Set.of(), 180, 0, false);
+                check(Level1.nearestCar(L1(s), p.blockPosition(), 24) != null, "the key fob finds no car");
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Level1Items.KEY_FOB));
+                p.getMainHandItem().use(L1(s), p, InteractionHand.MAIN_HAND);
+                check(p.getMainHandItem().getDamageValue() == 1, "the key fob's battery didn't go down");
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Level1Items.GLOW_STICK));
+                p.getMainHandItem().use(L1(s), p, InteractionHand.MAIN_HAND);
+                check(p.getMainHandItem().is(Level1Items.GLOW_STICK_LIT), "the glow stick didn't light: " + p.getMainHandItem());
+                ItemStack fan = new ItemStack(Level1Items.POCKET_FAN);
+                net.lal.backrooms.lights.Lights.setOn(fan, true);
+                p.setItemInHand(InteractionHand.OFF_HAND, fan);
+                check(Level1Items.fanning(p), "the fan isn't running");
+            });
+            ctx.waitTicks(60);
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                check(p.getMainHandItem().getDamageValue() >= 2, "the glow stick isn't burning down");
+                check(p.getOffhandItem().getDamageValue() >= 2, "the fan's battery isn't running down");
+            });
+            shot(ctx, sp, "l1_items_held");
+            server.runOnServer(s -> {
+                player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Level1Items.THERMOMETER));
+                player(s).setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Level1Items.KEY_FOB));
+            });
+            shot(ctx, sp, "l1_items_held_2");
+            server.runOnServer(s -> { player(s).getInventory().clearContent(); player(s).setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY); });
+
+            // 3h. Smilers: in the dark (a blackout), they come; a flashlight's beam, and they're gone
+            server.runOnServer(s -> Level1.startBlackout(L1(s), 2400));
+            tpLook(server, "backrooms:level1", new Vec3(-20.5, Level1Builder.floorY(1), 9.5), new Vec3(30, Level1Builder.floorY(1) + 1.5, 11));
+            ctx.waitTicks(20);
+            Level1.noSmilers = false;
+            int before0 = Level1.smilersSpawned;
+            ctx.waitTicks(600);
+            Level1.noSmilers = true;
+            System.out.println("[l1-test] Smilers come in a blackout: " + (Level1.smilersSpawned - before0));
+            check(Level1.smilersSpawned > before0, "no Smiler came in half a minute of blackout");
+            server.runOnServer(s -> { for (var e : L1(s).getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, player(s).getBoundingBox().inflate(200))) e.discard(); });
+            Vec3 sEye = new Vec3(-20.5, Level1Builder.floorY(1), 10.5), sAt = new Vec3(-15.5, Level1Builder.floorY(1), 10.5);
+            server.runOnServer(s -> {
+                var sm = net.lal.backrooms.level1.Level1Entities.SMILER.create(L1(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                sm.snapTo(sAt.x, sAt.y, sAt.z, 90, 0);
+                sm.setYBodyRot(90);
+                sm.setYHeadRot(90);
+                sm.setNoAi(true);
+                L1(s).addFreshEntity(sm);
+            });
+            tpLook(server, "backrooms:level1", sEye, sAt.add(0, 1.7, 0));
+            ctx.waitTicks(20);
+            shot(ctx, sp, "l1_smiler");
+            server.runOnServer(s -> {
+                ItemStack fl = new ItemStack(net.lal.backrooms.lights.Lights.FLASHLIGHT);
+                net.lal.backrooms.lights.Lights.setOn(fl, true);
+                player(s).setItemInHand(InteractionHand.MAIN_HAND, fl);
+            });
+            int vanished0 = net.lal.backrooms.level1.SmilerEntity.vanishedInBeam;
+            ctx.waitTicks(40);
+            check(net.lal.backrooms.level1.SmilerEntity.vanishedInBeam > vanished0, "the Smiler stood in the flashlight's beam");
+            server.runOnServer(s -> {
+                player(s).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                Level1.endBlackout(L1(s));
+            });
+            // and under the lights, one fades away
+            int faded0 = net.lal.backrooms.level1.SmilerEntity.fadedInLight;
+            server.runOnServer(s -> {
+                var sm = net.lal.backrooms.level1.Level1Entities.SMILER.create(L1(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                sm.snapTo(4.5, Level1Builder.floorY(1), 10.5, 0, 0);
+                sm.setNoAi(true);
+                L1(s).addFreshEntity(sm);
+            });
+            ctx.waitTicks(120);
+            check(net.lal.backrooms.level1.SmilerEntity.fadedInLight > faded0, "the Smiler lasted under the lights");
 
             // 4. the blackout
             Vec3 bv = new Vec3(-20.5, y0, 9.5), bl = new Vec3(30, y0 + 1.5, 11);

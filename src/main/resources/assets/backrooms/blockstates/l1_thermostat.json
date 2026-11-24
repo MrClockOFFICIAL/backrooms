@@ -203,7 +203,7 @@
     "fahrenheit": "false"
    },
    "apply": {
-    "model": "backrooms:block/l1_thermostat_unit_C"
+    "model": "backrooms:block/l1_thermostat_unit_c"
    }
   },
   {
@@ -212,7 +212,7 @@
     "fahrenheit": "true"
    },
    "apply": {
-    "model": "backrooms:block/l1_thermostat_unit_F"
+    "model": "backrooms:block/l1_thermostat_unit_f"
    }
   },
   {
@@ -440,7 +440,7 @@
     "fahrenheit": "false"
    },
    "apply": {
-    "model": "backrooms:block/l1_thermostat_unit_C",
+    "model": "backrooms:block/l1_thermostat_unit_c",
     "y": 90
    }
   },
@@ -450,7 +450,7 @@
     "fahrenheit": "true"
    },
    "apply": {
-    "model": "backrooms:block/l1_thermostat_unit_F",
+    "model": "backrooms:block/l1_thermostat_unit_f",
     "y": 90
    }
   },
@@ -679,7 +679,7 @@
     "fahrenheit": "false"
    },
    "apply": {
-    "model": "backrooms:block/l1_thermostat_unit_C",
+    "model": "backrooms:block/l1_thermostat_unit_c",
     "y": 180
    }
   },
@@ -689,7 +689,7 @@
     "fahrenheit": "true"
    },
    "apply": {
-    "model": "backrooms:block/l1_thermostat_unit_F",
+    "model": "backrooms:block/l1_thermostat_unit_f",
     "y": 180
    }
   },
@@ -918,7 +918,7 @@
     "fahrenheit": "false"
    },
    "apply": {
-    "model": "backrooms:block/l1_thermostat_unit_C",
+    "model": "backrooms:block/l1_thermostat_unit_c",
     "y": 270
    }
   },
@@ -928,7 +928,7 @@
     "fahrenheit": "true"
    },
    "apply": {
-    "model": "backrooms:block/l1_thermostat_unit_F",
+    "model": "backrooms:block/l1_thermostat_unit_f",
     "y": 270
    }
   }

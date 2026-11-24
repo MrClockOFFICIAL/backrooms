@@ -20,7 +20,7 @@ n = rng.random((S // 8, S // 8))
 n = np.asarray(Image.fromarray((n * 255).astype(np.uint8)).resize((S, S), Image.BICUBIC), float) / 255
 body = np.zeros((S, S, 4))
 body[..., :3] = 8 + 10 * n[..., None]
-body[..., 3] = 150 + 100 * n
+body[..., 3] = 60 + 130 * n
 face = (slice(10 * K, 22 * K), slice(10 * K, 22 * K))                      # the head's front
 body[face[0], face[1], 3] = 245
 body[face[0], face[1], :3] = 6
@@ -32,23 +32,23 @@ d = ImageDraw.Draw(im)
 x0, y0, w = 10 * K, 10 * K, 12 * K
 for ex in (0.27, 0.73):                                                     # the eyes
     cx, cy = x0 + w * ex, y0 + w * 0.3
-    d.ellipse((cx - w * 0.11, cy - w * 0.09, cx + w * 0.11, cy + w * 0.09), fill=(255, 255, 250, 255))
+    d.ellipse((cx - w * 0.14, cy - w * 0.11, cx + w * 0.14, cy + w * 0.11), fill=(255, 255, 250, 255))
 # the grin: a wide crescent, filled with teeth
-top = [(x0 + w * (0.1 + 0.8 * t), y0 + w * (0.56 + 0.12 * np.sin(np.pi * t))) for t in np.linspace(0, 1, 30)]
-bot = [(x0 + w * (0.1 + 0.8 * t), y0 + w * (0.58 + 0.3 * np.sin(np.pi * t))) for t in np.linspace(0, 1, 30)]
+top = [(x0 + w * (0.03 + 0.94 * t), y0 + w * (0.52 + 0.12 * np.sin(np.pi * t))) for t in np.linspace(0, 1, 30)]
+bot = [(x0 + w * (0.03 + 0.94 * t), y0 + w * (0.54 + 0.4 * np.sin(np.pi * t))) for t in np.linspace(0, 1, 30)]
 d.polygon(top + bot[::-1], fill=(60, 8, 8, 255))
 teeth = 13
 for k in range(teeth):
     t0, t1 = k / teeth, (k + 1) / teeth
     tm = (t0 + t1) / 2
-    xa, xb = x0 + w * (0.1 + 0.8 * t0), x0 + w * (0.1 + 0.8 * t1)
-    yt = y0 + w * (0.56 + 0.12 * np.sin(np.pi * tm))
-    yb = y0 + w * (0.58 + 0.3 * np.sin(np.pi * tm))
+    xa, xb = x0 + w * (0.03 + 0.94 * t0), x0 + w * (0.03 + 0.94 * t1)
+    yt = y0 + w * (0.52 + 0.12 * np.sin(np.pi * tm))
+    yb = y0 + w * (0.54 + 0.4 * np.sin(np.pi * tm))
     mid = (yt + yb) / 2
     long_ = 0.55 + 0.35 * rng.random()
     d.polygon([(xa + 1, yt), (xb - 1, yt), ((xa + xb) / 2, yt + (yb - yt) * long_)], fill=(250, 248, 232, 255))   # upper teeth
     d.polygon([(xa + 1, yb), (xb - 1, yb), ((xa + xb) / 2, yb - (yb - yt) * (0.4 + 0.3 * rng.random()))], fill=(238, 234, 216, 255))
-glow = im.filter(ImageFilter.GaussianBlur(3))
+glow = im.filter(ImageFilter.GaussianBlur(5))
 out = Image.alpha_composite(glow, im)
 out.save(R + "textures/entity/smiler_face.png")
 
