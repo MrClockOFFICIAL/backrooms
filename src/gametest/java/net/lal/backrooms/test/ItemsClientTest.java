@@ -73,7 +73,13 @@ public class ItemsClientTest implements FabricClientGameTest {
             server.runCommand("effect give @p resistance 99999 255 true");
             ctx.waitTicks(10);
             BlockPos lit = new BlockPos(122, -59, 112);
-            int dark = server.computeOnServer(s -> s.overworld().getMaxLocalRawBrightness(lit));
+            java.util.function.Function<MinecraftServer, Integer> nearWall = s -> {                 // the brightest block light by the far wall, where the beam lands
+                int best = 0;
+                for (BlockPos q : BlockPos.betweenClosed(lit.offset(-2, -1, -2), lit.offset(0, 1, 2)))
+                    best = Math.max(best, s.overworld().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, q));
+                return best;
+            };
+            int dark = server.computeOnServer(nearWall::apply);
             hud(ctx, false);
             shot(ctx, "flashlight_off_in_the_dark");
             server.runOnServer(s -> {
@@ -84,7 +90,7 @@ public class ItemsClientTest implements FabricClientGameTest {
                 check(Lights.isOn(f), "the flashlight didn't switch on");
             });
             ctx.waitTicks(12);
-            int beam = server.computeOnServer(s -> s.overworld().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, lit));
+            int beam = server.computeOnServer(nearWall::apply);
             int lights = Lights.litCount();
             shot(ctx, "flashlight_on_in_the_dark");
             System.out.printf(Locale.ROOT, "[items-test] flashlight: light on the far wall %d -> %d with the beam on (%d unseen lights following it)%n", dark, beam, lights);
@@ -92,7 +98,7 @@ public class ItemsClientTest implements FabricClientGameTest {
             // turn and the light goes with you
             server.runCommand("tp @p 104.5 -60 112.5 0 4");
             ctx.waitTicks(15);
-            int after = server.computeOnServer(s -> s.overworld().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, lit));
+            int after = server.computeOnServer(nearWall::apply);
             check(after <= 2, "the old spot stayed lit after turning away: " + after);
             // the battery runs flat; a fresh one brings it back
             server.runOnServer(s -> player(s).getMainHandItem().setDamageValue(Lights.BATTERY_SECONDS - 3));
