@@ -43,7 +43,8 @@ public final class Level1Builder {
     private boolean busy;
     private int ci, cj;
     /** What's been built, for tests and the curious. */
-    public int gildCells, crates, rooms, panels, gothicCells, gothicColumns, arches;
+    public int gildCells, crates, rooms, panels, gothicCells, gothicColumns, arches, ouroCells, scaffolds, contraptions, cinderWalls;
+    public final List<BlockPos> scaffoldSpots = new ArrayList<>(), contraptionSpots = new ArrayList<>();
     public final List<BlockPos> crateSpots = new ArrayList<>(), roomSpots = new ArrayList<>();
     public int cellsBuilt, cars, stairwells, ramps, walls, lockers, stairDoors, puddles, outlets, signs;
     public final List<BlockPos> carSpots = new ArrayList<>(), stairDoorSpots = new ArrayList<>(), lockerSpots = new ArrayList<>(),
@@ -138,7 +139,18 @@ public final class Level1Builder {
 
     /** Any light the blackouts put out. */
     public static boolean isLightSpot(int x, int z) {
-        return isTubeSpot(x, z) || isPanelSpot(x, z) || isGothicLampSpot(x, z);
+        return isTubeSpot(x, z) || isPanelSpot(x, z) || isGothicLampSpot(x, z) || Math.floorMod(z, ROW) == 11;
+    }
+
+    /**
+     * The Ouroboros Sector: the smallest there is, a single cell (all its floors), rare, and forever under
+     * construction. Never in the first region, nor in the Gild or Gothic Sectors.
+     */
+    public boolean ouroboros(int x, int z) {
+        int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
+        if (Math.floorDiv(i, 3) == 0 && Math.floorDiv(j, 3) == 0) return false;
+        if (gild(x, z) || gothic(x, z)) return false;
+        return unit(i, j, 16) < 0.045;
     }
 
     /** Where the Gild Sector's panel lights hang. */
@@ -307,6 +319,10 @@ public final class Level1Builder {
             gothicFloor(x0, z0, f);
             return;
         }
+        if (ouroboros(x0, z0)) {
+            ouroFloor(x0, z0, f);
+            return;
+        }
         int style = pillarStyle(x0, z0), over = overhead(x0, z0);
         BlockState line = Level1Blocks.FLOOR_LINE.defaultBlockState();
         for (int x = x0; x < x0 + CELL; x++)
@@ -463,6 +479,10 @@ public final class Level1Builder {
         int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
         if (gild(x0, z0)) {
             gildClutter(i, j, f);
+            return;
+        }
+        if (ouroboros(x0, z0)) {
+            ouroClutter(i, j, f);
             return;
         }
         // a wall across the floor on the cell's west edge (a pillar column), now and then, with gaps to get through
@@ -707,6 +727,111 @@ public final class Level1Builder {
                 if (isGothicLampSpot(x, z))
                     set(x, top, z, Level1Blocks.TUBE.defaultBlockState().setValue(Level1Blocks.Tube.AXIS, Direction.Axis.X)
                             .setValue(Level1Blocks.Tube.LIT, !deadTube(x, top, z)));
+            }
+    }
+
+    // ------------------------------------------------------------------ the Ouroboros Sector
+
+    private void ouroFloor(int x0, int z0, int f) {
+        if (f == 0) ouroCells++;
+        int y = floorY(f), top = y + 4;
+        BlockState ins = Level1Blocks.INSULATION.defaultBlockState();
+        for (int x = x0; x < x0 + CELL; x++)
+            for (int z = z0; z < z0 + CELL; z++) {
+                int mx = Math.floorMod(x, 8), mz = Math.floorMod(z, ROW);
+                set(x, y + 5, z, Level1Blocks.CEILING_DARK.defaultBlockState());     // the bare, dark underside of the floor above
+                if (isPillar(x, z)) {                                              // patched pillars, wrapped in insulation up top
+                    BlockState patch = (unit(x, z * 5 + f, 60) < 0.5 ? Level1Blocks.PATCHED_WALL : Level1Blocks.PATCHED_WALL_2).defaultBlockState();
+                    for (int dy = 0; dy <= 4; dy++) set(x, y + dy, z, dy >= 3 ? ins : patch);
+                    continue;
+                }
+                boolean pad = (mx == 7 || mx == 2) && (mz <= 1 || mz == ROW - 1 || mz == 2) || (mx <= 1 && (mz == ROW - 1 || mz == 2));
+                if (pad) {                                                         // the fluffy pad round each pillar's top
+                    set(x, y + 3, z, ins);
+                    set(x, top, z, ins);
+                    continue;
+                }
+                if (mz == 11)
+                    set(x, top, z, Level1Blocks.STRING_LIGHT.defaultBlockState().setValue(Level1Blocks.Tube.AXIS, Direction.Axis.X)
+                            .setValue(Level1Blocks.Tube.LIT, unit(x, z + f * 31, 62) > 0.12));
+                else if (mz == 7 || mz == 16)
+                    set(x, top, z, Level1Blocks.INSULATED_DUCT.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.X));
+                else if (mx == 4)
+                    set(x, top, z, Level1Blocks.SPRINKLER_PIPE.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.Z));
+                if (unit(x, z * 3 + f, 61) < 0.06) set(x, y, z, Level1Blocks.DEBRIS.defaultBlockState());
+            }
+    }
+
+    private boolean ouroFree(int x, int y, int z, int f) {
+        BlockState s = get(x, y, z);
+        return !isReserved(x, z, f) && (s.isAir() || s.is(Level1Blocks.DEBRIS)) && !isPillar(x, z);
+    }
+
+    private void ouroClutter(int i, int j, int f) {
+        int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
+        // cinder-block walls, never finished: stepping down at the open end
+        int n = 4 + (int) Math.floorMod(hash(i + f, j, 63), 3);
+        for (int w = 0; w < n; w++) {
+            long h = hash(i * 3 + f, j * 7 + w, 64);
+            boolean alongX = (h & 1) == 0;
+            int len = 5 + (int) Math.floorMod(h >> 4, 9), sx = x0 + 3 + (int) Math.floorMod(h >> 12, CELL - 18), sz = z0 + 3 + (int) Math.floorMod(h >> 20, CELL - 18);
+            boolean patched = Math.floorMod(h >> 28, 3) == 0;
+            int built = 0;
+            for (int k = 0; k < len; k++) {
+                int x = alongX ? sx + k : sx, z = alongX ? sz : sz + k;
+                if (!ouroFree(x, y, z, f)) continue;
+                int height = patched ? 4 : Math.max(1, Math.min(4, 1 + (len - k) * 4 / len + (int) Math.floorMod(h >> (k + 30), 2)));
+                for (int dy = 0; dy < height; dy++)
+                    set(x, y + dy, z, (patched ? (unit(x, z + dy, 65) < 0.5 ? Level1Blocks.PATCHED_WALL : Level1Blocks.PATCHED_WALL_2) : Level1Blocks.CINDER_BLOCK).defaultBlockState());
+                built++;
+            }
+            if (built > 0) cinderWalls++;
+            if (patched && built >= 5) {                                             // a door in it, going nowhere
+                int k = len / 2, x = alongX ? sx + k : sx, z = alongX ? sz : sz + k;
+                Direction face = alongX ? Direction.SOUTH : Direction.EAST;
+                BlockPos d = new BlockPos(x, y, z).relative(face);
+                if (ouroFree(d.getX(), y, d.getZ(), f)) set(d.getX(), y, d.getZ(), Level1Blocks.DOOR.defaultBlockState().setValue(DecorBlock.FACING, face));
+            }
+        }
+        // scaffolding towers, three high
+        for (int t = 0; t < 3; t++) {
+            long h = hash(i * 5 + f, j * 3 + t, 66);
+            int sx = x0 + 4 + (int) Math.floorMod(h, CELL - 10), sz = z0 + 4 + (int) Math.floorMod(h >> 10, CELL - 10);
+            int w = (h >> 20 & 1) == 0 ? 2 : 3, d = w == 2 ? 2 : 1;
+            boolean ok = true;
+            for (int x = sx; x < sx + w && ok; x++)
+                for (int z = sz; z < sz + d && ok; z++)
+                    for (int dy = 0; dy <= 4; dy++) if (dy < 3 ? !ouroFree(x, y + dy, z, f) : false) ok = false;
+            if (!ok) continue;
+            for (int x = sx; x < sx + w; x++)
+                for (int z = sz; z < sz + d; z++) {
+                    for (int dy = 0; dy < 3; dy++) set(x, y + dy, z, Level1Blocks.SCAFFOLD.defaultBlockState());
+                    for (int dy = 3; dy <= 4; dy++) if (!get(x, y + dy, z).isAir() && !(get(x, y + dy, z).getBlock() instanceof Level1Blocks.Tube)) set(x, y + dy, z, Blocks.AIR.defaultBlockState());
+                }
+            scaffoldSpots.add(new BlockPos(sx, y + 3, sz));
+            scaffolds++;
+        }
+        // the machines: a cutting saw and a welding rig
+        for (int t = 0; t < 2; t++) {
+            long h = hash(i * 9 + f, j * 5 + t, 67);
+            for (int tries = 0; tries < 20; tries++) {
+                int x = x0 + 3 + (int) Math.floorMod(h + tries * 7919L, CELL - 6), z = z0 + 3 + (int) Math.floorMod((h >> 16) + tries * 104729L, CELL - 6);
+                if (!ouroFree(x, y, z, f) || !ouroFree(x + 1, y, z, f) || !ouroFree(x - 1, y, z, f) || !ouroFree(x, y, z + 1, f) || !ouroFree(x, y, z - 1, f)) continue;
+                Direction face = Direction.Plane.HORIZONTAL.stream().toList().get((int) Math.floorMod(h >> 30, 4));
+                set(x, y, z, (t == 0 ? Level1Blocks.CUTTER : Level1Blocks.WELDER).defaultBlockState().setValue(DecorBlock.FACING, face));
+                contraptionSpots.add(new BlockPos(x, y, z));
+                contraptions++;
+                break;
+            }
+        }
+        // grilles leaning on the pillars, work lights on tripods
+        for (int x = x0; x < x0 + CELL; x += 8)
+            for (int z = z0; z < z0 + CELL; z++) {
+                if (Math.floorMod(z, ROW) != 0 || !isPillar(x, z)) continue;
+                double u = unit(x, z + f * 17, 68);
+                if (u < 0.25 && ouroFree(x - 1, y, z, f)) set(x - 1, y, z, Level1Blocks.GRILLE.defaultBlockState().setValue(DecorBlock.FACING, Direction.WEST));
+                else if (u < 0.4 && ouroFree(x + 3, y, z + 3, f)) set(x + 3, y, z + 3, Level1Blocks.WORK_LIGHT.defaultBlockState()
+                        .setValue(DecorBlock.FACING, Direction.Plane.HORIZONTAL.stream().toList().get((int) (u * 40) % 4)));
             }
     }
 }

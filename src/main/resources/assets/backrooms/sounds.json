@@ -1309,5 +1309,54 @@
     "name": "backrooms:ambience/level1_power_up"
    }
   ]
+ },
+ "entity.backrooms.worker.hammer": {
+  "subtitle": "subtitles.backrooms.worker.hammer",
+  "sounds": [
+   {
+    "name": "backrooms:entity/worker_hammer1"
+   },
+   {
+    "name": "backrooms:entity/worker_hammer2"
+   },
+   {
+    "name": "backrooms:entity/worker_hammer3"
+   }
+  ]
+ },
+ "entity.backrooms.worker.saw": {
+  "subtitle": "subtitles.backrooms.worker.saw",
+  "sounds": [
+   {
+    "name": "backrooms:entity/worker_saw"
+   }
+  ]
+ },
+ "entity.backrooms.worker.weld": {
+  "subtitle": "subtitles.backrooms.worker.weld",
+  "sounds": [
+   {
+    "name": "backrooms:entity/worker_weld"
+   }
+  ]
+ },
+ "entity.backrooms.worker.drop": {
+  "subtitle": "subtitles.backrooms.worker.drop",
+  "sounds": [
+   {
+    "name": "backrooms:entity/worker_drop"
+   }
+  ]
+ },
+ "entity.backrooms.worker.step": {
+  "subtitle": "subtitles.backrooms.worker.step",
+  "sounds": [
+   {
+    "name": "backrooms:entity/worker_step1"
+   },
+   {
+    "name": "backrooms:entity/worker_step2"
+   }
+  ]
  }
 }

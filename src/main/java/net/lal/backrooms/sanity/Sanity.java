@@ -111,6 +111,7 @@ public final class Sanity {
         if (!level.getEntitiesOfClass(net.lal.backrooms.bacteria.BacteriaEntity.class, p.getBoundingBox().inflate(24), x -> x.isAlive()).isEmpty()) d += BACTERIA;
         if (!level.getEntitiesOfClass(net.lal.backrooms.mill.SlimeWalkerEntity.class, p.getBoundingBox().inflate(24), x -> x.isAlive()).isEmpty()) d += LIFEFORM;
         if (!level.getEntitiesOfClass(net.lal.backrooms.momo.MomoApparition.class, p.getBoundingBox().inflate(48), x -> x.isAlive()).isEmpty()) d += GHOST;
+        if (!level.getEntitiesOfClass(net.lal.backrooms.level1.WorkerEntity.class, p.getBoundingBox().inflate(16), x -> x.isAlive()).isEmpty()) d += 0.2f;
         if (p.hasEffect(BackroomsMod.FISHER_MILLS_DISEASE)) d += SICK;
         return -d;
     }

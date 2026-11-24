@@ -550,5 +550,129 @@ w(R + "blockstates/l1_gothic_rib.json", {"variants": v})
 w(R + "items/l1_gothic_rib.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/l1_gothic_rib_2_u"}})
 lang["block.backrooms.l1_gothic_rib"] = "Concrete Arch"
 
+# ----------------------------------------------------------------------------- the Ouroboros Sector: forever under construction
+
+def insulation_tex(r):
+    a = fill((214, 212, 204), P)
+    a[..., :3] += grain(r, 26, P)
+    n = soft_noise(r, P, 3)
+    a[..., :3] *= (0.86 + 0.2 * n[..., None])
+    lumps = r.random((P, P)) > 0.9
+    a[lumps, :3] *= 1.06
+    return a
+
+
+tex("l1_insulation", insulation_tex, 70)
+cube_all("l1_insulation", "Sprayed Insulation")
+
+
+def patched(col_patches, seed_shift):
+    def d(r):
+        a = concrete(r, (176, 172, 162), 12)
+        y, x = grid(P)
+        for k in range(3):                                                        # paint patches, scraped and half gone
+            cx, cy = r.random() * P, r.random() * P
+            rw, rh = 4 + r.random() * 10, 4 + r.random() * 10
+            m = (np.abs(x - cx) < rw) & (np.abs(y - cy) < rh) & (r.random((P, P)) > 0.12)
+            a[m, :3] = np.array(col_patches[k % len(col_patches)]) * (0.9 + 0.1 * r.random((m.sum(), 1)))
+        return a
+    return d
+
+
+tex("l1_patched_wall", patched([(214, 186, 70), (206, 150, 130)], 0), 71)
+tex("l1_patched_wall_2", patched([(196, 200, 196), (214, 186, 70)], 1), 72)
+cube_all("l1_patched_wall", "Patched Wall")
+cube_all("l1_patched_wall_2", "Patched Wall (Scraped)")
+
+
+def cinder(r):
+    a = concrete(r, (150, 150, 146), 16)
+    y, x = grid(P)
+    a[(y % 16) < 1, :3] *= 0.7                                                    # mortar lines
+    off = np.where((y // 16) % 2 == 0, 0, 8)
+    a[((x + off) % 16) < 1, :3] *= 0.7
+    a[(((x + off) % 16 > 3) & ((x + off) % 16 < 7) | ((x + off) % 16 > 9) & ((x + off) % 16 < 13)) & ((y % 16 > 4) & (y % 16 < 12)), :3] *= 0.88
+    return a
+
+
+tex("l1_cinder_block", cinder, 73)
+cube_all("l1_cinder_block", "Cinder Block")
+tex("l1_ceiling_dark", lambda r: concrete(r, (40, 40, 42), 10), 74)
+w(R + "models/block/l1_ceiling_dark.json", {"parent": "minecraft:block/cube_bottom_top", "textures": {
+    "top": "backrooms:block/l1_concrete", "side": "backrooms:block/l1_concrete", "bottom": "backrooms:block/l1_ceiling_dark"}})
+simple("l1_ceiling_dark", "Exposed Ceiling")
+
+O = Sheet("l1_ouro", grid=8, px=32)
+ins = O.cell("insulation", lambda f, rng, p: insulation_tex(np.random.default_rng(70))[:p, :p] if p == P else solid((214, 212, 204), 26, 0.1)(f, rng, p))
+cord = O.cell("cord", solid((240, 240, 236), 4, 0.0))
+bulb = O.cell("bulb", lambda f, rng, p: fill((255, 250, 232), p))
+pole = O.cell("pole", solid((120, 124, 130), 10, 0.2))
+plank = O.cell("plank", solid((170, 130, 80), 18, 0.15, felt=0.08))
+grille = O.cell("grille", lambda f, rng, p: (lambda a, y, x: (a.__setitem__(((x % 4) < 1) | ((y % 6) < 1), [70, 72, 76, 255]), a.__setitem__(~(((x % 4) < 1) | ((y % 6) < 1)), [0, 0, 0, 0]), a)[2])(
+    fill((0, 0, 0), p), *grid(p)))
+yellowp = O.cell("yellow", solid((214, 170, 40), 12, 0.2))
+ored = O.cell("red", solid((170, 40, 34), 12, 0.2))
+blade = O.cell("blade", lambda f, rng, p: (lambda y, x: (lambda a: (a.__setitem__(np.hypot(x - p / 2, y - p / 2) > p * 0.48, [0, 0, 0, 0]), a.__setitem__(
+    (np.hypot(x - p / 2, y - p / 2) > p * 0.4) & (np.hypot(x - p / 2, y - p / 2) <= p * 0.48) & ((np.arctan2(y - p / 2, x - p / 2) * 8 % 1) < 0.5), [90, 92, 96, 255]), a)[2])(
+    solid((196, 200, 206), 10, 0.1)(f, rng, p)))(*grid(p)))
+odark = O.cell("dark", solid((40, 40, 44), 8, 0.1))
+lamp = O.cell("lamp", lambda f, rng, p: fill((255, 246, 210), p))
+tank = O.cell("tank", solid((60, 110, 70), 12, 0.25))
+tank2 = O.cell("tank2", solid((170, 60, 50), 12, 0.25))
+flame = O.cell("flame", lambda f, rng, p: (lambda y, x: (lambda a: (a.__setitem__(np.hypot(x - p / 2, y - p / 2) > p * 0.45, [0, 0, 0, 0]), a)[1])(fill((150, 200, 255), p)))(*grid(p)))
+dbr = O.cell("debris", solid((120, 116, 108), 30, 0.1, felt=0.1))
+paper = O.cell("paper", solid((220, 214, 200), 10, 0.1))
+O.save()
+
+axis_like = lambda name, title, els: (lambda m: (w(R + f"blockstates/{name}.json", {"variants": {"axis=x": {"model": m}, "axis=z": {"model": m, "y": 90}}}),
+                                                 w(R + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": m}}),
+                                                 lang.__setitem__(f"block.backrooms.{name}", title)))(model(name, O, els))
+axis_like("l1_insulated_duct", "Insulated Duct", [box((0, 5, 1), (16, 16, 15), ins), box((0, 4, 3), (16, 5, 13), ins)])
+# a rope light, sagging between its hangers: lit and dead
+for lit in (True, False):
+    name = "l1_string_light" + ("" if lit else "_off")
+    els = [box((0, 15, 7.5), (1, 16, 8.5), cord), box((15, 15, 7.5), (16, 16, 8.5), cord)]
+    for k, h in enumerate((13, 11, 9.5, 9, 9.5, 11, 13)):
+        x0 = 1 + k * 2
+        els.append(box((x0, h, 7.5), (x0 + 2, h + 1, 8.5), bulb if lit else cord, light=12 if lit else 0, shade=not lit))
+    model(name, O, els)
+w(R + "blockstates/l1_string_light.json", {"variants": {f"axis={a},lit={l}": ({"model": "backrooms:block/l1_string_light" + ("" if l == "true" else "_off")} | ({"y": 90} if a == "z" else {}))
+                                                       for a in ("x", "z") for l in ("true", "false")}})
+w(R + "items/l1_string_light.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/l1_string_light"}})
+lang["block.backrooms.l1_string_light"] = "Rope Light"
+# scaffolding: four poles, braces, planks on top
+sc = [box((0, 0, 0), (1.5, 16, 1.5), pole), box((14.5, 0, 0), (16, 16, 1.5), pole), box((0, 0, 14.5), (1.5, 16, 16), pole), box((14.5, 0, 14.5), (16, 16, 16), pole),
+      box((0, 7, 0.25), (16, 8, 1.25), pole), box((0, 7, 14.75), (16, 8, 15.75), pole), box((0.25, 7, 0), (1.25, 8, 16), pole), box((14.75, 7, 0), (15.75, 8, 16), pole),
+      box((0, 14.5, 0), (16, 16, 16), plank)]
+m = model("l1_scaffold", O, sc)
+simple("l1_scaffold", "Scaffolding", {"variants": {"": {"model": m}}}, m)
+m = model("l1_debris", O, [box((2, 0, 3), (5, 0.8, 5), dbr), box((9, 0, 2), (12, 0.5, 4), paper), box((6, 0, 10), (8, 1.2, 12), dbr), box((11, 0, 9), (14, 0.4, 13), dbr),
+                          box((3, 0, 12), (4, 0.6, 15), ored)])
+simple("l1_debris", "Debris", {"variants": {"": {"model": m}}}, m)
+facing("l1_grille", "Leaning Grille", [box((0, 0, 12), (16, 15, 13), {"north": grille, "south": grille}, rot("x", 22.5, [8, 0, 12])),
+                                        box((0, 0, 12), (16, 1, 13), odark)])
+facing("l1_work_light", "Work Light", [box((7.5, 0, 7.5), (8.5, 12, 8.5), pole), box((4, 0, 7.5), (12, 1, 8.5), pole), box((7.5, 0, 4), (8.5, 1, 12), pole),
+                                        box((5, 11, 6), (11, 16, 9), yellowp), box((5.5, 11.5, 5.8), (10.5, 15.5, 6), lamp, light=15)])
+# the contraptions: a cutting saw on a stand, a welding rig; off and running
+for on in (False, True):
+    sfx = "_on" if on else ""
+    model("l1_cutter" + sfx, O, [box((2, 0, 2), (3, 8, 3), pole), box((13, 0, 2), (14, 8, 3), pole), box((2, 0, 13), (3, 8, 14), pole), box((13, 0, 13), (14, 8, 14), pole),
+                                 box((1, 8, 1), (15, 10, 15), yellowp), box((7.6, 10, 3), (8.4, 16 if on else 15, 13), {"east": blade, "west": blade}),
+                                 box((6, 10, 9), (10, 13, 12), odark)])
+    model("l1_welder" + sfx, O, [box((2, 0, 3), (14, 2, 13), pole), box((3, 2, 4), (7, 15, 8), tank), box((9, 2, 4), (13, 13, 8), tank2),
+                                 box((3, 2, 9), (13, 8, 13), odark), box((7.5, 8, 10.5), (8.5, 13, 11.5), pole)]
+                                + ([box((7, 13, 9.5), (9, 15, 12.5), flame, light=15, shade=False)] if on else []))
+for name, title in (("l1_cutter", "Cutting Saw"), ("l1_welder", "Welding Rig")):
+    v = {}
+    for f, y in ROT.items():
+        for on in ("false", "true"):
+            d = {"model": f"backrooms:block/{name}" + ("_on" if on == "true" else "")}
+            if y:
+                d["y"] = y
+            v[f"facing={f},on={on}"] = d
+    w(R + f"blockstates/{name}.json", {"variants": v})
+    w(R + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"backrooms:block/{name}"}})
+    lang[f"block.backrooms.{name}"] = title
+
 w(R + "lang/en_us.json", lang)
 print("level 1 assets done")
