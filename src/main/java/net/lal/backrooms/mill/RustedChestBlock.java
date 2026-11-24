@@ -95,9 +95,11 @@ public class RustedChestBlock extends HorizontalDirectionalBlock {
             else if (t < 53) out.add(new ItemStack(MillItems.OLD_MEDICINE));
             else if (t < 61) out.add(new ItemStack(MillItems.RESPIRATOR));
             else if (t < 63) out.add(new ItemStack(net.lal.backrooms.BackroomsMod.WARD_CANDLE));
-            else if (t < 73) out.add(new ItemStack(Items.TORCH, 2 + r.nextInt(4)));
+            else if (t < 67) out.add(new ItemStack(Items.TORCH, 2 + r.nextInt(4)));
+            else if (t < 73) out.add(new ItemStack(net.lal.backrooms.lights.Lights.LANTERN));
             else if (t < 83) out.add(new ItemStack(Items.IRON_NUGGET, 2 + r.nextInt(5)));
-            else if (t < 90) out.add(new ItemStack(Items.STRING, 1 + r.nextInt(3)));
+            else if (t < 87) out.add(new ItemStack(Items.STRING, 1 + r.nextInt(3)));
+            else if (t < 90) out.add(new ItemStack(net.lal.backrooms.lights.Lights.BATTERY));
             else out.add(new ItemStack(Items.PAPER, 1 + r.nextInt(4)));
         }
         return out;

@@ -77,6 +77,9 @@ public final class BackroomsCommands {
             "The houses on Motion's hilltops have kitchens, parlours, bedrooms and bathrooms. Check the hutches and chests of drawers: Tin Whistles, Film Splicers, Pocket Sunbeams.",
             "Motion's castle stands on a tall cone of mirror. There's a door at the cone's foot, and a rope ladder up the middle. The coffers in its great hall are worth the climb.",
             "Supply boxes open once. Check them all; one in five hundred holds a Potholes Generator.",
+            "Supply boxes sometimes hold a flashlight, or batteries for one. Sneak and use the flashlight with a battery on you to change it.",
+            "Shine a flashlight on an Animation for two seconds and it gives up and fades away.",
+            "The Fisher Mill's rusted chests sometimes hold an old lantern: hold it to light your way, or set it down.",
     };
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
@@ -86,8 +89,8 @@ public final class BackroomsCommands {
                         .suggests((c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); })
                         .executes(c -> help(c, StringArgumentType.getString(c, "topic")))));
 
-        d.register(Commands.literal("backroomskit").executes(c -> give(c, "10 Almond Water and 10 steak",
-                new ItemStack(SanityItems.ALMOND_WATER, 10), new ItemStack(net.minecraft.world.item.Items.COOKED_BEEF, 10))));
+        d.register(Commands.literal("backroomskit").executes(c -> give(c, "10 crackers, 10 Almond Water and a flashlight",
+                new ItemStack(SanityItems.CRACKERS, 10), new ItemStack(SanityItems.ALMOND_WATER, 10), new ItemStack(net.lal.backrooms.lights.Lights.FLASHLIGHT))));
 
         var root = Commands.literal("backrooms").executes(BackroomsCommands::noclip);
         root.then(Commands.literal("exit").executes(c -> {
@@ -194,7 +197,7 @@ public final class BackroomsCommands {
                     "/backrooms where: which level you're in, how you're holding up, and the nearest way on or out.",
                     "/backrooms locate [any|crawl_hole|sewer_grate|manhole|door|generator]: the nearest level teleporter: where it is, which way, and where it goes.",
                     "/backrooms hint: a random hint.",
-                    "/backroomskit: 10 Almond Water and 10 steak.",
+                    "/backroomskit: 10 crackers, 10 Almond Water and a flashlight.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
                     "Operators: /backrooms go <level0|poolrooms|mill|potholes|motion>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
                     "More: /backroomshelp levels | creatures | survival | items");

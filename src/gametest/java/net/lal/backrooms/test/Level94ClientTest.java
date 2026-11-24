@@ -491,6 +491,12 @@ public class Level94ClientTest implements FabricClientGameTest {
     }
 
     private static void view(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, Vec3 eye, Vec3 at, String name) {
+        // never inside a hill: stand on the ground if the spot's under it (only out of doors)
+        final Vec3 e0 = eye;
+        double ground = server.computeOnServer(s -> (double) L94(s).getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (int) Math.floor(e0.x), (int) Math.floor(e0.z)));
+        boolean buried = server.computeOnServer(s -> !L94(s).getBlockState(BlockPos.containing(e0.add(0, 1.62, 0))).isAir());
+        if (buried && eye.y < ground) eye = new Vec3(eye.x, ground + 0.2, eye.z);
         tpLook(server, "backrooms:level94", eye, at);
         ctx.waitTicks(20);
         try {

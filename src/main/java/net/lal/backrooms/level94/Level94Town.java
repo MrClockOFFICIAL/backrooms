@@ -253,8 +253,8 @@ public final class Level94Town {
                 h = Math.max(h, hillH(ni, nj) * Math.pow(1 - q * q, 1.15) + 1);
             }
         // cut down to the roads, the rivers, the plaza and the cone
-        double cut = smooth((roadDist(x, z) - ROAD - 4) / 11.0);
-        cut = Math.min(cut, smooth((riverDist(x, z) - RIVER - 3) / 10.0));
+        double cut = smooth((roadDist(x, z) - ROAD - 4) / 20.0);           // a gentle grassy bank up from the verge
+        cut = Math.min(cut, smooth((riverDist(x, z) - RIVER - 3) / 16.0));
         cut = Math.min(cut, smooth((plazaDist(x, z) - PLAZA - 6) / 12.0));
         cut = Math.min(cut, smooth((Math.hypot(x + 0.5 - castleX(), z + 0.5 - castleZ()) - CONE_R - 3) / 12.0));
         return h * cut;
