@@ -109,8 +109,5 @@ public final class Level1Client {
         g.fill(x, y, x + Math.round(w * v), y + h, col);
         g.fill(x, y, x + Math.round(w * v), y + 1, 0x40FFFFFF);
         g.text(mc.font, Integer.toString(Math.round(thirstShown)), x + w + 5, y - 2, 0xFFb8d0e8, true);
-        float t = last.temperature();
-        int tc = t >= 42 ? 0xFFff5030 : t >= 34 ? 0xFFffa040 : 0xFFd8d0b0;
-        g.text(mc.font, String.format("%.0f°C", t), x + 44, y - 10, tc, true);
     }
 }

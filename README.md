@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.11.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.11.01.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
@@ -30,6 +30,7 @@ named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one i
 
 | Version | What changed |
 |---|---|
+| 1.11.01 | Level 1: **wall fittings** everywhere (thermostats, light switches that work, fire alarms, emergency buttons, intercoms, keypads, breaker boxes, meters, call boxes, stopped clocks, vents, valves, emergency lights, extinguishers); the temperature now varies room to room and can **only be read on the thermostats** (half in Celsius, half in Fahrenheit) or a **thermometer**, no longer on the HUD; new items with 3D models and sounds: **thermometer**, **key fob**, **glow stick**, **pocket fan**; a new creature, the **Smiler**, in the dark; new ambience for **Motion** (day and night) and for each of Level 1's sectors |
 | 1.11 | **Level 1**, in its own dimension (`backrooms:level1`): an endless concrete parking garage, four floors deep, built around you as you go. Bare cracked concrete (clean, no stains), square pillars lettered by floor (A to D), buzzing fluorescent tubes, ducts and leaking sprinkler pipes, puddles, parking lines, ramps and switchback stairwells between the floors, walls with doors that go nowhere, exit signs (some in a script nobody can read) pointing at nothing, and here and there a dead car, red, blue, white or black, with no badges and no plates. About one region in five is the **Gild Sector** instead: a brighter, more colourful warehouse floor with slender columns, steel beams, panel lights everywhere, rooms boxed off by painted partitions, and stacks of **crates** of food and bottles. It's 27 degrees, and the heat spikes to 50; the puddles steam into a thick grey fog; the power fails now and then and every tube dies. A **thirst meter** (only in Level 1): heat and fog dry you out, Almond Water and Almond Milk quench it, and if it runs dry you slow down and then it hurts. The way in is a rare stairwell down from Level 0, to a steel door (or `/backrooms go level1`, or the **Level 1 Generator**); stairwell doors lead back up. New: the outlets there **charge your flashlight**; **Scrap Alloy** pried off the cars, crafted into an **Alloy Pipe** (a weapon) or a **Crowbar** (opens the padlocked maintenance lockers, and gets more scrap off a car); **Puddle Water**, which quenches your thirst but gives you **Hydrolitis** (nausea, poison, and your sanity slips) Its sectors: the **Gild Sector** (above); the **Gothic Sector**, vaulted, with round concrete columns flaring into curved arches; the **Ouroboros Sector**, the smallest, a single rare cell forever under construction, where faceless shadowy **workers** in overalls and hard hats endlessly take the place apart and put it back as it was, never noticing you, though their swings, their machines, their walking and what they drop off the scaffolding hurt you; and the **Fabled Sector**, the rarest, a walled-off cell of old wood and vermilion, frosted windows and glazed doors, strung with neon tubes and coloured cables |
 | 1.10.03 | Down in the Fisher Mill's basements, now and then, Momo trails you at about 20 blocks for a minute or two, never closer, and never hunts; walk up to her and she's gone |
 | 1.10.02 | Momo turns up a little more often: about every 4 minutes in the backrooms, and about every 3 in the Fisher Mill, where she's likelier to appear |
@@ -208,9 +209,36 @@ They don't do a death jumpscare: they never even notice they've killed you. Bein
 
 **The Fabled Sector.** The rarest place in Level 1: a single cell (all four floors), about one in seventy, rarer even than the Ouroboros Sector. It was once a stronghold of human life, and three hundred years ago all of Level 1 looked like this; then the halls shifted, cut it off, and the rest of the level moved on to concrete and rebar. It's walled off from the garage around it, with only a few doorways in. Inside, the floor is dark, worn planks; the walls are beadboard wainscot below and ochre plaster above; the posts are dark wood lacquered with vermilion bands; the ceiling is old boards on exposed joists; and rooms are partitioned off with frosted windows in dark wooden frames, and old glazed doors. But it's been found again: neon tubes in pink, cyan, violet and lime glow along the old walls and posts, coloured cables are draped all across the ceiling, and fluorescent tubes hang among the joists. Old cardboard boxes are left about. (The neon's on its own circuit: it stays lit in the blackouts.)
 
+**Wall fittings, and reading the temperature.** Level 1's walls and pillars are covered in fittings, in every sector. The temperature differs from room to room (each 16-block stretch a little warmer or cooler, the Gothic Sector's vaults cooler, the Ouroboros Sector's machines warmer, lower floors a touch cooler), and the only way to know it is to read it: on a **thermostat**, whose little amber read-out shows the room's temperature live (half of them in Celsius, half in Fahrenheit), or with a **thermometer**. The others:
+
+| Fitting | What it does |
+|---|---|
+| Light switch | Flick it and every light within 7 blocks on that floor goes out; flick it back and they come on |
+| Fire alarm pull station | A loud bell across the floor for a few seconds; any Smiler within 48 blocks comes for whoever pulled it |
+| Emergency button | A buzzer, somewhere far off; nothing else |
+| Intercom | Static (and sometimes, under it, something like breathing) |
+| Keypad | Two beeps: ERR |
+| Breaker box | Opens and shuts; every breaker's tripped |
+| Emergency call box | Rings and rings; nobody picks up |
+| Valve wheel | A quarter turn, a hiss from the pipes, then it sticks |
+| Stopped clock, electricity meter, wall vent, emergency light, fire extinguisher | Just there (look at them) |
+
+**Level 1's items.** All found in the maintenance lockers and the Gild Sector's crates (the key fob in a dead car's glovebox), each with its own 3D model and sounds:
+
+| Item | What it does |
+|---|---|
+| Thermometer | Beeps and tells you the temperature where you stand, in Celsius and Fahrenheit |
+| Key Fob | Chirps; the nearest dead car within 24 blocks flashes its lights and honks, and any Smiler within 40 blocks goes to see (for 10 seconds). 30 presses |
+| Glow Stick | Snap it and, held, it glows green round you for 2 minutes |
+| Pocket Fan | Switch it on and, held in either hand, it halves how fast the heat and fog dry you out. 10 minutes of battery; sneak and use it with a Battery to reload |
+
+**Smilers.** In the dark of Level 1, a pair of glowing white eyes and a wide grin full of teeth, and behind them a shape of shadow you can barely see. They only come where there's no light at all, and not often; but in a blackout, far more often (at most two near you, six in all). Once one sees you it screams and comes at you very fast, and hits hard (and if it kills you, it lunges into your face). They can't bear light: a flashlight's beam on one for half a second and it's gone, the grin going out like a light; out under the lights it fades away within a few seconds. Glow sticks, lanterns and flashlights keep you safe; a fire alarm brings them; a key fob's honk draws them off.
+
+**Ambience.** Each of Level 1's sectors sounds different: the garage, its tubes' buzz and the ducts' drone; the Gild Sector, a huge airy warehouse hum, reversing beeps far off, rafters creaking; the Gothic Sector, a deep drone ringing round the vaults and slow echoing drips; the Ouroboros Sector, hammering and drilling somewhere, and a radio murmuring through static; the Fabled Sector, old wood creaking, the neon's buzz, and a faint, slow, far-off music box. Motion now has its own ambience too: a breeze, wind chimes and little toy-like birdsong by day, crickets by night.
+
 **The heat, the fog, and the dark.** It's 27 degrees down here. Every 4 to 8 minutes the heat spikes, climbing to 50 for up to a minute and a half (the edges of your sight go orange and waver); the puddles steam. Every 3 to 6 minutes (and often right after a heat spike) the puddles' steam becomes a thick grey fog, low and drifting, for a minute or so. And every 3 to 7 minutes the power fails: with a heavy clunk every tube for 48 blocks round you dies, on every floor, for 20 to 50 seconds; then the ballasts tick back on, one after another. Only the stairwells' lights stay on.
 
-**Thirst.** In Level 1 a **THIRST** bar shows above your sanity, with the temperature beside it. It starts at 100 and drops about a point every 12 seconds; twice as fast in the fog, three times in the full heat. Almond Water gives back 40, Almond Milk 30. Under 10 you slow down; at 0 you're slowed more and lose half a heart every 5 seconds until you drink. Out of Level 1 it comes back by itself.
+**Thirst.** In Level 1 a **THIRST** bar shows above your sanity. It starts at 100 and drops about a point every 12 seconds; twice as fast in the fog, three times in the full heat. Almond Water gives back 40, Almond Milk 30. Under 10 you slow down; at 0 you're slowed more and lose half a heart every 5 seconds until you drink. Out of Level 1 it comes back by itself.
 
 **What you can find.**
 
