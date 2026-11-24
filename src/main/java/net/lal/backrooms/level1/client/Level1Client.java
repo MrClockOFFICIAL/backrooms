@@ -75,7 +75,7 @@ public final class Level1Client {
         float pt = delta.getGameTimeDeltaPartialTick(false);
         int W = g.guiWidth(), H = g.guiHeight();
         float f = Mth.lerp(pt, fogO, fog), h = Mth.lerp(pt, heatO, heat);
-        if (f > 0.01f) g.fill(0, 0, W, H, ((int) (f * 200)) << 24 | 0x8c9196);
+        if (f > 0.01f) g.fill(0, 0, W, H, ((int) (f * 135)) << 24 | 0x8c9196);
         if (h > 0.01f) {                                                       // the heat: an orange haze, thickest at the edges, wavering
             Minecraft mc = Minecraft.getInstance();
             long t = mc.level == null ? 0 : mc.level.getGameTime();
