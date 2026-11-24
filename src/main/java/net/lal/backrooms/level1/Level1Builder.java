@@ -896,7 +896,7 @@ public final class Level1Builder {
     private void fabledClutter(int i, int j, int f) {
         int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
         // rooms: beadboard below, frosted windows above in dark frames; or plain ochre plaster
-        int n = 3 + (int) Math.floorMod(hash(i * 5 + f, j, 70), 3);
+        int n = 6 + (int) Math.floorMod(hash(i * 5 + f, j, 70), 3);
         for (int r = 0; r < n; r++) {
             long h = hash(i * 7 + f, j * 13 + r, 71);
             int rw = 7 + (int) Math.floorMod(h, 10), rd = 6 + (int) Math.floorMod(h >> 8, 8);
