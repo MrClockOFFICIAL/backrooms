@@ -495,8 +495,13 @@ public class Level94ClientTest implements FabricClientGameTest {
         final Vec3 e0 = eye;
         double ground = server.computeOnServer(s -> (double) L94(s).getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (int) Math.floor(e0.x), (int) Math.floor(e0.z)));
-        boolean buried = server.computeOnServer(s -> !L94(s).getBlockState(BlockPos.containing(e0.add(0, 1.62, 0))).isAir());
-        if (buried && eye.y < ground) eye = new Vec3(eye.x, ground + 0.2, eye.z);
+        // under the ground means inside a hill (hills are hollow shells): the top of the column is hillside, not a roof
+        boolean underHill = eye.y < ground && server.computeOnServer(s -> {
+            BlockState top = L94(s).getBlockState(BlockPos.containing(e0.x, ground - 1, e0.z));
+            return top.is(Level94Blocks.GRASS) || top.is(Level94Blocks.GRASS_DARK) || top.is(Level94Blocks.GRASS_SLAB) || top.is(Level94Blocks.GRASS_DARK_SLAB)
+                    || top.is(Level94Blocks.DIRT) || top.is(Level94Blocks.PATH) || top.is(Level94Blocks.LEAVES);
+        });
+        if (underHill) eye = new Vec3(eye.x, ground + 0.2, eye.z);
         tpLook(server, "backrooms:level94", eye, at);
         ctx.waitTicks(20);
         try {
