@@ -166,7 +166,7 @@ public class BacteriaEntity extends Monster {
     }
 
     /** Out of sight too long, or too far: it gives the chase up and wanders off. */
-    void loseTrack() {
+    public void loseTrack() {
         prey = null;
         lastKnown = null;
         knowsFor = 0;

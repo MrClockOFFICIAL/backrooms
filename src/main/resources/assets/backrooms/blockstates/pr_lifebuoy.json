@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/pr_lifebuoy"
+  },
+  "facing=east": {
+   "model": "backrooms:block/pr_lifebuoy",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/pr_lifebuoy",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/pr_lifebuoy",
+   "y": 270
+  }
+ }
+}

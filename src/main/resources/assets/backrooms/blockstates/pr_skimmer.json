@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/pr_skimmer"
+  },
+  "facing=east": {
+   "model": "backrooms:block/pr_skimmer",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/pr_skimmer",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/pr_skimmer",
+   "y": 270
+  }
+ }
+}

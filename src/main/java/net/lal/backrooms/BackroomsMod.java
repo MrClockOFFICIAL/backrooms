@@ -502,6 +502,8 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.lights.Lights.init();
         net.lal.backrooms.scare.DeathJumpscares.init();
         net.lal.backrooms.level1.Level1.init();
+        net.lal.backrooms.pools.Poolrooms.init();
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.pools.Poolrooms::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level1.Level1::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.lights.Lights::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
@@ -512,6 +514,7 @@ public final class BackroomsMod implements ModInitializer {
             Level0Dimension.clear();
             net.lal.backrooms.level94.Level94.clear();
             net.lal.backrooms.level1.Level1.clear();
+            net.lal.backrooms.pools.Poolrooms.clear();
             net.lal.backrooms.lights.Lights.clear();
             net.lal.backrooms.potholes.DustStorm.clear();
             BacteriaSpawner.clear();
@@ -541,6 +544,8 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : net.lal.backrooms.level1.Level1Blocks.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.level1.Level1Items.ALL) output.accept(it);
             output.accept(net.lal.backrooms.level1.Level1Entities.WORKER_SPAWN_EGG);
+            for (Block b : net.lal.backrooms.pools.PoolBlocks.ALL) output.accept(b.asItem());
+            for (var it : net.lal.backrooms.pools.PoolItems.ALL) output.accept(it);
             output.accept(net.lal.backrooms.level1.Level1Entities.SMILER_SPAWN_EGG);
             for (Block b : net.lal.backrooms.level1.Level1Decor.ALL) output.accept(b.asItem());
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());

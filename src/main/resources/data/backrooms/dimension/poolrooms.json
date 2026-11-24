@@ -1,0 +1,22 @@
+{
+  "type": "backrooms:poolrooms",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "backrooms:poolrooms",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "backrooms:dark_pool_tile",
+          "height": 96
+        },
+        {
+          "block": "backrooms:pool_tile",
+          "height": 96
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}
