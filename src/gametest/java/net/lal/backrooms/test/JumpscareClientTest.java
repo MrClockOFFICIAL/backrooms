@@ -79,7 +79,8 @@ public class JumpscareClientTest implements FabricClientGameTest {
                         k.name() + ": no jumpscare sent (" + sent + ")");
                 check(ctx.computeOnClient(mc -> DeathJumpscareClient.active()), k.name() + ": the jumpscare isn't playing");
                 // frames: the lunge and the hold, frozen at set moments so the pictures are steady
-                long[] at = {40, 90, 140, 190, 240, 300, 380, 470, 560, 660, 760, 860, 960, 1060, 1180, 1290};
+                long[] at = new long[30];
+                for (int f = 0; f < at.length; f++) at[f] = 30 + f * 75;            // the whole thing, lunge to the cut to black
                 for (int f = 0; f < at.length; f++) {
                     long ms = at[f];
                     ctx.runOnClient(mc -> DeathJumpscareClient.frozenAt = ms);
