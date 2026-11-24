@@ -475,6 +475,32 @@ public class DenClientTest implements FabricClientGameTest {
                     "entity.slime_walker.hurt", "entity.slime_walker.death", "entity.slime_walker.step"})
                 check(ctx.computeOnClient(mc -> mc.getSoundManager().getSoundEvent(net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", id)) != null),
                         "sound not loaded: " + id);
+            // ---- down in the basement, now and then Momo trails you at about 20 blocks, and never comes for you
+            {
+                BlockPos stand = mill.blobs().getLast().east(3);
+                server.runCommand(String.format(Locale.ROOT, "tp @p %d %d %d", stand.getX(), stand.getY(), stand.getZ()));
+                ctx.waitTicks(10);
+                check(server.computeOnServer(s -> net.lal.backrooms.mill.FisherMills.inBasement(lvl(s), player(s))), "the muddy basement doesn't count as a basement");
+                server.runOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> true).forEach(e -> e.discard()));
+                MomoEntity shadow = server.computeOnServer(s -> net.lal.backrooms.momo.spawn.MomoSpawner.trail(lvl(s), player(s)));
+                check(shadow != null, "nowhere in the basement for her to trail from");
+                double lo2 = 99, hi2 = 0, sum = 0;
+                int n = 0;
+                boolean hunted = false;
+                for (int t = 0; t < 300 && shadow.isAlive(); t += 5) {
+                    ctx.waitTicks(5);
+                    double gap = server.computeOnServer(s -> (double) shadow.distanceTo(player(s)));
+                    lo2 = Math.min(lo2, gap);
+                    hi2 = Math.max(hi2, gap);
+                    sum += gap;
+                    n++;
+                    hunted |= shadow.isAlive() && shadow.brainState() == net.lal.backrooms.momo.ai.MomoState.HUNTING;
+                }
+                System.out.printf(Locale.ROOT, "[den-test] Momo trailing in the basement: %.1f to %.1f blocks off (about %.1f), for %d s, hunted: %s%n", lo2, hi2, sum / Math.max(1, n), n / 4, hunted);
+                check(!hunted, "trailing Momo came for the player");
+                check(lo2 >= 8 && sum / Math.max(1, n) > 12 && sum / Math.max(1, n) < 32, "she didn't keep her distance");
+                server.runOnServer(s -> shadow.discard());
+            }
             check(mill.blobs().size() == FisherMillGenerator.BLOBS, "there should be five blobs in the muddy basement, not " + mill.blobs().size());
             // (they're spread across the basement, further apart than the test's view distance: go and look at each)
             int allBlobs = 0;

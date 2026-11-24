@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.10.02.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.10.03.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
@@ -30,6 +30,7 @@ named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one i
 
 | Version | What changed |
 |---|---|
+| 1.10.03 | Down in the Fisher Mill's basements, now and then, Momo trails you at about 20 blocks for a minute or two, never closer, and never hunts; walk up to her and she's gone |
 | 1.10.02 | Momo turns up a little more often: about every 4 minutes in the backrooms, and about every 3 in the Fisher Mill, where she's likelier to appear |
 | 1.10.01 | Momo comes back about 5 to 7 minutes after each encounter (1.10 made it more like 15 to 20). Robbing her den's chest starts a hunt again, even in her first five encounters |
 | 1.10 | Level 94 is now **Motion**, remodelled: endless round hills mown in rings, with little cream houses on top, roads winding through the valleys between them, water towers, picket fences, road signs, rivers, a welcome billboard, and the castle on a tall cone of mirror with a colourful inside. It's built around you as you go and never ends. `/backrooms go motion`. Momo hunts much less; her first five encounters with you she only watches or follows. You can lose the Bacteria in a chase. New: the **flashlight** (and batteries) in Level 0's supply boxes, the **old lantern** in the Fisher Mill. `/backroomskit` gives 10 crackers, 10 Almond Water and a flashlight. **Death jumpscares**: killed by Momo, the Bacteria, an Animation, the Lifeform or the blob, it lunges up into your face |
@@ -430,6 +431,12 @@ minutes; a little under 2 in the mill), at most one active Momo per player, and 
 `maxActiveMomo` in the world. She never appears within 18 blocks of you, and never
 pops into existence in your field of view at close range. In practice she turns up again
 about every 4 minutes in the backrooms, and about every 3 in the Fisher Mill.
+
+**Down in the Fisher Mill's basements**, now and then (a 6% chance each 30 s, at most once
+every 6 minutes) she does something else: she turns up out of sight and **trails you** at
+about 20 blocks, wherever you go, for a minute or two. Get ahead and she closes the gap;
+turn toward her and she drifts back; otherwise she stands and watches. Seen, she freezes.
+She never comes for you: walk up to her, or stare at her too long, and she's gone.
 
 She is never saved to disk. If her chunk unloads, her target logs off or wanders more
 than 60 blocks away, or the server stops, she simply vanishes and the history decides

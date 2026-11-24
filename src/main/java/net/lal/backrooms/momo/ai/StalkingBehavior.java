@@ -38,6 +38,7 @@ public class StalkingBehavior implements MomoBehavior {
         int t = momo.ticksInState();
         double dist = momo.distanceTo(target);
 
+        if (momo.trailDistance > 0) return trail(momo, target, t, dist);
         if (momo.isObservedNow()) {
             // caught: freeze and stare back
             momo.getNavigation().stop();
@@ -103,6 +104,49 @@ public class StalkingBehavior implements MomoBehavior {
             }
             momo.getNavigation().moveTo(dest.x, dest.y, dest.z, SPEED);
         }
+        return MomoState.STALKING;
+    }
+
+    /**
+     * Trailing, down in the mill basements: about {@code trailDistance} behind you, wherever you go.
+     * She drifts closer if you get ahead, backs off if you come toward her, and otherwise stands and
+     * watches. Seen, she freezes; walk up to her or stare too long and she's gone. She never hunts.
+     */
+    private MomoState trail(MomoEntity momo, ServerPlayer target, int t, double dist) {
+        double want = momo.trailDistance;
+        if (dist < Math.max(8, want - 10)) {                                 // you came for her
+            momo.outcome = "trailed_approached";
+            return MomoState.VANISHING;
+        }
+        if (t >= momo.stateDuration) {
+            momo.outcome = "trailed";
+            return MomoState.VANISHING;
+        }
+        momo.getLookControl().setLookAt(target, 10, 10);
+        if (momo.isObservedNow()) {
+            momo.getNavigation().stop();
+            momo.setFrozen(true);
+            if (momo.memory.observedTicks > momo.visibleLimit * 2) {
+                momo.outcome = "trailed_seen";
+                return MomoState.VANISHING;
+            }
+            return MomoState.STALKING;
+        }
+        momo.setFrozen(false);
+        if (t % 10 != 0) return MomoState.STALKING;
+        Vec3 me = momo.position(), you = target.position();
+        if (dist > want + 2) {                                             // you've got ahead: close in to about the distance
+            if (dist > want + 30 && !momo.isInAnyonesView()) {
+                BlockPos spot = LurkPointFinder.find((ServerLevel) momo.level(), target, you, want - 4, want + 4,
+                        LurkPointFinder.Visibility.HIDDEN, null, momo.getRandom());
+                if (spot != null) { momo.relocate(Vec3.atBottomCenterOf(spot)); return MomoState.STALKING; }
+            }
+            Path path = momo.getNavigation().createPath(target, (int) want - 3);
+            if (path != null) momo.getNavigation().moveTo(path, SPEED);
+        } else if (dist < want - 3) {                                      // too close: drift back
+            Vec3 away = me.add(me.subtract(you).normalize().scale(4));
+            momo.getNavigation().moveTo(away.x, away.y, away.z, SPEED * 0.8);
+        } else momo.getNavigation().stop();
         return MomoState.STALKING;
     }
 }
