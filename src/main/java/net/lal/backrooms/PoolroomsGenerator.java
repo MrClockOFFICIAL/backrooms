@@ -84,6 +84,8 @@ public final class PoolroomsGenerator {
         public int darkWalkway, stairwells, drains, waterfalls, canals, moats, cascades, lapPools;
         public int x0, z0, walkway, ceiling, backroomsFloor, darkZones, tunnels, halls;
         public BlockPos centre;
+        /** The deep drain at the bottom of the deepest pool: down into the poolrooms dimension. */
+        public BlockPos deepDrain;
 
         public BlockPos world(int x, int y, int z) {
             return new BlockPos(x0 + x, y, z0 + z);
@@ -1020,6 +1022,18 @@ public final class PoolroomsGenerator {
         // set the waterfalls, spills and drains running (everything else is still water, held in)
         for (List<int[]> list : List.of(P.sources, P.flows))
             for (int[] w : list) level.scheduleTick(new BlockPos(P.x0 + w[0], w[1], P.z0 + w[2]), net.minecraft.world.level.material.Fluids.WATER, 2);
+        // the deep drain: at the bottom of the deepest pool, the way down to the real poolrooms
+        int bx = -1, bz = -1, bd = 2;
+        for (int x = 2; x < SIZE - 2; x++)
+            for (int z = 2; z < SIZE - 2; z++) {
+                if (P.water[x][z] == Integer.MIN_VALUE || P.reserved[x][z] || P.dark[x][z]) continue;
+                int d = P.water[x][z] - P.floorTop[x][z];
+                if (d > bd || d == bd && bx >= 0 && Math.abs(x - c) + Math.abs(z - c) < Math.abs(bx - c) + Math.abs(bz - c)) { bd = d; bx = x; bz = z; }
+            }
+        if (bx >= 0) {
+            P.deepDrain = new BlockPos(P.x0 + bx, P.floorTop[bx][bz], P.z0 + bz);
+            level.setBlock(P.deepDrain, net.lal.backrooms.pools.PoolBlocks.DEEP_DRAIN.defaultBlockState(), flags);
+        }
         resendLight(level, P);
     }
 

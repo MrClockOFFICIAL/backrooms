@@ -28,8 +28,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS }
 
+    private static final Loop[] poolAreas = new Loop[net.lal.backrooms.pools.PoolBuilder.AREA_NAMES.length];
     private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, ouro, fabled, motionDay, motionNight;
     /** Level 1's: drips, a leaking pipe, the ducts groaning. */
     private static int l1DripTimer = 80, leakTimer = 500, groanTimer = 1500;
@@ -52,6 +53,7 @@ public final class LevelAmbience {
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) {
             place = Place.NONE;
+            java.util.Arrays.fill(poolAreas, null);
             level0 = pools = mill = den = potholes = level1 = gild = gothic = ouro = fabled = motionDay = motionNight = null;
             return;
         }
@@ -72,6 +74,9 @@ public final class LevelAmbience {
         gothic = keep(mc, gothic, net.lal.backrooms.level1.Level1Sounds.GOTHIC_LOOP, sector == 2, 0.6f);
         ouro = keep(mc, ouro, net.lal.backrooms.level1.Level1Sounds.OUROBOROS_LOOP, sector == 3, 0.7f);
         fabled = keep(mc, fabled, net.lal.backrooms.level1.Level1Sounds.FABLED_LOOP, sector == 4, 0.6f);
+        // the poolrooms dimension: each area its own sound
+        int pa = place == Place.DEEP_POOLS ? net.lal.backrooms.pools.client.PoolClient.area() : -1;
+        for (int k = 0; k < poolAreas.length; k++) poolAreas[k] = keep(mc, poolAreas[k], net.lal.backrooms.pools.PoolSounds.AREA[k], pa == k, 0.65f);
         // Motion: a breeze and wind chimes by day; crickets by night
         boolean motion = place == Place.MOTION;
         long clock = Math.floorMod(mc.level.getDefaultClockTime(), 24000L);
@@ -161,6 +166,7 @@ public final class LevelAmbience {
         if (level.dimension() == net.lal.backrooms.potholes.PotholesData.DIMENSION) return Place.POTHOLES;
         if (level.dimension() == net.lal.backrooms.level1.Level1.KEY) return Place.LEVEL1;
         if (level.dimension() == net.lal.backrooms.level94.Level94.KEY) return Place.MOTION;
+        if (level.dimension() == net.lal.backrooms.pools.Poolrooms.KEY) return Place.DEEP_POOLS;
         // standing on backrooms carpet is Level 0, even right above the poolrooms
         if (isLevel0Floor(level, at)) return Place.LEVEL0;
         if (isDen(level, at)) return Place.DEN;

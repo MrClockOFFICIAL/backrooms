@@ -113,7 +113,7 @@ public final class Poolrooms {
                     PoolBuilder.Col c = b.column(lv, x + dx, z + dz);
                     if (c.kind != PoolBuilder.Col.OPEN || c.ceil - c.floor < 4) continue;
                     if (wet && c.water != Integer.MIN_VALUE && c.water - c.floor >= 2) return new BlockPos(x + dx, c.water, z + dz);
-                    if (c.water == Integer.MIN_VALUE && dry == null) {
+                    if ((c.water == Integer.MIN_VALUE || c.water - c.floor <= 1) && dry == null) {
                         dry = new BlockPos(x + dx, c.floor + 1, z + dz);
                         if (!wet) return dry;
                     }

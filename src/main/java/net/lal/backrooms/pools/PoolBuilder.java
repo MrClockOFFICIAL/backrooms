@@ -240,7 +240,8 @@ public final class PoolBuilder {
         double px = Math.floorMod(x, 12) - 5.5, pz = Math.floorMod(z, 12) - 5.5;
         if (px * px + pz * pz <= 5.3) return solid();
         Col c = open(L, W - 2, W + 11, W - 1);
-        if (Math.floorMod(x, 24) >= 10 && Math.floorMod(x, 24) <= 13 && Math.floorMod(z, 24) >= 10 && Math.floorMod(z, 24) <= 13)
+        if (Math.floorMod(x, 24) >= 10 && Math.floorMod(x, 24) <= 13 && Math.floorMod(z, 24) >= 10 && Math.floorMod(z, 24) <= 13
+                || Math.floorMod(x, 12) == 0 && Math.floorMod(z, 12) == 6)
             c.cm = PoolBlocks.TILE_GLOW.defaultBlockState();                     // sunlight, from somewhere above
         return c;
     }
@@ -253,7 +254,7 @@ public final class PoolBuilder {
         int ceil = W + 9 + 2 * (int) Math.floor((Math.sin(x * 0.06 + z * 0.025) + 1) * 1.5);
         Col c = k < 0 ? open(L, W - 3, ceil, W - 1) : open(L, W - 1 + k, ceil, Integer.MIN_VALUE);
         c.fm = c.cm = c.wm = PoolBlocks.TILE_CREAM.defaultBlockState();
-        if (Math.floorMod(x * 3 + z * 7, 41) == 0) c.cm = PoolBlocks.TILE_GLOW.defaultBlockState();
+        if (Math.floorMod(x * 3 + z * 7, 19) == 0) c.cm = PoolBlocks.TILE_GLOW.defaultBlockState();
         return c;
     }
 
@@ -267,7 +268,8 @@ public final class PoolBuilder {
         }
         boolean pool = mx >= 5 && mx <= 14 && mz >= 4 && mz <= 11;
         Col c = open(L, pool ? W - 6 : W - 1, W + 15, pool ? W - 1 : Integer.MIN_VALUE);
-        if ((mx == 9 || mx == 10) && (mz == 7 || mz == 8)) c.cm = BackroomsMod.POOL_LIGHT.defaultBlockState();
+        if ((mx == 9 || mx == 10) && (mz == 7 || mz == 8) || (mx == 3 || mx == 16) && (mz == 3 || mz == 12)) c.cm = BackroomsMod.POOL_LIGHT.defaultBlockState();
+        if (pool && (mx == 5 || mx == 14 || mz == 4 || mz == 11) && Math.floorMod(mx + mz, 3) == 0) c.fm = PoolBlocks.BLUE_GLOW.defaultBlockState();
         return c;
     }
 
@@ -284,7 +286,8 @@ public final class PoolBuilder {
         Col c = tub || lagoon ? open(L, W - 3, W + 8, W - 1) : open(L, W - 1, W + 8, Integer.MIN_VALUE);
         c.fm = tub || lagoon ? BackroomsMod.POOL_TILE.defaultBlockState() : PoolBlocks.CHECKER.defaultBlockState();
         c.wm = PoolBlocks.TILE_MINT.defaultBlockState();
-        if (Math.floorMod(x, 32) == 16 && Math.floorMod(z, 32) == 16) c.cm = PoolBlocks.TILE_GLOW.defaultBlockState();
+        if (Math.floorMod(x, 16) == 8 && Math.floorMod(z, 16) == 8) c.cm = PoolBlocks.TILE_GLOW.defaultBlockState();
+        if ((tub || lagoon) && Math.floorMod(x * 5 + z, 7) == 0) c.fm = PoolBlocks.BLUE_GLOW.defaultBlockState();
         return c;
     }
 
@@ -331,7 +334,8 @@ public final class PoolBuilder {
         if (noise(x, z, 9, 7) > 0.74) return solid();
         boolean island = noise(x, z, 11, 8) > 0.66;
         Col c = island ? open(L, W + 4, W + 9, Integer.MIN_VALUE) : open(L, W - 1, W + 6, W + 4);
-        if (Math.floorMod(x, 14) == 7 && Math.floorMod(z, 14) == 7) c.cm = PoolBlocks.BLUE_GLOW.defaultBlockState();
+        if (Math.floorMod(x, 8) == 4 && Math.floorMod(z, 8) == 4) c.cm = PoolBlocks.BLUE_GLOW.defaultBlockState();
+        if (!island && Math.floorMod(x * 3 + z * 5, 11) == 0) c.fm = PoolBlocks.BLUE_GLOW.defaultBlockState();
         return c;
     }
 
@@ -345,7 +349,7 @@ public final class PoolBuilder {
         }
         boolean pool = u < 0.3;
         Col c = pool ? open(L, W - 4, W + 6 + (int) (v * 7), W - 1) : open(L, W - 1 + (int) (u * 3), W + 6 + (int) (v * 7), Integer.MIN_VALUE);
-        c.fm = pool && Math.floorMod(x * 7 + z * 3, 4) == 0 ? PoolBlocks.BLUE_GLOW.defaultBlockState() : PoolBlocks.GROTTO.defaultBlockState();
+        c.fm = pool && Math.floorMod(x * 7 + z * 3, 2) == 0 ? PoolBlocks.BLUE_GLOW.defaultBlockState() : PoolBlocks.GROTTO.defaultBlockState();
         c.cm = c.wm = PoolBlocks.GROTTO.defaultBlockState();
         return c;
     }
@@ -365,6 +369,8 @@ public final class PoolBuilder {
         boolean lane = mx >= 10 && mx <= 12;
         Col c = lane ? open(L, W - 2, ceil, W - 1) : open(L, W - 1, ceil, Integer.MIN_VALUE);
         c.wm = c.cm = PoolBlocks.TILE_BLUE.defaultBlockState();
+        if (mx >= 10 && mx <= 12 && mz >= 10 && mz <= 12) c.cm = PoolBlocks.BLUE_GLOW.defaultBlockState();     // a lamp in each vault's crown
+        if (lane && Math.floorMod(z, 4) == 0) c.fm = PoolBlocks.BLUE_GLOW.defaultBlockState();
         if (shaft) {                                                             // the single shaft of light, from far above
             c.ceil = bandTop(L);
             c.cm = PoolBlocks.TILE_GLOW.defaultBlockState();
