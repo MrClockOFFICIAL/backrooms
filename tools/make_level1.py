@@ -292,8 +292,8 @@ steel_face_c = S.cell("steel_face", steel_face)
 S.save()
 
 
-def facing(name, title, els, disp=0.7):
-    m = model(name, S, els)
+def facing(name, title, els, disp=0.7, sheet=None):
+    m = model(name, sheet or S, els)
     v = {}
     for f, y in ROT.items():
         d = {"model": m}
@@ -650,9 +650,9 @@ m = model("l1_debris", O, [box((2, 0, 3), (5, 0.8, 5), dbr), box((9, 0, 2), (12,
                           box((3, 0, 12), (4, 0.6, 15), ored)])
 simple("l1_debris", "Debris", {"variants": {"": {"model": m}}}, m)
 facing("l1_grille", "Leaning Grille", [box((0, 0, 12), (16, 15, 13), {"north": grille, "south": grille}, rot("x", 22.5, [8, 0, 12])),
-                                        box((0, 0, 12), (16, 1, 13), odark)])
+                                        box((0, 0, 12), (16, 1, 13), odark)], sheet=O)
 facing("l1_work_light", "Work Light", [box((7.5, 0, 7.5), (8.5, 12, 8.5), pole), box((4, 0, 7.5), (12, 1, 8.5), pole), box((7.5, 0, 4), (8.5, 1, 12), pole),
-                                        box((5, 11, 6), (11, 16, 9), yellowp), box((5.5, 11.5, 5.8), (10.5, 15.5, 6), lamp, light=15)])
+                                        box((5, 11, 6), (11, 16, 9), yellowp), box((5.5, 11.5, 5.8), (10.5, 15.5, 6), lamp, light=15)], sheet=O)
 # the contraptions: a cutting saw on a stand, a welding rig; off and running
 for on in (False, True):
     sfx = "_on" if on else ""
@@ -760,12 +760,12 @@ w(R + "blockstates/l1_cables.json", {"variants": {"axis=x": {"model": m}, "axis=
 w(R + "items/l1_cables.json", {"model": {"type": "minecraft:model", "model": m}})
 lang["block.backrooms.l1_cables"] = "Coloured Cables"
 for k in NEON:
-    facing(f"l1_neon_{k}", f"Neon Tube ({k.title()})", [box((0, 7, 14), (16, 9, 15.5), fneon[k], light=15, shade=False),
-                                                         box((2, 6.5, 15.5), (3, 9.5, 16), fframe), box((13, 6.5, 15.5), (14, 9.5, 16), fframe)])
+    facing(f"l1_neon_{k}", f"Neon Tube ({k.title()})", [box((0, 6.5, 13), (16, 9.5, 15), fneon[k], light=15, shade=False),
+                                                         box((2, 6, 15), (3, 10, 16), fframe), box((13, 6, 15), (14, 10, 16), fframe)], sheet=F)
 facing("l1_fabled_door", "Old Glazed Door", [box((0, 0, 14.5), (16, 15, 16), fwood), box((0, 15, 14.5), (16, 32, 16), {"north": fglass, "south": fglass, "east": fwood, "west": fwood, "up": fwood, "down": fwood}),
                                              box((0, 15, 14.3), (16, 16, 14.5), fframe), box((7.5, 15, 14.3), (8.5, 32, 14.5), fframe), box((0, 23, 14.3), (16, 24, 14.5), fframe),
-                                             box((12, 14, 13.8), (13.5, 15, 14.5), fbrass)])
-facing("l1_cardboard", "Cardboard Box", [box((2, 0, 3), (14, 10, 13), cardboard), box((2, 10, 7.5), (14, 10.2, 8.5), tape)])
+                                             box((12, 14, 13.8), (13.5, 15, 14.5), fbrass)], sheet=F)
+facing("l1_cardboard", "Cardboard Box", [box((2, 0, 3), (14, 10, 13), cardboard), box((2, 10, 7.5), (14, 10.2, 8.5), tape)], sheet=F)
 
 w(R + "lang/en_us.json", lang)
 print("level 1 assets done")
