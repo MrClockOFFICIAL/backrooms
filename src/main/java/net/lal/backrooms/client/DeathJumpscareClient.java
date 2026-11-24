@@ -45,12 +45,15 @@ import net.minecraft.world.entity.LivingEntity;
  */
 public final class DeathJumpscareClient {
     /** How long it lasts (ms): the lunge, the hold, the cut to black. */
-    public static final long LUNGE = 260, HOLD = 1050, CUT = 420, TOTAL = LUNGE + HOLD + CUT;
+    public static final long LUNGE = 240, HOLD = 1900, CUT = 420, TOTAL = LUNGE + HOLD + CUT;
+    /** How often it lurches at you again while it holds. */
+    public static final long LURCH = 360;
 
     private static Entity subject;
     private static float faceY, height;
     private static long started = -1;
-    private static int seed;
+    private static int seed, screamedAgain;
+    private static SoundEvent lastScream;
     /** Test hook: freeze the jumpscare at this many ms in (or -1 to let it run). */
     public static volatile long frozenAt = -1;
 
@@ -85,6 +88,8 @@ public final class DeathJumpscareClient {
         started = System.currentTimeMillis();
         // its own scream, loud and close, twice over (the second lower, so it tears)
         SoundEvent scream = scream(e, p.variant());
+        lastScream = scream;
+        screamedAgain = 0;
         mc.getSoundManager().play(SimpleSoundInstance.forUI(scream, 1.0f, 1.0f));
         mc.getSoundManager().play(SimpleSoundInstance.forUI(scream, 0.72f, 0.9f));
         mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.PLAYER_HURT, 0.6f, 0.8f));
@@ -121,9 +126,19 @@ public final class DeathJumpscareClient {
         float startScale = H * 0.5f / Math.max(1f, height), endScale = H * 0.95f / face;
         float scale = startScale + (endScale - startScale) * lunge;
         scale *= 1 + 0.12f * hold;
+        // the grab: it hits you as the lunge lands, then keeps lurching at you, harder each time
+        long since = ms - LUNGE;
+        long phase = since >= 0 ? since % LURCH : LURCH;
+        float lurch = phase < 70 ? 1 - phase / 70f : 0;
+        if (since >= 0 && since < 110) lurch = Math.max(lurch, 1.4f * (1 - since / 110f));
+        scale *= 1 + 0.16f * lurch;
+        if (frozenAt < 0 && since > 900 && screamedAgain == 0 && lastScream != null) {          // and screams again
+            screamedAgain = 1;
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(lastScream, 0.85f, 1.0f));
+        }
         float focus = height * 0.5f + (faceY - height * 0.5f) * lunge;       // from its middle to its face
         java.util.Random rnd = new java.util.Random(seed + ms / 33);
-        float shake = (ms < LUNGE ? 3 : 9) * (1 - 0.4f * hold);
+        float shake = (ms < LUNGE ? 4 : 15) * (1 - 0.25f * hold) + 26 * lurch;
         int dx = (int) ((rnd.nextFloat() - 0.5f) * 2 * shake * W / 320f), dy = (int) ((rnd.nextFloat() - 0.5f) * 2 * shake * H / 180f);
         float rise = (1 - lunge) * H * 0.45f;                                  // it comes up from below
         EntityRenderState state = mc.getEntityRenderDispatcher().getRenderer(subject).createRenderState(subject, 1.0f);
@@ -146,7 +161,8 @@ public final class DeathJumpscareClient {
         Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI).mul(tilt).rotateZ((float) Math.toRadians((rnd.nextFloat() - 0.5f) * 5));
         Vector3f at = new Vector3f(0, focus, 0);
         g.entity(state, scale, at, rot, tilt, dx - W / 4, (int) (dy + rise) - H / 4, W + W / 4 + dx, (int) (H + H / 4 + dy + rise));
-        // a red pulse at the edges, and grain
+        // a red flash when it grabs and each time it lurches; a red pulse at the edges; grain
+        if (lurch > 0.3f) g.fill(0, 0, W, H, ((int) (90 * Math.min(1, lurch)) << 24) | 0xC00000);
         int pulse = (int) (60 + 50 * Math.sin(ms / 40.0));
         g.fill(0, 0, W, H / 14, (pulse << 24) | 0x600000);
         g.fill(0, H - H / 14, W, H, (pulse << 24) | 0x600000);
