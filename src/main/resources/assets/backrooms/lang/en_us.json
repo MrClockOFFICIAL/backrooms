@@ -486,5 +486,20 @@
  "item.backrooms.alloy_pipe": "Alloy Pipe",
  "item.backrooms.crowbar": "Crowbar",
  "item.backrooms.puddle_water": "Puddle Water",
- "effect.backrooms.hydrolitis": "Hydrolitis"
+ "effect.backrooms.hydrolitis": "Hydrolitis",
+ "block.backrooms.l1_column": "Warehouse Column",
+ "block.backrooms.l1_gild_floor": "Warehouse Floor",
+ "block.backrooms.l1_gild_floor_patch": "Patched Warehouse Floor",
+ "block.backrooms.l1_partition_white": "Painted Partition (White)",
+ "block.backrooms.l1_partition_yellow": "Painted Partition (Yellow)",
+ "block.backrooms.l1_partition_mint": "Painted Partition (Mint)",
+ "block.backrooms.l1_partition_salmon": "Painted Partition (Salmon)",
+ "block.backrooms.l1_partition_sky": "Painted Partition (Sky)",
+ "block.backrooms.l1_beam": "Steel Beam",
+ "block.backrooms.l1_panel_light": "Panel Light",
+ "block.backrooms.l1_crate": "Crate",
+ "block.backrooms.l1_crate_red": "Crate (Red)",
+ "block.backrooms.l1_crate_blue": "Crate (Blue)",
+ "block.backrooms.l1_crate_yellow": "Crate (Yellow)",
+ "block.backrooms.l1_crate_green": "Crate (Green)"
 }

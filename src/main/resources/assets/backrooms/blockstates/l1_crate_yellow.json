@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "opened=false": {
+   "model": "backrooms:block/l1_crate_yellow"
+  },
+  "opened=true": {
+   "model": "backrooms:block/l1_crate_yellow_open"
+  }
+ }
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Level 1: a half-empty, endless concrete parking garage. Bare grey concrete walls with cracks and
-damp stains, rough board-marked ceilings, big square pillars with the floor's letter painted on,
+"""Level 1: a half-empty, endless concrete parking garage. Bare grey concrete walls with cracks
+(clean: no stains), rough board-marked ceilings, big square pillars with the floor's letter painted on,
 white parking lines, shallow puddles everywhere, fluorescent tubes (lit and dead), grey ducts, red
 sprinkler pipes and cable trays under the ceiling, exit signs (some in a script nobody can read,
 made up for the place), plain white doors, working wall outlets, locked maintenance lockers, and
@@ -14,7 +14,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from modelkit import R, ROT, Sheet, box, fill, grain, grid, model, scaled_display, soft_noise, solid, w
+from modelkit import R, ROT, Sheet, box, rot, fill, grain, grid, model, scaled_display, soft_noise, solid, w
 
 P = 32
 BT = R + "textures/block/"
@@ -30,9 +30,9 @@ def concrete(rng, base=(128, 128, 124), amt=18, p=P):
     a = fill(base, p)
     a[..., :3] += grain(rng, amt, p)
     n = soft_noise(rng, p, 4)
-    a[..., :3] *= (0.92 + 0.16 * n[..., None])
-    pores = rng.random((p, p)) > 0.96
-    a[pores, :3] *= 0.72
+    a[..., :3] *= (0.96 + 0.08 * n[..., None])
+    pores = rng.random((p, p)) > 0.985                                         # a few faint pinholes, no more
+    a[pores, :3] *= 0.9
     return a
 
 
@@ -86,8 +86,8 @@ def cube_all(name, title, t=None):
 # ----------------------------------------------------------------------------- concrete
 
 tex("l1_concrete", lambda r: concrete(r, (124, 124, 120)), 1)
-tex("l1_wall", lambda r: stains(concrete(r, (138, 137, 132)), r), 2)
-tex("l1_wall_cracked", lambda r: cracks(stains(concrete(r, (136, 135, 130)), r), r, 3), 3)
+tex("l1_wall", lambda r: concrete(r, (138, 137, 132)), 2)
+tex("l1_wall_cracked", lambda r: cracks(concrete(r, (136, 135, 130)), r, 3), 3)
 tex("l1_wall_crack2", lambda r: cracks(concrete(r, (140, 139, 134)), r, 2), 4)
 
 
@@ -147,7 +147,6 @@ simple("l1_concrete_slab", "Garage Concrete Slab", {"variants": {"type=bottom": 
 def pillar(col, band=None):
     def d(r):
         a = concrete(r, col, 16)
-        a = stains(a, r)
         if band:
             y, x = grid(P)
             kick = y > P * 0.8
@@ -410,6 +409,87 @@ for k, cell in paint.items():
     w(R + f"models/item/{name}.json", {"textures": {"t": V.ref, "particle": V.ref}, "elements": whole, "display": scaled_display(0.9)})
     w(R + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"backrooms:item/{name}"}})
     lang[f"block.backrooms.{name}"] = f"Abandoned Car ({k.title()})"
+
+
+# ----------------------------------------------------------------------------- the Gild Sector: warehouse floors, pale columns, steel beams,
+# painted partitions, hanging panel lights, and crates
+
+tex("l1_gild_floor", lambda r: concrete(r, (176, 168, 154), 12), 40)
+tex("l1_gild_floor_patch", lambda r: concrete(r, (150, 152, 152), 8), 41)
+
+
+def column_tex(r):
+    a = concrete(r, (196, 186, 166), 12)
+    y, x = grid(P)
+    a[(x < 1) | (x > P - 2), :3] *= 0.88                                        # its edges, worn darker
+    return a
+
+
+tex("l1_column", column_tex, 42)
+w(R + "models/block/l1_column.json", {"parent": "minecraft:block/cube_column", "textures": {"end": "backrooms:block/l1_gild_floor", "side": "backrooms:block/l1_column"}})
+simple("l1_column", "Warehouse Column")
+cube_all("l1_gild_floor", "Warehouse Floor")
+cube_all("l1_gild_floor_patch", "Patched Warehouse Floor")
+for k, col in (("white", (234, 232, 226)), ("yellow", (236, 214, 120)), ("mint", (150, 214, 186)), ("salmon", (232, 150, 128)), ("sky", (140, 180, 226))):
+    tex(f"l1_partition_{k}", lambda r, col=col: concrete(r, col, 6), 50 + len(k))
+    cube_all(f"l1_partition_{k}", f"Painted Partition ({k.title()})")
+
+G = Sheet("l1_gild", grid=8, px=32)
+gsteel = G.cell("steel", solid((70, 72, 78), 12, 0.25))
+gwire = G.cell("wire", solid((40, 40, 42), 6, 0.1))
+gpanel_frame = G.cell("frame", solid((210, 210, 206), 8, 0.2))
+gpanel_on = G.cell("panel_on", lambda f, rng, p: fill((240, 248, 255), p))
+gpanel_off = G.cell("panel_off", solid((150, 156, 160), 8, 0.1))
+WOOD = (176, 136, 86)
+
+
+def crate_face(col, lid=False):
+    def d(f, rng, p):
+        a = solid(col, 14, 0.12, felt=0.05)(f, rng, p)
+        y, x = grid(p)
+        a[(y % 8) == 0, :3] *= 0.7                                              # the boards
+        frame = (x < 3) | (x > p - 4) | (y < 3) | (y > p - 4)
+        a[frame, :3] = np.array(col) * 0.78
+        if not lid:
+            diag = np.abs(x - y) < 2.2                                          # the cross-brace
+            a[diag, :3] = np.array(col) * 0.82
+        return a
+    return d
+
+
+CRATES = {"wood": WOOD, "red": (178, 52, 44), "blue": (52, 92, 168), "yellow": (222, 180, 52), "green": (66, 140, 82)}
+cside = {k: G.cell("crate_" + k, crate_face(col)) for k, col in CRATES.items()}
+ctop = {k: G.cell("crate_top_" + k, crate_face(col, True)) for k, col in CRATES.items()}
+cinside = G.cell("crate_inside", solid((70, 52, 34), 10, 0.1))
+straw = G.cell("straw", solid((214, 190, 120), 26, 0.1, felt=0.2))
+G.save()
+
+# the steel I-beam under the ceiling, along x
+m = model("l1_beam", G, [box((0, 14.5, 3), (16, 16, 13), gsteel), box((0, 8.5, 7), (16, 14.5, 9), gsteel), box((0, 7, 3), (16, 8.5, 13), gsteel)])
+w(R + "blockstates/l1_beam.json", {"variants": {"axis=x": {"model": m}, "axis=z": {"model": m, "y": 90}}})
+w(R + "items/l1_beam.json", {"model": {"type": "minecraft:model", "model": m}})
+lang["block.backrooms.l1_beam"] = "Steel Beam"
+# the panel light, hung on two wires: lit and dead
+for lit in (True, False):
+    name = "l1_panel_light" + ("" if lit else "_off")
+    model(name, G, [box((1, 7, 3), (15, 9, 13), gpanel_frame), box((1.5, 6.6, 3.5), (14.5, 7, 12.5), gpanel_on if lit else gpanel_off, light=15 if lit else 0),
+                    box((3, 9, 7.75), (3.5, 16, 8.25), gwire), box((12.5, 9, 7.75), (13, 16, 8.25), gwire)])
+w(R + "blockstates/l1_panel_light.json", {"variants": {f"axis={a},lit={l}": ({"model": "backrooms:block/l1_panel_light" + ("" if l == "true" else "_off")} | ({"y": 90} if a == "z" else {}))
+                                                      for a in ("x", "z") for l in ("true", "false")}})
+w(R + "items/l1_panel_light.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/l1_panel_light"}})
+lang["block.backrooms.l1_panel_light"] = "Panel Light"
+# the crates: closed, and pried open (lid off, straw inside)
+for k in CRATES:
+    name = f"l1_crate_{k}" if k != "wood" else "l1_crate"
+    side, top = cside[k], ctop[k]
+    closed = model(name, G, [box((0.5, 0, 0.5), (15.5, 15, 15.5), {"north": side, "south": side, "east": side, "west": side, "up": top, "down": top})])
+    wall = {"north": side, "south": side, "east": side, "west": side, "up": cinside, "down": top}
+    opened = model(name + "_open", G, [box((0.5, 0, 0.5), (15.5, 11, 15.5), {"north": side, "south": side, "east": side, "west": side, "up": straw, "down": top}),
+                                       box((0.5, 11, 0.5), (15.5, 15, 1.5), wall), box((0.5, 11, 14.5), (15.5, 15, 15.5), wall),
+                                       box((0.5, 11, 1.5), (1.5, 15, 14.5), wall), box((14.5, 11, 1.5), (15.5, 15, 14.5), wall)])
+    w(R + f"blockstates/{name}.json", {"variants": {"opened=false": {"model": closed}, "opened=true": {"model": opened}}})
+    w(R + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": closed}})
+    lang[f"block.backrooms.{name}"] = "Crate" if k == "wood" else f"Crate ({k.title()})"
 
 w(R + "lang/en_us.json", lang)
 print("level 1 assets done")
