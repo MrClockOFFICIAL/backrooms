@@ -79,14 +79,14 @@ def dirt(rng):
 tex("l94_dirt", dirt, 3)
 for nm, col, sd in (("l94_grass_side", (104, 158, 72), 4), ("l94_grass_dark_side", (84, 136, 58), 5)):
     def side(rng, col=col):
-        a = dirt(rng)
+        # all lawn, the way the mown hills look side-on: a little darker toward the bottom
         y, x = grid(P)
-        edge = 6 + 2 * np.sin(x / 2.3) + rng.random(P)[None, :].repeat(P, 0) * 2
-        g = y < edge
-        gg = fill(col, P)
-        gg[..., :3] += grain(rng, 24, P)
-        a[g] = gg[g]
-        return a
+        a = fill(col, P)
+        a[..., :3] += grain(rng, 24, P)
+        blades = rng.random((P, P)) > 0.82
+        a[blades, :3] *= 1.15
+        a[..., :3] *= (1.04 - 0.1 * (y / P))[..., None]
+        return crafted(a, rng, 0.3)
     tex(nm, side, sd)
 cube("l94_grass", "Felt Grass", top="l94_grass_top", side="l94_grass_side", bottom="l94_dirt")
 cube("l94_grass_dark", "Felt Grass (Mown Stripe)", top="l94_grass_dark_top", side="l94_grass_dark_side", bottom="l94_dirt")

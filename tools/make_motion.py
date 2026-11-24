@@ -89,7 +89,7 @@ cube_all("l94_curb", "Kerb", "l94_curb")
 def line_tex(rng):
     a = fill((222, 172, 40), P)                                     # yellow road paint, worn through in places
     a[..., :3] += grain(rng, 16, P)
-    worn = soft_noise(rng, P, 4) > 0.72
+    worn = soft_noise(rng, P, 4) > 0.86
     a[worn, :3] = (70, 70, 72)
     return crafted(a, rng, 0.16)
 

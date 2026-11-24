@@ -211,12 +211,42 @@ public final class Level94Town {
         if (k == K_LAKE) {
             double rad = hillRad(i, j);
             if (d >= rad || room <= 1) return 0;
-            return -Math.min(5 * (1 - (d / rad) * (d / rad)), (room - 1) * 0.8);
+            return -Math.min(6 * (1 - (d / rad) * (d / rad)), (room - 1) * 0.8);
         }
-        double rad = hillRad(i, j), h = hillH(i, j);
-        if (d >= rad || room <= 0) return 0;
-        double dome = h * Math.cos(d / rad * Math.PI / 2);
-        return Math.max(0, Math.min(dome, room * 0.9));
+        // a round dome: out to the hill's own radius, or (in each direction) as far as it can go before the road
+        double[] reach = reach(i, j);
+        double ang = Math.atan2(z + 0.5 - hillZ(i, j), x + 0.5 - hillX(i, j));
+        double f = (ang + Math.PI) / (2 * Math.PI) * REACH_DIRS;
+        int k0 = (int) Math.floor(f) % REACH_DIRS, k1 = (k0 + 1) % REACH_DIRS;
+        double w = f - Math.floor(f);
+        double rad = reach[k0] * (1 - w) + reach[k1] * w, h = hillH(i, j) * Math.min(1, (reach[REACH_DIRS] + 6) / hillRad(i, j));
+        if (d >= rad || rad < 6) return 0;
+        double q = d / rad;
+        return h * Math.pow(1 - q * q, 0.62);
+    }
+
+    private static final int REACH_DIRS = 48;
+    private final java.util.Map<Long, double[]> reaches = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** How far the cell's hill can spread in each of REACH_DIRS directions before it would meet a road or the plaza (and its smallest such). */
+    private double[] reach(int i, int j) {
+        return reaches.computeIfAbsent(((long) i << 32) | (j & 0xffffffffL), key -> {
+            double[] out = new double[REACH_DIRS + 1];
+            double cx = hillX(i, j), cz = hillZ(i, j), max = hillRad(i, j), min = max;
+            for (int k = 0; k < REACH_DIRS; k++) {
+                double a = -Math.PI + (k + 0.5) / REACH_DIRS * 2 * Math.PI;
+                double rr = 0;
+                while (rr < max) {
+                    int x = (int) Math.floor(cx + Math.cos(a) * (rr + 1)), z = (int) Math.floor(cz + Math.sin(a) * (rr + 1));
+                    if (roadDist(x, z) <= ROAD + 3 || plazaDist(x, z) <= PLAZA + 4) break;
+                    rr++;
+                }
+                out[k] = rr;
+                min = Math.min(min, rr);
+            }
+            out[REACH_DIRS] = min;
+            return out;
+        });
     }
 
     // ================================================================== building, a cell at a time
@@ -333,7 +363,7 @@ public final class Level94Town {
                 if (h < 0) {                                                    // a lake
                     int depth = (int) Math.round(-h);
                     if (depth <= 0) { set(x, GROUND - 1, z, grass(stripe(x, z, GROUND - 1))); continue; }
-                    for (int y = GROUND - 1 - depth - 1; y < GROUND - 1 - depth; y++) set(x, y, z, DIRT.defaultBlockState());
+                    for (int y = GROUND - 1 - depth - 1; y < GROUND - 1 - depth; y++) set(x, y, z, ROOF_SLATE.defaultBlockState());   // a dark lakebed
                     for (int y = GROUND - 1 - depth; y <= GROUND - 1; y++) set(x, y, z, Blocks.WATER.defaultBlockState());
                     continue;
                 }
@@ -342,8 +372,8 @@ public final class Level94Town {
                 // a hill is a shell: from a little under its lowest neighbour up to the top
                 int low = hi;
                 for (int[] n : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) low = Math.min(low, (int) Math.floor(Math.max(0, height(x + n[0], z + n[1]))));
-                for (int y = GROUND - 1 + Math.max(0, low - 2); y < top; y++) set(x, y, z, DIRT.defaultBlockState());
                 boolean dark = stripe(x, z, top);
+                for (int y = GROUND - 1 + Math.max(0, low - 2); y < top; y++) set(x, y, z, y >= top - 3 ? grass(dark) : DIRT.defaultBlockState());
                 set(x, top, z, grass(dark));
                 if (h - hi >= 0.5) set(x, top + 1, z, grassSlab(dark));          // a half step, so the dome's smooth
             }
@@ -683,8 +713,8 @@ public final class Level94Town {
             for (int z = j * CELL - 6; z < (j + 1) * CELL + 6; z++) {
                 if (!isCurb(x, z)) continue;
                 boolean wet = false;
-                for (int dx = -4; dx <= 4 && !wet; dx++)
-                    for (int dz = -4; dz <= 4 && !wet; dz++) wet = height(x + dx, z + dz) <= -1;
+                for (int dx = -8; dx <= 8 && !wet; dx++)
+                    for (int dz = -8; dz <= 8 && !wet; dz++) wet = height(x + dx, z + dz) <= -1;
                 if (!wet || !get(x, GROUND, z).isAir()) continue;
                 set(x, GROUND, z, GUARDRAIL.defaultBlockState().setValue(PicketFenceBlock.AXIS, roadAlongX(x, z) ? Direction.Axis.X : Direction.Axis.Z));
             }
