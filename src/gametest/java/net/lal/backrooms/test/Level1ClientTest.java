@@ -211,7 +211,8 @@ public class Level1ClientTest implements FabricClientGameTest {
             // empty: slow, and then it hurts
             Thirst.paused = false;
             server.runOnServer(s -> Thirst.set(player(s), 0));
-            server.runCommand("effect clear @p resistance");
+            server.runCommand("effect clear @p");
+            server.runOnServer(s -> { player(s).getFoodData().setFoodLevel(10); player(s).getFoodData().setSaturation(0); });
             float hp0 = server.computeOnServer(s -> player(s).getHealth());
             ctx.waitTicks(220);
             boolean slow = server.computeOnServer(s -> player(s).hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS));
@@ -221,6 +222,7 @@ public class Level1ClientTest implements FabricClientGameTest {
             Thirst.paused = true;
             server.runCommand("effect give @p resistance 99999 255 true");
             server.runCommand("effect give @p instant_health 1 5 true");
+            server.runCommand("effect give @p saturation 99999 5 true");
             server.runOnServer(s -> Thirst.set(player(s), 80));
 
             // 6. puddle water: a bottle from a puddle, and drinking it
