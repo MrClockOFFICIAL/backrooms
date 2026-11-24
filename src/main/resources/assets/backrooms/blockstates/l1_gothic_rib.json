@@ -1,0 +1,102 @@
+{
+ "variants": {
+  "axis=x,seg=1,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_1_l"
+  },
+  "axis=z,seg=1,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_1_l",
+   "y": 90
+  },
+  "axis=x,seg=1,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_1_u"
+  },
+  "axis=z,seg=1,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_1_u",
+   "y": 90
+  },
+  "axis=x,seg=2,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_2_l"
+  },
+  "axis=z,seg=2,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_2_l",
+   "y": 90
+  },
+  "axis=x,seg=2,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_2_u"
+  },
+  "axis=z,seg=2,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_2_u",
+   "y": 90
+  },
+  "axis=x,seg=3,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_3_l"
+  },
+  "axis=z,seg=3,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_3_l",
+   "y": 90
+  },
+  "axis=x,seg=3,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_3_u"
+  },
+  "axis=z,seg=3,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_3_u",
+   "y": 90
+  },
+  "axis=x,seg=4,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_4_l"
+  },
+  "axis=z,seg=4,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_4_l",
+   "y": 90
+  },
+  "axis=x,seg=4,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_4_u"
+  },
+  "axis=z,seg=4,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_4_u",
+   "y": 90
+  },
+  "axis=x,seg=5,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_5_l"
+  },
+  "axis=z,seg=5,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_5_l",
+   "y": 90
+  },
+  "axis=x,seg=5,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_5_u"
+  },
+  "axis=z,seg=5,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_5_u",
+   "y": 90
+  },
+  "axis=x,seg=6,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_6_l"
+  },
+  "axis=z,seg=6,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_6_l",
+   "y": 90
+  },
+  "axis=x,seg=6,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_6_u"
+  },
+  "axis=z,seg=6,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_6_u",
+   "y": 90
+  },
+  "axis=x,seg=7,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_7_l"
+  },
+  "axis=z,seg=7,upper=false": {
+   "model": "backrooms:block/l1_gothic_rib_7_l",
+   "y": 90
+  },
+  "axis=x,seg=7,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_7_u"
+  },
+  "axis=z,seg=7,upper=true": {
+   "model": "backrooms:block/l1_gothic_rib_7_u",
+   "y": 90
+  }
+ }
+}

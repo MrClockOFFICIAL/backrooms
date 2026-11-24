@@ -501,5 +501,8 @@
  "block.backrooms.l1_crate_red": "Crate (Red)",
  "block.backrooms.l1_crate_blue": "Crate (Blue)",
  "block.backrooms.l1_crate_yellow": "Crate (Yellow)",
- "block.backrooms.l1_crate_green": "Crate (Green)"
+ "block.backrooms.l1_crate_green": "Crate (Green)",
+ "block.backrooms.l1_gothic_concrete": "Vaulted Concrete",
+ "block.backrooms.l1_gothic_column": "Round Column",
+ "block.backrooms.l1_gothic_rib": "Concrete Arch"
 }

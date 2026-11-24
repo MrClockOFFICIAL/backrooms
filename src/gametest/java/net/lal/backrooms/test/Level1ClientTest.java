@@ -231,6 +231,35 @@ public class Level1ClientTest implements FabricClientGameTest {
             check(gl == 0, gl + " panel lights still on in a blackout");
             server.runOnServer(s -> Level1.endBlackout(L1(s)));
 
+            // 3c. the Gothic Sector: round columns flaring into arches
+            int[] tc = server.computeOnServer(s -> {
+                Level1Builder bb = Level1.builder(L1(s));
+                for (int r = 1; r < 14; r++)
+                    for (int i = -r; i <= r; i++)
+                        for (int j = -r; j <= r; j++)
+                            if (bb.gothic(i * Level1Builder.CELL + 24, j * Level1Builder.CELL + 24)
+                                    && bb.gothic((i - 1) * Level1Builder.CELL + 24, j * Level1Builder.CELL + 24)
+                                    && bb.gothic((i + 1) * Level1Builder.CELL + 24, j * Level1Builder.CELL + 24)) return new int[]{i, j};
+                return null;
+            });
+            check(tc != null, "no Gothic Sector anywhere near");
+            int tx = tc[0] * Level1Builder.CELL + 24, tz = tc[1] * Level1Builder.CELL + 24;
+            server.runOnServer(s -> {
+                Level1Builder t = Level1.buildAround(L1(s), tx, tz, 1);
+                System.out.printf(Locale.ROOT, "[l1-test] Gothic Sector at %d %d: %d gothic cells, %d round columns, %d arches%n", tx, tz, t.gothicCells, t.gothicColumns, t.arches);
+                check(t.gothicCells >= 3, "only " + t.gothicCells + " Gothic cells");
+                check(t.gothicColumns >= 300, "only " + t.gothicColumns + " round columns");
+                check(t.arches >= 600, "only " + t.arches + " arches");
+                BlockPos col = new BlockPos(Math.floorDiv(tx, 8) * 8, Level1Builder.floorY(1) + 2, Math.floorDiv(tz, 8) * 8);
+                BlockState cs = L1(s).getBlockState(col);
+                check(cs.is(Level1Blocks.GOTHIC_COLUMN) || L1(s).getBlockState(col.below(2)).isAir() == false, "no column at " + col.toShortString() + ": " + cs);
+            });
+            int ty = Level1Builder.floorY(2);
+            int cx8 = Math.floorDiv(tx, 8) * 8, cz8 = Math.floorDiv(tz, 8) * 8;
+            view(ctx, sp, server, new Vec3(cx8 + 4.5, ty, cz8 - 12 + 0.5), new Vec3(cx8 + 4.5, ty + 2.6, cz8 + 30), "l1_gothic");
+            view(ctx, sp, server, new Vec3(cx8 + 1.5, ty, cz8 + 1.6), new Vec3(cx8 + 26, ty + 2.4, cz8 + 20), "l1_gothic_2");
+            view(ctx, sp, server, new Vec3(cx8 + 3.5, ty, cz8 + 3.5), new Vec3(cx8 + 0.5, ty + 3.2, cz8 + 0.5), "l1_gothic_column");
+
             // 4. the blackout
             Vec3 bv = new Vec3(-20.5, y0, 9.5), bl = new Vec3(30, y0 + 1.5, 11);
             server.runOnServer(s -> Level1.startBlackout(L1(s), 400));
