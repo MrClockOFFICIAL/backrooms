@@ -500,6 +500,7 @@ public final class BackroomsMod implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.PotholesBuilder::tick);
         net.lal.backrooms.sanity.SanityItems.init();
         net.lal.backrooms.lights.Lights.init();
+        net.lal.backrooms.scare.DeathJumpscares.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.lights.Lights::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {

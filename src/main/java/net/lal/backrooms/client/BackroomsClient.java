@@ -16,5 +16,6 @@ public class BackroomsClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(StormClient::tick);
         ClientTickEvents.END_CLIENT_TICK.register(MomoJumpscare::tick);
         MomoJumpscare.register();
+        DeathJumpscareClient.init();
     }
 }
