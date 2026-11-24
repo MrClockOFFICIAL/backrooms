@@ -108,7 +108,7 @@ public final class DeathJumpscareClient {
         Minecraft mc = Minecraft.getInstance();
         long ms = frozenAt >= 0 ? frozenAt : System.currentTimeMillis() - started;
         int W = g.guiWidth(), H = g.guiHeight();
-        g.fill(0, 0, W, H, 0xF0050304);                                       // out of the dark
+        g.fill(0, 0, W, H, 0xF02A0606);                                       // out of a blood-red dark, so even the darkest of them stands out
         if (ms > LUNGE + HOLD) {                                               // the cut to black
             int a = (int) (255 * Math.min(1, (ms - LUNGE - HOLD) / (double) (CUT * 0.3)));
             g.fill(0, 0, W, H, (Math.min(255, a) << 24));
@@ -117,8 +117,8 @@ public final class DeathJumpscareClient {
         // the lunge: from below and further off, up into your face; then it holds there, shaking, and keeps coming a little
         float lunge = ease(ms / (float) LUNGE);
         float hold = Math.max(0, (ms - LUNGE) / (float) HOLD);
-        float face = Math.max(0.55f, Math.min(height, 1.1f));                // how much of it should fill the screen at the end (blocks)
-        float startScale = H * 0.55f / Math.max(1f, height), endScale = H * 0.95f / face;
+        float face = Math.max(0.45f, Math.min(height * 0.3f, 0.75f));         // the face, in blocks: it ends up filling the screen
+        float startScale = H * 0.5f / Math.max(1f, height), endScale = H * 1.35f / face;
         float scale = startScale + (endScale - startScale) * lunge;
         scale *= 1 + 0.12f * hold;
         float focus = height * 0.5f + (faceY - height * 0.5f) * lunge;       // from its middle to its face

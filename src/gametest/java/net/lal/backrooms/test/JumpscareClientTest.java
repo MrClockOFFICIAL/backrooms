@@ -84,12 +84,12 @@ public class JumpscareClientTest implements FabricClientGameTest {
                     long ms = at[f];
                     ctx.runOnClient(mc -> DeathJumpscareClient.frozenAt = ms);
                     ctx.waitTicks(1);
-                    ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "%s_%02d", k.name(), f)).withSize(W, H).disableCounterPrefix()
+                    ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "%s_%02d", k.name(), f)).disableCounterPrefix()
                             .withDestinationDir(Path.of("screenshots/jumpscare")));
                 }
                 ctx.runOnClient(mc -> DeathJumpscareClient.frozenAt = 600);
                 ctx.waitTicks(1);
-                ctx.takeScreenshot(TestScreenshotOptions.of("jumpscare_" + k.name()).withSize(W, H).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
+                ctx.takeScreenshot(TestScreenshotOptions.of("jumpscare_" + k.name()).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
                 ctx.runOnClient(mc -> DeathJumpscareClient.frozenAt = -1);
                 System.out.println("[scare-test] killed by " + k.name() + ": jumpscare " + sent.entity() + " (variant " + sent.variant() + ")");
                 // back up again
