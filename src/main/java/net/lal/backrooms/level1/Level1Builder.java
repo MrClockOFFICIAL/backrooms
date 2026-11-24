@@ -459,7 +459,7 @@ public final class Level1Builder {
             for (int z = z0; z < z0 + CELL; z++) {
                 if (isReserved(x, z, f) || isPillar(x, z) || !get(x, y, z).isAir() || get(x, y - 1, z).isAir()) continue;
                 double blob = blob(x, z, f);
-                if (blob > 0.62) {
+                if (blob > 0.8) {
                     set(x, y, z, Level1Blocks.PUDDLE.defaultBlockState());
                     puddles++;
                 }
@@ -469,9 +469,9 @@ public final class Level1Builder {
             for (int z = z0; z < z0 + CELL; z++) {
                 int mx = Math.floorMod(x, 8), mz = Math.floorMod(z, ROW);
                 if (mx != 2 && mx != 5) continue;
-                if (mz == 3 && unit(x, z * 4 + f, 17) < 0.07) car(x, y, z, Direction.NORTH, f);
-                else if (mz == 18 && unit(x, z * 4 + f, 18) < 0.07) car(x + 1, y, z, Direction.SOUTH, f);
-                else if (mz == 9 && mx == 2 && unit(x, z * 4 + f, 19) < 0.015) car(x, y, z, unit(x, z, 20) < 0.5 ? Direction.EAST : Direction.WEST, f);
+                if (mz == 3 && unit(x, z * 4 + f, 17) < 0.02) car(x, y, z, Direction.NORTH, f);
+                else if (mz == 18 && unit(x, z * 4 + f, 18) < 0.02) car(x + 1, y, z, Direction.SOUTH, f);
+                else if (mz == 9 && mx == 2 && unit(x, z * 4 + f, 19) < 0.006) car(x, y, z, unit(x, z, 20) < 0.5 ? Direction.EAST : Direction.WEST, f);
             }
     }
 
