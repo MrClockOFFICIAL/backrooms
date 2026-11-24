@@ -314,12 +314,13 @@ public class WorkerEntity extends PathfinderMob {
         return true;
     }
 
-    /** Whoever's in front of it, within reach, when it swings. */
+    /** Whoever's in reach when it swings: right beside or behind it (the backswing), or a little further in front. */
     private void swingHazard(ServerLevel L) {
         Vec3 look = Vec3.directionFromRotation(0, getYRot());
         for (Player p : L.getEntitiesOfClass(Player.class, getBoundingBox().inflate(2.2, 0.5, 2.2), p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
             Vec3 to = p.position().subtract(position()).multiply(1, 0, 1);
-            if (to.length() > 2.4 || to.normalize().dot(look) < 0.4 || !cooled(p, 15)) continue;
+            boolean close = to.length() <= 1.8, ahead = to.length() <= 2.4 && to.normalize().dot(look) >= 0.4;   // the backswing too
+            if (!close && !ahead || !cooled(p, 15)) continue;
             p.hurtServer(L, L.damageSources().mobAttack(this), 4);
             p.knockback(0.7, -to.x, -to.z, L.damageSources().mobAttack(this), 0);
             p.sendOverlayMessage(Component.literal("Its swing catches you. It never even looks round."));

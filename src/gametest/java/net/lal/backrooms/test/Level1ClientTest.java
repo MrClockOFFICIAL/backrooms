@@ -285,12 +285,14 @@ public class Level1ClientTest implements FabricClientGameTest {
             });
             server.runCommand("gamemode survival");
             Level1.noWorkers = false;
-            tpLook(server, "backrooms:level1", new Vec3(ox + 6.5, oy, oz + 9.5), new Vec3(ox + 40, oy + 2, oz + 20));
+            BlockPos firstScaf = ob.scaffoldSpots.stream().filter(q -> q.getY() == oy + 3).findFirst().orElse(ob.scaffoldSpots.getFirst());
+            Vec3 oEye = Vec3.atBottomCenterOf(firstScaf.below(3)).add(-9, 0, -7), oAt = Vec3.atCenterOf(firstScaf).add(4, -1, 4);
+            tpLook(server, "backrooms:level1", oEye, oAt);
             ctx.waitTicks(400);
             int nWorkers = server.computeOnServer(s -> WorkerEntity.near(L1(s), player(s), 48).size());
             System.out.println("[l1-test] workers about: " + nWorkers);
             check(nWorkers >= 3, "only " + nWorkers + " workers about");
-            shot(ctx, sp, "l1_ouroboros");
+            view(ctx, sp, server, oEye, oAt, "l1_ouroboros");
             view(ctx, sp, server, new Vec3(ox + 40.5, oy, oz + 3.5), new Vec3(ox + 10, oy + 2, oz + 30), "l1_ouroboros_2");
             Level1.noWorkers = true;
             server.runOnServer(s -> { for (WorkerEntity w : WorkerEntity.near(L1(s), player(s), 200)) w.discard(); });
@@ -362,12 +364,12 @@ public class Level1ClientTest implements FabricClientGameTest {
                 WorkerEntity w = net.lal.backrooms.level1.Level1Entities.WORKER.create(L1(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                 w.snapTo(scaf.getX() + 0.5, scaf.getY(), scaf.getZ() + 0.5, 0, 0);
                 w.putOnScaffold();
-                w.dropSoon();
                 L1(s).addFreshEntity(w);
             });
+            view(ctx, sp, server, Vec3.atBottomCenterOf(scaf.below(3)).add(-5, 0, -5), Vec3.atCenterOf(scaf).add(0, 0.6, 0), "l1_ouroboros_scaffold");
             tpLook(server, "backrooms:level1", Vec3.atBottomCenterOf(scaf.below(3)).add(-1.2, 0, -1.2), Vec3.atCenterOf(scaf).add(0, 1, 0));
+            server.runOnServer(s -> { for (WorkerEntity w : WorkerEntity.near(L1(s), player(s), 300)) w.dropSoon(); });
             ctx.waitTicks(40);
-            shot(ctx, sp, "l1_ouroboros_scaffold");
             check(WorkerEntity.drops > 0, "nothing came down off the scaffolding");
             System.out.printf(Locale.ROOT, "[l1-test] accidents: %d swings, %d machine, %d shoves, %d drops; %d repairs%n", WorkerEntity.swingsLanded, WorkerEntity.machineHurts,
                     WorkerEntity.shoves, WorkerEntity.drops, WorkerEntity.repairsDone);
