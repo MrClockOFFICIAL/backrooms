@@ -51,7 +51,7 @@ public final class Level94 {
     /** How many Animations can be out at once, in all, and near any one player. */
     public static final int MAX_ANIMATIONS = 12, MAX_NEAR = 4;
     /** Test hooks. */
-    public static volatile boolean noSpawns, noMusic;
+    public static volatile boolean noSpawns, noMusic, debugSpawns;
 
     private static long nextTune = -1, tuneEnds;
     /** The land being built, a cell at a time, around wherever anyone is. */
@@ -260,23 +260,43 @@ public final class Level94 {
         for (ServerPlayer p : L.players()) {
             if (p.isSpectator() || p.isCreative()) continue;
             long near = all.stream().filter(a -> a.distanceTo(p) < 64).count();
+            if (debugSpawns) BackroomsMod.LOGGER.info("[spawn-debug] player {} near {} all {} spectator {} creative {}", p.blockPosition().toShortString(), near, all.size(), p.isSpectator(), p.isCreative());
             if (near >= MAX_NEAR || r.nextInt(2) != 0) continue;
             for (int t = 0; t < 12; t++) {
                 double a = r.nextDouble() * Math.PI * 2, dist = 24 + r.nextDouble() * 24;
                 int x = (int) (p.getX() + Math.cos(a) * dist), z = (int) (p.getZ() + Math.sin(a) * dist);
-                int y = L.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                int y = surface(L, x, z);
                 BlockPos at = new BlockPos(x, y, z);
                 if (y < Level94Town.GROUND - 2 || y > Level94Town.GROUND + 40 || !L.getBlockState(at).isAir() || !L.getBlockState(at.above()).isAir()
-                        || !L.getBlockState(at.above(2)).isAir()) continue;
+                        || !L.getBlockState(at.above(2)).isAir()) {
+                    if (debugSpawns) BackroomsMod.LOGGER.info("[spawn-debug] no: y {} at {} {}/{}/{}", y, at.toShortString(), L.getBlockState(at), L.getBlockState(at.above()), L.getBlockState(at.above(2)));
+                    continue;
+                }
                 AnimationEntity e = Level94Entities.ANIMATION.create(L, EntitySpawnReason.NATURAL);
                 if (e == null) return;
                 e.snapTo(x + 0.5, y, z + 0.5, r.nextFloat() * 360, 0);
                 e.setVariant(r.nextInt(AnimationEntity.VARIANTS));
-                L.addFreshEntity(e);
+                boolean added = L.addFreshEntity(e);
+                if (debugSpawns) BackroomsMod.LOGGER.info("[spawn-debug] spawned at {} added {} removed {}", at.toShortString(), added, e.isRemoved());
                 L.sendParticles(ParticleTypes.SMOKE, x + 0.5, y + 1, z + 0.5, 10, 0.3, 0.6, 0.3, 0.01);
                 break;
             }
         }
+    }
+
+    /**
+     * Where you'd stand in a column: the first open block over the ground, looking down from well
+     * above the tallest hill. (Not the height map: Motion's ground is laid down over the old flat
+     * world's, and the height map doesn't always keep up.)
+     */
+    public static int surface(ServerLevel L, int x, int z) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, Level94Town.GROUND + 48, z);
+        for (int y = Level94Town.GROUND + 48; y >= Level94Town.GROUND - 4; y--) {
+            p.setY(y);
+            BlockState st = L.getBlockState(p);
+            if (!st.isAir() && !st.is(Level94Blocks.LEAVES) && !st.getCollisionShape(L, p).isEmpty()) return y + 1;
+        }
+        return Level94Town.GROUND;
     }
 
     /** For tests and the curious: the clock and the music's schedule. */
