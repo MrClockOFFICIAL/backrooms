@@ -43,7 +43,7 @@ public final class Level1Builder {
     private boolean busy;
     private int ci, cj;
     /** What's been built, for tests and the curious. */
-    public int gildCells, crates, rooms, panels;
+    public int gildCells, crates, rooms, panels, gothicCells, gothicColumns, arches;
     public final List<BlockPos> crateSpots = new ArrayList<>(), roomSpots = new ArrayList<>();
     public int cellsBuilt, cars, stairwells, ramps, walls, lockers, stairDoors, puddles, outlets, signs;
     public final List<BlockPos> carSpots = new ArrayList<>(), stairDoorSpots = new ArrayList<>(), lockerSpots = new ArrayList<>(),
@@ -118,6 +118,27 @@ public final class Level1Builder {
         int ri = Math.floorDiv(Math.floorDiv(x, CELL), 3), rj = Math.floorDiv(Math.floorDiv(z, CELL), 3);
         if (ri == 0 && rj == 0) return false;
         return Math.floorMod(hash(ri, rj, 14), 5) == 0;
+    }
+
+    /**
+     * The Gothic Sector: about one region in five (not the first, and not a Gild one) is vaulted: round
+     * columns every 8 blocks each way, flaring at the top into broad concrete arches that meet under the
+     * ceiling, a lamp in the crown of every bay.
+     */
+    public boolean gothic(int x, int z) {
+        int ri = Math.floorDiv(Math.floorDiv(x, CELL), 3), rj = Math.floorDiv(Math.floorDiv(z, CELL), 3);
+        if (ri == 0 && rj == 0 || gild(x, z)) return false;
+        return Math.floorMod(hash(ri, rj, 15), 5) == 0;
+    }
+
+    /** Where the Gothic Sector's lamps hang: the crown of each bay. */
+    public static boolean isGothicLampSpot(int x, int z) {
+        return Math.floorMod(x, 8) == 4 && Math.floorMod(z, 8) == 4;
+    }
+
+    /** Any light the blackouts put out. */
+    public static boolean isLightSpot(int x, int z) {
+        return isTubeSpot(x, z) || isPanelSpot(x, z) || isGothicLampSpot(x, z);
     }
 
     /** Where the Gild Sector's panel lights hang. */
@@ -282,6 +303,10 @@ public final class Level1Builder {
             gildFloor(x0, z0, f);
             return;
         }
+        if (gothic(x0, z0)) {
+            gothicFloor(x0, z0, f);
+            return;
+        }
         int style = pillarStyle(x0, z0), over = overhead(x0, z0);
         BlockState line = Level1Blocks.FLOOR_LINE.defaultBlockState();
         for (int x = x0; x < x0 + CELL; x++)
@@ -345,7 +370,7 @@ public final class Level1Builder {
             int y = floorY(f);
             for (int x = wx; x <= wx + 7; x++)                                   // clear it out (not the pillars by its door)
                 for (int z = z0 - 1; z <= z0 + 6; z++)
-                    if (z >= z0 || !isPillar(x, z))
+                    if (z >= z0 || !isPillar(x, z) && !get(x, y, z).is(Level1Blocks.GOTHIC_COLUMN))
                         for (int dy = 0; dy <= 4; dy++) set(x, y + dy, z, air);
             for (int dy = 0; dy <= 4; dy++) {                                    // the walls
                 for (int z = z0; z <= z0 + 6; z++) {
@@ -469,7 +494,7 @@ public final class Level1Builder {
             }
         }
         // signs on the pillars, facing the aisles: arrows to exits that aren't there
-        for (int x = x0; x < x0 + CELL; x += 8)
+        if (!gothic(x0, z0)) for (int x = x0; x < x0 + CELL; x += 8)
             for (int z = z0; z < z0 + CELL; z++) {
                 int mz = Math.floorMod(z, ROW);
                 if (mz != 1 || !isPillar(x, z) || isReserved(x, z + 1, f)) continue;
@@ -650,5 +675,38 @@ public final class Level1Builder {
 
     private static boolean isPanelColumn(int x, int z) {
         return Math.floorMod(x, 8) == 0 && Math.floorMod(z, ROW) == 0;
+    }
+
+    // ------------------------------------------------------------------ the Gothic Sector
+
+    private void gothicFloor(int x0, int z0, int f) {
+        if (f == 0) gothicCells++;
+        int y = floorY(f), top = y + 4;
+        BlockState line = Level1Blocks.FLOOR_LINE.defaultBlockState();
+        for (int x = x0; x < x0 + CELL; x++)
+            for (int z = z0; z < z0 + CELL; z++) {
+                int mx = Math.floorMod(x, 8), mz = Math.floorMod(z, 8);
+                if (mx == 0 && mz == 0) {                                          // a round column, flaring out at the top
+                    for (int dy = 0; dy <= 4; dy++)
+                        set(x, y + dy, z, Level1Blocks.GOTHIC_COLUMN.defaultBlockState().setValue(Level1Blocks.GothicColumn.PART, dy));
+                    gothicColumns++;
+                    continue;
+                }
+                // parking lines, between the columns
+                if (mz != 0 && (mx == 4) && Math.floorMod(z, 16) < 12) set(x, y - 1, z, line.setValue(Level1Blocks.AxisCube.AXIS, Direction.Axis.Z));
+                // the arches, along x on the column rows and along z on the column lines
+                if (mz == 0 || mx == 0) {
+                    Direction.Axis ax = mz == 0 ? Direction.Axis.X : Direction.Axis.Z;
+                    int seg = mz == 0 ? mx : mz;
+                    BlockState rib = Level1Blocks.GOTHIC_RIB.defaultBlockState().setValue(Level1Blocks.GothicRib.AXIS, ax).setValue(Level1Blocks.GothicRib.SEG, seg);
+                    if (seg <= 2 || seg >= 6) set(x, y + 3, z, rib.setValue(Level1Blocks.GothicRib.UPPER, false));
+                    set(x, top, z, rib.setValue(Level1Blocks.GothicRib.UPPER, true));
+                    if (seg == 1) arches++;
+                    continue;
+                }
+                if (isGothicLampSpot(x, z))
+                    set(x, top, z, Level1Blocks.TUBE.defaultBlockState().setValue(Level1Blocks.Tube.AXIS, Direction.Axis.X)
+                            .setValue(Level1Blocks.Tube.LIT, !deadTube(x, top, z)));
+            }
     }
 }

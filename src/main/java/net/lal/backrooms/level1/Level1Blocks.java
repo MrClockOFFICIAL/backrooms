@@ -241,6 +241,59 @@ public final class Level1Blocks {
         }
     }
 
+    /** The Gothic Sector's round column: 0 the shaft, 1 the shaft with its collar, 2 to 4 the capital, flaring out into the arches. */
+    public static class GothicColumn extends Block {
+        public static final IntegerProperty PART = IntegerProperty.create("part", 0, 4);
+        private static final VoxelShape SHAFT = Block.box(2, 0, 2, 14, 16, 14);
+
+        public GothicColumn(BlockBehaviour.Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(PART, 1));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(PART);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return s.getValue(PART) < 2 ? SHAFT : Shapes.block();
+        }
+    }
+
+    /**
+     * One block of a concrete arch between the Gothic Sector's columns, along x or z: {@code seg} blocks
+     * from the column it springs from (1 to 7; the span is 8), the lower or upper of the two layers it
+     * curves through. Its underside follows the curve (the model's in slices).
+     */
+    public static class GothicRib extends Block {
+        public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
+        public static final IntegerProperty SEG = IntegerProperty.create("seg", 1, 7);
+        public static final BooleanProperty UPPER = BooleanProperty.create("upper");
+        private static final VoxelShape X = Block.box(0, 6, 2, 16, 16, 14), Z = Block.box(2, 6, 0, 14, 16, 16);
+
+        public GothicRib(BlockBehaviour.Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(SEG, 1).setValue(UPPER, true));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(AXIS, SEG, UPPER);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return s.getValue(AXIS) == Direction.Axis.X ? X : Z;
+        }
+
+        @Override
+        protected VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return Shapes.empty();
+        }
+    }
+
     /** A crate, in the Gild Sector's warehouse floors: nailed shut; pry the lid off by hand for what's inside (food and bottles, mostly). Once. */
     public static class Crate extends Block {
         public static final BooleanProperty OPENED = BooleanProperty.create("opened");
@@ -403,6 +456,11 @@ public final class Level1Blocks {
             .lightLevel(s -> s.getValue(Tube.LIT) ? 15 : 0).emissiveRendering(s -> s.getValue(Tube.LIT)));
     public static final List<Block> CRATES = List.of(crate("l1_crate"), crate("l1_crate_red"), crate("l1_crate_blue"), crate("l1_crate_yellow"), crate("l1_crate_green"));
 
+    // the Gothic Sector
+    public static final Block GOTHIC_CONCRETE = cube("l1_gothic_concrete", MapColor.STONE);
+    public static final Block GOTHIC_COLUMN = register("l1_gothic_column", GothicColumn::new, indestructible(MapColor.STONE, SoundType.STONE).noOcclusion());
+    public static final Block GOTHIC_RIB = register("l1_gothic_rib", GothicRib::new, indestructible(MapColor.STONE, SoundType.STONE).noOcclusion());
+
     private static Block crate(String name) {
         return register(name, Crate::new, indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
     }
@@ -411,7 +469,8 @@ public final class Level1Blocks {
             PILLAR_PAINTED, PILLAR_LETTERS.get(0), PILLAR_LETTERS.get(1), PILLAR_LETTERS.get(2), PILLAR_LETTERS.get(3), PUDDLE, TUBE, DUCT, SPRINKLER_PIPE,
             CABLE_TRAY, EXIT_LEFT, EXIT_RIGHT, GLYPH_LEFT, GLYPH_RIGHT, DOOR, STAIR_DOOR, OUTLET, LOCKER, GENERATOR, CAR_RED, CAR_BLUE, CAR_WHITE, CAR_BLACK,
             GILD_FLOOR, GILD_FLOOR_PATCH, COLUMN, PARTITIONS.get(0), PARTITIONS.get(1), PARTITIONS.get(2), PARTITIONS.get(3), PARTITIONS.get(4), BEAM, PANEL_LIGHT,
-            CRATES.get(0), CRATES.get(1), CRATES.get(2), CRATES.get(3), CRATES.get(4));
+            CRATES.get(0), CRATES.get(1), CRATES.get(2), CRATES.get(3), CRATES.get(4),
+            GOTHIC_CONCRETE, GOTHIC_COLUMN, GOTHIC_RIB);
 
     public static void init() {}
 }

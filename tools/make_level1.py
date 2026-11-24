@@ -491,5 +491,64 @@ for k in CRATES:
     w(R + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": closed}})
     lang[f"block.backrooms.{name}"] = "Crate" if k == "wood" else f"Crate ({k.title()})"
 
+# ----------------------------------------------------------------------------- the Gothic Sector: round columns flaring into arches
+
+tex("l1_gothic_concrete", lambda r: concrete(r, (150, 146, 136), 10), 60)
+cube_all("l1_gothic_concrete", "Vaulted Concrete")
+T = Sheet("l1_gothic", grid=4, px=32)
+gc = T.cell("concrete", solid((152, 148, 138), 12, 0.08, felt=0.06))
+gcollar = T.cell("collar", solid((132, 128, 120), 12, 0.15))
+T.save()
+
+
+def disc(r, y0, y1, uv=gc):
+    """A round slice (an octagon of boxes), radius r pixels about the block's centre."""
+    k = 0.414 * r
+    return [box((8 - r, y0, 8 - k), (8 + r, y1, 8 + k), uv), box((8 - k, y0, 8 - r), (8 + k, y1, 8 + r), uv),
+            box((8 - 0.72 * r, y0, 8 - 0.72 * r), (8 + 0.72 * r, y1, 8 + 0.72 * r), uv)]
+
+
+def flare(r0, r1, steps=4):
+    e = []
+    for i in range(steps):
+        e += disc(r0 + (r1 - r0) * (i + 1) / steps, 16 * i / steps, 16 * (i + 1) / steps)
+    return e
+
+
+parts = [disc(6, 0, 16), disc(6, 0, 12) + disc(7, 12, 16, gcollar), flare(6, 8), flare(8, 11.5), flare(11.5, 15)]
+v = {}
+for i, els in enumerate(parts):
+    m = model(f"l1_gothic_column_{i}", T, els)
+    v[f"part={i}"] = {"model": m}
+w(R + "blockstates/l1_gothic_column.json", {"variants": v})
+w(R + "items/l1_gothic_column.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/l1_gothic_column_1"}})
+lang["block.backrooms.l1_gothic_column"] = "Round Column"
+
+
+def arch_h(t):
+    """The arch's underside, in blocks above the floor, t blocks from a column's centre (the span is 8)."""
+    return 2.7 + 1.9 * math.sin(math.pi * t / 8)
+
+
+v = {}
+for seg in range(1, 8):
+    for upper in (False, True):
+        els = []
+        for k in range(4):                                                     # four slices across the block, each at its own height
+            t = seg - 0.5 + (k + 0.5) / 4
+            lo = arch_h(t) * 16 - (64 if upper else 48)
+            lo = max(0.0, lo)
+            if lo < 15.5:
+                els.append(box((k * 4, round(lo, 2), 2), ((k + 1) * 4, 16, 14), gc, faces=["north", "south", "down", "up"] + (["west"] if k == 0 else []) + (["east"] if k == 3 else [])))
+        if upper:
+            pass
+        name = f"l1_gothic_rib_{seg}_{'u' if upper else 'l'}"
+        m = model(name, T, els or [box((0, 15.9, 7), (0.1, 16, 9), gc)])
+        for ax in ("x", "z"):
+            v[f"axis={ax},seg={seg},upper={'true' if upper else 'false'}"] = {"model": m} | ({"y": 90} if ax == "z" else {})
+w(R + "blockstates/l1_gothic_rib.json", {"variants": v})
+w(R + "items/l1_gothic_rib.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/l1_gothic_rib_2_u"}})
+lang["block.backrooms.l1_gothic_rib"] = "Concrete Arch"
+
 w(R + "lang/en_us.json", lang)
 print("level 1 assets done")

@@ -1,0 +1,67 @@
+{
+ "textures": {
+  "t": "backrooms:block/l1_gothic",
+  "particle": "backrooms:block/l1_gothic"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    13.31,
+    2
+   ],
+   "to": [
+    4,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

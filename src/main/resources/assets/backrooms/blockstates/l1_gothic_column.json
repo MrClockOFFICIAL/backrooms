@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "part=0": {
+   "model": "backrooms:block/l1_gothic_column_0"
+  },
+  "part=1": {
+   "model": "backrooms:block/l1_gothic_column_1"
+  },
+  "part=2": {
+   "model": "backrooms:block/l1_gothic_column_2"
+  },
+  "part=3": {
+   "model": "backrooms:block/l1_gothic_column_3"
+  },
+  "part=4": {
+   "model": "backrooms:block/l1_gothic_column_4"
+  }
+ }
+}
