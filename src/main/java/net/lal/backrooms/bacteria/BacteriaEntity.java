@@ -81,7 +81,9 @@ public class BacteriaEntity extends Monster {
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.7));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 24));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false));
+        // it only takes up a chase with someone it can see (and not someone it has just lost, unless they're right there)
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+                (target, level) -> lostCooldown <= 0 || distanceTo(target) < 10));
     }
 
     // ------------------------------------------------------------------ variants
@@ -144,13 +146,39 @@ public class BacteriaEntity extends Monster {
         return variant() == BacteriaVariant.SHADE;
     }
 
-    /** The player it was sent after: it doesn't forget them. */
+    /** The player it was sent after. */
     private java.util.UUID prey;
+    /** Where it last saw (or smelled) its prey, how long ago that was, and how long it still knows where they are. */
+    net.minecraft.world.phys.Vec3 lastKnown;
+    int unseenTicks, knowsFor;
+    /** After losing someone, it leaves them be for a while unless it runs right into them. */
+    private int lostCooldown;
+    /** Test hook: how many chases it has given up. */
+    public int chasesLost;
 
-    /** Spawned for a player: it already knows where they are. */
+    /** Spawned for a player: it already knows where they are, for long enough to find them. */
     public void hunt(Player player) {
         prey = player.getUUID();
         setTarget(player);
+        lastKnown = player.position();
+        unseenTicks = 0;
+        knowsFor = 900;
+    }
+
+    /** Out of sight too long, or too far: it gives the chase up and wanders off. */
+    void loseTrack() {
+        prey = null;
+        lastKnown = null;
+        knowsFor = 0;
+        lostCooldown = 600;
+        chasesLost++;
+        setTarget(null);
+        if (level() instanceof ServerLevel level && !silent())
+            level.playSound(null, getX(), getY() + 2.5, getZ(), sounds().ambient(), SoundSource.HOSTILE, 1.2f, 0.6f);
+    }
+
+    public boolean chasing() {
+        return getTarget() != null;
     }
 
     @Override
@@ -171,12 +199,13 @@ public class BacteriaEntity extends Monster {
         // leaves when nobody is around, or after a long time with no prey
         Player near = level.getNearestPlayer(this, cfg.leaveRange);
         aloneTicks = near == null ? aloneTicks + 1 : 0;
-        // lost track of its prey somehow: it picks the scent back up while they're anywhere near
+        if (lostCooldown > 0) lostCooldown--;
+        // its prey slipped off its target list (it hit something else, say): it takes them back up only if it can see them
         if (getTarget() == null && prey != null && level.getPlayerByUUID(prey) instanceof Player p && p.isAlive() && !p.isCreative() && !p.isSpectator()
-                && distanceTo(p) < cfg.followRange)
+                && distanceTo(p) < cfg.followRange && getSensing().hasLineOfSight(p))
             setTarget(p);
         idleTicks = getTarget() == null ? idleTicks + 1 : 0;
-        if (aloneTicks > 600 || idleTicks > 2400) {
+        if (aloneTicks > 600 || idleTicks > (chasesLost > 0 ? 900 : 2400)) {
             discard();
             return;
         }
@@ -278,7 +307,8 @@ public class BacteriaEntity extends Monster {
      * them; otherwise it follows {@link FootRoute} through the maze. It never teleports.
      */
     static final class ChaseGoal extends Goal {
-        private static final double SPEED = 1.25;
+        /** A little slower than a sprinting player (most kinds): you can outrun it, and break its line of sight. */
+        private static final double SPEED = 1.1;
         private final BacteriaEntity mob;
         private final FootRoute route = new FootRoute();
         private int repath, cooldown;
@@ -330,6 +360,31 @@ public class BacteriaEntity extends Monster {
             LivingEntity target = mob.getTarget();
             if (target == null) return;
             if (target != last) { route.reset(); last = target; }
+            BacteriaConfig cfg = BacteriaConfig.get();
+            boolean sees = mob.getSensing().hasLineOfSight(target);
+            if (sees || mob.knowsFor > 0) {                            // in sight, or the scent is fresh: it knows where you are
+                mob.lastKnown = target.position();
+                mob.unseenTicks = 0;
+                if (sees) mob.knowsFor = cfg.scentTicks;                // once it has seen you, it goes by its eyes and nose, not its head start
+            } else mob.unseenTicks++;
+            if (mob.knowsFor > 0 && !sees) mob.knowsFor--;
+            if (!sees && (mob.unseenTicks > cfg.loseTrackTicks || mob.distanceTo(target) > cfg.giveUpDistance && mob.knowsFor <= 0)) {
+                mob.loseTrack();
+                return;
+            }
+            if (mob.unseenTicks > 0) {                                 // gone: it heads for where it last had you, and looks about
+                var at = mob.lastKnown;
+                if (at != null && mob.position().distanceToSqr(at) > 2.5) {
+                    if (--repath <= 0) {
+                        repath = 10;
+                        mob.getNavigation().moveTo(at.x, at.y, at.z, SPEED);
+                    }
+                } else {
+                    mob.getNavigation().stop();
+                    if (mob.tickCount % 20 == 0) mob.setYRot(mob.getYRot() + 60 + mob.getRandom().nextInt(120));
+                }
+                return;
+            }
             mob.getLookControl().setLookAt(target, 30, 30);
             if (cooldown > 0) cooldown--;
             if (cooldown <= 0 && mob.isWithinMeleeAttackRange(target) && mob.getSensing().hasLineOfSight(target)) {

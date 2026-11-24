@@ -47,7 +47,7 @@ public class MomoClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
         // an old config file left in the run directory must have been replaced by the new defaults
-        check(MomoConfig.get().configVersion == MomoConfig.CURRENT_VERSION && MomoConfig.get().spawnChance == 0.08
+        check(MomoConfig.get().configVersion == MomoConfig.CURRENT_VERSION && MomoConfig.get().spawnChance == 0.03
                 || MomoConfig.get().spawnChance == 0, "config not migrated: version " + MomoConfig.get().configVersion);
         System.out.println("[momo-test] config version " + MomoConfig.get().configVersion);
         checkProgression();
@@ -149,7 +149,7 @@ public class MomoClientTest implements FabricClientGameTest {
 
             // ---- 4. a hunt from out of sight, through the maze, hurts the player; lights die around her
             server.runOnServer(s -> {
-                EncounterTracker.get(lvl(s)).setEncounters(player(s).getUUID(), 4);
+                EncounterTracker.get(lvl(s)).setEncounters(player(s).getUUID(), 6);   // she only hunts after her first five encounters
                 player(s).setHealth(20);
             });
             tp(ctx, server, L.spawn.getX() + 0.5, fy, L.spawn.getZ() + 0.5, 0, 0);
@@ -251,6 +251,19 @@ public class MomoClientTest implements FabricClientGameTest {
             check(egg.brainState() == MomoState.HUNTING, "a spawn-egg Momo went " + egg.brainState() + " instead of hunting");
             server.runOnServer(s -> egg.discard());
             System.out.println("[momo-test] spawn egg: hunts at once");
+
+            // ---- 8b. in her first five encounters, hurting her doesn't start a hunt: she just goes
+            server.runOnServer(s -> EncounterTracker.get(lvl(s)).setEncounters(player(s).getUUID(), 1));
+            MomoEntity shy = server.computeOnServer(s -> place(s, hx0 + 9, fy, hz, MomoState.OBSERVING));
+            ctx.waitTicks(5);
+            server.runOnServer(s -> shy.hurtServer(lvl(s), lvl(s).damageSources().playerAttack(player(s)), 1f));
+            boolean shyHunted = false;
+            for (int t = 0; t < 60 && shy.isAlive(); t += 2) {
+                ctx.waitTicks(2);
+                shyHunted |= shy.isAlive() && shy.brainState() == MomoState.HUNTING;
+            }
+            check(!shyHunted && shy.isRemoved(), "hurt in an early encounter, she should vanish, not hunt");
+            System.out.println("[momo-test] hurt in her 2nd encounter: she vanished instead of hunting");
 
             // ---- 9. the spawner on its own: chance 1, no apparitions, short interval
             server.runOnServer(s -> {
@@ -359,7 +372,7 @@ public class MomoClientTest implements FabricClientGameTest {
     private static void checkProgression() {
         RandomSource r = RandomSource.create(1);
         StringBuilder sb = new StringBuilder();
-        for (int stage = 0; stage < 5; stage++) {
+        for (int stage = 0; stage < 8; stage++) {
             EncounterTracker.Record rec = new EncounterTracker.Record(stage, 0, 0, List.of(), List.of());
             Map<MomoState, Integer> n = new EnumMap<>(MomoState.class);
             int escalate = 0;
@@ -368,7 +381,10 @@ public class MomoClientTest implements FabricClientGameTest {
                 if (EncounterProgression.stalkEscalates(rec, r)) escalate++;
             }
             if (stage == 0) check(n.getOrDefault(MomoState.OBSERVING, 0) == 4000 && escalate == 0, "first encounter must open by watching, never hunt");
-            if (stage >= 1) check(n.getOrDefault(MomoState.HUNTING, 0) > 400 && escalate > 2000, "2nd+ encounter rarely hunts");
+            if (stage < 5) check(n.getOrDefault(MomoState.HUNTING, 0) == 0 && escalate == 0, "encounter " + (stage + 1) + " hunted: the first five only watch or follow");
+            if (stage >= 1 && stage < 5) check(n.getOrDefault(MomoState.STALKING, 0) > 300, "encounter " + (stage + 1) + " never follows");
+            if (stage >= 5) check(n.getOrDefault(MomoState.HUNTING, 0) > 100 && n.getOrDefault(MomoState.HUNTING, 0) < 1200,
+                    "encounter " + (stage + 1) + " should hunt now and then, not mostly: " + n.getOrDefault(MomoState.HUNTING, 0));
             sb.append(String.format(Locale.ROOT, "%n  encounter %d: observe %.0f%% stalk %.0f%% hunt %.0f%%, stalks that become hunts %.0f%%",
                     stage + 1, 100.0 * n.getOrDefault(MomoState.OBSERVING, 0) / 4000, 100.0 * n.getOrDefault(MomoState.STALKING, 0) / 4000,
                     100.0 * n.getOrDefault(MomoState.HUNTING, 0) / 4000, 100.0 * escalate / 4000));

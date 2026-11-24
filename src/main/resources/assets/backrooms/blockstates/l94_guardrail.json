@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "backrooms:block/l94_guardrail"
+  },
+  "axis=z": {
+   "model": "backrooms:block/l94_guardrail",
+   "y": 90
+  }
+ }
+}

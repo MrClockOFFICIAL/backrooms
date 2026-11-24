@@ -394,9 +394,10 @@ public class DenClientTest implements FabricClientGameTest {
             server.runOnServer(s -> MomoDenChestBlock.punch(lvl(s).getBlockState(chest), lvl(s), chest, player(s)));
             check(!server.computeOnServer(s -> lvl(s).getBlockState(chest).getValue(MomoDenChestBlock.LOCKED)), "five punches didn't knock the lock off");
 
-            // ---- open it: her treasures, then five seconds, then her
+            // ---- open it: her treasures, then five seconds, then her (hunting: she has met this player five times already)
             server.runOnServer(s -> {
                 player(s).setHealth(20);
+                net.lal.backrooms.momo.encounter.EncounterTracker.get(lvl(s)).setEncounters(player(s).getUUID(), 5);
                 lvl(s).getBlockState(chest).useWithoutItem(lvl(s), player(s), new BlockHitResult(Vec3.atCenterOf(chest), chestFace, chest, false));
             });
             ctx.waitTicks(4);

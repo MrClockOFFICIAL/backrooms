@@ -16,7 +16,7 @@ import net.minecraft.resources.Identifier;
 /**
  * Level 94 on the client: the Animations' renderer, and the look of the place. While you're there,
  * the picture has a film grain over it that jumps about twelve times a second, a warm sepia cast
- * and a soft vignette, like an old stop-motion reel.
+ * and a soft vignette, like an old stop-motion reel, and a home-video date stamp in the corner.
  */
 public final class Level94Client {
     private static final Identifier GRAIN = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/gui/film_grain.png");
@@ -45,5 +45,16 @@ public final class Level94Client {
         g.blit(RenderPipelines.GUI_TEXTURED, VIGNETTE, 0, 0, 0, 0, W, H, TEX, TEX, TEX, TEX, 0xFFFFFFFF);
         // now and then the whole frame flickers a touch brighter, as an old projector does
         if ((frame * 2654435761L >>> 7) % 23 == 0) g.fill(0, 0, W, H, 0x10FFF0D0);
+        // and a home-video camera's date stamp in the corner: the time of day, and a day in 1994
+        long t = Math.floorMod(mc.level.getDefaultClockTime() + 6000, 24000L);  // 0 = midnight
+        int hour = (int) (t / 1000), min = (int) (t % 1000 * 60 / 1000);
+        long day = Math.floorDiv(mc.level.getDefaultClockTime(), 24000L);
+        java.time.LocalDate date = java.time.LocalDate.of(1994, 6, 4).plusDays(day);
+        String time = String.format(java.util.Locale.ROOT, "%s %2d:%02d", hour < 12 ? "AM" : "PM", hour % 12 == 0 ? 12 : hour % 12, min);
+        String when = String.format(java.util.Locale.ROOT, "%s. %02d %d", date.getMonth().getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.ROOT).toUpperCase(java.util.Locale.ROOT),
+                date.getDayOfMonth(), date.getYear());
+        int x = 14, y = H - 34;
+        g.text(mc.font, time, x, y, 0xE6F4F0E8, true);
+        g.text(mc.font, when, x, y + 11, 0xE6F4F0E8, true);
     }
 }

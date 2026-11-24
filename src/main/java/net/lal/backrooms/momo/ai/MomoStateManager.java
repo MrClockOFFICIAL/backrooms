@@ -106,9 +106,14 @@ public class MomoStateManager {
         if (PlayerObservation.couldSee(target, momo.getEyePosition(), range)) mem.rememberPlayer(target.position(), level.getGameTime());
     }
 
-    /** Taking damage always provokes a hunt. */
+    /** Taking damage provokes a hunt, once she hunts at all; before that (her first five encounters) she just goes. */
     public void onHurt() {
         if (state == MomoState.HUNTING || state == MomoState.VANISHING) return;
+        if (!net.lal.backrooms.momo.encounter.EncounterProgression.mayHunt(momo.record())) {
+            momo.outcome = "hurt";
+            switchTo(MomoState.VANISHING);
+            return;
+        }
         // she never forgives it: whatever she was doing, she comes for you
         momo.outcome = "hurt_hunted";
         switchTo(MomoState.HUNTING);

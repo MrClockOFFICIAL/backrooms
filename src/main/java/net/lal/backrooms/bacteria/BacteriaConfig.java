@@ -14,7 +14,7 @@ import net.lal.backrooms.BackroomsMod;
 /** Settings for The Bacteria, in {@code config/backrooms-bacteria.json} (written with defaults on first run). */
 public final class BacteriaConfig {
     public int configVersion = 0;
-    public static final int CURRENT_VERSION = 3;
+    public static final int CURRENT_VERSION = 4;
 
     /** Ticks between spawn rolls per player in the backrooms (Level 0 only). */
     public int spawnCheckIntervalTicks = 400;
@@ -31,6 +31,12 @@ public final class BacteriaConfig {
     public double attackDamage = 10;
     /** How far it tracks its prey. */
     public double followRange = 48;
+    /** Out of its sight this long (after its last whiff of your scent), it gives the chase up. */
+    public int loseTrackTicks = 120;
+    /** Its nose: this long after it last saw you it still knows where you are. */
+    public int scentTicks = 60;
+    /** Out of sight and further than this, it gives up at once. */
+    public double giveUpDistance = 36;
     /** It leaves once no player has been within this range for 30 s. */
     public double leaveRange = 96;
     /** Average ticks between light disturbances around it. */

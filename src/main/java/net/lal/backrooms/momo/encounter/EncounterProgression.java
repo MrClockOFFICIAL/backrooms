@@ -25,6 +25,11 @@ public final class EncounterProgression {
         return n;
     }
 
+    /** Whether she may hunt this player at all yet (never in the first five encounters). */
+    public static boolean mayHunt(EncounterTracker.Record r) {
+        return stage(r).huntMultiplier > 0;
+    }
+
     /** Boldness bonus from how the player has been treating her. */
     public static double boldness(EncounterTracker.Record r) {
         return 0.1 * recent(r.history(), "approached", 3) + 0.05 * recent(r.history(), "hurt", 3);
@@ -33,7 +38,7 @@ public final class EncounterProgression {
     /** How a new encounter opens. */
     public static MomoState openingState(EncounterTracker.Record r, RandomSource random) {
         MomoConfig.Stage s = stage(r);
-        double hunt = s.openWithHuntChance + (s.huntMultiplier > 0 ? boldness(r) * 0.5 : 0);
+        double hunt = s.huntMultiplier > 0 ? s.openWithHuntChance + boldness(r) * 0.5 : 0;
         double stalk = s.openWithStalkChance + boldness(r) + (recent(r.history(), "hunt", 1) > 0 ? 0.15 : 0);
         if (s.observeThenStalkChance <= 0) stalk = 0;   // the first stage only ever watches
         double roll = random.nextDouble();

@@ -28,15 +28,15 @@ public final class MomoConfig {
      * and read as 0).
      */
     public int configVersion = 0;
-    public static final int CURRENT_VERSION = 3;
+    public static final int CURRENT_VERSION = 4;
 
-    public int spawnCheckIntervalTicks = 400;
+    public int spawnCheckIntervalTicks = 600;
     /** Chance per roll that something happens (a real encounter or a false sighting). */
-    public double spawnChance = 0.08;
+    public double spawnChance = 0.03;
     /** Of those, the share that are only a distant apparition. */
     public double apparitionChance = 0.25;
     /** Minimum time between real encounters for one player. */
-    public int encounterCooldownTicks = 3000;
+    public int encounterCooldownTicks = 9000;
     /** Minimum time between false sightings for one player. */
     public int apparitionCooldownTicks = 2400;
     public int maxActiveMomo = 1;
@@ -58,9 +58,9 @@ public final class MomoConfig {
 
     // ---- behaviour
     /** Base chance a stalk turns into a hunt (scaled by the encounter stage, see below). */
-    public double huntProbability = 0.6;
+    public double huntProbability = 0.35;
     /** After a hunt breaks off, the chance she comes back hunting from somewhere else. */
-    public double resumeHuntChance = 0.55;
+    public double resumeHuntChance = 0.25;
     /** Chance per tick that a hunt simply stops (about once every 25 s on average). */
     public double huntRandomBreakOffChancePerTick = 0.0006;
     /** A hunt ends if she has had no sight of the player, and is over 16 blocks away, for this long. */
@@ -110,10 +110,13 @@ public final class MomoConfig {
 
     private static List<Stage> defaultStages() {
         List<Stage> s = new ArrayList<>();
-        s.add(new Stage("1st encounter: she watches from a distance, and may follow (hurt her and she hunts)", 28, 42, 0.0, 0.0, 0.45, 0.0));
-        s.add(new Stage("2nd: often follows or hunts outright; most follows turn into hunts", 18, 30, 0.4, 0.25, 0.75, 1.2));
-        s.add(new Stage("3rd: hunts are likely", 14, 26, 0.35, 0.45, 0.9, 1.6));
-        s.add(new Stage("4th+: she nearly always hunts", 12, 24, 0.3, 0.6, 0.95, 2.0));
+        s.add(new Stage("1st encounter: she only watches from a distance, and leaves", 30, 44, 0.0, 0.0, 0.0, 0.0));
+        s.add(new Stage("2nd: she watches, and may follow you for a while; never hunts", 26, 40, 0.15, 0.0, 0.35, 0.0));
+        s.add(new Stage("3rd: watches or follows; never hunts", 22, 36, 0.25, 0.0, 0.45, 0.0));
+        s.add(new Stage("4th: watches or follows; never hunts", 20, 34, 0.3, 0.0, 0.5, 0.0));
+        s.add(new Stage("5th: watches or follows; never hunts", 18, 32, 0.35, 0.0, 0.55, 0.0));
+        s.add(new Stage("6th: from now on she may hunt, now and then", 16, 30, 0.35, 0.08, 0.6, 0.6));
+        s.add(new Stage("7th+: hunts happen, but most encounters are still watching or following", 14, 28, 0.35, 0.15, 0.65, 0.9));
         return s;
     }
 

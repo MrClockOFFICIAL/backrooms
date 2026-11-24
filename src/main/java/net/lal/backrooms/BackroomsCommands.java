@@ -70,12 +70,12 @@ public final class BackroomsCommands {
             "Level 0 goes on forever: walk towards its edge and more of it is built ahead of you.",
             "A section with a stair going down in its floor has a basement. It's rarer than the poolrooms.",
             "Now and then an outlet in Level 0 trembles, as if something's scratching behind it. Punch it if you dare.",
-            "Somewhere in Level 0 there's a mint-green door with a round window. It goes to the Dreamed Hills, somewhere sunny. Don't stay out after dark.",
-            "In the Dreamed Hills (Level 94), the milk vans have Almond Milk: it clears every effect off you, like milk, and steadies your mind.",
-            "In the Dreamed Hills you can fill a glass bottle with Almond Water from the fountain in the square.",
+            "Somewhere in Level 0 there's a mint-green door with a round window. It goes to Motion, somewhere sunny. Don't stay out after dark.",
+            "In Motion (Level 94), the milk vans parked by the roads have Almond Milk: it clears every effect off you, like milk, and steadies your mind.",
+            "In Motion you can fill a glass bottle with Almond Water from the fountain in the plaza where you arrive.",
             "In the Potholes, when the air goes still and a roar starts far off, a dust storm is coming: get 4+ blocks down a pothole, or inside a hollow obelisk, fast.",
-            "The Dreamed Hills' houses have kitchens, parlours, bedrooms and bathrooms. Check the hutches and chests of drawers: Tin Whistles, Film Splicers, Pocket Sunbeams.",
-            "There's a rope ladder hanging from the Dreamed Hills' floating castle down to the street. The coffers in its great hall are worth the climb.",
+            "The houses on Motion's hilltops have kitchens, parlours, bedrooms and bathrooms. Check the hutches and chests of drawers: Tin Whistles, Film Splicers, Pocket Sunbeams.",
+            "Motion's castle stands on a tall cone of mirror. There's a door at the cone's foot, and a rope ladder up the middle. The coffers in its great hall are worth the climb.",
             "Supply boxes open once. Check them all; one in five hundred holds a Potholes Generator.",
     };
 
@@ -124,7 +124,7 @@ public final class BackroomsCommands {
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
         var go = Commands.literal("go").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-        for (String where : List.of("level0", "poolrooms", "mill", "potholes", "level94", "dreamed_hills"))
+        for (String where : List.of("level0", "poolrooms", "mill", "potholes", "motion", "level94", "dreamed_hills"))
             go.then(Commands.literal(where).executes(c -> go(c, where)));
         root.then(go);
         root.then(Commands.literal("kit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "a survival kit",
@@ -169,13 +169,13 @@ public final class BackroomsCommands {
                     "Level 0 (its own dimension, with the poolrooms): endless yellow rooms in ten themes. It's built ahead of you as you walk. Look out for stockrooms (supplies), pitfalls, staircases to other floors, and the rare basement.",
                     "The Poolrooms: under a hole in Level 0's floor, down a spiral stair. White tile, water, and a dark level below. The Bacteria live here.",
                     "The Fisher Mill (its own dimension): through a crawl hole low in a Level 0 wall. Ten floors of old machinery, two basements (muddy, and flooded), and Momo's den.",
-                    "The Dreamed Hills, Level 94 (its own dimension): through an odd mint-green door, found now and then on a wall in Level 0 (or /backrooms go dreamed_hills). A little hand-made 1930s town with a fountain of Almond Water, milk vans of Almond Milk, round hills and a castle floating overhead. Safe by day, when the siren poles play their happy tune. At night the music stops, and the Animations come out.",
+                    "Motion, Level 94 (its own dimension): through an odd mint-green door, found now and then on a wall in Level 0 (or /backrooms go motion). Endless round, mown hills with little houses on top and roads winding between them, all hand-made like a toy; a fountain of Almond Water, milk vans of Almond Milk, water towers, and a castle on a cone of mirror. Safe by day, when the siren poles and water towers play their happy tune. At night the music stops, and the Animations come out.",
                     "The Potholes (its own dimension, ultra rare): through a Potholes Generator, or the sewer grate under the flooded basement's water. 2048 blocks of broken pavement under a roof 50 up, and obelisks, some hollow.");
             case "creatures" -> List.of(
                     "Momo: watches from the end of hallways, stalks you, then hunts. Look at her and she freezes. Lights die around her. Ward Candles and her bell keep her off.",
                     "Momolings: Momo's little ones, in her den. Rob the den and they get angry, and she comes.",
                     "The Bacteria (poolrooms): five kinds. The Skitterer is fast, the Hulk hits hard and can't be knocked back, the Shade hides in the dark, the Blight poisons.",
-                    "The Animations (the Dreamed Hills, at night only): old rubber-hose cartoon figures, jerking along in stop-motion. They wander and giggle until one sees you; then it shrieks and comes at you fast, and hits hard. At sunrise they vanish.",
+                    "The Animations (Motion, at night only): old rubber-hose cartoon figures, jerking along in stop-motion. They wander and giggle until one sees you; then it shrieks and comes at you fast, and hits hard. At sunrise they vanish.",
                     "The blob (muddy basement): white, pulsing like a heartbeat. Harmless, until you punch it.",
                     "The Fisher Mill Lifeform: what climbs out of the blob. Four blocks tall, three legs, nearly as fast as Momo. It crouches to follow you into low spaces.");
             case "survival" -> List.of(
@@ -196,7 +196,7 @@ public final class BackroomsCommands {
                     "/backrooms hint: a random hint.",
                     "/backroomskit: 10 Almond Water and 10 steak.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
-                    "Operators: /backrooms go <level0|poolrooms|mill|potholes|dreamed_hills>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
+                    "Operators: /backrooms go <level0|poolrooms|mill|potholes|motion>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
                     "More: /backroomshelp levels | creatures | survival | items");
         };
         MutableComponent out = Component.literal("=== The backrooms: " + topic + " ===").withStyle(ChatFormatting.GOLD);
@@ -383,9 +383,9 @@ public final class BackroomsCommands {
                 BlockPos in = links.inner(r.nextInt(links.count())).east();
                 BackroomsDims.send(p, MillPortal.millLevel(server), in.getX() + 0.5, in.getY(), in.getZ() + 0.5, net.minecraft.core.Direction.EAST.toYRot());
             }
-            case "level94", "dreamed_hills" -> {
+            case "motion", "level94", "dreamed_hills" -> {
                 if (!net.lal.backrooms.level94.Level94.enter(p)) {
-                    c.getSource().sendFailure(Component.literal("This world has no Dreamed Hills."));
+                    c.getSource().sendFailure(Component.literal("This world has no Motion (Level 94)."));
                     return 0;
                 }
             }

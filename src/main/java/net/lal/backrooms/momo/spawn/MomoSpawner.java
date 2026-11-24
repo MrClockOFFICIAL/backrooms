@@ -58,8 +58,8 @@ public final class MomoSpawner {
         }
     }
 
-    /** In the Fisher Mill she's a bit more likely to turn up than in the backrooms. */
-    public static final double MILL_CHANCE = 1.35;
+    /** In the Fisher Mill she turns up about as often as in the backrooms. */
+    public static final double MILL_CHANCE = 1.0;
 
     private static void roll(ServerLevel level, ServerPlayer player, EncounterTracker tracker, long now, RandomSource r, boolean mill) {
         MomoConfig cfg = MomoConfig.get();
