@@ -171,7 +171,7 @@ public class Level1ClientTest implements FabricClientGameTest {
             int lit = server.computeOnServer(s -> litTubes(L1(s), player(s).blockPosition(), 24));
             check(lit == 0, lit + " tubes still lit in the blackout");
             view(ctx, sp, server, bv, bl, "l1_blackout");
-            check(Level1Client.blackout(), "the client didn't hear about the blackout");
+            check(ctx.computeOnClient(c -> Level1Client.blackout()), "the client didn't hear about the blackout");
             server.runOnServer(s -> Level1.endBlackout(L1(s)));
             ctx.waitTicks(10);
             int relit = server.computeOnServer(s -> litTubes(L1(s), player(s).blockPosition(), 24));
@@ -185,7 +185,7 @@ public class Level1ClientTest implements FabricClientGameTest {
             ctx.waitTicks(330);
             float temp = server.computeOnServer(s -> Level1.temperature(L1(s).getGameTime()));
             check(temp > 48, "the heat spike only got to " + temp);
-            check(Level1Client.last().temperature() > 46, "the client thinks it's " + Level1Client.last().temperature());
+            check(ctx.computeOnClient(c -> Level1Client.last()).temperature() > 46, "the client thinks it's " + ctx.computeOnClient(c -> Level1Client.last()).temperature());
             float hot = Thirst.rate(temp, 0), cool = Thirst.rate(Level1.COOL, 0), foggy = Thirst.rate(Level1.COOL, 1);
             check(hot > cool * 2.5f && foggy > cool * 1.9f, "thirst rates: cool " + cool + " hot " + hot + " fog " + foggy);
             Thirst.paused = false;
@@ -198,7 +198,7 @@ public class Level1ClientTest implements FabricClientGameTest {
             server.runOnServer(s -> Level1.startFog(L1(s), 1200));
             ctx.waitTicks(220);
             view(ctx, sp, server, bv, bl, "l1_fog");
-            check(Level1Client.last().fog() > 0.9f, "the client's fog is " + Level1Client.last().fog());
+            check(ctx.computeOnClient(c -> Level1Client.last()).fog() > 0.9f, "the client's fog is " + ctx.computeOnClient(c -> Level1Client.last()).fog());
             server.runOnServer(s -> Level1.clear());
             Thirst.paused = true;
             // drinking
