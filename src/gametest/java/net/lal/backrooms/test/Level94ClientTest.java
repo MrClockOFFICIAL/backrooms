@@ -116,9 +116,9 @@ public class Level94ClientTest implements FabricClientGameTest {
                 ServerLevel L94 = L94(s);
                 long t0 = System.nanoTime();
                 Level94Town t = Level94.buildAround(L94, 0, 0, 2);               // 5 x 5 cells, 480 blocks across (normally it goes up around you as you go)
-                System.out.printf(Locale.ROOT, "[l94-test] built %d cells in %.1f s: %d hilltop houses (%d with an odd door), %d water towers, %d trees, %d lakes, "
+                System.out.printf(Locale.ROOT, "[l94-test] built %d cells in %.1f s: %d hilltop houses (%d with an odd door), %d water towers, %d trees, %d river stretches, "
                                 + "%d stop signs, %d no-outlet signs, %d curve signs, %d fence runs, %d cars, %d milk vans, %d cellars%n",
-                        t.cellsBuilt, (System.nanoTime() - t0) / 1e9, t.houseCount, t.oddDoors, t.towers, t.trees, t.lakes, t.stopSigns, t.noOutlets, t.curveSigns,
+                        t.cellsBuilt, (System.nanoTime() - t0) / 1e9, t.houseCount, t.oddDoors, t.towers, t.trees, t.rivers, t.stopSigns, t.noOutlets, t.curveSigns,
                         t.fences, t.cars, t.vans, Level94.Data.get(L94).cellars().size());
                 check(t.cellsBuilt >= 25, "only " + t.cellsBuilt + " cells");
                 check(t.houseCount >= 6, "only " + t.houseCount + " houses on the hills");
@@ -186,9 +186,9 @@ public class Level94ClientTest implements FabricClientGameTest {
                 BlockPos h = town.curveSpots.getFirst();
                 view(ctx, sp, server, Vec3.atBottomCenterOf(h).add(5, 0, 5), Vec3.atCenterOf(h).add(0, 1, 0), "motion_curve_sign");
             }
-            if (!town.lakeSpots.isEmpty()) {
-                BlockPos h = town.lakeSpots.getFirst();
-                view(ctx, sp, server, Vec3.atCenterOf(h).add(30, 6, 30), Vec3.atCenterOf(h), "motion_lake");
+            if (!town.riverSpots.isEmpty()) {
+                BlockPos h = town.riverSpots.getFirst();
+                view(ctx, sp, server, Vec3.atCenterOf(h).add(12, 6, 12), Vec3.atCenterOf(h), "motion_river");
             }
             view(ctx, sp, server, new Vec3(0, G + 90, 170), new Vec3(0, G, 10), "motion_from_the_air");
             for (int f = 0; f < 72; f++) {

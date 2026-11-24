@@ -23,13 +23,14 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * Builds Motion (Level 94): endless round hills, mown in rings, with narrow roads winding through
  * the valleys between them, and on top of the hills little cream houses with red roofs, white
  * picket fences round their yards and worn paths down to the road; here and there a water tower or
- * a lone round tree on a hilltop, a lake with a guardrail along the road beside it. Stop signs where
+ * a lone round tree on a hilltop, now and then a river winding along a valley. Stop signs where
  * roads meet, "no outlet" signs where they don't go anywhere, curve signs on the bends, a few old
  * cars and milk vans parked along the straights. Where you arrive, four roads meet at a paved
  * plaza round the fountain of Almond Water, with the door back out and a big welcome billboard; just
  * north of it, the castle stands on top of a tall cone of mirror.
  *
- * <p>The land is a grid of {@value #CELL}-block cells: one hill (or lake) in each, roads along their
+ * <p>The land is a grid of {@value #CELL}-block cells: one big round hill in each, wide enough to run into its
+ * neighbours' (so it's hills everywhere, cut down only for the roads and rivers), roads along their
  * edges. It's built a cell at a time, nearest first, around wherever anyone is, so it never ends.
  * Everything about a cell (its hill, its roads, what's on top) comes from the world seed and the
  * cell's position, so it's the same every time and cells built later meet the earlier ones.
@@ -46,7 +47,7 @@ public final class Level94Town {
     /** The castle's cone: radius at the bottom and the top, and its height. */
     public static final int CONE_R = 34, CONE_TOP_R = 12, CONE_H = 58;
     private static final int FLAGS = Block.UPDATE_CLIENTS;
-    private static final int K_HILL = 0, K_LAKE = 1, K_CASTLE = 2;
+    private static final int K_HILL = 0, K_CASTLE = 2;
 
     /** What's where around the plaza (fixed). */
     public record Town(BlockPos spawn, BlockPos door, BlockPos fountain, BlockPos castle, BlockPos ladderFoot) {}
@@ -61,10 +62,10 @@ public final class Level94Town {
     /** As they're built (drained by {@link Level94}): new siren spots (poles and water towers), cellar doors. */
     public final List<BlockPos> sirens = new ArrayList<>(), cellars = new ArrayList<>();
     /** Running totals, for tests and the curious. */
-    public int cars, vans, houseCount, towers, trees, lakes, stopSigns, noOutlets, curveSigns, fences, oddDoors, cellsBuilt;
-    /** Where some of it is (for tests and photos): hilltop houses (the yard's middle, on the ground), water towers, signs, lakes. */
+    public int cars, vans, houseCount, towers, trees, rivers, stopSigns, noOutlets, curveSigns, fences, oddDoors, cellsBuilt;
+    /** Where some of it is (for tests and photos): hilltop houses (the yard's middle, on the ground), water towers, signs, rivers. */
     public final List<BlockPos> houseSpots = new ArrayList<>(), towerSpots = new ArrayList<>(), stopSpots = new ArrayList<>(),
-            noOutletSpots = new ArrayList<>(), curveSpots = new ArrayList<>(), lakeSpots = new ArrayList<>();
+            noOutletSpots = new ArrayList<>(), curveSpots = new ArrayList<>(), riverSpots = new ArrayList<>();
 
     public Level94Town(ServerLevel level, long seed) {
         this.level = level;
@@ -172,9 +173,7 @@ public final class Level94Town {
     }
 
     private int kind(int i, int j) {
-        if (i == CASTLE_I && j == CASTLE_J) return K_CASTLE;
-        if (Math.abs(i) <= 1 && Math.abs(j) <= 1) return K_HILL;
-        return unit(i, j, 3) < 0.1 ? K_LAKE : K_HILL;
+        return i == CASTLE_I && j == CASTLE_J ? K_CASTLE : K_HILL;
     }
 
     private double hillX(int i, int j) {
@@ -185,12 +184,13 @@ public final class Level94Town {
         return j * CELL + CELL / 2.0 + (unit(i, j, 5) * 2 - 1) * 6;
     }
 
+    /** Each cell's dome is wide enough to run into its neighbours': the hills never stop. */
     private double hillRad(int i, int j) {
-        return 28 + unit(i, j, 6) * 9;
+        return 54 + unit(i, j, 6) * 12;
     }
 
     private double hillH(int i, int j) {
-        return 15 + unit(i, j, 7) * 15;
+        return 16 + unit(i, j, 7) * 14;
     }
 
     private int castleX() {
@@ -201,52 +201,63 @@ public final class Level94Town {
         return CASTLE_J * CELL + CELL / 2;
     }
 
-    /** How high the ground stands above the flat (0 on the flat; less than 0 in a lake: its depth). */
-    private double height(int x, int z) {
-        int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
-        int k = kind(i, j);
-        if (k == K_CASTLE) return 0;
-        double d = Math.hypot(x + 0.5 - hillX(i, j), z + 0.5 - hillZ(i, j));
-        double room = Math.min(roadDist(x, z) - ROAD - 3, plazaDist(x, z) - PLAZA - 4);    // the ground comes down to the road
-        if (k == K_LAKE) {
-            double rad = hillRad(i, j);
-            if (d >= rad || room <= 1) return 0;
-            return -Math.min(6 * (1 - (d / rad) * (d / rad)), (room - 1) * 0.8);
-        }
-        // a round dome: out to the hill's own radius, or (in each direction) as far as it can go before the road
-        double[] reach = reach(i, j);
-        double ang = Math.atan2(z + 0.5 - hillZ(i, j), x + 0.5 - hillX(i, j));
-        double f = (ang + Math.PI) / (2 * Math.PI) * REACH_DIRS;
-        int k0 = (int) Math.floor(f) % REACH_DIRS, k1 = (k0 + 1) % REACH_DIRS;
-        double w = f - Math.floor(f);
-        double rad = reach[k0] * (1 - w) + reach[k1] * w, h = hillH(i, j) * Math.min(1, (reach[REACH_DIRS] + 6) / hillRad(i, j));
-        if (d >= rad || rad < 6) return 0;
-        double q = d / rad;
-        return h * Math.pow(1 - q * q, 0.62);
+    // ------------------------------------------------------------------ rivers: along some of the cell edges that have no road
+
+    public boolean vRiver(int i, int j) {
+        return !vEdge(i, j) && !nearPlaza(i, j) && !nearPlaza(i - 1, j) && unit(i, j, 30) < 0.35;
     }
 
-    private static final int REACH_DIRS = 48;
-    private final java.util.Map<Long, double[]> reaches = new java.util.concurrent.ConcurrentHashMap<>();
+    public boolean hRiver(int i, int j) {
+        return !hEdge(i, j) && !nearPlaza(i, j) && !nearPlaza(i, j - 1) && unit(i, j, 31) < 0.35;
+    }
 
-    /** How far the cell's hill can spread in each of REACH_DIRS directions before it would meet a road or the plaza (and its smallest such). */
-    private double[] reach(int i, int j) {
-        return reaches.computeIfAbsent(((long) i << 32) | (j & 0xffffffffL), key -> {
-            double[] out = new double[REACH_DIRS + 1];
-            double cx = hillX(i, j), cz = hillZ(i, j), max = hillRad(i, j), min = max;
-            for (int k = 0; k < REACH_DIRS; k++) {
-                double a = -Math.PI + (k + 0.5) / REACH_DIRS * 2 * Math.PI;
-                double rr = 0;
-                while (rr < max) {
-                    int x = (int) Math.floor(cx + Math.cos(a) * (rr + 1)), z = (int) Math.floor(cz + Math.sin(a) * (rr + 1));
-                    if (roadDist(x, z) <= ROAD + 3 || plazaDist(x, z) <= PLAZA + 4) break;
-                    rr++;
-                }
-                out[k] = rr;
-                min = Math.min(min, rr);
+    /** Across-the-water distance from the middle of the nearest river (they wind like the roads). */
+    private double riverDist(int x, int z) {
+        double best = 1e9;
+        int i = Math.floorDiv(x + CELL / 2, CELL), j = Math.floorDiv(z, CELL);
+        if (vRiver(i, j)) best = Math.abs(x + 0.5 - vMid(i, j, z));
+        int jj = Math.floorDiv(z + CELL / 2, CELL), ii = Math.floorDiv(x, CELL);
+        if (hRiver(ii, jj)) best = Math.min(best, Math.abs(z + 0.5 - hMid(ii, jj, x)));
+        return best;
+    }
+
+    /** Water this far either side of a river's middle; its banks are cut down like a road's. */
+    public static final double RIVER = 2.6;
+
+    private static double smooth(double t) {
+        t = Math.max(0, Math.min(1, t));
+        return t * t * (3 - 2 * t);
+    }
+
+    /** A slow swell under everything, so even the saddles between hills roll. */
+    private double swell(int x, int z) {
+        return 3 + 1.6 * Math.sin(x * 0.043 + seed % 7) * Math.cos(z * 0.037 + seed % 5) + 1.2 * Math.sin((x + z) * 0.021 + seed % 3);
+    }
+
+    /**
+     * How high the ground stands above the road (the level everything's cut down to). It's hills
+     * everywhere: each cell's round dome, running into its neighbours' over a gentle swell. Only the
+     * roads (with a strip of flat verge either side), the rivers, the plaza and the castle's cone are
+     * cut down to the flat; the banks rise from them into the hills.
+     */
+    private double height(int x, int z) {
+        int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
+        double h = swell(x, z);
+        for (int di = -1; di <= 1; di++)
+            for (int dj = -1; dj <= 1; dj++) {
+                int ni = i + di, nj = j + dj;
+                if (kind(ni, nj) == K_CASTLE) continue;
+                double d = Math.hypot(x + 0.5 - hillX(ni, nj), z + 0.5 - hillZ(ni, nj)), rad = hillRad(ni, nj);
+                if (d >= rad) continue;
+                double q = d / rad;
+                h = Math.max(h, hillH(ni, nj) * Math.pow(1 - q * q, 1.15) + 1);
             }
-            out[REACH_DIRS] = min;
-            return out;
-        });
+        // cut down to the roads, the rivers, the plaza and the cone
+        double cut = smooth((roadDist(x, z) - ROAD - 4) / 11.0);
+        cut = Math.min(cut, smooth((riverDist(x, z) - RIVER - 3) / 10.0));
+        cut = Math.min(cut, smooth((plazaDist(x, z) - PLAZA - 6) / 12.0));
+        cut = Math.min(cut, smooth((Math.hypot(x + 0.5 - castleX(), z + 0.5 - castleZ()) - CONE_R - 3) / 12.0));
+        return h * cut;
     }
 
     // ================================================================== building, a cell at a time
@@ -342,7 +353,7 @@ public final class Level94Town {
         return ((int) (Math.hypot(x + 0.5 - hillX(i, j), z + 0.5 - hillZ(i, j)) / 3)) % 2 == 1;
     }
 
-    /** A 16 x 16 piece of ground: lawn, hill, lake, road, kerb, plaza. Only ever at or below the surface, so it never knocks anything down. */
+    /** A 16 x 16 piece of ground: hill, verge, road, kerb, river, plaza. Only ever at or below the surface, so it never knocks anything down. */
     private void ground(int x0, int z0) {
         for (int x = x0; x < x0 + 16; x++)
             for (int z = z0; z < z0 + 16; z++) {
@@ -359,14 +370,14 @@ public final class Level94Town {
                     continue;
                 }
                 if (rd <= ROAD + 1) { set(x, GROUND - 1, z, CURB.defaultBlockState()); continue; }
-                double h = height(x, z);
-                if (h < 0) {                                                    // a lake
-                    int depth = (int) Math.round(-h);
-                    if (depth <= 0) { set(x, GROUND - 1, z, grass(stripe(x, z, GROUND - 1))); continue; }
-                    for (int y = GROUND - 1 - depth - 1; y < GROUND - 1 - depth; y++) set(x, y, z, ROOF_SLATE.defaultBlockState());   // a dark lakebed
-                    for (int y = GROUND - 1 - depth; y <= GROUND - 1; y++) set(x, y, z, Blocks.WATER.defaultBlockState());
+                double wd = riverDist(x, z);
+                if (wd <= RIVER) {                                              // a river: a block below the verge, three deep, on a dark bed
+                    set(x, GROUND - 5, z, ROOF_SLATE.defaultBlockState());
+                    for (int y = GROUND - 4; y <= GROUND - 2; y++) set(x, y, z, Blocks.WATER.defaultBlockState());
                     continue;
                 }
+                if (wd <= RIVER + 1.2) set(x, GROUND - 4, z, DIRT.defaultBlockState());   // holding the water in
+                double h = height(x, z);
                 int hi = (int) Math.floor(h);
                 int top = GROUND - 1 + hi;
                 // a hill is a shell: from a little under its lowest neighbour up to the top
@@ -393,8 +404,8 @@ public final class Level94Town {
         int k = kind(i, j);
         if (i == 0 && j == 0) plaza();
         if (k == K_CASTLE) castle(castleX(), GROUND - 1, castleZ());
-        else if (k == K_LAKE) lakeside(i, j);
         else hilltop(i, j);
+        riverside(i, j);
         roadside(i, j);
     }
 
@@ -411,11 +422,15 @@ public final class Level94Town {
         // the west edge (runs along z) and the north edge (runs along x)
         if (vEdge(i, j)) edgeThings(true, i, j);
         if (hEdge(i, j)) edgeThings(false, i, j);
-        // short runs of picket fence along the verges, and a tree or two on the flat
+        // short runs of picket fence along the verges, and a tree or two on the hillsides
         for (int n = 0; n < 2; n++) fenceRun(i, j);
-        for (int n = 0; n < 1 + r.nextInt(2); n++) {
+        for (int n = 0; n < 1 + r.nextInt(3); n++) {
             int x = x0 + 8 + r.nextInt(CELL - 16), z = z0 + 8 + r.nextInt(CELL - 16);
-            if (flatOpen(x, z, 3)) { tree(x, GROUND, z, 3 + r.nextInt(2), 2); trees++; }
+            if (roadDist(x, z) < ROAD + 8 || riverDist(x, z) < RIVER + 6 || Math.hypot(x - hillX(i, j), z - hillZ(i, j)) < 16 || height(x, z) < 3) continue;
+            int y = standY(x, z);
+            if (!get(x, y, z).isAir() || !get(x, y + 6, z).isAir()) continue;
+            tree(x, y, z, 3 + r.nextInt(2), 2);
+            trees++;
         }
     }
 
@@ -440,15 +455,15 @@ public final class Level94Town {
         Direction along = vertical ? Direction.SOUTH : Direction.EAST;
         if (endDeg == 1 && startDeg >= 2) {                                    // this road goes nowhere: say so where it starts
             int[] p = onEdge(vertical, i, j, 0.12, ROAD + 2);
-            if (sign(p[0], p[1], NO_OUTLET_SIGN, along.getOpposite())) { noOutlets++; noOutletSpots.add(new BlockPos(p[0], GROUND, p[1])); }
+            if (sign(p[0], p[1], NO_OUTLET_SIGN, along.getOpposite())) { noOutlets++; noOutletSpots.add(lastSign); }
         } else if (startDeg == 1 && endDeg >= 2) {
             int[] p = onEdge(vertical, i, j, 0.88, -(ROAD + 2));
-            if (sign(p[0], p[1], NO_OUTLET_SIGN, along)) { noOutlets++; noOutletSpots.add(new BlockPos(p[0], GROUND, p[1])); }
+            if (sign(p[0], p[1], NO_OUTLET_SIGN, along)) { noOutlets++; noOutletSpots.add(lastSign); }
         }
         double a = amp(i, j, vertical ? 1 : 2);
         if (Math.abs(a) >= 6) {                                                // a bendy one: warn of the curve
             int[] p = onEdge(vertical, i, j, 0.08, ROAD + 2);
-            if (sign(p[0], p[1], CURVE_SIGN, along.getOpposite())) { curveSigns++; curveSpots.add(new BlockPos(p[0], GROUND, p[1])); }
+            if (sign(p[0], p[1], CURVE_SIGN, along.getOpposite())) { curveSigns++; curveSpots.add(lastSign); }
             int[] q = onEdge(vertical, i, j, 0.92, -(ROAD + 2));
             if (sign(q[0], q[1], CURVE_SIGN, along)) curveSigns++;
         }
@@ -458,28 +473,32 @@ public final class Level94Town {
         }
     }
 
+    /** Where something stands on the ground in this column (any half slab of lawn taken up to make room). */
+    private int standY(int x, int z) {
+        double h = height(x, z);
+        int top = GROUND - 1 + (int) Math.floor(Math.max(0, h));
+        BlockState above = get(x, top + 1, z);
+        if (above.is(GRASS_SLAB) || above.is(GRASS_DARK_SLAB)) set(x, top + 1, z, Blocks.AIR.defaultBlockState());
+        return top + 1;
+    }
+
     private boolean sign(int x, int z, Block b, Direction facing) {
-        if (isRoad(x, z) || isCurb(x, z) || height(x, z) != 0 || !get(x, GROUND, z).isAir() || plazaDist(x, z) <= PLAZA + 2) return false;
-        set(x, GROUND, z, b.defaultBlockState().setValue(DecorBlock.FACING, facing));
+        if (isRoad(x, z) || isCurb(x, z) || height(x, z) > 2.5 || riverDist(x, z) <= RIVER + 1 || plazaDist(x, z) <= PLAZA + 2) return false;
+        int y = standY(x, z);
+        if (!get(x, y, z).isAir()) return false;
+        set(x, y, z, b.defaultBlockState().setValue(DecorBlock.FACING, facing));
+        lastSign = new BlockPos(x, y, z);
         return true;
     }
 
+    private BlockPos lastSign;
+
     private void stop(int x, int z, Direction facing) {
-        if (sign(x, z, STOP_SIGN, facing)) { stopSigns++; stopSpots.add(new BlockPos(x, GROUND, z)); }
+        if (sign(x, z, STOP_SIGN, facing)) { stopSigns++; stopSpots.add(lastSign); }
     }
 
     private void siren(int x, int z) {
-        if (sign(x, z, SIREN_POLE, Direction.Plane.HORIZONTAL.getRandomDirection(r))) sirens.add(new BlockPos(x, GROUND, z));
-    }
-
-    /** Flat lawn, clear of roads, plaza and anything built, within this radius. */
-    private boolean flatOpen(int x, int z, int rad) {
-        for (int dx = -rad; dx <= rad; dx++)
-            for (int dz = -rad; dz <= rad; dz++) {
-                int qx = x + dx, qz = z + dz;
-                if (height(qx, qz) != 0 || roadDist(qx, qz) <= ROAD + 2 || plazaDist(qx, qz) <= PLAZA + 3 || !get(qx, GROUND, qz).isAir()) return false;
-            }
-        return true;
+        if (sign(x, z, SIREN_POLE, Direction.Plane.HORIZONTAL.getRandomDirection(r))) sirens.add(lastSign);
     }
 
     /** A short run of picket fence on the verge, beside one of the cell's roads. */
@@ -494,8 +513,11 @@ public final class Level94Town {
         BlockPos at = new BlockPos(p[0], GROUND, p[1]);
         for (int k = 0; k < len; k++) {
             BlockPos q = at.relative(along, k);
-            if (height(q.getX(), q.getZ()) != 0 || roadDist(q.getX(), q.getZ()) <= ROAD + 1 || plazaDist(q.getX(), q.getZ()) <= PLAZA + 2 || !level.getBlockState(q).isAir()) break;
-            set(q, f);
+            int qx = q.getX(), qz = q.getZ();
+            if (height(qx, qz) > 3 || roadDist(qx, qz) <= ROAD + 1 || riverDist(qx, qz) <= RIVER + 1 || plazaDist(qx, qz) <= PLAZA + 2) break;
+            int y = standY(qx, qz);
+            if (!get(qx, y, qz).isAir()) break;
+            set(qx, y, qz, f);
         }
         fences++;
     }
@@ -704,18 +726,17 @@ public final class Level94Town {
         set(c.relative(in, 2).above(3), LANTERN.defaultBlockState().setValue(DecorBlock.FACING, out));
     }
 
-    // ------------------------------------------------------------------ a lake, with a guardrail along the road beside it
+    // ------------------------------------------------------------------ rivers: a guardrail where a road runs beside one
 
-    private void lakeside(int i, int j) {
-        lakes++;
-        lakeSpots.add(new BlockPos((int) hillX(i, j), GROUND - 1, (int) hillZ(i, j)));
+    private void riverside(int i, int j) {
+        boolean any = vRiver(i, j) || hRiver(i, j);
+        if (!any) return;
+        rivers++;
+        int[] p = onEdge(vRiver(i, j), i, j, 0.5, 0);
+        riverSpots.add(new BlockPos(p[0], GROUND - 2, p[1]));
         for (int x = i * CELL - 6; x < (i + 1) * CELL + 6; x++)
             for (int z = j * CELL - 6; z < (j + 1) * CELL + 6; z++) {
-                if (!isCurb(x, z)) continue;
-                boolean wet = false;
-                for (int dx = -8; dx <= 8 && !wet; dx++)
-                    for (int dz = -8; dz <= 8 && !wet; dz++) wet = height(x + dx, z + dz) <= -1;
-                if (!wet || !get(x, GROUND, z).isAir()) continue;
+                if (!isCurb(x, z) || riverDist(x, z) > RIVER + 9 || !get(x, GROUND, z).isAir()) continue;
                 set(x, GROUND, z, GUARDRAIL.defaultBlockState().setValue(PicketFenceBlock.AXIS, roadAlongX(x, z) ? Direction.Axis.X : Direction.Axis.Z));
             }
     }
