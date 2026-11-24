@@ -74,6 +74,7 @@ public final class DeathJumpscareClient {
         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(p.entity()));
         Entity e = type.create(mc.level, EntitySpawnReason.LOAD);
         if (e == null) return;
+        e.setId(-947_000);                                                     // never in the world, but renderers want an id
         if (e instanceof BacteriaEntity b) b.setVariant(BacteriaVariant.values()[Math.floorMod(p.variant(), BacteriaVariant.values().length)]);
         if (e instanceof AnimationEntity a) a.setVariant(p.variant());
         subject = e;
