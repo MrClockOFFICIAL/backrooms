@@ -257,9 +257,9 @@ public class Level1ClientTest implements FabricClientGameTest {
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
                 p.getInventory().clearContent();
-                p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));   // (so the scrap goes elsewhere in the inventory)
                 BlockState cs = L1(s).getBlockState(car);
-                cs.useWithoutItem(L1(s), p, new BlockHitResult(Vec3.atCenterOf(car), Direction.UP, car, false));
+                cs.useWithoutItem(L1(s), p, new BlockHitResult(Vec3.atCenterOf(car), Direction.UP, car, false));   // (the stick's no use: by hand)
                 check(p.getInventory().countItem(Level1Items.SCRAP_ALLOY) == 1, "no scrap by hand: " + p.getInventory().countItem(Level1Items.SCRAP_ALLOY));
                 p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Level1Items.CROWBAR));
                 cs.useItemOn(p.getMainHandItem(), L1(s), p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(car), Direction.UP, car, false));
