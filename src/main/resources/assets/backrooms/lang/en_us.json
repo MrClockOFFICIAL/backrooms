@@ -647,5 +647,6 @@
  "subtitles.backrooms.pools.deep_night_pools": "Deep water, plunking",
  "subtitles.backrooms.pools.drowned_halls": "Muffled water",
  "subtitles.backrooms.pools.blue_grotto": "A waterfall roars",
- "subtitles.backrooms.pools.blue_cathedral": "The vaults ring"
+ "subtitles.backrooms.pools.blue_cathedral": "The vaults ring",
+ "block.backrooms.pr_lost_property": "Lost Property Basket"
 }

@@ -271,6 +271,19 @@ facing("pr_towel_hook", "Towel Hooks", [box((1, 12, 15), (15, 13, 16), steel), b
 facing("pr_pump_panel", "Pump Panel", [box((2, 2, 14), (14, 14, 16), {"north": pump, "south": grey, "east": grey, "west": grey, "up": grey, "down": grey})])
 facing("pr_lifeguard_chair", "Lifeguard Chair", [box((2, 0, 2), (3, 20, 3), white), box((13, 0, 2), (14, 20, 3), white), box((2, 0, 13), (3, 20, 14), white), box((13, 0, 13), (14, 20, 14), white),
                                                    box((2, 20, 2), (14, 22, 14), red), box((2, 22, 12), (14, 30, 14), red), box((3, 6, 2.5), (13, 7, 3.5), white), box((3, 12, 2.5), (13, 13, 3.5), white)], 0.5)
+# lost property: a wire basket, full (towels, a ring, goggles) and emptied
+for full in (True, False):
+    els = [box((2, 0, 2), (14, 1, 14), steel), box((2, 1, 2), (2.5, 9, 14), steel), box((13.5, 1, 2), (14, 9, 14), steel), box((2.5, 1, 2), (13.5, 9, 2.5), steel),
+           box((2.5, 1, 13.5), (13.5, 9, 14), steel)]
+    for k in range(3, 9, 2):
+        els.append(box((2, k, 1.8), (14, k + 0.4, 2), steel))
+    if full:
+        els += [box((3, 1, 3), (13, 6, 13), towel["blue"]), box((4, 6, 4), (10, 8, 10), towel["yellow"]), box((8, 6, 7), (13, 9, 12), red), box((3, 6, 9), (7, 7.5, 12), blue)]
+    model("pr_lost_property" + ("" if full else "_empty"), S, els)
+w(R + "blockstates/pr_lost_property.json", {"variants": {"opened=false": {"model": "backrooms:block/pr_lost_property"}, "opened=true": {"model": "backrooms:block/pr_lost_property_empty"}}})
+w(R + "models/item/pr_lost_property.json", {"parent": "backrooms:block/pr_lost_property", "display": scaled_display(0.8)})
+w(R + "items/pr_lost_property.json", {"model": {"type": "minecraft:model", "model": "backrooms:item/pr_lost_property"}})
+lang["block.backrooms.pr_lost_property"] = "Lost Property Basket"
 w(R + "lang/en_us.json", lang)
 cl = json.load(open("src/main/resources/data/minecraft/tags/block/climbable.json"))
 if "backrooms:pr_ladder" not in cl["values"]:
