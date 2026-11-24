@@ -51,7 +51,7 @@ public final class Level94Blocks {
     public static final Block CASTLE_WALL = cube("l94_castle_wall", MapColor.QUARTZ, SoundType.STONE);
     public static final Block CASTLE_WINDOW = cube("l94_castle_window", MapColor.QUARTZ, SoundType.STONE);
     public static final Block CASTLE_ROOF = cube("l94_castle_roof", MapColor.COLOR_RED, SoundType.STONE);
-    public static final Block MIRROR = register("l94_mirror", Block::new, indestructible(MapColor.COLOR_LIGHT_BLUE, SoundType.GLASS));
+    public static final Block MIRROR = register("l94_mirror", Block::new, indestructible(MapColor.COLOR_LIGHT_BLUE, SoundType.GLASS).emissiveRendering(st -> true));
     public static final Block LEAVES = register("l94_leaves", Block::new, indestructible(MapColor.PLANT, SoundType.WOOL));
     public static final Block LOG = cube("l94_log", MapColor.WOOD, SoundType.WOOD);
     public static final Block TANK = cube("l94_tank", MapColor.SNOW, SoundType.METAL);

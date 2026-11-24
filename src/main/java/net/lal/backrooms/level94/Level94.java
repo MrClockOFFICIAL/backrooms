@@ -158,7 +158,7 @@ public final class Level94 {
         }
         BlockPos at = d.spawn();
         L.playSound(null, at, SoundEvents.WOODEN_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 1.2f);
-        BackroomsDims.send(player, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180);
+        BackroomsDims.send(player, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, -45);   // facing the fountain
         L.playSound(null, at, SoundEvents.WOODEN_DOOR_CLOSE, SoundSource.BLOCKS, 1.0f, 1.2f);
         player.sendOverlayMessage(Component.literal(isNight(L)
                 ? "Motion, under the stars. Everything's very still. Somewhere, something giggles."

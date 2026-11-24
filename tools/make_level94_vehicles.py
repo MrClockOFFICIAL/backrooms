@@ -173,9 +173,12 @@ def vehicle(name, title, boxes, cx, cz):
     w(R + f"blockstates/{name}.json", {"variants": variants})
     # the item: the whole thing, shrunk to fit
     whole = [box(f, t, uv) for (f, t, uv) in boxes]
-    for e in whole:                                                          # scaled into -16..32 so the item model is legal
-        e["from"] = [v * 0.5 for v in e["from"]]
-        e["to"] = [v * 0.5 for v in e["to"]]
+    lo = [min(e["from"][k] for e in whole) for k in range(3)]
+    hi = [max(e["to"][k] for e in whole) for k in range(3)]
+    sc = 44 / max(h - l for l, h in zip(lo, hi))                            # the longest side 44 px, centred on the block: within -16..32
+    for e in whole:
+        for key in ("from", "to"):
+            e[key] = [8 + (v - (lo[k] + hi[k]) / 2) * sc if k != 1 else (v - lo[1]) * sc for k, v in enumerate(e[key])]
     w(R + f"models/item/{name}.json", {"textures": {"t": S.ref, "particle": S.ref}, "elements": whole, "display": scaled_display(0.9)})
     w(R + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"backrooms:item/{name}"}})
     lang[f"block.backrooms.{name}"] = title
