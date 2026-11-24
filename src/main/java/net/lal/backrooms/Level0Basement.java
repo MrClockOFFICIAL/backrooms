@@ -86,9 +86,64 @@ public final class Level0Basement {
         P.tileZ = M.tileZ;
 
         int[] counts = place(level, P, r, reach);
-        stair(level, M, P, spot[0], spot[1], dir);
+        stair(level, M, B, spot[0], spot[1], dir);
         BackroomsTiles.get(level).addLayer(M.tileX, M.tileZ, B);
         return new Built(P, B, spot[0], spot[1], dir, counts[0], counts[1], counts[2]);
+    }
+
+    /** The way down to Level 1: rarer than the poolrooms (about one section in forty, where there's no basement). */
+    public static final float LEVEL1_CHANCE = 0.025f;
+    public static volatile boolean forceLevel1;
+
+    /**
+     * The stair down to Level 1: the same concrete stair as a basement's, nine steps down from an open
+     * stretch of Level 0, but at its foot only a little bare concrete landing, a buzzing tube, and a
+     * steel stairwell door. Returns the door, or null if no stair could be fitted.
+     */
+    public static BlockPos buildLevel1Stair(ServerLevel level, Layout M, RandomSource r) {
+        final int S = BackroomsGenerator.SIZE;
+        int F = M.origin.getY(), B = F - DEPTH;
+        int[] spot = null;
+        for (int t = 0; t < 4000 && spot == null; t++) {
+            Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+            int x0 = 25 + r.nextInt(S - 50), z0 = 25 + r.nextInt(S - 50);
+            if (M.spawn != null && M.spawn.distManhattan(M.origin.offset(x0, 1, z0)) < 20) continue;
+            if (M.staircase != null && Math.abs(M.staircase[0] - x0) + Math.abs(M.staircase[1] - z0) < 30) continue;
+            if (stretch(M, x0, z0, dir, -2, 15) && noExtras(M, x0, z0, dir, -2, 11)) spot = new int[]{x0, z0, dir.ordinal()};
+        }
+        if (spot == null) return null;
+        Direction dir = Direction.values()[spot[2]], side = dir.getClockWise();
+        int x0 = spot[0], z0 = spot[1], flags = Block.UPDATE_CLIENTS;
+        java.util.function.BiFunction<Integer, Integer, BlockPos.MutableBlockPos> col = (k, q) -> new BlockPos.MutableBlockPos(
+                M.origin.getX() + x0 + dir.getStepX() * k + side.getStepX() * q, 0, M.origin.getZ() + z0 + dir.getStepZ() * k + side.getStepZ() * q);
+        BlockState conc = net.lal.backrooms.level1.Level1Blocks.CONCRETE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        for (int k = 1; k <= DEPTH + 5; k++)                                 // a floor under it all, and the landing's walls and ceiling
+            for (int q = -2; q <= 3; q++) {
+                BlockPos.MutableBlockPos c = col.apply(k, q);
+                set(level, c.setY(B), conc, flags);
+                if (k <= DEPTH) continue;
+                boolean wall = q == -2 || q == 3 || k == DEPTH + 5;
+                for (int y = B + 1; y <= B + H; y++) set(level, c.setY(y), wall ? wallAt(c, y) : air, flags);
+                set(level, c.setY(B + H + 1), conc, flags);
+            }
+        stair(level, M, B, x0, z0, dir);
+        for (int k = DEPTH + 1; k <= DEPTH + 4; k++)                         // (the stair's own end leaves headroom; the landing's under the floor)
+            for (int q = -1; q <= 2; q++) set(level, col.apply(k, q).setY(B + H + 1), conc, flags);
+        BlockPos door = col.apply(DEPTH + 4, 0).setY(B + 1).immutable();
+        set(level, door, net.lal.backrooms.level1.Level1Blocks.STAIR_DOOR.defaultBlockState()
+                .setValue(net.lal.backrooms.level94.DecorBlock.FACING, dir.getOpposite()), flags);
+        set(level, col.apply(DEPTH + 4, 1).setY(B + 3), net.lal.backrooms.level1.Level1Blocks.EXIT_RIGHT.defaultBlockState()
+                .setValue(net.lal.backrooms.level94.DecorBlock.FACING, dir.getOpposite()), flags);
+        set(level, col.apply(DEPTH + 2, 0).setY(B + H), net.lal.backrooms.level1.Level1Blocks.TUBE.defaultBlockState()
+                .setValue(net.lal.backrooms.level1.Level1Blocks.Tube.AXIS, dir.getAxis()), flags);
+        BackroomsTiles.get(level).addLayer(M.tileX, M.tileZ, B);
+        return door;
+    }
+
+    private static BlockState wallAt(BlockPos p, int y) {
+        int h = (p.getX() * 31 + y * 17 + p.getZ() * 13) & 15;
+        return (h < 2 ? net.lal.backrooms.level1.Level1Blocks.WALL_CRACKED : h < 3 ? net.lal.backrooms.level1.Level1Blocks.WALL_CRACK2
+                : net.lal.backrooms.level1.Level1Blocks.WALL).defaultBlockState();
     }
 
     /** Columns k0..k1 along {@code dir} from (x0, z0), 4 wide, all open floor with an ordinary ceiling. */
@@ -222,8 +277,8 @@ public final class Level0Basement {
      * it) to the basement floor, in a stairwell walled in wallpaper on the floor above and in
      * concrete below, with a bulb over the middle of the flight.
      */
-    private static void stair(ServerLevel level, Layout M, Layout P, int x0, int z0, Direction dir) {
-        int F = M.origin.getY(), B = P.origin.getY(), flags = Block.UPDATE_CLIENTS;
+    private static void stair(ServerLevel level, Layout M, int B, int x0, int z0, Direction dir) {
+        int F = M.origin.getY(), flags = Block.UPDATE_CLIENTS;
         Direction side = dir.getClockWise();
         BlockState paper = BackroomsMod.WALLPAPERS.get(M.paperAt(x0, z0)).defaultBlockState();
         BlockState board = BackroomsMod.BASEBOARDS.get(M.paperAt(x0, z0)).defaultBlockState();

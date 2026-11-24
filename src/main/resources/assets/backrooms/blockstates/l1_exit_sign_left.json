@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/l1_exit_sign_left"
+  },
+  "facing=east": {
+   "model": "backrooms:block/l1_exit_sign_left",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/l1_exit_sign_left",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/l1_exit_sign_left",
+   "y": 270
+  }
+ }
+}

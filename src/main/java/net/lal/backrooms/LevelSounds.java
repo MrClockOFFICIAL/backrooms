@@ -35,6 +35,14 @@ public final class LevelSounds {
     public static final SoundEvent STORM_WARNING = register("ambient.backrooms.potholes.storm_warning");
     public static final SoundEvent STORM_LOOP = register("ambient.backrooms.potholes.storm");
 
+    /** Level 1: the tubes' buzz and the ducts' drone; drips, a leaking pipe, the ducts groaning; the blackout and the power coming back. */
+    public static final SoundEvent LEVEL1_LOOP = register("ambient.backrooms.level1");
+    public static final SoundEvent LEVEL1_DRIP = register("ambient.backrooms.level1.drip");
+    public static final SoundEvent LEVEL1_LEAK = register("ambient.backrooms.level1.leak");
+    public static final SoundEvent LEVEL1_GROAN = register("ambient.backrooms.level1.groan");
+    public static final SoundEvent LEVEL1_POWER_DOWN = register("ambient.backrooms.level1.power_down");
+    public static final SoundEvent LEVEL1_POWER_UP = register("ambient.backrooms.level1.power_up");
+
     private static SoundEvent register(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

@@ -1254,5 +1254,60 @@
     "stream": true
    }
   ]
+ },
+ "ambient.backrooms.level1": {
+  "subtitle": "subtitles.backrooms.level1.loop",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/level1_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.level1.drip": {
+  "subtitle": "subtitles.backrooms.level1.drip",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/level1_drip1"
+   },
+   {
+    "name": "backrooms:ambience/level1_drip2"
+   },
+   {
+    "name": "backrooms:ambience/level1_drip3"
+   }
+  ]
+ },
+ "ambient.backrooms.level1.leak": {
+  "subtitle": "subtitles.backrooms.level1.leak",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/level1_leak"
+   }
+  ]
+ },
+ "ambient.backrooms.level1.groan": {
+  "subtitle": "subtitles.backrooms.level1.groan",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/level1_groan"
+   }
+  ]
+ },
+ "ambient.backrooms.level1.power_down": {
+  "subtitle": "subtitles.backrooms.level1.power_down",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/level1_power_down"
+   }
+  ]
+ },
+ "ambient.backrooms.level1.power_up": {
+  "subtitle": "subtitles.backrooms.level1.power_up",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/level1_power_up"
+   }
+  ]
  }
 }

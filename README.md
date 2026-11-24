@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.10.03.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.11.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
@@ -30,6 +30,7 @@ named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one i
 
 | Version | What changed |
 |---|---|
+| 1.11 | **Level 1**, in its own dimension: an endless concrete parking garage, four floors deep, built around you as you go. Bare cracked concrete, square pillars lettered by floor (A to D), buzzing fluorescent tubes, ducts and leaking sprinkler pipes, puddles, parking lines, ramps and switchback stairwells between the floors, walls with doors that go nowhere, exit signs (some in a script nobody can read) pointing at nothing, and here and there a dead car, red, blue, white or black, with no badges and no plates. It's 27 degrees, and the heat spikes to 50; the puddles steam into a thick grey fog; the power fails now and then and every tube dies. A **thirst meter** (only in Level 1): heat and fog dry you out, Almond Water and Almond Milk quench it, and if it runs dry you slow down and then it hurts. The way in is a rare stairwell down from Level 0, to a steel door (or `/backrooms go level1`, or the **Level 1 Generator**); stairwell doors lead back up. New: the outlets there **charge your flashlight**; **Scrap Alloy** pried off the cars, crafted into an **Alloy Pipe** (a weapon) or a **Crowbar** (opens the padlocked maintenance lockers, and gets more scrap off a car); **Puddle Water**, which quenches your thirst but gives you **Hydrolitis** (nausea, poison, and your sanity slips) |
 | 1.10.03 | Down in the Fisher Mill's basements, now and then, Momo trails you at about 20 blocks for a minute or two, never closer, and never hunts; walk up to her and she's gone |
 | 1.10.02 | Momo turns up a little more often: about every 4 minutes in the backrooms, and about every 3 in the Fisher Mill, where she's likelier to appear |
 | 1.10.01 | Momo comes back about 5 to 7 minutes after each encounter (1.10 made it more like 15 to 20). Robbing her den's chest starts a hunt again, even in her first five encounters |
@@ -58,6 +59,7 @@ Each level is its own dimension:
 | `backrooms:level0` | Level 0, its basements, and the poolrooms under it | A Backrooms Generator or Full Backrooms Generator used anywhere else builds Level 0 at the same coordinates in this dimension and puts you there; `/backrooms` drops you somewhere random in it |
 | `backrooms:fisher_mill` | The Fisher Mills: each one in its own square, 1024 blocks apart | The crawl hole a Fisher Mill Generator knocks through a wall |
 | `backrooms:level94` | Motion (Level 94): endless mown hills with houses on top, roads between, and the castle on its cone | The Door to Motion, a mint-green door found now and then on a wall in Level 0 (or placed from the creative tab, anywhere) |
+| `backrooms:level1` | Level 1: an endless concrete parking garage, four floors deep | A stairwell down from Level 0 (rarer than the poolrooms) to a steel door; `/backrooms go level1`; a Level 1 Generator |
 | `backrooms:potholes` | The Potholes, 2048 blocks square each | A Potholes Generator, or the sewer grate under the water in a mill's flooded basement |
 
 - **Level 0 goes on forever.** When you walk within 48 blocks of the edge of what's built, the next section is built, one every two seconds.
@@ -178,6 +180,33 @@ Furniture, cars, signs, the billboard, siren poles, grass slabs and the doors ar
 ## Level 0's stray furniture
 
 Each Level 0 section has 4 to 14 pieces of furniture left where they don't belong: stacking chairs, office chairs, folding tables, metal office desks, filing cabinets and floor lamps. Against a wall, most are clipped halfway into it at a skew. Out in the open, they stand about, now and then knocked over or sunk into the carpet. They're only placed where they can't block a way through.
+
+## Level 1
+
+**Level 1** is an endless multi-storey parking garage of bare, grey concrete, four floors deep. Fractures and cracks run across its walls; square pillars stand every 8 blocks in rows every 20; between the rows are bays of parking spaces either side of a wide aisle, with the white lines painted on the floor and a dashed line down the middle. Fluorescent tubes buzz overhead (a few are dead for good), and ducts, red sprinkler pipes and cable trays run under the ceiling; the pipes drip, and puddles lie under them and wherever the floor dips.
+
+- **Floors.** You can come out on any of the four. The pillars tell you which: in the regions where they're painted (a yellow kick band at the bottom), each carries its floor's letter, **A** at the bottom up to **D** at the top. Every 48 x 48 block cell has a switchback **stairwell** through all the floors (go up on the left flight, down on the right), and about a third have a **ramp** up to the next floor, with a curb round the opening above.
+- **Regions** (3 x 3 cells) differ: bare or painted pillars; what's slung under the ceiling; and the signs' script: plain EXIT, or one nobody can read. The signs, on walls and pillars, point anywhere, usually at a blank wall.
+- **Walls** cross some floors, with gaps to get through, plain white doors that go nowhere, signs, working **outlets** and padlocked green **maintenance lockers**. There are outlets on the pillars and the stairwells too.
+- **Cars.** Now and then a dead car sits in a bay (or skewed across an aisle, as if it crashed and was left): red, blue, white or black, boxy, with no badges and no plates. They're made of some odd grey alloy. Right-click one and a loose panel comes away in your hands: **Scrap Alloy**. A crowbar gets two at a time; three in all and the car's stripped.
+- **Getting there.** Rarely (about one section in forty, where there's no basement; rarer than the poolrooms) a section of Level 0 has a concrete stairwell going down nine steps to a small bare landing with a buzzing tube and a steel **stairwell door**. Open it and you come out of one of Level 1's stairwells. `/backrooms go level1` and the **Level 1 Generator** (right-click it) go there too. About one cell in four has a stairwell door on its stairwell's back wall, on every floor: those take you back up, to where you came down.
+
+**The heat, the fog, and the dark.** It's 27 degrees down here. Every 4 to 8 minutes the heat spikes, climbing to 50 for up to a minute and a half (the edges of your sight go orange and waver); the puddles steam. Every 3 to 6 minutes (and often right after a heat spike) the puddles' steam becomes a thick grey fog, low and drifting, for a minute or so. And every 3 to 7 minutes the power fails: with a heavy clunk every tube for 48 blocks round you dies, on every floor, for 20 to 50 seconds; then the ballasts tick back on, one after another. Only the stairwells' lights stay on.
+
+**Thirst.** In Level 1 a **THIRST** bar shows above your sanity, with the temperature beside it. It starts at 100 and drops about a point every 12 seconds; twice as fast in the fog, three times in the full heat. Almond Water gives back 40, Almond Milk 30. Under 10 you slow down; at 0 you're slowed more and lose half a heart every 5 seconds until you drink. Out of Level 1 it comes back by itself.
+
+**What you can find.**
+
+| Item | Where | What it does |
+|---|---|---|
+| Scrap Alloy | Off the dead cars (and sometimes in a locker) | Light, grey, very hard. Crafting material |
+| Alloy Pipe | Craft: 3 Scrap Alloy in a column | A weapon (like an iron sword, a little slower) |
+| Crowbar | Craft: 4 Scrap Alloy in a hook (2 across the top, then down the right) | Opens the padlocked maintenance lockers (Almond Water, batteries, crackers, sometimes a flashlight or scrap); pries two pieces of scrap at a time off a car. 40 uses |
+| Puddle Water | A glass bottle on a puddle | +25 thirst, but **Hydrolitis**: a minute of slowly slipping sanity, with nausea and poison, and -10 sanity at once |
+
+And the outlets still work: right-click one holding a flashlight and the battery is full again.
+
+**Ambience.** The tubes' buzz and the air handlers' drone (gone in a blackout), drips into the puddles, a pipe hissing as it leaks, and now and then a slow groan through the ducts.
 
 ## Death jumpscares
 

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SS",
+    " S",
+    " S"
+  ],
+  "key": {
+    "S": "backrooms:scrap_alloy"
+  },
+  "result": {
+    "id": "backrooms:crowbar",
+    "count": 1
+  }
+}

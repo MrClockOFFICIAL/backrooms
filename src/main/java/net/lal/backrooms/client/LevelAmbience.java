@@ -28,9 +28,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1 }
 
-    private static Loop level0, pools, mill, den, potholes;
+    private static Loop level0, pools, mill, den, potholes, level1;
+    /** Level 1's: drips, a leaking pipe, the ducts groaning. */
+    private static int l1DripTimer = 80, leakTimer = 500, groanTimer = 1500;
     private static Place place = Place.NONE;
     private static int checkTimer, oneShotTimer = 200;
     /** The mill's one-off sounds, each on its own clock: creaks now and then, a bang less often, the creepy ones rarely. */
@@ -50,7 +52,7 @@ public final class LevelAmbience {
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) {
             place = Place.NONE;
-            level0 = pools = mill = den = potholes = null;
+            level0 = pools = mill = den = potholes = level1 = null;
             return;
         }
         if (--checkTimer <= 0) {
@@ -62,6 +64,15 @@ public final class LevelAmbience {
         mill = keep(mc, mill, LevelSounds.MILL_LOOP, place == Place.MILL, 0.6f);
         den = keep(mc, den, LevelSounds.DEN_LOOP, place == Place.DEN, 0.75f);
         potholes = keep(mc, potholes, LevelSounds.POTHOLES_LOOP, place == Place.POTHOLES, 0.6f);
+        level1 = keep(mc, level1, LevelSounds.LEVEL1_LOOP, place == Place.LEVEL1 && !net.lal.backrooms.level1.client.Level1Client.blackout(), 0.6f);
+
+        if (place == Place.LEVEL1) {
+            RandomSource r = p.getRandom();
+            if (--l1DripTimer <= 0) { l1DripTimer = 100 + r.nextInt(200); distant(mc, LevelSounds.LEVEL1_DRIP, r, 3, 14); }      // every 5-15 s
+            if (--leakTimer <= 0) { leakTimer = 600 + r.nextInt(900); distant(mc, LevelSounds.LEVEL1_LEAK, r, 6, 18); }          // every 30-75 s
+            if (--groanTimer <= 0) { groanTimer = 1800 + r.nextInt(2400); distant(mc, LevelSounds.LEVEL1_GROAN, r, 12, 30); }   // every 1.5-3.5 min
+            return;
+        }
 
         if (place == Place.POTHOLES) {
             RandomSource r = p.getRandom();
@@ -135,6 +146,7 @@ public final class LevelAmbience {
     /** Looks below and above the player for the blocks each level is made of. */
     static Place detect(Level level, BlockPos at) {
         if (level.dimension() == net.lal.backrooms.potholes.PotholesData.DIMENSION) return Place.POTHOLES;
+        if (level.dimension() == net.lal.backrooms.level1.Level1.KEY) return Place.LEVEL1;
         // standing on backrooms carpet is Level 0, even right above the poolrooms
         if (isLevel0Floor(level, at)) return Place.LEVEL0;
         if (isDen(level, at)) return Place.DEN;
