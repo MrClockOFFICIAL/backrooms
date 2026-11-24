@@ -262,9 +262,9 @@ def mirror(rng):
     y, x = grid(P)
     t = y / P
     a = fill((0, 0, 0), P)
-    a[..., 0] = 150 + 70 * t
-    a[..., 1] = 186 + 50 * t
-    a[..., 2] = 226 + 20 * t                                               # a reflected sky, paler down low
+    a[..., 0] = 104 + 80 * t
+    a[..., 1] = 160 + 60 * t
+    a[..., 2] = 232 + 18 * t                                               # a reflected blue sky, paler down low
     cloud = soft_noise(rng, P, 4) > 0.62
     a[cloud, :3] = a[cloud, :3] * 0.4 + 150
     sheen = np.abs((x - y) % 24 - 4) < 1.5

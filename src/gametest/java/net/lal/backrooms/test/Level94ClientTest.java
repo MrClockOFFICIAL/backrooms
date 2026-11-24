@@ -153,7 +153,7 @@ public class Level94ClientTest implements FabricClientGameTest {
             int G = Level94Town.GROUND;
 
             // the sights, by day, framed like the old photos of the place
-            ctx.runOnClient(c -> c.options.renderDistance().set(16));
+            ctx.runOnClient(c -> c.options.renderDistance().set(12));
             view(ctx, sp, server, new Vec3(13.5, G + 2, 7.5), new Vec3(0, G + 2.5, 0), "motion_fountain_plaza");
             view(ctx, sp, server, new Vec3(-3.5, G, 22.5), new Vec3(Level94Town.ROAD + 4, G + 2.4, Level94Town.PLAZA + 11.5), "motion_welcome_billboard");
             view(ctx, sp, server, new Vec3(0.5, G + 0.3, 30.5), new Vec3(0.5, G + 9, 110), "motion_road_between_hills");
