@@ -294,6 +294,72 @@ public final class Level1Blocks {
         }
     }
 
+    /** Scaffolding: poles, braces and a plank deck you can stand on. */
+    public static class Scaffold extends Block {
+        private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 14.5, 0, 16, 16, 16), Block.box(0, 0, 0, 1.5, 16, 1.5), Block.box(14.5, 0, 0, 16, 16, 1.5),
+                Block.box(0, 0, 14.5, 1.5, 16, 16), Block.box(14.5, 0, 14.5, 16, 16, 16));
+
+        public Scaffold(BlockBehaviour.Properties p) {
+            super(p);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return SHAPE;
+        }
+    }
+
+    /** Litter on the floor: nothing to trip on. */
+    public static class Debris extends Block {
+        private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 1, 15);
+
+        public Debris(BlockBehaviour.Properties p) {
+            super(p);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return SHAPE;
+        }
+
+        @Override
+        protected VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return Shapes.empty();
+        }
+    }
+
+    /** The Ouroboros Sector's machines: a cutting saw and a welding rig. Only the workers run them; running, they hurt anyone who comes close. */
+    public static class Contraption extends DecorBlock {
+        public static final BooleanProperty ON = BooleanProperty.create("on");
+        private final boolean welder;
+
+        public Contraption(BlockBehaviour.Properties p, boolean welder) {
+            super(p, 1, 0, 1, 15, 15, 15);
+            this.welder = welder;
+            registerDefaultState(defaultBlockState().setValue(ON, false));
+        }
+
+        public boolean welder() {
+            return welder;
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            super.createBlockStateDefinition(b);
+            b.add(ON);
+        }
+
+        @Override
+        public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource r) {
+            if (!state.getValue(ON)) return;
+            for (int i = 0; i < 4; i++)
+                level.addParticle(welder ? net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK : net.minecraft.core.particles.ParticleTypes.CRIT,
+                        pos.getX() + 0.5, pos.getY() + (welder ? 0.85 : 0.75), pos.getZ() + 0.5, (r.nextDouble() - 0.5) * 0.6, r.nextDouble() * 0.4, (r.nextDouble() - 0.5) * 0.6);
+            if (!welder && r.nextInt(3) == 0)
+                level.addParticle(net.minecraft.core.particles.ParticleTypes.WHITE_ASH, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 0, 0.05, 0);
+        }
+    }
+
     /** A crate, in the Gild Sector's warehouse floors: nailed shut; pry the lid off by hand for what's inside (food and bottles, mostly). Once. */
     public static class Crate extends Block {
         public static final BooleanProperty OPENED = BooleanProperty.create("opened");
@@ -456,6 +522,23 @@ public final class Level1Blocks {
             .lightLevel(s -> s.getValue(Tube.LIT) ? 15 : 0).emissiveRendering(s -> s.getValue(Tube.LIT)));
     public static final List<Block> CRATES = List.of(crate("l1_crate"), crate("l1_crate_red"), crate("l1_crate_blue"), crate("l1_crate_yellow"), crate("l1_crate_green"));
 
+    // the Ouroboros Sector
+    public static final Block INSULATION = register("l1_insulation", Block::new, indestructible(MapColor.WOOL, SoundType.WOOL));
+    public static final Block PATCHED_WALL = cube("l1_patched_wall", MapColor.SAND), PATCHED_WALL_2 = cube("l1_patched_wall_2", MapColor.SAND);
+    public static final Block CINDER_BLOCK = cube("l1_cinder_block", MapColor.STONE);
+    public static final Block CEILING_DARK = cube("l1_ceiling_dark", MapColor.COLOR_BLACK);
+    public static final Block INSULATED_DUCT = register("l1_insulated_duct", p -> new Overhead(p, 4, 1, 15), indestructible(MapColor.WOOL, SoundType.WOOL).noOcclusion());
+    public static final Block STRING_LIGHT = register("l1_string_light", p -> new Tube(p), indestructible(MapColor.SNOW, SoundType.GLASS).noOcclusion()
+            .lightLevel(s -> s.getValue(Tube.LIT) ? 12 : 0).emissiveRendering(s -> s.getValue(Tube.LIT)));
+    public static final Block SCAFFOLD = register("l1_scaffold", Scaffold::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block DEBRIS = register("l1_debris", Debris::new, indestructible(MapColor.STONE, SoundType.GRAVEL).noOcclusion().replaceable());
+    public static final Block GRILLE = register("l1_grille", p -> new DecorBlock.Ghost(p, 0, 0, 10, 16, 15, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block WORK_LIGHT = register("l1_work_light", p -> new DecorBlock(p, 4, 0, 4, 12, 16, 12),
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion().lightLevel(s -> 15));
+    public static final Block CUTTER = register("l1_cutter", p -> new Contraption(p, false), indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
+    public static final Block WELDER = register("l1_welder", p -> new Contraption(p, true), indestructible(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion()
+            .lightLevel(s -> s.getValue(Contraption.ON) ? 12 : 0));
+
     // the Gothic Sector
     public static final Block GOTHIC_CONCRETE = cube("l1_gothic_concrete", MapColor.STONE);
     public static final Block GOTHIC_COLUMN = register("l1_gothic_column", GothicColumn::new, indestructible(MapColor.STONE, SoundType.STONE).noOcclusion());
@@ -470,7 +553,8 @@ public final class Level1Blocks {
             CABLE_TRAY, EXIT_LEFT, EXIT_RIGHT, GLYPH_LEFT, GLYPH_RIGHT, DOOR, STAIR_DOOR, OUTLET, LOCKER, GENERATOR, CAR_RED, CAR_BLUE, CAR_WHITE, CAR_BLACK,
             GILD_FLOOR, GILD_FLOOR_PATCH, COLUMN, PARTITIONS.get(0), PARTITIONS.get(1), PARTITIONS.get(2), PARTITIONS.get(3), PARTITIONS.get(4), BEAM, PANEL_LIGHT,
             CRATES.get(0), CRATES.get(1), CRATES.get(2), CRATES.get(3), CRATES.get(4),
-            GOTHIC_CONCRETE, GOTHIC_COLUMN, GOTHIC_RIB);
+            GOTHIC_CONCRETE, GOTHIC_COLUMN, GOTHIC_RIB,
+            INSULATION, PATCHED_WALL, PATCHED_WALL_2, CINDER_BLOCK, CEILING_DARK, INSULATED_DUCT, STRING_LIGHT, SCAFFOLD, DEBRIS, GRILLE, WORK_LIGHT, CUTTER, WELDER);
 
     public static void init() {}
 }

@@ -55,7 +55,9 @@ public final class Level1 {
     public static final int SCRAP_PER_CAR = 3;
     public static final int BUILD_RADIUS = 2;
     /** Test hooks. */
-    public static volatile boolean noEvents, pauseBuilding;
+    public static volatile boolean noEvents, pauseBuilding, noWorkers;
+    /** How many workers can be about near one player, in the Ouroboros Sector. */
+    public static final int MAX_WORKERS = 7;
 
     private static Level1Builder building;
     private static long nextFog = -1, fogStart, fogEnd, nextHeat = -1, heatStart, heatEnd, nextBlackout = -1, blackoutEnd;
@@ -73,6 +75,7 @@ public final class Level1 {
         PayloadTypeRegistry.clientboundPlay().register(Level1Payload.TYPE, Level1Payload.CODEC);
         Level1Blocks.init();
         Level1Items.init();
+        Level1Entities.init();
     }
 
     public static ServerLevel level(MinecraftServer server) {
@@ -261,12 +264,44 @@ public final class Level1 {
             else if (now % 40 == 0) for (ServerPlayer p : L.players()) darken(L, p.blockPosition());
         }
         if (now % 100 == 0 && !relight.isEmpty()) relightPending(L);
+        if (anyone && now % 40 == 0 && !noWorkers) workers(L);
         float temp = temperature(now), fog = fog(now);
         if (now % 20 == 0)
             for (ServerPlayer p : server.getPlayerList().getPlayers()) Thirst.second(p.level(), p, p.level() == L, temp, fog);
         if (now % 10 == 0)
             for (ServerPlayer p : L.players())
                 ServerPlayNetworking.send(p, new Level1Payload(Thirst.get(p), temp + (float) Math.sin(now / 300.0 + p.getId()) * 0.6f, fog, blackout));
+    }
+
+    /** The Ouroboros Sector's workers: kept at work round anyone in it, and gone once nobody's near. */
+    public static void workers(ServerLevel L) {
+        Level1Builder b = builder(L);
+        RandomSource r = L.getRandom();
+        for (ServerPlayer p : L.players()) {
+            if (p.isSpectator() || !b.ouroboros(p.getBlockX(), p.getBlockZ())) continue;
+            if (L.getEntitiesOfClass(WorkerEntity.class, p.getBoundingBox().inflate(40, 8, 40)).size() >= MAX_WORKERS) continue;
+            int f = Level1Builder.floorOf(p.getY()), y = Level1Builder.floorY(f);
+            int cx = Level1Builder.cellOf(p.getX()) * Level1Builder.CELL, cz = Level1Builder.cellOf(p.getZ()) * Level1Builder.CELL;
+            for (int t = 0; t < 30; t++) {
+                int x = cx + r.nextInt(Level1Builder.CELL), z = cz + r.nextInt(Level1Builder.CELL);
+                if (Math.hypot(x - p.getX(), z - p.getZ()) < 8) continue;
+                BlockPos at = new BlockPos(x, y, z);
+                boolean scaffold = L.getBlockState(at.above(2)).is(Level1Blocks.SCAFFOLD) && L.getBlockState(at.above(3)).isAir() && L.getBlockState(at.above(4)).isAir();
+                if (!scaffold && !(L.getBlockState(at).isAir() && L.getBlockState(at.above()).isAir() && !L.getBlockState(at.below()).isAir())) continue;
+                if (!scaffold && r.nextInt(3) == 0) continue;                     // (a little likelier up on the scaffolds)
+                WorkerEntity w = Level1Entities.WORKER.create(L, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
+                if (w == null) return;
+                double wy = scaffold ? y + 3 : y;
+                w.snapTo(x + 0.5, wy, z + 0.5, r.nextFloat() * 360, 0);
+                if (scaffold) w.putOnScaffold();
+                L.addFreshEntity(w);
+                break;
+            }
+        }
+        List<WorkerEntity> all = new ArrayList<>();
+        for (net.minecraft.world.entity.Entity e : L.getAllEntities()) if (e instanceof WorkerEntity w) all.add(w);
+        for (WorkerEntity w : all)
+            if (L.getNearestPlayer(w, 72) == null || !b.ouroboros(w.getBlockX(), w.getBlockZ())) w.discard();
     }
 
     public static void startHeat(ServerLevel L, int ticks) {

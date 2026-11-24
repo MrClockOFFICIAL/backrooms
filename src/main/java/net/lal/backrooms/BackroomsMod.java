@@ -540,6 +540,7 @@ public final class BackroomsMod implements ModInitializer {
             for (var it : net.lal.backrooms.level94.Level94Items.ALL) output.accept(it);
             for (Block b : net.lal.backrooms.level1.Level1Blocks.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.level1.Level1Items.ALL) output.accept(it);
+            output.accept(net.lal.backrooms.level1.Level1Entities.WORKER_SPAWN_EGG);
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
             for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
                     MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT, YELLOW_PIPE, MILL_CONCRETE_BASE, MILL_CONCRETE_TOP, MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,

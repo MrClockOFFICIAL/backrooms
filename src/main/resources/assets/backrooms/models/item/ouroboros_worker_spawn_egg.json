@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "backrooms:item/ouroboros_worker_spawn_egg"
+ }
+}

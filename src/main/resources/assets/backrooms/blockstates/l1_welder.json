@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=false": {
+   "model": "backrooms:block/l1_welder"
+  },
+  "facing=north,on=true": {
+   "model": "backrooms:block/l1_welder_on"
+  },
+  "facing=east,on=false": {
+   "model": "backrooms:block/l1_welder",
+   "y": 90
+  },
+  "facing=east,on=true": {
+   "model": "backrooms:block/l1_welder_on",
+   "y": 90
+  },
+  "facing=south,on=false": {
+   "model": "backrooms:block/l1_welder",
+   "y": 180
+  },
+  "facing=south,on=true": {
+   "model": "backrooms:block/l1_welder_on",
+   "y": 180
+  },
+  "facing=west,on=false": {
+   "model": "backrooms:block/l1_welder",
+   "y": 270
+  },
+  "facing=west,on=true": {
+   "model": "backrooms:block/l1_welder_on",
+   "y": 270
+  }
+ }
+}

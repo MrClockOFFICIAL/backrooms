@@ -16,6 +16,7 @@ import net.lal.backrooms.level1.Level1Blocks;
 import net.lal.backrooms.level1.Level1Builder;
 import net.lal.backrooms.level1.Level1Items;
 import net.lal.backrooms.level1.Thirst;
+import net.lal.backrooms.level1.WorkerEntity;
 import net.lal.backrooms.level1.client.Level1Client;
 import net.lal.backrooms.level94.DecorBlock;
 import net.lal.backrooms.lights.Lights;
@@ -48,6 +49,7 @@ public class Level1ClientTest implements FabricClientGameTest {
         Sanity.paused = true;
         Thirst.paused = true;
         Level1.noEvents = true;
+        Level1.noWorkers = true;
         net.lal.backrooms.Level0Dimension.paused = true;
         net.lal.backrooms.client.MomoJumpscare.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
@@ -260,6 +262,119 @@ public class Level1ClientTest implements FabricClientGameTest {
             view(ctx, sp, server, new Vec3(cx8 + 1.5, ty, cz8 + 1.6), new Vec3(cx8 + 26, ty + 2.4, cz8 + 20), "l1_gothic_2");
             view(ctx, sp, server, new Vec3(cx8 + 3.5, ty, cz8 + 3.5), new Vec3(cx8 + 0.5, ty + 3.2, cz8 + 0.5), "l1_gothic_column");
 
+            // 3d. the Ouroboros Sector: one cell, forever under construction, and its workers
+            int[] oc = server.computeOnServer(s -> {
+                Level1Builder bb = Level1.builder(L1(s));
+                for (int r = 1; r < 30; r++)
+                    for (int i = -r; i <= r; i++)
+                        for (int j = -r; j <= r; j++)
+                            if ((Math.abs(i) == r || Math.abs(j) == r) && bb.ouroboros(i * Level1Builder.CELL + 24, j * Level1Builder.CELL + 24)) return new int[]{i, j};
+                return null;
+            });
+            check(oc != null, "no Ouroboros Sector anywhere near");
+            int ox = oc[0] * Level1Builder.CELL, oz = oc[1] * Level1Builder.CELL, oy = Level1Builder.floorY(1);
+            Level1Builder ob = server.computeOnServer(s -> {
+                Level1Builder t = Level1.buildAround(L1(s), ox + 24, oz + 24, 0);
+                System.out.printf(Locale.ROOT, "[l1-test] Ouroboros Sector at %d %d: %d cells, %d scaffolds, %d machines, %d unfinished walls%n", ox, oz, t.ouroCells, t.scaffolds,
+                        t.contraptions, t.cinderWalls);
+                check(t.ouroCells >= 1, "no Ouroboros cell built");
+                check(t.scaffolds >= 4, "only " + t.scaffolds + " scaffolds");
+                check(t.contraptions >= 4, "only " + t.contraptions + " machines");
+                check(t.cinderWalls >= 8, "only " + t.cinderWalls + " unfinished walls");
+                return t;
+            });
+            server.runCommand("gamemode survival");
+            Level1.noWorkers = false;
+            tpLook(server, "backrooms:level1", new Vec3(ox + 6.5, oy, oz + 9.5), new Vec3(ox + 40, oy + 2, oz + 20));
+            ctx.waitTicks(400);
+            int nWorkers = server.computeOnServer(s -> WorkerEntity.near(L1(s), player(s), 48).size());
+            System.out.println("[l1-test] workers about: " + nWorkers);
+            check(nWorkers >= 3, "only " + nWorkers + " workers about");
+            shot(ctx, sp, "l1_ouroboros");
+            view(ctx, sp, server, new Vec3(ox + 40.5, oy, oz + 3.5), new Vec3(ox + 10, oy + 2, oz + 30), "l1_ouroboros_2");
+            Level1.noWorkers = true;
+            server.runOnServer(s -> { for (WorkerEntity w : WorkerEntity.near(L1(s), player(s), 200)) w.discard(); });
+            // a worker takes a pillar's block out, hammers at it, and puts it back exactly as it was; and its swing catches you
+            BlockPos pil = server.computeOnServer(s -> {
+                for (BlockPos q : BlockPos.betweenClosed(ox, oy + 1, oz, ox + 47, oy + 1, oz + 47))
+                    if (L1(s).getBlockState(q).is(Level1Blocks.PATCHED_WALL) || L1(s).getBlockState(q).is(Level1Blocks.PATCHED_WALL_2))
+                        if (Level1Builder.isPillar(q.getX(), q.getZ()) && L1(s).getBlockState(q.south()).isAir() && L1(s).getBlockState(q.south(2)).isAir()) return q.immutable();
+                return null;
+            });
+            check(pil != null, "no patched pillar to work on");
+            BlockState pilState = server.computeOnServer(s -> L1(s).getBlockState(pil));
+            WorkerEntity.swingsLanded = WorkerEntity.repairsDone = WorkerEntity.machineHurts = WorkerEntity.shoves = WorkerEntity.drops = 0;
+            server.runOnServer(s -> {
+                WorkerEntity w = net.lal.backrooms.level1.Level1Entities.WORKER.create(L1(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                w.snapTo(pil.getX() + 0.5, oy, pil.getZ() + 1.5, 0, 0);
+                L1(s).addFreshEntity(w);
+                w.forceWork(L1(s), pil, false);
+                check(L1(s).getBlockState(pil).isAir(), "the worker didn't take the block out");
+                check(w.working(), "the worker isn't working: " + w.describe());
+            });
+            BlockPos workerAt = server.computeOnServer(s -> WorkerEntity.near(L1(s), player(s), 300).getFirst().blockPosition());
+            tpLook(server, "backrooms:level1", Vec3.atBottomCenterOf(workerAt.relative(Direction.SOUTH, 1)).add(0.3, 0, 0), Vec3.atCenterOf(pil));
+            ctx.waitTicks(30);
+            shot(ctx, sp, "l1_ouroboros_worker");
+            ctx.waitTicks(260);
+            check(WorkerEntity.swingsLanded > 0, "never caught by a swing, standing right in front of it");
+            check(server.computeOnServer(s -> L1(s).getBlockState(pil)).equals(pilState), "the block wasn't put back as it was: " + server.computeOnServer(s -> L1(s).getBlockState(pil)));
+            check(WorkerEntity.repairsDone >= 1, "no repair finished");
+            // a machine, running, hurts whoever's close
+            BlockPos mach = ob.contraptionSpots.stream().filter(q -> q.getY() == oy).findFirst().orElse(ob.contraptionSpots.getFirst());
+            server.runOnServer(s -> {
+                for (WorkerEntity w : WorkerEntity.near(L1(s), player(s), 300)) w.discard();
+                WorkerEntity w = net.lal.backrooms.level1.Level1Entities.WORKER.create(L1(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                w.snapTo(mach.getX() + 0.5, mach.getY(), mach.getZ() + 1.5, 0, 0);
+                L1(s).addFreshEntity(w);
+                w.forceWork(L1(s), mach, true);
+                check(L1(s).getBlockState(mach).getValue(Level1Blocks.Contraption.ON), "the machine didn't start");
+            });
+            tpLook(server, "backrooms:level1", Vec3.atBottomCenterOf(mach).add(1.3, 0, -1.2), Vec3.atCenterOf(mach));
+            ctx.waitTicks(40);
+            shot(ctx, sp, "l1_ouroboros_machine");
+            check(WorkerEntity.machineHurts > 0, "the running machine never hurt anyone beside it");
+            // walking to its next job, it shoves straight through you
+            server.runOnServer(s -> {
+                for (WorkerEntity w : WorkerEntity.near(L1(s), player(s), 300)) w.discard();
+                ServerPlayer p = player(s);
+                BlockPos from = null, to = null;
+                for (int dz = -6; dz <= 6 && to == null; dz++)
+                    for (int dx = -6; dx <= 6 && to == null; dx++) {
+                        BlockPos a = new BlockPos(ox + 20 + dx, oy, oz + 20 + dz), c = a.east(8);
+                        boolean clear = true;
+                        for (int k = 0; k <= 8 && clear; k++) clear = L1(s).getBlockState(a.east(k)).isAir() && L1(s).getBlockState(a.east(k).above()).isAir();
+                        if (clear) { from = a; to = c; }
+                    }
+                check(to != null, "nowhere to walk");
+                p.teleportTo(L1(s), from.getX() + 4.5, oy, from.getZ() + 0.5, java.util.Set.of(), 90, 0, false);
+                WorkerEntity w = net.lal.backrooms.level1.Level1Entities.WORKER.create(L1(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                w.snapTo(from.getX() + 0.5, oy, from.getZ() + 0.5, -90, 0);
+                L1(s).addFreshEntity(w);
+                w.walkTo(to);
+            });
+            ctx.waitTicks(120);
+            check(WorkerEntity.shoves > 0, "the walking worker never shoved through");
+            // up on the scaffolding, something comes down on whoever's under it
+            BlockPos scaf = ob.scaffoldSpots.stream().filter(q -> q.getY() == oy + 3).findFirst().orElse(ob.scaffoldSpots.getFirst());
+            server.runOnServer(s -> {
+                for (WorkerEntity w : WorkerEntity.near(L1(s), player(s), 300)) w.discard();
+                WorkerEntity w = net.lal.backrooms.level1.Level1Entities.WORKER.create(L1(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                w.snapTo(scaf.getX() + 0.5, scaf.getY(), scaf.getZ() + 0.5, 0, 0);
+                w.putOnScaffold();
+                w.dropSoon();
+                L1(s).addFreshEntity(w);
+            });
+            tpLook(server, "backrooms:level1", Vec3.atBottomCenterOf(scaf.below(3)).add(-1.2, 0, -1.2), Vec3.atCenterOf(scaf).add(0, 1, 0));
+            ctx.waitTicks(40);
+            shot(ctx, sp, "l1_ouroboros_scaffold");
+            check(WorkerEntity.drops > 0, "nothing came down off the scaffolding");
+            System.out.printf(Locale.ROOT, "[l1-test] accidents: %d swings, %d machine, %d shoves, %d drops; %d repairs%n", WorkerEntity.swingsLanded, WorkerEntity.machineHurts,
+                    WorkerEntity.shoves, WorkerEntity.drops, WorkerEntity.repairsDone);
+            server.runOnServer(s -> { for (WorkerEntity w : WorkerEntity.near(L1(s), player(s), 300)) w.discard(); });
+            server.runCommand("effect give @p instant_health 1 5 true");
+            server.runOnServer(s -> player(s).clearFire());
+
             // 4. the blackout
             Vec3 bv = new Vec3(-20.5, y0, 9.5), bl = new Vec3(30, y0 + 1.5, 11);
             server.runOnServer(s -> Level1.startBlackout(L1(s), 400));
@@ -403,6 +518,7 @@ public class Level1ClientTest implements FabricClientGameTest {
             Sanity.paused = false;
             Thirst.paused = false;
             Level1.noEvents = false;
+            Level1.noWorkers = false;
             Level1.pauseBuilding = false;
             net.lal.backrooms.Level0Dimension.paused = false;
             net.lal.backrooms.client.MomoJumpscare.paused = false;
