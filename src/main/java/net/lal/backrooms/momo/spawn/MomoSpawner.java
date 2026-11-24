@@ -55,7 +55,27 @@ public final class MomoSpawner {
                     tracker.clearComeback(player.getUUID());
             }
             if (rollCheck) roll(level, player, tracker, now, level.getRandom(), mill);
+            if (rollCheck && mill && net.lal.backrooms.mill.FisherMills.inBasement(level, player)) basementRoll(level, player, tracker, now, level.getRandom());
         }
+    }
+
+    /** Down in the mill basements, now and then (this chance a roll, at most once every {@link #TRAIL_COOLDOWN} ticks), she trails you at about {@link #TRAIL_DISTANCE} blocks. */
+    public static final double TRAIL_CHANCE = 0.06, TRAIL_DISTANCE = 20;
+    public static final int TRAIL_COOLDOWN = 7200;
+    private static final java.util.Map<java.util.UUID, Long> lastTrail = new java.util.HashMap<>();
+
+    private static void basementRoll(ServerLevel level, ServerPlayer player, EncounterTracker tracker, long now, RandomSource r) {
+        Long last = lastTrail.get(player.getUUID());
+        if (last != null && now - last < TRAIL_COOLDOWN) return;
+        if (r.nextDouble() >= TRAIL_CHANCE || tracker.hasComeback(player.getUUID()) || !hasRoomFor(level, player)) return;
+        if (trail(level, player) != null) lastTrail.put(player.getUUID(), now);
+    }
+
+    /** She turns up out of sight and trails the player at about {@link #TRAIL_DISTANCE} blocks (tests use this directly). */
+    public static MomoEntity trail(ServerLevel level, ServerPlayer player) {
+        MomoEntity m = spawnMomo(level, player, MomoState.STALKING, true);
+        if (m != null) m.trail(TRAIL_DISTANCE);
+        return m;
     }
 
     /** The Fisher Mill is hers: there she's likelier to turn up (per roll), and back sooner after each encounter. */

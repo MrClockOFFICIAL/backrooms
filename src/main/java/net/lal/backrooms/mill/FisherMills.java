@@ -72,6 +72,18 @@ public class FisherMills extends SavedData {
         return false;
     }
 
+    /** In one of a mill's two basements (the two floors under its ground floor). */
+    public boolean inBasement(double x, double y, double z) {
+        for (List<Integer> m : mills)
+            if (x >= m.get(8) && x <= m.get(11) + 1 && y >= m.get(9) && y < m.get(9) + 2 * FisherMillGenerator.FH
+                    && z >= m.get(10) && z <= m.get(13) + 1) return true;
+        return false;
+    }
+
+    public static boolean inBasement(ServerLevel level, Entity e) {
+        return get(level).inBasement(e.getX(), e.getY(), e.getZ());
+    }
+
     public static boolean inMill(ServerLevel level, Entity e) {
         return get(level).inside(e);
     }

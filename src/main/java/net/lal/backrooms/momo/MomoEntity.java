@@ -43,6 +43,15 @@ public class MomoEntity extends AbstractMomo {
     public int stateDuration, huntAt, lurkWait, visibleLimit, lostSightTicks, attackCooldown, stuckTicks;
     public double bestHuntDistance;
     public boolean willHunt, resumeHunt;
+    /** Trailing: she follows this far behind (blocks), never closer, for a minute or two; 0 = the usual stalking. */
+    public double trailDistance;
+
+    /** The mill basements' shadow: she keeps about {@code blocks} behind you, never comes for you, and goes if you go to her. */
+    public void trail(double blocks) {
+        trailDistance = blocks;
+        willHunt = false;
+        stateDuration = 1200 + getRandom().nextInt(1200);
+    }
     public BlockPos lurkTarget;
     public String outcome = "vanished";
     public int ambientTimer = 40, footstepTimer = 120, lightTimer = 30, screamTimer = 40, stalkSoundTimer = 60;
