@@ -69,7 +69,7 @@ public class ItemsClientTest implements FabricClientGameTest {
             // 1b. the flashlight and the lantern, in a pitch-dark room
             server.runCommand("tp @p 104.5 -60 112.5 -90 4");                      // be there first, so the chunks are loaded for the fill
             ctx.waitTicks(20);
-            server.runCommand("fill 100 -61 100 124 -54 124 black_concrete hollow");
+            server.runCommand("fill 100 -61 100 124 -54 124 smooth_stone hollow");
             check(server.computeOnServer(s -> s.overworld().getBlockState(new BlockPos(124, -59, 112)).isSolidRender()), "the dark room wasn't built");
             server.runCommand("gamemode survival @a");
             server.runCommand("effect give @p resistance 99999 255 true");
@@ -82,7 +82,6 @@ public class ItemsClientTest implements FabricClientGameTest {
                 return best;
             };
             int dark = server.computeOnServer(nearWall::apply);
-            hud(ctx, false);
             shot(ctx, "flashlight_off_in_the_dark");
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
