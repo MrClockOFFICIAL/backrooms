@@ -79,7 +79,7 @@ public final class DeathJumpscareClient {
         if (e instanceof AnimationEntity a) a.setVariant(p.variant());
         subject = e;
         height = e.getBbHeight();
-        faceY = e instanceof LivingEntity le ? (float) le.getEyeHeight() : height * 0.85f;
+        faceY = height * 0.76f;                                                // the middle of its head and shoulders
         if (e instanceof net.lal.backrooms.mill.SlimeBlobEntity) faceY = height * 0.55f;
         seed = mc.level.getRandom().nextInt();
         started = System.currentTimeMillis();
@@ -117,8 +117,8 @@ public final class DeathJumpscareClient {
         // the lunge: from below and further off, up into your face; then it holds there, shaking, and keeps coming a little
         float lunge = ease(ms / (float) LUNGE);
         float hold = Math.max(0, (ms - LUNGE) / (float) HOLD);
-        float face = Math.max(0.45f, Math.min(height * 0.3f, 0.75f));         // the face, in blocks: it ends up filling the screen
-        float startScale = H * 0.5f / Math.max(1f, height), endScale = H * 1.35f / face;
+        float face = Math.max(0.8f, height * 0.45f);                         // head and shoulders, in blocks: what fills the screen at the end
+        float startScale = H * 0.5f / Math.max(1f, height), endScale = H * 0.95f / face;
         float scale = startScale + (endScale - startScale) * lunge;
         scale *= 1 + 0.12f * hold;
         float focus = height * 0.5f + (faceY - height * 0.5f) * lunge;       // from its middle to its face
