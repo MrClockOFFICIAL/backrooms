@@ -13,13 +13,18 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 
-/** Level 1's creatures: so far, the Ouroboros Sector's workers. */
+/** Level 1's creatures: the Ouroboros Sector's workers, and the Smilers in the dark. */
 public final class Level1Entities {
     public static final EntityType<WorkerEntity> WORKER = Registry.register(BuiltInRegistries.ENTITY_TYPE,
             ResourceKey.create(Registries.ENTITY_TYPE, id("ouroboros_worker")),
             EntityType.Builder.of(WorkerEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, id("ouroboros_worker"))));
-    public static final Item WORKER_SPAWN_EGG = egg();
+    public static final Item WORKER_SPAWN_EGG = egg("ouroboros_worker_spawn_egg", WORKER);
+    public static final EntityType<SmilerEntity> SMILER = Registry.register(BuiltInRegistries.ENTITY_TYPE,
+            ResourceKey.create(Registries.ENTITY_TYPE, id("smiler")),
+            EntityType.Builder.of(SmilerEntity::new, MobCategory.MONSTER).sized(0.9f, 2.2f).eyeHeight(1.8f).clientTrackingRange(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id("smiler"))));
+    public static final Item SMILER_SPAWN_EGG = egg("smiler_spawn_egg", SMILER);
     public static final SoundEvent HAMMER = sound("entity.backrooms.worker.hammer"), SAW = sound("entity.backrooms.worker.saw"),
             WELD = sound("entity.backrooms.worker.weld"), DROP = sound("entity.backrooms.worker.drop"), STEP = sound("entity.backrooms.worker.step");
 
@@ -27,9 +32,9 @@ public final class Level1Entities {
         return Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, n);
     }
 
-    private static Item egg() {
-        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id("ouroboros_worker_spawn_egg"));
-        return Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(WORKER)));
+    private static Item egg(String name, EntityType<?> type) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id(name));
+        return Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(type)));
     }
 
     private static SoundEvent sound(String path) {
@@ -39,6 +44,7 @@ public final class Level1Entities {
 
     public static void init() {
         FabricDefaultAttributeRegistry.register(WORKER, WorkerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SMILER, SmilerEntity.createAttributes());
     }
 
     private Level1Entities() {}

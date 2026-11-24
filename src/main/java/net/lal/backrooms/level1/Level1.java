@@ -55,7 +55,10 @@ public final class Level1 {
     public static final int SCRAP_PER_CAR = 3;
     public static final int BUILD_RADIUS = 2;
     /** Test hooks. */
-    public static volatile boolean noEvents, pauseBuilding, noWorkers;
+    public static volatile boolean noEvents, pauseBuilding, noWorkers, noSmilers;
+    /** Smilers: at most this many near one player, and in all; the chance (per player, every two seconds) of one coming, in the dark and in a blackout. */
+    public static final int MAX_SMILERS_NEAR = 2, MAX_SMILERS = 6;
+    public static final float SMILER_CHANCE = 0.06f, SMILER_CHANCE_BLACKOUT = 0.3f;
     /** How many workers can be about near one player, in the Ouroboros Sector. */
     public static final int MAX_WORKERS = 7;
 
@@ -76,6 +79,8 @@ public final class Level1 {
         Level1Blocks.init();
         Level1Items.init();
         Level1Entities.init();
+        Level1Sounds.init();
+        Level1Decor.init();
     }
 
     public static ServerLevel level(MinecraftServer server) {
@@ -198,6 +203,12 @@ public final class Level1 {
         d.setScrapTaken(origin, taken + n);
         ItemStack s = new ItemStack(Level1Items.SCRAP_ALLOY, n);
         if (!player.getInventory().add(s)) player.spawnAtLocation(L, s);
+        if (L.getRandom().nextInt(6) == 0) {                                     // and in the glovebox, now and then, a key fob (to some other car)
+            ItemStack fob = new ItemStack(Level1Items.KEY_FOB);
+            if (!player.getInventory().add(fob)) player.spawnAtLocation(L, fob);
+            player.sendOverlayMessage(Component.literal("Under the seat, a key fob. Not for this car."));
+            return;
+        }
         if (crowbar) {
             ItemStack bar = player.getMainHandItem().is(Level1Items.CROWBAR) ? player.getMainHandItem() : player.getOffhandItem();
             bar.hurtAndBreak(1, player, bar == player.getMainHandItem() ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
@@ -213,6 +224,56 @@ public final class Level1 {
     /** How hot it is, 27 to 50 degrees. */
     public static float temperature(long now) {
         return COOL + (HOT - COOL) * ramp(now, heatStart, heatEnd, 300);
+    }
+
+    /**
+     * The temperature in one spot: the level's (27, or up to 50 in a heat spike), plus the room's own
+     * (each 16-block stretch is a little warmer or cooler than the next), plus the sector's (the Gothic
+     * Sector's vaults are cooler, the Ouroboros Sector's machines warmer), a little cooler a floor down.
+     */
+    public static float temperatureAt(ServerLevel L, BlockPos p) {
+        if (L.dimension() != KEY) return 21;
+        Level1Builder b = builder(L);
+        int x = p.getX(), z = p.getZ();
+        float off = (float) (b.unit(Math.floorDiv(x, 16), Math.floorDiv(z, 16) * 3 + Level1Builder.floorOf(p.getY()), 90) - 0.5) * 3;
+        off += switch (sector(L, x, z)) {
+            case 1 -> -1.5f;
+            case 2 -> -2.5f;
+            case 3 -> 2.5f;
+            case 4 -> 1f;
+            default -> 0f;
+        };
+        off -= 0.4f * Level1Builder.floorOf(p.getY());
+        return temperature(L.getGameTime()) + off;
+    }
+
+    /** Which sector a spot is in: 0 the garage (the Aquila Sector), 1 Gild, 2 Gothic, 3 Ouroboros, 4 Fabled. */
+    public static int sector(ServerLevel L, int x, int z) {
+        Level1Builder b = builder(L);
+        if (b.fabled(x, z)) return 4;
+        if (b.ouroboros(x, z)) return 3;
+        if (b.gothic(x, z)) return 2;
+        if (b.gild(x, z)) return 1;
+        return 0;
+    }
+
+    /** A light switch: every light within r blocks, on this floor, off (or back on, unless it's dead for good). Returns how many changed. */
+    public static int switchLights(ServerLevel L, BlockPos at, int r, boolean on) {
+        int n = 0, f = Level1Builder.floorOf(at.getY()), y = Level1Builder.floorY(f) + 4;
+        Level1Builder b = builder(L);
+        for (int x = at.getX() - r; x <= at.getX() + r; x++)
+            for (int z = at.getZ() - r; z <= at.getZ() + r; z++) {
+                if (!Level1Builder.isLightSpot(x, z)) continue;
+                BlockPos q = new BlockPos(x, y, z);
+                BlockState s = L.getBlockState(q);
+                if (!(s.getBlock() instanceof Level1Blocks.Tube)) continue;
+                boolean want = on && !b.deadTube(x, y, z) && !blackout;
+                if (s.getValue(Level1Blocks.Tube.LIT) != want) {
+                    L.setBlock(q, s.setValue(Level1Blocks.Tube.LIT, want), Block.UPDATE_CLIENTS);
+                    n++;
+                }
+            }
+        return n;
     }
 
     /** How thick the fog is, 0 to 1. */
@@ -265,12 +326,14 @@ public final class Level1 {
         }
         if (now % 100 == 0 && !relight.isEmpty()) relightPending(L);
         if (anyone && now % 40 == 0 && !noWorkers) workers(L);
+        if (anyone && now % 40 == 0 && !noSmilers) smilers(L);
         float temp = temperature(now), fog = fog(now);
         if (now % 20 == 0)
-            for (ServerPlayer p : server.getPlayerList().getPlayers()) Thirst.second(p.level(), p, p.level() == L, temp, fog);
+            for (ServerPlayer p : server.getPlayerList().getPlayers())
+                Thirst.second(p.level(), p, p.level() == L, p.level() == L ? temperatureAt(L, p.blockPosition()) : temp, fog);
         if (now % 10 == 0)
             for (ServerPlayer p : L.players())
-                ServerPlayNetworking.send(p, new Level1Payload(Thirst.get(p), temp + (float) Math.sin(now / 300.0 + p.getId()) * 0.6f, fog, blackout));
+                ServerPlayNetworking.send(p, new Level1Payload(Thirst.get(p), temperatureAt(L, p.blockPosition()), fog, blackout, sector(L, p.getBlockX(), p.getBlockZ())));
     }
 
     /** The Ouroboros Sector's workers: kept at work round anyone in it, and gone once nobody's near. */
@@ -303,6 +366,56 @@ public final class Level1 {
         for (WorkerEntity w : all)
             if (L.getNearestPlayer(w, 72) == null || !b.ouroboros(w.getBlockX(), w.getBlockZ())) w.discard();
     }
+
+    /** Somewhere with no light at all, 14 to 30 blocks from a player and on their floor: now and then, a Smiler. */
+    public static void smilers(ServerLevel L) {
+        RandomSource r = L.getRandom();
+        List<SmilerEntity> all = new ArrayList<>();
+        for (net.minecraft.world.entity.Entity e : L.getAllEntities()) if (e instanceof SmilerEntity s) all.add(s);
+        for (SmilerEntity s : all) if (L.getNearestPlayer(s, 80) == null) s.discard();
+        if (all.size() >= MAX_SMILERS) return;
+        for (ServerPlayer p : L.players()) {
+            if (p.isSpectator() || p.isCreative()) continue;
+            if (r.nextFloat() >= (blackout ? SMILER_CHANCE_BLACKOUT : SMILER_CHANCE)) continue;
+            if (L.getEntitiesOfClass(SmilerEntity.class, p.getBoundingBox().inflate(48, 8, 48)).size() >= MAX_SMILERS_NEAR) continue;
+            int y = Level1Builder.floorY(Level1Builder.floorOf(p.getY()));
+            for (int t = 0; t < 16; t++) {
+                double a = r.nextDouble() * Math.PI * 2, d = 14 + r.nextDouble() * 16;
+                BlockPos at = new BlockPos((int) Math.floor(p.getX() + Math.cos(a) * d), y, (int) Math.floor(p.getZ() + Math.sin(a) * d));
+                if (!spawnable(L, at)) continue;
+                SmilerEntity s = Level1Entities.SMILER.create(L, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
+                if (s == null) return;
+                s.snapTo(at.getX() + 0.5, y, at.getZ() + 0.5, r.nextFloat() * 360, 0);
+                L.addFreshEntity(s);
+                smilersSpawned++;
+                break;
+            }
+        }
+    }
+
+    /** Room for a Smiler, and no light there at all. */
+    public static boolean spawnable(ServerLevel L, BlockPos at) {
+        return L.isLoaded(at) && L.getBlockState(at).isAir() && L.getBlockState(at.above()).isAir() && L.getBlockState(at.above(2)).isAir()
+                && !L.getBlockState(at.below()).getCollisionShape(L, at.below()).isEmpty()
+                && L.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, at) <= 1 && L.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, at.above()) <= 1;
+    }
+
+    /** The nearest dead car (its front left block) within r blocks, on this floor, or null. */
+    public static BlockPos nearestCar(ServerLevel L, BlockPos at, int r) {
+        BlockPos best = null;
+        double bd = Double.MAX_VALUE;
+        for (BlockPos q : BlockPos.betweenClosed(at.offset(-r, 0, -r), at.offset(r, 1, r))) {
+            BlockState s = L.getBlockState(q);
+            if (!(s.getBlock() instanceof Level1Blocks.Car c)) continue;
+            BlockPos o = c.origin(q, s);
+            double d = o.distSqr(at);
+            if (d < bd) { bd = d; best = o.immutable(); }
+        }
+        return best;
+    }
+
+    /** Test hook: how many Smilers have come. */
+    public static int smilersSpawned;
 
     public static void startHeat(ServerLevel L, int ticks) {
         long now = L.getGameTime();

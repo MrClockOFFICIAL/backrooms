@@ -1358,5 +1358,203 @@
     "name": "backrooms:entity/worker_step2"
    }
   ]
+ },
+ "block.backrooms.l1.alarm": {
+  "subtitle": "subtitles.backrooms.l1.alarm",
+  "sounds": [
+   {
+    "name": "backrooms:block/l1_alarm",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.l1.intercom": {
+  "subtitle": "subtitles.backrooms.l1.intercom",
+  "sounds": [
+   {
+    "name": "backrooms:block/l1_intercom",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.l1.keypad": {
+  "subtitle": "subtitles.backrooms.l1.keypad",
+  "sounds": [
+   {
+    "name": "backrooms:block/l1_keypad",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.l1.call_box": {
+  "subtitle": "subtitles.backrooms.l1.call_box",
+  "sounds": [
+   {
+    "name": "backrooms:block/l1_call_box",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.l1.buzz": {
+  "subtitle": "subtitles.backrooms.l1.buzz",
+  "sounds": [
+   {
+    "name": "backrooms:block/l1_buzz",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.l1.switch": {
+  "subtitle": "subtitles.backrooms.l1.switch",
+  "sounds": [
+   {
+    "name": "backrooms:block/l1_switch",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.thermometer": {
+  "subtitle": "subtitles.backrooms.thermometer",
+  "sounds": [
+   {
+    "name": "backrooms:item/thermometer",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.key_fob": {
+  "subtitle": "subtitles.backrooms.key_fob",
+  "sounds": [
+   {
+    "name": "backrooms:item/key_fob",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.car_horn": {
+  "subtitle": "subtitles.backrooms.car_horn",
+  "sounds": [
+   {
+    "name": "backrooms:item/car_horn",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.glow_stick": {
+  "subtitle": "subtitles.backrooms.glow_stick",
+  "sounds": [
+   {
+    "name": "backrooms:item/glow_stick",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.pocket_fan": {
+  "subtitle": "subtitles.backrooms.pocket_fan",
+  "sounds": [
+   {
+    "name": "backrooms:item/pocket_fan",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.pocket_fan.click": {
+  "subtitle": "subtitles.backrooms.pocket_fan.click",
+  "sounds": [
+   {
+    "name": "backrooms:item/pocket_fan_click",
+    "stream": false
+   }
+  ]
+ },
+ "entity.backrooms.smiler.ambient": {
+  "subtitle": "subtitles.backrooms.smiler.ambient",
+  "sounds": [
+   {
+    "name": "backrooms:entity/smiler_ambient",
+    "stream": false
+   }
+  ]
+ },
+ "entity.backrooms.smiler.chatter": {
+  "subtitle": "subtitles.backrooms.smiler.chatter",
+  "sounds": [
+   {
+    "name": "backrooms:entity/smiler_chatter",
+    "stream": false
+   }
+  ]
+ },
+ "entity.backrooms.smiler.scream": {
+  "subtitle": "subtitles.backrooms.smiler.scream",
+  "sounds": [
+   {
+    "name": "backrooms:entity/smiler_scream",
+    "stream": false
+   }
+  ]
+ },
+ "entity.backrooms.smiler.vanish": {
+  "subtitle": "subtitles.backrooms.smiler.vanish",
+  "sounds": [
+   {
+    "name": "backrooms:entity/smiler_vanish",
+    "stream": false
+   }
+  ]
+ },
+ "ambient.backrooms.level1.gild": {
+  "subtitle": "subtitles.backrooms.level1.gild",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/level1_gild_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.level1.gothic": {
+  "subtitle": "subtitles.backrooms.level1.gothic",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/level1_gothic_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.level1.ouroboros": {
+  "subtitle": "subtitles.backrooms.level1.ouroboros",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/level1_ouroboros_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.level1.fabled": {
+  "subtitle": "subtitles.backrooms.level1.fabled",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/level1_fabled_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.motion.day": {
+  "subtitle": "subtitles.backrooms.motion.day",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/motion_day_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.motion.night": {
+  "subtitle": "subtitles.backrooms.motion.night",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/motion_night_loop",
+    "stream": true
+   }
+  ]
  }
 }

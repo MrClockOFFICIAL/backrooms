@@ -45,6 +45,8 @@ public final class Level1Builder {
     /** What's been built, for tests and the curious. */
     public int fabledCells, neons, fabledRooms;
     public final List<BlockPos> neonSpots = new ArrayList<>(), fabledDoorSpots = new ArrayList<>();
+    public int thermostats, fittings;
+    public final List<BlockPos> thermostatSpots = new ArrayList<>(), switchSpots = new ArrayList<>(), alarmSpots = new ArrayList<>();
     public int gildCells, crates, rooms, panels, gothicCells, gothicColumns, arches, ouroCells, scaffolds, contraptions, cinderWalls;
     public final List<BlockPos> scaffoldSpots = new ArrayList<>(), contraptionSpots = new ArrayList<>();
     public final List<BlockPos> crateSpots = new ArrayList<>(), roomSpots = new ArrayList<>();
@@ -221,6 +223,10 @@ public final class Level1Builder {
         for (int f = 0; f < FLOORS; f++) {
             final int ff = f;
             work.add(() -> clutter(i, j, ff));
+        }
+        for (int f = 0; f < FLOORS; f++) {
+            final int ff = f;
+            work.add(() -> decor(i, j, ff));
         }
     }
 
@@ -967,5 +973,60 @@ public final class Level1Builder {
                     set(x, y, z, Level1Blocks.CARDBOARD.defaultBlockState().setValue(DecorBlock.FACING, Direction.Plane.HORIZONTAL.stream().toList().get((int) Math.floorMod(h >> (20 + k), 4))));
             }
         }
+    }
+
+    // ------------------------------------------------------------------ the wall fittings, everywhere
+
+    private boolean wallish(BlockState s) {
+        Block b = s.getBlock();
+        return b == Level1Blocks.WALL || b == Level1Blocks.WALL_CRACKED || b == Level1Blocks.WALL_CRACK2 || b == Level1Blocks.PILLAR || b == Level1Blocks.PILLAR_PAINTED
+                || Level1Blocks.PILLAR_LETTERS.contains(b) || Level1Blocks.PARTITIONS.contains(b) || b == Level1Blocks.COLUMN || b == Level1Blocks.PATCHED_WALL
+                || b == Level1Blocks.PATCHED_WALL_2 || b == Level1Blocks.CINDER_BLOCK || b == Level1Blocks.OCHRE_WALL || b == Level1Blocks.BEADBOARD
+                || b == Level1Blocks.FABLED_POST || b == Level1Blocks.INSULATION;
+    }
+
+    /** Thermostats, switches, alarms, buttons, intercoms, keypads, clocks, vents and the rest, on the walls and pillars, here and there. */
+    private void decor(int i, int j, int f) {
+        int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
+        for (int x = x0; x < x0 + CELL; x++)
+            for (int z = z0; z < z0 + CELL; z++) {
+                if (Math.floorMod(x * 3 + z * 7, 5) != 0) continue;                // spaced out
+                if (!get(x, y, z).isAir() && !get(x, y, z).is(Level1Blocks.DEBRIS) || get(x, y - 1, z).isAir()) continue;
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    if (!wallish(get(x + d.getStepX(), y + 1, z + d.getStepZ()))) continue;
+                    double u = unit(x * 5 + d.ordinal(), z * 3 + f, 80);
+                    if (u > 0.16) continue;
+                    Direction face = d.getOpposite();
+                    double k = unit(x, z * 11 + f + d.ordinal(), 81);
+                    Block b;
+                    int dy;
+                    if (k < 0.24) { b = Level1Decor.THERMOSTAT; dy = 1; }
+                    else if (k < 0.40) { b = Level1Decor.LIGHT_SWITCH; dy = 1; }
+                    else if (k < 0.49) { b = Level1Decor.FIRE_ALARM; dy = 1; }
+                    else if (k < 0.55) { b = Level1Decor.PUSH_BUTTON; dy = 1; }
+                    else if (k < 0.61) { b = Level1Decor.INTERCOM; dy = 1; }
+                    else if (k < 0.66) { b = Level1Decor.KEYPAD; dy = 1; }
+                    else if (k < 0.71) { b = Level1Decor.BREAKER_BOX; dy = 1; }
+                    else if (k < 0.75) { b = Level1Decor.METER; dy = 1; }
+                    else if (k < 0.79) { b = Level1Decor.CALL_BOX; dy = 1; }
+                    else if (k < 0.84) { b = Level1Decor.CLOCK; dy = 2; }
+                    else if (k < 0.89) { b = Level1Decor.WALL_VENT; dy = 3; }
+                    else if (k < 0.93) { b = Level1Decor.EMERGENCY_LIGHT; dy = 3; }
+                    else if (k < 0.97) { b = Level1Decor.EXTINGUISHER; dy = 0; }
+                    else { b = Level1Decor.VALVE; dy = 0; }
+                    if (!wallish(get(x + d.getStepX(), y + dy, z + d.getStepZ())) || !get(x, y + dy, z).isAir()) continue;
+                    BlockState st = b.defaultBlockState().setValue(DecorBlock.FACING, face);
+                    BlockPos at = new BlockPos(x, y + dy, z);
+                    if (b == Level1Decor.THERMOSTAT) {
+                        st = st.setValue(Level1Decor.Thermostat.FAHRENHEIT, Level1Decor.Thermostat.fahrenheitAt(at));
+                        thermostats++;
+                        thermostatSpots.add(at);
+                    } else fittings++;
+                    if (b == Level1Decor.LIGHT_SWITCH) switchSpots.add(at);
+                    if (b == Level1Decor.FIRE_ALARM) alarmSpots.add(at);
+                    set(x, y + dy, z, st);
+                    break;
+                }
+            }
     }
 }

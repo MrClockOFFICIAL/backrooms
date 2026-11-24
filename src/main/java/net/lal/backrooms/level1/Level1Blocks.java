@@ -237,6 +237,9 @@ public final class Level1Blocks {
             if (r.nextInt(2) == 0) out.add(new ItemStack(SanityItems.CRACKERS, 2 + r.nextInt(3)));
             if (r.nextInt(6) == 0) out.add(new ItemStack(Lights.FLASHLIGHT));
             if (r.nextInt(4) == 0) out.add(new ItemStack(Level1Items.SCRAP_ALLOY, 2));
+            if (r.nextInt(4) == 0) out.add(new ItemStack(Level1Items.GLOW_STICK, 1 + r.nextInt(3)));
+            if (r.nextInt(6) == 0) out.add(new ItemStack(Level1Items.THERMOMETER));
+            if (r.nextInt(8) == 0) out.add(new ItemStack(Level1Items.POCKET_FAN));
             return out;
         }
     }
@@ -405,6 +408,9 @@ public final class Level1Blocks {
             if (r.nextInt(10) < 3) out.add(new ItemStack(net.lal.backrooms.mill.MillItems.OLD_BREAD));
             if (r.nextInt(4) == 0) out.add(new ItemStack(net.lal.backrooms.mill.MillItems.CANNED_PEACHES));
             if (r.nextInt(10) == 0) out.add(new ItemStack(SanityItems.ALMOND_MILK));
+            if (r.nextInt(6) == 0) out.add(new ItemStack(Level1Items.GLOW_STICK, 1 + r.nextInt(2)));
+            if (r.nextInt(12) == 0) out.add(new ItemStack(Level1Items.THERMOMETER));
+            if (r.nextInt(14) == 0) out.add(new ItemStack(Level1Items.POCKET_FAN));
             return out;
         }
     }

@@ -22,7 +22,7 @@ import net.minecraft.util.RandomSource;
  * wavering), and the dark of a blackout.
  */
 public final class Level1Client {
-    private static Level1Payload last = new Level1Payload(100, Level1.COOL, 0, false);
+    private static Level1Payload last = new Level1Payload(100, Level1.COOL, 0, false, 0);
     private static long lastAt;
     private static float fog, fogO, heat, heatO, thirstShown = 100;
 
@@ -38,6 +38,8 @@ public final class Level1Client {
         ClientTickEvents.END_CLIENT_TICK.register(Level1Client::tick);
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(WorkerRenderer.LAYER, WorkerRenderer::createLayer);
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(net.lal.backrooms.level1.Level1Entities.WORKER, WorkerRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(SmilerModel.LAYER, SmilerModel::createLayer);
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(net.lal.backrooms.level1.Level1Entities.SMILER, SmilerRenderer::new);
     }
 
     /** Test hook: what the client last heard. */

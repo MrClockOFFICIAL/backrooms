@@ -1,0 +1,33 @@
+{
+ "textures": {
+  "t": "backrooms:block/l1_digits",
+  "particle": "backrooms:block/l1_digits"
+ },
+ "elements": [
+  {
+   "from": [
+    8.8,
+    8.3,
+    14.6
+   ],
+   "to": [
+    10.4,
+    10.7,
+    14.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false,
+   "light_emission": 10
+  }
+ ]
+}

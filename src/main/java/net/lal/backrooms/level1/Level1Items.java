@@ -66,7 +66,130 @@ public final class Level1Items {
     public static final Item PUDDLE_WATER = register("puddle_water", new Item.Properties().stacksTo(16).usingConvertsTo(Items.GLASS_BOTTLE)
             .component(net.minecraft.core.component.DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.4f).animation(ItemUseAnimation.DRINK)
                     .sound(SoundEvents.GENERIC_DRINK).hasConsumeParticles(false).build()), PuddleWater::new);
-    public static final List<Item> ALL = List.of(SCRAP_ALLOY, ALLOY_PIPE, CROWBAR, PUDDLE_WATER);
+    /** Thermometer: reads the temperature where you're standing, in both scales. */
+    public static final Item THERMOMETER = register("thermometer", new Item.Properties().stacksTo(1), Thermometer::new);
+    /** Key Fob: chirps, and the nearest dead car's lights flash and its horn sounds; anything in the dark goes to see. Its battery's good for 30 presses. */
+    public static final Item KEY_FOB = register("key_fob", new Item.Properties().stacksTo(1).durability(30), KeyFob::new);
+    /** Glow Stick: crack it and it glows green, for two minutes, in your hand. */
+    public static final Item GLOW_STICK = register("glow_stick", new Item.Properties().stacksTo(16), GlowStick::new);
+    public static final Item GLOW_STICK_LIT = register("glow_stick_lit", new Item.Properties().stacksTo(1).durability(120), Item::new);
+    /** Pocket Fan: switch it on and, held, it halves how fast the heat dries you out; ten minutes of battery (a Battery reloads it, sneaking). */
+    public static final Item POCKET_FAN = register("pocket_fan", new Item.Properties().stacksTo(1).durability(600), PocketFan::new);
+    public static final List<Item> ALL = List.of(SCRAP_ALLOY, ALLOY_PIPE, CROWBAR, PUDDLE_WATER, THERMOMETER, KEY_FOB, GLOW_STICK, GLOW_STICK_LIT, POCKET_FAN);
+
+    public static class Thermometer extends Item {
+        public Thermometer(Item.Properties p) {
+            super(p);
+        }
+
+        @Override
+        public net.minecraft.world.InteractionResult use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
+            if (level instanceof ServerLevel server) {
+                float c = Level1.temperatureAt(server, player.blockPosition());
+                server.playSound(null, player.blockPosition(), Level1Sounds.THERMOMETER, net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.0f);
+                player.sendOverlayMessage(Component.literal(String.format(java.util.Locale.ROOT, "The thermometer beeps: %.1f\u00b0C (%.1f\u00b0F).", c, c * 9 / 5 + 32)));
+                player.getCooldowns().addCooldown(player.getItemInHand(hand), 20);
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+    }
+
+    public static class KeyFob extends Item {
+        public KeyFob(Item.Properties p) {
+            super(p);
+        }
+
+        @Override
+        public net.minecraft.world.InteractionResult use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
+            if (level instanceof ServerLevel server) {
+                ItemStack st = player.getItemInHand(hand);
+                server.playSound(null, player.blockPosition(), Level1Sounds.FOB, net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.0f);
+                net.minecraft.core.BlockPos car = Level1.nearestCar(server, player.blockPosition(), 24);
+                if (car == null) player.sendOverlayMessage(Component.literal("Chirp. No car answers."));
+                else {
+                    server.playSound(null, car, Level1Sounds.HORN, net.minecraft.sounds.SoundSource.BLOCKS, 3.0f, 1.0f);
+                    server.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, car.getX() + 0.5, car.getY() + 0.7, car.getZ() + 0.5, 20, 0.8, 0.3, 0.8, 0.01);
+                    int lured = 0;
+                    for (SmilerEntity sm : server.getEntitiesOfClass(SmilerEntity.class, new net.minecraft.world.phys.AABB(car).inflate(40))) {
+                        sm.lureTo(car, 200);
+                        lured++;
+                    }
+                    player.sendOverlayMessage(Component.literal("A dead car's lights flash, and its horn honks, loud, once." + (lured > 0 ? " Something in the dark turns towards it." : "")));
+                }
+                st.hurtAndBreak(1, player, hand == net.minecraft.world.InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
+                player.getCooldowns().addCooldown(st, 40);
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+    }
+
+    public static class GlowStick extends Item {
+        public GlowStick(Item.Properties p) {
+            super(p);
+        }
+
+        @Override
+        public net.minecraft.world.InteractionResult use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
+            if (level instanceof ServerLevel server) {
+                ItemStack st = player.getItemInHand(hand);
+                server.playSound(null, player.blockPosition(), Level1Sounds.GLOW_CRACK, net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.0f);
+                ItemStack lit = new ItemStack(GLOW_STICK_LIT);
+                st.shrink(1);
+                if (st.isEmpty()) player.setItemInHand(hand, lit);
+                else if (!player.getInventory().add(lit)) player.spawnAtLocation(server, lit);
+                player.sendOverlayMessage(Component.literal("Snap. A shake, and it glows a sickly green."));
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+    }
+
+    public static class PocketFan extends Item {
+        public PocketFan(Item.Properties p) {
+            super(p);
+        }
+
+        @Override
+        public net.minecraft.world.InteractionResult use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
+            if (level instanceof ServerLevel server) {
+                ItemStack st = player.getItemInHand(hand);
+                if (player.isShiftKeyDown()) {
+                    int slot = player.getInventory().findSlotMatchingItem(new ItemStack(net.lal.backrooms.lights.Lights.BATTERY));
+                    if (slot >= 0 && st.getDamageValue() > 0) {
+                        player.getInventory().getItem(slot).shrink(1);
+                        st.setDamageValue(0);
+                        player.sendOverlayMessage(Component.literal("A fresh battery. It whirs like new."));
+                        return net.minecraft.world.InteractionResult.SUCCESS;
+                    }
+                }
+                if (!net.lal.backrooms.lights.Lights.isOn(st) && st.getDamageValue() >= st.getMaxDamage() - 1) {
+                    player.sendOverlayMessage(Component.literal("Flat. It needs a battery."));
+                    return net.minecraft.world.InteractionResult.SUCCESS;
+                }
+                net.lal.backrooms.lights.Lights.setOn(st, !net.lal.backrooms.lights.Lights.isOn(st));
+                server.playSound(null, player.blockPosition(), Level1Sounds.FAN_CLICK, net.minecraft.sounds.SoundSource.PLAYERS, 0.7f, 1.0f);
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+    }
+
+    /** A fan running in either hand (it runs its battery down, a point a second). */
+    public static boolean fanning(Player p) {
+        for (ItemStack s : List.of(p.getMainHandItem(), p.getOffhandItem()))
+            if (s.is(POCKET_FAN) && net.lal.backrooms.lights.Lights.isOn(s) && s.getDamageValue() < s.getMaxDamage() - 1) return true;
+        return false;
+    }
+
+    static void fanSecond(ServerLevel L, Player p) {
+        for (ItemStack s : List.of(p.getMainHandItem(), p.getOffhandItem()))
+            if (s.is(POCKET_FAN) && net.lal.backrooms.lights.Lights.isOn(s)) {
+                if (!p.isCreative()) s.setDamageValue(s.getDamageValue() + 1);
+                if (s.getDamageValue() >= s.getMaxDamage() - 1) {
+                    net.lal.backrooms.lights.Lights.setOn(s, false);
+                    p.sendOverlayMessage(Component.literal("The fan slows, and stops. Flat."));
+                } else if (L.getGameTime() % 40 == 0) L.playSound(null, p.blockPosition(), Level1Sounds.FAN, net.minecraft.sounds.SoundSource.PLAYERS, 0.35f, 1.0f);
+                return;
+            }
+    }
 
     public static class PuddleWater extends Item {
         public PuddleWater(Item.Properties p) {

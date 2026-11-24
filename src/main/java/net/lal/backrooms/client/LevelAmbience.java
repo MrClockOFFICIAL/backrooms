@@ -28,9 +28,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1 }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION }
 
-    private static Loop level0, pools, mill, den, potholes, level1;
+    private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, ouro, fabled, motionDay, motionNight;
     /** Level 1's: drips, a leaking pipe, the ducts groaning. */
     private static int l1DripTimer = 80, leakTimer = 500, groanTimer = 1500;
     private static Place place = Place.NONE;
@@ -52,7 +52,7 @@ public final class LevelAmbience {
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) {
             place = Place.NONE;
-            level0 = pools = mill = den = potholes = level1 = null;
+            level0 = pools = mill = den = potholes = level1 = gild = gothic = ouro = fabled = motionDay = motionNight = null;
             return;
         }
         if (--checkTimer <= 0) {
@@ -64,7 +64,20 @@ public final class LevelAmbience {
         mill = keep(mc, mill, LevelSounds.MILL_LOOP, place == Place.MILL, 0.6f);
         den = keep(mc, den, LevelSounds.DEN_LOOP, place == Place.DEN, 0.75f);
         potholes = keep(mc, potholes, LevelSounds.POTHOLES_LOOP, place == Place.POTHOLES, 0.6f);
-        level1 = keep(mc, level1, LevelSounds.LEVEL1_LOOP, place == Place.LEVEL1 && !net.lal.backrooms.level1.client.Level1Client.blackout(), 0.6f);
+        // Level 1: the garage's tubes and ducts everywhere (but in a blackout); each sector's own sound over it
+        boolean in1 = place == Place.LEVEL1, dark = net.lal.backrooms.level1.client.Level1Client.blackout();
+        int sector = in1 ? net.lal.backrooms.level1.client.Level1Client.last().sector() : -1;
+        level1 = keep(mc, level1, LevelSounds.LEVEL1_LOOP, in1 && !dark && (sector == 0 || sector == 2), sector == 0 ? 0.6f : 0.25f);
+        gild = keep(mc, gild, net.lal.backrooms.level1.Level1Sounds.GILD_LOOP, sector == 1, 0.6f);
+        gothic = keep(mc, gothic, net.lal.backrooms.level1.Level1Sounds.GOTHIC_LOOP, sector == 2, 0.6f);
+        ouro = keep(mc, ouro, net.lal.backrooms.level1.Level1Sounds.OUROBOROS_LOOP, sector == 3, 0.7f);
+        fabled = keep(mc, fabled, net.lal.backrooms.level1.Level1Sounds.FABLED_LOOP, sector == 4, 0.6f);
+        // Motion: a breeze and wind chimes by day; crickets by night
+        boolean motion = place == Place.MOTION;
+        long clock = Math.floorMod(mc.level.getDefaultClockTime(), 24000L);
+        boolean night = clock >= 13000 && clock < 23000;
+        motionDay = keep(mc, motionDay, net.lal.backrooms.level1.Level1Sounds.MOTION_DAY, motion && !night, 0.5f);
+        motionNight = keep(mc, motionNight, net.lal.backrooms.level1.Level1Sounds.MOTION_NIGHT, motion && night, 0.55f);
 
         if (place == Place.LEVEL1) {
             RandomSource r = p.getRandom();
@@ -114,7 +127,7 @@ public final class LevelAmbience {
             }
             return;
         }
-        if (place != Place.NONE && --oneShotTimer <= 0) {
+        if ((place == Place.LEVEL0 || place == Place.POOLROOMS) && --oneShotTimer <= 0) {
             RandomSource r = p.getRandom();
             boolean l0 = place == Place.LEVEL0;
             oneShotTimer = l0 ? 600 + r.nextInt(1200) : 100 + r.nextInt(240);
@@ -147,6 +160,7 @@ public final class LevelAmbience {
     static Place detect(Level level, BlockPos at) {
         if (level.dimension() == net.lal.backrooms.potholes.PotholesData.DIMENSION) return Place.POTHOLES;
         if (level.dimension() == net.lal.backrooms.level1.Level1.KEY) return Place.LEVEL1;
+        if (level.dimension() == net.lal.backrooms.level94.Level94.KEY) return Place.MOTION;
         // standing on backrooms carpet is Level 0, even right above the poolrooms
         if (isLevel0Floor(level, at)) return Place.LEVEL0;
         if (isDen(level, at)) return Place.DEN;

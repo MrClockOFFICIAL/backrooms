@@ -226,6 +226,18 @@ public final class Lights {
                 scareAnimations(level, p, eye, look, len);
             }
             if (!p.isSpectator() && p.isAlive() && holding(p, LANTERN)) want.put(BlockPos.containing(p.getEyePosition()), 14);
+            for (ItemStack g : List.of(p.getMainHandItem(), p.getOffhandItem()))              // a glow stick: a dim green glow, for two minutes
+                if (g.is(net.lal.backrooms.level1.Level1Items.GLOW_STICK_LIT) && p.isAlive() && !p.isSpectator()) {
+                    want.putIfAbsent(BlockPos.containing(p.getEyePosition()), 10);
+                    if (now % 20 == 0) {
+                        g.setDamageValue(g.getDamageValue() + 1);
+                        if (g.getDamageValue() >= g.getMaxDamage()) {
+                            g.shrink(1);
+                            p.sendOverlayMessage(Component.literal("The glow stick fades out."));
+                        }
+                    }
+                    break;
+                }
             // put down the new lights, take up the old
             Set<String> mine = new HashSet<>();
             for (var e : want.entrySet()) {
@@ -283,6 +295,13 @@ public final class Lights {
             }
         }
         if (level.getGameTime() % 100 == 0) SCARED.keySet().removeIf(id -> level.getEntity(id) == null);
+        // Smilers can't bear it at all: half a second in the beam and they're gone
+        for (net.lal.backrooms.level1.SmilerEntity sm : level.getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, new AABB(BlockPos.containing(eye)).inflate(BEAM))) {
+            Vec3 to = sm.getBoundingBox().getCenter().subtract(eye);
+            if (to.length() > BEAM || to.normalize().dot(look) < Math.cos(Math.toRadians(16)) || !p.hasLineOfSight(sm)) continue;
+            sm.inBeam();
+            if (sm.isRemoved()) p.sendOverlayMessage(Component.literal("The beam finds it. The grin goes out like a light, and it's gone."));
+        }
     }
 
     /** Where the lights are and how bright (tests). */
