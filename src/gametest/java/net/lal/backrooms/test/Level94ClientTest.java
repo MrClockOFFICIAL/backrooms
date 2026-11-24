@@ -493,8 +493,7 @@ public class Level94ClientTest implements FabricClientGameTest {
     private static void view(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, Vec3 eye, Vec3 at, String name) {
         // never inside a hill: stand on the ground if the spot's under it (only out of doors)
         final Vec3 e0 = eye;
-        double ground = server.computeOnServer(s -> (double) L94(s).getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                (int) Math.floor(e0.x), (int) Math.floor(e0.z)));
+        double ground = server.computeOnServer(s -> (double) Level94.surface(L94(s), (int) Math.floor(e0.x), (int) Math.floor(e0.z)));
         // under the ground means inside a hill (hills are hollow shells): the top of the column is hillside, not a roof
         boolean underHill = eye.y < ground && server.computeOnServer(s -> {
             BlockState top = L94(s).getBlockState(BlockPos.containing(e0.x, ground - 1, e0.z));
