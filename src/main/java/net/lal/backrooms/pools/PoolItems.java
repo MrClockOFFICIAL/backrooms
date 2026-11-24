@@ -133,7 +133,11 @@ public final class PoolItems {
         public InteractionResult use(Level level, Player player, InteractionHand hand) {
             BlockHitResult hit = level.clip(new ClipContext(player.getEyePosition(), player.getEyePosition().add(player.getLookAngle().scale(5)),
                     ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, player));
-            if (hit.getType() != HitResult.Type.BLOCK || !level.getFluidState(hit.getBlockPos()).is(net.minecraft.tags.FluidTags.WATER)) return InteractionResult.PASS;
+            boolean water = hit.getType() == HitResult.Type.BLOCK && level.getFluidState(hit.getBlockPos()).is(net.minecraft.tags.FluidTags.WATER) || player.isInWater();
+            if (!water) {
+                if (!level.isClientSide()) player.sendOverlayMessage(Component.literal("Use it on a pool (with a glass bottle to fill)."));
+                return InteractionResult.PASS;
+            }
             if (level instanceof ServerLevel L) {
                 int slot = player.getInventory().findSlotMatchingItem(new ItemStack(Items.GLASS_BOTTLE));
                 if (slot < 0) {
@@ -144,7 +148,7 @@ public final class PoolItems {
                 player.getItemInHand(hand).shrink(1);
                 ItemStack out = new ItemStack(CHLORINATED_WATER);
                 if (!player.getInventory().add(out)) player.spawnAtLocation(L, out);
-                L.playSound(null, hit.getBlockPos(), PoolSounds.FIZZ, SoundSource.PLAYERS, 1.0f, 1.0f);
+                L.playSound(null, player.blockPosition(), PoolSounds.FIZZ, SoundSource.PLAYERS, 1.0f, 1.0f);
                 player.sendOverlayMessage(Component.literal("You fill a bottle and drop a tablet in. It fizzes. Chlorinated Water: safe, if not nice."));
             }
             return InteractionResult.SUCCESS;

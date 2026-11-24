@@ -106,7 +106,7 @@ public final class Poolrooms {
     public static BlockPos spot(ServerLevel L, int lv, int x, int z, boolean wet) {
         PoolBuilder b = builder(L);
         BlockPos dry = null;
-        for (int r = 0; r <= 40; r++)
+        for (int r = 0; r <= 72; r++)
             for (int dx = -r; dx <= r; dx++)
                 for (int dz = -r; dz <= r; dz++) {
                     if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;

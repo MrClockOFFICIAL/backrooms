@@ -56,10 +56,10 @@ public final class PoolBuilder {
     private boolean busy;
     private int ci, cj, cl;
     /** What's been built, for tests. */
-    public int unitsBuilt, stairs, ladders, waterfalls, drains, slides, fittings, exits;
+    public int unitsBuilt, stairs, ladders, waterfalls, drains, slides, fittings, exits, baskets;
     public final int[] areaUnits = new int[AREA_NAMES.length];
     public final List<BlockPos> stairSpots = new ArrayList<>(), ladderSpots = new ArrayList<>(), waterfallSpots = new ArrayList<>(), drainSpots = new ArrayList<>(),
-            slideSpots = new ArrayList<>(), exitSpots = new ArrayList<>(), fittingSpots = new ArrayList<>();
+            slideSpots = new ArrayList<>(), exitSpots = new ArrayList<>(), fittingSpots = new ArrayList<>(), basketSpots = new ArrayList<>();
 
     public PoolBuilder(ServerLevel level, long seed) {
         this.level = level;
@@ -130,14 +130,16 @@ public final class PoolBuilder {
         return a;
     }
 
-    /** The area at a spot on a level. */
+    /** The area at a spot on a level (the level above an atrium is the atrium too: its upper half). */
     public int area(int L, int x, int z) {
-        return rawArea(L, Math.floorDiv(x, REGION), Math.floorDiv(z, REGION));
+        int rx = Math.floorDiv(x, REGION), rz = Math.floorDiv(z, REGION);
+        if (L < 2 && rawArea(L + 1, rx, rz) == ATRIUM) return ATRIUM;
+        return rawArea(L, rx, rz);
     }
 
     /** Whether this level's column here is the top half of the atrium on the level below. */
     private boolean atriumAbove(int L, int x, int z) {
-        return L < 2 && area(L + 1, x, z) == ATRIUM;
+        return L < 2 && rawArea(L + 1, Math.floorDiv(x, REGION), Math.floorDiv(z, REGION)) == ATRIUM;
     }
 
     // ------------------------------------------------------------------ one column
@@ -195,7 +197,7 @@ public final class PoolBuilder {
             if (area(L, x, z) == ATRIUM || atriumAbove(L, x, z)) c.cm = PoolBlocks.TILE_GLOW.defaultBlockState();
             return c;
         }
-        return switch (area(L, x, z)) {
+        return switch (rawArea(L, Math.floorDiv(x, REGION), Math.floorDiv(z, REGION))) {
             case BRIGHT -> bright(L, x, z);
             case TUNNELS -> tunnels(L, x, z);
             case PILLARS -> pillars(L, x, z);
@@ -430,7 +432,7 @@ public final class PoolBuilder {
             return c;
         }
         if (gate(x, z)) return open(L, WALK[L] - 1, WALK[L] + 5, Integer.MIN_VALUE);
-        return switch (area(L, x, z)) {
+        return switch (rawArea(L, Math.floorDiv(x, REGION), Math.floorDiv(z, REGION))) {
             case BRIGHT -> bright(L, x, z);
             case TUNNELS -> tunnels(L, x, z);
             case PILLARS -> pillars(L, x, z);
@@ -659,7 +661,7 @@ public final class PoolBuilder {
             }
         // drains in the deep pools (not on the bottom level), a few per cell
         if (L + 1 < LEVELS)
-            for (int t = 0; t < 30 && drainsIn(x0, z0, L) < 2; t++) {
+            for (int t = 0; t < 30 && drainsIn(x0, z0, L) < 1; t++) {
                 int x = x0 + (int) Math.floorMod(hash(i * 5 + L, j, 70 + t), CELL), z = z0 + (int) Math.floorMod(hash(i, j * 5 + L, 71 + t), CELL);
                 Col c = column(L, x, z);
                 if (c.kind != Col.OPEN || c.water == Integer.MIN_VALUE || c.water - c.floor < 3) continue;
@@ -667,7 +669,8 @@ public final class PoolBuilder {
                 drains++;
                 drainSpots.add(new BlockPos(x, c.floor, z));
             }
-        int a = area(L, x0 + CELL / 2, z0 + CELL / 2);
+        int a = rawArea(L, Math.floorDiv(x0, REGION), Math.floorDiv(z0, REGION));
+        if (atriumAbove(L, x0, z0)) a = -1;                                      // the upper half of an atrium: nothing stands in mid-air
         switch (a) {
             case WATERPARK -> waterparkThings(i, j, L);
             case ATRIUM -> {
@@ -826,6 +829,19 @@ public final class PoolBuilder {
                     break;
                 }
             }
+        // lost property baskets, on dry floor by a wall, one or two a cell
+        for (int t = 0, put = 0; t < 40 && put < 2; t++) {
+            int x = x0 + (int) Math.floorMod(hash(i * 7 + L, j, 110 + t), CELL), z = z0 + (int) Math.floorMod(hash(i, j * 7 + L, 111 + t), CELL);
+            Col c = column(L, x, z);
+            if (c.kind != Col.OPEN || c.water != Integer.MIN_VALUE || !get(x, c.floor + 1, z).isAir()) continue;
+            boolean wall = false;
+            for (Direction d : Direction.Plane.HORIZONTAL) if (column(L, x + d.getStepX(), z + d.getStepZ()).kind == Col.SOLID) wall = true;
+            if (!wall) continue;
+            set(x, c.floor + 1, z, PoolBlocks.LOST_PROPERTY.defaultBlockState());
+            baskets++;
+            basketSpots.add(new BlockPos(x, c.floor + 1, z));
+            put++;
+        }
         // the lit-window corridors: big round glowing windows down the north wall
         if (a == WINDOWS)
             for (int x = x0; x < x0 + CELL; x++)

@@ -100,6 +100,7 @@ public class PoolDimClientTest implements FabricClientGameTest {
                     Poolrooms.buildAround(PD(s), where[0], where[1], 1, lvs);
                     System.out.printf(Locale.ROOT, "[pr-test] %s at %d %d level %d: built in %.1f s%n", PoolBuilder.AREA_NAMES[a], where[0], where[1], lv, (System.nanoTime() - t0) / 1e9);
                 });
+                ctx.waitTicks(60);
                 BlockPos at = server.computeOnServer(s -> Poolrooms.spot(PD(s), lv, where[0] - 10, where[1] - 10, false));
                 BlockPos look = server.computeOnServer(s -> {
                     // look across the most open way
@@ -119,12 +120,40 @@ public class PoolDimClientTest implements FabricClientGameTest {
                     return best;
                 });
                 tpLook(server, "backrooms:poolrooms", Vec3.atBottomCenterOf(at), Vec3.atCenterOf(look));
+                server.runOnServer(s -> System.out.printf(Locale.ROOT, "[pr-test] camera %s: at %s (%s, above %s) looking at %s; player at %s%n", PoolBuilder.AREA_NAMES[a], at.toShortString(),
+                        PD(s).getBlockState(at), PD(s).getBlockState(at.above()), look.toShortString(), player(s).blockPosition().toShortString()));
                 shot(ctx, sp, "pr_" + PoolBuilder.AREA_NAMES[a]);
             }
             PoolBuilder b = server.computeOnServer(s -> Poolrooms.builder(PD(s)));
             System.out.printf(Locale.ROOT, "[pr-test] built %d cells: %d stairwells, %d ladders, %d waterfalls, %d drains, %d slides, %d fittings, %d exits%n",
                     b.unitsBuilt, b.stairs, b.ladders, b.waterfalls, b.drains, b.slides, b.fittings, b.exits);
             check(b.fittings >= 40, "only " + b.fittings + " fittings");
+            check(b.baskets >= 20, "only " + b.baskets + " lost property baskets");
+            check(b.stairs + b.ladders + b.waterfalls >= 6, "too few ways between levels");
+            // the ways between levels, and the fittings, photographed
+            String[] names = {"stairwell", "ladder", "waterfall", "slide", "fittings", "basket"};
+            java.util.List<java.util.List<BlockPos>> spots = java.util.List.of(b.stairSpots, b.ladderSpots, b.waterfallSpots, b.slideSpots, b.fittingSpots, b.basketSpots);
+            for (int k = 0; k < names.length; k++) {
+                if (spots.get(k).isEmpty()) continue;
+                BlockPos q = spots.get(k).getFirst();
+                int lvq = PoolBuilder.levelOf(q.getY());
+                final int kk = k;
+                BlockPos target = k == 0 ? q.offset(3, 0, 3) : q;
+                BlockPos eye = server.computeOnServer(s -> clearView(PD(s), lvq, target, kk == 0 ? 9 : 4));
+                tpLook(server, "backrooms:poolrooms", Vec3.atBottomCenterOf(eye), Vec3.atCenterOf(target).add(0, k == 2 ? -2 : k == 0 ? -3 : 0.5, 0));
+                shot(ctx, sp, "pr_way_" + names[k]);
+            }
+            // a lost property basket
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                BlockPos q = b.basketSpots.getFirst();
+                p.getInventory().clearContent();
+                PD(s).getBlockState(q).useWithoutItem(PD(s), p, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(q), Direction.UP, q, false));
+                check(PD(s).getBlockState(q).getValue(PoolBlocks.LostProperty.OPENED), "the basket didn't open");
+                int n = 0;
+                for (int k = 0; k < p.getInventory().getContainerSize(); k++) n += p.getInventory().getItem(k).getCount();
+                check(n > 0, "nothing in the basket");
+            });
             check(b.drains >= 4, "only " + b.drains + " drains");
 
             // 3. down a drain
@@ -147,6 +176,20 @@ public class PoolDimClientTest implements FabricClientGameTest {
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
                 p.getInventory().clearContent();
+                // chlorine on pool water, with a bottle: chlorinated water
+                BlockPos dq = Poolrooms.builder(PD(s)).drainSpots.getLast();
+                int top = dq.getY() + 1;
+                while (!PD(s).getFluidState(new BlockPos(dq.getX(), top + 1, dq.getZ())).isEmpty()) top++;
+                p.teleportTo(PD(s), dq.getX() + 0.5, top + 1.2, dq.getZ() + 0.5, java.util.Set.of(), 0, 90, false);
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(PoolItems.CHLORINE_TABLETS, 2));
+                p.getInventory().add(new ItemStack(Items.GLASS_BOTTLE));
+            });
+            ctx.waitTicks(5);
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                p.getMainHandItem().use(PD(s), p, InteractionHand.MAIN_HAND);
+                check(p.getInventory().countItem(PoolItems.CHLORINATED_WATER) == 1, "no chlorinated water");
+                p.getInventory().clearContent();
                 p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(PoolItems.WHISTLE));
                 p.getMainHandItem().use(PD(s), p, InteractionHand.MAIN_HAND);
                 p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(PoolItems.RING));
@@ -161,6 +204,25 @@ public class PoolDimClientTest implements FabricClientGameTest {
             net.lal.backrooms.Level0Dimension.paused = false;
             net.lal.backrooms.client.MomoJumpscare.paused = false;
         }
+    }
+
+    /** A dry spot 4 to 10 blocks from the target with nothing solid in between, on that level. */
+    private static BlockPos clearView(ServerLevel L, int lv, BlockPos target, int min) {
+        PoolBuilder b = Poolrooms.builder(L);
+        for (int r = min; r <= min + 6; r++)
+            for (int k = 0; k < 16; k++) {
+                double a = k * Math.PI / 8;
+                int x = target.getX() + (int) Math.round(Math.cos(a) * r), z = target.getZ() + (int) Math.round(Math.sin(a) * r);
+                PoolBuilder.Col c = b.column(lv, x, z);
+                if (c.kind != PoolBuilder.Col.OPEN || c.water != Integer.MIN_VALUE && c.water - c.floor > 1 || c.ceil - c.floor < 4) continue;
+                boolean clear = true;
+                for (int d = 1; d < r && clear; d++) {
+                    PoolBuilder.Col m = b.column(lv, target.getX() + (int) Math.round(Math.cos(a) * d), target.getZ() + (int) Math.round(Math.sin(a) * d));
+                    clear = m.kind != PoolBuilder.Col.SOLID && (m.kind == PoolBuilder.Col.SKIP || m.ceil > c.floor + 3);
+                }
+                if (clear) return new BlockPos(x, c.floor + 1, z);
+            }
+        return Poolrooms.spot(L, lv, target.getX() + 5, target.getZ() + 5, false);
     }
 
     private static void tpLook(TestServerContext server, String dim, Vec3 eye, Vec3 at) {

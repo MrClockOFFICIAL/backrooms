@@ -106,6 +106,51 @@ public final class PoolBlocks {
         }
     }
 
+    /** A lost-property basket: rummage through it once; swim things, mostly. */
+    public static class LostProperty extends Block {
+        public static final net.minecraft.world.level.block.state.properties.BooleanProperty OPENED =
+                net.minecraft.world.level.block.state.properties.BooleanProperty.create("opened");
+        private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 9, 14);
+
+        public LostProperty(BlockBehaviour.Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(OPENED, false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+            b.add(OPENED);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return SHAPE;
+        }
+
+        @Override
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!(level instanceof ServerLevel L)) return InteractionResult.SUCCESS;
+            if (state.getValue(OPENED)) {
+                player.sendOverlayMessage(Component.literal("Nothing left but a damp towel."));
+                return InteractionResult.SUCCESS;
+            }
+            L.setBlock(pos, state.setValue(OPENED, true), Block.UPDATE_CLIENTS);
+            RandomSource r = L.getRandom();
+            List<net.minecraft.world.item.ItemStack> got = new java.util.ArrayList<>();
+            if (r.nextInt(10) < 4) got.add(new net.minecraft.world.item.ItemStack(PoolItems.GOGGLES));
+            if (r.nextInt(10) < 3) got.add(new net.minecraft.world.item.ItemStack(PoolItems.RING));
+            if (r.nextInt(10) < 3) got.add(new net.minecraft.world.item.ItemStack(PoolItems.NOODLE));
+            if (r.nextInt(10) < 3) got.add(new net.minecraft.world.item.ItemStack(PoolItems.WHISTLE));
+            if (r.nextInt(10) < 6) got.add(new net.minecraft.world.item.ItemStack(PoolItems.CHLORINE_TABLETS, 1 + r.nextInt(3)));
+            if (r.nextInt(10) < 4) got.add(new net.minecraft.world.item.ItemStack(net.lal.backrooms.sanity.SanityItems.ALMOND_WATER));
+            if (got.isEmpty()) got.add(new net.minecraft.world.item.ItemStack(PoolItems.CHLORINE_TABLETS));
+            for (var st : got) if (!player.getInventory().add(st)) player.spawnAtLocation(L, st);
+            L.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
+            player.sendOverlayMessage(Component.literal("You rummage through damp towels. Someone left things behind."));
+            return InteractionResult.SUCCESS;
+        }
+    }
+
     /** Things that bubble, splash or spray: hot-tub jets, fountains. */
     public static class Bubbler extends Block {
         private final int kind;
@@ -243,6 +288,7 @@ public final class PoolBlocks {
     }, indestructible(MapColor.COLOR_BLUE, SoundType.WOOL).noOcclusion().noCollision());
     public static final Block DECK_CHAIR = register("pr_deck_chair", p -> new DecorBlock(p, 2, 0, 1, 14, 9, 15), indestructible(MapColor.COLOR_BLUE, SoundType.WOOD).noOcclusion());
     public static final Block LIFEGUARD_CHAIR = register("pr_lifeguard_chair", p -> new DecorBlock(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.SNOW, SoundType.WOOD).noOcclusion());
+    public static final Block LOST_PROPERTY = register("pr_lost_property", LostProperty::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     // on the walls
     public static final Block RAIL = fitting("pr_rail", Fitting.Kind.RAIL, MapColor.METAL, SoundType.METAL, 2, 2, 13, 14, 14, 16);
     public static final Block LIFEBUOY = fitting("pr_lifebuoy", Fitting.Kind.LIFEBUOY, MapColor.COLOR_RED, SoundType.WOOL, 1, 1, 15, 15, 16, 16);
@@ -260,7 +306,7 @@ public final class PoolBlocks {
 
     public static final List<Block> FITTINGS = List.of(RAIL, LIFEBUOY, DEPTH_LOW, DEPTH_HIGH, SHOWER, DRINKING_FOUNTAIN, HAND_DRYER, FIRST_AID, SPEAKER, CLOCK, SKIMMER, TOWELS, PUMP_PANEL);
     public static final List<Block> ALL = List.of(TILE_CREAM, TILE_MINT, CHECKER, TILE_GLOW, BLUE_GLOW, TILE_BLUE, GROTTO, BALCONY, SLIDES.get(0), SLIDES.get(1), SLIDES.get(2),
-            SLIDES.get(3), DRAIN, DEEP_DRAIN, MANHOLE, SLIDE_MOUTH, LADDER, JET, MUSHROOM, ROCK_FOUNTAIN, BALL_RED, BALL_BLUE, DECK_CHAIR, LIFEGUARD_CHAIR, RAIL, LIFEBUOY,
+            SLIDES.get(3), DRAIN, DEEP_DRAIN, MANHOLE, SLIDE_MOUTH, LADDER, JET, MUSHROOM, ROCK_FOUNTAIN, BALL_RED, BALL_BLUE, DECK_CHAIR, LIFEGUARD_CHAIR, LOST_PROPERTY, RAIL, LIFEBUOY,
             DEPTH_LOW, DEPTH_HIGH, SHOWER, DRINKING_FOUNTAIN, HAND_DRYER, FIRST_AID, SPEAKER, CLOCK, SKIMMER, TOWELS, PUMP_PANEL);
 
     public static void init() {}

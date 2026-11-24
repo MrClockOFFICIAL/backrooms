@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "opened=false": {
+   "model": "backrooms:block/pr_lost_property"
+  },
+  "opened=true": {
+   "model": "backrooms:block/pr_lost_property_empty"
+  }
+ }
+}
