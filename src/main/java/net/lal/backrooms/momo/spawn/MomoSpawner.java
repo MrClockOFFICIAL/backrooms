@@ -58,8 +58,8 @@ public final class MomoSpawner {
         }
     }
 
-    /** In the Fisher Mill she turns up about as often as in the backrooms. */
-    public static final double MILL_CHANCE = 1.0;
+    /** The Fisher Mill is hers: there she's likelier to turn up (per roll), and back sooner after each encounter. */
+    public static final double MILL_CHANCE = 1.6, MILL_COOLDOWN = 0.75;
 
     private static void roll(ServerLevel level, ServerPlayer player, EncounterTracker tracker, long now, RandomSource r, boolean mill) {
         MomoConfig cfg = MomoConfig.get();
@@ -74,7 +74,8 @@ public final class MomoSpawner {
             if (now - rec.lastApparition() >= cfg.apparitionCooldownTicks) spawnApparition(level, player);
             return;
         }
-        if (now - rec.lastEncounter() < cfg.encounterCooldownTicks || !hasRoomFor(level, player)) return;
+        long cooldown = mill ? (long) (cfg.encounterCooldownTicks * MILL_COOLDOWN) : cfg.encounterCooldownTicks;
+        if (now - rec.lastEncounter() < cooldown || !hasRoomFor(level, player)) return;
         spawnMomo(level, player, EncounterProgression.openingState(rec, r), true);
     }
 
