@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.11.01.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.12.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
@@ -30,6 +30,7 @@ named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one i
 
 | Version | What changed |
 |---|---|
+| 1.12 | The **poolrooms are now far bigger**: a whole endless dimension (`backrooms:poolrooms`), five levels deep, built around you as you go. The old pools under Level 0 are its entrance: a **deep drain** at the bottom of their deepest pool pulls you down. Three white levels of twelve kinds of area (bright pool halls, arched tunnels, round-pillar halls, wavy terraces, shaft rooms, a dark waterpark, a giant two-storey atrium, lit-window corridors) and two **blue levels** (deep night pools, drowned halls, the blue grotto, the blue cathedral), each with its own look, lighting and **ambience**. Between levels: spiral stairs, ladders, waterfalls you can swim down, slides and drains. Pool **fittings** on the walls (showers, drinking fountains, hand dryers, first-aid boxes, PA speakers, pump panels, lifebuoys, depth markers, clocks, towels, skimmer nets, grab rails), deck and lifeguard chairs, hot-tub jets, mushroom and rock fountains, pool balls, and **lost property baskets**. New items with 3D models and sounds: **swim goggles**, **inflatable ring**, **pool noodle**, **lifeguard whistle**, **chlorine tablets** (and the chlorinated water they make). The Bacteria hunt the new levels too. The old pools' dark level is lit now (glowing tiles in its pool floors) |
 | 1.11.01 | Level 1: **wall fittings** everywhere (thermostats, light switches that work, fire alarms, emergency buttons, intercoms, keypads, breaker boxes, meters, call boxes, stopped clocks, vents, valves, emergency lights, extinguishers); the temperature now varies room to room and can **only be read on the thermostats** (half in Celsius, half in Fahrenheit) or a **thermometer**, no longer on the HUD; new items with 3D models and sounds: **thermometer**, **key fob**, **glow stick**, **pocket fan**; a new creature, the **Smiler**, in the dark; new ambience for **Motion** (day and night) and for each of Level 1's sectors |
 | 1.11 | **Level 1**, in its own dimension (`backrooms:level1`): an endless concrete parking garage, four floors deep, built around you as you go. Bare cracked concrete (clean, no stains), square pillars lettered by floor (A to D), buzzing fluorescent tubes, ducts and leaking sprinkler pipes, puddles, parking lines, ramps and switchback stairwells between the floors, walls with doors that go nowhere, exit signs (some in a script nobody can read) pointing at nothing, and here and there a dead car, red, blue, white or black, with no badges and no plates. About one region in five is the **Gild Sector** instead: a brighter, more colourful warehouse floor with slender columns, steel beams, panel lights everywhere, rooms boxed off by painted partitions, and stacks of **crates** of food and bottles. It's 27 degrees, and the heat spikes to 50; the puddles steam into a thick grey fog; the power fails now and then and every tube dies. A **thirst meter** (only in Level 1): heat and fog dry you out, Almond Water and Almond Milk quench it, and if it runs dry you slow down and then it hurts. The way in is a rare stairwell down from Level 0, to a steel door (or `/backrooms go level1`, or the **Level 1 Generator**); stairwell doors lead back up. New: the outlets there **charge your flashlight**; **Scrap Alloy** pried off the cars, crafted into an **Alloy Pipe** (a weapon) or a **Crowbar** (opens the padlocked maintenance lockers, and gets more scrap off a car); **Puddle Water**, which quenches your thirst but gives you **Hydrolitis** (nausea, poison, and your sanity slips) Its sectors: the **Gild Sector** (above); the **Gothic Sector**, vaulted, with round concrete columns flaring into curved arches; the **Ouroboros Sector**, the smallest, a single rare cell forever under construction, where faceless shadowy **workers** in overalls and hard hats endlessly take the place apart and put it back as it was, never noticing you, though their swings, their machines, their walking and what they drop off the scaffolding hurt you; and the **Fabled Sector**, the rarest, a walled-off cell of old wood and vermilion, frosted windows and glazed doors, strung with neon tubes and coloured cables |
 | 1.10.03 | Down in the Fisher Mill's basements, now and then, Momo trails you at about 20 blocks for a minute or two, never closer, and never hunts; walk up to her and she's gone |
@@ -61,6 +62,7 @@ Each level is its own dimension:
 | `backrooms:fisher_mill` | The Fisher Mills: each one in its own square, 1024 blocks apart | The crawl hole a Fisher Mill Generator knocks through a wall |
 | `backrooms:level94` | Motion (Level 94): endless mown hills with houses on top, roads between, and the castle on its cone | The Door to Motion, a mint-green door found now and then on a wall in Level 0 (or placed from the creative tab, anywhere) |
 | `backrooms:level1` | Level 1: an endless concrete parking garage, four floors deep | A stairwell down from Level 0 (rarer than the poolrooms) to a steel door; `/backrooms go level1`; a Level 1 Generator |
+| `backrooms:poolrooms` | The poolrooms proper: endless, five levels deep (three white, two blue) | The deep drain at the bottom of the deepest pool in the old pools under Level 0; `/backrooms go deep_pools` |
 | `backrooms:potholes` | The Potholes, 2048 blocks square each | A Potholes Generator, or the sewer grate under the water in a mill's flooded basement |
 
 - **Level 0 goes on forever.** When you walk within 48 blocks of the edge of what's built, the next section is built, one every two seconds.
@@ -839,6 +841,65 @@ stretch of Level 0, in a little stairwell walled in that area's wallpaper; its t
 step is flush with the carpet. A section with a basement never also gets a floor
 below it (it can still get one above).
 
+
+## The poolrooms dimension
+
+The pools under Level 0 were only ever the top of it. At the bottom of their deepest pool there's a **deep drain**, a dark swirling grate: stand on it in the water and it pulls you down a long pipe into **the poolrooms**, endless, built around you as you go, a 64-block cell of one level at a time, the levels just above and below yours first. (`/backrooms go deep_pools` goes straight there.)
+
+**Five levels.** Three white levels, 24 blocks apart, and far below them two blue ones. Every 128-block region of every level is one area:
+
+| Area | Levels | What it's like |
+|---|---|---|
+| Bright pool halls | white | Clean white tile, square pillars, pools sunk into the floor, round ceiling lights. You arrive here |
+| Arched tunnels | white | Long tile tunnels flooded ankle-deep (deeper in stretches), arch after arch, a light in the crown now and then, crossing every 16 blocks |
+| Round-pillar halls | white | A wide hall flooded to the shins, tall round tiled columns, and sunlight from somewhere above |
+| Wavy terraces | white | Cream tiers stepping up and down in curves, pools in the low parts, a layered wavy ceiling, glowing window recesses in the walls |
+| Shaft rooms | white | Tall rooms round a pool five deep (lit from its sides), deck chairs and a lifeguard's chair, doorways between; a ladder up to the level above |
+| Dark waterpark | white | Dim; a checkered brown and beige floor, mint pillars, lagoons, sunken hot tubs with bubbling jets, mushroom and rock fountains, and slide towers |
+| Giant atrium | white, two storeys | A great pool two levels tall, its walls one huge grid of lit balcony windows, the level above's gateways jutting out as balconies, a colourful slide tower in the middle |
+| Lit-window corridors | white | Narrow corridors flooded waist-deep, big round glowing windows down one wall, grab rails |
+| Deep night pools | blue | Narrow walkways between pools nine deep, lit from their glowing floors, square pillars, a cold drone |
+| Drowned halls | blue | Water almost to the ceiling, just a breath of air above it, a few dry islands; lamps glowing blue through the water |
+| Blue grotto | blue | Rough caves of dark blue tile, uneven floors, glowing pools |
+| Blue cathedral | blue | Vaulted halls between square pillars, a lamp in each vault's crown, water lanes down the middle, and one shaft of light from far above |
+
+Regions meet through short gateway corridors every 32 blocks.
+
+**Between the levels.**
+- **Spiral stairs:** a seven-block-square stairwell winding round a tiled core from one level to the next, with a low wall round the opening above. They join the white levels to each other, and the two blue levels.
+- **Ladders:** in some shaft rooms, a pool ladder runs up the wall and through the ceiling to the level above. On the top level some lead to a **manhole**: right-click it to climb out, back where you came in (or somewhere in Level 0). That's the way out.
+- **Waterfalls:** in some places the bottom of a pool opens into a shaft, and the water pours down into the pool on the level below. You can swim down it, or up.
+- **Drains:** a grate in the floor of a deep pool. Stand on it and you're pulled down a pipe into the water of the level below. This is also the way from the white levels down to the blue.
+- **Slides:** slide towers in the waterpark and the atrium. Step into the slide's mouth on top and you go round and round in the dark and splash out on the level below.
+
+**Pool fittings,** on the walls everywhere (fewer, and plainer, on the blue levels):
+
+| Fitting | Use it |
+|---|---|
+| Shower | Lukewarm water for a few seconds (and it puts you out if you're burning) |
+| Drinking fountain | Cold, clean water: a little sanity back (and thirst, if you're thirsty) |
+| Hand dryer | Roars for half a minute |
+| First-aid box | Once each: you patch yourself up (regeneration), and there are two chlorine tablets inside |
+| PA speaker | Three soft chimes, and no announcement |
+| Pump panel | Somewhere in the walls a pump thuds into life, runs a while, stops |
+| Lifebuoy, depth markers (0.9 and 3.0), pool clock, towel hooks, skimmer net, grab rail | Just there |
+
+Also: deck chairs, lifeguard chairs, hot-tub jets (bubbling), mushroom and rock fountains (splashing), pool balls adrift in the pools, and **lost property baskets** (one or two a cell, by the walls): rummage through one once for swim things.
+
+**Items,** each with its own 3D model and sounds, from the lost property baskets (chlorine tablets from the first-aid boxes too):
+
+| Item | What it does |
+|---|---|
+| Swim Goggles | Wear them on your head: underwater, you see as if it were bright |
+| Inflatable Ring | Hold it: in the water you bob up to the surface and swim fast (and fall slowly) |
+| Pool Noodle | A foam noodle to whack things with: it barely hurts, but they go flying |
+| Lifeguard Whistle | One shrill blast that echoes round the tile: any Bacteria within 24 blocks lose track of you. 30 seconds to get your breath back |
+| Chlorine Tablets | Use one on a pool with a glass bottle in your bag: Chlorinated Water |
+| Chlorinated Water | Tastes exactly like a swimming pool: +30 thirst, +5 sanity, and it cures Hydrolitis |
+
+**Ambience.** Each area has its own: lapping water and a clean hum in the bright halls; drips echoing away down the tunnels; gentle lapping and a high airy shimmer among the round pillars; water trickling between the terraces; a single drip, far up, in the shaft rooms' tall reverb; hot tubs bubbling in the dark waterpark (and now and then something far off like laughter that isn't); the atrium's vast shimmering echo; the window corridors' electrical hum; a cold drone and the plunk of deep water in the night pools; muffled, underwater sound in the drowned halls; a waterfall's roar in the grotto; and a slow, choir-like drone ringing in the cathedral's vaults.
+
+**The Bacteria** hunt here too, on every level.
 
 ## Poolrooms
 

@@ -442,6 +442,8 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 System.out.printf(Locale.ROOT, "[pool-test] escape: out of its sight %.1f blocks away, The Bacteria gave the chase up after %d ticks (%.1f s), and didn't take it up again: %s%n",
                         gap, lostAfter, lostAfter / 20.0, !again);
                 check(!again, "it picked the chase back up without seeing the player");
+                server.runOnServer(s -> System.out.println("[pool-test] after the escape: health " + player(s).getHealth() + ", last hurt by " + player(s).getLastDamageSource()
+                        + " (" + (player(s).getLastDamageSource() == null ? "" : player(s).getLastDamageSource().getMsgId()) + "), in water " + player(s).isInWater() + " air " + player(s).getAirSupply()));
                 check(server.computeOnServer(s -> player(s).getHealth()) >= 20f, "it hurt the player after losing them");
                 server.runOnServer(s -> b.discard());
             }
