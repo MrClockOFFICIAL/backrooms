@@ -950,6 +950,9 @@ public final class PoolroomsGenerator {
                     set(level, p.set(P.x0 + x, y, P.z0 + z), s, flags);
                 }
                 if (hole) set(level, p.set(P.x0 + x, P.backroomsFloor, P.z0 + z), air, flags);
+                // the dark level was nearly black: light it from below, glowing tiles in its pool floors and here and there in its walkways
+                if (darkRoom && (dwt > dft && Math.floorMod(x * 3 + z, 4) == 0 || dwt <= dft && Math.floorMod(x, 9) == 4 && Math.floorMod(z, 9) == 4))
+                    set(level, p.set(P.x0 + x, dft, P.z0 + z), net.lal.backrooms.pools.PoolBlocks.BLUE_GLOW.defaultBlockState(), flags);
                 int l = P.light[x][z];
                 if (l == L_PANEL && !hole && at < P.ceiling) set(level, p.set(P.x0 + x, at + 1, P.z0 + z), panel, flags);
                 if ((l == L_LAMP || l == L_DARK_LAMP) && at > wt && at > ft + 2)
