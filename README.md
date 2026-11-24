@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.09.01.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.10.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
@@ -30,6 +30,7 @@ named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one i
 
 | Version | What changed |
 |---|---|
+| 1.10 | Level 94 is now **Motion**, remodelled: endless round hills mown in rings, with little cream houses on top, roads winding through the valleys between them, water towers, picket fences, road signs, rivers, a welcome billboard, and the castle on a tall cone of mirror with a colourful inside. It's built around you as you go and never ends. `/backrooms go motion`. Momo turns up much less often and hunts much less; her first five encounters with you she only watches or follows. You can lose the Bacteria in a chase. New: the **flashlight** (and batteries) in Level 0's supply boxes, the **old lantern** in the Fisher Mill. `/backroomskit` gives 10 crackers, 10 Almond Water and a flashlight. **Death jumpscares**: killed by Momo, the Bacteria, an Animation, the Lifeform or the blob, it lunges up into your face |
 | 1.09.01 | Fix: the poolrooms' lighting. Rooms dug out under you stayed black on screen because the new light never reached your game; now it does. The tall halls are lit right down to the floor, and the dark poolrooms' blue lamps are bright enough to see a little by |
 | 1.09 | Level 94 is now called the Dreamed Hills. `/backrooms go dreamed_hills` (or `level94`) takes you there. The Door to the Dreamed Hills is in the creative tab and in `/backrooms generators`, works wherever it is placed, and still appears naturally in about one Level 0 section in 40 |
 | 1.08 | Level 94 is much bigger: a whole town about 480 blocks across (a grid of streets, hundreds of houses, parks with hills), in a wide ring of hills, 800 blocks across in all. It is built a bit at a time while you're there. Cars and milk vans are full size: cars are 2 x 5 blocks, vans 2 x 6 |
@@ -53,7 +54,7 @@ Each level is its own dimension:
 |---|---|---|
 | `backrooms:level0` | Level 0, its basements, and the poolrooms under it | A Backrooms Generator or Full Backrooms Generator used anywhere else builds Level 0 at the same coordinates in this dimension and puts you there; `/backrooms` drops you somewhere random in it |
 | `backrooms:fisher_mill` | The Fisher Mills: each one in its own square, 1024 blocks apart | The crawl hole a Fisher Mill Generator knocks through a wall |
-| `backrooms:level94` | The Dreamed Hills (Level 94): a little 1930s town, its hills and the floating castle | The Door to the Dreamed Hills, a mint-green door found now and then on a wall in Level 0 (or placed from the creative tab, anywhere) |
+| `backrooms:level94` | Motion (Level 94): endless mown hills with houses on top, roads between, and the castle on its cone | The Door to Motion, a mint-green door found now and then on a wall in Level 0 (or placed from the creative tab, anywhere) |
 | `backrooms:potholes` | The Potholes, 2048 blocks square each | A Potholes Generator, or the sewer grate under the water in a mill's flooded basement |
 
 - **Level 0 goes on forever.** When you walk within 48 blocks of the edge of what's built, the next section is built, one every two seconds.
@@ -108,45 +109,36 @@ To survive, get to shelter:
 
 Sheltered, the dust is only a haze, the wind is muffled, and you're safe. Operators can start or stop one with `/backrooms storm`.
 
-## The Dreamed Hills (Level 94)
+## Motion (Level 94)
 
-Level 94 is a large, sunny little town that looks hand-made. Everything is soft and grainy, like felt, clay and painted card on a stop-motion set. While you're there, an old-film grain flickers over the picture at twelve frames a second, with a sepia cast and a dark vignette.
+Level 94 is **Motion**: round green hills that never end, mown in rings, with little cream houses perched on top and narrow roads winding through the valleys between them. Everything looks hand-made, like felt, clay and painted card on a stop-motion set. While you're there, an old-film grain flickers over the picture at twelve frames a second, with a sepia cast, a dark vignette, and a home-video camera's date stamp in the corner (the time of day, and a day in June 1994).
 
-**Getting there.** The way in is the **Door to the Dreamed Hills**, a mint-green door with a round porthole window.
+**Getting there.** The way in is the **Door to Motion**, a mint-green door with a round porthole window.
 
 - About one Level 0 section in 40 has one, set into a wall.
-- It's also in the creative tab, and `/backrooms generators` gives you one. Placed anywhere, in any dimension, it opens onto the Dreamed Hills. Walk through it and you come out on the town square. The same door stands on the north side of the square, in a little white arch, and takes you back to where you came in. Operators can use `/backrooms go dreamed_hills` (or `/backrooms go level94`), and `/backrooms locate door` finds the nearest door.
+- It's also in the creative tab, and `/backrooms generators` gives you one. Placed anywhere, in any dimension, it opens onto Motion. You come out on the paved plaza round the fountain, facing it. The same door stands on the plaza's north-west side, in a little white arch, and takes you back to where you came in. Operators can use `/backrooms go motion` (`level94` and `dreamed_hills` still work), and `/backrooms locate door` finds the nearest door.
 
-**The town.** Level 94 is about 800 blocks across:
+**The land.** It's hills everywhere: one big round dome in every 96-block cell, wide enough to run into its neighbours, over a gentle swell, so there's no flat ground except where it's been cut away.
 
-- The town itself is about 480 blocks across: a grid of streets 60 blocks apart, eight blocks each way, with hundreds of houses facing the streets.
-- About one block in six is a park: a mown hill and trees.
-- All round the town is a wide ring of more than 40 rounded hills.
-- The middle of town, within about 140 blocks of the square, is built the first time anyone goes in, which takes a few seconds.
-- The rest goes up a bit at a time while anyone is there, about a minute or two for all of it, nearest first. If the server stops partway, it carries on from where it left off.
+- **Roads** run along the cells' edges, winding left and right between the hills: grey asphalt, a dashed yellow centre line, white kerbs, a narrow grass verge, then grassy banks up into the hills on both sides. About two edges in three have a road; some go nowhere.
+- **Rivers** wind along some of the edges that have no road, sunk below the verge with banks cut down to them, and a steel guardrail where a road runs beside one.
+- **On the hilltops:** mostly a little cream (now and then white or butter yellow) two-storey house with a dark red or brown shingled roof and a chimney, in a levelled yard with a white picket fence round it and a worn dirt path down the hill to the road. Otherwise a **water tower**, or one round lollipop tree. About one house in eight has an odd door inside, in the back of the kitchen, that takes you back out.
+- **By the roads:** stop signs where three or four roads meet (with a siren pole at some), yellow **No Outlet** signs at the start of roads that go nowhere, round **curve signs** before the bendy stretches, short runs of picket fence, trees on the hillsides, and old cars and milk vans parked along the straights.
+- **The plaza**, where you arrive, is where four roads meet: paved, with the big stone fountain of Almond Water in the middle (wade in, or fill a glass bottle from it), siren poles round it, a milk van parked on the road south, and a big red-and-yellow **welcome billboard** ("The King welcomes you! Plenty to eat and drink. Everyone here is friendly. Live in the moment!").
+- **The castle** stands just north-east of the plaza, on top of a cone of mirror about 58 blocks tall that shows the sky. It has white walls, red roofs and four turrets. There's a door at the foot of the cone, on the side toward the plaza; inside, the cone is hollow and lit by hanging lanterns, and a rope ladder goes up a shaft in the middle to the throne room.
+- **It never ends.** The four cells round the plaza (and the castle) are built the moment you first go in, in a few seconds. After that, Motion is built a cell at a time around wherever anyone is, about 240 blocks ahead, nearest first, so wherever you walk there's more. A world from before 1.10 gets the new Motion built fresh round its plaza (whatever was built before stays where it was).
 
-What's in it:
+**Vehicles** are full size, parked along the straighter roads.
 
-- **The square** has a big stone fountain flowing with Almond Water. Wade in, or fill a glass bottle from it for a bottle of Almond Water.
-- **Streets** have sidewalks, stop signs at every crossing, and a siren pole at every other crossing.
-- **Houses** are tiny two-storey clapboard houses in cream, butter yellow, powder blue, pink, white and mint. They have white trim, shingled gable roofs, brick chimneys, mullioned windows you can see in through, picket fences and paths. Inside is 1930s to 1950s furniture: wingback armchairs, davenport sofas, console radios, rounded refrigerators, dinette tables and fringed lamps that are lit at night.
-- **Vehicles** are full size and parked along the kerbs.
-  - 1930s sedans are 2 blocks wide, 5 long and about 1.7 tall, in maroon, bottle green, cream, black and blue. Each has a long hood, a chrome grille and headlamps, sweeping fenders, running boards, whitewall tyres and a spare on the back.
-  - Milk vans are 2 wide, 6 long and 2 tall, with Almond Milk painted on the sides and crates of bottles in the open back. Use any part of a van to take a bottle of **Almond Milk**. Each van holds 4 bottles and slowly restocks. Almond Milk clears every effect off you, like milk, and gives +20 sanity.
-  - Placed from the creative tab, a car or van fills its whole size if there's room.
-- **Round hills** ring the town, mown in rings. They have lollipop trees, a house or two, and a water tower on the tallest.
-- **The floating castle** hangs in the sky north of the square. It has white walls, red roofs and four turrets, and stands on an upside-down cone of mirror.
+- 1930s sedans are 2 blocks wide, 5 long and about 1.7 tall, in maroon, bottle green, cream, black and blue, with a long hood, chrome grille and headlamps, sweeping fenders, running boards, whitewall tyres and a spare on the back.
+- Milk vans are 2 wide, 6 long and 2 tall, with Almond Milk painted on the sides and crates of bottles in the open back. Use any part of a van to take a bottle of **Almond Milk** (4 a van, slowly restocking). Almond Milk clears every effect off you, like milk, and gives +20 sanity.
+- Placed from the creative tab, a car or van fills its whole size if there's room.
 
 **Insides.**
 
-- **Houses.** Each house has a parlour at the front and a kitchen at the back, divided by a plank wall with a doorway.
-  - The parlour has a brick fireplace with a fire in it, an armchair or lamp, a piano or console radio, a braided rug, a painted picture and a wall clock, and a ceiling lamp.
-  - The kitchen has an enamel range, a sink, a hutch and a rounded refrigerator along the back wall, and a dinette table.
-  - A ladder in the parlour's corner climbs through a hatch to a bedroom (quilted bed, nightstand with a lamp, chest of drawers, rug) and a bathroom (clawfoot tub, pedestal sink, toilet).
-- **Root cellars.** The bigger hills have a cellar dug into the side facing the town: a timbered tunnel with hanging lanterns leads into a plank room with barrels, shelves of preserves, a workbench and a rug.
-- **The castle.** A **rope ladder** hangs from the floating castle's rim all the way down to the street north of the square. It's a long climb.
-  - Go in through the gate and the keep's door to the **throne room**: a red carpet up to a gold throne, suits of armour along both walls, candelabras and tapestries.
-  - A ladder goes up to the **great hall**: a long banquet table and candelabras, the **library** (a wall of bookcases) and the **armoury** (weapon racks, a suit of armour, and coffers).
+- **Houses.** A parlour at the front (brick fireplace, armchair or lamp, piano or console radio, braided rug, a painted picture, a wall clock, a ceiling lamp) and a kitchen at the back (enamel range, sink, hutch, rounded refrigerator, dinette table), through a doorway in a plank wall. A ladder climbs through a hatch to a bedroom (quilted bed, nightstand with a lamp, chest of drawers, rug) and a bathroom (clawfoot tub, pedestal sink, toilet).
+- **Root cellars.** Some of the bigger hills with a house on have a cellar dug into the side facing the road: a timbered tunnel with hanging lanterns into a plank room with barrels, shelves of preserves, a workbench and a rug.
+- **The castle**, as bright as a funfair inside. The **throne room**: a floor checkered blue-and-white and yellow-and-black, a red carpet up to a gold throne with a star set into the floor before it, four red-and-yellow striped pillars, suits of armour, candelabras and tapestries. A ladder goes up to the **great hall**: a banquet table and candelabras, the **library** and the **armoury** (weapon racks, a suit of armour, and coffers).
 
 **Things to find.** Each container can be opened once:
 
@@ -167,22 +159,33 @@ What's in it:
 
 All of them are 3D models with something animated, like the other items.
 
-**Day.** The town is completely safe by day: there are no entities at all. Every 1.5 to 3.5 minutes, the siren poles play a jaunty 1930s tune on a steam calliope, with oom-pah bass, through crackly horn speakers.
+**Day.** Motion is completely safe by day: there are no entities at all. Every 1.5 to 3.5 minutes, the siren poles and water towers play a jaunty 1930s tune on a steam calliope, with oom-pah bass, through crackly horn speakers.
 
 **Night** (when the clock is between 13000 and 23000) works like this:
 
-- The siren poles let out one long wail, and the music stops completely.
+- The siren poles and water towers let out one long wail, and the music stops completely.
 - **The Animations** come out. They are old rubber-hose cartoon figures come loose from their film: bendy noodle arms, big white gloves, big shoes, little bowler hats and painted grins. They move in jerky stop-motion "on twos".
 - There are three kinds: **the Grinner**, with a pale face, pie-cut eyes and a huge grin; **the Sack**, a stitched burlap head with button eyes; and **the Inkblot**, all ink with a white mask.
 - They wander and giggle until one sees you. Then it shrieks and comes at you flat out, arms flailing. It hits hard (7 damage, and it slows you) and has 30 health.
 - Up to 4 can be near any one player, and up to 12 can be out at once. They appear out of sight, 24 to 48 blocks away.
 - **At sunrise** they all vanish in a puff of smoke.
 
-Furniture, cars, signs, siren poles and the doors are also in the creative tab. All of it can't be broken in survival, like the rest of the backrooms.
+Furniture, cars, signs, the billboard, siren poles, grass slabs and the doors are also in the creative tab. All of it can't be broken in survival, like the rest of the backrooms.
 
 ## Level 0's stray furniture
 
 Each Level 0 section has 4 to 14 pieces of furniture left where they don't belong: stacking chairs, office chairs, folding tables, metal office desks, filing cabinets and floor lamps. Against a wall, most are clipped halfway into it at a skew. Out in the open, they stand about, now and then knocked over or sunk into the carpet. They're only placed where they can't block a way through.
+
+## Death jumpscares
+
+When **Momo**, any of **the Bacteria**, an **Animation**, the **Fisher Mill Lifeform** or **the blob** kills you, it doesn't just end: the creature itself (its own 3D model, in the pose it attacks in) lunges up at you out of a blood-red dark, from below, and fills your screen. As it grabs you the screen flashes red and jolts, and it keeps lurching at you, shaking and screaming (its own scream, loud, twice), for about two seconds; then it cuts to black and the death screen comes back. It's drawn over everything, the death screen included. Momolings don't do it, and nothing else does either.
+
+## Flashlight and lantern
+
+- **Flashlight** (found now and then in Level 0's supply boxes; `/backroomskit` gives you one). Right-click to switch it on or off. On, it lights where you point it, up to 24 blocks ahead, and along the way. The battery lasts about 10 minutes of light (the bar under it); when it runs flat it switches off. **Batteries** turn up in supply boxes too (and the Fisher Mill's chests): sneak and right-click the flashlight with one in your inventory to put it in. **Animations hate real light:** one caught in the beam for two seconds shrieks, gives up and comes apart like old film.
+- **Old lantern** (found in the Fisher Mill's rusted chests). Hold it, in either hand, and it lights all round you; it never runs out. You can also set it down like a block.
+
+Minecraft doesn't light the world from what you hold, so an unseen light follows the beam and your hands about, put down and taken up as you move; any left behind go out by themselves a moment later.
 
 ## Low-sanity jumpscares
 
@@ -203,7 +206,7 @@ Anyone can use these:
 | `/backrooms exit` | Takes you back to where you came into the backrooms from |
 | `/backrooms where` | Tells you which level you're in. It also gives Level 0's section and theme, and how many sections around you are built. It names the nearest crawl hole, the Potholes manhole, or the crawl hole out of the mill, with its distance and direction. Then your sanity |
 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|door\|generator]` | Finds the nearest level teleporter block: crawl holes, sewer grates, manholes, and generator blocks left standing. It says what it is, where it goes, how far and which way, and gives its coordinates; click them to fill in a `/tp`. It also lists the next few. It finds the linked crawl holes, mill sewer grates and Potholes manholes anywhere in your dimension, and any teleporter in the loaded chunks within 256 blocks |
-| `/backroomskit` | Gives you 10 Almond Water and 10 steak |
+| `/backroomskit` | Gives you 10 crackers, 10 Almond Water and a flashlight |
 | `/backrooms hint` | A random hint |
 | `/backrooms sanity` | Your sanity, and how you're holding up |
 
@@ -212,9 +215,9 @@ Operators only:
 | Command | What it does |
 |---|---|
 | `/backrooms sanity set <0-100> [players]` | Sets sanity |
-| `/backrooms go <level0\|poolrooms\|mill\|potholes\|dreamed_hills>` | Takes you straight to that level. `poolrooms` builds a fresh section with the poolrooms opened under it, and `mill` builds a mill if there isn't one yet |
+| `/backrooms go <level0\|poolrooms\|mill\|potholes\|motion>` | Takes you straight to that level. `poolrooms` builds a fresh section with the poolrooms opened under it, and `mill` builds a mill if there isn't one yet |
 | `/backrooms kit` | Almond Water, crackers, Wall Chalk, Ward Candles, Sodium Embers, Stillwater Vials, a Hollow Feather and a Humming Stone |
-| `/backrooms generators` | One of every generator block, and a Door to the Dreamed Hills |
+| `/backrooms generators` | One of every generator block, and a Door to Motion |
 | `/backrooms storm` | Starts a dust storm in the Potholes, or stops the one that's going |
 | `/backrooms loosen` | Makes the outlet you're looking at (or the nearest within 8 blocks) a loose one |
 | `/momo ...`, `/bacteria ...` | As before |
@@ -399,27 +402,31 @@ she is hunting close by. During a hunt you may get a few seconds of Darkness.
 
 Your Nth encounter uses stage N (the last stage repeats):
 
-| Encounter | How it opens | Watching turns into following | Follows that become hunts | Opens with a hunt |
-|---|---|---|---|---|
-| 1st | watching from 28–42 blocks | 45% | never | never |
-| 2nd | watching 18–30 (35%), following (41%) or hunting (24%) | 75% | 73% | 24% |
-| 3rd | watching (19%), following (35%) or hunting (45%) | 90% | 90% | 45% |
-| 4th+ | watching (9%), following (31%) or hunting (60%) | 95% | 90% | 60% |
+**Her first five encounters with you, she never hunts:** she only watches, or follows you for a while. Only from the sixth on does she sometimes hunt, and even then most encounters are still watching or following.
 
-Staring her down while she follows, or walking up to her while she watches, can also
-make her snap into a hunt from the 2nd encounter on. Hurting her always starts a hunt.
+| Encounter | How it opens | Follows that become hunts |
+|---|---|---|
+| 1st | watching from 30–44 blocks (100%); she only watches, then leaves | never |
+| 2nd | watching (86%) or following (14%) | never |
+| 3rd | watching (75%) or following (25%) | never |
+| 4th | watching (70%) or following (30%) | never |
+| 5th | watching (64%) or following (36%) | never |
+| 6th | watching (56%), following (35%) or hunting (8%) | about 1 in 5 |
+| 7th+ | watching (50%), following (35%) or hunting (15%) | about 1 in 3 |
+
+In her first five encounters, hurting her or walking right up to her just makes her vanish; even robbing her den only sets her following you. From the sixth on, staring her down, walking up to her or hurting her can make her snap into a hunt, and after a hunt breaks off she sometimes comes back for more (1 in 4).
 Every number above is in the config. (Old config files are replaced with these
 defaults automatically.) She can't hurt players in Creative mode, so test in Survival.
 
 ### Spawning
 
-Every 20 s, each player standing inside generated backrooms gets one roll (8%, a bit
-higher deep inside a large connected area, lower in a lone section). Of the rolls that
-succeed, a quarter are only a false sighting. A real encounter needs the
-cooldown (2.5 minutes) since the last one, at most one active Momo per player, and at most
+Every 30 s, each player standing inside generated backrooms (or the Fisher Mill) gets one
+roll (3%, a bit higher deep inside a large connected area, lower in a lone section; the
+same in the mill). Of the rolls that succeed, a quarter are only a false sighting. A real
+encounter needs the cooldown (7.5 minutes) since the last one, at most one active Momo per player, and at most
 `maxActiveMomo` in the world. She never appears within 18 blocks of you, and never
 pops into existence in your field of view at close range. In practice that's roughly
-one real encounter every 5 minutes spent in the backrooms.
+one real encounter every 15 to 20 minutes spent in the backrooms.
 
 She is never saved to disk. If her chunk unloads, her target logs off or wanders more
 than 60 blocks away, or the server stops, she simply vanishes and the history decides
@@ -1073,7 +1080,9 @@ and a fifth limb dangling from the middle. It is aggressive: once it finds you i
 screeches and runs you down. It **always chases on foot**: when vanilla pathfinding
 gives up on a long maze route, it floods the floor out from you and follows the
 shortest walkable way (only through 3-high spaces, so the 2-high crawlspaces are the
-only escape). It never teleports. It turns up about as often as Momo (roughly one every 8 minutes in Level 0).
+only escape). It never teleports. It turns up now and then (roughly one every 8 minutes in Level 0).
+
+**You can lose it.** It hunts by sight. Once it's seen you, it knows where you are only while it can see you, and for about 3 seconds after you break its line of sight (it smells you); then it heads for where it last saw you and looks about. If it doesn't catch sight of you again within about 6 more seconds, or you're out of sight and more than 36 blocks off, it gives up, wanders, and soon leaves. It won't take up the chase with you again for half a minute unless you run right into it (within 10 blocks). Most kinds are a little slower than you sprinting, so run, turn corners and duck through doorways. (When it first turns up it already knows roughly where you are, for long enough to come and find you.)
 
 It comes in five kinds, each with **its own model, texture and voice** (stats are
 multiples of the base values in the config):
