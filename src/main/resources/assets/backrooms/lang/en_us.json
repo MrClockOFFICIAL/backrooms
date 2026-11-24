@@ -372,7 +372,7 @@
  "block.backrooms.l94_icebox": "Rounded Refrigerator",
  "block.backrooms.l94_round_table": "Dinette Table",
  "block.backrooms.l94_standing_lamp": "Fringed Lamp",
- "block.backrooms.l94_door": "Door to the Dreamed Hills",
+ "block.backrooms.l94_door": "Door to Motion",
  "subtitles.backrooms.level94.siren_tune": "Siren poles play a happy tune",
  "subtitles.backrooms.level94.dusk_siren": "Siren poles wail",
  "subtitles.backrooms.level94.honk": "Honk",
@@ -426,5 +426,18 @@
  "death.attack.backrooms.dust_storm": "%1$s was scoured away by the dust storm",
  "death.attack.backrooms.dust_storm.player": "%1$s was scoured away by the dust storm while fighting %2$s",
  "block.backrooms.mill_big_forklift": "Rusted Forklift",
- "block.backrooms.pool_glow": "Poolrooms Glow"
+ "block.backrooms.pool_glow": "Poolrooms Glow",
+ "block.backrooms.l94_grass_slab": "Mown Grass Slab",
+ "block.backrooms.l94_grass_dark_slab": "Mown Grass Slab (Dark Stripe)",
+ "block.backrooms.l94_path": "Hill Path",
+ "block.backrooms.l94_curb": "Kerb",
+ "block.backrooms.l94_road_line": "Road Line",
+ "block.backrooms.l94_tile_blue": "Checkered Tile (Blue)",
+ "block.backrooms.l94_tile_yellow": "Checkered Tile (Yellow)",
+ "block.backrooms.l94_candy_pillar": "Candy-Striped Pillar",
+ "block.backrooms.l94_star_rug": "Star Inlay",
+ "block.backrooms.l94_no_outlet_sign": "No Outlet Sign",
+ "block.backrooms.l94_curve_sign": "Curve Ahead Sign",
+ "block.backrooms.l94_guardrail": "Guardrail",
+ "block.backrooms.l94_billboard": "Welcome Billboard"
 }

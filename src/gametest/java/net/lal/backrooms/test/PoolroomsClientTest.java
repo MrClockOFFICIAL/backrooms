@@ -409,6 +409,42 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 check(hp < 20f, "The Bacteria (" + v + ") never reached the player");
                 server.runOnServer(s -> b.discard());
             }
+
+            // ...but you can get away: once it has you in sight, break its line of sight (here: drop down into
+            // the poolrooms) and keep away, and it gives up the chase and doesn't pick it back up
+            {
+                server.runOnServer(s -> { player(s).setHealth(20); player(s).removeAllEffects(); });
+                BacteriaEntity b = server.computeOnServer(s -> BacteriaSpawner.spawnFor(lvl(s), player(s), BacteriaVariant.COMMON));
+                check(b != null, "The Bacteria found no place to spawn for the escape");
+                int seen = 0;
+                for (int t = 0; t < 1200 && seen == 0; t++) {
+                    ctx.waitTick();
+                    if (server.computeOnServer(s -> b.getSensing().hasLineOfSight(player(s)) && b.distanceTo(player(s)) < 14)) seen = t;
+                }
+                check(seen > 0, "it never caught sight of the player");
+                int[] away = server.computeOnServer(s -> openSpot(lvl(s), at, pw, 20, RandomSource.create(11), false));
+                check(away != null, "nowhere to run to");
+                tp(ctx, server, away[0] + 0.5, away[1], away[2] + 0.5, 0, 0);
+                int lostAfter = -1;
+                for (int t = 0; t < 600 && lostAfter < 0; t++) {
+                    ctx.waitTick();
+                    if (!server.computeOnServer(s -> b.chasing()) && b.chasesLost > 0) lostAfter = t;
+                }
+                double gap = server.computeOnServer(s -> (double) b.distanceTo(player(s)));
+                if (lostAfter < 0) server.runOnServer(s -> System.out.println("[pool-test] escape failed: sees " + b.getSensing().hasLineOfSight(player(s))
+                        + ", gap " + b.distanceTo(player(s)) + ", target " + b.getTarget() + ", alive " + b.isAlive() + " at " + b.position() + ", player at " + player(s).position()));
+                check(lostAfter > 40, "it gave up too soon (or never): " + lostAfter);
+                boolean again = false;
+                for (int t = 0; t < 300; t++) {
+                    ctx.waitTick();
+                    again |= server.computeOnServer(s -> b.isAlive() && b.chasing());
+                }
+                System.out.printf(Locale.ROOT, "[pool-test] escape: out of its sight %.1f blocks away, The Bacteria gave the chase up after %d ticks (%.1f s), and didn't take it up again: %s%n",
+                        gap, lostAfter, lostAfter / 20.0, !again);
+                check(!again, "it picked the chase back up without seeing the player");
+                check(server.computeOnServer(s -> player(s).getHealth()) >= 20f, "it hurt the player after losing them");
+                server.runOnServer(s -> b.discard());
+            }
         }
     }
 

@@ -2,10 +2,11 @@ package net.lal.backrooms.level94;
 
 import static net.lal.backrooms.level94.Level94Blocks.*;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 
-import net.lal.backrooms.level94.Level94Blocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -19,198 +20,246 @@ import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
- * Builds Level 94 the first time anyone comes: a little 1930s town on striped lawns, ringed by
- * round, mown hills, with a floating castle on a mirrored cone above it all.
+ * Builds Motion (Level 94): endless round hills, mown in rings, with narrow roads winding through
+ * the valleys between them, and on top of the hills little cream houses with red roofs, white
+ * picket fences round their yards and worn paths down to the road; here and there a water tower or
+ * a lone round tree on a hilltop, a lake with a guardrail along the road beside it. Stop signs where
+ * roads meet, "no outlet" signs where they don't go anywhere, curve signs on the bends, a few old
+ * cars and milk vans parked along the straights. Where you arrive, four roads meet at a paved
+ * plaza round the fountain of Almond Water, with the door back out and a big welcome billboard; just
+ * north of it, the castle stands on top of a tall cone of mirror.
  *
- * <ul>
- * <li>the town square in the middle, paved, with the fountain of Almond Water; the odd door back
- *     out stands on its north side, in a little white arch;</li>
- * <li>two streets crossing at the square, and a ring road round the town, with sidewalks, stop signs
- *     at the corners and siren poles along them;</li>
- * <li>small clapboard houses on both sides (cream, butter yellow, powder blue, pink, white, mint),
- *     shingled gable roofs, mullioned windows you can see in through, picket fences, a path to the
- *     door, and 1930s-50s furniture inside; old cars and milk vans parked at the kerb;</li>
- * <li>round hills all round, mown in rings, with lollipop trees, a couple of houses, and the water
- *     tower on top of one;</li>
- * <li>the castle: white walls, red roofs and turrets, on an upside-down cone of mirror, hanging in
- *     the sky north of the square.</li>
- * </ul>
+ * <p>The land is a grid of {@value #CELL}-block cells: one hill (or lake) in each, roads along their
+ * edges. It's built a cell at a time, nearest first, around wherever anyone is, so it never ends.
+ * Everything about a cell (its hill, its roads, what's on top) comes from the world seed and the
+ * cell's position, so it's the same every time and cells built later meet the earlier ones.
  */
 public final class Level94Town {
     /** The ground: the grass is at {@code GROUND - 1}, you stand at {@code GROUND}. */
     public static final int GROUND = 64;
-    /** Streets every {@code GRID} blocks, {@code BLOCKS} each way from the square: a town 480 blocks across. */
-    public static final int GRID = 60, BLOCKS = 4, TOWN = GRID * BLOCKS;
-    /** How far out the lawns and the ring of hills go: 800 blocks across in all. */
-    public static final int EXTENT = 400;
-    /** The streets' half-width; the square's half-width. */
-    public static final int ROAD_W = 2, SQUARE = 15;
-    /** Kept for anything that still talks about "the ring": the edge of the town's grid. */
-    public static final int RING = TOWN;
+    /** The cells' size; how far either side of a road's middle is asphalt (then a block of kerb). */
+    public static final int CELL = 96, ROAD = 3;
+    /** The paved plaza round the fountain, where you arrive. */
+    public static final int PLAZA = 14;
+    /** The cell the castle's in (just north-east of the plaza). */
+    public static final int CASTLE_I = 0, CASTLE_J = -1;
+    /** The castle's cone: radius at the bottom and the top, and its height. */
+    public static final int CONE_R = 34, CONE_TOP_R = 12, CONE_H = 58;
     private static final int FLAGS = Block.UPDATE_CLIENTS;
-    /** Jobs within this distance of the square are done before you arrive; the rest are built while you're there. */
-    public static final int FIRST = 140;
+    private static final int K_HILL = 0, K_LAKE = 1, K_CASTLE = 2;
 
-    /** What's planned to be where. */
-    public record Town(BlockPos spawn, BlockPos door, BlockPos fountain, List<BlockPos> sirens, BlockPos castle, BlockPos ladderFoot, int jobs) {}
-
-    /** One piece of the building: done in order, nearest the square first. */
-    private record Job(int dist, int phase, Runnable work) {}
+    /** What's where around the plaza (fixed). */
+    public record Town(BlockPos spawn, BlockPos door, BlockPos fountain, BlockPos castle, BlockPos ladderFoot) {}
 
     private final ServerLevel level;
     private final long seed;
-    private final RandomSource plan;
     private RandomSource r;
-    private final List<Job> jobs = new ArrayList<>();
-    private final List<BlockPos> sirens = new ArrayList<>();
-    private final java.util.Set<Long> parks = new java.util.HashSet<>();
-    private int next;
-    /** As they're built: where the hills' cellars open, how many cars and vans, how many houses. */
-    public final List<BlockPos> cellars = new ArrayList<>();
-    public int cars, vans, houseCount;
-    private BlockPos ladderFoot;
-    private final BlockPos castleAt = new BlockPos(0, 150, -78);
+    /** The cell being built, a piece at a time. */
+    private final Deque<Runnable> work = new ArrayDeque<>();
+    private int ci, cj;
+    private boolean busy;
+    /** As they're built (drained by {@link Level94}): new siren spots (poles and water towers), cellar doors. */
+    public final List<BlockPos> sirens = new ArrayList<>(), cellars = new ArrayList<>();
+    /** Running totals, for tests and the curious. */
+    public int cars, vans, houseCount, towers, trees, lakes, stopSigns, noOutlets, curveSigns, fences, oddDoors, cellsBuilt;
+    /** Where some of it is (for tests and photos): hilltop houses (the yard's middle, on the ground), water towers, signs, lakes. */
+    public final List<BlockPos> houseSpots = new ArrayList<>(), towerSpots = new ArrayList<>(), stopSpots = new ArrayList<>(),
+            noOutletSpots = new ArrayList<>(), curveSpots = new ArrayList<>(), lakeSpots = new ArrayList<>();
 
     public Level94Town(ServerLevel level, long seed) {
         this.level = level;
         this.seed = seed;
-        this.plan = RandomSource.create(seed);
-        this.r = RandomSource.create(seed ^ 0x5EED);
-        planAll();
+        this.r = RandomSource.create(seed);
     }
 
-    /** Builds it all at once (tests, and small worlds): returns what was planned. */
-    public static Town build(ServerLevel level, long seed) {
-        Level94Town t = new Level94Town(level, seed);
-        t.runAll();
-        return t.town();
+    public ServerLevel level() {
+        return level;
     }
 
+    /** Where things are round the plaza. */
     public Town town() {
-        BlockPos door = new BlockPos(0, GROUND, -12);
-        return new Town(door.south(3), door, new BlockPos(0, GROUND, 0), List.copyOf(sirens), castleAt.above(1), new BlockPos(castleAt.getX() + 4, GROUND, castleAt.getZ() + 17), jobs.size());
+        BlockPos door = new BlockPos(-7, GROUND, -10);
+        int cx = castleX(), cz = castleZ();
+        return new Town(new BlockPos(-6, GROUND, -6), door, new BlockPos(0, GROUND, 0), new BlockPos(cx, GROUND - 1 + CONE_H + 1, cz),
+                new BlockPos(cx + 3, GROUND, cz + 3));
     }
 
-    public int done() {
-        return next;
+    public static int cellOf(double v) {
+        return Math.floorDiv((int) Math.floor(v), CELL);
     }
 
-    public int total() {
-        return jobs.size();
+    // ================================================================== the plan: pure functions of the seed and position
+
+    private long hash(int a, int b, int salt) {
+        long h = seed * 0x9E3779B97F4A7C15L + a * 0xC2B2AE3D27D4EB4FL + b * 0x165667B19E3779F9L + salt * 0x27D4EB2F165667C5L;
+        h ^= h >>> 31;
+        h *= 0xBF58476D1CE4E5B9L;
+        h ^= h >>> 27;
+        h *= 0x94D049BB133111EBL;
+        return h ^ (h >>> 31);
     }
 
-    public boolean finished() {
-        return next >= jobs.size();
+    private double unit(int a, int b, int salt) {
+        return (hash(a, b, salt) >>> 11) * 0x1.0p-53;
     }
 
-    /** Skip ahead (the jobs before this were done before the server stopped). */
-    public void skipTo(int n) {
-        next = Math.min(n, jobs.size());
+    private static boolean nearPlaza(int i, int j) {
+        return i >= -1 && i <= 0 && j >= -1 && j <= 0;
     }
 
-    /** Does the jobs near the square: everything within {@link #FIRST} blocks of it. */
-    public void runFirst() {
-        while (next < jobs.size() && jobs.get(next).dist() <= FIRST) runNext();
+    /** A road along the cell edge x = i*CELL, for z in cell row j. */
+    public boolean vEdge(int i, int j) {
+        if ((i == 0 && (j == 0 || j == -1)) || (j == -1 && (i == 1)) || (j == 0 && i == 1)) return true;  // the plaza's four roads, and on round the castle
+        return unit(i, j, 1) < 0.66;
     }
 
-    /** Does jobs for up to this long. Returns true when everything's built. */
+    /** A road along the cell edge z = j*CELL, for x in cell column i. */
+    public boolean hEdge(int i, int j) {
+        if ((j == 0 && (i == 0 || i == -1)) || (j == -1 && i == 0)) return true;
+        return unit(i, j, 2) < 0.66;
+    }
+
+    /** How far the road along an edge swings out to the side, and how many times. */
+    private double amp(int i, int j, int salt) {
+        double max = nearPlaza(i, j) || nearPlaza(i - 1, j - 1) ? 3 : 10;
+        return (unit(i, j, salt + 10) * 2 - 1) * max;
+    }
+
+    private int waves(int i, int j, int salt) {
+        return 1 + (int) (hash(i, j, salt + 20) & 1);
+    }
+
+    /** The middle of the road along a vertical edge, at z. */
+    private double vMid(int i, int j, int z) {
+        double t = (z - j * CELL) / (double) CELL;
+        return i * CELL + amp(i, j, 1) * Math.sin(Math.PI * waves(i, j, 1) * t);
+    }
+
+    private double hMid(int i, int j, int x) {
+        double t = (x - i * CELL) / (double) CELL;
+        return j * CELL + amp(i, j, 2) * Math.sin(Math.PI * waves(i, j, 2) * t);
+    }
+
+    /** How far (across the road) the column is from the nearest road's middle; and whether that road runs along x. */
+    private double roadDist(int x, int z) {
+        double best = 1e9;
+        int i = Math.floorDiv(x + CELL / 2, CELL), j = Math.floorDiv(z, CELL);
+        if (vEdge(i, j)) best = Math.abs(x + 0.5 - vMid(i, j, z));
+        int jj = Math.floorDiv(z + CELL / 2, CELL), ii = Math.floorDiv(x, CELL);
+        if (hEdge(ii, jj)) best = Math.min(best, Math.abs(z + 0.5 - hMid(ii, jj, x)));
+        return best;
+    }
+
+    private boolean roadAlongX(int x, int z) {
+        int i = Math.floorDiv(x + CELL / 2, CELL), j = Math.floorDiv(z, CELL);
+        double v = vEdge(i, j) ? Math.abs(x + 0.5 - vMid(i, j, z)) : 1e9;
+        int jj = Math.floorDiv(z + CELL / 2, CELL), ii = Math.floorDiv(x, CELL);
+        double h = hEdge(ii, jj) ? Math.abs(z + 0.5 - hMid(ii, jj, x)) : 1e9;
+        return h < v;
+    }
+
+    private static double plazaDist(int x, int z) {
+        return Math.hypot(x + 0.5, z + 0.5);
+    }
+
+    public boolean isRoad(int x, int z) {
+        return roadDist(x, z) <= ROAD && plazaDist(x, z) > PLAZA + 1;
+    }
+
+    private boolean isCurb(int x, int z) {
+        double d = roadDist(x, z);
+        return d > ROAD && d <= ROAD + 1 && plazaDist(x, z) > PLAZA + 1;
+    }
+
+    private int kind(int i, int j) {
+        if (i == CASTLE_I && j == CASTLE_J) return K_CASTLE;
+        if (Math.abs(i) <= 1 && Math.abs(j) <= 1) return K_HILL;
+        return unit(i, j, 3) < 0.1 ? K_LAKE : K_HILL;
+    }
+
+    private double hillX(int i, int j) {
+        return i * CELL + CELL / 2.0 + (unit(i, j, 4) * 2 - 1) * 6;
+    }
+
+    private double hillZ(int i, int j) {
+        return j * CELL + CELL / 2.0 + (unit(i, j, 5) * 2 - 1) * 6;
+    }
+
+    private double hillRad(int i, int j) {
+        return 28 + unit(i, j, 6) * 9;
+    }
+
+    private double hillH(int i, int j) {
+        return 15 + unit(i, j, 7) * 15;
+    }
+
+    private int castleX() {
+        return CASTLE_I * CELL + CELL / 2;
+    }
+
+    private int castleZ() {
+        return CASTLE_J * CELL + CELL / 2;
+    }
+
+    /** How high the ground stands above the flat (0 on the flat; less than 0 in a lake: its depth). */
+    private double height(int x, int z) {
+        int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
+        int k = kind(i, j);
+        if (k == K_CASTLE) return 0;
+        double d = Math.hypot(x + 0.5 - hillX(i, j), z + 0.5 - hillZ(i, j));
+        double room = Math.min(roadDist(x, z) - ROAD - 3, plazaDist(x, z) - PLAZA - 4);    // the ground comes down to the road
+        if (k == K_LAKE) {
+            double rad = hillRad(i, j);
+            if (d >= rad || room <= 1) return 0;
+            return -Math.min(5 * (1 - (d / rad) * (d / rad)), (room - 1) * 0.8);
+        }
+        double rad = hillRad(i, j), h = hillH(i, j);
+        if (d >= rad || room <= 0) return 0;
+        double dome = h * Math.cos(d / rad * Math.PI / 2);
+        return Math.max(0, Math.min(dome, room * 0.9));
+    }
+
+    // ================================================================== building, a cell at a time
+
+    public boolean busy() {
+        return busy;
+    }
+
+    public int[] current() {
+        return busy ? new int[]{ci, cj} : null;
+    }
+
+    /** Lays out the work for one cell: its ground, a strip at a time, then everything that stands on it. */
+    public void startCell(int i, int j) {
+        work.clear();
+        ci = i;
+        cj = j;
+        busy = true;
+        for (int sx = 0; sx < CELL; sx += 16)
+            for (int sz = 0; sz < CELL; sz += 16) {
+                final int x0 = i * CELL + sx, z0 = j * CELL + sz;
+                work.add(() -> ground(x0, z0));
+            }
+        work.add(() -> features(i, j));
+    }
+
+    /** Does the cell's work for up to this long. True when the cell's done. */
     public boolean run(long nanos) {
         long until = System.nanoTime() + nanos;
-        while (next < jobs.size() && System.nanoTime() < until) runNext();
-        return finished();
-    }
-
-    public void runAll() {
-        while (next < jobs.size()) runNext();
-    }
-
-    private void runNext() {
-        r = RandomSource.create(seed * 31 + next * 0x9E3779B97F4A7C15L);         // each job its own dice, so a restart rebuilds the same town
-        jobs.get(next++).work().run();
-    }
-
-    private void job(int x, int z, int phase, Runnable work) {
-        jobs.add(new Job((int) Math.hypot(x, z) / 32 * 32, phase, work));
-    }
-
-    /** The plan: where everything goes, as jobs, sorted nearest-first (and ground before what stands on it). */
-    private void planAll() {
-        // the parks: a few of the town's blocks are left as green, with a hill and trees
-        for (int bx = -BLOCKS; bx < BLOCKS; bx++)
-            for (int bz = -BLOCKS; bz < BLOCKS; bz++) {
-                boolean centre = (bx == -1 || bx == 0) && (bz == -1 || bz == 0);
-                if (!centre && plan.nextInt(6) == 0) parks.add(key(bx, bz));
-            }
-        // the hills: a wide ring of them round the town, and one in each park
-        int n = 44;
-        for (int i = 0; i < n; i++) {
-            double a = (i + plan.nextDouble() * 0.7) / n * Math.PI * 2;
-            double d = TOWN + 50 + plan.nextDouble() * (EXTENT - TOWN - 80);
-            hillList.add(new Hill((int) (Math.cos(a) * d), (int) (Math.sin(a) * d), 22 + plan.nextInt(16), 14 + plan.nextInt(20)));
+        while (!work.isEmpty() && System.nanoTime() < until) work.poll().run();
+        if (busy && work.isEmpty()) {
+            busy = false;
+            cellsBuilt++;
+            resendLight(ci * CELL - 16, cj * CELL - 16, (ci + 1) * CELL + 16, (cj + 1) * CELL + 16);
+            return true;
         }
-        for (long k : parks) {
-            int bx = (int) (k >> 32), bz = (int) k;
-            hillList.add(new Hill(bx * GRID + GRID / 2, bz * GRID + GRID / 2, 14 + plan.nextInt(8), 7 + plan.nextInt(7)));
-        }
-        Hill tallest = hillList.stream().max(java.util.Comparator.comparingInt(Hill::h)).orElseThrow();
-        // the ground, chunk by chunk
-        for (int cx = Math.floorDiv(-EXTENT, 16); cx <= Math.floorDiv(EXTENT, 16); cx++)
-            for (int cz = Math.floorDiv(-EXTENT, 16); cz <= Math.floorDiv(EXTENT, 16); cz++) {
-                final int x0 = cx * 16, z0 = cz * 16;
-                job(x0 + 8, z0 + 8, 0, () -> ground(x0, z0));
-            }
-        for (Hill h : hillList) job(h.x, h.z, 1, () -> hill(h, h == tallest));
-        // the square, the door, the fountain; the castle overhead
-        job(0, 0, 2, this::fountain);
-        job(0, 0, 2, this::door);
-        job(castleAt.getX(), castleAt.getZ(), 2, () -> castle(castleAt.getX(), castleAt.getY(), castleAt.getZ()));
-        // houses along every street, facing it; the parks' trees
-        for (int bx = -BLOCKS; bx < BLOCKS; bx++)
-            for (int bz = -BLOCKS; bz < BLOCKS; bz++) {
-                int x0 = bx * GRID, z0 = bz * GRID;
-                if (parks.contains(key(bx, bz))) {
-                    for (int t = 0; t < 7; t++) {
-                        int tx = x0 + 8 + plan.nextInt(GRID - 16), tz = z0 + 8 + plan.nextInt(GRID - 16);
-                        job(tx, tz, 3, () -> { if (hillHeight(tx, tz) == 0 && get(tx, GROUND, tz).isAir()) tree(tx, GROUND, tz, 4 + r.nextInt(2)); });
-                    }
-                    continue;
-                }
-                for (int along = 12; along <= GRID - 12; along += 12) {
-                    lot(x0 + along, z0 + ROAD_W + 4, Direction.NORTH);                     // facing the street on the north side of the block
-                    lot(x0 + along, z0 + GRID - ROAD_W - 4, Direction.SOUTH);
-                    lot(x0 + ROAD_W + 4, z0 + along, Direction.WEST);
-                    lot(x0 + GRID - ROAD_W - 4, z0 + along, Direction.EAST);
-                }
-            }
-        // stop signs and siren poles at the crossings; cars and milk vans parked along the kerbs
-        for (int gx = -BLOCKS; gx <= BLOCKS; gx++)
-            for (int gz = -BLOCKS; gz <= BLOCKS; gz++) {
-                int x = gx * GRID, z = gz * GRID;
-                if (Math.max(Math.abs(x), Math.abs(z)) <= SQUARE + 4) continue;
-                BlockPos sirenAt = new BlockPos(x + ROAD_W + 1, GROUND, z + ROAD_W + 1);
-                if ((gx + gz) % 2 == 0) sirens.add(sirenAt);
-                final boolean siren = (gx + gz) % 2 == 0;
-                job(x, z, 4, () -> crossing(x, z, siren));
-            }
-        for (int[] c : new int[][]{{-SQUARE, -SQUARE}, {SQUARE, -SQUARE}, {-SQUARE, SQUARE}, {SQUARE, SQUARE}}) {
-            sirens.add(new BlockPos(c[0], GROUND, c[1]));
-            job(0, 0, 4, () -> siren(c[0], c[1]));
-        }
-        for (int line = -BLOCKS; line <= BLOCKS; line++)
-            for (int seg = -BLOCKS; seg < BLOCKS; seg++) {
-                int l = line * GRID, s0 = seg * GRID;
-                job(l, s0 + GRID / 2, 4, () -> parkAlong(l, s0, Direction.Axis.Z));
-                job(s0 + GRID / 2, l, 4, () -> parkAlong(l, s0, Direction.Axis.X));
-            }
-        jobs.sort(java.util.Comparator.comparingInt(Job::dist).thenComparingInt(Job::phase));
+        return false;
     }
 
-    private static long key(int bx, int bz) {
-        return ((long) bx << 32) | (bz & 0xffffffffL);
-    }
-
-    private boolean isPark(int x, int z) {
-        return parks.contains(key(Math.floorDiv(x, GRID), Math.floorDiv(z, GRID)));
+    /** Builds a whole cell now. */
+    public void buildCell(int i, int j) {
+        startCell(i, j);
+        run(Long.MAX_VALUE / 4);
     }
 
     private void set(int x, int y, int z, BlockState s) {
@@ -225,71 +274,368 @@ public final class Level94Town {
         return level.getBlockState(new BlockPos(x, y, z));
     }
 
-    // ------------------------------------------------------------------ the ground: lawns mown in stripes, the streets, the square
+    /**
+     * Built under chunks players may already have: once the light engine's caught up, send the
+     * chunks again with their light, so nothing's left black on screen.
+     */
+    private void resendLight(int minX, int minZ, int maxX, int maxZ) {
+        var chunks = level.getChunkSource();
+        var light = chunks.getLightEngine();
+        for (int cx = minX >> 4; cx <= maxX >> 4; cx++)
+            for (int cz = minZ >> 4; cz <= maxZ >> 4; cz++) {
+                final int fx = cx, fz = cz;
+                light.waitForPendingTasks(cx, cz).thenRunAsync(() -> {
+                    var pos = new net.minecraft.world.level.ChunkPos(fx, fz);
+                    var players = chunks.chunkMap.getPlayers(pos, false);
+                    var chunk = chunks.getChunkNow(fx, fz);
+                    if (players.isEmpty() || chunk == null) return;
+                    var packet = new net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket(chunk, chunks.getLightEngine(), null, null);
+                    for (var pl : players) pl.connection.send(packet);
+                }, level.getServer());
+            }
+    }
 
+    // ------------------------------------------------------------------ the ground
+
+    private BlockState grass(boolean dark) {
+        return (dark ? GRASS_DARK : GRASS).defaultBlockState();
+    }
+
+    private BlockState grassSlab(boolean dark) {
+        return (dark ? GRASS_DARK_SLAB : GRASS_SLAB).defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+    }
+
+    /** Mown in rings: up the hills by height, on the flat by distance from the cell's hill. */
+    private boolean stripe(int x, int z, int top) {
+        if (top >= GROUND) return ((top - GROUND) / 2) % 2 == 1;
+        int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
+        return ((int) (Math.hypot(x + 0.5 - hillX(i, j), z + 0.5 - hillZ(i, j)) / 3)) % 2 == 1;
+    }
+
+    /** A 16 x 16 piece of ground: lawn, hill, lake, road, kerb, plaza. Only ever at or below the surface, so it never knocks anything down. */
     private void ground(int x0, int z0) {
         for (int x = x0; x < x0 + 16; x++)
             for (int z = z0; z < z0 + 16; z++) {
-                if (Math.abs(x) > EXTENT || Math.abs(z) > EXTENT || hillHeight(x, z) > 0) continue;
-                if (!get(x, GROUND - 1, z).is(GRASS)) continue;                    // something's already built here
-                boolean square = Math.max(Math.abs(x), Math.abs(z)) <= SQUARE;
-                if (square || isSidewalk(x, z)) set(x, GROUND - 1, z, SIDEWALK.defaultBlockState());
-                else if (isRoad(x, z)) set(x, GROUND - 1, z, ROAD.defaultBlockState());
-                else if (Math.floorMod(x, 6) < 3) set(x, GROUND - 1, z, GRASS_DARK.defaultBlockState());
+                BlockState was = get(x, GROUND - 1, z);
+                if (was.is(PATH)) continue;                                     // a path laid from a neighbouring cell
+                double pd = plazaDist(x, z), rd = roadDist(x, z);
+                set(x, GROUND - 3, z, DIRT.defaultBlockState());
+                set(x, GROUND - 2, z, DIRT.defaultBlockState());
+                if (pd <= PLAZA) { set(x, GROUND - 1, z, SIDEWALK.defaultBlockState()); continue; }
+                if (pd <= PLAZA + 1) { set(x, GROUND - 1, z, CURB.defaultBlockState()); continue; }
+                if (rd <= ROAD) {
+                    boolean line = rd < 0.5 && Math.floorMod(roadAlongX(x, z) ? x : z, 8) < 4;
+                    set(x, GROUND - 1, z, (line ? ROAD_LINE : Level94Blocks.ROAD).defaultBlockState());
+                    continue;
+                }
+                if (rd <= ROAD + 1) { set(x, GROUND - 1, z, CURB.defaultBlockState()); continue; }
+                double h = height(x, z);
+                if (h < 0) {                                                    // a lake
+                    int depth = (int) Math.round(-h);
+                    if (depth <= 0) { set(x, GROUND - 1, z, grass(stripe(x, z, GROUND - 1))); continue; }
+                    for (int y = GROUND - 1 - depth - 1; y < GROUND - 1 - depth; y++) set(x, y, z, DIRT.defaultBlockState());
+                    for (int y = GROUND - 1 - depth; y <= GROUND - 1; y++) set(x, y, z, Blocks.WATER.defaultBlockState());
+                    continue;
+                }
+                int hi = (int) Math.floor(h);
+                int top = GROUND - 1 + hi;
+                // a hill is a shell: from a little under its lowest neighbour up to the top
+                int low = hi;
+                for (int[] n : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) low = Math.min(low, (int) Math.floor(Math.max(0, height(x + n[0], z + n[1]))));
+                for (int y = GROUND - 1 + Math.max(0, low - 2); y < top; y++) set(x, y, z, DIRT.defaultBlockState());
+                boolean dark = stripe(x, z, top);
+                set(x, top, z, grass(dark));
+                if (h - hi >= 0.5) set(x, top + 1, z, grassSlab(dark));          // a half step, so the dome's smooth
             }
     }
 
-    // ------------------------------------------------------------------ the hills
+    /** The top of the ground in a column, as built (the block you'd stand on, slab or not). */
+    private int surfaceY(int x, int z) {
+        double h = height(x, z);
+        if (h <= 0) return GROUND - 1;
+        return GROUND - 1 + (int) Math.floor(h);
+    }
 
-    private record Hill(int x, int z, int rad, int h) {}
+    // ------------------------------------------------------------------ what stands on a cell
 
-    private final List<Hill> hillList = new ArrayList<>();
+    private void features(int i, int j) {
+        r = RandomSource.create(hash(i, j, 99));
+        int k = kind(i, j);
+        if (i == 0 && j == 0) plaza();
+        if (k == K_CASTLE) castle(castleX(), GROUND - 1, castleZ());
+        else if (k == K_LAKE) lakeside(i, j);
+        else hilltop(i, j);
+        roadside(i, j);
+    }
 
-    private int hillHeight(int x, int z) {
-        int best = 0;
-        for (Hill h : hillList) {
-            double d = Math.hypot(x - h.x, z - h.z) / h.rad;
-            if (d >= 1) continue;
-            int y = (int) Math.round(h.h * Math.cos(d * Math.PI / 2));            // a smooth round dome
-            best = Math.max(best, y);
+    /** The corner of this cell, the roads along its west and north edges, and the verges beside them. */
+    private void roadside(int i, int j) {
+        int x0 = i * CELL, z0 = j * CELL;
+        int deg = corner(i, j);
+        // the crossing at the cell's north-west corner
+        if (!(i == 0 && j == 0) && deg >= 3) {
+            stop(x0 - ROAD - 2, z0 - ROAD - 2, Direction.NORTH);
+            stop(x0 + ROAD + 2, z0 + ROAD + 2, Direction.SOUTH);
+            if (r.nextInt(3) == 0) siren(x0 + ROAD + 2, z0 - ROAD - 2);
         }
+        // the west edge (runs along z) and the north edge (runs along x)
+        if (vEdge(i, j)) edgeThings(true, i, j);
+        if (hEdge(i, j)) edgeThings(false, i, j);
+        // short runs of picket fence along the verges, and a tree or two on the flat
+        for (int n = 0; n < 2; n++) fenceRun(i, j);
+        for (int n = 0; n < 1 + r.nextInt(2); n++) {
+            int x = x0 + 8 + r.nextInt(CELL - 16), z = z0 + 8 + r.nextInt(CELL - 16);
+            if (flatOpen(x, z, 3)) { tree(x, GROUND, z, 3 + r.nextInt(2), 2); trees++; }
+        }
+    }
+
+    /** How many roads meet at the corner (i*CELL, j*CELL). */
+    private int corner(int i, int j) {
+        return (vEdge(i, j - 1) ? 1 : 0) + (vEdge(i, j) ? 1 : 0) + (hEdge(i - 1, j) ? 1 : 0) + (hEdge(i, j) ? 1 : 0);
+    }
+
+    /** A point on an edge's road, a fraction t of the way along, and its offset to the side. */
+    private int[] onEdge(boolean vertical, int i, int j, double t, int side) {
+        if (vertical) {
+            int z = j * CELL + (int) (t * CELL);
+            return new int[]{(int) Math.floor(vMid(i, j, z)) + side, z};
+        }
+        int x = i * CELL + (int) (t * CELL);
+        return new int[]{x, (int) Math.floor(hMid(i, j, x)) + side};
+    }
+
+    private void edgeThings(boolean vertical, int i, int j) {
+        // the corners at each end: (i, j) at the start; the far end
+        int startDeg = corner(i, j), endDeg = vertical ? corner(i, j + 1) : corner(i + 1, j);
+        Direction along = vertical ? Direction.SOUTH : Direction.EAST;
+        if (endDeg == 1 && startDeg >= 2) {                                    // this road goes nowhere: say so where it starts
+            int[] p = onEdge(vertical, i, j, 0.12, ROAD + 2);
+            if (sign(p[0], p[1], NO_OUTLET_SIGN, along.getOpposite())) { noOutlets++; noOutletSpots.add(new BlockPos(p[0], GROUND, p[1])); }
+        } else if (startDeg == 1 && endDeg >= 2) {
+            int[] p = onEdge(vertical, i, j, 0.88, -(ROAD + 2));
+            if (sign(p[0], p[1], NO_OUTLET_SIGN, along)) { noOutlets++; noOutletSpots.add(new BlockPos(p[0], GROUND, p[1])); }
+        }
+        double a = amp(i, j, vertical ? 1 : 2);
+        if (Math.abs(a) >= 6) {                                                // a bendy one: warn of the curve
+            int[] p = onEdge(vertical, i, j, 0.08, ROAD + 2);
+            if (sign(p[0], p[1], CURVE_SIGN, along.getOpposite())) { curveSigns++; curveSpots.add(new BlockPos(p[0], GROUND, p[1])); }
+            int[] q = onEdge(vertical, i, j, 0.92, -(ROAD + 2));
+            if (sign(q[0], q[1], CURVE_SIGN, along)) curveSigns++;
+        }
+        if (Math.abs(a) <= 3.5 && r.nextInt(3) != 0) {                         // a straight one: someone's parked
+            int[] p = onEdge(vertical, i, j, 0.3 + r.nextDouble() * 0.4, 1);
+            park(p[0], p[1], vertical ? Direction.Axis.Z : Direction.Axis.X);
+        }
+    }
+
+    private boolean sign(int x, int z, Block b, Direction facing) {
+        if (isRoad(x, z) || isCurb(x, z) || height(x, z) != 0 || !get(x, GROUND, z).isAir() || plazaDist(x, z) <= PLAZA + 2) return false;
+        set(x, GROUND, z, b.defaultBlockState().setValue(DecorBlock.FACING, facing));
+        return true;
+    }
+
+    private void stop(int x, int z, Direction facing) {
+        if (sign(x, z, STOP_SIGN, facing)) { stopSigns++; stopSpots.add(new BlockPos(x, GROUND, z)); }
+    }
+
+    private void siren(int x, int z) {
+        if (sign(x, z, SIREN_POLE, Direction.Plane.HORIZONTAL.getRandomDirection(r))) sirens.add(new BlockPos(x, GROUND, z));
+    }
+
+    /** Flat lawn, clear of roads, plaza and anything built, within this radius. */
+    private boolean flatOpen(int x, int z, int rad) {
+        for (int dx = -rad; dx <= rad; dx++)
+            for (int dz = -rad; dz <= rad; dz++) {
+                int qx = x + dx, qz = z + dz;
+                if (height(qx, qz) != 0 || roadDist(qx, qz) <= ROAD + 2 || plazaDist(qx, qz) <= PLAZA + 3 || !get(qx, GROUND, qz).isAir()) return false;
+            }
+        return true;
+    }
+
+    /** A short run of picket fence on the verge, beside one of the cell's roads. */
+    private void fenceRun(int i, int j) {
+        boolean vertical = r.nextBoolean();
+        if (vertical ? !vEdge(i, j) : !hEdge(i, j)) return;
+        int side = (r.nextBoolean() ? 1 : -1) * (ROAD + 3 + r.nextInt(3));
+        int[] p = onEdge(vertical, i, j, 0.2 + r.nextDouble() * 0.5, side);
+        int len = 6 + r.nextInt(6);
+        Direction along = vertical ? Direction.SOUTH : Direction.EAST;
+        BlockState f = PICKET_FENCE.defaultBlockState().setValue(PicketFenceBlock.AXIS, along.getAxis());
+        BlockPos at = new BlockPos(p[0], GROUND, p[1]);
+        for (int k = 0; k < len; k++) {
+            BlockPos q = at.relative(along, k);
+            if (height(q.getX(), q.getZ()) != 0 || roadDist(q.getX(), q.getZ()) <= ROAD + 1 || plazaDist(q.getX(), q.getZ()) <= PLAZA + 2 || !level.getBlockState(q).isAir()) break;
+            set(q, f);
+        }
+        fences++;
+    }
+
+    /** A full-size car or milk van, parked in the lane from (x, z), lengthways along the road. */
+    private void park(int x, int z, Direction.Axis axis) {
+        park(x, z, axis, r.nextInt(5) == 0);
+    }
+
+    private void park(int x, int z, Direction.Axis axis, boolean van) {
+        VehicleBlock b = (VehicleBlock) (van ? MILK_VAN : CARS.get(r.nextInt(CARS.size())));
+        Direction facing = axis == Direction.Axis.Z ? Direction.SOUTH : Direction.EAST;
+        Direction right = facing.getClockWise(), back = facing.getOpposite();
+        for (int shift = -1; shift <= 0; shift++) {
+            BlockPos origin = new BlockPos(x, GROUND, z).relative(right, shift);
+            boolean ok = VehicleBlock.fits(level, origin, facing, b);
+            for (int jj = 0; jj < b.length && ok; jj++)
+                for (int ii = 0; ii < b.width && ok; ii++) {
+                    BlockPos q = origin.relative(right, ii).relative(back, jj);
+                    ok = isRoad(q.getX(), q.getZ());
+                }
+            if (!ok) continue;
+            VehicleBlock.place(level, origin, facing, b, FLAGS);
+            if (van) vans++;
+            else cars++;
+            return;
+        }
+    }
+
+    // ------------------------------------------------------------------ on top of the hill
+
+    private void hilltop(int i, int j) {
+        int hx = (int) Math.floor(hillX(i, j)), hz = (int) Math.floor(hillZ(i, j));
+        double rad = hillRad(i, j);
+        int top = surfaceY(hx, hz);
+        if (top < GROUND + 6) { if (top > GROUND) { tree(hx, top + 1, hz, 4, 3); trees++; } return; }
+        double roll = unit(i, j, 8);
+        if (i == 0 && j == 0) roll = 0;                                         // a house you can see from the plaza
+        if (roll < 0.62) house(i, j, hx, hz, top);
+        else if (roll < 0.76) {
+            pad(hx, hz, 4, top);
+            waterTower(hx, top + 1, hz);
+            towers++;
+            towerSpots.add(new BlockPos(hx, top, hz));
+            sirens.add(new BlockPos(hx, top + 14, hz));
+        } else if (roll < 0.94) {
+            tree(hx, top + 1, hz, 4, 3);
+            trees++;
+        }
+        if (rad >= 31 && roll >= 0.62 && unit(i, j, 9) < 0.55) cellar(hx, hz, toRoad(i, j, hx, hz));
+    }
+
+    /** Levels the hilltop into a yard of this radius, one block below the peak. Returns the yard's ground level. */
+    private int pad(int hx, int hz, int rad, int top) {
+        int y = top - 1;
+        for (int dx = -rad - 1; dx <= rad + 1; dx++)
+            for (int dz = -rad - 1; dz <= rad + 1; dz++) {
+                if (Math.hypot(dx, dz) > rad + 0.5) continue;
+                int x = hx + dx, z = hz + dz;
+                for (int yy = y + 1; yy <= y + 3; yy++) set(x, yy, z, Blocks.AIR.defaultBlockState());
+                set(x, y, z, grass(stripe(x, z, y)));
+                set(x, y - 1, z, DIRT.defaultBlockState());
+                set(x, y - 2, z, DIRT.defaultBlockState());
+            }
+        return y;
+    }
+
+    /** Which way's the nearest road from the hilltop. */
+    private Direction toRoad(int i, int j, int hx, int hz) {
+        Direction best = Direction.SOUTH;
+        double bd = 1e9;
+        double[] dist = {hz - j * CELL, (j + 1) * CELL - hz, hx - i * CELL, (i + 1) * CELL - hx};
+        boolean[] has = {hEdge(i, j), hEdge(i, j + 1), vEdge(i, j), vEdge(i + 1, j)};
+        Direction[] dirs = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
+        for (int k = 0; k < 4; k++) if (has[k] && dist[k] < bd) { bd = dist[k]; best = dirs[k]; }
         return best;
     }
 
-    /** One hill: its dome (just the shell: they're hollow inside), mown in rings; then on top the water tower, a tree or a house; and a cellar in the bigger ones. */
-    private void hill(Hill h, boolean tallest) {
-        for (int x = h.x - h.rad; x <= h.x + h.rad; x++)
-            for (int z = h.z - h.rad; z <= h.z + h.rad; z++) {
-                int hh = hillHeight(x, z);
-                if (hh <= 0) continue;
-                int low = Math.min(Math.min(hillHeight(x + 1, z), hillHeight(x - 1, z)), Math.min(hillHeight(x, z + 1), hillHeight(x, z - 1)));
-                for (int y = Math.max(0, low - 1); y < hh; y++) set(x, GROUND - 1 + y, z, DIRT.defaultBlockState());
-                set(x, GROUND - 1 + hh, z, (hh / 3) % 2 == 0 ? GRASS.defaultBlockState() : GRASS_DARK.defaultBlockState());
+    /**
+     * A little cream house on the hilltop, facing the nearest road: a yard levelled round it, a white
+     * picket fence round the yard (a gap at the front), and a worn path from the gate down the hill
+     * to the road. Now and then one has an odd door inside, in the back of the kitchen.
+     */
+    private void house(int i, int j, int hx, int hz, int top) {
+        Direction face = toRoad(i, j, hx, hz);
+        int y = pad(hx, hz, 7, top) + 1;
+        boolean alongZ = face.getAxis() == Direction.Axis.Z;
+        int wx = alongZ ? 8 : 9, wz = alongZ ? 9 : 8;
+        int x0 = hx - wx / 2, z0 = hz - wz / 2;
+        house(x0, y, z0, wx, wz, face);
+        houseSpots.add(new BlockPos(hx, y, hz));
+        if (unit(i, j, 11) < 0.12) oddDoor(x0, y, z0, wx, wz, face);
+        // the fence round the yard
+        for (int dx = -8; dx <= 8; dx++)
+            for (int dz = -8; dz <= 8; dz++) {
+                double d = Math.hypot(dx, dz);
+                if (d < 6.6 || d > 7.4) continue;
+                int along = face.getStepX() * dx + face.getStepZ() * dz, across = Math.abs(face.getStepZ() * dx - face.getStepX() * dz);
+                if (along > 4 && across <= 1) continue;                         // the gate
+                Direction.Axis ax = Math.abs(dx) > Math.abs(dz) ? Direction.Axis.Z : Direction.Axis.X;
+                if (level.getBlockState(new BlockPos(hx + dx, y, hz + dz)).isAir())
+                    set(hx + dx, y, hz + dz, PICKET_FENCE.defaultBlockState().setValue(PicketFenceBlock.AXIS, ax));
             }
-        int top = GROUND + hillHeight(h.x, h.z);
-        if (tallest) waterTower(h.x, top, h.z);
-        else if (h.h >= 14 && r.nextInt(3) == 0) {
-            int ox = h.x - 4, oz = h.z - 4;
-            for (int x = ox - 1; x <= ox + 10; x++) for (int z = oz - 1; z <= oz + 10; z++) {        // a level pad for it
-                for (int y = top; y < top + 12; y++) set(x, y, z, Blocks.AIR.defaultBlockState());
-                set(x, top - 1, z, GRASS.defaultBlockState());
-                for (int y = GROUND; y < top - 1; y++) if (get(x, y, z).isAir()) set(x, y, z, DIRT.defaultBlockState());
+        // the path down to the road, two wide
+        BlockPos p = new BlockPos(hx, y - 1, hz).relative(face, 5);
+        Direction side = face.getClockWise();
+        for (int k = 0; k < 80; k++) {
+            int x = p.getX(), z = p.getZ();
+            if (roadDist(x, z) <= ROAD + 1 || plazaDist(x, z) <= PLAZA + 1) break;
+            for (int s = 0; s <= 1; s++) {
+                int qx = x + side.getStepX() * s, qz = z + side.getStepZ() * s;
+                if (roadDist(qx, qz) <= ROAD + 1) continue;
+                int sy = Math.hypot(qx - hx, qz - hz) <= 7.5 ? y - 1 : surfaceY(qx, qz);
+                set(qx, sy, qz, PATH.defaultBlockState());
+                BlockState above = get(qx, sy + 1, qz);
+                if (above.is(GRASS_SLAB) || above.is(GRASS_DARK_SLAB)) set(qx, sy + 1, qz, Blocks.AIR.defaultBlockState());
             }
-            house(ox, top, oz, 9, 9, Direction.SOUTH, false);
-        } else tree(h.x + r.nextInt(5) - 2, top, h.z + r.nextInt(5) - 2, 4 + r.nextInt(2));
-        if (h.h >= 14 && h.rad >= 22) cellar(h);
+            p = p.relative(face);
+        }
     }
 
+    /** The odd door back out, in the back wall of the kitchen. */
+    private void oddDoor(int x0, int y, int z0, int wx, int wz, Direction face) {
+        Direction right = face.getClockWise(), back = face.getOpposite();
+        BlockPos origin = switch (face) {
+            case NORTH -> new BlockPos(x0, y, z0);
+            case SOUTH -> new BlockPos(x0 + wx - 1, y, z0 + wz - 1);
+            case WEST -> new BlockPos(x0, y, z0 + wz - 1);
+            default -> new BlockPos(x0 + wx - 1, y, z0);
+        };
+        int W = face.getAxis() == Direction.Axis.Z ? wx : wz, D = face.getAxis() == Direction.Axis.Z ? wz : wx;
+        BlockPos at = origin.relative(right, W - 2).relative(back, D - 2);
+        if (!level.getBlockState(at).isAir()) return;
+        set(at, DOOR.defaultBlockState().setValue(DecorBlock.FACING, face));
+        oddDoors++;
+    }
+
+    /** A water tower: four tall legs, a round white tank with a band round it, a pointed roof. Its speaker plays the tune by day. */
+    private void waterTower(int cx, int y0, int cz) {
+        for (int[] l : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}})
+            for (int y = y0; y < y0 + 11; y++) set(cx + l[0], y, cz + l[1], POST.defaultBlockState());
+        for (int y = y0 + 11; y < y0 + 16; y++)
+            for (int dx = -3; dx <= 3; dx++)
+                for (int dz = -3; dz <= 3; dz++)
+                    if (Math.hypot(dx, dz) <= 3.3) set(cx + dx, y, cz + dz, (y == y0 + 13 ? ROOF_SLATE : TANK).defaultBlockState());
+        for (int k = 0; k < 3; k++)
+            for (int dx = -3; dx <= 3; dx++)
+                for (int dz = -3; dz <= 3; dz++)
+                    if (Math.hypot(dx, dz) <= 2.6 - k) set(cx + dx, y0 + 16 + k, cz + dz, ROOF_SLATE.defaultBlockState());
+        set(cx, y0 + 19, cz, ROOF_SLATE_SLAB.defaultBlockState());
+    }
+
+    /** A lollipop tree: a trunk, then a round ball of leaves. */
+    private void tree(int x, int y, int z, int trunk, int rad) {
+        for (int k = 0; k < trunk; k++) set(x, y + k, z, LOG.defaultBlockState());
+        int cy = y + trunk + rad - 1;
+        for (int dx = -rad; dx <= rad; dx++)
+            for (int dy = -rad; dy <= rad; dy++)
+                for (int dz = -rad; dz <= rad; dz++)
+                    if (dx * dx + dy * dy + dz * dz <= rad * rad + rad) set(x + dx, cy + dy, z + dz, LEAVES.defaultBlockState());
+    }
 
     /**
-     * A root cellar dug into a hill: a timbered tunnel in from the side facing the town, to a plank
-     * room in the hill's heart, lit by hanging lanterns, with barrels, shelves of preserves, a
-     * workbench with tools on it, and a rug.
+     * A root cellar dug into the hill: a timbered tunnel in from the side facing the road, to a
+     * plank room in the hill's heart, lit by hanging lanterns, with barrels, shelves of preserves,
+     * a workbench and a rug.
      */
-    private void cellar(Hill h) {
-        int cx = h.x, cz = h.z, y = GROUND;
+    private void cellar(int cx, int cz, Direction out) {
+        int y = GROUND;
         BlockState planks = Blocks.SPRUCE_PLANKS.defaultBlockState(), log = LOG.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
-        // the room: 9 x 9 outside, 4 high inside
         for (int dx = -4; dx <= 4; dx++)
             for (int dz = -4; dz <= 4; dz++)
                 for (int dy = -1; dy <= 4; dy++) {
@@ -297,12 +643,10 @@ public final class Level94Town {
                     boolean post = Math.abs(dx) == 4 && Math.abs(dz) == 4;
                     set(cx + dx, y + dy, cz + dz, post ? log : shell ? planks : air);
                 }
-        // the tunnel out, toward the town
-        Direction out = Math.abs(cx) > Math.abs(cz) ? (cx > 0 ? Direction.WEST : Direction.EAST) : (cz > 0 ? Direction.NORTH : Direction.SOUTH);
         Direction side = out.getClockWise();
         BlockPos p = new BlockPos(cx, y, cz).relative(out, 4);
         for (int k = 0; k < 60; k++) {
-            boolean outside = hillHeight(p.getX(), p.getZ()) < 3;
+            boolean outside = height(p.getX(), p.getZ()) < 3;
             for (int s2 = -1; s2 <= 1; s2++)
                 for (int dy = -1; dy <= 3; dy++) {
                     BlockPos q = p.relative(side, s2).above(dy);
@@ -311,14 +655,13 @@ public final class Level94Town {
                     set(q, inside ? air : (k % 4 == 0 && s2 != 0 && dy < 3) || (k % 4 == 0 && dy == 2) ? log : planks);
                 }
             if (outside) {
-                set(p.below(), Level94Blocks.SIDEWALK.defaultBlockState());
+                set(p.below(), PATH.defaultBlockState());
                 cellars.add(p.immutable());
                 break;
             }
             if (k % 6 == 3) set(p.above(1), LANTERN.defaultBlockState().setValue(DecorBlock.FACING, out));
             p = p.relative(out);
         }
-        // inside
         Direction in = out.getOpposite();
         BlockPos c = new BlockPos(cx, y, cz);
         for (int dz = -3; dz <= 3; dz += 2) place(c.relative(in, 3).relative(side, dz), r.nextBoolean() ? PRESERVES_SHELF : BARREL, out);
@@ -331,59 +674,38 @@ public final class Level94Town {
         set(c.relative(in, 2).above(3), LANTERN.defaultBlockState().setValue(DecorBlock.FACING, out));
     }
 
-    private void waterTower(int cx, int y0, int cz) {
-        for (int[] l : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}})
-            for (int y = y0; y < y0 + 8; y++) set(cx + l[0], y, cz + l[1], POST.defaultBlockState());
-        for (int y = y0 + 8; y < y0 + 13; y++)
-            for (int dx = -3; dx <= 3; dx++)
-                for (int dz = -3; dz <= 3; dz++)
-                    if (Math.abs(dx) + Math.abs(dz) <= 5) set(cx + dx, y, cz + dz, TANK.defaultBlockState());
-        for (int dx = -2; dx <= 2; dx++)
-            for (int dz = -2; dz <= 2; dz++)
-                if (Math.abs(dx) + Math.abs(dz) <= 3) set(cx + dx, y0 + 13, cz + dz, ROOF_SLATE_SLAB.defaultBlockState());
-        set(cx, y0 + 13, cz, ROOF_SLATE.defaultBlockState());
-        set(cx, y0 + 14, cz, ROOF_SLATE_SLAB.defaultBlockState());
+    // ------------------------------------------------------------------ a lake, with a guardrail along the road beside it
+
+    private void lakeside(int i, int j) {
+        lakes++;
+        lakeSpots.add(new BlockPos((int) hillX(i, j), GROUND - 1, (int) hillZ(i, j)));
+        for (int x = i * CELL - 6; x < (i + 1) * CELL + 6; x++)
+            for (int z = j * CELL - 6; z < (j + 1) * CELL + 6; z++) {
+                if (!isCurb(x, z)) continue;
+                boolean wet = false;
+                for (int dx = -4; dx <= 4 && !wet; dx++)
+                    for (int dz = -4; dz <= 4 && !wet; dz++) wet = height(x + dx, z + dz) <= -1;
+                if (!wet || !get(x, GROUND, z).isAir()) continue;
+                set(x, GROUND, z, GUARDRAIL.defaultBlockState().setValue(PicketFenceBlock.AXIS, roadAlongX(x, z) ? Direction.Axis.X : Direction.Axis.Z));
+            }
     }
 
-    private void tree(int x, int y, int z, int trunk) {
-        for (int k = 0; k < trunk; k++) set(x, y + k, z, LOG.defaultBlockState());
-        int cy = y + trunk + 1;
-        for (int dx = -2; dx <= 2; dx++)
-            for (int dy = -2; dy <= 2; dy++)
-                for (int dz = -2; dz <= 2; dz++)
-                    if (dx * dx + dy * dy + dz * dz <= 6) set(x + dx, cy + dy, z + dz, LEAVES.defaultBlockState());
-    }
+    // ------------------------------------------------------------------ the plaza: fountain, door, billboard
 
-    // ------------------------------------------------------------------ streets
-
-    private boolean isRoad(int x, int z) {
-        if (Math.abs(x) > TOWN + ROAD_W || Math.abs(z) > TOWN + ROAD_W) return false;
-        int mx = Math.floorMod(x + ROAD_W, GRID), mz = Math.floorMod(z + ROAD_W, GRID);
-        return mx <= 2 * ROAD_W || mz <= 2 * ROAD_W;
-    }
-
-    private boolean isSidewalk(int x, int z) {
-        if (isRoad(x, z)) return false;
-        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if (isRoad(x + dx, z + dz)) return true;
-        return false;
-    }
-
-    // ------------------------------------------------------------------ the fountain
-
-    private BlockPos fountain() {
+    private void plaza() {
         int R = 6;
         for (int x = -R; x <= R; x++)
             for (int z = -R; z <= R; z++) {
                 double d = Math.hypot(x, z);
                 if (d > R + 0.5) continue;
                 set(x, GROUND - 1, z, FOUNTAIN_STONE.defaultBlockState());
-                if (d > R - 0.7) set(x, GROUND, z, FOUNTAIN_STONE.defaultBlockState());          // the basin's rim
+                if (d > R - 0.7) set(x, GROUND, z, FOUNTAIN_STONE.defaultBlockState());
                 else set(x, GROUND, z, ALMOND_WATER.defaultBlockState());
             }
-        for (int x = -1; x <= 1; x++)                                           // the pedestal
+        for (int x = -1; x <= 1; x++)
             for (int z = -1; z <= 1; z++)
                 for (int y = GROUND; y <= GROUND + 3; y++) set(x, y, z, FOUNTAIN_STONE.defaultBlockState());
-        for (int x = -3; x <= 3; x++)                                           // the upper bowl, brimming
+        for (int x = -3; x <= 3; x++)
             for (int z = -3; z <= 3; z++) {
                 double d = Math.hypot(x, z);
                 if (d > 3.4 || (Math.abs(x) <= 1 && Math.abs(z) <= 1)) continue;
@@ -392,57 +714,41 @@ public final class Level94Town {
             }
         set(0, GROUND + 4, 0, FOUNTAIN_STONE.defaultBlockState());
         set(0, GROUND + 5, 0, FOUNTAIN_SPOUT.defaultBlockState());
-        for (int[] c : new int[][]{{-9, -9}, {9, -9}, {-9, 9}, {9, 9}}) {        // benches of lawn and trees at the square's corners
-            tree(c[0], GROUND, c[1], 4);
+        // the odd door back out, in a little white arch on the plaza's north-west side
+        Town t = town();
+        BlockPos door = t.door();
+        for (int dx = -2; dx <= 2; dx++)
+            for (int dy = 0; dy <= 3; dy++) set(door.getX() + dx, GROUND + dy, door.getZ() - 1, TRIM.defaultBlockState());
+        for (int dx = -2; dx <= 2; dx++) set(door.getX() + dx, GROUND + 4, door.getZ() - 1, ROOF_RED_SLAB.defaultBlockState());
+        set(door, DOOR.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
+        // siren poles round the plaza
+        for (int[] c : new int[][]{{-10, 10}, {10, 10}, {10, -10}}) {
+            set(c[0], GROUND, c[1], SIREN_POLE.defaultBlockState().setValue(DecorBlock.FACING, Direction.NORTH));
+            sirens.add(new BlockPos(c[0], GROUND, c[1]));
         }
-        return new BlockPos(0, GROUND, 0);
-    }
-
-    /** The odd door back out, in a little white arch on the north side of the square. */
-    private BlockPos door() {
-        int z = -12;
-        for (int x = -2; x <= 2; x++)
-            for (int y = GROUND; y <= GROUND + 3; y++) set(x, y, z - 1, TRIM.defaultBlockState());
-        for (int x = -2; x <= 2; x++) set(x, GROUND + 4, z - 1, ROOF_RED_SLAB.defaultBlockState());
-        BlockPos at = new BlockPos(0, GROUND, z);
-        set(at, DOOR.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
-        return at;
+        // the welcome billboard, beside the road south out of the plaza, facing it
+        int bx = ROAD + 4, bz = PLAZA + 10;
+        for (int dy = 0; dy < 2; dy++) {
+            set(bx, GROUND + dy, bz, POST.defaultBlockState());
+            set(bx, GROUND + dy, bz + 3, POST.defaultBlockState());
+        }
+        BillboardBlock.place(level, new BlockPos(bx, GROUND + 3, bz), Direction.WEST, BILLBOARD, FLAGS);
+        // the milk van's round on the road south
+        park((int) Math.floor(vMid(0, 0, 40)) + 1, 40, Direction.Axis.Z, true);
     }
 
     // ------------------------------------------------------------------ houses
 
-    /** A house lot beside a street: (x, z) on the street-side edge of the lot, the house facing {@code face} (toward the street). */
-    private void lot(int sx, int sz, Direction face) {
-        job(sx, sz, 3, () -> {
-            int w = 9 + r.nextInt(2), d = 9 + r.nextInt(2);
-            Direction back = face.getOpposite();
-            int fx = sx + back.getStepX() * 3, fz = sz + back.getStepZ() * 3;
-            int x0, z0, wx, wz;
-            if (face.getAxis() == Direction.Axis.Z) { wx = w; wz = d; x0 = fx - w / 2; z0 = face == Direction.NORTH ? fz : fz - d + 1; }
-            else { wx = d; wz = w; z0 = fz - w / 2; x0 = face == Direction.WEST ? fx : fx - d + 1; }
-            if (!clearLot(x0 - 1, z0 - 1, x0 + wx, z0 + wz)) return;
-            house(x0, GROUND, z0, wx, wz, face, true);
-        });
-    }
-
-    private boolean clearLot(int x0, int z0, int x1, int z1) {
-        for (int x = x0; x <= x1; x++)
-            for (int z = z0; z <= z1; z++) {
-                if (isRoad(x, z) || isSidewalk(x, z) || Math.max(Math.abs(x), Math.abs(z)) <= SQUARE + 1 || hillHeight(x, z) > 0) return false;
-                if (!get(x, GROUND, z).isAir()) return false;
-            }
-        return true;
-    }
-
     /**
-     * One little house: x0..x0+wx-1, z0..z0+wz-1, on the ground at y. Clapboard walls with white
-     * corner boards, a trim band between the floors, a brick foundation course, windows on both
-     * floors, a door on the {@code face} side (open, with the door swung in), a shingled gable roof,
-     * a chimney, and furniture inside. With {@code yard}, a picket fence and a path out front.
+     * One little house: x0..x0+wx-1, z0..z0+wz-1, on the ground at y. Cream clapboard (now and then
+     * white or butter yellow) with white corner boards, a trim band between the floors, a brick
+     * foundation course, windows on both floors, a door on the {@code face} side (open, the door swung
+     * in), a dark red or brown shingled gable roof, a chimney, and furniture inside.
      */
-    private void house(int x0, int y, int z0, int wx, int wz, Direction face, boolean yard) {
-        BlockState siding = SIDINGS.get(r.nextInt(SIDINGS.size())).defaultBlockState();
-        int ri = r.nextInt(ROOFS.size());
+    private void house(int x0, int y, int z0, int wx, int wz, Direction face) {
+        Block[] sidings = {SIDING_CREAM, SIDING_CREAM, SIDING_CREAM, SIDING_WHITE, SIDING_YELLOW};
+        BlockState siding = sidings[r.nextInt(sidings.length)].defaultBlockState();
+        int ri = r.nextInt(3) == 0 ? 0 : 1;                                     // brown, or (mostly) red
         int x1 = x0 + wx - 1, z1 = z0 + wz - 1, top = y + 7;
         for (int x = x0; x <= x1; x++)
             for (int z = z0; z <= z1; z++) {
@@ -450,26 +756,23 @@ public final class Level94Town {
                 set(x, y - 1, z, edgeX || edgeZ ? BRICK.defaultBlockState() : Blocks.SPRUCE_PLANKS.defaultBlockState());
                 for (int yy = y; yy <= top; yy++) {
                     BlockState s = Blocks.AIR.defaultBlockState();
-                    if (edgeX || edgeZ) {
-                        s = (edgeX && edgeZ) ? TRIM.defaultBlockState() : yy == y + 4 ? TRIM.defaultBlockState() : siding;
-                    } else if (yy == y + 4) s = Blocks.SPRUCE_PLANKS.defaultBlockState();            // the upstairs floor
+                    if (edgeX || edgeZ) s = (edgeX && edgeZ) ? TRIM.defaultBlockState() : yy == y + 4 ? TRIM.defaultBlockState() : siding;
+                    else if (yy == y + 4) s = Blocks.SPRUCE_PLANKS.defaultBlockState();
                     set(x, yy, z, s);
                 }
             }
-        // windows: on every wall, both floors, between the corners
         for (Direction d : Direction.Plane.HORIZONTAL) {
             int len = d.getAxis() == Direction.Axis.Z ? wx : wz;
             for (int k = 2; k < len - 2; k += 2) {
                 int x = d.getAxis() == Direction.Axis.Z ? x0 + k : (d == Direction.EAST ? x1 : x0);
                 int z = d.getAxis() == Direction.Axis.X ? z0 + k : (d == Direction.SOUTH ? z1 : z0);
-                if (d == face && Math.abs(k - len / 2) <= 1) continue;                // leave room for the door
+                if (d == face && Math.abs(k - len / 2) <= 1) continue;
                 set(x, y + 1, z, WINDOW.defaultBlockState());
                 set(x, y + 2, z, WINDOW.defaultBlockState());
                 set(x, y + 5, z, WINDOW.defaultBlockState());
                 set(x, y + 6, z, WINDOW.defaultBlockState());
             }
         }
-        // the front door: an open doorway, the door itself swung in against the wall inside
         int mid = (face.getAxis() == Direction.Axis.Z ? wx : wz) / 2;
         int dx = face.getAxis() == Direction.Axis.Z ? x0 + mid : (face == Direction.EAST ? x1 : x0);
         int dz = face.getAxis() == Direction.Axis.X ? z0 + mid : (face == Direction.SOUTH ? z1 : z0);
@@ -480,68 +783,46 @@ public final class Level94Town {
         BlockPos swing = doorway.relative(face.getOpposite()).relative(face.getClockWise());
         set(swing, HOUSE_DOOR.defaultBlockState());
         set(swing.above(), HOUSE_DOOR_TOP.defaultBlockState());
-        // the gable roof, along the house's longer side
         boolean ridgeX = wx >= wz;
         int span = ridgeX ? wz : wx;
+        Block roof = ROOFS.get(ri), roofSlab = ROOF_SLABS.get(ri), roofStairs = ROOF_STAIRS.get(ri);
         for (int k = 0; k <= span / 2; k++) {
             int ry = top + 1 + k;
             for (int a = (ridgeX ? x0 : z0) - 1; a <= (ridgeX ? x1 : z1) + 1; a++) {
                 int lo = (ridgeX ? z0 : x0) - 1 + k, hi = (ridgeX ? z1 : x1) + 1 - k;
                 if (lo > hi) break;
                 if (lo == hi) {
-                    BlockPos p = ridgeX ? new BlockPos(a, ry, lo) : new BlockPos(lo, ry, a);
-                    set(p, ROOF_SLABS.get(ri).defaultBlockState());
+                    set(ridgeX ? new BlockPos(a, ry, lo) : new BlockPos(lo, ry, a), roofSlab.defaultBlockState());
                     continue;
                 }
                 BlockPos pl = ridgeX ? new BlockPos(a, ry, lo) : new BlockPos(lo, ry, a);
                 BlockPos ph = ridgeX ? new BlockPos(a, ry, hi) : new BlockPos(hi, ry, a);
-                set(pl, ROOF_STAIRS.get(ri).defaultBlockState().setValue(StairBlock.FACING, ridgeX ? Direction.SOUTH : Direction.EAST).setValue(StairBlock.HALF, Half.BOTTOM));
-                set(ph, ROOF_STAIRS.get(ri).defaultBlockState().setValue(StairBlock.FACING, ridgeX ? Direction.NORTH : Direction.WEST).setValue(StairBlock.HALF, Half.BOTTOM));
-                // the gable ends filled in with siding, the rest of the inside under the roof with the roof itself
+                set(pl, roofStairs.defaultBlockState().setValue(StairBlock.FACING, ridgeX ? Direction.SOUTH : Direction.EAST).setValue(StairBlock.HALF, Half.BOTTOM));
+                set(ph, roofStairs.defaultBlockState().setValue(StairBlock.FACING, ridgeX ? Direction.NORTH : Direction.WEST).setValue(StairBlock.HALF, Half.BOTTOM));
                 for (int m = lo + 1; m < hi; m++) {
                     boolean end = a == (ridgeX ? x0 : z0) || a == (ridgeX ? x1 : z1);
-                    BlockPos q = ridgeX ? new BlockPos(a, ry, m) : new BlockPos(m, ry, a);
                     if (a < (ridgeX ? x0 : z0) || a > (ridgeX ? x1 : z1)) continue;
-                    set(q, end ? siding : ROOFS.get(ri).defaultBlockState());
+                    set(ridgeX ? new BlockPos(a, ry, m) : new BlockPos(m, ry, a), end ? siding : roof.defaultBlockState());
                 }
             }
         }
-        // a brick chimney
         int cx = ridgeX ? x1 - 1 : x0 + 1, cz = ridgeX ? z0 + 1 : z1 - 1;
         for (int yy = top + 1; yy <= top + span / 2 + 3; yy++) set(cx, yy, cz, BRICK.defaultBlockState());
         interior(x0, y, z0, wx, wz, face);
-        if (yard) {
-            // a picket fence along the front of the yard, with a gap for the path; the path itself
-            BlockPos out = doorway.relative(face);
-            Direction along = face.getClockWise();
-            BlockPos fenceMid = doorway.relative(face, 3);
-            for (int k = -(Math.max(wx, wz) / 2) - 1; k <= Math.max(wx, wz) / 2 + 1; k++) {
-                BlockPos f = fenceMid.relative(along, k);
-                if (k == 0) continue;
-                if (!get(f.getX(), y, f.getZ()).isAir() || isRoad(f.getX(), f.getZ()) || isSidewalk(f.getX(), f.getZ())) continue;
-                set(f, PICKET_FENCE.defaultBlockState().setValue(PicketFenceBlock.AXIS, along.getAxis()));
-            }
-            for (int k = 1; k <= 4; k++) {
-                BlockPos q = doorway.relative(face, k).below();
-                if (isRoad(q.getX(), q.getZ())) break;
-                set(q, SIDEWALK.defaultBlockState());
-            }
-        }
         houseCount++;
     }
 
     /**
-     * The rooms of a little house. Downstairs, a parlour at the front (a fireplace, an armchair or
-     * sofa, a radio or piano, a rug, a picture and a clock on the walls, a lamp hanging from the
-     * ceiling) and the kitchen at the back (range, sink, hutch, refrigerator, a dinette table),
-     * through a doorway in a plank partition. A ladder in the parlour's back corner goes up through
-     * a hatch to a bedroom at the front (a quilted bed, a nightstand with its lamp, a chest of
-     * drawers) and a bathroom at the back (a clawfoot tub, a pedestal sink, a toilet).
+     * The rooms of a little house. Downstairs, a parlour at the front (a fireplace, an armchair, a
+     * radio or piano, a rug, a picture and a clock, a lamp hanging from the ceiling) and the kitchen at
+     * the back (range, sink, hutch, refrigerator, a dinette table), through a doorway in a plank
+     * partition. A ladder up through a hatch to a bedroom at the front (bed, nightstand, chest of
+     * drawers) and a bathroom at the back (clawfoot tub, pedestal sink, toilet).
      */
     private void interior(int x0, int y, int z0, int wx, int wz, Direction face) {
         int W = face.getAxis() == Direction.Axis.Z ? wx : wz, D = face.getAxis() == Direction.Axis.Z ? wz : wx;
         Direction right = face.getClockWise(), back = face.getOpposite(), left = right.getOpposite();
-        BlockPos origin = switch (face) {                                       // (u, v) = (0, 0): the front wall's left end, from inside
+        BlockPos origin = switch (face) {
             case NORTH -> new BlockPos(x0, y, z0);
             case SOUTH -> new BlockPos(x0 + wx - 1, y, z0 + wz - 1);
             case WEST -> new BlockPos(x0, y, z0 + wz - 1);
@@ -550,19 +831,15 @@ public final class Level94Town {
         java.util.function.BiFunction<Integer, Integer, BlockPos> at = (u, v) -> origin.relative(right, u).relative(back, v);
         int pv = D / 2, mid = W / 2;
         BlockState planks = Blocks.SPRUCE_PLANKS.defaultBlockState();
-        // the partitions, downstairs and up, each with a doorway in the middle
         for (int u = 1; u <= W - 2; u++)
             for (int dy : new int[]{0, 1, 2, 3, 5, 6, 7}) {
                 BlockPos q = at.apply(u, pv).above(dy);
                 boolean door = u == mid && (dy == 0 || dy == 1 || dy == 5 || dy == 6);
                 set(q, door ? Blocks.AIR.defaultBlockState() : planks);
             }
-        java.util.function.Function<Block, BlockState> f = b -> b.defaultBlockState();
-        // the ladder up, in the parlour's back left corner, through a hatch
         BlockPos lad = at.apply(1, pv - 1);
         for (int dy = 0; dy <= 5; dy++)
             set(lad.above(dy), Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, right));
-        // ---- the parlour
         place(at.apply(W - 2, 1), FIREPLACE, left);
         place(at.apply(W - 2, pv - 1), r.nextBoolean() ? PIANO : RADIO, left);
         place(at.apply(1, 1), r.nextBoolean() ? ARMCHAIR : STANDING_LAMP, right);
@@ -570,108 +847,55 @@ public final class Level94Town {
         place(at.apply(mid, Math.max(1, pv - 1)), RUG, face);
         wall(at.apply(1, 1).above(2), left, PICTURE, right);
         wall(at.apply(mid, pv - 1).above(2), back, WALL_CLOCK, face);
-        set(at.apply(mid, Math.max(1, pv / 2)).above(3), f.apply(CEILING_LAMP).setValue(DecorBlock.FACING, face));
-        // ---- the kitchen, along the back wall
+        set(at.apply(mid, Math.max(1, pv / 2)).above(3), CEILING_LAMP.defaultBlockState().setValue(DecorBlock.FACING, face));
         int kv = D - 2;
         Block[] kit = {STOVE, SINK_COUNTER, CUPBOARD, ICEBOX};
         for (int k = 0; k < kit.length && 1 + k <= W - 2; k++) place(at.apply(1 + k, kv), kit[k], face);
         if (kv - 1 > pv) place(at.apply(W - 2, kv - 1), ROUND_TABLE, face);
-        set(at.apply(mid, kv).above(3), f.apply(CEILING_LAMP).setValue(DecorBlock.FACING, face));
-        // ---- upstairs
+        set(at.apply(mid, kv).above(3), CEILING_LAMP.defaultBlockState().setValue(DecorBlock.FACING, face));
         int y2 = 5;
-        place(at.apply(W - 2, 1).above(y2), BED, face);                          // foot to the front, head against the partition
+        place(at.apply(W - 2, 1).above(y2), BED, face);
         place(at.apply(W - 3, pv - 1).above(y2), NIGHTSTAND, face);
         place(at.apply(2, 1).above(y2), DRESSER, back);
         place(at.apply(mid, 1).above(y2), RUG, face);
         wall(at.apply(2, 1).above(y2 + 1), face, PICTURE, back);
-        place(at.apply(1, kv).above(y2), BATHTUB, right);                        // along the back wall
+        place(at.apply(1, kv).above(y2), BATHTUB, right);
         place(at.apply(W - 2, kv).above(y2), TOILET, face);
         place(at.apply(W - 2, pv + 1).above(y2), PEDESTAL_SINK, left);
     }
 
-    /** A piece of furniture, if the spot's free (or just a rug or lamp). */
     private void place(BlockPos p, Block b, Direction facing) {
         BlockState here = level.getBlockState(p);
         if (!here.isAir() && !here.is(RUG)) return;
         set(p, b.defaultBlockState().setValue(DecorBlock.FACING, facing));
     }
 
-    /** Something hung on the wall in direction {@code wallDir} from p (p itself being in the room). */
     private void wall(BlockPos p, Direction wallDir, Block b, Direction facing) {
         if (!level.getBlockState(p).isAir() || level.getBlockState(p.relative(wallDir)).isAir()) return;
         set(p, b.defaultBlockState().setValue(DecorBlock.FACING, facing));
     }
 
-    // ------------------------------------------------------------------ cars, vans, siren poles, stop signs
+    // ------------------------------------------------------------------ the castle on its cone
 
-    /** A crossing: stop signs on two corners, and (every other crossing) a siren pole on another. */
-    private void crossing(int x, int z, boolean siren) {
-        set(x - ROAD_W - 1, GROUND, z - ROAD_W - 1, STOP_SIGN.defaultBlockState().setValue(DecorBlock.FACING, Direction.NORTH));
-        set(x + ROAD_W + 1, GROUND, z - ROAD_W - 1, STOP_SIGN.defaultBlockState().setValue(DecorBlock.FACING, Direction.EAST));
-        if (siren) siren(x + ROAD_W + 1, z + ROAD_W + 1);
-    }
-
-    /** Cars and milk vans parked along both kerbs of one stretch of street, nose to tail with gaps. */
-    private void parkAlong(int line, int s0, Direction.Axis axis) {
-        for (int a = s0 + ROAD_W + 4; a <= s0 + GRID - ROAD_W - 9; a += 7 + r.nextInt(6))
-            for (int side : new int[]{-1, 1}) {
-                if (r.nextInt(3) == 0) continue;
-                int across = line + side * (ROAD_W - 1);                       // the kerb lane, two blocks wide
-                if (axis == Direction.Axis.Z) park(across, a, axis, side);
-                else park(a, across, axis, side);
-            }
-    }
-
-    private void siren(int x, int z) {
-        set(x, GROUND, z, SIREN_POLE.defaultBlockState().setValue(DecorBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r)));
-    }
-
-    /** A full-size car or milk van, parked with its side to the kerb on {@code side}, in the two lanes from (x, z). */
-    private void park(int x, int z, Direction.Axis axis, int side) {
-        if (Math.max(Math.abs(x), Math.abs(z)) <= SQUARE + 4) return;
-        boolean van = r.nextInt(5) == 0;
-        VehicleBlock b = (VehicleBlock) (van ? MILK_VAN : CARS.get(r.nextInt(CARS.size())));
-        Direction facing = axis == Direction.Axis.Z ? (r.nextBoolean() ? Direction.NORTH : Direction.SOUTH) : (r.nextBoolean() ? Direction.EAST : Direction.WEST);
-        // part 0 is the front-left: shift across so the car sits in the two cells (x, x+side) / (z, z+side) whichever way it faces
-        Direction right = facing.getClockWise();
-        for (int shift = -1; shift <= 0; shift++) {
-            BlockPos origin = new BlockPos(x, GROUND, z).relative(right, shift);
-            boolean ok = VehicleBlock.fits(level, origin, facing, b);
-            Direction backDir = facing.getOpposite();
-            for (int j = 0; j < b.length && ok; j++)
-                for (int i = 0; i < b.width && ok; i++) {
-                    BlockPos q = origin.relative(right, i).relative(backDir, j);
-                    ok = isRoad(q.getX(), q.getZ()) && Math.max(Math.abs(q.getX()), Math.abs(q.getZ())) > SQUARE + 2;
-                }
-            if (!ok) continue;
-            VehicleBlock.place(level, origin, facing, b, FLAGS);
-            if (van) vans++;
-            else cars++;
-            return;
-        }
-    }
-
-    // ------------------------------------------------------------------ the floating castle
-
-    /** A white castle on an upside-down cone of mirror, hanging in the sky. Returns the middle of the castle's floor. */
-    private BlockPos castle(int cx, int base, int cz) {
-        int R = 17;
-        // the cone, point down, 34 tall: just its shell
-        for (int k = 0; k <= 34; k++) {
-            int y = base - 34 + k;
-            double rad = R * k / 34.0;
+    /**
+     * A tall cone of mirror (it shows the sky), and on its flat top a white castle with red roofs. A
+     * door at the foot of the cone, on the side toward the plaza, opens into the hollow inside, lit by
+     * lanterns; a rope ladder goes up a shaft in the middle and comes out in the throne room.
+     */
+    private void castle(int cx, int base, int cz) {
+        for (int k = 0; k <= CONE_H; k++) {
+            int y = base + k;
+            double rad = CONE_R - (CONE_R - CONE_TOP_R) * k / (double) CONE_H;
             int ir = (int) Math.ceil(rad);
             for (int dx = -ir; dx <= ir; dx++)
                 for (int dz = -ir; dz <= ir; dz++) {
                     double d = Math.hypot(dx, dz);
-                    if (d <= rad && d > rad - 1.6) set(cx + dx, y, cz + dz, MIRROR.defaultBlockState());
+                    if (k == CONE_H && d <= rad) set(cx + dx, y, cz + dz, GRASS.defaultBlockState());
+                    else if (d <= rad && d > rad - 1.8) set(cx + dx, y, cz + dz, MIRROR.defaultBlockState());
                 }
         }
-        for (int dx = -R; dx <= R; dx++)                                      // the cone's top, a floor of grass
-            for (int dz = -R; dz <= R; dz++)
-                if (Math.hypot(dx, dz) <= R) set(cx + dx, base, cz + dz, GRASS.defaultBlockState());
-        int y = base + 1;
-        // the keep: 11 x 11, 14 high, windows, a hipped red roof
+        int top = base + CONE_H, y = top + 1;
+        // the keep, towers and walls
         box(cx - 5, y - 1, cz - 5, cx + 5, y + 13, cz + 5, CASTLE_WALL.defaultBlockState(), true);
         for (int k = 0; k <= 6; k++)
             for (int dx = -6 + k; dx <= 6 - k; dx++)
@@ -684,7 +908,6 @@ public final class Level94Town {
                 set(cx - 5, y + k, cz + s, CASTLE_WINDOW.defaultBlockState());
                 set(cx + 5, y + k, cz + s, CASTLE_WINDOW.defaultBlockState());
             }
-        // four round towers at the corners, taller, with pointed red roofs
         for (int[] c : new int[][]{{-8, -8}, {8, -8}, {-8, 8}, {8, 8}}) {
             int tx = cx + c[0], tz = cz + c[1], th = 18;
             for (int dy = 0; dy < th; dy++)
@@ -699,43 +922,62 @@ public final class Level94Town {
                         if (Math.hypot(dx, dz) <= rr) set(tx + dx, y + th + k, tz + dz, CASTLE_ROOF.defaultBlockState());
             }
         }
-        // curtain walls between the towers, crenellated
         for (int a = -8; a <= 8; a++)
             for (int[] side : new int[][]{{a, -8}, {a, 8}, {-8, a}, {8, a}}) {
                 for (int dy = 0; dy < 7; dy++) set(cx + side[0], y + dy, cz + side[1], CASTLE_WALL.defaultBlockState());
                 if (Math.floorMod(a, 2) == 0) set(cx + side[0], y + 7, cz + side[1], CASTLE_WALL.defaultBlockState());
             }
         castleRooms(cx, y, cz);
-        // a rope ladder hangs from the rim of the island all the way down to the ground, just off the north street
-        int lx = cx + 4, lz = cz + R;
-        for (int ly = GROUND; ly <= base + 1; ly++) set(lx, ly, lz, ROPE_LADDER.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
-        set(lx, base, lz - 1, GRASS.defaultBlockState());
-        ladderFoot = new BlockPos(lx, GROUND, lz);
-        return new BlockPos(cx, y, cz);
+        // the way up: a door in the cone's foot, on the south (the plaza's) side; a shaft with a rope ladder in the middle
+        int sx = cx + 3, sz = cz + 3;
+        for (int dz = CONE_R + 1; dz >= 3; dz--)
+            for (int dy = 0; dy <= 2; dy++) {
+                int z = cz + dz;
+                if (level.getBlockState(new BlockPos(sx, GROUND + dy, z)).is(MIRROR)) set(sx, GROUND + dy, z, Blocks.AIR.defaultBlockState());
+            }
+        for (int dx = -2; dx <= 2; dx++) set(sx + dx, GROUND + 3, cz + CONE_R - 1, TRIM.defaultBlockState());
+        for (int z = cz + CONE_R + 1; z <= cz + CONE_R + 5; z++) set(sx, GROUND - 1, z, PATH.defaultBlockState());
+        for (int yy = GROUND; yy <= y; yy++) {
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (dx == 0 && dz == 0) continue;
+                    if (yy <= GROUND + 2 && dz == 1 && dx == 0) continue;       // the way in at the bottom, from the south
+                    if (yy >= y - 1) continue;                                   // up into the throne room
+                    set(sx + dx, yy, sz + dz, CASTLE_WALL.defaultBlockState());
+                }
+            set(sx, yy, sz, ROPE_LADDER.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
+        }
+        set(sx, y + 1, sz, ROPE_LADDER.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
+        for (int[] l : new int[][]{{0, 20}, {-12, 10}, {12, 10}, {0, -6}})
+            set(cx + l[0], GROUND + 6, cz + l[1], LANTERN.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
+        for (int[] l : new int[][]{{0, 20}, {-12, 10}, {12, 10}, {0, -6}})
+            for (int yy = GROUND + 7; yy < GROUND + 10; yy++) set(cx + l[0], yy, cz + l[1], POST.defaultBlockState());
     }
 
-
     /**
-     * Inside the castle. A gate in the south curtain wall, a door in the keep's south side. Downstairs
-     * the throne room: a red carpet from the door to a gold throne, suits of armour down both walls,
-     * candelabras, tapestries. A ladder up to the great hall above: a long banquet table, candelabras;
-     * the library along one wall, the armoury (weapon racks, and coffers with things in them) along the other.
+     * Inside the castle, as bright as a funfair. The throne room: a floor checkered blue-and-white and
+     * yellow-and-black, a red carpet from the door to a gold throne with a star set into the floor in
+     * front of it, red-and-yellow striped pillars, suits of armour, candelabras, tapestries. A ladder up
+     * to the great hall: a banquet table, the library along one wall, the armoury along the other.
      */
     private void castleRooms(int cx, int y, int cz) {
-        BlockState air = Blocks.AIR.defaultBlockState(), stone = CASTLE_WALL.defaultBlockState();
+        BlockState air = Blocks.AIR.defaultBlockState();
         for (int dy = 0; dy <= 2; dy++) {
-            set(cx, y + dy, cz + 8, air);                                        // the gate
-            set(cx, y + dy, cz + 5, air);                                        // the keep's door
+            set(cx, y + dy, cz + 8, air);
+            set(cx, y + dy, cz + 5, air);
         }
         for (int dx = -4; dx <= 4; dx++)
             for (int dz = -4; dz <= 4; dz++) {
-                set(cx + dx, y - 1, cz + dz, stone);                             // the throne room's floor
-                set(cx + dx, y + 7, cz + dz, Blocks.SPRUCE_PLANKS.defaultBlockState());   // the great hall's
+                set(cx + dx, y - 1, cz + dz, ((dx + dz) & 1) == 0 ? TILE_BLUE.defaultBlockState() : TILE_YELLOW.defaultBlockState());
+                set(cx + dx, y + 7, cz + dz, Blocks.SPRUCE_PLANKS.defaultBlockState());
             }
-        // ---- the throne room
+        set(cx + 3, y - 1, cz + 3, air);                                        // the shaft's top
         for (int dz = -3; dz <= 4; dz++) set(cx, y, cz + dz, Blocks.CARPET.red().defaultBlockState());
+        set(cx, y, cz - 2, STAR_RUG.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
         place(new BlockPos(cx, y, cz - 4), THRONE, Direction.SOUTH);
-        for (int dz = -2; dz <= 3; dz += 2) {
+        for (int[] pl : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}})
+            for (int dy = 0; dy <= 6; dy++) set(cx + pl[0], y + dy, cz + pl[1], CANDY_PILLAR.defaultBlockState());
+        for (int dz = -2; dz <= 0; dz += 2) {
             place(new BlockPos(cx - 4, y, cz + dz), SUIT_OF_ARMOR, Direction.EAST);
             place(new BlockPos(cx + 4, y, cz + dz), SUIT_OF_ARMOR, Direction.WEST);
         }
@@ -745,21 +987,20 @@ public final class Level94Town {
             wall(new BlockPos(cx + 4, y + 4, cz + dz), Direction.EAST, TAPESTRY, Direction.WEST);
         }
         wall(new BlockPos(cx, y + 4, cz - 4), Direction.NORTH, TAPESTRY, Direction.SOUTH);
-        // the ladder up, in the south-east corner
         for (int dy = 0; dy <= 8; dy++)
-            set(cx + 4, y + dy, cz + 3, Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, Direction.WEST));
-        // ---- the great hall
+            set(cx - 4, y + dy, cz + 3, Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, Direction.EAST));
         int y2 = y + 8;
         place(new BlockPos(cx, y2, cz), BANQUET_TABLE, Direction.NORTH);
         for (int dz : new int[]{-3, 3}) place(new BlockPos(cx, y2, cz + dz), CANDELABRA, Direction.NORTH);
-        for (int dz = -4; dz <= 4; dz++) place(new BlockPos(cx - 4, y2, cz + dz), BOOKSHELF, Direction.EAST);       // the library
-        place(new BlockPos(cx + 4, y2, cz - 4), WEAPON_RACK, Direction.WEST);                                   // the armoury
+        for (int dz = -4; dz <= 2; dz++) place(new BlockPos(cx - 4, y2, cz + dz), BOOKSHELF, Direction.EAST);
+        place(new BlockPos(cx + 4, y2, cz - 4), WEAPON_RACK, Direction.WEST);
         place(new BlockPos(cx + 4, y2, cz - 3), WEAPON_RACK, Direction.WEST);
         place(new BlockPos(cx + 4, y2, cz - 1), COFFER, Direction.WEST);
         place(new BlockPos(cx + 4, y2, cz + 1), COFFER, Direction.WEST);
         place(new BlockPos(cx + 3, y2, cz - 4), SUIT_OF_ARMOR, Direction.SOUTH);
         place(new BlockPos(cx - 2, y2, cz - 4), COFFER, Direction.SOUTH);
         for (int dz : new int[]{-2, 2}) set(new BlockPos(cx + 2, y2 + 4, cz + dz), CEILING_LAMP.defaultBlockState().setValue(DecorBlock.FACING, Direction.NORTH));
+        for (int dz : new int[]{-1, 2}) set(new BlockPos(cx, y + 6, cz + dz), CEILING_LAMP.defaultBlockState().setValue(DecorBlock.FACING, Direction.NORTH));
     }
 
     private void box(int x0, int y0, int z0, int x1, int y1, int z1, BlockState s, boolean hollow) {

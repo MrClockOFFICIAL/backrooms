@@ -72,6 +72,21 @@ public final class Level94Blocks {
     public static final List<Block> FURNITURE = List.of(ARMCHAIR, SOFA, RADIO, ICEBOX, ROUND_TABLE, STANDING_LAMP);
     public static final Block DOOR = register("l94_door", Level94DoorBlock::new, indestructible(MapColor.COLOR_LIGHT_GREEN, SoundType.WOOD).noOcclusion());
 
+    // ---- Motion's hills and roads (tools/make_motion.py)
+    public static final Block GRASS_SLAB = register("l94_grass_slab", SlabBlock::new, indestructible(MapColor.GRASS, SoundType.WOOL));
+    public static final Block GRASS_DARK_SLAB = register("l94_grass_dark_slab", SlabBlock::new, indestructible(MapColor.GRASS, SoundType.WOOL));
+    public static final Block PATH = cube("l94_path", MapColor.DIRT, SoundType.GRAVEL);
+    public static final Block CURB = cube("l94_curb", MapColor.SNOW, SoundType.STONE);
+    public static final Block ROAD_LINE = cube("l94_road_line", MapColor.COLOR_YELLOW, SoundType.STONE);
+    public static final Block GUARDRAIL = register("l94_guardrail", PicketFenceBlock::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block NO_OUTLET_SIGN = register("l94_no_outlet_sign", p -> new DecorBlock(p, 7, 0, 7, 9, 16, 9), indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
+    public static final Block CURVE_SIGN = register("l94_curve_sign", p -> new DecorBlock(p, 7, 0, 7, 9, 16, 9), indestructible(MapColor.SNOW, SoundType.METAL).noOcclusion());
+    public static final Block BILLBOARD = register("l94_billboard", BillboardBlock::new, indestructible(MapColor.COLOR_RED, SoundType.WOOD).noOcclusion());
+    public static final Block TILE_BLUE = cube("l94_tile_blue", MapColor.COLOR_BLUE, SoundType.STONE);
+    public static final Block TILE_YELLOW = cube("l94_tile_yellow", MapColor.COLOR_YELLOW, SoundType.STONE);
+    public static final Block CANDY_PILLAR = cube("l94_candy_pillar", MapColor.COLOR_RED, SoundType.STONE);
+    public static final Block STAR_RUG = ghost("l94_star_rug", 0, 0, 0, 16, 0.6, 16);
+
     // ---- insides: the houses' rooms, the hill cellars, the castle
     public static final Block STOVE = fx("l94_stove", 2, 14), SINK_COUNTER = fx("l94_sink_counter", 0, 14), PIANO = fx("l94_piano", 4, 16),
             BOOKSHELF = fx("l94_bookshelf", 9, 16), BED = fx("l94_bed", 0, 9), BATHTUB = fx("l94_bathtub", 0, 9), PEDESTAL_SINK = fx("l94_pedestal_sink", 5, 13),
@@ -111,7 +126,8 @@ public final class Level94Blocks {
             POST, ALMOND_WATER, FOUNTAIN_SPOUT, PICKET_FENCE, STOP_SIGN, SIREN_POLE, CAR_MAROON, CAR_GREEN, CAR_CREAM, CAR_BLACK, CAR_BLUE, MILK_VAN,
             ARMCHAIR, SOFA, RADIO, ICEBOX, ROUND_TABLE, STANDING_LAMP, DOOR, STOVE, SINK_COUNTER, CUPBOARD, FIREPLACE, PIANO, BOOKSHELF, WALL_CLOCK,
             PICTURE, RUG, CEILING_LAMP, BED, DRESSER, NIGHTSTAND, BATHTUB, PEDESTAL_SINK, TOILET, BARREL, PRESERVES_SHELF, WORKBENCH, LANTERN, THRONE,
-            BANQUET_TABLE, CANDELABRA, TAPESTRY, SUIT_OF_ARMOR, WEAPON_RACK, COFFER, ROPE_LADDER);
+            BANQUET_TABLE, CANDELABRA, TAPESTRY, SUIT_OF_ARMOR, WEAPON_RACK, COFFER, ROPE_LADDER, GRASS_SLAB, GRASS_DARK_SLAB, PATH, CURB, ROAD_LINE,
+            GUARDRAIL, NO_OUTLET_SIGN, CURVE_SIGN, BILLBOARD, TILE_BLUE, TILE_YELLOW, CANDY_PILLAR, STAR_RUG);
 
     private static Block stairs(String name, Block base) {
         return register(name, p -> new BackroomsMod.IndestructibleStairBlock(base.defaultBlockState(), p), indestructible(MapColor.COLOR_BROWN, SoundType.WOOD));

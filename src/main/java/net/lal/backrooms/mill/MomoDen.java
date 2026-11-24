@@ -45,14 +45,17 @@ public final class MomoDen {
 
     /** She comes for them (screaming), and her momolings turn on them too. */
     public static void wake(ServerLevel level, ServerPlayer player, BlockPos chest) {
-        MomoEntity momo = MomoSpawner.spawnMomo(level, player, MomoState.HUNTING, true);
+        // in her first five encounters with someone she only stalks, even here
+        MomoState how = net.lal.backrooms.momo.encounter.EncounterProgression.mayHunt(
+                net.lal.backrooms.momo.encounter.EncounterTracker.get(level).get(player.getUUID())) ? MomoState.HUNTING : MomoState.STALKING;
+        MomoEntity momo = MomoSpawner.spawnMomo(level, player, how, true);
         if (momo == null) {                                        // nowhere hidden: she comes out of the dark at the den
             momo = MomoEntities.MOMO.create(level, EntitySpawnReason.EVENT);
             if (momo != null) {
                 Vec3 at = Vec3.atBottomCenterOf(chest).add(0, 1, 0);
                 momo.snapTo(at.x, at.y, at.z, 0, 0);
                 level.addFreshEntity(momo);
-                momo.begin(player, MomoState.HUNTING);
+                momo.begin(player, how);
             }
         }
         for (MomolingEntity m : level.getEntitiesOfClass(MomolingEntity.class, new AABB(chest).inflate(40)))

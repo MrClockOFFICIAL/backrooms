@@ -33,11 +33,12 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.AABB;
 
 /**
- * The Dreamed Hills (Level 94): a little hand-made town, reached only through the odd mint-green door found (rarely)
- * in Level 0's walls. By day it's safe: no entities at all, and the siren poles play a happy,
- * cartoony tune now and then. At nightfall the music stops for good with one long wail from the
- * poles, and the Animations come out: they wander the dark streets, and if one sees you it comes
- * at you, fast. At sunrise they're gone again.
+ * Motion (Level 94): endless round, mown hills with little houses on top and roads winding between
+ * them, all looking hand-made; reached through the odd mint-green door found (rarely) in Level 0's
+ * walls. By day it's safe: no entities at all, and the siren poles and water towers play a happy,
+ * cartoony tune now and then. At nightfall the music stops for good with one long wail, and the
+ * Animations come out: they wander the dark roads, and if one sees you it comes at you, fast. At
+ * sunrise they're gone again. The land is built a cell at a time around wherever anyone is.
  */
 public final class Level94 {
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level94"));
@@ -53,28 +54,56 @@ public final class Level94 {
     public static volatile boolean noSpawns, noMusic;
 
     private static long nextTune = -1, tuneEnds;
-    /** The town being built, a little every tick, while anyone's there. */
+    /** The land being built, a cell at a time, around wherever anyone is. */
     private static Level94Town building;
     /** Test hook: no building in the background. */
     public static volatile boolean pauseBuilding;
+    /** Cells are built this many cells out from anyone (so about 240 blocks ahead of you). */
+    public static final int BUILD_RADIUS = 2;
 
-    /** The town's builder, picking up where it left off. */
-    static Level94Town builder(ServerLevel L) {
-        if (building == null) {
-            building = new Level94Town(L, L.getSeed() ^ 0x94L);
-            building.skipTo(Data.get(L).progress());
-        }
+    /** The builder. */
+    public static Level94Town builder(ServerLevel L) {
+        if (building == null || building.level() != L) building = new Level94Town(L, L.getSeed() ^ 0x94L);
         return building;
     }
 
-    /** Test hook: builds the rest of the town now. */
-    public static Level94Town finishBuilding(ServerLevel L) {
+    /** Test hook: builds every cell within this many cells of (x, z) now. */
+    public static Level94Town buildAround(ServerLevel L, int x, int z, int radius) {
         Level94Town t = builder(L);
-        t.runAll();
-        Data.get(L).setProgress(t.done());
-        for (BlockPos c : t.cellars) Data.get(L).addCellar(c);
-        t.cellars.clear();
+        Data d = Data.get(L);
+        int ci = Level94Town.cellOf(x), cj = Level94Town.cellOf(z);
+        for (int i = ci - radius; i <= ci + radius; i++)
+            for (int j = cj - radius; j <= cj + radius; j++)
+                if (!d.hasCell(i, j)) {
+                    t.buildCell(i, j);
+                    d.addCell(i, j);
+                }
+        drain(t, d);
         return t;
+    }
+
+    private static void drain(Level94Town t, Data d) {
+        for (BlockPos c : t.cellars) d.addCellar(c);
+        for (BlockPos c : t.sirens) d.addSiren(c);
+        t.cellars.clear();
+        t.sirens.clear();
+    }
+
+    /** The nearest unbuilt cell to anyone, within reach; null if they're all built. */
+    private static int[] nextCell(ServerLevel L, Data d) {
+        int[] best = null;
+        double bd = Double.MAX_VALUE;
+        for (ServerPlayer p : L.players()) {
+            int ci = Level94Town.cellOf(p.getX()), cj = Level94Town.cellOf(p.getZ());
+            for (int i = ci - BUILD_RADIUS; i <= ci + BUILD_RADIUS; i++)
+                for (int j = cj - BUILD_RADIUS; j <= cj + BUILD_RADIUS; j++) {
+                    if (d.hasCell(i, j)) continue;
+                    double dx = (i + 0.5) * Level94Town.CELL - p.getX(), dz = (j + 0.5) * Level94Town.CELL - p.getZ();
+                    double dist = dx * dx + dz * dz;
+                    if (dist < bd) { bd = dist; best = new int[]{i, j}; }
+                }
+        }
+        return best;
     }
     private static Boolean wasNight;
     /** Test hook: how many tunes have started. */
@@ -117,19 +146,23 @@ public final class Level94 {
         Level94Town t = builder(L);
         if (!d.built()) {
             long t0 = System.nanoTime();
-            t.runFirst();                                                       // the square and the streets round it, before you arrive
             d.setBuilt(t.town());
-            d.setProgress(t.done());
-            BackroomsMod.LOGGER.info("The Dreamed Hills (Level 94): built the middle of town in {} ms ({} of {} jobs; the rest goes up while you're there)",
-                    (System.nanoTime() - t0) / 1_000_000, t.done(), t.total());
+            for (int i = -1; i <= 0; i++)                                      // the four cells round the plaza, before you arrive
+                for (int j = -1; j <= 0; j++) {
+                    t.buildCell(i, j);
+                    d.addCell(i, j);
+                }
+            drain(t, d);
+            BackroomsMod.LOGGER.info("Motion (Level 94): built round the plaza in {} ms; the rest goes up around you as you go",
+                    (System.nanoTime() - t0) / 1_000_000);
         }
         BlockPos at = d.spawn();
         L.playSound(null, at, SoundEvents.WOODEN_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 1.2f);
         BackroomsDims.send(player, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180);
         L.playSound(null, at, SoundEvents.WOODEN_DOOR_CLOSE, SoundSource.BLOCKS, 1.0f, 1.2f);
         player.sendOverlayMessage(Component.literal(isNight(L)
-                ? "The Dreamed Hills, under the stars. Everything's very still. Somewhere, something giggles."
-                : "Sunshine, a little town, a fountain. Everything looks hand-made, like a toy. The Dreamed Hills."));
+                ? "Motion, under the stars. Everything's very still. Somewhere, something giggles."
+                : "Sunshine, round green hills, little houses, a fountain. Everything looks hand-made, like a toy. Motion."));
         return true;
     }
 
@@ -164,14 +197,19 @@ public final class Level94 {
         Data d = Data.get(L);
         if (!d.built()) return;
         long now = L.getGameTime();
-        // the rest of the town goes up while you're here, a little at a time
-        if (!pauseBuilding && d.progress() >= 0 && !(building != null && building.finished())) {
+        // the land goes up around you, a cell at a time, a little every tick
+        if (!pauseBuilding) {
             Level94Town t = builder(L);
-            if (!t.finished()) {
-                t.run(12_000_000L);
-                for (BlockPos c : t.cellars) d.addCellar(c);
-                t.cellars.clear();
-                if (now % 20 == 0 || t.finished()) d.setProgress(t.done());
+            if (!t.busy()) {
+                int[] c = nextCell(L, d);
+                if (c != null) t.startCell(c[0], c[1]);
+            }
+            if (t.busy()) {
+                int[] c = t.current();
+                if (t.run(12_000_000L)) {
+                    d.addCell(c[0], c[1]);
+                    drain(t, d);
+                }
             }
         }
         boolean night = isNight(L);
@@ -207,13 +245,16 @@ public final class Level94 {
 
     /** Sunrise: the Animations are gone, all at once, and the town is safe again. */
     private static void dawn(ServerLevel L) {
-        for (AnimationEntity a : L.getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(400))) a.fadeAway();
-        for (ServerPlayer p : L.players()) p.sendOverlayMessage(Component.literal("The sun comes up over the hills. The town is quiet, and safe again."));
+        for (ServerPlayer p : L.players())
+            for (AnimationEntity a : L.getEntitiesOfClass(AnimationEntity.class, p.getBoundingBox().inflate(300))) a.fadeAway();
+        for (ServerPlayer p : L.players()) p.sendOverlayMessage(Component.literal("The sun comes up over the hills. Motion is quiet, and safe again."));
     }
 
     /** Somewhere out of sight, 24-48 blocks from a player, on open ground. */
     public static void spawnAnimations(ServerLevel L) {
-        List<AnimationEntity> all = L.getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(400));
+        List<AnimationEntity> all = new ArrayList<>();
+        for (ServerPlayer p : L.players())
+            for (AnimationEntity a : L.getEntitiesOfClass(AnimationEntity.class, p.getBoundingBox().inflate(200))) if (!all.contains(a)) all.add(a);
         if (all.size() >= MAX_ANIMATIONS) return;
         RandomSource r = L.getRandom();
         for (ServerPlayer p : L.players()) {
@@ -241,7 +282,7 @@ public final class Level94 {
     /** For tests and the curious: the clock and the music's schedule. */
     public static String debug(ServerLevel L) {
         return "clock " + L.getDefaultClockTime() + " night " + isNight(L) + " game " + L.getGameTime() + " nextTune " + nextTune + " wasNight " + wasNight
-                + " built " + Data.get(L).built() + " players " + L.players().size();
+                + " built " + Data.get(L).built() + " cells " + Data.get(L).cellCount() + " players " + L.players().size();
     }
 
     public static void clear() {
@@ -271,22 +312,64 @@ public final class Level94 {
             return L.getDataStorage().computeIfAbsent(TYPE);
         }
 
+        /** Built (as Motion: a world from before the remodel is built afresh, round the plaza). */
         public boolean built() {
-            return entries.contains("built");
+            return entries.contains("built") && entries.contains("motion");
         }
 
         void setBuilt(Level94Town.Town t) {
-            int prog = progress();
             entries.clear();
+            cells = null;
             entries.add("built");
-            entries.add("progress|" + prog);
+            entries.add("motion");
             entries.add(enc("spawn", t.spawn()));
             entries.add(enc("door", t.door()));
             entries.add(enc("fountain", t.fountain()));
             entries.add(enc("castle", t.castle()));
-            for (BlockPos p : t.sirens()) entries.add(enc("siren", p));
             if (t.ladderFoot() != null) entries.add(enc("ladder", t.ladderFoot()));
             setDirty();
+        }
+
+        /** The cells built so far ("cell|i|j"), as a set for quick looking-up. */
+        private java.util.Set<Long> cells;
+
+        private java.util.Set<Long> cells() {
+            if (cells == null) {
+                cells = new java.util.HashSet<>();
+                for (String e : entries)
+                    if (e.startsWith("cell|")) {
+                        String[] s = e.split("\\|");
+                        cells.add(key(Integer.parseInt(s[1]), Integer.parseInt(s[2])));
+                    }
+            }
+            return cells;
+        }
+
+        private static long key(int i, int j) {
+            return ((long) i << 32) | (j & 0xffffffffL);
+        }
+
+        public boolean hasCell(int i, int j) {
+            return cells().contains(key(i, j));
+        }
+
+        public int cellCount() {
+            return cells().size();
+        }
+
+        void addCell(int i, int j) {
+            if (cells().add(key(i, j))) {
+                entries.add("cell|" + i + "|" + j);
+                setDirty();
+            }
+        }
+
+        void addSiren(BlockPos p) {
+            String e = enc("siren", p);
+            if (!entries.contains(e)) {
+                entries.add(e);
+                setDirty();
+            }
         }
 
         private static String enc(String k, BlockPos p) {
@@ -323,16 +406,6 @@ public final class Level94 {
             return s.isEmpty() ? null : s.getFirst();
         }
 
-        public int progress() {
-            for (String e : entries) if (e.startsWith("progress|")) return Integer.parseInt(e.substring(9));
-            return 0;
-        }
-
-        void setProgress(int n) {
-            entries.removeIf(e -> e.startsWith("progress|"));
-            entries.add("progress|" + n);
-            setDirty();
-        }
 
         void addCellar(BlockPos p) {
             String e = enc("cellar", p);
