@@ -524,5 +524,19 @@
  "subtitles.backrooms.worker.drop": "Something clatters down",
  "subtitles.backrooms.worker.step": "Heavy footsteps",
  "entity.backrooms.ouroboros_worker": "Ouroboros Worker",
- "item.backrooms.ouroboros_worker_spawn_egg": "Ouroboros Worker Spawn Egg"
+ "item.backrooms.ouroboros_worker_spawn_egg": "Ouroboros Worker Spawn Egg",
+ "block.backrooms.l1_fabled_floor": "Old Plank Floor",
+ "block.backrooms.l1_beadboard": "Beadboard Wainscot",
+ "block.backrooms.l1_ochre_wall": "Ochre Wall",
+ "block.backrooms.l1_fabled_window": "Frosted Window",
+ "block.backrooms.l1_fabled_post": "Lacquered Post",
+ "block.backrooms.l1_fabled_ceiling": "Old Wooden Ceiling",
+ "block.backrooms.l1_joist": "Ceiling Joist",
+ "block.backrooms.l1_cables": "Coloured Cables",
+ "block.backrooms.l1_neon_pink": "Neon Tube (Pink)",
+ "block.backrooms.l1_neon_cyan": "Neon Tube (Cyan)",
+ "block.backrooms.l1_neon_violet": "Neon Tube (Violet)",
+ "block.backrooms.l1_neon_lime": "Neon Tube (Lime)",
+ "block.backrooms.l1_fabled_door": "Old Glazed Door",
+ "block.backrooms.l1_cardboard": "Cardboard Box"
 }

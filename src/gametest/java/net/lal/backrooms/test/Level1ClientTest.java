@@ -377,6 +377,46 @@ public class Level1ClientTest implements FabricClientGameTest {
             server.runCommand("effect give @p instant_health 1 5 true");
             server.runOnServer(s -> player(s).clearFire());
 
+            // 3e. the Fabled Sector, the rarest: old wood and vermilion, overrun by neon and cables
+            int[] fc = server.computeOnServer(s -> {
+                Level1Builder bb = Level1.builder(L1(s));
+                for (int r = 1; r < 60; r++)
+                    for (int i = -r; i <= r; i++)
+                        for (int j = -r; j <= r; j++)
+                            if ((Math.abs(i) == r || Math.abs(j) == r) && bb.fabled(i * Level1Builder.CELL + 24, j * Level1Builder.CELL + 24)) return new int[]{i, j};
+                return null;
+            });
+            check(fc != null, "no Fabled Sector anywhere near");
+            int fx = fc[0] * Level1Builder.CELL, fz = fc[1] * Level1Builder.CELL, fy = Level1Builder.floorY(1);
+            Level1Builder fb = server.computeOnServer(s -> {
+                // the rarest: fewer cells than the Ouroboros Sector's, over a wide area
+                Level1Builder bb = Level1.builder(L1(s));
+                int fab = 0, our = 0;
+                for (int i = -40; i < 40; i++)
+                    for (int j = -40; j < 40; j++) {
+                        if (bb.fabled(i * Level1Builder.CELL + 24, j * Level1Builder.CELL + 24)) fab++;
+                        if (bb.ouroboros(i * Level1Builder.CELL + 24, j * Level1Builder.CELL + 24)) our++;
+                    }
+                System.out.printf(Locale.ROOT, "[l1-test] in 6400 cells: %d Fabled, %d Ouroboros%n", fab, our);
+                check(fab > 0 && fab < our, "the Fabled Sector isn't the rarest: " + fab + " vs " + our);
+                Level1Builder t = Level1.buildAround(L1(s), fx + 24, fz + 24, 0);
+                System.out.printf(Locale.ROOT, "[l1-test] Fabled Sector at %d %d: %d cells, %d rooms, %d neon tubes, %d glazed doors%n", fx, fz, t.fabledCells, t.fabledRooms,
+                        t.neons, t.fabledDoorSpots.size());
+                check(t.fabledCells >= 1, "no Fabled cell built");
+                check(t.fabledRooms >= 6, "only " + t.fabledRooms + " rooms");
+                check(t.neons >= 20, "only " + t.neons + " neon tubes");
+                check(L1(s).getBlockState(new BlockPos(fx + 20, fy - 1, fz + 20)).is(Level1Blocks.FABLED_FLOOR), "no plank floor");
+                return t;
+            });
+            view(ctx, sp, server, new Vec3(fx + 3.5, fy, fz + 3.5), new Vec3(fx + 30, fy + 1.8, fz + 28), "l1_fabled");
+            view(ctx, sp, server, new Vec3(fx + 44.5, fy, fz + 44.5), new Vec3(fx + 18, fy + 1.8, fz + 20), "l1_fabled_2");
+            BlockPos fdoor = fb.fabledDoorSpots.stream().filter(q -> q.getY() == fy).findFirst().orElse(fb.fabledDoorSpots.getFirst());
+            Direction fdf = server.computeOnServer(s -> L1(s).getBlockState(fdoor).getValue(DecorBlock.FACING));
+            view(ctx, sp, server, Vec3.atBottomCenterOf(fdoor.relative(fdf, 5).relative(fdf.getClockWise(), 2)), Vec3.atCenterOf(fdoor).add(0, 1, 0), "l1_fabled_door");
+            BlockPos fneon = fb.neonSpots.stream().filter(q -> q.getY() == fy + 3).findFirst().orElse(fb.neonSpots.getFirst());
+            Direction fnf = server.computeOnServer(s -> L1(s).getBlockState(fneon).getValue(DecorBlock.FACING));
+            view(ctx, sp, server, Vec3.atBottomCenterOf(fneon.below(3).relative(fnf, 5)), Vec3.atCenterOf(fneon).add(0, -1, 0), "l1_fabled_neon");
+
             // 4. the blackout
             Vec3 bv = new Vec3(-20.5, y0, 9.5), bl = new Vec3(30, y0 + 1.5, 11);
             server.runOnServer(s -> Level1.startBlackout(L1(s), 400));

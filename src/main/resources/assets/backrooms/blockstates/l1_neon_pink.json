@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/l1_neon_pink"
+  },
+  "facing=east": {
+   "model": "backrooms:block/l1_neon_pink",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/l1_neon_pink",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/l1_neon_pink",
+   "y": 270
+  }
+ }
+}

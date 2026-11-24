@@ -43,6 +43,8 @@ public final class Level1Builder {
     private boolean busy;
     private int ci, cj;
     /** What's been built, for tests and the curious. */
+    public int fabledCells, neons, fabledRooms;
+    public final List<BlockPos> neonSpots = new ArrayList<>(), fabledDoorSpots = new ArrayList<>();
     public int gildCells, crates, rooms, panels, gothicCells, gothicColumns, arches, ouroCells, scaffolds, contraptions, cinderWalls;
     public final List<BlockPos> scaffoldSpots = new ArrayList<>(), contraptionSpots = new ArrayList<>();
     public final List<BlockPos> crateSpots = new ArrayList<>(), roomSpots = new ArrayList<>();
@@ -150,7 +152,22 @@ public final class Level1Builder {
         int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
         if (Math.floorDiv(i, 3) == 0 && Math.floorDiv(j, 3) == 0) return false;
         if (gild(x, z) || gothic(x, z)) return false;
-        return unit(i, j, 16) < 0.045;
+        return unit(i, j, 16) < 0.045 && !fabledCell(i, j);
+    }
+
+    /**
+     * The Fabled Sector, the rarest of all: one cell in about seventy, walled off from the rest, where
+     * Level 1 still looks the way it did three hundred years ago (dark wood, ochre walls, vermilion
+     * posts, frosted glass), but strung now with neon tubes and coloured cables.
+     */
+    public boolean fabled(int x, int z) {
+        int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
+        if (Math.floorDiv(i, 3) == 0 && Math.floorDiv(j, 3) == 0) return false;
+        return fabledCell(i, j) && !gild(x, z) && !gothic(x, z);
+    }
+
+    private boolean fabledCell(int i, int j) {
+        return unit(i, j, 17) < 0.014;
     }
 
     /** Where the Gild Sector's panel lights hang. */
@@ -323,6 +340,10 @@ public final class Level1Builder {
             ouroFloor(x0, z0, f);
             return;
         }
+        if (fabled(x0, z0)) {
+            fabledFloor(x0, z0, f);
+            return;
+        }
         int style = pillarStyle(x0, z0), over = overhead(x0, z0);
         BlockState line = Level1Blocks.FLOOR_LINE.defaultBlockState();
         for (int x = x0; x < x0 + CELL; x++)
@@ -483,6 +504,10 @@ public final class Level1Builder {
         }
         if (ouroboros(x0, z0)) {
             ouroClutter(i, j, f);
+            return;
+        }
+        if (fabled(x0, z0)) {
+            fabledClutter(i, j, f);
             return;
         }
         // a wall across the floor on the cell's west edge (a pillar column), now and then, with gaps to get through
@@ -833,5 +858,114 @@ public final class Level1Builder {
                 else if (u < 0.4 && ouroFree(x + 3, y, z + 3, f)) set(x + 3, y, z + 3, Level1Blocks.WORK_LIGHT.defaultBlockState()
                         .setValue(DecorBlock.FACING, Direction.Plane.HORIZONTAL.stream().toList().get((int) (u * 40) % 4)));
             }
+    }
+
+    // ------------------------------------------------------------------ the Fabled Sector
+
+    private void fabledFloor(int x0, int z0, int f) {
+        if (f == 0) fabledCells++;
+        int y = floorY(f), top = y + 4;
+        for (int x = x0; x < x0 + CELL; x++)
+            for (int z = z0; z < z0 + CELL; z++) {
+                int mx = Math.floorMod(x, 8), mz = Math.floorMod(z, ROW);
+                set(x, y - 1, z, Level1Blocks.FABLED_FLOOR.defaultBlockState());
+                set(x, y + 5, z, Level1Blocks.FABLED_CEILING.defaultBlockState());
+                boolean edge = x == x0 || z == z0 || x == x0 + CELL - 1 || z == z0 + CELL - 1;
+                if (edge) {                                                        // walled off from the rest of the level, but for a few doorways
+                    int along = (x == x0 || x == x0 + CELL - 1) ? z - z0 : x - x0;
+                    boolean doorway = along == 12 || along == 13 || along == 34 || along == 35;
+                    for (int dy = 0; dy <= 4; dy++)
+                        set(x, y + dy, z, doorway && dy < 3 ? Blocks.AIR.defaultBlockState() : (dy <= 1 ? Level1Blocks.BEADBOARD : Level1Blocks.OCHRE_WALL).defaultBlockState());
+                    continue;
+                }
+                if (isPillar(x, z)) {
+                    for (int dy = 0; dy <= 4; dy++) set(x, y + dy, z, Level1Blocks.FABLED_POST.defaultBlockState());
+                    continue;
+                }
+                if (isTubeSpot(x, z))
+                    set(x, top, z, Level1Blocks.TUBE.defaultBlockState().setValue(Level1Blocks.Tube.AXIS, Direction.Axis.X).setValue(Level1Blocks.Tube.LIT, !deadTube(x, top, z)));
+                else if (mx == 6)
+                    set(x, top, z, Level1Blocks.CABLES.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.Z));
+                else if (Math.floorMod(z, 3) == 0)
+                    set(x, top, z, Level1Blocks.JOIST.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.X));
+                else if (mz == 10 && Math.floorMod(x, 4) == 1)
+                    set(x, top, z, Level1Blocks.CABLES.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.X));
+            }
+    }
+
+    private void fabledClutter(int i, int j, int f) {
+        int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
+        // rooms: beadboard below, frosted windows above in dark frames; or plain ochre plaster
+        int n = 3 + (int) Math.floorMod(hash(i * 5 + f, j, 70), 3);
+        for (int r = 0; r < n; r++) {
+            long h = hash(i * 7 + f, j * 13 + r, 71);
+            int rw = 7 + (int) Math.floorMod(h, 10), rd = 6 + (int) Math.floorMod(h >> 8, 8);
+            int rx = x0 + 2 + (int) Math.floorMod(h >> 16, CELL - rw - 4), rz = z0 + 2 + (int) Math.floorMod(h >> 24, CELL - rd - 4);
+            boolean clear = true;
+            for (int x = rx - 1; x <= rx + rw && clear; x++)
+                for (int z = rz - 1; z <= rz + rd && clear; z++)
+                    if (isReserved(x, z, f) || !get(x, y, z).isAir() && !get(x, y, z).is(Level1Blocks.FABLED_POST)) clear = false;
+            if (!clear) continue;
+            fabledRooms++;
+            boolean glazed = Math.floorMod(h >> 32, 3) != 0;
+            int doorSide = (int) Math.floorMod(h >> 36, 4);
+            for (int x = rx; x < rx + rw; x++)
+                for (int z = rz; z < rz + rd; z++) {
+                    boolean edge = x == rx || x == rx + rw - 1 || z == rz || z == rz + rd - 1;
+                    if (!edge || get(x, y, z).is(Level1Blocks.FABLED_POST)) continue;
+                    int side = z == rz ? 0 : z == rz + rd - 1 ? 1 : x == rx ? 2 : 3;
+                    int along = side < 2 ? x - rx : z - rz, len = side < 2 ? rw : rd;
+                    boolean corner = (x == rx || x == rx + rw - 1) && (z == rz || z == rz + rd - 1);
+                    boolean door = side == doorSide && along == len / 2 && !corner;
+                    for (int dy = 0; dy <= 4; dy++) {
+                        BlockState b = dy <= 1 ? Level1Blocks.BEADBOARD.defaultBlockState()
+                                : corner || dy == 4 ? Level1Blocks.FABLED_POST.defaultBlockState()
+                                : glazed ? Level1Blocks.FABLED_WINDOW.defaultBlockState() : Level1Blocks.OCHRE_WALL.defaultBlockState();
+                        if (door && dy <= 1) b = Blocks.AIR.defaultBlockState();
+                        set(x, y + dy, z, b);
+                    }
+                    if (door) {
+                        Direction out = side == 0 ? Direction.NORTH : side == 1 ? Direction.SOUTH : side == 2 ? Direction.WEST : Direction.EAST;
+                        set(x, y, z, Level1Blocks.FABLED_DOOR.defaultBlockState().setValue(DecorBlock.FACING, out));
+                        fabledDoorSpots.add(new BlockPos(x, y, z));
+                    }
+                }
+            // neon run along the room's outside, up high: the modern day, overwhelming the old
+            int side = (doorSide + 1) % 4;
+            Block neon = Level1Blocks.NEONS.get((int) Math.floorMod(h >> 40, 4));
+            Direction out = side == 0 ? Direction.NORTH : side == 1 ? Direction.SOUTH : side == 2 ? Direction.WEST : Direction.EAST;
+            int len = side < 2 ? rw : rd;
+            for (int k = 1; k < len - 1; k++) {
+                int x = side < 2 ? rx + k : (side == 2 ? rx : rx + rw - 1), z = side < 2 ? (side == 0 ? rz : rz + rd - 1) : rz + k;
+                BlockPos q = new BlockPos(x, y + 3, z).relative(out);
+                if (!get(q.getX(), q.getY(), q.getZ()).isAir() || isReserved(q.getX(), q.getZ(), f)) continue;
+                set(q.getX(), q.getY(), q.getZ(), neon.defaultBlockState().setValue(DecorBlock.FACING, out));
+                neonSpots.add(q);
+                neons++;
+            }
+        }
+        // neon on the posts, and old cardboard boxes left about
+        for (int x = x0; x < x0 + CELL; x += 8)
+            for (int z = z0; z < z0 + CELL; z++) {
+                if (Math.floorMod(z, ROW) != 1 || !isPillar(x, z)) continue;
+                double u = unit(x, z + f * 23, 72);
+                if (u < 0.5 && get(x, y + 3, z + 1).isAir() && get(x + 1, y + 3, z + 1).isAir() && !isReserved(x, z + 1, f)) {
+                    Block neon = Level1Blocks.NEONS.get((int) (u * 8) % 4);
+                    for (int k = 0; k < 2; k++) {
+                        set(x + k, y + 3, z + 1, neon.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
+                        neonSpots.add(new BlockPos(x + k, y + 3, z + 1));
+                        neons++;
+                    }
+                }
+            }
+        for (int c = 0; c < 4; c++) {
+            long h = hash(i * 11 + f, j * 3 + c, 73);
+            int cx = x0 + 3 + (int) Math.floorMod(h, CELL - 6), cz = z0 + 3 + (int) Math.floorMod(h >> 12, CELL - 6);
+            for (int k = 0; k < 3; k++) {
+                int x = cx + k % 2, z = cz + k / 2;
+                if (get(x, y, z).isAir() && !isReserved(x, z, f) && !isPillar(x, z))
+                    set(x, y, z, Level1Blocks.CARDBOARD.defaultBlockState().setValue(DecorBlock.FACING, Direction.Plane.HORIZONTAL.stream().toList().get((int) Math.floorMod(h >> (20 + k), 4))));
+            }
+        }
     }
 }

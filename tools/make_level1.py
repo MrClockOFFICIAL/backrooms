@@ -674,5 +674,98 @@ for name, title in (("l1_cutter", "Cutting Saw"), ("l1_welder", "Welding Rig")):
     w(R + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"backrooms:block/{name}"}})
     lang[f"block.backrooms.{name}"] = title
 
+# ----------------------------------------------------------------------------- the Fabled Sector: old wood and vermilion, overrun by neon and cables
+
+def planks(r, col, board=8, vertical=False, grooves=0.72):
+    a = fill(col, P)
+    a[..., :3] += grain(r, 14, P)
+    y, x = grid(P)
+    along, across = (y, x) if vertical else (x, y)
+    a[..., :3] *= (0.94 + 0.06 * np.sin(along[..., None] * 0.9 + across[..., None] * 0.13 + r.random() * 6))      # the grain
+    a[(across % board) < 1, :3] *= grooves
+    for k in range(P // board):                                                     # each board a little different
+        a[(across // board) == k, :3] *= 0.9 + 0.2 * r.random()
+    return a
+
+
+tex("l1_fabled_floor", lambda r: planks(r, (92, 70, 52), 4), 80)
+tex("l1_beadboard", lambda r: planks(r, (70, 46, 30), 4, vertical=True, grooves=0.6), 81)
+tex("l1_fabled_ceiling_under", lambda r: planks(r, (54, 40, 30), 8), 82)
+
+
+def ochre(r):
+    a = concrete(r, (196, 160, 70), 8)
+    return a
+
+
+tex("l1_ochre_wall", ochre, 83)
+
+
+def post(r):
+    a = planks(r, (64, 40, 26), 32, vertical=True)
+    y, x = grid(P)
+    a[(y > P * 0.42) & (y < P * 0.58), :3] = (178, 44, 30)                         # a vermilion band
+    a[(y > P * 0.44) & (y < P * 0.46), :3] = (120, 30, 20)
+    return a
+
+
+tex("l1_fabled_post", post, 84)
+
+
+def window(r):
+    a = fill((222, 220, 196), P)
+    a[..., :3] += grain(r, 10, P)
+    a[..., 3] = 205                                                                 # frosted, a little see-through
+    y, x = grid(P)
+    frame = (x < 3) | (x > P - 4) | (y < 3) | (y > P - 4)
+    a[frame, :3] = (52, 36, 24)
+    a[frame, 3] = 255
+    return a
+
+
+tex("l1_fabled_window", window, 85)
+for n, t in (("l1_fabled_floor", "Old Plank Floor"), ("l1_beadboard", "Beadboard Wainscot"), ("l1_ochre_wall", "Ochre Wall"), ("l1_fabled_window", "Frosted Window")):
+    cube_all(n, t)
+w(R + "models/block/l1_fabled_post.json", {"parent": "minecraft:block/cube_column", "textures": {"end": "backrooms:block/l1_fabled_ceiling_under", "side": "backrooms:block/l1_fabled_post"}})
+simple("l1_fabled_post", "Lacquered Post")
+w(R + "models/block/l1_fabled_ceiling.json", {"parent": "minecraft:block/cube_bottom_top", "textures": {
+    "top": "backrooms:block/l1_fabled_floor", "side": "backrooms:block/l1_fabled_ceiling_under", "bottom": "backrooms:block/l1_fabled_ceiling_under"}})
+simple("l1_fabled_ceiling", "Old Wooden Ceiling")
+
+F = Sheet("l1_fabled", grid=8, px=32)
+fwood = F.cell("wood", solid((60, 42, 28), 14, 0.15, felt=0.05))
+fframe = F.cell("frame", solid((48, 32, 22), 10, 0.15))
+fglass = F.cell("glass", lambda f, rng, p: (lambda a: (a.__setitem__((slice(None), slice(None), 3), 210), a)[1])(solid((222, 220, 196), 8, 0.05)(f, rng, p)))
+fbrass = F.cell("brass", solid((190, 150, 70), 16, 0.2))
+NEON = {"pink": (255, 70, 190), "cyan": (60, 235, 255), "violet": (170, 90, 255), "lime": (150, 255, 80)}
+fneon = {k: F.cell("neon_" + k, (lambda col: lambda f, rng, p: fill(col, p))(c)) for k, c in NEON.items()}
+CABLE = {"red": (200, 40, 40), "blue": (40, 90, 220), "yellow": (240, 200, 40), "green": (40, 180, 80), "orange": (240, 120, 30)}
+fcable = {k: F.cell("cable_" + k, solid(c, 8, 0.1)) for k, c in CABLE.items()}
+cardboard = F.cell("cardboard", solid((176, 136, 88), 14, 0.12, felt=0.08))
+tape = F.cell("tape", solid((196, 170, 120), 6, 0.05))
+F.save()
+
+m = model("l1_joist", F, [box((0, 9, 6), (16, 16, 10), fwood)])
+w(R + "blockstates/l1_joist.json", {"variants": {"axis=x": {"model": m}, "axis=z": {"model": m, "y": 90}}})
+w(R + "items/l1_joist.json", {"model": {"type": "minecraft:model", "model": m}})
+lang["block.backrooms.l1_joist"] = "Ceiling Joist"
+# coloured cables, draped along under the ceiling
+els = []
+for k, (col, z0, sag) in enumerate((("red", 2, 3), ("blue", 5, 5), ("yellow", 8, 2), ("green", 11, 4), ("orange", 13.5, 6))):
+    for seg in range(4):
+        h = 15 - sag * (1 - ((seg * 4 + 2 - 8) / 8) ** 2)
+        els.append(box((seg * 4, h, z0), (seg * 4 + 4, h + 1, z0 + 1), fcable[col]))
+m = model("l1_cables", F, els)
+w(R + "blockstates/l1_cables.json", {"variants": {"axis=x": {"model": m}, "axis=z": {"model": m, "y": 90}}})
+w(R + "items/l1_cables.json", {"model": {"type": "minecraft:model", "model": m}})
+lang["block.backrooms.l1_cables"] = "Coloured Cables"
+for k in NEON:
+    facing(f"l1_neon_{k}", f"Neon Tube ({k.title()})", [box((0, 7, 14), (16, 9, 15.5), fneon[k], light=15, shade=False),
+                                                         box((2, 6.5, 15.5), (3, 9.5, 16), fframe), box((13, 6.5, 15.5), (14, 9.5, 16), fframe)])
+facing("l1_fabled_door", "Old Glazed Door", [box((0, 0, 14.5), (16, 15, 16), fwood), box((0, 15, 14.5), (16, 32, 16), {"north": fglass, "south": fglass, "east": fwood, "west": fwood, "up": fwood, "down": fwood}),
+                                             box((0, 15, 14.3), (16, 16, 14.5), fframe), box((7.5, 15, 14.3), (8.5, 32, 14.5), fframe), box((0, 23, 14.3), (16, 24, 14.5), fframe),
+                                             box((12, 14, 13.8), (13.5, 15, 14.5), fbrass)])
+facing("l1_cardboard", "Cardboard Box", [box((2, 0, 3), (14, 10, 13), cardboard), box((2, 10, 7.5), (14, 10.2, 8.5), tape)])
+
 w(R + "lang/en_us.json", lang)
 print("level 1 assets done")

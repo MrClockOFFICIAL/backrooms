@@ -539,6 +539,24 @@ public final class Level1Blocks {
     public static final Block WELDER = register("l1_welder", p -> new Contraption(p, true), indestructible(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion()
             .lightLevel(s -> s.getValue(Contraption.ON) ? 12 : 0));
 
+    // the Fabled Sector
+    public static final Block FABLED_FLOOR = register("l1_fabled_floor", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block BEADBOARD = register("l1_beadboard", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block OCHRE_WALL = cube("l1_ochre_wall", MapColor.COLOR_YELLOW);
+    public static final Block FABLED_WINDOW = register("l1_fabled_window", Block::new, indestructible(MapColor.SAND, SoundType.GLASS).noOcclusion());
+    public static final Block FABLED_POST = register("l1_fabled_post", Block::new, indestructible(MapColor.COLOR_RED, SoundType.WOOD));
+    public static final Block FABLED_CEILING = register("l1_fabled_ceiling", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block JOIST = register("l1_joist", p -> new Overhead(p, 9, 6, 10), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
+    public static final Block CABLES = register("l1_cables", p -> new Overhead(p, 9, 2, 15), indestructible(MapColor.COLOR_RED, SoundType.WOOL).noOcclusion());
+    public static final List<Block> NEONS = List.of(neon("pink"), neon("cyan"), neon("violet"), neon("lime"));
+    public static final Block FABLED_DOOR = register("l1_fabled_door", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
+    public static final Block CARDBOARD = register("l1_cardboard", p -> new DecorBlock(p, 2, 0, 3, 14, 10, 13), indestructible(MapColor.WOOD, SoundType.WOOL).noOcclusion());
+
+    private static Block neon(String colour) {
+        return register("l1_neon_" + colour, p -> new DecorBlock.Ghost(p, 0, 6, 14, 16, 10, 16), indestructible(MapColor.COLOR_PINK, SoundType.GLASS).noOcclusion()
+                .lightLevel(st -> 12).emissiveRendering(st -> true));
+    }
+
     // the Gothic Sector
     public static final Block GOTHIC_CONCRETE = cube("l1_gothic_concrete", MapColor.STONE);
     public static final Block GOTHIC_COLUMN = register("l1_gothic_column", GothicColumn::new, indestructible(MapColor.STONE, SoundType.STONE).noOcclusion());
@@ -554,7 +572,9 @@ public final class Level1Blocks {
             GILD_FLOOR, GILD_FLOOR_PATCH, COLUMN, PARTITIONS.get(0), PARTITIONS.get(1), PARTITIONS.get(2), PARTITIONS.get(3), PARTITIONS.get(4), BEAM, PANEL_LIGHT,
             CRATES.get(0), CRATES.get(1), CRATES.get(2), CRATES.get(3), CRATES.get(4),
             GOTHIC_CONCRETE, GOTHIC_COLUMN, GOTHIC_RIB,
-            INSULATION, PATCHED_WALL, PATCHED_WALL_2, CINDER_BLOCK, CEILING_DARK, INSULATED_DUCT, STRING_LIGHT, SCAFFOLD, DEBRIS, GRILLE, WORK_LIGHT, CUTTER, WELDER);
+            INSULATION, PATCHED_WALL, PATCHED_WALL_2, CINDER_BLOCK, CEILING_DARK, INSULATED_DUCT, STRING_LIGHT, SCAFFOLD, DEBRIS, GRILLE, WORK_LIGHT, CUTTER, WELDER,
+            FABLED_FLOOR, BEADBOARD, OCHRE_WALL, FABLED_WINDOW, FABLED_POST, FABLED_CEILING, JOIST, CABLES, NEONS.get(0), NEONS.get(1), NEONS.get(2), NEONS.get(3),
+            FABLED_DOOR, CARDBOARD);
 
     public static void init() {}
 }
