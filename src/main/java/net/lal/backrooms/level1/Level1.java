@@ -312,7 +312,7 @@ public final class Level1 {
 
     private static void light(ServerLevel L, BlockPos p) {
         BlockState s = L.getBlockState(p);
-        if (s.is(Level1Blocks.TUBE) && !builder(L).deadTube(p.getX(), p.getY(), p.getZ())) L.setBlock(p, s.setValue(Level1Blocks.Tube.LIT, true), Block.UPDATE_CLIENTS);
+        if ((s.is(Level1Blocks.TUBE) || s.is(Level1Blocks.PANEL_LIGHT)) && !builder(L).deadTube(p.getX(), p.getY(), p.getZ())) L.setBlock(p, s.setValue(Level1Blocks.Tube.LIT, true), Block.UPDATE_CLIENTS);
     }
 
     private static void relightPending(ServerLevel L) {
@@ -330,12 +330,12 @@ public final class Level1 {
         int R = 48;
         for (int x = c.getX() - R; x <= c.getX() + R; x++)
             for (int z = c.getZ() - R; z <= c.getZ() + R; z++) {
-                if (!Level1Builder.isTubeSpot(x, z)) continue;
+                if (!Level1Builder.isTubeSpot(x, z) && !Level1Builder.isPanelSpot(x, z)) continue;
                 for (int f = 0; f < Level1Builder.FLOORS; f++) {
                     BlockPos p = new BlockPos(x, Level1Builder.floorY(f) + 4, z);
                     if (!L.isLoaded(p)) continue;
                     BlockState s = L.getBlockState(p);
-                    if (s.is(Level1Blocks.TUBE) && s.getValue(Level1Blocks.Tube.LIT)) {
+                    if ((s.is(Level1Blocks.TUBE) || s.is(Level1Blocks.PANEL_LIGHT)) && s.getValue(Level1Blocks.Tube.LIT)) {
                         L.setBlock(p, s.setValue(Level1Blocks.Tube.LIT, false), Block.UPDATE_CLIENTS);
                         darkened.add(p.asLong());
                     }

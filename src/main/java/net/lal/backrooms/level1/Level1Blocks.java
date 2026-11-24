@@ -241,6 +241,55 @@ public final class Level1Blocks {
         }
     }
 
+    /** A crate, in the Gild Sector's warehouse floors: nailed shut; pry the lid off by hand for what's inside (food and bottles, mostly). Once. */
+    public static class Crate extends Block {
+        public static final BooleanProperty OPENED = BooleanProperty.create("opened");
+        private static final VoxelShape SHAPE = Block.box(0.5, 0, 0.5, 15.5, 15, 15.5);
+
+        public Crate(BlockBehaviour.Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(OPENED, false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(OPENED);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return SHAPE;
+        }
+
+        @Override
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (level instanceof ServerLevel server) {
+                if (state.getValue(OPENED)) {
+                    player.sendOverlayMessage(Component.literal("Nothing in it but straw."));
+                    return InteractionResult.SUCCESS;
+                }
+                server.setBlock(pos, state.setValue(OPENED, true), Block.UPDATE_CLIENTS);
+                server.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 1.0f, 0.8f);
+                List<ItemStack> got = loot(server.getRandom());
+                for (ItemStack s : got) if (!player.getInventory().add(s)) player.spawnAtLocation(server, s);
+                player.sendOverlayMessage(Component.literal(got.isEmpty() ? "You work the lid off. Straw, and nothing else."
+                        : "You work the lid off. Packed in straw: food, and bottles."));
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        public static List<ItemStack> loot(net.minecraft.util.RandomSource r) {
+            List<ItemStack> out = new ArrayList<>();
+            if (r.nextInt(10) < 7) out.add(new ItemStack(SanityItems.CRACKERS, 1 + r.nextInt(3)));
+            if (r.nextInt(10) < 5) out.add(new ItemStack(SanityItems.ALMOND_WATER, 1 + r.nextInt(2)));
+            if (r.nextInt(10) < 4) out.add(new ItemStack(Items.GLASS_BOTTLE, 1 + r.nextInt(3)));
+            if (r.nextInt(10) < 3) out.add(new ItemStack(net.lal.backrooms.mill.MillItems.OLD_BREAD));
+            if (r.nextInt(4) == 0) out.add(new ItemStack(net.lal.backrooms.mill.MillItems.CANNED_PEACHES));
+            if (r.nextInt(10) == 0) out.add(new ItemStack(SanityItems.ALMOND_MILK));
+            return out;
+        }
+    }
+
     /** The steel stairwell door between Level 0 and Level 1: from anywhere else into Level 1; from Level 1, back where you came from. */
     public static class StairDoor extends DecorBlock {
         public StairDoor(BlockBehaviour.Properties p) {
@@ -344,9 +393,25 @@ public final class Level1Blocks {
         return register("l1_car_" + colour, Car::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     }
 
+    // the Gild Sector
+    public static final Block GILD_FLOOR = cube("l1_gild_floor", MapColor.SAND), GILD_FLOOR_PATCH = cube("l1_gild_floor_patch", MapColor.STONE);
+    public static final Block COLUMN = register("l1_column", Block::new, indestructible(MapColor.SAND, SoundType.STONE));
+    public static final List<Block> PARTITIONS = List.of(cube("l1_partition_white", MapColor.SNOW), cube("l1_partition_yellow", MapColor.COLOR_YELLOW),
+            cube("l1_partition_mint", MapColor.COLOR_LIGHT_GREEN), cube("l1_partition_salmon", MapColor.COLOR_ORANGE), cube("l1_partition_sky", MapColor.COLOR_LIGHT_BLUE));
+    public static final Block BEAM = register("l1_beam", p -> new Overhead(p, 7, 3, 13), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block PANEL_LIGHT = register("l1_panel_light", p -> new Tube(p), indestructible(MapColor.SNOW, SoundType.GLASS).noOcclusion()
+            .lightLevel(s -> s.getValue(Tube.LIT) ? 15 : 0).emissiveRendering(s -> s.getValue(Tube.LIT)));
+    public static final List<Block> CRATES = List.of(crate("l1_crate"), crate("l1_crate_red"), crate("l1_crate_blue"), crate("l1_crate_yellow"), crate("l1_crate_green"));
+
+    private static Block crate(String name) {
+        return register(name, Crate::new, indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
+    }
+
     public static final List<Block> ALL = List.of(CONCRETE, WALL, WALL_CRACKED, WALL_CRACK2, CEILING, FLOOR_LINE, CONCRETE_STAIRS, CONCRETE_SLAB, PILLAR,
             PILLAR_PAINTED, PILLAR_LETTERS.get(0), PILLAR_LETTERS.get(1), PILLAR_LETTERS.get(2), PILLAR_LETTERS.get(3), PUDDLE, TUBE, DUCT, SPRINKLER_PIPE,
-            CABLE_TRAY, EXIT_LEFT, EXIT_RIGHT, GLYPH_LEFT, GLYPH_RIGHT, DOOR, STAIR_DOOR, OUTLET, LOCKER, GENERATOR, CAR_RED, CAR_BLUE, CAR_WHITE, CAR_BLACK);
+            CABLE_TRAY, EXIT_LEFT, EXIT_RIGHT, GLYPH_LEFT, GLYPH_RIGHT, DOOR, STAIR_DOOR, OUTLET, LOCKER, GENERATOR, CAR_RED, CAR_BLUE, CAR_WHITE, CAR_BLACK,
+            GILD_FLOOR, GILD_FLOOR_PATCH, COLUMN, PARTITIONS.get(0), PARTITIONS.get(1), PARTITIONS.get(2), PARTITIONS.get(3), PARTITIONS.get(4), BEAM, PANEL_LIGHT,
+            CRATES.get(0), CRATES.get(1), CRATES.get(2), CRATES.get(3), CRATES.get(4));
 
     public static void init() {}
 }

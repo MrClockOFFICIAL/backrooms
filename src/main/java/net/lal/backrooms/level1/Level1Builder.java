@@ -43,6 +43,8 @@ public final class Level1Builder {
     private boolean busy;
     private int ci, cj;
     /** What's been built, for tests and the curious. */
+    public int gildCells, crates, rooms, panels;
+    public final List<BlockPos> crateSpots = new ArrayList<>(), roomSpots = new ArrayList<>();
     public int cellsBuilt, cars, stairwells, ramps, walls, lockers, stairDoors, puddles, outlets, signs;
     public final List<BlockPos> carSpots = new ArrayList<>(), stairDoorSpots = new ArrayList<>(), lockerSpots = new ArrayList<>(),
             rampSpots = new ArrayList<>(), stairwellSpots = new ArrayList<>(), outletSpots = new ArrayList<>();
@@ -105,6 +107,23 @@ public final class Level1Builder {
     /** What runs under the ceiling here: bit 1 ducts, bit 2 sprinkler pipes, bit 4 cable trays. */
     private int overhead(int x, int z) {
         return 1 + regionStyle(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL), 13, 7);
+    }
+
+    /**
+     * The Gild Sector: about one region in five (never the first one) is a warehouse instead of a garage.
+     * Brighter and more colourful: a pale patched floor, slender columns, steel beams, hanging panel
+     * lights everywhere, painted partition walls boxing off rooms, and crates, stacks of them.
+     */
+    public boolean gild(int x, int z) {
+        int ri = Math.floorDiv(Math.floorDiv(x, CELL), 3), rj = Math.floorDiv(Math.floorDiv(z, CELL), 3);
+        if (ri == 0 && rj == 0) return false;
+        return Math.floorMod(hash(ri, rj, 14), 5) == 0;
+    }
+
+    /** Where the Gild Sector's panel lights hang. */
+    public static boolean isPanelSpot(int x, int z) {
+        int mz = Math.floorMod(z, ROW);
+        return Math.floorMod(x, 5) == 2 && (mz == 4 || mz == 8 || mz == 13 || mz == 17);
     }
 
     public static boolean isPillar(int x, int z) {
@@ -259,6 +278,10 @@ public final class Level1Builder {
 
     private void floor(int i, int j, int f) {
         int x0 = i * CELL, z0 = j * CELL, y = floorY(f), top = y + 4;
+        if (gild(x0, z0)) {
+            gildFloor(x0, z0, f);
+            return;
+        }
         int style = pillarStyle(x0, z0), over = overhead(x0, z0);
         BlockState line = Level1Blocks.FLOOR_LINE.defaultBlockState();
         for (int x = x0; x < x0 + CELL; x++)
@@ -413,6 +436,10 @@ public final class Level1Builder {
 
     private void clutter(int i, int j, int f) {
         int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
+        if (gild(x0, z0)) {
+            gildClutter(i, j, f);
+            return;
+        }
         // a wall across the floor on the cell's west edge (a pillar column), now and then, with gaps to get through
         if (unit(i * 4 + f, j, 9) < 0.3) {
             walls++;
@@ -514,5 +541,114 @@ public final class Level1Builder {
         VehicleBlock.place(level, new BlockPos(x, y, z), facing, v, FLAGS);
         carSpots.add(new BlockPos(x, y, z));
         cars++;
+    }
+
+    // ------------------------------------------------------------------ the Gild Sector
+
+    private void gildFloor(int x0, int z0, int f) {
+        if (f == 0) gildCells++;
+        int y = floorY(f), top = y + 4;
+        BlockState floor = Level1Blocks.GILD_FLOOR.defaultBlockState(), patch = Level1Blocks.GILD_FLOOR_PATCH.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        BlockState beamX = Level1Blocks.BEAM.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.X);
+        BlockState beamZ = Level1Blocks.BEAM.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.Z);
+        for (int x = x0; x < x0 + CELL; x++)
+            for (int z = z0; z < z0 + CELL; z++) {
+                int mx = Math.floorMod(x, 8), mz = Math.floorMod(z, ROW);
+                // the floor: pale, in patches where it's been resurfaced
+                set(x, y - 1, z, unit(Math.floorDiv(x, 7), Math.floorDiv(z, 5) * 5 + f, 41) < 0.3 ? patch : floor);
+                if (mx == 0 && mz == 0) {                                          // a slender column
+                    for (int dy = 0; dy <= 4; dy++) set(x, y + dy, z, Level1Blocks.COLUMN.defaultBlockState());
+                    continue;
+                }
+                if (isPanelSpot(x, z)) {
+                    set(x, top, z, Level1Blocks.PANEL_LIGHT.defaultBlockState().setValue(Level1Blocks.Tube.AXIS, Direction.Axis.X)
+                            .setValue(Level1Blocks.Tube.LIT, !deadTube(x, top, z)));
+                    panels++;
+                } else if (mz == 0) set(x, top, z, beamX);                       // the beams over the columns, and across
+                else if (mx == 0) set(x, top, z, beamZ);
+                else if (mz == 10 && Math.floorMod(x, 24) < 18)
+                    set(x, top, z, Level1Blocks.DUCT.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.X));
+                else if (get(x, top, z).getBlock() != Blocks.AIR) set(x, top, z, air);
+            }
+    }
+
+    private BlockState crateState(int x, int y, int z) {
+        double u = unit(x * 13 + y, z, 43);
+        int k = u < 0.5 ? 0 : 1 + (int) ((u - 0.5) * 8);
+        return Level1Blocks.CRATES.get(Math.min(k, 4)).defaultBlockState();
+    }
+
+    private boolean solidFloor(int x, int y, int z) {
+        BlockState b = get(x, y - 1, z);
+        return b.is(Level1Blocks.GILD_FLOOR) || b.is(Level1Blocks.GILD_FLOOR_PATCH) || b.getBlock() instanceof Level1Blocks.Crate;
+    }
+
+    private void gildClutter(int i, int j, int f) {
+        int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
+        // rooms boxed off by painted partitions, with doorways
+        int n = 2 + (int) Math.floorMod(hash(i * 5 + f, j, 44), 3);
+        for (int r = 0; r < n; r++) {
+            long h = hash(i * 7 + f, j * 11 + r, 45);
+            int rw = 8 + (int) Math.floorMod(h, 9), rd = 6 + (int) Math.floorMod(h >> 8, 8);
+            int rx = x0 + 2 + (int) Math.floorMod(h >> 16, CELL - rw - 4), rz = z0 + 2 + (int) Math.floorMod(h >> 24, CELL - rd - 4);
+            boolean clear = true;
+            for (int x = rx - 1; x <= rx + rw && clear; x++)
+                for (int z = rz - 1; z <= rz + rd && clear; z++)
+                    if (isReserved(x, z, f) || !get(x, y, z).isAir() && !get(x, y, z).is(Level1Blocks.COLUMN)) clear = false;
+            if (!clear) continue;
+            rooms++;
+            roomSpots.add(new BlockPos(rx, y, rz));
+            int colour = (int) Math.floorMod(h >> 32, 8);
+            BlockState paint = Level1Blocks.PARTITIONS.get(colour < 4 ? 0 : colour - 3).defaultBlockState();
+            int doors = (int) Math.floorMod(h >> 40, 16) | 1;                     // which sides have a doorway (at least the north)
+            for (int x = rx; x < rx + rw; x++)
+                for (int z = rz; z < rz + rd; z++) {
+                    boolean edge = x == rx || x == rx + rw - 1 || z == rz || z == rz + rd - 1;
+                    if (!edge || get(x, y, z).is(Level1Blocks.COLUMN)) continue;
+                    int side = z == rz ? 0 : z == rz + rd - 1 ? 1 : x == rx ? 2 : 3;
+                    int along = side < 2 ? x - rx : z - rz, len = side < 2 ? rw : rd;
+                    boolean doorway = (doors >> side & 1) != 0 && along >= len / 2 - 1 && along <= len / 2;
+                    for (int dy = 0; dy <= 3; dy++) if (!doorway || dy == 3) set(x, y + dy, z, paint);
+                }
+            // an outlet on its south side, outside, and now and then a sign by the doorway
+            int ox = rx + 2, oz = rz + rd;
+            if (get(ox, y, oz).isAir() && !isReserved(ox, oz, f)) {
+                set(ox, y, oz, Level1Blocks.OUTLET.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
+                outletSpots.add(new BlockPos(ox, y, oz));
+                outlets++;
+            }
+            if (unit(rx, rz + f, 46) < 0.5 && get(rx + rw / 2 + 1, y + 2, rz - 1).isAir()) sign(rx + rw / 2 + 1, y + 2, rz - 1, Direction.NORTH);
+        }
+        // crates: stacks of them, in clusters, in the rooms and out
+        int clusters = 5 + (int) Math.floorMod(hash(i * 3 + f, j, 47), 5);
+        for (int c = 0; c < clusters; c++) {
+            long h = hash(i * 13 + f, j * 17 + c, 48);
+            int cx = x0 + 3 + (int) Math.floorMod(h, CELL - 6), cz = z0 + 3 + (int) Math.floorMod(h >> 12, CELL - 6);
+            int count = 2 + (int) Math.floorMod(h >> 24, 7);
+            for (int k = 0; k < count; k++) {
+                int x = cx + (int) Math.floorMod(h >> (30 + k * 3), 3) - 1, z = cz + (int) Math.floorMod(h >> (31 + k * 2), 3) - 1;
+                if (isReserved(x, z, f) || isPanelColumn(x, z)) continue;
+                for (int dy = 0; dy <= 2; dy++) {
+                    if (!get(x, y + dy, z).isAir()) continue;
+                    if (!solidFloor(x, y + dy, z)) break;
+                    set(x, y + dy, z, crateState(x, y + dy, z));
+                    crateSpots.add(new BlockPos(x, y + dy, z));
+                    crates++;
+                    break;
+                }
+            }
+        }
+        // a few puddles, even here
+        for (int x = x0; x < x0 + CELL; x++)
+            for (int z = z0; z < z0 + CELL; z++)
+                if (!isReserved(x, z, f) && get(x, y, z).isAir() && solidFloor(x, y, z) && !(get(x, y - 1, z).getBlock() instanceof Level1Blocks.Crate)
+                        && blob(x, z, f) > 0.9) {
+                    set(x, y, z, Level1Blocks.PUDDLE.defaultBlockState());
+                    puddles++;
+                }
+    }
+
+    private static boolean isPanelColumn(int x, int z) {
+        return Math.floorMod(x, 8) == 0 && Math.floorMod(z, ROW) == 0;
     }
 }

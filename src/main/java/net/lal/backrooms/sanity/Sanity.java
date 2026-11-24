@@ -93,7 +93,8 @@ public final class Sanity {
             }
             if (s.is(net.lal.backrooms.level1.Level1Blocks.CONCRETE) || s.is(net.lal.backrooms.level1.Level1Blocks.FLOOR_LINE)
                     || s.is(net.lal.backrooms.level1.Level1Blocks.PUDDLE) || s.is(net.lal.backrooms.level1.Level1Blocks.CONCRETE_STAIRS)
-                    || s.is(net.lal.backrooms.level1.Level1Blocks.CONCRETE_SLAB)) return Place.LEVEL1;
+                    || s.is(net.lal.backrooms.level1.Level1Blocks.CONCRETE_SLAB) || s.is(net.lal.backrooms.level1.Level1Blocks.GILD_FLOOR)
+                    || s.is(net.lal.backrooms.level1.Level1Blocks.GILD_FLOOR_PATCH)) return Place.LEVEL1;
             if (dy > 0 && !s.isAir() && s.getFluidState().isEmpty()) break;            // something else underfoot: not here
         }
         return Place.NONE;

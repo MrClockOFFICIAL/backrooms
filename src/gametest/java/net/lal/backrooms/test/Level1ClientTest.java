@@ -161,6 +161,74 @@ public class Level1ClientTest implements FabricClientGameTest {
             for (int i = 0; i < 24; i++)
                 view(ctx, sp, server, new Vec3(-40.5 + i * 1.5, y0, 10.5), new Vec3(0 + i * 1.5 + 20, y0 + 1.6, 10.5), String.format(Locale.ROOT, "l1_walk_%02d", i));
 
+            // 3b. the Gild Sector: a warehouse region, with partition rooms, panel lights, and crates
+            int[] gc = server.computeOnServer(s -> {
+                Level1Builder bb = Level1.builder(L1(s));
+                int[] best = null;
+                for (int r = 1; r < 12 && best == null; r++)
+                    for (int i = -r; i <= r && best == null; i++)
+                        for (int j = -r; j <= r && best == null; j++)
+                            if (bb.gild(i * Level1Builder.CELL + 24, j * Level1Builder.CELL + 24)
+                                    && bb.gild((i - 1) * Level1Builder.CELL + 24, j * Level1Builder.CELL + 24)
+                                    && bb.gild((i + 1) * Level1Builder.CELL + 24, j * Level1Builder.CELL + 24)) best = new int[]{i, j};
+                return best;
+            });
+            check(gc != null, "no Gild Sector anywhere near");
+            int gx = gc[0] * Level1Builder.CELL + 24, gz = gc[1] * Level1Builder.CELL + 24;
+            Level1Builder g = server.computeOnServer(s -> {
+                Level1Builder t = Level1.buildAround(L1(s), gx, gz, 1);
+                System.out.printf(Locale.ROOT, "[l1-test] Gild Sector at %d %d: %d gild cells, %d rooms, %d crates, %d panel lights%n", gx, gz, t.gildCells, t.rooms, t.crates, t.panels);
+                check(t.gildCells >= 3, "only " + t.gildCells + " Gild cells");
+                check(t.rooms >= 6, "only " + t.rooms + " partition rooms");
+                check(t.crates >= 60, "only " + t.crates + " crates");
+                check(t.panels >= 300, "only " + t.panels + " panel lights");
+                return t;
+            });
+            int gy = Level1Builder.floorY(1);
+            view(ctx, sp, server, new Vec3(gx - 20.5, gy, gz + 6.5), new Vec3(gx + 20, gy + 1.5, gz + 2), "l1_gild");
+            view(ctx, sp, server, new Vec3(gx + 0.5, gy, gz - 15.5), new Vec3(gx, gy + 1.5, gz + 20), "l1_gild_2");
+            BlockPos room = server.computeOnServer(s -> {
+                for (BlockPos q : g.roomSpots) if (q.getY() == gy && L1(s).getBlockState(q.offset(1, 0, 0)).getBlock() != net.minecraft.world.level.block.Blocks.AIR) return q;
+                return g.roomSpots.getFirst();
+            });
+            view(ctx, sp, server, new Vec3(room.getX() - 4.5, room.getY(), room.getZ() - 6.5), Vec3.atCenterOf(room.offset(4, 1, 3)), "l1_gild_room");
+            BlockPos crate = server.computeOnServer(s -> {
+                for (BlockPos q : g.crateSpots)
+                    if (q.getY() == Level1Builder.floorY(1) && L1(s).getBlockState(q.above()).getBlock() instanceof Level1Blocks.Crate) return q;
+                return g.crateSpots.getFirst();
+            });
+            view(ctx, sp, server, new Vec3(crate.getX() + 0.5, crate.getY(), crate.getZ() - 4.5), Vec3.atCenterOf(crate).add(0, 0.5, 0), "l1_gild_crates");
+            server.runOnServer(s -> {
+                ServerPlayer p = player(s);
+                p.getInventory().clearContent();
+                int got = 0;
+                for (int k = 0; k < Math.min(8, g.crateSpots.size()); k++) {
+                    BlockPos q = g.crateSpots.get(k);
+                    BlockState cs = L1(s).getBlockState(q);
+                    if (!(cs.getBlock() instanceof Level1Blocks.Crate)) continue;
+                    cs.useWithoutItem(L1(s), p, new BlockHitResult(Vec3.atCenterOf(q), Direction.UP, q, false));
+                    check(L1(s).getBlockState(q).getValue(Level1Blocks.Crate.OPENED), "the crate didn't open");
+                    got++;
+                }
+                int food = p.getInventory().countItem(SanityItems.CRACKERS) + p.getInventory().countItem(SanityItems.ALMOND_WATER)
+                        + p.getInventory().countItem(Items.GLASS_BOTTLE) + p.getInventory().countItem(net.lal.backrooms.mill.MillItems.OLD_BREAD)
+                        + p.getInventory().countItem(net.lal.backrooms.mill.MillItems.CANNED_PEACHES);
+                System.out.printf(Locale.ROOT, "[l1-test] opened %d crates: %d food and bottles%n", got, food);
+                check(got >= 4 && food >= got, "crates gave only " + food + " things from " + got);
+                p.getInventory().clearContent();
+            });
+            view(ctx, sp, server, new Vec3(crate.getX() + 0.5, crate.getY() + 1, crate.getZ() - 3.5), Vec3.atCenterOf(crate).add(0, 0.5, 0), "l1_gild_crates_opened");
+            server.runOnServer(s -> Level1.startBlackout(L1(s), 200));
+            ctx.waitTicks(10);
+            int gl = server.computeOnServer(s -> {
+                int n = 0;
+                for (BlockPos q : BlockPos.betweenClosed(gx - 20, gy + 4, gz - 20, gx + 20, gy + 4, gz + 20))
+                    if (L1(s).getBlockState(q).is(Level1Blocks.PANEL_LIGHT) && L1(s).getBlockState(q).getValue(Level1Blocks.Tube.LIT)) n++;
+                return n;
+            });
+            check(gl == 0, gl + " panel lights still on in a blackout");
+            server.runOnServer(s -> Level1.endBlackout(L1(s)));
+
             // 4. the blackout
             Vec3 bv = new Vec3(-20.5, y0, 9.5), bl = new Vec3(30, y0 + 1.5, 11);
             server.runOnServer(s -> Level1.startBlackout(L1(s), 400));
