@@ -127,17 +127,17 @@ public class Level1ClientTest implements FabricClientGameTest {
                 BlockPos c = b.carSpots.get(k);
                 BlockState st = server.computeOnServer(s -> L1(s).getBlockState(c));
                 Direction f = st.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING);
-                Vec3 eye = Vec3.atBottomCenterOf(c.relative(f, 4).relative(f.getClockWise(), 3));
-                view(ctx, sp, server, eye, Vec3.atCenterOf(c.relative(f.getOpposite(), 1)), "l1_car_" + k);
+                Vec3 eye = Vec3.atBottomCenterOf(c.relative(f.getOpposite(), 9).relative(f.getClockWise(), 3));
+                view(ctx, sp, server, eye, Vec3.atCenterOf(c.relative(f.getOpposite(), 2)), "l1_car_" + k);
             }
             BlockPos swd = sw;
             view(ctx, sp, server, new Vec3(swd.getX() + 2.5, Level1Builder.floorY(1), swd.getZ() - 5.5),
                     new Vec3(swd.getX() + 3.5, Level1Builder.floorY(1) + 1.5, swd.getZ() + 3), "l1_stairwell");
-            view(ctx, sp, server, new Vec3(swd.getX() + 1.5, Level1Builder.floorY(1) + 1, swd.getZ() + 1.5),
-                    new Vec3(swd.getX() + 1.5, Level1Builder.floorY(1) + 3, swd.getZ() + 4), "l1_stairwell_inside");
+            view(ctx, sp, server, new Vec3(swd.getX() + 2.0, Level1Builder.floorY(1) + 3, swd.getZ() + 5.3),
+                    new Vec3(swd.getX() + 5.5, Level1Builder.floorY(1) + 5, swd.getZ() - 1), "l1_stairwell_inside");
             if (!b.rampSpots.isEmpty()) {
                 BlockPos r = b.rampSpots.getFirst();
-                view(ctx, sp, server, new Vec3(r.getX() - 7.5, r.getY(), r.getZ() + 2), new Vec3(r.getX() + 12, r.getY() + 4, r.getZ() + 2), "l1_ramp");
+                view(ctx, sp, server, new Vec3(r.getX() - 0.5, r.getY(), r.getZ() + 2), new Vec3(r.getX() + 12, r.getY() + 4.5, r.getZ() + 2), "l1_ramp");
             }
             if (!b.stairDoorSpots.isEmpty()) {
                 BlockPos d = b.stairDoorSpots.get(1 % b.stairDoorSpots.size());
@@ -148,7 +148,7 @@ public class Level1ClientTest implements FabricClientGameTest {
             view(ctx, sp, server, Vec3.atBottomCenterOf(locker.relative(lf, 3)), Vec3.atCenterOf(locker).add(0, 0.4, 0), "l1_locker");
             BlockPos outlet = b.outletSpots.getFirst();
             Direction of = server.computeOnServer(s -> L1(s).getBlockState(outlet).getValue(DecorBlock.FACING));
-            view(ctx, sp, server, Vec3.atBottomCenterOf(outlet.relative(of, 2)).add(0, -1, 0), Vec3.atCenterOf(outlet), "l1_outlet");
+            view(ctx, sp, server, Vec3.atBottomCenterOf(outlet.relative(of, 2)), Vec3.atCenterOf(outlet), "l1_outlet");
             BlockPos puddle = server.computeOnServer(s -> {
                 for (BlockPos q : BlockPos.betweenClosed(-40, y0, -40, 40, y0, 40))
                     if (L1(s).getBlockState(q).is(Level1Blocks.PUDDLE) && L1(s).getBlockState(q.east()).is(Level1Blocks.PUDDLE)
