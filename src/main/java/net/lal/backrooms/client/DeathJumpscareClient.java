@@ -98,6 +98,7 @@ public final class DeathJumpscareClient {
     private static SoundEvent scream(Entity e, int variant) {
         if (e instanceof BacteriaEntity) return BacteriaSounds.of(BacteriaVariant.values()[Math.floorMod(variant, BacteriaVariant.values().length)]).screech();
         if (e instanceof AnimationEntity) return Level94Sounds.ANIMATION_SHRIEK;
+        if (e instanceof net.lal.backrooms.level1.SmilerEntity) return net.lal.backrooms.level1.Level1Sounds.SMILER_SCREAM;
         if (e instanceof net.lal.backrooms.mill.SlimeWalkerEntity) return BlobSounds.WALKER_DEATH;
         if (e instanceof net.lal.backrooms.mill.SlimeBlobEntity) return BlobSounds.BURST;
         return MomoSounds.ATTACK_SCREAM;
@@ -157,6 +158,7 @@ public final class DeathJumpscareClient {
         if (state instanceof AnimationRenderState a) { a.chasing = true; a.frozen = false; }
         if (state instanceof SlimeWalkerRenderState w) w.attack = 1;
         if (state instanceof BlobRenderState bl) bl.grown = 1;
+        if (state instanceof net.lal.backrooms.level1.client.SmilerRenderState sm) sm.chasing = true;
         Quaternionf tilt = new Quaternionf().rotateX((float) Math.toRadians(16 + (rnd.nextFloat() - 0.5f) * 4 * (1 - hold)));   // from below: it looms over you
         Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI).mul(tilt).rotateZ((float) Math.toRadians((rnd.nextFloat() - 0.5f) * 5));
         Vector3f at = new Vector3f(0, focus, 0);

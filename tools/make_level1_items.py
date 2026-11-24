@@ -111,3 +111,103 @@ lang = json.load(open(L))
 lang.update({"item.backrooms.scrap_alloy": "Scrap Alloy", "item.backrooms.alloy_pipe": "Alloy Pipe", "item.backrooms.crowbar": "Crowbar",
              "item.backrooms.puddle_water": "Puddle Water", "effect.backrooms.hydrolitis": "Hydrolitis"})
 w(L, lang)
+
+
+def thermometer():
+    S = Sheet("thermometer_3d", frames=8, frametime=4)
+    body = S.cell("body", solid((226, 226, 220), 8))
+    grey_ = S.cell("grey", solid((70, 72, 78), 8))
+
+    def lcd(f, rng):
+        a = fill((150, 176, 140))
+        y, x = grid()
+        a[(np.abs(y - 8) < 3) & ((x + f) % 5 < 3) & (x > 2) & (x < 13), :3] = (40, 50, 40)     # the digits, refreshing
+        return a
+    screen = S.cell("lcd", lcd)
+    probe = S.cell("probe", solid((200, 204, 210), 12, 0.25))
+    S.save()
+    el = [box((6, 4, 7), (10, 13, 9), {"north": screen, "south": body, "east": body, "west": body, "up": body, "down": body}),
+          box((6, 4, 6.8), (10, 6, 7), grey_), box((7.5, 0, 7.5), (8.5, 4, 8.5), probe), box((7, 13, 7.5), (9, 14, 8.5), grey_)]
+    item_def("thermometer", model("thermometer", S, el, display(14, 4, "stick")))
+
+
+def key_fob():
+    S = Sheet("key_fob_3d", frames=8, frametime=3)
+    blk = S.cell("black", solid((28, 28, 30), 6))
+
+    def led(f, rng):
+        return fill((255, 60, 40) if f < 2 else (90, 20, 16))
+    led_ = S.cell("led", led)
+    btn = S.cell("button", solid((120, 122, 128), 8))
+    ring = S.cell("ring", solid((200, 204, 210), 14, 0.25))
+    S.save()
+    el = [box((5, 0, 6), (11, 2, 12), blk), box((6, 2, 7), (8, 2.4, 9), btn), box((8.5, 2, 7), (10.5, 2.4, 9), btn), box((7.5, 2, 10), (8.5, 2.4, 11), led_, light=8),
+          box((7, 0.5, 12), (9, 1.5, 15), ring)]
+    item_def("key_fob", model("key_fob", S, el, display(3, 9, "flat")))
+
+
+def glow_stick():
+    S = Sheet("glow_stick_3d", frames=12, frametime=3)
+    tube = S.cell("tube", glass((150, 220, 150), 160))
+
+    def glow(f, rng):
+        b = 0.8 + 0.2 * math.sin(f / 12 * 2 * math.pi)
+        return fill((120 * b, 255 * b, 110 * b))
+    lit = S.cell("glow", glow)
+    cap = S.cell("cap", solid((40, 40, 44), 6))
+    S.save()
+    for name, core in (("glow_stick", None), ("glow_stick_lit", lit)):
+        el = [box((7, 1, 7), (9, 14, 9), tube), box((7, 14, 7), (9, 15, 9), cap), box((7.4, 15, 7.9), (8.6, 16, 8.1), cap)]
+        if core:
+            el.append(box((7.3, 1.2, 7.3), (8.7, 13.8, 8.7), core, light=15, shade=False))
+        item_def(name, model(name, S, el, display(16, 2, "stick")))
+
+
+def pocket_fan():
+    S = Sheet("pocket_fan_3d", frames=8, frametime=1)
+    shell = S.cell("shell", solid((60, 150, 200), 10))
+    def grille_tex(f, rng):
+        y, x = grid()
+        a = fill((0, 0, 0), 0)
+        a[((np.hypot(x - 7.5, y - 7.5) % 3) < 0.8) | (np.abs(x - 7.5) < 0.6)] = [60, 62, 66, 255]
+        return a
+    grille_ = S.cell("grille", grille_tex)
+
+    def blades(spin):
+        def d(f, rng):
+            y, x = grid()
+            a = fill((240, 240, 236), 0)
+            ang = np.arctan2(y - 7.5, x - 7.5) + (f * 0.8 if spin else 0)
+            r = np.hypot(x - 7.5, y - 7.5)
+            if spin:
+                a[(r < 7), :3] = (230, 230, 226)
+                a[(r < 7), 3] = 120                                               # a blur
+            else:
+                m = ((np.sin(ang * 3) > 0.3) & (r < 7)) | (r < 1.5)
+                a[m, :3] = (236, 236, 232)
+                a[m, 3] = 255
+            return a
+        return d
+    still = S.cell("still", blades(False))
+    blur = S.cell("blur", blades(True))
+    handle = S.cell("handle", solid((40, 110, 160), 8))
+    S.save()
+    mods = []
+    for on in (False, True):
+        b = blur if on else still
+        el = [box((7, 0, 7), (9, 7, 9), handle), box((4, 7, 7.5), (12, 15, 8.5), {"north": b, "south": b}),
+              box((3.5, 6.5, 7), (12.5, 15.5, 7.4), {"north": grille_}), box((3.5, 6.5, 8.6), (12.5, 15.5, 9), {"south": grille_}),
+              box((3.5, 6.5, 7), (4, 15.5, 9), shell), box((12, 6.5, 7), (12.5, 15.5, 9), shell), box((4, 15, 7), (12, 15.5, 9), shell), box((4, 6.5, 7), (12, 7, 9), shell)]
+        mods.append(model("pocket_fan" + ("_on" if on else ""), S, el, display(16, 9, "stick")))
+    w(DEF + "pocket_fan.json", {"model": {"type": "minecraft:condition", "property": "minecraft:custom_model_data", "index": 0,
+                                          "on_true": mods[1], "on_false": mods[0]}})
+
+
+for fn in (thermometer, key_fob, glow_stick, pocket_fan):
+    fn()
+    print("made", fn.__name__)
+L2 = R + "lang/en_us.json"
+lang2 = json.load(open(L2))
+lang2.update({"item.backrooms.thermometer": "Thermometer", "item.backrooms.key_fob": "Key Fob", "item.backrooms.glow_stick": "Glow Stick",
+              "item.backrooms.glow_stick_lit": "Glow Stick (Lit)", "item.backrooms.pocket_fan": "Pocket Fan"})
+w(L2, lang2)

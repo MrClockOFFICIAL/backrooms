@@ -55,13 +55,14 @@ public final class Thirst {
 
     /** Once a second, for each player. */
     static void second(ServerLevel L, ServerPlayer p, boolean inLevel1, float temperature, float fog) {
+        if (inLevel1) Level1Items.fanSecond(L, p);
         if (paused || p.isCreative() || p.isSpectator() || !p.isAlive()) return;
         float before = get(p);
         if (!inLevel1) {
             if (before < MAX) set(p, before + 0.5f);
             return;
         }
-        float now = Mth.clamp(before - rate(temperature, fog), 0, MAX);
+        float now = Mth.clamp(before - rate(temperature, fog) * (Level1Items.fanning(p) ? 0.5f : 1f), 0, MAX);
         set(p, now);
         if (before >= 25 && now < 25) p.sendOverlayMessage(Component.literal("Your mouth's dry. You need something to drink."));
         if (before > 0 && now <= 0) p.sendOverlayMessage(Component.literal("Parched. Your head's pounding, your legs are heavy. Drink something."));
