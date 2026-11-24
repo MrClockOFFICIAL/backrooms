@@ -285,6 +285,18 @@ public final class Lights {
         if (level.getGameTime() % 100 == 0) SCARED.keySet().removeIf(id -> level.getEntity(id) == null);
     }
 
+    /** Where the lights are and how bright (tests). */
+    public static String describe() {
+        StringBuilder sb = new StringBuilder();
+        for (String k : LIT) {
+            ServerLevel l = LEVEL_OF.get(k);
+            BlockPos pos = BlockPos.of(Long.parseLong(k.substring(k.lastIndexOf('|') + 1)));
+            BlockState st = l == null ? null : l.getBlockState(pos);
+            sb.append(pos.toShortString()).append('=').append((int) (st != null && st.is(HELD_LIGHT) ? st.getValue(HeldLightBlock.LEVEL) : -1)).append(' ');
+        }
+        return sb.toString();
+    }
+
     /** Lights currently kept up (tests). */
     public static int litCount() {
         return LIT.size();

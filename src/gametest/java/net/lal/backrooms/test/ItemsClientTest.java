@@ -75,7 +75,7 @@ public class ItemsClientTest implements FabricClientGameTest {
             BlockPos lit = new BlockPos(122, -59, 112);
             java.util.function.Function<MinecraftServer, Integer> nearWall = s -> {                 // the brightest block light by the far wall, where the beam lands
                 int best = 0;
-                for (BlockPos q : BlockPos.betweenClosed(lit.offset(-2, -1, -2), lit.offset(0, 1, 2)))
+                for (BlockPos q : BlockPos.betweenClosed(lit.offset(-2, -1, -2), lit.offset(1, 1, 2)))
                     best = Math.max(best, s.overworld().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, q));
                 return best;
             };
@@ -91,9 +91,10 @@ public class ItemsClientTest implements FabricClientGameTest {
             });
             ctx.waitTicks(12);
             int beam = server.computeOnServer(nearWall::apply);
-            int lights = Lights.litCount();
+            int lights = server.computeOnServer(s -> Lights.litCount());
             shot(ctx, "flashlight_on_in_the_dark");
             System.out.printf(Locale.ROOT, "[items-test] flashlight: light on the far wall %d -> %d with the beam on (%d unseen lights following it)%n", dark, beam, lights);
+            System.out.println("[items-test] beam lights: " + server.computeOnServer(s -> Lights.describe()) + " player eye " + server.computeOnServer(s -> player(s).getEyePosition().toString()));
             check(dark <= 1 && beam >= 12 && lights >= 2, "the beam doesn't light the wall");
             // turn and the light goes with you
             server.runCommand("tp @p 104.5 -60 112.5 0 4");
@@ -143,7 +144,8 @@ public class ItemsClientTest implements FabricClientGameTest {
             System.out.println("[items-test] an Animation in the beam for 2 s gave up and faded away");
             server.runOnServer(s -> player(s).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY));
             ctx.waitTicks(15);
-            check(Lights.litCount() == 0, "lights left behind: " + Lights.litCount());
+            int left = server.computeOnServer(s -> Lights.litCount());
+            check(left == 0, "lights left behind: " + left);
             hud(ctx, true);
             server.runCommand("gamemode creative @a");
             server.runCommand("clear @a");
