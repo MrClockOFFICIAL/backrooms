@@ -79,7 +79,7 @@ public final class DeathJumpscareClient {
         if (e instanceof AnimationEntity a) a.setVariant(p.variant());
         subject = e;
         height = e.getBbHeight();
-        faceY = height * 0.76f;                                                // the middle of its head and shoulders
+        faceY = height * 0.72f;                                                // the middle of its head and shoulders
         if (e instanceof net.lal.backrooms.mill.SlimeBlobEntity) faceY = height * 0.55f;
         seed = mc.level.getRandom().nextInt();
         started = System.currentTimeMillis();
@@ -142,7 +142,7 @@ public final class DeathJumpscareClient {
         if (state instanceof AnimationRenderState a) { a.chasing = true; a.frozen = false; }
         if (state instanceof SlimeWalkerRenderState w) w.attack = 1;
         if (state instanceof BlobRenderState bl) bl.grown = 1;
-        Quaternionf tilt = new Quaternionf().rotateX((float) Math.toRadians(-14 + (rnd.nextFloat() - 0.5f) * 4 * (1 - hold)));
+        Quaternionf tilt = new Quaternionf().rotateX((float) Math.toRadians(16 + (rnd.nextFloat() - 0.5f) * 4 * (1 - hold)));   // from below: it looms over you
         Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI).mul(tilt).rotateZ((float) Math.toRadians((rnd.nextFloat() - 0.5f) * 5));
         Vector3f at = new Vector3f(0, focus, 0);
         g.entity(state, scale, at, rot, tilt, dx - W / 4, (int) (dy + rise) - H / 4, W + W / 4 + dx, (int) (H + H / 4 + dy + rise));
