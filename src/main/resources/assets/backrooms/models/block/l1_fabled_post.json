@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "backrooms:block/l1_fabled_ceiling_under",
+  "side": "backrooms:block/l1_fabled_post"
+ }
+}
