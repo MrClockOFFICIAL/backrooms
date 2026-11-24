@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.0,
+  "ambient_light": 0.12,
   "attributes": {
     "minecraft:audio/ambient_sounds": {
       "mood": {
@@ -21,7 +21,7 @@
       "destroy_on_use": false
     },
     "minecraft:visual/ambient_light_color": "#14201c",
-    "minecraft:visual/fog_color": "#9fc8c0",
+    "minecraft:visual/fog_color": "#4f7a7c",
     "minecraft:visual/fog_end_distance": 170.0,
     "minecraft:visual/fog_start_distance": 24.0,
     "minecraft:visual/sky_color": "#000000",

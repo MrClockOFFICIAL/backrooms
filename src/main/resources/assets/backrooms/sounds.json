@@ -1556,5 +1556,212 @@
     "stream": true
    }
   ]
+ },
+ "block.backrooms.pr.shower": {
+  "subtitle": "subtitles.backrooms.pr.shower",
+  "sounds": [
+   {
+    "name": "backrooms:block/pr_shower",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.pr.dryer": {
+  "subtitle": "subtitles.backrooms.pr.dryer",
+  "sounds": [
+   {
+    "name": "backrooms:block/pr_dryer",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.pr.chime": {
+  "subtitle": "subtitles.backrooms.pr.chime",
+  "sounds": [
+   {
+    "name": "backrooms:block/pr_chime",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.pr.pump": {
+  "subtitle": "subtitles.backrooms.pr.pump",
+  "sounds": [
+   {
+    "name": "backrooms:block/pr_pump",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.pr.slide": {
+  "subtitle": "subtitles.backrooms.pr.slide",
+  "sounds": [
+   {
+    "name": "backrooms:block/pr_slide",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.pr.drain": {
+  "subtitle": "subtitles.backrooms.pr.drain",
+  "sounds": [
+   {
+    "name": "backrooms:block/pr_drain",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.whistle": {
+  "subtitle": "subtitles.backrooms.whistle",
+  "sounds": [
+   {
+    "name": "backrooms:item/whistle",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.ring": {
+  "subtitle": "subtitles.backrooms.ring",
+  "sounds": [
+   {
+    "name": "backrooms:item/ring",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.noodle": {
+  "subtitle": "subtitles.backrooms.noodle",
+  "sounds": [
+   {
+    "name": "backrooms:item/noodle",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.chlorine": {
+  "subtitle": "subtitles.backrooms.chlorine",
+  "sounds": [
+   {
+    "name": "backrooms:item/chlorine",
+    "stream": false
+   }
+  ]
+ },
+ "item.backrooms.goggles": {
+  "subtitle": "subtitles.backrooms.goggles",
+  "sounds": [
+   {
+    "name": "backrooms:item/goggles",
+    "stream": false
+   }
+  ]
+ },
+ "ambient.backrooms.pools.bright_halls": {
+  "subtitle": "subtitles.backrooms.pools.bright_halls",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_bright_halls",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.arched_tunnels": {
+  "subtitle": "subtitles.backrooms.pools.arched_tunnels",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_arched_tunnels",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.pillar_halls": {
+  "subtitle": "subtitles.backrooms.pools.pillar_halls",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_pillar_halls",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.wavy_terraces": {
+  "subtitle": "subtitles.backrooms.pools.wavy_terraces",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_wavy_terraces",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.shaft_rooms": {
+  "subtitle": "subtitles.backrooms.pools.shaft_rooms",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_shaft_rooms",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.dark_waterpark": {
+  "subtitle": "subtitles.backrooms.pools.dark_waterpark",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_dark_waterpark",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.giant_atrium": {
+  "subtitle": "subtitles.backrooms.pools.giant_atrium",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_giant_atrium",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.window_corridors": {
+  "subtitle": "subtitles.backrooms.pools.window_corridors",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_window_corridors",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.deep_night_pools": {
+  "subtitle": "subtitles.backrooms.pools.deep_night_pools",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_deep_night_pools",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.drowned_halls": {
+  "subtitle": "subtitles.backrooms.pools.drowned_halls",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_drowned_halls",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.blue_grotto": {
+  "subtitle": "subtitles.backrooms.pools.blue_grotto",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_blue_grotto",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.blue_cathedral": {
+  "subtitle": "subtitles.backrooms.pools.blue_cathedral",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_blue_cathedral",
+    "stream": true
+   }
+  ]
  }
 }
