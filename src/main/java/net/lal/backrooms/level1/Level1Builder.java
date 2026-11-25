@@ -544,6 +544,8 @@ public final class Level1Builder {
                 if (unit(x + f * 31, z, 15) < 0.08) sign(x + 1, y + 3, z, face);
             }
         }
+        // walls between the pillars, closing the garage off into compartments (not in the vaulted Gothic Sector)
+        if (!gothic(x0, z0)) compartments(i, j, f);
         // signs on the pillars, facing the aisles: arrows to exits that aren't there
         if (!gothic(x0, z0)) for (int x = x0; x < x0 + CELL; x += 8)
             for (int z = z0; z < z0 + CELL; z++) {
@@ -575,6 +577,40 @@ public final class Level1Builder {
                 if (mz == 3 && unit(x, z * 4 + f, 17) < 0.02) car(x, y, z, Direction.NORTH, f);
                 else if (mz == 18 && unit(x, z * 4 + f, 18) < 0.02) car(x + 1, y, z, Direction.SOUTH, f);
                 else if (mz == 9 && mx == 2 && unit(x, z * 4 + f, 19) < 0.006) car(x, y, z, unit(x, z, 20) < 0.5 ? Direction.EAST : Direction.WEST, f);
+            }
+    }
+
+    /**
+     * Concrete walls from pillar to pillar: along the pillar columns (across the bays and the aisle, so a
+     * stretch of garage is shut off from the next) and along the pillar rows (between the bays). Some
+     * have a doorway, three wide, somewhere along them; some don't. It breaks the garage up into
+     * compartments, so it's never all one open floor.
+     */
+    private void compartments(int i, int j, int f) {
+        int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
+        for (int x = x0; x < x0 + CELL; x += 8)                                     // along z, on the pillar columns, row to row
+            for (int r = Math.floorDiv(z0, ROW) * ROW; r < z0 + CELL; r += ROW) {
+                if (unit(x * 3 + f, r, 120) > 0.34) continue;
+                boolean gap = unit(x, r + f * 7, 121) < 0.75;
+                int g = r + 4 + (int) Math.floorMod(hash(x, r, 122 + f), ROW - 9);
+                for (int z = Math.max(z0, r + 2); z < Math.min(z0 + CELL, r + ROW); z++) {
+                    if (gap && z >= g && z < g + 3 || isReserved(x, z, f)) continue;
+                    for (int dy = 0; dy <= 4; dy++)
+                        if (get(x, y + dy, z).isAir() || get(x, y + dy, z).getBlock() instanceof Level1Blocks.Overhead) set(x, y + dy, z, wall(x, y + dy, z));
+                }
+                walls++;
+            }
+        for (int r = Math.floorDiv(z0, ROW) * ROW; r < z0 + CELL; r += ROW)          // along x, on the pillar rows, pillar to pillar
+            for (int x = x0; x < x0 + CELL; x += 8) {
+                if (r < z0 || unit(x + f * 5, r * 3, 123) > 0.3) continue;
+                boolean gap = unit(x * 7, r + f, 124) < 0.4;
+                for (int k = 2; k < 8; k++) {
+                    int xx = x + k;
+                    if (gap && (k == 4 || k == 5) || isReserved(xx, r, f)) continue;
+                    for (int dy = 0; dy <= 4; dy++)
+                        if (get(xx, y + dy, r).isAir() || get(xx, y + dy, r).getBlock() instanceof Level1Blocks.Overhead) set(xx, y + dy, r, wall(xx, y + dy, r));
+                }
+                walls++;
             }
     }
 

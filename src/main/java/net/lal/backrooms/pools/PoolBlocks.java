@@ -40,7 +40,8 @@ public final class PoolBlocks {
 
     private static Block tile(String name, MapColor c, int light) {
         BlockBehaviour.Properties p = indestructible(c, SoundType.STONE);
-        if (light > 0) p = p.lightLevel(s -> light).emissiveRendering(s -> true);
+        if (light > 0) p = p.lightLevel(s -> light);
+        if (light > 0 && !name.equals("pr_blue_glow")) p = p.emissiveRendering(s -> true);      // (the blue lights' bulbs glow in their model; the tile round them doesn't)
         return register(name, Block::new, p);
     }
 

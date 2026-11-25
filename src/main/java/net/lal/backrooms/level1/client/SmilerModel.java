@@ -34,7 +34,7 @@ public class SmilerModel extends EntityModel<SmilerRenderState> {
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-6, -12, -5, 12, 12, 10), PartPose.offset(0, -2, 0));
+        root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-6, -12, -5, 12, 12, 10, new net.minecraft.client.model.geom.builders.CubeDeformation(1.5f)), PartPose.offset(0, -2, 0));
         root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 22).addBox(-5, 0, -3, 10, 16, 6), PartPose.offset(0, -2, 0));
         root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(32, 22).addBox(-3, 0, -2, 6, 10, 4), PartPose.offset(0, 14, 0));
         root.addOrReplaceChild("arm_r", CubeListBuilder.create().texOffs(44, 0).addBox(-1.5f, 0, -1.5f, 3, 20, 3), PartPose.offset(-6.5f, 0, 0));

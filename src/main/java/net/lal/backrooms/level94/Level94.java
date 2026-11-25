@@ -153,7 +153,7 @@ public final class Level94 {
                     d.addCell(i, j);
                 }
             drain(t, d);
-            BackroomsMod.LOGGER.info("Motion (Level 94): built round the plaza in {} ms; the rest goes up around you as you go",
+            BackroomsMod.LOGGER.info("Motion: built round the plaza in {} ms; the rest goes up around you as you go",
                     (System.nanoTime() - t0) / 1_000_000);
         }
         BlockPos at = d.spawn();

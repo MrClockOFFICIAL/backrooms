@@ -49,10 +49,10 @@ public final class BackroomsCommands {
     private BackroomsCommands() {}
 
     static final String[] HINTS = {
-            "In Level 1, hold a flashlight to a wall outlet: it still works, and the battery charges right up.",
-            "The dead cars in Level 1 are made of some odd alloy. A crowbar gets more of it off than your hands do.",
-            "When the heat spikes in Level 1, the puddles steam into fog. Both make you thirsty, fast.",
-            "The pillars in Level 1 tell you which floor you're on: A at the bottom, D at the top.",
+            "In the Parking Lot, hold a flashlight to a wall outlet: it still works, and the battery charges right up.",
+            "The dead cars in the Parking Lot are made of some odd alloy. A crowbar gets more of it off than your hands do.",
+            "When the heat spikes in the Parking Lot, the puddles steam into fog. Both make you thirsty, fast.",
+            "The pillars in the Parking Lot tell you which floor you're on: A at the bottom, D at the top.",
             "Almond Water steadies your mind: +35 sanity. Stockrooms in Level 0 have boxes of it.",
             "If Momo is at the end of a hallway, keep looking at her. She can't move while you watch.",
             "A Ward Candle keeps Momo away from the spot it burns on, and from anyone sheltering by it.",
@@ -75,7 +75,7 @@ public final class BackroomsCommands {
             "A section with a stair going down in its floor has a basement. It's rarer than the poolrooms.",
             "Now and then an outlet in Level 0 trembles, as if something's scratching behind it. Punch it if you dare.",
             "Somewhere in Level 0 there's a mint-green door with a round window. It goes to Motion, somewhere sunny. Don't stay out after dark.",
-            "In Motion (Level 94), the milk vans parked by the roads have Almond Milk: it clears every effect off you, like milk, and steadies your mind.",
+            "In Motion, the milk vans parked by the roads have Almond Milk: it clears every effect off you, like milk, and steadies your mind.",
             "In Motion you can fill a glass bottle with Almond Water from the fountain in the plaza where you arrive.",
             "In the Potholes, when the air goes still and a roar starts far off, a dust storm is coming: get 4+ blocks down a pothole, or inside a hollow obelisk, fast.",
             "The houses on Motion's hilltops have kitchens, parlours, bedrooms and bathrooms. Check the hutches and chests of drawers: Tin Whistles, Film Splicers, Pocket Sunbeams.",
@@ -131,7 +131,7 @@ public final class BackroomsCommands {
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
         var go = Commands.literal("go").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-        for (String where : List.of("level0", "poolrooms", "deep_pools", "level1", "mill", "potholes", "motion", "level94", "dreamed_hills"))
+        for (String where : List.of("level0", "poolrooms", "deep_pools", "parking_lot", "mill", "potholes", "motion"))
             go.then(Commands.literal(where).executes(c -> go(c, where)));
         root.then(go);
         root.then(Commands.literal("kit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "a survival kit",
@@ -177,9 +177,9 @@ public final class BackroomsCommands {
                     "Level 0 (its own dimension, with the poolrooms): endless yellow rooms in ten themes. It's built ahead of you as you walk. Look out for stockrooms (supplies), pitfalls, staircases to other floors, and the rare basement.",
                     "The Poolrooms: under a hole in Level 0's floor, down a spiral stair. White tile, water, and a dark level below. The Bacteria live here.",
                     "The deep poolrooms (their own dimension): down the deep drain at the bottom of the deepest pool there (or /backrooms go deep_pools). Endless, five levels deep: twelve kinds of area, from bright pool halls and arched tunnels to a dark waterpark, a giant atrium and the blue cathedral. Stairs, ladders, waterfalls, slides and drains between the levels; a manhole up a ladder is the way out.",
-                    "Level 1 (its own dimension): down a concrete stairwell found now and then in Level 0, through the steel door at the bottom (or /backrooms go level1). An endless parking garage, four floors deep: pillars, buzzing tubes, puddles, dead cars. Hot, and hotter in the heat spikes; the puddles steam into fog; the power goes out now and then. You get thirsty there. Stairwell doors lead back up.",
+                    "The Parking Lot (Level 1, its own dimension): down a concrete stairwell found now and then in Level 0, through the steel door at the bottom (or /backrooms go parking_lot). An endless parking garage, four floors deep: pillars, buzzing tubes, puddles, dead cars. Hot, and hotter in the heat spikes; the puddles steam into fog; the power goes out now and then. You get thirsty there. Stairwell doors lead back up.",
                     "The Fisher Mill (its own dimension): through a crawl hole low in a Level 0 wall. Ten floors of old machinery, two basements (muddy, and flooded), and Momo's den.",
-                    "Motion, Level 94 (its own dimension): through an odd mint-green door, found now and then on a wall in Level 0 (or /backrooms go motion). Endless round, mown hills with little houses on top and roads winding between them, all hand-made like a toy; a fountain of Almond Water, milk vans of Almond Milk, water towers, and a castle on a cone of mirror. Safe by day, when the siren poles and water towers play their happy tune. At night the music stops, and the Animations come out.",
+                    "Motion (its own dimension): through an odd mint-green door, found now and then on a wall in Level 0 (or /backrooms go motion). Endless round, mown hills with little houses on top and roads winding between them, all hand-made like a toy; a fountain of Almond Water, milk vans of Almond Milk, water towers, and a castle on a cone of mirror. Safe by day, when the siren poles and water towers play their happy tune. At night the music stops, and the Animations come out.",
                     "The Potholes (its own dimension, ultra rare): through a Potholes Generator, or the sewer grate under the flooded basement's water. 2048 blocks of broken pavement under a roof 50 up, and obelisks, some hollow.");
             case "creatures" -> List.of(
                     "Momo: watches from the end of hallways, stalks you, then hunts. Look at her and she freezes. Lights die around her. Ward Candles and her bell keep her off.",
@@ -192,14 +192,14 @@ public final class BackroomsCommands {
                     "Watch your sanity (bottom left). It drains in the backrooms, faster in the dark and near creatures; it recovers outside.",
                     "Below 60 you hear things; below 40 the view sways; below 35 you see Momo where she isn't; below 20, darkness and nausea; at 0 it hurts.",
                     "Almond Water (+35) and Stillwater Vials (+25) bring it back. Supply boxes and reliquaries hold them.",
-                    "In Level 1, watch your thirst too: heat and fog dry you out. Almond Water (+40) and Almond Milk (+30) quench it; puddle water does too, but gives you Hydrolitis.",
+                    "In the Parking Lot, watch your thirst too: heat and fog dry you out. Almond Water (+40) and Almond Milk (+30) quench it; puddle water does too, but gives you Hydrolitis.",
                     "Keep a light: Sodium Embers last forever. Mark your way with Wall Chalk.",
                     "Hint: " + HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)]);
             case "items" -> List.of(
                     "Almond Water (+35 sanity), Crackers, Wall Chalk (marks walls), Ward Candle (keeps Momo away), Momo's Bell (sends her off), Old Medicine (for Fisher Mill's Disease).",
                     "From the Potholes' reliquaries: Wayfinding Shard (points to the way out), Humming Stone (shows everything alive nearby), Stillwater Vial (+25 sanity, night vision), Hollow Feather (slow falling), Sodium Ember (a light that never goes out).",
-                    "Generators: Backrooms Generator (a section of Level 0), Full Backrooms Generator (5 x 5 sections), Poolrooms Generator, Fisher Mill Generator (a crawl hole), Potholes Generator, Level 1 Generator.",
-                    "From Level 1: Scrap Alloy (pried off the dead cars), crafted into an Alloy Pipe (a weapon) or a Crowbar (opens the padlocked lockers, and gets more scrap off a car). Outlets there recharge a flashlight. Puddle Water: drinkable, but don't.");
+                    "Generators: Backrooms Generator (a section of Level 0), Full Backrooms Generator (5 x 5 sections), Poolrooms Generator, Fisher Mill Generator (a crawl hole), Potholes Generator, Parking Lot Generator.",
+                    "From the Parking Lot: Scrap Alloy (pried off the dead cars), crafted into an Alloy Pipe (a weapon) or a Crowbar (opens the padlocked lockers, and gets more scrap off a car). Outlets there recharge a flashlight. Puddle Water: drinkable, but don't.");
             default -> List.of(
                     "/backrooms: noclip into a random part of Level 0.",
                     "/backrooms exit: back to where you came in from.",
@@ -208,7 +208,7 @@ public final class BackroomsCommands {
                     "/backrooms hint: a random hint.",
                     "/backroomskit: 10 crackers, 10 Almond Water and a flashlight.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
-                    "Operators: /backrooms go <level0|poolrooms|deep_pools|level1|mill|potholes|motion>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
+                    "Operators: /backrooms go <level0|poolrooms|deep_pools|parking_lot|mill|potholes|motion>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
                     "More: /backroomshelp levels | creatures | survival | items");
         };
         MutableComponent out = Component.literal("=== The backrooms: " + topic + " ===").withStyle(ChatFormatting.GOLD);
@@ -401,15 +401,15 @@ public final class BackroomsCommands {
                     return 0;
                 }
             }
-            case "level1" -> {
+            case "parking_lot" -> {
                 if (!net.lal.backrooms.level1.Level1.enter(p)) {
-                    c.getSource().sendFailure(Component.literal("This world has no Level 1."));
+                    c.getSource().sendFailure(Component.literal("This world has no Parking Lot."));
                     return 0;
                 }
             }
-            case "motion", "level94", "dreamed_hills" -> {
+            case "motion" -> {
                 if (!net.lal.backrooms.level94.Level94.enter(p)) {
-                    c.getSource().sendFailure(Component.literal("This world has no Motion (Level 94)."));
+                    c.getSource().sendFailure(Component.literal("This world has no Motion."));
                     return 0;
                 }
             }

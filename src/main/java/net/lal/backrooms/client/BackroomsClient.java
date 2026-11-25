@@ -19,5 +19,6 @@ public class BackroomsClient implements ClientModInitializer {
         DeathJumpscareClient.init();
         net.lal.backrooms.level1.client.Level1Client.init();
         net.lal.backrooms.pools.client.PoolClient.init();
+        net.lal.backrooms.pools.client.PoolWater.init();
     }
 }

@@ -154,14 +154,14 @@ public final class Level1 {
             long t0 = System.nanoTime();
             buildAround(L, 0, 0, 1);
             d.setBuilt();
-            BackroomsMod.LOGGER.info("Level 1: built round the first stairwell in {} ms; the rest goes up around you as you go", (System.nanoTime() - t0) / 1_000_000);
+            BackroomsMod.LOGGER.info("The Parking Lot: built round the first stairwell in {} ms; the rest goes up around you as you go", (System.nanoTime() - t0) / 1_000_000);
         }
         BlockPos at = arrival(L, player.getRandom().nextInt(Level1Builder.FLOORS));
         L.playSound(null, at, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 0.8f);
         if (Thirst.get(player) < 60) Thirst.set(player, 60);
         BackroomsDims.send(player, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0);
         L.playSound(null, at, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.0f, 0.8f);
-        player.sendOverlayMessage(Component.literal("Concrete, pillars, the buzz of the tubes; warm, damp air. Level 1. Floor "
+        player.sendOverlayMessage(Component.literal("Concrete, pillars, the buzz of the tubes; warm, damp air. The Parking Lot. Floor "
                 + "ABCD".charAt(Level1Builder.floorOf(at.getY())) + "."));
         return true;
     }

@@ -293,10 +293,10 @@ public final class BackroomsMod implements ModInitializer {
                     .isValidSpawn((state, level, pos, type) -> false));
     /** A glowing square lens set into the floor tiles. */
     public static final Block POOL_FLOOR_LIGHT = register("pool_floor_light", Block::new,
-            indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 11).emissiveRendering(s -> true));
+            indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 11));
     /** A round underwater light set into the side of a pool. */
     public static final Block POOL_WALL_LIGHT = register("pool_wall_light", Block::new,
-            indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 13).emissiveRendering(s -> true));
+            indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 13));
 
     // ---- the Fisher Mill
     public static final Block FISHER_MILL_GENERATOR = register("fisher_mill_generator", net.lal.backrooms.mill.FisherMillGeneratorBlock::new,
