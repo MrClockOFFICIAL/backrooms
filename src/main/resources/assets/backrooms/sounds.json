@@ -1915,5 +1915,49 @@
     "name": "backrooms:block/flickering_wallpaper"
    }
   ]
+ },
+ "music.backrooms.intercom.all_that_follows_is_true": {
+  "subtitle": "subtitles.backrooms.intercom.all_that_follows_is_true",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_all_that_follows_is_true",
+    "stream": true
+   }
+  ]
+ },
+ "music.backrooms.intercom.furnished_dead_end": {
+  "subtitle": "subtitles.backrooms.intercom.furnished_dead_end",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_furnished_dead_end",
+    "stream": true
+   }
+  ]
+ },
+ "music.backrooms.intercom.old_home_not_yet_built": {
+  "subtitle": "subtitles.backrooms.intercom.old_home_not_yet_built",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_old_home_not_yet_built",
+    "stream": true
+   }
+  ]
+ },
+ "music.backrooms.intercom.still_life": {
+  "subtitle": "subtitles.backrooms.intercom.still_life",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_still_life",
+    "stream": true
+   }
+  ]
+ },
+ "block.backrooms.intercom.chime": {
+  "subtitle": "subtitles.backrooms.intercom.chime",
+  "sounds": [
+   {
+    "name": "backrooms:block/intercom_chime"
+   }
+  ]
  }
 }

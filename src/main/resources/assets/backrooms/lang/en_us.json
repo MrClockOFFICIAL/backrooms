@@ -740,5 +740,11 @@
  "subtitles.backrooms.rift.hum": "A rift hums",
  "subtitles.backrooms.rift.travel": "Through the rift",
  "subtitles.backrooms.rift.fizzle": "Sensitive block fizzles",
- "subtitles.backrooms.flickering_wallpaper": "Wallpaper flickers"
+ "subtitles.backrooms.flickering_wallpaper": "Wallpaper flickers",
+ "block.backrooms.intercom_speaker": "Intercom Speaker",
+ "subtitles.backrooms.intercom.all_that_follows_is_true": "The intercom plays: All That Follows Is True",
+ "subtitles.backrooms.intercom.furnished_dead_end": "The intercom plays: Furnished Dead End",
+ "subtitles.backrooms.intercom.old_home_not_yet_built": "The intercom plays: Old Home Not Yet Built",
+ "subtitles.backrooms.intercom.still_life": "The intercom plays: Still Life",
+ "subtitles.backrooms.intercom.chime": "The intercom chimes"
 }

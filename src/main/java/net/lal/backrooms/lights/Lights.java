@@ -212,9 +212,13 @@ public final class Lights {
                 var hit = level.clip(new ClipContext(eye, eye.add(look.scale(BEAM)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
                 Vec3 end = hit.getType() == HitResult.Type.MISS ? eye.add(look.scale(BEAM)) : hit.getLocation().subtract(look.scale(0.6));
                 double len = end.distanceTo(eye);
-                want.put(BlockPos.containing(end), 15);
-                for (double d = 6; d < len - 3; d += 7) want.putIfAbsent(BlockPos.containing(eye.add(look.scale(d))), 12);
-                want.putIfAbsent(BlockPos.containing(eye.add(look.scale(1.5))), 10);
+                // a pool of light just ahead of you, fading out along the beam (not a bright spot wherever the crosshair lands)
+                double[][] steps = {{1.6, 15}, {3.5, 14}, {6, 12}, {9, 10}, {13, 8}, {18, 6}};
+                for (double[] st : steps) {
+                    if (st[0] > len) break;
+                    want.merge(BlockPos.containing(eye.add(look.scale(st[0]))), (int) st[1], Math::max);
+                }
+                if (len < 3.5) want.merge(BlockPos.containing(end), 14, Math::max);
                 if (now % 20 == 0 && !p.isCreative()) {                     // the battery runs down
                     torch.setDamageValue(torch.getDamageValue() + 1);
                     if (torch.getDamageValue() >= torch.getMaxDamage() - 1) {

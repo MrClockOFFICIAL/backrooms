@@ -216,6 +216,7 @@ public final class PoolBuilder {
     private Col bright(int L, int x, int z) {
         int W = WALK[L];
         if (Math.floorMod(x, 12) < 2 && Math.floorMod(z, 12) < 2) return solid();
+        if (wallBetween(L, x, z, 12, 2, 5, 6, 82)) return solid();               // walls between many of the piers, doorways in most
         boolean pool = noise(x, z, 10, 1) > 0.56;
         Col c = open(L, pool ? W - 4 : W - 1, W + 6, pool ? W - 1 : Integer.MIN_VALUE);
         if (Math.floorMod(x, 6) == 3 && Math.floorMod(z, 6) == 3) c.cm = BackroomsMod.POOL_LIGHT.defaultBlockState();
@@ -241,6 +242,7 @@ public final class PoolBuilder {
         int W = WALK[L];
         double px = Math.floorMod(x, 12) - 5.5, pz = Math.floorMod(z, 12) - 5.5;
         if (px * px + pz * pz <= 5.3) return solid();
+        if (wallBetween(L, x, z, 24, 1, 10, 13, 86)) return solid();             // and walls closing the halls off, now and then
         Col c = open(L, W - 2, W + 11, W - 1);
         if (Math.floorMod(x, 24) >= 10 && Math.floorMod(x, 24) <= 13 && Math.floorMod(z, 24) >= 10 && Math.floorMod(z, 24) <= 13
                 || Math.floorMod(x, 12) == 0 && Math.floorMod(z, 12) == 6)
@@ -277,7 +279,7 @@ public final class PoolBuilder {
 
     private Col waterpark(int L, int x, int z) {
         int W = WALK[L];
-        if (Math.floorMod(x, 16) < 2 && Math.floorMod(z, 16) < 2) {
+        if (Math.floorMod(x, 16) < 2 && Math.floorMod(z, 16) < 2 || wallBetween(L, x, z, 16, 2, 7, 9, 90)) {
             Col c = solid();
             return c;
         }
@@ -311,10 +313,9 @@ public final class PoolBuilder {
         return c;
     }
 
-    /** The atrium's walls: white tile with a lit window now and then (every sixth block along); never in the blue levels, where it's dark tile. */
+    /** The atrium's walls: plain white tile (dark tile in the blue levels); no windows. */
     private static BlockState atriumWall(int L, int x, int z) {
-        if (blue(L)) return BackroomsMod.DARK_POOL_TILE.defaultBlockState();
-        return Math.floorMod(x + z, 6) == 0 ? PoolBlocks.BALCONY.defaultBlockState() : BackroomsMod.POOL_TILE.defaultBlockState();
+        return (blue(L) ? BackroomsMod.DARK_POOL_TILE : BackroomsMod.POOL_TILE).defaultBlockState();
     }
 
     private Col windows(int L, int x, int z) {
@@ -817,6 +818,8 @@ public final class PoolBuilder {
                 Col c = column(L, x, z);
                 if (c.kind != Col.OPEN || c.floor != W - 1 || c.water != Integer.MIN_VALUE || !get(x, W, z).isAir()) continue;
                 for (Direction d : Direction.Plane.HORIZONTAL) {
+                    // only on a real wall: one the plan says is solid, so it can't be carved away when the next cell over is built
+                    if (column(L, x + d.getStepX(), z + d.getStepZ()).kind != Col.SOLID) continue;
                     BlockState wall = get(x + d.getStepX(), W + 1, z + d.getStepZ());
                     if (wall.isAir() || !wall.getFluidState().isEmpty() || !wall.isCollisionShapeFullBlock(level, new BlockPos(x + d.getStepX(), W + 1, z + d.getStepZ()))) continue;
                     if (unit(x * 5 + d.ordinal(), z * 3 + L, 95) > 0.2) continue;
