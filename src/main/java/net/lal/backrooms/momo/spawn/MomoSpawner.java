@@ -80,21 +80,23 @@ public final class MomoSpawner {
 
     /** The Fisher Mill is hers: there she's likelier to turn up (per roll), and back sooner after each encounter. */
     public static final double MILL_CHANCE = 1.6, MILL_COOLDOWN = 0.75;
+    /** In Level 0 (1.16) she's four times rarer than she was: a quarter the chance a roll, four times the wait after each encounter or sighting (about every 15 minutes). */
+    public static double LEVEL0_CHANCE = 0.25, LEVEL0_COOLDOWN = 4;
 
     private static void roll(ServerLevel level, ServerPlayer player, EncounterTracker tracker, long now, RandomSource r, boolean mill) {
         MomoConfig cfg = MomoConfig.get();
         int connected = connectedSections(level, player);
         if (!mill && connected < cfg.minConnectedSections) return;
         // prefers large, interconnected backrooms: up to 1.5x as likely deep inside a big area
-        double chance = mill ? cfg.spawnChance * MILL_CHANCE : cfg.spawnChance * Math.min(1.5, 0.6 + 0.15 * connected);
+        double chance = mill ? cfg.spawnChance * MILL_CHANCE : cfg.spawnChance * Math.min(1.5, 0.6 + 0.15 * connected) * LEVEL0_CHANCE;
         if (r.nextDouble() >= chance) return;
         EncounterTracker.Record rec = tracker.get(player.getUUID());
         if (tracker.hasComeback(player.getUUID())) return;
         if (r.nextDouble() < cfg.apparitionChance) {
-            if (now - rec.lastApparition() >= cfg.apparitionCooldownTicks) spawnApparition(level, player);
+            if (now - rec.lastApparition() >= (mill ? cfg.apparitionCooldownTicks : cfg.apparitionCooldownTicks * LEVEL0_COOLDOWN)) spawnApparition(level, player);
             return;
         }
-        long cooldown = mill ? (long) (cfg.encounterCooldownTicks * MILL_COOLDOWN) : cfg.encounterCooldownTicks;
+        long cooldown = mill ? (long) (cfg.encounterCooldownTicks * MILL_COOLDOWN) : (long) (cfg.encounterCooldownTicks * LEVEL0_COOLDOWN);
         if (now - rec.lastEncounter() < cooldown || !hasRoomFor(level, player)) return;
         spawnMomo(level, player, EncounterProgression.openingState(rec, r), true);
     }

@@ -275,6 +275,8 @@ public class MomoClientTest implements FabricClientGameTest {
             cfg.spawnChance = 1;
             cfg.apparitionChance = 0;
             cfg.spawnCheckIntervalTicks = 40;
+            MomoSpawner.LEVEL0_CHANCE = 1;                                     // the spawner itself, without Level 0's rarity
+            MomoSpawner.LEVEL0_COOLDOWN = 1;
             tp(ctx, server, hx0, fy, hz, 90, 0);
             MomoEntity spawned = null;
             for (int t = 0; t < 400 && spawned == null; t += 10) {
