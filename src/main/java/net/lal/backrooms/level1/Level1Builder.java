@@ -793,13 +793,15 @@ public final class Level1Builder {
                     if (seg <= 2 || seg >= 6) set(x, y + 3, z, rib.setValue(Level1Blocks.GothicRib.UPPER, false));
                     set(x, top, z, rib.setValue(Level1Blocks.GothicRib.UPPER, true));
                     if (seg == 1) arches++;
-                    // about half the arches are walled up, to the curve of the arch; most of those keep an arched doorway
+                    // about half the arches are walled up: the arch taken out, and one clean wall from floor to ceiling; most keep a doorway
                     int si = Math.floorDiv(x, 8), sj = Math.floorDiv(z, 8);
                     if (!isReserved(x, z, f) && unit(si * 2 + (mz == 0 ? 0 : 1), sj + f * 977, 141) < 0.5) {
                         boolean door = unit(si * 2 + (mz == 0 ? 0 : 1), sj + f * 977, 142) < 0.7;
-                        int h = seg <= 2 || seg >= 6 ? 3 : 4;
-                        for (int dy = 0; dy < h; dy++) {
-                            if (door && seg >= 3 && seg <= 5 && dy < 3) continue;
+                        for (int dy = 0; dy <= 4; dy++) {
+                            if (door && seg >= 3 && seg <= 5 && dy < 3) {
+                                set(x, y + dy, z, Blocks.AIR.defaultBlockState());
+                                continue;
+                            }
                             set(x, y + dy, z, wall(x, y + dy, z));
                         }
                         if (seg == 1) gothicWalls++;

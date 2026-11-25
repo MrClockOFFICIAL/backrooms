@@ -129,20 +129,13 @@ GF = 16
 G = 64
 gy, gx = np.mgrid[0:G, 0:G].astype(float)
 over = []
-for f in range(GF):
+SHADES = [(232, 214, 126), (196, 172, 82), (250, 236, 160), (214, 190, 98), (170, 148, 64), (240, 222, 140), (204, 184, 104), (226, 200, 110),
+          (150, 130, 56), (246, 230, 150), (188, 166, 80), (236, 218, 132), (218, 196, 104), (176, 154, 70), (244, 228, 146), (208, 186, 96)]
+for f in range(GF):                                                            # the whole block flickers through the backrooms' yellows
     a = np.zeros((G, G, 4))
-    a[..., 3] = ((gy % 4) < 1) * 6                                           # faint scanlines, always
-    if f in (5, 6, 12):                                                        # it blinks dark
-        a[..., 3] = 150 if f != 6 else 90
-    elif f in (8, 14):                                                         # a band of static
-        band = (np.abs(gy - (20 if f == 8 else 44)) < 7)
-        n = rng.random((G, G))
-        a[band, :3] = (n[band] * 255)[:, None]
-        a[band, 3] = 170
-    elif f == 10:                                                              # the paper jumps: a bright smear sideways
-        band = (np.abs(gy - 30) < 10)
-        a[band, :3] = (255, 240, 190)
-        a[band, 3] = 70
+    a[..., :3] = SHADES[f]
+    a[..., 3] = 205
+    a[..., :3] *= (1 - 0.05 * ((gy % 4) < 1))[..., None]                       # faint scanlines
     over.append(a)
 save_png("flicker_overlay", np.concatenate(over, 0), GF, 2, False)
 PAPERS = ["", "_dots", "_floral", "_floral_stripe", "_grasscloth", "_damask", "_argyle", "_pinstripe", "_trellis", "_stained"]
@@ -156,7 +149,7 @@ for i, suf in enumerate(PAPERS):
         ofaces = {d: {"uv": [0, 0, 16, 16], "texture": "#over"} for d in ("north", "south", "east", "west")}
         w(R + f"models/block/{name}.json", {"textures": {"side": tex, "top": paper, "over": "backrooms:block/flicker_overlay", "particle": paper},
                                            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces},
-                                                        {"from": [-0.02, -0.0, -0.02], "to": [16.02, 16, 16.02], "faces": ofaces, "shade": False}]})
+                                                        {"from": [-0.02, -0.0, -0.02], "to": [16.02, 16, 16.02], "faces": ofaces, "shade": False, "light_emission": 6}]})
         variants[f"lower={'true' if lower else 'false'},theme={i}"] = {"model": f"backrooms:block/{name}"}
 w(R + "blockstates/flickering_wallpaper.json", {"variants": variants})
 w(R + "items/flickering_wallpaper.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/flickering_wallpaper_0"}})
