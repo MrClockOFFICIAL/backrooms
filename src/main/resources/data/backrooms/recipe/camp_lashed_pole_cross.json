@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "backrooms:camp_lashed_pole",
+  "backrooms:camp_lashed_pole",
+  "backrooms:rope"
+ ],
+ "result": {
+  "id": "backrooms:camp_lashed_pole_cross",
+  "count": 1
+ }
+}

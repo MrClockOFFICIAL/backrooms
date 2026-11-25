@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=z": {
+   "model": "backrooms:block/camp_tarp_ridge"
+  },
+  "axis=x": {
+   "model": "backrooms:block/camp_tarp_ridge",
+   "y": 90
+  }
+ }
+}

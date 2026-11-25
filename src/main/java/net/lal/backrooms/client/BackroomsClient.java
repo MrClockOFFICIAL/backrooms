@@ -20,5 +20,6 @@ public class BackroomsClient implements ClientModInitializer {
         net.lal.backrooms.level1.client.Level1Client.init();
         net.lal.backrooms.pools.client.PoolClient.init();
         net.lal.backrooms.pools.client.PoolWater.init();
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(net.lal.backrooms.camp.CampItems.THROWN, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
     }
 }

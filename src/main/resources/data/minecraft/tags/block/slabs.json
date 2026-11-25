@@ -1,8 +1,16 @@
 {
-  "replace": false,
-  "values": [
-    "backrooms:level0_carpet_slab",
-    "backrooms:pool_tile_slab",
-    "backrooms:dark_pool_tile_slab"
-  ]
+ "replace": false,
+ "values": [
+  "backrooms:level0_carpet_slab",
+  "backrooms:pool_tile_slab",
+  "backrooms:dark_pool_tile_slab",
+  "backrooms:camp_plywood_slab",
+  "backrooms:camp_cloth_slab",
+  "backrooms:camp_tarp_slab",
+  "backrooms:camp_cardboard_slab",
+  "backrooms:camp_scrap_metal_slab",
+  "backrooms:camp_pallet_slab",
+  "backrooms:camp_carpet_scrap_slab",
+  "backrooms:camp_patchwork_slab"
+ ]
 }

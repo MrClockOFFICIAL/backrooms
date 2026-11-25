@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=z": {
+   "model": "backrooms:block/camp_lashed_pole_cross"
+  },
+  "axis=x": {
+   "model": "backrooms:block/camp_lashed_pole_cross",
+   "y": 90
+  }
+ }
+}

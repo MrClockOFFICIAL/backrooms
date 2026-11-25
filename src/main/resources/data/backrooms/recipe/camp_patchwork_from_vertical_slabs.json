@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": "backrooms:camp_patchwork_vertical_slab"
+ },
+ "result": {
+  "id": "backrooms:camp_patchwork",
+  "count": 1
+ }
+}

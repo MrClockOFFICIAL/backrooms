@@ -625,7 +625,23 @@ public final class BackroomsGenerator {
             placed.add(here);
         }
         L.props = placed.size();
+        // now and then, somebody's left building stuff lying about; and very rarely, there's a camp
+        net.minecraft.util.RandomSource rs = net.minecraft.util.RandomSource.create(r.nextLong());
+        if (r.nextInt(3) == 0)
+            for (int t = 0, n = 1 + r.nextInt(3); t < 60 && n > 0; t++) {
+                p.set(L.origin.getX() + 3 + r.nextInt(SIZE - 6), y, L.origin.getZ() + 3 + r.nextInt(SIZE - 6));
+                if (open(level, p) && net.lal.backrooms.camp.Camps.pile(level, p.immutable(), rs, flags)) n--;
+            }
+        if (r.nextInt(CAMP_RARITY) == 0)
+            for (int t = 0; t < 400; t++) {
+                p.set(L.origin.getX() + 6 + r.nextInt(SIZE - 12), y, L.origin.getZ() + 6 + r.nextInt(SIZE - 12));
+                if (L.spawn != null && L.spawn.distManhattan(p) < 12) continue;
+                if (open(level, p) && net.lal.backrooms.camp.Camps.tryBuild(level, p.immutable(), rs, flags) != null) break;
+            }
     }
+
+    /** One section in this many has a camp somewhere in it. */
+    public static int CAMP_RARITY = 24;
 
     /** Bare carpet with nothing on it, and headroom. */
     private static boolean open(ServerLevel level, BlockPos p) {

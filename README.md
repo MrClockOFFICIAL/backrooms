@@ -900,7 +900,7 @@ Also: deck chairs, lifeguard chairs, hot-tub jets (bubbling), mushroom and rock 
 
 **Ambience.** Each area has its own: lapping water and a clean hum in the bright halls; drips echoing away down the tunnels; gentle lapping and a high airy shimmer among the round pillars; water trickling between the terraces; a single drip, far up, in the shaft rooms' tall reverb; hot tubs bubbling in the dark waterpark (and now and then something far off like laughter that isn't); the atrium's vast shimmering echo; the window corridors' electrical hum; a cold drone and the plunk of deep water in the night pools; muffled, underwater sound in the drowned halls; a waterfall's roar in the grotto; and a slow, choir-like drone ringing in the cathedral's vaults.
 
-**The Bacteria** hunt here too, on every level.
+**The Bacteria** never come to the poolrooms.
 
 ## Poolrooms
 

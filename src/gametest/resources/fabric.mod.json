@@ -18,7 +18,7 @@
       "net.lal.backrooms.test.DimensionsClientTest",
       "net.lal.backrooms.test.ItemsClientTest",
       "net.lal.backrooms.test.ScareClientTest",
-      "net.lal.backrooms.test.JumpscareClientTest", "net.lal.backrooms.test.Level1ClientTest", "net.lal.backrooms.test.PoolDimClientTest",
+      "net.lal.backrooms.test.JumpscareClientTest", "net.lal.backrooms.test.Level1ClientTest", "net.lal.backrooms.test.PoolDimClientTest", "net.lal.backrooms.test.CampClientTest",
       "net.lal.backrooms.test.Level94ClientTest",
       "net.lal.backrooms.test.StormClientTest"
     ]

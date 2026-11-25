@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "backrooms:camp_patchwork_slab"
+ ],
+ "result": {
+  "id": "backrooms:camp_patchwork_thin_slab",
+  "count": 2
+ }
+}

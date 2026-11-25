@@ -1,7 +1,12 @@
 {
-  "replace": false,
-  "values": [
-    "backrooms:backrooms_generator",
-    "backrooms:poolrooms_generator"
-  ]
+ "replace": false,
+ "values": [
+  "backrooms:backrooms_generator",
+  "backrooms:poolrooms_generator",
+  "backrooms:camp_scrap_metal",
+  "backrooms:camp_scrap_metal_slab",
+  "backrooms:camp_scrap_metal_vertical_slab",
+  "backrooms:camp_scrap_metal_thin_slab",
+  "backrooms:camp_stash"
+ ]
 }

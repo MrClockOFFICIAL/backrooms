@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  " # ",
+  "  #"
+ ],
+ "key": {
+  "#": "backrooms:camp_tarp_thin_slab"
+ },
+ "result": {
+  "id": "backrooms:camp_tarp_slope",
+  "count": 3
+ }
+}

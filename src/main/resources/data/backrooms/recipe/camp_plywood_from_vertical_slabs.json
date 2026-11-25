@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": "backrooms:camp_plywood_vertical_slab"
+ },
+ "result": {
+  "id": "backrooms:camp_plywood",
+  "count": 1
+ }
+}

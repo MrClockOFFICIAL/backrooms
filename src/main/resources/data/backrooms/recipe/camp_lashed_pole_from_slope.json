@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "backrooms:camp_lashed_pole_slope"
+ ],
+ "result": {
+  "id": "backrooms:camp_lashed_pole",
+  "count": 1
+ }
+}

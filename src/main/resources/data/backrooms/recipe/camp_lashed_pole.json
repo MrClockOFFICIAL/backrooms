@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "P",
+  "R",
+  "P"
+ ],
+ "key": {
+  "P": "backrooms:camp_pallet_slab",
+  "R": "backrooms:rope"
+ },
+ "result": {
+  "id": "backrooms:camp_lashed_pole",
+  "count": 4
+ }
+}

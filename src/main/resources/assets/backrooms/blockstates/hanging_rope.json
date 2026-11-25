@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/hanging_rope"
+  },
+  "facing=east": {
+   "model": "backrooms:block/hanging_rope"
+  },
+  "facing=south": {
+   "model": "backrooms:block/hanging_rope"
+  },
+  "facing=west": {
+   "model": "backrooms:block/hanging_rope"
+  }
+ }
+}

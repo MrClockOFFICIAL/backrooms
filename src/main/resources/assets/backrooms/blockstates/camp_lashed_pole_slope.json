@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/camp_lashed_pole_slope"
+  },
+  "facing=east": {
+   "model": "backrooms:block/camp_lashed_pole_slope",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/camp_lashed_pole_slope",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/camp_lashed_pole_slope",
+   "y": 270
+  }
+ }
+}

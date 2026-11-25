@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/jar_candle"
+  },
+  "facing=east": {
+   "model": "backrooms:block/jar_candle",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/jar_candle",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/jar_candle",
+   "y": 270
+  }
+ }
+}

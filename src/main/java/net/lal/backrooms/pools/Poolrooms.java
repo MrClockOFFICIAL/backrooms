@@ -225,11 +225,6 @@ public final class Poolrooms {
         }
     }
 
-    /** Whether the Bacteria can come for someone here: anywhere built in the poolrooms dimension. */
-    public static boolean bacteriaHere(ServerLevel level, ServerPlayer p) {
-        return level.dimension() == KEY && Data.get(level).has(PoolBuilder.cellOf(p.getX()), PoolBuilder.cellOf(p.getZ()), PoolBuilder.levelOf(p.getY()));
-    }
-
     public static boolean firstAidUsed(ServerLevel L, BlockPos p) {
         return L.dimension() == KEY ? Data.get(L).entries.contains("aid|" + p.asLong()) : USED_ELSEWHERE.contains(p.asLong());
     }

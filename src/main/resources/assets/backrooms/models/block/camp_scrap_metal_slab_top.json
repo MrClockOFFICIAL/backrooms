@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "bottom": "backrooms:block/camp_scrap_metal",
+  "side": "backrooms:block/camp_scrap_metal",
+  "top": "backrooms:block/camp_scrap_metal"
+ }
+}

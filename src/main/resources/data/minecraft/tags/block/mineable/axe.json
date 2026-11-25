@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  "backrooms:camp_plywood",
+  "backrooms:camp_plywood_slab",
+  "backrooms:camp_plywood_vertical_slab",
+  "backrooms:camp_plywood_thin_slab",
+  "backrooms:camp_pallet",
+  "backrooms:camp_pallet_slab",
+  "backrooms:camp_pallet_vertical_slab",
+  "backrooms:camp_pallet_thin_slab",
+  "backrooms:camp_lashed_pole",
+  "backrooms:camp_lashed_pole_slope",
+  "backrooms:camp_lashed_pole_cross",
+  "backrooms:spike_board"
+ ]
+}

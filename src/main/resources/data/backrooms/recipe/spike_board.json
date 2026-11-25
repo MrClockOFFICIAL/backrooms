@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:camp_pallet_slab",
+  "backrooms:ball_bearings",
+  "backrooms:ball_bearings"
+ ],
+ "result": {
+  "id": "backrooms:spike_board",
+  "count": 1
+ }
+}
