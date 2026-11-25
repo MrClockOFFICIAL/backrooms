@@ -56,6 +56,9 @@ public final class Level1 {
     public static final int BUILD_RADIUS = 2;
     /** Test hooks. */
     public static volatile boolean noEvents, pauseBuilding, noWorkers, noSmilers;
+    /** How much rarer the heat spikes and fog are, and the blackouts, than they were (1.15): twenty times, and five times. */
+    public static final long WEATHER_RARITY = 20, BLACKOUT_RARITY = 5;
+
     /** Smilers: at most this many near one player, and in all; the chance (per player, every two seconds) of one coming, in the dark and in a blackout. */
     public static final int MAX_SMILERS_NEAR = 2, MAX_SMILERS = 6;
     public static final float SMILER_CHANCE = 0.06f, SMILER_CHANCE_BLACKOUT = 0.3f;
@@ -310,16 +313,16 @@ public final class Level1 {
         }
         RandomSource r = L.getRandom();
         if (nextFog < 0) {
-            nextFog = now + 3600 + r.nextInt(3600);
-            nextHeat = now + 4800 + r.nextInt(4800);
-            nextBlackout = now + 3600 + r.nextInt(4800);
+            nextFog = now + (3600 + r.nextInt(3600)) * WEATHER_RARITY;
+            nextHeat = now + (4800 + r.nextInt(4800)) * WEATHER_RARITY;
+            nextBlackout = now + (3600 + r.nextInt(4800)) * BLACKOUT_RARITY;
         }
         if (anyone && !noEvents) {
             if (now >= nextHeat && now >= heatEnd) startHeat(L, 900 + r.nextInt(900));
             if (now >= nextFog && now >= fogEnd) startFog(L, 1200 + r.nextInt(600));
             if (now >= nextBlackout && !blackout) startBlackout(L, 400 + r.nextInt(600));
         }
-        if (heatEnd > 0 && now == heatEnd && r.nextBoolean() && now >= fogEnd) startFog(L, 900 + r.nextInt(600));   // the puddles, steamed off
+        if (heatEnd > 0 && now == heatEnd && r.nextInt(4) == 0 && now >= fogEnd) startFog(L, 900 + r.nextInt(600));   // the puddles, steamed off
         if (blackout) {
             if (now >= blackoutEnd) endBlackout(L);
             else if (now % 40 == 0) for (ServerPlayer p : L.players()) darken(L, p.blockPosition());
@@ -421,7 +424,7 @@ public final class Level1 {
         long now = L.getGameTime();
         heatStart = now;
         heatEnd = now + ticks;
-        nextHeat = heatEnd + 4800 + L.getRandom().nextInt(4800);
+        nextHeat = heatEnd + (4800 + L.getRandom().nextInt(4800)) * WEATHER_RARITY;
         heatSpikes++;
         for (ServerPlayer p : L.players()) p.sendOverlayMessage(Component.literal("The air goes thick and hot, all at once. The concrete's warm to the touch."));
     }
@@ -430,7 +433,7 @@ public final class Level1 {
         long now = L.getGameTime();
         fogStart = now;
         fogEnd = now + ticks;
-        nextFog = fogEnd + 3600 + L.getRandom().nextInt(3600);
+        nextFog = fogEnd + (3600 + L.getRandom().nextInt(3600)) * WEATHER_RARITY;
         fogs++;
         for (ServerPlayer p : L.players()) p.sendOverlayMessage(Component.literal("The puddles are steaming. A grey fog rolls in, low and thick."));
     }
@@ -439,7 +442,7 @@ public final class Level1 {
         long now = L.getGameTime();
         blackout = true;
         blackoutEnd = now + ticks;
-        nextBlackout = blackoutEnd + 3600 + L.getRandom().nextInt(4800);
+        nextBlackout = blackoutEnd + (3600 + L.getRandom().nextInt(4800)) * BLACKOUT_RARITY;
         blackouts++;
         for (ServerPlayer p : L.players()) {
             darken(L, p.blockPosition());

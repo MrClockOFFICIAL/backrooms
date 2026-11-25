@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.14.01.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.15.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
@@ -30,6 +30,7 @@ named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one i
 
 | Version | What changed |
 |---|---|
+| 1.15 | **Intercom speakers** in Level 0, about ten to a section, high on the walls, all on one line like a building's PA: they play four tracks (All That Follows Is True, Furnished Dead End, Old Home Not Yet Built, Still Life) in random order, a chime before each and 20 seconds to a minute of quiet between. You can hear it anywhere in Level 0: clear near a speaker, quieter the further you get, down to a whisper. In the Parking Lot, heat spikes and fog come **20 times rarer**, blackouts **5 times rarer**. The flashlight lights a pool just ahead of you, fading along the beam, instead of a bright spot wherever the crosshair lands. The deep poolrooms: more walled-off halls (walls between the piers of the bright halls, the round-pillar halls and the waterpark, with doorways), no more window tiles anywhere, and no more wall fittings floating in mid-air (they're only put on walls that stay walls) |
 | 1.14.01 | The Gothic Sector's walled-up arches are now one clean wall, floor to ceiling, with the arch taken out (most still have a plain doorway through). The flickering wallpaper that leads to the Parking Lot now flickers all over, through different shades of the backrooms' yellow |
 | 1.14 | **A natural way in: rifts.** Craft an **Electromagnetic Sensitive Block** (iron and copper ingots, amethyst shards, a block of redstone), place it and power it with redstone: it shorts out and a thin, light-blue glowing **rift** tears open in its place, three blocks tall. Step in: from the overworld it takes you into Level 0, where **one backrooms block is twelve overworld blocks** (x and z divided by 12), and opens a rift there too, joined to the first, both ways. Build one inside the backrooms and it leads back out at twelve times the distance. **Flickering wallpaper** in Level 0 (about one section in six): walk into it and you noclip through into the Parking Lot. Most backrooms commands are now **operator-only** (everyone can still use /backroomshelp's basics and /backrooms where), and there's a new operator command, **/backrooms reset**, that wipes every backrooms level clean and builds it fresh. More walls in the Gothic Sector (arches walled up, with doorways) and in the deep poolrooms' blue levels. Fixed the yellow window squares tiling the Giant Atrium's walls (and the blue levels above it) |
 | 1.13 | **Camps.** Very rarely, in Level 0, the Parking Lot and the Fisher Mill, somebody's camp: a big A-frame tent of grey cloth on lashed poles crossed over the top, or two little tents with a stove between, or a shack knocked together from plywood, scrap and pallets under a tarp, or (where there's no room) a tarp lean-to against a wall. Inside: **sleeping bags** and a **camp stash** (a footlocker of materials, lights, food and weapons); round it, **tripwires**, some with cans on. New **building blocks** you can break, pick up and place: plywood, grey cloth, blue tarp, cardboard, corrugated scrap, pallet boards, carpet scraps and taped patchwork, each as a full block, slab, **vertical slab** and **thin slab**, plus tent slopes, ridges and lashed poles; loose piles of them lie about in all three levels. New lights: camping lantern, candle in a jar, tin-can stove, chem lights in five colours, fairy lights, road flares (thrown), a **headlamp**. **Rope**: tie it across a room as a tripwire (it twangs, or with cans rattles, and tells you what crossed it, and trips it up), or hang it from a ceiling to climb. Weapons: nail plank, taped spear, rebar club, machete, hatchet, pipe wrench, slingshot (with ball bearings), bottle bombs, and spike boards to step on. Sleeping in a bag sets your spawn and steadies your sanity, but sometimes you don't wake up alone. The Bacteria no longer spawn in the poolrooms |
@@ -242,7 +243,7 @@ They don't do a death jumpscare: they never even notice they've killed you. Bein
 
 **Ambience.** Each of the Parking Lot's sectors sounds different: the garage, its tubes' buzz and the ducts' drone; the Gild Sector, a huge airy warehouse hum, reversing beeps far off, rafters creaking; the Gothic Sector, a deep drone ringing round the vaults and slow echoing drips; the Ouroboros Sector, hammering and drilling somewhere, and a radio murmuring through static; the Fabled Sector, old wood creaking, the neon's buzz, and a faint, slow, far-off music box. Motion now has its own ambience too: a breeze, wind chimes and little toy-like birdsong by day, crickets by night.
 
-**The heat, the fog, and the dark.** It's 27 degrees down here. Every 4 to 8 minutes the heat spikes, climbing to 50 for up to a minute and a half (the edges of your sight go orange and waver); the puddles steam. Every 3 to 6 minutes (and often right after a heat spike) the puddles' steam becomes a thick grey fog, low and drifting, for a minute or so. And every 3 to 7 minutes the power fails: with a heavy clunk every tube for 48 blocks round you dies, on every floor, for 20 to 50 seconds; then the ballasts tick back on, one after another. Only the stairwells' lights stay on.
+**The heat, the fog, and the dark.** It's 27 degrees down here. Rarely (every hour and a half to three hours of play there) the heat spikes, climbing to 50 for up to a minute and a half (the edges of your sight go orange and waver); the puddles steam. Rarely too (every one to two hours, and now and then right after a heat spike) the puddles' steam becomes a thick grey fog, low and drifting, for a minute or so. And every 15 to 35 minutes the power fails: with a heavy clunk every tube for 48 blocks round you dies, on every floor, for 20 to 50 seconds; then the ballasts tick back on, one after another. Only the stairwells' lights stay on.
 
 **Thirst.** In the Parking Lot a **THIRST** bar shows above your sanity. It starts at 100 and drops about a point every 12 seconds; twice as fast in the fog, three times in the full heat. Almond Water gives back 40, Almond Milk 30. Under 10 you slow down; at 0 you're slowed more and lose half a heart every 5 seconds until you drink. Out of the Parking Lot it comes back by itself.
 
@@ -1221,6 +1222,12 @@ are left alone. It's a lot of building: the game stops for a minute or so while 
 (94.95% / 2.98% / 2.07%) and builds a full 5 x 5 grid.
 
 ![](samples/193_full_generator_mill_hole.jpg)
+
+## The intercom
+
+Level 0 has a PA. About ten **intercom speakers** to a section, beige boxes with slotted grilles, bolted high on the walls, all on one line: the same track plays through every one of them at once. Four tracks, *All That Follows Is True*, *Furnished Dead End*, *Old Home Not Yet Built* and *Still Life*, in random order (never the same one twice running), each after a soft two-note chime, with twenty seconds to a minute of quiet between.
+
+You can hear it anywhere in Level 0. Right by a speaker it's clear; the further you are from the nearest one the quieter it gets, until, a long way from any, it's only a whisper. (A floor up or down counts for more than the same distance across.) It plays on the Jukebox/Note Blocks volume slider. If you come into Level 0 partway through a track, it starts from the beginning for you.
 
 ## Rifts: the way in
 

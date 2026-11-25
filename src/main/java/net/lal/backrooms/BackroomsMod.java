@@ -505,6 +505,8 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.pools.Poolrooms.init();
         net.lal.backrooms.camp.CampSounds.init();
         Rifts.init();
+        Intercoms.init();
+        ServerTickEvents.END_SERVER_TICK.register(Intercoms::tick);
         Noclip.init();
         ServerTickEvents.END_SERVER_TICK.register(BackroomsReset::tick);
         net.lal.backrooms.camp.CampBlocks.init();
@@ -525,6 +527,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.pools.Poolrooms.clear();
             net.lal.backrooms.camp.Camps.clear();
             Rifts.clear();
+            Intercoms.clear();
             Noclip.clear();
             BackroomsReset.clear();
             net.lal.backrooms.lights.Lights.clear();
@@ -580,6 +583,7 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : net.lal.backrooms.camp.CampBlocks.ALL) output.accept(b.asItem());
             output.accept(Rifts.SENSITIVE.asItem());
             output.accept(Noclip.FLICKER.asItem());
+            output.accept(Intercoms.SPEAKER.asItem());
             for (Block b : net.lal.backrooms.camp.CampGear.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.camp.CampItems.ALL) output.accept(it);
         });

@@ -177,6 +177,8 @@ public final class BackroomsGenerator {
         public BlockPos oddDoor;
         /** Where the flickering wallpaper is, if this section has some. */
         public BlockPos flicker;
+        /** How many intercom speakers it got. */
+        public int speakers;
         /** How many pieces of stray furniture were left about. */
         public int props;
         /** The staircase: {x, z of its foot, ascent direction ordinal, lower floor Y, upper floor Y}, or null. */
@@ -634,6 +636,7 @@ public final class BackroomsGenerator {
                 p.set(L.origin.getX() + 3 + r.nextInt(SIZE - 6), y, L.origin.getZ() + 3 + r.nextInt(SIZE - 6));
                 if (open(level, p) && net.lal.backrooms.camp.Camps.pile(level, p.immutable(), rs, flags)) n--;
             }
+        L.speakers = Intercoms.place(level, L.origin, SIZE, y, r, flags);   // the PA: about ten speakers to a section
         if (r.nextInt(FLICKER_RARITY) == 0) L.flicker = Noclip.place(level, L.origin, SIZE, y, r, flags);
         if (r.nextInt(CAMP_RARITY) == 0)
             for (int t = 0; t < 900; t++) {                                     // a proper camp if there's room anywhere; a lean-to if not
