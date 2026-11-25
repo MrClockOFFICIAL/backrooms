@@ -57,7 +57,7 @@ public final class BackroomsDims {
         if (dim == MILL) return "the Fisher Mill";
         if (dim == PotholesData.DIMENSION) return "the Potholes";
         if (dim == net.lal.backrooms.level94.Level94.KEY) return "Motion";
-        if (dim == net.lal.backrooms.level1.Level1.KEY) return "Level 1";
+        if (dim == net.lal.backrooms.level1.Level1.KEY) return "the Parking Lot";
         if (dim == net.lal.backrooms.pools.Poolrooms.KEY) return "the Poolrooms";
         if (dim == Level.OVERWORLD) return "the Overworld";
         if (dim == Level.NETHER) return "the Nether";

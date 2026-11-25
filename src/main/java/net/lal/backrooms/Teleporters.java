@@ -58,13 +58,13 @@ public final class Teleporters {
             return b == BackroomsMod.MILL_CRAWL_HOLE ? "the crawl hole out of the mill" : "a crawl hole into the Fisher Mill";
         }
         if (b == net.lal.backrooms.level94.Level94Blocks.DOOR)
-            return level.dimension() == net.lal.backrooms.level94.Level94.KEY ? "the odd door, back out of Motion" : "an odd mint-green door, to Motion (Level 94)";
+            return level.dimension() == net.lal.backrooms.level94.Level94.KEY ? "the odd door, back out of Motion" : "an odd mint-green door, to Motion";
         if (b == BackroomsMod.SEWER_GRATE) return "a sewer grate, down to the Potholes";
         if (b == BackroomsMod.POTHOLES_MANHOLE)
             return level.dimension() == PotholesData.DIMENSION ? "the manhole out of the Potholes" : "a manhole down into the Potholes";
         if (b == net.lal.backrooms.level1.Level1Blocks.STAIR_DOOR)
-            return level.dimension() == net.lal.backrooms.level1.Level1.KEY ? "a stairwell door (back up to Level 0)" : "a steel stairwell door (down to Level 1)";
-        if (b == net.lal.backrooms.level1.Level1Blocks.GENERATOR) return "a Level 1 Generator (down to Level 1)";
+            return level.dimension() == net.lal.backrooms.level1.Level1.KEY ? "a stairwell door (back up to Level 0)" : "a steel stairwell door (down to the Parking Lot)";
+        if (b == net.lal.backrooms.level1.Level1Blocks.GENERATOR) return "a Parking Lot Generator (down to the Parking Lot)";
         if (b == BackroomsMod.BACKROOMS_GENERATOR) return "a Backrooms Generator (into Level 0)";
         if (b == BackroomsMod.FULL_BACKROOMS_GENERATOR) return "a Full Backrooms Generator (into Level 0)";
         if (b == BackroomsMod.POOLROOMS_GENERATOR) return "a Poolrooms Generator (down to the poolrooms)";

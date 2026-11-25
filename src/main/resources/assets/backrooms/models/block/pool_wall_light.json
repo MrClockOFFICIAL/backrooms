@@ -1,6 +1,178 @@
 {
- "parent": "minecraft:block/cube_all",
+ "parent": "minecraft:block/block",
  "textures": {
-  "all": "backrooms:block/pool_wall_light"
- }
+  "base": "backrooms:block/pool_wall_light",
+  "bulb": "backrooms:block/pool_wall_light_bulb",
+  "particle": "backrooms:block/pool_wall_light"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#base"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#base"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#base"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#base"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#base"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#base"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    2.5,
+    -0.05
+   ],
+   "to": [
+    13.5,
+    13.5,
+    0
+   ],
+   "shade": false,
+   "light_emission": 15,
+   "faces": {
+    "north": {
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ],
+     "texture": "#bulb"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    2.5,
+    16
+   ],
+   "to": [
+    13.5,
+    13.5,
+    16.05
+   ],
+   "shade": false,
+   "light_emission": 15,
+   "faces": {
+    "south": {
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ],
+     "texture": "#bulb"
+    }
+   }
+  },
+  {
+   "from": [
+    -0.05,
+    2.5,
+    2.5
+   ],
+   "to": [
+    0,
+    13.5,
+    13.5
+   ],
+   "shade": false,
+   "light_emission": 15,
+   "faces": {
+    "west": {
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ],
+     "texture": "#bulb"
+    }
+   }
+  },
+  {
+   "from": [
+    16,
+    2.5,
+    2.5
+   ],
+   "to": [
+    16.05,
+    13.5,
+    13.5
+   ],
+   "shade": false,
+   "light_emission": 15,
+   "faces": {
+    "east": {
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ],
+     "texture": "#bulb"
+    }
+   }
+  }
+ ]
 }

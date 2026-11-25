@@ -88,7 +88,7 @@ public class SmilerEntity extends Monster {
         super.tick();
         if (level().isClientSide()) {
             if (random.nextInt(2) == 0)                                          // the shadow it's made of, smoking off it
-                level().addParticle(ParticleTypes.LARGE_SMOKE, getX() + (random.nextDouble() - 0.5) * 0.8, getY() + random.nextDouble() * 2.0,
+                level().addParticle(ParticleTypes.LARGE_SMOKE, getX() + (random.nextDouble() - 0.5) * 0.8, getY() + random.nextDouble() * 1.3,
                         getZ() + (random.nextDouble() - 0.5) * 0.8, 0, 0.005, 0);
             return;
         }

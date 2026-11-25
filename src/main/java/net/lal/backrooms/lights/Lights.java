@@ -238,6 +238,10 @@ public final class Lights {
                     }
                     break;
                 }
+            // a Smiler's grin gives off a dim, cold glow round it (dim enough that it never lights itself away)
+            if (level.dimension() == net.lal.backrooms.level1.Level1.KEY)
+                for (var sm : level.getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, p.getBoundingBox().inflate(40)))
+                    if (!sm.isRemoved()) want.putIfAbsent(BlockPos.containing(sm.getX(), sm.getY() + 1.6, sm.getZ()), 7);
             // put down the new lights, take up the old
             Set<String> mine = new HashSet<>();
             for (var e : want.entrySet()) {

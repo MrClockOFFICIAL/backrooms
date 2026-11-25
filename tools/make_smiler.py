@@ -20,9 +20,9 @@ n = rng.random((S // 8, S // 8))
 n = np.asarray(Image.fromarray((n * 255).astype(np.uint8)).resize((S, S), Image.BICUBIC), float) / 255
 body = np.zeros((S, S, 4))
 body[..., :3] = 8 + 10 * n[..., None]
-body[..., 3] = 60 + 130 * n
+body[..., 3] = 18 + 60 * n                                            # barely there: a smudge of shadow
 face = (slice(10 * K, 22 * K), slice(10 * K, 22 * K))                      # the head's front
-body[face[0], face[1], 3] = 245
+body[face[0], face[1], 3] = 120
 body[face[0], face[1], :3] = 6
 Image.fromarray(body.astype(np.uint8)).save(R + "textures/entity/smiler.png")
 
@@ -32,7 +32,7 @@ d = ImageDraw.Draw(im)
 x0, y0, w = 10 * K, 10 * K, 12 * K
 for ex in (0.27, 0.73):                                                     # the eyes
     cx, cy = x0 + w * ex, y0 + w * 0.3
-    d.ellipse((cx - w * 0.14, cy - w * 0.11, cx + w * 0.14, cy + w * 0.11), fill=(255, 255, 250, 255))
+    d.ellipse((cx - w * 0.15, cy - w * 0.13, cx + w * 0.15, cy + w * 0.13), fill=(255, 255, 252, 255))
 # the grin: a wide crescent, filled with teeth
 top = [(x0 + w * (0.03 + 0.94 * t), y0 + w * (0.52 + 0.12 * np.sin(np.pi * t))) for t in np.linspace(0, 1, 30)]
 bot = [(x0 + w * (0.03 + 0.94 * t), y0 + w * (0.54 + 0.4 * np.sin(np.pi * t))) for t in np.linspace(0, 1, 30)]
@@ -48,8 +48,13 @@ for k in range(teeth):
     long_ = 0.55 + 0.35 * rng.random()
     d.polygon([(xa + 1, yt), (xb - 1, yt), ((xa + xb) / 2, yt + (yb - yt) * long_)], fill=(250, 248, 232, 255))   # upper teeth
     d.polygon([(xa + 1, yb), (xb - 1, yb), ((xa + xb) / 2, yb - (yb - yt) * (0.4 + 0.3 * rng.random()))], fill=(238, 234, 216, 255))
-glow = im.filter(ImageFilter.GaussianBlur(5))
-out = Image.alpha_composite(glow, im)
+# a soft cold halo round the eyes and teeth only (not the whole face)
+mask = np.asarray(im)[..., 3].astype(float)
+blur = np.asarray(Image.fromarray(mask.astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)), float)
+halo = np.zeros((S, S, 4))
+halo[..., 0], halo[..., 1], halo[..., 2] = 210, 228, 255
+halo[..., 3] = np.clip(blur * 0.55, 0, 255)
+out = Image.alpha_composite(Image.fromarray(halo.astype(np.uint8)), im)
 out.save(R + "textures/entity/smiler_face.png")
 
 # spawn egg: black, with a white grin
