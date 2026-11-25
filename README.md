@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.15.01.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.15.02.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
@@ -30,6 +30,7 @@ named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one i
 
 | Version | What changed |
 |---|---|
+| 1.15.02 | Momo is four times rarer in Level 0: about every 15 minutes instead of every 4 (her false sightings are rarer by the same amount). The Fisher Mill, its basements and her den are unchanged, and so is what she does once she's there |
 | 1.15.01 | The intercom's broadcast is the same for everyone: come into Level 0 mid-song (or come back in) and it picks up at the point the broadcast is at, instead of starting the song over |
 | 1.15 | **Intercom speakers** in Level 0, about ten to a section, high on the walls, all on one line like a building's PA: they play four tracks (All That Follows Is True, Furnished Dead End, Old Home Not Yet Built, Still Life) in random order, a chime before each and 20 seconds to a minute of quiet between. You can hear it anywhere in Level 0: clear near a speaker, quieter the further you get, down to a whisper. In the Parking Lot, heat spikes and fog come **20 times rarer**, blackouts **5 times rarer**. The flashlight lights a pool just ahead of you, fading along the beam, instead of a bright spot wherever the crosshair lands. The deep poolrooms: more walled-off halls (walls between the piers of the bright halls, the round-pillar halls and the waterpark, with doorways), no more window tiles anywhere, and no more wall fittings floating in mid-air (they're only put on walls that stay walls) |
 | 1.14.01 | The Gothic Sector's walled-up arches are now one clean wall, floor to ceiling, with the arch taken out (most still have a plain doorway through). The flickering wallpaper that leads to the Parking Lot now flickers all over, through different shades of the backrooms' yellow |
@@ -512,7 +513,8 @@ most one every 2 minutes). A real encounter needs the cooldown since the last on
 minutes; a little under 2 in the mill), at most one active Momo per player, and at most
 `maxActiveMomo` in the world. She never appears within 18 blocks of you, and never
 pops into existence in your field of view at close range. In practice she turns up again
-about every 4 minutes in the backrooms, and about every 3 in the Fisher Mill.
+about every 15 minutes in Level 0 (since 1.15.02: a quarter the chance each roll, and four times the wait after each
+encounter or false sighting), and about every 3 in the Fisher Mill, which is unchanged.
 
 **Down in the Fisher Mill's basements**, now and then (a 6% chance each 30 s, at most once
 every 6 minutes) she does something else: she turns up out of sight and **trails you** at
