@@ -1875,5 +1875,45 @@
     "name": "backrooms:block/camp_spike_board"
    }
   ]
+ },
+ "block.backrooms.rift.open": {
+  "subtitle": "subtitles.backrooms.rift.open",
+  "sounds": [
+   {
+    "name": "backrooms:block/rift_open"
+   }
+  ]
+ },
+ "block.backrooms.rift.hum": {
+  "subtitle": "subtitles.backrooms.rift.hum",
+  "sounds": [
+   {
+    "name": "backrooms:block/rift_hum"
+   }
+  ]
+ },
+ "block.backrooms.rift.travel": {
+  "subtitle": "subtitles.backrooms.rift.travel",
+  "sounds": [
+   {
+    "name": "backrooms:block/rift_travel"
+   }
+  ]
+ },
+ "block.backrooms.rift.fizzle": {
+  "subtitle": "subtitles.backrooms.rift.fizzle",
+  "sounds": [
+   {
+    "name": "backrooms:block/rift_fizzle"
+   }
+  ]
+ },
+ "block.backrooms.flickering_wallpaper": {
+  "subtitle": "subtitles.backrooms.flickering_wallpaper",
+  "sounds": [
+   {
+    "name": "backrooms:block/flickering_wallpaper"
+   }
+  ]
  }
 }

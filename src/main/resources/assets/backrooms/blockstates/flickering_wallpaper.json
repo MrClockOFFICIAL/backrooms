@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "lower=true,theme=0": {
+   "model": "backrooms:block/flickering_wallpaper_0_lower"
+  },
+  "lower=false,theme=0": {
+   "model": "backrooms:block/flickering_wallpaper_0"
+  },
+  "lower=true,theme=1": {
+   "model": "backrooms:block/flickering_wallpaper_1_lower"
+  },
+  "lower=false,theme=1": {
+   "model": "backrooms:block/flickering_wallpaper_1"
+  },
+  "lower=true,theme=2": {
+   "model": "backrooms:block/flickering_wallpaper_2_lower"
+  },
+  "lower=false,theme=2": {
+   "model": "backrooms:block/flickering_wallpaper_2"
+  },
+  "lower=true,theme=3": {
+   "model": "backrooms:block/flickering_wallpaper_3_lower"
+  },
+  "lower=false,theme=3": {
+   "model": "backrooms:block/flickering_wallpaper_3"
+  },
+  "lower=true,theme=4": {
+   "model": "backrooms:block/flickering_wallpaper_4_lower"
+  },
+  "lower=false,theme=4": {
+   "model": "backrooms:block/flickering_wallpaper_4"
+  },
+  "lower=true,theme=5": {
+   "model": "backrooms:block/flickering_wallpaper_5_lower"
+  },
+  "lower=false,theme=5": {
+   "model": "backrooms:block/flickering_wallpaper_5"
+  },
+  "lower=true,theme=6": {
+   "model": "backrooms:block/flickering_wallpaper_6_lower"
+  },
+  "lower=false,theme=6": {
+   "model": "backrooms:block/flickering_wallpaper_6"
+  },
+  "lower=true,theme=7": {
+   "model": "backrooms:block/flickering_wallpaper_7_lower"
+  },
+  "lower=false,theme=7": {
+   "model": "backrooms:block/flickering_wallpaper_7"
+  },
+  "lower=true,theme=8": {
+   "model": "backrooms:block/flickering_wallpaper_8_lower"
+  },
+  "lower=false,theme=8": {
+   "model": "backrooms:block/flickering_wallpaper_8"
+  },
+  "lower=true,theme=9": {
+   "model": "backrooms:block/flickering_wallpaper_9_lower"
+  },
+  "lower=false,theme=9": {
+   "model": "backrooms:block/flickering_wallpaper_9"
+  }
+ }
+}

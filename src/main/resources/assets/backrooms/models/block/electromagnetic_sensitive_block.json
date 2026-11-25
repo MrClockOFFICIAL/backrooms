@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "backrooms:block/electromagnetic_sensitive_block_side",
+  "end": "backrooms:block/electromagnetic_sensitive_block_top"
+ }
+}

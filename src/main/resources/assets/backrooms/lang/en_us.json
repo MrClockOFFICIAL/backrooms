@@ -732,5 +732,13 @@
  "subtitles.backrooms.bottle_bomb.burst": "Bottle bomb bursts",
  "subtitles.backrooms.duct_tape": "Duct tape tears",
  "subtitles.backrooms.camp.wake": "You wake with a start",
- "subtitles.backrooms.camp.spike_board": "Nails crunch"
+ "subtitles.backrooms.camp.spike_board": "Nails crunch",
+ "block.backrooms.electromagnetic_sensitive_block": "Electromagnetic Sensitive Block",
+ "block.backrooms.rift": "Rift",
+ "block.backrooms.flickering_wallpaper": "Flickering Wallpaper",
+ "subtitles.backrooms.rift.open": "A rift tears open",
+ "subtitles.backrooms.rift.hum": "A rift hums",
+ "subtitles.backrooms.rift.travel": "Through the rift",
+ "subtitles.backrooms.rift.fizzle": "Sensitive block fizzles",
+ "subtitles.backrooms.flickering_wallpaper": "Wallpaper flickers"
 }

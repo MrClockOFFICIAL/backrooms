@@ -93,11 +93,17 @@ public final class BackroomsCommands {
                         .suggests((c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); })
                         .executes(c -> help(c, StringArgumentType.getString(c, "topic")))));
 
-        d.register(Commands.literal("backroomskit").executes(c -> give(c, "10 crackers, 10 Almond Water and a flashlight",
+        d.register(Commands.literal("backroomskit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "10 crackers, 10 Almond Water and a flashlight",
                 new ItemStack(SanityItems.CRACKERS, 10), new ItemStack(SanityItems.ALMOND_WATER, 10), new ItemStack(net.lal.backrooms.lights.Lights.FLASHLIGHT))));
 
-        var root = Commands.literal("backrooms").executes(BackroomsCommands::noclip);
-        root.then(Commands.literal("exit").executes(c -> {
+        var root = Commands.literal("backrooms").executes(c -> {
+            if (!op(c.getSource())) {
+                c.getSource().sendFailure(Component.literal("Only operators can noclip on command. Find your own way in: they say an Electromagnetic Sensitive Block, given a redstone signal, tears the world open."));
+                return 0;
+            }
+            return noclip(c);
+        });
+        root.then(Commands.literal("exit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             if (!BackroomsDims.isBackrooms(p.level())) {
                 c.getSource().sendFailure(Component.literal("You're not in the backrooms."));
@@ -108,17 +114,17 @@ public final class BackroomsCommands {
             return 1;
         }));
         root.then(Commands.literal("where").executes(BackroomsCommands::where));
-        root.then(Commands.literal("locate")
+        root.then(Commands.literal("locate").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> locate(c, "any"))
                 .then(Commands.argument("kind", StringArgumentType.word())
                         .suggests((c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); return b.buildFuture(); })
                         .executes(c -> locate(c, StringArgumentType.getString(c, "kind")))));
-        root.then(Commands.literal("hint").executes(c -> {
+        root.then(Commands.literal("hint").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
             String h = HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)];
             c.getSource().sendSuccess(() -> Component.literal("Hint: " + h).withStyle(ChatFormatting.YELLOW), false);
             return 1;
         }));
-        root.then(Commands.literal("sanity")
+        root.then(Commands.literal("sanity").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     float s = Sanity.get(p);
@@ -158,7 +164,27 @@ public final class BackroomsCommands {
                 stack(BackroomsMod.BACKROOMS_GENERATOR), stack(BackroomsMod.FULL_BACKROOMS_GENERATOR), stack(BackroomsMod.POOLROOMS_GENERATOR),
                 stack(BackroomsMod.FISHER_MILL_GENERATOR), stack(BackroomsMod.POTHOLES_GENERATOR), stack(net.lal.backrooms.level94.Level94Blocks.DOOR),
                 stack(net.lal.backrooms.level1.Level1Blocks.GENERATOR))));
+        root.then(Commands.literal("reset").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .executes(c -> {
+                    c.getSource().sendSuccess(() -> Component.literal("This wipes every backrooms level clean: everything built in them, everything left there, every record of them. "
+                            + "Anyone inside is sent out. They'll be built fresh as people come in. To go ahead: /backrooms reset confirm").withStyle(ChatFormatting.RED), false);
+                    return 0;
+                })
+                .then(Commands.literal("confirm").executes(c -> {
+                    if (BackroomsReset.busy) {
+                        c.getSource().sendFailure(Component.literal("A reset's already under way."));
+                        return 0;
+                    }
+                    int n = BackroomsReset.start(c.getSource().getServer());
+                    c.getSource().sendSuccess(() -> Component.literal("Resetting the backrooms" + (n > 0 ? " (" + n + (n == 1 ? " player" : " players") + " sent out)" : "")
+                            + ". They're closed until it's done.").withStyle(ChatFormatting.GOLD), true);
+                    return 1;
+                })));
         d.register(root);
+    }
+
+    static boolean op(CommandSourceStack src) {
+        return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(src);
     }
 
     private static ItemStack stack(ItemLike i) {
@@ -172,6 +198,18 @@ public final class BackroomsCommands {
     // ------------------------------------------------------------------ /backroomshelp
 
     private static int help(CommandContext<CommandSourceStack> c, String topic) {
+        if (!op(c.getSource())) {
+            MutableComponent out = Component.literal("=== The backrooms ===").withStyle(ChatFormatting.GOLD);
+            for (String l : List.of(
+                    "If you're unlucky enough to noclip out of reality, you end up in the backrooms: endless, empty, humming, and not empty at all.",
+                    "There's a way in, if you want one: craft an Electromagnetic Sensitive Block (iron and copper ingots, amethyst shards, a block of redstone), set it down and give it a redstone signal.",
+                    "Inside, one block is twelve out here. Keep your sanity up. Don't stay in the dark.",
+                    "/backrooms where: which level you're in, and how you're holding up.",
+                    "Everything else, you'll have to find out for yourself."))
+                out.append(Component.literal("\n" + l).withStyle(ChatFormatting.WHITE));
+            c.getSource().sendSuccess(() -> out, false);
+            return 1;
+        }
         List<String> lines = switch (topic) {
             case "levels" -> List.of(
                     "Level 0 (its own dimension, with the poolrooms): endless yellow rooms in ten themes. It's built ahead of you as you walk. Look out for stockrooms (supplies), pitfalls, staircases to other floors, and the rare basement.",
@@ -208,6 +246,7 @@ public final class BackroomsCommands {
                     "/backrooms hint: a random hint.",
                     "/backroomskit: 10 crackers, 10 Almond Water and a flashlight.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
+                    "(Everything but /backroomshelp's basics and /backrooms where is for operators only.) /backrooms reset: wipes every backrooms level and builds it fresh.",
                     "Operators: /backrooms go <level0|poolrooms|deep_pools|parking_lot|mill|potholes|motion>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
                     "More: /backroomshelp levels | creatures | survival | items");
         };
@@ -261,7 +300,8 @@ public final class BackroomsCommands {
             default -> BackroomsDims.isBackrooms(lv) ? "somewhere in " + BackroomsDims.name(lv.dimension()) + " (between places)" : BackroomsDims.name(lv.dimension());
         };
         StringBuilder sb = new StringBuilder("You're in " + level + ".");
-        if (lv.dimension() == BackroomsDims.LEVEL0) {
+        if (!op(c.getSource())) {}
+        else if (lv.dimension() == BackroomsDims.LEVEL0) {
             int tx = Math.floorDiv(p.getBlockX(), BackroomsGenerator.TILE), tz = Math.floorDiv(p.getBlockZ(), BackroomsGenerator.TILE);
             int n = 0;
             for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) if (BackroomsTiles.get(lv).has(tx + dx, tz + dz)) n++;
