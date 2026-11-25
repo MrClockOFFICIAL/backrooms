@@ -123,7 +123,8 @@
      "texture": "#over"
     }
    },
-   "shade": false
+   "shade": false,
+   "light_emission": 6
   }
  ]
 }
