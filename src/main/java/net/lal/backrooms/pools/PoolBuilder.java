@@ -299,16 +299,22 @@ public final class PoolBuilder {
         int e = Math.min(Math.min(lx, lz), Math.min(REGION - 1 - lx, REGION - 1 - lz));
         if (e < 3) {
             Col c = solid();
-            c.wm = PoolBlocks.BALCONY.defaultBlockState();
+            c.wm = atriumWall(L, x, z);
             return c;
         }
         int ceil = WALK[L - 1] + 12;
         if (gate(x, z)) ceil = WALK[L - 1] - 2;                                  // under the balconies (the level above's gateways)
         boolean pool = e >= 8;
         Col c = pool ? open(L, W - 4, ceil, W - 1) : open(L, W - 1, ceil, Integer.MIN_VALUE);
-        c.wm = PoolBlocks.BALCONY.defaultBlockState();
+        c.wm = atriumWall(L, x, z);
         if (Math.floorMod(x, 10) == 5 && Math.floorMod(z, 10) == 5) c.cm = PoolBlocks.TILE_GLOW.defaultBlockState();
         return c;
+    }
+
+    /** The atrium's walls: white tile with a lit window now and then (every sixth block along); never in the blue levels, where it's dark tile. */
+    private static BlockState atriumWall(int L, int x, int z) {
+        if (blue(L)) return BackroomsMod.DARK_POOL_TILE.defaultBlockState();
+        return Math.floorMod(x + z, 6) == 0 ? PoolBlocks.BALCONY.defaultBlockState() : BackroomsMod.POOL_TILE.defaultBlockState();
     }
 
     private Col windows(int L, int x, int z) {
@@ -325,15 +331,27 @@ public final class PoolBuilder {
         int W = WALK[L];
         int mx = Math.floorMod(x, 16), mz = Math.floorMod(z, 16);
         if (mx < 3 && mz < 3) return solid();
+        if (wallBetween(L, x, z, 16, 2, 7, 9, 70)) return solid();             // walls between many of the pillars, gaps in some
         boolean walk = mx >= 7 && mx <= 9 || mz >= 7 && mz <= 9;
         Col c = walk ? open(L, W - 1, W + 9, Integer.MIN_VALUE) : open(L, W - 9, W + 9, W - 1);
         if (!walk && Math.floorMod(x + z, 5) == 0) c.fm = PoolBlocks.BLUE_GLOW.defaultBlockState();
         return c;
     }
 
+    /**
+     * Whether (x, z) is in a wall run between two pillars of a grid (pillars every `step`, `thick` wide): about half the
+     * runs are walled, and most of those keep a doorway at g0..g1 (the lane down the middle) so it closes in without shutting off.
+     */
+    private boolean wallBetween(int L, int x, int z, int step, int thick, int g0, int g1, int salt) {
+        int mx = Math.floorMod(x, step), mz = Math.floorMod(z, step), ci = Math.floorDiv(x, step), cj = Math.floorDiv(z, step);
+        if (mz < thick && mx >= thick && unit(ci, cj, salt + L) < 0.5 && !(mx >= g0 && mx <= g1 && unit(ci, cj, salt + 2 + L) < 0.7)) return true;
+        return mx < thick && mz >= thick && unit(ci, cj, salt + 1 + L) < 0.5 && !(mz >= g0 && mz <= g1 && unit(ci, cj, salt + 3 + L) < 0.7);
+    }
+
     private Col drowned(int L, int x, int z) {
         int W = WALK[L];
-        if (noise(x, z, 9, 7) > 0.74) return solid();
+        if (noise(x, z, 9, 7) > 0.7) return solid();
+        if (wallBetween(L, x, z, 12, 1, 5, 7, 74)) return solid();             // and straight drowned walls, broken here and there
         boolean island = noise(x, z, 11, 8) > 0.66;
         Col c = island ? open(L, W + 4, W + 9, Integer.MIN_VALUE) : open(L, W - 1, W + 6, W + 4);
         if (Math.floorMod(x, 8) == 4 && Math.floorMod(z, 8) == 4) c.cm = PoolBlocks.BLUE_GLOW.defaultBlockState();
@@ -359,7 +377,7 @@ public final class PoolBuilder {
     private Col cathedral(int L, int x, int z) {
         int W = WALK[L];
         int mx = Math.floorMod(x, 20), mz = Math.floorMod(z, 20);
-        if (mx < 3 && mz < 3) {
+        if (mx < 3 && mz < 3 || wallBetween(L, x, z, 20, 2, 10, 12, 78)) {       // the piers, and walls between many of them
             Col c = solid();
             c.wm = PoolBlocks.TILE_BLUE.defaultBlockState();
             return c;

@@ -94,6 +94,10 @@ public final class BackroomsDims {
 
     /** Teleports a player somewhere in a (possibly other) level, noting where they came from if this is their way in. */
     public static void send(Player player, ServerLevel to, double x, double y, double z, float yaw) {
+        if (BackroomsReset.busy && isBackrooms(to)) {                       // closed while it's being made over
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("The way in won't open. The backrooms are being made over; try again in a moment."));
+            return;
+        }
         if (isBackrooms(to)) noteEntry(player);
         player.teleportTo(to, x, y, z, java.util.Set.of(), yaw, 0, false);
     }

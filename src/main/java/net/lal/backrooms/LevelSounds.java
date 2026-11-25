@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundEvent;
 public final class LevelSounds {
     public static final SoundEvent LEVEL0_LOOP = register("ambient.backrooms.level0");
     public static final SoundEvent LEVEL0_WEIRD = register("ambient.backrooms.level0.weird");
+    public static final SoundEvent FLICKER = register("block.backrooms.flickering_wallpaper");
     public static final SoundEvent POOLROOMS_LOOP = register("ambient.backrooms.poolrooms");
     public static final SoundEvent POOLROOMS_DRIP = register("ambient.backrooms.poolrooms.drip");
     /** The Fisher Mill: a near-silent loop of wind and room tone, creaks, things falling, and rarely something worse. */

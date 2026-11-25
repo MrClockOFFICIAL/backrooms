@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "axis=x,part=0": {
+   "model": "backrooms:block/rift_bottom"
+  },
+  "axis=x,part=1": {
+   "model": "backrooms:block/rift_middle"
+  },
+  "axis=x,part=2": {
+   "model": "backrooms:block/rift_top"
+  },
+  "axis=z,part=0": {
+   "model": "backrooms:block/rift_bottom",
+   "y": 90
+  },
+  "axis=z,part=1": {
+   "model": "backrooms:block/rift_middle",
+   "y": 90
+  },
+  "axis=z,part=2": {
+   "model": "backrooms:block/rift_top",
+   "y": 90
+  }
+ }
+}

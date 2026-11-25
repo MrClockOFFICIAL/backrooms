@@ -47,7 +47,7 @@ public final class Level1Builder {
     public final List<BlockPos> neonSpots = new ArrayList<>(), fabledDoorSpots = new ArrayList<>();
     public int thermostats, fittings;
     public final List<BlockPos> thermostatSpots = new ArrayList<>(), switchSpots = new ArrayList<>(), alarmSpots = new ArrayList<>();
-    public int gildCells, crates, rooms, panels, gothicCells, gothicColumns, arches, ouroCells, scaffolds, contraptions, cinderWalls;
+    public int gildCells, crates, rooms, panels, gothicCells, gothicColumns, arches, gothicWalls, ouroCells, scaffolds, contraptions, cinderWalls;
     public final List<BlockPos> scaffoldSpots = new ArrayList<>(), contraptionSpots = new ArrayList<>();
     public final List<BlockPos> crateSpots = new ArrayList<>(), roomSpots = new ArrayList<>();
     public int cellsBuilt, cars, stairwells, ramps, walls, lockers, stairDoors, puddles, outlets, signs;
@@ -793,6 +793,17 @@ public final class Level1Builder {
                     if (seg <= 2 || seg >= 6) set(x, y + 3, z, rib.setValue(Level1Blocks.GothicRib.UPPER, false));
                     set(x, top, z, rib.setValue(Level1Blocks.GothicRib.UPPER, true));
                     if (seg == 1) arches++;
+                    // about half the arches are walled up, to the curve of the arch; most of those keep an arched doorway
+                    int si = Math.floorDiv(x, 8), sj = Math.floorDiv(z, 8);
+                    if (!isReserved(x, z, f) && unit(si * 2 + (mz == 0 ? 0 : 1), sj + f * 977, 141) < 0.5) {
+                        boolean door = unit(si * 2 + (mz == 0 ? 0 : 1), sj + f * 977, 142) < 0.7;
+                        int h = seg <= 2 || seg >= 6 ? 3 : 4;
+                        for (int dy = 0; dy < h; dy++) {
+                            if (door && seg >= 3 && seg <= 5 && dy < 3) continue;
+                            set(x, y + dy, z, wall(x, y + dy, z));
+                        }
+                        if (seg == 1) gothicWalls++;
+                    }
                     continue;
                 }
                 if (isGothicLampSpot(x, z))

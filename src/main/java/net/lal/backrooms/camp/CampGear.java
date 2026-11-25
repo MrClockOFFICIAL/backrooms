@@ -71,7 +71,7 @@ public final class CampGear {
     private CampGear() {}
 
     /** A block with no item of its own (it's put down by an item: a rope, a string of lights, a thrown flare). */
-    static Block bare(String name, java.util.function.Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p) {
+    public static Block bare(String name, java.util.function.Function<BlockBehaviour.Properties, Block> f, BlockBehaviour.Properties p) {
         net.minecraft.resources.ResourceKey<Block> key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK,
                 Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, name));
         return Registry.register(BuiltInRegistries.BLOCK, key, f.apply(p.setId(key)));

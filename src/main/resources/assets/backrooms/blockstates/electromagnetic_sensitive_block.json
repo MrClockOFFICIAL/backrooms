@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "backrooms:block/electromagnetic_sensitive_block"
+  },
+  "axis=z": {
+   "model": "backrooms:block/electromagnetic_sensitive_block",
+   "y": 90
+  }
+ }
+}
