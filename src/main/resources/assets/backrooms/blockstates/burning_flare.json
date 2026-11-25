@@ -1,0 +1,109 @@
+{
+ "variants": {
+  "facing=north,age=0": {
+   "model": "backrooms:block/burning_flare"
+  },
+  "facing=north,age=1": {
+   "model": "backrooms:block/burning_flare"
+  },
+  "facing=north,age=2": {
+   "model": "backrooms:block/burning_flare"
+  },
+  "facing=north,age=3": {
+   "model": "backrooms:block/burning_flare"
+  },
+  "facing=north,age=4": {
+   "model": "backrooms:block/burning_flare"
+  },
+  "facing=north,age=5": {
+   "model": "backrooms:block/burning_flare"
+  },
+  "facing=north,age=6": {
+   "model": "backrooms:block/burnt_flare"
+  },
+  "facing=east,age=0": {
+   "model": "backrooms:block/burning_flare",
+   "y": 90
+  },
+  "facing=east,age=1": {
+   "model": "backrooms:block/burning_flare",
+   "y": 90
+  },
+  "facing=east,age=2": {
+   "model": "backrooms:block/burning_flare",
+   "y": 90
+  },
+  "facing=east,age=3": {
+   "model": "backrooms:block/burning_flare",
+   "y": 90
+  },
+  "facing=east,age=4": {
+   "model": "backrooms:block/burning_flare",
+   "y": 90
+  },
+  "facing=east,age=5": {
+   "model": "backrooms:block/burning_flare",
+   "y": 90
+  },
+  "facing=east,age=6": {
+   "model": "backrooms:block/burnt_flare",
+   "y": 90
+  },
+  "facing=south,age=0": {
+   "model": "backrooms:block/burning_flare",
+   "y": 180
+  },
+  "facing=south,age=1": {
+   "model": "backrooms:block/burning_flare",
+   "y": 180
+  },
+  "facing=south,age=2": {
+   "model": "backrooms:block/burning_flare",
+   "y": 180
+  },
+  "facing=south,age=3": {
+   "model": "backrooms:block/burning_flare",
+   "y": 180
+  },
+  "facing=south,age=4": {
+   "model": "backrooms:block/burning_flare",
+   "y": 180
+  },
+  "facing=south,age=5": {
+   "model": "backrooms:block/burning_flare",
+   "y": 180
+  },
+  "facing=south,age=6": {
+   "model": "backrooms:block/burnt_flare",
+   "y": 180
+  },
+  "facing=west,age=0": {
+   "model": "backrooms:block/burning_flare",
+   "y": 270
+  },
+  "facing=west,age=1": {
+   "model": "backrooms:block/burning_flare",
+   "y": 270
+  },
+  "facing=west,age=2": {
+   "model": "backrooms:block/burning_flare",
+   "y": 270
+  },
+  "facing=west,age=3": {
+   "model": "backrooms:block/burning_flare",
+   "y": 270
+  },
+  "facing=west,age=4": {
+   "model": "backrooms:block/burning_flare",
+   "y": 270
+  },
+  "facing=west,age=5": {
+   "model": "backrooms:block/burning_flare",
+   "y": 270
+  },
+  "facing=west,age=6": {
+   "model": "backrooms:block/burnt_flare",
+   "y": 270
+  }
+ }
+}

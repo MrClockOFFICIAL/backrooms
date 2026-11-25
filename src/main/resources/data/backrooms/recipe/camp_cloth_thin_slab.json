@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "backrooms:camp_cloth_slab"
+ ],
+ "result": {
+  "id": "backrooms:camp_cloth_thin_slab",
+  "count": 2
+ }
+}

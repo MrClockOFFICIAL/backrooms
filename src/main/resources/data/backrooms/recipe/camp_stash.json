@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SRS",
+  "S S",
+  "SSS"
+ ],
+ "key": {
+  "S": "backrooms:camp_scrap_metal_slab",
+  "R": "backrooms:rope"
+ },
+ "result": {
+  "id": "backrooms:camp_stash",
+  "count": 1
+ }
+}

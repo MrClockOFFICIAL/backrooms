@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "B",
+  "P",
+  "P"
+ ],
+ "key": {
+  "B": "backrooms:ball_bearings",
+  "P": "backrooms:camp_pallet_slab"
+ },
+ "result": {
+  "id": "backrooms:nail_plank",
+  "count": 1
+ }
+}

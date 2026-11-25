@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/camp_cloth_slab"
+  },
+  "type=top": {
+   "model": "backrooms:block/camp_cloth_slab_top"
+  },
+  "type=double": {
+   "model": "backrooms:block/camp_cloth"
+  }
+ }
+}

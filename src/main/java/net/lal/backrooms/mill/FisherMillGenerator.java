@@ -246,7 +246,9 @@ public final class FisherMillGenerator {
             spray(f, 2, W - 3, 2, D - 3, 70 * W * D / (42 * 66));               // and everywhere else, as much for the size
             debris(f);
         }
-        for (Area a : areas) if (a.asbestos()) fillAsbestos(a);        sealBasement();
+        for (Area a : areas) if (a.asbestos()) fillAsbestos(a);
+        camps();
+        sealBasement();
         blobs();
     }
 
@@ -2135,6 +2137,31 @@ public final class FisherMillGenerator {
     }
 
     /** Grit, flaked paint and old flour on the floors. */
+    /** One mill in this many has a camp in it, somewhere. */
+    public static int CAMP_RARITY = 3;
+    /** Test hook: where the last mill's camp is (null if none). */
+    public static BlockPos lastCamp;
+
+    /** Building stuff lying about on some floors; and in some mills, somebody's camp. */
+    private void camps() {
+        lastCamp = null;
+        for (int f = 0; f < FLOORS; f++)
+            for (int t = 0, n = r.nextInt(3); t < 40 && n > 0; t++) {
+                int x = 2 + r.nextInt(W - 4), z = 2 + r.nextInt(D - 4);
+                if (!reserved[x][f + 2][z] && net.lal.backrooms.camp.Camps.pile(level, at(x, base(f) + 1, z), r, Block.UPDATE_CLIENTS)) n--;
+            }
+        if (r.nextInt(CAMP_RARITY) != 0) return;
+        for (int t = 0; t < 600; t++) {
+            int f = r.nextInt(FLOORS), x = 6 + r.nextInt(W - 12), z = 6 + r.nextInt(D - 12);
+            if (reserved[x][f + 2][z]) continue;
+            BlockPos p = at(x, base(f) + 1, z);
+            if (level.getBlockState(p).isAir() && net.lal.backrooms.camp.Camps.tryBuild(level, p, r, Block.UPDATE_CLIENTS) != null) {
+                lastCamp = p;
+                return;
+            }
+        }
+    }
+
     private void debris(int f) {
         int b = base(f);
         BlockState grit = BackroomsMod.MILL_DEBRIS.defaultBlockState();

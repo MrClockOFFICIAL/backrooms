@@ -1,0 +1,88 @@
+{
+ "textures": {
+  "p": "backrooms:block/camp_pole",
+  "e": "backrooms:block/camp_pole_end",
+  "particle": "backrooms:block/camp_pole"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    6,
+    -4.314
+   ],
+   "to": [
+    10,
+    10,
+    20.314
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "texture": "#e"
+    },
+    "south": {
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ],
+     "texture": "#e"
+    },
+    "east": {
+     "uv": [
+      6,
+      0,
+      10,
+      16
+     ],
+     "texture": "#p",
+     "rotation": 90
+    },
+    "west": {
+     "uv": [
+      6,
+      0,
+      10,
+      16
+     ],
+     "texture": "#p",
+     "rotation": 90
+    },
+    "up": {
+     "uv": [
+      6,
+      0,
+      10,
+      16
+     ],
+     "texture": "#p"
+    },
+    "down": {
+     "uv": [
+      6,
+      0,
+      10,
+      16
+     ],
+     "texture": "#p"
+    }
+   },
+   "rotation": {
+    "axis": "x",
+    "angle": 45,
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   }
+  }
+ ]
+}

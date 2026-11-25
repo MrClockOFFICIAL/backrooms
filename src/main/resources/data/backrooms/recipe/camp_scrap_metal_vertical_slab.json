@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#",
+  "#",
+  "#"
+ ],
+ "key": {
+  "#": "backrooms:camp_scrap_metal"
+ },
+ "result": {
+  "id": "backrooms:camp_scrap_metal_vertical_slab",
+  "count": 6
+ }
+}

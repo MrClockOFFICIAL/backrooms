@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "backrooms:block/camp_scrap_metal_thin_slab_down"
+  },
+  "facing=up": {
+   "model": "backrooms:block/camp_scrap_metal_thin_slab_up"
+  },
+  "facing=north": {
+   "model": "backrooms:block/camp_scrap_metal_thin_slab_north"
+  },
+  "facing=south": {
+   "model": "backrooms:block/camp_scrap_metal_thin_slab_south"
+  },
+  "facing=west": {
+   "model": "backrooms:block/camp_scrap_metal_thin_slab_west"
+  },
+  "facing=east": {
+   "model": "backrooms:block/camp_scrap_metal_thin_slab_east"
+  }
+ }
+}

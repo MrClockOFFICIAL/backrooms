@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "backrooms:block/camp_patchwork",
+  "side": "backrooms:block/camp_patchwork",
+  "top": "backrooms:block/camp_patchwork"
+ }
+}

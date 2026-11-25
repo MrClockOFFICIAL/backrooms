@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "backrooms:duct_tape",
+  "backrooms:camp_cloth",
+  "backrooms:camp_tarp",
+  "backrooms:camp_carpet_scrap"
+ ],
+ "result": {
+  "id": "backrooms:camp_patchwork",
+  "count": 4
+ }
+}

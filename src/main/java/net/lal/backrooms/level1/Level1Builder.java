@@ -228,6 +228,10 @@ public final class Level1Builder {
             final int ff = f;
             work.add(() -> decor(i, j, ff));
         }
+        for (int f = 0; f < FLOORS; f++) {
+            final int ff = f;
+            work.add(() -> camp(i, j, ff));
+        }
     }
 
     public boolean run(long nanos) {
@@ -1022,6 +1026,34 @@ public final class Level1Builder {
     }
 
     /** Thermostats, switches, alarms, buttons, intercoms, keypads, clocks, vents and the rest, on the walls and pillars, here and there. */
+    /** One cell-floor in this many has a camp on it. */
+    public static int CAMP_RARITY = 90;
+
+    /** Building stuff lying about, now and then; and very rarely, somebody's camp. */
+    private void camp(int i, int j, int f) {
+        int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
+        net.minecraft.util.RandomSource rs = net.minecraft.util.RandomSource.create(hash(i * 5 + f, j, 91));
+        if (unit(i * 5 + f, j, 92) < 0.3)
+            for (int t = 0, n = 1 + rs.nextInt(2); t < 40 && n > 0; t++) {
+                BlockPos p = new BlockPos(x0 + 2 + rs.nextInt(CELL - 4), y, z0 + 2 + rs.nextInt(CELL - 4));
+                if (!isReserved(p.getX(), p.getZ(), f) && net.lal.backrooms.camp.Camps.pile(level, p, rs, FLAGS)) n--;
+            }
+        if (Math.floorMod(hash(i * 5 + f, j, 93), CAMP_RARITY) != 0) return;
+        for (int t = 0; t < 300; t++) {
+            BlockPos p = new BlockPos(x0 + 4 + rs.nextInt(CELL - 8), y, z0 + 4 + rs.nextInt(CELL - 8));
+            boolean free = true;                                                  // never on the way to the stairs or a ramp
+            for (int dx = -9; dx <= 9 && free; dx += 3) for (int dz = -9; dz <= 9 && free; dz += 3) free = !isReserved(p.getX() + dx, p.getZ() + dz, f);
+            if (free && net.lal.backrooms.camp.Camps.clearable(level, p) && net.lal.backrooms.camp.Camps.tryBuild(level, p, rs, FLAGS) != null) {
+                camps.add(p);
+                return;
+            }
+        }
+
+    }
+
+    /** Test hook: the camps built. */
+    public final java.util.List<BlockPos> camps = new java.util.ArrayList<>();
+
     private void decor(int i, int j, int f) {
         int x0 = i * CELL, z0 = j * CELL, y = floorY(f);
         for (int x = x0; x < x0 + CELL; x++)

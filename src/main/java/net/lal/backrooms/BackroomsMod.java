@@ -503,6 +503,11 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.scare.DeathJumpscares.init();
         net.lal.backrooms.level1.Level1.init();
         net.lal.backrooms.pools.Poolrooms.init();
+        net.lal.backrooms.camp.CampSounds.init();
+        net.lal.backrooms.camp.CampBlocks.init();
+        net.lal.backrooms.camp.CampGear.init();
+        net.lal.backrooms.camp.CampItems.init();
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.camp.Camps::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.pools.Poolrooms::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level1.Level1::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.lights.Lights::tick);
@@ -515,6 +520,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.level94.Level94.clear();
             net.lal.backrooms.level1.Level1.clear();
             net.lal.backrooms.pools.Poolrooms.clear();
+            net.lal.backrooms.camp.Camps.clear();
             net.lal.backrooms.lights.Lights.clear();
             net.lal.backrooms.potholes.DustStorm.clear();
             BacteriaSpawner.clear();
@@ -565,6 +571,9 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : MILL_CORRUGATED) output.accept(b.asItem());
             for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
             for (Block b : MACHINES.values()) output.accept(b.asItem());
+            for (Block b : net.lal.backrooms.camp.CampBlocks.ALL) output.accept(b.asItem());
+            for (Block b : net.lal.backrooms.camp.CampGear.ALL) output.accept(b.asItem());
+            for (var it : net.lal.backrooms.camp.CampItems.ALL) output.accept(it);
         });
     }
 }

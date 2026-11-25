@@ -226,6 +226,34 @@ public final class Lights {
                 scareAnimations(level, p, eye, look, len);
             }
             if (!p.isSpectator() && p.isAlive() && holding(p, LANTERN)) want.put(BlockPos.containing(p.getEyePosition()), 14);
+            if (!p.isSpectator() && p.isAlive()) {                                       // a camp's lights, carried
+                if (holding(p, net.lal.backrooms.camp.CampGear.CAMP_LANTERN.asItem())) want.merge(BlockPos.containing(p.getEyePosition()), 14, Math::max);
+                else if (holding(p, net.lal.backrooms.camp.CampGear.JAR_CANDLE.asItem())) want.merge(BlockPos.containing(p.getEyePosition()), 11, Math::max);
+                else for (var c : net.lal.backrooms.camp.CampGear.CHEM_LIGHTS)
+                    if (holding(p, c.asItem())) {
+                        want.merge(BlockPos.containing(p.getEyePosition()), 9, Math::max);
+                        break;
+                    }
+                ItemStack lamp = p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
+                if (lamp.is(net.lal.backrooms.camp.CampItems.HEADLAMP) && lamp.getDamageValue() < lamp.getMaxDamage() - 1) {
+                    // a headlamp: a shorter, dimmer beam than a flashlight's, wherever you look
+                    Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+                    var hit = level.clip(new ClipContext(eye, eye.add(look.scale(16)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+                    Vec3 end = hit.getType() == HitResult.Type.MISS ? eye.add(look.scale(16)) : hit.getLocation().subtract(look.scale(0.6));
+                    want.merge(BlockPos.containing(end), 13, Math::max);
+                    double len = end.distanceTo(eye);
+                    for (double d = 5; d < len - 2; d += 6) want.merge(BlockPos.containing(eye.add(look.scale(d))), 10, Math::max);
+                    want.merge(BlockPos.containing(eye.add(look.scale(1.2))), 9, Math::max);
+                    if (now % 20 == 0 && !p.isCreative()) {
+                        lamp.setDamageValue(lamp.getDamageValue() + 1);
+                        if (lamp.getDamageValue() >= lamp.getMaxDamage() - 1)
+                            p.sendOverlayMessage(Component.literal("The headlamp dims, and goes out. It needs a battery."));
+                    }
+                    if (level.dimension() == net.lal.backrooms.level1.Level1.KEY)
+                        for (var sm : level.getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, p.getBoundingBox().inflate(16)))
+                            if (sm.getBoundingBox().inflate(0.4).clip(eye, end).isPresent()) sm.inBeam();
+                }
+            }
             for (ItemStack g : List.of(p.getMainHandItem(), p.getOffhandItem()))              // a glow stick: a dim green glow, for two minutes
                 if (g.is(net.lal.backrooms.level1.Level1Items.GLOW_STICK_LIT) && p.isAlive() && !p.isSpectator()) {
                     want.putIfAbsent(BlockPos.containing(p.getEyePosition()), 10);

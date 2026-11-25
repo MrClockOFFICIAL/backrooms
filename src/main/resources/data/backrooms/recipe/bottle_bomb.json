@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "backrooms:ball_bearings",
+  "backrooms:duct_tape",
+  "backrooms:camp_cloth_thin_slab"
+ ],
+ "result": {
+  "id": "backrooms:bottle_bomb",
+  "count": 1
+ }
+}

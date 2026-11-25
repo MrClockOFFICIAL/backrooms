@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "KKK"
+ ],
+ "key": {
+  "C": "backrooms:camp_cloth",
+  "K": "backrooms:camp_carpet_scrap"
+ },
+ "result": {
+  "id": "backrooms:sleeping_bag",
+  "count": 1
+ }
+}

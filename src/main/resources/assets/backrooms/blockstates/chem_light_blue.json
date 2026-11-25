@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "backrooms:block/chem_light_blue_down"
+  },
+  "facing=up": {
+   "model": "backrooms:block/chem_light_blue_up"
+  },
+  "facing=north": {
+   "model": "backrooms:block/chem_light_blue_north"
+  },
+  "facing=south": {
+   "model": "backrooms:block/chem_light_blue_south"
+  },
+  "facing=west": {
+   "model": "backrooms:block/chem_light_blue_west"
+  },
+  "facing=east": {
+   "model": "backrooms:block/chem_light_blue_east"
+  }
+ }
+}
