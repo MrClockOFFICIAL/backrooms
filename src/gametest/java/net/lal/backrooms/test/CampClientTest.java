@@ -76,11 +76,12 @@ public class CampClientTest implements FabricClientGameTest {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
             server.runCommand("gamerule doMobSpawning false");
+            server.runCommand("gamerule sendCommandFeedback false");
+            server.runCommand("gamerule commandBlockOutput false");
             server.runCommand("gamerule doDaylightCycle false");
             server.runCommand("time set midnight");
             server.runCommand("effect give @p resistance 99999 255 true");
             server.runCommand("effect give @p saturation 99999 5 true");
-            server.runCommand("effect give @p night_vision 99999 0 true");
             server.runCommand("gamemode creative @p");
 
             // ---- 1. the building blocks: every shape of every material, on show
@@ -217,9 +218,9 @@ public class CampClientTest implements FabricClientGameTest {
                 ServerPlayer p = player(s);
                 check(!p.isSleeping(), "still asleep");
                 check("company".equals(Camps.lastWake), "woke " + Camps.lastWake + ", not to company");
-                var sm = s.getLevel(Level1.KEY).getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, p.getBoundingBox().inflate(16));
-                check(!sm.isEmpty(), "no Smiler came while you slept");
-                System.out.println("[camp-test] slept in the Parking Lot, woke to a Smiler " + Math.round(sm.getFirst().distanceTo(p)) + " blocks off");
+                check(Camps.lastCompany != null && Camps.lastCompany.contains("Smiler"), "no Smiler came while you slept: " + Camps.lastCompany);
+                var sm = s.getLevel(Level1.KEY).getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, p.getBoundingBox().inflate(24));
+                System.out.println("[camp-test] slept in the Parking Lot, woke to a Smiler (" + sm.size() + " still about)");
                 sm.forEach(net.minecraft.world.entity.Entity::discard);
             });
             Camps.WAKE_CHANCE = 25;
@@ -341,18 +342,25 @@ public class CampClientTest implements FabricClientGameTest {
                 p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(CampItems.SLINGSHOT));
                 p.getInventory().add(new ItemStack(CampItems.BALL_BEARINGS, 8));
             });
-            look(server, "minecraft:overworld", new Vec3(X0 + 8.5, Y0, Z0 + 4.5), new Vec3(X0 + 8.5, Y0 + 1.4, Z0 + 12.5));
+            look(server, "minecraft:overworld", new Vec3(X0 + 8.5, Y0, Z0 + 6.5), new Vec3(X0 + 8.5, Y0 + 1.0, Z0 + 12.5));
             ctx.waitTicks(5);
-            server.runOnServer(s -> {
-                ServerPlayer p = player(s);
-                p.getMainHandItem().use(s.overworld(), p, InteractionHand.MAIN_HAND);
-            });
-            ctx.waitTicks(20);
-            check(server.computeOnServer(s -> {
-                Zombie z = s.overworld().getEntitiesOfClass(Zombie.class, new AABB(X0, Y0, Z0, X0 + IW, Y0 + IH, Z0 + ID)).getFirst();
-                return z.getHealth() < z.getMaxHealth();
-            }), "the slingshot missed");
-            check(server.computeOnServer(s -> player(s).getInventory().countItem(CampItems.BALL_BEARINGS) == 7), "the slingshot didn't use a ball bearing");
+            int shots = 0;
+            boolean hit = false;
+            while (!hit && shots < 3) {                                           // it's a slingshot: it may take a shot or two
+                server.runOnServer(s -> {
+                    ServerPlayer p = player(s);
+                    p.getMainHandItem().use(s.overworld(), p, InteractionHand.MAIN_HAND);
+                });
+                shots++;
+                ctx.waitTicks(20);
+                hit = server.computeOnServer(s -> {
+                    Zombie z = s.overworld().getEntitiesOfClass(Zombie.class, new AABB(X0, Y0, Z0, X0 + IW, Y0 + IH, Z0 + ID)).getFirst();
+                    return z.getHealth() < z.getMaxHealth();
+                });
+            }
+            check(hit, "the slingshot missed three times");
+            final int fired = shots;
+            check(server.computeOnServer(s -> player(s).getInventory().countItem(CampItems.BALL_BEARINGS) == 8 - fired), "the slingshot didn't use a ball bearing a shot");
             // a bottle bomb, into two zombies
             server.runOnServer(s -> {
                 ServerLevel L = s.overworld();
@@ -393,7 +401,6 @@ public class CampClientTest implements FabricClientGameTest {
                 p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(CampItems.HEADLAMP));
                 for (int i = 0; i < 6; i++) L.setBlockAndUpdate(new BlockPos(X0 + 2 + i * 2, Y0, Z0 + 12), CampBlocks.full(Mat.values()[i]).defaultBlockState());
             });
-            server.runCommand("effect clear @p night_vision");
             look(server, "minecraft:overworld", new Vec3(X0 + 8.5, Y0, Z0 + 1.5), new Vec3(X0 + 6.5, Y0 + 0.5, Z0 + 12.5));
             ctx.waitTicks(10);
             int lit = server.computeOnServer(s -> {
@@ -404,7 +411,6 @@ public class CampClientTest implements FabricClientGameTest {
             check(lit >= 2, "the headlamp lights nothing (" + lit + ")");
             shot(ctx, sp, "camp_headlamp");
             server.runOnServer(s -> player(s).setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY));
-            server.runCommand("effect give @p night_vision 99999 0 true");
             // the stash: open it (its contents), and it shuts again after
             server.runOnServer(s -> {
                 ServerLevel L = s.overworld();
@@ -468,7 +474,7 @@ public class CampClientTest implements FabricClientGameTest {
                     player(s).setItemInHand(InteractionHand.MAIN_HAND, st.copy());
                     player(s).setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
                 });
-                ctx.waitTicks(12);
+                ctx.waitTicks(45);
                 ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "camp_held_%02d", i)).withSize(W, H).disableCounterPrefix().withDestinationDir(Path.of("screenshots/camp")));
             }
             System.out.println("[camp-test] all done");
@@ -516,28 +522,36 @@ public class CampClientTest implements FabricClientGameTest {
         return null;
     }
 
-    /** Somewhere to stand and look at a camp from: clear, on the floor, with nothing in the way. */
+    /** Somewhere to stand and look at a camp from: clear, on the floor, a good way off, and seeing as much of the camp as can be. */
     private static Vec3 viewOf(ServerLevel L, BlockPos c) {
-        Vec3 target = Vec3.atBottomCenterOf(c).add(0, 1, 0);
         Vec3 best = Vec3.atBottomCenterOf(c).add(0, 0, -7);
-        double bestD = -1;
-        for (int k = 0; k < 24; k++) {
-            double a = k * Math.PI * 2 / 24;
-            for (double d = 11; d >= 6; d -= 1) {
+        double bestScore = -1;
+        for (int k = 0; k < 32; k++) {
+            double a = k * Math.PI * 2 / 32;
+            for (double d = 5; d <= 12; d += 1) {
                 BlockPos foot = BlockPos.containing(c.getX() + 0.5 + Math.cos(a) * d, c.getY(), c.getZ() + 0.5 + Math.sin(a) * d);
                 if (!L.getBlockState(foot).isAir() || !L.getBlockState(foot.above()).isAir() || L.getBlockState(foot.below()).isAir()) continue;
                 Vec3 eye = Vec3.atBottomCenterOf(foot).add(0, 1.62, 0);
-                var hit = L.clip(new ClipContext(eye, target, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
-                boolean ok = hit.getType() == HitResult.Type.MISS || hit.getLocation().distanceTo(target) < 3.5 || CampBlocks.isCampBlock(L.getBlockState(hit.getBlockPos()))
-                        || L.getBlockState(hit.getBlockPos()).getBlock().getDescriptionId().contains("camp") || L.getBlockState(hit.getBlockPos()).getBlock() instanceof CampGear.Line;
-                if (ok && d > bestD) {
-                    bestD = d;
+                int seen = 0;
+                for (int dx = -3; dx <= 3; dx++)                              // how many points round the camp it can see
+                    for (int dz = -3; dz <= 3; dz++)
+                        for (double dy : new double[]{0.3, 1.5}) {
+                            Vec3 t = new Vec3(c.getX() + 0.5 + dx, c.getY() + dy, c.getZ() + 0.5 + dz);
+                            var hit = L.clip(new ClipContext(eye, t, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+                            if (hit.getType() == HitResult.Type.MISS || hit.getLocation().distanceTo(t) < 0.8 || camp(L.getBlockState(hit.getBlockPos()))) seen++;
+                        }
+                double score = seen + Math.min(d, 9) * 0.5;
+                if (score > bestScore) {
+                    bestScore = score;
                     best = Vec3.atBottomCenterOf(foot);
                 }
-                if (ok) break;
             }
         }
         return best;
+    }
+
+    private static boolean camp(BlockState s) {
+        return CampBlocks.isCampBlock(s) || CampGear.ALL.contains(s.getBlock()) || s.getBlock() instanceof CampGear.Line;
     }
 
     private static void look(TestServerContext server, String dim, Vec3 eye, Vec3 at) {

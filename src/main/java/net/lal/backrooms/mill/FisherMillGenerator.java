@@ -2155,7 +2155,7 @@ public final class FisherMillGenerator {
             int f = r.nextInt(FLOORS), x = 6 + r.nextInt(W - 12), z = 6 + r.nextInt(D - 12);
             if (reserved[x][f + 2][z]) continue;
             BlockPos p = at(x, base(f) + 1, z);
-            if (level.getBlockState(p).isAir() && net.lal.backrooms.camp.Camps.tryBuild(level, p, r, Block.UPDATE_CLIENTS) != null) {
+            if (level.getBlockState(p).isAir() && net.lal.backrooms.camp.Camps.tryBuild(level, p, r, Block.UPDATE_CLIENTS, t >= 450) != null) {
                 lastCamp = p;
                 return;
             }

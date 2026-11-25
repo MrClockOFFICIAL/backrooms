@@ -1043,7 +1043,7 @@ public final class Level1Builder {
             BlockPos p = new BlockPos(x0 + 4 + rs.nextInt(CELL - 8), y, z0 + 4 + rs.nextInt(CELL - 8));
             boolean free = true;                                                  // never on the way to the stairs or a ramp
             for (int dx = -9; dx <= 9 && free; dx += 3) for (int dz = -9; dz <= 9 && free; dz += 3) free = !isReserved(p.getX() + dx, p.getZ() + dz, f);
-            if (free && net.lal.backrooms.camp.Camps.clearable(level, p) && net.lal.backrooms.camp.Camps.tryBuild(level, p, rs, FLAGS) != null) {
+            if (free && net.lal.backrooms.camp.Camps.clearable(level, p) && net.lal.backrooms.camp.Camps.tryBuild(level, p, rs, FLAGS, t >= 200) != null) {
                 camps.add(p);
                 return;
             }
