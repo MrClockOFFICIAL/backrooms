@@ -633,10 +633,10 @@ public final class BackroomsGenerator {
                 if (open(level, p) && net.lal.backrooms.camp.Camps.pile(level, p.immutable(), rs, flags)) n--;
             }
         if (r.nextInt(CAMP_RARITY) == 0)
-            for (int t = 0; t < 400; t++) {
+            for (int t = 0; t < 900; t++) {                                     // a proper camp if there's room anywhere; a lean-to if not
                 p.set(L.origin.getX() + 6 + r.nextInt(SIZE - 12), y, L.origin.getZ() + 6 + r.nextInt(SIZE - 12));
                 if (L.spawn != null && L.spawn.distManhattan(p) < 12) continue;
-                if (open(level, p) && net.lal.backrooms.camp.Camps.tryBuild(level, p.immutable(), rs, flags) != null) break;
+                if (open(level, p) && net.lal.backrooms.camp.Camps.tryBuild(level, p.immutable(), rs, flags, t >= 700) != null) break;
             }
     }
 

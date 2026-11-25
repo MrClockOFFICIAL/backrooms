@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.12.01.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.13.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
@@ -30,6 +30,7 @@ named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one i
 
 | Version | What changed |
 |---|---|
+| 1.13 | **Camps.** Very rarely, in Level 0, the Parking Lot and the Fisher Mill, somebody's camp: a big A-frame tent of grey cloth on lashed poles crossed over the top, or two little tents with a stove between, or a shack knocked together from plywood, scrap and pallets under a tarp, or (where there's no room) a tarp lean-to against a wall. Inside: **sleeping bags** and a **camp stash** (a footlocker of materials, lights, food and weapons); round it, **tripwires**, some with cans on. New **building blocks** you can break, pick up and place: plywood, grey cloth, blue tarp, cardboard, corrugated scrap, pallet boards, carpet scraps and taped patchwork, each as a full block, slab, **vertical slab** and **thin slab**, plus tent slopes, ridges and lashed poles; loose piles of them lie about in all three levels. New lights: camping lantern, candle in a jar, tin-can stove, chem lights in five colours, fairy lights, road flares (thrown), a **headlamp**. **Rope**: tie it across a room as a tripwire (it twangs, or with cans rattles, and tells you what crossed it, and trips it up), or hang it from a ceiling to climb. Weapons: nail plank, taped spear, rebar club, machete, hatchet, pipe wrench, slingshot (with ball bearings), bottle bombs, and spike boards to step on. Sleeping in a bag sets your spawn and steadies your sanity, but sometimes you don't wake up alone. The Bacteria no longer spawn in the poolrooms |
 | 1.12.01 | **Level 1 is now The Parking Lot** (`/backrooms go parking_lot`, the Parking Lot Generator), and it's less open: concrete walls now run between many of its pillars, closing the garage off into aisles and rooms, some with gaps to slip through. Teleports to Motion are just called Motion now (`level94` and `dreamed_hills` are gone). The poolrooms' **water** is turquoise like real pool water over the white tiles, and stays dark blue in the blue levels. The pool floor and wall lights now glow only in their bulbs, not the whole block, so they no longer outshine the tiles. The **Smiler** looks more like itself: a face floating in the dark, big glowing white eyes and a wide grin of teeth, lighting up the dark around it, over a shape of smoke you can barely see |
 | 1.12 | The **poolrooms are now far bigger**: a whole endless dimension (`backrooms:poolrooms`), five levels deep, built around you as you go. The old pools under Level 0 are its entrance: a **deep drain** at the bottom of their deepest pool pulls you down. Three white levels of twelve kinds of area (bright pool halls, arched tunnels, round-pillar halls, wavy terraces, shaft rooms, a dark waterpark, a giant two-storey atrium, lit-window corridors) and two **blue levels** (deep night pools, drowned halls, the blue grotto, the blue cathedral), each with its own look, lighting and **ambience**. Between levels: spiral stairs, ladders, waterfalls you can swim down, slides and drains. Pool **fittings** on the walls (showers, drinking fountains, hand dryers, first-aid boxes, PA speakers, pump panels, lifebuoys, depth markers, clocks, towels, skimmer nets, grab rails), deck and lifeguard chairs, hot-tub jets, mushroom and rock fountains, pool balls, and **lost property baskets**. New items with 3D models and sounds: **swim goggles**, **inflatable ring**, **pool noodle**, **lifeguard whistle**, **chlorine tablets** (and the chlorinated water they make). The Bacteria hunt the new levels too. The old pools' dark level is lit now (glowing tiles in its pool floors) |
 | 1.11.01 | Level 1: **wall fittings** everywhere (thermostats, light switches that work, fire alarms, emergency buttons, intercoms, keypads, breaker boxes, meters, call boxes, stopped clocks, vents, valves, emergency lights, extinguishers); the temperature now varies room to room and can **only be read on the thermostats** (half in Celsius, half in Fahrenheit) or a **thermometer**, no longer on the HUD; new items with 3D models and sounds: **thermometer**, **key fob**, **glow stick**, **pocket fan**; a new creature, the **Smiler**, in the dark; new ambience for **Motion** (day and night) and for each of Level 1's sectors |
@@ -1218,6 +1219,38 @@ are left alone. It's a lot of building: the game stops for a minute or so while 
 (94.95% / 2.98% / 2.07%) and builds a full 5 x 5 grid.
 
 ![](samples/193_full_generator_mill_hole.jpg)
+
+## Camps
+
+Somebody camped here once. Very rarely (about one Level 0 section in 24, one Parking Lot floor-cell in 90, one Fisher Mill in 3) there's a camp:
+
+- **The big tent**: seven wide, seven long, four high, grey woven cloth pitched at 45 degrees over a ridge pole, its ends framed by lashed poles that cross over the top. Two sleeping bags inside, the stash at the back, a lantern; out front a tin-can stove and pallet seats.
+- **Two little tents** side by side, a stove and the stash between them.
+- **A shack** knocked together from plywood, scrap, pallets and patchwork, with a tarp roof, a doorway, and a candle burning inside.
+- **A lean-to**: a tarp pitched against a wall, where there's no room for more.
+
+Round the bigger camps, **tripwires** on lashed-pole stakes, often with cans hung on them. And all through Level 0, the Parking Lot and the Fisher Mill, now and then, building stuff left lying about: a sheet on the floor, a panel leant on a wall, a stack of boards.
+
+**Building blocks.** Unlike the backrooms themselves, these break by hand and drop themselves, so you can take them and build your own camp. Eight materials: **Plywood**, **Grey Cloth**, **Blue Tarp**, **Cardboard**, **Corrugated Scrap**, **Pallet Boards**, **Carpet Scraps**, **Taped Patchwork**. Each comes as a full block, a slab, a **vertical slab** (half a block standing against a side) and a **thin slab** (a sheet two pixels thick, against any face: floor, wall or ceiling). Cloth and tarp also come as **tent slopes** (a 45-degree sheet; stack them one up and one over) and **ridges**, and there are **lashed poles** (straight, sloped, and crossed). Crafting: three full blocks in a row make six slabs, in a column six vertical slabs; a slab makes two thin slabs; and back again (two slabs, two vertical slabs, or four thin slabs make a full block). Three thin slabs on a diagonal make three tent slopes. Duct tape, cloth, tarp and carpet make patchwork.
+
+| Thing | What it does |
+|---|---|
+| Sleeping Bag | Lie down in it (any time; there's no night here): it's where you respawn, and resting brings your sanity back (+3 a second, +10 on waking). But you sleep, and one time in four you wake up to company: a Smiler out in the dark in the Parking Lot, the Bacteria elsewhere. You can't lie down with something hostile close by |
+| Camp Stash | A battered footlocker, strapped with rope and tape: 27 slots that keep what you put in. Found ones hold a weapon or two, building materials, rope, duct tape, cans, lights, batteries and food |
+| Camping Lantern | Bright (14); carried, it lights your way too |
+| Candle in a Jar | 12; carried, 11. Sit by it and your sanity steadies |
+| Tin-Can Stove | 13, crackling. Sit by it and your sanity steadies |
+| Chem Lights | Green, blue, orange, pink, yellow: stick them on a floor, wall or ceiling. 10 |
+| Fairy Lights | Use on a wall: they string across to the wall opposite (up to 24 blocks), glowing |
+| Road Flare | Strike it and throw it: it burns bright red where it lands for a minute, hissing; sets alight whatever it hits |
+| Headlamp | Wear it: a beam where you look, hands free (shorter than a flashlight's), and Smilers caught in it vanish. Sneak + use with a battery to change its battery |
+| Rope | On a wall: pulled tight across to the wall opposite, ankle high, a **tripwire**. On a ceiling (or sneaking): hangs down to the floor, to **climb** |
+| Tripwire | Anything that walks into it trips (slowed hard for a moment), it twangs, and everyone near hears it and is told what crossed it. Hang an **Empty Can** on it and it rattles, loud and far. Sneak to step over it yourself |
+| Spike Board | Nails up: steps on it hurt and slow. Sneak to pick your way over |
+| Nail Plank, Taped Spear, Rebar Club, Machete, Hatchet, Pipe Wrench | Makeshift weapons: the plank is light, the club slow and heavy, the machete fast, the spear (a knife taped to a broom handle) has reach and can be charged like a spear |
+| Slingshot | Fires a ball bearing, fast and hard (uses Ball Bearings from your inventory; half of them can be picked up again) |
+| Bottle Bomb | A bottle of bolts with a rag in it: thrown, it bursts, hurting everything within three blocks. Breaks nothing |
+| Duct Tape, Empty Can, Ball Bearings | Odds and ends for crafting, for cans on tripwires, for the slingshot |
 
 ## The Bacteria
 

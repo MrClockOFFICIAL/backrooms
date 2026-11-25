@@ -157,8 +157,8 @@ def pole_tex():
     a = rgba((96, 62, 34))
     a[..., :3] += (np.sin(y_ / 1.2 + np.sin(x_)) * 8)[..., None] + rng.normal(0, 6, (P, P, 1))
     a[(x_ < 3) | (x_ > P - 4), :3] *= 0.75
-    for yb in (6, 22):                                                                   # rope lashings, tan
-        m = (np.abs(y_ - yb) < 3.5)
+    for yb in (16,):                                                                     # a rope lashing, tan
+        m = (np.abs(y_ - yb) < 2.5)
         a[m, :3] = (206, 160, 86)
         a[m & ((y_ + x_ * 0.5) % 3 < 1), :3] = (160, 116, 56)
     return a

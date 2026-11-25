@@ -201,19 +201,26 @@ public final class Camps {
                 for (int dy = 2; dy >= -2; dy--) {
                     BlockPos q = p.above(dy);
                     if (level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir() && level.getBlockState(q.above(2)).isAir()
-                            && level.getBlockState(q.below()).isFaceSturdy(level, q.below(), Direction.UP)) {
+                            && level.getBlockState(q.below()).isFaceSturdy(level, q.below(), Direction.UP)
+                            && level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, q.above()) < 8) {   // out in the dark, past your light
                         var sm = net.lal.backrooms.level1.Level1Entities.SMILER.create(level, EntitySpawnReason.EVENT);
                         if (sm == null) return false;
                         sm.snapTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, r.nextFloat() * 360, 0);
                         level.addFreshEntity(sm);
+                        lastCompany = sm.getName().getString();
                         return true;
                     }
                 }
             }
             return false;
         }
-        return net.lal.backrooms.bacteria.BacteriaSpawner.spawnFor(level, sp) != null;
+        var b = net.lal.backrooms.bacteria.BacteriaSpawner.spawnFor(level, sp);
+        if (b != null) lastCompany = b.getName().getString();
+        return b != null;
     }
+
+    /** Test hook: what came while you slept. */
+    public static String lastCompany;
 
     // ------------------------------------------------------------------ the tick
 
@@ -370,9 +377,14 @@ public final class Camps {
 
     /** Tries to build a camp of some kind here (the floor at y-1, facing any way). Returns what it built, or null. */
     public static Kind tryBuild(ServerLevel level, BlockPos at, RandomSource r, int flags) {
+        return tryBuild(level, at, r, flags, true);
+    }
+
+    /** As above; with leanTo false, only a proper camp (a tent, two tents or a shack), never the lean-to. */
+    public static Kind tryBuild(ServerLevel level, BlockPos at, RandomSource r, int flags, boolean leanTo) {
         List<Kind> order = new ArrayList<>(List.of(Kind.TENT, Kind.TWIN, Kind.SHACK));
         java.util.Collections.shuffle(order, new java.util.Random(r.nextLong()));
-        order.add(Kind.LEAN_TO);
+        if (leanTo) order.add(Kind.LEAN_TO);
         Rotation[] rots = Rotation.values();
         for (Kind k : order) {
             int start = r.nextInt(4);
