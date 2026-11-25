@@ -4,7 +4,8 @@
   "package": "net.lal.backrooms.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "CameraMixin"
+    "CameraMixin",
+    "SoundEngineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

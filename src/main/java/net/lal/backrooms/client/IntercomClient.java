@@ -31,8 +31,9 @@ public final class IntercomClient {
                 if (playing != null) playing.target = 0;
                 boolean fresh = p.serial() != serial;
                 serial = p.serial();
-                if (fresh) mc.getSoundManager().play(SimpleSoundInstance.forUI(Intercoms.CHIME, 1.0f, target * 0.8f));
-                playing = new Broadcast(Intercoms.MUSIC[p.track()], target);
+                if (fresh && p.elapsed() < 40) mc.getSoundManager().play(SimpleSoundInstance.forUI(Intercoms.CHIME, 1.0f, target * 0.8f));
+                playing = new Broadcast(Intercoms.MUSIC[p.track()], target, p.elapsed() / 20.0);  // from where the broadcast is, not the top
+                lastStartAt = playing.startAt;
                 mc.getSoundManager().play(playing);
             }
             playing.target = target;
@@ -41,7 +42,10 @@ public final class IntercomClient {
             if (playing == null) return;
             if (++quiet > 30 || mc.level == null) {                       // out of Level 0 (nothing heard for a second and a half): fade it out
                 playing.target = 0;
-                if (playing.isStopped()) playing = null;
+                if (playing.isStopped() || quiet > 100) {                    // faded out (or never got going): let it go
+                    mc.getSoundManager().stop(playing);
+                    playing = null;
+                }
             }
         });
     }
@@ -51,12 +55,18 @@ public final class IntercomClient {
         return playing == null ? -1 : playing.target;
     }
 
-    static final class Broadcast extends AbstractTickableSoundInstance {
-        float target;
+    /** For tests: how far in (seconds) the last track was started. */
+    public static double lastStartAt = -1;
 
-        Broadcast(SoundEvent e, float target) {
+    /** The broadcast's sound: played from {@link #startAt} seconds in (SoundEngineMixin skips the stream ahead). */
+    public static final class Broadcast extends AbstractTickableSoundInstance {
+        float target;
+        public final double startAt;
+
+        Broadcast(SoundEvent e, float target, double startAt) {
             super(e, SoundSource.RECORDS, SoundInstance.createUnseededRandom());
             this.target = target;
+            this.startAt = startAt;
             this.volume = 0.01f;
             this.looping = false;
             this.delay = 0;

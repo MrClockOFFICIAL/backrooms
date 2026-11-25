@@ -59,11 +59,12 @@ public final class Intercoms {
 
     // ------------------------------------------------------------------ what's playing
 
-    /** For a player in Level 0, twice a second: the track (-1 between them), which time round it is (a new one starts a new play), and how loud. */
-    public record Payload(int track, int serial, float volume) implements CustomPacketPayload {
+    /** For a player in Level 0, twice a second: the track (-1 between them), which time round it is (a new one starts a new play), how loud, and how far into it the broadcast is (ticks), so anyone tuning in mid-song hears it from the same point as everyone else. */
+    public record Payload(int track, int serial, float volume, int elapsed) implements CustomPacketPayload {
         public static final Type<Payload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "intercom"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Payload> CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, Payload::track, ByteBufCodecs.VAR_INT, Payload::serial, ByteBufCodecs.FLOAT, Payload::volume, Payload::new);
+                ByteBufCodecs.VAR_INT, Payload::track, ByteBufCodecs.VAR_INT, Payload::serial, ByteBufCodecs.FLOAT, Payload::volume,
+                ByteBufCodecs.VAR_INT, Payload::elapsed, Payload::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -72,12 +73,16 @@ public final class Intercoms {
     }
 
     private static int track = -1, serial, last = -1;
-    private static long until = -1;
+    private static long until = -1, started;
     /** The quietest it gets (far from any speaker), and how far out it fades to that. */
     public static final float WHISPER = 0.05f;
     public static final double FADE = 72;
     /** Test hook. */
     public static float lastVolume = -1;
+
+    public static long elapsed(MinecraftServer server) {
+        return server.overworld().getGameTime() - started;
+    }
 
     public static int track() {
         return track;
@@ -95,6 +100,7 @@ public final class Intercoms {
                 do t = r.nextInt(TRACKS.length); while (t == last && TRACKS.length > 1);
                 track = last = t;
                 serial++;
+                started = now;
                 until = now + LENGTH[t] + 20;
             } else {
                 track = -1;
@@ -106,7 +112,7 @@ public final class Intercoms {
         for (ServerPlayer p : L0.players()) {
             float v = volumeAt(d, p.blockPosition());
             lastVolume = v;
-            ServerPlayNetworking.send(p, new Payload(track, serial, v));
+            ServerPlayNetworking.send(p, new Payload(track, serial, v, track < 0 ? 0 : (int) (now - started)));
         }
     }
 

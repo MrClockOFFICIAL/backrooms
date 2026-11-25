@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.15.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-1.15.01.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Versions have up to three numbers. A new update with features goes up by 0.01 (1.09, 1.10,
@@ -30,6 +30,7 @@ named `linusisthebestfr-backrooms-mod-<version>.jar`. Only keep the newest one i
 
 | Version | What changed |
 |---|---|
+| 1.15.01 | The intercom's broadcast is the same for everyone: come into Level 0 mid-song (or come back in) and it picks up at the point the broadcast is at, instead of starting the song over |
 | 1.15 | **Intercom speakers** in Level 0, about ten to a section, high on the walls, all on one line like a building's PA: they play four tracks (All That Follows Is True, Furnished Dead End, Old Home Not Yet Built, Still Life) in random order, a chime before each and 20 seconds to a minute of quiet between. You can hear it anywhere in Level 0: clear near a speaker, quieter the further you get, down to a whisper. In the Parking Lot, heat spikes and fog come **20 times rarer**, blackouts **5 times rarer**. The flashlight lights a pool just ahead of you, fading along the beam, instead of a bright spot wherever the crosshair lands. The deep poolrooms: more walled-off halls (walls between the piers of the bright halls, the round-pillar halls and the waterpark, with doorways), no more window tiles anywhere, and no more wall fittings floating in mid-air (they're only put on walls that stay walls) |
 | 1.14.01 | The Gothic Sector's walled-up arches are now one clean wall, floor to ceiling, with the arch taken out (most still have a plain doorway through). The flickering wallpaper that leads to the Parking Lot now flickers all over, through different shades of the backrooms' yellow |
 | 1.14 | **A natural way in: rifts.** Craft an **Electromagnetic Sensitive Block** (iron and copper ingots, amethyst shards, a block of redstone), place it and power it with redstone: it shorts out and a thin, light-blue glowing **rift** tears open in its place, three blocks tall. Step in: from the overworld it takes you into Level 0, where **one backrooms block is twelve overworld blocks** (x and z divided by 12), and opens a rift there too, joined to the first, both ways. Build one inside the backrooms and it leads back out at twelve times the distance. **Flickering wallpaper** in Level 0 (about one section in six): walk into it and you noclip through into the Parking Lot. Most backrooms commands are now **operator-only** (everyone can still use /backroomshelp's basics and /backrooms where), and there's a new operator command, **/backrooms reset**, that wipes every backrooms level clean and builds it fresh. More walls in the Gothic Sector (arches walled up, with doorways) and in the deep poolrooms' blue levels. Fixed the yellow window squares tiling the Giant Atrium's walls (and the blue levels above it) |
@@ -1227,7 +1228,7 @@ are left alone. It's a lot of building: the game stops for a minute or so while 
 
 Level 0 has a PA. About ten **intercom speakers** to a section, beige boxes with slotted grilles, bolted high on the walls, all on one line: the same track plays through every one of them at once. Four tracks, *All That Follows Is True*, *Furnished Dead End*, *Old Home Not Yet Built* and *Still Life*, in random order (never the same one twice running), each after a soft two-note chime, with twenty seconds to a minute of quiet between.
 
-You can hear it anywhere in Level 0. Right by a speaker it's clear; the further you are from the nearest one the quieter it gets, until, a long way from any, it's only a whisper. (A floor up or down counts for more than the same distance across.) It plays on the Jukebox/Note Blocks volume slider. If you come into Level 0 partway through a track, it starts from the beginning for you.
+You can hear it anywhere in Level 0. Right by a speaker it's clear; the further you are from the nearest one the quieter it gets, until, a long way from any, it's only a whisper. (A floor up or down counts for more than the same distance across.) It plays on the Jukebox/Note Blocks volume slider. It's one broadcast for everyone: come into Level 0 partway through a track and you hear it from the same moment everyone else is at, not from the top.
 
 ## Rifts: the way in
 

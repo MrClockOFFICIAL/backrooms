@@ -37,6 +37,7 @@ public class IntercomClientTest implements FabricClientGameTest {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
             server.runCommand("gamerule doMobSpawning false");
+            server.runCommand("effect give @p resistance 99999 255 true");
             int[] counts = server.computeOnServer(s -> {
                 ServerLevel L0 = s.getLevel(BackroomsDims.LEVEL0);
                 int a = BackroomsGenerator.generate(L0, new BlockPos(100, 65, 100), RandomSource.create(5), false).speakers;
@@ -56,6 +57,19 @@ public class IntercomClientTest implements FabricClientGameTest {
             check(Intercoms.track() >= 0, "nothing playing");
             check(near > 0.6f, "not loud by the speaker: " + near);
             shot(ctx, sp, "intercom_speaker");
+            // out of Level 0 and back in, mid-song: it picks up where the broadcast is, not from the top
+            server.runOnServer(s -> player(s).teleportTo(s.overworld(), 0.5, 100, 0.5, java.util.Set.of(), 0, 0, false));
+            ctx.waitTicks(160);
+            check(ctx.computeOnClient(c -> IntercomClient.volume()) < 0, "still playing outside Level 0");
+            server.runOnServer(s -> BackroomsDims.send(player(s), s.getLevel(BackroomsDims.LEVEL0), eye.x, eye.y, eye.z, 0));
+            ctx.waitTicks(10);
+            server.runOnServer(s -> System.out.println("[intercom-test] after send: in " + player(s).level().dimension().identifier() + " at " + player(s).blockPosition()));
+            ctx.waitTicks(40);
+            double at = ctx.computeOnClient(c -> IntercomClient.lastStartAt);
+            server.runOnServer(s -> System.out.println("[intercom-test] server: track " + Intercoms.track() + ", " + Intercoms.elapsed(s) + " ticks in; player in " + player(s).level().dimension().identifier()));
+            System.out.println("[intercom-test] client volume now " + ctx.computeOnClient(c -> IntercomClient.volume()));
+            System.out.printf(Locale.ROOT, "[intercom-test] back in mid-song: started %.1f s in%n", at);
+            check(at > 8, "rejoining started the song from the top: " + at);
             // far from every speaker: a whisper
             float far = server.computeOnServer(s -> Intercoms.volumeAt(Intercoms.Data.get(s.getLevel(BackroomsDims.LEVEL0)), new BlockPos(4000, 65, 4000)));
             float mid = server.computeOnServer(s -> Intercoms.volumeAt(Intercoms.Data.get(s.getLevel(BackroomsDims.LEVEL0)), spk.offset(40, -2, 0)));
