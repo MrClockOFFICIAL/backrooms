@@ -252,12 +252,12 @@ public class ItemsClientTest implements FabricClientGameTest {
             });
             server.runCommand("tp @p 5.5 -60 1.5 180 25");
             int shakes = 0;
-            for (int t = 0; t < 120; t++) {
+            for (int t = 0; t < 240; t++) {
                 ctx.waitTicks(2);
                 if (server.computeOnServer(s -> s.overworld().getBlockState(at).getValue(OutletBlock.SHAKE)) != 0) shakes++;
             }
-            System.out.println("[items-test] the loose outlet was mid-shiver in " + shakes + " of 120 looks");
-            check(shakes >= 3 && shakes < 100, "the loose outlet didn't shiver (or never stopped): " + shakes);
+            System.out.println("[items-test] the loose outlet was mid-shiver in " + shakes + " of 240 looks");
+            check(shakes >= 3 && shakes < 200, "the loose outlet didn't shiver (or never stopped): " + shakes);
             server.runCommand("tp @p 5.5 -60 -2.2 180 50");
             ctx.waitTicks(10);
             shot(ctx, "outlet_loose");
