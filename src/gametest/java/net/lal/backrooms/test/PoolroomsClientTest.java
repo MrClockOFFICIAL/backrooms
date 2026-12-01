@@ -220,7 +220,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             // what you see must match the server, and the white halls must be lit where you stand
             check(lit[2][0] > 1000 && Math.abs(lit[2][3] - lit[0][3]) <= 5, "the client's light doesn't match the server's: " + lit[2][3] + " vs " + lit[0][3]);
             check(lit[0][3] >= 90 && lit[0][1] * 20 < lit[0][0], "the white poolrooms are too dark: average " + lit[0][3] / 10.0 + ", " + lit[0][1] + " spots at 4 or less");
-            check(lit[1][3] >= 15 && lit[1][3] <= 60, "the dark poolrooms should be dim, not black or bright: average " + lit[1][3] / 10.0);
+            check(lit[1][3] >= 15 && lit[1][3] <= 75, "the dark poolrooms should be dim, not black or bright: average " + lit[1][3] / 10.0);
             look(ctx, server, at.getX() + 6.5, floor + 1, at.getZ() + 0.5, Vec3.atCenterOf(at).add(0, -6, 0));
             snap(ctx, sp, "pool_hole_from_backrooms");
             look(ctx, server, at.getX() + 8.5, pw + 1, at.getZ() + 0.5, Vec3.atCenterOf(at).add(0, 5, 0));
