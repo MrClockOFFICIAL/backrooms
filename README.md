@@ -25,7 +25,7 @@ Newest first; every date is in 2026.
 
 | Version | Date | Changes |
 |---|---|---|
-| **Beta 1.0** | 1 Dec | **Level 0, rebuilt**: twelve floors stacked from bedrock to sky, of weighted kinds of space (offices, open halls, corridors, atriums, towers and stranger rooms) lining up across sections, with stairwells and shafts between the floors; sections explored before keep their old layout. **Smooth arches**: the round-arch pieces are true curves, and the poolrooms' tunnels are vaulted with them. **The Reality Displacement Device**, the new way between the overworld and the backrooms: a 9 x 9 ring gate of casing, coils and a core, three tiers, research in the backrooms' labs and survey sites, power, heat, wear, malfunctions and 1:12 travel both ways, drawn as one ring when formed with a rippling window when it opens; twenty-three **lab blocks** to build its room with. **The Collective**, a new level: an endless brutalist megastructure of sectors (bulb-lit corridors, dark halls, institutional wings, wards, pillar halls, cisterns, mines, a fogged void, plazas) on three storeys, with landmarks (the Hall of Doors, the Cylinder Plaza, the Endless Hall), survey notes, signs in a script nobody can read and its own ambience; in through a rare stair-shaft in the Potholes or a misfiring cheap device, out by a stairwell up to Level 0. **New ways in from the overworld**: a flickering patch of wall in some mineshafts, and a one in three chance to slip through when suffocating in sand or gravel. **The intercom**: six new songs (Sealed Away, Furniture Lament, Pipes, which is rare, Childishly Fresh Eyes, Heavenly Windows, Into Each Other's Eyes), Furnished Dead End taken out for now, and no chime. The Electromagnetic Sensitive Block can't be crafted any more (old rifts still work). Stairwells down to the Parking Lot are never cut off by pits, basements or a second floor |
+| **Beta 1.0** | 1 Dec | **Level 0, rebuilt**: twelve floors stacked from bedrock to sky, of weighted kinds of space (offices, open halls, corridors, atriums, towers and stranger rooms) lining up across sections, with stairwells and shafts between the floors; sections explored before keep their old layout. **Smooth arches**: the round-arch pieces are true curves, and the poolrooms' tunnels are vaulted with them. **The Reality Displacement Device**, the new way between the overworld and the backrooms: a 9 x 9 ring gate of casing, coils and a core, three tiers, research in the backrooms' labs and survey sites, power, heat, wear, malfunctions and 1:12 travel both ways, drawn as one ring when formed with a rippling window when it opens; twenty-three **lab blocks** to build its room with. **The Collective**, a new level: an endless brutalist megastructure of sectors (bulb-lit corridors, dark halls, institutional wings, wards, pillar halls, cisterns, mines, a fogged void, plazas) on three storeys, with landmarks (the Hall of Doors, the Cylinder Plaza, the Endless Hall), survey notes, signs in a script nobody can read and its own ambience; in through a rare stair-shaft in the Potholes or a misfiring cheap device, out by a stairwell up to Level 0. **New ways in from the overworld**: a flickering patch of wall in some mineshafts, and a one in three chance to slip through when suffocating in sand or gravel. **The intercom**: six new songs (Sealed Away, Furniture Lament, Pipes, which is rare, Childishly Fresh Eyes, Heavenly Windows, Into Each Other's Eyes), Furnished Dead End taken out for now, and no chime. The Electromagnetic Sensitive Block can't be crafted any more (old rifts still work). Stairwells down to the Parking Lot are never cut off by pits, basements or a second floor. **Crawl holes into the Fisher Mill** are built into Level 0 itself, about one section in twenty (the Full Backrooms Generator no longer rolls mills). **The Bacteria are 40% rarer**: about one every 14 minutes instead of 8. The Fisher Mill's blocks, items and sounds are renamed from `mill_*` to `fisher_mill_*` (worlds with the old ones still load them), and `/backrooms go mill` is now `/backrooms go fisher_mill` |
 | Alpha 1.15.02 | 25 Nov | Momo is four times rarer in Level 0: about every 15 minutes instead of every 4 (her false sightings are rarer by the same amount). The Fisher Mill, its basements and her den are unchanged, and so is what she does once she's there |
 | Alpha 1.15.01 | 25 Nov | The intercom's broadcast is the same for everyone: come into Level 0 mid-song (or come back in) and it picks up at the point the broadcast is at, instead of starting the song over |
 | Alpha 1.15 | 25 Nov | **Intercom speakers** in Level 0, about ten to a section, high on the walls, all on one line like a building's PA: they play four tracks (All That Follows Is True, Furnished Dead End, Old Home Not Yet Built, Still Life) in random order, a chime before each and 20 seconds to a minute of quiet between. You can hear it anywhere in Level 0: clear near a speaker, quieter the further you get, down to a whisper. In the Parking Lot, heat spikes and fog come **20 times rarer**, blackouts **5 times rarer**. The flashlight lights a pool just ahead of you, fading along the beam, instead of a bright spot wherever the crosshair lands. The deep poolrooms: more walled-off halls (walls between the piers of the bright halls, the round-pillar halls and the waterpark, with doorways), no more window tiles anywhere, and no more wall fittings floating in mid-air (they're only put on walls that stay walls) |
@@ -127,7 +127,7 @@ back there.
 |---|---|---|
 | Level 0 | The Parking Lot | A rare stairwell going down to a steel door; or a patch of flickering wallpaper (about one section in six) |
 | Level 0 | The poolrooms | The old pools under Level 0, where the floor gives way; the deep drain at the bottom of their deepest pool |
-| Level 0 | The Fisher Mill | A crawl hole in a wall (crawl holes are linked in pairs, both ways) |
+| Level 0 | The Fisher Mill | A crawl hole low in a wall (about one section in twenty); each leads to its own mill, and back |
 | Level 0 | Motion | The Door to Motion, a mint-green door on a wall in about one section in forty |
 | Level 0 | The overworld | A Reality Displacement Device built in Level 0 (out at twelve times the distance) |
 | The Fisher Mill | The Potholes | The sewer grate under the water in a mill's flooded basement; the manhole there brings you back |
@@ -182,12 +182,12 @@ along. Sections are 200 blocks across on a fixed grid and always join up with th
 
 Place a **Full Backrooms Generator** and right-click it. It builds **5 x 5 sections of the
 backrooms, 1000 x 1000 blocks**, all on one floor and joined up, with you in the middle one.
-What's in each section is rolled separately: **95% Level 0, 3% the Poolrooms (the floor
-gives way into them), 2% a Fisher Mill** (with a crawl hole in a wall). It tells you how
-many ways down to the poolrooms and holes into mills are out there. Sections already built
+What's in each section is rolled separately: **97% Level 0, 3% the Poolrooms** (the floor
+gives way into them). It tells you how many ways down to the poolrooms are out there. (It
+used to roll Fisher Mills too; they come with Level 0's own crawl holes now.) Sections already built
 are left alone. It's a lot of building: the game stops for a minute or so while it works
-(about 75 seconds on the slow test machine). The test rolls it 100,000 times
-(94.95% / 2.98% / 2.07%) and builds a full 5 x 5 grid.
+(about 75 seconds on the slow test machine). The test rolls it 100,000 times and builds a
+full 5 x 5 grid.
 
 ![](samples/193_full_generator_fisher_mill_hole.jpg)
 
@@ -560,7 +560,9 @@ And the outlets still work: right-click one holding a flashlight and the battery
 
 ## The Fisher Mill
 
-A dark, abandoned 1940s flour mill on the other side of a Level 0 wall. Build a
+A dark, abandoned 1940s flour mill on the other side of a Level 0 wall. About one section of
+Level 0 in twenty has a low **crawl hole** in a wall, down by the carpet, papered round in
+the wall's own wallpaper; the mill behind it is built the first time anyone crawls in. Or build a
 **Fisher Mill Generator** into a wall at floor level and right-click it while facing it: the
 wall caves in to a low **crawl hole**, and the mill is built out of sight (about 70 blocks
 above). Right-click the hole to crawl through (a moment of darkness and gravel, then you're
@@ -1213,7 +1215,7 @@ and a fifth limb dangling from the middle. It is aggressive: once it finds you i
 screeches and runs you down. It **always chases on foot**: when vanilla pathfinding
 gives up on a long maze route, it floods the floor out from you and follows the
 shortest walkable way (only through 3-high spaces, so the 2-high crawlspaces are the
-only escape). It never teleports. It turns up now and then in Level 0 (roughly one every 8 minutes).
+only escape). It never teleports. It turns up now and then in Level 0 (roughly one every 14 minutes).
 
 **You can lose it.** It hunts by sight. Once it's seen you, it knows where you are only while it can see you, and for about 3 seconds after you break its line of sight (it smells you); then it heads for where it last saw you and looks about. If it doesn't catch sight of you again within about 6 more seconds, or you're out of sight and more than 36 blocks off, it gives up, wanders, and soon leaves. It won't take up the chase with you again for half a minute unless you run right into it (within 10 blocks). Most kinds are a little slower than you sprinting, so run, turn corners and duck through doorways. (When it first turns up it already knows roughly where you are, for long enough to come and find you.)
 
