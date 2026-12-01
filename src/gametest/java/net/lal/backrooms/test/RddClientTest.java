@@ -62,6 +62,8 @@ public class RddClientTest implements FabricClientGameTest {
         cfg.malfunctionChance = new double[]{0, 0, 0};
         cfg.researchSeconds = 2;
         cfg.wearChance = 0;
+        // no misfires into The Collective here (the Collective test has those)
+        cfg.destinations = java.util.List.of(java.util.Map.of("level0", 1.0), java.util.Map.of("level0", 1.0), java.util.Map.of("level0", 1.0));
         RddConfig.set(cfg);
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
