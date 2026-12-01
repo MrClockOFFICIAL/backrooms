@@ -284,7 +284,7 @@ public class Level1ClientTest implements FabricClientGameTest {
                 check(t.cinderWalls >= 8, "only " + t.cinderWalls + " unfinished walls");
                 return t;
             });
-            server.runCommand("gamemode survival @p");
+            server.runCommand("gamemode survival @a");
             Level1.noWorkers = false;
             Level1.noSmilers = false;
             BlockPos firstScaf = ob.scaffoldSpots.stream().filter(q -> q.getY() == oy + 3).findFirst().orElse(ob.scaffoldSpots.getFirst());
@@ -570,7 +570,7 @@ public class Level1ClientTest implements FabricClientGameTest {
             view(ctx, sp, server, bv, bl, "l1_after_blackout");
 
             // 5. thirst, the heat and the fog
-            server.runCommand("gamemode survival @p");
+            server.runCommand("gamemode survival @a");
             server.runOnServer(s -> Thirst.set(player(s), 70));
             server.runOnServer(s -> Level1.startHeat(L1(s), 1200));
             ctx.waitTicks(330);
@@ -643,11 +643,12 @@ public class Level1ClientTest implements FabricClientGameTest {
                 check(p.getMainHandItem().getDamageValue() == 0, "the outlet didn't charge the flashlight: " + p.getMainHandItem().getDamageValue());
             });
 
-            server.runCommand("gamemode survival @p");
+            server.runCommand("gamemode survival @a");
             // 8. scrap off a car, by hand and with a crowbar; a crowbar on a locker
             BlockPos car = b.carSpots.getFirst();
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);                // (in creative, tools don't wear)
                 p.getInventory().clearContent();
                 p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));   // (so the scrap goes elsewhere in the inventory)
                 BlockState cs = L1(s).getBlockState(car);
