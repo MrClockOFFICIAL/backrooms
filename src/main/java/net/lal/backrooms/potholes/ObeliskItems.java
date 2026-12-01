@@ -181,6 +181,7 @@ public final class ObeliskItems {
             else if (t < 80) out.add(new ItemStack(HOLLOW_FEATHER));
             else out.add(new ItemStack(SODIUM_EMBER, 2 + r.nextInt(3)));
         }
+        net.lal.backrooms.cassette.Cassettes.maybe(r, out);                    // now and then, a cassette
         return out;
     }
 

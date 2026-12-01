@@ -134,6 +134,9 @@ public final class Collective {
         for (int k = 0; k < 4; k++) c.setItem(k * 2, net.lal.backrooms.rdd.Rdd.document(NOTE_BASE + (k * 3 + Math.floorMod(at.getX(), 3)) % NOTES));
         c.setItem(9, new net.minecraft.world.item.ItemStack(net.lal.backrooms.sanity.SanityItems.ALMOND_WATER, 2));
         c.setItem(12, new net.minecraft.world.item.ItemStack(net.lal.backrooms.fisher_mill.FisherMillItems.WALL_CHALK));
+        java.util.List<net.minecraft.world.item.ItemStack> extra = new java.util.ArrayList<>();
+        net.lal.backrooms.cassette.Cassettes.maybe(L.getRandom(), extra);
+        if (!extra.isEmpty()) c.setItem(14, extra.get(0));
     }
 
     /** Somewhere to stand on the main level near (x, z), building the cells round it first. */

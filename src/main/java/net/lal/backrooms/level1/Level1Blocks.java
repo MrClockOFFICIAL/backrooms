@@ -240,6 +240,7 @@ public final class Level1Blocks {
             if (r.nextInt(4) == 0) out.add(new ItemStack(Level1Items.GLOW_STICK, 1 + r.nextInt(3)));
             if (r.nextInt(6) == 0) out.add(new ItemStack(Level1Items.THERMOMETER));
             if (r.nextInt(8) == 0) out.add(new ItemStack(Level1Items.POCKET_FAN));
+            net.lal.backrooms.cassette.Cassettes.maybe(r, out);                    // now and then, a cassette
             return out;
         }
     }
@@ -411,6 +412,7 @@ public final class Level1Blocks {
             if (r.nextInt(6) == 0) out.add(new ItemStack(Level1Items.GLOW_STICK, 1 + r.nextInt(2)));
             if (r.nextInt(12) == 0) out.add(new ItemStack(Level1Items.THERMOMETER));
             if (r.nextInt(14) == 0) out.add(new ItemStack(Level1Items.POCKET_FAN));
+            net.lal.backrooms.cassette.Cassettes.maybe(r, out);                    // now and then, a cassette
             return out;
         }
     }

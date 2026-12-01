@@ -130,6 +130,10 @@ public final class Intercoms {
         for (ServerPlayer p : L0.players()) {
             float v = volumeAt(d, p.blockPosition());
             lastVolume = v;
+            if (net.lal.backrooms.cassette.Broadcasts.paOverridden(p)) {             // a tape's on the PA here instead
+                ServerPlayNetworking.send(p, new Payload(-1, serial, 0, 0));
+                continue;
+            }
             ServerPlayNetworking.send(p, new Payload(track, serial, v, track < 0 ? 0 : (int) (now - started)));
         }
     }

@@ -145,6 +145,7 @@ public final class PoolBlocks {
             if (r.nextInt(10) < 6) got.add(new net.minecraft.world.item.ItemStack(PoolItems.CHLORINE_TABLETS, 1 + r.nextInt(3)));
             if (r.nextInt(10) < 4) got.add(new net.minecraft.world.item.ItemStack(net.lal.backrooms.sanity.SanityItems.ALMOND_WATER));
             if (got.isEmpty()) got.add(new net.minecraft.world.item.ItemStack(PoolItems.CHLORINE_TABLETS));
+            net.lal.backrooms.cassette.Cassettes.maybe(r, got);
             for (var st : got) if (!player.getInventory().add(st)) player.spawnAtLocation(L, st);
             L.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
             player.sendOverlayMessage(Component.literal("You rummage through damp towels. Someone left things behind."));

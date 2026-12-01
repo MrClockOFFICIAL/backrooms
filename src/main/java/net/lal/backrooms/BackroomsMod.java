@@ -473,6 +473,7 @@ public final class BackroomsMod implements ModInitializer {
     @Override
     public void onInitialize() {
         // Momo: config first (her attributes come from it), then sounds, entities, spawner, commands
+        net.lal.backrooms.cassette.Cassettes.init();
         LevelSounds.init();
         net.lal.backrooms.level94.Level94Blocks.init();
         net.lal.backrooms.level94.Level94Sounds.init();
@@ -540,6 +541,8 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.lights.Lights.clear();
             net.lal.backrooms.potholes.DustStorm.clear();
             BacteriaSpawner.clear();
+            net.lal.backrooms.cassette.Broadcasts.clear();
+            net.lal.backrooms.cassette.TapeNet.clear();
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
             MomoCommands.register(dispatcher);
@@ -625,6 +628,15 @@ public final class BackroomsMod implements ModInitializer {
             output.accept(Intercoms.SPEAKER.asItem());
             for (Block b : net.lal.backrooms.camp.CampGear.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.camp.CampItems.ALL) output.accept(it);
+            output.accept(net.lal.backrooms.cassette.Cassettes.BLANK);
+            output.accept(net.lal.backrooms.cassette.Cassettes.WALKMAN);
+            for (int t = 0; t < net.lal.backrooms.Intercoms.TRACKS.length; t++)
+                if (net.lal.backrooms.Intercoms.WEIGHT[t] > 0) output.accept(net.lal.backrooms.cassette.Cassettes.songTape(t));
+            output.accept(net.lal.backrooms.cassette.IntercomInput.PANEL);
+            for (Block b : net.lal.backrooms.rdd.RddInstall.WIRE) output.accept(b);
+            output.accept(net.lal.backrooms.rdd.RddInstall.TOWER);
+            output.accept(net.lal.backrooms.rdd.RddInstall.MONITOR);
+            output.accept(net.lal.backrooms.rdd.RddInstall.KEYBOARD);
         }
     }
 

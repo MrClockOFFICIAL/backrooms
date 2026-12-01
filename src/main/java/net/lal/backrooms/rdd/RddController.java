@@ -60,6 +60,15 @@ public class RddController extends BlockEntity {
     /** When the current stage started (world time), for drawing the animation smoothly. */
     long stageStart;
     boolean outward;
+    /** The console's controls: switched on, the power it's driven at (0-120%, past 100 is overdrive) and the towers' field strength. */
+    boolean on;
+    int powerPct, fieldPct;
+    /** How long stability has been dangerously low (ticks), and when it last tried to start itself. */
+    int lowStability, retry;
+    /** The cassette in the computer's drive, and the burn in progress (ticks done of how many; what it's burning). */
+    ItemStack cassette = ItemStack.EMPTY;
+    int burnTick, burnLength;
+    net.lal.backrooms.cassette.Cassettes.Tape burning;
 
     public RddController(BlockPos pos, BlockState state) {
         super(Rdd.CONTROLLER, pos, state);
@@ -79,6 +88,149 @@ public class RddController extends BlockEntity {
 
     boolean has(Rdd.ModuleKind k) {
         return modules.contains(k.name());
+    }
+
+    // ---------------------------------------------------------------- the console's controls
+
+    /** The power each stage needs: the towers and coils come up at low power, the rift forms at medium, it opens at high. */
+    public static int powerFor(int stage) {
+        return switch (stage) {
+            case INIT, SYNC -> 1;
+            case UNSTABLE, FORMING -> 34;
+            case OPEN -> 67;
+            default -> 0;
+        };
+    }
+
+    public static final int MAX_POWER = 120;
+
+    /** The field the towers ought to hold for this power: past that, or short of it, the rift wobbles. */
+    int idealField() {
+        return Math.min(100, powerPct);
+    }
+
+    /** How badly the field and power disagree (0 = matched), counting overdrive as a mismatch too. */
+    double mismatch() {
+        return Math.abs(fieldPct - idealField()) + Math.max(0, powerPct - 100) * 1.5;
+    }
+
+    public boolean on() { return on; }
+
+    public int powerPct() { return powerPct; }
+
+    public int fieldPct() { return fieldPct; }
+
+    /** From the console: switch, power, field. Everyone's view follows the server's. */
+    public void setting(ServerPlayer p, String key, int value) {
+        switch (key) {
+            case "on" -> {
+                on = value != 0;
+                if (!on && stage != IDLE) shutdown("off", Component.translatable("rdd.backrooms.log.powered_down").getString(), false);
+                if (on && stage == IDLE) retry = 0;
+            }
+            case "power" -> powerPct = Math.max(0, Math.min(MAX_POWER, value));
+            case "field" -> fieldPct = Math.max(0, Math.min(100, value));
+            default -> {}
+        }
+        setChanged();
+        driveTowers();
+        send(p, false);
+    }
+
+    /** Tells the towers how they're driven (they draw their coils, lamps and arcs from it). */
+    void driveTowers() {
+        if (!(level instanceof ServerLevel s) || frame == null) return;
+        BlockPos centre = frame.origin != null ? BlockPos.containing(frame.centre()) : null;
+        int pw = on ? powerPct : 0;
+        for (BlockPos t : frame.towers)
+            if (s.getBlockEntity(t) instanceof RddInstall.TowerEntity te) te.drive(pw, on ? fieldPct : 0, stage, pw > 100 || (stage != IDLE && mismatch() > 40), centre);
+    }
+
+    // ---------------------------------------------------------------- the computer's cassette drive and its burner
+
+    /** The last thing the burner had to say (shown in CASSETTE BURNER). */
+    String burnMsg = "";
+
+    public ItemStack cassette() { return cassette; }
+
+    /** A tape into the drive (one at a time). */
+    public boolean insertCassette(ItemStack stack, Player p) {
+        if (!cassette.isEmpty() || !net.lal.backrooms.cassette.Cassettes.isTape(stack)) return false;
+        cassette = stack.split(1);
+        burnMsg = "";
+        level.playSound(null, worldPosition, net.lal.backrooms.cassette.TapeNet.INSERT, SoundSource.BLOCKS, 0.8f, 1f);
+        setChanged();
+        resync();
+        return true;
+    }
+
+    /** The tape out of the drive, back to whoever asked (a burn under way is abandoned). */
+    public void ejectCassette(Player p) {
+        if (cassette.isEmpty()) return;
+        burning = null;
+        burnTick = burnLength = 0;
+        if (p != null) p.getInventory().placeItemBackInInventory(cassette, net.minecraft.util.Prediction.SERVER_ONLY);
+        else net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, cassette);
+        cassette = ItemStack.EMPTY;
+        level.playSound(null, worldPosition, net.lal.backrooms.cassette.TapeNet.EJECT, SoundSource.BLOCKS, 0.8f, 1f);
+        setChanged();
+        resync();
+    }
+
+    /** From the computer's programs: settings, and the burner's burn and eject. */
+    public void command(ServerPlayer p, String cmd, String arg, int value) {
+        switch (cmd) {
+            case "set" -> { setting(p, arg, value); return; }
+            case "eject" -> ejectCassette(p);
+            case "burn" -> burn(p, arg, value);
+            default -> {}
+        }
+        send(p, false);
+    }
+
+    /** Burn onto the tape in the drive: arg is the source (a file's name, or a link) and, after a newline, a title (optional). */
+    void burn(ServerPlayer p, String arg, int flags) {
+        if (burning != null) return;
+        if (cassette.isEmpty()) { burnMsg = "cassette.backrooms.err.no_tape"; return; }
+        if (cassette.is(net.lal.backrooms.cassette.Cassettes.CASSETTE) && (flags & 1) == 0) { burnMsg = "cassette.backrooms.err.overwrite"; return; }
+        String[] parts = arg.split("\n", 2);
+        String input = parts[0].trim(), title = parts.length > 1 ? parts[1].trim() : "";
+        if (title.length() > 48) title = title.substring(0, 48);
+        var src = net.lal.backrooms.cassette.TapeSources.sourceFor(input);
+        if (src == null) { burnMsg = "cassette.backrooms.err.unknown"; return; }
+        burnMsg = "cassette.backrooms.msg.reading";
+        ServerLevel s = (ServerLevel) level;
+        src.prepare(input, title).whenComplete((tape, err) -> s.getServer().execute(() -> {
+            if (isRemoved()) return;
+            if (tape == null || cassette.isEmpty()) { burnMsg = err != null && err.getCause() != null ? err.getCause().getMessage() : "cassette.backrooms.err.failed"; return; }
+            burning = tape;
+            burnTick = 0;
+            burnLength = tape.kind().equals("file") ? Math.min(400, 100 + tape.seconds() / 2) : 100;
+            burnMsg = "cassette.backrooms.msg.burning";
+            setChanged();
+        }));
+    }
+
+    void burnTick(ServerLevel s) {
+        if (burning == null) return;
+        if (cassette.isEmpty()) { burning = null; return; }
+        burnTick++;
+        if (burnTick % 20 == 0) s.playSound(null, worldPosition, net.lal.backrooms.cassette.TapeNet.WHIR, SoundSource.BLOCKS, 0.5f, 0.9f + s.getRandom().nextFloat() * 0.2f);
+        if (burnTick < burnLength) return;
+        cassette = net.lal.backrooms.cassette.Cassettes.burned(burning);
+        addLog(Component.translatable("cassette.backrooms.log.burned", burning.title(), burning.id()).getString());
+        burnMsg = "cassette.backrooms.msg.done";
+        burning = null;
+        burnTick = burnLength = 0;
+        s.playSound(null, worldPosition, net.lal.backrooms.cassette.TapeNet.DONE, SoundSource.BLOCKS, 0.8f, 1f);
+        setChanged();
+        resync();
+    }
+
+    /** The research computer's screen, opened from its monitor or keyboard (or the computer itself). */
+    public void openDesktop(ServerPlayer p) {
+        open(p);
+        RddInstall.screens(level, worldPosition, true);
     }
 
     // ---------------------------------------------------------------- timings and power
@@ -105,6 +257,7 @@ public class RddController extends BlockEntity {
         double d = c.stageDraw[stage - 1] * c.efficiency[tier - 1];
         if (has(Rdd.ModuleKind.EFFICIENCY)) d *= 0.75;
         if (tier == 1) d *= 0.7 + r.nextDouble() * 0.6;                    // the scrap regulator can't hold it steady
+        d *= Math.max(0.1, powerPct / 100.0);                               // driven harder, it draws more
         return Math.max(1, (int) Math.round(d));
     }
 
@@ -112,6 +265,7 @@ public class RddController extends BlockEntity {
         double m = RddConfig.get().malfunctionChance[tier - 1];
         if (has(Rdd.ModuleKind.RELIABILITY)) m *= 0.5;
         if (heat > 75) m *= 1.5;
+        m *= 1 + mismatch() / 50;                                            // a badly matched field, or overdrive, makes it worse
         return Math.min(1, m);
     }
 
@@ -137,33 +291,44 @@ public class RddController extends BlockEntity {
 
     public void action(ServerPlayer p, int a) {
         switch (a) {
-            case 0 -> activate(p);
-            case 1 -> {
-                if (stage != IDLE) shutdown("emergency", Component.translatable("rdd.backrooms.log.emergency").getString(), true);
+            case 0 -> {                                                       // switch on at full power, field matched
+                on = true;
+                if (powerPct == 0) powerPct = 100;
+                if (fieldPct == 0) fieldPct = idealField();
+                activate(p);
             }
-            case 3 -> VIEWERS.remove(p.getUUID());
+            case 1 -> {                                                       // emergency shutdown: everything off
+                on = false;
+                powerPct = 0;
+                if (stage != IDLE) shutdown("emergency", Component.translatable("rdd.backrooms.log.emergency").getString(), true);
+                driveTowers();
+            }
+            case 3 -> {
+                VIEWERS.remove(p.getUUID());
+                if (!VIEWERS.containsValue(worldPosition)) RddInstall.screens(level, worldPosition, false);
+            }
             default -> {}
         }
         send(p, false);
     }
 
     void activate(ServerPlayer p) {
-        if (stage != IDLE) return;
+        if (stage != IDLE || !on || powerPct <= 0) return;
         if (!RddPortals.allowedIn(level)) {
-            p.sendSystemMessage(Component.translatable("rdd.backrooms.incompatible"));
+            if (p != null) p.sendSystemMessage(Component.translatable("rdd.backrooms.incompatible"));
             status = "incompatible";
             return;
         }
         frame = RddMultiblock.check(level, worldPosition);
         if (!frame.valid) {
             status = "invalid";
-            p.sendOverlayMessage(frame.problems.get(0));
+            if (p != null) p.sendOverlayMessage(frame.problems.get(0));
             return;
         }
         form((ServerLevel) level, frame);
         if (heat > 90) { status = "too_hot"; return; }
         RddGenerator g = generator();
-        if (g == null || g.buffer() < 200) { status = "no_power"; p.sendOverlayMessage(Component.translatable("rdd.backrooms.status.no_power")); return; }
+        if (g == null || g.buffer() < 200) { status = "no_power"; if (p != null) p.sendOverlayMessage(Component.translatable("rdd.backrooms.status.no_power")); return; }
         tier = frame.tier;
         RandomSource r = level.getRandom();
         fault = Fault.NONE;
@@ -212,18 +377,36 @@ public class RddController extends BlockEntity {
 
     void tick(ServerLevel s) {
         RddConfig cfg = RddConfig.get();
+        burnTick(s);
         if (stage == IDLE && (s.getGameTime() + worldPosition.hashCode()) % 40 == 0) {
             frame = RddMultiblock.check(s, worldPosition);
             form(s, frame);
+            driveTowers();
         }
         if (stage == IDLE) {
             if (heat > 0) { heat = Math.max(0, heat - cfg.coolPerSecond / 20); if (s.getGameTime() % 20 == 0) setChanged(); }
+            // switched on and powered from the console: it starts itself (trying again every few seconds if it can't)
+            if (on && powerPct > 0 && ++retry >= 60) {
+                retry = 0;
+                activate(null);
+            }
+            return;
+        }
+        if (!on || powerPct <= 0) {
+            shutdown("off", Component.translatable("rdd.backrooms.log.powered_down").getString(), false);
+            driveTowers();
             return;
         }
         RandomSource r = s.getRandom();
         if (frame == null || s.getGameTime() % 20 == 0) {
             frame = RddMultiblock.check(s, worldPosition);
             if (!frame.valid) { shutdown("invalid", Component.translatable("rdd.backrooms.log.broken").getString(), false); form(s, frame); return; }
+            driveTowers();
+        }
+        // turned down below what the open rift needs: it collapses (and, still powered, starts building up again)
+        if (stage == OPEN && powerPct < powerFor(OPEN)) {
+            shutdown("dropped", Component.translatable("rdd.backrooms.log.power_dropped").getString(), false);
+            return;
         }
         // power
         RddGenerator g = generator();
@@ -232,14 +415,20 @@ public class RddController extends BlockEntity {
         else shortTicks = 0;
         if (shortTicks > (tier == 1 ? 3 : 10)) { failure(Component.translatable("rdd.backrooms.log.power").getString(), true); return; }
         // heat
-        heat += cfg.heatPerSecond[tier - 1] / 20 * (stage == OPEN ? 0.6 : 1.0);
+        heat += cfg.heatPerSecond[tier - 1] / 20 * (stage == OPEN ? 0.6 : 1.0) * Math.max(0.3, powerPct / 100.0)
+                * (1 + Math.max(0, powerPct - 100) / 10.0);                   // overdrive runs it hot, fast
         if (heat >= 100) { heat = 100; shutdown("overheated", Component.translatable("rdd.backrooms.log.overheat").getString(), true); return; }
         stageTick++;
         // readings
         if (stage == SYNC) sync = Math.min(100, 100.0 * stageTick / stageLength);
-        double target = tier == 3 ? 100 : tier == 2 ? 88 : 72;
-        stability += (target - stability) * 0.05 + (tier == 3 ? 0 : (r.nextDouble() - 0.5) * (tier == 1 ? 6 : 2.5));
+        double target = (tier == 3 ? 100 : tier == 2 ? 88 : 72) - mismatch() * 0.9;
+        double jitter = (tier == 3 ? 0 : (r.nextDouble() - 0.5) * (tier == 1 ? 6 : 2.5)) + (mismatch() > 20 ? (r.nextDouble() - 0.5) * mismatch() / 4 : 0);
+        stability += (target - stability) * 0.05 + jitter;
         stability = Math.max(0, Math.min(100, stability));
+        // a field too far off the power can't hold the rift: it tears itself apart
+        if (stage >= UNSTABLE && stability < 15) {
+            if (++lowStability > 60) { failure(Component.translatable("rdd.backrooms.log.field").getString(), true); return; }
+        } else lowStability = 0;
         effects(s, r);
         if (stageTick == faultAt) {
             switch (fault) {
@@ -257,6 +446,12 @@ public class RddController extends BlockEntity {
             return;
         }
         if (stageTick >= stageLength) {
+            int next = stage == FORMING ? OPEN : stage + 1;
+            if (powerPct < powerFor(next)) {                                 // not driven hard enough to go further: it holds here
+                stageTick = stageLength;
+                if (s.getGameTime() % 20 == 0) setChanged();
+                return;
+            }
             if (stage == FORMING) openRift(s);
             else {
                 go(stage + 1);
@@ -320,7 +515,13 @@ public class RddController extends BlockEntity {
 
     /** Tells the clients nearby (the ring's look and animation). */
     void resync() {
-        if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        if (level == null || level.isClientSide()) return;
+        BlockState st = getBlockState();
+        if (st.hasProperty(RddBlocks.Computer.LOADED) && st.getValue(RddBlocks.Computer.LOADED) == cassette.isEmpty()) {
+            level.setBlock(worldPosition, st.setValue(RddBlocks.Computer.LOADED, !cassette.isEmpty()), Block.UPDATE_CLIENTS);
+            st = getBlockState();
+        }
+        level.sendBlockUpdated(worldPosition, st, st, Block.UPDATE_CLIENTS);
     }
 
     /** A finished ring locks together (its blocks hide, and this draws it smooth); a broken one comes apart into blocks again. */
@@ -353,6 +554,7 @@ public class RddController extends BlockEntity {
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (ringOrigin != null && level instanceof ServerLevel s) setFormed(s, ringOrigin, ringAxis, false);
         if (portal >= 0 && level instanceof ServerLevel s) RddPortals.close(s.getServer(), portal);
+        if (!cassette.isEmpty() && level != null) net.minecraft.world.Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, cassette);
         super.preRemoveSideEffects(pos, state);
     }
 
@@ -529,6 +731,19 @@ public class RddController extends BlockEntity {
         ListTag md = new ListTag();
         for (String m : modules) md.add(StringTag.valueOf(m));
         t.put("modules", md);
+        t.putBoolean("on", on);
+        t.putInt("powerPct", powerPct);
+        t.putInt("fieldPct", fieldPct);
+        t.putInt("idealField", idealField());
+        t.putInt("towers", frame.towers.size());
+        t.putInt("wiredTowers", (int) frame.towers.stream().filter(frame.wiredTowers::contains).count());
+        t.putBoolean("generator", frame.generator != null);
+        t.putInt("input", stage == IDLE ? 0 : draw(level.getRandom()));
+        t.putInt("temperature", 18 + (int) (heat * 0.9));
+        t.putBoolean("overdrive", powerPct > 100);
+        t.putInt("mismatch", (int) mismatch());
+        net.lal.backrooms.cassette.Cassettes.describe(t, cassette, burnTick, burnLength, burning);
+        t.putString("burnMsg", burnMsg);
         t.putInt("activationSeconds", activationTicks() / 20);
         t.putInt("riftSeconds", riftTicks() / 20);
         return t;
@@ -561,6 +776,10 @@ public class RddController extends BlockEntity {
             out.putString("ringAxis", ringAxis.getName());
         }
         out.putString("status", status);
+        out.putBoolean("on", on);
+        out.putInt("powerPct", powerPct);
+        out.putInt("fieldPct", fieldPct);
+        if (!cassette.isEmpty()) out.store("cassette", ItemStack.CODEC, cassette);
         out.store("log", Codec.STRING.listOf(), List.copyOf(log));
         out.store("modules", Codec.STRING.listOf(), List.copyOf(modules));
     }
@@ -585,6 +804,10 @@ public class RddController extends BlockEntity {
         ringOrigin = ring == Long.MIN_VALUE ? null : BlockPos.of(ring);
         ringAxis = "z".equals(in.getStringOr("ringAxis", "x")) ? Direction.Axis.Z : Direction.Axis.X;
         status = in.getStringOr("status", "idle");
+        on = in.getBooleanOr("on", false);
+        powerPct = in.getIntOr("powerPct", 0);
+        fieldPct = in.getIntOr("fieldPct", 0);
+        cassette = in.read("cassette", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         log.clear();
         log.addAll(in.read("log", Codec.STRING.listOf()).orElse(List.of()));
         modules.clear();
