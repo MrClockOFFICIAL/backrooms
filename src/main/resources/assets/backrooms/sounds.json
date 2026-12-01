@@ -2160,5 +2160,32 @@
     "stream": true
    }
   ]
+ },
+ "music.backrooms.intercom.childishly_fresh_eyes": {
+  "subtitle": "subtitles.backrooms.intercom.childishly_fresh_eyes",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_childishly_fresh_eyes",
+    "stream": true
+   }
+  ]
+ },
+ "music.backrooms.intercom.heavenly_windows": {
+  "subtitle": "subtitles.backrooms.intercom.heavenly_windows",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_heavenly_windows",
+    "stream": true
+   }
+  ]
+ },
+ "music.backrooms.intercom.into_each_others_eyes": {
+  "subtitle": "subtitles.backrooms.intercom.into_each_others_eyes",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_into_each_others_eyes",
+    "stream": true
+   }
+  ]
  }
 }
