@@ -1,18 +1,93 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,searched=false,tier=1": {
    "model": "backrooms:block/rdd_lab_bench"
   },
-  "facing=east": {
+  "facing=north,searched=true,tier=1": {
+   "model": "backrooms:block/rdd_lab_bench_searched"
+  },
+  "facing=north,searched=false,tier=2": {
+   "model": "backrooms:block/rdd_lab_bench"
+  },
+  "facing=north,searched=true,tier=2": {
+   "model": "backrooms:block/rdd_lab_bench_searched"
+  },
+  "facing=north,searched=false,tier=3": {
+   "model": "backrooms:block/rdd_lab_bench"
+  },
+  "facing=north,searched=true,tier=3": {
+   "model": "backrooms:block/rdd_lab_bench_searched"
+  },
+  "facing=east,searched=false,tier=1": {
    "model": "backrooms:block/rdd_lab_bench",
    "y": 90
   },
-  "facing=south": {
+  "facing=east,searched=true,tier=1": {
+   "model": "backrooms:block/rdd_lab_bench_searched",
+   "y": 90
+  },
+  "facing=east,searched=false,tier=2": {
+   "model": "backrooms:block/rdd_lab_bench",
+   "y": 90
+  },
+  "facing=east,searched=true,tier=2": {
+   "model": "backrooms:block/rdd_lab_bench_searched",
+   "y": 90
+  },
+  "facing=east,searched=false,tier=3": {
+   "model": "backrooms:block/rdd_lab_bench",
+   "y": 90
+  },
+  "facing=east,searched=true,tier=3": {
+   "model": "backrooms:block/rdd_lab_bench_searched",
+   "y": 90
+  },
+  "facing=south,searched=false,tier=1": {
    "model": "backrooms:block/rdd_lab_bench",
    "y": 180
   },
-  "facing=west": {
+  "facing=south,searched=true,tier=1": {
+   "model": "backrooms:block/rdd_lab_bench_searched",
+   "y": 180
+  },
+  "facing=south,searched=false,tier=2": {
    "model": "backrooms:block/rdd_lab_bench",
+   "y": 180
+  },
+  "facing=south,searched=true,tier=2": {
+   "model": "backrooms:block/rdd_lab_bench_searched",
+   "y": 180
+  },
+  "facing=south,searched=false,tier=3": {
+   "model": "backrooms:block/rdd_lab_bench",
+   "y": 180
+  },
+  "facing=south,searched=true,tier=3": {
+   "model": "backrooms:block/rdd_lab_bench_searched",
+   "y": 180
+  },
+  "facing=west,searched=false,tier=1": {
+   "model": "backrooms:block/rdd_lab_bench",
+   "y": 270
+  },
+  "facing=west,searched=true,tier=1": {
+   "model": "backrooms:block/rdd_lab_bench_searched",
+   "y": 270
+  },
+  "facing=west,searched=false,tier=2": {
+   "model": "backrooms:block/rdd_lab_bench",
+   "y": 270
+  },
+  "facing=west,searched=true,tier=2": {
+   "model": "backrooms:block/rdd_lab_bench_searched",
+   "y": 270
+  },
+  "facing=west,searched=false,tier=3": {
+   "model": "backrooms:block/rdd_lab_bench",
+   "y": 270
+  },
+  "facing=west,searched=true,tier=3": {
+   "model": "backrooms:block/rdd_lab_bench_searched",
    "y": 270
   }
  }

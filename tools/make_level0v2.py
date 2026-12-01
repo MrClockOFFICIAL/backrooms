@@ -47,14 +47,8 @@ cap = model("level0_partition_cap", S, [box((0, 0, 0), (16, 3, 16), oak), box((-
 w(R + "blockstates/level0_partition_cap.json", {"variants": {f"facing={f}": {"model": cap} | ({"y": y} if y else {}) for f, y in ROT.items()}})
 gd = model("level0_garage_door", S, [box((0, 0, 14), (16, 16, 16), {"north": gdoor, "south": gdoor, "east": steel, "west": steel, "up": steel, "down": steel})])
 w(R + "blockstates/level0_garage_door.json", {"variants": {f"facing={f}": {"model": gd} | ({"y": y} if y else {}) for f, y in ROT.items()}})
-bench = model("rdd_lab_bench", S, [
-    box((0, 12, 0), (16, 14, 16), {"up": ptop, "down": steel, "north": steel, "south": steel, "east": steel, "west": steel}),
-    box((1, 0, 1), (3, 12, 3), steel), box((13, 0, 1), (15, 12, 3), steel), box((1, 0, 13), (3, 12, 15), steel), box((13, 0, 13), (15, 12, 15), steel),
-    box((2, 4, 2), (14, 5, 14), steel),
-    box((10, 14, 3), (12, 17, 5), glass), box((4, 14, 10), (7, 15, 13), steel)])
-w(R + "blockstates/rdd_lab_bench.json", {"variants": {f"facing={f}": {"model": bench} | ({"y": y} if y else {}) for f, y in ROT.items()}})
 lang = json.load(open(R + "lang/en_us.json"))
-for name, m, title, disp in [("level0_partition_cap", cap, "Partition Cap", 1.0), ("level0_garage_door", gd, "Garage Door", 1.0), ("rdd_lab_bench", bench, "Laboratory Bench", 1.0)]:
+for name, m, title, disp in [("level0_partition_cap", cap, "Partition Cap", 1.0), ("level0_garage_door", gd, "Garage Door", 1.0)]:
     w(R + f"models/item/{name}.json", {"parent": m, "display": scaled_display(disp)})
     w(R + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"backrooms:item/{name}"}})
     lang[f"block.backrooms.{name}"] = title

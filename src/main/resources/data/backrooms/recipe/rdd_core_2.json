@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "XAX",
+  "XUX",
+  " A "
+ ],
+ "key": {
+  "X": "backrooms:anomalous_alloy",
+  "A": "minecraft:amethyst_block",
+  "U": "backrooms:rdd_core_1"
+ },
+ "result": {
+  "id": "backrooms:rdd_core_2",
+  "count": 1
+ }
+}

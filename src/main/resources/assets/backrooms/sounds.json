@@ -1959,5 +1959,104 @@
     "name": "backrooms:block/intercom_chime"
    }
   ]
+ },
+ "block.backrooms.rdd.startup": {
+  "subtitle": "subtitles.backrooms.rdd.startup",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/startup",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "block.backrooms.rdd.hum": {
+  "subtitle": "subtitles.backrooms.rdd.hum",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/hum",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "block.backrooms.rdd.sync": {
+  "subtitle": "subtitles.backrooms.rdd.sync",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/sync",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "block.backrooms.rdd.distort": {
+  "subtitle": "subtitles.backrooms.rdd.distort",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/distort",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "block.backrooms.rdd.crackle": {
+  "subtitle": "subtitles.backrooms.rdd.crackle",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/crackle",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "block.backrooms.rdd.open": {
+  "subtitle": "subtitles.backrooms.rdd.open",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/open",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "block.backrooms.rdd.close": {
+  "subtitle": "subtitles.backrooms.rdd.close",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/close",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "block.backrooms.rdd.alarm": {
+  "subtitle": "subtitles.backrooms.rdd.alarm",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/alarm",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "block.backrooms.rdd.shock": {
+  "subtitle": "subtitles.backrooms.rdd.shock",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/shock",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "block.backrooms.rdd.boot": {
+  "subtitle": "subtitles.backrooms.rdd.boot",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/boot",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "block.backrooms.rdd.travel": {
+  "subtitle": "subtitles.backrooms.rdd.travel",
+  "sounds": [
+   {
+    "name": "backrooms:block/rdd/travel",
+    "attenuation_distance": 32
+   }
+  ]
  }
 }

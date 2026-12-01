@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "QXQ",
+  "I I",
+  "QXQ"
+ ],
+ "key": {
+  "Q": "minecraft:quartz_block",
+  "X": "backrooms:anomalous_alloy",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "backrooms:rdd_casing_3",
+  "count": 8
+ }
+}

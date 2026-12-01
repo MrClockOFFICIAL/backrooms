@@ -1,0 +1,494 @@
+{
+ "variants": {
+  "axis=x,outward=false,part=0": {
+   "model": "backrooms:block/rdd_rift_in_0"
+  },
+  "axis=z,outward=false,part=0": {
+   "model": "backrooms:block/rdd_rift_in_0",
+   "y": 90
+  },
+  "axis=x,outward=false,part=1": {
+   "model": "backrooms:block/rdd_rift_in_1"
+  },
+  "axis=z,outward=false,part=1": {
+   "model": "backrooms:block/rdd_rift_in_1",
+   "y": 90
+  },
+  "axis=x,outward=false,part=2": {
+   "model": "backrooms:block/rdd_rift_in_2"
+  },
+  "axis=z,outward=false,part=2": {
+   "model": "backrooms:block/rdd_rift_in_2",
+   "y": 90
+  },
+  "axis=x,outward=false,part=3": {
+   "model": "backrooms:block/rdd_rift_in_3"
+  },
+  "axis=z,outward=false,part=3": {
+   "model": "backrooms:block/rdd_rift_in_3",
+   "y": 90
+  },
+  "axis=x,outward=false,part=4": {
+   "model": "backrooms:block/rdd_rift_in_4"
+  },
+  "axis=z,outward=false,part=4": {
+   "model": "backrooms:block/rdd_rift_in_4",
+   "y": 90
+  },
+  "axis=x,outward=false,part=5": {
+   "model": "backrooms:block/rdd_rift_in_5"
+  },
+  "axis=z,outward=false,part=5": {
+   "model": "backrooms:block/rdd_rift_in_5",
+   "y": 90
+  },
+  "axis=x,outward=false,part=6": {
+   "model": "backrooms:block/rdd_rift_in_6"
+  },
+  "axis=z,outward=false,part=6": {
+   "model": "backrooms:block/rdd_rift_in_6",
+   "y": 90
+  },
+  "axis=x,outward=false,part=7": {
+   "model": "backrooms:block/rdd_rift_in_7"
+  },
+  "axis=z,outward=false,part=7": {
+   "model": "backrooms:block/rdd_rift_in_7",
+   "y": 90
+  },
+  "axis=x,outward=false,part=8": {
+   "model": "backrooms:block/rdd_rift_in_8"
+  },
+  "axis=z,outward=false,part=8": {
+   "model": "backrooms:block/rdd_rift_in_8",
+   "y": 90
+  },
+  "axis=x,outward=false,part=9": {
+   "model": "backrooms:block/rdd_rift_in_9"
+  },
+  "axis=z,outward=false,part=9": {
+   "model": "backrooms:block/rdd_rift_in_9",
+   "y": 90
+  },
+  "axis=x,outward=false,part=10": {
+   "model": "backrooms:block/rdd_rift_in_10"
+  },
+  "axis=z,outward=false,part=10": {
+   "model": "backrooms:block/rdd_rift_in_10",
+   "y": 90
+  },
+  "axis=x,outward=false,part=11": {
+   "model": "backrooms:block/rdd_rift_in_11"
+  },
+  "axis=z,outward=false,part=11": {
+   "model": "backrooms:block/rdd_rift_in_11",
+   "y": 90
+  },
+  "axis=x,outward=false,part=12": {
+   "model": "backrooms:block/rdd_rift_in_12"
+  },
+  "axis=z,outward=false,part=12": {
+   "model": "backrooms:block/rdd_rift_in_12",
+   "y": 90
+  },
+  "axis=x,outward=false,part=13": {
+   "model": "backrooms:block/rdd_rift_in_13"
+  },
+  "axis=z,outward=false,part=13": {
+   "model": "backrooms:block/rdd_rift_in_13",
+   "y": 90
+  },
+  "axis=x,outward=false,part=14": {
+   "model": "backrooms:block/rdd_rift_in_14"
+  },
+  "axis=z,outward=false,part=14": {
+   "model": "backrooms:block/rdd_rift_in_14",
+   "y": 90
+  },
+  "axis=x,outward=false,part=15": {
+   "model": "backrooms:block/rdd_rift_in_15"
+  },
+  "axis=z,outward=false,part=15": {
+   "model": "backrooms:block/rdd_rift_in_15",
+   "y": 90
+  },
+  "axis=x,outward=false,part=16": {
+   "model": "backrooms:block/rdd_rift_in_16"
+  },
+  "axis=z,outward=false,part=16": {
+   "model": "backrooms:block/rdd_rift_in_16",
+   "y": 90
+  },
+  "axis=x,outward=false,part=17": {
+   "model": "backrooms:block/rdd_rift_in_17"
+  },
+  "axis=z,outward=false,part=17": {
+   "model": "backrooms:block/rdd_rift_in_17",
+   "y": 90
+  },
+  "axis=x,outward=false,part=18": {
+   "model": "backrooms:block/rdd_rift_in_18"
+  },
+  "axis=z,outward=false,part=18": {
+   "model": "backrooms:block/rdd_rift_in_18",
+   "y": 90
+  },
+  "axis=x,outward=false,part=19": {
+   "model": "backrooms:block/rdd_rift_in_19"
+  },
+  "axis=z,outward=false,part=19": {
+   "model": "backrooms:block/rdd_rift_in_19",
+   "y": 90
+  },
+  "axis=x,outward=false,part=20": {
+   "model": "backrooms:block/rdd_rift_in_20"
+  },
+  "axis=z,outward=false,part=20": {
+   "model": "backrooms:block/rdd_rift_in_20",
+   "y": 90
+  },
+  "axis=x,outward=false,part=21": {
+   "model": "backrooms:block/rdd_rift_in_21"
+  },
+  "axis=z,outward=false,part=21": {
+   "model": "backrooms:block/rdd_rift_in_21",
+   "y": 90
+  },
+  "axis=x,outward=false,part=22": {
+   "model": "backrooms:block/rdd_rift_in_22"
+  },
+  "axis=z,outward=false,part=22": {
+   "model": "backrooms:block/rdd_rift_in_22",
+   "y": 90
+  },
+  "axis=x,outward=false,part=23": {
+   "model": "backrooms:block/rdd_rift_in_23"
+  },
+  "axis=z,outward=false,part=23": {
+   "model": "backrooms:block/rdd_rift_in_23",
+   "y": 90
+  },
+  "axis=x,outward=false,part=24": {
+   "model": "backrooms:block/rdd_rift_in_24"
+  },
+  "axis=z,outward=false,part=24": {
+   "model": "backrooms:block/rdd_rift_in_24",
+   "y": 90
+  },
+  "axis=x,outward=false,part=25": {
+   "model": "backrooms:block/rdd_rift_in_25"
+  },
+  "axis=z,outward=false,part=25": {
+   "model": "backrooms:block/rdd_rift_in_25",
+   "y": 90
+  },
+  "axis=x,outward=false,part=26": {
+   "model": "backrooms:block/rdd_rift_in_26"
+  },
+  "axis=z,outward=false,part=26": {
+   "model": "backrooms:block/rdd_rift_in_26",
+   "y": 90
+  },
+  "axis=x,outward=false,part=27": {
+   "model": "backrooms:block/rdd_rift_in_27"
+  },
+  "axis=z,outward=false,part=27": {
+   "model": "backrooms:block/rdd_rift_in_27",
+   "y": 90
+  },
+  "axis=x,outward=false,part=28": {
+   "model": "backrooms:block/rdd_rift_in_28"
+  },
+  "axis=z,outward=false,part=28": {
+   "model": "backrooms:block/rdd_rift_in_28",
+   "y": 90
+  },
+  "axis=x,outward=false,part=29": {
+   "model": "backrooms:block/rdd_rift_in_29"
+  },
+  "axis=z,outward=false,part=29": {
+   "model": "backrooms:block/rdd_rift_in_29",
+   "y": 90
+  },
+  "axis=x,outward=false,part=30": {
+   "model": "backrooms:block/rdd_rift_in_30"
+  },
+  "axis=z,outward=false,part=30": {
+   "model": "backrooms:block/rdd_rift_in_30",
+   "y": 90
+  },
+  "axis=x,outward=false,part=31": {
+   "model": "backrooms:block/rdd_rift_in_31"
+  },
+  "axis=z,outward=false,part=31": {
+   "model": "backrooms:block/rdd_rift_in_31",
+   "y": 90
+  },
+  "axis=x,outward=false,part=32": {
+   "model": "backrooms:block/rdd_rift_in_32"
+  },
+  "axis=z,outward=false,part=32": {
+   "model": "backrooms:block/rdd_rift_in_32",
+   "y": 90
+  },
+  "axis=x,outward=false,part=33": {
+   "model": "backrooms:block/rdd_rift_in_33"
+  },
+  "axis=z,outward=false,part=33": {
+   "model": "backrooms:block/rdd_rift_in_33",
+   "y": 90
+  },
+  "axis=x,outward=false,part=34": {
+   "model": "backrooms:block/rdd_rift_in_34"
+  },
+  "axis=z,outward=false,part=34": {
+   "model": "backrooms:block/rdd_rift_in_34",
+   "y": 90
+  },
+  "axis=x,outward=true,part=0": {
+   "model": "backrooms:block/rdd_rift_out_0"
+  },
+  "axis=z,outward=true,part=0": {
+   "model": "backrooms:block/rdd_rift_out_0",
+   "y": 90
+  },
+  "axis=x,outward=true,part=1": {
+   "model": "backrooms:block/rdd_rift_out_1"
+  },
+  "axis=z,outward=true,part=1": {
+   "model": "backrooms:block/rdd_rift_out_1",
+   "y": 90
+  },
+  "axis=x,outward=true,part=2": {
+   "model": "backrooms:block/rdd_rift_out_2"
+  },
+  "axis=z,outward=true,part=2": {
+   "model": "backrooms:block/rdd_rift_out_2",
+   "y": 90
+  },
+  "axis=x,outward=true,part=3": {
+   "model": "backrooms:block/rdd_rift_out_3"
+  },
+  "axis=z,outward=true,part=3": {
+   "model": "backrooms:block/rdd_rift_out_3",
+   "y": 90
+  },
+  "axis=x,outward=true,part=4": {
+   "model": "backrooms:block/rdd_rift_out_4"
+  },
+  "axis=z,outward=true,part=4": {
+   "model": "backrooms:block/rdd_rift_out_4",
+   "y": 90
+  },
+  "axis=x,outward=true,part=5": {
+   "model": "backrooms:block/rdd_rift_out_5"
+  },
+  "axis=z,outward=true,part=5": {
+   "model": "backrooms:block/rdd_rift_out_5",
+   "y": 90
+  },
+  "axis=x,outward=true,part=6": {
+   "model": "backrooms:block/rdd_rift_out_6"
+  },
+  "axis=z,outward=true,part=6": {
+   "model": "backrooms:block/rdd_rift_out_6",
+   "y": 90
+  },
+  "axis=x,outward=true,part=7": {
+   "model": "backrooms:block/rdd_rift_out_7"
+  },
+  "axis=z,outward=true,part=7": {
+   "model": "backrooms:block/rdd_rift_out_7",
+   "y": 90
+  },
+  "axis=x,outward=true,part=8": {
+   "model": "backrooms:block/rdd_rift_out_8"
+  },
+  "axis=z,outward=true,part=8": {
+   "model": "backrooms:block/rdd_rift_out_8",
+   "y": 90
+  },
+  "axis=x,outward=true,part=9": {
+   "model": "backrooms:block/rdd_rift_out_9"
+  },
+  "axis=z,outward=true,part=9": {
+   "model": "backrooms:block/rdd_rift_out_9",
+   "y": 90
+  },
+  "axis=x,outward=true,part=10": {
+   "model": "backrooms:block/rdd_rift_out_10"
+  },
+  "axis=z,outward=true,part=10": {
+   "model": "backrooms:block/rdd_rift_out_10",
+   "y": 90
+  },
+  "axis=x,outward=true,part=11": {
+   "model": "backrooms:block/rdd_rift_out_11"
+  },
+  "axis=z,outward=true,part=11": {
+   "model": "backrooms:block/rdd_rift_out_11",
+   "y": 90
+  },
+  "axis=x,outward=true,part=12": {
+   "model": "backrooms:block/rdd_rift_out_12"
+  },
+  "axis=z,outward=true,part=12": {
+   "model": "backrooms:block/rdd_rift_out_12",
+   "y": 90
+  },
+  "axis=x,outward=true,part=13": {
+   "model": "backrooms:block/rdd_rift_out_13"
+  },
+  "axis=z,outward=true,part=13": {
+   "model": "backrooms:block/rdd_rift_out_13",
+   "y": 90
+  },
+  "axis=x,outward=true,part=14": {
+   "model": "backrooms:block/rdd_rift_out_14"
+  },
+  "axis=z,outward=true,part=14": {
+   "model": "backrooms:block/rdd_rift_out_14",
+   "y": 90
+  },
+  "axis=x,outward=true,part=15": {
+   "model": "backrooms:block/rdd_rift_out_15"
+  },
+  "axis=z,outward=true,part=15": {
+   "model": "backrooms:block/rdd_rift_out_15",
+   "y": 90
+  },
+  "axis=x,outward=true,part=16": {
+   "model": "backrooms:block/rdd_rift_out_16"
+  },
+  "axis=z,outward=true,part=16": {
+   "model": "backrooms:block/rdd_rift_out_16",
+   "y": 90
+  },
+  "axis=x,outward=true,part=17": {
+   "model": "backrooms:block/rdd_rift_out_17"
+  },
+  "axis=z,outward=true,part=17": {
+   "model": "backrooms:block/rdd_rift_out_17",
+   "y": 90
+  },
+  "axis=x,outward=true,part=18": {
+   "model": "backrooms:block/rdd_rift_out_18"
+  },
+  "axis=z,outward=true,part=18": {
+   "model": "backrooms:block/rdd_rift_out_18",
+   "y": 90
+  },
+  "axis=x,outward=true,part=19": {
+   "model": "backrooms:block/rdd_rift_out_19"
+  },
+  "axis=z,outward=true,part=19": {
+   "model": "backrooms:block/rdd_rift_out_19",
+   "y": 90
+  },
+  "axis=x,outward=true,part=20": {
+   "model": "backrooms:block/rdd_rift_out_20"
+  },
+  "axis=z,outward=true,part=20": {
+   "model": "backrooms:block/rdd_rift_out_20",
+   "y": 90
+  },
+  "axis=x,outward=true,part=21": {
+   "model": "backrooms:block/rdd_rift_out_21"
+  },
+  "axis=z,outward=true,part=21": {
+   "model": "backrooms:block/rdd_rift_out_21",
+   "y": 90
+  },
+  "axis=x,outward=true,part=22": {
+   "model": "backrooms:block/rdd_rift_out_22"
+  },
+  "axis=z,outward=true,part=22": {
+   "model": "backrooms:block/rdd_rift_out_22",
+   "y": 90
+  },
+  "axis=x,outward=true,part=23": {
+   "model": "backrooms:block/rdd_rift_out_23"
+  },
+  "axis=z,outward=true,part=23": {
+   "model": "backrooms:block/rdd_rift_out_23",
+   "y": 90
+  },
+  "axis=x,outward=true,part=24": {
+   "model": "backrooms:block/rdd_rift_out_24"
+  },
+  "axis=z,outward=true,part=24": {
+   "model": "backrooms:block/rdd_rift_out_24",
+   "y": 90
+  },
+  "axis=x,outward=true,part=25": {
+   "model": "backrooms:block/rdd_rift_out_25"
+  },
+  "axis=z,outward=true,part=25": {
+   "model": "backrooms:block/rdd_rift_out_25",
+   "y": 90
+  },
+  "axis=x,outward=true,part=26": {
+   "model": "backrooms:block/rdd_rift_out_26"
+  },
+  "axis=z,outward=true,part=26": {
+   "model": "backrooms:block/rdd_rift_out_26",
+   "y": 90
+  },
+  "axis=x,outward=true,part=27": {
+   "model": "backrooms:block/rdd_rift_out_27"
+  },
+  "axis=z,outward=true,part=27": {
+   "model": "backrooms:block/rdd_rift_out_27",
+   "y": 90
+  },
+  "axis=x,outward=true,part=28": {
+   "model": "backrooms:block/rdd_rift_out_28"
+  },
+  "axis=z,outward=true,part=28": {
+   "model": "backrooms:block/rdd_rift_out_28",
+   "y": 90
+  },
+  "axis=x,outward=true,part=29": {
+   "model": "backrooms:block/rdd_rift_out_29"
+  },
+  "axis=z,outward=true,part=29": {
+   "model": "backrooms:block/rdd_rift_out_29",
+   "y": 90
+  },
+  "axis=x,outward=true,part=30": {
+   "model": "backrooms:block/rdd_rift_out_30"
+  },
+  "axis=z,outward=true,part=30": {
+   "model": "backrooms:block/rdd_rift_out_30",
+   "y": 90
+  },
+  "axis=x,outward=true,part=31": {
+   "model": "backrooms:block/rdd_rift_out_31"
+  },
+  "axis=z,outward=true,part=31": {
+   "model": "backrooms:block/rdd_rift_out_31",
+   "y": 90
+  },
+  "axis=x,outward=true,part=32": {
+   "model": "backrooms:block/rdd_rift_out_32"
+  },
+  "axis=z,outward=true,part=32": {
+   "model": "backrooms:block/rdd_rift_out_32",
+   "y": 90
+  },
+  "axis=x,outward=true,part=33": {
+   "model": "backrooms:block/rdd_rift_out_33"
+  },
+  "axis=z,outward=true,part=33": {
+   "model": "backrooms:block/rdd_rift_out_33",
+   "y": 90
+  },
+  "axis=x,outward=true,part=34": {
+   "model": "backrooms:block/rdd_rift_out_34"
+  },
+  "axis=z,outward=true,part=34": {
+   "model": "backrooms:block/rdd_rift_out_34",
+   "y": 90
+  }
+ }
+}

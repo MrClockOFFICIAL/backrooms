@@ -711,8 +711,27 @@ public final class FisherMillGenerator {
     }
 
     /** Racks, shelves, desks, consoles and junk: along the walls mostly, a few things standing in the middle. */
+    /** How many industrial research sites this mill has (the device's intermediate research: benches and a terminal). */
+    private int researchSites;
+    public static float RESEARCH_SITE_CHANCE = 0.35f;
+
     private void furnish(int f, List<int[]> room, Use use) {
         int b = base(f);
+        if ((use == Use.CONTROL || use == Use.OFFICE) && researchSites < 2 && r.nextFloat() < RESEARCH_SITE_CHANCE) {
+            int placed = 0;
+            for (int[] c : room) {
+                int x = c[0], z = c[1];
+                Direction away = awayFromWall(x, b, z);
+                if (away == null || !free(x, f, z) || placed >= 4) continue;
+                BlockState st = placed < 3
+                        ? net.lal.backrooms.rdd.RddResearch.LAB_BENCH.defaultBlockState().setValue(net.lal.backrooms.rdd.RddResearch.Bench.TIER, 2)
+                        : net.lal.backrooms.rdd.RddResearch.TERMINAL.defaultBlockState().setValue(net.lal.backrooms.rdd.RddResearch.Terminal.DOC, 6 + r.nextInt(3));
+                set(x, b + 1, z, st.setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, away));
+                reserved[x][f + 2][z] = true;
+                placed++;
+                if (placed == 1) researchSites++;
+            }
+        }
         BlockState crate = BackroomsMod.MACHINES.get(Kind.CRATE).defaultBlockState();
         for (int[] c : room) {
             int x = c[0], z = c[1];

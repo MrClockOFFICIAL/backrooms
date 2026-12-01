@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "redstone",
+ "ingredients": [
+  "minecraft:dried_kelp",
+  "minecraft:dried_kelp",
+  "minecraft:slime_ball"
+ ],
+ "result": {
+  "id": "backrooms:rubber",
+  "count": 4
+ }
+}

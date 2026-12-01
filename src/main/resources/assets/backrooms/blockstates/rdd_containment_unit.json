@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "charges=0,facing=north": {
+   "model": "backrooms:block/rdd_containment_unit_0"
+  },
+  "charges=1,facing=north": {
+   "model": "backrooms:block/rdd_containment_unit_1"
+  },
+  "charges=2,facing=north": {
+   "model": "backrooms:block/rdd_containment_unit_2"
+  },
+  "charges=3,facing=north": {
+   "model": "backrooms:block/rdd_containment_unit_3"
+  },
+  "charges=0,facing=east": {
+   "model": "backrooms:block/rdd_containment_unit_0",
+   "y": 90
+  },
+  "charges=1,facing=east": {
+   "model": "backrooms:block/rdd_containment_unit_1",
+   "y": 90
+  },
+  "charges=2,facing=east": {
+   "model": "backrooms:block/rdd_containment_unit_2",
+   "y": 90
+  },
+  "charges=3,facing=east": {
+   "model": "backrooms:block/rdd_containment_unit_3",
+   "y": 90
+  },
+  "charges=0,facing=south": {
+   "model": "backrooms:block/rdd_containment_unit_0",
+   "y": 180
+  },
+  "charges=1,facing=south": {
+   "model": "backrooms:block/rdd_containment_unit_1",
+   "y": 180
+  },
+  "charges=2,facing=south": {
+   "model": "backrooms:block/rdd_containment_unit_2",
+   "y": 180
+  },
+  "charges=3,facing=south": {
+   "model": "backrooms:block/rdd_containment_unit_3",
+   "y": 180
+  },
+  "charges=0,facing=west": {
+   "model": "backrooms:block/rdd_containment_unit_0",
+   "y": 270
+  },
+  "charges=1,facing=west": {
+   "model": "backrooms:block/rdd_containment_unit_1",
+   "y": 270
+  },
+  "charges=2,facing=west": {
+   "model": "backrooms:block/rdd_containment_unit_2",
+   "y": 270
+  },
+  "charges=3,facing=west": {
+   "model": "backrooms:block/rdd_containment_unit_3",
+   "y": 270
+  }
+ }
+}

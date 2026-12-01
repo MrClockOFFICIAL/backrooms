@@ -364,8 +364,14 @@ public final class L0Modules {
         int cx = (z.x0 + z.x1) / 2, cz = (z.z0 + z.z1) / 2;
         for (int t = 0; t < 200; t++) {                                              // one room in it is the lab
             int x = cx + c.r.nextInt(21) - 10, q = cz + c.r.nextInt(21) - 10;
-            if (c.mine(z, x, q) && c.L.airTop[x][q] >= 3 && c.mine(z, x + 1, q) && c.L.airTop[x + 1][q] >= 3) {
+            boolean room = true;                                                      // a 5 x 3 patch clear: benches, a terminal, the research computer
+            for (int i = 0; i < 5 && room; i++) for (int j = 0; j < 3 && room; j++) room = c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 3;
+            if (room) {
+                for (int i = 0; i < 5; i++) for (int j = 0; j < 3; j++) { final int fx = x + i, fz = q + j; c.L.extras.removeIf(e -> e[0] == fx && e[2] == fz); }
                 c.L.extras.add(new int[]{x, 1, q, K_BLOCK, Direction.SOUTH.ordinal(), B_LAB, 0});
+                c.L.extras.add(new int[]{x + 2, 1, q, K_BLOCK, Direction.SOUTH.ordinal(), B_LAB, 0});
+                c.L.extras.add(new int[]{x + 4, 1, q, K_BLOCK, Direction.SOUTH.ordinal(), B_TERMINAL, 3 + c.r.nextInt(3)});
+                c.L.extras.add(new int[]{x + 4, 1, q + 2, K_BLOCK, Direction.WEST.ordinal(), B_RESEARCH, 0});
                 c.L.labs++;
                 return;
             }
@@ -564,5 +570,5 @@ public final class L0Modules {
     }
 
     /** Blocks the modules put in by index (K_BLOCK extras): a stop sign, a garage door, a picket fence, the lab terminal. */
-    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3;
+    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5;
 }

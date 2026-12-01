@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "CBC",
+  "RCR",
+  "CB "
+ ],
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "B": "backrooms:circuit_board",
+  "R": "backrooms:reinforced_alloy"
+ },
+ "result": {
+  "id": "backrooms:rdd_coil_2",
+  "count": 1
+ }
+}

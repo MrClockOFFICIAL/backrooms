@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "RXR",
+  "BRB",
+  " X "
+ ],
+ "key": {
+  "R": "backrooms:reinforced_alloy",
+  "X": "minecraft:redstone_block",
+  "B": "backrooms:circuit_board"
+ },
+ "result": {
+  "id": "backrooms:rdd_regulator_2",
+  "count": 1
+ }
+}

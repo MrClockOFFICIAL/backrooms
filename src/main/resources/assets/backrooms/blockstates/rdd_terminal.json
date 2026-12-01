@@ -1,0 +1,244 @@
+{
+ "variants": {
+  "doc=0,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=1,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=2,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=3,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=4,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=5,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=6,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=7,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=8,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=9,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=10,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=11,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=12,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=13,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=14,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=15,facing=north": {
+   "model": "backrooms:block/rdd_terminal"
+  },
+  "doc=0,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=1,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=2,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=3,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=4,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=5,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=6,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=7,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=8,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=9,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=10,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=11,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=12,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=13,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=14,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=15,facing=east": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 90
+  },
+  "doc=0,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=1,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=2,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=3,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=4,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=5,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=6,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=7,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=8,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=9,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=10,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=11,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=12,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=13,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=14,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=15,facing=south": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 180
+  },
+  "doc=0,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=1,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=2,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=3,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=4,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=5,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=6,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=7,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=8,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=9,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=10,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=11,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=12,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=13,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=14,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  },
+  "doc=15,facing=west": {
+   "model": "backrooms:block/rdd_terminal",
+   "y": 270
+  }
+ }
+}
