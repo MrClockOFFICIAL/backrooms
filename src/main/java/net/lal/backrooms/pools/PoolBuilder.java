@@ -150,6 +150,9 @@ public final class PoolBuilder {
         public int kind = OPEN, floor, ceil, water = Integer.MIN_VALUE, fallLo, fallHi = Integer.MIN_VALUE;
         public BlockState fm, cm, wm;
         public boolean noFloor, noCeil;
+        /** A tunnel's vaulted ceiling: how many columns out from the middle (-1: none), which radius, toward the middle, the springline. */
+        public int vaultD = -1, vaultR, vaultBase;
+        public Direction vaultFace;
 
         boolean open(int y) {
             return kind == OPEN && y > floor && y < ceil;
@@ -230,10 +233,17 @@ public final class PoolBuilder {
         if (d > 3) return solid();
         boolean alongX = dz <= dx;
         int along = alongX ? x : z;
-        int ceil = W + 4 + (int) Math.floor(Math.sqrt(Math.max(0, 12.25 - d * d)));
-        if (Math.floorMod(along, 6) == 0 && d < 3) ceil--;                       // the arch rings
+        boolean junction = dx <= 3 && dz <= 3;
+        boolean ring = Math.floorMod(along, 6) == 0;                              // the arch rings
         boolean deeper = unit(Math.floorDiv(along, 24), (alongX ? z : x) / 16, 2) < 0.3;
-        Col c = open(L, deeper ? W - 3 : W - 1, ceil, deeper ? W - 1 : W);
+        Col c = open(L, deeper ? W - 3 : W - 1, W + 7, deeper ? W - 1 : W);
+        if (!junction) {                                                           // a smooth half-round vault over the walkway
+            int off = alongX ? Math.floorMod(z, 16) - 8 : Math.floorMod(x, 16) - 8;
+            c.vaultD = d;
+            c.vaultR = ring ? 1 : 0;
+            c.vaultBase = W + 3;
+            c.vaultFace = alongX ? (off > 0 ? Direction.NORTH : Direction.SOUTH) : (off > 0 ? Direction.WEST : Direction.EAST);
+        }
         if (d == 0 && Math.floorMod(along, 12) == 6) c.cm = BackroomsMod.POOL_LIGHT.defaultBlockState();
         return c;
     }
@@ -621,6 +631,17 @@ public final class PoolBuilder {
                 }
                 if (!c.noFloor && c.fm != null) set(x, c.floor, z, c.fm);
                 if (!c.noCeil && c.cm != null) set(x, c.ceil, z, c.cm);
+                if (c.vaultD >= 0)                                                 // the vault: tile above the curve, smooth pieces along it
+                    for (int dy = 0; dy < 4; dy++) {
+                        int k = VaultBlock.classify(c.vaultR, c.vaultD, dy);
+                        if (k >= 0 && c.vaultD == 0 && c.cm != null && c.cm != c.wm && VaultBlock.classify(c.vaultR, 0, dy + 1) > 0) {
+                            set(x, c.vaultBase + dy, z, c.cm);                       // a lamp in the crown: down in the curve, where you can see it
+                            continue;
+                        }
+                        if (k > 0) set(x, c.vaultBase + dy, z, c.wm);
+                        else if (k == 0) set(x, c.vaultBase + dy, z, PoolBlocks.VAULT.defaultBlockState()
+                                .setValue(VaultBlock.FACING, c.vaultFace).setValue(VaultBlock.PIECE, VaultBlock.piece(c.vaultR, c.vaultD, dy)));
+                    }
                 // the walls of this column's space, where its neighbours are solid: in this area's material
                 if (c.wm == def && c.fm == def) continue;
                 for (Direction d : Direction.Plane.HORIZONTAL) {
