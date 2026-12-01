@@ -108,6 +108,23 @@ def suffix(name):
     return "arch" if name == "ROUND" else "arch_" + name.lower()
 
 
+def uvs(e):
+    """Explicit UVs for every face, kept inside the texture: pieces that poke a little out of the block (to close
+    seams) would otherwise read past the edge of the texture, into its neighbours on the atlas."""
+    c = lambda v: round(min(16.0, max(0.0, v)), 3)
+    (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
+    rect = {"north": (16 - x1, 16 - y1, 16 - x0, 16 - y0), "south": (x0, 16 - y1, x1, 16 - y0),
+            "east": (16 - z1, 16 - y1, 16 - z0, 16 - y0), "west": (z0, 16 - y1, z1, 16 - y0),
+            "up": (x0, z0, x1, z1), "down": (x0, 16 - z1, x1, 16 - z0)}
+    for name, face in e["faces"].items():
+        u0, v0, u1, v1 = (c(v) for v in rect[name])
+        if u1 - u0 < 0.01:
+            u0, u1 = (u0 - 0.5, u0) if u0 >= 0.5 else (u0, u0 + 0.5)
+        if v1 - v0 < 0.01:
+            v0, v1 = (v0 - 0.5, v0) if v0 >= 0.5 else (v0, v0 + 0.5)
+        face["uv"] = [u0, v0, u1, v1]
+
+
 def model(tex, shape):
     els = []
     for x0, y0, x1, y1 in boxes(shape, grow=1.2):
@@ -119,6 +136,8 @@ def model(tex, shape):
             "up": dict(f(), **({"cullface": "up"} if y1 == 16 else {})),
             "down": dict(f(), **({"cullface": "down"} if y0 == 0 else {}))}})
     els += facets(shape)
+    for e in els:
+        uvs(e)
     return {"parent": "minecraft:block/block", "textures": {"all": f"backrooms:block/{tex}", "particle": f"backrooms:block/{tex}"},
             "elements": els}
 

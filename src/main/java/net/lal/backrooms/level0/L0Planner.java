@@ -5,7 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import net.lal.backrooms.ArchBlock;
 import net.lal.backrooms.BackroomsGenerator;
+import net.minecraft.core.Direction;
 import net.lal.backrooms.BackroomsGenerator.Layout;
 
 /**
@@ -63,6 +65,8 @@ public final class L0Planner {
         public final int[][] owner = new int[SIZE][SIZE];
         /** Columns the passage-knocking mustn't touch (voids, stairs). */
         public final boolean[][] fixed = new boolean[SIZE][SIZE];
+        /** Columns with something in the way at walking height (shelving, a sill, furniture): worked out just before the reachability pass. */
+        public final boolean[][] blocked = new boolean[SIZE][SIZE];
         public final List<int[]> seeds = new ArrayList<>();
         public final List<Zone> zones = new ArrayList<>();
 
@@ -110,7 +114,7 @@ public final class L0Planner {
         }
 
         public boolean open(int x, int z) {
-            return in(x, z) && L.airTop[x][z] >= 2 && !L.noFloor[x][z] && !L.pit[x][z];
+            return in(x, z) && L.airTop[x][z] >= 2 && !L.noFloor[x][z] && !L.pit[x][z] && !blocked[x][z];
         }
     }
 
@@ -135,12 +139,20 @@ public final class L0Planner {
         // 1. zones
         split(c, 0, 0, SIZE - 1, SIZE - 1, cfg, 0);
         // 2. their kinds: weighted, held back next to the same kind
+        double[] target = {cfg.office, cfg.open, cfg.corridors, 0, cfg.unusual}, done = new double[5];
+        double tsum = cfg.office + cfg.open + cfg.corridors + cfg.unusual, dsum = 0;
         for (Zone z : c.zones) {
-            double[] w = {cfg.office, cfg.open, cfg.corridors, 0, cfg.unusual};
+            double[] w = target.clone();
             for (Zone o : c.zones)
                 if (o != z && o.kind != null && touches(z, o)) w[o.kind.ordinal()] *= cfg.repeatDamping;
+            // and steered toward the weights over the floor as a whole (the damping on its own favours the rarer kinds)
+            if (dsum > 0 && tsum > 0)
+                for (int i = 0; i < 5; i++)
+                    if (target[i] > 0) w[i] *= Math.max(0.25, Math.min(4, (target[i] / tsum) / (done[i] / dsum + 0.02)));
             z.kind = Kind.values()[pick(r, w)];
             KIND_COUNT[z.kind.ordinal()]++;
+            done[z.kind.ordinal()] += (double) z.w() * z.d();
+            dsum += (double) z.w() * z.d();
             for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.owner[x][q] = z.id;
         }
         for (Zone z : c.zones) L0Modules.fill(c, z);
@@ -171,6 +183,10 @@ public final class L0Planner {
             c.wall(i, SIZE - 1, L.ceil[i][SIZE - 2]);
         }
         L.extras.removeIf(e -> e[1] >= 1 && e[3] == BackroomsGenerator.K_WALL && L.noFloor[e[0]][e[2]]);
+        for (Zone z : c.zones) {
+            L.zones.add(new int[]{z.x0, z.z0, z.x1, z.z1, z.kind.ordinal()});
+            L.zoneVariants.add(z.variant);
+        }
     }
 
     static int pick(Random r, double[] w) {
@@ -244,8 +260,10 @@ public final class L0Planner {
         if (ok.isEmpty()) return;
         int n = 1 + c.r.nextInt(3);
         boolean wide = c.r.nextInt(6) == 0;
+        Direction along = vertical ? Direction.SOUTH : Direction.EAST;
         for (int i = 0; i < n; i++) {
             int p = ok.get(c.r.nextInt(ok.size()));
+            if (arch(c, line, vertical, along, p, to)) continue;
             int width = wide ? 3 + c.r.nextInt(5) : (c.r.nextInt(4) == 0 ? 2 : 1);
             for (int q = p; q < p + width && q <= to; q++) {
                 int x = vertical ? line : q, z = vertical ? q : line;
@@ -255,6 +273,43 @@ public final class L0Planner {
                 c.door(x, z, Math.max(2, h));
             }
         }
+    }
+
+    /**
+     * Now and then a doorway is round-topped, two wide, or (rarer) a big round arch four wide, papered like the wall:
+     * where the wall runs straight and both sides are at least four high. Returns whether it made one.
+     */
+    private static boolean arch(Ctx c, int line, boolean vertical, Direction along, int p, int to) {
+        float roll = c.r.nextFloat();
+        int width = roll < 0.07f ? 4 : roll < 0.3f ? 2 : 0;
+        if (width == 0 || p + width - 1 > to) return false;
+        int lo = Integer.MAX_VALUE;
+        for (int q = p - 1; q <= p + width; q++) {
+            int x = vertical ? line : q, z = vertical ? q : line;
+            if (c.fixed[x][z] || c.L.airTop[x][z] != 0) return false;       // the wall has to be whole either side
+            if (q < p || q >= p + width) continue;
+            boolean s1 = vertical ? c.open(x - 1, z) : c.open(x, z - 1), s2 = vertical ? c.open(x + 1, z) : c.open(x, z + 1);
+            if (!s1 || !s2) return false;
+            lo = Math.min(lo, Math.min(c.L.ceil[vertical ? x - 1 : x][vertical ? z : z - 1], c.L.ceil[vertical ? x + 1 : x][vertical ? z : z + 1]));
+        }
+        if (lo < 4) return false;
+        for (int k = 0; k < width; k++) {
+            int x = vertical ? line : p + k, z = vertical ? p + k : line;
+            c.L.ceil[x][z] = Math.max(c.L.ceil[x][z], lo);
+            Direction f = k < width / 2 ? along : along.getOpposite();
+            if (width == 2) {
+                c.door(x, z, 3);
+                c.L.arches.add(new int[]{x, 4, z, ArchBlock.Shape.CORNER.ordinal(), f.ordinal()});
+            } else {
+                boolean outer = k == 0 || k == 3;
+                c.door(x, z, outer ? lo - 2 : lo - 1);
+                if (outer) {
+                    c.L.arches.add(new int[]{x, lo - 1, z, ArchBlock.Shape.BASE.ordinal(), f.ordinal()});
+                    c.L.arches.add(new int[]{x, lo, z, ArchBlock.Shape.HAUNCH.ordinal(), f.ordinal()});
+                } else c.L.arches.add(new int[]{x, lo, z, ArchBlock.Shape.TOP.ordinal(), f.ordinal()});
+            }
+        }
+        return true;
     }
 
     /** An edge doorway: the cells just inside it opened, and a short stub in. */
@@ -273,6 +328,11 @@ public final class L0Planner {
 
     /** Every open bit reachable from every other: the first seed's region grows by knocking the cheapest passage to each pocket left. */
     private static void connectAll(Ctx c) {
+        for (int[] e : c.L.extras)
+            if ((e[1] == 1 || e[1] == 2) && c.in(e[0], e[2]) && switch (e[3]) {
+                case BackroomsGenerator.K_STAIRS, BackroomsGenerator.K_CARPET, BackroomsGenerator.K_SLAB, BackroomsGenerator.K_AIR -> false;
+                default -> true;
+            }) c.blocked[e[0]][e[2]] = true;
         int[][] mark = new int[SIZE][SIZE];
         for (int[] s : c.seeds) if (c.in(s[0], s[1]) && !c.fixed[s[0]][s[1]] && c.L.airTop[s[0]][s[1]] < 2) c.open(s[0], s[1], Math.max(3, c.L.ceil[s[0]][s[1]]));
         int[] start = null;
@@ -338,8 +398,10 @@ public final class L0Planner {
             int dp = dist[p[0]][p[1]];
             for (int i = 0; i < 4; i++) {
                 int x = p[0] + DIRS[i][0], z = p[1] + DIRS[i][1];
-                if (!c.in(x, z) || c.fixed[x][z] || c.L.noFloor[x][z]) continue;
-                int cost = c.open(x, z) ? 0 : 1;
+                if (!c.in(x, z) || c.L.noFloor[x][z]) continue;
+                boolean open = c.open(x, z);
+                if (c.fixed[x][z] && !open) continue;                         // walk through a stairwell's landing, never knock its walls
+                int cost = open ? 0 : 1;
                 if (dp + cost < dist[x][z]) {
                     dist[x][z] = dp + cost;
                     prev[x][z] = p[0] * SIZE + p[1];
@@ -354,11 +416,12 @@ public final class L0Planner {
             int x = p[0], z = p[1];
             if (!c.open(x, z)) {
                 int h = Math.max(3, Math.min(c.L.ceil[x][z], 4));
-                c.open(x, z, h);
+                if (c.L.airTop[x][z] < 2 || c.L.pit[x][z]) c.open(x, z, h);  // (only in the way: just cleared)
                 c.L.light[x][z] = 0;
                 final int fx = x, fz = z;
                 c.L.extras.removeIf(e -> e[0] == fx && e[2] == fz && e[1] >= 1);
                 c.L.pit[x][z] = false;
+                c.blocked[x][z] = false;
             }
             int pv = prev[x][z];
             if (pv < 0) break;

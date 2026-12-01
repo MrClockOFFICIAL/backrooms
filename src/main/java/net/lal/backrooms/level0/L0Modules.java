@@ -343,9 +343,12 @@ public final class L0Modules {
                 continue;
             }
             // a window two wide: a sill two high, open above it, a round arch over the top, wall above that
-            boolean first = s % 3 == 1;
-            c.extra(x, 1, q, K_WALL, 0);
-            c.extra(x, 2, q, K_WALL, 0);
+            // (every other bay is an archway right down to the floor instead, so the room beside is never shut off by the sills)
+            boolean first = s % 3 == 1, walkThrough = (s / 3) % 2 == 0;
+            if (!walkThrough) {
+                c.extra(x, 1, q, K_WALL, 0);
+                c.extra(x, 2, q, K_WALL, 0);
+            }
             c.extra(x, 5, q, K_WALL, 0);
             Direction toward = alongX ? (first ? Direction.EAST : Direction.WEST) : (first ? Direction.SOUTH : Direction.NORTH);
             c.L.arches.add(new int[]{x, 4, q, ArchBlock.Shape.CORNER.ordinal(), toward.ordinal()});
