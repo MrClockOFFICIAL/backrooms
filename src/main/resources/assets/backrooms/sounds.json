@@ -692,7 +692,7 @@
  "ambient.backrooms.mill": {
   "sounds": [
    {
-    "name": "backrooms:ambience/mill_loop",
+    "name": "backrooms:ambience/fisher_mill_loop",
     "volume": 1.0,
     "stream": true
    }
@@ -701,23 +701,23 @@
  "ambient.backrooms.mill.creak": {
   "sounds": [
    {
-    "name": "backrooms:ambience/mill_creak1",
+    "name": "backrooms:ambience/fisher_mill_creak1",
     "volume": 0.55
    },
    {
-    "name": "backrooms:ambience/mill_creak2",
+    "name": "backrooms:ambience/fisher_mill_creak2",
     "volume": 0.55
    },
    {
-    "name": "backrooms:ambience/mill_creak3",
+    "name": "backrooms:ambience/fisher_mill_creak3",
     "volume": 0.55
    },
    {
-    "name": "backrooms:ambience/mill_creak4",
+    "name": "backrooms:ambience/fisher_mill_creak4",
     "volume": 0.55
    },
    {
-    "name": "backrooms:ambience/mill_creak5",
+    "name": "backrooms:ambience/fisher_mill_creak5",
     "volume": 0.55
    }
   ],
@@ -726,19 +726,19 @@
  "ambient.backrooms.mill.bang": {
   "sounds": [
    {
-    "name": "backrooms:ambience/mill_bang1",
+    "name": "backrooms:ambience/fisher_mill_bang1",
     "volume": 0.7
    },
    {
-    "name": "backrooms:ambience/mill_bang2",
+    "name": "backrooms:ambience/fisher_mill_bang2",
     "volume": 0.7
    },
    {
-    "name": "backrooms:ambience/mill_bang3",
+    "name": "backrooms:ambience/fisher_mill_bang3",
     "volume": 0.7
    },
    {
-    "name": "backrooms:ambience/mill_bang4",
+    "name": "backrooms:ambience/fisher_mill_bang4",
     "volume": 0.7
    }
   ],
@@ -747,23 +747,23 @@
  "ambient.backrooms.mill.creepy": {
   "sounds": [
    {
-    "name": "backrooms:ambience/mill_creepy1",
+    "name": "backrooms:ambience/fisher_mill_creepy1",
     "volume": 0.6
    },
    {
-    "name": "backrooms:ambience/mill_creepy2",
+    "name": "backrooms:ambience/fisher_mill_creepy2",
     "volume": 0.6
    },
    {
-    "name": "backrooms:ambience/mill_creepy3",
+    "name": "backrooms:ambience/fisher_mill_creepy3",
     "volume": 0.6
    },
    {
-    "name": "backrooms:ambience/mill_creepy4",
+    "name": "backrooms:ambience/fisher_mill_creepy4",
     "volume": 0.6
    },
    {
-    "name": "backrooms:ambience/mill_creepy5",
+    "name": "backrooms:ambience/fisher_mill_creepy5",
     "volume": 0.6
    }
   ],

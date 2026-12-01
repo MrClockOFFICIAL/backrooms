@@ -27,19 +27,19 @@ public final class MomoEntities {
                     .noSave().noSummon());
 
     /** Her young, in her den in the Fisher Mill's basement (saved with the world, unlike her). */
-    public static final EntityType<net.lal.backrooms.mill.MomolingEntity> MOMOLING = register("momoling",
-            EntityType.Builder.of(net.lal.backrooms.mill.MomolingEntity::new, MobCategory.MONSTER)
+    public static final EntityType<net.lal.backrooms.fisher_mill.MomolingEntity> MOMOLING = register("momoling",
+            EntityType.Builder.of(net.lal.backrooms.fisher_mill.MomolingEntity::new, MobCategory.MONSTER)
                     .sized(0.6f, 1.5f).eyeHeight(1.35f)
                     .clientTrackingRange(8));
 
     /** The pulsing blob in the Fisher Mill's muddy basement, and the three-legged thing inside it. */
-    public static final EntityType<net.lal.backrooms.mill.SlimeBlobEntity> SLIME_BLOB = register("slime_blob",
-            EntityType.Builder.of(net.lal.backrooms.mill.SlimeBlobEntity::new, MobCategory.MONSTER)
+    public static final EntityType<net.lal.backrooms.fisher_mill.SlimeBlobEntity> SLIME_BLOB = register("slime_blob",
+            EntityType.Builder.of(net.lal.backrooms.fisher_mill.SlimeBlobEntity::new, MobCategory.MONSTER)
                     .sized(2.4f, 0.6f).eyeHeight(0.4f)
                     .clientTrackingRange(8));
 
-    public static final EntityType<net.lal.backrooms.mill.SlimeWalkerEntity> SLIME_WALKER = register("slime_walker",
-            EntityType.Builder.of(net.lal.backrooms.mill.SlimeWalkerEntity::new, MobCategory.MONSTER)
+    public static final EntityType<net.lal.backrooms.fisher_mill.SlimeWalkerEntity> SLIME_WALKER = register("slime_walker",
+            EntityType.Builder.of(net.lal.backrooms.fisher_mill.SlimeWalkerEntity::new, MobCategory.MONSTER)
                     .sized(1.1f, 2.9f).eyeHeight(2.6f)              // drawn 4 blocks tall; it stoops through doorways
                     .clientTrackingRange(10));
 
@@ -58,10 +58,10 @@ public final class MomoEntities {
     public static void init() {
         FabricDefaultAttributeRegistry.register(MOMO, AbstractMomo.createAttributes());
         FabricDefaultAttributeRegistry.register(MOMO_APPARITION, AbstractMomo.createAttributes());
-        FabricDefaultAttributeRegistry.register(MOMOLING, net.lal.backrooms.mill.MomolingEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(SLIME_BLOB, net.lal.backrooms.mill.SlimeBlobEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(SLIME_WALKER, net.lal.backrooms.mill.SlimeWalkerEntity.createAttributes());
-        net.lal.backrooms.mill.BlobSounds.init();
+        FabricDefaultAttributeRegistry.register(MOMOLING, net.lal.backrooms.fisher_mill.MomolingEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SLIME_BLOB, net.lal.backrooms.fisher_mill.SlimeBlobEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SLIME_WALKER, net.lal.backrooms.fisher_mill.SlimeWalkerEntity.createAttributes());
+        net.lal.backrooms.fisher_mill.BlobSounds.init();
     }
 
     private MomoEntities() {}

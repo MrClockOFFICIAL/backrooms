@@ -14,7 +14,7 @@ import net.lal.backrooms.BackroomsGenerator;
 import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.OutletBlock;
 import net.lal.backrooms.OutletHoleBlock;
-import net.lal.backrooms.mill.MomolingEntity;
+import net.lal.backrooms.fisher_mill.MomolingEntity;
 import net.lal.backrooms.momo.MomoEntities;
 import net.lal.backrooms.sanity.Sanity;
 import net.lal.backrooms.sanity.SanityItems;

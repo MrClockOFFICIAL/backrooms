@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/inner_stairs",
- "textures": {
-  "bottom": "backrooms:block/mill_stair_concrete",
-  "side": "backrooms:block/mill_stair_concrete",
-  "top": "backrooms:block/mill_stair_concrete"
- }
-}

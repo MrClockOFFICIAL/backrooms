@@ -1,0 +1,149 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "iron": "backrooms:block/fisher_mill_rust_iron",
+  "wood": "backrooms:block/fisher_mill_wood",
+  "tank": "backrooms:block/fisher_mill_tank",
+  "motor": "backrooms:block/fisher_mill_motor",
+  "panel": "backrooms:block/fisher_mill_panel",
+  "wheel": "backrooms:block/fisher_mill_wheel",
+  "sack": "backrooms:block/fisher_mill_sack",
+  "crate": "backrooms:block/fisher_mill_crate",
+  "steel": "backrooms:block/fisher_mill_steel",
+  "peg": "backrooms:block/fisher_mill_pegboard",
+  "drum": "backrooms:block/fisher_mill_drum",
+  "belt": "backrooms:block/fisher_mill_belt",
+  "pipe": "backrooms:block/rusted_pipe",
+  "particle": "backrooms:block/fisher_mill_rust_iron"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    8,
+    3
+   ],
+   "to": [
+    13,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    },
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    4,
+    5
+   ],
+   "to": [
+    11,
+    8,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    },
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    0,
+    7
+   ],
+   "to": [
+    9,
+    4,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    },
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    6
+   ],
+   "to": [
+    3,
+    15,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    },
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    }
+   }
+  }
+ ]
+}

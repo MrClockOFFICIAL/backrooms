@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/fisher_mill_outlet"
+  },
+  "facing=east": {
+   "model": "backrooms:block/fisher_mill_outlet",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/fisher_mill_outlet",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/fisher_mill_outlet",
+   "y": 270
+  }
+ }
+}

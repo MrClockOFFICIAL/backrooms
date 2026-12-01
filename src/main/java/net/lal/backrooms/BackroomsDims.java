@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 
 /**
  * The backrooms' dimensions. Level 0 and the poolrooms under it share one ({@link #LEVEL0}); the
- * Fisher Mill has its own ({@link #MILL}), reached by crawl holes knocked through Level 0's walls;
+ * Fisher Mill has its own ({@link #FISHER_MILL}), reached by crawl holes knocked through Level 0's walls;
  * the Potholes have theirs ({@link PotholesData#DIMENSION}), reached through Potholes Generators
  * and the sewer grates in the mills' flooded basements.
  *
@@ -26,7 +26,7 @@ import net.minecraft.world.level.Level;
  */
 public final class BackroomsDims {
     public static final ResourceKey<Level> LEVEL0 = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level0"));
-    public static final ResourceKey<Level> MILL = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "fisher_mill"));
+    public static final ResourceKey<Level> FISHER_MILL = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "fisher_mill"));
 
     /** "dimension|x|y|z": where the player came into the backrooms from. */
     public static final AttachmentType<String> RETURN_POINT = AttachmentRegistry.create(
@@ -37,7 +37,7 @@ public final class BackroomsDims {
     public static void init() {}
 
     public static boolean isBackrooms(ResourceKey<Level> dim) {
-        return dim == LEVEL0 || dim == MILL || dim == PotholesData.DIMENSION || dim == net.lal.backrooms.level94.Level94.KEY
+        return dim == LEVEL0 || dim == FISHER_MILL || dim == PotholesData.DIMENSION || dim == net.lal.backrooms.level94.Level94.KEY
                 || dim == net.lal.backrooms.level1.Level1.KEY
                 || dim == net.lal.backrooms.pools.Poolrooms.KEY
                 || dim == net.lal.backrooms.collective.Collective.KEY;
@@ -55,7 +55,7 @@ public final class BackroomsDims {
     /** What to call a dimension, for messages. */
     public static String name(ResourceKey<Level> dim) {
         if (dim == LEVEL0) return "Level 0";
-        if (dim == MILL) return "the Fisher Mill";
+        if (dim == FISHER_MILL) return "the Fisher Mill";
         if (dim == PotholesData.DIMENSION) return "the Potholes";
         if (dim == net.lal.backrooms.level94.Level94.KEY) return "Motion";
         if (dim == net.lal.backrooms.level1.Level1.KEY) return "the Parking Lot";

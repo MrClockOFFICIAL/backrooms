@@ -8,9 +8,9 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
-import net.lal.backrooms.mill.FisherMills;
-import net.lal.backrooms.mill.MillItems;
-import net.lal.backrooms.mill.MillPortal;
+import net.lal.backrooms.fisher_mill.FisherMills;
+import net.lal.backrooms.fisher_mill.FisherMillItems;
+import net.lal.backrooms.fisher_mill.FisherMillPortal;
 import net.lal.backrooms.potholes.ObeliskItems;
 import net.lal.backrooms.potholes.PotholesData;
 import net.lal.backrooms.potholes.PotholesGenerator;
@@ -41,7 +41,7 @@ import net.minecraft.world.level.ItemLike;
  * <li>{@code /backrooms locate [kind]}: the nearest level teleporter (crawl hole, sewer grate, manhole, generator);</li>
  * <li>{@code /backrooms hint}: a random hint;</li>
  * <li>{@code /backrooms sanity}: your sanity; {@code /backrooms sanity set <0-100> [players]} (operators);</li>
- * <li>{@code /backrooms go <level0|poolrooms|mill|potholes>} (operators): straight to any level;</li>
+ * <li>{@code /backrooms go <level0|poolrooms|fisher_mill|potholes>} (operators): straight to any level;</li>
  * <li>{@code /backrooms kit} and {@code /backrooms generators} (operators): supplies, and every generator block.</li>
  * </ul>
  */
@@ -137,11 +137,11 @@ public final class BackroomsCommands {
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
         var go = Commands.literal("go").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-        for (String where : List.of("level0", "poolrooms", "deep_pools", "parking_lot", "mill", "potholes", "motion", "collective"))
+        for (String where : List.of("level0", "poolrooms", "deep_pools", "parking_lot", "fisher_mill", "potholes", "motion", "collective"))
             go.then(Commands.literal(where).executes(c -> go(c, where)));
         root.then(go);
         root.then(Commands.literal("kit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "a survival kit",
-                new ItemStack(SanityItems.ALMOND_WATER, 6), new ItemStack(SanityItems.CRACKERS, 6), new ItemStack(MillItems.WALL_CHALK),
+                new ItemStack(SanityItems.ALMOND_WATER, 6), new ItemStack(SanityItems.CRACKERS, 6), new ItemStack(FisherMillItems.WALL_CHALK),
                 new ItemStack(BackroomsMod.WARD_CANDLE, 2), new ItemStack(ObeliskItems.SODIUM_EMBER, 6), new ItemStack(ObeliskItems.STILLWATER_VIAL, 2),
                 new ItemStack(ObeliskItems.HOLLOW_FEATHER), new ItemStack(ObeliskItems.HUMMING_STONE))));
         root.then(Commands.literal("storm").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
@@ -248,7 +248,7 @@ public final class BackroomsCommands {
                     "/backroomskit: 10 crackers, 10 Almond Water and a flashlight.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
                     "(Everything but /backroomshelp's basics and /backrooms where is for operators only.) /backrooms reset: wipes every backrooms level and builds it fresh.",
-                    "Operators: /backrooms go <level0|poolrooms|deep_pools|parking_lot|mill|potholes|motion>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
+                    "Operators: /backrooms go <level0|poolrooms|deep_pools|parking_lot|fisher_mill|potholes|motion|collective>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
                     "More: /backroomshelp levels | creatures | survival | items");
         };
         MutableComponent out = Component.literal("=== The backrooms: " + topic + " ===").withStyle(ChatFormatting.GOLD);
@@ -308,7 +308,7 @@ public final class BackroomsCommands {
             for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) if (BackroomsTiles.get(lv).has(tx + dx, tz + dz)) n++;
             sb.append(" Section ").append(tx).append(", ").append(tz).append(" (").append(BackroomsGenerator.themeAt(lv.getSeed(), p.getBlockX(), p.getBlockZ()).name())
                     .append("); ").append(n).append(" of the 25 sections round here are built.");
-            MillPortal.Links links = MillPortal.Links.get(lv.getServer());
+            FisherMillPortal.Links links = FisherMillPortal.Links.get(lv.getServer());
             BlockPos best = null;
             for (int i = 0; i < links.count(); i++)
                 if (links.outerDim(i) == lv.dimension() && (best == null || links.outerPos(i).distSqr(p.blockPosition()) < best.distSqr(p.blockPosition()))) best = links.outerPos(i);
@@ -317,8 +317,8 @@ public final class BackroomsCommands {
         } else if (lv.dimension() == PotholesData.DIMENSION) {
             int i = PotholesData.get(lv).containing(lv, p.blockPosition());
             if (i >= 0) sb.append(" Potholes number ").append(i).append("; the manhole out is ").append(ObeliskItems.describe(p.blockPosition(), PotholesGenerator.exitOf(i))).append(".");
-        } else if (lv.dimension() == BackroomsDims.MILL) {
-            MillPortal.Links links = MillPortal.Links.get(lv.getServer());
+        } else if (lv.dimension() == BackroomsDims.FISHER_MILL) {
+            FisherMillPortal.Links links = FisherMillPortal.Links.get(lv.getServer());
             BlockPos best = null;
             for (int i = 0; i < links.count(); i++)
                 if (best == null || links.inner(i).distSqr(p.blockPosition()) < best.distSqr(p.blockPosition())) best = links.inner(i);
@@ -422,8 +422,8 @@ public final class BackroomsCommands {
                     break;
                 }
             }
-            case "mill" -> {
-                MillPortal.Links links = MillPortal.Links.get(server);
+            case "fisher_mill", "mill" -> {
+                FisherMillPortal.Links links = FisherMillPortal.Links.get(server);
                 if (links.count() == 0) {
                     // a crawl hole into a new mill, in a new section of Level 0
                     BlockPos at = new BlockPos((r.nextInt(81) - 40) * BackroomsGenerator.TILE + 100, 65, (r.nextInt(81) - 40) * BackroomsGenerator.TILE + 100);
@@ -434,7 +434,7 @@ public final class BackroomsCommands {
                     return 0;
                 }
                 BlockPos in = links.inner(r.nextInt(links.count())).east();
-                BackroomsDims.send(p, MillPortal.millLevel(server), in.getX() + 0.5, in.getY(), in.getZ() + 0.5, net.minecraft.core.Direction.EAST.toYRot());
+                BackroomsDims.send(p, FisherMillPortal.millLevel(server), in.getX() + 0.5, in.getY(), in.getZ() + 0.5, net.minecraft.core.Direction.EAST.toYRot());
             }
             case "deep_pools" -> {
                 if (!net.lal.backrooms.pools.Poolrooms.enter(p)) {

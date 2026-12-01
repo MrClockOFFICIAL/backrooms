@@ -1,7 +1,7 @@
 package net.lal.backrooms.momo.client;
 
 import net.lal.backrooms.BackroomsMod;
-import net.lal.backrooms.mill.SlimeBlobEntity;
+import net.lal.backrooms.fisher_mill.SlimeBlobEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;

@@ -1,0 +1,303 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "green": "backrooms:block/fisher_mill_green",
+  "iron": "backrooms:block/fisher_mill_rust_iron",
+  "motor": "backrooms:block/fisher_mill_motor",
+  "tank": "backrooms:block/fisher_mill_tank",
+  "steel": "backrooms:block/fisher_mill_steel",
+  "dial": "backrooms:block/fisher_mill_dial",
+  "panel": "backrooms:block/fisher_mill_panel",
+  "particle": "backrooms:block/fisher_mill_green"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    1,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron"
+    },
+    "south": {
+     "texture": "#iron"
+    },
+    "east": {
+     "texture": "#iron"
+    },
+    "west": {
+     "texture": "#iron"
+    },
+    "up": {
+     "texture": "#iron"
+    },
+    "down": {
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    1,
+    3
+   ],
+   "to": [
+    9,
+    10,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#green"
+    },
+    "south": {
+     "texture": "#green"
+    },
+    "east": {
+     "texture": "#green"
+    },
+    "west": {
+     "texture": "#green"
+    },
+    "up": {
+     "texture": "#green"
+    },
+    "down": {
+     "texture": "#green"
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    2,
+    4
+   ],
+   "to": [
+    1,
+    9,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    },
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    2,
+    4
+   ],
+   "to": [
+    15,
+    10,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#motor"
+    },
+    "south": {
+     "texture": "#motor"
+    },
+    "east": {
+     "texture": "#motor"
+    },
+    "west": {
+     "texture": "#motor"
+    },
+    "up": {
+     "texture": "#motor"
+    },
+    "down": {
+     "texture": "#motor"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    10,
+    4
+   ],
+   "to": [
+    8,
+    12,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tank"
+    },
+    "south": {
+     "texture": "#tank"
+    },
+    "east": {
+     "texture": "#tank"
+    },
+    "west": {
+     "texture": "#tank"
+    },
+    "up": {
+     "texture": "#tank"
+    },
+    "down": {
+     "texture": "#tank"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    10,
+    9
+   ],
+   "to": [
+    12,
+    16,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    },
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    9.5,
+    15,
+    8.5
+   ],
+   "to": [
+    12.5,
+    16,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron"
+    },
+    "south": {
+     "texture": "#iron"
+    },
+    "east": {
+     "texture": "#iron"
+    },
+    "west": {
+     "texture": "#iron"
+    },
+    "up": {
+     "texture": "#iron"
+    },
+    "down": {
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    4,
+    2.4
+   ],
+   "to": [
+    14,
+    9,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#panel"
+    },
+    "south": {
+     "texture": "#panel"
+    },
+    "east": {
+     "texture": "#panel"
+    },
+    "west": {
+     "texture": "#panel"
+    },
+    "up": {
+     "texture": "#panel"
+    },
+    "down": {
+     "texture": "#panel"
+    }
+   }
+  },
+  {
+   "from": [
+    10.5,
+    5,
+    2
+   ],
+   "to": [
+    13.5,
+    8,
+    2.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dial"
+    },
+    "south": {
+     "texture": "#dial"
+    },
+    "east": {
+     "texture": "#dial"
+    },
+    "west": {
+     "texture": "#dial"
+    },
+    "up": {
+     "texture": "#dial"
+    },
+    "down": {
+     "texture": "#dial"
+    }
+   }
+  }
+ ]
+}

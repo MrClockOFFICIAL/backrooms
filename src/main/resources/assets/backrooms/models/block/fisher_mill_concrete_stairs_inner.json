@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "backrooms:block/fisher_mill_stair_concrete",
+  "side": "backrooms:block/fisher_mill_stair_concrete",
+  "top": "backrooms:block/fisher_mill_stair_concrete"
+ }
+}

@@ -187,6 +187,6 @@ def vehicle(name, title, boxes, cx, cz):
 for k, cell in body.items():
     vehicle(f"l94_car_{k}", f"Old Car ({k.title()})", car_boxes(cell), 2, 5)
 vehicle("l94_milk_van", "Milk Van", van_boxes(), 2, 6)
-vehicle("mill_big_forklift", "Rusted Forklift", forklift_boxes(), 2, 3)
+vehicle("fisher_mill_big_forklift", "Rusted Forklift", forklift_boxes(), 2, 3)
 w(R + "lang/en_us.json", lang)
 print("vehicles done")

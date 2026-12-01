@@ -73,10 +73,10 @@ mud = np.ones((n, n, 3)) * np.array([70, 54, 38]) * (1 + noise(n, 2) * 0.25)[...
 wet = np.clip(noise(n, 1.5) - 0.35, 0, 1)[..., None]
 mud = mud * (1 - wet * 0.5) + np.array([40, 34, 28]) * wet * 0.5            # puddles
 mud[(rng.random((n, n)) < 0.02)] = (110, 96, 80)                            # grit
-save("mill_mud", mud)
-save("mill_mossy_concrete", mossy(base_tex("mill_concrete"), 0.3))
-save("mill_mossy_brick", mossy(base_tex("mill_brick"), 0.28))
-for b, nm in (("mill_mud", "Mud"), ("mill_mossy_concrete", "Mossy Concrete"), ("mill_mossy_brick", "Mossy Brick")):
+save("fisher_mill_mud", mud)
+save("fisher_mill_mossy_concrete", mossy(base_tex("fisher_mill_concrete"), 0.3))
+save("fisher_mill_mossy_brick", mossy(base_tex("fisher_mill_brick"), 0.28))
+for b, nm in (("fisher_mill_mud", "Mud"), ("fisher_mill_mossy_concrete", "Mossy Concrete"), ("fisher_mill_mossy_brick", "Mossy Brick")):
     w(R + f"models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"backrooms:block/{b}"}})
     w(R + f"blockstates/{b}.json", {"variants": {"": {"model": f"backrooms:block/{b}"}}})
     item_block(b)
@@ -115,12 +115,12 @@ def moss_drape(v):
 
 
 for v in range(4):
-    save(f"mill_moss_drape_{v}", moss_drape(v), "RGBA")
-decal_set("mill_moss_drape", "mill_moss_drape", 4, "Moss")
+    save(f"fisher_mill_moss_drape_{v}", moss_drape(v), "RGBA")
+decal_set("fisher_mill_moss_drape", "fisher_mill_moss_drape", 4, "Moss")
 
 
 # blood stains: made by tools/make_blood.py (fifty of them, at offsets, like the graffiti)
-names["mill_blood_stain"] = "Blood Stain"
+names["fisher_mill_blood_stain"] = "Blood Stain"
 
 
 def momo_portrait(v, n=128):
@@ -175,8 +175,8 @@ def poster(v):
 
 
 for v in range(4):
-    save(f"mill_momo_poster_{v}", poster(v), "RGBA")
-decal_set("mill_momo_poster", "mill_momo_poster", 4, "Printed Picture")
+    save(f"fisher_mill_momo_poster_{v}", poster(v), "RGBA")
+decal_set("fisher_mill_momo_poster", "fisher_mill_momo_poster", 4, "Printed Picture")
 
 
 def chalk(v):
@@ -212,24 +212,24 @@ for v in range(4):
         ln = rng.integers(10, 32)
         a[0:ln, x] = (46 + rng.integers(0, 20), 76 + rng.integers(0, 24), 30, 255)
         a[0:ln // 2, max(0, x - 1)] = (40, 66, 28, 255)
-    save(f"mill_hanging_moss_{v}", a, "RGBA")
-    model(f"mill_hanging_moss_{v}", {"t": f"backrooms:block/mill_hanging_moss_{v}"},
+    save(f"fisher_mill_hanging_moss_{v}", a, "RGBA")
+    model(f"fisher_mill_hanging_moss_{v}", {"t": f"backrooms:block/fisher_mill_hanging_moss_{v}"},
           [{"from": [0.8, 0, 8], "to": [15.2, 16, 8], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade": False,
             "faces": {"north": {"texture": "#t"}, "south": {"texture": "#t"}}},
            {"from": [8, 0, 0.8], "to": [8, 16, 15.2], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade": False,
             "faces": {"east": {"texture": "#t"}, "west": {"texture": "#t"}}}])
-w(R + "blockstates/mill_hanging_moss.json", {"variants": {f"variant={v}": {"model": f"backrooms:block/mill_hanging_moss_{v}"} for v in range(4)}})
-item_block("mill_hanging_moss", "mill_hanging_moss_0")
-names["mill_hanging_moss"] = "Hanging Moss"
+w(R + "blockstates/fisher_mill_hanging_moss.json", {"variants": {f"variant={v}": {"model": f"backrooms:block/fisher_mill_hanging_moss_{v}"} for v in range(4)}})
+item_block("fisher_mill_hanging_moss", "fisher_mill_hanging_moss_0")
+names["fisher_mill_hanging_moss"] = "Hanging Moss"
 car = np.zeros((32, 32, 4))
 m = moss_mask(32, 0.55, 1.5)
 car[..., :3] = np.array([56, 88, 36])
 car[..., 3] = (m > 0.3) * 255
-save("mill_moss_carpet", car, "RGBA")
-model("mill_moss_carpet", {"t": "backrooms:block/mill_moss_carpet"}, [el([0, 0, 0], [16, 0.5, 16], "#t")])
-w(R + "blockstates/mill_moss_carpet.json", {"variants": {"": {"model": "backrooms:block/mill_moss_carpet"}}})
-item_block("mill_moss_carpet")
-names["mill_moss_carpet"] = "Moss on the Mud"
+save("fisher_mill_moss_carpet", car, "RGBA")
+model("fisher_mill_moss_carpet", {"t": "backrooms:block/fisher_mill_moss_carpet"}, [el([0, 0, 0], [16, 0.5, 16], "#t")])
+w(R + "blockstates/fisher_mill_moss_carpet.json", {"variants": {"": {"model": "backrooms:block/fisher_mill_moss_carpet"}}})
+item_block("fisher_mill_moss_carpet")
+names["fisher_mill_moss_carpet"] = "Moss on the Mud"
 
 
 # ---- her hoard, her nest
@@ -271,11 +271,11 @@ item_block("momo_nest", "momo_nest_0")
 names["momo_nest"] = "Momo's Nest"
 
 # ---- the den chest: the rusted chest, darker, with a padlock (gone once you've knocked it off)
-dark = np.asarray(Image.open(B + "mill_chest.png").convert("RGB"), float) * 0.7
+dark = np.asarray(Image.open(B + "fisher_mill_chest.png").convert("RGB"), float) * 0.7
 save("momo_den_chest", dark)
 lock = flat((150, 120, 70), 0.3, 8)
 save("momo_den_lock", lock)
-T = {"s": "backrooms:block/momo_den_chest", "l": "backrooms:block/momo_den_lock", "i": "backrooms:block/mill_chest_inside"}
+T = {"s": "backrooms:block/momo_den_chest", "l": "backrooms:block/momo_den_lock", "i": "backrooms:block/fisher_mill_chest_inside"}
 body = [el([1, 0, 2], [15, 8, 14], "#s")]
 lid = el([1, 8, 2], [15, 13, 14], "#s")
 padlock = [el([6, 4, 0.5], [10, 8, 1.5], "#l"), el([7, 8, 0.8], [7.8, 10, 1.2], "#l"), el([8.2, 8, 0.8], [9, 10, 1.2], "#l"), el([7, 9.5, 0.8], [9, 10, 1.2], "#l")]
@@ -331,10 +331,10 @@ icon("wall_chalk", chalk_icon, "Wall Chalk")
 icon("lost_compass", compass, "Lost Compass")
 
 # ---- a dead diesel generator for the basement's generator rooms (facing north, the control panel on the front)
-GT = {"green": "backrooms:block/mill_green", "iron": "backrooms:block/mill_rust_iron", "motor": "backrooms:block/mill_motor",
-      "tank": "backrooms:block/mill_tank", "steel": "backrooms:block/mill_steel", "dial": "backrooms:block/mill_dial",
-      "panel": "backrooms:block/mill_panel"}
-model("mill_generator", GT, [
+GT = {"green": "backrooms:block/fisher_mill_green", "iron": "backrooms:block/fisher_mill_rust_iron", "motor": "backrooms:block/fisher_mill_motor",
+      "tank": "backrooms:block/fisher_mill_tank", "steel": "backrooms:block/fisher_mill_steel", "dial": "backrooms:block/fisher_mill_dial",
+      "panel": "backrooms:block/fisher_mill_panel"}
+model("fisher_mill_dead_generator", GT, [
     el([0, 0, 1], [16, 1, 15], "#iron"),                       # the skid
     el([1, 1, 3], [9, 10, 13], "#green"),                      # the engine
     el([0.5, 2, 4], [1, 9, 12], "#steel"),                     # radiator grille
@@ -345,10 +345,10 @@ model("mill_generator", GT, [
     el([10, 4, 2.4], [14, 9, 4], "#panel"),                    # control box
     el([10.5, 5, 2], [13.5, 8, 2.4], "#dial"),                 # gauges
 ])
-w(R + "blockstates/mill_generator.json", {"variants": {f"facing={f}": dict({"model": "backrooms:block/mill_generator"}, **({"y": y} if y else {}))
+w(R + "blockstates/fisher_mill_dead_generator.json", {"variants": {f"facing={f}": dict({"model": "backrooms:block/fisher_mill_dead_generator"}, **({"y": y} if y else {}))
                                                        for f, y in {"north": 0, "east": 90, "south": 180, "west": 270}.items()}})
-item_block("mill_generator")
-names["mill_generator"] = "Dead Generator"
+item_block("fisher_mill_dead_generator")
+names["fisher_mill_dead_generator"] = "Dead Generator"
 
 lang = json.load(open(R + "lang/en_us.json"))
 for k, v in names.items():

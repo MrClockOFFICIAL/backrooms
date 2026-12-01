@@ -1,7 +1,7 @@
 package net.lal.backrooms;
 
-import net.lal.backrooms.mill.CrawlHoleBlock;
-import net.lal.backrooms.mill.MomolingEntity;
+import net.lal.backrooms.fisher_mill.CrawlHoleBlock;
+import net.lal.backrooms.fisher_mill.MomolingEntity;
 import net.lal.backrooms.momo.MomoEntities;
 import net.lal.backrooms.momo.sound.MomoSounds;
 import net.minecraft.core.BlockPos;

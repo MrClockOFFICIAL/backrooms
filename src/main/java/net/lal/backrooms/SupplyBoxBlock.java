@@ -97,7 +97,7 @@ public class SupplyBoxBlock extends HorizontalDirectionalBlock {
             else if (t < 78) out.add(new ItemStack(Items.TORCH, 2 + r.nextInt(4)));
             else if (t < 81) out.add(new ItemStack(net.lal.backrooms.lights.Lights.FLASHLIGHT));
             else if (t < 87) out.add(new ItemStack(net.lal.backrooms.lights.Lights.BATTERY, 1 + r.nextInt(2)));
-            else if (t < 90) out.add(new ItemStack(net.lal.backrooms.mill.MillItems.WALL_CHALK));
+            else if (t < 90) out.add(new ItemStack(net.lal.backrooms.fisher_mill.FisherMillItems.WALL_CHALK));
             else if (t < 95) out.add(new ItemStack(Items.PAPER, 1 + r.nextInt(4)));
             else out.add(new ItemStack(Items.STRING, 1 + r.nextInt(3)));
         }

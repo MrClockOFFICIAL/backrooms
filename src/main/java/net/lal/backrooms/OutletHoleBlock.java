@@ -1,6 +1,6 @@
 package net.lal.backrooms;
 
-import net.lal.backrooms.mill.CrawlHoleBlock;
+import net.lal.backrooms.fisher_mill.CrawlHoleBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;

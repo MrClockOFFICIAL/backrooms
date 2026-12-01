@@ -1,7 +1,7 @@
 package net.lal.backrooms;
 
-import net.lal.backrooms.mill.CrawlHoleBlock;
-import net.lal.backrooms.mill.FisherMillGenerator;
+import net.lal.backrooms.fisher_mill.CrawlHoleBlock;
+import net.lal.backrooms.fisher_mill.FisherMillGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -116,7 +116,7 @@ public class FullGeneratorBlock extends Block {
                 }
                 if (wall == null) continue;
                 Direction toward = d.getOpposite();
-                if (net.lal.backrooms.mill.MillPortal.open(level, wall, toward, r) == null) break;
+                if (net.lal.backrooms.fisher_mill.FisherMillPortal.open(level, wall, toward, r) == null) break;
                 spawn = wall.relative(toward);
                 msg = "You noclipped out of reality... There's a low, dark hole in the wall here. It smells of old flour.";
                 last = Kind.FISHER_MILL;

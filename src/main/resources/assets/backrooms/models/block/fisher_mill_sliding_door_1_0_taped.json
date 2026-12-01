@@ -1,0 +1,60 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "d": "backrooms:block/fisher_mill_sliding_door_1_0",
+  "i": "backrooms:block/fisher_mill_rust_iron",
+  "t": "backrooms:block/fisher_mill_door_tape_0",
+  "particle": "backrooms:block/fisher_mill_sliding_door_1_0"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    13.5
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#d"
+    },
+    "south": {
+     "texture": "#d"
+    },
+    "east": {
+     "texture": "#d"
+    },
+    "west": {
+     "texture": "#d"
+    },
+    "up": {
+     "texture": "#d"
+    },
+    "down": {
+     "texture": "#d"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    13.4
+   ],
+   "to": [
+    16,
+    16,
+    13.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

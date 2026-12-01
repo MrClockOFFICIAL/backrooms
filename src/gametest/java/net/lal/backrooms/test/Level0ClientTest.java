@@ -418,7 +418,7 @@ public class Level0ClientTest implements FabricClientGameTest {
             } else {
                 int machines = 0;
                 for (BlockPos m : BlockPos.betweenClosed(q.offset(-5, 0, -5), q.offset(5, 0, 5)))
-                    if (lv.getBlockState(m).getBlock() instanceof net.lal.backrooms.mill.MachineBlock) machines++;
+                    if (lv.getBlockState(m).getBlock() instanceof net.lal.backrooms.fisher_mill.MachineBlock) machines++;
                 if (machines >= 2) return q;
             }
         }

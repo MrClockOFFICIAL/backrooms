@@ -1,7 +1,7 @@
 package net.lal.backrooms.momo.client;
 
 import net.lal.backrooms.BackroomsMod;
-import net.lal.backrooms.mill.SlimeBlobEntity;
+import net.lal.backrooms.fisher_mill.SlimeBlobEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;

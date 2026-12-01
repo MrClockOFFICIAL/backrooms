@@ -67,7 +67,7 @@ public final class LevelAmbience {
         }
         level0 = keep(mc, level0, LevelSounds.LEVEL0_LOOP, place == Place.LEVEL0, 0.55f);
         pools = keep(mc, pools, LevelSounds.POOLROOMS_LOOP, place == Place.POOLROOMS, 0.75f);
-        mill = keep(mc, mill, LevelSounds.MILL_LOOP, place == Place.MILL, 0.6f);
+        mill = keep(mc, mill, LevelSounds.FISHER_MILL_LOOP, place == Place.MILL, 0.6f);
         den = keep(mc, den, LevelSounds.DEN_LOOP, place == Place.DEN, 0.75f);
         potholes = keep(mc, potholes, LevelSounds.POTHOLES_LOOP, place == Place.POTHOLES, 0.6f);
         // Level 1: the garage's tubes and ducts everywhere (but in a blackout); each sector's own sound over it
@@ -141,15 +141,15 @@ public final class LevelAmbience {
             RandomSource r = p.getRandom();
             if (--creakTimer <= 0) {
                 creakTimer = 300 + r.nextInt(500);                                // every 15-40 s
-                distant(mc, LevelSounds.MILL_CREAK, r, 6, 20);
+                distant(mc, LevelSounds.FISHER_MILL_CREAK, r, 6, 20);
             }
             if (--bangTimer <= 0) {
                 bangTimer = 1400 + r.nextInt(2200);                               // every 1-3 minutes
-                distant(mc, LevelSounds.MILL_BANG, r, 12, 30);
+                distant(mc, LevelSounds.FISHER_MILL_BANG, r, 12, 30);
             }
             if (--creepyTimer <= 0) {
                 creepyTimer = 4000 + r.nextInt(6000);                             // every 3-8 minutes
-                distant(mc, LevelSounds.MILL_CREEPY, r, 10, 28);
+                distant(mc, LevelSounds.FISHER_MILL_CREEPY, r, 10, 28);
             }
             return;
         }
@@ -247,8 +247,8 @@ public final class LevelAmbience {
     private static boolean isMill(Level level, BlockPos at) {
         for (int dy = 0; dy >= -2; dy--) {
             BlockState s = level.getBlockState(at.offset(0, dy, 0));
-            if (s.is(BackroomsMod.MILL_PLANKS) || s.is(BackroomsMod.MILL_CONCRETE) || s.is(BackroomsMod.MILL_CONCRETE_STAIRS)
-                    || s.is(BackroomsMod.MILL_STAIRS) || s.is(BackroomsMod.MILL_DEBRIS))
+            if (s.is(BackroomsMod.FISHER_MILL_PLANKS) || s.is(BackroomsMod.FISHER_MILL_CONCRETE) || s.is(BackroomsMod.FISHER_MILL_CONCRETE_STAIRS)
+                    || s.is(BackroomsMod.FISHER_MILL_STAIRS) || s.is(BackroomsMod.FISHER_MILL_DEBRIS))
                 return true;
         }
         return false;

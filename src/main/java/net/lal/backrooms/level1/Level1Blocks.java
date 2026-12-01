@@ -405,8 +405,8 @@ public final class Level1Blocks {
             if (r.nextInt(10) < 7) out.add(new ItemStack(SanityItems.CRACKERS, 1 + r.nextInt(3)));
             if (r.nextInt(10) < 5) out.add(new ItemStack(SanityItems.ALMOND_WATER, 1 + r.nextInt(2)));
             if (r.nextInt(10) < 4) out.add(new ItemStack(Items.GLASS_BOTTLE, 1 + r.nextInt(3)));
-            if (r.nextInt(10) < 3) out.add(new ItemStack(net.lal.backrooms.mill.MillItems.OLD_BREAD));
-            if (r.nextInt(4) == 0) out.add(new ItemStack(net.lal.backrooms.mill.MillItems.CANNED_PEACHES));
+            if (r.nextInt(10) < 3) out.add(new ItemStack(net.lal.backrooms.fisher_mill.FisherMillItems.OLD_BREAD));
+            if (r.nextInt(4) == 0) out.add(new ItemStack(net.lal.backrooms.fisher_mill.FisherMillItems.CANNED_PEACHES));
             if (r.nextInt(10) == 0) out.add(new ItemStack(SanityItems.ALMOND_MILK));
             if (r.nextInt(6) == 0) out.add(new ItemStack(Level1Items.GLOW_STICK, 1 + r.nextInt(2)));
             if (r.nextInt(12) == 0) out.add(new ItemStack(Level1Items.THERMOMETER));

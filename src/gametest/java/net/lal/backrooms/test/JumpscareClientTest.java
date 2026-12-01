@@ -55,7 +55,7 @@ public class JumpscareClientTest implements FabricClientGameTest {
             killers.add(new Killer("momo", MomoEntities.MOMO, 0));
             for (BacteriaVariant v : BacteriaVariant.values()) killers.add(new Killer("bacteria_" + v.id, BacteriaEntities.BACTERIA, v.ordinal()));
             killers.add(new Killer("animation", Level94Entities.ANIMATION, 0));
-            killers.add(new Killer("mill_lifeform", MomoEntities.SLIME_WALKER, 0));
+            killers.add(new Killer("fisher_mill_lifeform", MomoEntities.SLIME_WALKER, 0));
             killers.add(new Killer("blob", MomoEntities.SLIME_BLOB, 0));
 
             for (Killer k : killers) {
