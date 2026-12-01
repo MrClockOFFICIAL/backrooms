@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "LAL",
+  "CNC",
+  "IWI"
+ ],
+ "key": {
+  "L": "minecraft:redstone_lamp",
+  "A": "minecraft:lightning_rod",
+  "C": "minecraft:copper_block",
+  "N": "backrooms:reinforced_alloy",
+  "I": "minecraft:iron_block",
+  "W": "backrooms:rdd_wire"
+ },
+ "result": {
+  "id": "backrooms:rdd_magnet_tower",
+  "count": 1
+ }
+}

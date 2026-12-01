@@ -1,18 +1,33 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,loaded=false": {
    "model": "backrooms:block/rdd_computer_3"
   },
-  "facing=east": {
+  "facing=north,loaded=true": {
+   "model": "backrooms:block/rdd_computer_3_loaded"
+  },
+  "facing=east,loaded=false": {
    "model": "backrooms:block/rdd_computer_3",
    "y": 90
   },
-  "facing=south": {
+  "facing=east,loaded=true": {
+   "model": "backrooms:block/rdd_computer_3_loaded",
+   "y": 90
+  },
+  "facing=south,loaded=false": {
    "model": "backrooms:block/rdd_computer_3",
    "y": 180
   },
-  "facing=west": {
+  "facing=south,loaded=true": {
+   "model": "backrooms:block/rdd_computer_3_loaded",
+   "y": 180
+  },
+  "facing=west,loaded=false": {
    "model": "backrooms:block/rdd_computer_3",
+   "y": 270
+  },
+  "facing=west,loaded=true": {
+   "model": "backrooms:block/rdd_computer_3_loaded",
    "y": 270
   }
  }

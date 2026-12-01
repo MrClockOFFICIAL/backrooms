@@ -15,6 +15,7 @@ import net.lal.backrooms.rdd.Rdd;
 import net.lal.backrooms.rdd.Rdd.Part;
 import net.lal.backrooms.rdd.RddBlocks;
 import net.lal.backrooms.rdd.RddConfig;
+import net.lal.backrooms.rdd.RddInstall;
 import net.lal.backrooms.rdd.RddController;
 import net.lal.backrooms.rdd.RddGenerator;
 import net.lal.backrooms.rdd.RddMultiblock;
@@ -25,6 +26,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -124,6 +126,18 @@ public class RddClientTest implements FabricClientGameTest {
             System.out.println("[rdd] with a coil missing: " + missing);
             check(missing.contains("coil") && missing.contains(String.valueOf(o1.getX() + 7)), "the missing coil isn't reported: " + missing);
             server.runOnServer(s -> s.overworld().setBlock(o1.offset(7, 7, 0), Rdd.COIL[0].defaultBlockState(), Block.UPDATE_ALL));
+            // the electromagnetic towers: both needed, both wired in
+            server.runOnServer(s -> { for (int k = 3; k >= 0; k--) s.overworld().setBlock(o1.offset(11, k, 0), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL); });
+            String noTower = server.computeOnServer(s -> problems(s.overworld(), comp1));
+            System.out.println("[rdd] with the right tower gone: " + noTower);
+            check(noTower.contains("tower") && noTower.contains("right"), "the missing tower isn't reported: " + noTower);
+            server.runOnServer(s -> tower(s.overworld(), o1.offset(11, 0, 0)));
+            server.runOnServer(s -> s.overworld().setBlock(o1.offset(-1, 0, 0), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL));
+            String unwired = server.computeOnServer(s -> problems(s.overworld(), comp1));
+            System.out.println("[rdd] with the left tower's wire cut: " + unwired);
+            check(unwired.contains("wired") && unwired.contains("left"), "the unwired tower isn't reported: " + unwired);
+            server.runOnServer(s -> s.overworld().setBlock(o1.offset(-1, 0, 0), ((RddInstall.Wire) RddInstall.WIRE[0]).connectTest(s.overworld(), o1.offset(-1, 0, 0)), Block.UPDATE_ALL));
+            check(server.computeOnServer(s -> problems(s.overworld(), comp1)).isEmpty(), "the machine isn't whole again");
             server.runOnServer(s -> decorate(s.overworld(), o1));
             ctx.waitTicks(60);
             check(server.computeOnServer(s -> s.overworld().getBlockState(o1.offset(4, 0, 0)).getValue(RddBlocks.FORMED)), "the finished ring didn't lock together");
@@ -207,6 +221,60 @@ public class RddClientTest implements FabricClientGameTest {
             String dimBack = server.computeOnServer(s -> player(s).level().dimension().identifier().toString());
             System.out.println("[rdd] back through to " + dimBack + " " + back);
             check(dimBack.equals("minecraft:overworld") && back.closerThan(o1.offset(4, 1, 0), 4), "coming back didn't arrive at the machine");
+
+            // ---- 4b. the console: power decides how far it goes, the field has to match it, the towers follow
+            tp(ctx, server, o1.getX() + 4.5, o1.getY(), o1.getZ() - 9, 0, 0);
+            ctx.waitTicks(10);
+            java.util.function.Function<MinecraftServer, RddController> m1 = s -> (RddController) s.overworld().getBlockEntity(comp1);
+            server.runOnServer(s -> gen(s.overworld(), o1).charge(30000));
+            server.runOnServer(s -> m1.apply(s).command(player(s), "set", "power", 50));
+            for (int i = 0; i < 60 && server.computeOnServer(s -> m1.apply(s).stage()) != RddController.FORMING; i++) ctx.waitTicks(5);
+            check(server.computeOnServer(s -> m1.apply(s).stage()) == RddController.FORMING, "at 50% it didn't build up to the rift forming");
+            ctx.waitTicks(120);
+            check(server.computeOnServer(s -> m1.apply(s).stage()) == RddController.FORMING, "at 50% it went past forming");
+            int[] tw = server.computeOnServer(s -> {
+                var te = (RddInstall.TowerEntity) s.overworld().getBlockEntity(o1.offset(-2, 0, 0));
+                return new int[]{te.power, te.field, te.linked() ? 1 : 0};
+            });
+            System.out.printf(Locale.ROOT, "[rdd] at 50%%: held at forming; the left tower runs at power %d, field %d, linked %d%n", tw[0], tw[1], tw[2]);
+            check(tw[0] == 50 && tw[2] == 1, "the tower doesn't follow the console");
+            server.runOnServer(s -> m1.apply(s).command(player(s), "set", "power", 20));
+            for (int i = 0; i < 60 && server.computeOnServer(s -> m1.apply(s).stage()) != RddController.SYNC; i++) ctx.waitTicks(5);
+            ctx.waitTicks(100);
+            check(server.computeOnServer(s -> m1.apply(s).stage()) <= RddController.SYNC && server.computeOnServer(s -> m1.apply(s).stage()) >= RddController.INIT,
+                    "at 20% it didn't fall back to the coils and hold there");
+            server.runOnServer(s -> { m1.apply(s).command(player(s), "set", "power", 100); m1.apply(s).command(player(s), "set", "field", 100); });
+            for (int i = 0; i < 80 && server.computeOnServer(s -> m1.apply(s).stage()) != RddController.OPEN; i++) ctx.waitTicks(5);
+            check(server.computeOnServer(s -> m1.apply(s).stage()) == RddController.OPEN, "at 100% it didn't open");
+            look(ctx, server, o1.getX() - 6.5, o1.getY() + 1, o1.getZ() - 8, new Vec3(o1.getX() + 3.5, o1.getY() + 3, o1.getZ() + 0.5));
+            for (int f = 0; f < 12; f++) {
+                ctx.waitTicks(2);
+                ctx.takeScreenshot(TestScreenshotOptions.of(String.format("gif_towers_%02d", f)).withSize(800, 450).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
+            }
+            snap(ctx, sp, "towers_running");
+            // the computer's desktop, from its monitor
+            server.runOnServer(s -> m1.apply(s).openDesktop(player(s)));
+            ctx.waitTicks(50);
+            check(ctx.computeOnClient(mc -> mc.gui.screen() instanceof net.lal.backrooms.rdd.client.DesktopScreen), "the desktop didn't open");
+            snap(ctx, sp, "desktop_rdd_control");
+            ctx.runOnClient(mc -> ((net.lal.backrooms.rdd.client.DesktopScreen) mc.gui.screen()).open("diag"));
+            ctx.waitTicks(5);
+            snap(ctx, sp, "desktop_diagnostics");
+            ctx.setScreen(() -> null);
+            // overdriven, with the field left behind: it tears itself apart (field mismatch)
+            server.runOnServer(s -> { m1.apply(s).command(player(s), "set", "power", 120); m1.apply(s).command(player(s), "set", "field", 5); });
+            look(ctx, server, o1.getX() + 4.5, o1.getY(), o1.getZ() - 11, new Vec3(o1.getX() + 4.5, o1.getY() + 4.5, o1.getZ() + 0.5));
+            ctx.waitTicks(30);
+            snap(ctx, sp, "rift_unstable");
+            for (int i = 0; i < 80 && server.computeOnServer(s -> m1.apply(s).stage()) != 0; i++) ctx.waitTicks(5);
+            String last = server.computeOnServer(s -> m1.apply(s).log().isEmpty() ? "" : m1.apply(s).log().get(0));
+            System.out.println("[rdd] overdriven with the field at 5%: " + last);
+            check(server.computeOnServer(s -> m1.apply(s).stage()) == 0 || last.contains("field"), "the mismatched field didn't bring it down");
+            // switched off: everything stops, and the window's only a ghost
+            server.runOnServer(s -> m1.apply(s).command(player(s), "set", "on", 0));
+            ctx.waitTicks(30);
+            check(server.computeOnServer(s -> m1.apply(s).stage()) == 0 && !server.computeOnServer(s -> m1.apply(s).on()), "switched off, it kept going");
+            snap(ctx, sp, "ring_powered_down");
 
             // ---- 5. a second machine at negative coordinates (tier 2, with a module): its own, separate pair
             BlockPos o2 = new BlockPos(-1200, 100, -600);
@@ -419,7 +487,7 @@ public class RddClientTest implements FabricClientGameTest {
         return out;
     }
 
-    /** Builds a whole machine of one tier: the frame along x from o, regulator in front, cable to a generator, control and computer nearby. */
+    /** Builds a whole machine of one tier: the frame along x from o, regulator in front, towers either side, floor wiring to them and a generator, control and computer (with monitor and keyboard) nearby. */
     private static BlockPos build(ServerLevel L, BlockPos o, int t) {
         for (BlockPos q : BlockPos.betweenClosed(o.offset(-6, -1, -15), o.offset(12, 10, 5))) {
             L.getChunk(q);
@@ -436,20 +504,34 @@ public class RddClientTest implements FabricClientGameTest {
                 L.setBlock(o.offset(i, j, 0), st, Block.UPDATE_ALL);
             }
         L.setBlock(o.offset(2, 0, -1), Rdd.REGULATOR[t - 1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
-        L.setBlock(o.offset(2, 0, -2), Rdd.CABLE[t - 1].defaultBlockState(), Block.UPDATE_ALL);
-        L.setBlock(o.offset(3, 0, -2), Rdd.CABLE[t - 1].defaultBlockState(), Block.UPDATE_ALL);
         L.setBlock(o.offset(4, 0, -2), Rdd.GENERATOR_BLOCK[t - 1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
-        // the cables join up with what's beside them
-        for (BlockPos q : new BlockPos[]{o.offset(2, 0, -2), o.offset(3, 0, -2)}) {
-            BlockState st = L.getBlockState(q);
-            for (Direction d : Direction.values()) st = st.setValue(RddBlocks.Cable.SIDES.get(d), L.getBlockState(q.relative(d)).getBlock() instanceof RddBlocks.PartOf);
-            L.setBlock(q, st, Block.UPDATE_ALL);
-        }
+        // an electromagnetic tower each side of the ring, and floor wiring from the regulator to them and to the generator
+        Block wire = RddInstall.WIRE[(t - 1) % 3];
+        java.util.List<BlockPos> run = new java.util.ArrayList<>();
+        run.add(o.offset(2, 0, -2));
+        for (int x = 2; x <= 12; x++) run.add(o.offset(x, 0, -3));
+        run.add(o.offset(12, 0, -2));
+        run.add(o.offset(12, 0, -1));
+        run.add(o.offset(12, 0, 0));
+        for (int x = 1; x >= -1; x--) run.add(o.offset(x, 0, -1));
+        run.add(o.offset(-1, 0, 0));
+        for (BlockPos q : run) L.setBlock(q, wire.defaultBlockState(), Block.UPDATE_ALL);
+        tower(L, o.offset(-2, 0, 0));
+        tower(L, o.offset(11, 0, 0));
+        for (BlockPos q : run) L.setBlock(q, ((RddInstall.Wire) wire).connectTest(L, q), Block.UPDATE_ALL);
         L.setBlock(o.offset(-2, 0, -1), Rdd.CONTROL[t - 1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
         BlockPos comp = o.offset(-2, 0, -3);
         L.setBlock(comp, Rdd.COMPUTER[t - 1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+        L.setBlock(comp.above(), RddInstall.MONITOR.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+        L.setBlock(comp.east(), RddInstall.KEYBOARD.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
         for (int i = 0; i < 6; i++) L.setBlock(o.offset(10, 0, -2 + i % 3).above(i / 3 * 4 + 1), Blocks.REDSTONE_LAMP.defaultBlockState().setValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT, true), Block.UPDATE_CLIENTS);
         return comp;
+    }
+
+    /** An electromagnetic tower, all four blocks of it. */
+    static void tower(ServerLevel L, BlockPos base) {
+        for (int k = 0; k < 4; k++)
+            L.setBlock(base.above(k), RddInstall.TOWER.defaultBlockState().setValue(RddInstall.Tower.PART, k).setValue(RddInstall.Tower.FACING, Direction.NORTH), Block.UPDATE_CLIENTS);
     }
 
     /** Dresses a machine as an installation: lit foundations under the ring, railings, control equipment, power and cooling, panels and glass. */

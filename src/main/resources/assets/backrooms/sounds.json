@@ -2187,5 +2187,44 @@
     "stream": true
    }
   ]
+ },
+ "item.backrooms.cassette.insert": {
+  "subtitle": "subtitles.backrooms.cassette.insert",
+  "sounds": [
+   "backrooms:item/cassette_insert"
+  ]
+ },
+ "item.backrooms.cassette.eject": {
+  "subtitle": "subtitles.backrooms.cassette.eject",
+  "sounds": [
+   "backrooms:item/cassette_eject"
+  ]
+ },
+ "block.backrooms.computer.burn": {
+  "subtitle": "subtitles.backrooms.computer.burn",
+  "sounds": [
+   "backrooms:block/computer_burn"
+  ]
+ },
+ "block.backrooms.computer.burn_done": {
+  "subtitle": "subtitles.backrooms.computer.burn_done",
+  "sounds": [
+   "backrooms:block/computer_burn_done"
+  ]
+ },
+ "item.backrooms.walkman.click": {
+  "subtitle": "subtitles.backrooms.walkman.click",
+  "sounds": [
+   "backrooms:item/walkman_click"
+  ]
+ },
+ "music.backrooms.tape": {
+  "subtitle": "subtitles.backrooms.tape",
+  "sounds": [
+   {
+    "name": "fabric-sound-api-v1:empty",
+    "stream": true
+   }
+  ]
  }
 }

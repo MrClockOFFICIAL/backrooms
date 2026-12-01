@@ -108,6 +108,11 @@ public final class RddInstall {
             return connect(defaultBlockState(), ctx.getLevel(), ctx.getClickedPos());
         }
 
+        /** Joined up with whatever's round it now (for building by hand, as the tests do). */
+        public BlockState connectTest(LevelReader l, BlockPos p) {
+            return connect(defaultBlockState(), l, p);
+        }
+
         @Override
         protected boolean canSurvive(BlockState s, LevelReader l, BlockPos p) {
             return l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP);

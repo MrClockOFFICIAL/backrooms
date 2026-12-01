@@ -403,8 +403,8 @@ public class RddController extends BlockEntity {
             if (!frame.valid) { shutdown("invalid", Component.translatable("rdd.backrooms.log.broken").getString(), false); form(s, frame); return; }
             driveTowers();
         }
-        // turned down below what the open rift needs: it collapses (and, still powered, starts building up again)
-        if (stage == OPEN && powerPct < powerFor(OPEN)) {
+        // turned down below what this stage needs: it falls back (an open rift collapses) and, still powered, builds up again as far as the power allows
+        if (powerPct < powerFor(stage)) {
             shutdown("dropped", Component.translatable("rdd.backrooms.log.power_dropped").getString(), false);
             return;
         }
@@ -747,6 +747,11 @@ public class RddController extends BlockEntity {
         t.putInt("activationSeconds", activationTicks() / 20);
         t.putInt("riftSeconds", riftTicks() / 20);
         return t;
+    }
+
+    /** Test hook: what the screen would be sent. */
+    public CompoundTag snapshotForTest() {
+        return snapshot(false);
     }
 
     void send(ServerPlayer p, boolean openScreen) {

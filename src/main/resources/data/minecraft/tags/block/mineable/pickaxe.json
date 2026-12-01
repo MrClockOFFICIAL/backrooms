@@ -56,6 +56,12 @@
   "backrooms:lab_metal_panel_riveted",
   "backrooms:lab_reinforced_glass",
   "backrooms:lab_containment_housing",
-  "backrooms:lab_hazard_plating"
+  "backrooms:lab_hazard_plating",
+  "backrooms:rdd_wire",
+  "backrooms:rdd_wire_hazard",
+  "backrooms:rdd_wire_braided",
+  "backrooms:rdd_magnet_tower",
+  "backrooms:rdd_monitor",
+  "backrooms:rdd_keyboard"
  ]
 }

@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,part=0": {
+   "model": "backrooms:block/rdd_tower_base"
+  },
+  "facing=east,part=0": {
+   "model": "backrooms:block/rdd_tower_base",
+   "y": 90
+  },
+  "facing=south,part=0": {
+   "model": "backrooms:block/rdd_tower_base",
+   "y": 180
+  },
+  "facing=west,part=0": {
+   "model": "backrooms:block/rdd_tower_base",
+   "y": 270
+  },
+  "facing=north,part=1": {
+   "model": "backrooms:block/rdd_tower_mast"
+  },
+  "facing=east,part=1": {
+   "model": "backrooms:block/rdd_tower_mast",
+   "y": 90
+  },
+  "facing=south,part=1": {
+   "model": "backrooms:block/rdd_tower_mast",
+   "y": 180
+  },
+  "facing=west,part=1": {
+   "model": "backrooms:block/rdd_tower_mast",
+   "y": 270
+  },
+  "facing=north,part=2": {
+   "model": "backrooms:block/rdd_tower_coil"
+  },
+  "facing=east,part=2": {
+   "model": "backrooms:block/rdd_tower_coil",
+   "y": 90
+  },
+  "facing=south,part=2": {
+   "model": "backrooms:block/rdd_tower_coil",
+   "y": 180
+  },
+  "facing=west,part=2": {
+   "model": "backrooms:block/rdd_tower_coil",
+   "y": 270
+  },
+  "facing=north,part=3": {
+   "model": "backrooms:block/rdd_tower_crown"
+  },
+  "facing=east,part=3": {
+   "model": "backrooms:block/rdd_tower_crown",
+   "y": 90
+  },
+  "facing=south,part=3": {
+   "model": "backrooms:block/rdd_tower_crown",
+   "y": 180
+  },
+  "facing=west,part=3": {
+   "model": "backrooms:block/rdd_tower_crown",
+   "y": 270
+  }
+ }
+}

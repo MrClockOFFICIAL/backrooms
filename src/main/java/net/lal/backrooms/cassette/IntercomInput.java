@@ -85,36 +85,13 @@ public final class IntercomInput {
         @Override
         protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             if (!Cassettes.isTape(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND;
-            if (!(level instanceof ServerLevel s) || !(level.getBlockEntity(pos) instanceof Deck d)) return InteractionResult.SUCCESS;
-            if (!d.tape.isEmpty()) {
-                player.sendOverlayMessage(Component.translatable("block.backrooms.intercom_input.full"));
-                return InteractionResult.SUCCESS;
-            }
-            d.tape = stack.split(1);
-            d.setChanged();
-            level.playSound(null, pos, TapeNet.INSERT, SoundSource.BLOCKS, 0.9f, 0.9f);
-            Cassettes.Tape t = Cassettes.tapeOf(d.tape);
-            if (t == null) {
-                player.sendOverlayMessage(Component.translatable("block.backrooms.intercom_input.blank"));
-                level.setBlock(pos, state.setValue(LOADED, true).setValue(ON_AIR, false), Block.UPDATE_ALL);
-            } else {
-                Broadcasts.startPanel(s.getServer(), pos, t);
-                level.setBlock(pos, state.setValue(LOADED, true).setValue(ON_AIR, true), Block.UPDATE_ALL);
-                player.sendOverlayMessage(Component.translatable("block.backrooms.intercom_input.on_air", t.title()));
-                started++;
-            }
+            if (level instanceof ServerLevel s) insert(s, pos, stack, player);
             return InteractionResult.SUCCESS;
         }
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (!(level instanceof ServerLevel) || !(level.getBlockEntity(pos) instanceof Deck d) || d.tape.isEmpty()) return InteractionResult.SUCCESS;
-            Broadcasts.stopPanel(pos);
-            player.getInventory().placeItemBackInInventory(d.tape, net.minecraft.util.Prediction.SERVER_ONLY);
-            d.tape = ItemStack.EMPTY;
-            d.setChanged();
-            level.playSound(null, pos, TapeNet.EJECT, SoundSource.BLOCKS, 0.9f, 0.9f);
-            level.setBlock(pos, state.setValue(LOADED, false).setValue(ON_AIR, false), Block.UPDATE_ALL);
+            if (level instanceof ServerLevel s) eject(s, pos, player);
             return InteractionResult.SUCCESS;
         }
 
@@ -144,6 +121,41 @@ public final class IntercomInput {
             super.loadAdditional(in);
             tape = in.read("tape", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         }
+    }
+
+    /** A tape into a panel's deck: on air if there's anything on it. */
+    public static void insert(ServerLevel level, BlockPos pos, ItemStack stack, Player player) {
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(PANEL) || !(level.getBlockEntity(pos) instanceof Deck d)) return;
+        if (!d.tape.isEmpty()) {
+            player.sendOverlayMessage(Component.translatable("block.backrooms.intercom_input.full"));
+            return;
+        }
+        d.tape = stack.split(1);
+        d.setChanged();
+        level.playSound(null, pos, TapeNet.INSERT, SoundSource.BLOCKS, 0.9f, 0.9f);
+        Cassettes.Tape t = Cassettes.tapeOf(d.tape);
+        if (t == null) {
+            player.sendOverlayMessage(Component.translatable("block.backrooms.intercom_input.blank"));
+            level.setBlock(pos, state.setValue(LOADED, true).setValue(ON_AIR, false), Block.UPDATE_ALL);
+        } else {
+            Broadcasts.startPanel(level.getServer(), pos, t);
+            level.setBlock(pos, state.setValue(LOADED, true).setValue(ON_AIR, true), Block.UPDATE_ALL);
+            player.sendOverlayMessage(Component.translatable("block.backrooms.intercom_input.on_air", t.title()));
+            started++;
+        }
+    }
+
+    /** The tape back out of a panel (it goes off air). */
+    public static void eject(ServerLevel level, BlockPos pos, Player player) {
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(PANEL) || !(level.getBlockEntity(pos) instanceof Deck d) || d.tape.isEmpty()) return;
+        Broadcasts.stopPanel(pos);
+        player.getInventory().placeItemBackInInventory(d.tape, net.minecraft.util.Prediction.SERVER_ONLY);
+        d.tape = ItemStack.EMPTY;
+        d.setChanged();
+        level.playSound(null, pos, TapeNet.EJECT, SoundSource.BLOCKS, 0.9f, 0.9f);
+        level.setBlock(pos, state.setValue(LOADED, false).setValue(ON_AIR, false), Block.UPDATE_ALL);
     }
 
     /** Test hook: tapes put on air. */
