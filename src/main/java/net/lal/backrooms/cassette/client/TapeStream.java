@@ -116,7 +116,7 @@ public class TapeStream implements AudioStream {
         float rate = src.rate();
         // interference (her): the signal ducks under a burst of static and crackle, on tapes and on the PA alike
         boolean glitch = net.lal.backrooms.momo.mind.client.PerceptionClient.staticNow();
-        if (glitch) hiss += mode == 2 ? 0.2f : 0.12f;
+        if (glitch) hiss += mode == 2 ? 0.3f : 0.22f;
         for (int i = 0; i < n; i++) {
             frame++;
             double t = frame / (double) rate;
