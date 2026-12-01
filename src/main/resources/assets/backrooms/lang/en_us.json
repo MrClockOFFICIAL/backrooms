@@ -1038,5 +1038,8 @@
  "subtitles.backrooms.collective.impact": "Metal clangs, far off",
  "subtitles.backrooms.collective.boom": "Something huge settles",
  "subtitles.backrooms.collective.creak": "Concrete creaks",
- "subtitles.backrooms.collective.vent": "Air moves through a vent"
+ "subtitles.backrooms.collective.vent": "Air moves through a vent",
+ "subtitles.backrooms.intercom.sealed_away": "The intercom plays: Sealed Away",
+ "subtitles.backrooms.intercom.furniture_lament": "The intercom plays: Furniture Lament",
+ "subtitles.backrooms.intercom.pipes": "The intercom plays: Pipes"
 }

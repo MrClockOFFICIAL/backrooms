@@ -31,7 +31,6 @@ public final class IntercomClient {
                 if (playing != null) playing.target = 0;
                 boolean fresh = p.serial() != serial;
                 serial = p.serial();
-                if (fresh && p.elapsed() < 40) mc.getSoundManager().play(SimpleSoundInstance.forUI(Intercoms.CHIME, 1.0f, target * 0.8f));
                 playing = new Broadcast(Intercoms.MUSIC[p.track()], target, p.elapsed() / 20.0);  // from where the broadcast is, not the top
                 lastStartAt = playing.startAt;
                 mc.getSoundManager().play(playing);
