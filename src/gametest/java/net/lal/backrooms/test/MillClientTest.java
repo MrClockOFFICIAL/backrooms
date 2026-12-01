@@ -40,6 +40,7 @@ public class MillClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.BackroomsGenerator.legacyPlanner = true;   // these check the alpha Level 0 layout
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.mill.MillPortal.inPlace = true;   // the mill built over the hole, in the test world
         MomoConfig.get().spawnChance = 0;
