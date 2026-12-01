@@ -535,6 +535,7 @@ public class DesktopScreen extends Screen {
                 {"rdd.backrooms.os.diag.frame", d.getBooleanOr("valid", false) ? "OK" : "FAULT"},
                 {"rdd.backrooms.os.diag.towers", d.getIntOr("towers", 0) + "/2, " + d.getIntOr("wiredTowers", 0) + " wired"},
                 {"rdd.backrooms.os.diag.generator", d.getBooleanOr("generator", false) ? "OK" : "NONE"},
+                {"rdd.backrooms.os.diag.cradle", d.getIntOr("cradle", 0) + "/8" + (d.getIntOr("cradle", 0) == 8 ? " OK" : "")},
                 {"rdd.backrooms.os.diag.heat", d.getIntOr("heat", 0) + "%"},
                 {"rdd.backrooms.os.diag.sync", d.getIntOr("sync", 0) + "%"},
                 {"rdd.backrooms.os.diag.dest", d.getStringOr("dest", "-")}};
@@ -544,6 +545,16 @@ public class DesktopScreen extends Screen {
             y += 10;
         }
         y += 2;
+        var cm = d.getListOrEmpty("cradleMissing");
+        if (!cm.isEmpty() && cm.size() < 8) {                                // part of a cradle built: where the rest go
+            StringBuilder sb = new StringBuilder(Component.translatable("rdd.backrooms.os.diag.cradle_missing").getString());
+            for (Tag t : cm) sb.append(" [").append(t.asString().orElse("")).append("]");
+            for (FormattedCharSequence l : font.split(Component.literal(sb.toString()), w)) {
+                if (y > end - 9) return;
+                g.text(font, l, x, y, DIM, false);
+                y += 9;
+            }
+        }
         for (Tag t : d.getListOrEmpty("problems"))
             for (FormattedCharSequence l : font.split(Component.literal("! " + t.asString().orElse("")), w)) {
                 if (y > end - 9) return;

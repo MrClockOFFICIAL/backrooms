@@ -297,6 +297,44 @@ public final class RddInstall {
     public static final BlockEntityType<TowerEntity> TOWER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "rdd_magnet_tower"), new BlockEntityType<>(TowerEntity::new, java.util.Set.of(TOWER)));
 
+    // ---------------------------------------------------------------- the ring's cradle
+
+    /**
+     * A piece of the cradle that holds a ring up: a steel girder bracket on the floor. Eight of them, in front of and behind the ring's
+     * lower curve, and the cradle locks together (the blocks hide, and the machine draws the whole cradle, in its ring's build).
+     */
+    public static class RingFrame extends HorizontalDirectionalBlock {
+        public RingFrame(BlockBehaviour.Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(RddBlocks.FORMED, false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(FACING, RddBlocks.FORMED);
+        }
+
+        @Override
+        public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+            return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
+        }
+
+        @Override
+        protected RenderShape getRenderShape(BlockState s) {
+            return s.getValue(RddBlocks.FORMED) ? RenderShape.INVISIBLE : RenderShape.MODEL;
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return SHAPE;
+        }
+
+        static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 12, 15);
+    }
+
+    public static final Block RING_FRAME = block("rdd_ring_frame", RingFrame::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL)
+            .strength(4f, 6f).requiresCorrectToolForDrops().noOcclusion(), Rarity.COMMON);
+
     // ---------------------------------------------------------------- the research computer: monitor and keyboard
 
     /** The computer interface (the computer's tower) this monitor or keyboard sits by: within two blocks. */

@@ -141,8 +141,17 @@ public class RddClientTest implements FabricClientGameTest {
             server.runOnServer(s -> s.overworld().setBlock(o1.offset(-1, 0, 0), ((RddInstall.Wire) RddInstall.WIRE[0]).connectTest(s.overworld(), o1.offset(-1, 0, 0)), Block.UPDATE_ALL));
             check(server.computeOnServer(s -> problems(s.overworld(), comp1)).isEmpty(), "the machine isn't whole again");
             server.runOnServer(s -> decorate(s.overworld(), o1));
+            // the cradle (optional): seven of its eight frames, then the last; whole, it locks together and holds the ring steadier
+            List<BlockPos> cradle = RddMultiblock.cradleCells(o1, Direction.Axis.X);
+            server.runOnServer(s -> { for (int k = 0; k < 7; k++) s.overworld().setBlock(cradle.get(k), RddInstall.RING_FRAME.defaultBlockState(), Block.UPDATE_ALL); });
+            check(server.computeOnServer(s -> problems(s.overworld(), comp1)).isEmpty(), "a half-built cradle stops the machine");
+            check(!server.computeOnServer(s -> RddMultiblock.check(s.overworld(), comp1).cradled()), "seven frames count as a cradle");
+            server.runOnServer(s -> s.overworld().setBlock(cradle.get(7), RddInstall.RING_FRAME.defaultBlockState(), Block.UPDATE_ALL));
             ctx.waitTicks(60);
             check(server.computeOnServer(s -> s.overworld().getBlockState(o1.offset(4, 0, 0)).getValue(RddBlocks.FORMED)), "the finished ring didn't lock together");
+            check(server.computeOnServer(s -> ((RddController) s.overworld().getBlockEntity(comp1)).cradled()), "the whole cradle didn't lock together");
+            check(server.computeOnServer(s -> s.overworld().getBlockState(cradle.get(0)).getValue(RddBlocks.FORMED)), "the cradle's frames didn't hide");
+            System.out.println("[rdd] the ring sits in its cradle");
             look(ctx, server, o1.getX() + 4.5, o1.getY(), o1.getZ() - 11, new Vec3(o1.getX() + 4.5, o1.getY() + 4.5, o1.getZ() + 0.5));
             snap(ctx, sp, "machine_tier1");
             look(ctx, server, o1.getX() - 4.5, o1.getY(), o1.getZ() - 12, new Vec3(o1.getX() + 1.5, o1.getY() + 2.5, o1.getZ() + 1));

@@ -43,6 +43,13 @@ public final class RddMultiblock {
         public final List<BlockPos> frame = new ArrayList<>();
         /** The two electromagnetic towers (left, right), and every tower the wiring reaches. */
         public final List<BlockPos> towers = new ArrayList<>(), wiredTowers = new ArrayList<>();
+        /** The cradle (optional): where its eight frame blocks go, and which are missing. */
+        public final List<BlockPos> cradle = new ArrayList<>(), cradleMissing = new ArrayList<>();
+
+        /** The cradle is whole: all eight of its frame blocks in. */
+        public boolean cradled() {
+            return !cradle.isEmpty() && cradleMissing.isEmpty();
+        }
 
         public BlockPos at(int i, int j) {
             return at(origin, axis, i, j);
@@ -71,6 +78,19 @@ public final class RddMultiblock {
             lowest = Math.min(lowest, t);
             highest = Math.max(highest, t);
         }
+    }
+
+    /** Where the cradle's frame blocks go: either face of the ring, on the floor, under its lower curve (columns 1, 2, 6 and 7). */
+    public static final int[] CRADLE_COLUMNS = {1, 2, 6, 7};
+
+    public static List<BlockPos> cradleCells(BlockPos origin, Direction.Axis axis) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int side : new int[]{-1, 1})
+            for (int i : CRADLE_COLUMNS) {
+                BlockPos q = Frame.at(origin, axis, i, 1);
+                out.add(axis == Direction.Axis.X ? q.offset(0, 0, side) : q.offset(side, 0, 0));
+            }
+        return out;
     }
 
     public static List<BlockPos> openingCells(BlockPos origin, Direction.Axis axis) {
@@ -137,6 +157,8 @@ public final class RddMultiblock {
         f.frame.clear();
         f.towers.clear();
         f.wiredTowers.clear();
+        f.cradle.clear();
+        f.cradleMissing.clear();
         // the frame itself, and an empty opening
         for (int i = 0; i < W; i++)
             for (int j = 0; j < H; j++) {
@@ -157,6 +179,11 @@ public final class RddMultiblock {
                 f.count(po.tier());
                 wear(level, q, st, f);
             }
+        // the cradle (optional): frame blocks on the floor in front of and behind the ring's lower curve, clear of the walkway
+        for (BlockPos q : cradleCells(f.origin, f.axis)) {
+            f.cradle.add(q);
+            if (!level.getBlockState(q).is(RddInstall.RING_FRAME)) f.cradleMissing.add(q);
+        }
         // the computer near enough
         if (!near(f, computer, REACH)) f.problems.add(Component.translatable("rdd.backrooms.err.too_far", name(Part.COMPUTER), REACH));
         RddBlocks.PartOf comp = partAt(level, computer);

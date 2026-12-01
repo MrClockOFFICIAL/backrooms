@@ -63,6 +63,8 @@ public class RddController extends BlockEntity {
     /** The console's controls: switched on, the power it's driven at (0-120%, past 100 is overdrive) and the towers' field strength. */
     boolean on;
     int powerPct, fieldPct;
+    /** The ring sits in a whole cradle (saved, and sent to clients to draw it). */
+    boolean cradled;
     /** How long stability has been dangerously low (ticks), and when it last tried to start itself. */
     int lowStability, retry;
     /** The cassette in the computer's drive, and the burn in progress (ticks done of how many; what it's burning). */
@@ -265,7 +267,8 @@ public class RddController extends BlockEntity {
         double m = RddConfig.get().malfunctionChance[tier - 1];
         if (has(Rdd.ModuleKind.RELIABILITY)) m *= 0.5;
         if (heat > 75) m *= 1.5;
-        m *= 1 + mismatch() / 50;                                            // a badly matched field, or overdrive, makes it worse
+        m *= 1 + mismatch() / 50;
+        if (cradled) m *= 0.75;                                              // held steady in its cradle                                            // a badly matched field, or overdrive, makes it worse
         return Math.min(1, m);
     }
 
@@ -421,7 +424,7 @@ public class RddController extends BlockEntity {
         stageTick++;
         // readings
         if (stage == SYNC) sync = Math.min(100, 100.0 * stageTick / stageLength);
-        double target = (tier == 3 ? 100 : tier == 2 ? 88 : 72) - mismatch() * 0.9;
+        double target = (tier == 3 ? 100 : tier == 2 ? 88 : 72) + (cradled ? 4 : 0) - mismatch() * 0.9;
         double jitter = (tier == 3 ? 0 : (r.nextDouble() - 0.5) * (tier == 1 ? 6 : 2.5)) + (mismatch() > 20 ? (r.nextDouble() - 0.5) * Math.min(12, mismatch() / 6) : 0);
         stability += (target - stability) * 0.05 + jitter;
         stability = Math.max(0, Math.min(100, stability));
@@ -527,6 +530,18 @@ public class RddController extends BlockEntity {
     /** A finished ring locks together (its blocks hide, and this draws it smooth); a broken one comes apart into blocks again. */
     void form(ServerLevel s, RddMultiblock.Frame f) {
         boolean whole = f != null && f.valid && f.origin != null;
+        boolean cradle = whole && f.cradled();
+        if (cradle != cradled) {
+            BlockPos co = f != null && f.origin != null ? f.origin : ringOrigin;
+            Direction.Axis ca = f != null && f.origin != null ? f.axis : ringAxis;
+            if (co != null) for (BlockPos q : RddMultiblock.cradleCells(co, ca)) {
+                BlockState st = s.getBlockState(q);
+                if (st.is(RddInstall.RING_FRAME) && st.getValue(RddBlocks.FORMED) != cradle) s.setBlock(q, st.setValue(RddBlocks.FORMED, cradle), Block.UPDATE_ALL);
+            }
+            cradled = cradle;
+            setChanged();
+            resync();
+        }
         if (whole && f.origin.equals(ringOrigin) && f.axis == ringAxis) return;
         if (ringOrigin != null) setFormed(s, ringOrigin, ringAxis, false);
         ringOrigin = whole ? f.origin : null;
@@ -552,7 +567,13 @@ public class RddController extends BlockEntity {
 
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        if (ringOrigin != null && level instanceof ServerLevel s) setFormed(s, ringOrigin, ringAxis, false);
+        if (ringOrigin != null && level instanceof ServerLevel s) {
+            setFormed(s, ringOrigin, ringAxis, false);
+            for (BlockPos q : RddMultiblock.cradleCells(ringOrigin, ringAxis)) {
+                BlockState st = s.getBlockState(q);
+                if (st.is(RddInstall.RING_FRAME) && st.getValue(RddBlocks.FORMED)) s.setBlock(q, st.setValue(RddBlocks.FORMED, false), Block.UPDATE_ALL);
+            }
+        }
         if (portal >= 0 && level instanceof ServerLevel s) RddPortals.close(s.getServer(), portal);
         if (!cassette.isEmpty() && level != null) net.minecraft.world.Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, cassette);
         super.preRemoveSideEffects(pos, state);
@@ -581,6 +602,8 @@ public class RddController extends BlockEntity {
     public int stageLength() { return stageLength; }
 
     public boolean outward() { return outward; }
+
+    public boolean cradled() { return cradled; }
 
     /** One of a rudimentary machine's scrap parts wears a step (at three it burns out until it's mended). */
     void wear(ServerLevel s) {
@@ -738,6 +761,10 @@ public class RddController extends BlockEntity {
         t.putInt("towers", frame.towers.size());
         t.putInt("wiredTowers", (int) frame.towers.stream().filter(frame.wiredTowers::contains).count());
         t.putBoolean("generator", frame.generator != null);
+        t.putInt("cradle", frame.cradle.size() - frame.cradleMissing.size());
+        ListTag cm = new ListTag();
+        for (BlockPos q : frame.cradleMissing) cm.add(StringTag.valueOf(q.getX() + ", " + q.getY() + ", " + q.getZ()));
+        t.put("cradleMissing", cm);
         t.putInt("input", stage == IDLE ? 0 : draw(level.getRandom()));
         t.putInt("temperature", 18 + (int) (heat * 0.9));
         t.putBoolean("overdrive", powerPct > 100);
@@ -782,6 +809,7 @@ public class RddController extends BlockEntity {
         }
         out.putString("status", status);
         out.putBoolean("on", on);
+        out.putBoolean("cradled", cradled);
         out.putInt("powerPct", powerPct);
         out.putInt("fieldPct", fieldPct);
         if (!cassette.isEmpty()) out.store("cassette", ItemStack.CODEC, cassette);
@@ -810,6 +838,7 @@ public class RddController extends BlockEntity {
         ringAxis = "z".equals(in.getStringOr("ringAxis", "x")) ? Direction.Axis.Z : Direction.Axis.X;
         status = in.getStringOr("status", "idle");
         on = in.getBooleanOr("on", false);
+        cradled = in.getBooleanOr("cradled", false);
         powerPct = in.getIntOr("powerPct", 0);
         fieldPct = in.getIntOr("fieldPct", 0);
         cassette = in.read("cassette", ItemStack.CODEC).orElse(ItemStack.EMPTY);
