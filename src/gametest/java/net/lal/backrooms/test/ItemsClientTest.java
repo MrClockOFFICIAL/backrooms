@@ -96,7 +96,7 @@ public class ItemsClientTest implements FabricClientGameTest {
             shot(ctx, "flashlight_on_in_the_dark");
             System.out.printf(Locale.ROOT, "[items-test] flashlight: light on the far wall %d -> %d with the beam on (%d unseen lights following it)%n", dark, beam, lights);
             System.out.println("[items-test] beam lights: " + server.computeOnServer(s -> Lights.describe()) + " player eye " + server.computeOnServer(s -> player(s).getEyePosition().toString()));
-            check(dark <= 1 && beam >= 12 && lights >= 2, "the beam doesn't light the wall");
+            check(dark <= 1 && beam >= 5 && lights >= 2, "the beam doesn't light the wall");   // (since Alpha 1.15 the beam fades along its length: 6 or so at 17 blocks)
             // turn and the light goes with you
             server.runCommand("tp @p 104.5 -60 112.5 0 4");
             ctx.waitTicks(15);
