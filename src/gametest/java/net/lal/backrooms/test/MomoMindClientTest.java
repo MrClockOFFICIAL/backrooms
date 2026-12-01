@@ -429,7 +429,7 @@ public class MomoMindClientTest implements FabricClientGameTest {
             server.runCommand("momo debug");
             ctx.waitTicks(25);
             check(ctx.computeOnClient(mc -> !MomoDebugHud.LINES.isEmpty() && MomoDebugHud.LINES.getFirst().contains("MOMO DEBUG")), "no debug panel");
-            String panel = String.join(" | ", ctx.computeOnClient(mc -> java.util.List.copyOf(MomoDebugHud.LINES)));
+            String panel = ctx.computeOnClient(mc -> String.join(" | ", MomoDebugHud.LINES));
             check(panel.contains("state") && panel.contains("disposition") && panel.contains("rare"), "the debug panel is missing things: " + panel);
             System.out.println("[mind-test] debug panel: " + panel);
             shot(ctx, "momo_debug");
