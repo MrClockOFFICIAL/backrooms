@@ -1,0 +1,163 @@
+package net.lal.backrooms.cassette;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.lal.backrooms.Intercoms;
+import net.lal.backrooms.Level0Dimension;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+
+/**
+ * Tapes playing, on the server: Walkmans (heard by their owner, and quietly by anyone close by) and intercom input panels in
+ * Level 0 (a tape in one takes over the PA on every speaker within about a hundred blocks, until it ends or is taken out). Every
+ * half second each player is told what they should be hearing and how loud; each player's client does the rest.
+ */
+public final class Broadcasts {
+    private Broadcasts() {}
+
+    /** How far a Walkman carries to anyone else, and how far a panel's tape takes over the PA. */
+    public static final double WALKMAN_RANGE = 12, PA_RANGE = 100;
+
+    static final class Playback {
+        final String key;
+        final Cassettes.Tape tape;
+        final long started;
+        final UUID holder;          // a Walkman's owner (or null)
+        final BlockPos panel;       // an intercom input panel (or null)
+
+        Playback(String key, Cassettes.Tape tape, long started, UUID holder, BlockPos panel) {
+            this.key = key;
+            this.tape = tape;
+            this.started = started;
+            this.holder = holder;
+            this.panel = panel;
+        }
+
+        int elapsed(long now) {
+            return (int) (now - started);
+        }
+
+        boolean over(long now) {
+            return tape.seconds() > 0 && elapsed(now) > tape.seconds() * 20 + 10;
+        }
+    }
+
+    private static final Map<String, Playback> PLAYING = new HashMap<>();
+    /** What each player has been told to hear. */
+    private static final Map<UUID, Set<String>> HEARING = new HashMap<>();
+
+    static long now(MinecraftServer s) {
+        return s.overworld().getGameTime();
+    }
+
+    public static boolean walkmanPlaying(UUID who) {
+        return PLAYING.containsKey("w:" + who);
+    }
+
+    public static void startWalkman(ServerPlayer p, Cassettes.Tape t) {
+        PLAYING.put("w:" + p.getUUID(), new Playback("w:" + p.getUUID(), t, now(p.level().getServer()), p.getUUID(), null));
+    }
+
+    public static void stopWalkman(UUID who) {
+        PLAYING.remove("w:" + who);
+    }
+
+    public static void startPanel(MinecraftServer s, BlockPos panel, Cassettes.Tape t) {
+        String k = "p:" + panel.asLong();
+        PLAYING.put(k, new Playback(k, t, now(s), null, panel.immutable()));
+    }
+
+    public static void stopPanel(BlockPos panel) {
+        PLAYING.remove("p:" + panel.asLong());
+    }
+
+    public static boolean panelPlaying(BlockPos panel) {
+        return PLAYING.containsKey("p:" + panel.asLong());
+    }
+
+    /** The panel tape taking over the PA where this player is, if any. */
+    static Playback paTape(ServerPlayer p) {
+        if (p.level().dimension() != net.lal.backrooms.BackroomsDims.LEVEL0) return null;
+        Playback best = null;
+        double bd = PA_RANGE * PA_RANGE;
+        for (Playback b : PLAYING.values()) {
+            if (b.panel == null) continue;
+            double dx = b.panel.getX() - p.getX(), dz = b.panel.getZ() - p.getZ();
+            double d = dx * dx + dz * dz;
+            if (d < bd && Math.abs(b.panel.getY() - p.getY()) < 40) { bd = d; best = b; }
+        }
+        return best;
+    }
+
+    /** For the PA: is a tape on instead, here? */
+    public static boolean paOverridden(ServerPlayer p) {
+        return paTape(p) != null;
+    }
+
+    /** Test hooks. */
+    public static int playing() {
+        return PLAYING.size();
+    }
+
+    static void tick(MinecraftServer server) {
+        long now = now(server);
+        // finished tapes stop (and a Walkman whose owner has gone, or put it away, stops too)
+        PLAYING.values().removeIf(b -> {
+            if (b.over(now)) {
+                if (b.panel != null) IntercomInput.finished(server, b.panel);
+                return true;
+            }
+            if (b.holder != null) {
+                ServerPlayer h = server.getPlayerList().getPlayer(b.holder);
+                return h == null || !Walkman.carrying(h, b.tape.id());
+            }
+            return false;
+        });
+        if (now % 10 != 0) return;
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            Map<String, float[]> want = new HashMap<>();          // key -> {mode, entity, volume}
+            for (Playback b : PLAYING.values()) {
+                if (b.holder == null) continue;
+                ServerPlayer h = server.getPlayerList().getPlayer(b.holder);
+                if (h == null) continue;
+                if (h == p) want.put(b.key, new float[]{TapeNet.OWN, h.getId(), 1f});
+                else if (h.level() == p.level() && h.distanceTo(p) < WALKMAN_RANGE)
+                    want.put(b.key, new float[]{TapeNet.NEARBY, h.getId(), 1f});
+            }
+            Playback pa = paTape(p);
+            if (pa != null) {
+                float v = Intercoms.volumeAt(Intercoms.Data.get((ServerLevel) p.level()), p.blockPosition());
+                want.put(pa.key, new float[]{TapeNet.PA, 0, v});
+            }
+            Set<String> had = HEARING.computeIfAbsent(p.getUUID(), k -> new HashSet<>());
+            for (var e : want.entrySet()) {
+                Playback b = PLAYING.get(e.getKey());
+                float[] m = e.getValue();
+                if (had.add(e.getKey())) ServerPlayNetworking.send(p, new TapeNet.Play(b.key, b.tape, b.elapsed(now), (int) m[0], (int) m[1], m[2]));
+                else ServerPlayNetworking.send(p, new TapeNet.Volume(b.key, m[2]));
+            }
+            for (String k : Set.copyOf(had))
+                if (!want.containsKey(k)) {
+                    had.remove(k);
+                    ServerPlayNetworking.send(p, new TapeNet.Volume(k, 0));
+                }
+        }
+        HEARING.keySet().removeIf(u -> server.getPlayerList().getPlayer(u) == null);
+    }
+
+    public static void init() {
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(Broadcasts::tick);
+    }
+
+    public static void clear() {
+        PLAYING.clear();
+        HEARING.clear();
+    }
+}

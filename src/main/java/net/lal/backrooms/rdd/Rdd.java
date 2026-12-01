@@ -259,6 +259,7 @@ public final class Rdd {
         RddResearch.init();
         RddSounds.init();
         RddLab.init();
+        RddInstall.init();
         PayloadTypeRegistry.clientboundPlay().register(Status.TYPE, Status.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Action.TYPE, Action.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Action.TYPE, (a, ctx) -> {

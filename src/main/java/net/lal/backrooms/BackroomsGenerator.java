@@ -193,6 +193,8 @@ public final class BackroomsGenerator {
         public BlockPos flicker;
         /** A crawl hole into a Fisher Mill, if this section has one. */
         public BlockPos crawlHole;
+        /** The PA's tape input panel, if this section has one. */
+        public BlockPos intercomInput;
         /** How many intercom speakers it got. */
         public int speakers;
         /** How many pieces of stray furniture were left about. */
@@ -824,6 +826,8 @@ public final class BackroomsGenerator {
                 if (open(level, p) && net.lal.backrooms.camp.Camps.pile(level, p.immutable(), rs, flags)) n--;
             }
         L.speakers = Intercoms.place(level, L.origin, SIZE, y, r, flags);   // the PA: about ten speakers to a section
+        java.util.Random pr = new java.util.Random(L.origin.asLong() * 31 + y);      // (its own dice, so the rest of the section doesn't change)
+        if (pr.nextInt(INPUT_RARITY) == 0) L.intercomInput = net.lal.backrooms.cassette.IntercomInput.place(level, L.origin, SIZE, y, pr, flags);
         if (r.nextInt(FLICKER_RARITY) == 0) L.flicker = Noclip.place(level, L.origin, SIZE, y, r, flags);
         if (r.nextInt(CRAWL_RARITY) == 0) L.crawlHole = placeCrawlHole(level, L.origin, SIZE, y, r, flags);
         if (r.nextInt(CAMP_RARITY) == 0)
@@ -833,6 +837,9 @@ public final class BackroomsGenerator {
                 if (open(level, p) && net.lal.backrooms.camp.Camps.tryBuild(level, p.immutable(), rs, flags, t >= 700) != null) break;
             }
     }
+
+    /** One section in this many has a tape input panel for the PA. */
+    public static int INPUT_RARITY = 4;
 
     /** One section in this many has a crawl hole low in a wall, into a Fisher Mill (built the first time someone crawls in). */
     public static int CRAWL_RARITY = 20;

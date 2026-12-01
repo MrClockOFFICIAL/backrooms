@@ -23,6 +23,8 @@ public final class RddMultiblock {
     private RddMultiblock() {}
 
     public static final int W = 9, H = 9, REACH = 4;
+    /** How far out from the ring's sides an electromagnetic tower may stand. */
+    public static final int TOWER_REACH = 3;
     /** The ring: cells this far from the middle are ring, nearer are the opening, further are nothing to do with it. */
     public static final double INNER = 3.3, OUTER = 4.7;
     /** Where the coils and the core go (column, row from the bottom-left of the 9 x 9 square). */
@@ -39,6 +41,8 @@ public final class RddMultiblock {
         public BlockPos regulator, control, generator;
         public final List<BlockPos> worn = new ArrayList<>();
         public final List<BlockPos> frame = new ArrayList<>();
+        /** The two electromagnetic towers (left, right), and every tower the wiring reaches. */
+        public final List<BlockPos> towers = new ArrayList<>(), wiredTowers = new ArrayList<>();
 
         public BlockPos at(int i, int j) {
             return at(origin, axis, i, j);
@@ -131,6 +135,8 @@ public final class RddMultiblock {
         f.highest = 1;
         f.worn.clear();
         f.frame.clear();
+        f.towers.clear();
+        f.wiredTowers.clear();
         // the frame itself, and an empty opening
         for (int i = 0; i < W; i++)
             for (int j = 0; j < H; j++) {
@@ -184,16 +190,27 @@ public final class RddMultiblock {
             seen.add(f.regulator);
             int cableLow = 3;
             boolean anyCable = false;
-            while (!q.isEmpty() && seen.size() < 512 && f.generator == null) {
+            // the whole network: cable and floor wire from the regulator, to a generator and the towers
+            while (!q.isEmpty() && seen.size() < 2048) {
                 BlockPos c = q.poll();
                 for (Direction d : Direction.values()) {
                     BlockPos n = c.relative(d).immutable();
                     if (!seen.add(n)) continue;
+                    BlockState ns = level.getBlockState(n);
+                    if (ns.getBlock() instanceof RddInstall.Tower) {
+                        BlockPos base = RddInstall.Tower.base(ns, n);
+                        if (!f.wiredTowers.contains(base)) f.wiredTowers.add(base);
+                        continue;
+                    }
+                    if (ns.getBlock() instanceof RddInstall.Wire) {
+                        q.add(n);
+                        continue;
+                    }
                     RddBlocks.PartOf po = partAt(level, n);
                     if (po == null) continue;
                     if (po.part() == Part.GENERATOR) {
-                        f.generator = n;
-                        break;
+                        if (f.generator == null) f.generator = n;
+                        continue;
                     }
                     if (po.part() == Part.CABLE) {
                         anyCable = true;
@@ -206,6 +223,26 @@ public final class RddMultiblock {
             else {
                 f.count(partAt(level, f.generator).tier());
                 if (anyCable) f.count(cableLow);
+            }
+        }
+        // an electromagnetic tower each side of the ring, wired in
+        for (int side = 0; side < 2; side++) {
+            BlockPos found = null;
+            for (int di = 1; di <= TOWER_REACH && found == null; di++)
+                for (int off = -TOWER_REACH; off <= TOWER_REACH && found == null; off++)
+                    for (int j = -1; j <= 2 && found == null; j++) {
+                        int i = side == 0 ? -di : W - 1 + di;
+                        BlockPos q = f.at(i, j);
+                        q = f.axis == Direction.Axis.X ? q.offset(0, 0, off) : q.offset(off, 0, 0);
+                        BlockState st = level.getBlockState(q);
+                        if (st.getBlock() instanceof RddInstall.Tower && st.getValue(RddInstall.Tower.PART) == 0) found = q.immutable();
+                    }
+            String sideName = Component.translatable("rdd.backrooms.side." + side).getString();
+            if (found == null) f.problems.add(Component.translatable("rdd.backrooms.err.no_tower", sideName, TOWER_REACH));
+            else {
+                f.towers.add(found);
+                if (f.regulator != null && !f.wiredTowers.contains(found))
+                    f.problems.add(Component.translatable("rdd.backrooms.err.tower_unwired", sideName, found.getX(), found.getY(), found.getZ()));
             }
         }
         if (f.highest - f.lowest >= 2) f.problems.add(Component.translatable("rdd.backrooms.err.mixed"));

@@ -102,6 +102,7 @@ public class RustedChestBlock extends HorizontalDirectionalBlock {
             else if (t < 90) out.add(new ItemStack(net.lal.backrooms.lights.Lights.BATTERY));
             else out.add(new ItemStack(Items.PAPER, 1 + r.nextInt(4)));
         }
+        net.lal.backrooms.cassette.Cassettes.maybe(r, out);                    // now and then, a cassette
         return out;
     }
 }

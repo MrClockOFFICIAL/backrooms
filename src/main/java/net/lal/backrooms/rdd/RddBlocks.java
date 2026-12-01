@@ -147,12 +147,14 @@ public final class RddBlocks {
     /** The computer interface: the machine's brain (it holds the machine's state and runs it). */
     public static class Computer extends BaseEntityBlock implements PartOf {
         public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
+        /** A cassette in its drive (it shows in the slot). */
+        public static final BooleanProperty LOADED = BooleanProperty.create("loaded");
         final int tier;
 
         public Computer(BlockBehaviour.Properties p, int tier) {
             super(p);
             this.tier = tier;
-            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LOADED, false));
         }
 
         public Part part() { return Part.COMPUTER; }
@@ -161,7 +163,7 @@ public final class RddBlocks {
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-            b.add(FACING);
+            b.add(FACING, LOADED);
         }
 
         @Override
@@ -186,6 +188,11 @@ public final class RddBlocks {
 
         @Override
         protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+            if (net.lal.backrooms.cassette.Cassettes.isTape(stack)) {                   // a cassette into the drive
+                if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof RddController c && !c.insertCassette(stack, player))
+                    player.sendOverlayMessage(Component.translatable("cassette.backrooms.drive_full"));
+                return InteractionResult.SUCCESS;
+            }
             if (!(stack.getItem() instanceof Rdd.Module)) return InteractionResult.TRY_WITH_EMPTY_HAND;
             if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof RddController c) c.install(stack, player);
             return InteractionResult.SUCCESS;
@@ -193,7 +200,10 @@ public final class RddBlocks {
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof RddController c) c.open(sp);
+            if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof RddController c) {
+                if (sp.isShiftKeyDown() && !c.cassette().isEmpty()) c.ejectCassette(sp);           // sneak: the tape out
+                else c.openDesktop(sp);
+            }
             return InteractionResult.SUCCESS;
         }
     }
@@ -294,7 +304,7 @@ public final class RddBlocks {
         }
 
         static boolean joins(BlockState s) {
-            return s.getBlock() instanceof PartOf;
+            return s.getBlock() instanceof PartOf || s.getBlock() instanceof RddInstall.Wired;
         }
 
         @Override
