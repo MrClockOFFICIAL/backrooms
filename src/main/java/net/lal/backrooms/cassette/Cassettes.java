@@ -133,16 +133,33 @@ public final class Cassettes {
     static final String[] SONG_TITLES = {"All That Follows Is True", "Furnished Dead End", "Old Home Not Yet Built", "Still Life", "Sealed Away",
             "Furniture Lament", "Pipes", "Childishly Fresh Eyes", "Heavenly Windows", "Into Each Other's Eyes"};
 
-    /** A found tape with one of the backrooms' songs on it (any but the one that's off the air), played back through heavy static. */
+    /** Songs only ever found on tapes (never on the PA): the file (sounds/music/), title, artist, seconds. Already a little worn (distorted, faint static). */
+    static final String[][] TAPE_ONLY = {{"tape_christian_dior_denim_flow", "Christian Dior Denim Flow",
+            "Kanye West feat. Kid Cudi, Pusha T, John Legend, Lloyd Banks & Ryan Leslie", "423"}};
+
+    /** A found tape with a song on it: one of the PA's (any but the one that's off the air, heavy with static) or one of the tape-only ones. */
     public static ItemStack song(net.minecraft.util.RandomSource r) {
+        int pa = 0;
+        for (int w : net.lal.backrooms.Intercoms.WEIGHT) if (w > 0) pa++;
+        int k = r.nextInt(pa + TAPE_ONLY.length);
+        if (k >= pa) return tapeOnly(k - pa);
         int t;
         do t = r.nextInt(net.lal.backrooms.Intercoms.TRACKS.length); while (net.lal.backrooms.Intercoms.WEIGHT[t] == 0);
         return songTape(t);
     }
 
     public static ItemStack songTape(int track) {
-        return burned(new Tape(Tape.newId(), "song", "backrooms", net.lal.backrooms.Intercoms.TRACKS[track], SONG_TITLES[track], "",
+        return burned(new Tape(Tape.newId(), "song", "backrooms", "intercom_" + net.lal.backrooms.Intercoms.TRACKS[track], SONG_TITLES[track], "",
                 "", "ogg", 0, net.lal.backrooms.Intercoms.LENGTH[track] / 20, 0));
+    }
+
+    public static ItemStack tapeOnly(int i) {
+        String[] s = TAPE_ONLY[i];
+        return burned(new Tape(Tape.newId(), "song", "backrooms", s[0], s[1], s[2], "", "ogg", 0, Integer.parseInt(s[3]), 0));
+    }
+
+    public static int tapeOnlyCount() {
+        return TAPE_ONLY.length;
     }
 
     public static boolean isTape(ItemStack s) {

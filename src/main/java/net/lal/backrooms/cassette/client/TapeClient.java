@@ -182,10 +182,12 @@ public final class TapeClient {
                     String ext = t.ext();
                     if (t.kind().equals("file")) in = new ByteArrayInputStream(Files.readAllBytes(cached(t)));
                     else if (t.kind().equals("song")) {
-                        in = Minecraft.getInstance().getResourceManager().open(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "sounds/music/intercom_" + t.source() + ".ogg"));
+                        in = Minecraft.getInstance().getResourceManager().open(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "sounds/music/" + t.source() + ".ogg"));
                         ext = "ogg";
                     }
-                    return new TapeStream(in, ext, play.mode(), offset, t.kind().equals("link") ? 0 : t.seconds(), t.kind().equals("song"));
+                    // the PA's songs, found on old tapes, come through heavy static; tape-only songs are already worn in their file
+                    boolean heavy = t.kind().equals("song") && t.source().startsWith("intercom_");
+                    return new TapeStream(in, ext, play.mode(), offset, t.kind().equals("link") ? 0 : t.seconds(), heavy);
                 } catch (Exception e) {
                     BackroomsMod.LOGGER.warn("Couldn't play a cassette: {}", e.toString());
                     try {

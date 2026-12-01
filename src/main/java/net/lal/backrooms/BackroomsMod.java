@@ -474,6 +474,7 @@ public final class BackroomsMod implements ModInitializer {
     public void onInitialize() {
         // Momo: config first (her attributes come from it), then sounds, entities, spawner, commands
         net.lal.backrooms.cassette.Cassettes.init();
+        DeathRespawn.init();
         LevelSounds.init();
         net.lal.backrooms.level94.Level94Blocks.init();
         net.lal.backrooms.level94.Level94Sounds.init();
@@ -632,6 +633,7 @@ public final class BackroomsMod implements ModInitializer {
             output.accept(net.lal.backrooms.cassette.Cassettes.WALKMAN);
             for (int t = 0; t < net.lal.backrooms.Intercoms.TRACKS.length; t++)
                 if (net.lal.backrooms.Intercoms.WEIGHT[t] > 0) output.accept(net.lal.backrooms.cassette.Cassettes.songTape(t));
+            for (int t = 0; t < net.lal.backrooms.cassette.Cassettes.tapeOnlyCount(); t++) output.accept(net.lal.backrooms.cassette.Cassettes.tapeOnly(t));
             output.accept(net.lal.backrooms.cassette.IntercomInput.PANEL);
             for (Block b : net.lal.backrooms.rdd.RddInstall.WIRE) output.accept(b);
             output.accept(net.lal.backrooms.rdd.RddInstall.TOWER);
