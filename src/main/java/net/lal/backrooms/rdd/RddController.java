@@ -422,13 +422,13 @@ public class RddController extends BlockEntity {
         // readings
         if (stage == SYNC) sync = Math.min(100, 100.0 * stageTick / stageLength);
         double target = (tier == 3 ? 100 : tier == 2 ? 88 : 72) - mismatch() * 0.9;
-        double jitter = (tier == 3 ? 0 : (r.nextDouble() - 0.5) * (tier == 1 ? 6 : 2.5)) + (mismatch() > 20 ? (r.nextDouble() - 0.5) * mismatch() / 4 : 0);
+        double jitter = (tier == 3 ? 0 : (r.nextDouble() - 0.5) * (tier == 1 ? 6 : 2.5)) + (mismatch() > 20 ? (r.nextDouble() - 0.5) * Math.min(12, mismatch() / 6) : 0);
         stability += (target - stability) * 0.05 + jitter;
         stability = Math.max(0, Math.min(100, stability));
         // a field too far off the power can't hold the rift: it tears itself apart
-        if (stage >= UNSTABLE && stability < 15) {
+        if (stage >= UNSTABLE && stability < 20) {
             if (++lowStability > 60) { failure(Component.translatable("rdd.backrooms.log.field").getString(), true); return; }
-        } else lowStability = 0;
+        } else lowStability = Math.max(0, lowStability - 2);              // (a moment's respite doesn't save it)
         effects(s, r);
         if (stageTick == faultAt) {
             switch (fault) {
