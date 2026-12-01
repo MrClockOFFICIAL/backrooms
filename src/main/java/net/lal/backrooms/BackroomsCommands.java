@@ -98,7 +98,7 @@ public final class BackroomsCommands {
 
         var root = Commands.literal("backrooms").executes(c -> {
             if (!op(c.getSource())) {
-                c.getSource().sendFailure(Component.literal("Only operators can noclip on command. Find your own way in: they say an Electromagnetic Sensitive Block, given a redstone signal, tears the world open."));
+                c.getSource().sendFailure(Component.literal("Only operators can noclip on command. Find your own way in: build a Reality Displacement Device, or look for a flickering wall deep in an old mineshaft. They say sand and gravel swallow people, too."));
                 return 0;
             }
             return noclip(c);
@@ -202,7 +202,8 @@ public final class BackroomsCommands {
             MutableComponent out = Component.literal("=== The backrooms ===").withStyle(ChatFormatting.GOLD);
             for (String l : List.of(
                     "If you're unlucky enough to noclip out of reality, you end up in the backrooms: endless, empty, humming, and not empty at all.",
-                    "There's a way in, if you want one: craft an Electromagnetic Sensitive Block (iron and copper ingots, amethyst shards, a block of redstone), set it down and give it a redstone signal.",
+                    "There's a way in, if you want one: build a Reality Displacement Device. Research its schematic first (lab benches in Level 0's abandoned laboratories), then build the ring.",
+                    "Some of the old mineshafts have a patch of wall that flickers yellow. And people buried in sand or gravel don't always suffocate: sometimes they wake up on damp carpet.",
                     "Inside, one block is twelve out here. Keep your sanity up. Don't stay in the dark.",
                     "/backrooms where: which level you're in, and how you're holding up.",
                     "Everything else, you'll have to find out for yourself."))
