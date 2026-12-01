@@ -428,7 +428,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                     b = nb;
                     for (int t = 1; t < 1200 && seen == 0; t++) {
                         ctx.waitTick();
-                        if (server.computeOnServer(s -> nb.getSensing().hasLineOfSight(player(s)) && nb.distanceTo(player(s)) < 14)) seen = t;
+                        if (server.computeOnServer(s -> nb.chasing() && nb.getSensing().hasLineOfSight(player(s)) && nb.distanceTo(player(s)) < 14)) seen = t;
                     }
                 }
                 check(seen > 0, "it never caught sight of the player");
