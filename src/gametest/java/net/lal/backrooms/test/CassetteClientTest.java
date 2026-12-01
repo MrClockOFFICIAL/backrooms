@@ -150,8 +150,7 @@ public class CassetteClientTest implements FabricClientGameTest {
 
             // ---- 4. a Walkman: the tape in, played; the audio sent once and decoded on this side
             int got0 = TapeClient.received;
-            long samples0 = TapeStream.samples;
-            server.runOnServer(s -> {
+                server.runOnServer(s -> {
                 ServerPlayer p = player(s);
                 ItemStack tape = ItemStack.EMPTY;
                 for (ItemStack st : p.getInventory().getNonEquipmentItems()) if (st.is(Cassettes.CASSETTE)) tape = st.copy();
@@ -162,10 +161,20 @@ public class CassetteClientTest implements FabricClientGameTest {
                 check(p.getOffhandItem().isEmpty(), "the tape didn't go into the Walkman");
                 check(Broadcasts.walkmanPlaying(p.getUUID()), "the Walkman isn't playing");
             });
-            for (int i = 0; i < 40 && TapeStream.samples - samples0 < 20000; i++) ctx.waitTicks(5);
-            System.out.printf(Locale.ROOT, "[cassette-test] Walkman: %d files received, %d samples played%n", TapeClient.received - got0, TapeStream.samples - samples0);
+            for (int i = 0; i < 40 && TapeClient.volumeOf("w:") <= 0; i++) ctx.waitTicks(5);
+            System.out.printf(Locale.ROOT, "[cassette-test] Walkman: %d files received, playing at %.2f%n", TapeClient.received - got0, TapeClient.volumeOf("w:"));
             check(TapeClient.received > got0, "the audio file never arrived");
-            check(TapeStream.samples - samples0 >= 20000, "the tape didn't play");
+            check(TapeClient.volumeOf("w:") > 0.5f, "the Walkman's tape isn't playing here");
+            // (this machine has no sound card, so nothing pulls the audio: decode every kind of tape directly instead)
+            for (String[] f : new String[][]{{"Test Artist - Test Tone.ogg", "ogg", "3"}, {"tone_mp3.mp3", "mp3", "4"}, {"tone_wav.wav", "wav", "2"}}) {
+                long n = decode(open(CassetteLibrary.folder().resolve(f[0])), f[1], 0, false);
+                System.out.printf(Locale.ROOT, "[cassette-test] %s decoded with tape static: %d frames%n", f[0], n);
+                check(n > Integer.parseInt(f[2]) * 15000L, f[0] + " didn't decode");
+            }
+            long song = decode(net.minecraft.client.Minecraft.class.getClassLoader().getResourceAsStream("assets/backrooms/sounds/music/intercom_still_life.ogg"), "ogg", 2, true);
+            check(song > 100000, "a found tape's song didn't decode through the PA's static: " + song);
+            long hiss = decode(null, "", 0, false);
+            check(hiss > 1000, "a link tape doesn't even hiss");
             shot(ctx, "walkman_playing");
             server.runOnServer(s -> {
                 Cassettes.WALKMAN.use(s.overworld(), player(s), InteractionHand.MAIN_HAND);
@@ -190,16 +199,15 @@ public class CassetteClientTest implements FabricClientGameTest {
             look(server, eye, Vec3.atCenterOf(pan));
             ctx.waitTicks(60);
             shot(ctx, "pa_input_panel");
-            long samples1 = TapeStream.samples;
             server.runOnServer(s -> IntercomInput.insert(s.getLevel(BackroomsDims.LEVEL0), pan, Cassettes.songTape(3), player(s)));
             ctx.waitTicks(20);
             check(server.computeOnServer(s -> Broadcasts.paOverridden(player(s))), "the tape didn't take over the PA here");
-            for (int i = 0; i < 40 && TapeStream.samples - samples1 < 20000; i++) ctx.waitTicks(5);
+            for (int i = 0; i < 40 && TapeClient.volumeOf("p:") <= 0; i++) ctx.waitTicks(5);
+            ctx.waitTicks(20);
             float paVol = IntercomClient.volume(), tapeVol = TapeClient.volumeOf("p:");
-            System.out.printf(Locale.ROOT, "[cassette-test] PA tape on air: tape volume %.2f, broadcast volume %.2f, %d samples%n", tapeVol, paVol, TapeStream.samples - samples1);
+            System.out.printf(Locale.ROOT, "[cassette-test] PA tape on air: tape volume %.2f, broadcast volume %.2f%n", tapeVol, paVol);
             check(tapeVol > 0.05f, "the PA tape can't be heard by the panel");
             check(paVol <= 0.05f, "the usual broadcast still plays over the tape");
-            check(TapeStream.samples - samples1 >= 20000, "the PA tape didn't play");
             shot(ctx, "pa_input_on_air");
             // far off (beyond a hundred blocks), the tape isn't on the PA
             server.runOnServer(s -> player(s).teleportTo(s.getLevel(BackroomsDims.LEVEL0), pan.getX() + 160, pan.getY(), pan.getZ(), java.util.Set.of(), 0, 0, false));
@@ -227,6 +235,30 @@ public class CassetteClientTest implements FabricClientGameTest {
         } finally {
             CassetteLibrary.override = null;
             TapeSources.offline = false;
+        }
+    }
+
+    static java.io.InputStream open(Path p) {
+        try {
+            return Files.newInputStream(p);
+        } catch (java.io.IOException e) {
+            throw new AssertionError(e);
+        }
+    }
+
+    /** A tape decoded all the way through (with its static) as the sound card would pull it: how many frames came out. */
+    static long decode(java.io.InputStream in, String ext, int mode, boolean heavy) {
+        try (TapeStream t = new TapeStream(in, ext, mode, 0, 1, heavy)) {
+            long frames = 0;
+            int ch = t.getFormat().getChannels();
+            for (int i = 0; i < 2000; i++) {
+                var b = t.read(8192);
+                if (b.remaining() == 0) break;
+                frames += b.remaining() / (2 * ch);
+            }
+            return frames;
+        } catch (java.io.IOException e) {
+            throw new AssertionError(e);
         }
     }
 
