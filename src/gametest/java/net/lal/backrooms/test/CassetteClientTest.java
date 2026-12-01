@@ -173,6 +173,8 @@ public class CassetteClientTest implements FabricClientGameTest {
             }
             long song = decode(net.minecraft.client.Minecraft.class.getClassLoader().getResourceAsStream("assets/backrooms/sounds/music/intercom_still_life.ogg"), "ogg", 2, true);
             check(song > 100000, "a found tape's song didn't decode through the PA's static: " + song);
+            long denim = decode(net.minecraft.client.Minecraft.class.getClassLoader().getResourceAsStream("assets/backrooms/sounds/music/tape_christian_dior_denim_flow.ogg"), "ogg", 0, false);
+            check(denim > 44100L * 400, "the tape-only song didn't decode all the way: " + denim);
             long hiss = decode(null, "", 0, false);
             check(hiss > 1000, "a link tape doesn't even hiss");
             shot(ctx, "walkman_playing");
@@ -217,6 +219,19 @@ public class CassetteClientTest implements FabricClientGameTest {
                 IntercomInput.eject(s.getLevel(BackroomsDims.LEVEL0), pan, player(s));
                 check(!Broadcasts.panelPlaying(pan), "the panel kept playing with its tape out");
             });
+
+            // ---- 5b. dying in the backrooms: you wake up somewhere in Level 0, whatever your spawn point
+            server.runCommand("gamemode survival @a");
+            server.runCommand("effect clear @a");
+            int woke = net.lal.backrooms.DeathRespawn.count;
+            server.runOnServer(s -> player(s).kill(s.getLevel(BackroomsDims.LEVEL0)));
+            ctx.waitTicks(20);
+            ctx.runOnClient(mc -> mc.player.respawn());
+            ctx.waitTicks(40);
+            check(net.lal.backrooms.DeathRespawn.count == woke + 1, "dying in Level 0 didn't wake you in Level 0");
+            check(server.computeOnServer(s -> player(s).level().dimension() == BackroomsDims.LEVEL0), "after dying in the backrooms you came back outside them");
+            ctx.setScreen(() -> null);
+            server.runCommand("gamemode creative @a");
 
             // ---- 6. found in containers: one in 25, and one found tape in 8 with a song on it
             Cassettes.CHEST_ODDS = 1;
