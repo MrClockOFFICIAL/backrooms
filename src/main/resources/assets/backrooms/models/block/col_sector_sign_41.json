@@ -1,0 +1,32 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "t": "backrooms:block/col_sign_41",
+  "particle": "backrooms:block/col_sign_41"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    15.8
+   ],
+   "to": [
+    16,
+    16,
+    15.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

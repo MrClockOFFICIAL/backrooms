@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "backrooms:block/col_floor",
+  "top": "backrooms:block/col_floor",
+  "side": "backrooms:block/col_concrete"
+ }
+}

@@ -44,7 +44,27 @@ public final class RddDocs {
             new Doc(3, "Director's Log, Final Entry", List.of(
                     "The advanced assembly works. Every run lands where we ask. That should have been the end of the project.\n\nIt was not. We keep finding the rift already open on the other side, waiting, with the lights on.")),
             new Doc(3, "Terminal: Facility Status", List.of(
-                    "> STATUS\nPOWER ........ AUX\nCONTAINMENT .. NOMINAL\nPERSONNEL .... 0\nRIFTS OPEN ... 0\n\n> LAST ENTRY\n\"Leave the lights on for whoever comes next.\"")));
+                    "> STATUS\nPOWER ........ AUX\nCONTAINMENT .. NOMINAL\nPERSONNEL .... 0\nRIFTS OPEN ... 0\n\n> LAST ENTRY\n\"Leave the lights on for whoever comes next.\"")),
+            // 12+: the survey crews' notes, found in The Collective (tier 0: not lab loot)
+            new Doc(0, "Survey Note 1: Arrival", List.of(
+                    "The rift dropped us in a concrete hall bigger than the hangar back home. No echo of the machine behind us. Hale paced the hall: four hundred and ten metres and still no far wall.",
+                    "We are calling it the Collective, because that is what is painted over the first door we found. Nobody painted it. The paint is the same age as the concrete.")),
+            new Doc(0, "Survey Note 2: The Codes", List.of(
+                    "Every sector has a code stencilled near its doorways. A letter and a number. They repeat, but never next to each other.\n\nWe have started a map by code. It does not close. Sector C-7 borders itself.")),
+            new Doc(0, "Survey Note 3: Construction", List.of(
+                    "Board-marked concrete, poured in place. Tie holes, cold joints, honest work. Somebody built this properly.",
+                    "Morrow found a section of wall still damp from the pour. There are no forms. There is no crew. We went back the next day and the corridor beyond it was longer.")),
+            new Doc(0, "Survey Note 4: The Wards", List.of(
+                    "A hospital corridor, yellow paint, sunlight through the windows. There is no sun here. The light is warm on your hand anyway.\n\nThe beds were made. Someone had folded the corners.")),
+            new Doc(0, "Survey Note 5: Lights", List.of(
+                    "The bulbs are wired back to nothing. We cut a wire to check. It stayed lit.\n\nSome of them fail as you walk under them and come back when you've gone. Do not walk the dark sections alone.")),
+            new Doc(0, "Survey Note 6: The Plaza", List.of(
+                    "Up the long stairs there is a plaza under a grey sky. Towers like drums on stalks. A round pit in the middle with steps down to a grate.\n\nWe lowered a lamp. The rope ran out. The lamp is still lit down there.")),
+            new Doc(0, "Survey Note 7: Ways Out", List.of(
+                    "The stairwells that go up and up end at a steel door. Through it: yellow wallpaper, carpet, the hum. Level 0.\n\nThat makes this underneath the yellow rooms. Or the yellow rooms are on top of this. Hale says it does not matter which.")),
+            new Doc(0, "Survey Note 8: Last", List.of(
+                    "We are leaving the camp set up. Cots, lamps, the maps. If you are reading this, you came in the way we did, by mistake.",
+                    "Find a stairwell going up. Do not go down into the timber tunnels. Do not take the staircase that turns back into itself.\n\nThe Collective is still building. We think it is building for someone.")));
 
     /** The schematics are documents 0-2 (tier 1-3); the rest of a tier's documents, for loot. */
     public static int randomLore(int tier, net.minecraft.util.RandomSource r) {

@@ -137,7 +137,7 @@ public final class BackroomsCommands {
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
         var go = Commands.literal("go").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-        for (String where : List.of("level0", "poolrooms", "deep_pools", "parking_lot", "mill", "potholes", "motion"))
+        for (String where : List.of("level0", "poolrooms", "deep_pools", "parking_lot", "mill", "potholes", "motion", "collective"))
             go.then(Commands.literal(where).executes(c -> go(c, where)));
         root.then(go);
         root.then(Commands.literal("kit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "a survival kit",
@@ -444,6 +444,12 @@ public final class BackroomsCommands {
             case "parking_lot" -> {
                 if (!net.lal.backrooms.level1.Level1.enter(p)) {
                     c.getSource().sendFailure(Component.literal("This world has no Parking Lot."));
+                    return 0;
+                }
+            }
+            case "collective" -> {
+                if (!net.lal.backrooms.collective.Collective.enter(p)) {
+                    c.getSource().sendFailure(Component.literal("This world has no Collective."));
                     return 0;
                 }
             }

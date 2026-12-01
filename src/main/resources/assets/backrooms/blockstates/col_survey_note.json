@@ -1,0 +1,244 @@
+{
+ "variants": {
+  "facing=north,note=0": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=1": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=2": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=3": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=4": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=5": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=6": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=7": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=8": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=9": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=10": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=11": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=12": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=13": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=14": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=north,note=15": {
+   "model": "backrooms:block/col_survey_note"
+  },
+  "facing=east,note=0": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=1": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=2": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=3": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=4": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=5": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=6": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=7": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=8": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=9": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=10": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=11": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=12": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=13": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=14": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=east,note=15": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 90
+  },
+  "facing=south,note=0": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=1": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=2": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=3": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=4": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=5": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=6": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=7": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=8": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=9": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=10": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=11": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=12": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=13": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=14": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=south,note=15": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 180
+  },
+  "facing=west,note=0": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=1": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=2": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=3": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=4": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=5": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=6": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=7": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=8": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=9": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=10": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=11": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=12": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=13": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=14": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  },
+  "facing=west,note=15": {
+   "model": "backrooms:block/col_survey_note",
+   "y": 270
+  }
+ }
+}

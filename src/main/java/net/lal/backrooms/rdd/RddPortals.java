@@ -75,6 +75,11 @@ public final class RddPortals {
             return ResourceKey.create(Registries.DIMENSION, Identifier.parse(toDim));
         }
 
+        /** A misfire into The Collective: there's no way back through it. */
+        public boolean oneWay() {
+            return toDim.equals("backrooms:collective");
+        }
+
         public int secondsLeft(long now) {
             return (int) Math.max(0, (closes - now) / 20);
         }
@@ -137,10 +142,16 @@ public final class RddPortals {
         ServerLevel to;
         BlockPos dest;
         if (from.dimension() == Level.OVERWORLD) {
-            destinationFor(tier, from.getRandom());                         // (every entry leads to Level 0 for now)
-            to = Level0Dimension.level(server);
-            if (to == null) { why[0] = Component.translatable("rdd.backrooms.err.no_destination"); return null; }
-            dest = Rifts.inside(to, Math.floorDiv(c.getX(), SCALE), Math.floorDiv(c.getZ(), SCALE), Level0Dimension.arrivalFloor(c.getY()), from.getRandom());
+            String where = destinationFor(tier, from.getRandom());
+            if (where.equals("collective") && net.lal.backrooms.collective.Collective.level(server) != null) {
+                // a misfire: somewhere in The Collective, anywhere at all, and one way (nothing opens at that end)
+                to = net.lal.backrooms.collective.Collective.level(server);
+                dest = net.lal.backrooms.collective.Collective.misfireArrival(to, from.getRandom());
+            } else {
+                to = Level0Dimension.level(server);
+                if (to == null) { why[0] = Component.translatable("rdd.backrooms.err.no_destination"); return null; }
+                dest = Rifts.inside(to, Math.floorDiv(c.getX(), SCALE), Math.floorDiv(c.getZ(), SCALE), Level0Dimension.arrivalFloor(c.getY()), from.getRandom());
+            }
         } else {
             to = server.overworld();
             dest = Rifts.outside(to, c.getX() * SCALE, c.getZ() * SCALE);
@@ -157,7 +168,8 @@ public final class RddPortals {
         List<BlockPos> fb = p.fromBlocks();
         for (int k = 0; k < fb.size(); k++) set(from, fb.get(k), p.fromAxis, 0, outward, true);
         List<BlockPos> tb = p.toBlocks();
-        for (int k = 0; k < tb.size(); k++) set(to, tb.get(k), toAxis, 2 * 7 + 2 + k, !outward, false);
+        if (!p.oneWay())
+            for (int k = 0; k < tb.size(); k++) set(to, tb.get(k), toAxis, 2 * 7 + 2 + k, !outward, false);
         d.portals.add(p);
         d.setDirty();
         from.playSound(null, c, RddSounds.OPEN, SoundSource.BLOCKS, 2f, 0.8f + 0.1f * tier);
@@ -220,7 +232,7 @@ public final class RddPortals {
         String dim = level.dimension().identifier().toString();
         for (Portal p : data(server).portals) {
             boolean atFrom = p.fromDim.equals(dim) && p.fromBlocks().contains(pos), atTo = p.toDim.equals(dim) && p.toBlocks().contains(pos);
-            if (!atFrom && !atTo) continue;
+            if (!atFrom && !atTo || atTo && p.oneWay()) continue;
             ServerLevel there = BackroomsDims.level(server, atFrom ? p.toKey() : p.fromKey());
             if (there == null) return;
             BlockPos arrive;

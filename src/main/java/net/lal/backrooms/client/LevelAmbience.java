@@ -8,6 +8,7 @@ import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -28,10 +29,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE }
 
     private static final Loop[] poolAreas = new Loop[net.lal.backrooms.pools.PoolBuilder.AREA_NAMES.length];
     private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, ouro, fabled, motionDay, motionNight;
+    private static Loop colHum, colHall, colBuzz;
+    /** The Collective: what kind of space you're in (0 corridor, 1 great hall, 2 fluorescent rooms, 3 the dark), worked out now and then. */
+    private static int colSpace, colDripTimer = 100, colImpactTimer = 600, colBoomTimer = 1200, colCreakTimer = 400, colVentTimer = 300;
     /** Level 1's: drips, a leaking pipe, the ducts groaning. */
     private static int l1DripTimer = 80, leakTimer = 500, groanTimer = 1500;
     private static Place place = Place.NONE;
@@ -54,7 +58,7 @@ public final class LevelAmbience {
         if (p == null || mc.level == null) {
             place = Place.NONE;
             java.util.Arrays.fill(poolAreas, null);
-            level0 = pools = mill = den = potholes = level1 = gild = gothic = ouro = fabled = motionDay = motionNight = null;
+            level0 = pools = mill = den = potholes = level1 = gild = gothic = ouro = fabled = motionDay = motionNight = colHum = colHall = colBuzz = null;
             return;
         }
         if (--checkTimer <= 0) {
@@ -89,6 +93,23 @@ public final class LevelAmbience {
             if (--l1DripTimer <= 0) { l1DripTimer = 100 + r.nextInt(200); distant(mc, LevelSounds.LEVEL1_DRIP, r, 3, 14); }      // every 5-15 s
             if (--leakTimer <= 0) { leakTimer = 600 + r.nextInt(900); distant(mc, LevelSounds.LEVEL1_LEAK, r, 6, 18); }          // every 30-75 s
             if (--groanTimer <= 0) { groanTimer = 1800 + r.nextInt(2400); distant(mc, LevelSounds.LEVEL1_GROAN, r, 12, 30); }   // every 1.5-3.5 min
+            return;
+        }
+
+        // The Collective: its sound depends on the space round you (and silence, in the dark)
+        boolean col = place == Place.COLLECTIVE;
+        if (col && checkTimer == 20) colSpace = collectiveSpace(mc, p);
+        colHum = keep(mc, colHum, LevelSounds.COLLECTIVE_HUM, col && colSpace == 0, 0.5f);
+        colHall = keep(mc, colHall, LevelSounds.COLLECTIVE_HALL, col && colSpace == 1, 0.7f);
+        colBuzz = keep(mc, colBuzz, LevelSounds.COLLECTIVE_BUZZ, col && colSpace == 2, 0.45f);
+        if (col) {
+            RandomSource r = p.getRandom();
+            boolean big = colSpace == 1, inDark = colSpace == 3;
+            if (--colDripTimer <= 0) { colDripTimer = (inDark ? 300 : 140) + r.nextInt(300); distant(mc, LevelSounds.COLLECTIVE_DRIP, r, 3, big ? 24 : 10); }
+            if (--colImpactTimer <= 0) { colImpactTimer = 900 + r.nextInt(1800); if (!inDark || r.nextInt(3) == 0) distant(mc, LevelSounds.COLLECTIVE_IMPACT, r, big ? 24 : 12, big ? 48 : 24); }
+            if (--colBoomTimer <= 0) { colBoomTimer = 1800 + r.nextInt(3000); if (big) distant(mc, LevelSounds.COLLECTIVE_BOOM, r, 30, 60); }
+            if (--colCreakTimer <= 0) { colCreakTimer = 700 + r.nextInt(1200); distant(mc, LevelSounds.COLLECTIVE_CREAK, r, 6, 20); }
+            if (--colVentTimer <= 0) { colVentTimer = 500 + r.nextInt(900); if (!inDark) distant(mc, LevelSounds.COLLECTIVE_VENT, r, 4, 12); }
             return;
         }
 
@@ -143,6 +164,25 @@ public final class LevelAmbience {
     }
 
     /** A one-off sound from a random direction, some way off. */
+    /** How big the space round you is: the ceiling's height and how far you can see to each side; and whether it's lit by tubes, or dark. */
+    private static int collectiveSpace(Minecraft mc, net.minecraft.client.player.LocalPlayer p) {
+        var lv = mc.level;
+        BlockPos at = p.blockPosition();
+        int up = 0;
+        while (up < 24 && lv.getBlockState(at.above(up + 1)).isAir()) up++;
+        int reach = 0;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            int k = 0;
+            while (k < 20 && lv.getBlockState(at.relative(d, k + 1).above()).isAir()) k++;
+            reach += k;
+        }
+        int light = lv.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, at);
+        if (light <= 3) return 3;
+        if (up >= 10 || reach >= 60) return 1;
+        for (int k = 2; k <= 7; k++) if (lv.getBlockState(at.above(k)).is(net.lal.backrooms.collective.CollectiveBlocks.FLUORESCENT)) return 2;
+        return 0;
+    }
+
     private static void distant(Minecraft mc, SoundEvent e, RandomSource r, int min, int max) {
         double a = r.nextDouble() * Math.PI * 2, d = min + r.nextInt(max - min);
         mc.getSoundManager().play(SimpleSoundInstance.forAmbientMood(e, r, Math.cos(a) * d, r.nextInt(9) - 4, Math.sin(a) * d));
@@ -165,6 +205,7 @@ public final class LevelAmbience {
     static Place detect(Level level, BlockPos at) {
         if (level.dimension() == net.lal.backrooms.potholes.PotholesData.DIMENSION) return Place.POTHOLES;
         if (level.dimension() == net.lal.backrooms.level1.Level1.KEY) return Place.LEVEL1;
+        if (level.dimension() == net.lal.backrooms.collective.Collective.KEY) return Place.COLLECTIVE;
         if (level.dimension() == net.lal.backrooms.level94.Level94.KEY) return Place.MOTION;
         if (level.dimension() == net.lal.backrooms.pools.Poolrooms.KEY) return Place.DEEP_POOLS;
         // standing on backrooms carpet is Level 0, even right above the poolrooms

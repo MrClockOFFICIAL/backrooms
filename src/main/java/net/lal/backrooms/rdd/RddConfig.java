@@ -40,8 +40,8 @@ public final class RddConfig {
      * Where a rift from the overworld leads, by weight, per tier. Only "level0" is open to the device so far; other levels can be
      * added here once they're allowed (unknown ones fall back to Level 0).
      */
-    public List<Map<String, Double>> destinations = List.of(new LinkedHashMap<>(Map.of("level0", 100.0)),
-            new LinkedHashMap<>(Map.of("level0", 100.0)), new LinkedHashMap<>(Map.of("level0", 100.0)));
+    public List<Map<String, Double>> destinations = List.of(new LinkedHashMap<>(Map.of("level0", 95.0, "collective", 5.0)),
+            new LinkedHashMap<>(Map.of("level0", 99.0, "collective", 1.0)), new LinkedHashMap<>(Map.of("level0", 100.0)));
 
     private static RddConfig INSTANCE;
 

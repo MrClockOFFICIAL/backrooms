@@ -508,6 +508,7 @@ public final class BackroomsMod implements ModInitializer {
         Intercoms.init();
         net.lal.backrooms.level0.L0Blocks.init();
         net.lal.backrooms.rdd.Rdd.init();
+        net.lal.backrooms.collective.Collective.init();
         ServerTickEvents.END_SERVER_TICK.register(Intercoms::tick);
         Noclip.init();
         ServerTickEvents.END_SERVER_TICK.register(BackroomsReset::tick);
@@ -518,6 +519,7 @@ public final class BackroomsMod implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.pools.Poolrooms::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level1.Level1::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.lights.Lights::tick);
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.collective.Collective::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             MomoSoundDirector.clear();
@@ -531,6 +533,7 @@ public final class BackroomsMod implements ModInitializer {
             Rifts.clear();
             Intercoms.clear();
             net.lal.backrooms.rdd.Rdd.clear();
+            net.lal.backrooms.collective.Collective.clear();
             net.lal.backrooms.rdd.RddPortals.clear();
             Noclip.clear();
             BackroomsReset.clear();
@@ -556,6 +559,7 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
             for (Block b : net.lal.backrooms.level0.L0Blocks.ALL) output.accept(b.asItem());
             for (var st : net.lal.backrooms.rdd.Rdd.creativeItems()) output.accept(st);
+            for (Block b : net.lal.backrooms.collective.CollectiveBlocks.ALL) output.accept(b.asItem());
             output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_MILK);
             output.accept(net.lal.backrooms.lights.Lights.FLASHLIGHT);
             output.accept(net.lal.backrooms.lights.Lights.BATTERY);

@@ -1,0 +1,31 @@
+{
+ "textures": {
+  "t": "backrooms:block/col_fittings",
+  "particle": "backrooms:block/col_fittings"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    0.3,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0.0,
+      4.0,
+      2.0,
+      6.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

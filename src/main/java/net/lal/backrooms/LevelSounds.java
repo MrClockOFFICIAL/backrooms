@@ -8,6 +8,11 @@ import net.minecraft.sounds.SoundEvent;
 /** Ambience for each level (synthesised by tools/make_ambience.py and tools/make_mill_sounds.py). */
 public final class LevelSounds {
     public static final SoundEvent LEVEL0_LOOP = register("ambient.backrooms.level0");
+    /** The Collective (tools/make_collective_sounds.py): a dry hum in corridors, a long hollow drone in the great halls, fluorescent buzz; and its distant sounds. */
+    public static final SoundEvent COLLECTIVE_HUM = register("ambient.backrooms.collective.hum"), COLLECTIVE_HALL = register("ambient.backrooms.collective.hall"),
+            COLLECTIVE_BUZZ = register("ambient.backrooms.collective.buzz"), COLLECTIVE_DRIP = register("ambient.backrooms.collective.drip"),
+            COLLECTIVE_IMPACT = register("ambient.backrooms.collective.impact"), COLLECTIVE_BOOM = register("ambient.backrooms.collective.boom"),
+            COLLECTIVE_CREAK = register("ambient.backrooms.collective.creak"), COLLECTIVE_VENT = register("ambient.backrooms.collective.vent");
     public static final SoundEvent LEVEL0_WEIRD = register("ambient.backrooms.level0.weird");
     public static final SoundEvent FLICKER = register("block.backrooms.flickering_wallpaper");
     public static final SoundEvent POOLROOMS_LOOP = register("ambient.backrooms.poolrooms");

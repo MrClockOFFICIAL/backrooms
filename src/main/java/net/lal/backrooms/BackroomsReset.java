@@ -41,7 +41,7 @@ public final class BackroomsReset {
     private static List<SavedDataType<? extends SavedData>> types() {
         return List.of(BackroomsTiles.TYPE, net.lal.backrooms.level1.Level1.Data.TYPE, net.lal.backrooms.pools.Poolrooms.Data.TYPE,
                 net.lal.backrooms.level94.Level94.Data.TYPE, net.lal.backrooms.potholes.PotholesData.TYPE, net.lal.backrooms.mill.FisherMills.TYPE,
-                net.lal.backrooms.mill.MillPortal.Links.TYPE, net.lal.backrooms.momo.encounter.EncounterTracker.TYPE, Rifts.Links.TYPE, Intercoms.Data.TYPE, net.lal.backrooms.rdd.RddPortals.Data.TYPE);
+                net.lal.backrooms.mill.MillPortal.Links.TYPE, net.lal.backrooms.momo.encounter.EncounterTracker.TYPE, Rifts.Links.TYPE, Intercoms.Data.TYPE, net.lal.backrooms.rdd.RddPortals.Data.TYPE, net.lal.backrooms.collective.Collective.Data.TYPE);
     }
 
     private static <T extends SavedData> void fresh(ServerLevel L, SavedDataType<T> type) {
