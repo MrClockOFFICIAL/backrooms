@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "RRR",
+  "CCC",
+  "RRR"
+ ],
+ "key": {
+  "R": "backrooms:rubber",
+  "C": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "backrooms:rdd_wire",
+  "count": 8
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "SSS",
+  "SGS",
+  "SCS"
+ ],
+ "key": {
+  "S": "minecraft:smooth_sandstone",
+  "G": "minecraft:tinted_glass",
+  "C": "backrooms:circuit_board"
+ },
+ "result": {
+  "id": "backrooms:rdd_monitor",
+  "count": 1
+ }
+}

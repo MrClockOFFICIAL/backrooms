@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=false": {
+   "model": "backrooms:block/rdd_keyboard"
+  },
+  "facing=north,on=true": {
+   "model": "backrooms:block/rdd_keyboard"
+  },
+  "facing=east,on=false": {
+   "model": "backrooms:block/rdd_keyboard",
+   "y": 90
+  },
+  "facing=east,on=true": {
+   "model": "backrooms:block/rdd_keyboard",
+   "y": 90
+  },
+  "facing=south,on=false": {
+   "model": "backrooms:block/rdd_keyboard",
+   "y": 180
+  },
+  "facing=south,on=true": {
+   "model": "backrooms:block/rdd_keyboard",
+   "y": 180
+  },
+  "facing=west,on=false": {
+   "model": "backrooms:block/rdd_keyboard",
+   "y": 270
+  },
+  "facing=west,on=true": {
+   "model": "backrooms:block/rdd_keyboard",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "DID",
+  "SKS"
+ ],
+ "key": {
+  "D": "minecraft:black_dye",
+  "I": "minecraft:iron_nugget",
+  "S": "minecraft:string",
+  "K": "minecraft:dried_kelp"
+ },
+ "result": {
+  "id": "backrooms:blank_cassette",
+  "count": 2
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "BBB",
+  "SCS"
+ ],
+ "key": {
+  "B": "minecraft:stone_button",
+  "S": "minecraft:smooth_sandstone_slab",
+  "C": "backrooms:circuit_board"
+ },
+ "result": {
+  "id": "backrooms:rdd_keyboard",
+  "count": 1
+ }
+}

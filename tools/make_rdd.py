@@ -4,6 +4,9 @@ riveted steel and amber; precision white and blue), the animated rift (glimpses 
 the research pieces, item art, recipes, loot tables and names.
 
     python3 tools/make_rdd.py
+
+Run tools/make_rdd_install.py after it: that replaces the computer parts' models (now tower cases) and the rift's frames
+(now a yellow glitch), and drops the old cable's recipes.
 """
 import json
 import math

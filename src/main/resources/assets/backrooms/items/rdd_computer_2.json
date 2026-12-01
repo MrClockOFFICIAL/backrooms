@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "backrooms:item/rdd_computer_2"
+  "model": "backrooms:block/rdd_computer_2"
  }
 }

@@ -132,7 +132,7 @@ public class DesktopScreen extends Screen {
         return null;
     }
 
-    void open(String app) {
+    public void open(String app) {
         Win w = find(app);
         if (w == null) {
             int[] size = switch (app) {

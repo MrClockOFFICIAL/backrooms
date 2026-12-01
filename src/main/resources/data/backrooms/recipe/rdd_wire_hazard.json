@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "WWW",
+  "WDW",
+  "WWW"
+ ],
+ "key": {
+  "W": "backrooms:rdd_wire",
+  "D": "minecraft:yellow_dye"
+ },
+ "result": {
+  "id": "backrooms:rdd_wire_hazard",
+  "count": 8
+ }
+}
