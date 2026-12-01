@@ -41,6 +41,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.BackroomsGenerator.legacyPlanner = true;   // these check the alpha Level 0 layout
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.Level0Basement.never = true;                 // poolrooms go where a basement would
         MomoConfig.get().spawnChance = 0;

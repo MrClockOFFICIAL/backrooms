@@ -50,6 +50,7 @@ public class RddClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.BackroomsGenerator.legacyPlanner = false;
         Level0Dimension.paused = true;
         net.lal.backrooms.client.MomoJumpscare.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;

@@ -19,7 +19,7 @@ in them:
 | Momo (entity) | `backrooms:momo` (spawn egg `backrooms:momo_spawn_egg`) |
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-1.15.02.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-beta-1.0.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Releases come in two stages. Everything up to Alpha 1.15.02 was the **alpha** (released then as plain
@@ -30,6 +30,7 @@ counts up from it (Beta 1.0.01, Beta 1.0.02, ...). The jar is named
 
 | Version | What changed |
 |---|---|
+| Beta 1.0 | The first beta. **Smooth arches**: Level 0's wallpaper arches and the poolrooms' tunnel vaults are true curves now instead of stair-stepped blocks. **A new Level 0**: twelve floors stacked in every section, built near you as you go, made of zones chosen by weight (offices 40, large open rooms 20, corridors 20, atriums and multi-floor spaces 10, unusual spaces 10: storage, furniture piles, sunken holes, colonnades, laboratories and, about one zone in a hundred, an indoor garage street), with doorways (some round-topped, now and then a big arch) between every zone and fixed doorways to the neighbouring sections on every floor, so nothing is ever shut off. Stairwells join each floor to the next; atriums with balconies and sheer drops with no railing run two to six floors high. Areas you've already explored stay as they were. **The Reality Displacement Device**: build your own way into the backrooms in three tiers (rudimentary, intermediate, advanced), each part crafted separately, after researching its schematic in a research computer; schematics, reports and Reality Fragments are found in abandoned labs in Level 0, research sites in the Fisher Mill and a classified facility in the Potholes. It works in the overworld and Level 0 only, at the 1:12 scale, any player can use any machine or rift, and it replaces the electromagnetic block's recipe (rifts already made still work) |
 | Alpha 1.15.02 | Momo is four times rarer in Level 0: about every 15 minutes instead of every 4 (her false sightings are rarer by the same amount). The Fisher Mill, its basements and her den are unchanged, and so is what she does once she's there |
 | Alpha 1.15.01 | The intercom's broadcast is the same for everyone: come into Level 0 mid-song (or come back in) and it picks up at the point the broadcast is at, instead of starting the song over |
 | Alpha 1.15 | **Intercom speakers** in Level 0, about ten to a section, high on the walls, all on one line like a building's PA: they play four tracks (All That Follows Is True, Furnished Dead End, Old Home Not Yet Built, Still Life) in random order, a chime before each and 20 seconds to a minute of quiet between. You can hear it anywhere in Level 0: clear near a speaker, quieter the further you get, down to a whisper. In the Parking Lot, heat spikes and fog come **20 times rarer**, blackouts **5 times rarer**. The flashlight lights a pool just ahead of you, fading along the beam, instead of a bright spot wherever the crosshair lands. The deep poolrooms: more walled-off halls (walls between the piers of the bright halls, the round-pillar halls and the waterpark, with doorways), no more window tiles anywhere, and no more wall fittings floating in mid-air (they're only put on walls that stay walls) |
@@ -1234,7 +1235,10 @@ You can hear it anywhere in Level 0. Right by a speaker it's clear; the further 
 
 ## Rifts: the way in
 
-There's a natural way into the backrooms now. Craft an **Electromagnetic Sensitive Block**:
+*(Beta 1.0: the Electromagnetic Sensitive Block can't be crafted any more; the Reality Displacement Device below replaces
+it. Rifts already opened with it, and blocks already made, still work as described here.)*
+
+There's a natural way into the backrooms. An **Electromagnetic Sensitive Block** was crafted like this:
 
 ```
 I C I      I = iron ingot     C = copper ingot
@@ -1245,6 +1249,88 @@ I C I
 Set it down where there's room above it, and give it a redstone signal (a lever, a button, a block of redstone beside it). It shorts out with a crackle and is gone, and where it stood there's a **rift**: a thin, jagged crack in the world, three blocks tall, glowing light blue, humming. (It faces you: the crack runs across the way you were looking when you placed the block. If there isn't room for three blocks of it, the block just fizzles.)
 
 Step into it. From the overworld (or anywhere outside the backrooms) you come out in **Level 0**, and **one block in the backrooms is twelve blocks out here**: a rift opened at x 1200, z 1200 comes out near x 100, z 100. A rift opens on that side too, behind you, and the two are joined: step back in and you're home. Build one inside the backrooms (any level) and it leads back out to the overworld at **twelve times** the distance. The scale is for rifts only: every other way in and out works as before.
+
+## The new Level 0 (Beta 1.0)
+
+Every new section of Level 0 is **twelve floors** high (floor to floor 8 blocks), and only the floors near you are built:
+the one you're on and the ones just above and below, and the next section along when you get near its edge. Through a
+rift, you arrive on the floor that matches how high you were in the overworld (bedrock to sky, split into twelve bands).
+
+Each floor is split into **zones** of very different sizes, and each zone is a kind of space picked by weight, held back
+next to a zone of the same kind (so the same thing doesn't repeat side by side), and steered toward the weights over the
+whole floor. The weights are in `config/backrooms_level0.json`:
+
+| Kind | Weight | What it is |
+|---|---|---|
+| Offices | 40 | The classic: rooms off corridors, columns, half-height partitions with a wooden cap |
+| Large open rooms | 20 | Wide carpeted halls with pillars, lights in a grid, now and then a partial wall |
+| Corridors | 20 | L, T and X junctions, branches, dead ends, widths that change; some have pitfalls |
+| Atriums and multi-floor spaces | 10 | Two to six floors high: some with balconies and railings round a void, some a sheer drop you can fall down |
+| Unusual spaces | 10 | Storage and maintenance rooms with shelving, furniture piles, floors full of sunken holes, colonnades of arched windows, abandoned **laboratories** (research for the device, below) and, about one zone in a hundred, an **indoor garage street** |
+
+Zones are joined by doorways (one to three on every shared wall; some round-topped and two wide, now and then a big round
+arch four wide, now and then a wide opening). Every floor has fixed doorways on each edge that the neighbouring section
+works out the same way, and a final pass makes sure every open space can be walked to: anything left cut off gets a passage
+knocked through. **Stairwells** climb from each floor to the next (one or two per floor), with a railing round the hole at
+the top. A tall space through several floors is built all at once, so you never look up into nothing.
+
+Everything else Level 0 had is still there on the new floors: stairwells down to the Parking Lot, crawl holes to the Fisher
+Mill, supply boxes, stray furniture, camps, flickering wallpaper, the intercoms, basements and pitfalls on the bottom floor.
+Sections you'd already explored before Beta 1.0 stay exactly as they were; the new ones line up with them.
+
+## The Reality Displacement Device (Beta 1.0)
+
+A machine you build to tear your own rift into Level 0 (or, built in Level 0, back out). Three tiers:
+
+| | Rudimentary | Intermediate | Advanced |
+|---|---|---|---|
+| Looks | Scrap copper, hand-wound coils, a green-screen CRT | Riveted steel, hazard stripes, amber CRTs | Precision white, glowing blue cores, a blue diagnostic display |
+| Activation | 45 s | 30 s | 15 s |
+| Rift lasts | 90 s | 180 s | 600 s |
+| Malfunctions | often (1 in 4) | sometimes (1 in 12) | never |
+| Generator burns | coal, charcoal | + coal blocks, lava | + Almond Water |
+
+**Building it.** A frame standing upright, **7 wide and 9 tall**, of frame casing round a **5 x 7 opening** you can walk
+through: a **displacement coil** in each corner and the **reality core** in the middle of the top bar. A **power regulator**
+touching the frame; a **control assembly** and the **computer interface** within 4 blocks of it; a **generator** joined to the
+regulator by **insulated cable** (or right beside it). Use the computer: it checks the build and tells you exactly what's
+missing or in the way and where. The machine runs at the tier of its weakest part, so you upgrade it by swapping parts;
+parts two generations apart won't work together.
+
+**Running it.** Fuel the generator by hand (crouch to put in a stack). On the computer's screen (green terminal, amber CRT
+or blue display, by tier): power, stability, coil synchronisation, heat, destination, progress, the rift's time left, the
+experiment log, **Activate** and **Emergency Stop**. Activation goes through five stages: initialisation, coil
+synchronisation (sparks at the coils), dimensional instability (the opening shimmers yellow, lights and redstone nearby
+spark), rift formation, and then the **rift**: a warped, yellow-tinted sheet showing flickering, scanlined glimpses of the
+other side. Walk through.
+
+**Where it leads.** It only works in the **overworld** and **Level 0** (anywhere else: "Dimensional displacement unavailable.
+Current environment is incompatible."). From the overworld, the far end opens in Level 0 at **x / 12, z / 12** (on the floor
+for the machine's height); from Level 0, in the overworld at **x 12, z 12**. Every rift is its own pair, saved with the
+world: anyone can use any rift, either way, until it closes, and closing one leaves the others alone. (Lower tiers can be
+set to land somewhere other than Level 0 later: `destinations` in `config/backrooms_rdd.json`, all Level 0 for now.)
+
+**When it goes wrong** (rudimentary and intermediate only): power failure, coil synchronisation failure, core instability,
+the rift collapsing early, or dimensional interference (the room goes dark for a moment). A failing machine can **shock**
+whoever's right by the frame: it hurts, and never kills at full health. Rudimentary coils, regulator and core **wear** with
+use and can **burn out**; a burnt-out part stops the machine until you mend it (an iron ingot, used on it). Machines **heat
+up** as they run and shut down at 100%. Nothing is ever destroyed or taken from you.
+
+**Upgrade modules** (two per machine, fitted by using them on the computer): activation speed, rift duration, power
+efficiency, reliability.
+
+**Research.** You can't craft a tier's parts (or its materials) until you've researched it: use its **schematic** on a
+**research computer** and stay close while it reads (tier 2 needs tier 1, and so on). Schematics, lab reports and
+experiment logs lie on **lab benches**, and **terminals** are still logged in:
+- tier 1 in the **abandoned laboratories** of Level 0 (two benches, a terminal and a research computer in each);
+- tier 2 at **research sites** in the Fisher Mill's control rooms and offices;
+- tier 3 in the **classified facility** inside some of the Potholes' hollow obelisks, with **containment units** holding the
+  **Reality Fragments** the advanced parts need.
+
+**Materials** (all crafted, except Reality Fragments): Reinforced Alloy (iron + copper), Circuit Board (copper, redstone,
+gold, green dye), Rubber (dried kelp + slime), Advanced Circuit (circuit boards, gold, quartz, glowstone, diamond), Anomalous
+Alloy (reinforced alloy, an amethyst block, an ender pearl). Every part has its own recipe (the recipe book shows them);
+all the numbers are in `config/backrooms_rdd.json`.
 
 ## Flickering wallpaper
 

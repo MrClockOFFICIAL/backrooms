@@ -45,6 +45,7 @@ public class MomoClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.BackroomsGenerator.legacyPlanner = true;   // these check the alpha Level 0 layout
         net.lal.backrooms.sanity.Sanity.paused = true;
         // an old config file left in the run directory must have been replaced by the new defaults
         check(MomoConfig.get().configVersion == MomoConfig.CURRENT_VERSION && MomoConfig.get().spawnChance == 0.4

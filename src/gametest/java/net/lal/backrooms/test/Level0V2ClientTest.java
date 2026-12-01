@@ -36,6 +36,7 @@ public class Level0V2ClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.BackroomsGenerator.legacyPlanner = false;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.client.MomoJumpscare.paused = true;
         MomoConfig.get().spawnChance = 0;
