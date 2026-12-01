@@ -829,6 +829,10 @@ public final class PoolroomsGenerator {
             for (int z = 3; z < SIZE - 3; z++) {
                 if (P.dWater[x][z] == Integer.MIN_VALUE || P.water[x][z] != P.walkway || P.floorTop[x][z] >= P.walkway) continue;
                 if (P.reserved[x][z] || r.nextInt(6) != 0) continue;
+                boolean pool = true;                            // only over the middle of a dark pool, so the water lands in it
+                for (int dx = -2; dx <= 2 && pool; dx++)
+                    for (int dz = -2; dz <= 2 && pool; dz++) pool = P.dWater[x + dx][z + dz] != Integer.MIN_VALUE;
+                if (!pool) continue;
                 final int fx = x, fz = z;
                 if (P.carves.stream().anyMatch(cv -> cv.length == 5 && Math.abs(cv[0] - fx) + Math.abs(cv[1] - fz) < 12)) continue;
                 P.carves.add(new int[]{x, z, P.dAir[x][z] + 1, P.floorTop[x][z], 1});
