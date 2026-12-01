@@ -419,14 +419,20 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             // the poolrooms) and keep away, and it gives up the chase and doesn't pick it back up
             {
                 server.runOnServer(s -> { player(s).setHealth(20); player(s).removeAllEffects(); });
-                BacteriaEntity b = server.computeOnServer(s -> BacteriaSpawner.spawnFor(lvl(s), player(s), BacteriaVariant.COMMON));
-                check(b != null, "The Bacteria found no place to spawn for the escape");
+                BacteriaEntity b = null;
                 int seen = 0;
-                for (int t = 0; t < 1200 && seen == 0; t++) {
-                    ctx.waitTick();
-                    if (server.computeOnServer(s -> b.getSensing().hasLineOfSight(player(s)) && b.distanceTo(player(s)) < 14)) seen = t;
+                for (int attempt = 0; attempt < 3 && seen == 0; attempt++) {         // (some spawn spots never get a line of sight)
+                    if (b != null) { BacteriaEntity old = b; server.runOnServer(s -> old.discard()); }
+                    BacteriaEntity nb = server.computeOnServer(s -> BacteriaSpawner.spawnFor(lvl(s), player(s), BacteriaVariant.COMMON));
+                    check(nb != null, "The Bacteria found no place to spawn for the escape");
+                    b = nb;
+                    for (int t = 1; t < 1200 && seen == 0; t++) {
+                        ctx.waitTick();
+                        if (server.computeOnServer(s -> nb.getSensing().hasLineOfSight(player(s)) && nb.distanceTo(player(s)) < 14)) seen = t;
+                    }
                 }
                 check(seen > 0, "it never caught sight of the player");
+                final BacteriaEntity bEsc = b;
                 int[] away = server.computeOnServer(s -> openSpot(lvl(s), at, pw, 20, RandomSource.create(11), false));
                 check(away != null, "nowhere to run to");
                 net.lal.backrooms.sanity.Sanity.paused = true;                  // (sanity isn't what this is about)
@@ -436,16 +442,16 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 int lostAfter = -1;
                 for (int t = 0; t < 600 && lostAfter < 0; t++) {
                     ctx.waitTick();
-                    if (!server.computeOnServer(s -> b.chasing()) && b.chasesLost > 0) lostAfter = t;
+                    if (!server.computeOnServer(s -> bEsc.chasing()) && bEsc.chasesLost > 0) lostAfter = t;
                 }
-                double gap = server.computeOnServer(s -> (double) b.distanceTo(player(s)));
-                if (lostAfter < 0) server.runOnServer(s -> System.out.println("[pool-test] escape failed: sees " + b.getSensing().hasLineOfSight(player(s))
-                        + ", gap " + b.distanceTo(player(s)) + ", target " + b.getTarget() + ", alive " + b.isAlive() + " at " + b.position() + ", player at " + player(s).position()));
+                double gap = server.computeOnServer(s -> (double) bEsc.distanceTo(player(s)));
+                if (lostAfter < 0) server.runOnServer(s -> System.out.println("[pool-test] escape failed: sees " + bEsc.getSensing().hasLineOfSight(player(s))
+                        + ", gap " + bEsc.distanceTo(player(s)) + ", target " + bEsc.getTarget() + ", alive " + bEsc.isAlive() + " at " + bEsc.position() + ", player at " + player(s).position()));
                 check(lostAfter > 40, "it gave up too soon (or never): " + lostAfter);
                 boolean again = false;
                 for (int t = 0; t < 300; t++) {
                     ctx.waitTick();
-                    again |= server.computeOnServer(s -> b.isAlive() && b.chasing());
+                    again |= server.computeOnServer(s -> bEsc.isAlive() && bEsc.chasing());
                 }
                 System.out.printf(Locale.ROOT, "[pool-test] escape: out of its sight %.1f blocks away, The Bacteria gave the chase up after %d ticks (%.1f s), and didn't take it up again: %s%n",
                         gap, lostAfter, lostAfter / 20.0, !again);
@@ -454,7 +460,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                         + " (" + (player(s).getLastDamageSource() == null ? "" : player(s).getLastDamageSource().getMsgId()) + "), in water " + player(s).isInWater() + " air " + player(s).getAirSupply()));
                 check(server.computeOnServer(s -> player(s).getHealth()) >= hpAway, "it hurt the player after losing them");
                 net.lal.backrooms.sanity.Sanity.paused = false;
-                server.runOnServer(s -> b.discard());
+                server.runOnServer(s -> bEsc.discard());
             }
         }
     }
