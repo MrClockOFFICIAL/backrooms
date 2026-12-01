@@ -277,6 +277,11 @@ public class RddClientTest implements FabricClientGameTest {
             ctx.waitTicks(30);
             check(server.computeOnServer(s -> m1.apply(s).stage()) == 0 && !server.computeOnServer(s -> m1.apply(s).on()), "switched off, it kept going");
             snap(ctx, sp, "ring_powered_down");
+            // and on again, at full power with the field matched: its rift opens again (the next machine's makes two)
+            server.runOnServer(s -> { gen(s.overworld(), o1).charge(30000); m1.apply(s).command(player(s), "set", "power", 100); m1.apply(s).command(player(s), "set", "field", 100);
+                m1.apply(s).command(player(s), "set", "on", 1); });
+            for (int i = 0; i < 120 && server.computeOnServer(s -> m1.apply(s).stage()) != RddController.OPEN; i++) ctx.waitTicks(5);
+            check(server.computeOnServer(s -> m1.apply(s).stage()) == RddController.OPEN, "switched back on at full power, it didn't open again");
 
             // ---- 5. a second machine at negative coordinates (tier 2, with a module): its own, separate pair
             BlockPos o2 = new BlockPos(-1200, 100, -600);
