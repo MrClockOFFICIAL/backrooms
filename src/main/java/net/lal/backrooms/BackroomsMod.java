@@ -510,6 +510,12 @@ public final class BackroomsMod implements ModInitializer {
         Intercoms.init();
         net.lal.backrooms.level0.L0Blocks.init();
         net.lal.backrooms.rdd.Rdd.init();
+        net.lal.backrooms.rdd.Cameras.init();
+        // Momo's mind: her config, what's sent to one player's eyes, and the director of what happens to them
+        net.lal.backrooms.momo.mind.MindConfig.load();
+        net.lal.backrooms.momo.mind.Perception.init();
+        net.lal.backrooms.momo.mind.Director.init();
+        net.lal.backrooms.momo.mind.MomoDebug.init();
         net.lal.backrooms.collective.Collective.init();
         ServerTickEvents.END_SERVER_TICK.register(Intercoms::tick);
         Noclip.init();
@@ -544,6 +550,10 @@ public final class BackroomsMod implements ModInitializer {
             BacteriaSpawner.clear();
             net.lal.backrooms.cassette.Broadcasts.clear();
             net.lal.backrooms.cassette.TapeNet.clear();
+            net.lal.backrooms.momo.mind.Director.clear();
+            net.lal.backrooms.momo.mind.Deception.clear();
+            net.lal.backrooms.momo.mind.MomoDebug.clear();
+            net.lal.backrooms.rdd.Cameras.clear();
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
             MomoCommands.register(dispatcher);
@@ -632,6 +642,7 @@ public final class BackroomsMod implements ModInitializer {
             output.accept(net.lal.backrooms.cassette.Cassettes.BLANK);
             output.accept(net.lal.backrooms.cassette.Cassettes.WALKMAN);
             output.accept(net.lal.backrooms.cassette.Cassettes.BOOMBOX);
+            output.accept(net.lal.backrooms.rdd.Cameras.RADIO);
             for (int t = 0; t < net.lal.backrooms.Intercoms.TRACKS.length; t++)
                 if (net.lal.backrooms.Intercoms.WEIGHT[t] > 0) output.accept(net.lal.backrooms.cassette.Cassettes.songTape(t));
             for (int t = 0; t < net.lal.backrooms.cassette.Cassettes.tapeOnlyCount(); t++) output.accept(net.lal.backrooms.cassette.Cassettes.tapeOnly(t));

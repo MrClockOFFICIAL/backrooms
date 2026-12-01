@@ -773,6 +773,9 @@ public class RddController extends BlockEntity {
         t.putString("burnMsg", burnMsg);
         t.putInt("activationSeconds", activationTicks() / 20);
         t.putInt("riftSeconds", riftTicks() / 20);
+        ListTag cams = new ListTag();
+        for (BlockPos q : Cameras.near(level, worldPosition)) cams.add(net.minecraft.nbt.LongTag.valueOf(q.asLong()));
+        t.put("cameras", cams);
         return t;
     }
 
@@ -782,7 +785,9 @@ public class RddController extends BlockEntity {
     }
 
     void send(ServerPlayer p, boolean openScreen) {
-        ServerPlayNetworking.send(p, new Rdd.Status(snapshot(openScreen)));
+        CompoundTag t = snapshot(openScreen);
+        net.lal.backrooms.momo.mind.Director.decorateSnapshot(p, t);           // what this player's screen shows that isn't so
+        ServerPlayNetworking.send(p, new Rdd.Status(t));
     }
 
     // ---------------------------------------------------------------- saving

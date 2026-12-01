@@ -39,18 +39,25 @@ public class StalkingBehavior implements MomoBehavior {
         double dist = momo.distanceTo(target);
 
         if (momo.trailDistance > 0) return trail(momo, target, t, dist);
+        if (momo.tactic != null) {
+            MomoState s = net.lal.backrooms.momo.mind.Tactics.tick(momo, target);
+            if (s != null) return s;
+        }
         if (momo.isObservedNow()) {
             // caught: freeze and stare back
             momo.getNavigation().stop();
             momo.setFrozen(true);
             momo.getLookControl().setLookAt(target, 30, 30);
             if (momo.memory.observedTicks > momo.visibleLimit) {
-                if (EncounterProgression.huntWhenStaredDown(momo.record(), r)) {
-                    momo.outcome = "stared_down_hunted";
-                    return MomoState.HUNTING;
+                // stared down: the deception engine decides (she won't always just vanish)
+                boolean mayHunt = EncounterProgression.huntWhenStaredDown(momo.record(), r);
+                momo.personality().nudge(r, net.lal.backrooms.momo.mind.Personality.Disposition.DECEPTIVE, net.lal.backrooms.momo.mind.Personality.Disposition.DETACHED);
+                var c = net.lal.backrooms.momo.mind.Deception.decide(net.lal.backrooms.momo.mind.Deception.Moment.STARED_DOWN, momo, target, mayHunt);
+                switch (c) {
+                    case HUNT -> { momo.outcome = "stared_down_hunted"; return MomoState.HUNTING; }
+                    case VANISH -> { momo.outcome = "seen_stalking"; return MomoState.VANISHING; }
+                    default -> { momo.memory.observedTicks = 0; net.lal.backrooms.momo.mind.Tactics.start(momo, target, c); return MomoState.STALKING; }
                 }
-                momo.outcome = "seen_stalking";
-                return MomoState.VANISHING;
             }
             return MomoState.STALKING;
         }
@@ -74,7 +81,15 @@ public class StalkingBehavior implements MomoBehavior {
         Vec3 anchor = momo.memory.lastKnownPlayerPos != null ? momo.memory.lastKnownPlayerPos : target.position();
         boolean arrived = momo.lurkTarget != null && momo.blockPosition().distManhattan(momo.lurkTarget) <= 2;
         if (momo.lurkTarget == null || arrived || momo.getNavigation().isDone()) {
-            if (arrived && momo.lurkWait <= 0) momo.lurkWait = 20 + r.nextInt(80);   // pause at the corner
+            if (arrived && momo.lurkWait <= 0) {
+                momo.lurkWait = 20 + r.nextInt(80);   // pause at the corner
+                // and sometimes, there, watch something other than you
+                var c = net.lal.backrooms.momo.mind.Deception.decide(net.lal.backrooms.momo.mind.Deception.Moment.IDLE, momo, target, false);
+                if (c == net.lal.backrooms.momo.mind.Tactic.WATCH_ELSE || c == net.lal.backrooms.momo.mind.Tactic.TURN_AWAY) {
+                    net.lal.backrooms.momo.mind.Tactics.start(momo, target, c);
+                    return MomoState.STALKING;
+                }
+            }
             if (momo.lurkWait > 0) {
                 momo.lurkWait -= 10;
                 momo.getLookControl().setLookAt(anchor.x, anchor.y + 1.5, anchor.z);
