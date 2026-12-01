@@ -39,13 +39,13 @@ public final class Intercoms {
 
     /** The tracks, and how long each is (in ticks). */
     public static final String[] TRACKS = {"all_that_follows_is_true", "furnished_dead_end", "old_home_not_yet_built", "still_life",
-            "sealed_away", "furniture_lament", "pipes"};
-    public static final int[] LENGTH = {4240, 2575, 6645, 3153, 2795, 5168, 3625};
+            "sealed_away", "furniture_lament", "pipes", "childishly_fresh_eyes", "heavenly_windows", "into_each_others_eyes"};
+    public static final int[] LENGTH = {4240, 2575, 6645, 3153, 2795, 5168, 3625, 3566, 4011, 5519};
     /**
      * How likely each is to be picked next. Furnished Dead End is out for now (kept, but never played); Pipes is rare: 1 pick in 30
-     * (5 against 29 for each of the other five).
+     * (8 against 29 for each of the other eight).
      */
-    public static final int[] WEIGHT = {29, 0, 29, 29, 29, 29, 5};
+    public static final int[] WEIGHT = {29, 0, 29, 29, 29, 29, 8, 29, 29, 29};
     public static final SoundEvent[] MUSIC = new SoundEvent[TRACKS.length];
     public static final SoundEvent CHIME;
 
