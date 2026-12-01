@@ -314,6 +314,9 @@ public class RddController extends BlockEntity {
         addLog(Component.translatable(w >= 3 ? "rdd.backrooms.log.burnt" : "rdd.backrooms.log.worn", st.getBlock().getName()).getString());
     }
 
+    /** How many shocks have been given (tests). */
+    public static int shocks;
+
     /** A jolt to anyone right by the frame: it hurts, and never kills at full health. */
     void shock(ServerLevel s) {
         if (frame == null) return;
@@ -323,6 +326,7 @@ public class RddController extends BlockEntity {
             if (p.isCreative() || p.isSpectator()) continue;
             float dmg = Math.min(4f + tier, p.getHealth() - 1f);
             if (dmg > 0) p.hurtServer(s, s.damageSources().lightningBolt(), dmg);
+            shocks++;
             s.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX(), p.getY() + 1, p.getZ(), 20, 0.3, 0.6, 0.3, 0.2);
             p.sendOverlayMessage(Component.translatable("rdd.backrooms.shocked"));
         }
