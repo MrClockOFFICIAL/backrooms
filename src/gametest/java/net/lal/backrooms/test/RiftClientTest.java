@@ -208,6 +208,26 @@ public class RiftClientTest implements FabricClientGameTest {
             check(server.computeOnServer(s -> player(s).level().dimension() == BackroomsDims.FISHER_MILL), "the crawl hole didn't lead into the Fisher Mill");
             check(server.computeOnServer(s -> net.lal.backrooms.fisher_mill.FisherMillPortal.Links.get(s).count()) == millsBefore + 1, "no mill was built for the hole");
             shot(ctx, sp, "crawl_hole_arrived_mill");
+            // the mill is dark: away from its few bulbs and lamps you see next to nothing
+            check(server.computeOnServer(s -> {
+                ServerPlayer pl = player(s);
+                ServerLevel M = (ServerLevel) pl.level();
+                BlockPos b = pl.blockPosition();
+                for (int dx = 24; dx < 60; dx++) {
+                    BlockPos q = b.offset(dx, 0, 0);
+                    if (M.getBlockState(q).isAir() && M.getBlockState(q.above()).isAir() && !M.getBlockState(q.below()).isAir()
+                            && M.getBlockState(q.offset(6, 1, 0)).isAir()) {
+                        pl.teleportTo(M, q.getX() + 0.5, q.getY(), q.getZ() + 0.5, java.util.Set.of(), -90, 0, false);
+                        return true;
+                    }
+                }
+                return false;
+            }), "nowhere open in the mill to stand");
+            ctx.waitTicks(60);
+            java.nio.file.Path dark = ctx.takeScreenshot(TestScreenshotOptions.of("fisher_mill_dark").withSize(W, H).disableCounterPrefix().withDestinationDir(Path.of("screenshots/rift")));
+            double luma = meanLuma(dark);
+            System.out.printf(Locale.ROOT, "[rift-test] the Fisher Mill's mean brightness away from the bulbs: %.1f / 255%n", luma);
+            check(luma < 30, "the Fisher Mill isn't dark: mean brightness " + luma);
 
             // ---- 4b. out in the world: a flickering wall in a mineshaft, and slipping through when buried in sand
             final int MX = 2400, MZ = 2400, MY = 30;
@@ -295,6 +315,24 @@ public class RiftClientTest implements FabricClientGameTest {
             check(server.computeOnServer(s -> BackroomsTiles.get(s.getLevel(BackroomsDims.LEVEL0)).count() >= 1), "Level 0 wasn't rebuilt");
             shot(ctx, sp, "after_reset_level0");
             System.out.println("[rift-test] all done");
+        }
+    }
+
+    /** Mean brightness (0-255) of the middle of a screenshot, above the hotbar. */
+    private static double meanLuma(java.nio.file.Path png) {
+        try {
+            java.awt.image.BufferedImage img = javax.imageio.ImageIO.read(png.toFile());
+            double sum = 0;
+            int n = 0;
+            for (int y = img.getHeight() / 10; y < img.getHeight() * 7 / 10; y += 2)
+                for (int x = img.getWidth() / 10; x < img.getWidth() * 9 / 10; x += 2) {
+                    int rgb = img.getRGB(x, y);
+                    sum += 0.299 * ((rgb >> 16) & 255) + 0.587 * ((rgb >> 8) & 255) + 0.114 * (rgb & 255);
+                    n++;
+                }
+            return sum / n;
+        } catch (java.io.IOException e) {
+            throw new AssertionError("couldn't read " + png, e);
         }
     }
 

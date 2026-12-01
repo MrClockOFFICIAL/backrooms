@@ -296,7 +296,7 @@ public class FisherMillClientTest implements FabricClientGameTest {
                 check(server.computeOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.door(lvl(s), a.door()).size()) == 6, "a door isn't 2 x 3");
                 check(server.computeOnServer(s -> lvl(s).getBlockState(a.door().above(3)).is(BackroomsMod.DOOR_RAIL)), "no rail over a door");
                 int fibres = server.computeOnServer(s -> count(lvl(s), a.min(), a.max(), BackroomsMod.ASBESTOS_AIR));
-                check(a.asbestos() == (fibres > 20), "asbestos air where it shouldn't be, or none where it should");
+                check(a.asbestos() == (fibres > 20), "asbestos air where it shouldn't be, or none where it should: asbestos " + a.asbestos() + ", " + fibres + " fibres in " + a.min() + " to " + a.max());
                 boolean tape = server.computeOnServer(s -> lvl(s).getBlockState(a.door().relative(a.facing())).is(BackroomsMod.FALLEN_TAPE));
                 check(a.asbestos() == tape, "fallen tape doesn't match the asbestos areas");
                 String msg = server.computeOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.slide(lvl(s), a.door()));
