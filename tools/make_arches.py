@@ -21,24 +21,24 @@ MATERIALS = [("level0_wallpaper", "level0_wallpaper"), ("level0_wallpaper_dots",
 NAMES = {"ROUND": "Round Arch", "CORNER": "Arch Corner", "BASE": "Large Arch Base", "HAUNCH": "Large Arch Haunch", "TOP": "Large Arch Top"}
 
 
-def solid(shape, x, y):
+def solid(shape, x, y, grow=0.0):
     _, r, cx, lift = shape
     u, v = x + 0.5 - cx, y + 0.5 + lift
-    return u * u + v * v >= r * r
+    return u * u + v * v >= (r + grow) * (r + grow)
 
 
-def boxes(shape):
+def boxes(shape, grow=0.0):
     out, prev, start = [], None, 0
     for y in range(17):
         spans = []
         if y < 16:
             x = 0
             while x < 16:
-                if not solid(shape, x, y):
+                if not solid(shape, x, y, grow):
                     x += 1
                     continue
                 s = x
-                while x < 16 and solid(shape, x, y):
+                while x < 16 and solid(shape, x, y, grow):
                     x += 1
                 spans.append((s, x))
         if prev is not None and prev != spans:
@@ -49,13 +49,68 @@ def boxes(shape):
     return out
 
 
+def facets(shape, thick=1.8):
+    """Thin slabs laid along the true circle where it crosses this block, each tilted to the curve: the smooth face
+    of the arch. Behind them, the stepped boxes are cut back a little so no step pokes through."""
+    import math
+    _, r, cx, lift = shape
+    cy = -lift
+    pts = []
+    n = 160
+    for k in range(n + 1):
+        a = math.pi * k / n * 2
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        if -0.01 <= x <= 16.01 and -0.01 <= y <= 16.01:
+            pts.append((x, y, k))
+    runs, cur = [], []
+    for p in pts:
+        if cur and p[2] != cur[-1][2] + 1:
+            runs.append(cur)
+            cur = []
+        cur.append(p)
+    if cur:
+        runs.append(cur)
+    els = []
+    for run in runs:
+        if len(run) < 2:
+            continue
+        step = max(1, len(run) // 6)                                           # about six facets a block
+        poly = run[::step]
+        if poly[-1] != run[-1]:
+            poly.append(run[-1])
+        for (x0, y0, _), (x1, y1, _) in zip(poly, poly[1:]):
+            L = math.hypot(x1 - x0, y1 - y0)
+            if L < 0.2:
+                continue
+            mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+            ang = math.degrees(math.atan2(y1 - y0, x1 - x0))
+            ux, uy = -math.sin(math.radians(ang)), math.cos(math.radians(ang))      # the slab's thickness goes this way
+            if ux * (mx - cx) + uy * (my - cy) < 0:
+                ang += 180
+            ang = (ang + 180) % 360 - 180
+            if ang > 90:
+                ang -= 180
+                flip = True
+            elif ang < -90:
+                ang += 180
+                flip = True
+            else:
+                flip = False
+            y_lo, y_hi = (my - thick, my) if flip else (my, my + thick)
+            f = {"texture": "#all"}
+            els.append({"from": [round(mx - L / 2 - 0.25, 3), round(y_lo, 3), 0], "to": [round(mx + L / 2 + 0.25, 3), round(y_hi, 3), 16],
+                        "rotation": {"axis": "z", "angle": round(ang, 3), "origin": [round(mx, 3), round(my, 3), 8]},
+                        "faces": {"north": dict(f, cullface="north"), "south": dict(f, cullface="south"), "up": f, "down": f}})
+    return els
+
+
 def suffix(name):
     return "arch" if name == "ROUND" else "arch_" + name.lower()
 
 
 def model(tex, shape):
     els = []
-    for x0, y0, x1, y1 in boxes(shape):
+    for x0, y0, x1, y1 in boxes(shape, grow=1.2):
         f = lambda: {"texture": "#all"}
         els.append({"from": [x0, y0, 0], "to": [x1, y1, 16], "faces": {
             "north": dict(f(), cullface="north"), "south": dict(f(), cullface="south"),
@@ -63,6 +118,7 @@ def model(tex, shape):
             "west": dict(f(), **({"cullface": "west"} if x0 == 0 else {})),
             "up": dict(f(), **({"cullface": "up"} if y1 == 16 else {})),
             "down": dict(f(), **({"cullface": "down"} if y0 == 0 else {}))}})
+    els += facets(shape)
     return {"parent": "minecraft:block/block", "textures": {"all": f"backrooms:block/{tex}", "particle": f"backrooms:block/{tex}"},
             "elements": els}
 
@@ -84,6 +140,22 @@ for mat, tex in MATERIALS:
                                                       for f, y in (("east", 0), ("south", 90), ("west", 180), ("north", 270))}})
         w(R + f"items/{b}.json", {"model": {"type": "minecraft:model", "model": f"backrooms:block/{b}"}})
         lang["block.backrooms." + b] = f"{base_name} {NAMES[shape[0]]}"
+w(R + "lang/en_us.json", lang)
+RADII = [3.5, 2.9]
+vv = {}
+for ri, rad in enumerate(RADII):
+    for d in range(4):
+        for dy in range(4):
+            piece = ri * 16 + d * 4 + dy
+            shape = ("VAULT", rad * 16, (d + 0.5) * 16, dy * 16)
+            name = f"pr_vault_{piece}"
+            w(R + f"models/block/{name}.json", model("pool_tile", shape))
+            for f, y in (("east", 0), ("south", 90), ("west", 180), ("north", 270)):
+                vv[f"facing={f},piece={piece}"] = dict({"model": f"backrooms:block/{name}"}, **({"y": y} if y else {}))
+w(R + "blockstates/pr_vault.json", {"variants": vv})
+w(R + "items/pr_vault.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/pr_vault_1"}})
+lang["block.backrooms.pr_vault"] = "Tunnel Vault"
+names.append("pr_vault")
 w(R + "lang/en_us.json", lang)
 for t in ("wither_immune.json", "dragon_immune.json"):
     d = json.load(open(D + t))

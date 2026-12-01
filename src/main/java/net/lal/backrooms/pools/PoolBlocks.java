@@ -271,6 +271,8 @@ public final class PoolBlocks {
     public static final Block DRAIN = register("pr_drain", p -> new Drain(p, false), indestructible(MapColor.METAL, SoundType.METAL));
     public static final Block DEEP_DRAIN = register("pr_deep_drain", p -> new Drain(p, true), indestructible(MapColor.COLOR_BLACK, SoundType.METAL));
     public static final Block MANHOLE = register("pr_manhole", Manhole::new, indestructible(MapColor.METAL, SoundType.METAL));
+    /** A piece of a tunnel's smooth vaulted ceiling (see VaultBlock). */
+    public static final Block VAULT = register("pr_vault", VaultBlock::new, indestructible(MapColor.SNOW, SoundType.STONE).noOcclusion());
     public static final Block SLIDE_MOUTH = register("pr_slide_mouth", SlideMouth::new, indestructible(MapColor.COLOR_YELLOW, SoundType.STONE).noOcclusion());
     public static final Block LADDER = register("pr_ladder", LadderBlock::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     // things on the floor and in the water

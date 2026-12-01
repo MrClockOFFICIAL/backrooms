@@ -746,5 +746,6 @@
  "subtitles.backrooms.intercom.furnished_dead_end": "The intercom plays: Furnished Dead End",
  "subtitles.backrooms.intercom.old_home_not_yet_built": "The intercom plays: Old Home Not Yet Built",
  "subtitles.backrooms.intercom.still_life": "The intercom plays: Still Life",
- "subtitles.backrooms.intercom.chime": "The intercom chimes"
+ "subtitles.backrooms.intercom.chime": "The intercom chimes",
+ "block.backrooms.pr_vault": "Tunnel Vault"
 }
