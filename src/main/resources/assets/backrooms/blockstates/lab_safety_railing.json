@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lab_safety_railing"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lab_safety_railing",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lab_safety_railing",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lab_safety_railing",
+   "y": 270
+  }
+ }
+}

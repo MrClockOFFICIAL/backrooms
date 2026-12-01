@@ -10,6 +10,7 @@ import com.mojang.serialization.Codec;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -53,6 +54,12 @@ public class RddController extends BlockEntity {
     final List<String> log = new ArrayList<>();
     final List<String> modules = new ArrayList<>();
     RddMultiblock.Frame frame;                   // last check (not saved)
+    /** The finished ring this machine runs (its corner and which way it stands), or null: saved, and sent to clients to draw. */
+    BlockPos ringOrigin;
+    Direction.Axis ringAxis = Direction.Axis.X;
+    /** When the current stage started (world time), for drawing the animation smoothly. */
+    long stageStart;
+    boolean outward;
 
     public RddController(BlockPos pos, BlockState state) {
         super(Rdd.CONTROLLER, pos, state);
@@ -153,6 +160,7 @@ public class RddController extends BlockEntity {
             p.sendOverlayMessage(frame.problems.get(0));
             return;
         }
+        form((ServerLevel) level, frame);
         if (heat > 90) { status = "too_hot"; return; }
         RddGenerator g = generator();
         if (g == null || g.buffer() < 200) { status = "no_power"; p.sendOverlayMessage(Component.translatable("rdd.backrooms.status.no_power")); return; }
@@ -176,7 +184,9 @@ public class RddController extends BlockEntity {
     void go(int s) {
         stage = s;
         stageTick = 0;
+        stageStart = level.getGameTime();
         stageLength = s == OPEN ? riftTicks() : stageTicks(s);
+        resync();
         // where in its stage this run's fault strikes
         faultAt = -1;
         int faultStage = switch (fault) {
@@ -202,6 +212,10 @@ public class RddController extends BlockEntity {
 
     void tick(ServerLevel s) {
         RddConfig cfg = RddConfig.get();
+        if (stage == IDLE && (s.getGameTime() + worldPosition.hashCode()) % 40 == 0) {
+            frame = RddMultiblock.check(s, worldPosition);
+            form(s, frame);
+        }
         if (stage == IDLE) {
             if (heat > 0) { heat = Math.max(0, heat - cfg.coolPerSecond / 20); if (s.getGameTime() % 20 == 0) setChanged(); }
             return;
@@ -209,7 +223,7 @@ public class RddController extends BlockEntity {
         RandomSource r = s.getRandom();
         if (frame == null || s.getGameTime() % 20 == 0) {
             frame = RddMultiblock.check(s, worldPosition);
-            if (!frame.valid) { shutdown("invalid", Component.translatable("rdd.backrooms.log.broken").getString(), false); return; }
+            if (!frame.valid) { shutdown("invalid", Component.translatable("rdd.backrooms.log.broken").getString(), false); form(s, frame); return; }
         }
         // power
         RddGenerator g = generator();
@@ -239,7 +253,7 @@ public class RddController extends BlockEntity {
         if (stage == OPEN) {
             RddPortals.Portal p = RddPortals.byId(s.getServer(), portal);
             if (p == null) { riftClosed(portal, false); return; }
-            if (s.getGameTime() % 100 == 0) s.playSound(null, frame.opening(2, 3), RddSounds.HUM, SoundSource.BLOCKS, 1.2f, 0.7f + 0.15f * tier);
+            if (s.getGameTime() % 100 == 0) s.playSound(null, frame.at(4, 4), RddSounds.HUM, SoundSource.BLOCKS, 1.2f, 0.7f + 0.15f * tier);
             return;
         }
         if (stageTick >= stageLength) {
@@ -247,7 +261,7 @@ public class RddController extends BlockEntity {
             else {
                 go(stage + 1);
                 SoundEvent sound = stage == SYNC ? RddSounds.SYNC : stage == UNSTABLE ? RddSounds.DISTORT : RddSounds.CRACKLE;
-                s.playSound(null, frame.opening(2, 3), sound, SoundSource.BLOCKS, 1.5f, 0.8f + 0.1f * tier);
+                s.playSound(null, frame.at(4, 4), sound, SoundSource.BLOCKS, 1.5f, 0.8f + 0.1f * tier);
             }
         }
         if (s.getGameTime() % 20 == 0) setChanged();
@@ -260,6 +274,7 @@ public class RddController extends BlockEntity {
         RddPortals.Portal p = RddPortals.open(s, frame, tier, ticks, worldPosition, why);
         if (p == null) { failure(why[0].getString(), false); return; }
         portal = p.id();
+        outward = p.toDim().equals("minecraft:overworld");
         go(OPEN);
         stageLength = ticks;
         status = "open";
@@ -300,7 +315,70 @@ public class RddController extends BlockEntity {
         fault = Fault.NONE;
         status = why;
         setChanged();
+        resync();
     }
+
+    /** Tells the clients nearby (the ring's look and animation). */
+    void resync() {
+        if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    /** A finished ring locks together (its blocks hide, and this draws it smooth); a broken one comes apart into blocks again. */
+    void form(ServerLevel s, RddMultiblock.Frame f) {
+        boolean whole = f != null && f.valid && f.origin != null;
+        if (whole && f.origin.equals(ringOrigin) && f.axis == ringAxis) return;
+        if (ringOrigin != null) setFormed(s, ringOrigin, ringAxis, false);
+        ringOrigin = whole ? f.origin : null;
+        if (whole) {
+            ringAxis = f.axis;
+            tier = f.tier;
+            setFormed(s, ringOrigin, ringAxis, true);
+            s.playSound(null, BlockPos.containing(f.centre()), RddSounds.BOOT, SoundSource.BLOCKS, 1f, 0.6f);
+        }
+        setChanged();
+        resync();
+    }
+
+    static void setFormed(ServerLevel s, BlockPos origin, Direction.Axis axis, boolean on) {
+        for (int i = 0; i < RddMultiblock.W; i++)
+            for (int j = 0; j < RddMultiblock.H; j++) {
+                if (!RddMultiblock.ring(i, j)) continue;
+                BlockPos q = RddMultiblock.Frame.at(origin, axis, i, j);
+                BlockState st = s.getBlockState(q);
+                if (st.hasProperty(RddBlocks.FORMED) && st.getValue(RddBlocks.FORMED) != on) s.setBlock(q, st.setValue(RddBlocks.FORMED, on), Block.UPDATE_ALL);
+            }
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (ringOrigin != null && level instanceof ServerLevel s) setFormed(s, ringOrigin, ringAxis, false);
+        if (portal >= 0 && level instanceof ServerLevel s) RddPortals.close(s.getServer(), portal);
+        super.preRemoveSideEffects(pos, state);
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveCustomOnly(registries);
+    }
+
+    // ---------------------------------------------------------------- for the renderer (client side)
+
+    public BlockPos ringOrigin() { return ringOrigin; }
+
+    public Direction.Axis ringAxis() { return ringAxis; }
+
+    public int tier() { return tier; }
+
+    public long stageStart() { return stageStart; }
+
+    public int stageLength() { return stageLength; }
+
+    public boolean outward() { return outward; }
 
     /** One of a rudimentary machine's scrap parts wears a step (at three it burns out until it's mended). */
     void wear(ServerLevel s) {
@@ -340,18 +418,19 @@ public class RddController extends BlockEntity {
         int every = switch (stage) { case INIT -> 20; case SYNC -> 8; case UNSTABLE -> 4; case FORMING -> 3; default -> 10; };
         if (t % every != 0) return;
         // the coils
-        for (int[] ij : new int[][]{{0, 0}, {6, 0}, {0, 8}, {6, 8}}) {
+        for (int[] ij : RddMultiblock.COILS) {
             BlockPos q = frame.at(ij[0], ij[1]);
             if (stage >= SYNC) s.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 2 + tier, 0.4, 0.4, 0.4, 0.05);
         }
         // the opening, warping
         if (stage >= UNSTABLE && stage < OPEN) {
             DustParticleOptions yellow = new DustParticleOptions(0xE8D27A, 1.2f);
+            List<BlockPos> op = frame.opening();
             for (int k = 0; k < 6 + 4 * (stage - UNSTABLE); k++) {
-                BlockPos q = frame.opening(r.nextInt(5), r.nextInt(7));
+                BlockPos q = op.get(r.nextInt(op.size()));
                 s.sendParticles(yellow, q.getX() + r.nextDouble(), q.getY() + r.nextDouble(), q.getZ() + r.nextDouble(), 1, 0, 0, 0, 0);
             }
-            if (r.nextInt(3) == 0) s.sendParticles(ParticleTypes.REVERSE_PORTAL, frame.centre().x, frame.centre().y + 3, frame.centre().z, 6, 1.2, 2.5, 1.2, 0.02);
+            if (r.nextInt(3) == 0) s.sendParticles(ParticleTypes.REVERSE_PORTAL, frame.centre().x, frame.centre().y, frame.centre().z, 6, 2, 2, 2, 0.02);
         }
         // the room reacting: lights and redstone nearby flicker and spark
         if (stage >= UNSTABLE && r.nextInt(2) == 0) {
@@ -373,7 +452,7 @@ public class RddController extends BlockEntity {
     void interference(ServerLevel s, RandomSource r) {
         addLog(Component.translatable("rdd.backrooms.log.interference").getString());
         Vec3 c = frame.centre();
-        s.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 3, c.z, 40, 1.5, 2.5, 1.5, 0.05);
+        s.sendParticles(ParticleTypes.END_ROD, c.x, c.y, c.z, 40, 2, 2, 2, 0.05);
         s.playSound(null, BlockPos.containing(c), RddSounds.DISTORT, SoundSource.BLOCKS, 2f, 0.5f);
         for (ServerPlayer p : s.getEntitiesOfClass(ServerPlayer.class, new AABB(c, c).inflate(16)))
             p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 60, 0, false, false));
@@ -434,7 +513,7 @@ public class RddController extends BlockEntity {
         RddPortals.Portal p = portal >= 0 && level instanceof ServerLevel s ? RddPortals.byId(s.getServer(), portal) : null;
         t.putInt("riftLeft", p == null ? 0 : p.secondsLeft(level.getGameTime()));
         String dest = level.dimension() == Level.OVERWORLD ? "Level 0" : RddPortals.allowedIn(level) ? "Overworld" : "-";
-        BlockPos c = frame.origin != null ? frame.opening(2, 0) : worldPosition;
+        BlockPos c = frame.origin != null ? frame.floor() : worldPosition;
         if (level.dimension() == Level.OVERWORLD) dest += String.format(" (%d, %d)", Math.floorDiv(c.getX(), RddPortals.SCALE), Math.floorDiv(c.getZ(), RddPortals.SCALE));
         else if (RddPortals.allowedIn(level)) dest += String.format(" (%d, %d)", c.getX() * RddPortals.SCALE, c.getZ() * RddPortals.SCALE);
         t.putString("dest", dest);
@@ -475,6 +554,12 @@ public class RddController extends BlockEntity {
         out.putLong("portal", portal);
         out.putString("fault", fault.name());
         out.putInt("faultAt", faultAt);
+        out.putLong("stageStart", stageStart);
+        out.putBoolean("outward", outward);
+        if (ringOrigin != null) {
+            out.putLong("ring", ringOrigin.asLong());
+            out.putString("ringAxis", ringAxis.getName());
+        }
         out.putString("status", status);
         out.store("log", Codec.STRING.listOf(), List.copyOf(log));
         out.store("modules", Codec.STRING.listOf(), List.copyOf(modules));
@@ -494,6 +579,11 @@ public class RddController extends BlockEntity {
         portal = in.getLongOr("portal", -1);
         try { fault = Fault.valueOf(in.getStringOr("fault", "NONE")); } catch (IllegalArgumentException e) { fault = Fault.NONE; }
         faultAt = in.getIntOr("faultAt", -1);
+        stageStart = in.getLongOr("stageStart", 0);
+        outward = in.getBooleanOr("outward", false);
+        long ring = in.getLongOr("ring", Long.MIN_VALUE);
+        ringOrigin = ring == Long.MIN_VALUE ? null : BlockPos.of(ring);
+        ringAxis = "z".equals(in.getStringOr("ringAxis", "x")) ? Direction.Axis.Z : Direction.Axis.X;
         status = in.getStringOr("status", "idle");
         log.clear();
         log.addAll(in.read("log", Codec.STRING.listOf()).orElse(List.of()));

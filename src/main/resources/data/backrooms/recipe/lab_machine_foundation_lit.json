@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "F",
+  "L"
+ ],
+ "key": {
+  "F": "backrooms:lab_machine_foundation",
+  "L": "minecraft:glowstone_dust"
+ },
+ "result": {
+  "id": "backrooms:lab_machine_foundation_lit",
+  "count": 1
+ }
+}

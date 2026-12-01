@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PPP",
+  "SSS"
+ ],
+ "key": {
+  "P": "backrooms:lab_metal_panel_riveted",
+  "S": "minecraft:smooth_stone"
+ },
+ "result": {
+  "id": "backrooms:lab_machine_foundation",
+  "count": 6
+ }
+}

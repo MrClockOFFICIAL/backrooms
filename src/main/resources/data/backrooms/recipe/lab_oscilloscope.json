@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PGP",
+  "PRP"
+ ],
+ "key": {
+  "P": "backrooms:lab_metal_panel",
+  "G": "minecraft:glass_pane",
+  "R": "minecraft:redstone_torch"
+ },
+ "result": {
+  "id": "backrooms:lab_oscilloscope",
+  "count": 1
+ }
+}

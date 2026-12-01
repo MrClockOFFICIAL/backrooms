@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PN",
+  "NP"
+ ],
+ "key": {
+  "P": "backrooms:lab_metal_panel",
+  "N": "minecraft:iron_nugget"
+ },
+ "result": {
+  "id": "backrooms:lab_metal_panel_riveted",
+  "count": 2
+ }
+}

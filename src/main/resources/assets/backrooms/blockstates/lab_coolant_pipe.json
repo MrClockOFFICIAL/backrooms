@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "backrooms:block/lab_coolant_pipe"
+  },
+  "axis=x": {
+   "model": "backrooms:block/lab_coolant_pipe",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z": {
+   "model": "backrooms:block/lab_coolant_pipe",
+   "x": 90
+  }
+ }
+}

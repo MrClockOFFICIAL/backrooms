@@ -23,6 +23,7 @@ public final class RddClient {
                 else if (mc.gui.screen() instanceof MachineScreen m && m.pos() == data.getLongOr("pos", 0)) m.update(data);
             }
         };
+        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(Rdd.CONTROLLER, RddRingRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(Rdd.Status.TYPE, (p, ctx) -> Rdd.client.status(p.data()));
     }
 }

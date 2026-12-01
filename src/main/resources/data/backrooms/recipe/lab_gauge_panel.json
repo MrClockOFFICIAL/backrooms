@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PCP",
+  "PRP"
+ ],
+ "key": {
+  "P": "backrooms:lab_metal_panel",
+  "C": "minecraft:clock",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "backrooms:lab_gauge_panel",
+  "count": 2
+ }
+}

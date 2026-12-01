@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " O ",
+  "GLG",
+  " I "
+ ],
+ "key": {
+  "O": "minecraft:orange_dye",
+  "G": "minecraft:glass_pane",
+  "L": "minecraft:redstone_lamp",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "backrooms:lab_rotating_beacon",
+  "count": 2
+ }
+}

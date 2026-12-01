@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "P",
+  "B"
+ ],
+ "key": {
+  "P": "backrooms:lab_metal_panel",
+  "B": "minecraft:iron_bars"
+ },
+ "result": {
+  "id": "backrooms:lab_metal_panel_vented",
+  "count": 2
+ }
+}

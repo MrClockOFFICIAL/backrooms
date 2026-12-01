@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lab_switch_panel"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lab_switch_panel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lab_switch_panel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lab_switch_panel",
+   "y": 270
+  }
+ }
+}

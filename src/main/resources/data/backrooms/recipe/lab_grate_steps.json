@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "G  ",
+  "GG ",
+  "GGG"
+ ],
+ "key": {
+  "G": "backrooms:lab_grating"
+ },
+ "result": {
+  "id": "backrooms:lab_grate_steps",
+  "count": 4
+ }
+}

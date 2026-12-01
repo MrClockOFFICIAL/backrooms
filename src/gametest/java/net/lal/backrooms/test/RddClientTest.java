@@ -111,19 +111,24 @@ public class RddClientTest implements FabricClientGameTest {
 
             // ---- 3. a rudimentary machine, out in the world at (1200, 100, 600), facing along x
             BlockPos o1 = new BlockPos(1200, 100, 600);
-            tp(ctx, server, o1.getX() + 3.5, o1.getY(), o1.getZ() - 9, 0, 0);
+            tp(ctx, server, o1.getX() + 4.5, o1.getY(), o1.getZ() - 9, 0, 0);
             ctx.waitTicks(20);
             BlockPos comp1 = server.computeOnServer(s -> build(s.overworld(), o1, 1));
             String probs = server.computeOnServer(s -> problems(s.overworld(), comp1));
             check(probs.isEmpty(), "a complete tier 1 machine fails its check: " + probs);
             // take a coil away: the check says what and where
-            server.runOnServer(s -> s.overworld().setBlock(o1.offset(6, 8, 0), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL));
+            server.runOnServer(s -> s.overworld().setBlock(o1.offset(7, 7, 0), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL));
             String missing = server.computeOnServer(s -> problems(s.overworld(), comp1));
             System.out.println("[rdd] with a coil missing: " + missing);
-            check(missing.contains("coil") && missing.contains(String.valueOf(o1.getX() + 6)), "the missing coil isn't reported: " + missing);
-            server.runOnServer(s -> s.overworld().setBlock(o1.offset(6, 8, 0), Rdd.COIL[0].defaultBlockState(), Block.UPDATE_ALL));
-            look(ctx, server, o1.getX() + 3.5, o1.getY(), o1.getZ() - 11, new Vec3(o1.getX() + 3.5, o1.getY() + 4.5, o1.getZ() + 0.5));
+            check(missing.contains("coil") && missing.contains(String.valueOf(o1.getX() + 7)), "the missing coil isn't reported: " + missing);
+            server.runOnServer(s -> s.overworld().setBlock(o1.offset(7, 7, 0), Rdd.COIL[0].defaultBlockState(), Block.UPDATE_ALL));
+            server.runOnServer(s -> decorate(s.overworld(), o1));
+            ctx.waitTicks(60);
+            check(server.computeOnServer(s -> s.overworld().getBlockState(o1.offset(4, 0, 0)).getValue(RddBlocks.FORMED)), "the finished ring didn't lock together");
+            look(ctx, server, o1.getX() + 4.5, o1.getY(), o1.getZ() - 11, new Vec3(o1.getX() + 4.5, o1.getY() + 4.5, o1.getZ() + 0.5));
             snap(ctx, sp, "machine_tier1");
+            look(ctx, server, o1.getX() - 4.5, o1.getY(), o1.getZ() - 12, new Vec3(o1.getX() + 1.5, o1.getY() + 2.5, o1.getZ() + 1));
+            snap(ctx, sp, "lab_installation");
 
             // the screen, with no fuel
             server.runOnServer(s -> ((RddController) s.overworld().getBlockEntity(comp1)).open(player(s)));
@@ -145,7 +150,7 @@ public class RddClientTest implements FabricClientGameTest {
             server.runOnServer(s -> ((RddController) s.overworld().getBlockEntity(comp1)).action(player(s), 0));
             ctx.waitTicks(4);
             check(server.computeOnServer(s -> ((RddController) s.overworld().getBlockEntity(comp1)).stage()) == RddController.INIT, "it didn't start");
-            look(ctx, server, o1.getX() + 3.5, o1.getY(), o1.getZ() - 11, new Vec3(o1.getX() + 3.5, o1.getY() + 4.5, o1.getZ() + 0.5));
+            look(ctx, server, o1.getX() + 4.5, o1.getY(), o1.getZ() - 11, new Vec3(o1.getX() + 4.5, o1.getY() + 4.5, o1.getZ() + 0.5));
             int[] seenStages = new int[6];
             for (int i = 0; i < 40; i++) {
                 ctx.waitTicks(5);
@@ -156,7 +161,7 @@ public class RddClientTest implements FabricClientGameTest {
             for (int st = 1; st <= 5; st++) check(seenStages[st] > 0, "stage " + st + " never happened");
             snap(ctx, sp, "rift_open_overworld");
             // a GIF of the rift, close up
-            look(ctx, server, o1.getX() + 3.5, o1.getY(), o1.getZ() - 5, new Vec3(o1.getX() + 3.5, o1.getY() + 4, o1.getZ() + 0.5));
+            look(ctx, server, o1.getX() + 4.5, o1.getY(), o1.getZ() - 5, new Vec3(o1.getX() + 4.5, o1.getY() + 4.5, o1.getZ() + 0.5));
             for (int f = 0; f < 16; f++) {
                 ctx.waitTicks(2);
                 ctx.takeScreenshot(TestScreenshotOptions.of(String.format("gif_rift_%02d", f)).withSize(800, 450).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
@@ -171,7 +176,7 @@ public class RddClientTest implements FabricClientGameTest {
             RddPortals.Portal p1 = server.computeOnServer(s -> RddPortals.data(s).portals().get(0));
             System.out.printf(Locale.ROOT, "[rdd] portal %d: %s %s -> %s %s, tier %d%n", p1.id(), p1.fromDim(), p1.from(), p1.toDim(), p1.to(), p1.tier());
             check(p1.toDim().equals("backrooms:level0"), "the rift doesn't lead to Level 0");
-            int ex = Math.floorDiv(o1.getX() + 3, 12), ez = Math.floorDiv(o1.getZ(), 12);
+            int ex = Math.floorDiv(o1.getX() + 4, 12), ez = Math.floorDiv(o1.getZ(), 12);
             check(Math.abs(p1.to().getX() - ex) <= 60 && Math.abs(p1.to().getZ() - ez) <= 60, "the far end " + p1.to() + " isn't near " + ex + ", " + ez);
             int floorK = Level0Dimension.arrivalFloor(o1.getY());
             int base = server.computeOnServer(s -> net.lal.backrooms.BackroomsTiles.get(Level0Dimension.level(s)).floorY(Math.floorDiv(ex, 200), Math.floorDiv(ez, 200)));
@@ -179,7 +184,7 @@ public class RddClientTest implements FabricClientGameTest {
             check(p1.to().getY() == base + floorK * 8 + 1, "the far end isn't on floor " + floorK);
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
-                p.teleportTo(s.overworld(), o1.getX() + 3.5, o1.getY() + 1, o1.getZ() + 0.5, java.util.Set.of(), 0, 0, false);
+                p.teleportTo(s.overworld(), o1.getX() + 4.5, o1.getY() + 1, o1.getZ() + 0.5, java.util.Set.of(), 0, 0, false);
             });
             ctx.waitTicks(10);
             String dimIn = server.computeOnServer(s -> player(s).level().dimension().identifier().toString());
@@ -199,11 +204,11 @@ public class RddClientTest implements FabricClientGameTest {
             BlockPos back = server.computeOnServer(s -> player(s).blockPosition());
             String dimBack = server.computeOnServer(s -> player(s).level().dimension().identifier().toString());
             System.out.println("[rdd] back through to " + dimBack + " " + back);
-            check(dimBack.equals("minecraft:overworld") && back.closerThan(o1.offset(3, 0, 0), 4), "coming back didn't arrive at the machine");
+            check(dimBack.equals("minecraft:overworld") && back.closerThan(o1.offset(4, 1, 0), 4), "coming back didn't arrive at the machine");
 
             // ---- 5. a second machine at negative coordinates (tier 2, with a module): its own, separate pair
             BlockPos o2 = new BlockPos(-1200, 100, -600);
-            tp(ctx, server, o2.getX() + 3.5, o2.getY() + 1, o2.getZ() - 9, 0, 0);
+            tp(ctx, server, o2.getX() + 4.5, o2.getY() + 1, o2.getZ() - 9, 0, 0);
             ctx.waitTicks(20);
             BlockPos comp2 = server.computeOnServer(s -> build(s.overworld(), o2, 2));
             server.runOnServer(s -> {
@@ -213,7 +218,7 @@ public class RddClientTest implements FabricClientGameTest {
                 gen(s.overworld(), o2).charge(80000);
                 ((RddController) s.overworld().getBlockEntity(comp2)).action(player(s), 0);
             });
-            look(ctx, server, o2.getX() + 3.5, o2.getY(), o2.getZ() - 11, new Vec3(o2.getX() + 3.5, o2.getY() + 4.5, o2.getZ() + 0.5));
+            look(ctx, server, o2.getX() + 4.5, o2.getY(), o2.getZ() - 11, new Vec3(o2.getX() + 4.5, o2.getY() + 4.5, o2.getZ() + 0.5));
             waitStage(ctx, server, Level.OVERWORLD, comp2, RddController.OPEN, 300);
             snap(ctx, sp, "machine_tier2_rift_open");
             server.runOnServer(s -> ((RddController) s.overworld().getBlockEntity(comp2)).open(player(s)));
@@ -223,8 +228,8 @@ public class RddClientTest implements FabricClientGameTest {
             List<RddPortals.Portal> both = server.computeOnServer(s -> List.copyOf(RddPortals.data(s).portals()));
             check(both.size() == 2, "two machines, " + both.size() + " rifts");
             RddPortals.Portal p2 = both.get(1);
-            System.out.printf(Locale.ROOT, "[rdd] portal %d: %s -> %s (expected about %d, %d)%n", p2.id(), p2.from(), p2.to(), Math.floorDiv(o2.getX() + 3, 12), Math.floorDiv(o2.getZ(), 12));
-            check(Math.abs(p2.to().getX() - Math.floorDiv(o2.getX() + 3, 12)) <= 60 && Math.abs(p2.to().getZ() - Math.floorDiv(o2.getZ(), 12)) <= 60, "the negative machine's far end is off");
+            System.out.printf(Locale.ROOT, "[rdd] portal %d: %s -> %s (expected about %d, %d)%n", p2.id(), p2.from(), p2.to(), Math.floorDiv(o2.getX() + 4, 12), Math.floorDiv(o2.getZ(), 12));
+            check(Math.abs(p2.to().getX() - Math.floorDiv(o2.getX() + 4, 12)) <= 60 && Math.abs(p2.to().getZ() - Math.floorDiv(o2.getZ(), 12)) <= 60, "the negative machine's far end is off");
             check(p2.to().distManhattan(p1.to()) > 100, "two machines' rifts lead to the same place");
 
             // ---- 6. close one: the other stays
@@ -232,8 +237,8 @@ public class RddClientTest implements FabricClientGameTest {
             ctx.waitTicks(5);
             List<RddPortals.Portal> left = server.computeOnServer(s -> List.copyOf(RddPortals.data(s).portals()));
             check(left.size() == 1 && left.get(0).id() == p1.id(), "closing one rift closed the wrong one");
-            check(server.computeOnServer(s -> s.overworld().getBlockState(p2.from()).isAir()), "the closed rift's blocks are still there");
-            check(server.computeOnServer(s -> s.overworld().getBlockState(p1.from()).is(Rdd.RIFT)), "the other rift's blocks went too");
+            check(server.computeOnServer(s -> s.overworld().getBlockState(p2.fromBlocks().get(0)).isAir()), "the closed rift's blocks are still there");
+            check(server.computeOnServer(s -> s.overworld().getBlockState(p1.fromBlocks().get(0)).is(Rdd.RIFT)), "the other rift's blocks went too");
             String log2 = server.computeOnServer(s -> String.join(" | ", ((RddController) s.overworld().getBlockEntity(comp2)).log()));
             System.out.println("[rdd] tier 2 log: " + log2);
             check(log2.contains("emergency"), "the emergency shutdown isn't in the log");
@@ -254,14 +259,18 @@ public class RddClientTest implements FabricClientGameTest {
                 BlockPos o = new BlockPos(l0spot.getX(), 200, l0spot.getZ());
                 return o;
             });
-            server.runOnServer(s -> player(s).teleportTo(Level0Dimension.level(s), o3.getX() + 3.5, o3.getY() + 1, o3.getZ() - 9, java.util.Set.of(), 0, 0, false));
+            server.runOnServer(s -> player(s).teleportTo(Level0Dimension.level(s), o3.getX() + 4.5, o3.getY() + 1, o3.getZ() - 9, java.util.Set.of(), 0, 0, false));
             ctx.waitTicks(20);
             BlockPos comp3 = server.computeOnServer(s -> build(Level0Dimension.level(s), o3, 3));
             server.runOnServer(s -> {
                 gen(Level0Dimension.level(s), o3).charge(250000);
                 ((RddController) Level0Dimension.level(s).getBlockEntity(comp3)).action(player(s), 0);
             });
-            look(ctx, server, o3.getX() + 3.5, o3.getY(), o3.getZ() - 11, new Vec3(o3.getX() + 3.5, o3.getY() + 4.5, o3.getZ() + 0.5));
+            look(ctx, server, o3.getX() + 4.5, o3.getY(), o3.getZ() - 11, new Vec3(o3.getX() + 4.5, o3.getY() + 4.5, o3.getZ() + 0.5));
+            for (int f = 0; f < 24; f++) {                                           // a GIF of it coming up: rings turning, the window opening
+                ctx.waitTicks(4);
+                ctx.takeScreenshot(TestScreenshotOptions.of(String.format("gif_t3_%02d", f)).withSize(800, 450).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
+            }
             waitStage(ctx, server, BackroomsDims.LEVEL0, comp3, RddController.OPEN, 200);
             snap(ctx, sp, "machine_tier3_level0_rift_open");
             server.runOnServer(s -> ((RddController) Level0Dimension.level(s).getBlockEntity(comp3)).open(player(s)));
@@ -269,8 +278,8 @@ public class RddClientTest implements FabricClientGameTest {
             snap(ctx, sp, "screen_tier3");
             ctx.setScreen(() -> null);
             RddPortals.Portal p3 = server.computeOnServer(s -> RddPortals.data(s).portals().stream().filter(p -> p.fromDim().equals("backrooms:level0")).findFirst().orElseThrow());
-            System.out.printf(Locale.ROOT, "[rdd] Level 0 portal %s -> %s %s (expected about %d, %d)%n", p3.from(), p3.toDim(), p3.to(), (o3.getX() + 3) * 12, o3.getZ() * 12);
-            check(p3.toDim().equals("minecraft:overworld") && Math.abs(p3.to().getX() - (o3.getX() + 3) * 12) <= 14 && Math.abs(p3.to().getZ() - o3.getZ() * 12) <= 14,
+            System.out.printf(Locale.ROOT, "[rdd] Level 0 portal %s -> %s %s (expected about %d, %d)%n", p3.from(), p3.toDim(), p3.to(), (o3.getX() + 4) * 12, o3.getZ() * 12);
+            check(p3.toDim().equals("minecraft:overworld") && Math.abs(p3.to().getX() - (o3.getX() + 4) * 12) <= 14 && Math.abs(p3.to().getZ() - o3.getZ() * 12) <= 14,
                     "the Level 0 machine's rift doesn't lead to x 12 in the overworld");
 
             // ---- 9. refused in the Nether
@@ -292,7 +301,7 @@ public class RddClientTest implements FabricClientGameTest {
             server.runCommand("gamemode survival @p");
             server.runCommand("effect clear @p");
             RddController.shocks = 0;
-            server.runOnServer(s -> player(s).teleportTo(s.overworld(), o1.getX() + 3.5, o1.getY() + 1, o1.getZ() - 2, java.util.Set.of(), 0, 0, false));
+            server.runOnServer(s -> player(s).teleportTo(s.overworld(), o1.getX() + 4.5, o1.getY() + 1, o1.getZ() - 2, java.util.Set.of(), 0, 0, false));
             ctx.waitTicks(10);
             int faults = 0;
             float lowest = 20;
@@ -343,14 +352,15 @@ public class RddClientTest implements FabricClientGameTest {
                 O.setBlock(comp1, Rdd.COMPUTER[1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, cst.getValue(HorizontalDirectionalBlock.FACING)), Block.UPDATE_ALL);
                 check(RddMultiblock.check(O, comp1).tier == 2, "the upgraded machine isn't tier 2");
                 // and tier 3 parts next to tier 1 ones are refused
-                O.setBlock(o1.offset(6, 8, 0), Rdd.COIL[2].defaultBlockState(), Block.UPDATE_ALL);
-                O.setBlock(o1.offset(0, 8, 0), Rdd.COIL[0].defaultBlockState(), Block.UPDATE_ALL);
+                O.setBlock(o1.offset(7, 7, 0), Rdd.COIL[2].defaultBlockState(), Block.UPDATE_ALL);
+                O.setBlock(o1.offset(1, 7, 0), Rdd.COIL[0].defaultBlockState(), Block.UPDATE_ALL);
                 check(!RddMultiblock.check(O, comp1).valid, "tier 1 and tier 3 parts worked together");
-                O.setBlock(o1.offset(6, 8, 0), Rdd.COIL[1].defaultBlockState(), Block.UPDATE_ALL);
-                O.setBlock(o1.offset(0, 8, 0), Rdd.COIL[1].defaultBlockState(), Block.UPDATE_ALL);
+                O.setBlock(o1.offset(7, 7, 0), Rdd.COIL[1].defaultBlockState(), Block.UPDATE_ALL);
+                O.setBlock(o1.offset(1, 7, 0), Rdd.COIL[1].defaultBlockState(), Block.UPDATE_ALL);
             });
-            tp(ctx, server, o1.getX() + 3.5, o1.getY() + 1, o1.getZ() - 11, 0, 0);
-            look(ctx, server, o1.getX() + 3.5, o1.getY(), o1.getZ() - 11, new Vec3(o1.getX() + 3.5, o1.getY() + 4.5, o1.getZ() + 0.5));
+            tp(ctx, server, o1.getX() + 4.5, o1.getY() + 1, o1.getZ() - 11, 0, 0);
+            ctx.waitTicks(90);
+            look(ctx, server, o1.getX() + 4.5, o1.getY(), o1.getZ() - 11, new Vec3(o1.getX() + 4.5, o1.getY() + 4.5, o1.getZ() + 0.5));
             snap(ctx, sp, "machine_upgraded_tier2");
 
             // ---- 12. a research paper, read
@@ -413,22 +423,22 @@ public class RddClientTest implements FabricClientGameTest {
             L.getChunk(q);
             L.setBlock(q, q.getY() == o.getY() - 1 ? Blocks.SMOOTH_STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         }
-        for (int i = 0; i < 7; i++)
+        for (int i = 0; i < 9; i++)
             for (int j = 0; j < 9; j++) {
-                boolean ring = i == 0 || i == 6 || j == 0 || j == 8;
-                if (!ring) continue;
-                boolean corner = (i == 0 || i == 6) && (j == 0 || j == 8);
-                Block b = corner ? Rdd.COIL[t - 1] : (j == 8 && i == 3) ? Rdd.CORE[t - 1] : Rdd.CASING[t - 1];
+                if (!RddMultiblock.ring(i, j)) continue;
+                boolean coil = false;
+                for (int[] c : RddMultiblock.COILS) coil |= c[0] == i && c[1] == j;
+                Block b = coil ? Rdd.COIL[t - 1] : (j == 8 && i == 4) ? Rdd.CORE[t - 1] : Rdd.CASING[t - 1];
                 BlockState st = b.defaultBlockState();
                 if (st.hasProperty(HorizontalDirectionalBlock.FACING)) st = st.setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH);
                 L.setBlock(o.offset(i, j, 0), st, Block.UPDATE_ALL);
             }
-        L.setBlock(o.offset(1, 0, -1), Rdd.REGULATOR[t - 1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
-        L.setBlock(o.offset(1, 0, -2), Rdd.CABLE[t - 1].defaultBlockState(), Block.UPDATE_ALL);
+        L.setBlock(o.offset(2, 0, -1), Rdd.REGULATOR[t - 1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
         L.setBlock(o.offset(2, 0, -2), Rdd.CABLE[t - 1].defaultBlockState(), Block.UPDATE_ALL);
-        L.setBlock(o.offset(3, 0, -2), Rdd.GENERATOR_BLOCK[t - 1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+        L.setBlock(o.offset(3, 0, -2), Rdd.CABLE[t - 1].defaultBlockState(), Block.UPDATE_ALL);
+        L.setBlock(o.offset(4, 0, -2), Rdd.GENERATOR_BLOCK[t - 1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
         // the cables join up with what's beside them
-        for (BlockPos q : new BlockPos[]{o.offset(1, 0, -2), o.offset(2, 0, -2)}) {
+        for (BlockPos q : new BlockPos[]{o.offset(2, 0, -2), o.offset(3, 0, -2)}) {
             BlockState st = L.getBlockState(q);
             for (Direction d : Direction.values()) st = st.setValue(RddBlocks.Cable.SIDES.get(d), L.getBlockState(q.relative(d)).getBlock() instanceof RddBlocks.PartOf);
             L.setBlock(q, st, Block.UPDATE_ALL);
@@ -436,12 +446,45 @@ public class RddClientTest implements FabricClientGameTest {
         L.setBlock(o.offset(-2, 0, -1), Rdd.CONTROL[t - 1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
         BlockPos comp = o.offset(-2, 0, -3);
         L.setBlock(comp, Rdd.COMPUTER[t - 1].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
-        for (int i = 0; i < 6; i++) L.setBlock(o.offset(8, 0, -2 + i % 3).above(i / 3 * 4 + 1), Blocks.REDSTONE_LAMP.defaultBlockState().setValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT, true), Block.UPDATE_CLIENTS);
+        for (int i = 0; i < 6; i++) L.setBlock(o.offset(10, 0, -2 + i % 3).above(i / 3 * 4 + 1), Blocks.REDSTONE_LAMP.defaultBlockState().setValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT, true), Block.UPDATE_CLIENTS);
         return comp;
     }
 
+    /** Dresses a machine as an installation: lit foundations under the ring, railings, control equipment, power and cooling, panels and glass. */
+    private static void decorate(ServerLevel L, BlockPos o) {
+        java.util.function.BiConsumer<BlockPos, Block> put = (q, b) -> {
+            BlockState st = b.defaultBlockState();
+            if (st.hasProperty(HorizontalDirectionalBlock.FACING)) st = st.setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH);
+            L.setBlock(q, st, Block.UPDATE_ALL);
+        };
+        for (int i = -1; i <= 9; i++) {
+            put.accept(o.offset(i, -1, 0), i % 2 == 0 ? net.lal.backrooms.rdd.RddLab.FOUNDATION_LIT : net.lal.backrooms.rdd.RddLab.FOUNDATION);
+            put.accept(o.offset(i, -1, 1), net.lal.backrooms.rdd.RddLab.FOUNDATION);
+            put.accept(o.offset(i, -1, -1), net.lal.backrooms.rdd.RddLab.FOUNDATION);
+        }
+        for (int i = 9; i <= 11; i++) put.accept(o.offset(i, 0, -1), net.lal.backrooms.rdd.RddLab.RAILING);
+        put.accept(o.offset(-4, 0, 0), net.lal.backrooms.rdd.RddLab.PDU);
+        put.accept(o.offset(-5, 0, 0), net.lal.backrooms.rdd.RddLab.TRANSFORMER);
+        put.accept(o.offset(-4, 1, 0), net.lal.backrooms.rdd.RddLab.CRT);
+        put.accept(o.offset(-5, 1, 0), net.lal.backrooms.rdd.RddLab.OSCILLOSCOPE);
+        put.accept(o.offset(-3, 0, 1), net.lal.backrooms.rdd.RddLab.GAUGES);
+        put.accept(o.offset(-4, 0, 1), net.lal.backrooms.rdd.RddLab.SWITCHES);
+        put.accept(o.offset(-5, 0, 1), net.lal.backrooms.rdd.RddLab.COOLING_UNIT);
+        put.accept(o.offset(-5, 1, 1), net.lal.backrooms.rdd.RddLab.WARNING_LIGHT);
+        put.accept(o.offset(10, 0, 1), net.lal.backrooms.rdd.RddLab.CONTAINMENT_HOUSING);
+        put.accept(o.offset(10, 1, 1), net.lal.backrooms.rdd.RddLab.BEACON);
+        put.accept(o.offset(11, 0, 1), net.lal.backrooms.rdd.RddLab.HAZARD_PLATING);
+        for (int j = 0; j < 3; j++) {
+            put.accept(o.offset(12, j, 2), net.lal.backrooms.rdd.RddLab.PANEL_RIVETED);
+            put.accept(o.offset(11, j, 2), j == 1 ? net.lal.backrooms.rdd.RddLab.GLASS : net.lal.backrooms.rdd.RddLab.PANEL_VENTED);
+            put.accept(o.offset(-6, j, 2), net.lal.backrooms.rdd.RddLab.PANEL);
+            L.setBlock(o.offset(-6, j, 1), net.lal.backrooms.rdd.RddLab.COOLANT_PIPE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        for (int i = -5; i <= 0; i++) put.accept(o.offset(i, 4, 2), net.lal.backrooms.rdd.RddLab.CABLE_TRAY);
+    }
+
     private static RddGenerator gen(ServerLevel L, BlockPos o) {
-        return (RddGenerator) L.getBlockEntity(o.offset(3, 0, -2));
+        return (RddGenerator) L.getBlockEntity(o.offset(4, 0, -2));
     }
 
     private static String problems(ServerLevel L, BlockPos comp) {

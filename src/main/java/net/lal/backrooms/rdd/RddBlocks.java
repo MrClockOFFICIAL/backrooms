@@ -54,13 +54,27 @@ public final class RddBlocks {
         int tier();
     }
 
-    /** The frame. */
+    /** Set on a finished ring's casing, coils and core: the machine then draws the whole ring itself, smooth, and the blocks hide. */
+    public static final BooleanProperty FORMED = BooleanProperty.create("formed");
+
+    /** The ring's casing. */
     public static class Casing extends Block implements PartOf {
         final int tier;
 
         public Casing(BlockBehaviour.Properties p, int tier) {
             super(p);
             this.tier = tier;
+            registerDefaultState(stateDefinition.any().setValue(FORMED, false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(FORMED);
+        }
+
+        @Override
+        protected RenderShape getRenderShape(BlockState s) {
+            return s.getValue(FORMED) ? RenderShape.INVISIBLE : RenderShape.MODEL;
         }
 
         public Part part() { return Part.CASING; }
@@ -77,7 +91,12 @@ public final class RddBlocks {
             super(p);
             this.part = part;
             this.tier = tier;
-            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FORMED, false));
+        }
+
+        @Override
+        protected RenderShape getRenderShape(BlockState s) {
+            return s.getValue(FORMED) ? RenderShape.INVISIBLE : RenderShape.MODEL;
         }
 
         public Part part() { return part; }
@@ -86,7 +105,7 @@ public final class RddBlocks {
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-            b.add(FACING);
+            b.add(FACING, FORMED);
         }
 
         @Override
@@ -109,7 +128,7 @@ public final class RddBlocks {
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-            b.add(FACING, WEAR);
+            b.add(FACING, FORMED, WEAR);
         }
 
         @Override
@@ -306,16 +325,18 @@ public final class RddBlocks {
         public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
         public static final IntegerProperty PART = IntegerProperty.create("part", 0, 34);
         public static final BooleanProperty OUTWARD = BooleanProperty.create("outward");
+        /** In a machine's ring the rift is drawn by the machine itself (a round window); these blocks only take you through. */
+        public static final BooleanProperty HIDDEN = BooleanProperty.create("hidden");
         private static final VoxelShape X = Block.box(0, 0, 7, 16, 16, 9), Z = Block.box(7, 0, 0, 9, 16, 16);
 
         public Rift(BlockBehaviour.Properties p) {
             super(p);
-            registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(PART, 0).setValue(OUTWARD, false));
+            registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(PART, 0).setValue(OUTWARD, false).setValue(HIDDEN, false));
         }
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-            b.add(AXIS, PART, OUTWARD);
+            b.add(AXIS, PART, OUTWARD, HIDDEN);
         }
 
         @Override
@@ -335,7 +356,7 @@ public final class RddBlocks {
 
         @Override
         public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource r) {
-            if (r.nextInt(6) != 0) return;
+            if (r.nextInt(state.getValue(HIDDEN) ? 30 : 6) != 0) return;
             level.addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD, pos.getX() + r.nextDouble(), pos.getY() + r.nextDouble(), pos.getZ() + r.nextDouble(),
                     (r.nextDouble() - 0.5) * 0.02, (r.nextDouble() - 0.5) * 0.02, (r.nextDouble() - 0.5) * 0.02);
         }

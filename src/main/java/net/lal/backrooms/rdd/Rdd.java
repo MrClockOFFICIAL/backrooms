@@ -227,6 +227,7 @@ public final class Rdd {
         for (Item s : SCHEMATICS) out.add(new ItemStack(s));
         for (int d = 3; d < RddDocs.ALL.size(); d++) out.add(document(d));
         for (Block b : new Block[]{RddResearch.RESEARCH_COMPUTER, RddResearch.LAB_BENCH, RddResearch.TERMINAL, RddResearch.CONTAINMENT}) out.add(new ItemStack(b));
+        for (Block b : RddLab.ALL) out.add(new ItemStack(b));
         return out;
     }
 
@@ -257,6 +258,7 @@ public final class Rdd {
     public static void init() {
         RddResearch.init();
         RddSounds.init();
+        RddLab.init();
         PayloadTypeRegistry.clientboundPlay().register(Status.TYPE, Status.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Action.TYPE, Action.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(Action.TYPE, (a, ctx) -> {
