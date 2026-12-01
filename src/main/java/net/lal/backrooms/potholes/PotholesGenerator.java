@@ -42,6 +42,8 @@ public final class PotholesGenerator {
     public static final int UNDER = 18;              // solid ground under the floor (potholes are cut into it)
     public static final int MAX_DEPTH = 15;
     public static final int FLOOR_Y = 100;
+    /** About one chunk in this many has a stair-shaft down into The Collective. */
+    public static int SHAFT_RARITY = 900;
     public static final int PILLAR = 4, PILLAR_SPACING = 20;
     public static final int OB_CELL = 36, HOLE_CELL = 14, POST_CELL = 24, WALL = 2;
     /** Each Potholes has its own square of the dimension, this far apart along x. */
@@ -532,6 +534,20 @@ public final class PotholesGenerator {
                 level.setBlock(p.set(ox + x, F + y, oz + z), e.getValue(), FLAGS);
                 if (e.getValue().is(BackroomsMod.POTHOLES_LAMP)) lamps++;
             }
+        }
+        // now and then, a concrete stair-shaft going down: the way into The Collective
+        if (Math.floorMod(net.lal.backrooms.collective.CollectiveBuilder.hash(level.getSeed(), chunkX, chunkZ, 404), SHAFT_RARITY) == 0) {
+            int sx = chunkX * 16 + 8, sz = chunkZ * 16 + 8;
+            BlockState shaftWall = net.lal.backrooms.collective.CollectiveBlocks.CONCRETE_BOARD.defaultBlockState();
+            for (int x = -2; x <= 2; x++)
+                for (int z = -2; z <= 2; z++)
+                    for (int y = 1; y <= 4; y++) {
+                        boolean shell = Math.abs(x) == 2 || Math.abs(z) == 2 || y == 4;
+                        boolean doorway = z == -2 && x == 0 && y <= 2;
+                        level.setBlock(new BlockPos(sx + x, F + y, sz + z), shell && !doorway ? shaftWall : Blocks.AIR.defaultBlockState(), FLAGS);
+                    }
+            level.setBlock(new BlockPos(sx, F + 1, sz), net.lal.backrooms.collective.CollectiveBlocks.SHAFT.defaultBlockState(), FLAGS);
+            level.setBlock(new BlockPos(sx, F + 3, sz), net.lal.backrooms.collective.CollectiveBlocks.BULB.defaultBlockState(), FLAGS);
         }
         // the manhole out, by the way in
         BlockPos exit = exitOf(W.index);

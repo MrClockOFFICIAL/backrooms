@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "failing=false,lit=false": {
+   "model": "backrooms:block/col_bulb_off"
+  },
+  "failing=false,lit=true": {
+   "model": "backrooms:block/col_bulb_on"
+  },
+  "failing=true,lit=false": {
+   "model": "backrooms:block/col_bulb_off"
+  },
+  "failing=true,lit=true": {
+   "model": "backrooms:block/col_bulb_on"
+  }
+ }
+}

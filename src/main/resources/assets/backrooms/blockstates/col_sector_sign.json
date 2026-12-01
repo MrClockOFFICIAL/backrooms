@@ -1,0 +1,964 @@
+{
+ "variants": {
+  "code=0,facing=north": {
+   "model": "backrooms:block/col_sector_sign_0"
+  },
+  "code=0,facing=east": {
+   "model": "backrooms:block/col_sector_sign_0",
+   "y": 90
+  },
+  "code=0,facing=south": {
+   "model": "backrooms:block/col_sector_sign_0",
+   "y": 180
+  },
+  "code=0,facing=west": {
+   "model": "backrooms:block/col_sector_sign_0",
+   "y": 270
+  },
+  "code=1,facing=north": {
+   "model": "backrooms:block/col_sector_sign_1"
+  },
+  "code=1,facing=east": {
+   "model": "backrooms:block/col_sector_sign_1",
+   "y": 90
+  },
+  "code=1,facing=south": {
+   "model": "backrooms:block/col_sector_sign_1",
+   "y": 180
+  },
+  "code=1,facing=west": {
+   "model": "backrooms:block/col_sector_sign_1",
+   "y": 270
+  },
+  "code=2,facing=north": {
+   "model": "backrooms:block/col_sector_sign_2"
+  },
+  "code=2,facing=east": {
+   "model": "backrooms:block/col_sector_sign_2",
+   "y": 90
+  },
+  "code=2,facing=south": {
+   "model": "backrooms:block/col_sector_sign_2",
+   "y": 180
+  },
+  "code=2,facing=west": {
+   "model": "backrooms:block/col_sector_sign_2",
+   "y": 270
+  },
+  "code=3,facing=north": {
+   "model": "backrooms:block/col_sector_sign_3"
+  },
+  "code=3,facing=east": {
+   "model": "backrooms:block/col_sector_sign_3",
+   "y": 90
+  },
+  "code=3,facing=south": {
+   "model": "backrooms:block/col_sector_sign_3",
+   "y": 180
+  },
+  "code=3,facing=west": {
+   "model": "backrooms:block/col_sector_sign_3",
+   "y": 270
+  },
+  "code=4,facing=north": {
+   "model": "backrooms:block/col_sector_sign_4"
+  },
+  "code=4,facing=east": {
+   "model": "backrooms:block/col_sector_sign_4",
+   "y": 90
+  },
+  "code=4,facing=south": {
+   "model": "backrooms:block/col_sector_sign_4",
+   "y": 180
+  },
+  "code=4,facing=west": {
+   "model": "backrooms:block/col_sector_sign_4",
+   "y": 270
+  },
+  "code=5,facing=north": {
+   "model": "backrooms:block/col_sector_sign_5"
+  },
+  "code=5,facing=east": {
+   "model": "backrooms:block/col_sector_sign_5",
+   "y": 90
+  },
+  "code=5,facing=south": {
+   "model": "backrooms:block/col_sector_sign_5",
+   "y": 180
+  },
+  "code=5,facing=west": {
+   "model": "backrooms:block/col_sector_sign_5",
+   "y": 270
+  },
+  "code=6,facing=north": {
+   "model": "backrooms:block/col_sector_sign_6"
+  },
+  "code=6,facing=east": {
+   "model": "backrooms:block/col_sector_sign_6",
+   "y": 90
+  },
+  "code=6,facing=south": {
+   "model": "backrooms:block/col_sector_sign_6",
+   "y": 180
+  },
+  "code=6,facing=west": {
+   "model": "backrooms:block/col_sector_sign_6",
+   "y": 270
+  },
+  "code=7,facing=north": {
+   "model": "backrooms:block/col_sector_sign_7"
+  },
+  "code=7,facing=east": {
+   "model": "backrooms:block/col_sector_sign_7",
+   "y": 90
+  },
+  "code=7,facing=south": {
+   "model": "backrooms:block/col_sector_sign_7",
+   "y": 180
+  },
+  "code=7,facing=west": {
+   "model": "backrooms:block/col_sector_sign_7",
+   "y": 270
+  },
+  "code=8,facing=north": {
+   "model": "backrooms:block/col_sector_sign_8"
+  },
+  "code=8,facing=east": {
+   "model": "backrooms:block/col_sector_sign_8",
+   "y": 90
+  },
+  "code=8,facing=south": {
+   "model": "backrooms:block/col_sector_sign_8",
+   "y": 180
+  },
+  "code=8,facing=west": {
+   "model": "backrooms:block/col_sector_sign_8",
+   "y": 270
+  },
+  "code=9,facing=north": {
+   "model": "backrooms:block/col_sector_sign_9"
+  },
+  "code=9,facing=east": {
+   "model": "backrooms:block/col_sector_sign_9",
+   "y": 90
+  },
+  "code=9,facing=south": {
+   "model": "backrooms:block/col_sector_sign_9",
+   "y": 180
+  },
+  "code=9,facing=west": {
+   "model": "backrooms:block/col_sector_sign_9",
+   "y": 270
+  },
+  "code=10,facing=north": {
+   "model": "backrooms:block/col_sector_sign_10"
+  },
+  "code=10,facing=east": {
+   "model": "backrooms:block/col_sector_sign_10",
+   "y": 90
+  },
+  "code=10,facing=south": {
+   "model": "backrooms:block/col_sector_sign_10",
+   "y": 180
+  },
+  "code=10,facing=west": {
+   "model": "backrooms:block/col_sector_sign_10",
+   "y": 270
+  },
+  "code=11,facing=north": {
+   "model": "backrooms:block/col_sector_sign_11"
+  },
+  "code=11,facing=east": {
+   "model": "backrooms:block/col_sector_sign_11",
+   "y": 90
+  },
+  "code=11,facing=south": {
+   "model": "backrooms:block/col_sector_sign_11",
+   "y": 180
+  },
+  "code=11,facing=west": {
+   "model": "backrooms:block/col_sector_sign_11",
+   "y": 270
+  },
+  "code=12,facing=north": {
+   "model": "backrooms:block/col_sector_sign_12"
+  },
+  "code=12,facing=east": {
+   "model": "backrooms:block/col_sector_sign_12",
+   "y": 90
+  },
+  "code=12,facing=south": {
+   "model": "backrooms:block/col_sector_sign_12",
+   "y": 180
+  },
+  "code=12,facing=west": {
+   "model": "backrooms:block/col_sector_sign_12",
+   "y": 270
+  },
+  "code=13,facing=north": {
+   "model": "backrooms:block/col_sector_sign_13"
+  },
+  "code=13,facing=east": {
+   "model": "backrooms:block/col_sector_sign_13",
+   "y": 90
+  },
+  "code=13,facing=south": {
+   "model": "backrooms:block/col_sector_sign_13",
+   "y": 180
+  },
+  "code=13,facing=west": {
+   "model": "backrooms:block/col_sector_sign_13",
+   "y": 270
+  },
+  "code=14,facing=north": {
+   "model": "backrooms:block/col_sector_sign_14"
+  },
+  "code=14,facing=east": {
+   "model": "backrooms:block/col_sector_sign_14",
+   "y": 90
+  },
+  "code=14,facing=south": {
+   "model": "backrooms:block/col_sector_sign_14",
+   "y": 180
+  },
+  "code=14,facing=west": {
+   "model": "backrooms:block/col_sector_sign_14",
+   "y": 270
+  },
+  "code=15,facing=north": {
+   "model": "backrooms:block/col_sector_sign_15"
+  },
+  "code=15,facing=east": {
+   "model": "backrooms:block/col_sector_sign_15",
+   "y": 90
+  },
+  "code=15,facing=south": {
+   "model": "backrooms:block/col_sector_sign_15",
+   "y": 180
+  },
+  "code=15,facing=west": {
+   "model": "backrooms:block/col_sector_sign_15",
+   "y": 270
+  },
+  "code=16,facing=north": {
+   "model": "backrooms:block/col_sector_sign_16"
+  },
+  "code=16,facing=east": {
+   "model": "backrooms:block/col_sector_sign_16",
+   "y": 90
+  },
+  "code=16,facing=south": {
+   "model": "backrooms:block/col_sector_sign_16",
+   "y": 180
+  },
+  "code=16,facing=west": {
+   "model": "backrooms:block/col_sector_sign_16",
+   "y": 270
+  },
+  "code=17,facing=north": {
+   "model": "backrooms:block/col_sector_sign_17"
+  },
+  "code=17,facing=east": {
+   "model": "backrooms:block/col_sector_sign_17",
+   "y": 90
+  },
+  "code=17,facing=south": {
+   "model": "backrooms:block/col_sector_sign_17",
+   "y": 180
+  },
+  "code=17,facing=west": {
+   "model": "backrooms:block/col_sector_sign_17",
+   "y": 270
+  },
+  "code=18,facing=north": {
+   "model": "backrooms:block/col_sector_sign_18"
+  },
+  "code=18,facing=east": {
+   "model": "backrooms:block/col_sector_sign_18",
+   "y": 90
+  },
+  "code=18,facing=south": {
+   "model": "backrooms:block/col_sector_sign_18",
+   "y": 180
+  },
+  "code=18,facing=west": {
+   "model": "backrooms:block/col_sector_sign_18",
+   "y": 270
+  },
+  "code=19,facing=north": {
+   "model": "backrooms:block/col_sector_sign_19"
+  },
+  "code=19,facing=east": {
+   "model": "backrooms:block/col_sector_sign_19",
+   "y": 90
+  },
+  "code=19,facing=south": {
+   "model": "backrooms:block/col_sector_sign_19",
+   "y": 180
+  },
+  "code=19,facing=west": {
+   "model": "backrooms:block/col_sector_sign_19",
+   "y": 270
+  },
+  "code=20,facing=north": {
+   "model": "backrooms:block/col_sector_sign_20"
+  },
+  "code=20,facing=east": {
+   "model": "backrooms:block/col_sector_sign_20",
+   "y": 90
+  },
+  "code=20,facing=south": {
+   "model": "backrooms:block/col_sector_sign_20",
+   "y": 180
+  },
+  "code=20,facing=west": {
+   "model": "backrooms:block/col_sector_sign_20",
+   "y": 270
+  },
+  "code=21,facing=north": {
+   "model": "backrooms:block/col_sector_sign_21"
+  },
+  "code=21,facing=east": {
+   "model": "backrooms:block/col_sector_sign_21",
+   "y": 90
+  },
+  "code=21,facing=south": {
+   "model": "backrooms:block/col_sector_sign_21",
+   "y": 180
+  },
+  "code=21,facing=west": {
+   "model": "backrooms:block/col_sector_sign_21",
+   "y": 270
+  },
+  "code=22,facing=north": {
+   "model": "backrooms:block/col_sector_sign_22"
+  },
+  "code=22,facing=east": {
+   "model": "backrooms:block/col_sector_sign_22",
+   "y": 90
+  },
+  "code=22,facing=south": {
+   "model": "backrooms:block/col_sector_sign_22",
+   "y": 180
+  },
+  "code=22,facing=west": {
+   "model": "backrooms:block/col_sector_sign_22",
+   "y": 270
+  },
+  "code=23,facing=north": {
+   "model": "backrooms:block/col_sector_sign_23"
+  },
+  "code=23,facing=east": {
+   "model": "backrooms:block/col_sector_sign_23",
+   "y": 90
+  },
+  "code=23,facing=south": {
+   "model": "backrooms:block/col_sector_sign_23",
+   "y": 180
+  },
+  "code=23,facing=west": {
+   "model": "backrooms:block/col_sector_sign_23",
+   "y": 270
+  },
+  "code=24,facing=north": {
+   "model": "backrooms:block/col_sector_sign_24"
+  },
+  "code=24,facing=east": {
+   "model": "backrooms:block/col_sector_sign_24",
+   "y": 90
+  },
+  "code=24,facing=south": {
+   "model": "backrooms:block/col_sector_sign_24",
+   "y": 180
+  },
+  "code=24,facing=west": {
+   "model": "backrooms:block/col_sector_sign_24",
+   "y": 270
+  },
+  "code=25,facing=north": {
+   "model": "backrooms:block/col_sector_sign_25"
+  },
+  "code=25,facing=east": {
+   "model": "backrooms:block/col_sector_sign_25",
+   "y": 90
+  },
+  "code=25,facing=south": {
+   "model": "backrooms:block/col_sector_sign_25",
+   "y": 180
+  },
+  "code=25,facing=west": {
+   "model": "backrooms:block/col_sector_sign_25",
+   "y": 270
+  },
+  "code=26,facing=north": {
+   "model": "backrooms:block/col_sector_sign_26"
+  },
+  "code=26,facing=east": {
+   "model": "backrooms:block/col_sector_sign_26",
+   "y": 90
+  },
+  "code=26,facing=south": {
+   "model": "backrooms:block/col_sector_sign_26",
+   "y": 180
+  },
+  "code=26,facing=west": {
+   "model": "backrooms:block/col_sector_sign_26",
+   "y": 270
+  },
+  "code=27,facing=north": {
+   "model": "backrooms:block/col_sector_sign_27"
+  },
+  "code=27,facing=east": {
+   "model": "backrooms:block/col_sector_sign_27",
+   "y": 90
+  },
+  "code=27,facing=south": {
+   "model": "backrooms:block/col_sector_sign_27",
+   "y": 180
+  },
+  "code=27,facing=west": {
+   "model": "backrooms:block/col_sector_sign_27",
+   "y": 270
+  },
+  "code=28,facing=north": {
+   "model": "backrooms:block/col_sector_sign_28"
+  },
+  "code=28,facing=east": {
+   "model": "backrooms:block/col_sector_sign_28",
+   "y": 90
+  },
+  "code=28,facing=south": {
+   "model": "backrooms:block/col_sector_sign_28",
+   "y": 180
+  },
+  "code=28,facing=west": {
+   "model": "backrooms:block/col_sector_sign_28",
+   "y": 270
+  },
+  "code=29,facing=north": {
+   "model": "backrooms:block/col_sector_sign_29"
+  },
+  "code=29,facing=east": {
+   "model": "backrooms:block/col_sector_sign_29",
+   "y": 90
+  },
+  "code=29,facing=south": {
+   "model": "backrooms:block/col_sector_sign_29",
+   "y": 180
+  },
+  "code=29,facing=west": {
+   "model": "backrooms:block/col_sector_sign_29",
+   "y": 270
+  },
+  "code=30,facing=north": {
+   "model": "backrooms:block/col_sector_sign_30"
+  },
+  "code=30,facing=east": {
+   "model": "backrooms:block/col_sector_sign_30",
+   "y": 90
+  },
+  "code=30,facing=south": {
+   "model": "backrooms:block/col_sector_sign_30",
+   "y": 180
+  },
+  "code=30,facing=west": {
+   "model": "backrooms:block/col_sector_sign_30",
+   "y": 270
+  },
+  "code=31,facing=north": {
+   "model": "backrooms:block/col_sector_sign_31"
+  },
+  "code=31,facing=east": {
+   "model": "backrooms:block/col_sector_sign_31",
+   "y": 90
+  },
+  "code=31,facing=south": {
+   "model": "backrooms:block/col_sector_sign_31",
+   "y": 180
+  },
+  "code=31,facing=west": {
+   "model": "backrooms:block/col_sector_sign_31",
+   "y": 270
+  },
+  "code=32,facing=north": {
+   "model": "backrooms:block/col_sector_sign_32"
+  },
+  "code=32,facing=east": {
+   "model": "backrooms:block/col_sector_sign_32",
+   "y": 90
+  },
+  "code=32,facing=south": {
+   "model": "backrooms:block/col_sector_sign_32",
+   "y": 180
+  },
+  "code=32,facing=west": {
+   "model": "backrooms:block/col_sector_sign_32",
+   "y": 270
+  },
+  "code=33,facing=north": {
+   "model": "backrooms:block/col_sector_sign_33"
+  },
+  "code=33,facing=east": {
+   "model": "backrooms:block/col_sector_sign_33",
+   "y": 90
+  },
+  "code=33,facing=south": {
+   "model": "backrooms:block/col_sector_sign_33",
+   "y": 180
+  },
+  "code=33,facing=west": {
+   "model": "backrooms:block/col_sector_sign_33",
+   "y": 270
+  },
+  "code=34,facing=north": {
+   "model": "backrooms:block/col_sector_sign_34"
+  },
+  "code=34,facing=east": {
+   "model": "backrooms:block/col_sector_sign_34",
+   "y": 90
+  },
+  "code=34,facing=south": {
+   "model": "backrooms:block/col_sector_sign_34",
+   "y": 180
+  },
+  "code=34,facing=west": {
+   "model": "backrooms:block/col_sector_sign_34",
+   "y": 270
+  },
+  "code=35,facing=north": {
+   "model": "backrooms:block/col_sector_sign_35"
+  },
+  "code=35,facing=east": {
+   "model": "backrooms:block/col_sector_sign_35",
+   "y": 90
+  },
+  "code=35,facing=south": {
+   "model": "backrooms:block/col_sector_sign_35",
+   "y": 180
+  },
+  "code=35,facing=west": {
+   "model": "backrooms:block/col_sector_sign_35",
+   "y": 270
+  },
+  "code=36,facing=north": {
+   "model": "backrooms:block/col_sector_sign_36"
+  },
+  "code=36,facing=east": {
+   "model": "backrooms:block/col_sector_sign_36",
+   "y": 90
+  },
+  "code=36,facing=south": {
+   "model": "backrooms:block/col_sector_sign_36",
+   "y": 180
+  },
+  "code=36,facing=west": {
+   "model": "backrooms:block/col_sector_sign_36",
+   "y": 270
+  },
+  "code=37,facing=north": {
+   "model": "backrooms:block/col_sector_sign_37"
+  },
+  "code=37,facing=east": {
+   "model": "backrooms:block/col_sector_sign_37",
+   "y": 90
+  },
+  "code=37,facing=south": {
+   "model": "backrooms:block/col_sector_sign_37",
+   "y": 180
+  },
+  "code=37,facing=west": {
+   "model": "backrooms:block/col_sector_sign_37",
+   "y": 270
+  },
+  "code=38,facing=north": {
+   "model": "backrooms:block/col_sector_sign_38"
+  },
+  "code=38,facing=east": {
+   "model": "backrooms:block/col_sector_sign_38",
+   "y": 90
+  },
+  "code=38,facing=south": {
+   "model": "backrooms:block/col_sector_sign_38",
+   "y": 180
+  },
+  "code=38,facing=west": {
+   "model": "backrooms:block/col_sector_sign_38",
+   "y": 270
+  },
+  "code=39,facing=north": {
+   "model": "backrooms:block/col_sector_sign_39"
+  },
+  "code=39,facing=east": {
+   "model": "backrooms:block/col_sector_sign_39",
+   "y": 90
+  },
+  "code=39,facing=south": {
+   "model": "backrooms:block/col_sector_sign_39",
+   "y": 180
+  },
+  "code=39,facing=west": {
+   "model": "backrooms:block/col_sector_sign_39",
+   "y": 270
+  },
+  "code=40,facing=north": {
+   "model": "backrooms:block/col_sector_sign_40"
+  },
+  "code=40,facing=east": {
+   "model": "backrooms:block/col_sector_sign_40",
+   "y": 90
+  },
+  "code=40,facing=south": {
+   "model": "backrooms:block/col_sector_sign_40",
+   "y": 180
+  },
+  "code=40,facing=west": {
+   "model": "backrooms:block/col_sector_sign_40",
+   "y": 270
+  },
+  "code=41,facing=north": {
+   "model": "backrooms:block/col_sector_sign_41"
+  },
+  "code=41,facing=east": {
+   "model": "backrooms:block/col_sector_sign_41",
+   "y": 90
+  },
+  "code=41,facing=south": {
+   "model": "backrooms:block/col_sector_sign_41",
+   "y": 180
+  },
+  "code=41,facing=west": {
+   "model": "backrooms:block/col_sector_sign_41",
+   "y": 270
+  },
+  "code=42,facing=north": {
+   "model": "backrooms:block/col_sector_sign_42"
+  },
+  "code=42,facing=east": {
+   "model": "backrooms:block/col_sector_sign_42",
+   "y": 90
+  },
+  "code=42,facing=south": {
+   "model": "backrooms:block/col_sector_sign_42",
+   "y": 180
+  },
+  "code=42,facing=west": {
+   "model": "backrooms:block/col_sector_sign_42",
+   "y": 270
+  },
+  "code=43,facing=north": {
+   "model": "backrooms:block/col_sector_sign_43"
+  },
+  "code=43,facing=east": {
+   "model": "backrooms:block/col_sector_sign_43",
+   "y": 90
+  },
+  "code=43,facing=south": {
+   "model": "backrooms:block/col_sector_sign_43",
+   "y": 180
+  },
+  "code=43,facing=west": {
+   "model": "backrooms:block/col_sector_sign_43",
+   "y": 270
+  },
+  "code=44,facing=north": {
+   "model": "backrooms:block/col_sector_sign_44"
+  },
+  "code=44,facing=east": {
+   "model": "backrooms:block/col_sector_sign_44",
+   "y": 90
+  },
+  "code=44,facing=south": {
+   "model": "backrooms:block/col_sector_sign_44",
+   "y": 180
+  },
+  "code=44,facing=west": {
+   "model": "backrooms:block/col_sector_sign_44",
+   "y": 270
+  },
+  "code=45,facing=north": {
+   "model": "backrooms:block/col_sector_sign_45"
+  },
+  "code=45,facing=east": {
+   "model": "backrooms:block/col_sector_sign_45",
+   "y": 90
+  },
+  "code=45,facing=south": {
+   "model": "backrooms:block/col_sector_sign_45",
+   "y": 180
+  },
+  "code=45,facing=west": {
+   "model": "backrooms:block/col_sector_sign_45",
+   "y": 270
+  },
+  "code=46,facing=north": {
+   "model": "backrooms:block/col_sector_sign_46"
+  },
+  "code=46,facing=east": {
+   "model": "backrooms:block/col_sector_sign_46",
+   "y": 90
+  },
+  "code=46,facing=south": {
+   "model": "backrooms:block/col_sector_sign_46",
+   "y": 180
+  },
+  "code=46,facing=west": {
+   "model": "backrooms:block/col_sector_sign_46",
+   "y": 270
+  },
+  "code=47,facing=north": {
+   "model": "backrooms:block/col_sector_sign_47"
+  },
+  "code=47,facing=east": {
+   "model": "backrooms:block/col_sector_sign_47",
+   "y": 90
+  },
+  "code=47,facing=south": {
+   "model": "backrooms:block/col_sector_sign_47",
+   "y": 180
+  },
+  "code=47,facing=west": {
+   "model": "backrooms:block/col_sector_sign_47",
+   "y": 270
+  },
+  "code=48,facing=north": {
+   "model": "backrooms:block/col_sector_sign_48"
+  },
+  "code=48,facing=east": {
+   "model": "backrooms:block/col_sector_sign_48",
+   "y": 90
+  },
+  "code=48,facing=south": {
+   "model": "backrooms:block/col_sector_sign_48",
+   "y": 180
+  },
+  "code=48,facing=west": {
+   "model": "backrooms:block/col_sector_sign_48",
+   "y": 270
+  },
+  "code=49,facing=north": {
+   "model": "backrooms:block/col_sector_sign_49"
+  },
+  "code=49,facing=east": {
+   "model": "backrooms:block/col_sector_sign_49",
+   "y": 90
+  },
+  "code=49,facing=south": {
+   "model": "backrooms:block/col_sector_sign_49",
+   "y": 180
+  },
+  "code=49,facing=west": {
+   "model": "backrooms:block/col_sector_sign_49",
+   "y": 270
+  },
+  "code=50,facing=north": {
+   "model": "backrooms:block/col_sector_sign_50"
+  },
+  "code=50,facing=east": {
+   "model": "backrooms:block/col_sector_sign_50",
+   "y": 90
+  },
+  "code=50,facing=south": {
+   "model": "backrooms:block/col_sector_sign_50",
+   "y": 180
+  },
+  "code=50,facing=west": {
+   "model": "backrooms:block/col_sector_sign_50",
+   "y": 270
+  },
+  "code=51,facing=north": {
+   "model": "backrooms:block/col_sector_sign_51"
+  },
+  "code=51,facing=east": {
+   "model": "backrooms:block/col_sector_sign_51",
+   "y": 90
+  },
+  "code=51,facing=south": {
+   "model": "backrooms:block/col_sector_sign_51",
+   "y": 180
+  },
+  "code=51,facing=west": {
+   "model": "backrooms:block/col_sector_sign_51",
+   "y": 270
+  },
+  "code=52,facing=north": {
+   "model": "backrooms:block/col_sector_sign_52"
+  },
+  "code=52,facing=east": {
+   "model": "backrooms:block/col_sector_sign_52",
+   "y": 90
+  },
+  "code=52,facing=south": {
+   "model": "backrooms:block/col_sector_sign_52",
+   "y": 180
+  },
+  "code=52,facing=west": {
+   "model": "backrooms:block/col_sector_sign_52",
+   "y": 270
+  },
+  "code=53,facing=north": {
+   "model": "backrooms:block/col_sector_sign_53"
+  },
+  "code=53,facing=east": {
+   "model": "backrooms:block/col_sector_sign_53",
+   "y": 90
+  },
+  "code=53,facing=south": {
+   "model": "backrooms:block/col_sector_sign_53",
+   "y": 180
+  },
+  "code=53,facing=west": {
+   "model": "backrooms:block/col_sector_sign_53",
+   "y": 270
+  },
+  "code=54,facing=north": {
+   "model": "backrooms:block/col_sector_sign_54"
+  },
+  "code=54,facing=east": {
+   "model": "backrooms:block/col_sector_sign_54",
+   "y": 90
+  },
+  "code=54,facing=south": {
+   "model": "backrooms:block/col_sector_sign_54",
+   "y": 180
+  },
+  "code=54,facing=west": {
+   "model": "backrooms:block/col_sector_sign_54",
+   "y": 270
+  },
+  "code=55,facing=north": {
+   "model": "backrooms:block/col_sector_sign_55"
+  },
+  "code=55,facing=east": {
+   "model": "backrooms:block/col_sector_sign_55",
+   "y": 90
+  },
+  "code=55,facing=south": {
+   "model": "backrooms:block/col_sector_sign_55",
+   "y": 180
+  },
+  "code=55,facing=west": {
+   "model": "backrooms:block/col_sector_sign_55",
+   "y": 270
+  },
+  "code=56,facing=north": {
+   "model": "backrooms:block/col_sector_sign_56"
+  },
+  "code=56,facing=east": {
+   "model": "backrooms:block/col_sector_sign_56",
+   "y": 90
+  },
+  "code=56,facing=south": {
+   "model": "backrooms:block/col_sector_sign_56",
+   "y": 180
+  },
+  "code=56,facing=west": {
+   "model": "backrooms:block/col_sector_sign_56",
+   "y": 270
+  },
+  "code=57,facing=north": {
+   "model": "backrooms:block/col_sector_sign_57"
+  },
+  "code=57,facing=east": {
+   "model": "backrooms:block/col_sector_sign_57",
+   "y": 90
+  },
+  "code=57,facing=south": {
+   "model": "backrooms:block/col_sector_sign_57",
+   "y": 180
+  },
+  "code=57,facing=west": {
+   "model": "backrooms:block/col_sector_sign_57",
+   "y": 270
+  },
+  "code=58,facing=north": {
+   "model": "backrooms:block/col_sector_sign_58"
+  },
+  "code=58,facing=east": {
+   "model": "backrooms:block/col_sector_sign_58",
+   "y": 90
+  },
+  "code=58,facing=south": {
+   "model": "backrooms:block/col_sector_sign_58",
+   "y": 180
+  },
+  "code=58,facing=west": {
+   "model": "backrooms:block/col_sector_sign_58",
+   "y": 270
+  },
+  "code=59,facing=north": {
+   "model": "backrooms:block/col_sector_sign_59"
+  },
+  "code=59,facing=east": {
+   "model": "backrooms:block/col_sector_sign_59",
+   "y": 90
+  },
+  "code=59,facing=south": {
+   "model": "backrooms:block/col_sector_sign_59",
+   "y": 180
+  },
+  "code=59,facing=west": {
+   "model": "backrooms:block/col_sector_sign_59",
+   "y": 270
+  },
+  "code=60,facing=north": {
+   "model": "backrooms:block/col_sector_sign_60"
+  },
+  "code=60,facing=east": {
+   "model": "backrooms:block/col_sector_sign_60",
+   "y": 90
+  },
+  "code=60,facing=south": {
+   "model": "backrooms:block/col_sector_sign_60",
+   "y": 180
+  },
+  "code=60,facing=west": {
+   "model": "backrooms:block/col_sector_sign_60",
+   "y": 270
+  },
+  "code=61,facing=north": {
+   "model": "backrooms:block/col_sector_sign_61"
+  },
+  "code=61,facing=east": {
+   "model": "backrooms:block/col_sector_sign_61",
+   "y": 90
+  },
+  "code=61,facing=south": {
+   "model": "backrooms:block/col_sector_sign_61",
+   "y": 180
+  },
+  "code=61,facing=west": {
+   "model": "backrooms:block/col_sector_sign_61",
+   "y": 270
+  },
+  "code=62,facing=north": {
+   "model": "backrooms:block/col_sector_sign_62"
+  },
+  "code=62,facing=east": {
+   "model": "backrooms:block/col_sector_sign_62",
+   "y": 90
+  },
+  "code=62,facing=south": {
+   "model": "backrooms:block/col_sector_sign_62",
+   "y": 180
+  },
+  "code=62,facing=west": {
+   "model": "backrooms:block/col_sector_sign_62",
+   "y": 270
+  },
+  "code=63,facing=north": {
+   "model": "backrooms:block/col_sector_sign_63"
+  },
+  "code=63,facing=east": {
+   "model": "backrooms:block/col_sector_sign_63",
+   "y": 90
+  },
+  "code=63,facing=south": {
+   "model": "backrooms:block/col_sector_sign_63",
+   "y": 180
+  },
+  "code=63,facing=west": {
+   "model": "backrooms:block/col_sector_sign_63",
+   "y": 270
+  }
+ }
+}
