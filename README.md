@@ -30,7 +30,7 @@ counts up from it (Beta 1.0.01, Beta 1.0.02, ...). The jar is named
 
 | Version | What changed |
 |---|---|
-| Beta 1.0 | The first beta. **Smooth arches**: Level 0's wallpaper arches and the poolrooms' tunnel vaults are true curves now instead of stair-stepped blocks. **A new Level 0**: twelve floors stacked in every section, built near you as you go, made of zones chosen by weight (offices 40, large open rooms 20, corridors 20, atriums and multi-floor spaces 10, unusual spaces 10: storage, furniture piles, sunken holes, colonnades, laboratories and, about one zone in a hundred, an indoor garage street), with doorways (some round-topped, now and then a big arch) between every zone and fixed doorways to the neighbouring sections on every floor, so nothing is ever shut off. Stairwells join each floor to the next; atriums with balconies and sheer drops with no railing run two to six floors high. Areas you've already explored stay as they were. **The Reality Displacement Device**: build your own way into the backrooms in three tiers (rudimentary, intermediate, advanced), each part crafted separately, after researching its schematic in a research computer; schematics, reports and Reality Fragments are found in abandoned labs in Level 0, research sites in the Fisher Mill and a classified facility in the Potholes. It works in the overworld and Level 0 only, at the 1:12 scale, any player can use any machine or rift, and it replaces the electromagnetic block's recipe (rifts already made still work) |
+| Beta 1.0 | The first beta. **Smooth arches**: Level 0's wallpaper arches and the poolrooms' tunnel vaults are true curves now instead of stair-stepped blocks. **A new Level 0**: twelve floors stacked in every section, built near you as you go, made of zones chosen by weight (offices 40, large open rooms 20, corridors 20, atriums and multi-floor spaces 10, unusual spaces 10: storage, furniture piles, sunken holes, colonnades, laboratories and, about one zone in a hundred, an indoor garage street), with doorways (some round-topped, now and then a big arch) between every zone and fixed doorways to the neighbouring sections on every floor, so nothing is ever shut off. Stairwells join each floor to the next; atriums with balconies and sheer drops with no railing run two to six floors high. Areas you've already explored stay as they were. **The Reality Displacement Device**: build your own way into the backrooms in three tiers (rudimentary, intermediate, advanced), each part crafted separately, after researching its schematic in a research computer; schematics, reports and Reality Fragments are found in abandoned labs in Level 0, research sites in the Fisher Mill and a classified facility in the Potholes. It is an upright **ring gate** 9 across, drawn smooth and animated by tier (homemade copper, industrial steel, classified white with counter-rotating rings), with a round window onto the far side that grows from a pinpoint as the rift forms; 23 **lab blocks** (platforms, CRTs, gauges, oscilloscopes, warning lights and beacons, power and cooling plant, panels and glass) to build an installation round it. It works in the overworld and Level 0 only, at the 1:12 scale, any player can use any machine or rift, and it replaces the electromagnetic block's recipe (rifts already made still work). **The Collective**, a new level: an endless brutalist megastructure in nine kinds of sector (bulb corridors, dark service passages, an institutional wing, yellow ward corridors, pillar halls, a column cistern, timber mine tunnels, a fogged void crossed by bridges, open plazas) over three strata, with landmarks (the hall of doors, the cylinder plaza, the endless pillar hall, the surveyors' camp), survey notes to collect, hazards in some sectors, and its own sound for every kind of space. In: a cheap RDD's rift sometimes misfires there, or the rare stair-shafts in the Potholes. Out: the stairwells up to Level 0 |
 | Alpha 1.15.02 | Momo is four times rarer in Level 0: about every 15 minutes instead of every 4 (her false sightings are rarer by the same amount). The Fisher Mill, its basements and her den are unchanged, and so is what she does once she's there |
 | Alpha 1.15.01 | The intercom's broadcast is the same for everyone: come into Level 0 mid-song (or come back in) and it picks up at the point the broadcast is at, instead of starting the song over |
 | Alpha 1.15 | **Intercom speakers** in Level 0, about ten to a section, high on the walls, all on one line like a building's PA: they play four tracks (All That Follows Is True, Furnished Dead End, Old Home Not Yet Built, Still Life) in random order, a chime before each and 20 seconds to a minute of quiet between. You can hear it anywhere in Level 0: clear near a speaker, quieter the further you get, down to a whisper. In the Parking Lot, heat spikes and fog come **20 times rarer**, blackouts **5 times rarer**. The flashlight lights a pool just ahead of you, fading along the beam, instead of a bright spot wherever the crosshair lands. The deep poolrooms: more walled-off halls (walls between the piers of the bright halls, the round-pillar halls and the waterpark, with doorways), no more window tiles anywhere, and no more wall fittings floating in mid-air (they're only put on walls that stay walls) |
@@ -1290,8 +1290,11 @@ A machine you build to tear your own rift into Level 0 (or, built in Level 0, ba
 | Malfunctions | often (1 in 4) | sometimes (1 in 12) | never |
 | Generator burns | coal, charcoal | + coal blocks, lava | + Almond Water |
 
-**Building it.** A frame standing upright, **7 wide and 9 tall**, of frame casing round a **5 x 7 opening** you can walk
-through: a **displacement coil** in each corner and the **reality core** in the middle of the top bar. A **power regulator**
+**Building it.** An upright **ring, 9 across**, of frame casing (its bottom row set into the floor, as the threshold) round an
+opening about 7 across that you walk straight into: a **displacement coil** at each of the four diagonals and the **reality
+core** at the crown. Once it's complete the ring locks together: its blocks hide, and the machine draws the whole ring smooth,
+in its tier's build, with its moving parts (an inner ring turning as the coils synchronise; on the advanced machine two rings
+turning against each other, light strips chasing round and clamps locking in), and the rift as a round window onto the far side. A **power regulator**
 touching the frame; a **control assembly** and the **computer interface** within 4 blocks of it; a **generator** joined to the
 regulator by **insulated cable** (or right beside it). Use the computer: it checks the build and tells you exactly what's
 missing or in the way and where. The machine runs at the tier of its weakest part, so you upgrade it by swapping parts;
@@ -1308,13 +1311,20 @@ other side. Walk through.
 Current environment is incompatible."). From the overworld, the far end opens in Level 0 at **x / 12, z / 12** (on the floor
 for the machine's height); from Level 0, in the overworld at **x 12, z 12**. Every rift is its own pair, saved with the
 world: anyone can use any rift, either way, until it closes, and closing one leaves the others alone. (Lower tiers can be
-set to land somewhere other than Level 0 later: `destinations` in `config/backrooms_rdd.json`, all Level 0 for now.)
+tuned in `destinations` in `config/backrooms_rdd.json`.) A rudimentary machine's rift **misfires** into The Collective 1 time in
+20 (an intermediate one 1 in 100, an advanced one never), landing anywhere at all, and there's no way back through it.
 
 **When it goes wrong** (rudimentary and intermediate only): power failure, coil synchronisation failure, core instability,
 the rift collapsing early, or dimensional interference (the room goes dark for a moment). A failing machine can **shock**
 whoever's right by the frame: it hurts, and never kills at full health. Rudimentary coils, regulator and core **wear** with
 use and can **burn out**; a burnt-out part stops the machine until you mend it (an iron ingot, used on it). Machines **heat
 up** as they run and shut down at 100%. Nothing is ever destroyed or taken from you.
+
+**Lab equipment.** For building an installation round it (decorative): machine foundations (one with a light strip), catwalk
+grating, grate steps and ramp, safety railings; a CRT monitor with scrolling text, an analog gauge panel with twitching needles,
+an oscilloscope, a switch panel, a blinking warning light, a rotating beacon; a power distribution unit, a transformer, cable
+trays, a cooling unit with a turning fan, coolant pipes; plain, vented and riveted metal panels, reinforced glass, containment
+housing and hazard plating. All craftable.
 
 **Upgrade modules** (two per machine, fitted by using them on the computer): activation speed, rift duration, power
 efficiency, reliability.
@@ -1331,6 +1341,43 @@ experiment logs lie on **lab benches**, and **terminals** are still logged in:
 gold, green dye), Rubber (dried kelp + slime), Advanced Circuit (circuit boards, gold, quartz, glowstone, diamond), Anomalous
 Alloy (reinforced alloy, an amethyst block, an ender pearl). Every part has its own recipe (the recipe book shows them);
 all the numbers are in `config/backrooms_rdd.json`.
+
+## The Collective (Beta 1.0)
+
+An endless, abandoned brutalist megastructure: board-marked concrete, poured in place, by no one. The survey crews of the same
+research that built the Reality Displacement Device found it first, and never found its edge; their notes are pinned to its walls
+and left at their camp. Mostly it's enclosed; some of it opens onto a grey fog with towers standing in it that you can never
+reach.
+
+**Sectors.** It's built in sectors 256 blocks across, as you get near, each one kind of place (by weight, in
+`config/backrooms_collective.json`; never the same as the sector beside it):
+
+| Sector | What it's like |
+|---|---|
+| Bulb corridors | Long low concrete corridors, bulbs on a wire, heavy steel doors (most onto blank concrete), now and then a small door into a room far too big for it |
+| Dark service passages | Narrow, near-dark, debris underfoot, a deep channel with a raised walkway, a distant light now and then |
+| Institutional wing | Tiled floors, beige plaster, fluorescent ceilings (some failing), crowd barriers, dark doors, a lone potted tree |
+| Ward corridors | Wide yellow corridors, peeling plaster, chequered tiles, windows of sunlight down one side, benches and radiators |
+| Pillar hall | Enormous, 16 high, square pillars repeating into the haze, slots of daylight in the roof |
+| Column cistern | Vast, 20 high, giant round columns, puddles and drains, emergency lights |
+| Mine tunnels | Low rock tunnels propped with timber, nearly dark |
+| The void | No floor: bridges with railings across a grey fog, towers rising out of it, blocks hanging in it |
+| Plaza | Corridors below, and big stairs up to an open concrete plaza under the grey sky |
+
+Under every sector run **tunnels** (with stairwells down to them); above the plaza sectors, the **plazas**. **Landmarks**, rare: the
+**hall of doors** (a corridor the length of a sector lined with steel doors), the **cylinder plaza** (drum-topped towers on stalks
+round a sunken circle of steps down to a grate), the **endless pillar hall** (four sectors of it), and the **surveyors' camp** (cots,
+lamps, their map board, a stash of their notes). Now and then, **the staircase that turns back into itself**.
+
+Every sector's **code** (a letter and a number) is stencilled by its doorways. **Survey notes** on the walls tell what the crews
+found; take them to read them. **Chalk** marks concrete like anywhere else. Being there drains **sanity** slowly (faster in the
+dark). About a third of sectors are **unsafe**: unrailed drops into pits, flooded tunnels, lights that fail as you walk under them.
+No creatures, yet. Its sound depends on where you are: a dry hum in the corridors, a long hollow drone in the great halls, the
+buzz of tubes in the institutional wing, drips, distant clangs and booms, and near-silence in the dark.
+
+**In:** a misfired rift from a rudimentary or intermediate RDD (anywhere at all), or a rare **stair-shaft** standing on the
+Potholes' asphalt (use it). **Out:** only the **stairwells that climb to a steel door**; through it is Level 0.
+`/backrooms go collective` (operators) for a look.
 
 ## Flickering wallpaper
 
