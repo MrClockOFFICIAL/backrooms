@@ -136,7 +136,7 @@ public class DesktopScreen extends Screen {
         Win w = find(app);
         if (w == null) {
             int[] size = switch (app) {
-                case "control" -> new int[]{300, 210};
+                case "control" -> new int[]{310, 182};
                 case "burner" -> new int[]{310, 220};
                 case "info" -> new int[]{240, 150};
                 default -> new int[]{280, 200};
@@ -406,7 +406,7 @@ public class DesktopScreen extends Screen {
 
     int[] sliderTrack(Win w, int row) {
         int cx = w.x + 6, cw = w.w - 12;
-        return new int[]{cx + 70, w.y + 17 + 34 + row * 15, cw - 70 - 46};
+        return new int[]{cx + 70, w.y + 17 + CTL_SLIDERS + row * 15, cw - 70 - 46};
     }
 
     void control(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
@@ -416,9 +416,13 @@ public class DesktopScreen extends Screen {
         g.fill(on ? x + 17 : x + 2, y + 2, on ? x + 32 : x + 17, y + 14, on ? GREEN : 0xFF8A8270);
         g.text(font, on ? "ON" : "OFF", on ? x + 19 : x + 4, y + 4, 0xFFFFFFFF, false);
         g.text(font, "> " + stageName(), x + 40, y + 4, d.getBooleanOr("valid", false) ? TEXT : RED, false);
-        y += 22;
-        g.text(font, Component.translatable("rdd.backrooms.os.control.drive").getString(), x, y, DIM, false);
-        y += 12;
+        int y0 = y;
+        y = y0 + 20;
+        for (FormattedCharSequence l : font.split(Component.translatable("rdd.backrooms.os.control.drive"), w).subList(0, Math.min(2, font.split(Component.translatable("rdd.backrooms.os.control.drive"), w).size()))) {
+            g.text(font, l, x, y, DIM, false);
+            y += 10;
+        }
+        y = y0 + CTL_SLIDERS;
         y = slider(g, x, y, w, "power", Component.translatable("rdd.backrooms.os.control.power").getString(), d.getIntOr("powerPct", 0), 120, mx, my);
         y = slider(g, x, y, w, "field", Component.translatable("rdd.backrooms.os.control.field").getString(), d.getIntOr("fieldPct", 0), 100, mx, my);
         int ideal = d.getIntOr("idealField", 0);
@@ -430,12 +434,16 @@ public class DesktopScreen extends Screen {
         y = meter(g, x, y, w, Component.translatable("rdd.backrooms.os.control.input").getString(), Math.min(100, input * 5), input + " /t", AMBER);
         y = meter(g, x, y, w, Component.translatable("rdd.backrooms.os.control.buffer").getString(), d.getIntOr("power", 0) * 100 / cap, d.getIntOr("power", 0) + "", YELLOW);
         y = meter(g, x, y, w, Component.translatable("rdd.backrooms.os.control.temp").getString(), heat, d.getIntOr("temperature", 18) + " C", heat > 75 ? RED : AMBER);
-        String link = Component.translatable("rdd.backrooms.os.control.link", d.getIntOr("wiredTowers", 0), d.getIntOr("generator", 0) == 0 && !d.getBooleanOr("generator", false) ? "-" : "OK").getString();
-        g.text(font, link, x, y + 1, d.getBooleanOr("valid", false) ? GREEN : RED, false);
+        String link = Component.translatable("rdd.backrooms.os.control.link", d.getIntOr("wiredTowers", 0), d.getBooleanOr("generator", false) ? "OK" : "-").getString();
+        g.text(font, font.plainSubstrByWidth(link, w), x, y + 1, d.getBooleanOr("valid", false) ? GREEN : RED, false);
         // emergency shutdown, and diagnostics
-        button(g, x + w - 88, y - 1, 88, 12, Component.translatable("rdd.backrooms.os.control.emergency").getString(), mx, my, RED);
-        button(g, x + w - 150, y - 1, 58, 12, Component.translatable("rdd.backrooms.os.control.diag").getString(), mx, my, WIN);
+        int by = y0 + CTL_BUTTONS;
+        button(g, x + w - 88, by, 88, 12, Component.translatable("rdd.backrooms.os.control.emergency").getString(), mx, my, RED);
+        button(g, x + w - 150, by, 58, 12, Component.translatable("rdd.backrooms.os.control.diag").getString(), mx, my, WIN);
     }
+
+    /** RDD CONTROL's rows (from the top of its contents): the sliders, and the buttons along the bottom. */
+    static final int CTL_SLIDERS = 42, CTL_BUTTONS = 140;
 
     void burner(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
         String drive = d.getStringOr("drive", "empty");
@@ -653,9 +661,9 @@ public class DesktopScreen extends Screen {
                         return true;
                     }
                 }
-                int by = y + 22 + 12 + 30 + 10 + 44;
-                if (in(mx, my, x + cw - 88, by - 1, 88, 12)) { ClientPlayNetworking.send(new Rdd.Action(BlockPos.of(pos()), 1)); return true; }
-                if (in(mx, my, x + cw - 150, by - 1, 58, 12)) { open("diag"); return true; }
+                int by = y + CTL_BUTTONS;
+                if (in(mx, my, x + cw - 88, by, 88, 12)) { ClientPlayNetworking.send(new Rdd.Action(BlockPos.of(pos()), 1)); return true; }
+                if (in(mx, my, x + cw - 150, by, 58, 12)) { open("diag"); return true; }
             }
             case "burner" -> {
                 int by = y + ch - 26;
