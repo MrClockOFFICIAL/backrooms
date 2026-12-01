@@ -151,6 +151,36 @@ public class ItemsClientTest implements FabricClientGameTest {
             server.runCommand("gamemode creative @a");
             server.runCommand("clear @a");
 
+            // the Backrooms creative tab, with every backrooms block in it
+            ctx.waitTicks(10);
+            ctx.setScreen(() -> {
+                var mc = net.minecraft.client.Minecraft.getInstance();
+                return new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), false);
+            });
+            ctx.waitTicks(10);
+            String tabMsg = ctx.computeOnClient(mc -> {
+                var tab = net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.getValue(
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "backrooms"));
+                if (tab == null) return "no Backrooms tab";
+                ((net.fabricmc.fabric.api.client.creativetab.v1.FabricCreativeModeInventoryScreen) mc.gui.screen()).setSelectedTab(tab);
+                java.util.Set<net.minecraft.world.item.Item> in = new java.util.HashSet<>();
+                for (ItemStack st : tab.getDisplayItems()) in.add(st.getItem());
+                int blocks = 0;
+                java.util.List<String> missing = new java.util.ArrayList<>();
+                for (var b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+                    var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b);
+                    if (!id.getNamespace().equals(BackroomsMod.MOD_ID) || b.asItem() == net.minecraft.world.item.Items.AIR) continue;
+                    blocks++;
+                    if (!in.contains(b.asItem())) missing.add(id.getPath());
+                }
+                System.out.println("[items-test] the Backrooms tab holds " + tab.getDisplayItems().size() + " stacks, every one of " + blocks + " backrooms blocks");
+                return missing.isEmpty() ? null : "blocks missing from the Backrooms tab: " + missing;
+            });
+            check(tabMsg == null, String.valueOf(tabMsg));
+            ctx.waitTicks(10);
+            shot(ctx, "creative_tab_backrooms");
+            ctx.setScreen(() -> null);
+
             // 2. a little white room to look at the items in
             server.runCommand("fill -4 -61 -4 30 -61 14 smooth_quartz");
             server.runCommand("fill -4 -60 -5 30 -50 -5 white_concrete");
