@@ -248,12 +248,12 @@ public class RddClientTest implements FabricClientGameTest {
             server.runOnServer(s -> { m1.apply(s).command(player(s), "set", "power", 100); m1.apply(s).command(player(s), "set", "field", 100); });
             for (int i = 0; i < 80 && server.computeOnServer(s -> m1.apply(s).stage()) != RddController.OPEN; i++) ctx.waitTicks(5);
             check(server.computeOnServer(s -> m1.apply(s).stage()) == RddController.OPEN, "at 100% it didn't open");
-            look(ctx, server, o1.getX() - 6.5, o1.getY() + 1, o1.getZ() - 8, new Vec3(o1.getX() + 3.5, o1.getY() + 3, o1.getZ() + 0.5));
+            look(ctx, server, o1.getX() + 4.5, o1.getY() + 1, o1.getZ() - 15, new Vec3(o1.getX() + 4.5, o1.getY() + 3.5, o1.getZ() + 0.5));
+            snap(ctx, sp, "towers_running");
             for (int f = 0; f < 12; f++) {
                 ctx.waitTicks(2);
                 ctx.takeScreenshot(TestScreenshotOptions.of(String.format("gif_towers_%02d", f)).withSize(800, 450).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
             }
-            snap(ctx, sp, "towers_running");
             // the computer's desktop, from its monitor
             server.runOnServer(s -> m1.apply(s).openDesktop(player(s)));
             ctx.waitTicks(50);
@@ -313,7 +313,7 @@ public class RddClientTest implements FabricClientGameTest {
             server.runOnServer(s -> ((RddController) s.overworld().getBlockEntity(comp2)).action(player(s), 1));
             ctx.waitTicks(5);
             List<RddPortals.Portal> left = server.computeOnServer(s -> List.copyOf(RddPortals.data(s).portals()));
-            check(left.size() == 1 && left.get(0).id() == p1.id(), "closing one rift closed the wrong one");
+            check(left.size() == 1 && left.get(0).id() == both.get(0).id(), "closing one rift closed the wrong one");
             check(server.computeOnServer(s -> s.overworld().getBlockState(p2.fromBlocks().get(0)).isAir()), "the closed rift's blocks are still there");
             check(server.computeOnServer(s -> s.overworld().getBlockState(p1.fromBlocks().get(0)).is(Rdd.RIFT)), "the other rift's blocks went too");
             String log2 = server.computeOnServer(s -> String.join(" | ", ((RddController) s.overworld().getBlockEntity(comp2)).log()));
