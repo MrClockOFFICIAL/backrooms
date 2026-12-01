@@ -240,7 +240,7 @@ public final class Rifts {
                 p.sendOverlayMessage(Component.literal("The crack crackles, but it doesn't go anywhere."));
                 return;
             }
-            dest = out ? outside(to, bottom.getX() * SCALE, bottom.getZ() * SCALE) : inside(to, Math.floorDiv(bottom.getX(), SCALE), Math.floorDiv(bottom.getZ(), SCALE), p.getRandom());
+            dest = out ? outside(to, bottom.getX() * SCALE, bottom.getZ() * SCALE) : inside(to, Math.floorDiv(bottom.getX(), SCALE), Math.floorDiv(bottom.getZ(), SCALE), Level0Dimension.arrivalFloor(bottom.getY()), p.getRandom());
             if (dest == null) {
                 p.sendOverlayMessage(Component.literal("The crack crackles, but there's no room on the other side."));
                 return;
@@ -268,11 +268,16 @@ public final class Rifts {
     }
 
     /** Somewhere in Level 0 near (x, z) (built for you if it isn't yet) with room for a rift and a step in front of it. */
-    private static BlockPos inside(ServerLevel L0, int x, int z, RandomSource r) {
+    public static BlockPos inside(ServerLevel L0, int x, int z, int k, RandomSource r) {
         int tx = Math.floorDiv(x, BackroomsGenerator.TILE), tz = Math.floorDiv(z, BackroomsGenerator.TILE);
-        if (!BackroomsTiles.get(L0).has(tx, tz))
+        BackroomsTiles tiles = BackroomsTiles.get(L0);
+        if (!tiles.has(tx, tz))
             BackroomsGenerator.generate(L0, new BlockPos(tx * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2, 65, tz * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2), r, false);
-        Integer floor = BackroomsTiles.get(L0).floorY(tx, tz);
+        Integer floor = tiles.floorY(tx, tz);
+        if (floor != null && tiles.isV2(tx, tz)) {                             // the new Level 0: the floor that matches how high you were
+            floor += k * net.lal.backrooms.level0.L0Config.PITCH;
+            if (!tiles.hasFloor(tx, tz, floor)) BackroomsGenerator.generateFloor(L0, tx, tz, k, tiles.floorY(tx, tz), null, r);
+        }
         int y = floor == null ? 65 : floor + 1;
         int cx = Math.max(tx * BackroomsGenerator.TILE + 3, Math.min(x, (tx + 1) * BackroomsGenerator.TILE - 4));
         int cz = Math.max(tz * BackroomsGenerator.TILE + 3, Math.min(z, (tz + 1) * BackroomsGenerator.TILE - 4));
@@ -287,7 +292,7 @@ public final class Rifts {
     }
 
     /** On the surface near (x, z) out in the world. */
-    private static BlockPos outside(ServerLevel L, int x, int z) {
+    public static BlockPos outside(ServerLevel L, int x, int z) {
         for (int rad = 0; rad < 12; rad++)
             for (int dx = -rad; dx <= rad; dx++)
                 for (int dz = -rad; dz <= rad; dz++) {

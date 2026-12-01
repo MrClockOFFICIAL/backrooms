@@ -12,6 +12,7 @@ public class BackroomsClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(SanityHud::tick);
         SanityHud.register();
         net.lal.backrooms.level94.client.Level94Client.init();
+        net.lal.backrooms.rdd.client.RddClient.init();
         StormClient.init();
         ClientTickEvents.END_CLIENT_TICK.register(StormClient::tick);
         ClientTickEvents.END_CLIENT_TICK.register(MomoJumpscare::tick);

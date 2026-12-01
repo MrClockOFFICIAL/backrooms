@@ -57,6 +57,15 @@ public final class Level0Dimension {
         return L;
     }
 
+    /**
+     * Which of Level 0's floors you arrive on from the overworld, by how high you were: the world's height
+     * (-64 to 320) split into twelve bands, so deep in a cave is the bottom floor and up a mountain the top.
+     */
+    public static int arrivalFloor(double overworldY) {
+        int floors = net.lal.backrooms.level0.L0Config.FLOORS;
+        return Math.max(0, Math.min(floors - 1, (int) Math.floor((overworldY + 64) / (384.0 / floors))));
+    }
+
     /** Somewhere to stand in a built section: on its floor (any of its floors), with headroom. */
     public static BlockPos openSpot(ServerLevel L0, int tx, int tz, RandomSource r) {
         return openSpot(L0, tx, tz, 0, r);

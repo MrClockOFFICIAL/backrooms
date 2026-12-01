@@ -507,7 +507,7 @@ public final class BackroomsMod implements ModInitializer {
         Rifts.init();
         Intercoms.init();
         net.lal.backrooms.level0.L0Blocks.init();
-        net.lal.backrooms.rdd.RddResearch.init();
+        net.lal.backrooms.rdd.Rdd.init();
         ServerTickEvents.END_SERVER_TICK.register(Intercoms::tick);
         Noclip.init();
         ServerTickEvents.END_SERVER_TICK.register(BackroomsReset::tick);
@@ -530,6 +530,8 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.camp.Camps.clear();
             Rifts.clear();
             Intercoms.clear();
+            net.lal.backrooms.rdd.Rdd.clear();
+            net.lal.backrooms.rdd.RddPortals.clear();
             Noclip.clear();
             BackroomsReset.clear();
             net.lal.backrooms.lights.Lights.clear();
@@ -553,7 +555,7 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
             for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
             for (Block b : net.lal.backrooms.level0.L0Blocks.ALL) output.accept(b.asItem());
-            output.accept(net.lal.backrooms.rdd.RddResearch.LAB_BENCH.asItem());
+            for (var st : net.lal.backrooms.rdd.Rdd.creativeItems()) output.accept(st);
             output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_MILK);
             output.accept(net.lal.backrooms.lights.Lights.FLASHLIGHT);
             output.accept(net.lal.backrooms.lights.Lights.BATTERY);

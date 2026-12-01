@@ -1,0 +1,55 @@
+package net.lal.backrooms.rdd;
+
+import java.util.List;
+
+/** What the research papers, logs and terminals say. Index into ALL; the first three are the schematics. */
+public final class RddDocs {
+    private RddDocs() {}
+
+    public record Doc(int tier, String title, List<String> pages) {}
+
+    public static final List<Doc> ALL = List.of(
+            // 0-2: the schematics (analysed in a research computer to unlock a tier)
+            new Doc(1, "Schematic: Rudimentary Displacement Assembly", List.of(
+                    "PROJECT THRESHOLD - BUILD SHEET R-1\n\nFrame: 7 wide, 9 tall, one block thick. Leave a 5 x 7 opening; you will want to walk through it.\n\nCOILS at the four corners of the frame. CORE in the middle of the top bar.",
+                    "REGULATOR against the frame, any side.\nCONTROL ASSEMBLY and COMPUTER no further than 4 blocks from the frame.\nGENERATOR fed through insulated cable to the regulator.\n\nFuel: coal, charcoal. Expect it to eat a lot of both.",
+                    "Field notes: the scrap coils wear. Keep iron ingots by the machine; a worn part mends with one. A burnt-out part does nothing until mended.\n\nDo not stand in the opening during synchronisation. Do not touch the frame when it hums.")),
+            new Doc(2, "Schematic: Intermediate Displacement Assembly", List.of(
+                    "PROJECT THRESHOLD - BUILD SHEET I-2\n\nSame frame, same opening. Swap each part for its reinforced counterpart; the machine runs at the tier of its weakest part.\n\nParts two generations apart will not talk to each other.",
+                    "Industrial generators take coal blocks and lava as well as coal.\n\nThe reinforced coils hold their phase about twice as long. Synchronisation faults dropped from one run in four to one in twelve.",
+                    "Calibration remains unreliable. The far side drifts. We have been told to stop writing down where it drifts to.")),
+            new Doc(3, "Schematic: Advanced Displacement Assembly", List.of(
+                    "CLASSIFIED - BUILD SHEET A-3\n\nPrecision coils, quantum regulation, a perfectly stabilised core. With all of it in place the machine does not miss.\n\nHigh-capacity generators accept bottled Almond Water. Nobody here can explain why that works.",
+                    "Reality Fragments are kept in the containment units on this level. Each unit holds a few. Take what you need; the units are no longer monitored.",
+                    "Activation in fifteen seconds. The rift holds for ten minutes. The other side holds for longer than that.")),
+            // 3+: things lying about
+            new Doc(1, "Lab Report 0-14: First Light", List.of(
+                    "We ran the scrap coils at forty percent for the first time today. The opening filled with a colour none of us agreed on.\n\nMorrow says it was yellow. It was not yellow when I looked.",
+                    "The core whined for the whole run and kept whining after we cut the power. It stopped when we left the room.")),
+            new Doc(1, "Experiment Log: R-1 Runs 3-9", List.of(
+                    "RUN 3 - sync failure at 22s. Coil C (north-east) out of phase.\nRUN 4 - power failure. Generator out of coal.\nRUN 5 - rift 14 seconds. Carpet smell.\nRUN 6 - core instability, abort.",
+                    "RUN 7 - rift 90 seconds. Saw a hallway. Fluorescent hum audible on our side.\nRUN 8 - Hale burned his hand on the regulator.\nRUN 9 - rift opened. Nobody wanted to go first.")),
+            new Doc(1, "Memo: On The Humming", List.of(
+                    "To all staff. The humming you hear after a shift is the lights in this building. It is not following you home. Please stop filing reports about it.\n\n- Facilities")),
+            new Doc(2, "Industrial Survey: Mill Site B", List.of(
+                    "The mill's floor loads easily take the reinforced frame. Power was the problem: the old generators choked on anything but coal. The industrial units burn lava cleanly.",
+                    "We tested the reinforced cable over sixty metres of run. No loss worth measuring. Rubber from kelp and slime; do not ask the quartermaster where the slime came from.")),
+            new Doc(2, "Experiment Log: I-2 Calibration", List.of(
+                    "Calibration attempt 11: we asked for the yellow rooms. We got the yellow rooms.\nAttempt 12: we asked for the yellow rooms. We got the yellow rooms, but further along.\nAttempt 13: the far side was already open when we switched on.")),
+            new Doc(2, "Shift Note", List.of(
+                    "If the regulator starts sparking during sync, stand back from the frame. It bites. It has not killed anyone yet, but it has put two of us on the floor.")),
+            new Doc(3, "Containment Record: Fragments", List.of(
+                    "Item: Reality Fragment.\nDescription: a sliver of somewhere else. Weighs slightly more when nobody is holding it.\nStorage: containment units only.",
+                    "Fragments are needed for the quantum regulator, the stabilised core and the high-capacity generator. Seven to a machine. Count them twice.")),
+            new Doc(3, "Director's Log, Final Entry", List.of(
+                    "The advanced assembly works. Every run lands where we ask. That should have been the end of the project.\n\nIt was not. We keep finding the rift already open on the other side, waiting, with the lights on.")),
+            new Doc(3, "Terminal: Facility Status", List.of(
+                    "> STATUS\nPOWER ........ AUX\nCONTAINMENT .. NOMINAL\nPERSONNEL .... 0\nRIFTS OPEN ... 0\n\n> LAST ENTRY\n\"Leave the lights on for whoever comes next.\"")));
+
+    /** The schematics are documents 0-2 (tier 1-3); the rest of a tier's documents, for loot. */
+    public static int randomLore(int tier, net.minecraft.util.RandomSource r) {
+        java.util.List<Integer> pick = new java.util.ArrayList<>();
+        for (int i = 3; i < ALL.size(); i++) if (ALL.get(i).tier() == tier) pick.add(i);
+        return pick.get(r.nextInt(pick.size()));
+    }
+}
