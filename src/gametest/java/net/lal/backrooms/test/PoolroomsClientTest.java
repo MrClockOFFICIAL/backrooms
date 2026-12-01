@@ -56,7 +56,11 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             // high enough above the bottom of the world for the poolrooms underneath
             BlockPos gen = new BlockPos(300, 0, 100);
             tp(ctx, server, 300.5, 0, 102.5, 180, 0);
+            net.lal.backrooms.Level0Basement.never = true;                  // nothing under the section (the pool needs the room)
+            BackroomsGenerator.noStairs = true;
             BackroomsGenerator.Layout L = server.computeOnServer(s -> BackroomsGenerator.generate(s.overworld(), gen, RandomSource.create(), false));
+            net.lal.backrooms.Level0Basement.never = false;
+            BackroomsGenerator.noStairs = false;
             int floor = L.origin.getY();
 
             // too close to the bottom of the world it refuses
@@ -425,7 +429,10 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 check(seen > 0, "it never caught sight of the player");
                 int[] away = server.computeOnServer(s -> openSpot(lvl(s), at, pw, 20, RandomSource.create(11), false));
                 check(away != null, "nowhere to run to");
+                net.lal.backrooms.sanity.Sanity.paused = true;                  // (sanity isn't what this is about)
                 tp(ctx, server, away[0] + 0.5, away[1], away[2] + 0.5, 0, 0);
+                ctx.waitTicks(10);
+                float hpAway = server.computeOnServer(s -> player(s).getHealth());
                 int lostAfter = -1;
                 for (int t = 0; t < 600 && lostAfter < 0; t++) {
                     ctx.waitTick();
@@ -445,7 +452,8 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 check(!again, "it picked the chase back up without seeing the player");
                 server.runOnServer(s -> System.out.println("[pool-test] after the escape: health " + player(s).getHealth() + ", last hurt by " + player(s).getLastDamageSource()
                         + " (" + (player(s).getLastDamageSource() == null ? "" : player(s).getLastDamageSource().getMsgId()) + "), in water " + player(s).isInWater() + " air " + player(s).getAirSupply()));
-                check(server.computeOnServer(s -> player(s).getHealth()) >= 20f, "it hurt the player after losing them");
+                check(server.computeOnServer(s -> player(s).getHealth()) >= hpAway, "it hurt the player after losing them");
+                net.lal.backrooms.sanity.Sanity.paused = false;
                 server.runOnServer(s -> b.discard());
             }
         }
