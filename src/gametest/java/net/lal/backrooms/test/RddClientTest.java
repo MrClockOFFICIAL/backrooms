@@ -81,11 +81,13 @@ public class RddClientTest implements FabricClientGameTest {
             server.runOnServer(s -> {
                 var rm = s.getRecipeManager();
                 for (int t = 1; t <= 3; t++)
-                    for (String p : new String[]{"casing", "coil", "regulator", "computer", "core", "control", "generator", "cable"})
+                    for (String p : new String[]{"casing", "coil", "regulator", "computer", "core", "control", "generator"})
                         check(rm.byKey(key("rdd_" + p + "_" + t)).isPresent(), "no recipe for rdd_" + p + "_" + t);
-                for (String m : new String[]{"reinforced_alloy", "circuit_board", "rubber", "advanced_circuit", "anomalous_alloy", "rdd_research_computer"})
+                for (String m : new String[]{"reinforced_alloy", "circuit_board", "rubber", "advanced_circuit", "anomalous_alloy", "rdd_research_computer",
+                        "rdd_wire", "rdd_wire_hazard", "rdd_wire_braided", "rdd_magnet_tower", "rdd_monitor", "rdd_keyboard", "blank_cassette", "walkman"})
                     check(rm.byKey(key(m)).isPresent(), "no recipe for " + m);
                 check(rm.byKey(key("electromagnetic_sensitive_block")).isEmpty(), "the old rift block can still be crafted");
+                for (int t = 1; t <= 3; t++) check(rm.byKey(key("rdd_cable_" + t)).isEmpty(), "the old pipe cable can still be crafted");
             });
 
             // ---- 2. the research lock, through a real crafting grid, and research by analysing a schematic
