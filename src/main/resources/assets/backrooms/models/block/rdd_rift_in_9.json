@@ -1,0 +1,43 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "t": "backrooms:block/rdd_rift_in",
+  "particle": "backrooms:block/rdd_rift_in"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7.5
+   ],
+   "to": [
+    16,
+    16,
+    8.5
+   ],
+   "shade": false,
+   "light_emission": 12,
+   "faces": {
+    "north": {
+     "uv": [
+      4.5714,
+      9.1429,
+      6.8571,
+      11.4286
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      6.8571,
+      9.1429,
+      4.5714,
+      11.4286
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

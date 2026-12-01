@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "FFF",
+  "FKF",
+  " F "
+ ],
+ "key": {
+  "F": "backrooms:reality_fragment",
+  "K": "backrooms:rdd_core_2"
+ },
+ "result": {
+  "id": "backrooms:rdd_core_3",
+  "count": 1
+ }
+}

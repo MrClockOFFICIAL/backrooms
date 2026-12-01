@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "XFX",
+  "XGX",
+  " F "
+ ],
+ "key": {
+  "X": "backrooms:anomalous_alloy",
+  "F": "backrooms:reality_fragment",
+  "G": "backrooms:rdd_generator_2"
+ },
+ "result": {
+  "id": "backrooms:rdd_generator_3",
+  "count": 1
+ }
+}

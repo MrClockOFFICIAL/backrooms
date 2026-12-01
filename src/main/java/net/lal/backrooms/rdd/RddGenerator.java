@@ -76,6 +76,12 @@ public class RddGenerator extends BlockEntity {
         return Component.translatable("rdd.backrooms.generator_status", buffer, capacity(), fuel);
     }
 
+    /** Tops up the store directly (commands and tests). */
+    public void charge(int n) {
+        buffer = Math.min(capacity(), buffer + n);
+        setChanged();
+    }
+
     /** Takes up to n from the store; returns how much it got. */
     public int draw(int n) {
         int got = Math.min(n, buffer);

@@ -654,15 +654,17 @@ public final class PotholesGenerator {
         storeys.add(new int[]{b, top});
         for (int si = 0; si < storeys.size(); si++) {
             int[] st = storeys.get(si);
-            int kind = si == storeys.size() - 1 ? ROOM_SHRINE : si == 0 ? ROOM_ENTRY
-                    : new int[]{ROOM_GLYPHS, ROOM_INVERTED, ROOM_SHRINE, ROOM_EMBERS}[r.nextInt(4)];
+            int kind = si == storeys.size() - 1 ? ROOM_SHRINE : si == 0 ? (storeys.size() <= 2 && r.nextFloat() < CLASSIFIED_ENTRY ? ROOM_CLASSIFIED : ROOM_ENTRY)
+                    : new int[]{ROOM_GLYPHS, ROOM_INVERTED, ROOM_SHRINE, ROOM_EMBERS, ROOM_CLASSIFIED}[r.nextInt(5)];
             room.build(kind, st[0], st[1], si == 0);
             cv.rooms.add(new int[]{(ix0 + ix1) / 2, st[0], (iz0 + iz1) / 2, kind, st[1]});
         }
     }
 
-    public static final int ROOM_ENTRY = 0, ROOM_SHRINE = 1, ROOM_GLYPHS = 2, ROOM_INVERTED = 3, ROOM_EMBERS = 4;
-    public static final String[] ROOM_NAMES = {"entry", "shrine", "glyphs", "inverted", "embers"};
+    public static final int ROOM_ENTRY = 0, ROOM_SHRINE = 1, ROOM_GLYPHS = 2, ROOM_INVERTED = 3, ROOM_EMBERS = 4, ROOM_CLASSIFIED = 5;
+    public static final String[] ROOM_NAMES = {"entry", "shrine", "glyphs", "inverted", "embers", "classified"};
+    /** How often a short hollow obelisk's ground floor is the classified facility instead (taller ones can have it on any middle storey). */
+    public static float CLASSIFIED_ENTRY = 0.3f;
 
     /**
      * The strange rooms inside a hollow obelisk, storey by storey.
@@ -756,8 +758,41 @@ public final class PotholesGenerator {
                     }
                     glyphs(b, c - 1, 0.15f, false);
                 }
+                case ROOM_CLASSIFIED -> classified(b, c);
                 default -> { }
             }
+        }
+
+        /**
+         * The classified facility (the Reality Displacement Device's last research): containment units with Reality Fragments,
+         * lab benches with the advanced papers, a terminal still logged in and a research computer, all along the walls.
+         */
+        void classified(int b, int c) {
+            java.util.List<int[]> wall = new java.util.ArrayList<>();
+            for (int x = ix0; x <= ix1; x++)
+                for (int z = iz0; z <= iz1; z++) {
+                    if (!free(x, z) || !cv.get(x, b, z).isAir() || !cv.get(x, b + 1, z).isAir()) continue;
+                    for (Direction d : Direction.Plane.HORIZONTAL) {
+                        int wx = x - d.getStepX(), wz = z - d.getStepZ();
+                        if (wx >= ix0 && wx <= ix1 && wz >= iz0 && wz <= iz1) continue;
+                        wall.add(new int[]{x, z, d.get2DDataValue()});
+                        break;
+                    }
+                }
+            java.util.Collections.shuffle(wall, new java.util.Random(r.nextLong()));
+            net.minecraft.world.level.block.state.BlockState[] kit = {
+                    net.lal.backrooms.rdd.RddResearch.CONTAINMENT.defaultBlockState(), net.lal.backrooms.rdd.RddResearch.CONTAINMENT.defaultBlockState(),
+                    net.lal.backrooms.rdd.RddResearch.CONTAINMENT.defaultBlockState(), net.lal.backrooms.rdd.RddResearch.CONTAINMENT.defaultBlockState(),
+                    net.lal.backrooms.rdd.RddResearch.LAB_BENCH.defaultBlockState().setValue(net.lal.backrooms.rdd.RddResearch.Bench.TIER, 3),
+                    net.lal.backrooms.rdd.RddResearch.LAB_BENCH.defaultBlockState().setValue(net.lal.backrooms.rdd.RddResearch.Bench.TIER, 3),
+                    net.lal.backrooms.rdd.RddResearch.TERMINAL.defaultBlockState().setValue(net.lal.backrooms.rdd.RddResearch.Terminal.DOC, 9 + r.nextInt(3)),
+                    net.lal.backrooms.rdd.RddResearch.RESEARCH_COMPUTER.defaultBlockState()};
+            for (int i = 0; i < kit.length && i < wall.size(); i++) {
+                int[] w = wall.get(i);
+                Direction facing = Direction.from2DDataValue(w[2]);
+                cv.set(w[0], b, w[1], kit[i].setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, facing));
+            }
+            glyphs(c - 1, c - 1, 0.1f, false);
         }
     }
 }

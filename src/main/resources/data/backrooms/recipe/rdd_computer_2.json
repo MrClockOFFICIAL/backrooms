@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GBG",
+  "AKB"
+ ],
+ "key": {
+  "G": "minecraft:glass",
+  "B": "backrooms:circuit_board",
+  "A": "minecraft:amethyst_block",
+  "K": "backrooms:rdd_computer_1"
+ },
+ "result": {
+  "id": "backrooms:rdd_computer_2",
+  "count": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "ICI",
+  "C C",
+  "ICI"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "C": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "backrooms:rdd_casing_1",
+  "count": 8
+ }
+}

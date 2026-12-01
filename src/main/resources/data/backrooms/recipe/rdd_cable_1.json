@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "CW",
+  "WC"
+ ],
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "W": "#minecraft:wool"
+ },
+ "result": {
+  "id": "backrooms:rdd_cable_1",
+  "count": 4
+ }
+}

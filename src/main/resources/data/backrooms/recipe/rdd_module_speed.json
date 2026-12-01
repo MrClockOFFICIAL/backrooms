@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "redstone",
+ "ingredients": [
+  "backrooms:circuit_board",
+  "backrooms:circuit_board",
+  "backrooms:reinforced_alloy",
+  "minecraft:sugar"
+ ],
+ "result": {
+  "id": "backrooms:rdd_module_speed",
+  "count": 1
+ }
+}

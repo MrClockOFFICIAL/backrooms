@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "IGI",
+  "RBR",
+  "III"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "G": "minecraft:glass_pane",
+  "R": "minecraft:redstone",
+  "B": "minecraft:book"
+ },
+ "result": {
+  "id": "backrooms:rdd_research_computer",
+  "count": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "XAX",
+  "AFX"
+ ],
+ "key": {
+  "X": "backrooms:anomalous_alloy",
+  "A": "backrooms:advanced_circuit",
+  "F": "backrooms:reality_fragment"
+ },
+ "result": {
+  "id": "backrooms:rdd_regulator_3",
+  "count": 1
+ }
+}

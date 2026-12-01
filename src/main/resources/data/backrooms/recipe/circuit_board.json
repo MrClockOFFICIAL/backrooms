@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "CRC",
+  "DGD"
+ ],
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "R": "minecraft:redstone",
+  "D": "minecraft:green_dye",
+  "G": "minecraft:gold_ingot"
+ },
+ "result": {
+  "id": "backrooms:circuit_board",
+  "count": 2
+ }
+}

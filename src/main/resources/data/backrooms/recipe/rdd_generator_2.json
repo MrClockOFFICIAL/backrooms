@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "RCR",
+  "RGR",
+  " C "
+ ],
+ "key": {
+  "R": "backrooms:reinforced_alloy",
+  "C": "minecraft:copper_block",
+  "G": "backrooms:rdd_generator_1"
+ },
+ "result": {
+  "id": "backrooms:rdd_generator_2",
+  "count": 1
+ }
+}
