@@ -25,7 +25,7 @@ Newest first; every date is in 2026.
 
 | Version | Date | Changes |
 |---|---|---|
-| **Beta 1.0** *The First Overhaul* | 1 Dec | **Level 0, rebuilt**: twelve floors stacked from bedrock to sky, of weighted kinds of space (offices, open halls, corridors, atriums, towers and stranger rooms) lining up across sections, with stairwells and shafts between the floors; sections explored before keep their old layout. **Smooth arches**: the round-arch pieces are true curves, and the poolrooms' tunnels are vaulted with them. **The Reality Displacement Device**, the new way between the overworld and the backrooms: a 9 x 9 ring gate of casing, coils and a core, three tiers, research in the backrooms' labs and survey sites, power, heat, wear, malfunctions and 1:12 travel both ways, drawn as one ring when formed with a rippling window when it opens; twenty-three **lab blocks** to build its room with. **The Collective**, a new level: an endless brutalist megastructure of sectors (bulb-lit corridors, dark halls, institutional wings, wards, pillar halls, cisterns, mines, a fogged void, plazas) on three storeys, with landmarks (the Hall of Doors, the Cylinder Plaza, the Endless Hall), survey notes, signs in a script nobody can read and its own ambience; in through a rare stair-shaft in the Potholes or a misfiring cheap device, out by a stairwell up to Level 0. **New ways in from the overworld**: a flickering patch of wall in some mineshafts, and a one in three chance to slip through when suffocating in sand or gravel. **The intercom**: six new songs (Sealed Away, Furniture Lament, Pipes, which is rare, Childishly Fresh Eyes, Heavenly Windows, Into Each Other's Eyes), Furnished Dead End taken out for now, and no chime. The Electromagnetic Sensitive Block can't be crafted any more (old rifts still work). Stairwells down to the Parking Lot are never cut off by pits, basements or a second floor. **Crawl holes into the Fisher Mill** are built into Level 0 itself, about one section in twenty (the Full Backrooms Generator no longer rolls mills). **The Bacteria are 40% rarer**: about one every 14 minutes instead of 8. The Fisher Mill's blocks, items and sounds are renamed from `mill_*` to `fisher_mill_*` (worlds with the old ones still load them), and `/backrooms go mill` is now `/backrooms go fisher_mill` |
+| **Beta 1.0** *The First Overhaul* | 1 Dec | **Level 0, rebuilt**: twelve floors stacked from bedrock to sky, of weighted kinds of space (offices, open halls, corridors, atriums, towers and stranger rooms) lining up across sections, with stairwells and shafts between the floors; sections explored before keep their old layout. **Smooth arches**: the round-arch pieces are true curves, and the poolrooms' tunnels are vaulted with them. **The Reality Displacement Device**, the new way between the overworld and the backrooms: a 9 x 9 ring gate of casing, coils and a core, three tiers, research in the backrooms' labs and survey sites, power, heat, wear, malfunctions and 1:12 travel both ways, drawn as one ring when formed with a rippling window when it opens; twenty-three **lab blocks** to build its room with. **The Collective**, a new level: an endless brutalist megastructure of sectors (bulb-lit corridors, dark halls, institutional wings, wards, pillar halls, cisterns, mines, a fogged void, plazas) on three storeys, with landmarks (the Hall of Doors, the Cylinder Plaza, the Endless Hall), survey notes, signs in a script nobody can read and its own ambience; in through a rare stair-shaft in the Potholes or a misfiring cheap device, out by a stairwell up to Level 0. **New ways in from the overworld**: a flickering patch of wall in some mineshafts, and a one in three chance to slip through when suffocating in sand or gravel. **The installation**: an **electromagnetic tower** each side of the ring (required), **floor wiring** in three looks, and the **research computer** (tower, CRT monitor and keyboard) with its desktop and programs: RDD CONTROL (on/off, power 0 to 120%, field, readings, emergency stop), CASSETTE BURNER, CASSETTE INFO, DIAGNOSTICS; **power drives the stages** and the **field has to match it**; the rift is now a **yellow glitch window**. **Cassettes**: blank tapes (crafted, or in 1 container in 25, 1 in 8 of them with a backrooms song), burned from audio files (Ogg, MP3, WAV) or links to Spotify, YouTube and Apple Music (kept as labels), the **Walkman**, and Level 0's **PA tape inputs** (1 section in 4) that take over the speakers nearby with your tape, through the static. **The intercom**: six new songs (Sealed Away, Furniture Lament, Pipes, which is rare, Childishly Fresh Eyes, Heavenly Windows, Into Each Other's Eyes), Furnished Dead End taken out for now, and no chime. The Electromagnetic Sensitive Block can't be crafted any more (old rifts still work). Stairwells down to the Parking Lot are never cut off by pits, basements or a second floor. **Crawl holes into the Fisher Mill** are built into Level 0 itself, about one section in twenty (the Full Backrooms Generator no longer rolls mills). **The Bacteria are 40% rarer**: about one every 14 minutes instead of 8. The Fisher Mill's blocks, items and sounds are renamed from `mill_*` to `fisher_mill_*` (worlds with the old ones still load them), and `/backrooms go mill` is now `/backrooms go fisher_mill` |
 | Alpha 1.15.02 | 25 Nov | Momo is four times rarer in Level 0: about every 15 minutes instead of every 4 (her false sightings are rarer by the same amount). The Fisher Mill, its basements and her den are unchanged, and so is what she does once she's there |
 | Alpha 1.15.01 | 25 Nov | The intercom's broadcast is the same for everyone: come into Level 0 mid-song (or come back in) and it picks up at the point the broadcast is at, instead of starting the song over |
 | Alpha 1.15 | 25 Nov | **Intercom speakers** in Level 0, about ten to a section, high on the walls, all on one line like a building's PA: they play four tracks (All That Follows Is True, Furnished Dead End, Old Home Not Yet Built, Still Life) in random order, a chime before each and 20 seconds to a minute of quiet between. You can hear it anywhere in Level 0: clear near a speaker, quieter the further you get, down to a whisper. In the Parking Lot, heat spikes and fog come **20 times rarer**, blackouts **5 times rarer**. The flashlight lights a pool just ahead of you, fading along the beam, instead of a bright spot wherever the crosshair lands. The deep poolrooms: more walled-off halls (walls between the piers of the bright halls, the round-pillar halls and the waterpark, with doorways), no more window tiles anywhere, and no more wall fittings floating in mid-air (they're only put on walls that stay walls) |
@@ -81,6 +81,7 @@ Newest first; every date is in 2026.
 - [Motion](#motion)
 - [The Collective](#the-collective)
 - [The Reality Displacement Device](#the-reality-displacement-device)
+- [Cassettes](#cassettes)
 - [Creatures](#creatures)
 - [Staying alive: sanity, light, camps and items](#staying-alive-sanity-light-camps-and-items)
 - [Rifts: the old way in](#rifts-the-old-way-in)
@@ -1011,18 +1012,45 @@ A machine you build to tear your own rift into Level 0 (or, built in Level 0, ba
 opening about 7 across that you walk straight into: a **displacement coil** at each of the four diagonals and the **reality
 core** at the crown. Once it's complete the ring locks together: its blocks hide, and the machine draws the whole ring smooth,
 in its tier's build, with its moving parts (an inner ring turning as the coils synchronise; on the advanced machine two rings
-turning against each other, light strips chasing round and clamps locking in), and the rift as a round window onto the far side. A **power regulator**
-touching the frame; a **control assembly** and the **computer interface** within 4 blocks of it; a **generator** joined to the
-regulator by **insulated cable** (or right beside it). Use the computer: it checks the build and tells you exactly what's
-missing or in the way and where. The machine runs at the tier of its weakest part, so you upgrade it by swapping parts;
+turning against each other, light strips chasing round and clamps locking in), and the rift as a round window. A **power regulator**
+touching the frame; a **control assembly** and the **computer** (a tower case) within 4 blocks of it; a **generator** and two
+**electromagnetic towers** joined to the regulator by **floor wiring**. The computer checks the build and tells you exactly
+what's missing or in the way and where. The machine runs at the tier of its weakest part, so you upgrade it by swapping parts;
 parts two generations apart won't work together.
 
-**Running it.** Fuel the generator by hand (crouch to put in a stack). On the computer's screen (green terminal, amber CRT
-or blue display, by tier): power, stability, coil synchronisation, heat, destination, progress, the rift's time left, the
-experiment log, **Activate** and **Emergency Stop**. Activation goes through five stages: initialisation, coil
-synchronisation (sparks at the coils), dimensional instability (the opening shimmers yellow, lights and redstone nearby
-spark), rift formation, and then the **rift**: a warped, yellow-tinted sheet showing flickering, scanlined glimpses of the
-other side. Walk through.
+**The electromagnetic towers.** Field generators four blocks tall: a steel plinth with its junction box, a mast with
+struts, a copper coil stack, and a crown with warning lamps and an emitter. One must stand **each side of the ring** (within 3
+blocks of it) and be **wired to the regulator**. Running, their three copper field rings turn about the mast (faster the harder
+the machine is driven), the lamps blink amber (red when it's overdriven or the field's wrong), the emitter glows with the field,
+sparks spit from the crown and **arcs** crackle across to the ring.
+
+**Floor wiring.** Thick cable that lies on the floor and joins up with its neighbours (corners, tees and crossings) and with
+whatever machinery it runs into: generator, regulator, towers, computer. Three looks: black **Insulated Cable**, yellow-and-black
+**Hazard-Sleeved Cable** and grey **Braided Armoured Cable**; they all carry power the same. (The old pipe cable can't be crafted
+any more; any already built still counts.)
+
+**The research computer.** The computer interface is now a **computer tower** (beige, industrial grey or white, by tier) with a
+**cassette drive**; set a **Research Monitor** (a chunky beige CRT) and a **Research Keyboard** by it and click either to switch it
+on. It boots (memory test, the link to the device, the tape drive), then shows its desktop: an old operating system with program
+icons, windows you can drag about, minimise and close, a taskbar with a START menu and the programs open, and a tray with the
+power lamp, the link to the device, its field and a clock; scanlines and a slow roll on the glass. Its programs:
+- **RDD CONTROL**: the **ON/OFF switch**, the **POWER** slider (0 to 120%, past 100 is overdrive) and the **FIELD** slider (0
+  to 100%), with the field the power wants; stability, electrical input, the generator's buffer, temperature, the link to the
+  towers and generator; **EMERGENCY STOP**; and a way into the diagnostics.
+- **CASSETTE BURNER**, **CASSETTE INFO** (see [Cassettes](#cassettes)) and **DIAGNOSTICS** (the frame, the towers and their
+  wiring, the generator, heat, coil sync, the destination, everything wrong with the build, and the experiment log).
+
+Everything on it comes from the machine, on the server, so every player sees the same state, and everything you set goes there.
+
+**Running it.** Fuel the generator by hand (crouch to put in a stack), switch it on and set the power. **The power decides how far
+it goes**: 0% is off; at low power (1 to 33%) the towers and coils come up (initialisation and coil synchronisation: sparks at
+the coils); at medium (34 to 66%) the rift forms (dimensional instability: the opening shimmers yellow, lights and redstone
+nearby spark; then rift formation) and holds there; at high (67% and up) it **opens**. Turn it down and it falls back to the stage
+the power allows (an open rift collapses). **Match the field to the power** (the field it wants is shown): the further off it is,
+the less stable the rift, the more it glitches, and the likelier it is to fail; badly off for a few seconds, it **tears itself
+apart**. **Overdrive** (past 100%) runs it hot and fast, glitching and arcing wildly. The **rift** is a window of shifting yellow,
+pale to gold to amber, torn by bands that jump sideways, flickering and sparking; switched off, a faint ghost of it still
+flickers in the ring. Walk through.
 
 **Where it leads.** It only works in the **overworld** and **Level 0** (anywhere else: "Dimensional displacement unavailable.
 Current environment is incompatible."). From the overworld, the far end opens in Level 0 at **x / 12, z / 12** (on the floor
@@ -1043,7 +1071,7 @@ an oscilloscope, a switch panel, a blinking warning light, a rotating beacon; a 
 trays, a cooling unit with a turning fan, coolant pipes; plain, vented and riveted metal panels, reinforced glass, containment
 housing and hazard plating. All craftable.
 
-**Upgrade modules** (two per machine, fitted by using them on the computer): activation speed, rift duration, power
+**Upgrade modules** (two per machine, fitted by using them on the computer tower): activation speed, rift duration, power
 efficiency, reliability.
 
 **Research.** You can't craft a tier's parts (or its materials) until you've researched it: use its **schematic** on a
@@ -1054,10 +1082,52 @@ experiment logs lie on **lab benches**, and **terminals** are still logged in:
 - tier 3 in the **classified facility** inside some of the Potholes' hollow obelisks, with **containment units** holding the
   **Reality Fragments** the advanced parts need.
 
+**Recipes for the installation:** 8 Insulated Cable from 6 rubber and 3 copper ingots (8 cables round a yellow dye make the
+hazard-sleeved, round an iron ingot the braided); an Electromagnetic Tower from redstone lamps, a lightning rod, copper blocks,
+reinforced alloy, iron blocks and cable; a Research Monitor from smooth sandstone, tinted glass and a circuit board; a Research
+Keyboard from stone buttons, smooth sandstone slabs and a circuit board.
+
 **Materials** (all crafted, except Reality Fragments): Reinforced Alloy (iron + copper), Circuit Board (copper, redstone,
 gold, green dye), Rubber (dried kelp + slime), Advanced Circuit (circuit boards, gold, quartz, glowstone, diamond), Anomalous
 Alloy (reinforced alloy, an amethyst block, an ender pearl). Every part has its own recipe (the recipe book shows them);
 all the numbers are in `config/backrooms_rdd.json`.
+
+## Cassettes
+
+**Blank Cassettes** (dark plastic, two reels, an empty label) are crafted (2 from black dye, an iron nugget, string and dried
+kelp) or found: about **one container in 25** in the backrooms (supply boxes, rusted chests, Momo's den, the Parking Lot's
+crates and lockers, Motion's cupboards, the obelisks' reliquaries, camp stashes, lost property, The Collective's stashes) has a
+cassette in it, and **one found cassette in 8** isn't blank: it's an old tape with one of the backrooms' songs on it, played
+back through heavy static and the odd dropout.
+
+**Burning a tape.** Put a cassette in a research computer's drive (use it on the computer tower; sneak and use with an empty hand
+to take it out) and open **CASSETTE BURNER**. It shows the drive (no cassette, blank, or recorded and what's on it), a **Source**
+box and an optional **Title**, the **cassettes folder**'s files (click one), a **BURN** button with a progress bar, the burn's
+status and **EJECT**. A source can be:
+- **an audio file**: put `.ogg`, `.mp3` or `.wav` files (up to 12 MB) in the **`backrooms_cassettes`** folder in your game folder
+  (a server's own folder, in multiplayer). This is burned for real and plays back. A file named "Artist - Title" is labelled that
+  way.
+- **a Spotify, YouTube or Apple Music link**: kept as the tape's label and source. **Nothing is downloaded or converted from
+  those services** (their content is protected); the title is looked up through the service's public oEmbed page where there is
+  one (Spotify, YouTube), or read from the link (Apple Music), or typed in; and the tape plays back as hiss.
+
+A burned tape keeps, for good: its own ID, its source, its title and artist, how long it runs, its size and when it was burned.
+**CASSETTE INFO** shows all that for the tape in the drive. Burning over a recorded tape **asks first**.
+
+**The Walkman.** Hold a cassette in your other hand and use the Walkman to load it; use it to play or stop; sneak and use it to
+take the tape out. You hear it in your headphones with a cassette's character (a little hiss and flutter, the top end rolled
+off, the odd crackle), and anyone within about 12 blocks hears it faintly from you. Crafted from iron, a stone button, a circuit
+board and copper.
+
+**The PA's tape input.** About **one Level 0 section in four** has a **PA Tape Input** panel on a wall at chest height (grey
+steel, a smoked flap over the deck, a level meter, an ON AIR lamp). Put a tape in it and it **takes over the PA**: every
+speaker within about **100 blocks** plays your tape instead of the broadcast, through the old wiring: squeezed thin, clipped,
+and full of static, louder near a speaker like the broadcast. It plays until it runs out or you take it out (use it with an
+empty hand).
+
+**How it's heard.** Every tape plays through the game's own sound system (the **Music Discs** slider). In multiplayer, the
+server sends each audio file to the players who hear it, once; they keep it (in `backrooms_cassette_cache`). Anyone who comes in
+partway through hears it from where it is.
 
 ## Creatures
 
