@@ -157,6 +157,9 @@ public final class BackroomsGenerator {
         public boolean v2;
         /** Abandoned laboratories on this floor. */
         public int labs;
+        /** The new generator's zones: {x0, z0, x1, z1, kind ordinal}, and what each one turned out as (its module variant). */
+        public final List<int[]> zones = new ArrayList<>();
+        public final List<String> zoneVariants = new ArrayList<>();
         /** The theme at the section's centre (areas within it can differ). */
         public Theme theme = THEMES[0];
 
@@ -287,6 +290,10 @@ public final class BackroomsGenerator {
         return L;
     }
 
+    /** Every floor the new generator built, by section and height, for tests: "tx,tz@y". Cleared by tests. */
+    public static final java.util.Map<String, Layout> builtFloors = java.util.Collections.synchronizedMap(new java.util.HashMap<>());
+    public static volatile boolean recordFloors;
+
     /** Test hook: plan sections the old (alpha) way. */
     public static volatile boolean legacyPlanner;
 
@@ -369,6 +376,12 @@ public final class BackroomsGenerator {
             }
         place(level, L);
         tiles.addFloor(tx, tz, y0);
+        if (recordFloors) builtFloors.put(tx + "," + tz + "@" + y0, L);
+        // a tall space through this floor is built all the way up at once, so you never look up (or down) into nothing
+        for (net.lal.backrooms.level0.L0Tower.Tall t : net.lal.backrooms.level0.L0Tower.cached(level.getSeed(), tx, tz).talls)
+            if (t.covers(k))
+                for (int j = t.floor(); j < t.floor() + t.floors(); j++)
+                    if (j != k) generateFloor(level, tx, tz, j, base, null, random);
         if (k == 0) {
             boolean basement = !Level0Basement.never && (Level0Basement.force || random.nextFloat() < Level0Basement.CHANCE) && Level0Basement.fits(level, L);
             boolean level1 = !basement && !Level0Basement.never && (Level0Basement.forceLevel1 || random.nextFloat() < Level0Basement.LEVEL1_CHANCE)

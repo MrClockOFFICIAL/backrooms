@@ -21,7 +21,7 @@ public final class L0Config {
     /** Of the unusual share, how often each kind turns up (relative). The garage street is meant to be about 0.5-1% of all spaces. */
     public double storage = 30, furniturePile = 15, sunkenHoles = 15, colonnade = 15, laboratory = 15, garageStreet = 7;
     /** How much a kind is held back next to a zone of the same kind (1 = not at all, 0 = never side by side). */
-    public double repeatDamping = 0.35;
+    public double repeatDamping = 0.5;
     /** Zones are split from the section until they're this size (blocks, before randomness). */
     public int zoneMin = 26, zoneMax = 84;
 
