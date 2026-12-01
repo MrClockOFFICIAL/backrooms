@@ -86,7 +86,7 @@ public final class FisherMillPortal {
         Links links = Links.get(level.getServer());
         MinecraftServer server = level.getServer();
         int i = links.outer(level.dimension(), hole);
-        if (i < 0 && level.dimension() != BackroomsDims.FISHER_MILL && level.getBlockState(hole).is(BackroomsMod.CRAWL_HOLE)) {
+        if (i < 0 && !inPlace && level.dimension() != BackroomsDims.FISHER_MILL && level.getBlockState(hole).is(BackroomsMod.CRAWL_HOLE)) {
             // a crawl hole Level 0 was built with: its mill is only built the first time someone crawls in
             if (build(level, hole, level.getBlockState(hole).getValue(CrawlHoleBlock.FACING), level.getRandom()) == null) return false;
             i = links.outer(level.dimension(), hole);
