@@ -89,6 +89,7 @@ public final class MomoSpawner {
         if (!mill && connected < cfg.minConnectedSections) return;
         // prefers large, interconnected backrooms: up to 1.5x as likely deep inside a big area
         double chance = mill ? cfg.spawnChance * FISHER_MILL_CHANCE : cfg.spawnChance * Math.min(1.5, 0.6 + 0.15 * connected) * LEVEL0_CHANCE;
+        chance *= net.lal.backrooms.momo.mind.Director.attention(level, player);     // groups mostly left alone; the one she's fixed on, more
         if (r.nextDouble() >= chance) return;
         EncounterTracker.Record rec = tracker.get(player.getUUID());
         if (tracker.hasComeback(player.getUUID())) return;

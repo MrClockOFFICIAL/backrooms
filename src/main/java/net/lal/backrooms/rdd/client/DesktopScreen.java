@@ -42,13 +42,15 @@ public class DesktopScreen extends Screen {
     long lastClick;
     int lastClickIcon = -1;
     EditBox source, title;
+    /** CAMERAS: which camera's feed is up. */
+    int camIndex;
 
     // the facility's palette: CRT blacks, beige plastic, amber and hazard yellow
     static final int BEZEL = 0xFFCBBF9F, BEZEL_D = 0xFF8D8268, BEZEL_L = 0xFFE6DCC0, DESK_TOP = 0xFF1C2A26, DESK_BOT = 0xFF0E1614,
             WIN = 0xFFC8C4B4, WIN_D = 0xFF6E6A5E, WIN_L = 0xFFF2EFE4, TITLE = 0xFF3A3524, TITLE_ON = 0xFF7A5A14, AMBER = 0xFFFFC23A,
             YELLOW = 0xFFF2D43C, TEXT = 0xFF1A1812, DIM = 0xFF55503F, RED = 0xFFC8321E, GREEN = 0xFF3EA84A, SCREEN_BG = 0xFF0A0F0C;
 
-    static final String[] APPS = {"control", "burner", "info", "diag"};
+    static final String[] APPS = {"control", "burner", "info", "diag", "cameras"};
 
     /** A window: which program, where, how big, minimised or not. */
     static final class Win {
@@ -139,6 +141,7 @@ public class DesktopScreen extends Screen {
                 case "control" -> new int[]{310, 182};
                 case "burner" -> new int[]{310, 220};
                 case "info" -> new int[]{240, 150};
+                case "cameras" -> new int[]{330, 196};
                 default -> new int[]{280, 200};
             };
             int n = wins.size();
@@ -202,6 +205,7 @@ public class DesktopScreen extends Screen {
         }
         super.extractRenderState(g, mx, my, pt);
         if (booted() && confirmOverwrite) confirm(g, mx, my);
+        if (net.lal.backrooms.momo.mind.client.PerceptionClient.staticNow() || d.getIntOr("anomaly", -1) == 0 && ticks % 40 < 6) staticOver(g, x, y, w, h);
         // the glass: scanlines, a faint roll, a little vignette
         for (int sy = y; sy < y + h; sy += 2) g.fill(x, sy, x + w, sy + 1, 0x22000000);
         int roll = y + (ticks * 3) % (h + 40) - 20;
@@ -270,6 +274,14 @@ public class DesktopScreen extends Screen {
                 g.fill(ix + 9, iy + 6, ix + 11, iy + 8, TEXT);
                 g.fill(ix + 9, iy + 9, ix + 11, iy + 14, TEXT);
             }
+            case "cameras" -> {                                               // a security camera on its bracket
+                g.fill(ix + 1, iy + 4, ix + 15, iy + 11, 0xFFB8BCBC);
+                g.fill(ix + 15, iy + 5, ix + 19, iy + 10, 0xFF2A2C2C);
+                g.fill(ix + 16, iy + 6, ix + 18, iy + 9, 0xFF6AA0C8);
+                g.fill(ix + 4, iy + 11, ix + 7, iy + 17, 0xFF6A6E6E);
+                g.fill(ix + 1, iy + 16, ix + 10, iy + 19, 0xFF6A6E6E);
+                if (ticks % 30 < 15) g.fill(ix + 2, iy + 5, ix + 4, iy + 7, RED);
+            }
             default -> {                                                      // an oscilloscope trace
                 g.fill(ix, iy + 1, ix + 20, iy + 19, 0xFF102018);
                 for (int k = 0; k < 18; k++) {
@@ -316,6 +328,7 @@ public class DesktopScreen extends Screen {
             case "control" -> control(g, cx, cy, cw, ch, mx, my);
             case "burner" -> burner(g, cx, cy, cw, ch, mx, my);
             case "info" -> info(g, cx, cy, cw, ch);
+            case "cameras" -> cameras(g, cx, cy, cw, ch, mx, my);
             default -> diag(g, cx, cy, cw, ch);
         }
     }
@@ -561,6 +574,11 @@ public class DesktopScreen extends Screen {
                 g.text(font, l, x, y, RED, false);
                 y += 9;
             }
+        String presence = d.getStringOr("presence", "");
+        if (!presence.isEmpty() && ticks % 20 < 14) {
+            g.text(font, font.plainSubstrByWidth(presence, w), x, y, RED, false);
+            y += 10;
+        }
         g.horizontalLine(x, x + w, y + 1, WIN_D);
         y += 4;
         for (Tag t : d.getListOrEmpty("log"))
@@ -569,6 +587,63 @@ public class DesktopScreen extends Screen {
                 g.text(font, l, x, y, TEXT, false);
                 y += 9;
             }
+    }
+
+    /** Static over the whole screen: snow, torn lines. */
+    void staticOver(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+        java.util.Random r = new java.util.Random(ticks * 7919L);
+        for (int k = 0; k < 900; k++) {
+            int px = x + r.nextInt(w), py = y + r.nextInt(h), c = r.nextInt(256);
+            g.fill(px, py, px + 2, py + 1, 0xA0000000 | c << 16 | c << 8 | c);
+        }
+        for (int k = 0; k < 4; k++) {
+            int ly = y + r.nextInt(h);
+            g.fill(x, ly, x + w, ly + 1 + r.nextInt(3), 0x50FFFFFF);
+        }
+    }
+
+    /** The cameras linked to this computer, as the machine reports them. */
+    List<BlockPos> cameraList() {
+        List<BlockPos> out = new ArrayList<>();
+        for (Tag t : d.getListOrEmpty("cameras")) t.asLong().ifPresent(l -> out.add(BlockPos.of(l)));
+        return out;
+    }
+
+    /** Someone (she) has put a camera on: the program opens on it. */
+    public void showCamera(BlockPos cam) {
+        if (!booted()) return;
+        int i = cameraList().indexOf(cam);
+        if (i >= 0) camIndex = i;
+        open("cameras");
+    }
+
+    /** Test hook: the program in front. */
+    public String topApp() {
+        Win w = top();
+        return w == null ? "" : w.app;
+    }
+
+    /** Test hook. */
+    public int camIndex() {
+        return camIndex;
+    }
+
+    void cameras(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
+        List<BlockPos> cams = cameraList();
+        if (cams.isEmpty()) {
+            for (FormattedCharSequence l : font.split(Component.translatable("rdd.backrooms.os.cameras.none"), w)) { g.text(font, l, x, y, DIM, false); y += 9; }
+            return;
+        }
+        camIndex = Mth.clamp(camIndex, 0, cams.size() - 1);
+        int lw = 44;
+        for (int i = 0; i < cams.size(); i++) {
+            int by = y + i * 14;
+            if (by + 12 > y + h) break;
+            button(g, x, by, lw, 12, "CAM " + (i + 1), mx, my, i == camIndex ? YELLOW : WIN);
+        }
+        BlockPos cam = cams.get(camIndex);
+        bevel(g, x + lw + 4, y, x + w, y + h, 0xFF050605, true);
+        CameraFeed.draw(g, font, x + lw + 5, y + 1, w - lw - 6, h - 2, cam, "CAM " + (camIndex + 1), d.getIntOr("anomaly", -1) == 0, ticks);
     }
 
     void confirm(GuiGraphicsExtractor g, int mx, int my) {
@@ -690,6 +765,11 @@ public class DesktopScreen extends Screen {
                         return true;
                     }
                 }
+            }
+            case "cameras" -> {
+                List<BlockPos> cams = cameraList();
+                for (int i = 0; i < cams.size(); i++)
+                    if (in(mx, my, x, y + i * 14, 44, 12)) { camIndex = i; return true; }
             }
             default -> {}
         }
