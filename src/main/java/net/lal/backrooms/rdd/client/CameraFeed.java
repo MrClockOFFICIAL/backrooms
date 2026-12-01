@@ -37,7 +37,7 @@ public final class CameraFeed {
 
     static final class Frame {
         final float[] lum = new float[W * H];
-        long at = Long.MIN_VALUE;
+        long at = -1000;
         int figures, her;
     }
 
@@ -80,7 +80,7 @@ public final class CameraFeed {
         Vec3 right = fwd.cross(new Vec3(0, 1, 0)).normalize();
         Vec3 up = right.cross(fwd).normalize();
         double tanH = Math.tan(Math.toRadians(FOV / 2)), tanV = tanH * H / W;
-        AABB around = new AABB(eye, eye).inflate(Cameras.SIGHT);
+        AABB around = new AABB(eye, eye).inflate(Cameras.SIGHT * 1.25);
         List<Entity> ents = L.getEntities((Entity) null, around, e -> e instanceof LivingEntity && !e.isSpectator());
         // her, standing where she isn't, on this feed only
         AABB ghost = PerceptionClient.surveilledAt(camPos);
@@ -89,7 +89,7 @@ public final class CameraFeed {
             for (int x = 0; x < W; x++) {
                 double sx = (2 * (x + 0.5) / W - 1) * tanH, sy = (1 - 2 * (y + 0.5) / H) * tanV;
                 Vec3 dir = fwd.add(right.scale(sx)).add(up.scale(sy)).normalize();
-                Vec3 end = eye.add(dir.scale(Cameras.SIGHT));
+                Vec3 end = eye.add(dir.scale(Cameras.SIGHT * 1.25));
                 BlockHitResult hit = L.clip(new ClipContext(eye, end, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, CollisionContext.empty()));
                 double dist = hit.getType() == HitResult.Type.MISS ? Cameras.SIGHT : hit.getLocation().distanceTo(eye);
                 float lum;

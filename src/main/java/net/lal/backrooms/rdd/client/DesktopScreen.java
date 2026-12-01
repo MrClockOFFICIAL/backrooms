@@ -93,6 +93,9 @@ public class DesktopScreen extends Screen {
 
     boolean booted() { return ticks > 34; }
 
+    /** How far apart the desktop's icons are (closer on a small screen, so they all fit above the taskbar). */
+    int iconGap() { return Math.min(44, (sh() - 24) / APPS.length); }
+
     @Override
     protected void init() {
         source = new EditBox(font, 0, 0, 200, 14, Component.translatable("rdd.backrooms.os.burner.source"));
@@ -233,7 +236,7 @@ public class DesktopScreen extends Screen {
         String mark = Component.translatable("rdd.backrooms.os.mark").getString();
         g.text(font, mark, x + w - font.width(mark) - 10, y + h - 30, 0x30F2D43C, false);
         // icons
-        for (int i = 0; i < APPS.length; i++) icon(g, i, x + 10, y + 10 + i * 44, mx, my);
+        for (int i = 0; i < APPS.length; i++) icon(g, i, x + 10, y + 10 + i * iconGap(), mx, my);
         // windows, back to front
         for (Win win : wins) if (!win.min) window(g, win, mx, my, win == top());
         taskbar(g, x, y, w, h, mx, my);
@@ -617,6 +620,11 @@ public class DesktopScreen extends Screen {
         open("cameras");
     }
 
+    /** Test hook: cameras the computer reports. */
+    public int cameraCount() {
+        return cameraList().size();
+    }
+
     /** Test hook: the program in front. */
     public String topApp() {
         Win w = top();
@@ -722,7 +730,7 @@ public class DesktopScreen extends Screen {
         }
         // icons: double-click to open
         for (int i = 0; i < APPS.length; i++) {
-            if (in(mx, my, sx() + 10, sy() + 10 + i * 44, 48, 40)) {
+            if (in(mx, my, sx() + 10, sy() + 10 + i * iconGap(), 48, 40)) {
                 long now = System.currentTimeMillis();
                 if (lastClickIcon == i && now - lastClick < 450 || doubled) open(APPS[i]);
                 lastClick = now;
