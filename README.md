@@ -2,7 +2,7 @@
 
 *A Fabric mod for Minecraft 26.3. Current version: **Beta 1.0, "The First Overhaul"**.*
 
-*Coming next: **Beta 1.1, the Momo update**.*
+*Coming next: **Beta 1.0.1, the Momo update**.*
 
 The backrooms, as a place you can get lost in: endless yellow offices twelve floors deep, flooded poolrooms, a concrete
 parking garage, an abandoned flour mill, a moonlit lot of potholes and obelisks, a stop-motion town of hills, and an
