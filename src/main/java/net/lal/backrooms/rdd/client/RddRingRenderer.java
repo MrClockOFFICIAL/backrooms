@@ -48,6 +48,7 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
         float stageT, stageProgress, time;
         /** How unsettled the window looks: 0 calm, up to 1 when the power and field are badly off, or it's overdriven. */
         float glitch;
+        boolean cradled;
     }
 
     public RddRingRenderer(BlockEntityRendererProvider.Context ctx) {}
@@ -75,6 +76,7 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
         s.stageT = Math.max(0, now - c.stageStart() + pt);
         s.stageProgress = c.stageLength() <= 0 ? 1 : Math.min(1, s.stageT / c.stageLength());
         s.outward = c.outward();
+        s.cradled = c.cradled();
         int pw = c.powerPct(), fd = c.fieldPct();
         float mis = Math.abs(fd - Math.min(100, pw)) + Math.max(0, pw - 100) * 1.5f;
         s.glitch = c.stage() == 0 ? 0.3f : Math.min(1, 0.08f + mis / 60f);
@@ -142,6 +144,8 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
                 if (t == 1) for (int q = 0; q < 3; q++)                                                  // copper windings round the drum
                     box(vc, m, a, r0 + 0.25f + q * 0.4f, r0 + 0.5f + q * 0.4f, w + 0.12f, -depth / 2 - 0.36f, depth / 2 + 0.36f, light, 6);
             }
+            // the cradle it sits in: curved arms hugging its lower curve front and back, ribs down to the floor, braces, plates
+            if (s.cradled) cradle(vc, m, t, depth, light);
             // the core's housing at the crown
             float ca = (float) Math.toRadians(90);
             box(vc, m, ca, R_OUT - 0.4f, R_OUT + (t == 3 ? 1.0f : 0.8f), t == 3 ? 1.5f : 1.3f, -depth / 2 - 0.25f, depth / 2 + 0.25f, light, 2);
@@ -229,6 +233,42 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
             float[] A = p[faces[f][0]], B = p[faces[f][1]], C = p[faces[f][2]], D = p[faces[f][3]];
             quad(vc, m, A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2], D[0], D[1], D[2], u[0], u[1], u[2], u[3], light, normals[f][0], normals[f][1], normals[f][2]);
         }
+    }
+
+    /** The cradle (in the ring's plane: the floor is at y -3.5 from the ring's middle; the cradle's blocks stood at x -3, -2, 2, 3). */
+    static void cradle(VertexConsumer vc, Matrix4f m, int t, float depth, int light) {
+        float floor = -3.5f, z0 = depth / 2 + 0.12f, z1 = depth / 2 + 0.62f;
+        int beam = t == 2 ? 4 : 5, rib = t == 1 ? 6 : 7;
+        for (int side = 0; side < 2; side++) {
+            float a0 = side == 0 ? 192 : 306, a1 = side == 0 ? 234 : 348;
+            for (float a = a0; a < a1; a += 6) {                              // the curved arm, both faces
+                float rad = (float) Math.toRadians(a + 3);
+                box(vc, m, rad, R_OUT + 0.02f, R_OUT + 0.4f, 0.62f, z0, z1, light, beam);
+                box(vc, m, rad, R_OUT + 0.02f, R_OUT + 0.4f, 0.62f, -z1, -z0, light, beam);
+            }
+            for (float a : side == 0 ? new float[]{198, 222} : new float[]{318, 342}) {
+                float rad = (float) Math.toRadians(a), r = R_OUT + 0.25f;
+                float x = r * Mth.cos(rad), y = r * Mth.sin(rad);
+                aabb(vc, m, x - 0.13f, floor, z0 + 0.1f, x + 0.13f, y, z1 - 0.1f, light, rib);      // ribs down to the floor
+                aabb(vc, m, x - 0.13f, floor, -z1 + 0.1f, x + 0.13f, y, -z0 - 0.1f, light, rib);
+                aabb(vc, m, x - 0.1f, y - 0.35f, -z1, x + 0.1f, y - 0.1f, z1, light, 2);              // a brace through, front to back
+            }
+        }
+        for (float x : new float[]{-3, -2, 2, 3}) {                           // plates bolted to the floor under it
+            aabb(vc, m, x - 0.45f, floor, z0 - 0.05f, x + 0.45f, floor + 0.12f, z1 + 0.3f, light, 2);
+            aabb(vc, m, x - 0.45f, floor, -z1 - 0.3f, x + 0.45f, floor + 0.12f, -z0 + 0.05f, light, 2);
+        }
+    }
+
+    /** An axis-aligned box (in the ring's plane). */
+    static void aabb(VertexConsumer vc, Matrix4f m, float x0, float y0, float z0, float x1, float y1, float z1, int light, int cellNo) {
+        float[] u = cell(cellNo);
+        quad(vc, m, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0, u[0], u[1], u[2], u[3], light, 0, 1, 0);
+        quad(vc, m, x0, y0, z1, x0, y0, z0, x1, y0, z0, x1, y0, z1, u[0], u[1], u[2], u[3], light, 0, -1, 0);
+        quad(vc, m, x0, y0, z0, x0, y1, z0, x1, y1, z0, x1, y0, z0, u[0], u[1], u[2], u[3], light, 0, 0, -1);
+        quad(vc, m, x1, y0, z1, x1, y1, z1, x0, y1, z1, x0, y0, z1, u[0], u[1], u[2], u[3], light, 0, 0, 1);
+        quad(vc, m, x0, y0, z1, x0, y1, z1, x0, y1, z0, x0, y0, z0, u[0], u[1], u[2], u[3], light, -1, 0, 0);
+        quad(vc, m, x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1, u[0], u[1], u[2], u[3], light, 1, 0, 0);
     }
 
     /** A small glowing square facing out of the ring's face, at angle a, radius r. */

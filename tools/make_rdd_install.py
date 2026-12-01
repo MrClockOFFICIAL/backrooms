@@ -154,6 +154,22 @@ lang["block.backrooms.rdd_magnet_tower"] = "Electromagnetic Tower"
 lang["item.backrooms.rdd_magnet_tower.desc"] = "A field generator, four blocks tall. One stands each side of a device's ring, wired to its regulator."
 drops_self("rdd_magnet_tower")
 
+# the ring's cradle: a frame block is a girder bracket on a floor plate (when the cradle's whole, the machine draws it smooth)
+rf = model("rdd_ring_frame", S, [box((1, 0, 1), (15, 1.5, 15), c["dark"]), box((2, 1.5, 6), (14, 4, 10), c["steel"]),
+                                 box((3, 4, 6.5), (5, 12, 9.5), c["steel_l"]), box((11, 4, 6.5), (13, 12, 9.5), c["steel_l"]),
+                                 box((2, 10, 6), (14, 12, 10), c["band"], rot=rot("z", 22.5, [8, 11, 8])),
+                                 box((6, 4, 7), (10, 6, 9), c["steel"])])
+var = {}
+for f, y in ROT.items():
+    for formed in ("false", "true"):
+        var[f"facing={f},formed={formed}"] = {"model": rf} | ({"y": y} if y else {})
+w(R + "blockstates/rdd_ring_frame.json", {"variants": var})
+item_block("rdd_ring_frame", rf)
+lang["block.backrooms.rdd_ring_frame"] = "Ring Frame"
+lang["item.backrooms.rdd_ring_frame.desc"] = ("Eight make a cradle for a device's ring: four on the floor each side, under its lower curve. "
+                                              "Not needed, but it holds the ring steadier (a quarter fewer malfunctions).")
+drops_self("rdd_ring_frame")
+
 # the towers' moving parts (drawn by the game): copper, steel, the lamps, the emitter, an arc
 tt = np.zeros((64, 64, 4), np.uint8)
 cells = [(196, 112, 62), (60, 62, 64), (255, 196, 60), (255, 60, 40), (255, 250, 210), (210, 235, 255)]
@@ -474,7 +490,8 @@ lang.update({
     "rdd.backrooms.os.info.link": "From", "rdd.backrooms.os.info.length": "Length", "rdd.backrooms.os.info.size": "Size", "rdd.backrooms.os.info.burned": "Burned",
     "rdd.backrooms.os.info.link_note": "Link only: nothing was downloaded from the service. The tape plays back as hiss.",
     "rdd.backrooms.os.diag.frame": "Frame", "rdd.backrooms.os.diag.towers": "Towers", "rdd.backrooms.os.diag.generator": "Generator", "rdd.backrooms.os.diag.heat": "Heat",
-    "rdd.backrooms.os.diag.sync": "Coil sync", "rdd.backrooms.os.diag.dest": "Destination",
+    "rdd.backrooms.os.diag.sync": "Coil sync", "rdd.backrooms.os.diag.dest": "Destination", "rdd.backrooms.os.diag.cradle": "Cradle",
+    "rdd.backrooms.os.diag.cradle_missing": "Cradle (optional), still to go at:",
     "rdd.backrooms.terminal.no_computer": "No computer tower nearby to connect to.",
     "rdd.backrooms.side.0": "left", "rdd.backrooms.side.1": "right",
     "rdd.backrooms.err.no_tower": "No electromagnetic tower on the %s side of the ring (within %s blocks of it)",
@@ -501,6 +518,7 @@ shaped("rdd_wire_hazard", ["WWW", "WDW", "WWW"], {"W": B + "rdd_wire", "D": M + 
 shaped("rdd_wire_braided", ["WWW", "WIW", "WWW"], {"W": B + "rdd_wire", "I": M + "iron_ingot"}, B + "rdd_wire_braided", 8)
 shaped("rdd_magnet_tower", ["LAL", "CNC", "IWI"], {"L": M + "redstone_lamp", "A": M + "lightning_rod", "C": M + "copper_block", "N": B + "reinforced_alloy",
                                                    "I": M + "iron_block", "W": B + "rdd_wire"}, B + "rdd_magnet_tower")
+shaped("rdd_ring_frame", ["IBI", "B B"], {"I": M + "iron_ingot", "B": M + "iron_bars"}, B + "rdd_ring_frame", 4)
 shaped("rdd_monitor", ["SSS", "SGS", "SCS"], {"S": M + "smooth_sandstone", "G": M + "tinted_glass", "C": B + "circuit_board"}, B + "rdd_monitor")
 shaped("rdd_keyboard", ["BBB", "SCS"], {"B": M + "stone_button", "S": M + "smooth_sandstone_slab", "C": B + "circuit_board"}, B + "rdd_keyboard")
 shaped("blank_cassette", ["DID", "SKS"], {"D": M + "black_dye", "I": M + "iron_nugget", "S": M + "string", "K": M + "dried_kelp"}, B + "blank_cassette", 2, "misc")

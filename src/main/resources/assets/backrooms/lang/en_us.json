@@ -1152,5 +1152,9 @@
  "rdd.backrooms.log.power_dropped": "power cut below what the rift needs: it collapsed",
  "rdd.backrooms.log.field": "field mismatch: the rift tore itself apart",
  "rdd.backrooms.status.off": "Off",
- "rdd.backrooms.status.dropped": "Rift collapsed (power too low)"
+ "rdd.backrooms.status.dropped": "Rift collapsed (power too low)",
+ "block.backrooms.rdd_ring_frame": "Ring Frame",
+ "item.backrooms.rdd_ring_frame.desc": "Eight make a cradle for a device's ring: four on the floor each side, under its lower curve. Not needed, but it holds the ring steadier (a quarter fewer malfunctions).",
+ "rdd.backrooms.os.diag.cradle": "Cradle",
+ "rdd.backrooms.os.diag.cradle_missing": "Cradle (optional), still to go at:"
 }
