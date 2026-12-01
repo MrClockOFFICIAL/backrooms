@@ -188,6 +188,27 @@ public class RiftClientTest implements FabricClientGameTest {
             check(Noclip.noclipped == 1, "noclipped " + Noclip.noclipped);
             shot(ctx, sp, "flicker_arrived_parking_lot");
 
+            // ---- 4a. a crawl hole Level 0 was built with: its mill is only built when someone crawls in
+            BackroomsGenerator.CRAWL_RARITY = 1;
+            BlockPos hole = server.computeOnServer(s -> {
+                for (int t = 0; t < 6; t++) {
+                    BackroomsGenerator.Layout L = BackroomsGenerator.generate(s.getLevel(BackroomsDims.LEVEL0), new BlockPos(-6000 - t * 400, 65, 6000), RandomSource.create(77 + t), false);
+                    if (L != null && L.crawlHole != null) return L.crawlHole;
+                }
+                return null;
+            });
+            BackroomsGenerator.CRAWL_RARITY = 20;
+            check(hole != null, "no crawl hole in Level 0, even at 1 in 1");
+            int millsBefore = server.computeOnServer(s -> net.lal.backrooms.mill.MillPortal.Links.get(s).count());
+            Direction hOut = server.computeOnServer(s -> s.getLevel(BackroomsDims.LEVEL0).getBlockState(hole).getValue(net.lal.backrooms.mill.CrawlHoleBlock.FACING));
+            look(server, "backrooms:level0", Vec3.atBottomCenterOf(hole.relative(hOut, 3)), Vec3.atCenterOf(hole));
+            shot(ctx, sp, "crawl_hole_level0");
+            check(server.computeOnServer(s -> net.lal.backrooms.mill.MillPortal.crawl(s.getLevel(BackroomsDims.LEVEL0), player(s), hole)), "couldn't crawl through Level 0's crawl hole");
+            ctx.waitTicks(40);
+            check(server.computeOnServer(s -> player(s).level().dimension() == BackroomsDims.MILL), "the crawl hole didn't lead into the Fisher Mill");
+            check(server.computeOnServer(s -> net.lal.backrooms.mill.MillPortal.Links.get(s).count()) == millsBefore + 1, "no mill was built for the hole");
+            shot(ctx, sp, "crawl_hole_arrived_mill");
+
             // ---- 4b. out in the world: a flickering wall in a mineshaft, and slipping through when buried in sand
             final int MX = 2400, MZ = 2400, MY = 30;
             BlockPos wall = server.computeOnServer(s -> {
