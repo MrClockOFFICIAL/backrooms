@@ -101,10 +101,92 @@ public final class Noclip {
         L.playSound(null, pos, LevelSounds.FLICKER, SoundSource.BLOCKS, 1.4f, 0.6f);
         p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0, false, false));
         p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
+        if (L.dimension() == net.minecraft.world.level.Level.OVERWORLD) {               // a flickering wall out in the world: into Level 0
+            if (intoLevel0(p, pos)) p.sendSystemMessage(Component.literal("You press into the flickering wall, and through it. Carpet, damp and soft. A hum.").withStyle(net.minecraft.ChatFormatting.GRAY));
+            return;
+        }
         if (net.lal.backrooms.level1.Level1.enter(p)) {
             noclipped++;
             p.sendSystemMessage(Component.literal("You press into the flickering wall, and through it, and out of Level 0 altogether.").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
+    }
+
+    /** Through the world's skin into Level 0: at the matching place (x and z divided by 12), on the floor for how deep you were. */
+    public static boolean intoLevel0(ServerPlayer p, BlockPos from) {
+        ServerLevel L0 = Level0Dimension.level(p.level().getServer());
+        if (L0 == null || BackroomsReset.busy) return false;
+        BlockPos at = Rifts.inside(L0, Math.floorDiv(from.getX(), Rifts.SCALE), Math.floorDiv(from.getZ(), Rifts.SCALE), Level0Dimension.arrivalFloor(from.getY()), p.getRandom());
+        if (at == null) return false;
+        BackroomsDims.send(p, L0, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot());
+        p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0, false, false));
+        noclipped++;
+        return true;
+    }
+
+    // ---------------------------------------------------------------- the ways in from the overworld
+
+    /** About one chunk in this many with part of a mineshaft in it gets a flickering wall in one of its corridors. */
+    public static int MINESHAFT_RARITY = 8;
+    /** The chance, each time sand or gravel would hurt you as you suffocate in it, that you slip through instead. */
+    public static float SUFFOCATION_CHANCE = 1 / 3f;
+
+    /** A newly generated overworld chunk with a mineshaft through it: now and then, a flickering patch in a corridor wall. */
+    static void onChunkGenerate(ServerLevel level, net.minecraft.world.level.chunk.LevelChunk chunk) {
+        if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD) return;
+        var reg = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        boolean mineshaft = false;
+        for (var e : chunk.getAllReferences().entrySet()) {
+            var key = reg.getResourceKey(e.getKey()).orElse(null);
+            if (!e.getValue().isEmpty() && (key == net.minecraft.world.level.levelgen.structure.BuiltinStructures.MINESHAFT
+                    || key == net.minecraft.world.level.levelgen.structure.BuiltinStructures.MINESHAFT_MESA)) mineshaft = true;
+        }
+        if (!mineshaft) return;
+        var pos = chunk.getPos();
+        if (Math.floorMod(net.lal.backrooms.collective.CollectiveBuilder.hash(level.getSeed(), pos.x(), pos.z(), 811), MINESHAFT_RARITY) != 0) return;
+        placeInMineshaft(level, chunk);
+    }
+
+    /** A corridor wall in this chunk beside a mineshaft's supports (oak fence), with floor and headroom in front: two blocks of it flicker. */
+    public static BlockPos placeInMineshaft(ServerLevel level, net.minecraft.world.level.chunk.LevelChunk chunk) {
+        var pos = chunk.getPos();
+        int x0 = pos.getMinBlockX(), z0 = pos.getMinBlockZ();
+        for (int y = level.getMinY() + 4; y < 60; y++)
+            for (int x = x0; x < x0 + 16; x++)
+                for (int z = z0; z < z0 + 16; z++) {
+                    BlockPos q = new BlockPos(x, y, z);
+                    BlockState st = chunk.getBlockState(q);
+                    if (!st.is(net.minecraft.tags.BlockTags.FENCES)) continue;
+                    // a support post: look along the corridor beside it for wall with open floor in front
+                    for (Direction d : Direction.Plane.HORIZONTAL)
+                        for (int k = 1; k <= 3; k++) {
+                            BlockPos w = q.relative(d, k);
+                            if (w.getX() < x0 || w.getX() >= x0 + 16 || w.getZ() < z0 || w.getZ() >= z0 + 16) continue;
+                            BlockState ws = chunk.getBlockState(w), wu = chunk.getBlockState(w.above());
+                            if (!ws.isSolidRender() || !wu.isSolidRender() || ws.hasBlockEntity()) continue;
+                            BlockPos f = w.relative(d.getOpposite());
+                            if (!chunk.getBlockState(f).isAir() || !chunk.getBlockState(f.above()).isAir() || !chunk.getBlockState(f.below()).isSolidRender()) continue;
+                            level.setBlock(w, FLICKER.defaultBlockState().setValue(THEME, 0).setValue(LOWER, true), Block.UPDATE_CLIENTS);
+                            level.setBlock(w.above(), FLICKER.defaultBlockState().setValue(THEME, 0).setValue(LOWER, false), Block.UPDATE_CLIENTS);
+                            mineshaftWalls++;
+                            return w;
+                        }
+                }
+        return null;
+    }
+
+    /** Test hook: how many mineshaft walls have been put in. */
+    public static int mineshaftWalls;
+
+    /** Suffocating in sand or gravel, out in the world: now and then you slip through, into Level 0. */
+    static boolean allowDamage(net.minecraft.world.entity.LivingEntity e, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        if (!(e instanceof ServerPlayer p) || p.level().dimension() != net.minecraft.world.level.Level.OVERWORLD) return true;
+        if (!source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)) return true;
+        BlockState at = p.level().getBlockState(BlockPos.containing(p.getEyePosition()));
+        boolean loose = at.is(net.minecraft.tags.BlockTags.SAND) || at.is(net.minecraft.world.level.block.Blocks.GRAVEL) || at.is(net.minecraft.world.level.block.Blocks.SUSPICIOUS_GRAVEL);
+        if (!loose || p.getRandom().nextFloat() >= SUFFOCATION_CHANCE) return true;
+        if (!intoLevel0(p, p.blockPosition())) return true;
+        p.sendSystemMessage(Component.literal("The sand closes over you, and then it doesn't. You're lying on damp carpet, under buzzing lights.").withStyle(net.minecraft.ChatFormatting.GRAY));
+        return false;
     }
 
     /** Puts a patch of flickering wallpaper (two high) on a wall of this section, somewhere with open floor in front of it. Returns where, or null. */
@@ -130,5 +212,8 @@ public final class Noclip {
         INSIDE.clear();
     }
 
-    public static void init() {}
+    public static void init() {
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_GENERATE.register(Noclip::onChunkGenerate);
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register(Noclip::allowDamage);
+    }
 }

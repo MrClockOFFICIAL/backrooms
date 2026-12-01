@@ -29,7 +29,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * The ways in: a rift (the Electromagnetic Sensitive Block, powered; through it into Level 0 at a twelfth of
  * the distance; back out; a rift built inside, out at twelve times; a fizzle with no room), flickering
- * wallpaper (and noclipping through it into the Parking Lot), and /backrooms reset.
+ * wallpaper (and noclipping through it into the Parking Lot), a flickering wall in a mineshaft and sand
+ * suffocation (both into Level 0), and /backrooms reset.
  */
 public class RiftClientTest implements FabricClientGameTest {
     private static final int W = 854, H = 480;
@@ -186,6 +187,70 @@ public class RiftClientTest implements FabricClientGameTest {
             check(server.computeOnServer(s -> player(s).level().dimension() == Level1.KEY), "walking into the flickering wallpaper didn't noclip into the Parking Lot");
             check(Noclip.noclipped == 1, "noclipped " + Noclip.noclipped);
             shot(ctx, sp, "flicker_arrived_parking_lot");
+
+            // ---- 4b. out in the world: a flickering wall in a mineshaft, and slipping through when buried in sand
+            final int MX = 2400, MZ = 2400, MY = 30;
+            BlockPos wall = server.computeOnServer(s -> {
+                ServerLevel O = s.overworld();
+                var chunk = O.getChunk(MX >> 4, MZ >> 4);
+                int x0 = (MX >> 4) << 4, z0 = (MZ >> 4) << 4, zc = z0 + 8;
+                for (int x = x0; x < x0 + 16; x++)
+                    for (int z = z0; z < z0 + 16; z++)
+                        for (int y = MY - 1; y <= MY + 4; y++)
+                            O.setBlock(new BlockPos(x, y, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                for (int x = x0 + 1; x < x0 + 15; x++)
+                    for (int z = zc - 1; z <= zc + 1; z++)
+                        for (int y = MY; y <= MY + 2; y++) O.setBlock(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                for (int x = x0 + 3; x < x0 + 14; x += 5) {          // supports: fence posts each side, a plank beam over
+                    O.setBlock(new BlockPos(x, MY, zc - 1), Blocks.OAK_FENCE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    O.setBlock(new BlockPos(x, MY + 1, zc - 1), Blocks.OAK_FENCE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    O.setBlock(new BlockPos(x, MY, zc + 1), Blocks.OAK_FENCE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    O.setBlock(new BlockPos(x, MY + 1, zc + 1), Blocks.OAK_FENCE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    for (int z = zc - 1; z <= zc + 1; z++) O.setBlock(new BlockPos(x, MY + 2, z), Blocks.OAK_PLANKS.defaultBlockState(), Block.UPDATE_CLIENTS);
+                }
+                O.setBlock(new BlockPos(x0 + 7, MY + 2, zc), Blocks.TORCH.defaultBlockState(), Block.UPDATE_CLIENTS);
+                return Noclip.placeInMineshaft(O, chunk);
+            });
+            check(wall != null && Noclip.mineshaftWalls == 1, "no flickering wall in the mineshaft corridor");
+            check(server.computeOnServer(s -> s.overworld().getBlockState(wall).is(Noclip.FLICKER) && s.overworld().getBlockState(wall.above()).is(Noclip.FLICKER)), "the mineshaft wall isn't two high");
+            Direction mOut = server.computeOnServer(s -> {
+                for (Direction d : Direction.Plane.HORIZONTAL) if (s.overworld().getBlockState(wall.relative(d)).isAir()) return d;
+                return Direction.NORTH;
+            });
+            look(server, "minecraft:overworld", Vec3.atBottomCenterOf(wall.relative(mOut, 2)), Vec3.atCenterOf(wall.above()));
+            ctx.waitTicks(30);
+            for (int i = 0; i < 12; i++) {
+                ctx.waitTicks(2);
+                ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "mineshaft_gif_%02d", i)).withSize(W, H).disableCounterPrefix().withDestinationDir(Path.of("screenshots/rift")));
+            }
+            int before = Noclip.noclipped;
+            server.runOnServer(s -> player(s).teleportTo(s.overworld(), wall.getX() + 0.5, wall.getY(), wall.getZ() + 0.5, java.util.Set.of(), mOut.getOpposite().toYRot(), 0, false));
+            ctx.waitTicks(40);
+            check(server.computeOnServer(s -> player(s).level().dimension() == BackroomsDims.LEVEL0), "walking into the mineshaft's flickering wall didn't take you into Level 0");
+            check(Noclip.noclipped == before + 1, "noclipped " + Noclip.noclipped);
+            check(server.computeOnServer(s -> Math.abs(player(s).getX() - MX / 12.0) < 40 && Math.abs(player(s).getZ() - MZ / 12.0) < 40), "came out far from x/12, z/12");
+            shot(ctx, sp, "mineshaft_arrived_level0");
+
+            Noclip.SUFFOCATION_CHANCE = 1f;
+            final int SX = -3600, SZ = 1800;
+            server.runCommand("gamemode survival @a");
+            BlockPos buried = server.computeOnServer(s -> {
+                ServerLevel O = s.overworld();
+                O.getChunk(SX >> 4, SZ >> 4);
+                int y = O.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, SX, SZ);
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dz = -1; dz <= 1; dz++)
+                        for (int dy = 0; dy <= 3; dy++) O.setBlock(new BlockPos(SX + dx, y + dy, SZ + dz), (dy == 0 ? Blocks.STONE : Blocks.SAND).defaultBlockState(), Block.UPDATE_CLIENTS);
+                player(s).teleportTo(O, SX + 0.5, y + 1, SZ + 0.5, java.util.Set.of(), 0, 0, false);
+                return new BlockPos(SX, y + 1, SZ);
+            });
+            for (int t = 0; t < 10 && server.computeOnServer(s -> player(s).level().dimension() != BackroomsDims.LEVEL0); t++) ctx.waitTicks(10);
+            check(server.computeOnServer(s -> player(s).level().dimension() == BackroomsDims.LEVEL0), "suffocating in sand didn't slip you through into Level 0");
+            check(Noclip.noclipped == before + 2, "noclipped " + Noclip.noclipped);
+            server.runCommand("gamemode creative @a");
+            Noclip.SUFFOCATION_CHANCE = 1 / 3f;
+            shot(ctx, sp, "sand_arrived_level0");
+            System.out.println("[rift-test] mineshaft wall at " + wall + ", buried at " + buried + ", both into Level 0");
 
             // ---- 5. /backrooms reset
             server.runOnServer(s -> System.out.println("[rift-test] before the reset: " + BackroomsTiles.get(s.getLevel(BackroomsDims.LEVEL0)).count() + " Level 0 sections"));
