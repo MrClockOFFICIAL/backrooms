@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lab_cooling_unit"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lab_cooling_unit",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lab_cooling_unit",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lab_cooling_unit",
+   "y": 270
+  }
+ }
+}

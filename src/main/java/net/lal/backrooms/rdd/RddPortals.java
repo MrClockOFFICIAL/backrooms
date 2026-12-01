@@ -57,11 +57,9 @@ public final class RddPortals {
                 Codec.LONG.fieldOf("closes").forGetter(Portal::closes),
                 BlockPos.CODEC.fieldOf("machine").forGetter(Portal::machine)).apply(i, Portal::new));
 
-        /** The opening's blocks (5 x 7) at the machine. */
+        /** The ring's opening, at the machine ({@code from} is the ring's corner). */
         public List<BlockPos> fromBlocks() {
-            List<BlockPos> out = new ArrayList<>();
-            for (int i = 0; i < 5; i++) for (int j = 0; j < 7; j++) out.add(fromAxis == Direction.Axis.X ? from.offset(i, j, 0) : from.offset(0, j, i));
-            return out;
+            return RddMultiblock.openingCells(from, fromAxis);
         }
 
         /** The far end's (1 x 3). */
@@ -135,7 +133,7 @@ public final class RddPortals {
     /** Opens a rift in the machine's opening and its far end. Returns the portal, or null with the reason in {@code why}. */
     public static Portal open(ServerLevel from, RddMultiblock.Frame f, int tier, int ticks, BlockPos machine, Component[] why) {
         MinecraftServer server = from.getServer();
-        BlockPos c = f.opening(2, 0);
+        BlockPos c = f.floor();
         ServerLevel to;
         BlockPos dest;
         if (from.dimension() == Level.OVERWORLD) {
@@ -153,13 +151,13 @@ public final class RddPortals {
         if (!(standable(to, dest.north()) || standable(to, dest.south()))) toAxis = Direction.Axis.Z;
         Data d = data(server);
         long now = from.getGameTime();
-        Portal p = new Portal(d.next++, from.dimension().identifier().toString(), f.opening(0, 0), f.axis, to.dimension().identifier().toString(),
+        Portal p = new Portal(d.next++, from.dimension().identifier().toString(), f.origin, f.axis, to.dimension().identifier().toString(),
                 dest.immutable(), toAxis, tier, now, now + ticks, machine.immutable());
         boolean outward = to.dimension() == Level.OVERWORLD;
         List<BlockPos> fb = p.fromBlocks();
-        for (int k = 0; k < fb.size(); k++) set(from, fb.get(k), p.fromAxis, k, outward);
+        for (int k = 0; k < fb.size(); k++) set(from, fb.get(k), p.fromAxis, 0, outward, true);
         List<BlockPos> tb = p.toBlocks();
-        for (int k = 0; k < tb.size(); k++) set(to, tb.get(k), toAxis, 2 * 7 + 2 + k, !outward);
+        for (int k = 0; k < tb.size(); k++) set(to, tb.get(k), toAxis, 2 * 7 + 2 + k, !outward, false);
         d.portals.add(p);
         d.setDirty();
         from.playSound(null, c, RddSounds.OPEN, SoundSource.BLOCKS, 2f, 0.8f + 0.1f * tier);
@@ -171,11 +169,11 @@ public final class RddPortals {
         return l.getBlockState(p).isAir() && l.getBlockState(p.above()).isAir() && l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP);
     }
 
-    private static void set(ServerLevel l, BlockPos p, Direction.Axis axis, int part, boolean outward) {
+    private static void set(ServerLevel l, BlockPos p, Direction.Axis axis, int part, boolean outward, boolean hidden) {
         BlockState st = l.getBlockState(p);
         if (!st.isAir() && !st.is(Rdd.RIFT) && !st.canBeReplaced()) return;     // never over anything built
         l.setBlock(p, Rdd.RIFT.defaultBlockState().setValue(RddBlocks.Rift.AXIS, axis).setValue(RddBlocks.Rift.PART, part)
-                .setValue(RddBlocks.Rift.OUTWARD, outward), Block.UPDATE_CLIENTS);
+                .setValue(RddBlocks.Rift.OUTWARD, outward).setValue(RddBlocks.Rift.HIDDEN, hidden), Block.UPDATE_CLIENTS);
     }
 
     /** Shuts a rift: both ends go (just the rift blocks), and so does its record. Nobody near it is moved. */
@@ -234,7 +232,7 @@ public final class RddPortals {
                 yaw = n.toYRot();
             } else {                                                            // back out of the machine, the side the computer's on if there's room
                 Direction n = p.fromAxis == Direction.Axis.X ? Direction.SOUTH : Direction.EAST;
-                BlockPos mid = p.fromAxis == Direction.Axis.X ? p.from.offset(2, 0, 0) : p.from.offset(0, 0, 2);
+                BlockPos mid = RddMultiblock.Frame.at(p.from, p.fromAxis, 4, 1);
                 if (p.machine != null && (p.fromAxis == Direction.Axis.X ? p.machine.getZ() < mid.getZ() : p.machine.getX() < mid.getX())) n = n.getOpposite();
                 if (!standable(there, mid.relative(n))) n = n.getOpposite();
                 arrive = mid.relative(n);

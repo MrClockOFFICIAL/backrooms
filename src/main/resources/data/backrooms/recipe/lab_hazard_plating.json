@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PY",
+  "BP"
+ ],
+ "key": {
+  "P": "backrooms:lab_metal_panel",
+  "Y": "minecraft:yellow_dye",
+  "B": "minecraft:black_dye"
+ },
+ "result": {
+  "id": "backrooms:lab_hazard_plating",
+  "count": 2
+ }
+}

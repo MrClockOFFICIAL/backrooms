@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "YYY",
+  "I I"
+ ],
+ "key": {
+  "Y": "minecraft:yellow_dye",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "backrooms:lab_safety_railing",
+  "count": 6
+ }
+}

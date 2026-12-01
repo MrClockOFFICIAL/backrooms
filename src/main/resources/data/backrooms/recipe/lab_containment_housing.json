@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PQP",
+  "QLQ",
+  "PQP"
+ ],
+ "key": {
+  "P": "backrooms:lab_metal_panel",
+  "Q": "minecraft:quartz",
+  "L": "minecraft:light_blue_dye"
+ },
+ "result": {
+  "id": "backrooms:lab_containment_housing",
+  "count": 4
+ }
+}

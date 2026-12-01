@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "G",
+  "C"
+ ],
+ "key": {
+  "G": "backrooms:lab_grating",
+  "C": "backrooms:rdd_cable_1"
+ },
+ "result": {
+  "id": "backrooms:lab_cable_tray",
+  "count": 4
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "LLL",
+  "PRP"
+ ],
+ "key": {
+  "L": "minecraft:lever",
+  "P": "backrooms:lab_metal_panel",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "backrooms:lab_switch_panel",
+  "count": 2
+ }
+}

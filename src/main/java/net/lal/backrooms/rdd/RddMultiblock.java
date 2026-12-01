@@ -14,37 +14,53 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Checking a machine is built right, from its computer. The frame stands upright, 7 wide and 9 tall, around a 5 x 7 opening: a
- * displacement coil in each corner, the reality core in the middle of the top bar, casing for the rest. The power regulator touches
- * the frame; the control assembly and the computer are within 4 blocks of it; a generator feeds the regulator through cable.
+ * Checking a machine is built right, from its computer. The frame is an upright ring 9 across (its bottom set into the floor as a
+ * threshold): ring casing all round, a displacement coil at each of the four diagonals and the reality core at the crown, round an
+ * opening about 7 across. The power regulator touches the ring; the control assembly and the computer are within 4 blocks of it;
+ * a generator feeds the regulator through cable.
  */
 public final class RddMultiblock {
     private RddMultiblock() {}
 
-    public static final int W = 7, H = 9, REACH = 4;
+    public static final int W = 9, H = 9, REACH = 4;
+    /** The ring: cells this far from the middle are ring, nearer are the opening, further are nothing to do with it. */
+    public static final double INNER = 3.3, OUTER = 4.7;
+    /** Where the coils and the core go (column, row from the bottom-left of the 9 x 9 square). */
+    public static final int[][] COILS = {{1, 1}, {7, 1}, {1, 7}, {7, 7}};
+    public static final int[] CORE = {4, 8};
 
     /** What was found: whether it's whole, its tier, what's wrong (if anything), and where its pieces are. */
     public static final class Frame {
         public boolean valid;
         public int tier, lowest = 3, highest = 1;
         public final List<Component> problems = new ArrayList<>();
-        public BlockPos origin;                         // bottom-left corner (lowest x or z)
-        public Direction.Axis axis;                     // the frame runs along this axis
+        public BlockPos origin;                         // bottom-left corner of the ring's 9 x 9 square (lowest x or z)
+        public Direction.Axis axis;                     // the ring stands across this axis (it runs along it)
         public BlockPos regulator, control, generator;
         public final List<BlockPos> worn = new ArrayList<>();
         public final List<BlockPos> frame = new ArrayList<>();
 
-        /** The opening's block at column i (0-4), row j (0-6). */
-        public BlockPos opening(int i, int j) {
-            return at(i + 1, j + 1);
+        public BlockPos at(int i, int j) {
+            return at(origin, axis, i, j);
         }
 
-        public BlockPos at(int i, int j) {
+        public static BlockPos at(BlockPos origin, Direction.Axis axis, int i, int j) {
             return axis == Direction.Axis.X ? origin.offset(i, j, 0) : origin.offset(0, j, i);
         }
 
+        /** The opening's blocks. */
+        public List<BlockPos> opening() {
+            return openingCells(origin, axis);
+        }
+
+        /** The middle of the ring. */
         public net.minecraft.world.phys.Vec3 centre() {
-            return net.minecraft.world.phys.Vec3.atBottomCenterOf(opening(2, 0));
+            return net.minecraft.world.phys.Vec3.atCenterOf(at(4, 4));
+        }
+
+        /** The floor of the opening, in the middle (where you stand to walk through). */
+        public BlockPos floor() {
+            return at(4, 1);
         }
 
         void count(int t) {
@@ -53,12 +69,28 @@ public final class RddMultiblock {
         }
     }
 
+    public static List<BlockPos> openingCells(BlockPos origin, Direction.Axis axis) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int i = 0; i < W; i++) for (int j = 0; j < H; j++) if (opening(i, j)) out.add(Frame.at(origin, axis, i, j));
+        return out;
+    }
+
+    public static boolean opening(int i, int j) {
+        return Math.hypot(i - 4, j - 4) < INNER;
+    }
+
+    public static boolean ring(int i, int j) {
+        double d = Math.hypot(i - 4, j - 4);
+        return d >= INNER && d < OUTER;
+    }
+
+    /** What belongs at (i, j): a part, null for the opening (must be clear), or CABLE as a stand-in for "nothing to do with it". */
     static Part want(int i, int j) {
-        boolean corner = (i == 0 || i == W - 1) && (j == 0 || j == H - 1);
-        if (corner) return Part.COIL;
-        if (j == H - 1 && i == W / 2) return Part.CORE;
-        if (i == 0 || i == W - 1 || j == 0 || j == H - 1) return Part.CASING;
-        return null;                                    // the opening
+        if (opening(i, j)) return null;
+        if (!ring(i, j)) return Part.CABLE;
+        for (int[] c : COILS) if (c[0] == i && c[1] == j) return Part.COIL;
+        if (i == CORE[0] && j == CORE[1]) return Part.CORE;
+        return Part.CASING;
     }
 
     static Component name(Part p) {
@@ -76,16 +108,17 @@ public final class RddMultiblock {
         for (BlockPos p : BlockPos.betweenClosed(computer.offset(-r, -H - REACH, -r), computer.offset(r, REACH + 1, r))) {
             RddBlocks.PartOf po = partAt(level, p);
             if (po == null || po.part() != Part.COIL) continue;
-            for (Direction.Axis ax : new Direction.Axis[]{Direction.Axis.X, Direction.Axis.Z}) {
-                Frame f = new Frame();
-                f.origin = p.immutable();
-                f.axis = ax;
-                int score = frameScore(level, f);
-                if (score > bestScore) {
-                    bestScore = score;
-                    best = f;
+            for (Direction.Axis ax : new Direction.Axis[]{Direction.Axis.X, Direction.Axis.Z})
+                for (int[] c : COILS) {
+                    Frame f = new Frame();
+                    f.origin = (ax == Direction.Axis.X ? p.offset(-c[0], -c[1], 0) : p.offset(0, -c[1], -c[0])).immutable();
+                    f.axis = ax;
+                    int score = frameScore(level, f);
+                    if (score > bestScore) {
+                        bestScore = score;
+                        best = f;
+                    }
                 }
-            }
         }
         if (best == null || bestScore < 6) {
             Frame f = new Frame();
@@ -103,6 +136,7 @@ public final class RddMultiblock {
             for (int j = 0; j < H; j++) {
                 BlockPos q = f.at(i, j);
                 Part want = want(i, j);
+                if (want == Part.CABLE) continue;
                 BlockState st = level.getBlockState(q);
                 if (want == null) {
                     if (!st.isAir() && !st.is(Rdd.RIFT) && f.problems.size() < 6) f.problems.add(Component.translatable("rdd.backrooms.err.blocked", q.getX(), q.getY(), q.getZ()));
@@ -193,7 +227,7 @@ public final class RddMultiblock {
         for (int i = 0; i < W; i++)
             for (int j = 0; j < H; j++) {
                 Part want = want(i, j);
-                if (want == null) continue;
+                if (want == null || want == Part.CABLE) continue;
                 RddBlocks.PartOf po = partAt(level, f.at(i, j));
                 if (po != null && po.part() == want) n++;
             }
