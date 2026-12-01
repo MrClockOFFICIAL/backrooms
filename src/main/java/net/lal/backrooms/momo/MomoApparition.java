@@ -39,6 +39,13 @@ public class MomoApparition extends AbstractMomo {
         return viewer;
     }
 
+    /** Variations (from the encounter director): stays however close you come; gone the moment you look straight at it; looks at
+     * this point (or this entity) instead of at you. */
+    public boolean stays, shy;
+    public net.minecraft.world.phys.Vec3 lookAt;
+    public net.minecraft.world.entity.Entity watching;
+    private int lookedAt;
+
     @Override
     public boolean broadcastToPlayer(ServerPlayer player) {
         return player.getUUID().equals(viewer);
@@ -49,12 +56,19 @@ public class MomoApparition extends AbstractMomo {
         super.tick();
         if (!(level() instanceof ServerLevel)) return;
         Player p = viewer == null ? null : level().getPlayerByUUID(viewer);
-        if (p == null || tickCount > lifetime || distanceTo(p) < fadeDistance) {
+        if (p == null || tickCount > lifetime || !stays && distanceTo(p) < fadeDistance || stays && distanceTo(p) < 2) {
             discard();
             return;
         }
-        // keep facing the viewer, like she does
-        double dx = p.getX() - getX(), dz = p.getZ() - getZ();
+        if (shy && p instanceof ServerPlayer sp && tickCount % 2 == 0) {
+            lookedAt = net.lal.backrooms.momo.ai.PlayerObservation.isLookingAt(sp, this, 64) ? lookedAt + 2 : 0;
+            if (lookedAt > 6) { discard(); return; }                      // looked at: there's nothing there
+        }
+        // keep facing the viewer, like she does (or whatever she's watching instead)
+        double tx = p.getX(), tz = p.getZ();
+        if (watching != null && watching.isAlive()) { tx = watching.getX(); tz = watching.getZ(); }
+        else if (lookAt != null) { tx = lookAt.x; tz = lookAt.z; }
+        double dx = tx - getX(), dz = tz - getZ();
         float yaw = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90);
         setYRot(yaw);
         setYHeadRot(yaw);

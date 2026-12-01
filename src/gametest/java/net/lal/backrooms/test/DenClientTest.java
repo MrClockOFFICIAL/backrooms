@@ -52,6 +52,8 @@ public class DenClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.momo.mind.Deception.legacy = true;          // her old, predictable answers: these check her basics
+        net.lal.backrooms.momo.mind.Director.paused = true;
         net.lal.backrooms.BackroomsGenerator.legacyPlanner = true;   // these check the alpha Level 0 layout
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.fisher_mill.FisherMillPortal.inPlace = true;   // the mill built over the hole, in the test world

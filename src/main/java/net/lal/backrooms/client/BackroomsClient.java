@@ -14,6 +14,9 @@ public class BackroomsClient implements ClientModInitializer {
         net.lal.backrooms.level94.client.Level94Client.init();
         net.lal.backrooms.rdd.client.RddClient.init();
         net.lal.backrooms.cassette.client.TapeClient.init();
+        net.lal.backrooms.momo.mind.client.PerceptionClient.init();
+        net.lal.backrooms.momo.mind.client.MomoDebugHud.init();
+        net.lal.backrooms.rdd.client.RadioClient.init();
         StormClient.init();
         ClientTickEvents.END_CLIENT_TICK.register(StormClient::tick);
         ClientTickEvents.END_CLIENT_TICK.register(MomoJumpscare::tick);

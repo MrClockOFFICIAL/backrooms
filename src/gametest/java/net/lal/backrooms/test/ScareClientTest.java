@@ -31,6 +31,8 @@ public class ScareClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.momo.mind.Deception.legacy = true;          // her old, predictable answers: these check her basics
+        net.lal.backrooms.momo.mind.Director.paused = true;
         Sanity.paused = true;
         net.lal.backrooms.Level0Dimension.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;

@@ -60,6 +60,21 @@ public class MomoEntity extends AbstractMomo {
     public int lightCacheRadius;
     private boolean vanished;
 
+    // ---- her mind (see net.lal.backrooms.momo.mind)
+    /** A tactic under way, on top of her state (see Tactics), and its working values. */
+    public net.lal.backrooms.momo.mind.Tactic tactic;
+    public int tacticTicks, tacticLength;
+    public Vec3 tacticPos;
+    public net.minecraft.world.entity.Entity tacticEntity;
+    /** Whether she's already decided what to do about having lost them, this hunt. */
+    public boolean lostDecided;
+    private net.lal.backrooms.momo.mind.Personality personality;
+
+    public net.lal.backrooms.momo.mind.Personality personality() {
+        if (personality == null) personality = new net.lal.backrooms.momo.mind.Personality(net.lal.backrooms.momo.mind.Personality.Disposition.WATCHFUL);
+        return personality;
+    }
+
     public MomoEntity(EntityType<? extends MomoEntity> type, Level level) {
         super(type, level);
     }
@@ -74,6 +89,9 @@ public class MomoEntity extends AbstractMomo {
         targetId = target.getUUID();
         encounterIndex = EncounterTracker.get((ServerLevel) level()).get(targetId).encounters();
         memory.rememberPlayer(target.position(), level().getGameTime());
+        personality = new net.lal.backrooms.momo.mind.Personality(net.lal.backrooms.momo.mind.Personality.opening(
+                net.lal.backrooms.momo.mind.BehavioralMemory.get(((ServerLevel) level()).getServer()), targetId, level().getGameTime(), encounterIndex, getRandom()));
+        net.lal.backrooms.momo.mind.Director.noteEncounterStart(target);
         brain.switchTo(opening);
     }
 
@@ -172,6 +190,7 @@ public class MomoEntity extends AbstractMomo {
         if (t != null) {
             EncounterTracker tracker = EncounterTracker.get(level);
             tracker.finishEncounter(t.getUUID(), outcome, level.getGameTime());
+            net.lal.backrooms.momo.mind.Director.noteEncounterEnd(this, t, outcome);
             if (resumeHunt)
                 tracker.scheduleComeback(t.getUUID(), MomoState.HUNTING, level.getGameTime() + 100 + getRandom().nextInt(200));
         }
