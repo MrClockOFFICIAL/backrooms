@@ -23,7 +23,7 @@ public final class Broadcasts {
     private Broadcasts() {}
 
     /** How far a Walkman carries to anyone else, and how far a panel's tape takes over the PA. */
-    public static final double WALKMAN_RANGE = 12, PA_RANGE = 100;
+    public static final double BOOMBOX_RANGE = 24, PA_RANGE = 100;
 
     static final class Playback {
         final String key;
@@ -31,6 +31,7 @@ public final class Broadcasts {
         final long started;
         final UUID holder;          // a Walkman's owner (or null)
         final BlockPos panel;       // an intercom input panel (or null)
+        boolean loud;               // a boombox: heard by everyone near
 
         Playback(String key, Cassettes.Tape tape, long started, UUID holder, BlockPos panel) {
             this.key = key;
@@ -61,8 +62,16 @@ public final class Broadcasts {
         return PLAYING.containsKey("w:" + who);
     }
 
-    public static void startWalkman(ServerPlayer p, Cassettes.Tape t) {
-        PLAYING.put("w:" + p.getUUID(), new Playback("w:" + p.getUUID(), t, now(p.level().getServer()), p.getUUID(), null));
+    /** A Walkman (only its owner hears it) or a boombox (everyone near does) starts playing. One at a time each. */
+    public static void startWalkman(ServerPlayer p, Cassettes.Tape t, boolean loud) {
+        Playback b = new Playback("w:" + p.getUUID(), t, now(p.level().getServer()), p.getUUID(), null);
+        b.loud = loud;
+        PLAYING.put(b.key, b);
+    }
+
+    public static boolean playingLoud(UUID who) {
+        Playback b = PLAYING.get("w:" + who);
+        return b != null && b.loud;
     }
 
     public static void stopWalkman(UUID who) {
@@ -128,8 +137,8 @@ public final class Broadcasts {
                 ServerPlayer h = server.getPlayerList().getPlayer(b.holder);
                 if (h == null) continue;
                 if (h == p) want.put(b.key, new float[]{TapeNet.OWN, h.getId(), 1f});
-                else if (h.level() == p.level() && h.distanceTo(p) < WALKMAN_RANGE)
-                    want.put(b.key, new float[]{TapeNet.NEARBY, h.getId(), 1f});
+                else if (b.loud && h.level() == p.level() && h.distanceTo(p) < BOOMBOX_RANGE)     // a boombox carries; a Walkman's only in your ears
+                    want.put(b.key, new float[]{TapeNet.NEARBY, h.getId(), 1.5f});
             }
             Playback pa = paTape(p);
             if (pa != null) {

@@ -181,7 +181,23 @@ public class CassetteClientTest implements FabricClientGameTest {
             server.runOnServer(s -> {
                 Cassettes.WALKMAN.use(s.overworld(), player(s), InteractionHand.MAIN_HAND);
                 check(!Broadcasts.walkmanPlaying(player(s).getUUID()), "the Walkman didn't stop");
+                check(!Broadcasts.playingLoud(player(s).getUUID()), "a Walkman isn't meant to be heard by anyone else");
+                // the same tape in a boombox, carried: out loud
+                ServerPlayer p = player(s);
+                ItemStack tape = Walkman_tape(p.getMainHandItem());
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Cassettes.BOOMBOX));
+                p.setItemInHand(InteractionHand.OFF_HAND, tape);
+                Cassettes.BOOMBOX.use(s.overworld(), p, InteractionHand.MAIN_HAND);
+                check(Broadcasts.playingLoud(p.getUUID()), "the boombox isn't playing out loud");
             });
+            shot(ctx, "boombox_carried");
+            ctx.waitTicks(30);
+            check(TapeClient.volumeOf("w:") > 0.5f, "the boombox's tape isn't playing here");
+            server.runOnServer(s -> Cassettes.BOOMBOX.use(s.overworld(), player(s), InteractionHand.MAIN_HAND));
+            // the installation's parts need rudimentary research
+            for (var b : new net.minecraft.world.level.block.Block[]{RddInstall.WIRE[0], RddInstall.WIRE[2], RddInstall.TOWER, RddInstall.RING_FRAME, RddInstall.MONITOR, RddInstall.KEYBOARD})
+                check(Rdd.tierOf(b.asItem()) == 1, b + " isn't locked behind rudimentary research");
+            check(Rdd.tierOf(Cassettes.WALKMAN) == 0 && Rdd.tierOf(Cassettes.BOOMBOX) == 0, "the tape players are locked");
 
             // ---- 5. Level 0's PA: a section with a tape input; a found tape (a song, heavy with static) put on air
             BackroomsGenerator.INPUT_RARITY = 1;
@@ -251,6 +267,10 @@ public class CassetteClientTest implements FabricClientGameTest {
             CassetteLibrary.override = null;
             TapeSources.offline = false;
         }
+    }
+
+    static ItemStack Walkman_tape(ItemStack walkman) {
+        return net.lal.backrooms.cassette.Walkman.tapeIn(walkman);
     }
 
     static java.io.InputStream open(Path p) {

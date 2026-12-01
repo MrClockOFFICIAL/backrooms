@@ -4,6 +4,7 @@
   "package": "net.lal.backrooms.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "ArmPoseMixin",
     "CameraMixin",
     "SoundEngineMixin"
   ],
