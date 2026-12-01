@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/fisher_mill_forklift"
+  },
+  "facing=east": {
+   "model": "backrooms:block/fisher_mill_forklift",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/fisher_mill_forklift",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/fisher_mill_forklift",
+   "y": 270
+  }
+ }
+}

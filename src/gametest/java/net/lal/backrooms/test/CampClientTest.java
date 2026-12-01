@@ -22,7 +22,7 @@ import net.lal.backrooms.camp.Camps;
 import net.lal.backrooms.level1.Level1;
 import net.lal.backrooms.level1.Level1Builder;
 import net.lal.backrooms.lights.Lights;
-import net.lal.backrooms.mill.FisherMillGenerator;
+import net.lal.backrooms.fisher_mill.FisherMillGenerator;
 import net.lal.backrooms.sanity.Sanity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

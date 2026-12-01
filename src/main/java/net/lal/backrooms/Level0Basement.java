@@ -1,7 +1,7 @@
 package net.lal.backrooms;
 
 import net.lal.backrooms.BackroomsGenerator.Layout;
-import net.lal.backrooms.mill.MachineBlock;
+import net.lal.backrooms.fisher_mill.MachineBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -217,7 +217,7 @@ public final class Level0Basement {
             for (int z = 2; z < S - 2; z++) {
                 if (P.airTop[x][z] < H || !open[x][z]) continue;
                 if (Math.floorMod(x * 3 + z * 7, 23) != 0 || r.nextFloat() > 0.18f) continue;
-                set(level, p.set(ox + x, B + H, oz + z), BackroomsMod.MILL_BULB.defaultBlockState(), flags);
+                set(level, p.set(ox + x, B + H, oz + z), BackroomsMod.FISHER_MILL_BULB.defaultBlockState(), flags);
                 lights++;
             }
         // rusted pipes under the ceiling along every hallway, on one side
@@ -286,7 +286,7 @@ public final class Level0Basement {
         BlockState paper = BackroomsMod.WALLPAPERS.get(M.paperAt(x0, z0)).defaultBlockState();
         BlockState board = BackroomsMod.BASEBOARDS.get(M.paperAt(x0, z0)).defaultBlockState();
         BlockState concrete = BackroomsMod.BASEMENT_WALL.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
-        BlockState step = BackroomsMod.MILL_CONCRETE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, dir.getOpposite());
+        BlockState step = BackroomsMod.FISHER_MILL_CONCRETE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, dir.getOpposite());
         java.util.function.BiFunction<Integer, Integer, BlockPos.MutableBlockPos> col = (k, q) -> new BlockPos.MutableBlockPos(
                 M.origin.getX() + x0 + dir.getStepX() * k + side.getStepX() * q, 0, M.origin.getZ() + z0 + dir.getStepZ() * k + side.getStepZ() * q);
         for (int k = 1; k <= DEPTH; k++) {
@@ -318,7 +318,7 @@ public final class Level0Basement {
                 for (int y = Math.max(top + 4, B + H + 1); y <= F; y++)          // (carpet on top, where it's Level 0's floor)
                     set(level, c.setY(y), (y == F ? BackroomsMod.LEVEL0_CARPET : BackroomsMod.BASEMENT_CEILING).defaultBlockState(), flags);
             }
-        set(level, col.apply(7, 0).setY(F - 7 + 1 + 3), BackroomsMod.MILL_BULB.defaultBlockState(), flags);
+        set(level, col.apply(7, 0).setY(F - 7 + 1 + 3), BackroomsMod.FISHER_MILL_BULB.defaultBlockState(), flags);
     }
 
     /** Smooth-ish value noise in [0, 1). */

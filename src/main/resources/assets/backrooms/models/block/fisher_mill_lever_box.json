@@ -1,0 +1,124 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "iron": "backrooms:block/fisher_mill_rust_iron",
+  "wood": "backrooms:block/fisher_mill_wood",
+  "tank": "backrooms:block/fisher_mill_tank",
+  "motor": "backrooms:block/fisher_mill_motor",
+  "panel": "backrooms:block/fisher_mill_panel",
+  "wheel": "backrooms:block/fisher_mill_wheel",
+  "sack": "backrooms:block/fisher_mill_sack",
+  "crate": "backrooms:block/fisher_mill_crate",
+  "steel": "backrooms:block/fisher_mill_steel",
+  "peg": "backrooms:block/fisher_mill_pegboard",
+  "drum": "backrooms:block/fisher_mill_drum",
+  "belt": "backrooms:block/fisher_mill_belt",
+  "pipe": "backrooms:block/rusted_pipe",
+  "yellow": "backrooms:block/fisher_mill_yellow",
+  "green": "backrooms:block/fisher_mill_green",
+  "clock": "backrooms:block/fisher_mill_clock",
+  "calendar": "backrooms:block/fisher_mill_calendar",
+  "dial": "backrooms:block/fisher_mill_dial",
+  "fork": "backrooms:block/fisher_mill_fork",
+  "cabinet": "backrooms:block/fisher_mill_cabinet",
+  "particle": "backrooms:block/fisher_mill_rust_iron"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    2,
+    13
+   ],
+   "to": [
+    12,
+    12,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#panel"
+    },
+    "south": {
+     "texture": "#panel"
+    },
+    "east": {
+     "texture": "#panel"
+    },
+    "west": {
+     "texture": "#panel"
+    },
+    "up": {
+     "texture": "#panel"
+    },
+    "down": {
+     "texture": "#panel"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    5,
+    13
+   ],
+   "to": [
+    13,
+    13,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron"
+    },
+    "south": {
+     "texture": "#iron"
+    },
+    "east": {
+     "texture": "#iron"
+    },
+    "west": {
+     "texture": "#iron"
+    },
+    "up": {
+     "texture": "#iron"
+    },
+    "down": {
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    11.5,
+    13,
+    12.5
+   ],
+   "to": [
+    13.5,
+    15,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#belt"
+    },
+    "south": {
+     "texture": "#belt"
+    },
+    "east": {
+     "texture": "#belt"
+    },
+    "west": {
+     "texture": "#belt"
+    },
+    "up": {
+     "texture": "#belt"
+    },
+    "down": {
+     "texture": "#belt"
+    }
+   }
+  }
+ ]
+}

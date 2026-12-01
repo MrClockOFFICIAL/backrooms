@@ -4,8 +4,8 @@ like a door), after the classic industrial kind: slotted angle posts at each cor
 shelves with a lip along the front, X bracing on both ends and across the back. Three loads:
 empty, half full, and crammed with her hoard (made of the hoard textures).
 
-Writes textures/block/mill_steel_shelf.png and mill_steel_post.png, the models (part 0-3 x
-load 0-2), the blockstate mill_steel_shelving.json, its item and its name.
+Writes textures/block/fisher_mill_steel_shelf.png and fisher_mill_steel_post.png, the models (part 0-3 x
+load 0-2), the blockstate fisher_mill_steel_shelving.json, its item and its name.
 
     python3 tools/make_shelving.py
 """
@@ -35,12 +35,12 @@ holes = steel.copy()
 for y in range(2, n, 4):                                               # perforations along the shelf edges
     for x in (3, n - 4):
         holes[y:y + 1, x:x + 1] = (70, 72, 74)
-Image.fromarray(np.clip(holes, 0, 255).astype(np.uint8)).save(R + "textures/block/mill_steel_shelf.png")
+Image.fromarray(np.clip(holes, 0, 255).astype(np.uint8)).save(R + "textures/block/fisher_mill_steel_shelf.png")
 post = steel.copy()
 for y in range(1, n, 4):                                               # the slots up an angle post
     post[y:y + 2, 12:20] = (60, 62, 64)
     post[y, 12:20] = (110, 112, 115)
-Image.fromarray(np.clip(post, 0, 255).astype(np.uint8)).save(R + "textures/block/mill_steel_post.png")
+Image.fromarray(np.clip(post, 0, 255).astype(np.uint8)).save(R + "textures/block/fisher_mill_steel_post.png")
 
 
 def box(fr, to, tex, rot=None):
@@ -67,7 +67,7 @@ def brace_back(y0):
                 {"origin": [8, y0, 14.9], "axis": "z", "angle": ang}) for ang in (45, -45)]
 
 
-HOARD = ["hoard_doll", "hoard_fabric", "hoard_fabric2", "hoard_glass", "hoard_leather", "hoard_toy", "hoard_toy2", "mill_crate", "mill_sack"]
+HOARD = ["hoard_doll", "hoard_fabric", "hoard_fabric2", "hoard_glass", "hoard_leather", "hoard_toy", "hoard_toy2", "fisher_mill_crate", "fisher_mill_sack"]
 
 
 def load_on(shelf_y, amount, seed):
@@ -106,23 +106,23 @@ for part in range(4):
         els += brace_side(0.2 if west else 15.2)
         if top:
             els += brace_back(4)
-        m = {"parent": "minecraft:block/block", "textures": {"s": "backrooms:block/mill_steel_shelf", "p": "backrooms:block/mill_steel_post",
-                                                             "particle": "backrooms:block/mill_steel_shelf"},
+        m = {"parent": "minecraft:block/block", "textures": {"s": "backrooms:block/fisher_mill_steel_shelf", "p": "backrooms:block/fisher_mill_steel_post",
+                                                             "particle": "backrooms:block/fisher_mill_steel_shelf"},
              "elements": els}
         for k in range(5):
             m["textures"]["h%d" % k] = "backrooms:block/" + HOARD[(part + load * 3 + k * 2) % len(HOARD)]
-        w(R + f"models/block/mill_steel_shelving_{part}_{load}.json", m)
+        w(R + f"models/block/fisher_mill_steel_shelving_{part}_{load}.json", m)
         for f, y in {"north": 0, "east": 90, "south": 180, "west": 270}.items():
-            variants[f"facing={f},load={load},part={part}"] = dict({"model": f"backrooms:block/mill_steel_shelving_{part}_{load}"}, **({"y": y} if y else {}))
-w(R + "blockstates/mill_steel_shelving.json", {"variants": variants})
-w(R + "items/mill_steel_shelving.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/mill_steel_shelving_0_2"}})
+            variants[f"facing={f},load={load},part={part}"] = dict({"model": f"backrooms:block/fisher_mill_steel_shelving_{part}_{load}"}, **({"y": y} if y else {}))
+w(R + "blockstates/fisher_mill_steel_shelving.json", {"variants": variants})
+w(R + "items/fisher_mill_steel_shelving.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/fisher_mill_steel_shelving_0_2"}})
 lang = json.load(open(R + "lang/en_us.json"))
-lang["block.backrooms.mill_steel_shelving"] = "Steel Shelving"
+lang["block.backrooms.fisher_mill_steel_shelving"] = "Steel Shelving"
 open(R + "lang/en_us.json", "w").write(json.dumps(lang, indent=1, ensure_ascii=False))
 for t in ("wither_immune.json", "dragon_immune.json"):
     p = "src/main/resources/data/minecraft/tags/block/" + t
     d = json.load(open(p))
-    if "backrooms:mill_steel_shelving" not in d["values"]:
-        d["values"].append("backrooms:mill_steel_shelving")
+    if "backrooms:fisher_mill_steel_shelving" not in d["values"]:
+        d["values"].append("backrooms:fisher_mill_steel_shelving")
     open(p, "w").write(json.dumps(d, indent=1))
 print("steel shelving written")

@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/orientable",
- "textures": {
-  "front": "backrooms:block/mill_crawl_hole",
-  "side": "backrooms:block/mill_brick",
-  "top": "backrooms:block/mill_brick"
- }
-}

@@ -3,7 +3,7 @@
  "textures": {
   "s": "backrooms:block/momo_den_chest",
   "l": "backrooms:block/momo_den_lock",
-  "i": "backrooms:block/mill_chest_inside",
+  "i": "backrooms:block/fisher_mill_chest_inside",
   "particle": "backrooms:block/momo_den_chest"
  },
  "elements": [

@@ -14,9 +14,9 @@ import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.BackroomsTiles;
 import net.lal.backrooms.Level0Dimension;
 import net.lal.backrooms.Teleporters;
-import net.lal.backrooms.mill.CrawlHoleBlock;
-import net.lal.backrooms.mill.FisherMillGenerator;
-import net.lal.backrooms.mill.MillPortal;
+import net.lal.backrooms.fisher_mill.CrawlHoleBlock;
+import net.lal.backrooms.fisher_mill.FisherMillGenerator;
+import net.lal.backrooms.fisher_mill.FisherMillPortal;
 import net.lal.backrooms.potholes.PotholesData;
 import net.lal.backrooms.potholes.PotholesGenerator;
 import net.lal.backrooms.sanity.Sanity;
@@ -47,7 +47,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         Sanity.paused = true;
         Level0Dimension.paused = false;
-        MillPortal.inPlace = false;
+        FisherMillPortal.inPlace = false;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
 
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
@@ -134,10 +134,10 @@ public class DimensionsClientTest implements FabricClientGameTest {
             ctx.waitTicks(40);
             settle(ctx, sp);
             shot(ctx, "dimension_noclip");
-            for (String where : new String[]{"poolrooms", "potholes", "mill", "level0"}) {
+            for (String where : new String[]{"poolrooms", "potholes", "fisher_mill", "level0"}) {
                 server.runCommand("execute as @p at @p run backrooms go " + where);
                 ctx.waitTicks(5);
-                ResourceKey<Level> want = where.equals("mill") ? BackroomsDims.MILL : where.equals("potholes") ? PotholesData.DIMENSION : BackroomsDims.LEVEL0;
+                ResourceKey<Level> want = where.equals("fisher_mill") ? BackroomsDims.FISHER_MILL : where.equals("potholes") ? PotholesData.DIMENSION : BackroomsDims.LEVEL0;
                 server.runOnServer(s -> {
                     ServerPlayer p = player(s);
                     check(p.level().dimension() == want, "go " + where + " -> " + p.level().dimension());
@@ -151,7 +151,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
             check(server.computeOnServer(s -> player(s).getAttached(BackroomsDims.RETURN_POINT)) != null, "return point lost on the way round");
 
             // 4. a Fisher Mill Generator in a Level 0 wall: a crawl hole in the wall's own wallpaper, to the mill's dimension and back
-            int millsBefore = server.computeOnServer(s -> MillPortal.Links.get(s).count());
+            int millsBefore = server.computeOnServer(s -> FisherMillPortal.Links.get(s).count());
             Object[] wall = server.computeOnServer(s -> {
                 ServerLevel L0 = L0(s);
                 BlockPos p = player(s).blockPosition();
@@ -189,10 +189,10 @@ public class DimensionsClientTest implements FabricClientGameTest {
                 check(h.is(BackroomsMod.CRAWL_HOLE), "no crawl hole: " + h);
                 check(h.getValue(CrawlHoleBlock.FACING) == toward, "hole faces " + h.getValue(CrawlHoleBlock.FACING) + ", not " + toward);
                 check(h.getValue(CrawlHoleBlock.PAPER) == paper, "hole papered " + h.getValue(CrawlHoleBlock.PAPER) + " in a wall of " + paper);
-                check(MillPortal.Links.get(s).count() == millsBefore + 1, "mill not linked");
+                check(FisherMillPortal.Links.get(s).count() == millsBefore + 1, "mill not linked");
                 FisherMillGenerator.Mill m = FisherMillGenerator.last;
-                check(m != null && MillPortal.millLevel(s).getBlockState(m.innerHole()).is(BackroomsMod.MILL_CRAWL_HOLE), "no hole inside the mill");
-                check(L0(s).getBlockState(hole.above(6)).is(BackroomsMod.MILL_CRAWL_HOLE) == false, "the mill was built in Level 0");
+                check(m != null && FisherMillPortal.millLevel(s).getBlockState(m.innerHole()).is(BackroomsMod.FISHER_MILL_CRAWL_HOLE), "no hole inside the mill");
+                check(L0(s).getBlockState(hole.above(6)).is(BackroomsMod.FISHER_MILL_CRAWL_HOLE) == false, "the mill was built in Level 0");
                 System.out.println("[backrooms-test] crawl hole at " + hole.toShortString() + " facing " + toward + ", paper " + paper
                         + "; mill " + m.min().toShortString() + ".." + m.max().toShortString() + ", grate " + m.sewerGrate());
             });
@@ -239,7 +239,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
                 L0(s).getBlockState(hole).useWithoutItem(L0(s), p, new BlockHitResult(Vec3.atCenterOf(hole), toward, hole, false));
-                check(p.level().dimension() == BackroomsDims.MILL, "crawling in didn't reach the mill: " + p.level().dimension());
+                check(p.level().dimension() == BackroomsDims.FISHER_MILL, "crawling in didn't reach the mill: " + p.level().dimension());
                 check(p.blockPosition().distManhattan(FisherMillGenerator.last.innerHole()) <= 2, "came out at " + p.blockPosition() + ", hole " + FisherMillGenerator.last.innerHole());
             });
             ctx.waitTicks(60);
@@ -248,21 +248,21 @@ public class DimensionsClientTest implements FabricClientGameTest {
             server.runCommand("execute as @p at @p run backrooms locate");
             server.runCommand("execute as @p at @p run backrooms locate sewer_grate");
             server.runOnServer(s -> {
-                ServerLevel mill = MillPortal.millLevel(s);
+                ServerLevel mill = FisherMillPortal.millLevel(s);
                 BlockPos at = player(s).blockPosition();
                 var holes = Teleporters.find(mill, at, Teleporters.KINDS.get("crawl_hole"));
                 check(!holes.isEmpty() && holes.get(0).pos().equals(FisherMillGenerator.last.innerHole()), "locate didn't find the way out: " + (holes.isEmpty() ? "none" : holes.get(0)));
                 check(holes.get(0).what().contains("back to Level 0"), "locate's way out: " + holes.get(0).what());
                 var grates = Teleporters.find(mill, at, Teleporters.KINDS.get("sewer_grate"));
                 check(!grates.isEmpty() && grates.get(0).pos().equals(FisherMillGenerator.last.sewerGrate()), "locate didn't find the sewer grate: " + (grates.isEmpty() ? "none" : grates.get(0)));
-                net.lal.backrooms.mill.MillItems.LOST_COMPASS.use(mill, player(s), net.minecraft.world.InteractionHand.MAIN_HAND);
+                net.lal.backrooms.fisher_mill.FisherMillItems.LOST_COMPASS.use(mill, player(s), net.minecraft.world.InteractionHand.MAIN_HAND);
                 System.out.println("[backrooms-test] locate in the mill: " + holes.get(0).what() + "; " + grates.get(0).what() + " " + net.lal.backrooms.potholes.ObeliskItems.describe(at, grates.get(0).pos()));
             });
             // and back out
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
                 BlockPos in = FisherMillGenerator.last.innerHole();
-                ServerLevel mill = MillPortal.millLevel(s);
+                ServerLevel mill = FisherMillPortal.millLevel(s);
                 mill.getBlockState(in).useWithoutItem(mill, p, new BlockHitResult(Vec3.atCenterOf(in), Direction.EAST, in, false));
                 check(p.level().dimension() == BackroomsDims.LEVEL0, "crawling out didn't reach Level 0: " + p.level().dimension());
                 check(p.blockPosition().distManhattan(hole.relative(toward)) <= 2, "came out at " + p.blockPosition() + ", hole " + hole);
@@ -272,7 +272,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
             BlockPos grate = server.computeOnServer(s -> FisherMillGenerator.last.sewerGrate());
             check(grate != null, "the flooded basement has no sewer grate");
             server.runOnServer(s -> {
-                ServerLevel mill = MillPortal.millLevel(s);
+                ServerLevel mill = FisherMillPortal.millLevel(s);
                 BlockState g = mill.getBlockState(grate);
                 check(g.is(BackroomsMod.SEWER_GRATE), "no grate at " + grate + ": " + g);
                 check(g.getValue(BlockStateProperties.WATERLOGGED), "the grate isn't under water");
@@ -287,7 +287,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
             int[] index = new int[1];
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
-                ServerLevel mill = MillPortal.millLevel(s);
+                ServerLevel mill = FisherMillPortal.millLevel(s);
                 mill.getBlockState(grate).useWithoutItem(mill, p, new BlockHitResult(Vec3.atCenterOf(grate), Direction.UP, grate, false));
                 check(p.level().dimension() == PotholesData.DIMENSION, "the grate didn't go to the Potholes: " + p.level().dimension());
                 index[0] = PotholesData.get(s).enteredAt(mill, grate);
@@ -309,7 +309,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
                 ServerLevel ph = s.getLevel(PotholesData.DIMENSION);
                 BlockPos exit = PotholesGenerator.exitOf(index[0]);
                 BackroomsMod.POTHOLES_MANHOLE.defaultBlockState().useWithoutItem(ph, p, new BlockHitResult(Vec3.atCenterOf(exit), Direction.UP, exit, false));
-                check(p.level().dimension() == BackroomsDims.MILL, "the manhole didn't go back to the mill: " + p.level().dimension());
+                check(p.level().dimension() == BackroomsDims.FISHER_MILL, "the manhole didn't go back to the mill: " + p.level().dimension());
                 check(p.blockPosition().distManhattan(grate) <= 2, "the manhole came out at " + p.blockPosition() + ", grate " + grate);
             });
             server.runCommand("execute as @p at @p run backrooms exit");

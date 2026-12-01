@@ -13,15 +13,15 @@ import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptio
 import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.FullGeneratorBlock;
 import net.lal.backrooms.bacteria.BacteriaConfig;
-import net.lal.backrooms.mill.BloodDecalBlock;
-import net.lal.backrooms.mill.BloodPieces;
-import net.lal.backrooms.mill.FisherMillGenerator;
-import net.lal.backrooms.mill.MillItems;
-import net.lal.backrooms.mill.MomoDenChestBlock;
-import net.lal.backrooms.mill.MomolingEntity;
-import net.lal.backrooms.mill.SlidingDoorBlock;
-import net.lal.backrooms.mill.SlimeBlobEntity;
-import net.lal.backrooms.mill.SlimeWalkerEntity;
+import net.lal.backrooms.fisher_mill.BloodDecalBlock;
+import net.lal.backrooms.fisher_mill.BloodPieces;
+import net.lal.backrooms.fisher_mill.FisherMillGenerator;
+import net.lal.backrooms.fisher_mill.FisherMillItems;
+import net.lal.backrooms.fisher_mill.MomoDenChestBlock;
+import net.lal.backrooms.fisher_mill.MomolingEntity;
+import net.lal.backrooms.fisher_mill.SlidingDoorBlock;
+import net.lal.backrooms.fisher_mill.SlimeBlobEntity;
+import net.lal.backrooms.fisher_mill.SlimeWalkerEntity;
 import net.lal.backrooms.momo.MomoEntities;
 import net.lal.backrooms.momo.MomoEntity;
 import net.lal.backrooms.momo.config.MomoConfig;
@@ -54,7 +54,7 @@ public class DenClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.BackroomsGenerator.legacyPlanner = true;   // these check the alpha Level 0 layout
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.mill.MillPortal.inPlace = true;   // the mill built over the hole, in the test world
+        net.lal.backrooms.fisher_mill.FisherMillPortal.inPlace = true;   // the mill built over the hole, in the test world
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
@@ -78,12 +78,12 @@ public class DenClientTest implements FabricClientGameTest {
                 int mud = 0, water = 0, moss = 0, hanging = 0, posters = 0, lit = 0;
                 for (BlockPos q : BlockPos.betweenClosed(lo, hi)) {
                     var st = lvl(s).getBlockState(q);
-                    if (q.getY() == b1 && st.is(BackroomsMod.MILL_MUD)) mud++;
+                    if (q.getY() == b1 && st.is(BackroomsMod.FISHER_MILL_MUD)) mud++;
                     else if (st.is(Blocks.WATER) && q.getY() <= b2 + 2) water++;
                     else if (st.is(BackroomsMod.MOSS_DRAPE)) moss++;
                     else if (st.is(BackroomsMod.HANGING_MOSS)) hanging++;
                     else if (st.is(BackroomsMod.MOMO_POSTER)) posters++;
-                    else if (st.is(BackroomsMod.INDUSTRIAL_LAMP) && st.getValue(net.lal.backrooms.mill.IndustrialLampBlock.LIT)) lit++;
+                    else if (st.is(BackroomsMod.INDUSTRIAL_LAMP) && st.getValue(net.lal.backrooms.fisher_mill.IndustrialLampBlock.LIT)) lit++;
                 }
                 return new int[]{mud, water, moss, hanging, posters, lit};
             });
@@ -97,11 +97,11 @@ public class DenClientTest implements FabricClientGameTest {
                 int plain = 0, mossy = 0, gens = 0, shelves = 0;
                 for (BlockPos q : BlockPos.betweenClosed(lo, hi)) {
                     var st = lvl(s).getBlockState(q);
-                    if (st.is(BackroomsMod.MILL_MOSSY_BRICK) || st.is(BackroomsMod.MILL_MOSSY_CONCRETE)) mossy++;
-                    else if (st.is(BackroomsMod.MILL_BRICK) || st.is(BackroomsMod.MILL_CONCRETE)) plain++;
-                    else if (q.getY() > b1 && st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.mill.MachineBlock.Kind.GENERATOR))) gens++;
-                    else if (q.getY() > b1 && (st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.mill.MachineBlock.Kind.SHELF))
-                            || st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.mill.MachineBlock.Kind.PIPE_SHELF)))) shelves++;
+                    if (st.is(BackroomsMod.FISHER_MILL_MOSSY_BRICK) || st.is(BackroomsMod.FISHER_MILL_MOSSY_CONCRETE)) mossy++;
+                    else if (st.is(BackroomsMod.FISHER_MILL_BRICK) || st.is(BackroomsMod.FISHER_MILL_CONCRETE)) plain++;
+                    else if (q.getY() > b1 && st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.fisher_mill.MachineBlock.Kind.GENERATOR))) gens++;
+                    else if (q.getY() > b1 && (st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.fisher_mill.MachineBlock.Kind.SHELF))
+                            || st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.fisher_mill.MachineBlock.Kind.PIPE_SHELF)))) shelves++;
                 }
                 return new int[]{plain, mossy, gens, shelves};
             });
@@ -154,7 +154,7 @@ public class DenClientTest implements FabricClientGameTest {
                     if (st.is(BackroomsMod.BLOOD_STAIN)) blood++;
                     else if (st.is(BackroomsMod.MOMO_HOARD)) hoard++;
                     else if (st.is(BackroomsMod.MOMO_NEST)) nest++;
-                    else if (st.is(BackroomsMod.GRAFFITI_DECAL) || BackroomsMod.MILL_GRAFFITI.contains(st.getBlock())) graffiti++;
+                    else if (st.is(BackroomsMod.GRAFFITI_DECAL) || BackroomsMod.FISHER_MILL_GRAFFITI.contains(st.getBlock())) graffiti++;
                 }
                 return new int[]{blood, hoard, nest, graffiti};
             });
@@ -169,10 +169,10 @@ public class DenClientTest implements FabricClientGameTest {
                 int shelves = 0, pipes = 0, junk = 0, inner = 0;
                 for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(den.minX, den.minY, den.minZ), BlockPos.containing(den.maxX - 1, den.maxY, den.maxZ - 1))) {
                     var st = lvl(s).getBlockState(q);
-                    if (st.is(BackroomsMod.STEEL_SHELVING) && st.getValue(net.lal.backrooms.mill.SteelShelvingBlock.PART) == 0) shelves++;
+                    if (st.is(BackroomsMod.STEEL_SHELVING) && st.getValue(net.lal.backrooms.fisher_mill.SteelShelvingBlock.PART) == 0) shelves++;
                     else if (st.is(BackroomsMod.RUSTED_PIPE)) pipes++;
-                    else if (st.getBlock() instanceof net.lal.backrooms.mill.MachineBlock || st.is(BackroomsMod.MILL_DEBRIS)) junk++;
-                    if (q.getY() == doorAt.getY() + 1 && (st.is(BackroomsMod.MILL_CONCRETE) || st.is(BackroomsMod.MILL_BRICK) || st.is(BackroomsMod.MILL_MOSSY_CONCRETE) || st.is(BackroomsMod.MILL_MOSSY_BRICK)))
+                    else if (st.getBlock() instanceof net.lal.backrooms.fisher_mill.MachineBlock || st.is(BackroomsMod.FISHER_MILL_DEBRIS)) junk++;
+                    if (q.getY() == doorAt.getY() + 1 && (st.is(BackroomsMod.FISHER_MILL_CONCRETE) || st.is(BackroomsMod.FISHER_MILL_BRICK) || st.is(BackroomsMod.FISHER_MILL_MOSSY_CONCRETE) || st.is(BackroomsMod.FISHER_MILL_MOSSY_BRICK)))
                         inner++;                                       // wall inside the den's outline
                 }
                 return new int[]{shelves, pipes, junk, inner};
@@ -233,8 +233,8 @@ public class DenClientTest implements FabricClientGameTest {
             Vec3[] shelfView = server.computeOnServer(s -> {
                 for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(den.minX, doorAt.getY(), den.minZ), BlockPos.containing(den.maxX, doorAt.getY(), den.maxZ))) {
                     var st = lvl(s).getBlockState(q);
-                    if (!st.is(BackroomsMod.STEEL_SHELVING) || st.getValue(net.lal.backrooms.mill.SteelShelvingBlock.PART) != 0) continue;
-                    Direction out = st.getValue(net.lal.backrooms.mill.SteelShelvingBlock.FACING);
+                    if (!st.is(BackroomsMod.STEEL_SHELVING) || st.getValue(net.lal.backrooms.fisher_mill.SteelShelvingBlock.PART) != 0) continue;
+                    Direction out = st.getValue(net.lal.backrooms.fisher_mill.SteelShelvingBlock.FACING);
                     for (int dist = 4; dist >= 2; dist--) {
                         BlockPos cam = q.relative(out, dist).relative(out.getCounterClockWise());
                         if (passable(lvl(s), cam) && passable(lvl(s), cam.above()))
@@ -331,8 +331,8 @@ public class DenClientTest implements FabricClientGameTest {
             clearStill(server);
             look(ctx, server, mill.min().getX() + 40.5, b1 + 1, mill.min().getZ() + 30.5, new Vec3(mill.min().getX() + 70, b1 + 1.5, mill.min().getZ() + 60));
             snap(ctx, sp, "basement_muddy");
-            for (var kind : new net.lal.backrooms.mill.MachineBlock.Kind[]{net.lal.backrooms.mill.MachineBlock.Kind.GENERATOR, net.lal.backrooms.mill.MachineBlock.Kind.SHELF,
-                    net.lal.backrooms.mill.MachineBlock.Kind.BOILER}) {
+            for (var kind : new net.lal.backrooms.fisher_mill.MachineBlock.Kind[]{net.lal.backrooms.fisher_mill.MachineBlock.Kind.GENERATOR, net.lal.backrooms.fisher_mill.MachineBlock.Kind.SHELF,
+                    net.lal.backrooms.fisher_mill.MachineBlock.Kind.BOILER}) {
                 Vec3[] view = server.computeOnServer(s -> roomView(lvl(s), player(s), lo.atY(b1 + 1), hi.atY(b1 + 1), BackroomsMod.MACHINES.get(kind)));
                 if (view == null) { System.out.println("[den-test] no view of a " + kind); continue; }
                 look(ctx, server, view[0].x, view[0].y, view[0].z, view[1]);
@@ -374,7 +374,7 @@ public class DenClientTest implements FabricClientGameTest {
                 return null;
             });
             if (poster != null) {
-                Direction f = server.computeOnServer(s -> lvl(s).getBlockState(poster).getValue(net.lal.backrooms.mill.WallDecalBlock.FACING));
+                Direction f = server.computeOnServer(s -> lvl(s).getBlockState(poster).getValue(net.lal.backrooms.fisher_mill.WallDecalBlock.FACING));
                 BlockPos cam = poster.relative(f, 2).below();
                 look(ctx, server, cam.getX() + 0.5, cam.getY(), cam.getZ() + 0.5, Vec3.atCenterOf(poster));
                 snap(ctx, sp, "basement_momo_picture");
@@ -404,7 +404,7 @@ public class DenClientTest implements FabricClientGameTest {
             ctx.waitTicks(4);
             var loot = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(chest).inflate(3)).stream()
                     .map(e -> e.getItem().getItem()).toList());
-            check(loot.contains(MillItems.MOMOS_BELL) && loot.contains(MillItems.WALL_CHALK) && loot.contains(MillItems.LOST_COMPASS), "the den chest is missing its treasures");
+            check(loot.contains(FisherMillItems.MOMOS_BELL) && loot.contains(FisherMillItems.WALL_CHALK) && loot.contains(FisherMillItems.LOST_COMPASS), "the den chest is missing its treasures");
             server.runCommand("kill @e[type=item]");
             ctx.waitTicks(60);
             check(server.computeOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive()).size()) == 0, "she came before the five seconds were up");
@@ -419,7 +419,7 @@ public class DenClientTest implements FabricClientGameTest {
 
             // Momo's bell sends her away and settles them
             server.runOnServer(s -> {
-                player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MillItems.MOMOS_BELL));
+                player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FisherMillItems.MOMOS_BELL));
                 player(s).getMainHandItem().use(lvl(s), player(s), InteractionHand.MAIN_HAND);
             });
             ctx.waitTicks(5);
@@ -464,9 +464,9 @@ public class DenClientTest implements FabricClientGameTest {
             BlockPos markAt = server.computeOnServer(s -> {
                 BlockPos face = doorAt.south().east(3);                        // the den's front wall, beside its door
                 BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(face).add(0, 0, -0.5), Direction.NORTH, face, false);
-                player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MillItems.WALL_CHALK));
+                player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FisherMillItems.WALL_CHALK));
                 lvl(s).setBlock(face.north(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-                new ItemStack(MillItems.WALL_CHALK).useOn(new UseOnContext(player(s), InteractionHand.MAIN_HAND, hit));
+                new ItemStack(FisherMillItems.WALL_CHALK).useOn(new UseOnContext(player(s), InteractionHand.MAIN_HAND, hit));
                 return face.north();
             });
             check(server.computeOnServer(s -> lvl(s).getBlockState(markAt).is(BackroomsMod.CHALK_MARK)), "the chalk didn't mark the wall");
@@ -481,7 +481,7 @@ public class DenClientTest implements FabricClientGameTest {
                 BlockPos stand = mill.blobs().getLast().east(3);
                 server.runCommand(String.format(Locale.ROOT, "tp @p %d %d %d", stand.getX(), stand.getY(), stand.getZ()));
                 ctx.waitTicks(10);
-                check(server.computeOnServer(s -> net.lal.backrooms.mill.FisherMills.inBasement(lvl(s), player(s))), "the muddy basement doesn't count as a basement");
+                check(server.computeOnServer(s -> net.lal.backrooms.fisher_mill.FisherMills.inBasement(lvl(s), player(s))), "the muddy basement doesn't count as a basement");
                 server.runOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> true).forEach(e -> e.discard()));
                 MomoEntity shadow = server.computeOnServer(s -> net.lal.backrooms.momo.spawn.MomoSpawner.trail(lvl(s), player(s)));
                 check(shadow != null, "nowhere in the basement for her to trail from");
@@ -633,7 +633,7 @@ public class DenClientTest implements FabricClientGameTest {
             tp(ctx, server, tun.getX() + 0.5, tun.getY() + 1, tun.getZ() - 8.5, 0, 0);
             server.runOnServer(s -> {
                 var stone = Blocks.SMOOTH_STONE.defaultBlockState();
-                var wall = BackroomsMod.MILL_CONCRETE.defaultBlockState();
+                var wall = BackroomsMod.FISHER_MILL_CONCRETE.defaultBlockState();
                 for (int x = -14; x <= 22; x++)
                     for (int z = -10; z <= 10; z++) {
                         lvl(s).setBlock(tun.offset(x, -1, z), stone, Block.UPDATE_CLIENTS);
@@ -807,7 +807,7 @@ public class DenClientTest implements FabricClientGameTest {
             });
             check(hole != null, "no crawl hole into the mill");
             look(ctx, server, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, Vec3.atCenterOf(hole));
-            snap(ctx, sp, "full_generator_mill_hole");
+            snap(ctx, sp, "full_generator_fisher_mill_hole");
             hud(ctx, true);
             System.out.println("[den-test] all checks passed");
         }
@@ -859,12 +859,12 @@ public class DenClientTest implements FabricClientGameTest {
                 BlockPos p = new BlockPos(x0 + x, b1 + 1, z0 + z);
                 var a = level.getBlockState(p);
                 int rgb;
-                boolean solid1 = !passable(level, p) && !(a.getBlock() instanceof net.lal.backrooms.mill.MachineBlock) && !a.is(BackroomsMod.RUSTED_CHEST);
-                if (solid1 || !passable(level, p.above()) && !(a.getBlock() instanceof net.lal.backrooms.mill.MachineBlock)) { rgb = 0x3a3a3c; wall++; }
+                boolean solid1 = !passable(level, p) && !(a.getBlock() instanceof net.lal.backrooms.fisher_mill.MachineBlock) && !a.is(BackroomsMod.RUSTED_CHEST);
+                if (solid1 || !passable(level, p.above()) && !(a.getBlock() instanceof net.lal.backrooms.fisher_mill.MachineBlock)) { rgb = 0x3a3a3c; wall++; }
                 else {
                     int h = 0;
                     while (h < 6 && passable(level, p.above(h))) h++;
-                    if (a.getBlock() instanceof net.lal.backrooms.mill.MachineBlock || a.is(BackroomsMod.RUSTED_CHEST)) { rgb = 0x8a6a48; furn++; }
+                    if (a.getBlock() instanceof net.lal.backrooms.fisher_mill.MachineBlock || a.is(BackroomsMod.RUSTED_CHEST)) { rgb = 0x8a6a48; furn++; }
                     else if (h <= 2) { rgb = 0xe0893a; low2++; }
                     else if (h == 3) { rgb = 0xc9b27a; low3++; }
                     else rgb = 0xe8dcb0;
@@ -872,7 +872,7 @@ public class DenClientTest implements FabricClientGameTest {
                     walk[x][z] = h >= 2 && passable(level, p) ;
                     for (int y = 1; y <= 6; y++) {
                         var top = level.getBlockState(p.above(y));
-                        if (top.is(BackroomsMod.INDUSTRIAL_LAMP) && top.getValue(net.lal.backrooms.mill.IndustrialLampBlock.LIT)) rgb = 0xffe14a;
+                        if (top.is(BackroomsMod.INDUSTRIAL_LAMP) && top.getValue(net.lal.backrooms.fisher_mill.IndustrialLampBlock.LIT)) rgb = 0xffe14a;
                     }
                 }
                 if (den.contains(Vec3.atCenterOf(p))) rgb = blend(rgb, 0xb02020);

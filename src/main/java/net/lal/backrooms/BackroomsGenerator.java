@@ -650,7 +650,7 @@ public final class BackroomsGenerator {
         int flags = Block.UPDATE_CLIENTS;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 
-        BlockState[] floors = {carpet, BackroomsMod.MILL_CONCRETE.defaultBlockState(), BackroomsMod.POTHOLES_ASPHALT.defaultBlockState(),
+        BlockState[] floors = {carpet, BackroomsMod.FISHER_MILL_CONCRETE.defaultBlockState(), BackroomsMod.POTHOLES_ASPHALT.defaultBlockState(),
                 BackroomsMod.POTHOLES_ASPHALT_LINE.defaultBlockState()};
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++) {
@@ -698,8 +698,8 @@ public final class BackroomsGenerator {
                         .setValue(StairBlock.FACING, Direction.values()[e[4]]);
                 case K_SLAB -> BackroomsMod.LEVEL0_CARPET_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
                 case K_BOX -> BackroomsMod.SUPPLY_BOX.defaultBlockState().setValue(SupplyBoxBlock.FACING, Direction.values()[e[4]]);
-                case K_SHELVING -> BackroomsMod.STEEL_SHELVING.defaultBlockState().setValue(net.lal.backrooms.mill.SteelShelvingBlock.FACING, Direction.values()[e[4]])
-                        .setValue(net.lal.backrooms.mill.SteelShelvingBlock.PART, e[5]).setValue(net.lal.backrooms.mill.SteelShelvingBlock.LOAD, e[6]);
+                case K_SHELVING -> BackroomsMod.STEEL_SHELVING.defaultBlockState().setValue(net.lal.backrooms.fisher_mill.SteelShelvingBlock.FACING, Direction.values()[e[4]])
+                        .setValue(net.lal.backrooms.fisher_mill.SteelShelvingBlock.PART, e[5]).setValue(net.lal.backrooms.fisher_mill.SteelShelvingBlock.LOAD, e[6]);
                 case K_CAP -> net.lal.backrooms.level0.L0Blocks.PARTITION_CAP.defaultBlockState();
                 case K_PROP -> BackroomsMod.LEVEL0_PROPS.get(e[5] % BackroomsMod.LEVEL0_PROPS.size()).defaultBlockState().setValue(PropBlock.FACING, Direction.values()[e[4]])
                         .setValue(PropBlock.STYLE, PropBlock.Style.values()[e[6] % PropBlock.Style.values().length]);
@@ -845,9 +845,9 @@ public final class BackroomsGenerator {
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 BlockPos f = q.relative(d);
                 if (level.getBlockState(f).isAir() && level.getBlockState(f.above()).isAir() && level.getBlockState(f.below()).is(BackroomsMod.LEVEL0_CARPET)) {
-                    int paper = net.lal.backrooms.mill.CrawlHoleBlock.paperOf(level, q, d);
-                    level.setBlock(q, BackroomsMod.CRAWL_HOLE.defaultBlockState().setValue(net.lal.backrooms.mill.CrawlHoleBlock.FACING, d)
-                            .setValue(net.lal.backrooms.mill.CrawlHoleBlock.PAPER, paper), flags);
+                    int paper = net.lal.backrooms.fisher_mill.CrawlHoleBlock.paperOf(level, q, d);
+                    level.setBlock(q, BackroomsMod.CRAWL_HOLE.defaultBlockState().setValue(net.lal.backrooms.fisher_mill.CrawlHoleBlock.FACING, d)
+                            .setValue(net.lal.backrooms.fisher_mill.CrawlHoleBlock.PAPER, paper), flags);
                     return q;
                 }
             }

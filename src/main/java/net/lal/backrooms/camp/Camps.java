@@ -287,7 +287,7 @@ public final class Camps {
         // food
         if (r.nextInt(10) < 6) out.add(new ItemStack(SanityItems.CRACKERS, 1 + r.nextInt(4)));
         if (r.nextInt(10) < 5) out.add(new ItemStack(SanityItems.ALMOND_WATER, 1 + r.nextInt(2)));
-        if (r.nextInt(4) == 0) out.add(new ItemStack(net.lal.backrooms.mill.MillItems.CANNED_PEACHES));
+        if (r.nextInt(4) == 0) out.add(new ItemStack(net.lal.backrooms.fisher_mill.FisherMillItems.CANNED_PEACHES));
         List<Integer> slots = new ArrayList<>();
         for (int i = 0; i < be.getContainerSize(); i++) slots.add(i);
         java.util.Collections.shuffle(slots, new java.util.Random(r.nextLong()));

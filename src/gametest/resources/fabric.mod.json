@@ -11,7 +11,7 @@
       "net.lal.backrooms.test.MomoClientTest",
       "net.lal.backrooms.test.PoolroomsClientTest",
       "net.lal.backrooms.test.PoolStairsClientTest",
-      "net.lal.backrooms.test.MillClientTest",
+      "net.lal.backrooms.test.FisherMillClientTest",
       "net.lal.backrooms.test.DenClientTest",
       "net.lal.backrooms.test.Level0ClientTest",
       "net.lal.backrooms.test.Level0V2ClientTest",

@@ -1,7 +1,7 @@
 package net.lal.backrooms.momo.client;
 
 import net.lal.backrooms.BackroomsMod;
-import net.lal.backrooms.mill.SlimeWalkerEntity;
+import net.lal.backrooms.fisher_mill.SlimeWalkerEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;

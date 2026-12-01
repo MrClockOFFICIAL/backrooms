@@ -293,7 +293,7 @@ public class RddClientTest implements FabricClientGameTest {
                 return rc2.stage() + "";
             });
             check(nether.equals("0"), "the machine started in the Nether");
-            check(!RddPortals.allowedIn(server.computeOnServer(s -> s.getLevel(BackroomsDims.MILL))), "the machine is allowed in the Fisher Mill");
+            check(!RddPortals.allowedIn(server.computeOnServer(s -> s.getLevel(BackroomsDims.FISHER_MILL))), "the machine is allowed in the Fisher Mill");
 
             // ---- 10. malfunctions: a shock that hurts but never kills at full health, and a part wearing out
             cfg.malfunctionChance = new double[]{1, 1, 0};

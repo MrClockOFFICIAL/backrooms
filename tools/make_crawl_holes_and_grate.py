@@ -58,7 +58,7 @@ def variant(model, y):
 
 w(R + "blockstates/crawl_hole.json", {"variants": {f"facing={f},paper={i}": variant("backrooms:block/crawl_hole" + ("" if i == 0 else f"_{i}"), y)
                                                    for f, y in ROT.items() for i in range(10)}})
-w(R + "blockstates/mill_crawl_hole.json", {"variants": {f"facing={f},paper={i}": variant("backrooms:block/mill_crawl_hole", y)
+w(R + "blockstates/fisher_mill_crawl_hole.json", {"variants": {f"facing={f},paper={i}": variant("backrooms:block/fisher_mill_crawl_hole", y)
                                                         for f, y in ROT.items() for i in range(10)}})
 
 # the sewer grate: cast iron, rusted, a grid of slots onto blackness

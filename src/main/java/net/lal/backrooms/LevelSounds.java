@@ -5,7 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
-/** Ambience for each level (synthesised by tools/make_ambience.py and tools/make_mill_sounds.py). */
+/** Ambience for each level (synthesised by tools/make_ambience.py and tools/make_fisher_mill_sounds.py). */
 public final class LevelSounds {
     public static final SoundEvent LEVEL0_LOOP = register("ambient.backrooms.level0");
     /** The Collective (tools/make_collective_sounds.py): a dry hum in corridors, a long hollow drone in the great halls, fluorescent buzz; and its distant sounds. */
@@ -18,10 +18,10 @@ public final class LevelSounds {
     public static final SoundEvent POOLROOMS_LOOP = register("ambient.backrooms.poolrooms");
     public static final SoundEvent POOLROOMS_DRIP = register("ambient.backrooms.poolrooms.drip");
     /** The Fisher Mill: a near-silent loop of wind and room tone, creaks, things falling, and rarely something worse. */
-    public static final SoundEvent MILL_LOOP = register("ambient.backrooms.mill");
-    public static final SoundEvent MILL_CREAK = register("ambient.backrooms.mill.creak");
-    public static final SoundEvent MILL_BANG = register("ambient.backrooms.mill.bang");
-    public static final SoundEvent MILL_CREEPY = register("ambient.backrooms.mill.creepy");
+    public static final SoundEvent FISHER_MILL_LOOP = register("ambient.backrooms.mill");
+    public static final SoundEvent FISHER_MILL_CREAK = register("ambient.backrooms.mill.creak");
+    public static final SoundEvent FISHER_MILL_BANG = register("ambient.backrooms.mill.bang");
+    public static final SoundEvent FISHER_MILL_CREEPY = register("ambient.backrooms.mill.creepy");
     /** Momo's den: its own close, airless loop, and its own one-off sounds. */
     public static final SoundEvent DEN_LOOP = register("ambient.backrooms.den");
     public static final SoundEvent DEN_RUSTLE = register("ambient.backrooms.den.rustle");

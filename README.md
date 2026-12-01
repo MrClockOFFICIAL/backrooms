@@ -189,7 +189,7 @@ are left alone. It's a lot of building: the game stops for a minute or so while 
 (about 75 seconds on the slow test machine). The test rolls it 100,000 times
 (94.95% / 2.98% / 2.07%) and builds a full 5 x 5 grid.
 
-![](samples/193_full_generator_mill_hole.jpg)
+![](samples/193_full_generator_fisher_mill_hole.jpg)
 
 ### Doorways, baseboards, crown molding, outlets, switches and thermostats
 
@@ -635,7 +635,7 @@ inside); the hole inside the mill's west wall takes you back to where you were s
   - Rarely (about one chest in 25), a **Ward Candle**: a fat yellowed candle in an iron dish.
     Place it and it burns; **Momo won't appear within 10 blocks of it, and if she comes that
     close she's simply gone.** It can be picked back up.
-  ![](samples/153_mill_chest_and_ward_candle.jpg)
+  ![](samples/153_fisher_mill_chest_and_ward_candle.jpg)
 - Only Momo comes here (about 1.35x as likely as in Level 0). The Bacteria never spawn here.
 - The test walks six mills from the crawl hole: every floor reachable, and nearly all of
   each floor; opens every door, checks the rusted ones won't, and stands in an asbestos area
@@ -643,25 +643,25 @@ inside); the hole inside the mill's west wall takes you back to where you were s
 
 | | |
 |---|---|
-| ![](samples/120_mill_crawl_hole_level0.jpg) | ![](samples/123_mill_floor1_hallway.jpg) |
-| ![](samples/141_mill_stairwell_down.jpg) | ![](samples/142_mill_stairwell_landing.jpg) |
-| ![](samples/143_mill_stairwell_up.jpg) | ![](samples/145_mill_asbestos_door_taped.jpg) |
-| ![](samples/146_mill_asbestos_door_open.jpg) | ![](samples/147_mill_asbestos_area.jpg) |
-| ![](samples/144_mill_industrial_lamp.jpg) | ![](samples/128_mill_storage_desk.jpg) |
-| ![](samples/129_mill_storage_control_desk.jpg) | ![](samples/130_mill_storage_boiler.jpg) |
-| ![](samples/126_mill_storage_pipe_shelf.jpg) | ![](samples/127_mill_storage_tool_rack.jpg) |
-| ![](samples/133_mill_storage_button_station.jpg) | ![](samples/131_mill_storage_forklift.jpg) |
-| ![](samples/134_mill_floor5_roller_mills.jpg) | ![](samples/137_mill_floor8_packing.jpg) |
-| ![](samples/139_mill_floor10_drive_floor.jpg) |  |
+| ![](samples/120_fisher_mill_crawl_hole_level0.jpg) | ![](samples/123_fisher_mill_floor1_hallway.jpg) |
+| ![](samples/141_fisher_mill_stairwell_down.jpg) | ![](samples/142_fisher_mill_stairwell_landing.jpg) |
+| ![](samples/143_fisher_mill_stairwell_up.jpg) | ![](samples/145_fisher_mill_asbestos_door_taped.jpg) |
+| ![](samples/146_fisher_mill_asbestos_door_open.jpg) | ![](samples/147_fisher_mill_asbestos_area.jpg) |
+| ![](samples/144_fisher_mill_industrial_lamp.jpg) | ![](samples/128_fisher_mill_storage_desk.jpg) |
+| ![](samples/129_fisher_mill_storage_control_desk.jpg) | ![](samples/130_fisher_mill_storage_boiler.jpg) |
+| ![](samples/126_fisher_mill_storage_pipe_shelf.jpg) | ![](samples/127_fisher_mill_storage_tool_rack.jpg) |
+| ![](samples/133_fisher_mill_storage_button_station.jpg) | ![](samples/131_fisher_mill_storage_forklift.jpg) |
+| ![](samples/134_fisher_mill_floor5_roller_mills.jpg) | ![](samples/137_fisher_mill_floor8_packing.jpg) |
+| ![](samples/139_fisher_mill_floor10_drive_floor.jpg) |  |
 
-![](samples/148_mill_machines_lineup.jpg)
+![](samples/148_fisher_mill_machines_lineup.jpg)
 
-![](samples/150_mill_sliding_door_sheets.jpg)
+![](samples/150_fisher_mill_sliding_door_sheets.jpg)
 
 | | |
 |---|---|
-| ![](samples/145_mill_nw_stairwell.jpg) | ![](samples/146_mill_nw_stairwell_door_open.jpg) |
-| ![](samples/147_mill_nw_hallway.jpg) | ![](samples/153_mill_stair_rail_side.jpg) |
+| ![](samples/145_fisher_mill_nw_stairwell.jpg) | ![](samples/146_fisher_mill_nw_stairwell_door_open.jpg) |
+| ![](samples/147_fisher_mill_nw_hallway.jpg) | ![](samples/153_fisher_mill_stair_rail_side.jpg) |
 
 (The inside photos are taken with night vision; without it you see almost nothing.)
 
@@ -1359,7 +1359,7 @@ Operators only:
 |---|---|
 | `/backrooms` | Noclip: drops you into a random part of Level 0 (built first if need be) |
 | `/backrooms exit` | Back to where you came into the backrooms from |
-| `/backrooms go <level0\|poolrooms\|deep_pools\|parking_lot\|mill\|potholes\|motion\|collective>` | Straight to that level |
+| `/backrooms go <level0\|poolrooms\|deep_pools\|parking_lot\|fisher_mill\|potholes\|motion\|collective>` | Straight to that level |
 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|door\|generator]` | The nearest level teleporter block |
 | `/backrooms hint` | A random hint |
 | `/backrooms sanity` / `/backrooms sanity set <0-100> [players]` | Your sanity / set it |
@@ -1427,7 +1427,7 @@ tags, so they behave like any other stairs and slabs (placement, shapes, double 
   things and fades back to the mill's when you leave (`tools/make_den_sounds.py`).
 
 Ambience fades between levels as you walk. All sounds are synthesised by
-`tools/make_ambience.py`, `tools/make_mill_sounds.py`, `tools/make_den_sounds.py` and `tools/make_bacteria.py`.
+`tools/make_ambience.py`, `tools/make_fisher_mill_sounds.py`, `tools/make_den_sounds.py` and `tools/make_bacteria.py`.
 * **The Parking Lot, the poolrooms, Motion and the Potholes:** each has its own; see their sections.
 * **The Collective:** a dry hum in corridors, a long hollow drone in the great halls, the buzz of tubes in the
   institutional wing, drips, distant clangs and booms, concrete creaking, air in a vent; near-silence in the dark.

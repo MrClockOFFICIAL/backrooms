@@ -114,7 +114,7 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block BASEMENT_WALL = register("basement_wall", Block::new, indestructible(MapColor.COLOR_LIGHT_GRAY, SoundType.STONE));
     public static final Block BASEMENT_WALL_STAINED = register("basement_wall_stained", Block::new, indestructible(MapColor.COLOR_LIGHT_GRAY, SoundType.STONE));
     public static final Block BASEMENT_CEILING = register("basement_ceiling", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
-    public static final Block BASEMENT_PUDDLE = register("basement_puddle", net.lal.backrooms.mill.DebrisBlock::new,
+    public static final Block BASEMENT_PUDDLE = register("basement_puddle", net.lal.backrooms.fisher_mill.DebrisBlock::new,
             indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().noCollision());
 
     // ---- the Potholes: concrete and asphalt, pillars, obelisks, sodium lamps
@@ -183,7 +183,7 @@ public final class BackroomsMod implements ModInitializer {
     }
 
     /** The Fisher Mill's forklifts: full size (2 x 3 blocks), dead and rusted where they were left. */
-    public static final Block BIG_FORKLIFT = register("mill_big_forklift", net.lal.backrooms.level94.VehicleBlock.Forklift::new,
+    public static final Block BIG_FORKLIFT = register("fisher_mill_big_forklift", net.lal.backrooms.level94.VehicleBlock.Forklift::new,
             indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
 
     /** Where a loose outlet burst off the wall: a hole in the baseboard, in the wall's own paper. */
@@ -299,110 +299,110 @@ public final class BackroomsMod implements ModInitializer {
             indestructible(MapColor.QUARTZ, SoundType.GLASS).lightLevel(s -> 13));
 
     // ---- the Fisher Mill
-    public static final Block FISHER_MILL_GENERATOR = register("fisher_mill_generator", net.lal.backrooms.mill.FisherMillGeneratorBlock::new,
+    public static final Block FISHER_MILL_GENERATOR = register("fisher_mill_generator", net.lal.backrooms.fisher_mill.FisherMillGeneratorBlock::new,
             indestructible(MapColor.COLOR_BROWN, SoundType.STONE));
     /** A low hole knocked through the bottom of a wall (wallpaper outside, brick inside the mill). */
-    public static final Block CRAWL_HOLE = register("crawl_hole", net.lal.backrooms.mill.CrawlHoleBlock::new,
+    public static final Block CRAWL_HOLE = register("crawl_hole", net.lal.backrooms.fisher_mill.CrawlHoleBlock::new,
             indestructible(MapColor.SAND, SoundType.WOOL));
-    public static final Block MILL_CRAWL_HOLE = register("mill_crawl_hole", net.lal.backrooms.mill.CrawlHoleBlock::new,
+    public static final Block FISHER_MILL_CRAWL_HOLE = register("fisher_mill_crawl_hole", net.lal.backrooms.fisher_mill.CrawlHoleBlock::new,
             indestructible(MapColor.COLOR_RED, SoundType.STONE));
-    public static final Block MILL_BRICK = register("mill_brick", Block::new, indestructible(MapColor.COLOR_RED, SoundType.STONE));
-    public static final Block MILL_CONCRETE = register("mill_concrete", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
-    public static final Block MILL_PLANKS = register("mill_planks", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
-    public static final Block MILL_STAIRS = register("mill_stairs",
-            p -> new IndestructibleStairBlock(MILL_PLANKS.defaultBlockState(), p), indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block FISHER_MILL_BRICK = register("fisher_mill_brick", Block::new, indestructible(MapColor.COLOR_RED, SoundType.STONE));
+    public static final Block FISHER_MILL_CONCRETE = register("fisher_mill_concrete", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block FISHER_MILL_PLANKS = register("fisher_mill_planks", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block FISHER_MILL_STAIRS = register("fisher_mill_stairs",
+            p -> new IndestructibleStairBlock(FISHER_MILL_PLANKS.defaultBlockState(), p), indestructible(MapColor.WOOD, SoundType.WOOD));
     /** Graffiti: tags and throw-ups sprayed on the brick and the concrete. */
-    public static final List<Block> MILL_GRAFFITI = java.util.stream.IntStream.range(0, 10)
-            .mapToObj(i -> register("mill_graffiti_" + (i + 1), Block::new, indestructible(i < 4 ? MapColor.COLOR_RED : MapColor.STONE, SoundType.STONE)))
+    public static final List<Block> FISHER_MILL_GRAFFITI = java.util.stream.IntStream.range(0, 10)
+            .mapToObj(i -> register("fisher_mill_graffiti_" + (i + 1), Block::new, indestructible(i < 4 ? MapColor.COLOR_RED : MapColor.STONE, SoundType.STONE)))
             .toList();
     /** Plywood nailed over a window: thinner than a slab; a little light leaks round its edges. */
-    public static final Block PLYWOOD = register("plywood", net.lal.backrooms.mill.PlywoodBlock::new,
+    public static final Block PLYWOOD = register("plywood", net.lal.backrooms.fisher_mill.PlywoodBlock::new,
             indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion().lightLevel(s -> 3));
-    public static final Block MILL_BULB = register("mill_bulb", net.lal.backrooms.mill.HangingBulbBlock::new,
+    public static final Block FISHER_MILL_BULB = register("fisher_mill_bulb", net.lal.backrooms.fisher_mill.HangingBulbBlock::new,
             indestructible(MapColor.METAL, SoundType.GLASS).noOcclusion().noCollision().lightLevel(s -> 8).emissiveRendering(s -> true));
-    public static final Block MILL_DEBRIS = register("mill_debris", net.lal.backrooms.mill.DebrisBlock::new,
+    public static final Block FISHER_MILL_DEBRIS = register("fisher_mill_debris", net.lal.backrooms.fisher_mill.DebrisBlock::new,
             indestructible(MapColor.STONE, SoundType.GRAVEL).noOcclusion().noCollision());
-    public static final Block RUSTED_PIPE = register("rusted_pipe", p -> new net.lal.backrooms.mill.PipeBlock(p, 2.5),
+    public static final Block RUSTED_PIPE = register("rusted_pipe", p -> new net.lal.backrooms.fisher_mill.PipeBlock(p, 2.5),
             indestructible(MapColor.COLOR_ORANGE, SoundType.METAL).noOcclusion());
-    public static final Block MILL_DUCT = register("mill_duct", p -> new net.lal.backrooms.mill.PipeBlock(p, 5),
+    public static final Block FISHER_MILL_DUCT = register("fisher_mill_duct", p -> new net.lal.backrooms.fisher_mill.PipeBlock(p, 5),
             indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     /** The stairwell: worn concrete stairs, yellow pipe handrails up the flights, corrugated sheet-metal panels (some tagged). */
-    public static final Block MILL_CONCRETE_STAIRS = register("mill_concrete_stairs",
-            p -> new IndestructibleStairBlock(MILL_CONCRETE.defaultBlockState(), p), indestructible(MapColor.STONE, SoundType.STONE));
-    public static final Block STAIR_RAIL = register("mill_stair_rail", net.lal.backrooms.mill.StairRailBlock::new,
+    public static final Block FISHER_MILL_CONCRETE_STAIRS = register("fisher_mill_concrete_stairs",
+            p -> new IndestructibleStairBlock(FISHER_MILL_CONCRETE.defaultBlockState(), p), indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block STAIR_RAIL = register("fisher_mill_stair_rail", net.lal.backrooms.fisher_mill.StairRailBlock::new,
             indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion().noCollision());
     /** Graffiti decals: a hundred pieces of all sizes, sprayed over whatever wall is behind. */
-    public static final Block GRAFFITI_DECAL = register("graffiti_decal", net.lal.backrooms.mill.GraffitiDecalBlock::new,
+    public static final Block GRAFFITI_DECAL = register("graffiti_decal", net.lal.backrooms.fisher_mill.GraffitiDecalBlock::new,
             indestructible(MapColor.NONE, SoundType.STONE).noOcclusion().noCollision());
     /** A rusted steel chest with something useful inside; and the rare ward candle, which keeps Momo away. */
-    public static final Block RUSTED_CHEST = register("mill_rusted_chest", net.lal.backrooms.mill.RustedChestBlock::new,
+    public static final Block RUSTED_CHEST = register("fisher_mill_rusted_chest", net.lal.backrooms.fisher_mill.RustedChestBlock::new,
             indestructible(MapColor.COLOR_BROWN, SoundType.METAL).noOcclusion());
-    public static final Block WARD_CANDLE = register("ward_candle", net.lal.backrooms.mill.WardCandleBlock::new,
+    public static final Block WARD_CANDLE = register("ward_candle", net.lal.backrooms.fisher_mill.WardCandleBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3f).sound(SoundType.CANDLE).noOcclusion().lightLevel(s -> 12));
     // ---- the Fisher Mill's basements, and Momo's den
-    public static final Block MILL_MUD = register("mill_mud", Block::new, indestructible(MapColor.DIRT, SoundType.MUD));
-    public static final Block MILL_MOSSY_CONCRETE = register("mill_mossy_concrete", Block::new, indestructible(MapColor.COLOR_GREEN, SoundType.STONE));
-    public static final Block MILL_MOSSY_BRICK = register("mill_mossy_brick", Block::new, indestructible(MapColor.COLOR_GREEN, SoundType.STONE));
-    public static final Block MOSS_DRAPE = register("mill_moss_drape", net.lal.backrooms.mill.WallDecalBlock::new,
+    public static final Block FISHER_MILL_MUD = register("fisher_mill_mud", Block::new, indestructible(MapColor.DIRT, SoundType.MUD));
+    public static final Block FISHER_MILL_MOSSY_CONCRETE = register("fisher_mill_mossy_concrete", Block::new, indestructible(MapColor.COLOR_GREEN, SoundType.STONE));
+    public static final Block FISHER_MILL_MOSSY_BRICK = register("fisher_mill_mossy_brick", Block::new, indestructible(MapColor.COLOR_GREEN, SoundType.STONE));
+    public static final Block MOSS_DRAPE = register("fisher_mill_moss_drape", net.lal.backrooms.fisher_mill.WallDecalBlock::new,
             indestructible(MapColor.COLOR_GREEN, SoundType.MOSS_CARPET).noOcclusion().noCollision());
-    public static final Block HANGING_MOSS = register("mill_hanging_moss", p -> new net.lal.backrooms.mill.PileBlock(p, Block.box(2, 0, 2, 14, 16, 14)),
+    public static final Block HANGING_MOSS = register("fisher_mill_hanging_moss", p -> new net.lal.backrooms.fisher_mill.PileBlock(p, Block.box(2, 0, 2, 14, 16, 14)),
             indestructible(MapColor.COLOR_GREEN, SoundType.MOSS_CARPET).noOcclusion().noCollision());
-    public static final Block MOSS_CARPET = register("mill_moss_carpet", net.lal.backrooms.mill.DebrisBlock::new,
+    public static final Block MOSS_CARPET = register("fisher_mill_moss_carpet", net.lal.backrooms.fisher_mill.DebrisBlock::new,
             indestructible(MapColor.COLOR_GREEN, SoundType.MOSS_CARPET).noOcclusion().noCollision());
-    public static final Block STEEL_SHELVING = register("mill_steel_shelving", net.lal.backrooms.mill.SteelShelvingBlock::new,
+    public static final Block STEEL_SHELVING = register("fisher_mill_steel_shelving", net.lal.backrooms.fisher_mill.SteelShelvingBlock::new,
             indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
-    public static final Block BLOOD_STAIN = register("mill_blood_stain", net.lal.backrooms.mill.BloodDecalBlock::new,
+    public static final Block BLOOD_STAIN = register("fisher_mill_blood_stain", net.lal.backrooms.fisher_mill.BloodDecalBlock::new,
             indestructible(MapColor.COLOR_RED, SoundType.STONE).noOcclusion().noCollision());
-    public static final Block MOMO_POSTER = register("mill_momo_poster", net.lal.backrooms.mill.WallDecalBlock::new,
+    public static final Block MOMO_POSTER = register("fisher_mill_momo_poster", net.lal.backrooms.fisher_mill.WallDecalBlock::new,
             indestructible(MapColor.SNOW, SoundType.WOOL).noOcclusion().noCollision());
-    public static final Block CHALK_MARK = register("chalk_mark", net.lal.backrooms.mill.WallDecalBlock::new,
+    public static final Block CHALK_MARK = register("chalk_mark", net.lal.backrooms.fisher_mill.WallDecalBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).instabreak().sound(SoundType.SAND).noOcclusion().noCollision());
-    public static final Block MOMO_HOARD = register("momo_hoard", p -> new net.lal.backrooms.mill.PileBlock(p, Block.box(0, 0, 0, 16, 6, 16)),
+    public static final Block MOMO_HOARD = register("momo_hoard", p -> new net.lal.backrooms.fisher_mill.PileBlock(p, Block.box(0, 0, 0, 16, 6, 16)),
             indestructible(MapColor.COLOR_BROWN, SoundType.WOOL).noOcclusion());
-    public static final Block MOMO_NEST = register("momo_nest", p -> new net.lal.backrooms.mill.PileBlock(p, Block.box(0, 0, 0, 16, 5, 16)),
+    public static final Block MOMO_NEST = register("momo_nest", p -> new net.lal.backrooms.fisher_mill.PileBlock(p, Block.box(0, 0, 0, 16, 5, 16)),
             indestructible(MapColor.COLOR_BROWN, SoundType.WOOL).noOcclusion());
-    public static final Block DEN_CHEST = register("momo_den_chest", net.lal.backrooms.mill.MomoDenChestBlock::new,
+    public static final Block DEN_CHEST = register("momo_den_chest", net.lal.backrooms.fisher_mill.MomoDenChestBlock::new,
             indestructible(MapColor.COLOR_BROWN, SoundType.METAL).noOcclusion());
-    public static final Block GUARD_RAIL = register("mill_guard_rail", net.lal.backrooms.mill.GuardRailBlock::new,
+    public static final Block GUARD_RAIL = register("fisher_mill_guard_rail", net.lal.backrooms.fisher_mill.GuardRailBlock::new,
             indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
-    public static final List<Block> MILL_CORRUGATED = java.util.stream.IntStream.range(0, 3)
-            .mapToObj(i -> register(i == 0 ? "mill_corrugated" : "mill_corrugated_tagged_" + i, Block::new, indestructible(MapColor.METAL, SoundType.METAL)))
+    public static final List<Block> FISHER_MILL_CORRUGATED = java.util.stream.IntStream.range(0, 3)
+            .mapToObj(i -> register(i == 0 ? "fisher_mill_corrugated" : "fisher_mill_corrugated_tagged_" + i, Block::new, indestructible(MapColor.METAL, SoundType.METAL)))
             .toList();
     /** Steel pipe painted safety yellow: stair railings and supports. */
-    public static final Block YELLOW_PIPE = register("mill_yellow_pipe", p -> new net.lal.backrooms.mill.PipeBlock(p, 1.5),
+    public static final Block YELLOW_PIPE = register("fisher_mill_yellow_pipe", p -> new net.lal.backrooms.fisher_mill.PipeBlock(p, 1.5),
             indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
     /** Wall blocks with a trim band: a dark kick plate along the bottom of the walls, a painted band along the top. */
-    public static final Block MILL_CONCRETE_BASE = register("mill_concrete_base", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
-    public static final Block MILL_CONCRETE_TOP = register("mill_concrete_top", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
-    public static final Block MILL_BRICK_TOP = register("mill_brick_top", Block::new, indestructible(MapColor.COLOR_RED, SoundType.STONE));
+    public static final Block FISHER_MILL_CONCRETE_BASE = register("fisher_mill_concrete_base", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block FISHER_MILL_CONCRETE_TOP = register("fisher_mill_concrete_top", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block FISHER_MILL_BRICK_TOP = register("fisher_mill_brick_top", Block::new, indestructible(MapColor.COLOR_RED, SoundType.STONE));
     /** A big corrugated sliding door on a rail, and the rail. */
-    public static final Block SLIDING_DOOR = register("mill_sliding_door", net.lal.backrooms.mill.SlidingDoorBlock::new,
+    public static final Block SLIDING_DOOR = register("fisher_mill_sliding_door", net.lal.backrooms.fisher_mill.SlidingDoorBlock::new,
             indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
-    public static final Block DOOR_RAIL = register("mill_door_rail", net.lal.backrooms.mill.DoorRailBlock::new,
+    public static final Block DOOR_RAIL = register("fisher_mill_door_rail", net.lal.backrooms.fisher_mill.DoorRailBlock::new,
             indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().noCollision());
     /** Torn red warning tape lying on the floor by an asbestos area's door. */
-    public static final Block FALLEN_TAPE = register("mill_fallen_tape", net.lal.backrooms.mill.DebrisBlock::new,
+    public static final Block FALLEN_TAPE = register("fisher_mill_fallen_tape", net.lal.backrooms.fisher_mill.DebrisBlock::new,
             indestructible(MapColor.COLOR_RED, SoundType.WOOL).noOcclusion().noCollision());
     /** The invisible, fibre-filled air of an asbestos area. */
-    public static final Block ASBESTOS_AIR = register("asbestos_air", net.lal.backrooms.mill.AsbestosAirBlock::new,
+    public static final Block ASBESTOS_AIR = register("asbestos_air", net.lal.backrooms.fisher_mill.AsbestosAirBlock::new,
             indestructible(MapColor.NONE, SoundType.WOOL).noOcclusion().noCollision());
     /** Steel trim in the doorways. */
-    public static final Block DOOR_TRIM = register("mill_door_trim", net.lal.backrooms.mill.DoorTrimBlock::new,
+    public static final Block DOOR_TRIM = register("fisher_mill_door_trim", net.lal.backrooms.fisher_mill.DoorTrimBlock::new,
             indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion().noCollision());
     /** An abandoned industrial lamp: most dead, a few dimly lit. */
-    public static final Block INDUSTRIAL_LAMP = register("mill_industrial_lamp", net.lal.backrooms.mill.IndustrialLampBlock::new,
+    public static final Block INDUSTRIAL_LAMP = register("fisher_mill_industrial_lamp", net.lal.backrooms.fisher_mill.IndustrialLampBlock::new,
             indestructible(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion().noCollision()
-                    .lightLevel(s -> s.getValue(net.lal.backrooms.mill.IndustrialLampBlock.LIT) ? 7 : 0)
-                    .emissiveRendering(s -> s.getValue(net.lal.backrooms.mill.IndustrialLampBlock.LIT)));
+                    .lightLevel(s -> s.getValue(net.lal.backrooms.fisher_mill.IndustrialLampBlock.LIT) ? 7 : 0)
+                    .emissiveRendering(s -> s.getValue(net.lal.backrooms.fisher_mill.IndustrialLampBlock.LIT)));
     /** Fisher Mill's Disease: caught in the asbestos areas, 1 HP every 10 seconds. */
     public static final net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> FISHER_MILLS_DISEASE = Registry.registerForHolder(
             net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(MOD_ID, "fisher_mills_disease"),
-            new net.lal.backrooms.mill.FisherMillsDisease());
+            new net.lal.backrooms.fisher_mill.FisherMillsDisease());
     /** The mill's machinery, by kind (rusted, none of it works). */
-    public static final java.util.Map<net.lal.backrooms.mill.MachineBlock.Kind, Block> MACHINES = new java.util.EnumMap<>(net.lal.backrooms.mill.MachineBlock.Kind.class);
+    public static final java.util.Map<net.lal.backrooms.fisher_mill.MachineBlock.Kind, Block> MACHINES = new java.util.EnumMap<>(net.lal.backrooms.fisher_mill.MachineBlock.Kind.class);
     static {
-        for (var k : net.lal.backrooms.mill.MachineBlock.Kind.values())
-            MACHINES.put(k, register("mill_" + k.name().toLowerCase(java.util.Locale.ROOT), p -> new net.lal.backrooms.mill.MachineBlock(p, k),
+        for (var k : net.lal.backrooms.fisher_mill.MachineBlock.Kind.values())
+            MACHINES.put(k, register("fisher_mill_" + (k.name().equals("GENERATOR") ? "dead_generator" : k.name().toLowerCase(java.util.Locale.ROOT)), p -> new net.lal.backrooms.fisher_mill.MachineBlock(p, k),
                     indestructible(MapColor.COLOR_ORANGE, SoundType.METAL).noOcclusion()));
     }
 
@@ -479,7 +479,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.level94.Level94Items.init();
         net.lal.backrooms.level94.Level94Entities.init();
         net.lal.backrooms.level94.Level94.init();
-        net.lal.backrooms.mill.MillItems.init();
+        net.lal.backrooms.fisher_mill.FisherMillItems.init();
         MomoConfig.load();
         MomoSounds.init();
         MomoEntities.init();
@@ -574,21 +574,21 @@ public final class BackroomsMod implements ModInitializer {
             output.accept(net.lal.backrooms.level1.Level1Entities.SMILER_SPAWN_EGG);
             for (Block b : net.lal.backrooms.level1.Level1Decor.ALL) output.accept(b.asItem());
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
-            for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, MILL_CRAWL_HOLE, MILL_BRICK, MILL_CONCRETE, MILL_PLANKS, MILL_STAIRS, PLYWOOD, MILL_BULB,
-                    MILL_DEBRIS, RUSTED_PIPE, MILL_DUCT, YELLOW_PIPE, MILL_CONCRETE_BASE, MILL_CONCRETE_TOP, MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,
-                    FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP, MILL_CONCRETE_STAIRS, STAIR_RAIL, GUARD_RAIL, GRAFFITI_DECAL, RUSTED_CHEST, WARD_CANDLE,
-                    MILL_MUD, MILL_MOSSY_CONCRETE, MILL_MOSSY_BRICK, MOSS_DRAPE, HANGING_MOSS, MOSS_CARPET, BLOOD_STAIN, STEEL_SHELVING, MOMO_POSTER,
+            for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, FISHER_MILL_CRAWL_HOLE, FISHER_MILL_BRICK, FISHER_MILL_CONCRETE, FISHER_MILL_PLANKS, FISHER_MILL_STAIRS, PLYWOOD, FISHER_MILL_BULB,
+                    FISHER_MILL_DEBRIS, RUSTED_PIPE, FISHER_MILL_DUCT, YELLOW_PIPE, FISHER_MILL_CONCRETE_BASE, FISHER_MILL_CONCRETE_TOP, FISHER_MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,
+                    FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP, FISHER_MILL_CONCRETE_STAIRS, STAIR_RAIL, GUARD_RAIL, GRAFFITI_DECAL, RUSTED_CHEST, WARD_CANDLE,
+                    FISHER_MILL_MUD, FISHER_MILL_MOSSY_CONCRETE, FISHER_MILL_MOSSY_BRICK, MOSS_DRAPE, HANGING_MOSS, MOSS_CARPET, BLOOD_STAIN, STEEL_SHELVING, MOMO_POSTER,
                     MOMO_HOARD, MOMO_NEST, DEN_CHEST)) output.accept(b.asItem());
-            for (var item : List.of(net.lal.backrooms.mill.MillItems.OLD_BREAD, net.lal.backrooms.mill.MillItems.CANNED_PEACHES,
-                    net.lal.backrooms.mill.MillItems.OLD_MEDICINE, net.lal.backrooms.mill.MillItems.RESPIRATOR,
-                    net.lal.backrooms.mill.MillItems.MOMOS_BELL, net.lal.backrooms.mill.MillItems.WALL_CHALK,
-                    net.lal.backrooms.mill.MillItems.LOST_COMPASS, net.lal.backrooms.sanity.SanityItems.ALMOND_WATER,
+            for (var item : List.of(net.lal.backrooms.fisher_mill.FisherMillItems.OLD_BREAD, net.lal.backrooms.fisher_mill.FisherMillItems.CANNED_PEACHES,
+                    net.lal.backrooms.fisher_mill.FisherMillItems.OLD_MEDICINE, net.lal.backrooms.fisher_mill.FisherMillItems.RESPIRATOR,
+                    net.lal.backrooms.fisher_mill.FisherMillItems.MOMOS_BELL, net.lal.backrooms.fisher_mill.FisherMillItems.WALL_CHALK,
+                    net.lal.backrooms.fisher_mill.FisherMillItems.LOST_COMPASS, net.lal.backrooms.sanity.SanityItems.ALMOND_WATER,
                     net.lal.backrooms.sanity.SanityItems.CRACKERS)) output.accept(item);
             for (Block b : POTHOLES_BLOCKS) output.accept(b.asItem());
             for (Block b : List.of(OBELISK_RELIQUARY, OBELISK_GLYPH, SEWER_GRATE)) output.accept(b.asItem());
             for (var item : net.lal.backrooms.potholes.ObeliskItems.ALL) output.accept(item);
-            for (Block b : MILL_CORRUGATED) output.accept(b.asItem());
-            for (Block b : MILL_GRAFFITI) output.accept(b.asItem());
+            for (Block b : FISHER_MILL_CORRUGATED) output.accept(b.asItem());
+            for (Block b : FISHER_MILL_GRAFFITI) output.accept(b.asItem());
             for (Block b : MACHINES.values()) output.accept(b.asItem());
             for (Block b : net.lal.backrooms.camp.CampBlocks.ALL) output.accept(b.asItem());
             output.accept(Rifts.SENSITIVE.asItem());
@@ -597,5 +597,20 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : net.lal.backrooms.camp.CampGear.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.camp.CampItems.ALL) output.accept(it);
         });
+        aliasOldFisherMillIds();
+    }
+
+    /** Before Beta 1.0 the Fisher Mill's blocks and items were mill_*: worlds saved with those ids load them under the new names. */
+    private static void aliasOldFisherMillIds() {
+        int n = 0;
+        for (var reg : List.<net.minecraft.core.Registry<?>>of(BuiltInRegistries.BLOCK, BuiltInRegistries.ITEM))
+            for (Identifier id : List.copyOf(reg.keySet())) {
+                String path = id.getPath();
+                if (!id.getNamespace().equals(MOD_ID) || !path.startsWith("fisher_mill_") || path.equals("fisher_mill_generator")) continue;
+                String old = path.equals("fisher_mill_dead_generator") ? "mill_generator" : "mill_" + path.substring("fisher_mill_".length());
+                ((net.fabricmc.fabric.api.event.registry.FabricRegistry) reg).addAlias(Identifier.fromNamespaceAndPath(MOD_ID, old), id);
+                n++;
+            }
+        LOGGER.info("Kept {} old mill_* ids working as fisher_mill_*", n);
     }
 }

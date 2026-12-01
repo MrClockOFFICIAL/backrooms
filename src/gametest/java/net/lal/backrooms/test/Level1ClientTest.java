@@ -214,8 +214,8 @@ public class Level1ClientTest implements FabricClientGameTest {
                     got++;
                 }
                 int food = p.getInventory().countItem(SanityItems.CRACKERS) + p.getInventory().countItem(SanityItems.ALMOND_WATER)
-                        + p.getInventory().countItem(Items.GLASS_BOTTLE) + p.getInventory().countItem(net.lal.backrooms.mill.MillItems.OLD_BREAD)
-                        + p.getInventory().countItem(net.lal.backrooms.mill.MillItems.CANNED_PEACHES);
+                        + p.getInventory().countItem(Items.GLASS_BOTTLE) + p.getInventory().countItem(net.lal.backrooms.fisher_mill.FisherMillItems.OLD_BREAD)
+                        + p.getInventory().countItem(net.lal.backrooms.fisher_mill.FisherMillItems.CANNED_PEACHES);
                 System.out.printf(Locale.ROOT, "[l1-test] opened %d crates: %d food and bottles%n", got, food);
                 check(got >= 4 && food >= got, "crates gave only " + food + " things from " + got);
                 p.getInventory().clearContent();

@@ -6,7 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import net.lal.backrooms.mill.MillPortal;
+import net.lal.backrooms.fisher_mill.FisherMillPortal;
 import net.lal.backrooms.potholes.PotholesData;
 import net.lal.backrooms.potholes.PotholesGenerator;
 import net.minecraft.core.BlockPos;
@@ -30,7 +30,7 @@ public final class Teleporters {
     public static final Map<String, List<Block>> KINDS = new LinkedHashMap<>();
 
     static {
-        KINDS.put("crawl_hole", List.of(BackroomsMod.CRAWL_HOLE, BackroomsMod.MILL_CRAWL_HOLE));
+        KINDS.put("crawl_hole", List.of(BackroomsMod.CRAWL_HOLE, BackroomsMod.FISHER_MILL_CRAWL_HOLE));
         KINDS.put("sewer_grate", List.of(BackroomsMod.SEWER_GRATE));
         KINDS.put("manhole", List.of(BackroomsMod.POTHOLES_MANHOLE));
         KINDS.put("door", List.of(net.lal.backrooms.level94.Level94Blocks.DOOR, net.lal.backrooms.level1.Level1Blocks.STAIR_DOOR));
@@ -50,12 +50,12 @@ public final class Teleporters {
 
     /** What a teleporter block is, and where it takes you. */
     public static String describe(ServerLevel level, BlockPos pos, Block b) {
-        if (b == BackroomsMod.CRAWL_HOLE || b == BackroomsMod.MILL_CRAWL_HOLE) {
-            MillPortal.Links links = MillPortal.Links.get(level.getServer());
+        if (b == BackroomsMod.CRAWL_HOLE || b == BackroomsMod.FISHER_MILL_CRAWL_HOLE) {
+            FisherMillPortal.Links links = FisherMillPortal.Links.get(level.getServer());
             if (links.outer(level.dimension(), pos) >= 0) return "a crawl hole into the Fisher Mill";
             int i = links.byInner(pos);
-            if (level.dimension() == BackroomsDims.MILL && i >= 0) return "the crawl hole out of the mill, back to " + BackroomsDims.name(links.outerDim(i));
-            return b == BackroomsMod.MILL_CRAWL_HOLE ? "the crawl hole out of the mill" : "a crawl hole into the Fisher Mill";
+            if (level.dimension() == BackroomsDims.FISHER_MILL && i >= 0) return "the crawl hole out of the mill, back to " + BackroomsDims.name(links.outerDim(i));
+            return b == BackroomsMod.FISHER_MILL_CRAWL_HOLE ? "the crawl hole out of the mill" : "a crawl hole into the Fisher Mill";
         }
         if (b == net.lal.backrooms.level94.Level94Blocks.DOOR)
             return level.dimension() == net.lal.backrooms.level94.Level94.KEY ? "the odd door, back out of Motion" : "an odd mint-green door, to Motion";
@@ -82,11 +82,11 @@ public final class Teleporters {
         java.util.function.Predicate<Block> wanted = b -> only == null ? isTeleporter(b) : only.contains(b);
 
         // the records: linked crawl holes and their mills' sewer grates, the Potholes' manholes, the ways into the Potholes
-        MillPortal.Links links = MillPortal.Links.get(level.getServer());
+        FisherMillPortal.Links links = FisherMillPortal.Links.get(level.getServer());
         List<BlockPos> recorded = new ArrayList<>();
         for (int i = 0; i < links.count(); i++) {
             if (links.outerDim(i) == level.dimension()) recorded.add(links.outerPos(i));
-            if (level.dimension() == BackroomsDims.MILL) {
+            if (level.dimension() == BackroomsDims.FISHER_MILL) {
                 recorded.add(links.inner(i));
                 if (links.grate(i) != null) recorded.add(links.grate(i));
             }

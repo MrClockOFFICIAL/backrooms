@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,right=false,top=false": {
+   "model": "backrooms:block/fisher_mill_stair_rail_left"
+  },
+  "facing=north,right=false,top=true": {
+   "model": "backrooms:block/fisher_mill_stair_rail_left_top"
+  },
+  "facing=north,right=true,top=false": {
+   "model": "backrooms:block/fisher_mill_stair_rail_right"
+  },
+  "facing=north,right=true,top=true": {
+   "model": "backrooms:block/fisher_mill_stair_rail_right_top"
+  },
+  "facing=east,right=false,top=false": {
+   "model": "backrooms:block/fisher_mill_stair_rail_left",
+   "y": 90
+  },
+  "facing=east,right=false,top=true": {
+   "model": "backrooms:block/fisher_mill_stair_rail_left_top",
+   "y": 90
+  },
+  "facing=east,right=true,top=false": {
+   "model": "backrooms:block/fisher_mill_stair_rail_right",
+   "y": 90
+  },
+  "facing=east,right=true,top=true": {
+   "model": "backrooms:block/fisher_mill_stair_rail_right_top",
+   "y": 90
+  },
+  "facing=south,right=false,top=false": {
+   "model": "backrooms:block/fisher_mill_stair_rail_left",
+   "y": 180
+  },
+  "facing=south,right=false,top=true": {
+   "model": "backrooms:block/fisher_mill_stair_rail_left_top",
+   "y": 180
+  },
+  "facing=south,right=true,top=false": {
+   "model": "backrooms:block/fisher_mill_stair_rail_right",
+   "y": 180
+  },
+  "facing=south,right=true,top=true": {
+   "model": "backrooms:block/fisher_mill_stair_rail_right_top",
+   "y": 180
+  },
+  "facing=west,right=false,top=false": {
+   "model": "backrooms:block/fisher_mill_stair_rail_left",
+   "y": 270
+  },
+  "facing=west,right=false,top=true": {
+   "model": "backrooms:block/fisher_mill_stair_rail_left_top",
+   "y": 270
+  },
+  "facing=west,right=true,top=false": {
+   "model": "backrooms:block/fisher_mill_stair_rail_right",
+   "y": 270
+  },
+  "facing=west,right=true,top=true": {
+   "model": "backrooms:block/fisher_mill_stair_rail_right_top",
+   "y": 270
+  }
+ }
+}

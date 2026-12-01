@@ -86,8 +86,8 @@ public final class Sanity {
             if (BackroomsMod.POTHOLES_BLOCKS.contains(s.getBlock())) return Place.POTHOLES;
             if (s.is(BackroomsMod.POOL_TILE) || s.is(BackroomsMod.DARK_POOL_TILE) || s.is(BackroomsMod.POOL_TILE_STAIRS) || s.is(BackroomsMod.DARK_POOL_TILE_STAIRS))
                 return Place.POOLROOMS;
-            if (s.is(BackroomsMod.MILL_PLANKS) || s.is(BackroomsMod.MILL_CONCRETE) || s.is(BackroomsMod.MILL_MUD) || s.is(BackroomsMod.MILL_CONCRETE_STAIRS)
-                    || s.is(BackroomsMod.MILL_STAIRS) || s.is(BackroomsMod.MILL_DEBRIS) || s.is(BackroomsMod.MOMO_HOARD)) {
+            if (s.is(BackroomsMod.FISHER_MILL_PLANKS) || s.is(BackroomsMod.FISHER_MILL_CONCRETE) || s.is(BackroomsMod.FISHER_MILL_MUD) || s.is(BackroomsMod.FISHER_MILL_CONCRETE_STAIRS)
+                    || s.is(BackroomsMod.FISHER_MILL_STAIRS) || s.is(BackroomsMod.FISHER_MILL_DEBRIS) || s.is(BackroomsMod.MOMO_HOARD)) {
                 for (BlockPos q : BlockPos.betweenClosed(at.offset(-5, -1, -5), at.offset(5, 1, 5)))
                     if (level.getBlockState(q).is(BackroomsMod.MOMO_HOARD) || level.getBlockState(q).is(BackroomsMod.MOMO_NEST)) return Place.DEN;
                 return Place.MILL;
@@ -110,7 +110,7 @@ public final class Sanity {
         for (var e : level.getEntitiesOfClass(net.lal.backrooms.momo.MomoEntity.class, near, x -> x.isAlive()))
             d += e.isHunting() ? MOMO_HUNTING : MOMO;
         if (!level.getEntitiesOfClass(net.lal.backrooms.bacteria.BacteriaEntity.class, p.getBoundingBox().inflate(24), x -> x.isAlive()).isEmpty()) d += BACTERIA;
-        if (!level.getEntitiesOfClass(net.lal.backrooms.mill.SlimeWalkerEntity.class, p.getBoundingBox().inflate(24), x -> x.isAlive()).isEmpty()) d += LIFEFORM;
+        if (!level.getEntitiesOfClass(net.lal.backrooms.fisher_mill.SlimeWalkerEntity.class, p.getBoundingBox().inflate(24), x -> x.isAlive()).isEmpty()) d += LIFEFORM;
         if (!level.getEntitiesOfClass(net.lal.backrooms.momo.MomoApparition.class, p.getBoundingBox().inflate(48), x -> x.isAlive()).isEmpty()) d += GHOST;
         if (!level.getEntitiesOfClass(net.lal.backrooms.level1.WorkerEntity.class, p.getBoundingBox().inflate(16), x -> x.isAlive()).isEmpty()) d += 0.2f;
         if (p.hasEffect(BackroomsMod.FISHER_MILLS_DISEASE)) d += SICK;

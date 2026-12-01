@@ -15,7 +15,7 @@ import net.lal.backrooms.bacteria.client.BacteriaRenderState;
 import net.lal.backrooms.level94.AnimationEntity;
 import net.lal.backrooms.level94.Level94Sounds;
 import net.lal.backrooms.level94.client.AnimationRenderState;
-import net.lal.backrooms.mill.BlobSounds;
+import net.lal.backrooms.fisher_mill.BlobSounds;
 import net.lal.backrooms.momo.ai.MomoState;
 import net.lal.backrooms.momo.client.BlobRenderState;
 import net.lal.backrooms.momo.client.MomoRenderState;
@@ -83,7 +83,7 @@ public final class DeathJumpscareClient {
         subject = e;
         height = e.getBbHeight();
         faceY = height * 0.72f;                                                // the middle of its head and shoulders
-        if (e instanceof net.lal.backrooms.mill.SlimeBlobEntity) faceY = height * 0.55f;
+        if (e instanceof net.lal.backrooms.fisher_mill.SlimeBlobEntity) faceY = height * 0.55f;
         seed = mc.level.getRandom().nextInt();
         started = System.currentTimeMillis();
         // its own scream, loud and close, twice over (the second lower, so it tears)
@@ -99,8 +99,8 @@ public final class DeathJumpscareClient {
         if (e instanceof BacteriaEntity) return BacteriaSounds.of(BacteriaVariant.values()[Math.floorMod(variant, BacteriaVariant.values().length)]).screech();
         if (e instanceof AnimationEntity) return Level94Sounds.ANIMATION_SHRIEK;
         if (e instanceof net.lal.backrooms.level1.SmilerEntity) return net.lal.backrooms.level1.Level1Sounds.SMILER_SCREAM;
-        if (e instanceof net.lal.backrooms.mill.SlimeWalkerEntity) return BlobSounds.WALKER_DEATH;
-        if (e instanceof net.lal.backrooms.mill.SlimeBlobEntity) return BlobSounds.BURST;
+        if (e instanceof net.lal.backrooms.fisher_mill.SlimeWalkerEntity) return BlobSounds.WALKER_DEATH;
+        if (e instanceof net.lal.backrooms.fisher_mill.SlimeBlobEntity) return BlobSounds.BURST;
         return MomoSounds.ATTACK_SCREAM;
     }
 
