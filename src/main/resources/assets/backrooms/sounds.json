@@ -2133,5 +2133,32 @@
     "attenuation_distance": 48
    }
   ]
+ },
+ "music.backrooms.intercom.sealed_away": {
+  "subtitle": "subtitles.backrooms.intercom.sealed_away",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_sealed_away",
+    "stream": true
+   }
+  ]
+ },
+ "music.backrooms.intercom.furniture_lament": {
+  "subtitle": "subtitles.backrooms.intercom.furniture_lament",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_furniture_lament",
+    "stream": true
+   }
+  ]
+ },
+ "music.backrooms.intercom.pipes": {
+  "subtitle": "subtitles.backrooms.intercom.pipes",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_pipes",
+    "stream": true
+   }
+  ]
  }
 }

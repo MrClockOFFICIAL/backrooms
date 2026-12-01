@@ -38,14 +38,32 @@ public final class Intercoms {
     private Intercoms() {}
 
     /** The tracks, and how long each is (in ticks). */
-    public static final String[] TRACKS = {"all_that_follows_is_true", "furnished_dead_end", "old_home_not_yet_built", "still_life"};
-    public static final int[] LENGTH = {4240, 2575, 6645, 3153};
+    public static final String[] TRACKS = {"all_that_follows_is_true", "furnished_dead_end", "old_home_not_yet_built", "still_life",
+            "sealed_away", "furniture_lament", "pipes"};
+    public static final int[] LENGTH = {4240, 2575, 6645, 3153, 2795, 5168, 3625};
+    /**
+     * How likely each is to be picked next. Furnished Dead End is out for now (kept, but never played); Pipes is rare: 1 pick in 30
+     * (5 against 29 for each of the other five).
+     */
+    public static final int[] WEIGHT = {29, 0, 29, 29, 29, 29, 5};
     public static final SoundEvent[] MUSIC = new SoundEvent[TRACKS.length];
     public static final SoundEvent CHIME;
 
     static {
         for (int i = 0; i < TRACKS.length; i++) MUSIC[i] = sound("music.backrooms.intercom." + TRACKS[i]);
         CHIME = sound("block.backrooms.intercom.chime");
+    }
+
+    /** A track, by weight. */
+    static int pick(RandomSource r) {
+        int sum = 0;
+        for (int w : WEIGHT) sum += w;
+        int x = r.nextInt(sum);
+        for (int i = 0; i < WEIGHT.length; i++) {
+            x -= WEIGHT[i];
+            if (x < 0) return i;
+        }
+        return 0;
     }
 
     private static SoundEvent sound(String path) {
@@ -97,7 +115,7 @@ public final class Intercoms {
         if (now >= until) {
             if (track < 0) {                                                  // the next track, never the same one twice running
                 int t;
-                do t = r.nextInt(TRACKS.length); while (t == last && TRACKS.length > 1);
+                do t = pick(r); while (t == last);
                 track = last = t;
                 serial++;
                 started = now;

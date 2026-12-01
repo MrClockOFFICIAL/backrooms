@@ -45,9 +45,9 @@ lang["block.backrooms.intercom_speaker"] = "Intercom Speaker"
 # the music: streamed, stereo
 src = sys.argv[1] if len(sys.argv) > 1 else "."
 names = {"All_that_follows_is_true": "all_that_follows_is_true", "Furnished_Dead_End": "furnished_dead_end",
-         "Old_Home_Not_Yet_Built": "old_home_not_yet_built", "Still_Life": "still_life"}
+         "Old_Home_Not_Yet_Built": "old_home_not_yet_built", "Still_Life": "still_life", "Sealed_Away": "sealed_away", "Furniture_Lament": "furniture_lament", "Pipes": "pipes"}
 titles = {"all_that_follows_is_true": "All That Follows Is True", "furnished_dead_end": "Furnished Dead End",
-          "old_home_not_yet_built": "Old Home Not Yet Built", "still_life": "Still Life"}
+          "old_home_not_yet_built": "Old Home Not Yet Built", "still_life": "Still Life", "sealed_away": "Sealed Away", "furniture_lament": "Furniture Lament", "pipes": "Pipes"}
 os.makedirs(R + "sounds/music", exist_ok=True)
 for f in glob.glob(os.path.join(src, "*.mp3")):
     for key, out in names.items():
