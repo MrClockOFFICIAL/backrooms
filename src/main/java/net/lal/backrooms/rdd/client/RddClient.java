@@ -1,0 +1,28 @@
+package net.lal.backrooms.rdd.client;
+
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.lal.backrooms.rdd.Rdd;
+import net.minecraft.client.Minecraft;
+import net.minecraft.nbt.CompoundTag;
+
+/** The device's client side: its computer screens and the document reader. */
+public final class RddClient {
+    private RddClient() {}
+
+    public static void init() {
+        Rdd.client = new Rdd.Client() {
+            @Override
+            public void openDocument(int doc, boolean terminal) {
+                Minecraft.getInstance().gui.setScreen(new DocumentScreen(doc, terminal));
+            }
+
+            @Override
+            public void status(CompoundTag data) {
+                Minecraft mc = Minecraft.getInstance();
+                if (data.getBooleanOr("open", false)) mc.gui.setScreen(new MachineScreen(data));
+                else if (mc.gui.screen() instanceof MachineScreen m && m.pos() == data.getLongOr("pos", 0)) m.update(data);
+            }
+        };
+        ClientPlayNetworking.registerGlobalReceiver(Rdd.Status.TYPE, (p, ctx) -> Rdd.client.status(p.data()));
+    }
+}

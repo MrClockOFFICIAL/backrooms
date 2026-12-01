@@ -1,0 +1,499 @@
+package net.lal.backrooms.rdd;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import com.mojang.serialization.Codec;
+
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * A machine's brain, in its computer interface. Switched on, it runs five stages: initialisation, coil synchronisation,
+ * dimensional instability, rift formation, then the rift held open, drawing power from its generator all the way and warming up
+ * as it goes. Lower tiers can go wrong (power failure, synchronisation failure, core instability, early closure, interference),
+ * sometimes with a shock to whoever's next to the frame (never enough to kill at full health); their scrap parts wear. Every
+ * run goes in the experiment log.
+ */
+public class RddController extends BlockEntity {
+    public static final int IDLE = 0, INIT = 1, SYNC = 2, UNSTABLE = 3, FORMING = 4, OPEN = 5;
+    public enum Fault { NONE, POWER, SYNC, CORE, EARLY_CLOSE, INTERFERENCE }
+
+    int stage, stageTick, stageLength, tier = 1, shortTicks, runs;
+    double heat, sync, stability = 100;
+    long portal = -1;
+    Fault fault = Fault.NONE;
+    int faultAt = -1;                            // the stage tick in the faulting stage at which it goes wrong
+    String status = "idle";
+    final List<String> log = new ArrayList<>();
+    final List<String> modules = new ArrayList<>();
+    RddMultiblock.Frame frame;                   // last check (not saved)
+
+    public RddController(BlockPos pos, BlockState state) {
+        super(Rdd.CONTROLLER, pos, state);
+    }
+
+    public int stage() {
+        return stage;
+    }
+
+    public long portal() {
+        return portal;
+    }
+
+    public List<String> log() {
+        return log;
+    }
+
+    boolean has(Rdd.ModuleKind k) {
+        return modules.contains(k.name());
+    }
+
+    // ---------------------------------------------------------------- timings and power
+
+    int activationTicks() {
+        double t = RddConfig.get().activationSeconds[tier - 1] * 20.0;
+        if (has(Rdd.ModuleKind.SPEED)) t *= 0.75;
+        return (int) t;
+    }
+
+    int stageTicks(int s) {
+        double[] share = {0, 0.2, 0.3, 0.25, 0.25};
+        return Math.max(20, (int) (activationTicks() * share[s]));
+    }
+
+    int riftTicks() {
+        double t = RddConfig.get().riftSeconds[tier - 1] * 20.0;
+        if (has(Rdd.ModuleKind.DURATION)) t *= 1.5;
+        return (int) t;
+    }
+
+    int draw(RandomSource r) {
+        RddConfig c = RddConfig.get();
+        double d = c.stageDraw[stage - 1] * c.efficiency[tier - 1];
+        if (has(Rdd.ModuleKind.EFFICIENCY)) d *= 0.75;
+        if (tier == 1) d *= 0.7 + r.nextDouble() * 0.6;                    // the scrap regulator can't hold it steady
+        return Math.max(1, (int) Math.round(d));
+    }
+
+    double malfunctionChance() {
+        double m = RddConfig.get().malfunctionChance[tier - 1];
+        if (has(Rdd.ModuleKind.RELIABILITY)) m *= 0.5;
+        if (heat > 75) m *= 1.5;
+        return Math.min(1, m);
+    }
+
+    // ---------------------------------------------------------------- player actions
+
+    public void open(ServerPlayer p) {
+        frame = RddMultiblock.check(level, worldPosition);
+        if (stage == IDLE && frame.valid) tier = frame.tier;
+        VIEWERS.put(p.getUUID(), worldPosition.immutable());
+        send(p, true);
+        level.playSound(null, worldPosition, RddSounds.BOOT, SoundSource.BLOCKS, 0.4f, 0.8f + 0.2f * tier);
+    }
+
+    public void install(ItemStack stack, Player p) {
+        if (!(stack.getItem() instanceof Rdd.Module m)) return;
+        if (modules.size() >= 2) { p.sendOverlayMessage(Component.translatable("rdd.backrooms.modules_full")); return; }
+        if (modules.contains(m.kind.name())) { p.sendOverlayMessage(Component.translatable("rdd.backrooms.module_already")); return; }
+        modules.add(m.kind.name());
+        stack.consume(1, p);
+        setChanged();
+        p.sendOverlayMessage(Component.translatable("rdd.backrooms.module_fitted", stack.getHoverName()));
+    }
+
+    public void action(ServerPlayer p, int a) {
+        switch (a) {
+            case 0 -> activate(p);
+            case 1 -> {
+                if (stage != IDLE) shutdown("emergency", Component.translatable("rdd.backrooms.log.emergency").getString(), true);
+            }
+            case 3 -> VIEWERS.remove(p.getUUID());
+            default -> {}
+        }
+        send(p, false);
+    }
+
+    void activate(ServerPlayer p) {
+        if (stage != IDLE) return;
+        if (!RddPortals.allowedIn(level)) {
+            p.sendSystemMessage(Component.translatable("rdd.backrooms.incompatible"));
+            status = "incompatible";
+            return;
+        }
+        frame = RddMultiblock.check(level, worldPosition);
+        if (!frame.valid) {
+            status = "invalid";
+            p.sendOverlayMessage(frame.problems.get(0));
+            return;
+        }
+        if (heat > 90) { status = "too_hot"; return; }
+        RddGenerator g = generator();
+        if (g == null || g.buffer() < 200) { status = "no_power"; p.sendOverlayMessage(Component.translatable("rdd.backrooms.status.no_power")); return; }
+        tier = frame.tier;
+        RandomSource r = level.getRandom();
+        fault = Fault.NONE;
+        faultAt = -1;
+        if (r.nextDouble() < malfunctionChance()) {
+            Fault[] kinds = {Fault.POWER, Fault.SYNC, Fault.CORE, Fault.EARLY_CLOSE, Fault.INTERFERENCE};
+            fault = kinds[r.nextInt(kinds.length)];
+        }
+        runs++;
+        sync = 0;
+        stability = tier == 3 ? 100 : 60;
+        go(INIT);
+        status = "running";
+        level.playSound(null, worldPosition, RddSounds.STARTUP, SoundSource.BLOCKS, 1.5f, 0.8f + 0.1f * tier);
+        setChanged();
+    }
+
+    void go(int s) {
+        stage = s;
+        stageTick = 0;
+        stageLength = s == OPEN ? riftTicks() : stageTicks(s);
+        // where in its stage this run's fault strikes
+        faultAt = -1;
+        int faultStage = switch (fault) {
+            case POWER -> 1 + level.getRandom().nextInt(4);
+            case SYNC -> SYNC;
+            case CORE -> UNSTABLE;
+            case INTERFERENCE -> FORMING;
+            default -> 0;
+        };
+        if (faultStage == s) faultAt = stageLength / 3 + level.getRandom().nextInt(Math.max(1, stageLength / 2));
+    }
+
+    // ---------------------------------------------------------------- running
+
+    RddGenerator generator() {
+        if (frame == null || frame.generator == null) return null;
+        return level.getBlockEntity(frame.generator) instanceof RddGenerator g ? g : null;
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, RddController c) {
+        c.tick((ServerLevel) level);
+    }
+
+    void tick(ServerLevel s) {
+        RddConfig cfg = RddConfig.get();
+        if (stage == IDLE) {
+            if (heat > 0) { heat = Math.max(0, heat - cfg.coolPerSecond / 20); if (s.getGameTime() % 20 == 0) setChanged(); }
+            return;
+        }
+        RandomSource r = s.getRandom();
+        if (frame == null || s.getGameTime() % 20 == 0) {
+            frame = RddMultiblock.check(s, worldPosition);
+            if (!frame.valid) { shutdown("invalid", Component.translatable("rdd.backrooms.log.broken").getString(), false); return; }
+        }
+        // power
+        RddGenerator g = generator();
+        int want = draw(r), got = g == null ? 0 : g.draw(want);
+        if (got < want) shortTicks++;
+        else shortTicks = 0;
+        if (shortTicks > (tier == 1 ? 3 : 10)) { failure(Component.translatable("rdd.backrooms.log.power").getString(), true); return; }
+        // heat
+        heat += cfg.heatPerSecond[tier - 1] / 20 * (stage == OPEN ? 0.6 : 1.0);
+        if (heat >= 100) { heat = 100; shutdown("overheated", Component.translatable("rdd.backrooms.log.overheat").getString(), true); return; }
+        stageTick++;
+        // readings
+        if (stage == SYNC) sync = Math.min(100, 100.0 * stageTick / stageLength);
+        double target = tier == 3 ? 100 : tier == 2 ? 88 : 72;
+        stability += (target - stability) * 0.05 + (tier == 3 ? 0 : (r.nextDouble() - 0.5) * (tier == 1 ? 6 : 2.5));
+        stability = Math.max(0, Math.min(100, stability));
+        effects(s, r);
+        if (stageTick == faultAt) {
+            switch (fault) {
+                case POWER -> { failure(Component.translatable("rdd.backrooms.log.power").getString(), true); return; }
+                case SYNC -> { sync = 40 + r.nextInt(30); failure(Component.translatable("rdd.backrooms.log.sync").getString(), true); return; }
+                case CORE -> { stability = 12; failure(Component.translatable("rdd.backrooms.log.core").getString(), true); return; }
+                case INTERFERENCE -> interference(s, r);
+                default -> {}
+            }
+        }
+        if (stage == OPEN) {
+            RddPortals.Portal p = RddPortals.byId(s.getServer(), portal);
+            if (p == null) { riftClosed(portal, false); return; }
+            if (s.getGameTime() % 100 == 0) s.playSound(null, frame.opening(2, 3), RddSounds.HUM, SoundSource.BLOCKS, 1.2f, 0.7f + 0.15f * tier);
+            return;
+        }
+        if (stageTick >= stageLength) {
+            if (stage == FORMING) openRift(s);
+            else {
+                go(stage + 1);
+                SoundEvent sound = stage == SYNC ? RddSounds.SYNC : stage == UNSTABLE ? RddSounds.DISTORT : RddSounds.CRACKLE;
+                s.playSound(null, frame.opening(2, 3), sound, SoundSource.BLOCKS, 1.5f, 0.8f + 0.1f * tier);
+            }
+        }
+        if (s.getGameTime() % 20 == 0) setChanged();
+    }
+
+    void openRift(ServerLevel s) {
+        Component[] why = new Component[1];
+        int ticks = riftTicks();
+        if (fault == Fault.EARLY_CLOSE) ticks = (int) (ticks * (0.3 + s.getRandom().nextDouble() * 0.3));
+        RddPortals.Portal p = RddPortals.open(s, frame, tier, ticks, worldPosition, why);
+        if (p == null) { failure(why[0].getString(), false); return; }
+        portal = p.id();
+        go(OPEN);
+        stageLength = ticks;
+        status = "open";
+        addLog(Component.translatable("rdd.backrooms.log.opened", p.toDim().endsWith("level0") ? "Level 0" : "Overworld",
+                p.to().getX(), p.to().getY(), p.to().getZ(), ticks / 20).getString());
+        setChanged();
+    }
+
+    /** The far end shut (timed out, or the record is gone). */
+    public void riftClosed(long id, boolean early) {
+        if (id != portal) return;
+        portal = -1;
+        if (stage == OPEN) {
+            addLog(Component.translatable(fault == Fault.EARLY_CLOSE ? "rdd.backrooms.log.early" : "rdd.backrooms.log.closed").getString());
+            finish("idle");
+        }
+    }
+
+    void failure(String what, boolean shock) {
+        if (shock && tier < 3 && level instanceof ServerLevel s && s.getRandom().nextFloat() < 0.6f) shock(s);
+        level.playSound(null, worldPosition, RddSounds.ALARM, SoundSource.BLOCKS, 1.2f, 1f);
+        shutdown("failed", what, false);
+    }
+
+    void shutdown(String why, String logLine, boolean emergency) {
+        if (portal >= 0 && level instanceof ServerLevel s) RddPortals.close(s.getServer(), portal);
+        portal = -1;
+        addLog(logLine);
+        if (emergency) level.playSound(null, worldPosition, RddSounds.CLOSE, SoundSource.BLOCKS, 1.2f, 0.6f);
+        finish(why);
+    }
+
+    void finish(String why) {
+        if (tier == 1 && level instanceof ServerLevel s) wear(s);
+        stage = IDLE;
+        stageTick = 0;
+        sync = 0;
+        fault = Fault.NONE;
+        status = why;
+        setChanged();
+    }
+
+    /** One of a rudimentary machine's scrap parts wears a step (at three it burns out until it's mended). */
+    void wear(ServerLevel s) {
+        if (frame == null || frame.worn.isEmpty() || s.getRandom().nextDouble() >= RddConfig.get().wearChance) return;
+        BlockPos q = frame.worn.get(s.getRandom().nextInt(frame.worn.size()));
+        BlockState st = s.getBlockState(q);
+        if (!st.hasProperty(RddBlocks.Worn.WEAR)) return;
+        int w = Math.min(3, st.getValue(RddBlocks.Worn.WEAR) + 1);
+        s.setBlock(q, st.setValue(RddBlocks.Worn.WEAR, w), Block.UPDATE_ALL);
+        s.sendParticles(ParticleTypes.SMOKE, q.getX() + 0.5, q.getY() + 0.7, q.getZ() + 0.5, 10, 0.25, 0.25, 0.25, 0.01);
+        addLog(Component.translatable(w >= 3 ? "rdd.backrooms.log.burnt" : "rdd.backrooms.log.worn", st.getBlock().getName()).getString());
+    }
+
+    /** A jolt to anyone right by the frame: it hurts, and never kills at full health. */
+    void shock(ServerLevel s) {
+        if (frame == null) return;
+        Vec3 c = frame.centre();
+        AABB box = new AABB(c, c).inflate(6, 9, 6);
+        for (ServerPlayer p : s.getEntitiesOfClass(ServerPlayer.class, box)) {
+            if (p.isCreative() || p.isSpectator()) continue;
+            float dmg = Math.min(4f + tier, p.getHealth() - 1f);
+            if (dmg > 0) p.hurtServer(s, s.damageSources().lightningBolt(), dmg);
+            s.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX(), p.getY() + 1, p.getZ(), 20, 0.3, 0.6, 0.3, 0.2);
+            p.sendOverlayMessage(Component.translatable("rdd.backrooms.shocked"));
+        }
+        s.playSound(null, BlockPos.containing(c), RddSounds.SHOCK, SoundSource.BLOCKS, 1.5f, 1f);
+    }
+
+    /** The machine's effects on the room as it builds: sparks at the coils, a shimmer in the opening, nearby lights stuttering. */
+    void effects(ServerLevel s, RandomSource r) {
+        if (frame == null || frame.origin == null) return;
+        long t = s.getGameTime();
+        int every = switch (stage) { case INIT -> 20; case SYNC -> 8; case UNSTABLE -> 4; case FORMING -> 3; default -> 10; };
+        if (t % every != 0) return;
+        // the coils
+        for (int[] ij : new int[][]{{0, 0}, {6, 0}, {0, 8}, {6, 8}}) {
+            BlockPos q = frame.at(ij[0], ij[1]);
+            if (stage >= SYNC) s.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 2 + tier, 0.4, 0.4, 0.4, 0.05);
+        }
+        // the opening, warping
+        if (stage >= UNSTABLE && stage < OPEN) {
+            DustParticleOptions yellow = new DustParticleOptions(0xE8D27A, 1.2f);
+            for (int k = 0; k < 6 + 4 * (stage - UNSTABLE); k++) {
+                BlockPos q = frame.opening(r.nextInt(5), r.nextInt(7));
+                s.sendParticles(yellow, q.getX() + r.nextDouble(), q.getY() + r.nextDouble(), q.getZ() + r.nextDouble(), 1, 0, 0, 0, 0);
+            }
+            if (r.nextInt(3) == 0) s.sendParticles(ParticleTypes.REVERSE_PORTAL, frame.centre().x, frame.centre().y + 3, frame.centre().z, 6, 1.2, 2.5, 1.2, 0.02);
+        }
+        // the room reacting: lights and redstone nearby flicker and spark
+        if (stage >= UNSTABLE && r.nextInt(2) == 0) {
+            BlockPos c = BlockPos.containing(frame.centre());
+            for (int k = 0; k < 24; k++) {
+                BlockPos q = c.offset(r.nextInt(25) - 12, r.nextInt(13) - 3, r.nextInt(25) - 12);
+                BlockState st = s.getBlockState(q);
+                if (st.getLightEmission() > 0 && !st.is(Rdd.RIFT) || st.isSignalSource()) {
+                    s.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0.05);
+                    if (r.nextInt(3) == 0) s.playSound(null, q, RddSounds.CRACKLE, SoundSource.BLOCKS, 0.4f, 1.4f);
+                    break;
+                }
+            }
+        }
+        if (stage == SYNC && t % 40 == 0) s.playSound(null, worldPosition, RddSounds.HUM, SoundSource.BLOCKS, 0.6f + 0.1f * stageTick / Math.max(1, stageLength), 0.6f + 0.1f * tier);
+    }
+
+    /** Dimensional interference: harmless, but the whole room stutters and the lights go strange for a moment. */
+    void interference(ServerLevel s, RandomSource r) {
+        addLog(Component.translatable("rdd.backrooms.log.interference").getString());
+        Vec3 c = frame.centre();
+        s.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 3, c.z, 40, 1.5, 2.5, 1.5, 0.05);
+        s.playSound(null, BlockPos.containing(c), RddSounds.DISTORT, SoundSource.BLOCKS, 2f, 0.5f);
+        for (ServerPlayer p : s.getEntitiesOfClass(ServerPlayer.class, new AABB(c, c).inflate(16)))
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 60, 0, false, false));
+    }
+
+    void addLog(String line) {
+        String day = "Run " + runs;
+        log.add(0, day + ": " + line);
+        while (log.size() > 12) log.remove(log.size() - 1);
+        setChanged();
+    }
+
+    // ---------------------------------------------------------------- the screen
+
+    private static final Map<UUID, BlockPos> VIEWERS = new HashMap<>();
+
+    public static void tickViewers(MinecraftServer server) {
+        if (VIEWERS.isEmpty() || server.getTickCount() % 5 != 0) return;
+        VIEWERS.entrySet().removeIf(e -> {
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            if (p == null || p.distanceToSqr(Vec3.atCenterOf(e.getValue())) > 144) return true;
+            if (!(p.level().getBlockEntity(e.getValue()) instanceof RddController c)) return true;
+            c.send(p, false);
+            return false;
+        });
+    }
+
+    public static void clearViewers() {
+        VIEWERS.clear();
+    }
+
+    CompoundTag snapshot(boolean openScreen) {
+        CompoundTag t = new CompoundTag();
+        t.putLong("pos", worldPosition.asLong());
+        t.putBoolean("open", openScreen);
+        if (frame == null) frame = RddMultiblock.check(level, worldPosition);
+        int shownTier = stage == IDLE && frame.valid ? frame.tier : tier;
+        t.putInt("tier", shownTier);
+        t.putInt("screen", getBlockState().getBlock() instanceof RddBlocks.PartOf po ? po.tier() : 1);
+        t.putInt("stage", stage);
+        t.putInt("stageTick", stageTick);
+        t.putInt("stageLength", stageLength);
+        int total = 0, done = 0;
+        for (int s = INIT; s <= FORMING; s++) {
+            int len = stageTicks(s);
+            total += len;
+            if (stage > s) done += len;
+            else if (stage == s) done += stageTick;
+        }
+        t.putInt("progress", stage == OPEN ? 100 : stage == IDLE ? 0 : 100 * done / Math.max(1, total));
+        RddGenerator g = generator();
+        t.putInt("power", g == null ? 0 : g.buffer());
+        t.putInt("powerCap", g == null ? 0 : g.capacity());
+        t.putInt("draw", stage == IDLE ? 0 : (int) Math.round(RddConfig.get().stageDraw[stage - 1] * RddConfig.get().efficiency[tier - 1] * (has(Rdd.ModuleKind.EFFICIENCY) ? 0.75 : 1)));
+        t.putInt("stability", (int) stability);
+        t.putInt("sync", (int) (stage > SYNC ? 100 : sync));
+        t.putInt("heat", (int) heat);
+        RddPortals.Portal p = portal >= 0 && level instanceof ServerLevel s ? RddPortals.byId(s.getServer(), portal) : null;
+        t.putInt("riftLeft", p == null ? 0 : p.secondsLeft(level.getGameTime()));
+        String dest = level.dimension() == Level.OVERWORLD ? "Level 0" : RddPortals.allowedIn(level) ? "Overworld" : "-";
+        BlockPos c = frame.origin != null ? frame.opening(2, 0) : worldPosition;
+        if (level.dimension() == Level.OVERWORLD) dest += String.format(" (%d, %d)", Math.floorDiv(c.getX(), RddPortals.SCALE), Math.floorDiv(c.getZ(), RddPortals.SCALE));
+        else if (RddPortals.allowedIn(level)) dest += String.format(" (%d, %d)", c.getX() * RddPortals.SCALE, c.getZ() * RddPortals.SCALE);
+        t.putString("dest", dest);
+        t.putString("status", status);
+        t.putBoolean("valid", frame.valid);
+        t.putBoolean("allowed", RddPortals.allowedIn(level));
+        ListTag probs = new ListTag();
+        for (Component pr : frame.problems) probs.add(StringTag.valueOf(pr.getString()));
+        t.put("problems", probs);
+        ListTag lg = new ListTag();
+        for (String l : log) lg.add(StringTag.valueOf(l));
+        t.put("log", lg);
+        ListTag md = new ListTag();
+        for (String m : modules) md.add(StringTag.valueOf(m));
+        t.put("modules", md);
+        t.putInt("activationSeconds", activationTicks() / 20);
+        t.putInt("riftSeconds", riftTicks() / 20);
+        return t;
+    }
+
+    void send(ServerPlayer p, boolean openScreen) {
+        ServerPlayNetworking.send(p, new Rdd.Status(snapshot(openScreen)));
+    }
+
+    // ---------------------------------------------------------------- saving
+
+    @Override
+    protected void saveAdditional(ValueOutput out) {
+        super.saveAdditional(out);
+        out.putInt("stage", stage);
+        out.putInt("stageTick", stageTick);
+        out.putInt("stageLength", stageLength);
+        out.putInt("tier", tier);
+        out.putInt("runs", runs);
+        out.putDouble("heat", heat);
+        out.putDouble("sync", sync);
+        out.putDouble("stability", stability);
+        out.putLong("portal", portal);
+        out.putString("fault", fault.name());
+        out.putInt("faultAt", faultAt);
+        out.putString("status", status);
+        out.store("log", Codec.STRING.listOf(), List.copyOf(log));
+        out.store("modules", Codec.STRING.listOf(), List.copyOf(modules));
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput in) {
+        super.loadAdditional(in);
+        stage = in.getIntOr("stage", 0);
+        stageTick = in.getIntOr("stageTick", 0);
+        stageLength = in.getIntOr("stageLength", 0);
+        tier = Math.max(1, Math.min(3, in.getIntOr("tier", 1)));
+        runs = in.getIntOr("runs", 0);
+        heat = in.getDoubleOr("heat", 0);
+        sync = in.getDoubleOr("sync", 0);
+        stability = in.getDoubleOr("stability", 100);
+        portal = in.getLongOr("portal", -1);
+        try { fault = Fault.valueOf(in.getStringOr("fault", "NONE")); } catch (IllegalArgumentException e) { fault = Fault.NONE; }
+        faultAt = in.getIntOr("faultAt", -1);
+        status = in.getStringOr("status", "idle");
+        log.clear();
+        log.addAll(in.read("log", Codec.STRING.listOf()).orElse(List.of()));
+        modules.clear();
+        modules.addAll(in.read("modules", Codec.STRING.listOf()).orElse(List.of()));
+    }
+}

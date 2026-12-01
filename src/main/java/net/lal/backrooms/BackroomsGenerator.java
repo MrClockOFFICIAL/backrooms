@@ -723,7 +723,7 @@ public final class BackroomsGenerator {
             case net.lal.backrooms.level0.L0Modules.B_STOP -> net.lal.backrooms.level94.Level94Blocks.STOP_SIGN.defaultBlockState().setValue(net.lal.backrooms.level94.DecorBlock.FACING, f);
             case net.lal.backrooms.level0.L0Modules.B_GARAGE -> net.lal.backrooms.level0.L0Blocks.GARAGE_DOOR.defaultBlockState().setValue(net.lal.backrooms.level94.DecorBlock.FACING, f);
             case net.lal.backrooms.level0.L0Modules.B_FENCE -> net.lal.backrooms.level94.Level94Blocks.PICKET_FENCE.defaultBlockState();
-            case net.lal.backrooms.level0.L0Modules.B_LAB -> net.lal.backrooms.rdd.RddResearch.LAB_BENCH.defaultBlockState().setValue(net.lal.backrooms.level94.DecorBlock.FACING, f);
+            case net.lal.backrooms.level0.L0Modules.B_LAB -> net.lal.backrooms.rdd.RddResearch.LAB_BENCH.defaultBlockState().setValue(net.lal.backrooms.rdd.RddResearch.Bench.FACING, f);
             default -> Blocks.AIR.defaultBlockState();
         };
     }
