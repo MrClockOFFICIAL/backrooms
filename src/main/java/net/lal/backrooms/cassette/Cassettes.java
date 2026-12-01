@@ -109,6 +109,7 @@ public final class Cassettes {
     public static final Item BLANK = item("blank_cassette", Item::new, new Item.Properties().stacksTo(16));
     public static final Item CASSETTE = item("cassette", TapeItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final Item WALKMAN = item("walkman", Walkman::new, new Item.Properties().stacksTo(1));
+    public static final Item BOOMBOX = item("boombox", p -> new Walkman(p, true), new Item.Properties().stacksTo(1));
 
     // ---------------------------------------------------------------- found in the backrooms
 

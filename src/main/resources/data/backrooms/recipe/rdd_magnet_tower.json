@@ -10,7 +10,7 @@
   "L": "minecraft:redstone_lamp",
   "A": "minecraft:lightning_rod",
   "C": "minecraft:copper_block",
-  "N": "backrooms:reinforced_alloy",
+  "N": "minecraft:redstone_block",
   "I": "minecraft:iron_block",
   "W": "backrooms:rdd_wire"
  },

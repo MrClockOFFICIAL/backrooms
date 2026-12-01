@@ -1066,7 +1066,7 @@
  "item.backrooms.cassette.named": "Cassette: %s",
  "item.backrooms.cassette.desc": "Play it on a Walkman, or put it in a PA tape input in Level 0.",
  "item.backrooms.walkman": "Walkman",
- "item.backrooms.walkman.desc": "Cassette in your other hand: use to load it. Use to play or stop; sneak and use to take it out.",
+ "item.backrooms.walkman.desc": "Headphones only. Cassette in your other hand: use to load it. Use to play or stop; sneak and use to take it out.",
  "item.backrooms.walkman.empty": "No tape in it. Hold a cassette in your other hand.",
  "item.backrooms.walkman.blank": "Hiss. There's nothing on this tape.",
  "item.backrooms.walkman.stopped": "Click. The tape stops.",
@@ -1156,5 +1156,7 @@
  "block.backrooms.rdd_ring_frame": "Ring Frame",
  "item.backrooms.rdd_ring_frame.desc": "Eight make a cradle for a device's ring: four on the floor each side, under its lower curve. Not needed, but it holds the ring steadier (a quarter fewer malfunctions).",
  "rdd.backrooms.os.diag.cradle": "Cradle",
- "rdd.backrooms.os.diag.cradle_missing": "Cradle (optional), still to go at:"
+ "rdd.backrooms.os.diag.cradle_missing": "Cradle (optional), still to go at:",
+ "item.backrooms.boombox": "Boombox",
+ "item.backrooms.boombox.desc": "Carry it about: everyone near hears your tape. Load, play and eject like a Walkman."
 }

@@ -9,7 +9,7 @@
  "key": {
   "S": "minecraft:smooth_sandstone",
   "G": "minecraft:tinted_glass",
-  "C": "backrooms:circuit_board"
+  "C": "minecraft:redstone"
  },
  "result": {
   "id": "backrooms:rdd_monitor",

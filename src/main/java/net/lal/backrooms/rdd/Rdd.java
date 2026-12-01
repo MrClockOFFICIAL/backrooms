@@ -214,6 +214,8 @@ public final class Rdd {
     /** Which tier a crafted item belongs to (for the research lock), or 0. */
     public static int tierOf(Item item) {
         if (item instanceof BlockItem bi && bi.getBlock() instanceof RddBlocks.PartOf p) return p.tier();
+        if (item instanceof BlockItem bi && (bi.getBlock() instanceof RddInstall.Wire || bi.getBlock() == RddInstall.TOWER || bi.getBlock() == RddInstall.RING_FRAME
+                || bi.getBlock() == RddInstall.MONITOR || bi.getBlock() == RddInstall.KEYBOARD)) return 1;      // the installation: rudimentary research
         if (item == ADVANCED_CIRCUIT || item == ANOMALOUS_ALLOY) return 3;
         if (item == REINFORCED_ALLOY || item == CIRCUIT_BOARD || item == RUBBER || item instanceof Module) return 2;
         return 0;

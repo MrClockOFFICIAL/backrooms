@@ -16,11 +16,23 @@ import net.minecraft.world.level.Level;
 
 /**
  * A portable cassette player. With a cassette in your other hand, use it to put the tape in; use it to play or stop; sneak and use
- * it to take the tape out. You hear it in your headphones; anyone right by you hears it faintly too.
+ * it to take the tape out. A Walkman is for your headphones only; a boombox, carried, plays out loud to everyone round you.
  */
 public class Walkman extends Item {
+    /** A boombox: everyone near hears it, not just you. */
+    final boolean loud;
+
     public Walkman(Properties p) {
+        this(p, false);
+    }
+
+    public Walkman(Properties p, boolean loud) {
         super(p);
+        this.loud = loud;
+    }
+
+    static boolean player(ItemStack s) {
+        return s.getItem() instanceof Walkman;
     }
 
     public static ItemStack tapeIn(ItemStack walkman) {
@@ -36,8 +48,8 @@ public class Walkman extends Item {
 
     /** Whether this player still has a Walkman with this tape in it. */
     static boolean carrying(ServerPlayer p, String tapeId) {
-        for (ItemStack s : p.getInventory().getNonEquipmentItems()) if (s.is(Cassettes.WALKMAN) && matches(s, tapeId)) return true;
-        return matches(p.getOffhandItem(), tapeId) && p.getOffhandItem().is(Cassettes.WALKMAN);
+        for (ItemStack s : p.getInventory().getNonEquipmentItems()) if (player(s) && matches(s, tapeId)) return true;
+        return player(p.getOffhandItem()) && matches(p.getOffhandItem(), tapeId);
     }
 
     static boolean matches(ItemStack walkman, String tapeId) {
@@ -76,7 +88,7 @@ public class Walkman extends Item {
         } else if (t == null) {
             p.sendOverlayMessage(Component.translatable("item.backrooms.walkman.blank"));
         } else {
-            Broadcasts.startWalkman(p, t);
+            Broadcasts.startWalkman(p, t, loud);
             p.sendOverlayMessage(Component.translatable("item.backrooms.walkman.playing", t.title()));
         }
         return InteractionResult.SUCCESS;

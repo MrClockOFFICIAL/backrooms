@@ -144,7 +144,7 @@ public final class TapeClient {
             this.play = p;
             this.offset = offset;
             this.target = p.volume();
-            this.volume = p.mode() == TapeNet.NEARBY ? target * 0.5f : 0.05f;
+            this.volume = p.mode() == TapeNet.NEARBY ? target : 0.05f;
             this.looping = false;
             this.delay = 0;
             boolean own = p.mode() != TapeNet.NEARBY;
@@ -168,7 +168,7 @@ public final class TapeClient {
         public void tick() {
             started = true;
             follow();
-            float goal = play.mode() == TapeNet.NEARBY ? target * 0.5f : target;
+            float goal = target;
             volume += Math.max(-0.03f, Math.min(0.03f, goal - volume));
             if (target <= 0 && volume <= 0.02f) stop();
         }

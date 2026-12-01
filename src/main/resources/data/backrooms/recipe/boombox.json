@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BIB",
+  "NRN",
+  "III"
+ ],
+ "key": {
+  "B": "minecraft:iron_bars",
+  "I": "minecraft:iron_ingot",
+  "N": "minecraft:note_block",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "backrooms:boombox",
+  "count": 1
+ }
+}

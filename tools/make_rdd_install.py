@@ -381,6 +381,55 @@ def walkman(d):
 
 
 icon("walkman", walkman)
+# the Walkman, held: small, at the hip of the hand (the icon's flat, so a thin slab)
+wm = json.load(open(R + "models/item/walkman.json"))
+wm["display"] = {"thirdperson_righthand": {"rotation": [0, -90, 25], "translation": [0, 2, 0.5], "scale": [0.45, 0.45, 0.45]},
+                 "thirdperson_lefthand": {"rotation": [0, 90, -25], "translation": [0, 2, 0.5], "scale": [0.45, 0.45, 0.45]},
+                 "firstperson_righthand": {"rotation": [0, -90, 15], "translation": [1.5, 2.5, 1], "scale": [0.6, 0.6, 0.6]},
+                 "firstperson_lefthand": {"rotation": [0, 90, -15], "translation": [1.5, 2.5, 1], "scale": [0.6, 0.6, 0.6]}}
+w(R + "models/item/walkman.json", wm)
+
+# the boombox: a chunky silver-and-black box with two speaker cones, a tape deck, a dial and a carrying handle
+BX = Sheet("boombox", kind="item", grid=4, px=32)
+
+
+def cone(d, p, r):
+    for k, col in enumerate(((20, 20, 22), (52, 52, 56), (24, 24, 26), (90, 90, 96))):
+        m = 2 + k * 3
+        d.ellipse((m, m, p - 1 - m, p - 1 - m), fill=col)
+    for a in range(0, 360, 30):
+        x = p / 2 + math.cos(math.radians(a)) * (p / 2 - 2)
+        y = p / 2 + math.sin(math.radians(a)) * (p / 2 - 2)
+        d.point((x, y), fill=(160, 160, 166))
+
+
+bc = {"silver": BX.cell("silver", solid((176, 178, 182), 8, 0.2)), "black": BX.cell("black", solid((30, 30, 32), 5, 0.15)),
+      "cone": BX.cell("cone", picture(cone, (40, 40, 44))),
+      "deck": BX.cell("deck", picture(lambda d, p, r: (d.rectangle((2, 4, p - 3, p - 5), fill=(28, 28, 30), outline=(90, 90, 96)),
+                                                       d.rectangle((6, 8, p - 7, 16), fill=(60, 56, 50)), d.ellipse((8, 10, 12, 14), fill=(160, 150, 130)),
+                                                       d.ellipse((p - 13, 10, p - 9, 14), fill=(160, 150, 130)),
+                                                       [d.rectangle((x, p - 12, x + 3, p - 8), fill=(200, 200, 206)) for x in range(5, p - 6, 5)]), (176, 178, 182))),
+      "dial": BX.cell("dial", picture(lambda d, p, r: (d.rectangle((1, 6, p - 2, p - 7), fill=(30, 26, 18)),
+                                                       [d.line((x, 10, x, 13), fill=(232, 190, 40)) for x in range(4, p - 4, 3)],
+                                                       d.line((p // 2 + 3, 8, p // 2 + 3, p - 9), fill=(230, 60, 40))), (176, 178, 182))),
+      "red": BX.cell("red", solid((200, 50, 40), 6, 0.2))}
+BX.save()
+els = [box((1, 2, 6), (15, 10, 10), {"north": bc["silver"], "south": bc["silver"], "east": bc["silver"], "west": bc["silver"], "up": bc["silver"], "down": bc["black"]}),
+       box((1.6, 3, 5.7), (5.6, 7.6, 6), {"north": bc["cone"]}), box((10.4, 3, 5.7), (14.4, 7.6, 6), {"north": bc["cone"]}),
+       box((5.9, 3.2, 5.7), (10.1, 6.6, 6), {"north": bc["deck"]}), box((5.9, 7, 5.7), (10.1, 9.4, 6), {"north": bc["dial"]}),
+       box((1.6, 3, 9.95), (5.6, 7.6, 10.3), {"south": bc["cone"]}), box((10.4, 3, 9.95), (14.4, 7.6, 10.3), {"south": bc["cone"]}),
+       box((3, 10, 7.5), (4, 13, 8.5), bc["black"]), box((12, 10, 7.5), (13, 13, 8.5), bc["black"]), box((3, 12, 7.5), (13, 13, 8.5), bc["black"]),
+       box((13.2, 10, 8.5), (13.7, 16, 9), bc["silver"], rot=rot("z", -22.5, [13.5, 10, 8.7])),
+       box((12.4, 9.95, 6.3), (14.2, 10.3, 7.2), bc["red"])]
+bdisp = {"gui": {"rotation": [20, -30, 0], "translation": [0, -1, 0], "scale": [0.9, 0.9, 0.9]},
+         "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
+         "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.9, 0.9, 0.9]},
+         "thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [-3, 1.5, -2.5], "scale": [0.9, 0.9, 0.9]},
+         "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [3, 1.5, -2.5], "scale": [0.9, 0.9, 0.9]},
+         "firstperson_righthand": {"rotation": [0, 15, 0], "translation": [-2, 1, -1], "scale": [0.8, 0.8, 0.8]},
+         "firstperson_lefthand": {"rotation": [0, -15, 0], "translation": [-2, 1, -1], "scale": [0.8, 0.8, 0.8]}}
+model("boombox", BX, els, display=bdisp, kind="item")
+w(R + "items/boombox.json", {"model": {"type": "minecraft:model", "model": "backrooms:item/boombox"}})
 lang.update({
     "item.backrooms.blank_cassette": "Blank Cassette",
     "item.backrooms.blank_cassette.desc": "Dark plastic, two reels, an empty label. Burn something onto it at a research computer.",
@@ -388,7 +437,9 @@ lang.update({
     "item.backrooms.cassette.named": "Cassette: %s",
     "item.backrooms.cassette.desc": "Play it on a Walkman, or put it in a PA tape input in Level 0.",
     "item.backrooms.walkman": "Walkman",
-    "item.backrooms.walkman.desc": "Cassette in your other hand: use to load it. Use to play or stop; sneak and use to take it out.",
+    "item.backrooms.walkman.desc": "Headphones only. Cassette in your other hand: use to load it. Use to play or stop; sneak and use to take it out.",
+    "item.backrooms.boombox": "Boombox",
+    "item.backrooms.boombox.desc": "Carry it about: everyone near hears your tape. Load, play and eject like a Walkman.",
     "item.backrooms.walkman.empty": "No tape in it. Hold a cassette in your other hand.",
     "item.backrooms.walkman.blank": "Hiss. There's nothing on this tape.",
     "item.backrooms.walkman.stopped": "Click. The tape stops.",
@@ -513,16 +564,17 @@ def shaped(name, pattern, key, result, count=1, cat="redstone"):
 
 
 M, B = "minecraft:", "backrooms:"
-shaped("rdd_wire", ["RRR", "CCC", "RRR"], {"R": B + "rubber", "C": M + "copper_ingot"}, B + "rdd_wire", 8)
+shaped("rdd_wire", ["RRR", "CCC", "RRR"], {"R": M + "dried_kelp", "C": M + "copper_ingot"}, B + "rdd_wire", 8)
 shaped("rdd_wire_hazard", ["WWW", "WDW", "WWW"], {"W": B + "rdd_wire", "D": M + "yellow_dye"}, B + "rdd_wire_hazard", 8)
 shaped("rdd_wire_braided", ["WWW", "WIW", "WWW"], {"W": B + "rdd_wire", "I": M + "iron_ingot"}, B + "rdd_wire_braided", 8)
-shaped("rdd_magnet_tower", ["LAL", "CNC", "IWI"], {"L": M + "redstone_lamp", "A": M + "lightning_rod", "C": M + "copper_block", "N": B + "reinforced_alloy",
+shaped("rdd_magnet_tower", ["LAL", "CNC", "IWI"], {"L": M + "redstone_lamp", "A": M + "lightning_rod", "C": M + "copper_block", "N": M + "redstone_block",
                                                    "I": M + "iron_block", "W": B + "rdd_wire"}, B + "rdd_magnet_tower")
 shaped("rdd_ring_frame", ["IBI", "B B"], {"I": M + "iron_ingot", "B": M + "iron_bars"}, B + "rdd_ring_frame", 4)
-shaped("rdd_monitor", ["SSS", "SGS", "SCS"], {"S": M + "smooth_sandstone", "G": M + "tinted_glass", "C": B + "circuit_board"}, B + "rdd_monitor")
-shaped("rdd_keyboard", ["BBB", "SCS"], {"B": M + "stone_button", "S": M + "smooth_sandstone_slab", "C": B + "circuit_board"}, B + "rdd_keyboard")
+shaped("rdd_monitor", ["SSS", "SGS", "SCS"], {"S": M + "smooth_sandstone", "G": M + "tinted_glass", "C": M + "redstone"}, B + "rdd_monitor")
+shaped("rdd_keyboard", ["BBB", "SCS"], {"B": M + "stone_button", "S": M + "smooth_sandstone_slab", "C": M + "redstone"}, B + "rdd_keyboard")
 shaped("blank_cassette", ["DID", "SKS"], {"D": M + "black_dye", "I": M + "iron_nugget", "S": M + "string", "K": M + "dried_kelp"}, B + "blank_cassette", 2, "misc")
-shaped("walkman", ["IBI", "IKI", "ICI"], {"I": M + "iron_ingot", "B": M + "stone_button", "K": B + "circuit_board", "C": M + "copper_ingot"}, B + "walkman", 1, "misc")
+shaped("walkman", ["IBI", "IKI", "ICI"], {"I": M + "iron_ingot", "B": M + "stone_button", "K": M + "redstone", "C": M + "copper_ingot"}, B + "walkman", 1, "misc")
+shaped("boombox", ["BIB", "NRN", "III"], {"B": M + "iron_bars", "I": M + "iron_ingot", "N": M + "note_block", "R": M + "redstone"}, B + "boombox", 1, "misc")
 # the old pipe cable can't be made any more (the floor wiring replaces it; any already built still counts)
 for t in (1, 2, 3):
     p = RD + f"rdd_cable_{t}.json"

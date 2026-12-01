@@ -8,7 +8,7 @@
  "key": {
   "B": "minecraft:stone_button",
   "S": "minecraft:smooth_sandstone_slab",
-  "C": "backrooms:circuit_board"
+  "C": "minecraft:redstone"
  },
  "result": {
   "id": "backrooms:rdd_keyboard",

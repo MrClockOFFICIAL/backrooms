@@ -631,12 +631,14 @@ public final class BackroomsMod implements ModInitializer {
             for (var it : net.lal.backrooms.camp.CampItems.ALL) output.accept(it);
             output.accept(net.lal.backrooms.cassette.Cassettes.BLANK);
             output.accept(net.lal.backrooms.cassette.Cassettes.WALKMAN);
+            output.accept(net.lal.backrooms.cassette.Cassettes.BOOMBOX);
             for (int t = 0; t < net.lal.backrooms.Intercoms.TRACKS.length; t++)
                 if (net.lal.backrooms.Intercoms.WEIGHT[t] > 0) output.accept(net.lal.backrooms.cassette.Cassettes.songTape(t));
             for (int t = 0; t < net.lal.backrooms.cassette.Cassettes.tapeOnlyCount(); t++) output.accept(net.lal.backrooms.cassette.Cassettes.tapeOnly(t));
             output.accept(net.lal.backrooms.cassette.IntercomInput.PANEL);
             for (Block b : net.lal.backrooms.rdd.RddInstall.WIRE) output.accept(b);
             output.accept(net.lal.backrooms.rdd.RddInstall.TOWER);
+            output.accept(net.lal.backrooms.rdd.RddInstall.RING_FRAME);
             output.accept(net.lal.backrooms.rdd.RddInstall.MONITOR);
             output.accept(net.lal.backrooms.rdd.RddInstall.KEYBOARD);
         }
