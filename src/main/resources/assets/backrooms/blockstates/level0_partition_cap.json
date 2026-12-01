@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/level0_partition_cap"
+  },
+  "facing=east": {
+   "model": "backrooms:block/level0_partition_cap",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/level0_partition_cap",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/level0_partition_cap",
+   "y": 270
+  }
+ }
+}

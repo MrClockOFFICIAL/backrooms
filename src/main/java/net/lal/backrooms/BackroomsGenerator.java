@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.lal.backrooms.level0.L0Config;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -148,6 +149,14 @@ public final class BackroomsGenerator {
         public final int[][] light = new int[SIZE][SIZE];    // 0 none, 1 light, 2 flickering
         public final boolean[][] pit = new boolean[SIZE][SIZE];   // a pitfall: no floor, a long drop
         public final int[][] paper = new int[SIZE][SIZE];    // index into BackroomsMod.WALLPAPERS, per column
+        /** The new generator's (Beta 1.0): no floor here (an atrium's void, a stairwell's hole, a hole in the floor); no ceiling (open to the floor above); what the floor's made of (0 carpet, 1 concrete, 2 road, 3 road line). */
+        public final boolean[][] noFloor = new boolean[SIZE][SIZE], noCeil = new boolean[SIZE][SIZE];
+        public final int[][] floorMat = new int[SIZE][SIZE];
+        /** Which of the section's floors this is (0 the bottom), and whether it was built by the new generator. */
+        public int floorIndex;
+        public boolean v2;
+        /** Abandoned laboratories on this floor. */
+        public int labs;
         /** The theme at the section's centre (areas within it can differ). */
         public Theme theme = THEMES[0];
 
@@ -190,7 +199,7 @@ public final class BackroomsGenerator {
     }
 
     // extra-block kinds
-    static final int K_WALL = 0, K_CARPET = 1, K_STAIRS = 2, K_SLAB = 3, K_AIR = 4, K_BOX = 5, K_SHELVING = 6;
+    public static final int K_WALL = 0, K_CARPET = 1, K_STAIRS = 2, K_SLAB = 3, K_AIR = 4, K_BOX = 5, K_SHELVING = 6, K_CAP = 7, K_PROP = 8, K_BLOCK = 9;
 
     private BackroomsGenerator() {}
 
@@ -203,6 +212,7 @@ public final class BackroomsGenerator {
     public static Layout generate(ServerLevel level, BlockPos pos, RandomSource random, boolean forceTallHall) {
         BackroomsTiles tiles = BackroomsTiles.get(level);
         int tx = Math.floorDiv(pos.getX(), TILE), tz = Math.floorDiv(pos.getZ(), TILE);
+        if (!legacyPlanner && !(tiles.has(tx, tz) && !tiles.isV2(tx, tz))) return generateV2(level, pos, random);
         boolean extended = tiles.has(tx, tz);
         int floorY;
         int si = -1, sj = -1;
@@ -226,6 +236,14 @@ public final class BackroomsGenerator {
             extendDir = best;
             tx += best.getStepX();
             tz += best.getStepZ();
+            if (!legacyPlanner) {                                             // new areas are built the new way, lined up with the old floor
+                Layout n = generateFloor(level, tx, tz, 0, floorY, null, random);
+                if (n != null) {
+                    n.extended = true;
+                    n.extendedToward = best;
+                }
+                return n;
+            }
         } else {
             // line up with a neighbouring section if there is one, else sit on the generator's floor
             Integer snapped = null;
@@ -269,6 +287,99 @@ public final class BackroomsGenerator {
         return L;
     }
 
+    /** Test hook: plan sections the old (alpha) way. */
+    public static volatile boolean legacyPlanner;
+
+    /** Which floor of a new-style section a height is on. */
+    public static int floorOf(int base, double y) {
+        return Math.max(0, Math.min(L0Config.FLOORS - 1, (int) Math.floor((y - 1 - base) / L0Config.PITCH)));
+    }
+
+    /**
+     * The new generator: the floor of the section containing {@code pos} (built for you, with your spot kept clear, if
+     * it isn't yet); if it's built, the nearest unbuilt neighbour on that floor. A new section lines up with a
+     * neighbour's floors, or else has its bottom floor just under {@code pos}.
+     */
+    public static Layout generateV2(ServerLevel level, BlockPos pos, RandomSource random) {
+        BackroomsTiles tiles = BackroomsTiles.get(level);
+        int tx = Math.floorDiv(pos.getX(), TILE), tz = Math.floorDiv(pos.getZ(), TILE);
+        Integer base = tiles.floorY(tx, tz);
+        if (base == null) {
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                Integer f = tiles.floorY(tx + d.getStepX(), tz + d.getStepZ());
+                if (f != null) { base = f; break; }
+            }
+            if (base == null) base = pos.getY() - 1;
+        }
+        int k = floorOf(base, pos.getY());
+        int y0 = base + k * L0Config.PITCH;
+        if (!tiles.hasFloor(tx, tz, y0)) return generateFloor(level, tx, tz, k, base, pos, random);
+        int lx = pos.getX() - tx * TILE, lz = pos.getZ() - tz * TILE;
+        Direction best = null;
+        int bestDist = Integer.MAX_VALUE;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            int nx = tx + d.getStepX(), nz = tz + d.getStepZ();
+            Integer nb = tiles.floorY(nx, nz);
+            if (nb != null && (!tiles.isV2(nx, nz) || tiles.hasFloor(nx, nz, y0))) continue;
+            int dist = switch (d) {
+                case EAST -> TILE - lx;
+                case WEST -> lx;
+                case SOUTH -> TILE - lz;
+                default -> lz;
+            };
+            if (dist < bestDist) { bestDist = dist; best = d; }
+        }
+        if (best == null) return null;
+        Layout n = generateFloor(level, tx + best.getStepX(), tz + best.getStepZ(), k, base, null, random);
+        if (n != null) {
+            n.extended = true;
+            n.extendedToward = best;
+        }
+        return n;
+    }
+
+    /** Builds floor {@code k} of section (tx, tz) the new way (if it isn't already), with a spot kept clear at {@code spawnAt} if given. */
+    public static Layout generateFloor(ServerLevel level, int tx, int tz, int k, int baseHint, BlockPos spawnAt, RandomSource random) {
+        BackroomsTiles tiles = BackroomsTiles.get(level);
+        Integer base = tiles.floorY(tx, tz);
+        if (base == null) {
+            base = baseHint;
+            tiles.add(tx, tz, base);
+            tiles.markV2(tx, tz);
+        } else if (!tiles.isV2(tx, tz)) return null;                          // an old section: left as it was
+        int y0 = base + k * L0Config.PITCH;
+        if (tiles.hasFloor(tx, tz, y0) || y0 + L0Config.PITCH >= level.getMaxY()) return null;
+        Layout L = new Layout();
+        L.v2 = true;
+        L.tileX = tx;
+        L.tileZ = tz;
+        L.origin = new BlockPos(tx * TILE, y0, tz * TILE);
+        L.theme = themeAt(level.getSeed(), tx * TILE + SIZE / 2, tz * TILE + SIZE / 2);
+        int sx = -1, sz = -1;
+        if (spawnAt != null) {
+            sx = Math.max(3, Math.min(SIZE - 4, spawnAt.getX() - tx * TILE));
+            sz = Math.max(3, Math.min(SIZE - 4, spawnAt.getZ() - tz * TILE));
+        }
+        net.lal.backrooms.level0.L0Planner.plan(L, level.getSeed(), tx, tz, k, sx, sz);
+        if (sx > 0) L.spawn = L.origin.offset(sx, 1, sz);
+        for (Direction d : Direction.Plane.HORIZONTAL)
+            if (tiles.hasFloor(tx + d.getStepX(), tz + d.getStepZ(), y0)) {
+                L.boundaryOpenings += stitch(level, L, d, random);
+                L.connected.add(d);
+            }
+        place(level, L);
+        tiles.addFloor(tx, tz, y0);
+        if (k == 0) {
+            boolean basement = !Level0Basement.never && (Level0Basement.force || random.nextFloat() < Level0Basement.CHANCE) && Level0Basement.fits(level, L);
+            boolean level1 = !basement && !Level0Basement.never && (Level0Basement.forceLevel1 || random.nextFloat() < Level0Basement.LEVEL1_CHANCE)
+                    && Level0Basement.fits(level, L);
+            if (basement) L.basement = Level0Basement.build(level, L, random);
+            if (level1) L.level1Door = Level0Basement.buildLevel1Stair(level, L, random);
+        }
+        lastGenerated = L;
+        return L;
+    }
+
     /**
      * Prepares the boundary shared with an existing neighbour in direction {@code d}:
      * keeps the wall at least as tall as the neighbour built it, and opens doorways
@@ -294,11 +405,30 @@ public final class BackroomsGenerator {
             L.airTop[x][z] = 0;
         }
 
+        int made = 0;
+        if (L.v2) {                                                           // the new generator: the doorways both sides planned for
+            int side = d == Direction.WEST ? 0 : d == Direction.EAST ? 1 : d == Direction.NORTH ? 2 : 3;
+            long seed = level.getSeed();
+            for (int pc : net.lal.backrooms.level0.L0Tower.ports(seed, L.tileX, L.tileZ, side, L.floorIndex)) {
+                boolean any = false;
+                for (int q = pc - 1; q <= pc + 1; q++) {
+                    int xi = alongZ ? inside : q, zi = alongZ ? q : inside;
+                    int xo = alongZ ? outside : q, zo = alongZ ? q : outside;
+                    int theirs = 0;
+                    while (theirs < 6 && level.getBlockState(o.offset(xo, theirs + 1, zo)).isAir()) theirs++;
+                    int h = Math.min(3, Math.min(theirs, L.airTop[xi][zi]));
+                    if (h < 2) continue;
+                    int x = alongZ ? line : q, z = alongZ ? q : line;
+                    L.airTop[x][z] = h;
+                    any = true;
+                }
+                if (any) made++;
+            }
+        }
         // 2. doorways: per cell along the boundary, where both sides are open
         List<Integer> order = new ArrayList<>();
         for (int c = 0; c < CELLS; c++) order.add(c);
         java.util.Collections.shuffle(order, new java.util.Random(r.nextLong()));
-        int made = 0;
         for (int c : order) {
             if (made >= MIN_BOUNDARY_OPENINGS && r.nextFloat() > 0.3f) continue;
             int[] air = new int[5];
@@ -499,20 +629,37 @@ public final class BackroomsGenerator {
         int flags = Block.UPDATE_CLIENTS;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 
+        BlockState[] floors = {carpet, BackroomsMod.MILL_CONCRETE.defaultBlockState(), BackroomsMod.POTHOLES_ASPHALT.defaultBlockState(),
+                BackroomsMod.POTHOLES_ASPHALT_LINE.defaultBlockState()};
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++) {
                 int c = L.ceil[x][z], a = L.airTop[x][z];
-                set(level, p.set(L.origin.getX() + x, L.origin.getY(), L.origin.getZ() + z), carpet, flags);
+                set(level, p.set(L.origin.getX() + x, L.origin.getY(), L.origin.getZ() + z), L.noFloor[x][z] ? air : floors[L.floorMat[x][z]], flags);
                 for (int dy = 1; dy <= c; dy++)
                     set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z),
                             dy <= a ? air : (dy == 1 ? boards : dy == c ? crowns : papers)[L.paperAt(x, z)], flags);   // baseboard at the floor, crown molding at the ceiling
-                BlockState top = L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;
+                if (L.noCeil[x][z]) {                                         // open to the floor above: nothing between
+                    for (int dy = c + 1; dy < L0Config.PITCH; dy++) set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z), air, flags);
+                    continue;
+                }
+                BlockState top = L.light[x][z] == 3 ? air : L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;   // 3: a missing tile
                 set(level, p.set(L.origin.getX() + x, L.origin.getY() + c + 1, L.origin.getZ() + z), top, flags);
+                if (L.v2) {                                                   // round a hole up through the floors, the gap between them walled in
+                    boolean byHole = false;
+                    for (Direction d : Direction.Plane.HORIZONTAL) {
+                        int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                        if (nx >= 0 && nz >= 0 && nx < SIZE && nz < SIZE && L.noCeil[nx][nz]) byHole = true;
+                    }
+                    if (byHole || L.light[x][z] == 3)
+                        for (int dy = c + 2; dy < L0Config.PITCH; dy++)
+                            set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z), L.light[x][z] == 3 && !byHole ? air : ceiling, flags);
+                }
             }
 
         // where a ceiling drops next to a higher one (round an atrium's high middle), wall up the step between them
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++) {
+                if (L.noCeil[x][z]) continue;
                 int c = L.ceil[x][z], top = c;
                 for (Direction d : Direction.Plane.HORIZONTAL) {
                     int nx = x + d.getStepX(), nz = z + d.getStepZ();
@@ -532,6 +679,10 @@ public final class BackroomsGenerator {
                 case K_BOX -> BackroomsMod.SUPPLY_BOX.defaultBlockState().setValue(SupplyBoxBlock.FACING, Direction.values()[e[4]]);
                 case K_SHELVING -> BackroomsMod.STEEL_SHELVING.defaultBlockState().setValue(net.lal.backrooms.mill.SteelShelvingBlock.FACING, Direction.values()[e[4]])
                         .setValue(net.lal.backrooms.mill.SteelShelvingBlock.PART, e[5]).setValue(net.lal.backrooms.mill.SteelShelvingBlock.LOAD, e[6]);
+                case K_CAP -> net.lal.backrooms.level0.L0Blocks.PARTITION_CAP.defaultBlockState();
+                case K_PROP -> BackroomsMod.LEVEL0_PROPS.get(e[5] % BackroomsMod.LEVEL0_PROPS.size()).defaultBlockState().setValue(PropBlock.FACING, Direction.values()[e[4]])
+                        .setValue(PropBlock.STYLE, PropBlock.Style.values()[e[6] % PropBlock.Style.values().length]);
+                case K_BLOCK -> extraBlock(e);
                 default -> air;
             };
             set(level, p.set(L.origin.getX() + e[0], L.origin.getY() + e[1], L.origin.getZ() + e[2]), s, flags);
@@ -550,6 +701,18 @@ public final class BackroomsGenerator {
         placeOutlets(level, L, flags);
         placeProps(level, L, flags);
         if (forceOddDoor || new java.util.Random(L.origin.asLong() ^ System.nanoTime()).nextInt(ODD_DOOR_RARITY) == 0) placeOddDoor(level, L, flags);
+    }
+
+    /** The new generator's odd blocks (K_BLOCK extras): {x, dy, z, K_BLOCK, facing, which}. */
+    private static BlockState extraBlock(int[] e) {
+        Direction f = Direction.values()[e[4]];
+        return switch (e[5]) {
+            case net.lal.backrooms.level0.L0Modules.B_STOP -> net.lal.backrooms.level94.Level94Blocks.STOP_SIGN.defaultBlockState().setValue(net.lal.backrooms.level94.DecorBlock.FACING, f);
+            case net.lal.backrooms.level0.L0Modules.B_GARAGE -> net.lal.backrooms.level0.L0Blocks.GARAGE_DOOR.defaultBlockState().setValue(net.lal.backrooms.level94.DecorBlock.FACING, f);
+            case net.lal.backrooms.level0.L0Modules.B_FENCE -> net.lal.backrooms.level94.Level94Blocks.PICKET_FENCE.defaultBlockState();
+            case net.lal.backrooms.level0.L0Modules.B_LAB -> net.lal.backrooms.rdd.RddResearch.LAB_BENCH.defaultBlockState().setValue(net.lal.backrooms.level94.DecorBlock.FACING, f);
+            default -> Blocks.AIR.defaultBlockState();
+        };
     }
 
     /** About one section in this many has the odd door to Level 94 somewhere on a wall. */

@@ -1,0 +1,565 @@
+package net.lal.backrooms.level0;
+
+import static net.lal.backrooms.BackroomsGenerator.K_BLOCK;
+import static net.lal.backrooms.BackroomsGenerator.K_BOX;
+import static net.lal.backrooms.BackroomsGenerator.K_CAP;
+import static net.lal.backrooms.BackroomsGenerator.K_CARPET;
+import static net.lal.backrooms.BackroomsGenerator.K_PROP;
+import static net.lal.backrooms.BackroomsGenerator.K_SHELVING;
+import static net.lal.backrooms.BackroomsGenerator.K_STAIRS;
+import static net.lal.backrooms.BackroomsGenerator.K_WALL;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+import net.lal.backrooms.ArchBlock;
+import net.lal.backrooms.level0.L0Planner.Ctx;
+import net.lal.backrooms.level0.L0Planner.Kind;
+import net.lal.backrooms.level0.L0Planner.Zone;
+import net.minecraft.core.Direction;
+
+/**
+ * The kinds of space Level 0 is built from, each laying out one zone (see {@link L0Planner}). Each has its own
+ * randomised sizes and variations:
+ * <ul>
+ * <li><b>offices</b>: rectangular rooms of every size off one another, doorways, square columns in the big
+ * ones, half-height partition walls with a wooden cap, the odd supply closet;</li>
+ * <li><b>large open rooms</b>: wide halls, higher ceilings, square columns in a grid, rows of lights, now and
+ * then a partial wall standing alone, or a stop sign that stops nothing;</li>
+ * <li><b>corridors</b>: long straight halls of different widths crossing in L's, T's and fours, branches and
+ * dead ends (on the bottom floor, sometimes with holes in the floor: the pitfalls);</li>
+ * <li><b>unusual spaces</b>: storage and maintenance rooms (concrete, shelving, boxes, dim), a heap of
+ * furniture in an empty hall, a floor of square holes, a colonnade of arched windows, an abandoned
+ * laboratory, and (rarely) an indoor street of garage doors;</li>
+ * <li>and through it all, the section's <b>tall spaces</b> (atriums with balconies; open halls and shafts you
+ * can fall down) and <b>stairwells</b>.</li>
+ * </ul>
+ */
+public final class L0Modules {
+    private L0Modules() {}
+
+    /** Wallpapers the kinds favour (indices into BackroomsMod.WALLPAPERS): mostly the classic one. */
+    private static int paper(Random r, Kind k) {
+        int roll = r.nextInt(100);
+        if (roll < 55) return 0;
+        int[] pool = switch (k) {
+            case OFFICE -> new int[]{1, 4, 5, 7, 8};
+            case OPEN -> new int[]{1, 4, 7, 8};
+            case CORRIDORS -> new int[]{3, 6, 9, 2};
+            default -> new int[]{9, 2, 3, 6};
+        };
+        return pool[r.nextInt(pool.length)];
+    }
+
+    public static void fill(Ctx c, Zone z) {
+        Random r = c.r;
+        z.paper = paper(r, z.kind);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = z.paper;
+        switch (z.kind) {
+            case OFFICE -> office(c, z);
+            case OPEN -> open(c, z);
+            case CORRIDORS -> corridors(c, z);
+            default -> unusual(c, z);
+        }
+    }
+
+    // ------------------------------------------------------------------ offices
+
+    private static void office(Ctx c, Zone z) {
+        int h = c.r.nextInt(6) == 0 ? 3 : 4;
+        z.height = h;
+        List<int[]> rooms = new ArrayList<>();
+        rooms(c, z.x0, z.z0, z.x1, z.z1, 6 + c.r.nextInt(5), 14 + c.r.nextInt(14), rooms, 0);
+        for (int[] rm : rooms) {
+            int rh = c.r.nextInt(8) == 0 ? Math.min(6, h + 1) : h;
+            for (int x = rm[0] + 1; x < rm[2]; x++)
+                for (int q = rm[1] + 1; q < rm[3]; q++) if (c.mine(z, x, q)) c.open(x, q, rh);
+            for (int x = rm[0]; x <= rm[2]; x++) for (int q = rm[1]; q <= rm[3]; q++) if ((x == rm[0] || x == rm[2] || q == rm[1] || q == rm[3]) && c.mine(z, x, q)) c.wall(x, q, rh);
+            int w = rm[2] - rm[0], d = rm[3] - rm[1];
+            lightGrid(c, z, rm[0] + 1, rm[1] + 1, rm[2] - 1, rm[3] - 1, 4, 5, c.r.nextInt(9) == 0);
+            if (w >= 14 && d >= 14 && c.r.nextInt(2) == 0) columns(c, z, rm[0] + 1, rm[1] + 1, rm[2] - 1, rm[3] - 1, 7 + c.r.nextInt(3), 2, rh);
+            if (w >= 9 && d >= 7 && c.r.nextInt(6) == 0) partition(c, z, rm);
+            if (w <= 8 && d <= 8 && c.r.nextInt(5) == 0) closet(c, z, rm);
+        }
+        // the rooms open onto one another
+        for (int[] a : rooms)
+            for (int[] b : rooms) if (a != b) roomDoor(c, z, a, b, h);
+    }
+
+    /** Splits a rectangle into rooms between minS and maxS across (sharing their walls). */
+    private static void rooms(Ctx c, int x0, int z0, int x1, int z1, int minS, int maxS, List<int[]> out, int depth) {
+        int w = x1 - x0, d = z1 - z0;
+        if ((w <= maxS && d <= maxS && (depth > 0 && c.r.nextInt(3) != 0 || w <= minS * 2 || d <= minS * 2)) || depth > 12) {
+            out.add(new int[]{x0, z0, x1, z1});
+            return;
+        }
+        boolean alongX = w >= d;
+        int span = alongX ? w : d;
+        if (span < 2 * minS) {
+            out.add(new int[]{x0, z0, x1, z1});
+            return;
+        }
+        int at = minS + c.r.nextInt(span - 2 * minS + 1);
+        if (alongX) {
+            rooms(c, x0, z0, x0 + at, z1, minS, maxS, out, depth + 1);
+            rooms(c, x0 + at, z0, x1, z1, minS, maxS, out, depth + 1);
+        } else {
+            rooms(c, x0, z0, x1, z0 + at, minS, maxS, out, depth + 1);
+            rooms(c, x0, z0 + at, x1, z1, minS, maxS, out, depth + 1);
+        }
+    }
+
+    private static void roomDoor(Ctx c, Zone z, int[] a, int[] b, int h) {
+        if (a[2] == b[0] && a[1] < b[3] && b[1] < a[3]) {
+            int from = Math.max(a[1], b[1]) + 1, to = Math.min(a[3], b[3]) - 1;
+            if (to - from < 1) return;
+            int p = from + c.r.nextInt(to - from + 1), wd = c.r.nextInt(5) == 0 ? 2 : 1;
+            if (c.r.nextInt(7) == 0) { p = from; wd = to - from + 1; }                  // now and then, no wall at all
+            for (int q = p; q < p + wd && q <= to; q++) if (c.mine(z, a[2], q)) c.door(a[2], q, wd > 2 ? h : 3);
+        } else if (a[3] == b[1] && a[0] < b[2] && b[0] < a[2]) {
+            int from = Math.max(a[0], b[0]) + 1, to = Math.min(a[2], b[2]) - 1;
+            if (to - from < 1) return;
+            int p = from + c.r.nextInt(to - from + 1), wd = c.r.nextInt(5) == 0 ? 2 : 1;
+            if (c.r.nextInt(7) == 0) { p = from; wd = to - from + 1; }
+            for (int x = p; x < p + wd && x <= to; x++) if (c.mine(z, x, a[3])) c.door(x, a[3], wd > 2 ? h : 3);
+        }
+    }
+
+    private static void lightGrid(Ctx c, Zone z, int x0, int z0, int x1, int z1, int sx, int sz, boolean dim) {
+        int ox = c.r.nextInt(sx), oz = c.r.nextInt(sz);
+        for (int x = x0; x <= x1; x++)
+            for (int q = z0; q <= z1; q++)
+                if (Math.floorMod(x - x0 - ox, sx) == 0 && Math.floorMod(q - z0 - oz, sz) == 0 && c.mine(z, x, q) && c.L.airTop[x][q] > 0) {
+                    int k = dim ? (c.r.nextInt(3) == 0 ? 2 : 0) : (c.r.nextInt(14) == 0 ? 2 : c.r.nextInt(40) == 0 ? 3 : 1);
+                    c.light(x, q, k);
+                    if (k == 1 && c.r.nextInt(3) != 0 && x + 1 <= x1 && c.mine(z, x + 1, q)) c.light(x + 1, q, 1);   // two-panel fixtures
+                }
+    }
+
+    /** Square columns in a grid, size s, every `step`. */
+    private static void columns(Ctx c, Zone z, int x0, int z0, int x1, int z1, int step, int s, int h) {
+        int ox = x0 + step / 2 + c.r.nextInt(3), oz = z0 + step / 2 + c.r.nextInt(3);
+        for (int x = ox; x + s - 1 < x1 - 1; x += step)
+            for (int q = oz; q + s - 1 < z1 - 1; q += step)
+                for (int i = 0; i < s; i++) for (int j = 0; j < s; j++) if (c.mine(z, x + i, q + j)) {
+                    c.wall(x + i, q + j, Math.max(h, c.L.ceil[x + i][q + j]));
+                    c.L.light[x + i][q + j] = 0;
+                }
+    }
+
+    /** A half-height partition wall with a wooden cap, part way across a room (like a reception counter). */
+    private static void partition(Ctx c, Zone z, int[] rm) {
+        boolean alongX = c.r.nextBoolean();
+        int len = (alongX ? rm[2] - rm[0] : rm[3] - rm[1]) - 3 - c.r.nextInt(4);
+        int at = alongX ? rm[1] + 2 + c.r.nextInt(Math.max(1, rm[3] - rm[1] - 4)) : rm[0] + 2 + c.r.nextInt(Math.max(1, rm[2] - rm[0] - 4));
+        int start = (alongX ? rm[0] : rm[1]) + 1;
+        for (int i = 0; i < len; i++) {
+            int x = alongX ? start + i : at, q = alongX ? at : start + i;
+            if (!c.mine(z, x, q) || c.L.airTop[x][q] < 3) continue;
+            c.extra(x, 1, q, K_WALL, 0);
+            c.extra(x, 2, q, K_WALL, 0);
+            c.extra(x, 3, q, K_CAP, 0);
+        }
+    }
+
+    /** A supply closet: boxes against the walls. */
+    private static void closet(Ctx c, Zone z, int[] rm) {
+        int n = 1 + c.r.nextInt(3);
+        for (int i = 0; i < n; i++) {
+            int x = rm[0] + 1 + c.r.nextInt(Math.max(1, rm[2] - rm[0] - 1)), q = c.r.nextBoolean() ? rm[1] + 1 : rm[3] - 1;
+            if (c.mine(z, x, q) && c.L.airTop[x][q] >= 2) {
+                c.extra(x, 1, q, K_BOX, Direction.Plane.HORIZONTAL.getRandomDirection(net.minecraft.util.RandomSource.create(c.r.nextLong())).ordinal());
+                c.L.supplyBoxes++;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ large open rooms
+
+    private static void open(Ctx c, Zone z) {
+        int h = 5 + c.r.nextInt(2);
+        z.height = h;
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if ((x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) && c.mine(z, x, q)) c.wall(x, q, h);
+        boolean bright = c.r.nextInt(8) == 0;                                       // a great lit ceiling
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, bright ? 2 : 3 + c.r.nextInt(2), bright ? 2 : 4, false);
+        int s = c.r.nextInt(3) == 0 ? 3 : 2;
+        columns(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 8 + c.r.nextInt(6), s, h);
+        // a few freestanding wall pieces, full or half height
+        int pieces = c.r.nextInt(4);
+        for (int i = 0; i < pieces; i++) {
+            boolean alongX = c.r.nextBoolean(), half = c.r.nextBoolean();
+            int len = 4 + c.r.nextInt(8);
+            int x0 = z.x0 + 3 + c.r.nextInt(Math.max(1, z.w() - 6)), q0 = z.z0 + 3 + c.r.nextInt(Math.max(1, z.d() - 6));
+            for (int j = 0; j < len; j++) {
+                int x = alongX ? x0 + j : x0, q = alongX ? q0 : q0 + j;
+                if (!c.mine(z, x, q) || x >= z.x1 - 1 || q >= z.z1 - 1 || c.L.airTop[x][q] < h) continue;
+                if (half) {
+                    c.extra(x, 1, q, K_WALL, 0);
+                    c.extra(x, 2, q, K_WALL, 0);
+                    c.extra(x, 3, q, K_CAP, 0);
+                } else c.wall(x, q, h);
+            }
+        }
+        if (c.r.nextInt(7) == 0) {                                                   // a stop sign, out in the middle of nowhere
+            int x = (z.x0 + z.x1) / 2 + c.r.nextInt(5) - 2, q = (z.z0 + z.z1) / 2 + c.r.nextInt(5) - 2;
+            if (c.mine(z, x, q) && c.L.airTop[x][q] >= 3) c.L.extras.add(new int[]{x, 1, q, K_BLOCK, c.r.nextInt(4) + 2, B_STOP, 0});
+        }
+    }
+
+    // ------------------------------------------------------------------ corridors
+
+    private static void corridors(Ctx c, Zone z) {
+        boolean pits = c.k == 0 && c.r.nextInt(7) == 0;                               // the pitfalls: wide, dim, holes in the floor
+        z.variant = pits ? "pitfalls" : "corridors";
+        int h = pits ? 4 : 3 + c.r.nextInt(2);
+        z.height = h;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q)) c.wall(x, q, h);
+        // a few long halls each way, of different widths, broken here and there (dead ends, L's and T's)
+        int nx = 1 + c.r.nextInt(3), nz = 1 + c.r.nextInt(3);
+        for (int i = 0; i < nx + nz; i++) {
+            boolean alongX = i < nx;
+            int wdt = pits ? 4 + c.r.nextInt(2) : 2 + c.r.nextInt(c.r.nextInt(3) == 0 ? 4 : 2);
+            int span = alongX ? z.d() : z.w();
+            if (span < wdt + 4) continue;
+            int at = (alongX ? z.z0 : z.x0) + 2 + c.r.nextInt(span - wdt - 3);
+            int len = alongX ? z.w() : z.d();
+            int a = 1, b = len - 1;
+            if (c.r.nextInt(3) == 0) a += c.r.nextInt(len / 3);
+            if (c.r.nextInt(3) == 0) b -= c.r.nextInt(len / 3);
+            for (int s = a; s < b; s++)
+                for (int t = 0; t < wdt; t++) {
+                    int x = alongX ? z.x0 + s : at + t, q = alongX ? at + t : z.z0 + s;
+                    if (c.mine(z, x, q) && x > z.x0 && q > z.z0 && x < z.x1 && q < z.z1) c.open(x, q, h);
+                }
+            // lights down the middle
+            int step = 4 + c.r.nextInt(3);
+            for (int s = a + 1; s < b; s += step) {
+                int x = alongX ? z.x0 + s : at + wdt / 2, q = alongX ? at + wdt / 2 : z.z0 + s;
+                if (c.mine(z, x, q) && c.L.airTop[x][q] > 0) c.light(x, q, pits ? (c.r.nextInt(3) == 0 ? 2 : 0) : (c.r.nextInt(12) == 0 ? 2 : 1));
+            }
+            // a few branches off it, some going nowhere
+            int branches = c.r.nextInt(4);
+            for (int j = 0; j < branches; j++) {
+                int s0 = a + c.r.nextInt(Math.max(1, b - a)), blen = 4 + c.r.nextInt(14), dir = c.r.nextBoolean() ? 1 : -1;
+                for (int u = 0; u < blen; u++)
+                    for (int t = 0; t < 2; t++) {
+                        int x = alongX ? z.x0 + s0 + t : at + (dir > 0 ? wdt + u : -1 - u), q = alongX ? at + (dir > 0 ? wdt + u : -1 - u) : z.z0 + s0 + t;
+                        if (c.mine(z, x, q) && x > z.x0 && q > z.z0 && x < z.x1 && q < z.z1) c.open(x, q, h);
+                    }
+            }
+        }
+        if (pits)
+            for (int x = z.x0 + 2; x < z.x1 - 2; x++)
+                for (int q = z.z0 + 2; q < z.z1 - 2; q++)
+                    if (c.mine(z, x, q) && c.L.airTop[x][q] >= 2 && Math.floorMod(x * 7 + q * 13, 23) == 0)
+                        for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.pit[x + i][q + j] = true;
+    }
+
+    // ------------------------------------------------------------------ the unusual
+
+    private static void unusual(Ctx c, Zone z) {
+        L0Config cfg = L0Config.get();
+        int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet});
+        switch (pick) {
+            case 0 -> storage(c, z);
+            case 1 -> pile(c, z);
+            case 2 -> holes(c, z);
+            case 3 -> colonnade(c, z);
+            case 4 -> laboratory(c, z);
+            default -> garage(c, z);
+        }
+    }
+
+    /** Storage and maintenance: small concrete rooms, shelving, boxes, dim and flickering. */
+    private static void storage(Ctx c, Zone z) {
+        z.variant = "storage";
+        int h = 4;
+        z.height = h;
+        List<int[]> rooms = new ArrayList<>();
+        rooms(c, z.x0, z.z0, z.x1, z.z1, 5, 10, rooms, 0);
+        for (int[] rm : rooms) {
+            for (int x = rm[0] + 1; x < rm[2]; x++) for (int q = rm[1] + 1; q < rm[3]; q++) if (c.mine(z, x, q)) {
+                c.open(x, q, h);
+                c.L.floorMat[x][q] = 1;
+            }
+            for (int x = rm[0]; x <= rm[2]; x++) for (int q = rm[1]; q <= rm[3]; q++) if ((x == rm[0] || x == rm[2] || q == rm[1] || q == rm[3]) && c.mine(z, x, q)) c.wall(x, q, h);
+            lightGrid(c, z, rm[0] + 1, rm[1] + 1, rm[2] - 1, rm[3] - 1, 5, 5, c.r.nextInt(2) == 0);
+            // shelving along a wall, boxes about
+            if (rm[2] - rm[0] >= 6 && c.r.nextInt(2) == 0)
+                for (int x = rm[0] + 2; x < rm[2] - 1; x++) if (c.mine(z, x, rm[1] + 1) && c.L.airTop[x][rm[1] + 1] >= 3) {
+                    c.L.extras.add(new int[]{x, 1, rm[1] + 1, K_SHELVING, Direction.SOUTH.ordinal(), 0, c.r.nextInt(3)});
+                    c.L.extras.add(new int[]{x, 2, rm[1] + 1, K_SHELVING, Direction.SOUTH.ordinal(), 1, c.r.nextInt(3)});
+                }
+            if (c.r.nextInt(3) == 0) closet(c, z, rm);
+        }
+        for (int[] a : rooms) for (int[] b : rooms) if (a != b) roomDoor(c, z, a, b, h);
+    }
+
+    /** A heap of furniture in the middle of an empty hall. */
+    private static void pile(Ctx c, Zone z) {
+        z.variant = "furniture_pile";
+        open(c, z);
+        int cx = (z.x0 + z.x1) / 2, cz = (z.z0 + z.z1) / 2;
+        for (int i = 0; i < 26; i++) {
+            int x = cx + c.r.nextInt(7) - 3, q = cz + c.r.nextInt(7) - 3;
+            if (!c.mine(z, x, q) || c.L.airTop[x][q] < 4) continue;
+            int dy = 1 + (int) Math.floor(Math.max(0, 3 - Math.hypot(x - cx, q - cz)) * c.r.nextDouble() * 1.2);
+            c.L.extras.add(new int[]{x, dy, q, K_PROP, c.r.nextInt(4) + 2, c.r.nextInt(6), c.r.nextInt(3)});
+            for (int y = 1; y < dy; y++) c.L.extras.add(new int[]{x, y, q, K_PROP, c.r.nextInt(4) + 2, c.r.nextInt(6), 0});
+        }
+    }
+
+    /** A floor full of square holes, in rows (you can see down into the dark between floors). */
+    private static void holes(Ctx c, Zone z) {
+        z.variant = "sunken_holes";
+        open(c, z);
+        int step = 5 + c.r.nextInt(2);
+        for (int x = z.x0 + 3; x < z.x1 - 3; x += step)
+            for (int q = z.z0 + 3; q < z.z1 - 3; q += step)
+                for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.pit[x + i][q + j] = c.k == 0;
+        if (c.k > 0)
+            for (int x = z.x0 + 3; x < z.x1 - 3; x += step)
+                for (int q = z.z0 + 3; q < z.z1 - 3; q += step)
+                    for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.noFloor[x + i][q + j] = true;
+    }
+
+    /** A long room with a wall of arched windows down one side, onto the room beside it. */
+    private static void colonnade(Ctx c, Zone z) {
+        z.variant = "colonnade";
+        int h = 5;
+        z.height = h;
+        boolean alongX = z.w() >= z.d();
+        int mid = alongX ? (z.z0 + z.z1) / 2 : (z.x0 + z.x1) / 2;
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if ((x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) && c.mine(z, x, q)) c.wall(x, q, h);
+        int len = alongX ? z.w() : z.d();
+        for (int s = 1; s < len; s++) {
+            int x = alongX ? z.x0 + s : mid, q = alongX ? mid : z.z0 + s;
+            if (!c.mine(z, x, q)) continue;
+            if (s % 3 == 0) {                                                         // the piers
+                c.wall(x, q, h);
+                continue;
+            }
+            // a window two wide: a sill two high, open above it, a round arch over the top, wall above that
+            boolean first = s % 3 == 1;
+            c.extra(x, 1, q, K_WALL, 0);
+            c.extra(x, 2, q, K_WALL, 0);
+            c.extra(x, 5, q, K_WALL, 0);
+            Direction toward = alongX ? (first ? Direction.EAST : Direction.WEST) : (first ? Direction.SOUTH : Direction.NORTH);
+            c.L.arches.add(new int[]{x, 4, q, ArchBlock.Shape.CORNER.ordinal(), toward.ordinal()});
+        }
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 4, 5, false);
+    }
+
+    /** An abandoned laboratory: benches, a terminal, papers left about (the first research into the rifts). */
+    private static void laboratory(Ctx c, Zone z) {
+        z.variant = "laboratory";
+        storage(c, z);
+        z.variant = "laboratory";
+        int cx = (z.x0 + z.x1) / 2, cz = (z.z0 + z.z1) / 2;
+        for (int t = 0; t < 200; t++) {                                              // one room in it is the lab
+            int x = cx + c.r.nextInt(21) - 10, q = cz + c.r.nextInt(21) - 10;
+            if (c.mine(z, x, q) && c.L.airTop[x][q] >= 3 && c.mine(z, x + 1, q) && c.L.airTop[x + 1][q] >= 3) {
+                c.L.extras.add(new int[]{x, 1, q, K_BLOCK, Direction.SOUTH.ordinal(), B_LAB, 0});
+                c.L.labs++;
+                return;
+            }
+        }
+    }
+
+    /** An indoor street: a long road between two rows of garage doors, fences between them, a high bright ceiling. */
+    private static void garage(Ctx c, Zone z) {
+        z.variant = "garage_street";
+        int h = 6;
+        z.height = h;
+        boolean alongX = z.w() >= z.d();
+        int mid = alongX ? (z.z0 + z.z1) / 2 : (z.x0 + z.x1) / 2;
+        int len = alongX ? z.w() : z.d();
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q)) c.wall(x, q, h);
+        for (int s = 1; s < len; s++)
+            for (int t = -5; t <= 5; t++) {
+                int x = alongX ? z.x0 + s : mid + t, q = alongX ? mid + t : z.z0 + s;
+                if (!c.mine(z, x, q)) continue;
+                if (Math.abs(t) == 5) {                                               // the garages' fronts: doors, with fences between
+                    c.wall(x, q, h);
+                    continue;
+                }
+                c.open(x, q, h);
+                c.L.floorMat[x][q] = Math.abs(t) <= 3 ? (t == 0 && s % 4 < 2 ? 3 : 2) : 1;     // the road, its centre line, the pavements
+                if (Math.abs(t) == 4) {
+                    Direction face = alongX ? (t > 0 ? Direction.NORTH : Direction.SOUTH) : (t > 0 ? Direction.WEST : Direction.EAST);
+                    if (s % 6 >= 1 && s % 6 <= 3) {
+                        if (s % 6 == 2) c.L.extras.add(new int[]{x + (alongX ? 0 : (t > 0 ? 1 : -1)), 1, q + (alongX ? (t > 0 ? 1 : -1) : 0), K_BLOCK, face.ordinal(), B_GARAGE, 0});
+                    } else if (s % 6 == 4) c.L.extras.add(new int[]{x, 1, q, K_BLOCK, face.ordinal(), B_FENCE, 0});
+                }
+                if (t == 0 && s % 3 == 0) c.light(x, q, 1);
+                if (Math.abs(t) == 3 && s % 3 == 0) c.light(x, q, 1);
+            }
+    }
+
+    // ------------------------------------------------------------------ tall spaces and stairwells
+
+    /** An atrium (or an open hall or shaft) through this floor. */
+    public static void tall(Ctx c, L0Tower.Tall t) {
+        int k = c.k, h = 6;
+        boolean bottom = k == t.floor(), top = k == t.floor() + t.floors() - 1;
+        int paper = 0;
+        for (int x = t.x0(); x <= t.x1(); x++)
+            for (int z = t.z0(); z <= t.z1(); z++) {
+                c.owner[x][z] = -1;
+                c.L.paper[x][z] = paper;
+                c.L.light[x][z] = 0;
+                c.L.pit[x][z] = false;
+                c.L.floorMat[x][z] = 0;
+                final int fx = x, fz = z;
+                c.L.extras.removeIf(e -> e[0] == fx && e[2] == fz);
+                boolean edge = x == t.x0() || x == t.x1() || z == t.z0() || z == t.z1();
+                if (edge) {
+                    c.wall(x, z, h);
+                    c.L.ceil[x][z] = h;
+                    continue;
+                }
+                c.open(x, z, h);
+                boolean voidHere = t.voidAt(x, z, k), voidAbove = t.voidAt(x, z, k + 1);
+                if (voidHere) {
+                    c.L.noFloor[x][z] = true;
+                    c.fixed[x][z] = true;
+                }
+                if (voidAbove && !top) c.L.noCeil[x][z] = true;
+                // the balcony's railing, where the floor ends
+                if (!voidHere && !bottom) {
+                    boolean rail = false;
+                    for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) rail |= t.voidAt(x + d[0], z + d[1], k);
+                    if (rail) {
+                        c.extra(x, 1, z, K_WALL, 0);
+                        c.extra(x, 2, z, K_CAP, 0);
+                    }
+                }
+                // lights: round the balconies, and the whole of the top ceiling over the void
+                if (top && voidHere && Math.floorMod(x + z, 2) == 0) c.light(x, z, 1);
+                else if (!voidAbove && !voidHere && Math.floorMod(x, 4) == 1 && Math.floorMod(z, 4) == 1) c.light(x, z, 1);
+                else if (bottom && voidAbove && Math.floorMod(x, 6) == 2 && Math.floorMod(z, 6) == 2) c.L.light[x][z] = 0;
+            }
+        // square columns round the void, all the way up
+        int r = t.balconies() ? t.ring() : 0;
+        for (int x = t.x0() + r + 1; x <= t.x1() - r - 1; x += 8)
+            for (int z : new int[]{t.z0() + r + 1, t.z1() - r - 2})
+                for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) pillar(c, x + i, z + j, h);
+        for (int z = t.z0() + r + 1; z <= t.z1() - r - 1; z += 8)
+            for (int x : new int[]{t.x0() + r + 1, t.x1() - r - 2})
+                for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) pillar(c, x + i, z + j, h);
+        // ways in: a few wide openings on each side
+        for (int side = 0; side < 4; side++) {
+            int n = 2;
+            for (int i = 0; i < n; i++) {
+                boolean vertical = side < 2;
+                int line = side == 0 ? t.x0() : side == 1 ? t.x1() : side == 2 ? t.z0() : t.z1();
+                int from = (vertical ? t.z0() : t.x0()) + 3, to = (vertical ? t.z1() : t.x1()) - 6;
+                if (to <= from) continue;
+                int p = from + c.r.nextInt(to - from);
+                for (int q = p; q < p + 3; q++) {
+                    int x = vertical ? line : q, z = vertical ? q : line;
+                    c.door(x, z, 3);
+                }
+            }
+        }
+        for (int x = t.x0() + 1; x < t.x1(); x++) for (int z = t.z0() + 1; z < t.z1(); z++) if (!c.L.noFloor[x][z] && c.L.airTop[x][z] >= 2) { c.seeds.add(new int[]{x, z}); return; }
+    }
+
+    private static void pillar(Ctx c, int x, int z, int h) {
+        if (!c.in(x, z)) return;
+        c.L.noFloor[x][z] = false;
+        c.L.noCeil[x][z] = false;
+        c.wall(x, z, h);
+        c.fixed[x][z] = true;
+        c.L.light[x][z] = 0;
+    }
+
+    /** A stairwell up from this floor: an enclosure, a landing, seven steps, and the next floor's landing over the end. */
+    public static void stairUp(Ctx c, L0Tower.Stair s) {
+        int h = 4;
+        Direction up = upOf(s);
+        for (int a = -1; a <= 11; a++)
+            for (int b = -1; b <= 3; b++) {
+                int[] p = s.at(a, b);
+                int x = p[0], z = p[1];
+                if (!c.in(x, z)) continue;
+                c.owner[x][z] = -1;
+                c.fixed[x][z] = true;
+                c.L.paper[x][z] = 0;
+                c.L.light[x][z] = 0;
+                c.L.pit[x][z] = false;
+                c.L.floorMat[x][z] = 0;
+                final int fx = x, fz = z;
+                c.L.extras.removeIf(e -> e[0] == fx && e[2] == fz);
+                boolean wall = b == -1 || b == 3 || a == 11 || (a == -1 && (b == 0 || b == 2));
+                if (wall) {
+                    c.wall(x, z, h);
+                    continue;
+                }
+                if (a >= 9) {                                                         // under the top landing: solid
+                    c.wall(x, z, h);
+                    continue;
+                }
+                c.open(x, z, h);
+                if (a >= 2) {
+                    int step = a - 1;                                                 // 1..7
+                    c.L.noCeil[x][z] = true;
+                    for (int y = 1; y < step; y++) c.L.extras.add(new int[]{x, y, z, K_CARPET, 0});
+                    c.L.extras.add(new int[]{x, step, z, K_STAIRS, up.ordinal()});
+                } else if (a == 0 && b == 1) c.light(x, z, 1);
+            }
+        int[] foot = s.at(-1, 1);
+        if (c.in(foot[0], foot[1])) c.seeds.add(foot);
+        int[] before = s.at(-2, 1);
+        if (c.in(before[0], before[1]) && !c.fixed[before[0]][before[1]]) c.open(before[0], before[1], Math.max(3, c.L.ceil[before[0]][before[1]]));
+        if (c.in(before[0], before[1])) c.seeds.add(before);
+    }
+
+    /** The top of a stairwell from the floor below: a hole over the steps with a railing round it, and the landing. */
+    public static void stairArrival(Ctx c, L0Tower.Stair s) {
+        int h = 4;
+        for (int a = -1; a <= 11; a++)
+            for (int b = -1; b <= 3; b++) {
+                int[] p = s.at(a, b);
+                int x = p[0], z = p[1];
+                if (!c.in(x, z)) continue;
+                c.owner[x][z] = -1;
+                c.fixed[x][z] = true;
+                c.L.paper[x][z] = 0;
+                c.L.pit[x][z] = false;
+                c.L.floorMat[x][z] = 0;
+                final int fx = x, fz = z;
+                c.L.extras.removeIf(e -> e[0] == fx && e[2] == fz);
+                c.open(x, z, Math.max(h, Math.min(6, c.L.ceil[x][z])));
+                boolean hole = a >= 2 && a <= 8 && b >= 0 && b <= 2;
+                if (hole) {
+                    c.L.noFloor[x][z] = true;
+                    c.L.light[x][z] = 0;
+                } else if (a >= 1 && a <= 8 && (b == -1 || b == 3) || a == 1 && b >= 0 && b <= 2) {   // a railing round the hole
+                    c.extra(x, 1, z, K_WALL, 0);
+                    c.extra(x, 2, z, K_CAP, 0);
+                }
+                else if (a == 10 && b == 1) c.light(x, z, 1);
+                if (a == 9 && b >= 0 && b <= 2) c.L.extras.add(new int[]{x, 0, z, K_STAIRS, upOf(s).ordinal()});   // the last step, in the landing
+            }
+        int[] land = s.at(10, 1);
+        if (c.in(land[0], land[1])) c.seeds.add(land);
+        int[] beyond = s.at(12, 1);
+        if (c.in(beyond[0], beyond[1]) && !c.fixed[beyond[0]][beyond[1]]) c.open(beyond[0], beyond[1], Math.max(3, c.L.ceil[beyond[0]][beyond[1]]));
+    }
+
+    static Direction upOf(L0Tower.Stair s) {
+        return switch (s.dir()) {
+            case 0 -> Direction.EAST;
+            case 1 -> Direction.SOUTH;
+            case 2 -> Direction.WEST;
+            default -> Direction.NORTH;
+        };
+    }
+
+    /** Blocks the modules put in by index (K_BLOCK extras): a stop sign, a garage door, a picket fence, the lab terminal. */
+    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3;
+}

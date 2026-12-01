@@ -59,14 +59,23 @@ public final class Level0Dimension {
 
     /** Somewhere to stand in a built section: on its floor (any of its floors), with headroom. */
     public static BlockPos openSpot(ServerLevel L0, int tx, int tz, RandomSource r) {
+        return openSpot(L0, tx, tz, 0, r);
+    }
+
+    /** Somewhere to stand on floor k of a section (new-style sections; old ones have just the one), built first if need be. */
+    public static BlockPos openSpot(ServerLevel L0, int tx, int tz, int k, RandomSource r) {
         BackroomsTiles tiles = BackroomsTiles.get(L0);
         Integer floor = tiles.floorY(tx, tz);
+        if (floor != null && tiles.isV2(tx, tz)) {
+            floor += k * net.lal.backrooms.level0.L0Config.PITCH;
+            if (!tiles.hasFloor(tx, tz, floor)) BackroomsGenerator.generateFloor(L0, tx, tz, k, tiles.floorY(tx, tz), null, r);
+        }
         int y = floor == null ? 64 : floor + 1;
         for (int t = 0; t < 400; t++) {
             int x = tx * BackroomsGenerator.TILE + 3 + r.nextInt(BackroomsGenerator.TILE - 6), z = tz * BackroomsGenerator.TILE + 3 + r.nextInt(BackroomsGenerator.TILE - 6);
             BlockPos p = new BlockPos(x, y, z);
             L0.getChunk(p);
-            if (L0.getBlockState(p).isAir() && L0.getBlockState(p.above()).isAir() && L0.getBlockState(p.below()).is(BackroomsMod.LEVEL0_CARPET)) return p;
+            if (L0.getBlockState(p).isAir() && L0.getBlockState(p.above()).isAir() && L0.getBlockState(p.below()).isFaceSturdy(L0, p.below(), net.minecraft.core.Direction.UP)) return p;
         }
         return new BlockPos(tx * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2, y, tz * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2);
     }
@@ -86,7 +95,10 @@ public final class Level0Dimension {
         return openSpot(L0, tx, tz, r);
     }
 
-    /** Once a tick: build the next section along for anyone nearing the edge of what's built. */
+    /**
+     * Once in a while: build what's about to be needed. In a new-style section, the floor you're on and the ones
+     * just above and below; and, near an edge, the section next door on your floor. (Old sections: as before.)
+     */
     public static void tick(MinecraftServer server) {
         if (paused) return;
         ServerLevel L0 = level(server);
@@ -98,8 +110,33 @@ public final class Level0Dimension {
             if (p.isSpectator()) continue;
             int tx = Math.floorDiv(p.getBlockX(), BackroomsGenerator.TILE), tz = Math.floorDiv(p.getBlockZ(), BackroomsGenerator.TILE);
             Integer f = tiles.floorY(tx, tz);
-            if (f == null || Math.abs(p.getY() - f) > BackroomsGenerator.TALL + 2) continue;        // not on this section's main floor
+            if (f == null) continue;
             int lx = p.getBlockX() - tx * BackroomsGenerator.TILE, lz = p.getBlockZ() - tz * BackroomsGenerator.TILE;
+            if (tiles.isV2(tx, tz)) {
+                if (p.getY() < f - 2 || p.getY() > f + net.lal.backrooms.level0.L0Config.FLOORS * net.lal.backrooms.level0.L0Config.PITCH) continue;
+                int k = BackroomsGenerator.floorOf(f, p.getY());
+                for (int dk : new int[]{0, 1, -1}) {                             // your floor, then the ones above and below
+                    int kk = k + dk;
+                    if (kk < 0 || kk >= net.lal.backrooms.level0.L0Config.FLOORS || tiles.hasFloor(tx, tz, f + kk * net.lal.backrooms.level0.L0Config.PITCH)) continue;
+                    BackroomsGenerator.generateFloor(L0, tx, tz, kk, f, null, L0.getRandom());
+                    lastAny = now;
+                    return;
+                }
+                int y0 = f + k * net.lal.backrooms.level0.L0Config.PITCH;
+                int[][] sides = {{-1, 0, lx < REACH ? 1 : 0}, {1, 0, lx > BackroomsGenerator.TILE - REACH ? 1 : 0}, {0, -1, lz < REACH ? 1 : 0}, {0, 1, lz > BackroomsGenerator.TILE - REACH ? 1 : 0}};
+                for (int[] sd : sides) {
+                    if (sd[2] == 0) continue;
+                    int nx = tx + sd[0], nz = tz + sd[1];
+                    Integer nb = tiles.floorY(nx, nz);
+                    if (nb != null && (!tiles.isV2(nx, nz) || tiles.hasFloor(nx, nz, y0))) continue;
+                    BackroomsGenerator.generateFloor(L0, nx, nz, k, f, null, L0.getRandom());
+                    lastAny = now;
+                    lastBuilt.put(p.getUUID(), now);
+                    return;
+                }
+                continue;
+            }
+            if (Math.abs(p.getY() - f) > BackroomsGenerator.TALL + 2) continue;        // not on this old section's main floor
             boolean near = (lx < REACH && !tiles.has(tx - 1, tz)) || (lx > BackroomsGenerator.TILE - REACH && !tiles.has(tx + 1, tz))
                     || (lz < REACH && !tiles.has(tx, tz - 1)) || (lz > BackroomsGenerator.TILE - REACH && !tiles.has(tx, tz + 1));
             if (!near) continue;

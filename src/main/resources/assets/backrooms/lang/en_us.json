@@ -747,5 +747,8 @@
  "subtitles.backrooms.intercom.old_home_not_yet_built": "The intercom plays: Old Home Not Yet Built",
  "subtitles.backrooms.intercom.still_life": "The intercom plays: Still Life",
  "subtitles.backrooms.intercom.chime": "The intercom chimes",
- "block.backrooms.pr_vault": "Tunnel Vault"
+ "block.backrooms.pr_vault": "Tunnel Vault",
+ "block.backrooms.level0_partition_cap": "Partition Cap",
+ "block.backrooms.level0_garage_door": "Garage Door",
+ "block.backrooms.rdd_lab_bench": "Laboratory Bench"
 }
