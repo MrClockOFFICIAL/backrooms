@@ -39,6 +39,7 @@ goes up by 0.01 (Beta 1.0, Beta 1.01, ...); fixes to an update add a third numbe
 - [Blocks](#blocks)
 - [Ambience](#ambience)
 - [Building and testing](#building-and-testing)
+- [Credits](#credits)
 - [Changelog](#changelog)
 
 ## The levels
@@ -1395,6 +1396,10 @@ new (connectivity over many plans, every kind of space, floors, stairwells), the
 poolrooms, the Fisher Mill and its basements, the Potholes and their storms, Motion, the Parking Lot, camps, rifts, the
 intercom, the Reality Displacement Device (recipes, research, building, 1:12 travel both ways, malfunctions) and The
 Collective. Screenshots go to `build/run/clientGameTest/screenshots/`.
+
+## Credits
+
+Special thanks to 6Bit Calvin, Lank, Kalcifer, Lemon, Kia, JK, Jake, AderSeek, Faye, And Claude.
 
 ## Changelog
 
