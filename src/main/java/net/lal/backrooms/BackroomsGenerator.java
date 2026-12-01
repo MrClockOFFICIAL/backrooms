@@ -157,6 +157,8 @@ public final class BackroomsGenerator {
         public boolean v2;
         /** Abandoned laboratories on this floor. */
         public int labs;
+        /** No pitfalls on this floor (it's to have a basement or a stairwell to Level 1 under it). */
+        public boolean noPits;
         /** The new generator's zones: {x0, z0, x1, z1, kind ordinal}, and what each one turned out as (its module variant). */
         public final List<int[]> zones = new ArrayList<>();
         public final List<String> zoneVariants = new ArrayList<>();
@@ -367,6 +369,13 @@ public final class BackroomsGenerator {
             sx = Math.max(3, Math.min(SIZE - 4, spawnAt.getX() - tx * TILE));
             sz = Math.max(3, Math.min(SIZE - 4, spawnAt.getZ() - tz * TILE));
         }
+        // the bottom floor: decide first whether there's a basement or a stairwell down to Level 1 (then it has no pitfalls)
+        boolean basement = false, level1 = false;
+        if (k == 0) {
+            basement = !Level0Basement.never && (Level0Basement.force || random.nextFloat() < Level0Basement.CHANCE);
+            level1 = !basement && !Level0Basement.never && (Level0Basement.forceLevel1 || random.nextFloat() < Level0Basement.LEVEL1_CHANCE);
+            L.noPits = basement || level1;
+        }
         net.lal.backrooms.level0.L0Planner.plan(L, level.getSeed(), tx, tz, k, sx, sz);
         if (sx > 0) L.spawn = L.origin.offset(sx, 1, sz);
         for (Direction d : Direction.Plane.HORIZONTAL)
@@ -383,11 +392,8 @@ public final class BackroomsGenerator {
                 for (int j = t.floor(); j < t.floor() + t.floors(); j++)
                     if (j != k) generateFloor(level, tx, tz, j, base, null, random);
         if (k == 0) {
-            boolean basement = !Level0Basement.never && (Level0Basement.force || random.nextFloat() < Level0Basement.CHANCE) && Level0Basement.fits(level, L);
-            boolean level1 = !basement && !Level0Basement.never && (Level0Basement.forceLevel1 || random.nextFloat() < Level0Basement.LEVEL1_CHANCE)
-                    && Level0Basement.fits(level, L);
-            if (basement) L.basement = Level0Basement.build(level, L, random);
-            if (level1) L.level1Door = Level0Basement.buildLevel1Stair(level, L, random);
+            if (basement && Level0Basement.fits(level, L)) L.basement = Level0Basement.build(level, L, random);
+            if (level1 && Level0Basement.fits(level, L)) L.level1Door = Level0Basement.buildLevel1Stair(level, L, random);
         }
         lastGenerated = L;
         return L;

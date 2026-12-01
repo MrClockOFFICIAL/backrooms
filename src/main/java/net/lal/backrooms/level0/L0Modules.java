@@ -211,7 +211,7 @@ public final class L0Modules {
     // ------------------------------------------------------------------ corridors
 
     private static void corridors(Ctx c, Zone z) {
-        boolean pits = c.k == 0 && c.r.nextInt(7) == 0;                               // the pitfalls: wide, dim, holes in the floor
+        boolean pits = c.k == 0 && c.r.nextInt(7) == 0 && !c.L.noPits;                               // the pitfalls: wide, dim, holes in the floor
         z.variant = pits ? "pitfalls" : "corridors";
         int h = pits ? 4 : 3 + c.r.nextInt(2);
         z.height = h;
@@ -318,7 +318,7 @@ public final class L0Modules {
         int step = 5 + c.r.nextInt(2);
         for (int x = z.x0 + 3; x < z.x1 - 3; x += step)
             for (int q = z.z0 + 3; q < z.z1 - 3; q += step)
-                for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.pit[x + i][q + j] = c.k == 0;
+                for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.pit[x + i][q + j] = c.k == 0 && !c.L.noPits;
         if (c.k > 0)
             for (int x = z.x0 + 3; x < z.x1 - 3; x += step)
                 for (int q = z.z0 + 3; q < z.z1 - 3; q += step)

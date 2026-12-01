@@ -154,7 +154,10 @@ public final class Level0Basement {
             for (int q = -1; q <= 2; q++) {
                 int x = x0 + dir.getStepX() * k + side.getStepX() * q, z = z0 + dir.getStepZ() * k + side.getStepZ() * q;
                 if (x < 3 || z < 3 || x >= S - 3 || z >= S - 3) return false;
-                if (L.airTop[x][z] != BackroomsGenerator.NORMAL || L.ceil[x][z] != BackroomsGenerator.NORMAL || L.pit[x][z]) return false;
+                // a plain open stretch: the old sections' standard height, or (the new ones) anything at least 3 high with no partial wall
+                boolean ok = L.v2 ? L.airTop[x][z] >= 3 && L.airTop[x][z] == L.ceil[x][z] && !L.noFloor[x][z] && !L.noCeil[x][z]
+                        : L.airTop[x][z] == BackroomsGenerator.NORMAL && L.ceil[x][z] == BackroomsGenerator.NORMAL;
+                if (!ok || L.pit[x][z]) return false;
             }
         return true;
     }
