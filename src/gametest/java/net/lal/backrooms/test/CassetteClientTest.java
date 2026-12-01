@@ -286,7 +286,7 @@ public class CassetteClientTest implements FabricClientGameTest {
         try (TapeStream t = new TapeStream(in, ext, mode, 0, 1, heavy)) {
             long frames = 0;
             int ch = t.getFormat().getChannels();
-            for (int i = 0; i < 2000; i++) {
+            for (int i = 0; i < 40000; i++) {
                 var b = t.read(8192);
                 if (b.remaining() == 0) break;
                 frames += b.remaining() / (2 * ch);
