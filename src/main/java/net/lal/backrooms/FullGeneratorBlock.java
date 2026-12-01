@@ -17,9 +17,9 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * Full Backrooms Generator: right-click it and it builds 5 x 5 sections of the backrooms
- * (1000 x 1000 blocks) around it, all joined up, and rolls what's in each one: 95 in 100 are
- * plain Level 0, 3 in 100 have the poolrooms opening up beneath them, and 2 in 100 have the
- * Fisher Mill, through a crawl hole in a wall. You're put in the middle one.
+ * (1000 x 1000 blocks) around it, all joined up, and rolls what's in each one: 97 in 100 are
+ * plain Level 0 and 3 in 100 have the poolrooms opening up beneath them (crawl holes into the
+ * Fisher Mill come with Level 0 itself). You're put in the middle one.
  */
 public class FullGeneratorBlock extends Block {
     public enum Kind { LEVEL0, POOLROOMS, FISHER_MILL }
@@ -36,10 +36,10 @@ public class FullGeneratorBlock extends Block {
         super(props);
     }
 
-    /** 95% Level 0, 3% the poolrooms, 2% the Fisher Mill. */
+    /** 97% Level 0, 3% the poolrooms. */
     public static Kind roll(RandomSource r) {
         int t = r.nextInt(100);
-        return t < 95 ? Kind.LEVEL0 : t < 98 ? Kind.POOLROOMS : Kind.FISHER_MILL;
+        return t < 97 ? Kind.LEVEL0 : Kind.POOLROOMS;          // Fisher Mills come from Level 0's own crawl holes now
     }
 
     @Override

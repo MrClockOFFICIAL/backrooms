@@ -58,6 +58,14 @@ public final class MillPortal {
      */
     public static FisherMillGenerator.Mill open(ServerLevel level, BlockPos wall, Direction toward, RandomSource r) {
         int paper = CrawlHoleBlock.paperOf(level, wall, toward);
+        FisherMillGenerator.Mill m = build(level, wall, toward, r);
+        if (m == null) return null;
+        level.setBlock(wall, BackroomsMod.CRAWL_HOLE.defaultBlockState().setValue(CrawlHoleBlock.FACING, toward).setValue(CrawlHoleBlock.PAPER, paper), Block.UPDATE_ALL);
+        return m;
+    }
+
+    /** Builds a new Fisher Mill for the crawl hole at {@code wall} and links the two; null if there's no room. */
+    static FisherMillGenerator.Mill build(ServerLevel level, BlockPos wall, Direction toward, RandomSource r) {
         ServerLevel mills = millLevel(level.getServer());
         FisherMillGenerator.Mill m;
         if (inPlace || mills == null || level == mills) {
@@ -70,7 +78,6 @@ public final class MillPortal {
             if (m == null) return null;
             links.add(level.dimension(), wall, toward, m.innerHole(), m.sewerGrate());
         }
-        level.setBlock(wall, BackroomsMod.CRAWL_HOLE.defaultBlockState().setValue(CrawlHoleBlock.FACING, toward).setValue(CrawlHoleBlock.PAPER, paper), Block.UPDATE_ALL);
         return m;
     }
 
@@ -79,6 +86,11 @@ public final class MillPortal {
         Links links = Links.get(level.getServer());
         MinecraftServer server = level.getServer();
         int i = links.outer(level.dimension(), hole);
+        if (i < 0 && level.dimension() != BackroomsDims.MILL && level.getBlockState(hole).is(BackroomsMod.CRAWL_HOLE)) {
+            // a crawl hole Level 0 was built with: its mill is only built the first time someone crawls in
+            if (build(level, hole, level.getBlockState(hole).getValue(CrawlHoleBlock.FACING), level.getRandom()) == null) return false;
+            i = links.outer(level.dimension(), hole);
+        }
         ServerLevel to;
         BlockPos at;
         Direction face;

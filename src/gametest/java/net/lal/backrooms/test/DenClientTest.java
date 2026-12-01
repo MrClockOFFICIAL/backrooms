@@ -700,13 +700,13 @@ public class DenClientTest implements FabricClientGameTest {
             hud(ctx, true);
             server.runOnServer(s -> crawler.discard());
 
-            // ---- the Full Backrooms Generator: 95 / 3 / 2
+            // ---- the Full Backrooms Generator: 97 / 3 (Fisher Mills come from Level 0's own crawl holes now)
             int[] kinds = new int[3];
             RandomSource rr = RandomSource.create(42);
             for (int k = 0; k < 100000; k++) kinds[FullGeneratorBlock.roll(rr).ordinal()]++;
             System.out.printf(Locale.ROOT, "[den-test] full generator rolls: Level 0 %.2f%%, poolrooms %.2f%%, Fisher Mill %.2f%%%n",
                     kinds[0] / 1000.0, kinds[1] / 1000.0, kinds[2] / 1000.0);
-            check(Math.abs(kinds[0] - 95000) < 600 && Math.abs(kinds[1] - 3000) < 350 && Math.abs(kinds[2] - 2000) < 300, "the odds are off");
+            check(Math.abs(kinds[0] - 97000) < 600 && Math.abs(kinds[1] - 3000) < 350 && kinds[2] == 0, "the odds are off");
             // one Level 0 section, for photos of her babies out under the lights
             BlockPos at0 = new BlockPos(9000, 0, 9000);
             tp(ctx, server, at0.getX() + 0.5, 1, at0.getZ() + 0.5, 0, 0);

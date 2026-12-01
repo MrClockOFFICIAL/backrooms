@@ -191,6 +191,8 @@ public final class BackroomsGenerator {
         public BlockPos oddDoor;
         /** Where the flickering wallpaper is, if this section has some. */
         public BlockPos flicker;
+        /** A crawl hole into a Fisher Mill, if this section has one. */
+        public BlockPos crawlHole;
         /** How many intercom speakers it got. */
         public int speakers;
         /** How many pieces of stray furniture were left about. */
@@ -823,12 +825,34 @@ public final class BackroomsGenerator {
             }
         L.speakers = Intercoms.place(level, L.origin, SIZE, y, r, flags);   // the PA: about ten speakers to a section
         if (r.nextInt(FLICKER_RARITY) == 0) L.flicker = Noclip.place(level, L.origin, SIZE, y, r, flags);
+        if (r.nextInt(CRAWL_RARITY) == 0) L.crawlHole = placeCrawlHole(level, L.origin, SIZE, y, r, flags);
         if (r.nextInt(CAMP_RARITY) == 0)
             for (int t = 0; t < 900; t++) {                                     // a proper camp if there's room anywhere; a lean-to if not
                 p.set(L.origin.getX() + 6 + r.nextInt(SIZE - 12), y, L.origin.getZ() + 6 + r.nextInt(SIZE - 12));
                 if (L.spawn != null && L.spawn.distManhattan(p) < 12) continue;
                 if (open(level, p) && net.lal.backrooms.camp.Camps.tryBuild(level, p.immutable(), rs, flags, t >= 700) != null) break;
             }
+    }
+
+    /** One section in this many has a crawl hole low in a wall, into a Fisher Mill (built the first time someone crawls in). */
+    public static int CRAWL_RARITY = 20;
+
+    /** A crawl hole where a wall meets the carpet, with open floor in front of it. Returns where, or null. */
+    public static BlockPos placeCrawlHole(ServerLevel level, BlockPos origin, int size, int floorY, java.util.Random r, int flags) {
+        for (int t = 0; t < 400; t++) {
+            BlockPos q = new BlockPos(origin.getX() + 2 + r.nextInt(size - 4), floorY, origin.getZ() + 2 + r.nextInt(size - 4));
+            if (BackroomsMod.BASEBOARDS.indexOf(level.getBlockState(q).getBlock()) < 0 || BackroomsMod.WALLPAPERS.indexOf(level.getBlockState(q.above()).getBlock()) < 0) continue;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos f = q.relative(d);
+                if (level.getBlockState(f).isAir() && level.getBlockState(f.above()).isAir() && level.getBlockState(f.below()).is(BackroomsMod.LEVEL0_CARPET)) {
+                    int paper = net.lal.backrooms.mill.CrawlHoleBlock.paperOf(level, q, d);
+                    level.setBlock(q, BackroomsMod.CRAWL_HOLE.defaultBlockState().setValue(net.lal.backrooms.mill.CrawlHoleBlock.FACING, d)
+                            .setValue(net.lal.backrooms.mill.CrawlHoleBlock.PAPER, paper), flags);
+                    return q;
+                }
+            }
+        }
+        return null;
     }
 
     /** One section in this many has a patch of flickering wallpaper (a way through to the Parking Lot). */
