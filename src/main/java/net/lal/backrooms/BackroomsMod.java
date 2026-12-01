@@ -552,9 +552,38 @@ public final class BackroomsMod implements ModInitializer {
             output.accept(BacteriaEntities.BACTERIA_SPAWN_EGG);
         });
 
-        ResourceKey<CreativeModeTab> buildingBlocks =
-                ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("building_blocks"));
-        CreativeModeTabEvents.modifyOutputEvent(buildingBlocks).register(output -> {
+        // the Backrooms tab: everything the mod adds, in order, then every other backrooms block not listed by hand
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, "backrooms"),
+                net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
+                        .title(net.minecraft.network.chat.Component.translatable("itemGroup.backrooms"))
+                        .icon(() -> new net.minecraft.world.item.ItemStack(WALLPAPERS.get(0)))
+                        .displayItems((params, out) -> {
+                            TabList output = new TabList();
+                            fillTab(output);
+                            for (Block b : BuiltInRegistries.BLOCK)
+                                if (BuiltInRegistries.BLOCK.getKey(b).getNamespace().equals(MOD_ID)) output.accept(b.asItem());
+                            for (var st : output.stacks) out.accept(st);
+                        }).build());
+        aliasOldFisherMillIds();
+    }
+
+    /** Collects the Backrooms tab's stacks, each once, skipping blocks with no item. */
+    public static final class TabList {
+        public final java.util.List<net.minecraft.world.item.ItemStack> stacks = new java.util.ArrayList<>();
+
+        public void accept(net.minecraft.world.level.ItemLike item) {
+            if (item.asItem() != net.minecraft.world.item.Items.AIR) accept(new net.minecraft.world.item.ItemStack(item));
+        }
+
+        public void accept(net.minecraft.world.item.ItemStack st) {
+            if (st.isEmpty()) return;
+            for (var o : stacks) if (net.minecraft.world.item.ItemStack.isSameItemSameComponents(o, st)) return;
+            stacks.add(st);
+        }
+    }
+
+    private static void fillTab(TabList output) {
+        {
             for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
             for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
             for (Block b : net.lal.backrooms.level0.L0Blocks.ALL) output.accept(b.asItem());
@@ -596,8 +625,7 @@ public final class BackroomsMod implements ModInitializer {
             output.accept(Intercoms.SPEAKER.asItem());
             for (Block b : net.lal.backrooms.camp.CampGear.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.camp.CampItems.ALL) output.accept(it);
-        });
-        aliasOldFisherMillIds();
+        }
     }
 
     /** Before Beta 1.0 the Fisher Mill's blocks and items were mill_*: worlds saved with those ids load them under the new names. */

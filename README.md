@@ -12,7 +12,7 @@ build/libs/linusisthebestfr-backrooms-mod-beta-1.0.jar   <- put in .minecraft/mo
 ```
 
 Requires Fabric Loader 0.20 or newer, Fabric API (built against `0.166.2+26.3`) and Java 25. Only keep the newest jar in
-your mods folder. Everything the mod adds is in the **Building Blocks** creative tab (creatures in Spawn Eggs).
+your mods folder. Everything the mod adds is in its own **Backrooms** creative tab (Momo and the Bacteria in Spawn Eggs too).
 
 **Versions.** The first builds, called *Backrooms Wallpaper* (every jar was `backrooms-wallpaper-1.0.0.jar`), are the
 **indev** (numbered here Indev 0.01 ... Indev 0.16). From the rename up to 1.15.02 is the **alpha** (Alpha 1.0 ... Alpha
