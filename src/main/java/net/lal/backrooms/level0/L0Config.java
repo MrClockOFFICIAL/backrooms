@@ -1,0 +1,61 @@
+package net.lal.backrooms.level0;
+
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
+import net.fabricmc.loader.api.FabricLoader;
+import net.lal.backrooms.BackroomsMod;
+
+/**
+ * Level 0's architecture, adjustable: the weights of each kind of space (config/backrooms_level0.json),
+ * and the building's shape. The weights are relative; they don't need to add to 100.
+ */
+public final class L0Config {
+    /** Traditional yellow offices, large open rooms, corridors, atriums and multi-floor spaces, unusual spaces. */
+    public double office = 40, open = 20, corridors = 20, atriums = 10, unusual = 10;
+    /** Of the unusual share, how often each kind turns up (relative). The garage street is meant to be about 0.5-1% of all spaces. */
+    public double storage = 30, furniturePile = 15, sunkenHoles = 15, colonnade = 15, laboratory = 15, garageStreet = 7;
+    /** How much a kind is held back next to a zone of the same kind (1 = not at all, 0 = never side by side). */
+    public double repeatDamping = 0.35;
+    /** Zones are split from the section until they're this size (blocks, before randomness). */
+    public int zoneMin = 26, zoneMax = 84;
+
+    /** Floors stacked in each section, and the height of one (floor to floor). */
+    public static final int FLOORS = 12, PITCH = 8;
+
+    private static L0Config INSTANCE;
+
+    public static L0Config get() {
+        if (INSTANCE == null) INSTANCE = load();
+        return INSTANCE;
+    }
+
+    private static L0Config load() {
+        Gson g = new GsonBuilder().setPrettyPrinting().create();
+        Path p = FabricLoader.getInstance().getConfigDir().resolve("backrooms_level0.json");
+        try {
+            if (Files.exists(p)) try (Reader r = Files.newBufferedReader(p)) {
+                L0Config c = g.fromJson(r, L0Config.class);
+                if (c != null) return c;
+            }
+            L0Config c = new L0Config();
+            Files.createDirectories(p.getParent());
+            try (Writer w = Files.newBufferedWriter(p)) {
+                g.toJson(c, w);
+            }
+            return c;
+        } catch (Exception e) {
+            BackroomsMod.LOGGER.warn("Couldn't read {}; using the defaults", p, e);
+            return new L0Config();
+        }
+    }
+
+    public static void set(L0Config c) {
+        INSTANCE = c;
+    }
+}

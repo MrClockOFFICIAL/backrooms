@@ -506,6 +506,8 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.camp.CampSounds.init();
         Rifts.init();
         Intercoms.init();
+        net.lal.backrooms.level0.L0Blocks.init();
+        net.lal.backrooms.rdd.RddResearch.init();
         ServerTickEvents.END_SERVER_TICK.register(Intercoms::tick);
         Noclip.init();
         ServerTickEvents.END_SERVER_TICK.register(BackroomsReset::tick);
@@ -550,6 +552,8 @@ public final class BackroomsMod implements ModInitializer {
         CreativeModeTabEvents.modifyOutputEvent(buildingBlocks).register(output -> {
             for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
             for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
+            for (Block b : net.lal.backrooms.level0.L0Blocks.ALL) output.accept(b.asItem());
+            output.accept(net.lal.backrooms.rdd.RddResearch.LAB_BENCH.asItem());
             output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_MILK);
             output.accept(net.lal.backrooms.lights.Lights.FLASHLIGHT);
             output.accept(net.lal.backrooms.lights.Lights.BATTERY);

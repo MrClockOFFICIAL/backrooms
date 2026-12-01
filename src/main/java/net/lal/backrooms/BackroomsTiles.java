@@ -85,6 +85,26 @@ public class BackroomsTiles extends SavedData {
 
     /** Main sections only (the extra floors aren't counted). */
     public int count() {
-        return (int) floors.keySet().stream().filter(k -> !k.contains("@")).count();
+        return (int) floors.keySet().stream().filter(k -> !k.contains("@") && !k.contains("#")).count();
+    }
+
+    /** Built by the new generator (Beta 1.0): twelve floors, each built when someone comes near it. */
+    public boolean isV2(int tx, int tz) {
+        return floors.containsKey(key(tx, tz) + "#v2");
+    }
+
+    public void markV2(int tx, int tz) {
+        floors.put(key(tx, tz) + "#v2", 1);
+        setDirty();
+    }
+
+    /** Whether the floor at this height of the section has been built. */
+    public boolean hasFloor(int tx, int tz, int y) {
+        return floors.containsKey(layerKey(tx, tz, y)) || !isV2(tx, tz) && Integer.valueOf(y).equals(floorY(tx, tz));
+    }
+
+    public void addFloor(int tx, int tz, int y) {
+        floors.put(layerKey(tx, tz, y), y);
+        setDirty();
     }
 }

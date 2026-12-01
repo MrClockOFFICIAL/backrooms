@@ -1,0 +1,386 @@
+package net.lal.backrooms.level0;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+import net.lal.backrooms.BackroomsGenerator;
+import net.lal.backrooms.BackroomsGenerator.Layout;
+
+/**
+ * Plans one floor of one Level 0 section (the new generator, from Beta 1.0). The steps:
+ * <ol>
+ * <li>split the floor into zones of different sizes (a rough binary partition, so big blocks sit next to small);</li>
+ * <li>give each zone a kind of space by the configured weights ({@link L0Config}), holding back a kind next to
+ * the same kind, and pick its wallpaper and ceiling height;</li>
+ * <li>let each zone's module ({@link L0Modules}) lay out its rooms, halls, corridors or oddity;</li>
+ * <li>stamp the section's tall spaces and stairwells ({@link L0Tower}) through it;</li>
+ * <li>open doorways between neighbouring zones, and stubs toward the section's edge doorways;</li>
+ * <li>and finally make sure everything you can stand in is reachable: any pocket that isn't gets a passage
+ * knocked through to the rest.</li>
+ * </ol>
+ * Everything comes from the world's seed and the section's place and floor, so the same world builds the same.
+ */
+public final class L0Planner {
+    private L0Planner() {}
+
+    public static final int SIZE = BackroomsGenerator.SIZE;
+
+    public enum Kind { OFFICE, OPEN, CORRIDORS, ATRIUM, UNUSUAL }
+
+    /** A zone: the lines it's bounded by (shared with its neighbours), its kind, wallpaper and ceiling height. */
+    public static final class Zone {
+        public final int id, x0, z0, x1, z1;
+        public Kind kind;
+        public int paper, height;
+        public String variant = "";
+
+        Zone(int id, int x0, int z0, int x1, int z1) {
+            this.id = id;
+            this.x0 = x0;
+            this.z0 = z0;
+            this.x1 = x1;
+            this.z1 = z1;
+        }
+
+        public int w() {
+            return x1 - x0;
+        }
+
+        public int d() {
+            return z1 - z0;
+        }
+    }
+
+    /** Everything the modules work with. */
+    public static final class Ctx {
+        public final Layout L;
+        public final int k;
+        public final Random r;
+        public final L0Tower tower;
+        /** Which zone owns a column (-1 nobody: a stair or a tall space). */
+        public final int[][] owner = new int[SIZE][SIZE];
+        /** Columns the passage-knocking mustn't touch (voids, stairs). */
+        public final boolean[][] fixed = new boolean[SIZE][SIZE];
+        public final List<int[]> seeds = new ArrayList<>();
+        public final List<Zone> zones = new ArrayList<>();
+
+        Ctx(Layout L, int k, Random r, L0Tower tower) {
+            this.L = L;
+            this.k = k;
+            this.r = r;
+            this.tower = tower;
+        }
+
+        public boolean in(int x, int z) {
+            return x >= 1 && z >= 1 && x < SIZE - 1 && z < SIZE - 1;
+        }
+
+        /** Open from the floor to a ceiling this high. */
+        public void open(int x, int z, int h) {
+            if (!in(x, z)) return;
+            L.ceil[x][z] = h;
+            L.airTop[x][z] = h;
+        }
+
+        /** A wall this high (solid to the ceiling). */
+        public void wall(int x, int z, int h) {
+            if (x < 0 || z < 0 || x >= SIZE || z >= SIZE) return;
+            L.ceil[x][z] = Math.max(L.ceil[x][z], h);
+            L.airTop[x][z] = 0;
+        }
+
+        /** A doorway through a wall: open this high, wall above. */
+        public void door(int x, int z, int h) {
+            if (!in(x, z)) return;
+            L.airTop[x][z] = Math.min(h, L.ceil[x][z]);
+        }
+
+        public void light(int x, int z, int kind) {
+            if (in(x, z)) L.light[x][z] = kind;
+        }
+
+        public void extra(int x, int dy, int z, int kind, int face) {
+            if (in(x, z)) L.extras.add(new int[]{x, dy, z, kind, face});
+        }
+
+        public boolean mine(Zone zn, int x, int z) {
+            return in(x, z) && owner[x][z] == zn.id;
+        }
+
+        public boolean open(int x, int z) {
+            return in(x, z) && L.airTop[x][z] >= 2 && !L.noFloor[x][z] && !L.pit[x][z];
+        }
+    }
+
+    /** Test hooks: what the last plans were made of. */
+    public static final int[] KIND_COUNT = new int[Kind.values().length];
+    public static int passagesKnocked;
+
+    public static void plan(Layout L, long seed, int tx, int tz, int k, int spawnX, int spawnZ) {
+        L0Config cfg = L0Config.get();
+        L0Tower tower = L0Tower.cached(seed, tx, tz);
+        Random r = new Random(L0Tower.hash(seed, tx, tz, 500 + k));
+        Ctx c = new Ctx(L, k, r, tower);
+        L.floorIndex = k;
+        // 0. solid to start with
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                L.ceil[x][z] = 4;
+                L.airTop[x][z] = 0;
+                L.paper[x][z] = 0;
+                c.owner[x][z] = -1;
+            }
+        // 1. zones
+        split(c, 0, 0, SIZE - 1, SIZE - 1, cfg, 0);
+        // 2. their kinds: weighted, held back next to the same kind
+        for (Zone z : c.zones) {
+            double[] w = {cfg.office, cfg.open, cfg.corridors, 0, cfg.unusual};
+            for (Zone o : c.zones)
+                if (o != z && o.kind != null && touches(z, o)) w[o.kind.ordinal()] *= cfg.repeatDamping;
+            z.kind = Kind.values()[pick(r, w)];
+            KIND_COUNT[z.kind.ordinal()]++;
+            for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.owner[x][q] = z.id;
+        }
+        for (Zone z : c.zones) L0Modules.fill(c, z);
+        // 3. the tall spaces and stairwells through this floor
+        for (L0Tower.Tall t : tower.talls) if (t.covers(k)) {
+            KIND_COUNT[Kind.ATRIUM.ordinal()]++;
+            L0Modules.tall(c, t);
+        }
+        for (L0Tower.Stair s : tower.stairs) {
+            if (s.floor() == k) L0Modules.stairUp(c, s);
+            if (s.floor() + 1 == k) L0Modules.stairArrival(c, s);
+        }
+        // 4. doorways between zones, and toward the edge doorways
+        for (int i = 0; i < c.zones.size(); i++)
+            for (int j = i + 1; j < c.zones.size(); j++) connect(c, c.zones.get(i), c.zones.get(j));
+        for (int side = 0; side < 4; side++)
+            for (int p : L0Tower.ports(seed, tx, tz, side, k)) port(c, side, p);
+        if (spawnX > 0 && spawnZ > 0)
+            for (int x = spawnX - 1; x <= spawnX + 1; x++) for (int z = spawnZ - 1; z <= spawnZ + 1; z++) if (!c.fixed[x][z]) c.open(x, z, Math.max(3, L.ceil[x][z]));
+        if (spawnX > 0) c.seeds.add(new int[]{spawnX, spawnZ});
+        // 5. nobody shut in
+        connectAll(c);
+        // the edges stay walls (the neighbours open them when they're built)
+        for (int i = 0; i < SIZE; i++) {
+            c.wall(0, i, L.ceil[1][i]);
+            c.wall(SIZE - 1, i, L.ceil[SIZE - 2][i]);
+            c.wall(i, 0, L.ceil[i][1]);
+            c.wall(i, SIZE - 1, L.ceil[i][SIZE - 2]);
+        }
+        L.extras.removeIf(e -> e[1] >= 1 && e[3] == BackroomsGenerator.K_WALL && L.noFloor[e[0]][e[2]]);
+    }
+
+    static int pick(Random r, double[] w) {
+        double sum = 0;
+        for (double v : w) sum += v;
+        double x = r.nextDouble() * sum;
+        for (int i = 0; i < w.length; i++) {
+            x -= w[i];
+            if (x < 0 && w[i] > 0) return i;
+        }
+        for (int i = w.length - 1; i >= 0; i--) if (w[i] > 0) return i;
+        return 0;
+    }
+
+    /** Splits a rectangle (bounded by shared wall lines) until it's zone-sized, a bit randomly so sizes vary a lot. */
+    private static void split(Ctx c, int x0, int z0, int x1, int z1, L0Config cfg, int depth) {
+        int w = x1 - x0, d = z1 - z0;
+        int limit = cfg.zoneMin + c.r.nextInt(Math.max(1, cfg.zoneMax - cfg.zoneMin));
+        boolean big = Math.max(w, d) > limit;
+        if (!big || depth > 9 || (depth >= 2 && c.r.nextInt(9) == 0 && Math.min(w, d) > cfg.zoneMin)) {
+            c.zones.add(new Zone(c.zones.size(), x0, z0, x1, z1));
+            return;
+        }
+        boolean alongX = w > d ? c.r.nextInt(5) != 0 : c.r.nextInt(5) == 0;
+        if (alongX && w < 2 * cfg.zoneMin / 2 + 4) alongX = false;
+        if (!alongX && d < 2 * cfg.zoneMin / 2 + 4) alongX = true;
+        int span = alongX ? w : d, min = Math.max(10, cfg.zoneMin / 2);
+        if (span < 2 * min) {
+            c.zones.add(new Zone(c.zones.size(), x0, z0, x1, z1));
+            return;
+        }
+        int at = min + c.r.nextInt(span - 2 * min + 1);
+        if (alongX) {
+            split(c, x0, z0, x0 + at, z1, cfg, depth + 1);
+            split(c, x0 + at, z0, x1, z1, cfg, depth + 1);
+        } else {
+            split(c, x0, z0, x1, z0 + at, cfg, depth + 1);
+            split(c, x0, z0 + at, x1, z1, cfg, depth + 1);
+        }
+    }
+
+    static boolean touches(Zone a, Zone b) {
+        boolean xs = a.x0 <= b.x1 && b.x0 <= a.x1, zs = a.z0 <= b.z1 && b.z0 <= a.z1;
+        return xs && zs;
+    }
+
+    /** One to three doorways (or, now and then, a wide opening) on the wall two zones share, where both sides are open. */
+    private static void connect(Ctx c, Zone a, Zone b) {
+        int line;
+        boolean vertical;                                                     // the shared line runs along z (a vertical wall in plan)
+        int from, to;
+        if (a.x1 == b.x0 || b.x1 == a.x0) {
+            vertical = true;
+            line = a.x1 == b.x0 ? a.x1 : a.x0;
+            from = Math.max(a.z0, b.z0) + 1;
+            to = Math.min(a.z1, b.z1) - 1;
+        } else if (a.z1 == b.z0 || b.z1 == a.z0) {
+            vertical = false;
+            line = a.z1 == b.z0 ? a.z1 : a.z0;
+            from = Math.max(a.x0, b.x0) + 1;
+            to = Math.min(a.x1, b.x1) - 1;
+        } else return;
+        if (to - from < 4) return;
+        List<Integer> ok = new ArrayList<>();
+        for (int p = from; p <= to; p++) {
+            int x = vertical ? line : p, z = vertical ? p : line;
+            if (c.fixed[x][z]) continue;
+            boolean s1 = vertical ? c.open(x - 1, z) : c.open(x, z - 1), s2 = vertical ? c.open(x + 1, z) : c.open(x, z + 1);
+            if (s1 && s2) ok.add(p);
+        }
+        if (ok.isEmpty()) return;
+        int n = 1 + c.r.nextInt(3);
+        boolean wide = c.r.nextInt(6) == 0;
+        for (int i = 0; i < n; i++) {
+            int p = ok.get(c.r.nextInt(ok.size()));
+            int width = wide ? 3 + c.r.nextInt(5) : (c.r.nextInt(4) == 0 ? 2 : 1);
+            for (int q = p; q < p + width && q <= to; q++) {
+                int x = vertical ? line : q, z = vertical ? q : line;
+                if (c.fixed[x][z]) continue;
+                int h = wide ? c.L.ceil[x][z] : (c.r.nextInt(4) == 0 ? 2 : 3);
+                c.L.ceil[x][z] = Math.max(c.L.ceil[x][z], Math.min(c.L.ceil[vertical ? x - 1 : x][vertical ? z : z - 1], c.L.ceil[vertical ? x + 1 : x][vertical ? z : z + 1]));
+                c.door(x, z, Math.max(2, h));
+            }
+        }
+    }
+
+    /** An edge doorway: the cells just inside it opened, and a short stub in. */
+    private static void port(Ctx c, int side, int p) {
+        for (int depth = 1; depth <= 7; depth++)
+            for (int q = p - 1; q <= p + 1; q++) {
+                int x = side == 0 ? depth : side == 1 ? SIZE - 1 - depth : q;
+                int z = side == 2 ? depth : side == 3 ? SIZE - 1 - depth : q;
+                if (!c.in(x, z) || c.fixed[x][z]) continue;
+                if (c.L.airTop[x][z] < 3) c.open(x, z, Math.max(3, c.L.ceil[x][z]));
+                c.L.extras.removeIf(e -> e[0] == x && e[2] == z && e[1] >= 1);
+            }
+        int x = side == 0 ? 1 : side == 1 ? SIZE - 2 : p, z = side == 2 ? 1 : side == 3 ? SIZE - 2 : p;
+        c.seeds.add(new int[]{x, z});
+    }
+
+    /** Every open bit reachable from every other: the first seed's region grows by knocking the cheapest passage to each pocket left. */
+    private static void connectAll(Ctx c) {
+        int[][] mark = new int[SIZE][SIZE];
+        for (int[] s : c.seeds) if (c.in(s[0], s[1]) && !c.fixed[s[0]][s[1]] && c.L.airTop[s[0]][s[1]] < 2) c.open(s[0], s[1], Math.max(3, c.L.ceil[s[0]][s[1]]));
+        int[] start = null;
+        for (int[] s : c.seeds) if (c.open(s[0], s[1])) { start = s; break; }
+        if (start == null)
+            for (int x = 1; x < SIZE - 1 && start == null; x++) for (int z = 1; z < SIZE - 1 && start == null; z++) if (c.open(x, z)) start = new int[]{x, z};
+        if (start == null) return;
+        flood(c, mark, start[0], start[1]);
+        for (int guard = 0; guard < 400; guard++) {
+            int[] lone = null;
+            for (int[] s : c.seeds) if (c.open(s[0], s[1]) && mark[s[0]][s[1]] == 0) { lone = s; break; }
+            if (lone == null)
+                outer:
+                for (int x = 1; x < SIZE - 1; x++)
+                    for (int z = 1; z < SIZE - 1; z++)
+                        if (c.open(x, z) && mark[x][z] == 0) { lone = new int[]{x, z}; break outer; }
+            if (lone == null) return;
+            if (!knock(c, mark, lone)) {                                       // can't reach it: fill it in rather than leave a sealed pocket
+                fillPocket(c, mark, lone);
+                continue;
+            }
+            passagesKnocked++;
+            flood(c, mark, lone[0], lone[1]);
+        }
+    }
+
+    private static void flood(Ctx c, int[][] mark, int x0, int z0) {
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        q.add(new int[]{x0, z0});
+        mark[x0][z0] = 1;
+        while (!q.isEmpty()) {
+            int[] p = q.poll();
+            for (int[] d : DIRS) {
+                int x = p[0] + d[0], z = p[1] + d[1];
+                if (c.in(x, z) && mark[x][z] == 0 && c.open(x, z) && passable(c, p[0], p[1], x, z)) {
+                    mark[x][z] = 1;
+                    q.add(new int[]{x, z});
+                }
+            }
+        }
+    }
+
+    /** You can't step up more than one block of floor; nothing here has steps, so just: is there headroom both sides. */
+    private static boolean passable(Ctx c, int ax, int az, int bx, int bz) {
+        return true;
+    }
+
+    private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+    /** The cheapest way (fewest walls) from this pocket to the reached part, knocked through, two wide. */
+    private static boolean knock(Ctx c, int[][] mark, int[] from) {
+        int[][] dist = new int[SIZE][SIZE];
+        int[][] prev = new int[SIZE][SIZE];
+        for (int[] row : dist) java.util.Arrays.fill(row, Integer.MAX_VALUE);
+        java.util.ArrayDeque<int[]> dq = new java.util.ArrayDeque<>();
+        dist[from[0]][from[1]] = 0;
+        prev[from[0]][from[1]] = -1;
+        dq.add(from);
+        int[] goal = null;
+        while (!dq.isEmpty()) {
+            int[] p = dq.pollFirst();
+            if (mark[p[0]][p[1]] == 1) { goal = p; break; }
+            int dp = dist[p[0]][p[1]];
+            for (int i = 0; i < 4; i++) {
+                int x = p[0] + DIRS[i][0], z = p[1] + DIRS[i][1];
+                if (!c.in(x, z) || c.fixed[x][z] || c.L.noFloor[x][z]) continue;
+                int cost = c.open(x, z) ? 0 : 1;
+                if (dp + cost < dist[x][z]) {
+                    dist[x][z] = dp + cost;
+                    prev[x][z] = p[0] * SIZE + p[1];
+                    if (cost == 0) dq.addFirst(new int[]{x, z});
+                    else dq.addLast(new int[]{x, z});
+                }
+            }
+        }
+        if (goal == null) return false;
+        int[] p = goal;
+        while (true) {
+            int x = p[0], z = p[1];
+            if (!c.open(x, z)) {
+                int h = Math.max(3, Math.min(c.L.ceil[x][z], 4));
+                c.open(x, z, h);
+                c.L.light[x][z] = 0;
+                final int fx = x, fz = z;
+                c.L.extras.removeIf(e -> e[0] == fx && e[2] == fz && e[1] >= 1);
+                c.L.pit[x][z] = false;
+            }
+            int pv = prev[x][z];
+            if (pv < 0) break;
+            p = new int[]{pv / SIZE, pv % SIZE};
+        }
+        return true;
+    }
+
+    private static void fillPocket(Ctx c, int[][] mark, int[] from) {
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        q.add(from);
+        mark[from[0]][from[1]] = 2;
+        while (!q.isEmpty()) {
+            int[] p = q.poll();
+            if (!c.fixed[p[0]][p[1]]) c.L.airTop[p[0]][p[1]] = 0;
+            for (int[] d : DIRS) {
+                int x = p[0] + d[0], z = p[1] + d[1];
+                if (c.in(x, z) && mark[x][z] == 0 && c.open(x, z)) {
+                    mark[x][z] = 2;
+                    q.add(new int[]{x, z});
+                }
+            }
+        }
+    }
+}
