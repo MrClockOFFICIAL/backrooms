@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A  ",
+  "CRC",
+  "CNC"
+ ],
+ "key": {
+  "A": "minecraft:lightning_rod",
+  "C": "minecraft:copper_ingot",
+  "R": "minecraft:redstone",
+  "N": "minecraft:note_block"
+ },
+ "result": {
+  "id": "backrooms:radio",
+  "count": 1
+ }
+}

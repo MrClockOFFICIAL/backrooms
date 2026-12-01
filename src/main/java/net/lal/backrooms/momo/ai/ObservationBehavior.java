@@ -19,15 +19,30 @@ public class ObservationBehavior implements MomoBehavior {
 
     @Override
     public MomoState tick(MomoEntity momo, ServerPlayer target) {
+        if (momo.tactic != null) {
+            MomoState s = net.lal.backrooms.momo.mind.Tactics.tick(momo, target);
+            if (s != null) return s;
+        }
         momo.getNavigation().stop();
         momo.getLookControl().setLookAt(target, 6, 6);   // turns her head slowly toward you
         if (momo.distanceTo(target) < MomoConfig.get().vanishWhenApproachedWithin) {
-            if (net.lal.backrooms.momo.encounter.EncounterProgression.huntWhenApproached(momo.record(), momo.getRandom())) {
-                momo.outcome = "approached_hunted";
-                return MomoState.HUNTING;
+            // walked up to: what now is the deception engine's to decide (not always to vanish, as players come to expect)
+            boolean mayHunt = net.lal.backrooms.momo.encounter.EncounterProgression.huntWhenApproached(momo.record(), momo.getRandom());
+            momo.personality().nudge(momo.getRandom(), net.lal.backrooms.momo.mind.Personality.Disposition.CURIOUS, net.lal.backrooms.momo.mind.Personality.Disposition.PATIENT);
+            var t = net.lal.backrooms.momo.mind.Deception.decide(net.lal.backrooms.momo.mind.Deception.Moment.APPROACHED, momo, target, mayHunt);
+            switch (t) {
+                case HUNT -> { momo.outcome = "approached_hunted"; return MomoState.HUNTING; }
+                case VANISH -> { momo.outcome = "approached"; return MomoState.VANISHING; }
+                default -> { net.lal.backrooms.momo.mind.Tactics.start(momo, target, t); return MomoState.OBSERVING; }
             }
-            momo.outcome = "approached";
-            return MomoState.VANISHING;
+        }
+        // now and then, while she watches, her attention goes somewhere else entirely
+        if (momo.ticksInState() % 80 == 40) {
+            var t = net.lal.backrooms.momo.mind.Deception.decide(net.lal.backrooms.momo.mind.Deception.Moment.IDLE, momo, target, false);
+            if (t != net.lal.backrooms.momo.mind.Tactic.CONTINUE && t != net.lal.backrooms.momo.mind.Tactic.VANISH && t != net.lal.backrooms.momo.mind.Tactic.WALK_OFF) {
+                net.lal.backrooms.momo.mind.Tactics.start(momo, target, t);
+                return MomoState.OBSERVING;
+            }
         }
         if (momo.ticksInState() >= momo.stateDuration) {
             if (EncounterProgression.observeThenStalk(momo.record(), momo.getRandom())) {

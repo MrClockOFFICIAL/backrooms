@@ -15,7 +15,8 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * /momo: operator tools for testing her. spawn observe|stalk|hunt, apparition,
- * status, encounters reset|set N, reload (re-reads the config file).
+ * status, encounters reset|set N, reload (re-reads the config files), debug (her mind, on screen), trigger rare|small NAME or
+ * trigger next (something happens now), forget (her memory of your habits).
  */
 public final class MomoCommands {
     private MomoCommands() {}
@@ -64,12 +65,41 @@ public final class MomoCommands {
                     c.getSource().sendSuccess(() -> Component.literal("Encounter count set to " + n + "."), false);
                     return 1;
                 }))));
+        // her mind: the debug panel, and making things happen now
+        root.then(Commands.literal("debug").executes(c -> {
+            boolean on = net.lal.backrooms.momo.mind.MomoDebug.toggle(c.getSource().getPlayerOrException());
+            c.getSource().sendSuccess(() -> Component.literal("Momo debug " + (on ? "on" : "off") + "."), false);
+            return 1;
+        }));
+        var trigger = Commands.literal("trigger");
+        var rare = Commands.literal("rare");
+        for (net.lal.backrooms.momo.mind.Director.Rare k : net.lal.backrooms.momo.mind.Director.Rare.values())
+            rare.then(Commands.literal(k.name().toLowerCase()).executes(c -> fire(c.getSource(), k, null)));
+        var small = Commands.literal("small");
+        for (net.lal.backrooms.momo.mind.Director.Small k : net.lal.backrooms.momo.mind.Director.Small.values())
+            small.then(Commands.literal(k.name().toLowerCase()).executes(c -> fire(c.getSource(), null, k)));
+        trigger.then(rare).then(small).then(Commands.literal("next").executes(c -> fire(c.getSource(), null, null)));
+        root.then(trigger);
+        root.then(Commands.literal("forget").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            net.lal.backrooms.momo.mind.BehavioralMemory.get(c.getSource().getServer()).forget(p.getUUID());
+            c.getSource().sendSuccess(() -> Component.literal("Momo's memory of how you behave is gone."), false);
+            return 1;
+        }));
         root.then(Commands.literal("reload").executes(c -> {
             MomoConfig.load();
+            net.lal.backrooms.momo.mind.MindConfig.load();
             c.getSource().sendSuccess(() -> Component.literal("Reloaded " + MomoConfig.path().getFileName()
                     + " (attribute changes apply to newly spawned Momo after a restart)."), false);
             return 1;
         }));
         d.register(root);
+    }
+
+    static int fire(CommandSourceStack src, net.lal.backrooms.momo.mind.Director.Rare rare, net.lal.backrooms.momo.mind.Director.Small small) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        String r = net.lal.backrooms.momo.mind.Director.happen(p, p.getRandom(), rare, small);
+        src.sendSuccess(() -> Component.literal(r), false);
+        return r.startsWith("couldn't") || r.equals("nothing fit") ? 0 : 1;
     }
 }

@@ -114,6 +114,9 @@ public class TapeStream implements AudioStream {
         if (heavy) hiss += 0.035f;
         if (src instanceof Hiss) hiss = 0;
         float rate = src.rate();
+        // interference (her): the signal ducks under a burst of static and crackle, on tapes and on the PA alike
+        boolean glitch = net.lal.backrooms.momo.mind.client.PerceptionClient.staticNow();
+        if (glitch) hiss += mode == 2 ? 0.2f : 0.12f;
         for (int i = 0; i < n; i++) {
             frame++;
             double t = frame / (double) rate;
@@ -121,7 +124,8 @@ public class TapeStream implements AudioStream {
             // now and then a crackle, and on old tapes a moment where the signal sags
             if (crackle <= 0 && rng.nextInt(mode == 2 ? 5000 : heavy ? 9000 : 40000) == 0) crackle = 0.4f + rng.nextFloat() * 0.5f;
             if (heavy && dropout <= 0 && rng.nextInt(400000) == 0) dropout = rate * (0.15f + rng.nextFloat() * 0.4f);
-            float gain = flutter * (dropout > 0 ? 0.35f : 1f);
+            if (glitch && crackle <= 0 && rng.nextInt(1200) == 0) crackle = 0.6f + rng.nextFloat() * 0.4f;
+            float gain = flutter * (dropout > 0 ? 0.35f : 1f) * (glitch ? 0.3f : 1f);
             if (dropout > 0) dropout--;
             float mono = 0;
             if (channels == 1) for (int c = 0; c < sc; c++) mono += buf[i * sc + c] / sc;

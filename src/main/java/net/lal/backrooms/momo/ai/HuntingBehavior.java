@@ -31,6 +31,8 @@ public class HuntingBehavior implements MomoBehavior {
         momo.attackCooldown = 15;
         momo.stuckTicks = 0;
         momo.bestHuntDistance = momo.distanceTo(target);
+        momo.lostDecided = false;
+        momo.tactic = null;
         MomoSoundDirector.play((ServerLevel) momo.level(), momo.position(), MomoSounds.STINGER, 1.6f, 0.95f + 0.1f * r.nextFloat());
         MomoSoundDirector.play((ServerLevel) momo.level(), momo.getEyePosition(), MomoSounds.SCREAM, 1.8f, 0.95f + 0.1f * r.nextFloat());
         momo.screamTimer = 40 + r.nextInt(40);
@@ -44,6 +46,19 @@ public class HuntingBehavior implements MomoBehavior {
         if (!target.isAlive()) {
             momo.outcome = "hunt_killed";
             return MomoState.VANISHING;
+        }
+        if (momo.tactic != null) {
+            MomoState s = net.lal.backrooms.momo.mind.Tactics.tick(momo, target);
+            if (s != null) return s;
+        }
+        // mid-hunt, she may simply stop, turn round, or walk away, and not say why
+        if (t > 60 && t % 40 == 0 && r.nextDouble() < net.lal.backrooms.momo.mind.MindConfig.get().interruptChance * momo.personality().affinity(net.lal.backrooms.momo.mind.Tactic.TURN_AROUND) * 2) {
+            var c = net.lal.backrooms.momo.mind.Deception.decide(net.lal.backrooms.momo.mind.Deception.Moment.HUNTING, momo, target, true);
+            switch (c) {
+                case CONTINUE -> {}
+                case VANISH -> { momo.outcome = "hunt_interrupted"; return MomoState.VANISHING; }
+                default -> { net.lal.backrooms.momo.mind.Tactics.start(momo, target, c); return MomoState.HUNTING; }
+            }
         }
         momo.getLookControl().setLookAt(target, 30, 30);
         if (t % 4 == 0) momo.getNavigation().moveTo(target, SPEED);
@@ -75,6 +90,22 @@ public class HuntingBehavior implements MomoBehavior {
         else momo.lostSightTicks++;
 
         MomoConfig cfg = MomoConfig.get();
+        // losing them: she notes how they got away; if it's their habit she may go straight to where they've gone
+        if (!momo.lostDecided && momo.lostSightTicks > cfg.huntLoseTrackTicks / 2) {
+            momo.lostDecided = true;
+            ServerLevel lv = (ServerLevel) momo.level();
+            var mem = net.lal.backrooms.momo.mind.BehavioralMemory.get(lv.getServer());
+            String kind = net.lal.backrooms.momo.mind.Tactics.escapeKind(lv, target, momo);
+            String habit = mem.habit(target.getUUID(), lv.getGameTime());
+            mem.escaped(target.getUUID(), kind, lv.getGameTime());
+            momo.personality().nudge(r, net.lal.backrooms.momo.mind.Personality.Disposition.INVESTIGATIVE);
+            var c = net.lal.backrooms.momo.mind.Deception.decide(net.lal.backrooms.momo.mind.Deception.Moment.LOST, momo, target, true);
+            if (c == net.lal.backrooms.momo.mind.Tactic.INVESTIGATE) {
+                net.lal.backrooms.momo.mind.Tactics.start(momo, target, c);
+                momo.tacticPos = net.lal.backrooms.momo.mind.Tactics.searchSpot(lv, target, momo, habit, kind);
+                return MomoState.HUNTING;
+            }
+        }
         boolean lost = momo.lostSightTicks > cfg.huntLoseTrackTicks;
         boolean breakOff = lost || t >= momo.stateDuration || (t > 60 && r.nextDouble() < cfg.huntRandomBreakOffChancePerTick);
         if (breakOff) {

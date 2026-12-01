@@ -114,6 +114,8 @@ public class MomoStateManager {
             switchTo(MomoState.VANISHING);
             return;
         }
+        momo.personality().nudge(momo.getRandom(), net.lal.backrooms.momo.mind.Personality.Disposition.AGGRESSIVE);
+        momo.tactic = null;
         // she never forgives it: whatever she was doing, she comes for you
         momo.outcome = "hurt_hunted";
         switchTo(MomoState.HUNTING);

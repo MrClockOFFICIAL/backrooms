@@ -1158,5 +1158,14 @@
  "rdd.backrooms.os.diag.cradle": "Cradle",
  "rdd.backrooms.os.diag.cradle_missing": "Cradle (optional), still to go at:",
  "item.backrooms.boombox": "Boombox",
- "item.backrooms.boombox.desc": "Carry it about: everyone near hears your tape. Load, play and eject like a Walkman."
+ "item.backrooms.boombox.desc": "Carry it about: everyone near hears your tape. Load, play and eject like a Walkman.",
+ "block.backrooms.security_camera": "Security Camera",
+ "item.backrooms.security_camera.desc": "Put it on a wall. A research computer within 48 blocks shows what it sees (CAMERAS).",
+ "item.backrooms.radio": "Handheld Radio",
+ "item.backrooms.radio.desc": "Use it to switch it on. It hisses; something near makes it worse. Sometimes something comes through.",
+ "item.backrooms.radio.on": "Radio on",
+ "item.backrooms.radio.off": "Radio off",
+ "item.backrooms.radio.numbers": "...numbers, through the static",
+ "rdd.backrooms.os.app.cameras": "CAMERAS",
+ "rdd.backrooms.os.cameras.none": "No cameras linked. Put security cameras on walls within 48 blocks of this computer."
 }
