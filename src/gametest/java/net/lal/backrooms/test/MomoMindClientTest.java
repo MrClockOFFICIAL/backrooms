@@ -468,8 +468,9 @@ public class MomoMindClientTest implements FabricClientGameTest {
         for (BlockPos q : BlockPos.betweenClosed(A.offset(-10, -1, -22), A.offset(10, -1, 48))) O.setBlock(q, Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
         for (int z = -20; z <= 44; z++)
             for (int y = 0; y < 4; y++) {
-                O.setBlock(A.offset(-3, y, z), wall.defaultBlockState(), Block.UPDATE_CLIENTS);
-                O.setBlock(A.offset(3, y, z), wall.defaultBlockState(), Block.UPDATE_CLIENTS);
+                Block w = z >= 28 ? BackroomsMod.WALLPAPERS.get(1) : wall;     // the far end papered differently (the loop swaps what differs)
+                O.setBlock(A.offset(-3, y, z), w.defaultBlockState(), Block.UPDATE_CLIENTS);
+                O.setBlock(A.offset(3, y, z), w.defaultBlockState(), Block.UPDATE_CLIENTS);
             }
         for (int x = -3; x <= 3; x++)
             for (int y = 0; y < 4; y++) {
