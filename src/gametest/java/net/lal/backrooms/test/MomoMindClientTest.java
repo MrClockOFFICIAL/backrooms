@@ -271,10 +271,13 @@ public class MomoMindClientTest implements FabricClientGameTest {
             int ghosts1 = server.computeOnServer(s -> s.overworld().getEntities(MomoEntities.MOMO_APPARITION, e -> true).size());
             check(fs.startsWith("small") && ghosts1 > ghosts0, "no false sighting: " + fs);
             // interference: static on everything that carries sound and on the computer's screen
+            ctx.waitTicks(20);
+            float quiet = ctx.computeOnClient(mc -> PerceptionClient.staticNow() ? -1f : hissRms(false));
+            check(quiet > 0, "static still on before the interference");
             fire(server, null, Director.Small.INTERFERENCE);
             ctx.waitTicks(3);
             check(ctx.computeOnClient(mc -> PerceptionClient.staticNow()), "no static");
-            float quiet = hissRms(false), noisy = ctx.computeOnClient(mc -> hissRms(true));
+            float noisy = ctx.computeOnClient(mc -> hissRms(true));
             check(noisy > quiet * 2, "tapes don't crackle through her interference: " + quiet + " vs " + noisy);
             // a double: someone you know, standing down the hall (here: you); and gone when you come close
             ctx.runOnClient(mc -> {
