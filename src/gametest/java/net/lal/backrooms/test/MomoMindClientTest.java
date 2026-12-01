@@ -342,7 +342,7 @@ public class MomoMindClientTest implements FabricClientGameTest {
             });
 
             // ---- 7. the security cameras, the live feed, and the surveillance encounter
-            BlockPos comp = A.offset(1, 0, 2), cam = A.offset(0, 3, 43);
+            BlockPos comp = A.offset(1, 0, 14), cam = A.offset(0, 3, 43);
             server.runOnServer(s -> {
                 ServerLevel O = s.overworld();
                 O.setBlock(comp, Rdd.COMPUTER[0].defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
@@ -364,6 +364,7 @@ public class MomoMindClientTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> ((DesktopScreen) mc.gui.screen()).open("cameras"));
             ctx.waitTicks(10);
             int frames = CameraFeed.framesRendered;
+            System.out.println("[mind-test] client cameras: " + ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).cameraCount() + " top " + ((DesktopScreen) mc.gui.screen()).topApp()));
             check(frames > 0, "the camera feed never rendered");
             check(CameraFeed.lastFigurePixels > 0, "the player isn't in the camera's picture");
             shot(ctx, "cameras_feed");
@@ -429,7 +430,7 @@ public class MomoMindClientTest implements FabricClientGameTest {
             // ---- 9. /momo debug, and /momo trigger
             MomoEntity dbg = server.computeOnServer(s -> place(s, A.getX() + 0.5, A.getY(), A.getZ() + 30.5, MomoState.OBSERVING));
             look(ctx, server, eye, dbg.position().add(0, 2, 0));
-            server.runCommand("momo debug");
+            server.runCommand("execute as @p run momo debug");
             ctx.waitTicks(25);
             check(ctx.computeOnClient(mc -> !MomoDebugHud.LINES.isEmpty() && MomoDebugHud.LINES.getFirst().contains("MOMO DEBUG")), "no debug panel");
             String panel = ctx.computeOnClient(mc -> String.join(" | ", MomoDebugHud.LINES));
@@ -437,10 +438,10 @@ public class MomoMindClientTest implements FabricClientGameTest {
             System.out.println("[mind-test] debug panel: " + panel);
             shot(ctx, "momo_debug");
             int beforeSound = seen("sound");
-            server.runCommand("momo trigger small sound");
+            server.runCommand("execute as @p run momo trigger small sound");
             ctx.waitTicks(5);
             check(seen("sound") > beforeSound, "/momo trigger small sound did nothing");
-            server.runCommand("momo debug");
+            server.runCommand("execute as @p run momo debug");
             ctx.waitTicks(5);
             check(ctx.computeOnClient(mc -> MomoDebugHud.LINES.isEmpty()), "the debug panel didn't go away");
             check(server.computeOnServer(s -> !MomoDebug.on(player(s).getUUID())), "debug still on");
