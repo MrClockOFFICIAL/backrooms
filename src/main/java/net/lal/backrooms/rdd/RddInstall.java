@@ -205,6 +205,14 @@ public final class RddInstall {
             return state.getValue(PART) == 0 ? new TowerEntity(pos, state) : null;
         }
 
+        @Override
+        public void animateTick(BlockState s, Level l, BlockPos p, RandomSource r) {
+            if (s.getValue(PART) != 3 || !(l.getBlockEntity(p.below(3)) instanceof TowerEntity te) || te.power <= 0) return;
+            if (r.nextInt(te.overload ? 2 : te.power > 66 ? 4 : 9) != 0) return;
+            l.addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, p.getX() + 0.5 + (r.nextDouble() - 0.5) * 0.7, p.getY() + 0.7 + r.nextDouble() * 0.4,
+                    p.getZ() + 0.5 + (r.nextDouble() - 0.5) * 0.7, (r.nextDouble() - 0.5) * 0.2, 0.05, (r.nextDouble() - 0.5) * 0.2);
+        }
+
         /** The tower's base, from any of its blocks. */
         public static BlockPos base(BlockState s, BlockPos p) {
             return p.below(s.getValue(PART));

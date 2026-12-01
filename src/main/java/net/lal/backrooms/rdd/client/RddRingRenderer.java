@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRingRenderer.State> {
     static final Identifier[] RING = {tex("rdd_ring_t1"), tex("rdd_ring_t2"), tex("rdd_ring_t3")};
-    static final Identifier WINDOW_IN = tex("rdd_window_in"), WINDOW_OUT = tex("rdd_window_out");
+    static final Identifier WINDOW_IN = tex("rdd_window_in"), WINDOW_OUT = tex("rdd_window_out"), WINDOW_GLITCH = tex("rdd_window_glitch");
     static final int WINDOW_FRAMES = 16;
     static final int FULL = 0xF000F0;
     /** The ring's radii (blocks, from the middle of the ring's 9 x 9 square). */
@@ -46,6 +46,8 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
         Direction.Axis axis;
         int tier, stage;
         float stageT, stageProgress, time;
+        /** How unsettled the window looks: 0 calm, up to 1 when the power and field are badly off, or it's overdriven. */
+        float glitch;
     }
 
     public RddRingRenderer(BlockEntityRendererProvider.Context ctx) {}
@@ -73,6 +75,9 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
         s.stageT = Math.max(0, now - c.stageStart() + pt);
         s.stageProgress = c.stageLength() <= 0 ? 1 : Math.min(1, s.stageT / c.stageLength());
         s.outward = c.outward();
+        int pw = c.powerPct(), fd = c.fieldPct();
+        float mis = Math.abs(fd - Math.min(100, pw)) + Math.max(0, pw - 100) * 1.5f;
+        s.glitch = c.stage() == 0 ? 0.3f : Math.min(1, 0.08f + mis / 60f);
         if (c.getLevel() != null) {
             BlockPos top = o.offset(s.axis == Direction.Axis.X ? 4 : 0, 10, s.axis == Direction.Axis.X ? 0 : 4);
             s.lightCoords = net.minecraft.util.LightCoordsUtil.pack(c.getLevel().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, top),
@@ -170,13 +175,16 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
             case 3 -> 0.05f + 0.1f * s.stageProgress * (0.6f + 0.4f * Mth.sin(s.time * 0.9f));
             case 4 -> 0.15f + 0.85f * (float) Math.pow(s.stageProgress, 1.6);
             case 5 -> 1f;
-            default -> 0f;
+            default -> s.stage == 0 ? 1f : 0f;                                     // powered down: a faint residue still flickers there
         };
-        if (size > 0) {
+        if (size > 0 && (s.stage != 1 && s.stage != 2)) {
             int frame = (int) (s.time / 2) % WINDOW_FRAMES;
-            Identifier win = s.outward ? WINDOW_OUT : WINDOW_IN;
-            float r = (R_IN - 0.02f) * size, time = s.time;
-            out.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(win), (p, vc) -> disc(vc, p.pose(), r, frame, time, s.stage == 5 ? 235 : 200));
+            float r = (R_IN - 0.02f) * size, time = s.time, glitch = s.glitch;
+            // the window: a shifting yellow, torn and flickering; when it's off, only a ghost of it, now and then
+            java.util.Random fl = new java.util.Random((long) (s.time / 3) * 7919L);
+            int alpha = s.stage == 0 ? (fl.nextInt(5) == 0 ? 50 + fl.nextInt(40) : 18 + fl.nextInt(10))
+                    : (int) ((s.stage == 5 ? 235 : 205) * (fl.nextFloat() < glitch * 0.3f ? 0.55f : 1f));
+            out.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(WINDOW_GLITCH), (p, vc) -> disc(vc, p.pose(), r, frame, time, alpha, glitch));
         }
         pose.popPose();
     }
@@ -235,7 +243,7 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
     }
 
     /** The window: a round sheet, the far side's picture rippling across it, faint at the rim; both faces. */
-    static void disc(VertexConsumer vc, Matrix4f m, float r, int frame, float time, int alpha) {
+    static void disc(VertexConsumer vc, Matrix4f m, float r, int frame, float time, int alpha, float glitch) {
         int n = 48, rings = 6;
         float v0 = (float) frame / WINDOW_FRAMES, vh = 1f / WINDOW_FRAMES;
         for (int ri = 0; ri < rings; ri++) {
@@ -243,7 +251,7 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
             int aa = (int) (alpha * (1 - 0.35f * ri / rings)), ab = (int) (alpha * (1 - 0.35f * (ri + 1) / rings));
             for (int k = 0; k < n; k++) {
                 float a0 = (float) (Math.PI * 2 * k / n), a1 = (float) (Math.PI * 2 * (k + 1) / n);
-                float[] p00 = pt(ra, a0, r, time), p01 = pt(ra, a1, r, time), p10 = pt(rb, a0, r, time), p11 = pt(rb, a1, r, time);
+                float[] p00 = pt(ra, a0, r, time, glitch), p01 = pt(ra, a1, r, time, glitch), p10 = pt(rb, a0, r, time, glitch), p11 = pt(rb, a1, r, time, glitch);
                 for (int side = 0; side < 2; side++) {
                     float z = side == 0 ? 0.01f : -0.01f, nz = side == 0 ? 1 : -1;
                     float[][] q = side == 0 ? new float[][]{p00, p10, p11, p01} : new float[][]{p01, p11, p10, p00};
@@ -259,12 +267,17 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
     }
 
     /** A point on the window: where it is, and where in the picture (rippled). */
-    static float[] pt(float rad, float a, float rMax, float time) {
+    static float[] pt(float rad, float a, float rMax, float time, float glitch) {
         float x = rad * Mth.cos(a), y = rad * Mth.sin(a);
         float nx = rMax == 0 ? 0 : x / rMax, ny = rMax == 0 ? 0 : y / rMax;
         float d = (float) Math.sqrt(nx * nx + ny * ny);
         float w = 0.025f * Mth.sin(d * 14 - time * 0.2f) * (0.3f + d);                           // slow rings of ripple, stronger at the edge
-        return new float[]{x, y, nx * (1 + w) + 0.012f * Mth.sin(time * 0.13f + ny * 9), ny * (1 + w)};
+        // tearing: bands across the window jump sideways for a moment (more of them, further, the less settled it is)
+        int band = (int) ((ny + 1) * 9);
+        long tick = (long) (time / 2);
+        java.util.Random br = new java.util.Random(band * 92821L + tick * 68917L);
+        float tear = br.nextFloat() < 0.12f + 0.5f * glitch ? (br.nextFloat() - 0.5f) * (0.15f + 0.6f * glitch) : 0;
+        return new float[]{x, y, nx * (1 + w) + 0.012f * Mth.sin(time * 0.13f + ny * 9) + tear, ny * (1 + w)};
     }
 
     static void quad(VertexConsumer vc, Matrix4f m, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz,

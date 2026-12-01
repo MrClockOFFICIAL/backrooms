@@ -19,11 +19,14 @@ public final class RddClient {
             @Override
             public void status(CompoundTag data) {
                 Minecraft mc = Minecraft.getInstance();
-                if (data.getBooleanOr("open", false)) mc.gui.setScreen(new MachineScreen(data));
-                else if (mc.gui.screen() instanceof MachineScreen m && m.pos() == data.getLongOr("pos", 0)) m.update(data);
+                if (data.getBooleanOr("open", false)) {
+                    if (mc.gui.screen() instanceof DesktopScreen ds && ds.pos() == data.getLongOr("pos", 0)) ds.update(data);
+                    else mc.gui.setScreen(new DesktopScreen(data));
+                } else if (mc.gui.screen() instanceof DesktopScreen m && m.pos() == data.getLongOr("pos", 0)) m.update(data);
             }
         };
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(Rdd.CONTROLLER, RddRingRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(net.lal.backrooms.rdd.RddInstall.TOWER_ENTITY, TowerRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(Rdd.Status.TYPE, (p, ctx) -> Rdd.client.status(p.data()));
     }
 }
