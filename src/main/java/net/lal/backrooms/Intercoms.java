@@ -200,7 +200,7 @@ public final class Intercoms {
             return L.getDataStorage().computeIfAbsent(TYPE);
         }
 
-        void add(BlockPos p) {
+        public void add(BlockPos p) {
             speakers.add(p.asLong());
             setDirty();
         }
