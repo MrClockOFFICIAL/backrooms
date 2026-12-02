@@ -69,7 +69,40 @@ public class RddGuideClientTest implements FabricClientGameTest {
                 ctx.takeScreenshot(TestScreenshotOptions.of("rdd_guide_page" + (page + 1)).withSize(854, 480).disableCounterPrefix().withDestinationDir(Path.of("screenshots/guide")));
             }
             ctx.runOnClient(mc -> mc.gui.setScreen(null));
+
+            // every page of every paper fits on the paper (13 lines, 204 pixels wide, in the game's own font)
+            String tooLong = ctx.computeOnClient(mc -> {
+                for (var d : RddDocs.ALL)
+                    for (String pg : d.pages())
+                        if (!pg.startsWith("[img:") && mc.font.split(net.minecraft.network.chat.Component.literal(pg), 204).size() > 13)
+                            return d.title() + ": " + mc.font.split(net.minecraft.network.chat.Component.literal(pg), 204).size() + " lines";
+                return "";
+            });
+            check(tooLong.isEmpty(), "a page doesn't fit: " + tooLong);
+            System.out.println("[guide] all " + RddDocs.ALL.size() + " documents' pages fit; " + net.lal.backrooms.rdd.Lore.count() + " papers, "
+                    + net.lal.backrooms.rdd.Lore.SERIES.size() + " stories " + net.lal.backrooms.rdd.Lore.SERIES.keySet());
+            check(net.lal.backrooms.rdd.Lore.count() >= 120 && net.lal.backrooms.rdd.Lore.SERIES.size() >= 8, "too few papers or stories");
+            // reading papers is remembered, and /backrooms papers counts it
+            String summary = server.computeOnServer(s -> {
+                var p = s.getPlayerList().getPlayers().getFirst();
+                var parts = net.lal.backrooms.rdd.Lore.SERIES.get("Ruth's Diary");
+                net.lal.backrooms.rdd.Papers.opened(p, parts.get(0));
+                net.lal.backrooms.rdd.Papers.opened(p, parts.get(2));
+                net.lal.backrooms.rdd.Papers.opened(p, parts.get(2));                       // (twice: counted once)
+                net.lal.backrooms.rdd.Papers.opened(p, net.lal.backrooms.rdd.Lore.FIRST);
+                return net.lal.backrooms.rdd.Papers.read(p).size() + "|" + net.lal.backrooms.rdd.Papers.summary(p).getString();
+            });
+            System.out.println("[guide] papers: " + summary.replace("\n", " / "));
+            check(summary.startsWith("3|"), "papers read weren't remembered right: " + summary.split("\\|")[0]);
+            check(summary.contains("Ruth's Diary") && summary.contains("2/6") && summary.contains("3 of "), "the papers summary is wrong");
+            server.runCommand("backrooms papers");
+            ctx.waitTicks(5);
+            System.out.println("[guide] all good");
         }
+    }
+
+    static void check(boolean ok, String msg) {
+        if (!ok) throw new AssertionError(msg);
     }
 
     static void look(ClientGameTestContext ctx, TestServerContext server, Vec3 at, Vec3 target) {

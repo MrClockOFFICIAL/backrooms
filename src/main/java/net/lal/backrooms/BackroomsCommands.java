@@ -114,6 +114,11 @@ public final class BackroomsCommands {
             return 1;
         }));
         root.then(Commands.literal("where").executes(BackroomsCommands::where));
+        root.then(Commands.literal("papers").executes(c -> {                         // the papers you've read, and the stories
+            var who = c.getSource().getPlayerOrException();
+            c.getSource().sendSuccess(() -> net.lal.backrooms.rdd.Papers.summary(who), false);
+            return 1;
+        }));
         root.then(Commands.literal("locate").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> locate(c, "any"))
                 .then(Commands.argument("kind", StringArgumentType.word())
@@ -243,11 +248,12 @@ public final class BackroomsCommands {
                     "/backrooms: noclip into a random part of Level 0.",
                     "/backrooms exit: back to where you came in from.",
                     "/backrooms where: which level you're in, how you're holding up, and the nearest way on or out.",
+                    "/backrooms papers: the papers you've read, and how much of each story you've found.",
                     "/backrooms locate [any|crawl_hole|sewer_grate|manhole|door|generator]: the nearest level teleporter: where it is, which way, and where it goes.",
                     "/backrooms hint: a random hint.",
                     "/backroomskit: 10 crackers and 10 Almond Water.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
-                    "(Everything but /backroomshelp's basics and /backrooms where is for operators only.) /backrooms reset: wipes every backrooms level and builds it fresh.",
+                    "(Everything but /backroomshelp's basics, /backrooms where and /backrooms papers is for operators only.) /backrooms reset: wipes every backrooms level and builds it fresh.",
                     "Operators: /backrooms go <level0|poolrooms|deep_pools|parking_lot|fisher_mill|potholes|motion>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
                     "More: /backroomshelp levels | creatures | survival | items");
         };

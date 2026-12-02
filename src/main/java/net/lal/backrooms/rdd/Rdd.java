@@ -153,6 +153,7 @@ public final class Rdd {
         @Override
         public InteractionResult use(Level level, Player player, InteractionHand hand) {
             if (level.isClientSide() && client != null) client.openDocument(RddDocs.clamp(doc(player.getItemInHand(hand))), false);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Papers.opened(sp, RddDocs.clamp(doc(player.getItemInHand(hand))));
             return InteractionResult.SUCCESS;
         }
 
@@ -262,6 +263,7 @@ public final class Rdd {
 
     public static void init() {
         RddResearch.init();
+        Papers.init();
         RddSounds.init();
         RddLab.init();
         RddInstall.init();
