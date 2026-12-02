@@ -54,6 +54,11 @@ public final class MomoDen {
         return -1;
     }
 
+    /** Test hook: whoever she's coming for, she comes now (next tick). */
+    public static void hurry(long now) {
+        PENDING.replaceAll(p -> new Pending(p.level(), p.player(), p.chest(), now));
+    }
+
     /** Someone struck one of her pictures: it cries out, and she will come. */
     public static void struck(ServerLevel level, BlockPos picture, ServerPlayer player) {
         level.playSound(null, picture, net.lal.backrooms.momo.sound.MomoSounds.CRY, net.minecraft.sounds.SoundSource.HOSTILE, 1.6f, 0.9f + level.getRandom().nextFloat() * 0.2f);

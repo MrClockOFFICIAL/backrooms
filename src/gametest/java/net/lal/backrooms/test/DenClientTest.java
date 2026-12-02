@@ -410,7 +410,10 @@ public class DenClientTest implements FabricClientGameTest {
             server.runCommand("kill @e[type=item]");
             ctx.waitTicks(60);
             check(server.computeOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive()).size()) == 0, "she came before the five seconds were up");
-            ctx.waitTicks(50);
+            long due = server.computeOnServer(s -> net.lal.backrooms.fisher_mill.MomoDen.dueFor(player(s).getUUID()) - lvl(s).getGameTime());
+            check(due >= 0, "she isn't coming at all");
+            server.runOnServer(s -> net.lal.backrooms.fisher_mill.MomoDen.hurry(lvl(s).getGameTime()));      // (she'd come within 3 minutes; not wait for it)
+            ctx.waitTicks(10);
             var momos = server.computeOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive()));
             check(!momos.isEmpty() && momos.getFirst().isHunting(), "Momo didn't come for the thief");
             var angry = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(MomolingEntity.class, den.inflate(8)));
