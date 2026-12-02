@@ -204,6 +204,8 @@ public class BacteriaEntity extends Monster {
         if (getTarget() == null && prey != null && level.getPlayerByUUID(prey) instanceof Player p && p.isAlive() && !p.isCreative() && !p.isSpectator()
                 && distanceTo(p) < cfg.followRange && getSensing().hasLineOfSight(p))
             setTarget(p);
+        // its prey dropped off its target list some other way (out of range, out of sight): once that's gone on long enough, the chase is over
+        if (getTarget() == null && prey != null && ++unseenTicks > cfg.loseTrackTicks) loseTrack();
         idleTicks = getTarget() == null ? idleTicks + 1 : 0;
         if (aloneTicks > 600 || idleTicks > (chasesLost > 0 ? 900 : 2400)) {
             discard();

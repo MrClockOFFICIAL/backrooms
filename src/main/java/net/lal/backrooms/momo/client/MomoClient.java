@@ -13,6 +13,7 @@ public class MomoClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ModelLayerRegistry.registerModelLayer(MomoModel.LAYER, MomoModel::createLayer);
+        ModelLayerRegistry.registerModelLayer(MomoClassicModel.LAYER, MomoClassicModel::createLayer);
         EntityRendererRegistry.register(MomoEntities.MOMO, MomoRenderer::new);
         EntityRendererRegistry.register(MomoEntities.MOMO_APPARITION, MomoRenderer::new);
         ModelLayerRegistry.registerModelLayer(MomolingModel.LAYER, MomolingModel::createLayer);

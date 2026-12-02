@@ -30,6 +30,9 @@ public final class MomoConfig {
     public int configVersion = 0;
     public static final int CURRENT_VERSION = 6;
 
+    /** Her look: "random" (each Momo one or the other, half and half), "new" (the bird-human hybrid of Beta 1.0.01) or "classic" (Alpha and Beta 1.0). */
+    public String look = "random";
+
     public int spawnCheckIntervalTicks = 600;
     /** Chance per roll that something happens (a real encounter or a false sighting). */
     public double spawnChance = 0.4;
