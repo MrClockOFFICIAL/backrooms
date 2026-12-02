@@ -34,14 +34,17 @@ public class MomoModel extends EntityModel<MomoRenderState> {
     public static final ModelLayerLocation LAYER =
             new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "momo"), "main");
 
-    private static final float HIP_Y = 14, BODY_H = 7, LEG_X = 1.8f;
+    private static final float HIP_Y = MomoParts.HIP_Y, BODY_H = MomoParts.BODY_H, NECK_L = MomoParts.NECK_L;
 
-    private final ModelPart body, head, thighR, thighL, shinR, shinL, footR, footL;
+    private final ModelPart body, neck, wingL, wingR, head, thighR, thighL, shinR, shinL, footR, footL;
 
     public MomoModel(ModelPart root) {
         super(root);
         body = root.getChild("body");
-        head = root.getChild("head");
+        neck = body.getChild("neck");
+        wingL = body.getChild("wing_l");
+        wingR = body.getChild("wing_r");
+        head = neck.getChild("head");
         thighR = root.getChild("thigh_r");
         thighL = root.getChild("thigh_l");
         shinR = thighR.getChild("shin");
@@ -52,56 +55,8 @@ public class MomoModel extends EntityModel<MomoRenderState> {
 
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-
-        // torso rises from the hips and leans forward like a bird's body
-        PartDefinition body = root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(0, 34).addBox(-2.5f, -BODY_H, -2.5f, 5, 7, 5), PartPose.offset(0, HIP_Y, 0));
-        body.addOrReplaceChild("neck",
-                CubeListBuilder.create().texOffs(28, 34).addBox(-1, -3, -1, 2, 4, 2), PartPose.offset(0, -BODY_H, -1));
-
-        // the head: large, with eyes and nose that stand out of the face
-        PartDefinition head = root.addOrReplaceChild("head",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-3.5f, -8, -3.5f, 7, 8, 7), PartPose.offset(0, 6, -2));
-        head.addOrReplaceChild("eye_l",
-                CubeListBuilder.create().texOffs(48, 15).addBox(0.4f, -6.4f, -4.7f, 3, 3, 1), PartPose.ZERO);
-        head.addOrReplaceChild("eye_r",
-                CubeListBuilder.create().texOffs(56, 15).addBox(-3.4f, -6.4f, -4.7f, 3, 3, 1), PartPose.ZERO);
-        head.addOrReplaceChild("nose",
-                CubeListBuilder.create().texOffs(48, 19).addBox(-0.5f, -3.2f, -4.2f, 1, 2, 1), PartPose.ZERO);
-        head.addOrReplaceChild("hair_top",
-                CubeListBuilder.create().texOffs(28, 0).addBox(-4, -8.7f, -4, 8, 2, 8), PartPose.ZERO);
-        head.addOrReplaceChild("hair_back",
-                CubeListBuilder.create().texOffs(0, 15).addBox(-4, -8, 3, 8, 14, 2), PartPose.ZERO);
-        head.addOrReplaceChild("hair_left",
-                CubeListBuilder.create().texOffs(20, 15).addBox(3.4f, -8, -3.9f, 1, 13, 6), PartPose.ZERO);
-        head.addOrReplaceChild("hair_right",
-                CubeListBuilder.create().texOffs(34, 15).addBox(-4.4f, -8, -3.9f, 1, 13, 6), PartPose.ZERO);
-        // wet strands hanging across the face, over the outer edge of each eye
-        head.addOrReplaceChild("strand_l",
-                CubeListBuilder.create().texOffs(60, 0).addBox(2.6f, -8, -4.95f, 1, 7, 1), PartPose.rotation(0, 0, -0.06f));
-        head.addOrReplaceChild("strand_r",
-                CubeListBuilder.create().texOffs(60, 8).addBox(-3.4f, -8, -4.95f, 1, 6, 1), PartPose.rotation(0, 0, 0.08f));
-
-        // bird legs: short thigh into the body, long scaly shin, taloned foot
-        for (int side = 0; side < 2; side++) {
-            float x = side == 0 ? -LEG_X : LEG_X;
-            PartDefinition thigh = root.addOrReplaceChild(side == 0 ? "thigh_r" : "thigh_l",
-                    CubeListBuilder.create().texOffs(40 + side * 8, 34).addBox(-1, -1, -1, 2, 4, 2), PartPose.offset(x, HIP_Y, 0.5f));
-            PartDefinition shin = thigh.addOrReplaceChild("shin",
-                    CubeListBuilder.create().texOffs(40 + side * 8, 41).addBox(-1, 0, -1, 2, 7, 2), PartPose.offset(0, 3, 0));
-            PartDefinition foot = shin.addOrReplaceChild("foot", CubeListBuilder.create(), PartPose.offset(0, 6, 0));
-            float[] spread = {-0.45f, 0, 0.45f};
-            for (int t = 0; t < 3; t++) {
-                PartDefinition toe = foot.addOrReplaceChild("toe" + t,
-                        CubeListBuilder.create().texOffs(t * 10, 50).addBox(-0.5f, 0, -4, 1, 1, 4), PartPose.rotation(0, spread[t], 0));
-                toe.addOrReplaceChild("talon",
-                        CubeListBuilder.create().texOffs(36, 50).addBox(-0.5f, -0.1f, -6, 1, 1, 2), PartPose.rotation(0.3f, 0, 0));
-            }
-            foot.addOrReplaceChild("toe_back",
-                    CubeListBuilder.create().texOffs(30, 50).addBox(-0.5f, 0, 0, 1, 1, 2), PartPose.ZERO);
-        }
-        return LayerDefinition.create(mesh, 64, 64);
+        MomoParts.build(mesh.getRoot());
+        return LayerDefinition.create(mesh, MomoParts.TEX_W, MomoParts.TEX_H);
     }
 
     /** 0 most of the time; a quick 0..1..0 spike every few seconds, offset per entity. */
@@ -149,9 +104,15 @@ public class MomoModel extends EntityModel<MomoRenderState> {
         }
 
         body.xRot = lean;
-        float sin = Mth.sin(lean), cos = Mth.cos(lean);
-        head.y = HIP_Y - (BODY_H + 1.5f) * cos + reach * 0.15f;
-        head.z = -(BODY_H + 1.5f) * sin - 1.5f - reach;
+        // the long neck bends forward as she reaches; the head rides on its end, held level whatever the body does
+        neck.xRot = -0.35f + reach * 0.12f;
+        head.z = -0.2f - reach * 0.35f;
+        float carry = lean + neck.xRot;                                     // how far her head is tipped by what it hangs on
+        // her stub wings: folded close, twitching now and then; held out and shaking when she hunts
+        float flick = s.momoState == MomoState.HUNTING ? 0.25f + Mth.sin(t * 2.3f) * 0.12f : twitch(t, s.seed * 3 + 5, 90) * 0.35f;
+        if (rigid) flick = 0;
+        wingL.zRot = -0.25f - flick;
+        wingR.zRot = 0.25f + flick;
 
         // frequent violent twitches, and now and then a sudden owl-like turn of the head
         float tw = twitch(t, s.seed, 47) + twitch(t, s.seed * 7 + 13, 71) * 0.7f;
@@ -159,7 +120,7 @@ public class MomoModel extends EntityModel<MomoRenderState> {
         float snapPhase = (t + s.seed * 53 % 400) % 260;
         float snap = snapPhase < 14 ? (snapPhase < 2 ? snapPhase / 2 : snapPhase > 12 ? (14 - snapPhase) / 2 : 1) : 0;
         if (s.momoState == MomoState.HUNTING) snap = 0;
-        head.xRot = headPitch + tw * 0.15f;
+        head.xRot = headPitch + tw * 0.15f - carry;
         head.yRot = headYaw + tw * 0.5f + snap * ((s.seed & 1) == 0 ? 1.3f : -1.3f);
         head.zRot = tilt + tw * 0.9f + snap * 0.6f;
 
