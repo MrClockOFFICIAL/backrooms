@@ -12,7 +12,6 @@ public class MomoRenderer extends MobRenderer<AbstractMomo, MomoRenderState, Mom
 
     public MomoRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new MomoModel(ctx.bakeLayer(MomoModel.LAYER)), 0.3f);
-        addLayer(new MomoEyesLayer(this));
     }
 
     @Override

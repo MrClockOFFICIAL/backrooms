@@ -47,6 +47,8 @@ public class MomoPhotosClientTest implements FabricClientGameTest {
 
             // ---- 1. the den: her young at once, her later (5 seconds to 3 minutes; different every time)
             BlockPos den = new BlockPos(600, -60, 600);
+            server.runCommand("tp @p 600 -60 596");
+            ctx.waitTicks(20);
             long[] got = server.computeOnServer(s -> {
                 ServerLevel O = s.overworld();
                 MomolingEntity m = (MomolingEntity) MomoEntities.MOMOLING.create(O, EntitySpawnReason.COMMAND);
@@ -74,6 +76,8 @@ public class MomoPhotosClientTest implements FabricClientGameTest {
 
             // ---- 2. all six photographs, side by side on a wall
             BlockPos wall = new BlockPos(620, -60, 620);
+            server.runCommand("tp @p 620 -60 614");
+            ctx.waitTicks(20);
             server.runOnServer(s -> {
                 ServerLevel O = s.overworld();
                 for (int x = -1; x <= 12; x++) for (int y = 0; y <= 3; y++) O.setBlock(wall.offset(x, y, 0), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
