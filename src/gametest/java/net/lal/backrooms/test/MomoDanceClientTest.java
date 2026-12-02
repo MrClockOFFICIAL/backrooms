@@ -86,7 +86,7 @@ public class MomoDanceClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             double[] seen = server.computeOnServer(s -> {
                 ServerLevel L = s.getLevel(BackroomsDims.LEVEL0);
-                List<MomoApparition> ms = L.getEntities(MomoEntities.MOMO_APPARITION, e -> e.dancing());
+                List<? extends MomoApparition> ms = L.getEntities(MomoEntities.MOMO_APPARITION, e -> e.dancing());
                 if (ms.isEmpty()) return new double[]{0, 0, 0};
                 MomoApparition m = ms.getFirst();
                 ServerPlayer p = player(s);

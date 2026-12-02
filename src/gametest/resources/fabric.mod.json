@@ -28,7 +28,8 @@
       "net.lal.backrooms.test.RddGuideClientTest",
       "net.lal.backrooms.test.ReproClientTest",
       "net.lal.backrooms.test.MomoPhotosClientTest",
-      "net.lal.backrooms.test.MomoLookClientTest"
+      "net.lal.backrooms.test.MomoLookClientTest",
+      "net.lal.backrooms.test.MomoDanceClientTest"
     ]
   },
   "depends": {

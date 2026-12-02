@@ -147,7 +147,7 @@ public final class TapeClient {
         float beat = net.lal.backrooms.momo.MomoDance.beat(song.offset + song.ticks + pt);
         if (beat < 0) return;
         float dip = 1 - net.lal.backrooms.momo.MomoDance.nod(beat);         // 0 on the beat, 1 halfway between
-        float amount = dip * 0.16f * Math.min(1f, song.volume * 1.5f);
+        float amount = dip * 0.16f * Math.min(1f, song.getVolume() * 1.5f);
         lastPulse = amount;
         if (amount > 0.005f) g.fill(0, 0, g.guiWidth(), g.guiHeight(), ((int) (amount * 255)) << 24 | 0x0a0804);
     }
