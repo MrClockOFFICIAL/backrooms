@@ -62,7 +62,7 @@ public class ItemsClientTest implements FabricClientGameTest {
                 ServerPlayer p = player(s);
                 check(p.getInventory().countItem(SanityItems.ALMOND_WATER) == 10, "kit almond water: " + p.getInventory().countItem(SanityItems.ALMOND_WATER));
                 check(p.getInventory().countItem(SanityItems.CRACKERS) == 10, "kit crackers: " + p.getInventory().countItem(SanityItems.CRACKERS));
-                check(p.getInventory().countItem(Lights.FLASHLIGHT) == 1, "kit flashlight: " + p.getInventory().countItem(Lights.FLASHLIGHT));
+                check(p.getInventory().countItem(Lights.FLASHLIGHT) == 0, "the kit has no flashlight any more: " + p.getInventory().countItem(Lights.FLASHLIGHT));
             });
             server.runCommand("clear @a");
 
