@@ -251,6 +251,19 @@ public final class Level1Builder {
         run(Long.MAX_VALUE / 4);
     }
 
+    /**
+     * For worlds built before the stair fix (Beta 1.0.01): opens the headroom over each of this cell's stairwell landings, where you used to hit
+     * your head stepping onto the flight up (new cells are built with it). True if it could (the stairwell's chunks were loaded).
+     */
+    public boolean headroom(int i, int j) {
+        int[] sw = stairwell(i, j);
+        if (!level.isLoaded(new BlockPos(sw[0] + 4, floorY(0), sw[1] + 3)) || !level.isLoaded(new BlockPos(sw[0] + 6, floorY(0), sw[1] + 3))) return false;
+        for (int f = 0; f < FLOORS - 1; f++)
+            for (int x = sw[0] + 4; x <= sw[0] + 6; x++)
+                if (!get(x, floorY(f) + 5, sw[1] + 3).isAir()) set(x, floorY(f) + 5, sw[1] + 3, Blocks.AIR.defaultBlockState());
+        return true;
+    }
+
     private void set(int x, int y, int z, BlockState s) {
         level.setBlock(new BlockPos(x, y, z), s, FLAGS);
     }
@@ -443,6 +456,7 @@ public final class Level1Builder {
                 set(x, y + 5, z0, stair(Direction.NORTH));
                 set(x, y + 5, z0 + 1, air);
                 set(x, y + 5, z0 + 2, air);
+                set(x, y + 5, z0 + 3, air);                                       // headroom stepping off the landing (the landing above roofs it)
             }
             set(wx + 1, y + 4, z0, Level1Blocks.TUBE.defaultBlockState().setValue(Level1Blocks.Tube.AXIS, Direction.Axis.Z));
         }

@@ -366,6 +366,7 @@ public class MomoMindClientTest implements FabricClientGameTest {
             int frames = CameraFeed.framesRendered;
             System.out.println("[mind-test] client cameras: " + ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).cameraCount() + " top " + ((DesktopScreen) mc.gui.screen()).topApp()));
             check(frames > 0, "the camera feed never rendered");
+            for (int i = 0; i < 60 && CameraFeed.lastFigurePixels <= 0; i++) ctx.waitTick();     // (it sweeps: wait for it to come round to you)
             check(CameraFeed.lastFigurePixels > 0, "the player isn't in the camera's picture");
             shot(ctx, "cameras_feed");
             // the camera sweeps on its own
