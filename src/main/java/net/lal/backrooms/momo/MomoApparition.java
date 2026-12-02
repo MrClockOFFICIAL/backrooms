@@ -16,6 +16,11 @@ import net.minecraft.world.level.Level;
  * after a short while.
  */
 public class MomoApparition extends AbstractMomo {
+    /** Dancing: the game time her song started (or -1), synced so everyone's client can keep her to the beat. */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Long> DATA_DANCE =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(MomoApparition.class, net.minecraft.network.syncher.EntityDataSerializers.LONG);
+    /** The intercom panel playing her song: when it stops, she goes. */
+    private net.minecraft.core.BlockPos dancePanel;
     private UUID viewer;
     private int lifetime = 200;
     private double fadeDistance = 16;
@@ -35,6 +40,28 @@ public class MomoApparition extends AbstractMomo {
         this.fadeDistance = fadeDistance;
     }
 
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_DANCE, -1L);
+    }
+
+    /** Listening to her song on the PA (from this panel, which started it at this game time): nodding along, harmless, seen by everyone. */
+    public void dance(net.minecraft.core.BlockPos panel, long startedAt) {
+        dancePanel = panel.immutable();
+        entityData.set(DATA_DANCE, startedAt);
+        setFrozen(false);
+    }
+
+    public boolean dancing() {
+        return entityData.get(DATA_DANCE) >= 0;
+    }
+
+    /** How many beats into her song she is (client and server agree, from the game time). */
+    public float danceBeat(float partialTick) {
+        return MomoDance.beat(level().getGameTime() + partialTick - entityData.get(DATA_DANCE));
+    }
+
     public UUID viewer() {
         return viewer;
     }
@@ -48,7 +75,7 @@ public class MomoApparition extends AbstractMomo {
 
     @Override
     public boolean broadcastToPlayer(ServerPlayer player) {
-        return player.getUUID().equals(viewer);
+        return dancing() || player.getUUID().equals(viewer);
     }
 
     @Override
@@ -56,6 +83,10 @@ public class MomoApparition extends AbstractMomo {
         super.tick();
         if (!(level() instanceof ServerLevel)) return;
         Player p = viewer == null ? null : level().getPlayerByUUID(viewer);
+        if (dancePanel != null && !net.lal.backrooms.cassette.Broadcasts.panelPlaying(dancePanel)) {     // the song's over: she's gone
+            discard();
+            return;
+        }
         if (p == null || tickCount > lifetime || !stays && distanceTo(p) < fadeDistance || stays && distanceTo(p) < 2) {
             discard();
             return;

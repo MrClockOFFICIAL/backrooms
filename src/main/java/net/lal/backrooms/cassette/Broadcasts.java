@@ -81,6 +81,7 @@ public final class Broadcasts {
     public static void startPanel(MinecraftServer s, BlockPos panel, Cassettes.Tape t) {
         String k = "p:" + panel.asLong();
         PLAYING.put(k, new Playback(k, t, now(s), null, panel.immutable()));
+        net.lal.backrooms.momo.MomoDance.started(s, panel, t, now(s));
     }
 
     public static void stopPanel(BlockPos panel) {

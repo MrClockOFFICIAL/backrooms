@@ -51,6 +51,7 @@ public class MomoRenderer extends MobRenderer<AbstractMomo, MomoRenderState, Ent
         state.seed = momo.getId();
         state.attack = momo.attackAnimTicks > 0 ? (momo.attackAnimTicks - partialTick) / 10f : 0;
         state.classic = classic(momo);
+        state.dance = momo instanceof net.lal.backrooms.momo.MomoApparition a && a.dancing() ? Math.max(0, a.danceBeat(partialTick)) : -1;
     }
 
     @Override

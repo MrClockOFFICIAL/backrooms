@@ -120,7 +120,17 @@ public class MomoModel extends EntityModel<MomoRenderState> {
         float snapPhase = (t + s.seed * 53 % 400) % 260;
         float snap = snapPhase < 14 ? (snapPhase < 2 ? snapPhase / 2 : snapPhase > 12 ? (14 - snapPhase) / 2 : 1) : 0;
         if (s.momoState == MomoState.HUNTING) snap = 0;
-        head.xRot = headPitch + tw * 0.15f - carry;
+        // listening to her song: no twitching, a slow sway and a deep nod on every beat
+        float nod = 0;
+        if (s.dance >= 0) {
+            tw = 0;
+            snap = 0;
+            nod = net.lal.backrooms.momo.MomoDance.nod(s.dance);
+            float sway = net.lal.backrooms.momo.MomoDance.sway(s.dance);
+            body.zRot = sway * 0.07f;
+            tilt = 0.12f + sway * 0.18f;
+        }
+        head.xRot = headPitch + tw * 0.15f - carry + nod * 0.5f;
         head.yRot = headYaw + tw * 0.5f + snap * ((s.seed & 1) == 0 ? 1.3f : -1.3f);
         head.zRot = tilt + tw * 0.9f + snap * 0.6f;
 
