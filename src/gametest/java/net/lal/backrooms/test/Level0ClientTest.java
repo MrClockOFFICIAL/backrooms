@@ -331,7 +331,7 @@ public class Level0ClientTest implements FabricClientGameTest {
         System.out.printf(Locale.ROOT, "[level0] %d plans: %s; sections with stockrooms %d (%.1f supply boxes each)%n",
                 seeds, sb.toString().trim(), stockSections, boxes / (double) Math.max(1, stockSections));
         for (Kind k : new Kind[]{Kind.CUBICLES, Kind.ZIGZAG, Kind.ATRIUM, Kind.STOCKROOMS}) check(kinds[k.ordinal()] >= 5, "too few " + k);
-        check(stockSections >= seeds / 4 && stockSections <= seeds * 3 / 4, "stockrooms should be in about half the sections: " + stockSections);
+        check(stockSections >= seeds / 20 && stockSections <= seeds / 5, "stockrooms should be in about one section in ten: " + stockSections);
         check(boxes >= stockSections * 3, "stockrooms are short of boxes");
     }
 
