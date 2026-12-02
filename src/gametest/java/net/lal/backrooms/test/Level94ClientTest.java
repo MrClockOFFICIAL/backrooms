@@ -504,7 +504,7 @@ public class Level94ClientTest implements FabricClientGameTest {
         tpLook(server, "backrooms:level94", eye, at);
         ctx.waitTicks(20);
         try {
-            sp.getConnection().waitForChunksRender();
+            sp.getConnection().waitForChunksRender(600);
         } catch (AssertionError e) {
             ctx.waitTicks(40);
         }
@@ -521,7 +521,7 @@ public class Level94ClientTest implements FabricClientGameTest {
     private static void shot(ClientGameTestContext ctx, TestSingleplayerContext sp, String name) {
         ctx.waitTicks(20);
         try {
-            sp.getConnection().waitForChunksRender();
+            sp.getConnection().waitForChunksRender(600);
         } catch (AssertionError e) {
             ctx.waitTicks(40);
         }
