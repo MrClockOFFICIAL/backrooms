@@ -68,6 +68,10 @@ public class MomoDanceClientTest implements FabricClientGameTest {
                             : wall ? BackroomsMod.WALLPAPER_DOTS : Blocks.AIR;
                     L.setBlock(q, b.defaultBlockState(), Block.UPDATE_CLIENTS);
                 }
+                // a PA speaker up on the wall, so the song comes through loud
+                BlockPos spk = o.offset(6, 3, 12);
+                L.setBlock(spk, net.lal.backrooms.Intercoms.SPEAKER.defaultBlockState().setValue(net.lal.backrooms.level94.DecorBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+                net.lal.backrooms.Intercoms.Data.get(L).add(spk);
                 L.setBlock(o.offset(0, 2, 6), IntercomInput.PANEL.defaultBlockState().setValue(IntercomInput.Panel.FACING, Direction.EAST), Block.UPDATE_ALL);
             });
             ctx.waitTicks(20);
@@ -99,6 +103,12 @@ public class MomoDanceClientTest implements FabricClientGameTest {
             check(seen[2] == 1, "she isn't in sight");
             check(Broadcasts.panelPlaying(panel), "the panel isn't playing");
             // she nods to the beat, and the lights pulse (frames for a GIF)
+            // closer, for a good look (she stays however near you come, short of touching)
+            double[] her = server.computeOnServer(s -> {
+                var m = s.getLevel(BackroomsDims.LEVEL0).getEntities(MomoEntities.MOMO_APPARITION, e -> e.dancing()).getFirst();
+                return new double[]{m.getX(), m.getY(), m.getZ()};
+            });
+            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:level0 run tp @p %.2f %.2f %.2f -90 8", her[0] - 3.6, her[1], her[2] + 0.4));
             ctx.waitTicks(60);
             float lo = 1, hi = 0;
             for (int i = 0; i < 24; i++) {
@@ -109,6 +119,8 @@ public class MomoDanceClientTest implements FabricClientGameTest {
                 hi = Math.max(hi, pulse);
                 ctx.waitTicks(1);
             }
+            float vol = server.computeOnServer(s -> net.lal.backrooms.Intercoms.volumeAt(net.lal.backrooms.Intercoms.Data.get(s.getLevel(BackroomsDims.LEVEL0)), player(s).blockPosition()));
+            System.out.printf(Locale.ROOT, "[dance-test] PA volume here %.2f%n", vol);
             System.out.printf(Locale.ROOT, "[dance-test] the lights pulse between %.3f and %.3f%n", lo, hi);
             check(hi - lo > 0.05f, "the lights don't pulse");
             float beat = server.computeOnServer(s -> s.getLevel(BackroomsDims.LEVEL0).getEntities(MomoEntities.MOMO_APPARITION, e -> e.dancing()).getFirst().danceBeat(0));
