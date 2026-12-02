@@ -1,8 +1,6 @@
 # linusisthebestfr's backrooms mod
 
-*A Fabric mod for Minecraft 26.3. Current version: **Beta 1.0, "The First Overhaul"**.*
-
-*Coming next: **Beta 1.0.1, the Momo update**.*
+*A Fabric mod for Minecraft 26.3. Current version: **Beta 1.0.01**, the Momo update (on top of Beta 1.0, "The First Overhaul").*
 
 The backrooms, as a place you can get lost in: endless yellow offices twelve floors deep, flooded poolrooms, a concrete
 parking garage, an abandoned flour mill, a moonlit lot of potholes and obelisks, a stop-motion town of hills, and an
@@ -10,7 +8,7 @@ impossible concrete megastructure. Each is its own dimension, built around you a
 sanity wears down. Some of it you can build your own way into.
 
 ```
-build/libs/linusisthebestfr-backrooms-mod-beta-1.0.jar   <- put in .minecraft/mods/ with Fabric API
+build/libs/linusisthebestfr-backrooms-mod-beta-1.0.01.jar   <- put in .minecraft/mods/ with Fabric API
 ```
 
 Requires Fabric Loader 0.20 or newer, Fabric API (built against `0.166.2+26.3`) and Java 25. Only keep the newest jar in
@@ -27,6 +25,7 @@ Newest first; every date is in 2026.
 
 | Version | Date | Changes |
 |---|---|---|
+| **Beta 1.0.01** *The Momo update* | 2 Dec | **Momo thinks.** She remembers how each player behaves and does less of what they've come to expect: a deception engine chooses among holding her ground, stepping closer, turning her back, walking off, watching something else, stopping dead mid-hunt or turning away from it, and searching where you usually escape to; her mood (watchful, curious, deceptive, aggressive, patient, detached, investigative) colours it all. Every 10-15 minutes in Level 0 (more often in the Fisher Mill) something happens that's only for you: a sound from nowhere, a door that's open (until you reach it), a stretch of hall that isn't quite what it was, a silence, a glimpse of her where she can't be, and with friends a double of one of them or one of them gone from sight; and ten very rare encounters, each on its own long cooldown. **Security cameras** (a live black-and-white feed on the research computer's new CAMERAS program, where she sometimes stands right behind you), a **handheld radio** (static that gets worse near her, numbers in the noise), interference on tapes and the PA, `/momo debug` and `/momo trigger`. **Lore**: 40 new research papers and journals turn up in containers on every level (1 in 9), about the place they're found in. **The RDD Build Guide**: a book of blueprints for every tier, and the same in this README. **Two very rare tapes** (1 container in 1000): *LIKE THAT (Remix)* and *Armed & Dangerous*; the rare tapes (and *Denim Flow*) each have their own look. **Level 0**: pits on upper floors drop into the room below; atriums and other multi-storey spaces ten times rarer; stockrooms in 1 section in 10 (were 1 in 2) and supply closets five times rarer; ways out 1.5 times as common (crawl holes 1 in 14, flickering wallpaper 1 in 4, the odd door 1 in 28, Level 1 stairwells 3.75%, basements 6%); building a new section no longer freezes the game. **The Collective**: no more holes in the walls; the void's walls run from the bottom of the world to the top, and the plaza's rim to the sky. **Fixes**: a cassette whose file is really another format (an MP3 named .wav) plays; a file that stops decoding ends the tape instead of the game; documents can't open out of range. `/backroomskit` is now 10 crackers and 10 Almond Water |
 | **Beta 1.0** *The First Overhaul* | 1 Dec | **Level 0, rebuilt**: twelve floors stacked from bedrock to sky, of weighted kinds of space (offices, open halls, corridors, atriums, towers and stranger rooms) lining up across sections, with stairwells and shafts between the floors; sections explored before keep their old layout. **Smooth arches**: the round-arch pieces are true curves, and the poolrooms' tunnels are vaulted with them. **The Reality Displacement Device**, the new way between the overworld and the backrooms: a 9 x 9 ring gate of casing, coils and a core, three tiers, research in the backrooms' labs and survey sites, power, heat, wear, malfunctions and 1:12 travel both ways, drawn as one ring when formed with a rippling window when it opens; twenty-three **lab blocks** to build its room with. **The Collective**, a new level: an endless brutalist megastructure of sectors (bulb-lit corridors, dark halls, institutional wings, wards, pillar halls, cisterns, mines, a fogged void, plazas) on three storeys, with landmarks (the Hall of Doors, the Cylinder Plaza, the Endless Hall), survey notes, signs in a script nobody can read and its own ambience; in through a rare stair-shaft in the Potholes or a misfiring cheap device, out by a stairwell up to Level 0. **New ways in from the overworld**: a flickering patch of wall in some mineshafts, and a one in three chance to slip through when suffocating in sand or gravel. **The installation**: an **electromagnetic tower** each side of the ring (required), an optional **cradle** of Ring Frames (a quarter fewer malfunctions), **floor wiring** in three looks, and the **research computer** (tower, CRT monitor and keyboard) with its desktop and programs: RDD CONTROL (on/off, power 0 to 120%, field, readings, emergency stop), CASSETTE BURNER, CASSETTE INFO, DIAGNOSTICS; **power drives the stages** and the **field has to match it**; the rift is now a **yellow glitch window**. **Cassettes**: the **boombox** (heard by everyone near) and the **Walkman** (headphones only), blank tapes (crafted, or in 1 container in 25, 1 in 8 of them with a song: the PA's, or *Christian Dior Denim Flow*, found only on tape), burned from audio files (Ogg, MP3, WAV) or links to Spotify, YouTube and Apple Music (kept as labels), the **Walkman**, and Level 0's **PA tape inputs** (1 section in 4) that take over the speakers nearby with your tape, through the static. **Dying in any backrooms level** wakes you somewhere random in Level 0. **The intercom**: six new songs (Sealed Away, Furniture Lament, Pipes, which is rare, Childishly Fresh Eyes, Heavenly Windows, Into Each Other's Eyes), Furnished Dead End taken out for now, and no chime. The Electromagnetic Sensitive Block can't be crafted any more (old rifts still work). Stairwells down to the Parking Lot are never cut off by pits, basements or a second floor. **Crawl holes into the Fisher Mill** are built into Level 0 itself, about one section in twenty (the Full Backrooms Generator no longer rolls mills). **The Bacteria are 40% rarer**: about one every 14 minutes instead of 8. The Fisher Mill's blocks, items and sounds are renamed from `mill_*` to `fisher_mill_*` (worlds with the old ones still load them), and `/backrooms go mill` is now `/backrooms go fisher_mill` |
 | Alpha 1.15.02 | 25 Nov | Momo is four times rarer in Level 0: about every 15 minutes instead of every 4 (her false sightings are rarer by the same amount). The Fisher Mill, its basements and her den are unchanged, and so is what she does once she's there |
 | Alpha 1.15.01 | 25 Nov | The intercom's broadcast is the same for everyone: come into Level 0 mid-song (or come back in) and it picks up at the point the broadcast is at, instead of starting the song over |
@@ -1105,6 +1104,27 @@ gold, green dye), Rubber (dried kelp + slime), Advanced Circuit (circuit boards,
 Alloy (reinforced alloy, an amethyst block, an ender pearl). Every part has its own recipe (the recipe book shows them);
 all the numbers are in `config/backrooms_rdd.json`.
 
+### Building one: the blueprints
+
+The **RDD Build Guide** (a book: book + redstone + iron ingot, or from the Backrooms tab) has these blueprints in it. Every
+tier is built the same way; only the parts change. All three below were built exactly as drawn and checked by the game.
+
+![Tier 1 blueprint](docs/rdd/rdd_tier1_blueprint.png)
+
+1. **The ring.** An upright 9 x 9 ring: 27 Frame Casing, a Displacement Coil on each of the four diagonals, the Reality
+   Core at the top middle. The middle (37 blocks) stays clear: you walk through it. It can face any way; you can sink its
+   bottom row into the floor.
+2. **Power.** The Power Regulator against the ring; the Generator near it, joined to the regulator by floor wire.
+3. **Towers.** An Electromagnetic Tower on each side of the ring, no more than 3 blocks out, both wired to the regulator.
+4. **Control.** The Control Assembly and the Computer Tower within 4 blocks of the ring; a Research Monitor on the
+   computer and a keyboard beside it.
+5. **The cradle (optional).** Eight Ring Frames, on both faces of the ring beside its second row, under columns 2, 3, 7
+   and 8: a quarter fewer malfunctions.
+6. **Run it.** Fuel the generator, click the monitor, and in RDD CONTROL switch on, raise POWER (stages at 1, 34 and 67%)
+   and match the FIELD to it. DIAGNOSTICS says what's missing. Parts must all be one tier, or one apart.
+
+Tier 2 and 3 blueprints: [tier 2](docs/rdd/rdd_tier2_blueprint.png), [tier 3](docs/rdd/rdd_tier3_blueprint.png).
+
 ## Cassettes
 
 **Blank Cassettes** (dark plastic, two reels, an empty label) are crafted (2 from black dye, an iron nugget, string and dried
@@ -1145,6 +1165,19 @@ empty hand).
 **How it's heard.** Every tape plays through the game's own sound system (the **Music Discs** slider). In multiplayer, the
 server sends each audio file to the players who hear it, once; they keep it (in `backrooms_cassette_cache`). Anyone who comes in
 partway through hears it from where it is.
+
+### Rare tapes
+
+Two songs are only ever found on tapes, and only very rarely: one container in a thousand has one of them,
+*LIKE THAT (Remix)* (Ye) or *Armed & Dangerous* (King Von), worn and faintly hissing like every found tape. They, and
+*Christian Dior Denim Flow*, each have a shell and label of their own (denim blue; black and red; camouflage and orange).
+
+### Papers
+
+Forty papers turn up in containers (one in nine), each about the place it's found in: the Department of Spatial
+Research's reports from Level 0, the Fisher Mill, the Potholes, the Parking Lot, the poolrooms, Motion and the
+Collective, and the journals and letters of people lost there, which don't always agree with them. About Momo, nobody
+agrees on anything. Right-click one to read it.
 
 ## Creatures
 
@@ -1208,6 +1241,28 @@ always come back on by themselves, even if the chunk unloads mid-flicker, and no
 is ever broken. A distorted drone grows louder as she gets closer, with whispers when
 she is near. Footsteps sound in the corridor next to yours, and a heartbeat plays when
 she is hunting close by. During a hunt you may get a few seconds of Darkness.
+
+#### Her mind (Beta 1.0.01)
+
+She learns you. Every player has a memory of their own on the server: what they've seen her do and how often, how they
+usually get away (up or down a floor, into a small room, through a doorway, by distance, round corners), and the
+encounters that ended without an ending. At every choice she scores what she could do by what makes sense, by her mood,
+and by how *unexpected* it would be to you, never repeating herself; now and then she does something with no point at
+all. When she loses you she may go straight to where your habits say you've gone.
+
+What happens to you, only you: every 10 to 15 minutes in Level 0 (6 to 10 in the Fisher Mill; less often near a research
+installation elsewhere), a small thing (a familiar sound where nothing could make it, a door that's open until you reach
+it, a stretch of hall that isn't quite as it was and goes back as you come near, a silence, a glimpse of her where she
+couldn't be, static; with friends, a double of one of them down the hall, or one of them gone from your sight). And the
+ten very rare encounters, each on its own cooldown of days: the stare, the duplicate, the passenger, the witness, the
+return, the interruption, the signal, the loop, the silence, and the surveillance.
+
+**Security cameras** go on walls; a research computer within 48 blocks shows each one live (a coarse black-and-white
+picture, people grey, her black) in its **CAMERAS** program. Sometimes a camera turns to stare down an empty hall, or
+follows you. The **handheld radio** (use it to switch it on) hisses, worse the nearer she is, and sometimes carries a
+tone, the PA from far off, or numbers. `/momo debug` shows an operator what she's thinking; `/momo trigger rare|small
+<name>` makes something happen; `/momo forget` wipes her memory of you. Her mind's settings are in
+`config/backrooms-momo-mind.json`.
 
 #### Encounter progression
 
@@ -1359,7 +1414,7 @@ her face jumps out at you on your screen. **Thirst** in the Parking Lot is its o
 
 ### Flashlight and lantern
 
-- **Flashlight** (found now and then in Level 0's supply boxes; `/backroomskit` gives you one). Right-click to switch it on or off. On, it lights where you point it, up to 24 blocks ahead, and along the way. The battery lasts about 10 minutes of light (the bar under it); when it runs flat it switches off. **Batteries** turn up in supply boxes too (and the Fisher Mill's chests): sneak and right-click the flashlight with one in your inventory to put it in. **Animations hate real light:** one caught in the beam for two seconds shrieks, gives up and comes apart like old film.
+- **Flashlight** (found now and then in Level 0's supply boxes). Right-click to switch it on or off. On, it lights where you point it, up to 24 blocks ahead, and along the way. The battery lasts about 10 minutes of light (the bar under it); when it runs flat it switches off. **Batteries** turn up in supply boxes too (and the Fisher Mill's chests): sneak and right-click the flashlight with one in your inventory to put it in. **Animations hate real light:** one caught in the beam for two seconds shrieks, gives up and comes apart like old film.
 - **Old lantern** (found in the Fisher Mill's rusted chests). Hold it, in either hand, and it lights all round you; it never runs out. You can also set it down like a block.
 
 Minecraft doesn't light the world from what you hold, so an unseen light follows the beam and your hands about, put down and taken up as you move; any left behind go out by themselves a moment later.
@@ -1455,13 +1510,13 @@ Operators only:
 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|door\|generator]` | The nearest level teleporter block |
 | `/backrooms hint` | A random hint |
 | `/backrooms sanity` / `/backrooms sanity set <0-100> [players]` | Your sanity / set it |
-| `/backroomskit` | 10 crackers, 10 Almond Water and a flashlight |
+| `/backroomskit` | 10 crackers and 10 Almond Water |
 | `/backrooms kit` | Almond Water, crackers, Wall Chalk, Ward Candles, Sodium Embers, Stillwater Vials, a Hollow Feather and a Humming Stone |
 | `/backrooms generators` | One of every generator block, and a Door to Motion |
 | `/backrooms storm` | Starts (or stops) a dust storm in the Potholes |
 | `/backrooms loosen` | Makes the outlet you're looking at a loose one |
 | `/backrooms reset confirm` | Wipes every backrooms level clean (everyone in them is sent home first); they're rebuilt fresh as people go back in |
-| `/momo ...` | Spawn, reset or reload Momo (see her config) |
+| `/momo ...` | Spawn, reset or reload Momo (see her config); `debug`, `trigger rare\|small <name>`, `forget` |
 | `/bacteria spawn [common\|skitterer\|hulk\|shade\|blight]` | Spawn one of the Bacteria |
 
 ## Config files
