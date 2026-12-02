@@ -248,7 +248,7 @@ public final class BackroomsCommands {
                     "/backroomskit: 10 crackers and 10 Almond Water.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
                     "(Everything but /backroomshelp's basics and /backrooms where is for operators only.) /backrooms reset: wipes every backrooms level and builds it fresh.",
-                    "Operators: /backrooms go <level0|poolrooms|deep_pools|parking_lot|fisher_mill|potholes|motion|collective>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
+                    "Operators: /backrooms go <level0|poolrooms|deep_pools|parking_lot|fisher_mill|potholes|motion>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",
                     "More: /backroomshelp levels | creatures | survival | items");
         };
         MutableComponent out = Component.literal("=== The backrooms: " + topic + " ===").withStyle(ChatFormatting.GOLD);
