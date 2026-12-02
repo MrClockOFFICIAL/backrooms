@@ -22,6 +22,7 @@ public final class MomoSounds {
     public static final SoundEvent HURT = register("entity.momo.hurt");
     public static final SoundEvent HEARTBEAT = register("entity.momo.heartbeat");  // she is very close
     public static final SoundEvent LIGHT_BUZZ = register("entity.momo.light_buzz"); // a light dies around her
+    public static final SoundEvent CRY = register("entity.momo.cry");              // a wail: far off in the Collective, or at her picture
     public static final SoundEvent SCREAM = register("entity.momo.scream");        // while she hunts you
     public static final SoundEvent ATTACK_SCREAM = register("entity.momo.attack_scream"); // as she lunges
     public static final SoundEvent STALK = register("entity.momo.stalk");

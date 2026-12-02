@@ -24,6 +24,13 @@
      "type": "minecraft:model",
      "model": "backrooms:item/cassette_armed_and_dangerous"
     }
+   },
+   {
+    "when": "too_hood",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/cassette_too_hood"
+    }
    }
   ],
   "fallback": {

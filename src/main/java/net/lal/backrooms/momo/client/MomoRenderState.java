@@ -8,6 +8,8 @@ public class MomoRenderState extends LivingEntityRenderState {
     public MomoState momoState = MomoState.OBSERVING;
     public boolean frozen;
     public int seed;
+    /** Her original look (Alpha and Beta 1.0) rather than the new one. */
+    public boolean classic;
     /** 1 at the start of an attack swipe, falling to 0. */
     public float attack;
 }

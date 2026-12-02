@@ -206,15 +206,15 @@ public final class Level1 {
         d.setScrapTaken(origin, taken + n);
         ItemStack s = new ItemStack(Level1Items.SCRAP_ALLOY, n);
         if (!player.getInventory().add(s)) player.spawnAtLocation(L, s);
+        if (crowbar) {
+            ItemStack bar = player.getMainHandItem().is(Level1Items.CROWBAR) ? player.getMainHandItem() : player.getOffhandItem();
+            bar.hurtAndBreak(1, player, bar == player.getMainHandItem() ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
+        }
         if (L.getRandom().nextInt(6) == 0) {                                     // and in the glovebox, now and then, a key fob (to some other car)
             ItemStack fob = new ItemStack(Level1Items.KEY_FOB);
             if (!player.getInventory().add(fob)) player.spawnAtLocation(L, fob);
             player.sendOverlayMessage(Component.literal("Under the seat, a key fob. Not for this car."));
             return;
-        }
-        if (crowbar) {
-            ItemStack bar = player.getMainHandItem().is(Level1Items.CROWBAR) ? player.getMainHandItem() : player.getOffhandItem();
-            bar.hurtAndBreak(1, player, bar == player.getMainHandItem() ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
         }
         L.playSound(null, origin, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f, crowbar ? 1.4f : 1.8f);
         player.sendOverlayMessage(Component.literal(crowbar

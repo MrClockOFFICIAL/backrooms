@@ -1169,5 +1169,7 @@
  "rdd.backrooms.os.app.cameras": "CAMERAS",
  "rdd.backrooms.os.cameras.none": "No cameras linked. Put security cameras on walls within 48 blocks of this computer.",
  "item.backrooms.rdd_guide": "RDD Build Guide",
- "item.backrooms.rdd_guide.desc": "Blueprints and step-by-step instructions for every tier of the Reality Displacement Device. Right-click to read."
+ "item.backrooms.rdd_guide.desc": "Blueprints and step-by-step instructions for every tier of the Reality Displacement Device. Right-click to read.",
+ "block.backrooms.col_momo_photo": "Framed Photograph",
+ "subtitles.backrooms.momo.cry": "Someone cries out"
 }

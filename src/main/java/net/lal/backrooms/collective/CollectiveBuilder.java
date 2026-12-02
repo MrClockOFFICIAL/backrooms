@@ -213,6 +213,7 @@ public final class CollectiveBuilder {
         work.add(() -> plans[1] = planUnder(cx, cz));
         work.add(() -> { edges[0] = edgeHeights(cx, cz, true); edges[1] = edgeHeights(cx, cz, false); });
         work.add(() -> place(plans[1], cx, cz, UNDER, false, edges[1]));
+        work.add(() -> photos(cx, cz));
         work.add(() -> place(plans[0], cx, cz, MAIN, true, edges[0]));
         work.add(() -> special(cx, cz, plans[0]));
         work.add(() -> upper(cx, cz));
@@ -524,6 +525,32 @@ public final class CollectiveBuilder {
     boolean nothing(BlockPos at) {
         for (int k = -8; k <= 10; k++) if (!L.getBlockState(at.above(k)).isAir()) return false;
         return true;
+    }
+
+    /** One tunnel cell in this many has a framed photo of her on a wall; one photo in TONGUE is the rare one. */
+    public static int PHOTO_ODDS = 8, TONGUE = 200;
+    /** Test hooks. */
+    public static int photosPlaced;
+    public static boolean forcePhotos;
+
+    /** Down in the tunnels, now and then: her photograph in a frame, on a wall, looking out. */
+    void photos(int cx, int cz) {
+        if (!forcePhotos && unit(hash(seed, cx, cz, 71)) >= 1.0 / PHOTO_ODDS) return;
+        Random r = new Random(hash(seed, cx, cz, 73));
+        int gx = cx * CELL, gz = cz * CELL, y = UNDER + 2;
+        for (int t = 0; t < 400; t++) {
+            BlockPos at = new BlockPos(gx + r.nextInt(CELL), y, gz + r.nextInt(CELL));
+            if (!L.getBlockState(at).isAir() || L.getBlockState(at.below(2)).isAir()) continue;   // in a tunnel, with a floor under it
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos wall = at.relative(d);
+                if (!L.getBlockState(wall).isSolidRender() || !L.getBlockState(at.relative(d.getOpposite())).isAir()) continue;
+                int photo = r.nextInt(TONGUE) == 0 ? 5 : r.nextInt(5);
+                set(at.getX(), y, at.getZ(), CollectiveBlocks.MOMO_PHOTO.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, d.getOpposite()).setValue(CollectiveBlocks.PHOTO, photo));
+                photosPlaced++;
+                return;
+            }
+        }
     }
 
     /** Test hook: columns walled up by the last look round. */

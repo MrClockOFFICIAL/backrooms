@@ -438,6 +438,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 int[] away = server.computeOnServer(s -> openSpot(lvl(s), at, pw, 20, RandomSource.create(11), false));
                 check(away != null, "nowhere to run to");
                 net.lal.backrooms.sanity.Sanity.paused = true;                  // (sanity isn't what this is about)
+                server.runCommand("effect give @p water_breathing 600 0 true");      // (the escape spot can be in the pool: no drowning)
                 tp(ctx, server, away[0] + 0.5, away[1], away[2] + 0.5, 0, 0);
                 ctx.waitTicks(10);
                 float hpAway = server.computeOnServer(s -> player(s).getHealth());

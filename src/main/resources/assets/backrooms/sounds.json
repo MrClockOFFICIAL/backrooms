@@ -2226,5 +2226,26 @@
     "stream": true
    }
   ]
+ },
+ "entity.momo.cry": {
+  "subtitle": "subtitles.backrooms.momo.cry",
+  "sounds": [
+   {
+    "name": "backrooms:momo/cry1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "backrooms:momo/cry2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "backrooms:momo/cry3",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "backrooms:momo/cry4",
+    "attenuation_distance": 64
+   }
+  ]
  }
 }
