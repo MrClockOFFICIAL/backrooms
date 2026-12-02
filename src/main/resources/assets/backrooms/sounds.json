@@ -2247,5 +2247,65 @@
     "attenuation_distance": 64
    }
   ]
+ },
+ "ambient.backrooms.crying.distant_sobbing": {
+  "subtitle": "subtitles.backrooms.crying",
+  "sounds": [
+   {
+    "name": "backrooms:ambient/crying/distant_sobbing",
+    "attenuation_distance": 96,
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.crying.crying_between_breaths": {
+  "subtitle": "subtitles.backrooms.crying",
+  "sounds": [
+   {
+    "name": "backrooms:ambient/crying/crying_between_breaths",
+    "attenuation_distance": 96,
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.crying.broken_whimpering": {
+  "subtitle": "subtitles.backrooms.crying",
+  "sounds": [
+   {
+    "name": "backrooms:ambient/crying/broken_whimpering",
+    "attenuation_distance": 96,
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.crying.stifled_crying": {
+  "subtitle": "subtitles.backrooms.crying",
+  "sounds": [
+   {
+    "name": "backrooms:ambient/crying/stifled_crying",
+    "attenuation_distance": 96,
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.crying.crying_dying_down": {
+  "subtitle": "subtitles.backrooms.crying",
+  "sounds": [
+   {
+    "name": "backrooms:ambient/crying/crying_dying_down",
+    "attenuation_distance": 96,
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.crying.barely_there": {
+  "subtitle": "subtitles.backrooms.crying",
+  "sounds": [
+   {
+    "name": "backrooms:ambient/crying/barely_there",
+    "attenuation_distance": 96,
+    "stream": true
+   }
+  ]
  }
 }

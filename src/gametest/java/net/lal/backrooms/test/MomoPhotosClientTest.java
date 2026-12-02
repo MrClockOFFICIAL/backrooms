@@ -138,6 +138,26 @@ public class MomoPhotosClientTest implements FabricClientGameTest {
             Collective.cryNow = true;
             ctx.waitTicks(5);
             check(Collective.cries > cries, "no cry in the Collective");
+            // the crying: never the same recording twice running, all of them (and her old wail) turn up, mostly from out of sight
+            int[] mix = server.computeOnServer(s -> {
+                ServerPlayer pl = player(s);
+                java.util.Set<net.minecraft.sounds.SoundEvent> seen = new java.util.HashSet<>();
+                int repeats = 0, hidden = 0;
+                net.minecraft.sounds.SoundEvent prev = null;
+                for (int i = 0; i < 80; i++) {
+                    net.lal.backrooms.momo.sound.Crying.farOff(Collective.level(s), pl);
+                    var now = net.lal.backrooms.momo.sound.Crying.lastPlayed;
+                    if (now == prev) repeats++;
+                    if (net.lal.backrooms.momo.sound.Crying.lastHidden) hidden++;
+                    seen.add(now);
+                    prev = now;
+                }
+                return new int[]{seen.size(), repeats, hidden};
+            });
+            System.out.println("[photo-test] crying: " + mix[0] + " different sounds in 80, " + mix[1] + " repeats, " + mix[2] + " from out of sight");
+            check(mix[0] == 7, "not every crying recording (and the old wail) turned up: " + mix[0]);
+            check(mix[1] == 0, "the same crying twice running");
+            check(mix[2] >= 60, "the crying came from where it could be seen too often: " + mix[2] + " of 80 hidden");
             System.out.println("[photo-test] " + placed + " photographs in 9 tunnel cells (forced); a cry heard far off");
             System.out.println("[photo-test] all good");
         }

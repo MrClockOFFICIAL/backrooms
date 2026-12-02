@@ -31,6 +31,11 @@ public final class MomoSounds {
     public static final SoundEvent MOMOLING_HURT = register("entity.momoling.hurt");
     public static final SoundEvent MOMOLING_ANGRY = register("entity.momoling.angry");          // quiet: breathing, clicking, while she watches or follows
 
+    /** Crying, far off (tools/make_distant_crying.py): six recordings, the last so faint it's almost the room tone. */
+    public static final SoundEvent[] CRYING = {register("ambient.backrooms.crying.distant_sobbing"), register("ambient.backrooms.crying.crying_between_breaths"),
+            register("ambient.backrooms.crying.broken_whimpering"), register("ambient.backrooms.crying.stifled_crying"),
+            register("ambient.backrooms.crying.crying_dying_down"), register("ambient.backrooms.crying.barely_there")};
+
     private static SoundEvent register(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

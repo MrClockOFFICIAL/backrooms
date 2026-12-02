@@ -61,7 +61,7 @@ public final class MomoDen {
 
     /** Someone struck one of her pictures: it cries out, and she will come. */
     public static void struck(ServerLevel level, BlockPos picture, ServerPlayer player) {
-        level.playSound(null, picture, net.lal.backrooms.momo.sound.MomoSounds.CRY, net.minecraft.sounds.SoundSource.HOSTILE, 1.6f, 0.9f + level.getRandom().nextFloat() * 0.2f);
+        net.lal.backrooms.momo.sound.Crying.atPicture(level, picture, player);
         provoke(level, player, picture);
     }
 
