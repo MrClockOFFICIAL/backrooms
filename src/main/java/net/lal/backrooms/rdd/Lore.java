@@ -24,9 +24,14 @@ public final class Lore {
     public static final String LEVEL0 = "level0", MILL = "fisher_mill", POTHOLES = "potholes", LEVEL1 = "level1", POOLS = "poolrooms",
             MOTION = "motion", COLLECTIVE = "collective", CAMP = "camp";
 
-    record Entry(String place, String title, String[] pages) {}
+    /** A paper: where it turns up, its title, its pages, and the story it's part of (or null). */
+    record Entry(String place, String title, String[] pages, String series) {
+        Entry(String place, String title, String[] pages) {
+            this(place, title, pages, null);
+        }
+    }
 
-    static final List<Entry> ENTRIES = List.of(
+    static final List<Entry> BASE = List.of(
             // ---------------------------------------------------------------- Level 0
             new Entry(LEVEL0, "DSR Orientation Sheet", new String[]{
                     "DEPARTMENT OF SPATIAL RESEARCH\nOrientation, Level 0 posting\n\n1. The rooms are not the same rooms twice. Do not draw maps; draw the lamps.\n2. The hum is the lamps. If the hum stops, stop walking.\n3. Almond Water is issued at every station. Drink it before you need it.",
@@ -163,6 +168,9 @@ public final class Lore {
                     "Mum, I'm okay. That's the first thing. There's food if you look and water that tastes like almonds and other people sometimes.\n\nI saw the thing they all talk about. She didn't hurt me. She just watched me eat. I think she was hungry too. Or lonely. Or she wanted me to think so.",
                     "Everyone tells a different story about her. The researchers say she's a hunter. The people in the camps say she keeps the little ones safe. I don't know which one's true. Maybe they're both true. Maybe she's whatever you're most afraid she is. I love you. I'm going to find a way home."}));
 
+    /** Every paper: the first forty, then the stories and the rest (Stories). */
+    static final List<Entry> ENTRIES = new java.util.ArrayList<>(BASE) {{ addAll(Stories.all()); }};
+
     /** The papers, as documents (their place in RddDocs.ALL starts at {@link #FIRST}). */
     static List<RddDocs.Doc> docs() {
         List<RddDocs.Doc> out = new ArrayList<>();
@@ -175,8 +183,26 @@ public final class Lore {
 
     static final Map<String, List<Integer>> BY_PLACE = new HashMap<>();
 
+    /** Each story's parts, in order (as documents), and the order the stories are listed in. */
+    public static final Map<String, List<Integer>> SERIES = new java.util.LinkedHashMap<>();
+
     static {
-        for (int i = 0; i < ENTRIES.size(); i++) BY_PLACE.computeIfAbsent(ENTRIES.get(i).place, k -> new ArrayList<>()).add(FIRST + i);
+        for (int i = 0; i < ENTRIES.size(); i++) {
+            BY_PLACE.computeIfAbsent(ENTRIES.get(i).place, k -> new ArrayList<>()).add(FIRST + i);
+            if (ENTRIES.get(i).series != null) SERIES.computeIfAbsent(ENTRIES.get(i).series, k -> new ArrayList<>()).add(FIRST + i);
+        }
+    }
+
+    /** The story a document is part of, or null. */
+    public static String seriesOf(int doc) {
+        int i = doc - FIRST;
+        return i >= 0 && i < ENTRIES.size() ? ENTRIES.get(i).series : null;
+    }
+
+    /** Where a document turns up (a lore paper), or null. */
+    public static String placeOf(int doc) {
+        int i = doc - FIRST;
+        return i >= 0 && i < ENTRIES.size() ? ENTRIES.get(i).place : null;
     }
 
     public static int count() {
