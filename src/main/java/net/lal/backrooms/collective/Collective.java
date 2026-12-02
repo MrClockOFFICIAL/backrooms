@@ -100,7 +100,7 @@ public final class Collective {
     public static int CRY_MIN = 6000, CRY_MAX = 18000, cries;
     public static boolean cryNow;
 
-    /** Now and then, somewhere far off in the dark: a cry. Only you hear it, from 30 to 60 blocks away. */
+    /** Now and then, somewhere far off in the dark: someone crying. Only you hear it, from somewhere out of sight. */
     static void cries(ServerLevel L) {
         long now = L.getGameTime();
         NEXT_CRY.keySet().removeIf(u -> L.getPlayerByUUID(u) == null);
@@ -108,10 +108,7 @@ public final class Collective {
             long due = NEXT_CRY.computeIfAbsent(p.getUUID(), u -> now + CRY_MIN + L.getRandom().nextInt(CRY_MAX - CRY_MIN));
             if (now < due && !cryNow) continue;
             NEXT_CRY.put(p.getUUID(), now + CRY_MIN + L.getRandom().nextInt(CRY_MAX - CRY_MIN));
-            double a = L.getRandom().nextDouble() * Math.PI * 2, d = 30 + L.getRandom().nextDouble() * 30;
-            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(
-                    net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.lal.backrooms.momo.sound.MomoSounds.CRY), net.minecraft.sounds.SoundSource.AMBIENT,
-                    p.getX() + Math.cos(a) * d, p.getY() + L.getRandom().nextInt(9) - 4, p.getZ() + Math.sin(a) * d, 3.5f, 0.75f + L.getRandom().nextFloat() * 0.2f, L.getRandom().nextLong()));
+            net.lal.backrooms.momo.sound.Crying.farOff(L, p);
             cries++;
         }
         cryNow = false;

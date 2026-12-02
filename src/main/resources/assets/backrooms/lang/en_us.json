@@ -1171,5 +1171,6 @@
  "item.backrooms.rdd_guide": "RDD Build Guide",
  "item.backrooms.rdd_guide.desc": "Blueprints and step-by-step instructions for every tier of the Reality Displacement Device. Right-click to read.",
  "block.backrooms.col_momo_photo": "Framed Photograph",
- "subtitles.backrooms.momo.cry": "Someone cries out"
+ "subtitles.backrooms.momo.cry": "Someone cries out",
+ "subtitles.backrooms.crying": "Someone is crying, far away"
 }
