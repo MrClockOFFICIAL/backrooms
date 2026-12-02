@@ -17,7 +17,10 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/** What happens when someone robs Momo's den: five seconds, and then she comes, and so do her young. */
+/**
+ * What happens when someone robs Momo's den, or strikes one of her pictures: her young turn on them at once (at the den); she
+ * comes later, when she chooses: any time from five seconds to three minutes. She always comes to hunt.
+ */
 public final class MomoDen {
     /** Ticks between opening the chest and Momo coming. */
     public static final int GRACE = 100;
@@ -29,7 +32,32 @@ public final class MomoDen {
     private MomoDen() {}
 
     public static void disturbed(ServerLevel level, ServerPlayer player, BlockPos chest) {
-        PENDING.add(new Pending(level, player.getUUID(), chest, level.getGameTime() + GRACE));
+        for (MomolingEntity m : level.getEntitiesOfClass(MomolingEntity.class, new AABB(chest).inflate(40)))
+            m.anger(player);                                                          // her young: at once
+        provoke(level, player, chest);
+    }
+
+    /** Shortest and longest wait (ticks) before she comes: 5 seconds to 3 minutes. */
+    public static final int MIN_WAIT = 100, MAX_WAIT = 3600;
+
+    /** She'll come for this player, at a moment of her choosing (unless she's already coming). */
+    public static boolean provoke(ServerLevel level, ServerPlayer player, BlockPos where) {
+        for (Pending p : PENDING) if (p.player.equals(player.getUUID())) return false;
+        long wait = MIN_WAIT + level.getRandom().nextInt(MAX_WAIT - MIN_WAIT + 1);
+        PENDING.add(new Pending(level, player.getUUID(), where, level.getGameTime() + wait));
+        return true;
+    }
+
+    /** When she's coming for this player (game time), or -1. Test hook. */
+    public static long dueFor(java.util.UUID player) {
+        for (Pending p : PENDING) if (p.player.equals(player)) return p.due;
+        return -1;
+    }
+
+    /** Someone struck one of her pictures: it cries out, and she will come. */
+    public static void struck(ServerLevel level, BlockPos picture, ServerPlayer player) {
+        level.playSound(null, picture, net.lal.backrooms.momo.sound.MomoSounds.CRY, net.minecraft.sounds.SoundSource.HOSTILE, 1.6f, 0.9f + level.getRandom().nextFloat() * 0.2f);
+        provoke(level, player, picture);
     }
 
     public static void tick(ServerLevel level) {

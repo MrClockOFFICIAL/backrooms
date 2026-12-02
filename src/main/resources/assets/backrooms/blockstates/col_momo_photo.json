@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=north,photo=0": {
+   "model": "backrooms:block/col_momo_photo_0"
+  },
+  "facing=north,photo=1": {
+   "model": "backrooms:block/col_momo_photo_1"
+  },
+  "facing=north,photo=2": {
+   "model": "backrooms:block/col_momo_photo_2"
+  },
+  "facing=north,photo=3": {
+   "model": "backrooms:block/col_momo_photo_3"
+  },
+  "facing=north,photo=4": {
+   "model": "backrooms:block/col_momo_photo_4"
+  },
+  "facing=north,photo=5": {
+   "model": "backrooms:block/col_momo_photo_5"
+  },
+  "facing=east,photo=0": {
+   "model": "backrooms:block/col_momo_photo_0",
+   "y": 90
+  },
+  "facing=east,photo=1": {
+   "model": "backrooms:block/col_momo_photo_1",
+   "y": 90
+  },
+  "facing=east,photo=2": {
+   "model": "backrooms:block/col_momo_photo_2",
+   "y": 90
+  },
+  "facing=east,photo=3": {
+   "model": "backrooms:block/col_momo_photo_3",
+   "y": 90
+  },
+  "facing=east,photo=4": {
+   "model": "backrooms:block/col_momo_photo_4",
+   "y": 90
+  },
+  "facing=east,photo=5": {
+   "model": "backrooms:block/col_momo_photo_5",
+   "y": 90
+  },
+  "facing=south,photo=0": {
+   "model": "backrooms:block/col_momo_photo_0",
+   "y": 180
+  },
+  "facing=south,photo=1": {
+   "model": "backrooms:block/col_momo_photo_1",
+   "y": 180
+  },
+  "facing=south,photo=2": {
+   "model": "backrooms:block/col_momo_photo_2",
+   "y": 180
+  },
+  "facing=south,photo=3": {
+   "model": "backrooms:block/col_momo_photo_3",
+   "y": 180
+  },
+  "facing=south,photo=4": {
+   "model": "backrooms:block/col_momo_photo_4",
+   "y": 180
+  },
+  "facing=south,photo=5": {
+   "model": "backrooms:block/col_momo_photo_5",
+   "y": 180
+  },
+  "facing=west,photo=0": {
+   "model": "backrooms:block/col_momo_photo_0",
+   "y": 270
+  },
+  "facing=west,photo=1": {
+   "model": "backrooms:block/col_momo_photo_1",
+   "y": 270
+  },
+  "facing=west,photo=2": {
+   "model": "backrooms:block/col_momo_photo_2",
+   "y": 270
+  },
+  "facing=west,photo=3": {
+   "model": "backrooms:block/col_momo_photo_3",
+   "y": 270
+  },
+  "facing=west,photo=4": {
+   "model": "backrooms:block/col_momo_photo_4",
+   "y": 270
+  },
+  "facing=west,photo=5": {
+   "model": "backrooms:block/col_momo_photo_5",
+   "y": 270
+  }
+ }
+}

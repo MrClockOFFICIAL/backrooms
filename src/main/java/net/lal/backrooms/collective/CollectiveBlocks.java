@@ -93,6 +93,9 @@ public final class CollectiveBlocks {
     /** A survey crew's note pinned to the wall: take it to read it. */
     public static final IntegerProperty NOTE = IntegerProperty.create("note", 0, 15);
     public static final Block SURVEY_NOTE = register("col_survey_note", Note::new, stone().noOcclusion().noCollision());
+    /** A framed photograph of her, on a tunnel wall below the Collective (PHOTO 5 is the rare one). Strike it and she cries out. */
+    public static final IntegerProperty PHOTO = IntegerProperty.create("photo", 0, 5);
+    public static final Block MOMO_PHOTO = register("col_momo_photo", Photo::new, indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion().noCollision());
     /** The way in from the Potholes: a concrete stair going down into the dark. */
     public static final Block SHAFT = register("col_shaft", Shaft::new, stone().noOcclusion().lightLevel(s -> 2));
     /** The way out: the steel door at the top of a stairwell up to Level 0. */
@@ -173,6 +176,23 @@ public final class CollectiveBlocks {
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
             b.add(FACING, CODE);
+        }
+    }
+
+    public static class Photo extends OnWall {
+        public Photo(BlockBehaviour.Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PHOTO, 0));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(FACING, PHOTO);
+        }
+
+        @Override
+        protected void attack(BlockState state, Level level, BlockPos pos, Player player) {
+            if (level instanceof ServerLevel s && player instanceof ServerPlayer sp) net.lal.backrooms.fisher_mill.MomoDen.struck(s, pos, sp);
         }
     }
 
