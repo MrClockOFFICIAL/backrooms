@@ -218,6 +218,7 @@ public final class CollectiveBuilder {
         work.add(() -> upper(cx, cz));
         work.add(() -> lights(cx, cz, plans[0], plans[1]));
         work.add(this::flushExtras);
+        work.add(() -> seal(cx, cz, plans[0]));
     }
 
     /** Runs for up to {@code nanos}; true once the cell is finished. */
@@ -492,6 +493,41 @@ public final class CollectiveBuilder {
                 for (int y = F + h + 1; y <= F + Math.max(h, top) + 1; y++) set(wx, y, wz, y == F + h + 1 ? p.ceil[x][z] : p.defWall);
             }
     }
+
+    /**
+     * The last look round a cell: anywhere you can stand that opens sideways straight onto nothing (no floor below it, no
+     * ceiling above it: a gap into the void outside, left by something carved after the plan) gets walled up, as high as the
+     * room it's in. The void's sectors are open air on purpose, and are left alone.
+     */
+    void seal(int cx, int cz, Plan p) {
+        if (style(seed, sectorX(cx), sectorX(cz)) == Style.VOID) return;
+        int gx = cx * CELL, gz = cz * CELL;
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos(), n = new BlockPos.MutableBlockPos();
+        for (int F : new int[]{UNDER, MAIN})                                           // the tunnels, and the main level
+        for (int x = 0; x < CELL; x++)
+            for (int z = 0; z < CELL; z++)
+                for (int y = F + 1; y <= F + 8; y++) {
+                    q.set(gx + x, y, gz + z);
+                    if (!L.getBlockState(q).isAir() || L.getBlockState(q.below()).isAir()) continue;   // somewhere to stand
+                    for (Direction d : Direction.Plane.HORIZONTAL) {
+                        n.set(q.getX() + d.getStepX(), y, q.getZ() + d.getStepZ());
+                        if (L.getChunkSource().getChunkNow(n.getX() >> 4, n.getZ() >> 4) == null || !nothing(n)) continue;
+                        int ceil = 0;                                                      // as high as the room: up to its ceiling
+                        while (ceil < 24 && L.getBlockState(q.above(ceil + 1)).isAir()) ceil++;
+                        for (int yy = F; yy <= y + ceil + 1; yy++) set(n.getX(), yy, n.getZ(), F == UNDER ? s(CollectiveBlocks.ROCK) : p.defWall);
+                        sealed++;
+                    }
+                }
+    }
+
+    /** Open to the void: air here, and for 8 below and 10 above. */
+    boolean nothing(BlockPos at) {
+        for (int k = -8; k <= 10; k++) if (!L.getBlockState(at.above(k)).isAir()) return false;
+        return true;
+    }
+
+    /** Test hook: columns walled up by the last look round. */
+    public static int sealed;
 
     static boolean y0water(int x, int z) {
         return (x + z) % 3 != 0;

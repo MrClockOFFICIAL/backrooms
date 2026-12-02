@@ -57,8 +57,8 @@ public final class BackroomsGenerator {
     public static volatile boolean forcePitfalls;
     /** Chance a new section has a staircase up or down to another floor of Level 0 (rare). */
     public static final float STAIRS_CHANCE = 0.12f;
-    /** About one section in two has stockrooms, where the loot is. */
-    public static final float STOCKROOM_CHANCE = 0.5f;
+    /** About one section in ten has stockrooms, where the loot is. */
+    public static final float STOCKROOM_CHANCE = 0.1f;
     public static volatile boolean forceStockrooms;
     /** Test hook: every district in this theme (index into {@link #THEMES}), or -1. */
     public static volatile int forceTheme = -1;
@@ -387,7 +387,10 @@ public final class BackroomsGenerator {
                 L.boundaryOpenings += stitch(level, L, d, random);
                 L.connected.add(d);
             }
+        long t0 = System.nanoTime();
         place(level, L);
+        lastPlaceMs = (System.nanoTime() - t0) / 1_000_000;
+        BackroomsMod.LOGGER.debug("[l0-timing] floor {} of {},{}: placed in {} ms", k, tx, tz, lastPlaceMs);
         tiles.addFloor(tx, tz, y0);
         if (recordFloors) builtFloors.put(tx + "," + tz + "@" + y0, L);
         // a tall space through this floor is built all the way up at once, so you never look up (or down) into nothing
@@ -649,7 +652,7 @@ public final class BackroomsGenerator {
         BlockState ceiling = BackroomsMod.LEVEL0_CEILING_TILE.defaultBlockState();
         BlockState lamp = BackroomsMod.LEVEL0_LIGHT.defaultBlockState();
         BlockState flicker = BackroomsMod.LEVEL0_FLICKERING_LIGHT.defaultBlockState();
-        int flags = Block.UPDATE_CLIENTS;
+        int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;      // no neighbour shape updates: every block is placed as it should look
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 
         BlockState[] floors = {carpet, BackroomsMod.FISHER_MILL_CONCRETE.defaultBlockState(), BackroomsMod.POTHOLES_ASPHALT.defaultBlockState(),
@@ -742,7 +745,7 @@ public final class BackroomsGenerator {
     }
 
     /** About one section in this many has the odd door to Level 94 somewhere on a wall. */
-    public static final int ODD_DOOR_RARITY = 40;
+    public static final int ODD_DOOR_RARITY = 28;
     /** Test hook: every section gets the odd door. */
     public static volatile boolean forceOddDoor;
 
@@ -842,7 +845,7 @@ public final class BackroomsGenerator {
     public static int INPUT_RARITY = 4;
 
     /** One section in this many has a crawl hole low in a wall, into a Fisher Mill (built the first time someone crawls in). */
-    public static int CRAWL_RARITY = 20;
+    public static int CRAWL_RARITY = 14;
 
     /** A crawl hole where a wall meets the carpet, with open floor in front of it. Returns where, or null. */
     public static BlockPos placeCrawlHole(ServerLevel level, BlockPos origin, int size, int floorY, java.util.Random r, int flags) {
@@ -863,7 +866,7 @@ public final class BackroomsGenerator {
     }
 
     /** One section in this many has a patch of flickering wallpaper (a way through to the Parking Lot). */
-    public static int FLICKER_RARITY = 6;
+    public static int FLICKER_RARITY = 4;
 
     /** One section in this many has a camp somewhere in it. */
     public static int CAMP_RARITY = 24;
@@ -885,6 +888,10 @@ public final class BackroomsGenerator {
         for (int x = -1; x <= SIZE; x++)
             for (int z = -1; z <= SIZE; z++) {
                 int a = 0;
+                boolean edge = x < 0 || z < 0 || x >= SIZE || z >= SIZE;
+                // just outside the section: only if that chunk's already loaded (reading it would load it, and the whole
+                // neighbouring section's chunks with it: that was most of the freeze when a section was built)
+                if (edge && level.getChunkSource().getChunkNow((o.getX() + x) >> 4, (o.getZ() + z) >> 4) == null) { open[x + 1][z + 1] = 0; continue; }
                 while (a < 5 && level.getBlockState(o.offset(x, a + 1, z)).isAir()) a++;
                 open[x + 1][z + 1] = a;
             }
@@ -916,8 +923,10 @@ public final class BackroomsGenerator {
                     if (run.isEmpty() || run.size() > 2 || air.apply(cx, cz) != 0) continue;   // too wide, or no wall after
                     int[] j0 = {px, pz}, j1 = {cx, cz};
                     boolean ok = true;
-                    for (int[] j : new int[][]{j0, j1})
+                    for (int[] j : new int[][]{j0, j1}) {
+                        if (level.getChunkSource().getChunkNow((o.getX() + j[0]) >> 4, (o.getZ() + j[1]) >> 4) == null) { ok = false; break; }
                         for (int dy = 1; dy <= h + 1 && ok; dy++) ok = BackroomsMod.isWallpaper(level.getBlockState(o.offset(j[0], dy, j[1])));
+                    }
                     for (int[] c : run) ok &= BackroomsMod.isWallpaper(level.getBlockState(o.offset(c[0], h + 1, c[1])));
                     if (!ok) continue;
                     for (int[] c : run) {
@@ -952,6 +961,10 @@ public final class BackroomsGenerator {
      * for a real drop, the floor is left whole.
      */
     private static void digPitfalls(ServerLevel level, Layout L, int flags) {
+        if (L.floorIndex > 0) {
+            dropHoles(level, L, flags);
+            return;
+        }
         int floor = L.origin.getY();
         int depth = Math.min(PIT_DEPTH, floor - level.getMinY() - 2);
         if (depth < 10) return;
@@ -971,6 +984,35 @@ public final class BackroomsGenerator {
                     }
             }
     }
+
+    /**
+     * On an upper floor, a pit is a hole through the floor into the room underneath: cut down through the floor and the ceiling
+     * below until it opens into that room. Where there's no room under it (a wall, or a floor not built yet) the floor stays whole.
+     */
+    private static void dropHoles(ServerLevel level, Layout L, int flags) {
+        int floor = L.origin.getY();
+        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                if (!L.pit[x][z]) continue;
+                int wx = L.origin.getX() + x, wz = L.origin.getZ() + z, bottom = Integer.MIN_VALUE;
+                for (int y = floor - 1; y >= floor - net.lal.backrooms.level0.L0Config.PITCH - 1; y--)
+                    if (level.getBlockState(p.set(wx, y, wz)).isAir()) { bottom = y; break; }
+                if (bottom == Integer.MIN_VALUE) continue;                         // nothing open underneath: no hole here
+                for (int y = bottom + 1; y <= floor; y++) {
+                    BlockState was = level.getBlockState(p.set(wx, y, wz));
+                    if (!was.hasBlockEntity()) set(level, p, air, flags);
+                }
+                pitHoles++;
+            }
+    }
+
+    /** Test hook: how long the last floor took to put into the world. */
+    public static long lastPlaceMs;
+
+    /** Test hook: holes cut through to the floor below. */
+    public static int pitHoles;
 
     /** About one wall-side spot in this many gets an outlet. */
     private static final int OUTLET_RARITY = 140;
@@ -1007,6 +1049,7 @@ public final class BackroomsGenerator {
             for (int[] c : new int[][]{{-1, k}, {SIZE, k}, {k, -1}, {k, SIZE}})
                 for (int dy = 0; dy <= 1; dy++) {
                     p.set(L.origin.getX() + c[0], y + dy, L.origin.getZ() + c[1]);
+                    if (level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4) == null) break;   // not built yet: nothing there to fix
                     BlockState st = level.getBlockState(p);
                     if (WallFixtureBlock.isFixture(st) && !st.canSurvive(level, p)) level.setBlock(p, Blocks.AIR.defaultBlockState(), flags);
                 }

@@ -127,6 +127,7 @@ public final class Level0Dimension {
                 for (int dk : new int[]{0, 1, -1}) {                             // your floor, then the ones above and below
                     int kk = k + dk;
                     if (kk < 0 || kk >= net.lal.backrooms.level0.L0Config.FLOORS || tiles.hasFloor(tx, tz, f + kk * net.lal.backrooms.level0.L0Config.PITCH)) continue;
+                    if (!chunksReady(L0, tx, tz)) return;                           // loading in the background first: no freeze
                     BackroomsGenerator.generateFloor(L0, tx, tz, kk, f, null, L0.getRandom());
                     lastAny = now;
                     return;
@@ -138,6 +139,7 @@ public final class Level0Dimension {
                     int nx = tx + sd[0], nz = tz + sd[1];
                     Integer nb = tiles.floorY(nx, nz);
                     if (nb != null && (!tiles.isV2(nx, nz) || tiles.hasFloor(nx, nz, y0))) continue;
+                    if (!chunksReady(L0, nx, nz)) return;
                     BackroomsGenerator.generateFloor(L0, nx, nz, k, f, null, L0.getRandom());
                     lastAny = now;
                     lastBuilt.put(p.getUUID(), now);
@@ -156,7 +158,34 @@ public final class Level0Dimension {
         }
     }
 
+    /**
+     * Whether every chunk under a section is loaded. If not, they're asked for (loaded in the background, kept a while) and
+     * the section is built on a later tick, once they're in: building into unloaded chunks made the server load them all at once,
+     * which froze the game for a second or more.
+     */
+    static boolean chunksReady(ServerLevel L, int tx, int tz) {
+        int x0 = tx * BackroomsGenerator.TILE, z0 = tz * BackroomsGenerator.TILE, x1 = x0 + BackroomsGenerator.SIZE, z1 = z0 + BackroomsGenerator.SIZE;
+        boolean ready = true;
+        for (int cx = x0 >> 4; cx <= x1 >> 4 && ready; cx++)
+            for (int cz = z0 >> 4; cz <= z1 >> 4 && ready; cz++)
+                if (L.getChunkSource().getChunkNow(cx, cz) == null) ready = false;
+        if (ready) return true;
+        long key = ((long) tx << 32) ^ (tz & 0xffffffffL);
+        Long asked = ASKED.get(key);
+        long now = L.getGameTime();
+        if (asked == null || now - asked > 200) {
+            ASKED.put(key, now);
+            int r = (BackroomsGenerator.SIZE >> 4) / 2 + 1;
+            L.getChunkSource().addTicketAndLoadWithRadius(net.minecraft.server.level.TicketType.PORTAL,
+                    new net.minecraft.world.level.ChunkPos((x0 + BackroomsGenerator.SIZE / 2) >> 4, (z0 + BackroomsGenerator.SIZE / 2) >> 4), r);
+        }
+        return false;
+    }
+
+    static final java.util.Map<Long, Long> ASKED = new java.util.HashMap<>();
+
     public static void clear() {
+        ASKED.clear();
         lastBuilt.clear();
         lastAny = 0;
     }

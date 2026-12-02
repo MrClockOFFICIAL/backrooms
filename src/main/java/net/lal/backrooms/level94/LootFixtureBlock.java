@@ -93,7 +93,8 @@ public class LootFixtureBlock extends DecorBlock {
                 out.add(new ItemStack(Level94Items.TIN_WHISTLE));
             }
         }
-        net.lal.backrooms.cassette.Cassettes.maybe(r, out);                    // now and then, a cassette
+        net.lal.backrooms.cassette.Cassettes.maybe(r, out);
+        net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.MOTION, r, out);   // and now and then, a paper                    // now and then, a cassette
         return out;
     }
 }

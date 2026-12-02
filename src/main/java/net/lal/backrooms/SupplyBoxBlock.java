@@ -101,7 +101,8 @@ public class SupplyBoxBlock extends HorizontalDirectionalBlock {
             else if (t < 95) out.add(new ItemStack(Items.PAPER, 1 + r.nextInt(4)));
             else out.add(new ItemStack(Items.STRING, 1 + r.nextInt(3)));
         }
-        net.lal.backrooms.cassette.Cassettes.maybe(r, out);                    // now and then, a cassette
+        net.lal.backrooms.cassette.Cassettes.maybe(r, out);
+        net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.LEVEL0, r, out);   // and now and then, a paper                    // now and then, a cassette
         return out;
     }
 }

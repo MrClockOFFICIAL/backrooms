@@ -1,6 +1,34 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "backrooms:item/cassette"
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "index": 0,
+  "cases": [
+   {
+    "when": "denim_flow",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/cassette_denim_flow"
+    }
+   },
+   {
+    "when": "like_that",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/cassette_like_that"
+    }
+   },
+   {
+    "when": "armed_and_dangerous",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/cassette_armed_and_dangerous"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "backrooms:item/cassette"
+  }
  }
 }

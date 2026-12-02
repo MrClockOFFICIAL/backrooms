@@ -17,7 +17,10 @@ import net.lal.backrooms.BackroomsMod;
  */
 public final class L0Config {
     /** Traditional yellow offices, large open rooms, corridors, atriums and multi-floor spaces, unusual spaces. */
-    public double office = 40, open = 20, corridors = 20, atriums = 10, unusual = 10;
+    public double office = 40, open = 20, corridors = 20, atriums = 1, unusual = 10;
+    /** The file's version: an older file has its atrium weight brought down to the new default (atriums are ten times rarer since Beta 1.0.01). */
+    public int version = CURRENT;
+    public static final int CURRENT = 2;
     /** Of the unusual share, how often each kind turns up (relative). The garage street is meant to be about 0.5-1% of all spaces. */
     public double storage = 30, furniturePile = 15, sunkenHoles = 15, colonnade = 15, laboratory = 15, garageStreet = 7;
     /** How much a kind is held back next to a zone of the same kind (1 = not at all, 0 = never side by side). */
@@ -41,7 +44,15 @@ public final class L0Config {
         try {
             if (Files.exists(p)) try (Reader r = Files.newBufferedReader(p)) {
                 L0Config c = g.fromJson(r, L0Config.class);
-                if (c != null) return c;
+                if (c != null && c.version >= CURRENT) return c;
+                if (c != null) {
+                    c.atriums = Math.min(c.atriums, new L0Config().atriums);
+                    c.version = CURRENT;
+                    try (Writer w = Files.newBufferedWriter(p)) {
+                        g.toJson(c, w);
+                    }
+                    return c;
+                }
             }
             L0Config c = new L0Config();
             Files.createDirectories(p.getParent());

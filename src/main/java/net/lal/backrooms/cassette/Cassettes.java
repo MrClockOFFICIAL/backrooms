@@ -120,6 +120,11 @@ public final class Cassettes {
 
     /** Now and then, a cassette among what a container holds. */
     public static void maybe(net.minecraft.util.RandomSource r, List<ItemStack> out) {
+        if (r.nextInt(RARE_ODDS) == 0) {                                      // stupidly rare: one of the tapes found nowhere else
+            out.add(tapeOnly(COMMON_TAPE_ONLY + r.nextInt(TAPE_ONLY.length - COMMON_TAPE_ONLY)));
+            foundRare++;
+            return;
+        }
         if (r.nextInt(CHEST_ODDS) != 0) return;
         if (r.nextInt(SONG_ODDS) == 0) {
             out.add(song(r));
@@ -136,13 +141,21 @@ public final class Cassettes {
 
     /** Songs only ever found on tapes (never on the PA): the file (sounds/music/), title, artist, seconds. Already a little worn (distorted, faint static). */
     static final String[][] TAPE_ONLY = {{"tape_christian_dior_denim_flow", "Christian Dior Denim Flow",
-            "Kanye West feat. Kid Cudi, Pusha T, John Legend, Lloyd Banks & Ryan Leslie", "423"}};
+            "Kanye West feat. Kid Cudi, Pusha T, John Legend, Lloyd Banks & Ryan Leslie", "423", "denim_flow"},
+            {"tape_ye_like_that_remix", "LIKE THAT (Remix)", "Ye", "185", "like_that"},
+            {"tape_king_von_armed_and_dangerous", "Armed & Dangerous", "King Von", "124", "armed_and_dangerous"}};
+    /** The tape-only songs found with the others (the rest are the very rare ones). */
+    static final int COMMON_TAPE_ONLY = 1;
+    /** One container in this many has one of the very rare tapes instead (each as likely as the other). */
+    public static int RARE_ODDS = 1000;
+    /** Test hook. */
+    public static int foundRare;
 
     /** A found tape with a song on it: one of the PA's (any but the one that's off the air, heavy with static) or one of the tape-only ones. */
     public static ItemStack song(net.minecraft.util.RandomSource r) {
         int pa = 0;
         for (int w : net.lal.backrooms.Intercoms.WEIGHT) if (w > 0) pa++;
-        int k = r.nextInt(pa + TAPE_ONLY.length);
+        int k = r.nextInt(pa + COMMON_TAPE_ONLY);
         if (k >= pa) return tapeOnly(k - pa);
         int t;
         do t = r.nextInt(net.lal.backrooms.Intercoms.TRACKS.length); while (net.lal.backrooms.Intercoms.WEIGHT[t] == 0);
@@ -156,7 +169,11 @@ public final class Cassettes {
 
     public static ItemStack tapeOnly(int i) {
         String[] s = TAPE_ONLY[i];
-        return burned(new Tape(Tape.newId(), "song", "backrooms", s[0], s[1], s[2], "", "ogg", 0, Integer.parseInt(s[3]), 0));
+        ItemStack t = burned(new Tape(Tape.newId(), "song", "backrooms", s[0], s[1], s[2], "", "ogg", 0, Integer.parseInt(s[3]), 0));
+        // a tape like no other: its own shell and label
+        t.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(List.of(), List.of(), List.of(s[4]), List.of()));
+        t.set(DataComponents.RARITY, i < COMMON_TAPE_ONLY ? Rarity.RARE : Rarity.EPIC);
+        return t;
     }
 
     public static int tapeOnlyCount() {

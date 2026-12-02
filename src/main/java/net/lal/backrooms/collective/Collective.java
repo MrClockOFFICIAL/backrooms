@@ -136,6 +136,7 @@ public final class Collective {
         c.setItem(12, new net.minecraft.world.item.ItemStack(net.lal.backrooms.fisher_mill.FisherMillItems.WALL_CHALK));
         java.util.List<net.minecraft.world.item.ItemStack> extra = new java.util.ArrayList<>();
         net.lal.backrooms.cassette.Cassettes.maybe(L.getRandom(), extra);
+        net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.COLLECTIVE, L.getRandom(), extra);
         if (!extra.isEmpty()) c.setItem(14, extra.get(0));
     }
 

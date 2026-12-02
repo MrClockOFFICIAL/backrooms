@@ -27,7 +27,7 @@ public final class Level0Basement {
     /** Room height: the same as Level 0's ordinary rooms. */
     public static final int H = 4;
     /** A basement is rare: about one section in twenty-five has one. */
-    public static final float CHANCE = 0.04f;
+    public static final float CHANCE = 0.06f;
     public static volatile boolean force;
     /** Test hook: no basements at all (for tests that build poolrooms under a section). */
     public static volatile boolean never;
@@ -92,7 +92,7 @@ public final class Level0Basement {
     }
 
     /** The way down to Level 1: rarer than the poolrooms (about one section in forty, where there's no basement). */
-    public static final float LEVEL1_CHANCE = 0.025f;
+    public static final float LEVEL1_CHANCE = 0.0375f;
     public static volatile boolean forceLevel1;
 
     /**

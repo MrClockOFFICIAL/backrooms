@@ -80,7 +80,7 @@ public final class L0Modules {
             lightGrid(c, z, rm[0] + 1, rm[1] + 1, rm[2] - 1, rm[3] - 1, 4, 5, c.r.nextInt(9) == 0);
             if (w >= 14 && d >= 14 && c.r.nextInt(2) == 0) columns(c, z, rm[0] + 1, rm[1] + 1, rm[2] - 1, rm[3] - 1, 7 + c.r.nextInt(3), 2, rh);
             if (w >= 9 && d >= 7 && c.r.nextInt(6) == 0) partition(c, z, rm);
-            if (w <= 8 && d <= 8 && c.r.nextInt(5) == 0) closet(c, z, rm);
+            if (w <= 8 && d <= 8 && c.r.nextInt(25) == 0) closet(c, z, rm);      // supply closets: rare
         }
         // the rooms open onto one another
         for (int[] a : rooms)
@@ -292,7 +292,7 @@ public final class L0Modules {
                     c.L.extras.add(new int[]{x, 1, rm[1] + 1, K_SHELVING, Direction.SOUTH.ordinal(), 0, c.r.nextInt(3)});
                     c.L.extras.add(new int[]{x, 2, rm[1] + 1, K_SHELVING, Direction.SOUTH.ordinal(), 1, c.r.nextInt(3)});
                 }
-            if (c.r.nextInt(3) == 0) closet(c, z, rm);
+            if (c.r.nextInt(15) == 0) closet(c, z, rm);
         }
         for (int[] a : rooms) for (int[] b : rooms) if (a != b) roomDoor(c, z, a, b, h);
     }
@@ -318,11 +318,8 @@ public final class L0Modules {
         int step = 5 + c.r.nextInt(2);
         for (int x = z.x0 + 3; x < z.x1 - 3; x += step)
             for (int q = z.z0 + 3; q < z.z1 - 3; q += step)
-                for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.pit[x + i][q + j] = c.k == 0 && !c.L.noPits;
-        if (c.k > 0)
-            for (int x = z.x0 + 3; x < z.x1 - 3; x += step)
-                for (int q = z.z0 + 3; q < z.z1 - 3; q += step)
-                    for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.noFloor[x + i][q + j] = true;
+                for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.pit[x + i][q + j] = !c.L.noPits;      // (on an upper floor, a hole down into the room below)
+
     }
 
     /** A long room with a wall of arched windows down one side, onto the room beside it. */

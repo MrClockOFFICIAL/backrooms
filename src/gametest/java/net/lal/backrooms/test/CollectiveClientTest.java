@@ -88,6 +88,30 @@ public class CollectiveClientTest implements FabricClientGameTest {
                 System.out.printf(Locale.ROOT, "[collective] %s at sector %d,%d: %d standable blocks reachable across the 3x3 cells%n", st, s0[0], s0[1], reach);
                 if (st != Style.VOID) check(reach > 300, st + ": hardly anywhere to walk from the arrival spot (" + reach + ")");
                 view(ctx, sp, server, cx, cz, st, "style_" + st.name().toLowerCase(Locale.ROOT));
+                // holes: open air beside where you can stand that drops away to nothing (a gap in a wall, into the void outside)
+                if (st != Style.VOID) {
+                    int holes = server.computeOnServer(s -> holes(Collective.level(s), Collective.spotNear(Collective.level(s), cx * 32 + 16, cz * 32 + 16), cx, cz));
+                    System.out.printf(Locale.ROOT, "[collective] %s: %d openings into nothing%n", st, holes);
+                    check(holes < 12, st + ": holes in the walls (" + holes + ")");
+                }
+            }
+            // ---- the void's edge: its walls run from the bottom of the world to the top
+            {
+                int[] s0 = where.get(Style.VOID);
+                int cx = s0[0] * CollectiveBuilder.SECTOR, cz = s0[1] * CollectiveBuilder.SECTOR + 3;
+                boolean edgeIsVoid = server.computeOnServer(s -> CollectiveBuilder.style(Collective.level(s).getSeed(), s0[0] - 1, s0[1]) == Style.VOID);
+                int[] span = server.computeOnServer(s -> {
+                    ServerLevel L = Collective.level(s);
+                    for (int i = cx - 1; i <= cx + 1; i++) for (int j = cz - 1; j <= cz + 1; j++) Collective.ensure(L, i, j);
+                    int x = cx * 32, z = cz * 32 + 3, lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+                    for (int y = L.getMinY(); y < L.getMaxY(); y++) if (!L.getBlockState(new BlockPos(x, y, z)).isAir()) { lo = Math.min(lo, y); hi = Math.max(hi, y); }
+                    return new int[]{lo, hi, L.getMinY(), L.getMaxY()};
+                });
+                System.out.printf(Locale.ROOT, "[collective] void edge wall: y %d..%d (world %d..%d)%n", span[0], span[1], span[2], span[3]);
+                if (!edgeIsVoid) check(span[0] <= span[2] + 1 && span[1] >= span[3] - 2, "the void's wall doesn't run the world's full height");
+                BlockPos at = server.computeOnServer(s -> Collective.spotNear(Collective.level(s), cx * 32 + 12, cz * 32 + 16));
+                look(ctx, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, new Vec3(cx * 32 - 2, at.getY() + 12, at.getZ() + 6));
+                snap(ctx, sp, "void_edge_wall");
             }
 
             // ---- 3. the landmarks
@@ -219,6 +243,38 @@ public class CollectiveClientTest implements FabricClientGameTest {
             target = Vec3.atCenterOf(at.relative(bd, 20)).add(0, 0.6, 0);
         look(ctx, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, target);
         snap(ctx, sp, name);
+    }
+
+    /** Open air right beside somewhere you can stand that falls away to nothing for 8 blocks (a gap into the void outside). */
+    private static int holes(ServerLevel L, BlockPos from, int cx, int cz) {
+        int x0 = (cx - 1) * 32, z0 = (cz - 1) * 32, x1 = (cx + 2) * 32, z1 = (cz + 2) * 32;
+        Set<Long> seen = new HashSet<>();
+        ArrayDeque<BlockPos> q = new ArrayDeque<>();
+        q.add(from);
+        seen.add(from.asLong());
+        Set<Long> gaps = new HashSet<>();
+        while (!q.isEmpty() && seen.size() < 20000) {
+            BlockPos p = q.poll();
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos n = p.relative(d);
+                boolean inside = n.getX() >= x0 + 1 && n.getZ() >= z0 + 1 && n.getX() < x1 - 1 && n.getZ() < z1 - 1;    // (doorways out of the built cells don't count)
+                if (inside && L.getBlockState(n).isAir() && L.getBlockState(n.above()).isAir()) {
+                    boolean drop = true;
+                    for (int k = 1; k <= 8 && drop; k++) if (!L.getBlockState(n.below(k)).isAir()) drop = false;
+                    boolean sky = true;
+                    for (int k = 2; k <= 10 && sky; k++) if (!L.getBlockState(n.above(k)).isAir()) sky = false;
+                    if (drop && sky) { gaps.add(n.asLong()); if (gaps.size() <= 3) System.out.println("[collective] gap at " + n.toShortString()); }
+                }
+                for (int dy = -1; dy <= 1; dy++) {
+                    BlockPos m = p.relative(d).above(dy);
+                    if (m.getX() < x0 || m.getZ() < z0 || m.getX() >= x1 || m.getZ() >= z1 || seen.contains(m.asLong())) continue;
+                    if (!stand(L, m)) continue;
+                    seen.add(m.asLong());
+                    q.add(m);
+                }
+            }
+        }
+        return gaps.size();
     }
 
     /** Standable blocks on the main level reachable on foot from a spot, within the 3 x 3 cells round (cx, cz). */
