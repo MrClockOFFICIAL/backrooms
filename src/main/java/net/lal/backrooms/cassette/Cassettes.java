@@ -145,8 +145,8 @@ public final class Cassettes {
             {"tape_ye_like_that_remix", "LIKE THAT (Remix)", "Ye", "185", "like_that"},
             {"tape_king_von_armed_and_dangerous", "Armed & Dangerous", "King Von", "124", "armed_and_dangerous"},
             {"tape_gucci_mane_too_hood", "Too Hood", "Gucci Mane feat. Ciara", "216", "too_hood"}};
-    /** The tape-only songs found with the others (the rest are the very rare ones). */
-    static final int COMMON_TAPE_ONLY = 1;
+    /** The tape-only songs found with the others (the rest are the very rare ones; now all of them are). */
+    static final int COMMON_TAPE_ONLY = 0;
     /** One container in this many has one of the very rare tapes instead (each as likely as the others). */
     public static int RARE_ODDS = 1000;
     /** Test hook. */

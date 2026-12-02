@@ -220,10 +220,15 @@ public class CassetteClientTest implements FabricClientGameTest {
             server.runOnServer(s -> IntercomInput.insert(s.getLevel(BackroomsDims.LEVEL0), pan, Cassettes.songTape(3), player(s)));
             ctx.waitTicks(20);
             check(server.computeOnServer(s -> Broadcasts.paOverridden(player(s))), "the tape didn't take over the PA here");
-            for (int i = 0; i < 40 && TapeClient.volumeOf("p:") <= 0; i++) ctx.waitTicks(5);
+            for (int i = 0; i < 40 && TapeClient.volumeOf("p:") <= 0.06f; i++) ctx.waitTicks(5);
             ctx.waitTicks(20);
             float paVol = IntercomClient.volume(), tapeVol = TapeClient.volumeOf("p:");
             System.out.printf(Locale.ROOT, "[cassette-test] PA tape on air: tape volume %.2f, broadcast volume %.2f%n", tapeVol, paVol);
+            server.runOnServer(s -> {
+                var d = net.lal.backrooms.Intercoms.Data.get(s.getLevel(BackroomsDims.LEVEL0));
+                System.out.println("[cassette-test] speakers on record " + d.count() + ", panel " + pan + ", player " + player(s).blockPosition()
+                        + ", volume there " + net.lal.backrooms.Intercoms.volumeAt(d, player(s).blockPosition()));
+            });
             check(tapeVol > 0.05f, "the PA tape can't be heard by the panel");
             check(paVol <= 0.05f, "the usual broadcast still plays over the tape");
             shot(ctx, "pa_input_on_air");

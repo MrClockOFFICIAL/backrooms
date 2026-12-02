@@ -66,6 +66,8 @@ public final class TapeClient {
             ARRIVING.clear();
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> PLAYING.values().removeIf(s -> s.isStopped() && s.started));
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.MISC_OVERLAYS,
+                Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "tape_pulse"), TapeClient::pulse);
     }
 
     static void play(TapeNet.Play p) {
@@ -132,12 +134,32 @@ public final class TapeClient {
         return -1;
     }
 
+    /** Test hook: how dark the lights last dipped (0 to 1). */
+    public static float lastPulse;
+
+    /** Her song on the PA: the lights pulse with it, a little (brightest on the beat, dipping between). */
+    static void pulse(net.minecraft.client.gui.GuiGraphicsExtractor g, net.minecraft.client.DeltaTracker delta) {
+        TapeSound song = null;
+        for (TapeSound s : PLAYING.values())
+            if (s.play.mode() == TapeNet.PA && net.lal.backrooms.momo.MomoDance.isSong(s.play.tape()) && s.started && !s.isStopped()) song = s;
+        if (song == null) { lastPulse = 0; return; }
+        float pt = delta.getGameTimeDeltaPartialTick(false);
+        float beat = net.lal.backrooms.momo.MomoDance.beat(song.offset + song.ticks + pt);
+        if (beat < 0) return;
+        float dip = 1 - net.lal.backrooms.momo.MomoDance.nod(beat);         // 0 on the beat, 1 halfway between
+        float amount = dip * 0.16f * Math.min(1f, song.getVolume() * 1.5f);
+        lastPulse = amount;
+        if (amount > 0.005f) g.fill(0, 0, g.guiWidth(), g.guiHeight(), ((int) (amount * 255)) << 24 | 0x0a0804);
+    }
+
     /** A tape playing: through your headphones (or the PA, wherever you are), or from someone near you. */
     public static final class TapeSound extends AbstractTickableSoundInstance implements FabricSoundInstance {
         final TapeNet.Play play;
         final int offset;
         float target;
         boolean started;
+        /** Ticks since it started playing here. */
+        int ticks;
 
         TapeSound(TapeNet.Play p, int offset) {
             super(TapeNet.TAPE, SoundSource.RECORDS, SoundInstance.createUnseededRandom());
@@ -167,6 +189,7 @@ public final class TapeClient {
         @Override
         public void tick() {
             started = true;
+            ticks++;
             follow();
             float goal = target;
             volume += Math.max(-0.03f, Math.min(0.03f, goal - volume));
