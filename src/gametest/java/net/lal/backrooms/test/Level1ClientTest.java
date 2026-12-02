@@ -114,6 +114,22 @@ public class Level1ClientTest implements FabricClientGameTest {
                     check(pil.is(Level1Blocks.PILLAR) || pil.is(Level1Blocks.PILLAR_LETTERS.get(f)) || pil.getBlock() == Level1Blocks.WALL
                             || pil.is(Level1Blocks.WALL_CRACKED) || pil.is(Level1Blocks.WALL_CRACK2), "floor " + f + ": no pillar at 8,0 but " + pil);
                 }
+                // every stairwell can be walked up, floor to floor, without hitting your head
+                int walked = 0;
+                for (BlockPos q : t.stairwellSpots)
+                    for (int f = 0; f < Level1Builder.FLOORS - 1; f++) {
+                        if (!L1.isLoaded(q) || !L1.isLoaded(q.offset(7, 0, 7))) continue;      // (only what's loaded can be walked)
+                        String bump = walkUp(L1, q.getX(), q.getZ(), Level1Builder.floorY(f));
+                        check(bump == null, "can't walk up the stairwell at " + q.getX() + "," + q.getZ() + " from floor " + f + ": " + bump);
+                        walked++;
+                    }
+                System.out.println("[l1-test] walked up " + walked + " flights of stairs: no bumped heads");
+                // and an old world's stairwell (built before the headroom): opened up when you come by
+                BlockPos q0 = t.stairwellSpots.getFirst();
+                for (int x = q0.getX() + 4; x <= q0.getX() + 6; x++) L1.setBlock(new BlockPos(x, Level1Builder.floorY(0) + 5, q0.getZ() + 3), Level1Blocks.CONCRETE.defaultBlockState(), 3);
+                check(walkUp(L1, q0.getX(), q0.getZ(), Level1Builder.floorY(0)) != null, "the old stairwell didn't bump your head");
+                check(t.headroom(Level1Builder.cellOf(q0.getX() + 3), Level1Builder.cellOf(q0.getZ() + 3)), "couldn't open the old stairwell's headroom");
+                check(walkUp(L1, q0.getX(), q0.getZ(), Level1Builder.floorY(0)) == null, "the old stairwell still bumps your head");
                 return t;
             });
             check(server.computeOnServer(s -> player(s).getY()) >= Level1Builder.floorY(0), "arrived below the bottom floor");
@@ -746,6 +762,28 @@ public class Level1ClientTest implements FabricClientGameTest {
 
     private static ServerLevel L1(MinecraftServer s) {
         return s.getLevel(Level1.KEY);
+    }
+
+    /**
+     * Walks a player-sized box up one floor of a stairwell (west wall wx, first step z0, feet at y): south up the first flight,
+     * across the landing, north up the second onto the floor above. It may step up at most 0.6 (as a player can); if the way
+     * ahead needs more, or there's no room at all, returns where (or null if it got up).
+     */
+    static String walkUp(ServerLevel L, int wx, int z0, int y) {
+        double[] h = {y};
+        java.util.function.BiFunction<Double, Double, String> at = (x, z) -> {
+            for (double c = h[0] - 1.0; c <= h[0] + 0.6 + 1e-9; c += 1 / 16.0)
+                if (L.noCollision(new net.minecraft.world.phys.AABB(x - 0.3, c, z - 0.3, x + 0.3, c + 1.8, z + 0.3))) {
+                    h[0] = c;
+                    return null;
+                }
+            return String.format(Locale.ROOT, "stuck at %.1f, %.2f, %.1f", x, h[0], z);
+        };
+        String e;
+        for (double z = z0 - 0.5; z <= z0 + 4.5; z += 0.1) if ((e = at.apply(wx + 2.0, z)) != null) return "first flight: " + e;
+        for (double x = wx + 2.0; x <= wx + 5.5; x += 0.1) if ((e = at.apply(x, z0 + 4.5)) != null) return "landing: " + e;
+        for (double z = z0 + 4.5; z >= z0 - 0.8; z -= 0.1) if ((e = at.apply(wx + 5.5, z)) != null) return "second flight: " + e;
+        return h[0] >= y + Level1Builder.STOREY - 0.01 ? null : "ended at " + h[0] + ", not the floor above";
     }
 
     private static void check(boolean ok, String msg) {

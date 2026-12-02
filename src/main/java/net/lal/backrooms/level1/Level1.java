@@ -310,6 +310,14 @@ public final class Level1 {
                 int[] c = b.current();
                 if (b.run(10_000_000L)) d.addCell(c[0], c[1]);
             }
+            if (now % 20 == 0)                                                   // cells built before 1.0.02: their stairwells' headroom
+                for (ServerPlayer p : L.players()) {
+                    int ci = Level1Builder.cellOf(p.getX()), cj = Level1Builder.cellOf(p.getZ());
+                    for (int i = ci - 1; i <= ci + 1; i++)
+                        for (int j = cj - 1; j <= cj + 1; j++)
+                            if (d.hasCell(i, j) && !d.hasHeadroom(i, j) && !(b.busy() && b.current()[0] == i && b.current()[1] == j) && b.headroom(i, j))
+                                d.addHeadroom(i, j);
+                }
         }
         RandomSource r = L.getRandom();
         if (nextFog < 0) {
@@ -570,6 +578,16 @@ public final class Level1 {
                 entries.add("cell|" + i + "|" + j);
                 setDirty();
             }
+        }
+
+        /** Cells whose stairwells have had their headroom opened (Beta 1.0.02). */
+        public boolean hasHeadroom(int i, int j) {
+            return entries.contains("head|" + i + "|" + j);
+        }
+
+        void addHeadroom(int i, int j) {
+            entries.add("head|" + i + "|" + j);
+            setDirty();
         }
 
         private static String scrapKey(BlockPos p) {
