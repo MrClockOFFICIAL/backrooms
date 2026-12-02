@@ -10,6 +10,8 @@ public class MomoRenderState extends LivingEntityRenderState {
     public int seed;
     /** Her original look (Alpha and Beta 1.0) rather than the new one. */
     public boolean classic;
+    /** Dancing to her song: how many beats in (or -1 when she isn't). */
+    public float dance = -1;
     /** 1 at the start of an attack swipe, falling to 0. */
     public float attack;
 }
