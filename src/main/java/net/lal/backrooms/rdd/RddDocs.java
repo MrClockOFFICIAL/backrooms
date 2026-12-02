@@ -8,7 +8,7 @@ public final class RddDocs {
 
     public record Doc(int tier, String title, List<String> pages) {}
 
-    public static final List<Doc> ALL = List.of(
+    public static final List<Doc> ALL = withLore(List.of(
             // 0-2: the schematics (analysed in a research computer to unlock a tier)
             new Doc(1, "Schematic: Rudimentary Displacement Assembly", List.of(
                     "PROJECT THRESHOLD - BUILD SHEET R-1\n\nFrame: 7 wide, 9 tall, one block thick. Leave a 5 x 7 opening; you will want to walk through it.\n\nCOILS at the four corners of the frame. CORE in the middle of the top bar.",
@@ -64,13 +64,35 @@ public final class RddDocs {
                     "The stairwells that go up and up end at a steel door. Through it: yellow wallpaper, carpet, the hum. Level 0.\n\nThat makes this underneath the yellow rooms. Or the yellow rooms are on top of this. Hale says it does not matter which.")),
             new Doc(0, "Survey Note 8: Last", List.of(
                     "We are leaving the camp set up. Cots, lamps, the maps. If you are reading this, you came in the way we did, by mistake.",
-                    "Find a stairwell going up. Do not go down into the timber tunnels. Do not take the staircase that turns back into itself.\n\nThe Collective is still building. We think it is building for someone.")));
+                    "Find a stairwell going up. Do not go down into the timber tunnels. Do not take the staircase that turns back into itself.\n\nThe Collective is still building. We think it is building for someone.")),
+            // 20: the build guide (its own book; never found lying about). A page "[img:name]" shows a blueprint picture.
+            new Doc(-1, "RDD Build Guide", List.of(
+                    "A REALITY DISPLACEMENT DEVICE opens a way between the overworld and Level 0 (1 block there is 12 here).\n\nYou need: research (analyse a schematic at a research computer), the parts of one tier, two electromagnetic towers, wire, and fuel.\n\nThe next pages are the blueprints. Turn the page.",
+                    "[img:rdd_tier1]",
+                    "1. THE RING. Build an upright 9 x 9 ring of Frame Casing (27 blocks), a Displacement Coil on each of its four diagonals, the Reality Core at the top middle. Leave the middle open (37 blocks of air): you walk through it.\n\nIt can face any way. Sink its bottom row into the floor if you like.",
+                    "2. POWER. Put the Power Regulator against the ring. Put the Generator near it, and run floor wire from the regulator to the generator.\n\n3. TOWERS. Stand an Electromagnetic Tower on each side of the ring, within 3 blocks of it, and wire both to the regulator.",
+                    "4. CONTROL. Place the Control Assembly and the Computer Tower within 4 blocks of the ring. Put the Research Monitor on top of the computer and the keyboard beside it.\n\n5. OPTIONAL: the cradle, 8 Ring Frames, on both faces of the ring beside its second row (columns 2, 3, 7, 8). A quarter fewer malfunctions.",
+                    "6. RUN IT. Fuel the generator. Click the monitor to start the computer. In RDD CONTROL switch it on, then raise POWER (stages need 1, 34 and 67%) and match the FIELD to it.\n\nDIAGNOSTICS says what's wrong if it won't start. All parts must be the same tier, or one apart.",
+                    "[img:rdd_tier2]",
+                    "TIER 2 is built the same way with reinforced parts: Reinforced Frame Casing, Reinforced Coils, Stabilized Core, Intermediate Regulator and Control, Industrial Generator and Computer.\n\nThe industrial generator burns coal, coal blocks and lava. Synchronisation fails far less.",
+                    "[img:rdd_tier3]",
+                    "TIER 3: Precision Casing, Advanced Coils, the Perfectly Stabilized Core, Quantum Regulator, Precision Control, High-Capacity Generator and Advanced Computer.\n\nIt takes coal blocks, lava, or bottled Almond Water. With every part in place it does not miss."))));
 
     /** The schematics are documents 0-2 (tier 1-3); the rest of a tier's documents, for loot. */
     /** A safe index into ALL (anything out of range reads the nearest document there is). */
     public static int clamp(int i) {
         return Math.max(0, Math.min(ALL.size() - 1, i));
     }
+
+    /** The papers found about the place, after the build guide. */
+    static List<Doc> withLore(List<Doc> base) {
+        List<Doc> all = new java.util.ArrayList<>(base);
+        all.addAll(Lore.docs());
+        return List.copyOf(all);
+    }
+
+    /** Which document the build guide is. */
+    public static final int GUIDE = 20;
 
     public static int randomLore(int tier, net.minecraft.util.RandomSource r) {
         java.util.List<Integer> pick = new java.util.ArrayList<>();

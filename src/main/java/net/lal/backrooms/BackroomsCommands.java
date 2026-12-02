@@ -93,8 +93,8 @@ public final class BackroomsCommands {
                         .suggests((c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); })
                         .executes(c -> help(c, StringArgumentType.getString(c, "topic")))));
 
-        d.register(Commands.literal("backroomskit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "10 crackers, 10 Almond Water and a flashlight",
-                new ItemStack(SanityItems.CRACKERS, 10), new ItemStack(SanityItems.ALMOND_WATER, 10), new ItemStack(net.lal.backrooms.lights.Lights.FLASHLIGHT))));
+        d.register(Commands.literal("backroomskit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "10 crackers and 10 Almond Water",
+                new ItemStack(SanityItems.CRACKERS, 10), new ItemStack(SanityItems.ALMOND_WATER, 10))));
 
         var root = Commands.literal("backrooms").executes(c -> {
             if (!op(c.getSource())) {
@@ -245,7 +245,7 @@ public final class BackroomsCommands {
                     "/backrooms where: which level you're in, how you're holding up, and the nearest way on or out.",
                     "/backrooms locate [any|crawl_hole|sewer_grate|manhole|door|generator]: the nearest level teleporter: where it is, which way, and where it goes.",
                     "/backrooms hint: a random hint.",
-                    "/backroomskit: 10 crackers, 10 Almond Water and a flashlight.",
+                    "/backroomskit: 10 crackers and 10 Almond Water.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
                     "(Everything but /backroomshelp's basics and /backrooms where is for operators only.) /backrooms reset: wipes every backrooms level and builds it fresh.",
                     "Operators: /backrooms go <level0|poolrooms|deep_pools|parking_lot|fisher_mill|potholes|motion|collective>, /backrooms kit, /backrooms generators, /backrooms loosen (the outlet you're looking at), /backrooms storm (a dust storm in the Potholes), /momo ..., /bacteria ...",

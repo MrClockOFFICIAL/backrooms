@@ -115,7 +115,8 @@ public class MomoDenChestBlock extends HorizontalDirectionalBlock {
         out.add(new ItemStack(BackroomsMod.WARD_CANDLE));
         if (r.nextBoolean()) out.add(new ItemStack(FisherMillItems.OLD_MEDICINE));
         if (r.nextBoolean()) out.add(new ItemStack(FisherMillItems.CANNED_PEACHES, 2));
-        net.lal.backrooms.cassette.Cassettes.maybe(r, out);                    // now and then, a cassette
+        net.lal.backrooms.cassette.Cassettes.maybe(r, out);
+        net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.MILL, r, out);   // and now and then, a paper                    // now and then, a cassette
         return out;
     }
 }

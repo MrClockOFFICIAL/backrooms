@@ -289,6 +289,7 @@ public final class Camps {
         if (r.nextInt(10) < 5) out.add(new ItemStack(SanityItems.ALMOND_WATER, 1 + r.nextInt(2)));
         if (r.nextInt(4) == 0) out.add(new ItemStack(net.lal.backrooms.fisher_mill.FisherMillItems.CANNED_PEACHES));
         net.lal.backrooms.cassette.Cassettes.maybe(r, out);
+        net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.CAMP, r, out);   // and now and then, a paper
         List<Integer> slots = new ArrayList<>();
         for (int i = 0; i < be.getContainerSize(); i++) slots.add(i);
         java.util.Collections.shuffle(slots, new java.util.Random(r.nextLong()));

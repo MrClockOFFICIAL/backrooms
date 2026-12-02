@@ -504,7 +504,7 @@ public class RddClientTest implements FabricClientGameTest {
     }
 
     /** Builds a whole machine of one tier: the frame along x from o, regulator in front, towers either side, floor wiring to them and a generator, control and computer (with monitor and keyboard) nearby. */
-    private static BlockPos build(ServerLevel L, BlockPos o, int t) {
+    static BlockPos build(ServerLevel L, BlockPos o, int t) {
         for (BlockPos q : BlockPos.betweenClosed(o.offset(-6, -1, -15), o.offset(12, 10, 5))) {
             L.getChunk(q);
             L.setBlock(q, q.getY() == o.getY() - 1 ? Blocks.SMOOTH_STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);

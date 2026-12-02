@@ -40,6 +40,14 @@ public class DocumentScreen extends Screen {
         g.text(font, doc.title(), x + 8, y + 8, terminal ? 0xFFA8FFB8 : 0xFF5A2018, false);
         g.horizontalLine(x + 8, x + w - 8, y + 19, edge);
         page = Math.max(0, Math.min(page, doc.pages().size() - 1));
+        String text = doc.pages().isEmpty() ? "" : doc.pages().get(page);
+        if (text.startsWith("[img:") && text.endsWith("]")) {                       // a blueprint picture, filling the page
+            net.minecraft.resources.Identifier img = net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", "textures/gui/guide/" + text.substring(5, text.length() - 1) + ".png");
+            int iw = w - 8, ih = iw * 384 / 512;
+            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, img, x + 4, y + 22, 0, 0, iw, ih, 512, 384, 512, 384, 0xFFFFFFFF);
+            g.text(font, (page + 1) + " / " + doc.pages().size(), x + w - 34, y + h - 12, edge, false);
+            return;
+        }
         List<FormattedCharSequence> lines = doc.pages().isEmpty() ? List.of() : font.split(Component.literal(doc.pages().get(page)), w - 16);
         int ly = y + 26;
         for (FormattedCharSequence l : lines) {

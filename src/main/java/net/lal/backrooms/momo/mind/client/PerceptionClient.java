@@ -154,7 +154,15 @@ public final class PerceptionClient {
                 try { who = UUID.fromString(t.getStringOr("who", "")); } catch (IllegalArgumentException e) { return; }
                 var info = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(who);
                 if (info == null) return;
-                RemotePlayer e = new RemotePlayer(L, info.getProfile());
+                // their face and name, but an entity of its own (sharing their UUID, the game would quietly refuse to add it)
+                var real = info.getProfile();
+                var skin = info.getSkin();
+                RemotePlayer e = new RemotePlayer(L, new com.mojang.authlib.GameProfile(UUID.randomUUID(), real.name(), real.properties())) {
+                    @Override
+                    public net.minecraft.world.entity.player.PlayerSkin getSkin() {
+                        return skin;
+                    }
+                };
                 e.setId(nextId--);
                 BlockPos at = BlockPos.of(t.getLongOr("pos", 0));
                 e.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, L.getRandom().nextFloat() * 360, 0);

@@ -164,6 +164,8 @@ public final class Rdd {
     }
 
     public static final Item DOCUMENT_ITEM = item("rdd_document", p -> new Paper(p, -1), new Item.Properties().stacksTo(1));
+    /** The RDD build guide: blueprints of every tier and how to put one together. */
+    public static final Item GUIDE = item("rdd_guide", p -> new Paper(p, RddDocs.GUIDE), new Item.Properties().stacksTo(1));
     public static final Item[] SCHEMATICS = new Item[3];
     static {
         Rarity[] rar = {Rarity.UNCOMMON, Rarity.RARE, Rarity.EPIC};
@@ -227,7 +229,8 @@ public final class Rdd {
         for (int t = 1; t <= 3; t++) for (Part p : Part.values()) out.add(new ItemStack(partBlock(p, t)));
         for (Item m : MODULES) out.add(new ItemStack(m));
         for (Item s : SCHEMATICS) out.add(new ItemStack(s));
-        for (int d = 3; d < RddDocs.ALL.size(); d++) out.add(document(d));
+        out.add(new ItemStack(GUIDE));
+        for (int d = 3; d < RddDocs.ALL.size(); d++) if (d != RddDocs.GUIDE) out.add(document(d));
         for (Block b : new Block[]{RddResearch.RESEARCH_COMPUTER, RddResearch.LAB_BENCH, RddResearch.TERMINAL, RddResearch.CONTAINMENT}) out.add(new ItemStack(b));
         for (Block b : RddLab.ALL) out.add(new ItemStack(b));
         return out;

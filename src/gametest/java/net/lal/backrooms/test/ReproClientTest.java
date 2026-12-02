@@ -92,6 +92,19 @@ public class ReproClientTest implements FabricClientGameTest {
                         e.printStackTrace(System.out);
                     }
                 }
+            // the very rare tapes and the papers, at their odds
+            {
+                var r = net.minecraft.util.RandomSource.create(5);
+                java.util.List<ItemStack> got = new java.util.ArrayList<>();
+                int n = 200000;
+                for (int i = 0; i < n; i++) { net.lal.backrooms.cassette.Cassettes.maybe(r, got); net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.MILL, r, got); }
+                int rare = net.lal.backrooms.cassette.Cassettes.foundRare, papers = net.lal.backrooms.rdd.Lore.found;
+                System.out.println("[repro] in " + n + " containers: " + rare + " very rare tapes, " + papers + " papers");
+                if (rare < 120 || rare > 300) throw new AssertionError("very rare tapes not about 1 in 1000: " + rare);
+                if (papers < n / 12 || papers > n / 7) throw new AssertionError("papers not about 1 in 9: " + papers);
+                long kinds = got.stream().filter(st -> st.is(Cassettes.CASSETTE)).map(st -> Cassettes.tapeOf(st).title()).distinct().count();
+                System.out.println("[repro] " + RddDocs.ALL.size() + " documents in all; tape titles found: " + kinds);
+            }
             System.out.println("[repro] no crash");
         }
     }
