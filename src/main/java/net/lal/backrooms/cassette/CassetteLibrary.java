@@ -75,6 +75,7 @@ public final class CassetteLibrary {
                 long size = Files.size(p);
                 if (size > MAX_BYTES || size == 0) continue;
                 Entry known = entries.stream().filter(e -> e.path.equals(p) && e.size == size).findFirst().orElse(null);
+                ext = sniff(p, ext);                                                      // what it really is, whatever it's called
                 Entry e = known != null ? known : new Entry(n.substring(0, dot), ext, size, hash(p), seconds(p, ext), p);
                 out.add(e);
                 BY_HASH.put(e.hash, e);
@@ -129,6 +130,23 @@ public final class CassetteLibrary {
     }
 
     // ---------------------------------------------------------------- how long a file runs (without playing it)
+
+    /** An audio file's real format from its first bytes (an MP3 named .wav is still an MP3), or the name's if it can't tell. */
+    public static String sniff(Path p, String fallback) {
+        try (var in = Files.newInputStream(p)) {
+            return sniff(in.readNBytes(4), fallback);
+        } catch (IOException e) {
+            return fallback;
+        }
+    }
+
+    public static String sniff(byte[] b, String fallback) {
+        if (b.length >= 4 && b[0] == 'O' && b[1] == 'g' && b[2] == 'g' && b[3] == 'S') return "ogg";
+        if (b.length >= 4 && b[0] == 'R' && b[1] == 'I' && b[2] == 'F' && b[3] == 'F') return "wav";
+        if (b.length >= 3 && b[0] == 'I' && b[1] == 'D' && b[2] == '3') return "mp3";
+        if (b.length >= 2 && (b[0] & 0xFF) == 0xFF && (b[1] & 0xE0) == 0xE0) return "mp3";
+        return fallback;
+    }
 
     static int seconds(Path p, String ext) {
         try {

@@ -41,7 +41,7 @@ public class Walkman extends Item {
         return c.nonEmptyItemCopyStream().findFirst().orElse(ItemStack.EMPTY);
     }
 
-    static void setTape(ItemStack walkman, ItemStack tape) {
+    public static void setTape(ItemStack walkman, ItemStack tape) {
         if (tape.isEmpty()) walkman.remove(DataComponents.CONTAINER);
         else walkman.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(tape)));
     }

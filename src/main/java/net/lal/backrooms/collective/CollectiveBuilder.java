@@ -208,10 +208,12 @@ public final class CollectiveBuilder {
         cj = cz;
         busy = true;
         Plan[] plans = new Plan[2];
+        int[][][] edges = new int[2][][];
         work.add(() -> plans[0] = planMain(cx, cz));
         work.add(() -> plans[1] = planUnder(cx, cz));
-        work.add(() -> place(plans[1], cx, cz, UNDER, false));
-        work.add(() -> place(plans[0], cx, cz, MAIN, true));
+        work.add(() -> { edges[0] = edgeHeights(cx, cz, true); edges[1] = edgeHeights(cx, cz, false); });
+        work.add(() -> place(plans[1], cx, cz, UNDER, false, edges[1]));
+        work.add(() -> place(plans[0], cx, cz, MAIN, true, edges[0]));
         work.add(() -> special(cx, cz, plans[0]));
         work.add(() -> upper(cx, cz));
         work.add(() -> lights(cx, cz, plans[0], plans[1]));
@@ -419,7 +421,44 @@ public final class CollectiveBuilder {
 
     // ---------------------------------------------------------------- putting a stratum's plan into the world
 
+    /**
+     * How tall the open space is just across each edge of this cell, in the neighbouring cells (so a wall on the edge goes up as
+     * high as whatever's beside it; without this, a corridor running along the edge of the next cell had no wall on this side).
+     * Indexed [side][k]: side 0 west, 1 east, 2 north, 3 south; k along the edge.
+     */
+    int[][] edgeHeights(int cx, int cz, boolean main) {
+        int[][] out = new int[4][CELL];
+        int keep = extras.size();
+        int[][] nb = {{cx - 1, cz}, {cx + 1, cz}, {cx, cz - 1}, {cx, cz + 1}};
+        for (int side = 0; side < 4; side++) {
+            Plan q = main ? planMain(nb[side][0], nb[side][1]) : planUnder(nb[side][0], nb[side][1]);
+            for (int k = 0; k < CELL; k++) {
+                int x = side == 0 ? CELL - 1 : side == 1 ? 0 : k, z = side == 2 ? CELL - 1 : side == 3 ? 0 : k;
+                out[side][k] = q.h[x][z];
+            }
+        }
+        while (extras.size() > keep) extras.removeLast();                         // planning the neighbours mustn't leave anything to build
+        return out;
+    }
+
+    /** The tallest open space across the cell's edge from (x, z), if (x, z) is on the edge (0 if not). */
+    static int across(int[][] edges, int x, int z) {
+        if (edges == null) return 0;
+        int t = 0;
+        for (int k = -1; k <= 1; k++) {
+            if (x == 0 && z + k >= 0 && z + k < CELL) t = Math.max(t, edges[0][z + k]);
+            if (x == CELL - 1 && z + k >= 0 && z + k < CELL) t = Math.max(t, edges[1][z + k]);
+            if (z == 0 && x + k >= 0 && x + k < CELL) t = Math.max(t, edges[2][x + k]);
+            if (z == CELL - 1 && x + k >= 0 && x + k < CELL) t = Math.max(t, edges[3][x + k]);
+        }
+        return t;
+    }
+
     void place(Plan p, int cx, int cz, int F, boolean main) {
+        place(p, cx, cz, F, main, null);
+    }
+
+    void place(Plan p, int cx, int cz, int F, boolean main, int[][] edges) {
         int gx = cx * CELL, gz = cz * CELL;
         int sx = sectorX(cx), sz = sectorX(cz);
         Style st = main ? style(seed, sx, sz) : Style.MINE;
@@ -429,8 +468,16 @@ public final class CollectiveBuilder {
                 int h = p.h[x][z], top = h;
                 for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if (p.in(x + dx, z + dz)) top = Math.max(top, p.h[x + dx][z + dz]);
                 if (h > 0 && (x == 0 || z == 0 || x == CELL - 1 || z == CELL - 1)) top = Math.max(top, h);
+                if (h == 0) top = Math.max(top, across(edges, x, z));                // what's beside it in the next cell
                 int wx = gx + x, wz = gz + z, raise = p.raise[x][z];
                 if (h == 0) {
+                    if (st == Style.VOID && main) {                                    // open air: the void's walls run from the bottom of the world to the top
+                        for (int y = L.getMinY(); y < L.getMaxY(); y++) {
+                            if (y >= UNDER && y <= UNDER + 7) continue;                // (leaving the tunnels underneath as they are)
+                            set(wx, y, wz, y == F ? p.defFloor : wallFor(st, p, x, z, Math.max(1, y - F)));
+                        }
+                        continue;
+                    }
                     if (top == 0) continue;
                     for (int y = F; y <= F + top + 1; y++) set(wx, y, wz, y == F ? p.defFloor : wallFor(st, p, x, z, y - F));
                     continue;
@@ -762,7 +809,7 @@ public final class CollectiveBuilder {
                 int wx = gx + x, wz = gz + z, ax = wx - sgx, az = wz - sgz;
                 boolean rim = ax < 2 || az < 2 || ax >= size - 2 || az >= size - 2;
                 set(wx, F, wz, s(Math.floorMod(ax / 4 + az / 4, 2) == 0 ? CollectiveBlocks.FLOOR_SLABS : CollectiveBlocks.FLOOR));
-                if (rim) for (int y = F + 1; y <= F + 14; y++) set(wx, y, wz, s(CollectiveBlocks.CONCRETE_BOARD));
+                if (rim) for (int y = F + 1; y < L.getMaxY(); y++) set(wx, y, wz, s(CollectiveBlocks.CONCRETE_BOARD));   // open to the sky: the rim walls go all the way up
                 // the long low walls and benches of a courtyard
                 else if (!cyl && Math.floorMod(ax, 40) == 20 && Math.floorMod(az, 40) < 24 && Math.floorMod(az, 40) > 4) for (int y = F + 1; y <= F + 3; y++) set(wx, y, wz, s(CollectiveBlocks.CONCRETE));
                 if (Math.floorMod(wx, 7) == 3 && Math.floorMod(wz, 7) == 3) set(wx, F + 6, wz, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 12));

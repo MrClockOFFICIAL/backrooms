@@ -16,8 +16,8 @@ public class DocumentScreen extends Screen {
     private int page;
 
     public DocumentScreen(int index, boolean terminal) {
-        super(Component.literal(RddDocs.ALL.get(index).title()));
-        this.doc = RddDocs.ALL.get(index);
+        super(Component.literal(RddDocs.ALL.get(RddDocs.clamp(index)).title()));
+        this.doc = RddDocs.ALL.get(RddDocs.clamp(index));
         this.terminal = terminal;
     }
 
@@ -26,7 +26,7 @@ public class DocumentScreen extends Screen {
         int w = 220, x = (width - w) / 2, y = (height + 180) / 2 + 6;
         addRenderableWidget(Button.builder(Component.literal("<"), b -> page = Math.max(0, page - 1)).bounds(x, y, 20, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose()).bounds(x + 70, y, 80, 20).build());
-        addRenderableWidget(Button.builder(Component.literal(">"), b -> page = Math.min(doc.pages().size() - 1, page + 1)).bounds(x + w - 20, y, 20, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(">"), b -> page = Math.max(0, Math.min(doc.pages().size() - 1, page + 1))).bounds(x + w - 20, y, 20, 20).build());
     }
 
     @Override
@@ -39,7 +39,8 @@ public class DocumentScreen extends Screen {
         if (terminal) for (int sy = y; sy < y + h; sy += 2) g.fill(x, sy, x + w, sy + 1, 0x22000000);
         g.text(font, doc.title(), x + 8, y + 8, terminal ? 0xFFA8FFB8 : 0xFF5A2018, false);
         g.horizontalLine(x + 8, x + w - 8, y + 19, edge);
-        List<FormattedCharSequence> lines = font.split(Component.literal(doc.pages().get(page)), w - 16);
+        page = Math.max(0, Math.min(page, doc.pages().size() - 1));
+        List<FormattedCharSequence> lines = doc.pages().isEmpty() ? List.of() : font.split(Component.literal(doc.pages().get(page)), w - 16);
         int ly = y + 26;
         for (FormattedCharSequence l : lines) {
             if (ly > y + h - 20) break;
