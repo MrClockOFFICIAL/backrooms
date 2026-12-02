@@ -127,7 +127,7 @@ public final class RddResearch {
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (level.isClientSide() && Rdd.client != null) Rdd.client.openDocument(Math.min(state.getValue(DOC), RddDocs.ALL.size() - 1), true);
+            if (level.isClientSide() && Rdd.client != null) Rdd.client.openDocument(RddDocs.clamp(state.getValue(DOC)), true);
             return InteractionResult.SUCCESS;
         }
     }

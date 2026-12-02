@@ -152,14 +152,14 @@ public final class Rdd {
 
         @Override
         public InteractionResult use(Level level, Player player, InteractionHand hand) {
-            if (level.isClientSide() && client != null) client.openDocument(Math.min(doc(player.getItemInHand(hand)), RddDocs.ALL.size() - 1), false);
+            if (level.isClientSide() && client != null) client.openDocument(RddDocs.clamp(doc(player.getItemInHand(hand))), false);
             return InteractionResult.SUCCESS;
         }
 
         @Override
         public Component getName(ItemStack s) {
             if (fixed >= 0) return super.getName(s);
-            return Component.literal(RddDocs.ALL.get(Math.min(doc(s), RddDocs.ALL.size() - 1)).title());
+            return Component.literal(RddDocs.ALL.get(RddDocs.clamp(doc(s))).title());
         }
     }
 

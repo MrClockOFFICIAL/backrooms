@@ -61,12 +61,18 @@ public class TapeStream implements AudioStream {
         Pcm p = null;
         if (in != null) {
             try {
+                // what the file really is, whatever it was called
+                in = in.markSupported() ? in : new BufferedInputStream(in);
+                in.mark(16);
+                byte[] head = in.readNBytes(4);
+                in.reset();
+                ext = net.lal.backrooms.cassette.CassetteLibrary.sniff(head, ext);
                 p = switch (ext) {
                     case "ogg" -> new Ogg(in);
                     case "mp3" -> new Mp3(in);
                     default -> new Wav(in);
                 };
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 p = null;
             }
         }
@@ -88,8 +94,20 @@ public class TapeStream implements AudioStream {
         return format;
     }
 
+    /** Reads the next stretch; a file that won't decode any further just ends the tape (it never takes the game down with it). */
     @Override
     public ByteBuffer read(int size) throws IOException {
+        try {
+            return readSafely(size);
+        } catch (Throwable e) {
+            if (!done) net.lal.backrooms.BackroomsMod.LOGGER.warn("A cassette stopped playing: {}", e.toString());
+            done = true;
+            ByteBuffer out = org.lwjgl.BufferUtils.createByteBuffer(0);
+            return out;
+        }
+    }
+
+    ByteBuffer readSafely(int size) throws IOException {
         int frames = Math.max(1, size / (2 * channels));
         ByteBuffer out = org.lwjgl.BufferUtils.createByteBuffer(frames * 2 * channels).order(ByteOrder.LITTLE_ENDIAN);
         if (done) {

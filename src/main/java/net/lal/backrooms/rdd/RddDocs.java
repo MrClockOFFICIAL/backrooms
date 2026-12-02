@@ -67,6 +67,11 @@ public final class RddDocs {
                     "Find a stairwell going up. Do not go down into the timber tunnels. Do not take the staircase that turns back into itself.\n\nThe Collective is still building. We think it is building for someone.")));
 
     /** The schematics are documents 0-2 (tier 1-3); the rest of a tier's documents, for loot. */
+    /** A safe index into ALL (anything out of range reads the nearest document there is). */
+    public static int clamp(int i) {
+        return Math.max(0, Math.min(ALL.size() - 1, i));
+    }
+
     public static int randomLore(int tier, net.minecraft.util.RandomSource r) {
         java.util.List<Integer> pick = new java.util.ArrayList<>();
         for (int i = 3; i < ALL.size(); i++) if (ALL.get(i).tier() == tier) pick.add(i);
