@@ -310,7 +310,7 @@ public final class Level1 {
                 int[] c = b.current();
                 if (b.run(10_000_000L)) d.addCell(c[0], c[1]);
             }
-            if (now % 20 == 0)                                                   // cells built before 1.0.02: their stairwells' headroom
+            if (now % 20 == 0)                                                   // cells built before the stair fix: their stairwells' headroom
                 for (ServerPlayer p : L.players()) {
                     int ci = Level1Builder.cellOf(p.getX()), cj = Level1Builder.cellOf(p.getZ());
                     for (int i = ci - 1; i <= ci + 1; i++)
@@ -580,7 +580,7 @@ public final class Level1 {
             }
         }
 
-        /** Cells whose stairwells have had their headroom opened (Beta 1.0.02). */
+        /** Cells whose stairwells have had their headroom opened (Beta 1.0.01). */
         public boolean hasHeadroom(int i, int j) {
             return entries.contains("head|" + i + "|" + j);
         }

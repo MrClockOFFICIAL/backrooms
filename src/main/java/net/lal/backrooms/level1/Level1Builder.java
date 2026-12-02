@@ -252,7 +252,7 @@ public final class Level1Builder {
     }
 
     /**
-     * For worlds built before Beta 1.0.02: opens the headroom over each of this cell's stairwell landings, where you used to hit
+     * For worlds built before the stair fix (Beta 1.0.01): opens the headroom over each of this cell's stairwell landings, where you used to hit
      * your head stepping onto the flight up (new cells are built with it). True if it could (the stairwell's chunks were loaded).
      */
     public boolean headroom(int i, int j) {
