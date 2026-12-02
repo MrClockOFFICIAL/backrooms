@@ -7,12 +7,37 @@ parking garage, an abandoned flour mill, a moonlit lot of potholes and obelisks,
 impossible concrete megastructure. Each is its own dimension, built around you as you go. Things live in them. Your
 sanity wears down. Some of it you can build your own way into.
 
-```
-build/libs/linusisthebestfr-backrooms-mod-beta-1.0.01.jar   <- put in .minecraft/mods/ with Fabric API
-```
+## Installing
 
-Requires Fabric Loader 0.20 or newer, Fabric API (built against `0.166.2+26.3`) and Java 25. Only keep the newest jar in
-your mods folder. Everything the mod adds is in its own **Backrooms** creative tab (Momo and the Bacteria in Spawn Eggs too).
+**Where the jar is.** The mod comes zipped, in the [`dist`](dist) folder of this repository:
+[`dist/linusisthebestfr-backrooms-mod-beta-1.0.01.jar.zip`](dist/linusisthebestfr-backrooms-mod-beta-1.0.01.jar.zip).
+On that page, click **Download raw file** (the download arrow at the top right of the file view).
+
+**Extracting it.** The download is a `.zip` with the jar inside: `linusisthebestfr-backrooms-mod-beta-1.0.01.jar`.
+
+- **Windows:** right-click the `.zip`, choose **Extract All...**, then **Extract**. The jar is in the folder that opens.
+- **macOS:** double-click the `.zip`. The jar appears next to it, in the same folder (usually Downloads).
+- **Linux:** `unzip linusisthebestfr-backrooms-mod-beta-1.0.01.jar.zip`
+
+Don't unzip the jar itself: Minecraft loads the `.jar` file as it is.
+
+**Putting it in.**
+
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) (0.20 or newer) for Minecraft 26.3, and run the game once
+   with the Fabric profile so it makes its folders.
+2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3 (the mod is built against `0.166.2+26.3`).
+3. Open your `mods` folder and put both jars in it:
+   - **Windows:** press Win+R, type `%appdata%\.minecraft\mods`, press Enter.
+   - **macOS:** in Finder, Go > Go to Folder..., type `~/Library/Application Support/minecraft/mods`.
+   - **Linux:** `~/.minecraft/mods`
+
+   (If there's no `mods` folder, make one, named exactly `mods`.)
+4. Start Minecraft with the **Fabric** profile. Java 25 is needed (the launcher's own Java is fine).
+
+Only keep the newest backrooms jar in your `mods` folder: take an older one out before you put a new one in. If you
+build it yourself instead (`./gradlew build`), the jar is `build/libs/linusisthebestfr-backrooms-mod-beta-1.0.01.jar`.
+
+Everything the mod adds is in its own **Backrooms** creative tab (Momo and the Bacteria in Spawn Eggs too).
 
 **Versions.** The first builds, called *Backrooms Wallpaper* (every jar was `backrooms-wallpaper-1.0.0.jar`), are the
 **indev** (numbered here Indev 0.01 ... Indev 0.16). From the rename up to 1.15.02 is the **alpha** (Alpha 1.0 ... Alpha
