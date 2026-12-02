@@ -24,6 +24,7 @@ public class MomoLookClientTest implements FabricClientGameTest {
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.momo.mind.Deception.legacy = true;
+        net.lal.backrooms.momo.config.MomoConfig.get().look = "new";
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
@@ -65,6 +66,21 @@ public class MomoLookClientTest implements FabricClientGameTest {
             shot(ctx, sp, server, new Vec3(a.getX() + 0.5, a.getY() - 0.25, a.getZ() + 6.2), m, 1.35, "momo_closeup");
             shot(ctx, sp, server, new Vec3(a.getX() + 2.3, a.getY() - 0.25, a.getZ() + 7.0), m, 1.35, "momo_eye_angle");
             shot(ctx, sp, server, new Vec3(a.getX() + 0.5, a.getY(), a.getZ() + 1.5), m, 1.0, "momo_hallway");
+            // and her original look (Alpha and Beta 1.0), the other half of the time
+            net.lal.backrooms.momo.config.MomoConfig.get().look = "classic";
+            ctx.waitTicks(2);
+            shot(ctx, sp, server, new Vec3(a.getX() + 0.5, a.getY(), a.getZ() + 5.3), m, 0.9, "momo_classic_front");
+            shot(ctx, sp, server, new Vec3(a.getX() - 2.3, a.getY(), a.getZ() + 6.4), m, 0.9, "momo_classic_three_quarter");
+            net.lal.backrooms.momo.config.MomoConfig.get().look = "random";
+            int classicCount = server.computeOnServer(s -> {
+                int n = 0;
+                for (int i = 0; i < 200; i++)
+                    if (net.lal.backrooms.momo.client.MomoRenderer.classic(MomoEntities.MOMO_APPARITION.create(s.overworld(), net.minecraft.world.entity.EntitySpawnReason.COMMAND))) n++;
+                return n;
+            });
+            System.out.println("[look-test] random looks: " + classicCount + " of 200 classic");
+            if (classicCount < 60 || classicCount > 140) throw new AssertionError("her looks aren't half and half: " + classicCount);
+            net.lal.backrooms.momo.config.MomoConfig.get().look = "new";
             server.runOnServer(s -> m.syncState(MomoState.HUNTING));
             ctx.waitTicks(6);
             shot(ctx, sp, server, new Vec3(a.getX() + 1.8, a.getY(), a.getZ() + 3.5), m, 0.8, "momo_hunting");
