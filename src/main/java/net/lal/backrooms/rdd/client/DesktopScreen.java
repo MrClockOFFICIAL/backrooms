@@ -44,6 +44,37 @@ public class DesktopScreen extends Screen {
     EditBox source, title;
     /** CAMERAS: which camera's feed is up. */
     int camIndex;
+    /** Test hook: where each thing was drawn last frame (x, y, w, h in GUI pixels), by name. Clicking there is what a player does. */
+    final java.util.Map<String, int[]> drawn = new java.util.HashMap<>();
+
+    /** Test hook: where something was drawn (null if it isn't on screen). */
+    public int[] rect(String key) {
+        int[] r = drawn.get(key);
+        return r == null ? null : r.clone();
+    }
+
+    /** Test hooks. */
+    public boolean startMenuOpen() { return startMenu; }
+
+    public boolean isBooted() { return booted(); }
+
+    public boolean hasWindow(String app) { return find(app) != null; }
+
+    public boolean minimised(String app) { Win w = find(app); return w != null && w.min; }
+
+    public String sourceText() { return source == null ? "" : source.getValue(); }
+
+    public boolean sourceFocused() { return source != null && source.isFocused(); }
+
+    public int[] sourceBox() { return source == null || !source.visible ? null : new int[]{source.getX(), source.getY(), source.getWidth(), source.getHeight()}; }
+
+    public boolean asking() { return confirmOverwrite; }
+
+    /** Test hook: the overwrite question's "No" then its "Yes" (x, y, w, h each). */
+    public int[] askButtons() {
+        int w = 220, h = 70, x = sx() + (sw() - w) / 2, y = sy() + (sh() - h) / 2;
+        return new int[]{x + w - 56, y + h - 16, 50, 12, x + w - 110, y + h - 16, 50, 12};
+    }
 
     // the facility's palette: CRT blacks, beige plastic, amber and hazard yellow
     static final int BEZEL = 0xFFCBBF9F, BEZEL_D = 0xFF8D8268, BEZEL_L = 0xFFE6DCC0, DESK_TOP = 0xFF1C2A26, DESK_BOT = 0xFF0E1614,
@@ -192,6 +223,7 @@ public class DesktopScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+        drawn.clear();
         int x = sx(), y = sy(), w = sw(), h = sh();
         // the monitor: a chunky beige bezel, a badge, a power lamp
         g.fill(x - 12, y - 10, x + w + 12, y + h + 18, BEZEL);
@@ -255,6 +287,7 @@ public class DesktopScreen extends Screen {
     /** A program's icon: a little pixel picture and its name underneath. */
     void icon(GuiGraphicsExtractor g, int i, int x, int y, int mx, int my) {
         boolean hover = mx >= x && mx < x + 48 && my >= y && my < y + 40;
+        drawn.put("icon:" + APPS[i], new int[]{x, y, 48, 40});
         if (hover) g.fill(x - 2, y - 2, x + 50, y + 40, 0x30F2D43C);
         int ix = x + 14, iy = y;
         switch (APPS[i]) {
@@ -321,6 +354,10 @@ public class DesktopScreen extends Screen {
     void window(GuiGraphicsExtractor g, Win w, int mx, int my, boolean focused) {
         g.fill(w.x + 3, w.y + 3, w.x + w.w + 3, w.y + w.h + 3, 0x60000000);   // shadow
         bevel(g, w.x, w.y, w.x + w.w, w.y + w.h, WIN, false);
+        drawn.put("win:" + w.app, new int[]{w.x, w.y, w.w, w.h});
+        drawn.put("title:" + w.app, new int[]{w.x, w.y, w.w - 26, 14});
+        drawn.put("min:" + w.app, new int[]{w.x + w.w - 24, w.y + 3, 10, 9});
+        drawn.put("close:" + w.app, new int[]{w.x + w.w - 13, w.y + 3, 10, 9});
         g.fill(w.x + 2, w.y + 2, w.x + w.w - 2, w.y + 13, focused ? TITLE_ON : TITLE);
         if (focused) for (int k = w.x + w.w - 60; k < w.x + w.w - 28; k += 6) g.fill(k, w.y + 4, k + 3, w.y + 11, 0x40F2D43C);   // hazard ticks
         g.text(font, appName(w.app), w.x + 5, w.y + 4, focused ? 0xFFFFF4C8 : 0xFFB8B09A, false);
@@ -339,11 +376,13 @@ public class DesktopScreen extends Screen {
     void taskbar(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
         int ty = taskY();
         bevel(g, x, ty, x + w, y + h, WIN, false);
+        drawn.put("start", new int[]{x + 2, ty + 2, 40, 10});
         button(g, x + 2, ty + 2, 40, 10, Component.translatable("rdd.backrooms.os.start").getString(), mx, my, startMenu ? 0xFFB8A87A : WIN);
         int bx = x + 46;
         for (Win win : wins) {
             String n = appName(win.app);
             int bw = Math.min(70, font.width(n) + 10);
+            drawn.put("task:" + win.app, new int[]{bx, ty + 2, bw, 10});
             bevel(g, bx, ty + 2, bx + bw, ty + 12, win == top() ? 0xFFDAD4C0 : WIN, win == top());
             g.text(font, font.plainSubstrByWidth(n, bw - 6), bx + 3, ty + 3, TEXT, false);
             bx += bw + 2;
@@ -375,11 +414,13 @@ public class DesktopScreen extends Screen {
         for (int i = 0; i < APPS.length; i++) {
             int yy = y + 4 + i * 12;
             boolean hover = mx >= x + 14 && mx < x + 118 && my >= yy && my < yy + 12;
+            drawn.put("menu:" + APPS[i], new int[]{x + 14, yy, 104, 12});
             if (hover) g.fill(x + 14, yy, x + 118, yy + 12, 0xFF7A5A14);
             g.text(font, appName(APPS[i]), x + 17, yy + 2, hover ? 0xFFFFF4C8 : TEXT, false);
         }
         int yy = y + 4 + APPS.length * 12;
         boolean hover = mx >= x + 14 && mx < x + 118 && my >= yy && my < yy + 12;
+        drawn.put("menu:shutdown", new int[]{x + 14, yy, 104, 12});
         if (hover) g.fill(x + 14, yy, x + 118, yy + 12, 0xFF7A5A14);
         g.text(font, Component.translatable("rdd.backrooms.os.shutdown").getString(), x + 17, yy + 2, hover ? 0xFFFFF4C8 : TEXT, false);
     }
@@ -415,6 +456,7 @@ public class DesktopScreen extends Screen {
         }
         for (int k = 0; k <= 10; k++) g.fill(bx + bw * k / 10, y + 8, bx + bw * k / 10 + 1, y + 10, DIM);
         int kx = bx + bw * value / max;
+        drawn.put("slider:" + key, new int[]{bx, y, bw, 11});
         bevel(g, kx - 3, y, kx + 4, y + 11, key.equals(sliding) ? 0xFFF2D43C : 0xFFDAD4C0, false);
         g.text(font, value + "%", x + w - font.width(value + "%"), y + 1, value > 100 ? RED : TEXT, false);
         return y + 15;
@@ -429,6 +471,7 @@ public class DesktopScreen extends Screen {
         boolean on = d.getBooleanOr("on", false);
         // the switch, and what it's doing
         bevel(g, x, y, x + 34, y + 16, 0xFF2A2820, true);
+        drawn.put("ctl:switch", new int[]{x, y, 34, 16});
         g.fill(on ? x + 17 : x + 2, y + 2, on ? x + 32 : x + 17, y + 14, on ? GREEN : 0xFF8A8270);
         g.text(font, on ? "ON" : "OFF", on ? x + 19 : x + 4, y + 4, 0xFFFFFFFF, false);
         g.text(font, "> " + stageName(), x + 40, y + 4, d.getBooleanOr("valid", false) ? TEXT : RED, false);
@@ -454,6 +497,8 @@ public class DesktopScreen extends Screen {
         g.text(font, font.plainSubstrByWidth(link, w), x, y + 1, d.getBooleanOr("valid", false) ? GREEN : RED, false);
         // emergency shutdown, and diagnostics
         int by = y0 + CTL_BUTTONS;
+        drawn.put("ctl:emergency", new int[]{x + w - 88, by, 88, 12});
+        drawn.put("ctl:diag", new int[]{x + w - 150, by, 58, 12});
         button(g, x + w - 88, by, 88, 12, Component.translatable("rdd.backrooms.os.control.emergency").getString(), mx, my, RED);
         button(g, x + w - 150, by, 58, 12, Component.translatable("rdd.backrooms.os.control.diag").getString(), mx, my, WIN);
     }
@@ -498,6 +543,7 @@ public class DesktopScreen extends Screen {
                 String name = c.getStringOr("name", "") + "." + c.getStringOr("ext", "");
                 int secs = c.getIntOr("seconds", 0);
                 boolean sel = name.equals(selectedFile);
+                drawn.put("burner:file:" + row, new int[]{x, ry - 1, w, 10});
                 if (sel) g.fill(x + 1, ry - 1, x + w - 1, ry + 9, 0xFF7A5A14);
                 g.text(font, font.plainSubstrByWidth(name, w - 60), x + 3, ry, sel ? 0xFFFFF4C8 : TEXT, false);
                 String len = secs > 0 ? String.format("%d:%02d", secs / 60, secs % 60) : (c.getLongOr("size", 0) / 1024) + "K";
@@ -514,6 +560,8 @@ public class DesktopScreen extends Screen {
         String shown = burnLength > 0 ? Component.translatable("rdd.backrooms.os.burner.burning", d.getStringOr("burning", ""), pct).getString()
                 : msg.isEmpty() ? "" : Component.translatable(msg).getString();
         g.text(font, font.plainSubstrByWidth(shown, w), x, by + 13, msg.contains(".err.") ? RED : msg.endsWith("done") ? GREEN : DIM, false);
+        drawn.put("burner:burn", new int[]{x + w - 100, by - 1, 48, 12});
+        drawn.put("burner:eject", new int[]{x + w - 48, by - 1, 48, 12});
         button(g, x + w - 100, by - 1, 48, 12, Component.translatable("rdd.backrooms.os.burner.burn").getString(), mx, my, burnLength > 0 ? 0xFF9A9480 : YELLOW);
         button(g, x + w - 48, by - 1, 48, 12, Component.translatable("rdd.backrooms.os.burner.eject").getString(), mx, my, WIN);
     }
@@ -687,6 +735,7 @@ public class DesktopScreen extends Screen {
         }
         // the start menu
         int ty = taskY();
+        boolean menuWasOpen = startMenu;
         if (startMenu) {
             int x = sx() + 2, h = (APPS.length + 1) * 12 + 6, y = ty - h;
             if (in(mx, my, x, y, 120, h)) {
@@ -700,7 +749,7 @@ public class DesktopScreen extends Screen {
         }
         // the taskbar
         if (in(mx, my, sx(), ty, sw(), 14)) {
-            if (in(mx, my, sx() + 2, ty + 2, 40, 10)) startMenu = !startMenu;
+            if (in(mx, my, sx() + 2, ty + 2, 40, 10)) startMenu = !menuWasOpen;                // (the menu's already been closed above: clicking Start with it up shuts it)
             int bx = sx() + 46;
             for (Win win : new ArrayList<>(wins)) {
                 int bw = Math.min(70, font.width(appName(win.app)) + 10);
@@ -732,7 +781,7 @@ public class DesktopScreen extends Screen {
         for (int i = 0; i < APPS.length; i++) {
             if (in(mx, my, sx() + 10, sy() + 10 + i * iconGap(), 48, 40)) {
                 long now = System.currentTimeMillis();
-                if (lastClickIcon == i && now - lastClick < 450 || doubled) open(APPS[i]);
+                if (lastClickIcon == i && (now - lastClick < 450 || doubled)) open(APPS[i]);                // (two clicks on the same icon; a quick click elsewhere before it isn't half of one)
                 lastClick = now;
                 lastClickIcon = i;
                 return true;

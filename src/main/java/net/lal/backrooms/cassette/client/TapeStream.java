@@ -73,6 +73,8 @@ public class TapeStream implements AudioStream {
                     default -> new Wav(in);
                 };
             } catch (Throwable e) {
+                // (a file the decoder can't read plays as hiss; say so, or it just looks like a tape with nothing on it)
+                net.lal.backrooms.BackroomsMod.LOGGER.warn("A cassette's audio couldn't be decoded, so it plays as hiss: {}", e.toString());
                 p = null;
             }
         }
@@ -86,6 +88,32 @@ public class TapeStream implements AudioStream {
         for (int c = 0; c < channels; c++) {
             lowpass[c] = Biquad.lowpass(rate, mode == 2 ? 3400 : heavy ? 6000 : 9500, 0.7);
             highpass[c] = Biquad.highpass(rate, mode == 2 ? 320 : heavy ? 120 : 45, 0.7);
+        }
+    }
+
+    /**
+     * Test hook: decodes a whole file the way a tape does, and says how many seconds of it came out. Unlike the constructor, a file the
+     * decoder rejects throws here instead of quietly turning into hiss.
+     */
+    public static double decodeAll(InputStream in, String ext) throws Exception {
+        in = in.markSupported() ? in : new BufferedInputStream(in);
+        in.mark(16);
+        byte[] head = in.readNBytes(4);
+        in.reset();
+        ext = net.lal.backrooms.cassette.CassetteLibrary.sniff(head, ext);
+        Pcm p = switch (ext) {
+            case "ogg" -> new Ogg(in);
+            case "mp3" -> new Mp3(in);
+            default -> new Wav(in);
+        };
+        try {
+            float[] buf = new float[4096 * p.channels()];
+            long frames = 0;
+            int n;
+            while ((n = p.read(buf, 4096)) > 0) frames += n;
+            return frames / (double) p.rate();
+        } finally {
+            p.close();
         }
     }
 

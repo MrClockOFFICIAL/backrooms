@@ -210,6 +210,7 @@ public final class RddPortals {
 
     /** Rifts past their time close (checked once a second, from the world's clock, so they survive a restart and close on time). */
     public static void tick(MinecraftServer server) {
+        if (PROXIMITY) walkIn(server);
         if (server.getTickCount() % 20 != 0) return;
         long now = server.overworld().getGameTime();
         for (Portal p : new ArrayList<>(data(server).portals))
@@ -218,6 +219,34 @@ public final class RddPortals {
                 ServerLevel ml = BackroomsDims.level(server, p.fromKey());
                 if (ml != null && ml.isLoaded(p.machine) && ml.getBlockEntity(p.machine) instanceof RddController c) c.riftClosed(p.id, false);
             }
+    }
+
+    /**
+     * Anyone overlapping an open rift goes through it, every tick. (A block only notices what walks into it; somebody standing in the
+     * opening when it opens, or brushing past its edge, or arriving at a slant, wasn't being taken through.)
+     */
+    public static boolean PROXIMITY = true;
+
+    static void walkIn(MinecraftServer server) {
+        List<Portal> portals = data(server).portals;
+        if (portals.isEmpty()) return;
+        for (ServerPlayer pl : server.getPlayerList().getPlayers()) {
+            if (pl.isSpectator() || pl.isDeadOrDying()) continue;
+            ServerLevel l = pl.level();
+            String dim = l.dimension().identifier().toString();
+            net.minecraft.world.phys.AABB box = pl.getBoundingBox();
+            for (Portal p : portals) {
+                boolean atFrom = p.fromDim.equals(dim), atTo = !atFrom && p.toDim.equals(dim) && !p.oneWay();
+                if (!atFrom && !atTo) continue;
+                BlockPos base = atFrom ? p.from : p.to;
+                if (pl.distanceToSqr(base.getX() + 0.5, base.getY() + 0.5, base.getZ() + 0.5) > 14 * 14) continue;
+                for (BlockPos q : atFrom ? p.fromBlocks() : p.toBlocks())
+                    if (box.intersects(q.getX(), q.getY(), q.getZ(), q.getX() + 1.0, q.getY() + 1.0, q.getZ() + 1.0) && l.getBlockState(q).is(Rdd.RIFT)) {
+                        enter(l, q, pl);
+                        break;
+                    }
+            }
+        }
     }
 
     private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
@@ -234,7 +263,11 @@ public final class RddPortals {
             boolean atFrom = p.fromDim.equals(dim) && p.fromBlocks().contains(pos), atTo = p.toDim.equals(dim) && p.toBlocks().contains(pos);
             if (!atFrom && !atTo || atTo && p.oneWay()) continue;
             ServerLevel there = BackroomsDims.level(server, atFrom ? p.toKey() : p.fromKey());
-            if (there == null) return;
+            if (there == null) {                                                // (the far end's world isn't there: say so, rather than nothing happening)
+                COOLDOWN.put(player.getUUID(), now + 100);
+                player.sendOverlayMessage(Component.translatable("rdd.backrooms.err.no_destination"));
+                return;
+            }
             BlockPos arrive;
             float yaw;
             if (atFrom) {                                                       // out in front of the narrow end, on whichever side has room
