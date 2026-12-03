@@ -76,7 +76,10 @@ public class DesktopScreen extends Screen {
         double cx = source.getX() + source.getWidth() / 2.0, cy = source.getY() + source.getHeight() / 2.0;
         boolean over = source.isMouseOver(cx, cy);
         boolean r = source.mouseClicked(new MouseButtonEvent(cx, cy, new net.minecraft.client.input.MouseButtonInfo(0, 0)), false);
-        return "visible=" + source.visible + " active=" + source.isActive() + " over=" + over + " click=" + r + " focusedAfter=" + source.isFocused() + " children=" + children().size()
+        boolean f0 = source.isFocused();
+        boolean r1 = source.mouseClicked(new MouseButtonEvent(cx, cy, new net.minecraft.client.input.MouseButtonInfo(1, 0)), false);
+        boolean sc = shouldCloseOnEsc();
+        return "button0=" + r + " (focused " + f0 + "), button1=" + r1 + " (focused " + source.isFocused() + "), shouldCloseOnEsc=" + sc + " visible=" + source.visible + " active=" + source.isActive() + " over=" + over + " click=" + r + " focusedAfter=" + source.isFocused() + " children=" + children().size()
                 + " childAt=" + getChildAt(cx, cy).map(c -> c.getClass().getSimpleName()).orElse("none");
     }
 
