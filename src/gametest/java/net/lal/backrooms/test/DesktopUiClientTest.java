@@ -26,7 +26,7 @@ import net.minecraft.world.item.ItemStack;
 public class DesktopUiClientTest implements FabricClientGameTest {
     static final int ESC = 256;
     static final String LINK = "https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC";
-    static final int[] SCALES = {0};
+    static final int[] SCALES = {0, 3, 4};
     int failures;
 
     @Override
@@ -141,7 +141,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         ok(has(ctx, "burner") && !minimised(ctx, "burner"), tag + ": the taskbar didn't bring the window back");
         int[] t0 = rect(ctx, "win:burner");
         int[] ti = rect(ctx, "title:burner");
-        drag(ctx, ti[0] + 20, ti[1] + 6, ti[0] + 20 + 30, ti[1] + 6 + 10);
+        drag(ctx, ti[0] + 20, ti[1] + 6, ti[0] + 20 - 24, ti[1] + 6 - 8);
         int[] t1 = rect(ctx, "win:burner");
         ok(t1 != null && (t1[0] != t0[0] || t1[1] != t0[1]) && t1[0] >= rect(ctx, "win:control")[0] - 400, tag + ": dragging the title bar didn't move the window: " + show(t0) + " -> " + show(t1));
 
@@ -151,7 +151,6 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         if (box != null) {
             clickAt(ctx, box[0] + box[2] / 2.0, box[1] + box[3] / 2.0);
             boolean foc = ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).sourceFocused());
-            if (!foc) System.out.println("[ui] debug: " + ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).debugSource()));
             ok(foc, tag + ": clicking the source box didn't focus it (box " + show(box) + ", burner window " + show(rect(ctx, "win:burner")) + ", top " + ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).topApp())
                     + ", focused widget " + ctx.computeOnClient(mc -> String.valueOf(mc.gui.screen().getFocused())) + ")");
             ctx.getInput().typeChars(LINK);
