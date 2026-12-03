@@ -26,6 +26,7 @@ import net.minecraft.world.item.ItemStack;
 public class DesktopUiClientTest implements FabricClientGameTest {
     static final int ESC = 256;
     static final String LINK = "https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC";
+    static final int[] SCALES = {0, 3, 4};
     int failures;
 
     @Override
@@ -50,7 +51,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             server.runOnServer(s -> check(ctl(s, comp).insertCassette(new ItemStack(Cassettes.BLANK, 5), player(s)), "the blank tape didn't go in"));
 
-            for (int scale : new int[]{0, 3, 4}) {                                        // 0: the window's own (auto) scale
+            for (int scale : SCALES) {                                        // 0: the window's own (auto) scale
                 ctx.runOnClient(mc -> {
                     if (scale > 0) mc.getWindow().setGuiScale(scale);
                     else mc.resizeGui();
@@ -140,7 +141,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         ok(has(ctx, "burner") && !minimised(ctx, "burner"), tag + ": the taskbar didn't bring the window back");
         int[] t0 = rect(ctx, "win:burner");
         int[] ti = rect(ctx, "title:burner");
-        drag(ctx, ti[0] + 20, ti[1] + 6, ti[0] + 20 + 30, ti[1] + 6 + 10);
+        drag(ctx, ti[0] + 20, ti[1] + ti[3] / 2.0, ti[0] + 20 - 24, ti[1] + ti[3] / 2.0 - 8);
         int[] t1 = rect(ctx, "win:burner");
         ok(t1 != null && (t1[0] != t0[0] || t1[1] != t0[1]) && t1[0] >= rect(ctx, "win:control")[0] - 400, tag + ": dragging the title bar didn't move the window: " + show(t0) + " -> " + show(t1));
 
@@ -158,31 +159,31 @@ public class DesktopUiClientTest implements FabricClientGameTest {
             ok(typed.equals(LINK), tag + ": typing into the source box gave \"" + typed + "\"");
             shot(ctx, tag + "_4_burner_typed");
             click(ctx, "burner:burn");
-            ctx.waitTicks(6);
+            waitBurn(ctx, server, comp);
             Cassettes.Tape t = server.computeOnServer(s -> Cassettes.tapeOf(ctl(s, comp).cassette()));
             ok(t != null && t.kind().equals("link"), tag + ": Burn didn't write the tape (" + t + ", message " + server.computeOnServer(s -> ctl(s, comp).snapshotForTest().getStringOr("burnMsg", "")) + ")");
             ctx.waitTicks(10);
             shot(ctx, tag + "_5_burned");
             // burn again onto a written tape: it asks first
             click(ctx, "burner:burn");
-            ok(ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).asking()), tag + ": Burn onto a written tape didn't ask first");
+            ok(ctx.computeOnClient(mc -> (mc.gui.screen() instanceof DesktopScreen d && d.asking())), tag + ": Burn onto a written tape didn't ask first");
             shot(ctx, tag + "_6_asking");
             ctx.getInput().pressKey(ESC);
             ctx.waitTicks(2);
-            ok(!ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).asking()) && ctx.computeOnClient(mc -> mc.gui.screen() instanceof DesktopScreen),
+            ok(!ctx.computeOnClient(mc -> (mc.gui.screen() instanceof DesktopScreen d && d.asking())) && ctx.computeOnClient(mc -> mc.gui.screen() instanceof DesktopScreen),
                     tag + ": Escape should close the question, and only the question");
             click(ctx, "burner:burn");
-            ok(ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).asking()), tag + ": the question didn't come back");
+            ok(ctx.computeOnClient(mc -> (mc.gui.screen() instanceof DesktopScreen d && d.asking())), tag + ": the question didn't come back");
             // the question's "No" and "Yes" are drawn by the screen itself: click where they are
             int[] sz = ctx.computeOnClient(mc -> new int[]{mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()});
             int[] ask = ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).askButtons());
             clickAt(ctx, ask[0] + ask[2] / 2.0, ask[1] + ask[3] / 2.0);                    // No
-            ok(!ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).asking()), tag + ": \"No\" left the question up");
+            ok(!ctx.computeOnClient(mc -> (mc.gui.screen() instanceof DesktopScreen d && d.asking())), tag + ": \"No\" left the question up");
             click(ctx, "burner:burn");
             ask = ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).askButtons());
             clickAt(ctx, ask[4] + ask[6] / 2.0, ask[5] + ask[7] / 2.0);                    // Yes
-            ctx.waitTicks(6);
-            ok(!ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).asking()), tag + ": \"Yes\" left the question up");
+            waitBurn(ctx, server, comp);
+            ok(!ctx.computeOnClient(mc -> (mc.gui.screen() instanceof DesktopScreen d && d.asking())), tag + ": \"Yes\" left the question up");
             click(ctx, "burner:eject");
             ctx.waitTicks(6);
             ok(server.computeOnServer(s -> ctl(s, comp).cassette().isEmpty()), tag + ": Eject didn't take the tape out");
@@ -203,7 +204,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         ok(!server.computeOnServer(s -> ctl(s, comp).on()) && server.computeOnServer(s -> ctl(s, comp).powerPct()) == 0, tag + ": Emergency shutdown didn't shut it down");
 
         // ---- the desktop's icons: double-click to open, one click doesn't
-        for (String app : new String[]{"control", "burner", "info", "diag", "cameras"}) while (has(ctx, app)) click(ctx, "close:" + app);
+        for (String app : new String[]{"control", "burner", "info", "diag", "cameras"}) for (int n = 0; n < 3 && has(ctx, app) && rect(ctx, "close:" + app) != null; n++) click(ctx, "close:" + app);
         click(ctx, "icon:info");
         ok(!has(ctx, "info"), tag + ": one click on an icon opened it");
         doubleClick(ctx, "icon:info");
@@ -304,6 +305,16 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         ctx.waitTicks(4);                                                                      // (the slider sends at most every 150 ms; letting go sends the last)
         ctx.getInput().releaseMouse(0);
         ctx.waitTick();
+    }
+
+    /** The burner takes a few seconds; wait for the machine to say it's done. */
+    void waitBurn(ClientGameTestContext ctx, TestServerContext server, BlockPos comp) {
+        for (int i = 0; i < 60; i++) {
+            ctx.waitTicks(10);
+            String msg = server.computeOnServer(s -> ctl(s, comp).snapshotForTest().getStringOr("burnMsg", ""));
+            if (msg.endsWith("done") || msg.contains(".err.")) break;
+        }
+        ctx.waitTicks(5);
     }
 
     void drag(ClientGameTestContext ctx, double x0, double y0, double x1, double y1) {

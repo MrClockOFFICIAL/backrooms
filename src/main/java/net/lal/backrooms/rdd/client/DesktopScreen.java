@@ -50,8 +50,16 @@ public class DesktopScreen extends Screen {
     /** Test hook: where something was drawn (null if it isn't on screen). */
     public int[] rect(String key) {
         int[] r = drawn.get(key);
-        return r == null ? null : r.clone();
+        return r == null ? null : px(r[0], r[1], r[2], r[3]);
     }
+
+    int[] px(int x, int y, int w, int h) {
+        float k = k();
+        return new int[]{Math.round(x * k), Math.round(y * k), Math.round(w * k), Math.round(h * k)};
+    }
+
+    /** Test hook: how much smaller than the GUI scale the desktop is drawn (1 = not at all). */
+    public float uiScale() { return k(); }
 
     /** Test hooks. */
     public boolean startMenuOpen() { return startMenu; }
@@ -66,14 +74,15 @@ public class DesktopScreen extends Screen {
 
     public boolean sourceFocused() { return source != null && source.isFocused(); }
 
-    public int[] sourceBox() { return source == null || !source.visible ? null : new int[]{source.getX(), source.getY(), source.getWidth(), source.getHeight()}; }
+    public int[] sourceBox() { return source == null || !source.visible ? null : px(source.getX(), source.getY(), source.getWidth(), source.getHeight()); }
 
     public boolean asking() { return confirmOverwrite; }
 
     /** Test hook: the overwrite question's "No" then its "Yes" (x, y, w, h each). */
     public int[] askButtons() {
         int w = 220, h = 70, x = sx() + (sw() - w) / 2, y = sy() + (sh() - h) / 2;
-        return new int[]{x + w - 56, y + h - 16, 50, 12, x + w - 110, y + h - 16, 50, 12};
+        int[] no = px(x + w - 56, y + h - 16, 50, 12), yes = px(x + w - 110, y + h - 16, 50, 12);
+        return new int[]{no[0], no[1], no[2], no[3], yes[0], yes[1], yes[2], yes[3]};
     }
 
     // the facility's palette: CRT blacks, beige plastic, amber and hazard yellow
@@ -112,13 +121,26 @@ public class DesktopScreen extends Screen {
     }
 
     // the CRT's screen area
-    int sx() { return (width - sw()) / 2; }
+    /**
+     * The desktop is laid out for at least 390 x 210; on a smaller GUI (a small window, or a high GUI scale) the whole thing is drawn
+     * smaller, to fit, rather than with its windows squeezed until the buttons fall off them. 1 = full size.
+     */
+    float k() {
+        return Math.min(1f, Math.min((width - 28) / 390f, (height - 30) / 210f));
+    }
 
-    int sy() { return Math.max(8, (height - sh()) / 2 - 4); }
+    /** The screen's size in the desktop's own units (what everything is laid out in). */
+    int vw() { return Math.round(width / k()); }
 
-    int sw() { return Math.min(width - 28, 520); }
+    int vh() { return Math.round(height / k()); }
 
-    int sh() { return Math.min(height - 30, 320); }
+    int sx() { return (vw() - sw()) / 2; }
+
+    int sy() { return Math.max(8, (vh() - sh()) / 2 - 4); }
+
+    int sw() { return Math.min(vw() - 28, 520); }
+
+    int sh() { return Math.min(vh() - 30, 320); }
 
     int taskY() { return sy() + sh() - 14; }
 
@@ -179,7 +201,7 @@ public class DesktopScreen extends Screen {
                 default -> new int[]{280, 200};
             };
             int n = wins.size();
-            w = new Win(app, sx() + 70 + n * 16, sy() + 16 + n * 12, Math.min(size[0], sw() - 80), Math.min(size[1], sh() - 40));
+            w = new Win(app, sx() + 84 + n * 16, sy() + 16 + n * 12, Math.min(size[0], sw() - 80), Math.min(size[1], sh() - 40));
             clampWin(w);
             wins.add(w);
         }
@@ -223,6 +245,18 @@ public class DesktopScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+        float k = k();
+        if (k >= 1f) {
+            drawScreen(g, mx, my, pt);
+            return;
+        }
+        g.pose().pushMatrix();
+        g.pose().scale(k, k);
+        drawScreen(g, Math.round(mx / k), Math.round(my / k), pt);
+        g.pose().popMatrix();
+    }
+
+    void drawScreen(GuiGraphicsExtractor g, int mx, int my, float pt) {
         drawn.clear();
         int x = sx(), y = sy(), w = sw(), h = sh();
         // the monitor: a chunky beige bezel, a badge, a power lamp
@@ -723,8 +757,15 @@ public class DesktopScreen extends Screen {
         return mx >= x && mx < x + w && my >= y && my < y + h;
     }
 
+    /** A mouse event in the desktop's own units. */
+    MouseButtonEvent scaled(MouseButtonEvent e) {
+        float k = k();
+        return k >= 1f ? e : new MouseButtonEvent(e.x() / k, e.y() / k, e.buttonInfo());
+    }
+
     @Override
-    public boolean mouseClicked(MouseButtonEvent e, boolean doubled) {
+    public boolean mouseClicked(MouseButtonEvent raw, boolean doubled) {
+        MouseButtonEvent e = scaled(raw);
         double mx = e.x(), my = e.y();
         if (!booted() || e.button() != 0) return super.mouseClicked(e, doubled);
         if (confirmOverwrite) {
@@ -775,7 +816,14 @@ public class DesktopScreen extends Screen {
                 return true;
             }
             if (clickIn(w, mx, my)) return true;
-            return super.mouseClicked(e, doubled);                            // the text boxes
+            for (EditBox box : new EditBox[]{source, title})                    // the text boxes (focused here: the widgets' own click wants a different button than the left one)
+                if (box.visible && box.isMouseOver(mx, my)) {
+                    setFocused(box);
+                    box.onClick(e, doubled);
+                    return true;
+                }
+            setFocused(null);
+            return true;
         }
         // icons: double-click to open
         for (int i = 0; i < APPS.length; i++) {
@@ -855,7 +903,9 @@ public class DesktopScreen extends Screen {
     }
 
     @Override
-    public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
+    public boolean mouseDragged(MouseButtonEvent raw, double rdx, double rdy) {
+        MouseButtonEvent e = scaled(raw);
+        double dx = rdx / (k() >= 1f ? 1 : k()), dy = rdy / (k() >= 1f ? 1 : k());
         if (dragging != null) {
             dragging.x = (int) e.x() - dragDX;
             dragging.y = (int) e.y() - dragDY;
@@ -872,7 +922,8 @@ public class DesktopScreen extends Screen {
     }
 
     @Override
-    public boolean mouseReleased(MouseButtonEvent e) {
+    public boolean mouseReleased(MouseButtonEvent raw) {
+        MouseButtonEvent e = scaled(raw);
         if (sliding != null) {
             send("set", sliding, slideValue);
             sliding = null;
@@ -885,6 +936,10 @@ public class DesktopScreen extends Screen {
     public boolean keyPressed(KeyEvent e) {
         if (confirmOverwrite && e.key() == 256) {                             // escape closes the question first
             confirmOverwrite = false;
+            return true;
+        }
+        if (e.key() == 256) {                                                 // escape closes the computer (even with a text box focused)
+            onClose();
             return true;
         }
         return super.keyPressed(e);
