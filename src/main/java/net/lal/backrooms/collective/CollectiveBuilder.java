@@ -219,6 +219,7 @@ public final class CollectiveBuilder {
         work.add(() -> upper(cx, cz));
         work.add(() -> lights(cx, cz, plans[0], plans[1]));
         work.add(this::flushExtras);
+        work.add(() -> photosUpstairs(cx, cz));
         work.add(() -> seal(cx, cz, plans[0]));
         work.add(() -> roof(cx, cz, plans[0]));
     }
@@ -577,10 +578,12 @@ public final class CollectiveBuilder {
     }
 
     /** One tunnel cell in this many has a framed photo of her on a wall; one photo in TONGUE is the rare one. */
-    public static int PHOTO_ODDS = 8, TONGUE = 200;
+    public static int PHOTO_ODDS = 5, TONGUE = 200;
+    /** One cell in this many, in the wards, institutions and concrete halls of the main level, has one too (the same photographs). */
+    public static int UPSTAIRS_ODDS = 12;
     /** Test hooks. */
-    public static int photosPlaced;
-    public static boolean forcePhotos;
+    public static int photosPlaced, photosUpstairs;
+    public static boolean forcePhotos, forceUpstairs;
 
     /** Down in the tunnels, now and then: her photograph in a frame, on a wall, looking out. */
     void photos(int cx, int cz) {
@@ -597,6 +600,33 @@ public final class CollectiveBuilder {
                 set(at.getX(), y, at.getZ(), CollectiveBlocks.MOMO_PHOTO.defaultBlockState()
                         .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, d.getOpposite()).setValue(CollectiveBlocks.PHOTO, photo));
                 photosPlaced++;
+                return;
+            }
+        }
+    }
+
+    /** The kinds of place on the main level that can have her photograph on a wall: wards, institutions and the concrete halls. */
+    public static boolean hangsPhotos(Style st) {
+        return st == Style.WARD || st == Style.INSTITUTION || st == Style.BULBS || st == Style.DARK;
+    }
+
+    /** Upstairs, in some of the wards, institutions and concrete halls: a photograph of her at eye height on a wall. */
+    void photosUpstairs(int cx, int cz) {
+        int sx = sectorX(cx), sz = sectorX(cz);
+        if (!hangsPhotos(style(seed, sx, sz)) || landmark(seed, sx, sz) != Landmark.NONE) return;
+        if (!forceUpstairs && unit(hash(seed, cx, cz, 79)) >= 1.0 / UPSTAIRS_ODDS) return;
+        Random r = new Random(hash(seed, cx, cz, 83));
+        int gx = cx * CELL, gz = cz * CELL, y = MAIN + 2;
+        for (int t = 0; t < 600; t++) {
+            BlockPos at = new BlockPos(gx + r.nextInt(CELL), y, gz + r.nextInt(CELL));
+            if (!L.getBlockState(at).isAir() || !L.getBlockState(at.below()).isAir() || !L.getBlockState(at.below(2)).isSolidRender()) continue;   // in a room, with its floor two blocks down
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos wall = at.relative(d);
+                if (!L.getBlockState(wall).isSolidRender() || !L.getBlockState(at.relative(d.getOpposite())).isAir()) continue;
+                int photo = r.nextInt(TONGUE) == 0 ? 5 : r.nextInt(5);
+                set(at.getX(), y, at.getZ(), CollectiveBlocks.MOMO_PHOTO.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, d.getOpposite()).setValue(CollectiveBlocks.PHOTO, photo));
+                photosUpstairs++;
                 return;
             }
         }
