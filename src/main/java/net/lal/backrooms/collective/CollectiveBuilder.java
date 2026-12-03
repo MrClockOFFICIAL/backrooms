@@ -220,6 +220,7 @@ public final class CollectiveBuilder {
         work.add(() -> lights(cx, cz, plans[0], plans[1]));
         work.add(this::flushExtras);
         work.add(() -> seal(cx, cz, plans[0]));
+        work.add(() -> roof(cx, cz, plans[0]));
     }
 
     /** Runs for up to {@code nanos}; true once the cell is finished. */
@@ -392,6 +393,19 @@ public final class CollectiveBuilder {
         }
     }
 
+    /** Test hook: a cell's open heights along one edge, and its doorways there (to see two neighbours agree). */
+    public static String debugEdge(ServerLevel level, int cx, int cz, int side) {
+        CollectiveBuilder b = new CollectiveBuilder(level);
+        Plan p = b.planMain(cx, cz);
+        StringBuilder sb = new StringBuilder("cell " + cx + "," + cz + " side " + side + " ports " + java.util.Arrays.toString(ports(b.seed, cx, cz, side)) + " style " + style(b.seed, b.sectorX(cx), b.sectorX(cz)) + "\n");
+        for (int k = 0; k < 4; k++) {
+            int row = side == 2 ? k : side == 3 ? CELL - 1 - k : -1;
+            for (int x = 0; x < CELL; x++) sb.append(p.h[x][row] == 0 ? '#' : (char) ('0' + Math.min(9, p.h[x][row])));
+            sb.append("  row ").append(row).append('\n');
+        }
+        return sb.toString();
+    }
+
     static void flood(Plan p, boolean[][] seen, ArrayDeque<int[]> q) {
         while (!q.isEmpty()) {
             int[] c = q.poll();
@@ -518,6 +532,41 @@ public final class CollectiveBuilder {
                         for (int yy = F; yy <= y + ceil + 1; yy++) set(n.getX(), yy, n.getZ(), F == UNDER ? s(CollectiveBlocks.ROCK) : p.defWall);
                         sealed++;
                     }
+                }
+    }
+
+    /** Test hook: spots given a ceiling by the last look round. */
+    public static int roofed;
+
+    /**
+     * Corridors have ceilings. Anywhere on the main level you can stand with nothing at all overhead (a gap left where a carved passage,
+     * a stairwell's corridor, cut through the plan) gets one, at the height of the ceiling beside it. The open-air sectors are left alone.
+     */
+    void roof(int cx, int cz, Plan p) {
+        Style st = style(seed, sectorX(cx), sectorX(cz));
+        if (st == Style.VOID || st == Style.PLAZA || st == Style.PILLAR_HALL || st == Style.CISTERN) return;
+        int gx = cx * CELL, gz = cz * CELL;
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos(), n = new BlockPos.MutableBlockPos();
+        for (int x = 0; x < CELL; x++)
+            for (int z = 0; z < CELL; z++)
+                for (int y = MAIN + 1; y <= MAIN + 3; y++) {
+                    q.set(gx + x, y, gz + z);
+                    if (!L.getBlockState(q).isAir() || !L.getBlockState(q.above()).isAir() || L.getBlockState(q.below()).isAir()) continue;   // somewhere to stand
+                    boolean sky = true;
+                    for (int k = 2; k <= 14 && sky; k++) if (!L.getBlockState(q.above(k)).isAir()) sky = false;
+                    if (!sky) break;
+                    int head = 99;                                                        // as high as the ceiling over the open ground beside it
+                    for (int dx = -1; dx <= 1; dx++)
+                        for (int dz = -1; dz <= 1; dz++) {
+                            n.set(q.getX() + dx, y, q.getZ() + dz);
+                            if (L.getChunkSource().getChunkNow(n.getX() >> 4, n.getZ() >> 4) == null) continue;
+                            if (!L.getBlockState(n).isAir() || !L.getBlockState(n.above()).isAir() || L.getBlockState(n.below()).isAir()) continue;
+                            for (int k = 3; k <= 9; k++) if (!L.getBlockState(n.above(k)).isAir()) { head = Math.min(head, k); break; }
+                        }
+                    if (head == 99) head = 4;
+                    set(q.getX(), y + head, q.getZ(), p.ceil[x][z]);
+                    roofed++;
+                    break;
                 }
     }
 

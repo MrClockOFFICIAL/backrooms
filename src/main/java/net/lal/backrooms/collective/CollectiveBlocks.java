@@ -82,7 +82,26 @@ public final class CollectiveBlocks {
     public static final Block PLANT = register("col_potted_tree", p -> new DecorBlock.Ghost(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.PLANT, SoundType.GRASS).noOcclusion());
     public static final Block DEBRIS = register("col_debris", p -> new DecorBlock.Ghost(p, 0, 0, 0, 16, 2, 16), stone().noOcclusion().replaceable());
     public static final Block PUDDLE = register("col_puddle", p -> new DecorBlock.Ghost(p, 0, 0, 0, 16, 0.5, 16), indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().replaceable());
-    public static final Block TIMBER_POST = register("col_timber_post", RotatedPillarBlock::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    /**
+     * A mine's timber post: a square post thinner than the block. (It used to be a full opaque cube with this thin model, so the game
+     * hid the faces of the floor and walls round it, and the sky showed through the gaps beside every post.)
+     */
+    public static class TimberPost extends RotatedPillarBlock {
+        public TimberPost(BlockBehaviour.Properties p) {
+            super(p);
+        }
+
+        @Override
+        protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos p, net.minecraft.world.phys.shapes.CollisionContext c) {
+            return switch (s.getValue(AXIS)) {
+                case X -> Block.box(0, 3, 3, 16, 13, 13);
+                case Z -> Block.box(3, 3, 0, 13, 13, 16);
+                default -> Block.box(3, 0, 3, 13, 16, 13);
+            };
+        }
+    }
+
+    public static final Block TIMBER_POST = register("col_timber_post", TimberPost::new, indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
     public static final Block CABLE_RUN = register("col_cable_run", p -> new DecorBlock.Ghost(p, 0, 12, 14, 16, 15, 16), stone().noOcclusion());
     public static final Block COT = register("col_cot", p -> new DecorBlock(p, 0, 0, 2, 16, 7, 14), indestructible(MapColor.COLOR_GREEN, SoundType.WOOL).noOcclusion());
     public static final Block MAP_BOARD = register("col_map_board", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
