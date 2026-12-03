@@ -40,18 +40,20 @@ public class DesktopUiClientTest implements FabricClientGameTest {
             server.runCommand("gamerule doDaylightCycle false");
             server.runCommand("gamerule doMobSpawning false");
             server.runCommand("gamemode survival @p");
+            server.runCommand("effect give @p resistance 99999 255 true");
             ctx.waitTicks(10);
             BlockPos o = new BlockPos(1500, 100, 600);
-            server.runCommand(String.format(Locale.ROOT, "tp @p %d %d %d", o.getX() + 4, o.getY() + 1, o.getZ() - 8));
+            server.runCommand(String.format(Locale.ROOT, "tp @p %d %d %d", o.getX() + 4, o.getY() + 3, o.getZ() - 8));
             ctx.waitTicks(20);
             BlockPos comp = server.computeOnServer(s -> RddClientTest.build(s.overworld(), o, 1));
+            server.runCommand(String.format(Locale.ROOT, "tp @p %d %d %d", o.getX() + 4, o.getY(), o.getZ() - 8));
             ctx.waitTicks(10);
             server.runOnServer(s -> check(ctl(s, comp).insertCassette(new ItemStack(Cassettes.BLANK, 5), player(s)), "the blank tape didn't go in"));
 
             for (int scale : new int[]{0, 3, 4}) {                                        // 0: the window's own (auto) scale
                 ctx.runOnClient(mc -> {
-                    mc.options.guiScale().set(scale);
-                    mc.resizeGui();
+                    if (scale > 0) mc.getWindow().setGuiScale(scale);
+                    else mc.resizeGui();
                 });
                 ctx.waitTicks(5);
                 int[] size = ctx.computeOnClient(mc -> new int[]{mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()});
@@ -147,7 +149,9 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         ok(box != null, tag + ": the burner's source box isn't there");
         if (box != null) {
             clickAt(ctx, box[0] + box[2] / 2.0, box[1] + box[3] / 2.0);
-            ok(ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).sourceFocused()), tag + ": clicking the source box didn't focus it");
+            boolean foc = ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).sourceFocused());
+            ok(foc, tag + ": clicking the source box didn't focus it (box " + show(box) + ", burner window " + show(rect(ctx, "win:burner")) + ", top " + ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).topApp())
+                    + ", focused widget " + ctx.computeOnClient(mc -> String.valueOf(mc.gui.screen().getFocused())) + ")");
             ctx.getInput().typeChars(LINK);
             ctx.waitTicks(2);
             String typed = ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).sourceText());
@@ -219,7 +223,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         ok(ctx.computeOnClient(mc -> mc.gui.screen() instanceof DesktopScreen), tag + ": it didn't open again");
         ctx.getInput().pressKey(ESC);
         ctx.waitTicks(3);
-        ok(!ctx.computeOnClient(mc -> mc.gui.screen() instanceof DesktopScreen), tag + ": Escape didn't close the computer");
+        ok(!ctx.computeOnClient(mc -> mc.gui.screen() instanceof DesktopScreen), tag + ": Escape didn't close the computer (screen is " + ctx.computeOnClient(mc -> String.valueOf(mc.gui.screen())) + ")");
     }
 
     // ---------------------------------------------------------------- the player's hands

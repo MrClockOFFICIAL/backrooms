@@ -781,7 +781,7 @@ public class DesktopScreen extends Screen {
         for (int i = 0; i < APPS.length; i++) {
             if (in(mx, my, sx() + 10, sy() + 10 + i * iconGap(), 48, 40)) {
                 long now = System.currentTimeMillis();
-                if (lastClickIcon == i && now - lastClick < 450 || doubled) open(APPS[i]);
+                if (lastClickIcon == i && (now - lastClick < 450 || doubled)) open(APPS[i]);                // (two clicks on the same icon; a quick click elsewhere before it isn't half of one)
                 lastClick = now;
                 lastClickIcon = i;
                 return true;
