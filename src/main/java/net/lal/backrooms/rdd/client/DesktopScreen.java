@@ -70,6 +70,16 @@ public class DesktopScreen extends Screen {
 
     public boolean asking() { return confirmOverwrite; }
 
+    /** Test hook (debugging): the source box's state, and what a click on its middle does. */
+    public String debugSource() {
+        if (source == null) return "none";
+        double cx = source.getX() + source.getWidth() / 2.0, cy = source.getY() + source.getHeight() / 2.0;
+        boolean over = source.isMouseOver(cx, cy);
+        boolean r = source.mouseClicked(new MouseButtonEvent(cx, cy, new net.minecraft.client.input.MouseButtonInfo(0, 0)), false);
+        return "visible=" + source.visible + " active=" + source.isActive() + " over=" + over + " click=" + r + " focusedAfter=" + source.isFocused() + " children=" + children().size()
+                + " childAt=" + getChildAt(cx, cy).map(c -> c.getClass().getSimpleName()).orElse("none");
+    }
+
     /** Test hook: the overwrite question's "No" then its "Yes" (x, y, w, h each). */
     public int[] askButtons() {
         int w = 220, h = 70, x = sx() + (sw() - w) / 2, y = sy() + (sh() - h) / 2;
