@@ -141,7 +141,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         ok(has(ctx, "burner") && !minimised(ctx, "burner"), tag + ": the taskbar didn't bring the window back");
         int[] t0 = rect(ctx, "win:burner");
         int[] ti = rect(ctx, "title:burner");
-        drag(ctx, ti[0] + 20, ti[1] + 6, ti[0] + 20 - 24, ti[1] + 6 - 8);
+        drag(ctx, ti[0] + 20, ti[1] + ti[3] / 2.0, ti[0] + 20 - 24, ti[1] + ti[3] / 2.0 - 8);
         int[] t1 = rect(ctx, "win:burner");
         ok(t1 != null && (t1[0] != t0[0] || t1[1] != t0[1]) && t1[0] >= rect(ctx, "win:control")[0] - 400, tag + ": dragging the title bar didn't move the window: " + show(t0) + " -> " + show(t1));
 

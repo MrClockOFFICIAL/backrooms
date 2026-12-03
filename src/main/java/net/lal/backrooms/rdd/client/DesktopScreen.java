@@ -201,7 +201,7 @@ public class DesktopScreen extends Screen {
                 default -> new int[]{280, 200};
             };
             int n = wins.size();
-            w = new Win(app, sx() + 70 + n * 16, sy() + 16 + n * 12, Math.min(size[0], sw() - 80), Math.min(size[1], sh() - 40));
+            w = new Win(app, sx() + 84 + n * 16, sy() + 16 + n * 12, Math.min(size[0], sw() - 80), Math.min(size[1], sh() - 40));
             clampWin(w);
             wins.add(w);
         }
