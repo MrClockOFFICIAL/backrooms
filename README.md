@@ -1658,4 +1658,4 @@ Collective. Screenshots go to `build/run/clientGameTest/screenshots/`.
 
 ## Credits
 
-Special thanks to 6Bit Calvin, Lank, Kalcifer, Lemon, Kia, JK, Jake, AderSeek, Faye, And Claude.
+Special thanks to 6Bit Calvin, Lank, Kalcifer, Lemon, Kia, JK, Jake, AderSeek and Faye.
