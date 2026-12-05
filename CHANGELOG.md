@@ -1,0 +1,595 @@
+# Changelog
+
+What was implemented, release by release, newest first. Every date is in 2026. Each version has a short description, then
+what was **Added**, **Changed**, **Fixed** and **Removed** (a list is left out when there is nothing in it).
+
+This file carries the same content as the `## Versions` table in `README.md` (the table is the player-facing copy), converted
+losslessly from it on 5 December 2026. **When you ship a release, update both together.** ⚠️ Spoiler note: the author's rule is that
+the README's version table calls the Collective only "a secret level" (the Beta 1.0 and 1.0.01 rows do). **The Beta 1.0.02 row names it
+outright** (about six times), and so does this copy of it; that conflicts with the rule and is listed in `HANDOFF.md` §12 (Appendix B) and §14.
+Before the README table is next edited, ask the author whether to reword that row.
+
+**Not a release:** the 5 December 2026 documentation commit adds `HANDOFF.md`, `CLAUDE.md`, `TODO.md` and this file. No mod code changed.
+
+**Unreleased:** nothing yet. Beta 1.1 "Days before Fisher Mill Update" is planned (see `TODO.md`).
+
+## Beta 1.0.02 "Fixes", 3 Dec 2026
+
+Fixes to the Momo update: Too Hood plays, the research computer and the RDD are easier to use and say what they're waiting for, the Collective's mines and void are patched, and her paintings turn up more often.
+
+### Added
+
+- **Her paintings**, on the Collective's main level: 1 cell in 12 of the wards, institutions and concrete halls hangs a framed photograph of her at eye height (the same pictures, the rare tongue-out one still 1 in 200; strike one and she comes; the mines, plaza, cistern and pillar hall have none)
+- A tape whose audio can't be decoded now says so in the log, and every song the mod ships is decoded in a test
+- **The research computer**: RDD CONTROL can be used from the keyboard as well as the mouse (O switches it on and off, up and down move POWER, right and left move FIELD), and says why nothing is happening when it's switched on with no power, or when a stage is held short of the power it needs to go on
+- **The Ouroboros Sector's sound, rebuilt**: a working construction site that goes on whether or not you're near it. 105 takes in 24 kinds (nails into timber, hammer blows on sheet steel, beams and pipe, the sledge and the chisel on concrete, hammer drills, wood and metal drills and a driver, circular and hand saws, an angle grinder, welding, a compressor, generators, fans and a hum, and pipes, tools, boards and chains dropped), each baked at six distances (close and across the hall, in a tight room or on the big floor, far off, and behind a wall). The game picks the one to play from the real distance, the blocks in the way and the room; a drill's two takes (clear and muffled) are mixed by the walls as you move. Nothing is ever pitch-shifted or played in a loop of one take. Up to nine posts on every floor (nailing, concrete, metalwork, a drill, a saw, a welder, a compressor and generator, a yard where things get dropped, a ventilation hum) each keep their own time, worked out from the game clock, so the site is the same for everyone and carries on while you're elsewhere; each generator and fan runs for its own long stretch and some are cut off
+- The workers' own hammering (on concrete, insulation or scaffolding steel), their saw and torch, and what they drop now go through the same system, so they're heard from where they are, through the walls between
+- `config/backrooms_site_audio.json`: volume, how busy the site is, how far sound carries, how much walls muffle, the most voices at once, workers' sounds on or off
+
+### Changed
+
+- **Her paintings**, down in the Collective's tunnels: 1 cell in 5 now has a framed photograph of her on a wall (was 1 in 8)
+- **The RDD**: switched on from nothing (no power and no field set), it starts at full power with the field matched; the sliders still change it
+- **The RDD**: held short of the power its last stage needs (67%), the window stays a small unsteady one rather than filling the ring as if it were open
+- **The Collective**: the void has no tunnels under it any more, and the tunnels of the sectors beside it stop short of it, with rock between
+- **The Ouroboros Sector**: its own sound is the construction site above (it no longer has a looping track), and the Ambience slider and subtitles still apply to it
+
+### Fixed
+
+- **Too Hood plays.** Its file held two Ogg streams, which the game's decoder can't read, so the tape fell back to static; it's one stream now
+- **The research computer**: the Cassette Burner's text boxes take a click (a left click never focused them, so nothing could be typed to burn)
+- **The research computer**: Escape closes the computer
+- **The research computer**: the Start button closes its menu when you click it again
+- **The research computer**: an icon needs two clicks on itself to open (a quick click on something else before it no longer counts)
+- **The research computer**: new windows open clear of the icon names
+- **The research computer**: on a small window or a high GUI scale the whole desktop is drawn smaller to fit, where before its windows were squeezed until their buttons were off them
+- **The RDD**: walking into an open opening teleports you (it's now also checked every tick against the rift's own cells, not only when the block notices you)
+- **The RDD**: if the place it leads to can't be reached it says so instead of doing nothing
+- **The Collective**: the timber posts in the mines no longer let the void and sky show round them (the post's block hid the faces of the blocks beside it)
+- **The Collective**: a cell's ceiling with a gap in it is patched
+- **The RDD**: anyone standing in an open rift's opening is taken through, whether or not a rift block is still in the cell they stand in
+- **The Collective**: the void's towers and the walls round it run all the way down to the bottom of the world, with no gap where the tunnels were
+
+### Removed
+
+- **The Collective**: the concrete boxes that hung in the open air of the void (the big open area of towers); only the towers, their drums and the bridges are there now
+- **The Ouroboros Sector**: the looping track (hammering and drilling somewhere, a radio murmuring through static), and the four sounds the workers used to make (the hammer, the saw, the torch, the drop)
+
+## Beta 1.0.01 "The Momo update", 2 Dec 2026
+
+Momo is redesigned and starts to think, with cameras, a radio, crying behind the walls, 120 new papers and stories, four very rare tapes and a lot of Level 0 changes.
+
+### Added
+
+- **Two looks**: each Momo is randomly either the new design or her original alpha/Beta 1.0 look with its glowing eyes, half and half; set `look` in `config/backrooms-momo.json` to `"new"` or `"classic"` to always see one
+- **Momo thinks.** She remembers how each player behaves and does less of what they've come to expect: a deception engine chooses among holding her ground, stepping closer, turning her back, walking off, watching something else, stopping dead mid-hunt or turning away from it, and searching where you usually escape to; her mood (watchful, curious, deceptive, aggressive, patient, detached, investigative) colours it all
+- Every 10-15 minutes in Level 0 (more often in the Fisher Mill) something happens that's only for you: a sound from nowhere, a door that's open (until you reach it), a stretch of hall that isn't quite what it was, a silence, a glimpse of her where she can't be, and with friends a double of one of them or one of them gone from sight
+- Ten very rare encounters, each on its own long cooldown
+- **Security cameras**: a live black-and-white feed on the research computer's new CAMERAS program, where she sometimes stands right behind you
+- A **handheld radio**: static that gets worse near her, numbers in the noise
+- Interference on tapes and the PA
+- `/momo debug` and `/momo trigger`
+- **Her pictures**: framed photographs of her hang somewhere secret (1 cell in 8; one of them, with her tongue out, is 1 in 200); strike one, or one of the printed pictures in the Fisher Mill's basements, and it cries out, and she will come (always to hunt)
+- **Crying**: every 5 to 15 minutes, somewhere secret, someone is crying, far off behind the walls: six new recordings (quiet sobbing, crying between breaths, broken whimpers, someone trying not to be heard, harder crying that dies down, and one so faint it's almost the room tone), muffled, echoing and a little corrupted, never the same one twice running, from somewhere you can't see and now and then from two places at once; her old wail still turns up among them
+- **Lore**: 120 new research papers, journals, letters and tapes turn up in containers on every level (1 in 9), about the place they're found in, eight of them stories in parts (*Ruth's Diary*, *Night Shift, Station 4*, *The Cartographer*, *Letters to Theo*, *The Lifeguard's Log*, *Field Recordings*, the *Project Threshold Files*, *The Momo Inquiry*)
+- The papers you've read are remembered, and `/backrooms papers` shows your progress
+- **The RDD Build Guide**: a book of blueprints for every tier, and the same in this README
+- **Four very rare tapes** (1 container in 1000): *Christian Dior Denim Flow*, *LIKE THAT (Remix)*, *Armed & Dangerous* and *Too Hood*; each rare tape has its own look
+- Put *Too Hood* in one of Level 0's intercom panels and, one time in three, she comes to listen: standing in plain sight at least five blocks off, harmless, nodding her head to the beat while the lights pulse with it, and gone when the song ends
+
+### Changed
+
+- **Momo, redesigned**: the bird-human hybrid rebuilt in Minecraft's boxes, a layered, tapering head with bulging grey-white eyes sunk in dark sockets, a stretched smile and layered bangs under long messy black hair, on a long neck over a plucked-bird body with folded stub wings, long scaled legs and big bird feet with long dark claws (same size, same behaviour; her eyes no longer glow in the dark)
+- **Her den**: rob the den and her momolings turn on you at once, but she comes when she likes, anywhere from 5 seconds to 3 minutes later
+- *Christian Dior Denim Flow* is no longer found with the ordinary song tapes
+- **Level 0**: pits on upper floors drop into the room below
+- **Level 0**: atriums and other multi-storey spaces ten times rarer; stockrooms in 1 section in 10 (were 1 in 2) and supply closets five times rarer
+- **Level 0**: ways out 1.5 times as common (crawl holes 1 in 14, flickering wallpaper 1 in 4, the odd door 1 in 28, Level 1 stairwells 3.75%, basements 6%)
+- `/backroomskit` is now 10 crackers and 10 Almond Water
+
+### Fixed
+
+- **Level 0**: building a new section no longer freezes the game
+- **A secret level**: no more holes in its walls, and its open edges built all the way up and down
+- A cassette whose file is really another format (an MP3 named .wav) plays; a file that stops decoding ends the tape instead of the game; documents can't open out of range
+- **The Parking Lot's stairs**: you no longer hit your head stepping off a stairwell's landing onto the flight up (the ceiling over the landing's edge is opened up); stairwells in Parking Lots built before this are opened up as you come near them
+- **The Bacteria**: one whose target slips away while it still has your scent picks you back up (before, it could give up on you at once)
+
+## Beta 1.0 "The First Overhaul", 1 Dec 2026
+
+Level 0 is rebuilt as twelve floors, and the Reality Displacement Device, the research computer and cassettes arrive.
+
+### Added
+
+- **The Reality Displacement Device**, the new way between the overworld and the backrooms: a 9 x 9 ring gate of casing, coils and a core, three tiers, research in the backrooms' labs and survey sites, power, heat, wear, malfunctions and 1:12 travel both ways, drawn as one ring when formed with a rippling window when it opens
+- Twenty-three **lab blocks** to build its room with
+- **A secret level.** It's somewhere. Finding it is up to you (or read past the spoilers line below)
+- **New ways in from the overworld**: a flickering patch of wall in some mineshafts, and a one in three chance to slip through when suffocating in sand or gravel
+- **The installation**: an **electromagnetic tower** each side of the ring (required), an optional **cradle** of Ring Frames (a quarter fewer malfunctions), **floor wiring** in three looks
+- **The research computer** (tower, CRT monitor and keyboard) with its desktop and programs: RDD CONTROL (on/off, power 0 to 120%, field, readings, emergency stop), CASSETTE BURNER, CASSETTE INFO, DIAGNOSTICS
+- **Cassettes**: the **boombox** (heard by everyone near) and the **Walkman** (headphones only)
+- Blank tapes (crafted, or in 1 container in 25, 1 in 8 of them with a song: the PA's, or *Christian Dior Denim Flow*, found only on tape), burned from audio files (Ogg, MP3, WAV) or links to Spotify, YouTube and Apple Music (kept as labels)
+- Level 0's **PA tape inputs** (1 section in 4) that take over the speakers nearby with your tape, through the static
+- **The intercom**: six new songs (Sealed Away, Furniture Lament, Pipes, which is rare, Childishly Fresh Eyes, Heavenly Windows, Into Each Other's Eyes)
+
+### Changed
+
+- **Level 0, rebuilt**: twelve floors stacked from bedrock to sky, of weighted kinds of space (offices, open halls, corridors, atriums, towers and stranger rooms) lining up across sections, with stairwells and shafts between the floors; sections explored before keep their old layout
+- **Smooth arches**: the round-arch pieces are true curves, and the poolrooms' tunnels are vaulted with them
+- **Power drives the stages** and the **field has to match it**; the rift is now a **yellow glitch window**
+- **Dying in any backrooms level** wakes you somewhere random in Level 0
+- Stairwells down to the Parking Lot are never cut off by pits, basements or a second floor
+- **Crawl holes into the Fisher Mill** are built into Level 0 itself, about one section in twenty (the Full Backrooms Generator no longer rolls mills)
+- **The Bacteria are 40% rarer**: about one every 14 minutes instead of 8
+- The Fisher Mill's blocks, items and sounds are renamed from `mill_*` to `fisher_mill_*` (worlds with the old ones still load them), and `/backrooms go mill` is now `/backrooms go fisher_mill`
+
+### Removed
+
+- The intercom's Furnished Dead End taken out for now, and no chime
+- The Electromagnetic Sensitive Block can't be crafted any more (old rifts still work)
+
+## Alpha 1.15.02, 25 Nov 2026
+
+Momo is much rarer in Level 0.
+
+### Changed
+
+- Momo is four times rarer in Level 0: about every 15 minutes instead of every 4 (her false sightings are rarer by the same amount); the Fisher Mill, its basements and her den are unchanged, and so is what she does once she's there
+
+## Alpha 1.15.01, 25 Nov 2026
+
+The intercom plays in step for everyone.
+
+### Changed
+
+- The intercom's broadcast is the same for everyone: come into Level 0 mid-song (or come back in) and it picks up at the point the broadcast is at, instead of starting the song over
+
+## Alpha 1.15, 25 Nov 2026
+
+Intercom speakers in Level 0, calmer weather in the Parking Lot and a better flashlight.
+
+### Added
+
+- **Intercom speakers** in Level 0, about ten to a section, high on the walls, all on one line like a building's PA: they play four tracks (All That Follows Is True, Furnished Dead End, Old Home Not Yet Built, Still Life) in random order, a chime before each and 20 seconds to a minute of quiet between
+- You can hear the intercom anywhere in Level 0: clear near a speaker, quieter the further you get, down to a whisper
+- The deep poolrooms: more walled-off halls (walls between the piers of the bright halls, the round-pillar halls and the waterpark, with doorways)
+
+### Changed
+
+- In the Parking Lot, heat spikes and fog come **20 times rarer**, blackouts **5 times rarer**
+- The flashlight lights a pool just ahead of you, fading along the beam, instead of a bright spot wherever the crosshair lands
+
+### Fixed
+
+- The deep poolrooms: no more wall fittings floating in mid-air (they're only put on walls that stay walls)
+
+### Removed
+
+- The deep poolrooms: no more window tiles anywhere
+
+## Alpha 1.14.01, 25 Nov 2026
+
+Tidier Gothic Sector arches, and flickering wallpaper that flickers all over.
+
+### Changed
+
+- The Gothic Sector's walled-up arches are now one clean wall, floor to ceiling, with the arch taken out (most still have a plain doorway through)
+- The flickering wallpaper that leads to the Parking Lot now flickers all over, through different shades of the backrooms' yellow
+
+## Alpha 1.14, 25 Nov 2026
+
+Rifts: a natural way into the backrooms from the overworld, plus flickering wallpaper into the Parking Lot.
+
+### Added
+
+- **A natural way in: rifts.** Craft an **Electromagnetic Sensitive Block** (iron and copper ingots, amethyst shards, a block of redstone), place it and power it with redstone: it shorts out and a thin, light-blue glowing **rift** tears open in its place, three blocks tall. Step in: from the overworld it takes you into Level 0, where **one backrooms block is twelve overworld blocks** (x and z divided by 12), and opens a rift there too, joined to the first, both ways. Build one inside the backrooms and it leads back out at twelve times the distance
+- **Flickering wallpaper** in Level 0 (about one section in six): walk into it and you noclip through into the Parking Lot
+- A new operator command, **/backrooms reset**, that wipes every backrooms level clean and builds it fresh
+- More walls in the Gothic Sector (arches walled up, with doorways) and in the deep poolrooms' blue levels
+
+### Changed
+
+- Most backrooms commands are now **operator-only** (everyone can still use /backroomshelp's basics and /backrooms where)
+
+### Fixed
+
+- The yellow window squares tiling the Giant Atrium's walls (and the blue levels above it)
+
+## Alpha 1.13, 25 Nov 2026
+
+Camps, rope, weapons and building blocks for survivors.
+
+### Added
+
+- **Camps.** Very rarely, in Level 0, the Parking Lot and the Fisher Mill, somebody's camp: a big A-frame tent of grey cloth on lashed poles crossed over the top, or two little tents with a stove between, or a shack knocked together from plywood, scrap and pallets under a tarp, or (where there's no room) a tarp lean-to against a wall
+- Inside the camps: **sleeping bags** and a **camp stash** (a footlocker of materials, lights, food and weapons); round it, **tripwires**, some with cans on
+- New **building blocks** you can break, pick up and place: plywood, grey cloth, blue tarp, cardboard, corrugated scrap, pallet boards, carpet scraps and taped patchwork, each as a full block, slab, **vertical slab** and **thin slab**, plus tent slopes, ridges and lashed poles; loose piles of them lie about in all three levels
+- New lights: camping lantern, candle in a jar, tin-can stove, chem lights in five colours, fairy lights, road flares (thrown), a **headlamp**
+- **Rope**: tie it across a room as a tripwire (it twangs, or with cans rattles, and tells you what crossed it, and trips it up), or hang it from a ceiling to climb
+- Weapons: nail plank, taped spear, rebar club, machete, hatchet, pipe wrench, slingshot (with ball bearings), bottle bombs, and spike boards to step on
+- Sleeping in a bag sets your spawn and steadies your sanity, but sometimes you don't wake up alone
+
+### Removed
+
+- The Bacteria no longer spawn in the poolrooms
+
+## Alpha 1.12.01, 25 Nov 2026
+
+Level 1 becomes the Parking Lot, with walls between its pillars; turquoise pool water; a Smiler that looks more like itself.
+
+### Changed
+
+- **Level 1 is now The Parking Lot** (`/backrooms go parking_lot`, the Parking Lot Generator), and it's less open: concrete walls now run between many of its pillars, closing the garage off into aisles and rooms, some with gaps to slip through
+- Teleports to Motion are just called Motion now
+- The poolrooms' **water** is turquoise like real pool water over the white tiles, and stays dark blue in the blue levels
+- The pool floor and wall lights now glow only in their bulbs, not the whole block, so they no longer outshine the tiles
+- The **Smiler** looks more like itself: a face floating in the dark, big glowing white eyes and a wide grin of teeth, lighting up the dark around it, over a shape of smoke you can barely see
+
+### Removed
+
+- `level94` and `dreamed_hills` are gone
+
+## Alpha 1.12, 24 Nov 2026
+
+The poolrooms grow into a whole endless dimension, five levels deep.
+
+### Added
+
+- The **poolrooms are now far bigger**: a whole endless dimension (`backrooms:poolrooms`), five levels deep, built around you as you go
+- The old pools under Level 0 are its entrance: a **deep drain** at the bottom of their deepest pool pulls you down
+- Three white levels of twelve kinds of area (bright pool halls, arched tunnels, round-pillar halls, wavy terraces, shaft rooms, a dark waterpark, a giant two-storey atrium, lit-window corridors) and two **blue levels** (deep night pools, drowned halls, the blue grotto, the blue cathedral), each with its own look, lighting and **ambience**
+- Between levels: spiral stairs, ladders, waterfalls you can swim down, slides and drains
+- Pool **fittings** on the walls (showers, drinking fountains, hand dryers, first-aid boxes, PA speakers, pump panels, lifebuoys, depth markers, clocks, towels, skimmer nets, grab rails), deck and lifeguard chairs, hot-tub jets, mushroom and rock fountains, pool balls, and **lost property baskets**
+- New items with 3D models and sounds: **swim goggles**, **inflatable ring**, **pool noodle**, **lifeguard whistle**, **chlorine tablets** (and the chlorinated water they make)
+
+### Changed
+
+- The Bacteria hunt the new levels too
+- The old pools' dark level is lit now (glowing tiles in its pool floors)
+
+## Alpha 1.11.01, 24 Nov 2026
+
+Level 1 gets wall fittings, new items, a new creature and more ambience.
+
+### Added
+
+- Level 1: **wall fittings** everywhere (thermostats, light switches that work, fire alarms, emergency buttons, intercoms, keypads, breaker boxes, meters, call boxes, stopped clocks, vents, valves, emergency lights, extinguishers)
+- New items with 3D models and sounds: **thermometer**, **key fob**, **glow stick**, **pocket fan**
+- A new creature, the **Smiler**, in the dark
+- New ambience for **Motion** (day and night) and for each of Level 1's sectors
+
+### Changed
+
+- The temperature now varies room to room and can **only be read on the thermostats** (half in Celsius, half in Fahrenheit) or a **thermometer**, no longer on the HUD
+
+## Alpha 1.11, 24 Nov 2026
+
+Level 1: an endless concrete parking garage, four floors deep, with its own sectors, heat, thirst and scrap.
+
+### Added
+
+- **Level 1**, in its own dimension (`backrooms:level1`): an endless concrete parking garage, four floors deep, built around you as you go. Bare cracked concrete (clean, no stains), square pillars lettered by floor (A to D), buzzing fluorescent tubes, ducts and leaking sprinkler pipes, puddles, parking lines, ramps and switchback stairwells between the floors, walls with doors that go nowhere, exit signs (some in a script nobody can read) pointing at nothing, and here and there a dead car, red, blue, white or black, with no badges and no plates
+- About one region in five is the **Gild Sector** instead: a brighter, more colourful warehouse floor with slender columns, steel beams, panel lights everywhere, rooms boxed off by painted partitions, and stacks of **crates** of food and bottles
+- It's 27 degrees, and the heat spikes to 50; the puddles steam into a thick grey fog; the power fails now and then and every tube dies
+- A **thirst meter** (only in Level 1): heat and fog dry you out, Almond Water and Almond Milk quench it, and if it runs dry you slow down and then it hurts
+- The way in is a rare stairwell down from Level 0, to a steel door (or `/backrooms go level1`, or the **Level 1 Generator**); stairwell doors lead back up
+- The outlets there **charge your flashlight**
+- **Scrap Alloy** pried off the cars, crafted into an **Alloy Pipe** (a weapon) or a **Crowbar** (opens the padlocked maintenance lockers, and gets more scrap off a car)
+- **Puddle Water**, which quenches your thirst but gives you **Hydrolitis** (nausea, poison, and your sanity slips)
+- Its sectors: the **Gild Sector** (above); the **Gothic Sector**, vaulted, with round concrete columns flaring into curved arches; the **Ouroboros Sector**, the smallest, a single rare cell forever under construction, where faceless shadowy **workers** in overalls and hard hats endlessly take the place apart and put it back as it was, never noticing you, though their swings, their machines, their walking and what they drop off the scaffolding hurt you; and the **Fabled Sector**, the rarest, a walled-off cell of old wood and vermilion, frosted windows and glazed doors, strung with neon tubes and coloured cables
+
+## Alpha 1.10.03, 24 Nov 2026
+
+Momo trails you in the Fisher Mill's basements.
+
+### Added
+
+- Down in the Fisher Mill's basements, now and then, Momo trails you at about 20 blocks for a minute or two, never closer, and never hunts; walk up to her and she's gone
+
+## Alpha 1.10.02, 24 Nov 2026
+
+Momo turns up a little more often.
+
+### Changed
+
+- Momo turns up a little more often: about every 4 minutes in the backrooms, and about every 3 in the Fisher Mill, where she's likelier to appear
+
+## Alpha 1.10.01, 24 Nov 2026
+
+Momo comes back sooner after each encounter.
+
+### Changed
+
+- Momo comes back about 5 to 7 minutes after each encounter (1.10 made it more like 15 to 20)
+
+### Fixed
+
+- Robbing her den's chest starts a hunt again, even in her first five encounters
+
+## Alpha 1.10, 24 Nov 2026
+
+Level 94 becomes Motion, remodelled; a flashlight, an old lantern and death jumpscares.
+
+### Added
+
+- The **flashlight** (and batteries) in Level 0's supply boxes, the **old lantern** in the Fisher Mill
+- **Death jumpscares**: killed by Momo, the Bacteria, an Animation, the Lifeform or the blob, it lunges up into your face
+
+### Changed
+
+- Level 94 is now **Motion**, remodelled: endless round hills mown in rings, with little cream houses on top, roads winding through the valleys between them, water towers, picket fences, road signs, rivers, a welcome billboard, and the castle on a tall cone of mirror with a colourful inside. It's built around you as you go and never ends. `/backrooms go motion`
+- Momo hunts much less; her first five encounters with you she only watches or follows
+- You can lose the Bacteria in a chase
+- `/backroomskit` gives 10 crackers, 10 Almond Water and a flashlight
+
+## Alpha 1.09.01, 21 Nov 2026
+
+Fixes the poolrooms' lighting.
+
+### Fixed
+
+- The poolrooms' lighting: rooms dug out under you stayed black on screen because the new light never reached your game; now it does
+- The tall halls are lit right down to the floor, and the dark poolrooms' blue lamps are bright enough to see a little by
+
+## Alpha 1.09, 21 Nov 2026
+
+Level 94 is renamed the Dreamed Hills, and its door can be placed anywhere.
+
+### Added
+
+- The Door to the Dreamed Hills is in the creative tab and in `/backrooms generators`, works wherever it is placed, and still appears naturally in about one Level 0 section in 40
+
+### Changed
+
+- Level 94 is now called the Dreamed Hills. `/backrooms go dreamed_hills` (or `level94`) takes you there
+
+## Alpha 1.08, 21 Nov 2026
+
+Level 94 grows into a whole town.
+
+### Changed
+
+- Level 94 is much bigger: a whole town about 480 blocks across (a grid of streets, hundreds of houses, parks with hills), in a wide ring of hills, 800 blocks across in all. It is built a bit at a time while you're there
+- Cars and milk vans are full size: cars are 2 x 5 blocks, vans 2 x 6
+
+## Alpha 1.07, 21 Nov 2026
+
+Level 94 gets rooms, cellars and a castle interior; the Potholes get ambience and dust storms.
+
+### Added
+
+- Level 94: rooms and fixtures inside the houses (parlour, kitchen, bedroom, bathroom), root cellars dug into the hills, the castle's throne room and great hall (library, armoury) with a rope ladder up to it
+- New items (Tin Whistle, Film Splicer, Clay Mallet, Picnic Basket, Pocket Sunbeam) in hutches, drawers, cellars and coffers
+- The Potholes: ambience, and dust storms every few minutes that kill you in seconds unless you're down a deep pothole or inside an obelisk
+
+## Alpha 1.06, 21 Nov 2026
+
+A hand-made 1930s town (Level 94) behind a mint-green door, and stray furniture in Level 0.
+
+### Added
+
+- Level 94: a hand-made 1930s town (fountain of Almond Water, milk vans of Almond Milk, siren poles that play a happy tune by day, hills, a floating castle), reached through a rare mint-green door in Level 0
+- At night the music stops and the Animations come out
+- Level 0 now has stray furniture: chairs, desks, filing cabinets and lamps, some clipped into walls, sunk into the carpet or knocked over
+
+## Alpha 1.05, 21 Nov 2026
+
+Momo's head wobbles less in a chase, and her face jumps out at you when your sanity is low.
+
+### Added
+
+- Below 25 sanity, Momo's face jumps out at you on your screen now and then, with a scream
+
+### Changed
+
+- Momo's head only wobbles a little while she chases you, with the odd small twitch, instead of shaking
+
+## Alpha 1.04, 20 Nov 2026
+
+A fix for the Lost Compass.
+
+### Fixed
+
+- The Lost Compass points to the right crawl hole inside mills in the Fisher Mill dimension
+
+## Alpha 1.03, 20 Nov 2026
+
+Every custom item becomes an animated 3D model, and loose outlets appear.
+
+### Added
+
+- Loose outlets: one outlet in a thousand trembles; punch it and it bursts, leaving a hole with a momoling crawling out
+- Operators can loosen an outlet with `/backrooms loosen`
+
+### Changed
+
+- Every custom item is a 3D model, animated (see "Items" below)
+- `/backroomskit` gives 10 Almond Water and 10 steak
+
+## Alpha 1.02, 20 Nov 2026
+
+A command to find level teleporters.
+
+### Added
+
+- `/backrooms locate [any|crawl_hole|sewer_grate|manhole|generator]` finds the nearest level teleporter block
+
+## Alpha 1.01, 20 Nov 2026
+
+Each level gets its own dimension, and the first commands arrive.
+
+### Added
+
+- Each level has its own dimension: Level 0 with the poolrooms (built on ahead of you as you walk), the Fisher Mill, and the Potholes
+- A sewer grate under the flooded basement's water leads to the Potholes
+- New commands: `/backroomshelp` and `/backrooms` (with `exit`, `where`, `hint`, `sanity`, `go`, `kit` and `generators`)
+
+### Changed
+
+- Crawl holes match the wallpaper of the wall they are in
+
+## Alpha 1.0, 20 Nov 2026
+
+The jar is renamed, and everything from the indev is gathered into the first alpha.
+
+### Added
+
+- Everything up to here: Level 0 and its generators, Momo, the poolrooms, The Bacteria, the Fisher Mill and its basements, Momo's den, The Fisher Mill Lifeform, sanity and Almond Water, Level 0's basement, and the Potholes (2048 blocks square, in its own dimension)
+
+### Changed
+
+- The jar renamed (it was `backrooms-wallpaper-1.0.0.jar`)
+
+## Indev 0.16, 20 Nov 2026
+
+Strange rooms and relics in the Potholes.
+
+### Added
+
+- Strange rooms in the Potholes' hollow obelisks (shrine, glyphs, inverted, embers)
+- Five relics: the Wayfinding Shard, Humming Stone, Stillwater Vial, Hollow Feather and Sodium Ember
+
+## Indev 0.15, 19 Nov 2026
+
+The Potholes, an ultra-rare level.
+
+### Added
+
+- **The Potholes**, an ultra-rare level behind the Potholes Generator: a dark lot of asphalt and potholes under a concrete roof, 4 x 4 pillars, hollow obelisks with metal ladders
+
+### Changed
+
+- Level 0's basement made rarer and grimier, with puddles
+
+## Indev 0.14, 19 Nov 2026
+
+Sanity, Almond Water, stockrooms and Level 0's basement.
+
+### Added
+
+- Level 0: new wallpapers and districts, **stockrooms** with supply boxes, **sanity** and **Almond Water**, and **Level 0's basement**
+
+### Fixed
+
+- The poolrooms' stairs: a square spiral you can walk both ways
+
+## Indev 0.13, 19 Nov 2026
+
+The blobs and the Fisher Mill Lifeform.
+
+### Added
+
+- The pulsing **blobs** in the muddy basement, and the three-legged thing inside them: **The Fisher Mill Lifeform**, with its own groaning sounds, crouching after you into low places
+
+## Indev 0.12, 19 Nov 2026
+
+The Fisher Mill's basements and Momo's den, and the Full Backrooms Generator.
+
+### Added
+
+- The Fisher Mill's **basements** (muddy and flooded), **Momo's den** with **momolings**, blood stains, shelving, pipes and its own ambience
+- The **Full Backrooms Generator** (5 x 5 sections)
+
+## Indev 0.11, 19 Nov 2026
+
+The Fisher Mill is widened and filled with loot and sounds.
+
+### Added
+
+- Rusted chests and loot, the ward candle, mill sounds
+- Momo screams while hunting and breathes while stalking
+- The Fisher Mill's Disease shakes your vision
+
+### Changed
+
+- The Fisher Mill widened (150 x 125, a stairwell each side)
+
+## Indev 0.10, 18 Nov 2026
+
+The Fisher Mill, an abandoned flour mill behind a crawl hole.
+
+### Added
+
+- **The Fisher Mill**, through a crawl hole: a dark, abandoned ten-floor flour mill with machine halls, hallways, storage, offices, control and utility rooms, sliding doors, asbestos areas, two stairwells with yellow handrails, and 100 graffiti pieces
+
+## Indev 0.09, 18 Nov 2026
+
+The poolrooms' dark level, with canals, cascades and waterfalls.
+
+### Added
+
+- The poolrooms' dark level, pools, canals, cascades and waterfalls, light types and fittings
+- Rare staircases to other floors of Level 0
+
+## Indev 0.08, 18 Nov 2026
+
+Round arches.
+
+### Added
+
+- The **round-arch** block set, for every wall material, used in Level 0 and the poolrooms
+
+## Indev 0.07, 18 Nov 2026
+
+Generation as a patchwork of districts.
+
+### Added
+
+- The rare **Pitfalls**
+
+### Changed
+
+- Generation as a patchwork of **districts** like the Level 0 maps, a hallway network, themes blending across sections
+
+## Indev 0.06, 18 Nov 2026
+
+Level 0's fittings.
+
+### Added
+
+- Level 0's fittings: white baseboards, outlets, working light switches (mostly duds) and thermostats, crown molding and framed doorways, all as 3D models
+
+## Indev 0.05, 18 Nov 2026
+
+Themed sections, the first poolrooms and The Bacteria; the mod is renamed.
+
+### Added
+
+- Themed sections, the first **poolrooms**, **The Bacteria** (five kinds, each with its own model and voice, chasing on foot) and level ambience
+
+### Changed
+
+- The mod renamed *linusisthebestfr's backrooms mod* (the jar kept its old name until Alpha 1.0)
+
+## Indev 0.04, 18 Nov 2026
+
+Momo arrives.
+
+### Added
+
+- **Momo**: a bird-bodied figure with white eyes, with her own sounds, and she attacks
+- More wallpapers; guaranteed tall halls
+
+## Indev 0.03, 18 Nov 2026
+
+The Backrooms Generator.
+
+### Added
+
+- The **Backrooms Generator**: 201 x 201 sections that join up, different every time, with rare long hallways and big rooms
+
+## Indev 0.02, 17 Nov 2026
+
+Carpet, ceiling tiles and lights.
+
+### Added
+
+- Indestructible Level 0 carpet (with stairs and slab), ceiling tiles, ceiling lights and flickering lights
+
+## Indev 0.01, 17 Nov 2026
+
+The first build, as *Backrooms Wallpaper*.
+
+### Added
+
+- The first build, as *Backrooms Wallpaper*: the Level 0 wallpaper block (yellow chevrons joined to stripes)

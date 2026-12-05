@@ -1,0 +1,52 @@
+# TODO: unfinished and planned work
+
+Companion to `HANDOFF.md` (the full context: §10 partial, §11 planned, §12 limits, §14 open questions). Update this file at the end of
+every significant task. **Items marked ❓ need a decision from the author first; do not choose for them.** The Collective items
+carry spoilers (🔒).
+
+## 1. Beta 1.1 "Days before Fisher Mill Update" (decided; not started)
+
+Work starts **Tuesday 8 December 2026, 09:00 US Pacific.** The scheduled task `trig_01Gj68YnQ8c9zkCRGhMpi549` fires then. The full brief and every
+decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do not rebuild it from this list. Nothing below has been started.
+
+- [ ] Inspect the existing Motion (`level94/`); post an implementation plan; ask about anything the plan does not settle.
+- [ ] Fetch the three official Level 94 Wikidot images into `references/level94/canon/` with credits (the sandbox may have no network: ask the author to upload them if so).
+- [ ] **Motion rebuilt fresh** (old Motions are wiped): Main Town, Endless Hills, the Floating Castle on a transparent mountain that **fades in as glass within ~30 blocks**, castle interior as a bright fun-house with an animation studio and a miniature of Motion, its own day/night cycle (siren-pole music by day, none at night), synchronised in multiplayer.
+- [ ] **Weather:** Clayfall (blue clay-like droplets) and Snowstos (hazardous snow-like fall, status effect and visual warning); both uncommon.
+- [ ] **Entities:** Robo-Men (by day turn you back at the gate: a warning, then a hit; at night leave refugees alone unless you touch protected things), the Animated King (the trial; **failing = death with a jumpscare**), Male Deathmoths. Not this update: Skin-Stealers, Hounds, Death Rats.
+- [ ] ❓ Smilers in Motion at night: the brief says "(Smilers also)"; no answer confirmed it.
+- [ ] **The smaller ideas** (the brief lists 11; the plan says ten): bell rung twice (she follows that player everywhere); 🔒 the Collective's plaza grate leads to a new small flooded under-plaza level; the castle dinner table's place card with your own name; floor-dependent room tone in Level 0; rare "wrong" rooms; a door with your house number (from the world spawn, once per world); 🔒 an eighth sector code on no wall, reachable by the survey notes' clues; the Department's last broadcast (PA, once per world, never repeated); footsteps that change with the floor; very rare muffled music through walls in Level 0; breathing in the Parking Lot's vents.
+- [ ] Send photos at each stage; ship as **Beta 1.1** (README versions row, `CHANGELOG.md`, `gradle.properties`, jar `.jar.zip`); ask before pushing to `main`.
+
+## 2. Verify and decide (open from Beta 1.0.02)
+
+- [ ] **Confirm in real play** that the research computer UI buttons work and that walking into the open RDD portal teleports (reported failing 5 Dec; fixed and gametested in 1.0.02; the author has not confirmed).
+- [ ] ❓ **Tier 1 Unstable Reality Core needs Anomalous Alloy**, which needs tier 2 and tier 3 research. Intended, or use the amethyst-block version the author declined? Survival-test the first-RDD path.
+- [ ] ❓ **RDD destinations** beyond Level 0 (+ the Collective misfire) for tiers 1 and 2: "I'll let you know." Also whether to build tier 2 destination calibration and tier 3 exact selection.
+- [ ] ❓ **Creatures** for the Parking Lot, poolrooms and the Collective: awaiting the author's ideas.
+- [ ] ❓ **Ouroboros sound:** real recordings (the "Mix of both" answer) were never supplied; people sounds were removed on request.
+- [ ] ❓ Put *Furnished Dead End* back on the PA?
+- [ ] ❓ Rights for the three other commercial tape tracks (only *Christian Dior Denim Flow* had an explicit "bake it in anyway").
+- [ ] ❓ Is SURVEILLANCE the approved tenth rare encounter (THE REFLECTION was skipped)?
+- [ ] ❓ Boombox radius 24 is a default; confirm or change.
+- [ ] ❓ 🔒 `/backrooms go` tab-completion still lists `collective`; hide it? And the README intro's "an impossible concrete megastructure" above the spoiler divider, and the 1.0.02 version row that names the Collective?
+- [ ] ❓ Should `HANDOFF.md` (which spoils the Collective) go to `main`?
+- [ ] ❓ Was a written Collective design document ever approved?
+- [ ] ❓ Was the Fisher Mill Lifeform made faster ("faster later")? Code speed is 0.30 against Momo's 0.32.
+
+## 3. Housekeeping
+
+- [ ] **README stale lines** (list in `HANDOFF.md` §12, Appendix B): atrium weight, stockroom rate, Momo config table, Momo's opening description, the mill's "1.35x", painting rate, perception intervals, "ten encounters", the intro's Collective hint, the 1.0.02 row's date, and the 1.0.02 row naming the Collective (spoiler leak). Fix with the author's say-so.
+- [ ] Git tags: the user pushes `alpha-*` and `beta-1.0` from their machine; GitHub's tags may still point at old commits. Add a `beta-1.0.01` and `beta-1.0.02` tag locally if wanted.
+- [ ] Delete the empty untracked directory `src/main/java/net/lal/backrooms/mill/`.
+- [ ] Check `dist/` zip size before the next release (about 96.2 MiB now; GitHub limit 100 MiB).
+- [ ] Old Collective void sectors (built before 1.0.02) keep their tunnels; an operator can `/backrooms reset confirm`. Only act if the author asks.
+- [ ] `RddClientTest` ~6% flake: find the cause if it ever blocks a release.
+- [ ] Update the field-guide archive for Beta 1.0.02 if the author asks.
+- [ ] Never-played multiplayer: run with two real clients when one is available.
+
+## 4. Ideas the author raised but did not schedule
+
+- Level 1 creatures ("I'll tell you to make it when I come up with an idea").
+- Collective entities ("let me decide which entities and hazards belong here").
+- Poolrooms creatures ("Not now").
