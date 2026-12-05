@@ -152,19 +152,7 @@ for s in rng.uniform(1, 43, 7):
     d = np.sin(2 * np.pi * 1300 * (1 + 0.5 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 14) * 0.25
     x[i:i + len(d)] += echo(d, ((0.31, 0.5), (0.67, 0.35), (1.1, 0.22), (1.7, 0.12)))[: n - i]
 loop("level1_gothic_loop", x)
-# the Ouroboros Sector: hammering and drilling somewhere off, a radio murmuring through static
-x = bp(rng.standard_normal(n), 80, 500) * 0.3 + bp(rng.standard_normal(n), 1500, 5000) * 0.04 * slow(n, 0.5)
-for s in rng.uniform(0, 42, 26):
-    i = int(s * SR); tt = t_(0.6)
-    h = (np.sin(2 * np.pi * 380 * tt) + 0.5 * np.sin(2 * np.pi * 1020 * tt)) * np.exp(-tt * 16) * 0.2
-    x[i:i + len(h)] += echo(h)[: n - i]
-for s in rng.uniform(0, 40, 3):
-    i = int(s * SR); tt = t_(2.5)
-    dr = np.sin(2 * np.pi * 220 * tt * (1 + 0.05 * np.sin(2 * np.pi * 30 * tt))) * 0.08 * np.sin(np.pi * tt / tt[-1])
-    x[i:i + len(dr)] += dr[: n - i]
-radio = bp(rng.standard_normal(n), 300, 3000) * (0.5 + 0.5 * (slow(n, 3) > 0.5)) * 0.05
-x += radio
-loop("level1_ouroboros_loop", x)
+# (the Ouroboros Sector has no loop of its own any more: its construction site is tools/site_audio/build_library.py)
 # the Fabled Sector: old wood creaking, the neon's buzz, a slow, far-off music box
 x = np.sign(np.sin(2 * np.pi * 120 * t)) * 0.012 + bp(rng.standard_normal(n), 60, 300) * 0.25
 for s in rng.uniform(1, 42, 8):
@@ -206,7 +194,7 @@ reg = {
     "entity.backrooms.smiler.ambient": ("entity/smiler_ambient", "Something giggles in the dark"), "entity.backrooms.smiler.chatter": ("entity/smiler_chatter", "Teeth chatter"),
     "entity.backrooms.smiler.scream": ("entity/smiler_scream", "Smiler screams"), "entity.backrooms.smiler.vanish": ("entity/smiler_vanish", "Smiler vanishes"),
     "ambient.backrooms.level1.gild": ("ambience/level1_gild_loop", "Warehouse hum"), "ambient.backrooms.level1.gothic": ("ambience/level1_gothic_loop", "The vaults ring"),
-    "ambient.backrooms.level1.ouroboros": ("ambience/level1_ouroboros_loop", "Construction, somewhere"), "ambient.backrooms.level1.fabled": ("ambience/level1_fabled_loop", "Old wood creaks"),
+    "ambient.backrooms.level1.fabled": ("ambience/level1_fabled_loop", "Old wood creaks"),
     "ambient.backrooms.motion.day": ("ambience/motion_day_loop", "A breeze, and wind chimes"), "ambient.backrooms.motion.night": ("ambience/motion_night_loop", "Crickets"),
 }
 lang = json.load(open(R + "lang/en_us.json"))

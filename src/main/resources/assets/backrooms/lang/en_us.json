@@ -519,10 +519,6 @@
  "block.backrooms.l1_work_light": "Work Light",
  "block.backrooms.l1_cutter": "Cutting Saw",
  "block.backrooms.l1_welder": "Welding Rig",
- "subtitles.backrooms.worker.hammer": "Hammering",
- "subtitles.backrooms.worker.saw": "Saw cuts",
- "subtitles.backrooms.worker.weld": "Torch crackles",
- "subtitles.backrooms.worker.drop": "Something clatters down",
  "subtitles.backrooms.worker.step": "Heavy footsteps",
  "entity.backrooms.ouroboros_worker": "Ouroboros Worker",
  "item.backrooms.ouroboros_worker_spawn_egg": "Ouroboros Worker Spawn Egg",
@@ -1175,5 +1171,12 @@
  "item.backrooms.rdd_guide.desc": "Blueprints and step-by-step instructions for every tier of the Reality Displacement Device. Right-click to read.",
  "block.backrooms.col_momo_photo": "Framed Photograph",
  "subtitles.backrooms.momo.cry": "Someone cries out",
- "subtitles.backrooms.crying": "Someone is crying, far away"
+ "subtitles.backrooms.crying": "Someone is crying, far away",
+ "subtitles.backrooms.site.hammering": "Hammering",
+ "subtitles.backrooms.site.clatter": "Something clatters",
+ "subtitles.backrooms.site.drilling": "Drilling",
+ "subtitles.backrooms.site.sawing": "Sawing",
+ "subtitles.backrooms.site.grinding": "Grinding",
+ "subtitles.backrooms.site.welding": "Torch crackles",
+ "subtitles.backrooms.site.machinery": "Machinery runs"
 }

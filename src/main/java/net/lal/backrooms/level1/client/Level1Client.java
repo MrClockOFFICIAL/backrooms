@@ -36,6 +36,7 @@ public final class Level1Client {
         HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1_air"), Level1Client::air);
         HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1_thirst"), Level1Client::meters);
         ClientTickEvents.END_CLIENT_TICK.register(Level1Client::tick);
+        SiteAudio.init();
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(WorkerRenderer.LAYER, WorkerRenderer::createLayer);
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(net.lal.backrooms.level1.Level1Entities.WORKER, WorkerRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(SmilerModel.LAYER, SmilerModel::createLayer);

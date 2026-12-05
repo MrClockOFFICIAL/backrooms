@@ -6,6 +6,7 @@
   "environment": "*",
   "entrypoints": {
     "fabric-client-gametest": [
+      "net.lal.backrooms.test.OuroborosAudioClientTest",
       "net.lal.backrooms.test.CollectivePhotosClientTest",
       "net.lal.backrooms.test.CollectiveVoidClientTest",
       "net.lal.backrooms.test.CollectiveGapsClientTest",

@@ -79,6 +79,8 @@ public final class Level1 {
 
     public static void init() {
         PayloadTypeRegistry.clientboundPlay().register(Level1Payload.TYPE, Level1Payload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SitePayload.TYPE, SitePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SiteStationsPayload.TYPE, SiteStationsPayload.CODEC);
         Level1Blocks.init();
         Level1Items.init();
         Level1Entities.init();
@@ -338,6 +340,7 @@ public final class Level1 {
         if (now % 100 == 0 && !relight.isEmpty()) relightPending(L);
         if (anyone && now % 40 == 0 && !noWorkers) workers(L);
         if (anyone && now % 40 == 0 && !noSmilers) smilers(L);
+        if (anyone && now % 20 == 7) SiteStations.sync(L);                                   // where the construction site's work goes on, for each player
         float temp = temperature(now), fog = fog(now);
         if (now % 20 == 0)
             for (ServerPlayer p : server.getPlayerList().getPlayers())

@@ -19,7 +19,7 @@ public final class Level1Sounds {
             SMILER_SCREAM = reg("entity.backrooms.smiler.scream"), SMILER_VANISH = reg("entity.backrooms.smiler.vanish");
     // ambience
     public static final SoundEvent GILD_LOOP = reg("ambient.backrooms.level1.gild"), GOTHIC_LOOP = reg("ambient.backrooms.level1.gothic"),
-            OUROBOROS_LOOP = reg("ambient.backrooms.level1.ouroboros"), FABLED_LOOP = reg("ambient.backrooms.level1.fabled"),
+            FABLED_LOOP = reg("ambient.backrooms.level1.fabled"),
             MOTION_DAY = reg("ambient.backrooms.motion.day"), MOTION_NIGHT = reg("ambient.backrooms.motion.night");
 
     private static SoundEvent reg(String path) {
