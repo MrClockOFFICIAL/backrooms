@@ -9,7 +9,6 @@ import numpy as np
 from dsp import *
 import impacts as im
 import motors as mo
-import voices as vo
 import space as sp
 
 GAP = 1.2
@@ -104,24 +103,11 @@ def main(out):
     r.add("electrical hum, 10 seconds", mo.hum(rng, 40)[: n_(10)])
     r.save(out)
 
-    r = Reel("6_people")
-    r.add("two people talking, close and dry (nothing is said)", vo.conversation(rng, 9))
-    for i in range(3):
-        r.add(f"a shout, take {i + 1}", vo.shout(rng, rng.uniform(110, 190), rng.uniform(0.95, 1.2)))
-    r.add("boots on dusty concrete", vo.walk(rng, 8, 0.55, "grit"))
-    r.add("boots on a scaffold plank", vo.walk(rng, 8, 0.5, "board"))
-    r.add("boots on steel grating", vo.walk(rng, 8, 0.52, "grate"))
-    r.add("heavy boots, slow", vo.walk(rng, 7, 0.85, "grit", 1.3))
-    r.add("something heavy dragged", vo.drag(rng, 3))
-    r.add("overalls and a tool bag", vo.rustle(rng, 1.6))
-    r.save(out)
-
     # the same sound at four distances: near, across the hall, far off in the building, behind a wall
     r = Reel("7_distance_and_walls")
     srcs = [("hammer on a pipe", lambda: im.sequence(rng, im.hit_pipe, 4, 0.9)),
             ("nailing", lambda: im.sequence(rng, im.hit_nail, 7, 0.3)),
             ("drill into concrete (7 s)", lambda: mo.drill(rng, "concrete", 6.0)[: n_(7)]),
-            ("two people talking", lambda: vo.conversation(rng, 8)),
             ("angle grinder", lambda: mo.angle_grinder(rng, 6.0)[: n_(8)])]
     for name, fn in srcs:
         vs = sp.variants(fn(), rng)
@@ -168,10 +154,6 @@ def scene(out, rng, dur=80.0):
         put(im.pipe_drop(rng), at, d, a, gain=1.6, label="pipe dropped")
     put(mo.angle_grinder(rng, 7), 22.0, 45, -95, gain=2.4, label="grinder")
     put(mo.welding(rng, 8), 44.0, 52, 75, gain=3.0, label="welding")
-    put(vo.conversation(rng, 12), 17.0, 30, -35, wall=True, gain=2.5, label="talking behind a wall")
-    put(vo.conversation(rng, 10), 60.0, 40, 30, gain=2.5, label="talking far off")
-    put(vo.shout(rng, 140, 1.0), 38.0, 34, 120, gain=2.5, label="a shout")
-    put(vo.walk(rng, 7, 0.55, "board"), 25.0, 14, 60, gain=1.2, label="boots on planks above")
     put(im.chain_rattle(rng, 3), 47.0, 22, -60, gain=1.6, label="chain")
     put(im.scaffold_clank(rng), 66.0, 24, 10, gain=1.6, label="scaffold clank")
     n_out = n_(dur)
