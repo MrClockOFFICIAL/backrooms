@@ -77,6 +77,7 @@ public class DesktopScreen extends Screen {
     public int[] sourceBox() { return source == null || !source.visible ? null : px(source.getX(), source.getY(), source.getWidth(), source.getHeight()); }
 
     public boolean asking() { return confirmOverwrite; }
+    public boolean hasHint() { return controlHint() != null; }
 
     /** Test hook: the overwrite question's "No" then its "Yes" (x, y, w, h each). */
     public int[] askButtons() {
@@ -501,6 +502,18 @@ public class DesktopScreen extends Screen {
         return new int[]{cx + 70, w.y + 17 + CTL_SLIDERS + row * 15, cw - 70 - 46};
     }
 
+    /** Why nothing seems to be happening in RDD CONTROL (no power set, or a stage held short of the power it needs), or null. */
+    Component controlHint() {
+        if (!d.getBooleanOr("valid", false)) return null;
+        int st = d.getIntOr("stage", 0), pw = d.getIntOr("powerPct", 0);
+        if (d.getBooleanOr("on", false) && pw <= 0) return Component.translatable("rdd.backrooms.os.control.hint_power");
+        if (st >= 1 && st < net.lal.backrooms.rdd.RddController.OPEN) {
+            int need = net.lal.backrooms.rdd.RddController.powerFor(st + 1);
+            if (pw < need) return Component.translatable("rdd.backrooms.os.control.hint_hold", st, need);
+        }
+        return null;
+    }
+
     void control(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
         boolean on = d.getBooleanOr("on", false);
         // the switch, and what it's doing
@@ -511,8 +524,10 @@ public class DesktopScreen extends Screen {
         g.text(font, "> " + stageName(), x + 40, y + 4, d.getBooleanOr("valid", false) ? TEXT : RED, false);
         int y0 = y;
         y = y0 + 20;
-        for (FormattedCharSequence l : font.split(Component.translatable("rdd.backrooms.os.control.drive"), w).subList(0, Math.min(2, font.split(Component.translatable("rdd.backrooms.os.control.drive"), w).size()))) {
-            g.text(font, l, x, y, DIM, false);
+        Component hint = controlHint();
+        Component note = hint != null ? hint : Component.translatable("rdd.backrooms.os.control.drive");
+        for (FormattedCharSequence l : font.split(note, w).subList(0, Math.min(2, font.split(note, w).size()))) {
+            g.text(font, l, x, y, hint != null ? AMBER : DIM, false);
             y += 10;
         }
         y = y0 + CTL_SLIDERS;
@@ -535,6 +550,7 @@ public class DesktopScreen extends Screen {
         drawn.put("ctl:diag", new int[]{x + w - 150, by, 58, 12});
         button(g, x + w - 88, by, 88, 12, Component.translatable("rdd.backrooms.os.control.emergency").getString(), mx, my, RED);
         button(g, x + w - 150, by, 58, 12, Component.translatable("rdd.backrooms.os.control.diag").getString(), mx, my, WIN);
+        g.text(font, Component.translatable("rdd.backrooms.os.control.keys").getString(), x, by + 2, DIM, false);
     }
 
     /** RDD CONTROL's rows (from the top of its contents): the sliders, and the buttons along the bottom. */
@@ -941,6 +957,18 @@ public class DesktopScreen extends Screen {
         if (e.key() == 256) {                                                 // escape closes the computer (even with a text box focused)
             onClose();
             return true;
+        }
+        // RDD CONTROL from the keyboard (as well as the mouse): O switches it on and off, the arrows move POWER (up, down) and FIELD (right, left)
+        if (booted() && !confirmOverwrite && find("control") != null && !(source != null && source.isFocused()) && !(title != null && title.isFocused())) {
+            int pw = d.getIntOr("powerPct", 0), fd = d.getIntOr("fieldPct", 0);
+            switch (e.key()) {
+                case 79 -> { send("set", "on", d.getBooleanOr("on", false) ? 0 : 1); return true; }
+                case 265 -> { send("set", "power", Math.min(net.lal.backrooms.rdd.RddController.MAX_POWER, pw + 5)); return true; }
+                case 264 -> { send("set", "power", Math.max(0, pw - 5)); return true; }
+                case 262 -> { send("set", "field", Math.min(100, fd + 5)); return true; }
+                case 263 -> { send("set", "field", Math.max(0, fd - 5)); return true; }
+                default -> {}
+            }
         }
         return super.keyPressed(e);
     }

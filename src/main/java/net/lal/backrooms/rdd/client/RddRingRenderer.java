@@ -44,7 +44,7 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
         boolean formed, outward;
         float ox, oy, oz;
         Direction.Axis axis;
-        int tier, stage;
+        int tier, stage, power;
         float stageT, stageProgress, time;
         /** How unsettled the window looks: 0 calm, up to 1 when the power and field are badly off, or it's overdriven. */
         float glitch;
@@ -78,6 +78,7 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
         s.outward = c.outward();
         s.cradled = c.cradled();
         int pw = c.powerPct(), fd = c.fieldPct();
+        s.power = pw;
         float mis = Math.abs(fd - Math.min(100, pw)) + Math.max(0, pw - 100) * 1.5f;
         s.glitch = c.stage() == 0 ? 0.3f : Math.min(1, 0.08f + mis / 60f);
         if (c.getLevel() != null) {
@@ -177,7 +178,10 @@ public class RddRingRenderer implements BlockEntityRenderer<RddController, RddRi
         // the window: a pinpoint as the rift forms, growing to fill the ring, then held open
         float size = switch (s.stage) {
             case 3 -> 0.05f + 0.1f * s.stageProgress * (0.6f + 0.4f * Mth.sin(s.time * 0.9f));
-            case 4 -> 0.15f + 0.85f * (float) Math.pow(s.stageProgress, 1.6);
+            case 4 -> {                                                           // (held short of the power the opening needs, it stays a small unsteady window: not open yet)
+                float grow = 0.15f + 0.85f * (float) Math.pow(s.stageProgress, 1.6);
+                yield s.power < RddController.powerFor(RddController.OPEN) ? Math.min(grow, 0.5f) : grow;
+            }
             case 5 -> 1f;
             default -> s.stage == 0 ? 1f : 0f;                                     // powered down: a faint residue still flickers there
         };

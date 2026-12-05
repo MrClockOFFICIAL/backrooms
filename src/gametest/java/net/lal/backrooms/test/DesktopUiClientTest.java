@@ -26,7 +26,11 @@ import net.minecraft.world.item.ItemStack;
 public class DesktopUiClientTest implements FabricClientGameTest {
     static final int ESC = 256;
     static final String LINK = "https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC";
-    static final int[] SCALES = {0, 3, 4};
+    /**
+     * {window width, window height, GUI scale (0: auto)}: the sizes people really play at. (The game never makes the GUI smaller than
+     * 320 x 240, so 640 x 480 at scale 2 is the smallest there is: the desktop is drawn smaller to fit it.)
+     */
+    static final int[][] COMBOS = {{854, 480, 0}, {640, 480, 2}, {1280, 720, 3}, {1366, 768, 3}, {1920, 1080, 3}, {1920, 1080, 4}, {2560, 1440, 5}};
     int failures;
 
     @Override
@@ -51,15 +55,18 @@ public class DesktopUiClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             server.runOnServer(s -> check(ctl(s, comp).insertCassette(new ItemStack(Cassettes.BLANK, 5), player(s)), "the blank tape didn't go in"));
 
-            for (int scale : SCALES) {                                        // 0: the window's own (auto) scale
+            for (int[] combo : COMBOS) {
+                int scale = combo[2];
+                ctx.getInput().resizeWindow(combo[0], combo[1]);
+                ctx.waitTicks(10);
                 ctx.runOnClient(mc -> {
-                    if (scale > 0) mc.getWindow().setGuiScale(scale);
-                    else mc.resizeGui();
+                    mc.options.guiScale().set(scale);                                 // (the option, so it holds when a screenshot resizes the window and back)
+                    mc.resizeGui();
                 });
                 ctx.waitTicks(5);
                 int[] size = ctx.computeOnClient(mc -> new int[]{mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight()});
-                System.out.println("[ui] ===== GUI scale " + (scale == 0 ? "auto" : scale) + ": " + size[0] + " x " + size[1] + " =====");
-                use(ctx, server, comp, scale);
+                System.out.println("[ui] ===== window " + combo[0] + " x " + combo[1] + ", GUI scale " + (scale == 0 ? "auto" : scale) + ": " + size[0] + " x " + size[1] + " =====");
+                use(ctx, server, comp, combo[0] + "x" + combo[1] + (scale == 0 ? "auto" : "s" + scale));
                 ctx.setScreen(() -> null);
                 ctx.waitTicks(5);
             }
@@ -69,8 +76,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         }
     }
 
-    void use(ClientGameTestContext ctx, TestServerContext server, BlockPos comp, int scale) {
-        String tag = scale == 0 ? "auto" : "x" + scale;
+    void use(ClientGameTestContext ctx, TestServerContext server, BlockPos comp, String tag) {
         server.runOnServer(s -> {
             RddController c = ctl(s, comp);
             c.setting(player(s), "on", 0);
@@ -98,6 +104,8 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         click(ctx, "ctl:switch");
         ctx.waitTicks(4);
         ok(server.computeOnServer(s -> ctl(s, comp).on()), tag + ": the power switch didn't switch it on");
+        ok(server.computeOnServer(s -> ctl(s, comp).powerPct()) == 100 && server.computeOnServer(s -> ctl(s, comp).fieldPct()) == 100,
+                tag + ": switched on from nothing, it should start at full power with the field matched (power " + server.computeOnServer(s -> ctl(s, comp).powerPct()) + ", field " + server.computeOnServer(s -> ctl(s, comp).fieldPct()) + ")");
         click(ctx, "ctl:switch");
         ctx.waitTicks(4);
         ok(!server.computeOnServer(s -> ctl(s, comp).on()), tag + ": the power switch didn't switch it off again");
@@ -117,6 +125,36 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         int f = server.computeOnServer(s -> ctl(s, comp).fieldPct());
         ok(Math.abs(f - 25) <= 3, tag + ": the field slider's quarter gave " + f);
         shot(ctx, tag + "_2_sliders");
+
+        // ---- the keyboard works RDD CONTROL too: O switches, up/down move POWER, right/left move FIELD
+        server.runOnServer(s -> { ctl(s, comp).setting(player(s), "on", 0); ctl(s, comp).setting(player(s), "power", 50); ctl(s, comp).setting(player(s), "field", 50); });
+        ctx.waitTicks(6);
+        ctx.getInput().pressKey(79);
+        ctx.waitTicks(4);
+        ok(server.computeOnServer(s -> ctl(s, comp).on()), tag + ": the O key didn't switch it on");
+        ctx.getInput().pressKey(265);
+        ctx.waitTicks(6);
+        ok(server.computeOnServer(s -> ctl(s, comp).powerPct()) == 55, tag + ": the up arrow gave power " + server.computeOnServer(s -> ctl(s, comp).powerPct()) + " (wanted 55)");
+        ctx.getInput().pressKey(264);
+        ctx.waitTicks(6);
+        ok(server.computeOnServer(s -> ctl(s, comp).powerPct()) == 50, tag + ": the down arrow gave power " + server.computeOnServer(s -> ctl(s, comp).powerPct()) + " (wanted 50)");
+        ctx.getInput().pressKey(262);
+        ctx.waitTicks(6);
+        ok(server.computeOnServer(s -> ctl(s, comp).fieldPct()) == 55, tag + ": the right arrow gave field " + server.computeOnServer(s -> ctl(s, comp).fieldPct()) + " (wanted 55)");
+        ctx.getInput().pressKey(263);
+        ctx.waitTicks(6);
+        ok(server.computeOnServer(s -> ctl(s, comp).fieldPct()) == 50, tag + ": the left arrow gave field " + server.computeOnServer(s -> ctl(s, comp).fieldPct()) + " (wanted 50)");
+        ctx.getInput().pressKey(79);
+        ctx.waitTicks(4);
+        ok(!server.computeOnServer(s -> ctl(s, comp).on()), tag + ": the O key didn't switch it off again");
+        // ... and RDD CONTROL says why when it's on with no power (and not otherwise)
+        ok(!ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).hasHint()), tag + ": a hint showed up with it switched off");
+        server.runOnServer(s -> { ctl(s, comp).setting(player(s), "field", 10); ctl(s, comp).setting(player(s), "on", 1); ctl(s, comp).setting(player(s), "power", 0); });
+        ctx.waitTicks(6);
+        ok(ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).hasHint()), tag + ": switched on with no power, RDD CONTROL said nothing about it");
+        shot(ctx, tag + "_2b_hint");
+        server.runOnServer(s -> { ctl(s, comp).setting(player(s), "on", 0); ctl(s, comp).setting(player(s), "power", 0); ctl(s, comp).setting(player(s), "field", 0); });
+        ctx.waitTicks(6);
 
         // ---- the Start menu: opens, closes when Start is clicked again, closes when something else is, opens a program
         click(ctx, "start");

@@ -241,7 +241,7 @@ public final class RddPortals {
                 BlockPos base = atFrom ? p.from : p.to;
                 if (pl.distanceToSqr(base.getX() + 0.5, base.getY() + 0.5, base.getZ() + 0.5) > 14 * 14) continue;
                 for (BlockPos q : atFrom ? p.fromBlocks() : p.toBlocks())
-                    if (box.intersects(q.getX(), q.getY(), q.getZ(), q.getX() + 1.0, q.getY() + 1.0, q.getZ() + 1.0) && l.getBlockState(q).is(Rdd.RIFT)) {
+                    if (box.intersects(q.getX(), q.getY(), q.getZ(), q.getX() + 1.0, q.getY() + 1.0, q.getZ() + 1.0)) {      // (the opening's cell, whatever is in it: a rift block is only a marker)
                         enter(l, q, pl);
                         break;
                     }
