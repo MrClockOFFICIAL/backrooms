@@ -19,7 +19,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * The void's sectors: open air with towers and bridges, and nothing under them. No tunnels beneath (they showed through the void), the
  * towers and the walls round the sector run all the way down to the bottom of the world, and the tunnels of the sectors beside it stop
- * short of it with rock between, rather than opening onto it. Photographed from a bridge.
+ * short of it with rock between, rather than opening onto it. And nothing hangs in the open air (no floating boxes): outside the towers,
+ * only the bridges, their railings and the lights are there. Photographed from a bridge.
  */
 public class CollectiveVoidClientTest implements FabricClientGameTest {
     static final int CELL = CollectiveBuilder.CELL, SECTOR = CollectiveBuilder.SECTOR, UNDER = CollectiveBuilder.UNDER, MAIN = CollectiveBuilder.MAIN;
@@ -107,6 +108,27 @@ public class CollectiveVoidClientTest implements FabricClientGameTest {
             check(result[4] == 0, "the tunnels beside the void open onto it (" + result[4] + " open blocks at its edge)");
             check(result[5] > 0, "the tunnel cell beside the void has no tunnels at all any more");
 
+            // 6. nothing floats: 16 cells in the middle of the sector, every block between the bridges' height and the top, and from there down
+            //    into the fog, outside the towers and the drums round them: air (a bridge's floor, railings and the lights are all within 3 of the floor)
+            int px = (cx0 + 3) * CELL + 15, pz = (cz0 + 3) * CELL + 15;
+            int[] hang = server.computeOnServer(s -> {
+                ServerLevel L = Collective.level(s);
+                int n = 0, fx = 0, fy = 0, fz = 0;
+                for (int i = cx0 + 2; i <= cx0 + 5; i++) for (int j = cz0 + 2; j <= cz0 + 5; j++) Collective.ensure(L, i, j);
+                for (int x = (cx0 + 2) * CELL; x < (cx0 + 6) * CELL; x++)
+                    for (int z = (cz0 + 2) * CELL; z < (cz0 + 6) * CELL; z++) {
+                        if (Math.abs(Math.floorMod(x, 48) - 24) < 7 && Math.abs(Math.floorMod(z, 48) - 24) < 7) continue;
+                        for (int y = MAIN - 30; y <= MAIN + 45; y++) {
+                            if (y > MAIN - 4 && y < MAIN + 4) continue;
+                            if (!L.getBlockState(new BlockPos(x, y, z)).isAir()) {
+                                if (n++ == 0) { fx = x; fy = y; fz = z; }
+                            }
+                        }
+                    }
+                return new int[]{n, fx, fy, fz};
+            });
+            System.out.printf(Locale.ROOT, "[void] blocks hanging in the open air in 16 cells: %d%s%n", hang[0], hang[0] > 0 ? " (the first at " + hang[1] + " " + hang[2] + " " + hang[3] + ")" : "");
+
             // a look at a tower where the tunnels used to be: just the tower going down into the fog, nothing round it
             server.runOnServer(s -> {
                 ServerLevel L = Collective.level(s);
@@ -115,6 +137,14 @@ public class CollectiveVoidClientTest implements FabricClientGameTest {
             server.runCommand("gamemode spectator @p");
             shoot(ctx, server, new Vec3(tx + 12.5, UNDER + 6, tz + 12.5), new Vec3(tx + 0.5, UNDER + 2, tz + 0.5), "void_tower_low");
             shoot(ctx, server, new Vec3(tx + 14.5, MAIN + 4, tz + 14.5), new Vec3(tx + 0.5, MAIN - 6, tz + 0.5), "void_tower_bridge");
+            // the open air between the towers, from a bridge (at one of the floating boxes if there were any)
+            server.runOnServer(s -> {
+                ServerLevel L = Collective.level(s);
+                for (int i = cx0 + 2; i <= cx0 + 5; i++) for (int j = cz0 + 2; j <= cz0 + 5; j++) Collective.ensure(L, i, j);
+            });
+            if (hang[0] > 0) shoot(ctx, server, new Vec3(hang[1] + 12.5, hang[2] + 2, hang[3] + 12.5), new Vec3(hang[1] + 0.5, hang[2] + 0.5, hang[3] + 0.5), "void_open_air");
+            else shoot(ctx, server, new Vec3(px + 0.5, MAIN + 4, pz + 0.5), new Vec3(px + 30.5, MAIN + 8, pz + 30.5), "void_open_air");
+            check(hang[0] == 0, hang[0] + " blocks hang in the open air in the void (the first at " + hang[1] + " " + hang[2] + " " + hang[3] + ")");
             System.out.println("[void] all good");
         }
     }
