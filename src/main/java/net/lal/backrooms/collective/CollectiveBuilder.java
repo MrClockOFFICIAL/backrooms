@@ -801,12 +801,7 @@ public final class CollectiveBuilder {
                 else if (d2 < 49 && !bridge(p, x, z) && Math.abs(dx) < 7 && Math.abs(dz) < 7)
                     for (int y = F + 24; y < F + 28; y++) set(wx, y, wz, s(CollectiveBlocks.CONCRETE));      // a drum on the tower
             }
-        // a block hanging in the fog
-        if (r.nextInt(2) == 0) {
-            int bx = 2 + r.nextInt(20), bz = 2 + r.nextInt(20), by = F - 20 + r.nextInt(50), w = 4 + r.nextInt(6), d = 4 + r.nextInt(6), h = 3 + r.nextInt(5);
-            if (Math.abs(by - F) > 6)
-                for (int x = bx; x < bx + w; x++) for (int z = bz; z < bz + d; z++) for (int y = by; y < by + h; y++) set(gx + x, y, gz + z, s(CollectiveBlocks.CONCRETE));
-        }
+        // (nothing hangs in the open air: only the towers, their drums and the bridges)
         // the bridges: floor along the doorway lines, railings at their edges (missing in places, where it isn't safe)
         int mid = CELL / 2;
         for (int side = 0; side < 4; side++)
