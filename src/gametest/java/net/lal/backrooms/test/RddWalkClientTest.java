@@ -51,8 +51,8 @@ public class RddWalkClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
 
             String[] ways = {"flush floor, straight in from behind", "ring on the floor, jump in from behind", "standing in the opening when it opens",
-                    "ring on the floor, jump in from the front (the lane beside the generator)"};
-            boolean[] sunk = {true, false, true, false}, fromBehind = {true, true, true, false}, standing = {false, false, true, false};
+                    "ring on the floor, jump in from the front (the lane beside the generator)", "flush floor, straight in, with the rift's blocks gone (only its record left)"};
+            boolean[] sunk = {true, false, true, false, true}, fromBehind = {true, true, true, false, true}, standing = {false, false, true, false, false}, noBlocks = {false, false, false, false, true};
             int failures = 0;
             for (int v = 0; v < ways.length; v++) {
                 BlockPos o = new BlockPos(1200 + v * 40, 100, 600);
@@ -72,6 +72,10 @@ public class RddWalkClientTest implements FabricClientGameTest {
                 for (int i = 0; i < 120 && server.computeOnServer(s -> ((RddController) s.overworld().getBlockEntity(comp)).stage()) != RddController.OPEN; i++) ctx.waitTicks(5);
                 int stage = server.computeOnServer(s -> ((RddController) s.overworld().getBlockEntity(comp)).stage());
                 check(stage == RddController.OPEN, "[" + ways[v] + "] the rift never opened (stage " + stage + ")");
+                if (noBlocks[v])
+                    server.runOnServer(s -> {
+                        for (BlockPos q : RddMultiblock.openingCells(o, Direction.Axis.X)) if (s.overworld().getBlockState(q).is(Rdd.RIFT)) s.overworld().setBlock(q, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    });
                 int riftBlocks = server.computeOnServer(s -> {
                     int n = 0;
                     for (BlockPos q : RddMultiblock.openingCells(o, Direction.Axis.X)) if (s.overworld().getBlockState(q).is(Rdd.RIFT)) n++;

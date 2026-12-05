@@ -212,8 +212,9 @@ public final class CollectiveBuilder {
         work.add(() -> plans[0] = planMain(cx, cz));
         work.add(() -> plans[1] = planUnder(cx, cz));
         work.add(() -> { edges[0] = edgeHeights(cx, cz, true); edges[1] = edgeHeights(cx, cz, false); });
-        work.add(() -> place(plans[1], cx, cz, UNDER, false, edges[1]));
-        work.add(() -> photos(cx, cz));
+        boolean voidCell = isVoid(cx, cz);                                       // (the void has no tunnels under it: it's open all the way down)
+        work.add(() -> { if (!voidCell) place(plans[1], cx, cz, UNDER, false, edges[1]); });
+        work.add(() -> { if (!voidCell) photos(cx, cz); });
         work.add(() -> place(plans[0], cx, cz, MAIN, true, edges[0]));
         work.add(() -> special(cx, cz, plans[0]));
         work.add(() -> upper(cx, cz));
@@ -419,9 +420,15 @@ public final class CollectiveBuilder {
 
     // ---------------------------------------------------------------- the tunnels underneath (every sector)
 
+    /** Whether this cell is in one of the void's sectors. */
+    boolean isVoid(int cx, int cz) {
+        return style(seed, sectorX(cx), sectorX(cz)) == Style.VOID;
+    }
+
     Plan planUnder(int cx, int cz) {
         Random r = new Random(hash(seed, cx, cz, 9));
         Plan p = new Plan(s(CollectiveBlocks.ROCK), s(CollectiveBlocks.ROCK), s(CollectiveBlocks.ROCK));
+        if (isVoid(cx, cz)) return p;                                                  // nothing under the void: solid, so the cells beside it wall themselves off from it
         int mid = CELL / 2;
         p.rect(0, mid - 1, CELL - 1, mid + 1, 3);                                     // tunnels along the cell's middle lines: a grid, all joined
         p.rect(mid - 1, 0, mid + 1, CELL - 1, 3);
@@ -433,6 +440,16 @@ public final class CollectiveBuilder {
         }
         p.seeds.add(new int[]{0, mid});
         connect(p, 3);
+        // a tunnel stops short of a void sector beside it (two blocks of rock between it and the open air), rather than opening onto it
+        int[][] nb = {{cx - 1, cz}, {cx + 1, cz}, {cx, cz - 1}, {cx, cz + 1}};
+        for (int side = 0; side < 4; side++) {
+            if (!isVoid(nb[side][0], nb[side][1])) continue;
+            for (int k = 0; k < CELL; k++)
+                for (int d = 0; d < 2; d++) {
+                    int x = side == 0 ? d : side == 1 ? CELL - 1 - d : k, z = side == 2 ? d : side == 3 ? CELL - 1 - d : k;
+                    p.h[x][z] = 0;
+                }
+        }
         return p;
     }
 
@@ -490,7 +507,6 @@ public final class CollectiveBuilder {
                 if (h == 0) {
                     if (st == Style.VOID && main) {                                    // open air: the void's walls run from the bottom of the world to the top
                         for (int y = L.getMinY(); y < L.getMaxY(); y++) {
-                            if (y >= UNDER && y <= UNDER + 7) continue;                // (leaving the tunnels underneath as they are)
                             set(wx, y, wz, y == F ? p.defFloor : wallFor(st, p, x, z, Math.max(1, y - F)));
                         }
                         continue;
@@ -781,7 +797,7 @@ public final class CollectiveBuilder {
                 int wx = gx + x, wz = gz + z;
                 double dx = Math.floorMod(wx, 48) - 24, dz = Math.floorMod(wz, 48) - 24;
                 double d2 = dx * dx + dz * dz;
-                if (d2 < 16 && !p.open(x, z) && !bridge(p, x, z)) for (int y = UNDER + 8; y < F + 70; y++) set(wx, y, wz, s(y % 9 == 0 ? CollectiveBlocks.CONCRETE_DARK : CollectiveBlocks.CONCRETE));
+                if (d2 < 16 && !p.open(x, z) && !bridge(p, x, z)) for (int y = L.getMinY(); y < F + 70; y++) set(wx, y, wz, s(y % 9 == 0 ? CollectiveBlocks.CONCRETE_DARK : CollectiveBlocks.CONCRETE));
                 else if (d2 < 49 && !bridge(p, x, z) && Math.abs(dx) < 7 && Math.abs(dz) < 7)
                     for (int y = F + 24; y < F + 28; y++) set(wx, y, wz, s(CollectiveBlocks.CONCRETE));      // a drum on the tower
             }

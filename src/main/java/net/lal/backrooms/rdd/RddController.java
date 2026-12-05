@@ -129,6 +129,10 @@ public class RddController extends BlockEntity {
                 on = value != 0;
                 if (!on && stage != IDLE) shutdown("off", Component.translatable("rdd.backrooms.log.powered_down").getString(), false);
                 if (on && stage == IDLE) retry = 0;
+                if (on && powerPct == 0 && fieldPct == 0) {                       // switched on from nothing: it starts at full power with the field matched (the sliders still change it)
+                    powerPct = 100;
+                    fieldPct = idealField();
+                }
             }
             case "power" -> powerPct = Math.max(0, Math.min(MAX_POWER, value));
             case "field" -> fieldPct = Math.max(0, Math.min(100, value));
