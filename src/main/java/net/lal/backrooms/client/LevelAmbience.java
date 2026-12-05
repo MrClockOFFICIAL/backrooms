@@ -32,7 +32,7 @@ public final class LevelAmbience {
     public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE }
 
     private static final Loop[] poolAreas = new Loop[net.lal.backrooms.pools.PoolBuilder.AREA_NAMES.length];
-    private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, ouro, fabled, motionDay, motionNight;
+    private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, fabled, motionDay, motionNight;
     private static Loop colHum, colHall, colBuzz;
     /** The Collective: what kind of space you're in (0 corridor, 1 great hall, 2 fluorescent rooms, 3 the dark), worked out now and then. */
     private static int colSpace, colDripTimer = 100, colImpactTimer = 600, colBoomTimer = 1200, colCreakTimer = 400, colVentTimer = 300;
@@ -58,7 +58,7 @@ public final class LevelAmbience {
         if (p == null || mc.level == null) {
             place = Place.NONE;
             java.util.Arrays.fill(poolAreas, null);
-            level0 = pools = mill = den = potholes = level1 = gild = gothic = ouro = fabled = motionDay = motionNight = colHum = colHall = colBuzz = null;
+            level0 = pools = mill = den = potholes = level1 = gild = gothic = fabled = motionDay = motionNight = colHum = colHall = colBuzz = null;
             return;
         }
         if (--checkTimer <= 0) {
@@ -76,7 +76,6 @@ public final class LevelAmbience {
         level1 = keep(mc, level1, LevelSounds.LEVEL1_LOOP, in1 && !dark && (sector == 0 || sector == 2), sector == 0 ? 0.6f : 0.25f);
         gild = keep(mc, gild, net.lal.backrooms.level1.Level1Sounds.GILD_LOOP, sector == 1, 0.6f);
         gothic = keep(mc, gothic, net.lal.backrooms.level1.Level1Sounds.GOTHIC_LOOP, sector == 2, 0.6f);
-        ouro = keep(mc, ouro, net.lal.backrooms.level1.Level1Sounds.OUROBOROS_LOOP, sector == 3, 0.7f);
         fabled = keep(mc, fabled, net.lal.backrooms.level1.Level1Sounds.FABLED_LOOP, sector == 4, 0.6f);
         // the poolrooms dimension: each area its own sound
         int pa = place == Place.DEEP_POOLS ? net.lal.backrooms.pools.client.PoolClient.area() : -1;

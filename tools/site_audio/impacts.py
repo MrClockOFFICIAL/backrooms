@@ -36,10 +36,12 @@ def hit_wood(rng, force=1.0, f0=None):
     f0 = f0 or rng.uniform(110, 280)
     d0 = rng.uniform(0.03, 0.09)
     specs = [(f0 * r * rng.uniform(0.97, 1.03), rng.uniform(0.4, 1.0) / (1 + 0.5 * k), d0 / (1 + 0.7 * k)) for k, r in enumerate([1, 2.4, 4.1, 6.7, 9.5])]
-    specs.append((rng.uniform(55, 95), rng.uniform(0.4, 0.9), rng.uniform(0.08, 0.16)))          # the stud wall as a drum
-    y = _modes(rng, t, specs, rng.uniform(1500, 3500))
-    y += _click(rng, 0.5, rng.uniform(500, 900), rng.uniform(2500, 5500), rng.uniform(0.002, 0.005), rng.uniform(0.7, 1.4))
-    y += _click(rng, 0.5, 3500, 9000, 0.0012, 0.35 * rng.uniform(0.3, 1))                       # steel head on the surface
+    specs.append((rng.uniform(55, 95), rng.uniform(0.1, 0.35), rng.uniform(0.06, 0.12)))          # the stud wall as a drum
+    y = _modes(rng, t, specs, rng.uniform(2500, 5000))
+    # the contact: a hard crack (the wood), and the steel head's tick on top of it. (Measured against a real hammer's spectrum these were far
+    # too weak and too short: the knock came out as a dull thud. Now the crack carries the top end the way it does in a recording.)
+    y += _click(rng, 0.5, rng.uniform(600, 1200), rng.uniform(4000, 8000), rng.uniform(0.004, 0.009) * 1.5, rng.uniform(0.9, 1.5) * 4)
+    y += _click(rng, 0.5, 3000, 12000, 0.0025 * 1.5, 0.9 * rng.uniform(0.4, 1) * 4)
     return y * force
 
 

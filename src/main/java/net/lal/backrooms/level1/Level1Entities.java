@@ -25,8 +25,8 @@ public final class Level1Entities {
             EntityType.Builder.of(SmilerEntity::new, MobCategory.MONSTER).sized(0.9f, 2.2f).eyeHeight(1.8f).clientTrackingRange(10)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, id("smiler"))));
     public static final Item SMILER_SPAWN_EGG = egg("smiler_spawn_egg", SMILER);
-    public static final SoundEvent HAMMER = sound("entity.backrooms.worker.hammer"), SAW = sound("entity.backrooms.worker.saw"),
-            WELD = sound("entity.backrooms.worker.weld"), DROP = sound("entity.backrooms.worker.drop"), STEP = sound("entity.backrooms.worker.step");
+    /** (What the workers hammer, cut, weld and drop is the construction site's own sound: SiteAudio.) */
+    public static final SoundEvent STEP = sound("entity.backrooms.worker.step");
 
     private static Identifier id(String n) {
         return Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, n);

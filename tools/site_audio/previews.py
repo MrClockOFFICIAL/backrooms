@@ -110,9 +110,9 @@ def main(out):
             ("drill into concrete (7 s)", lambda: mo.drill(rng, "concrete", 6.0)[: n_(7)]),
             ("angle grinder", lambda: mo.angle_grinder(rng, 6.0)[: n_(8)])]
     for name, fn in srcs:
-        vs = sp.variants(fn(), rng)
-        for k, lab in (("near", "in the same room"), ("mid", "across the hall"), ("far", "far off in the building"), ("muffled", "behind a wall")):
-            r.add(f"{name}: {lab}", vs[k], {"near": 0.85, "mid": 0.6, "far": 0.4, "muffled": 0.35}[k])
+        vs = sp.variants(fn(), rng, ("nh", "mh", "f", "m"))
+        for k, lab in (("nh", "in the same room"), ("mh", "across the hall"), ("f", "far off in the building"), ("m", "behind a wall")):
+            r.add(f"{name}: {lab}", vs[k], {"nh": 0.85, "mh": 0.6, "f": 0.4, "m": 0.35}[k])
     r.save(out)
 
     scene(out, rng)
@@ -126,8 +126,8 @@ def scene(out, rng, dur=80.0):
     log = []
 
     def put(x, at, dist, ang, wall=False, gain=1.0, label=""):
-        vs = sp.variants(x, rng)
-        k = "muffled" if wall else "near" if dist < 9 else "mid" if dist < 24 else "far"
+        vs = sp.variants(x, rng, ("nh", "mh", "f", "m"))
+        k = "m" if wall else "nh" if dist < 9 else "mh" if dist < 24 else "f"
         y = vs[k] * gain / (1 + dist / 9)
         pan = np.sin(np.radians(ang))
         l, r_ = np.sqrt((1 - pan) / 2), np.sqrt((1 + pan) / 2)

@@ -243,7 +243,15 @@ public class WorkerEntity extends PathfinderMob {
                 return;
             }
             L.setBlock(job, s.setValue(Level1Blocks.Contraption.ON, true), Block.UPDATE_ALL);
+            SiteNet.machine(L, ((Level1Blocks.Contraption) s.getBlock()).welder() ? SiteKinds.WELDING : SiteKinds.CIRC_SAW, job, timer);
         }
+    }
+
+    /** What a hammer sounds like on this: a nail into the fluffy insulation, the sledge or the chisel on the concrete and block. */
+    private int hitOn(BlockState s) {
+        if (s == null) return SiteKinds.HIT_SLEDGE;
+        if (s.is(Level1Blocks.INSULATION)) return SiteKinds.HIT_WOOD;
+        return random.nextInt(5) < 2 ? SiteKinds.HIT_SLEDGE : SiteKinds.HIT_CHISEL;
     }
 
     private void face(BlockPos p) {
@@ -260,7 +268,7 @@ public class WorkerEntity extends PathfinderMob {
         if (--swingIn <= 0) {
             swingIn = 14 + random.nextInt(12);
             swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
-            L.playSound(null, job, Level1Entities.HAMMER, SoundSource.HOSTILE, 1.0f, 0.9f + random.nextFloat() * 0.2f);
+            SiteNet.sound(L, hitOn(held), job, 0.8f + random.nextFloat() * 0.4f);
             L.sendParticles(ParticleTypes.CRIT, job.getX() + 0.5, job.getY() + 0.5, job.getZ() + 0.5, 6, 0.2, 0.2, 0.2, 0.2);
             swingHazard(L);
         }
@@ -290,7 +298,6 @@ public class WorkerEntity extends PathfinderMob {
             idle(20);
             return;
         }
-        if (timer % 70 == 0) L.playSound(null, job, c.welder() ? Level1Entities.WELD : Level1Entities.SAW, SoundSource.HOSTILE, 1.2f, 1.0f);
         if (timer % 25 == 0) swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
         if (timer % 10 == 0)
             for (Player p : L.getEntitiesOfClass(Player.class, new AABB(job).inflate(1.6, 0.5, 1.6), p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
@@ -347,13 +354,13 @@ public class WorkerEntity extends PathfinderMob {
         if (--swingIn <= 0) {
             swingIn = 20 + random.nextInt(20);
             swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
-            L.playSound(null, blockPosition().above(2), Level1Entities.HAMMER, SoundSource.HOSTILE, 0.9f, 0.9f + random.nextFloat() * 0.2f);
+            SiteNet.sound(L, new int[]{SiteKinds.HIT_PLATE, SiteKinds.HIT_BEAM, SiteKinds.HIT_PIPE}[random.nextInt(3)], blockPosition().above(2), 0.8f + random.nextFloat() * 0.4f);
             L.sendParticles(ParticleTypes.CRIT, getX(), getY() + 2.4, getZ(), 5, 0.3, 0.1, 0.3, 0.2);
             swingHazard(L);
         }
         if (--dropIn <= 0) {
             dropIn = 160 + random.nextInt(200);
-            L.playSound(null, blockPosition(), Level1Entities.DROP, SoundSource.HOSTILE, 1.2f, 0.9f + random.nextFloat() * 0.2f);
+            SiteNet.sound(L, random.nextInt(4) == 0 ? SiteKinds.TOOL_DROP : SiteKinds.PIPE_DROP, blockPosition(), 0.9f + random.nextFloat() * 0.3f);
             L.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Level1Blocks.CINDER_BLOCK.defaultBlockState()), getX(), getY() - 0.5, getZ(), 16, 0.6, 0.8, 0.6, 0.05);
             AABB below = new AABB(getX() - 2.5, getY() - 6, getZ() - 2.5, getX() + 2.5, getY() - 0.5, getZ() + 2.5);
             for (Player p : L.getEntitiesOfClass(Player.class, below, p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {

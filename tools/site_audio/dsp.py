@@ -168,8 +168,10 @@ def make_ir(rng, rt_low=2.2, rt_high=0.9, length=None, early=True, predelay=0.0,
     return h / np.sqrt(np.sum(h ** 2) + 1e-12)
 
 
-def to_ogg(path, x, gain=0.9, q=5):
-    x = x / (np.max(np.abs(x)) + 1e-9) * gain
+def to_ogg(path, x, gain=0.9, q=5, rate=None):
+    """gain: the peak to normalise to, or None to write x exactly as it is (so levels set between files stay set)."""
+    if gain is not None:
+        x = x / (np.max(np.abs(x)) + 1e-9) * gain
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as fh:
         wp = fh.name
     with wave.open(wp, "wb") as w:
@@ -178,7 +180,8 @@ def to_ogg(path, x, gain=0.9, q=5):
         w.setframerate(SR)
         w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wp, "-c:a", "libvorbis", "-q:a", str(q), path], check=True)
+    cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", wp] + (["-ar", str(rate)] if rate else []) + ["-c:a", "libvorbis", "-q:a", str(q), path]
+    subprocess.run(cmd, check=True)
     os.remove(wp)
 
 

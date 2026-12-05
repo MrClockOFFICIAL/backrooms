@@ -1,0 +1,291 @@
+{
+ "baked_db": {
+  "nt": 0,
+  "nh": 0,
+  "mt": -3,
+  "mh": -4,
+  "f": -9,
+  "m": -7
+ },
+ "variants": {
+  "hit": [
+   "nt",
+   "nh",
+   "mt",
+   "mh",
+   "f",
+   "m"
+  ],
+  "once": [
+   "nt",
+   "nh",
+   "mt",
+   "mh",
+   "f",
+   "m"
+  ],
+  "session": [
+   "nh",
+   "mh",
+   "f",
+   "m"
+  ],
+  "bed": [
+   "nh",
+   "mh",
+   "f",
+   "m"
+  ]
+ },
+ "kinds": {
+  "hit_wood": {
+   "cls": "hit",
+   "gain": 0.8,
+   "takes": [
+    0.48,
+    0.35,
+    0.37,
+    0.41,
+    0.5,
+    0.35,
+    0.34,
+    0.4,
+    0.42,
+    0.5
+   ]
+  },
+  "hit_plate": {
+   "cls": "hit",
+   "gain": 1.0,
+   "takes": [
+    2.2,
+    2.2,
+    1.86,
+    2.2,
+    2.08,
+    1.51,
+    1.54,
+    2.2
+   ]
+  },
+  "hit_beam": {
+   "cls": "hit",
+   "gain": 1.0,
+   "takes": [
+    2.2,
+    2.2,
+    2.2,
+    2.2,
+    2.2
+   ]
+  },
+  "hit_pipe": {
+   "cls": "hit",
+   "gain": 0.95,
+   "takes": [
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+   ]
+  },
+  "hit_sledge": {
+   "cls": "hit",
+   "gain": 1.0,
+   "takes": [
+    0.51,
+    0.69,
+    0.46,
+    0.48,
+    0.8,
+    0.62
+   ]
+  },
+  "hit_chisel": {
+   "cls": "hit",
+   "gain": 0.85,
+   "takes": [
+    0.42,
+    0.59,
+    0.69,
+    0.53,
+    0.8,
+    0.8
+   ]
+  },
+  "pipe_drop": {
+   "cls": "once",
+   "gain": 0.9,
+   "takes": [
+    2.55,
+    2.71,
+    2.62,
+    2.56,
+    2.6
+   ]
+  },
+  "tool_drop": {
+   "cls": "once",
+   "gain": 0.6,
+   "takes": [
+    0.32,
+    0.37,
+    0.4,
+    0.37,
+    0.52
+   ]
+  },
+  "chain": {
+   "cls": "once",
+   "gain": 0.7,
+   "takes": [
+    2.17,
+    2.68,
+    2.37,
+    2.48,
+    1.88
+   ]
+  },
+  "scaffold": {
+   "cls": "once",
+   "gain": 0.85,
+   "takes": [
+    2.79,
+    3.0,
+    3.0,
+    2.23,
+    2.32
+   ]
+  },
+  "slap": {
+   "cls": "once",
+   "gain": 0.8,
+   "takes": [
+    0.64,
+    0.77,
+    0.8,
+    0.76
+   ]
+  },
+  "board_drop": {
+   "cls": "once",
+   "gain": 0.9,
+   "takes": [
+    0.53,
+    0.45,
+    0.57,
+    0.57,
+    0.53
+   ]
+  },
+  "drill_concrete": {
+   "cls": "session",
+   "gain": 0.9,
+   "takes": [
+    10.59,
+    8.87,
+    9.1,
+    11.22
+   ]
+  },
+  "drill_wood": {
+   "cls": "session",
+   "gain": 0.85,
+   "takes": [
+    10.0,
+    11.38,
+    7.97
+   ]
+  },
+  "drill_metal": {
+   "cls": "session",
+   "gain": 0.85,
+   "takes": [
+    7.14,
+    9.98,
+    8.95
+   ]
+  },
+  "driver": {
+   "cls": "session",
+   "gain": 0.8,
+   "takes": [
+    5.11,
+    7.32,
+    3.64
+   ]
+  },
+  "circ_saw": {
+   "cls": "session",
+   "gain": 0.95,
+   "takes": [
+    7.67,
+    8.71,
+    10.9
+   ]
+  },
+  "grinder": {
+   "cls": "session",
+   "gain": 0.95,
+   "takes": [
+    12.6,
+    9.32,
+    10.16
+   ]
+  },
+  "hand_saw": {
+   "cls": "session",
+   "gain": 0.7,
+   "takes": [
+    4.5,
+    5.22,
+    8.9
+   ]
+  },
+  "welding": {
+   "cls": "session",
+   "gain": 0.7,
+   "takes": [
+    10.26,
+    9.19,
+    8.77
+   ]
+  },
+  "compressor": {
+   "cls": "session",
+   "gain": 0.8,
+   "takes": [
+    16.57,
+    20.28,
+    17.22
+   ]
+  },
+  "generator": {
+   "cls": "bed",
+   "gain": 0.6,
+   "takes": [
+    28.0,
+    28.0
+   ]
+  },
+  "vent": {
+   "cls": "bed",
+   "gain": 0.5,
+   "takes": [
+    28.0,
+    28.0
+   ]
+  },
+  "hum": {
+   "cls": "bed",
+   "gain": 0.35,
+   "takes": [
+    26.0
+   ]
+  }
+ }
+}
