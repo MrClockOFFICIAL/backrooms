@@ -215,13 +215,20 @@ public class WallflowerEntity extends Monster {
 
     private boolean placedIsPhoto;
 
+    /** A clear sight line from the player's eyes to the middle of it (only solid, visible blocks get in the way). */
+    private boolean canSee(ServerPlayer p) {
+        Vec3 from = p.getEyePosition(), to = getBoundingBox().getCenter();
+        var hit = level().clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+        return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || hit.getLocation().distanceTo(to) < 0.7;
+    }
+
     /** Nobody who can see it is looking its way (a wide cone, with a line of sight). */
     private boolean watched(ServerLevel server) {
         for (ServerPlayer p : server.players()) {
             if (p.isSpectator() || !p.isAlive()) continue;
             Vec3 lk = p.getLookAngle(), to = getBoundingBox().getCenter().subtract(p.getEyePosition());
             double d = to.length();
-            if (d < 40 && d > 0.1 && lk.dot(to.scale(1 / d)) > 0.55 && p.hasLineOfSight(this)) return true;
+            if (d < 40 && d > 0.1 && lk.dot(to.scale(1 / d)) > 0.55 && canSee(p)) return true;
         }
         return false;
     }
@@ -272,7 +279,7 @@ public class WallflowerEntity extends Monster {
         // staring: looking at it for four seconds
         Vec3 look = nearest.getLookAngle(), to = getBoundingBox().getCenter().subtract(nearest.getEyePosition());
         double dist = to.length();
-        boolean looking = dist < 14 && dist > 0.1 && look.dot(to.scale(1 / dist)) > 0.985 && nearest.hasLineOfSight(this);
+        boolean looking = dist < 14 && dist > 0.1 && look.dot(to.scale(1 / dist)) > 0.985 && canSee(nearest);
         if (form() == HIDDEN) for (BlockPos p : placed) if (!level().getBlockState(p).is(this.look.getBlock())) { wake(nearest); return; }
         // creeping: a pillar of wall crouches out and shuffles toward the nearest player while nobody is looking, and freezes the moment someone does
         if (canCreep() && best < 26 * 26) {
@@ -316,7 +323,7 @@ public class WallflowerEntity extends Monster {
             if (p.isSpectator() || !p.isAlive()) continue;
             Vec3 look = p.getLookAngle(), to = getBoundingBox().getCenter().subtract(p.getEyePosition());
             double d = to.length();
-            if (d < 48 && d > 0.1 && look.dot(to.scale(1 / d)) > 0.35 && p.hasLineOfSight(this)) return true;
+            if (d < 48 && d > 0.1 && look.dot(to.scale(1 / d)) > 0.35 && canSee(p)) return true;
         }
         return false;
     }
