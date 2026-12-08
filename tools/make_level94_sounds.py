@@ -249,6 +249,7 @@ lang.update({
     "subtitles.backrooms.animation.step": "Squeaky footsteps",
     "subtitles.backrooms.animation.hurt": "Animation bonks",
     "entity.backrooms.animation": "Animation",
+    "entity.backrooms.robo_man": "Robo-Man",
     "item.backrooms.animation_spawn_egg": "Animation Spawn Egg",
     "item.backrooms.almond_milk": "Almond Milk",
 })

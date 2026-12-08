@@ -10,6 +10,7 @@
       "net.lal.backrooms.test.CollectivePhotosClientTest",
       "net.lal.backrooms.test.CollectiveDecorClientTest",
       "net.lal.backrooms.test.MotionPitClientTest",
+      "net.lal.backrooms.test.MotionRoboMenClientTest",
       "net.lal.backrooms.test.MotionMountainClientTest",
       "net.lal.backrooms.test.MotionFunHouseClientTest",
       "net.lal.backrooms.test.MotionExitsClientTest",

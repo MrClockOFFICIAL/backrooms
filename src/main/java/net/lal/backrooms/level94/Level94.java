@@ -24,6 +24,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -243,6 +244,7 @@ public final class Level94 {
             else dawn(L);
         }
         wasNight = night;
+        if (now % 20 == 0 && d.hasCell(Level94Town.CASTLE_I, Level94Town.CASTLE_J)) castleGate(L, cc, night);
         if (!night) {
             if (nextTune < 0) nextTune = now + 200;
             if (now >= nextTune && !noMusic) {
@@ -255,6 +257,31 @@ public final class Level94 {
             }
         } else if (!noSpawns && now % 40 == 0) {
             spawnAnimations(L);
+        }
+    }
+
+    /** The castle's gate: iron bars across the way in by day, open at night; two Robo-Men keep it by day and stand down at night. */
+    private static void castleGate(ServerLevel L, int[] cc, boolean night) {
+        int gx = cc[0] + 3, gz = cc[1] + Level94Town.CONE_R - 2;
+        BlockPos g = new BlockPos(gx, Level94Town.GROUND, gz);
+        if (!L.isLoaded(g)) return;
+        net.minecraft.world.level.block.state.BlockState want = night ? Blocks.AIR.defaultBlockState() : Blocks.IRON_BARS.defaultBlockState();
+        for (int dy = 0; dy <= 2; dy++) {
+            BlockPos q = g.above(dy);
+            net.minecraft.world.level.block.state.BlockState cur = L.getBlockState(q);
+            if (night ? cur.is(Blocks.IRON_BARS) : cur.isAir()) L.setBlock(q, want, 3);
+        }
+        BlockPos post = new BlockPos(gx, Level94Town.GROUND, gz + 5);
+        if (L.getNearestPlayer(post.getX(), post.getY(), post.getZ(), 64, false) == null) return;
+        List<RoboManEntity> guards = L.getEntitiesOfClass(RoboManEntity.class, new net.minecraft.world.phys.AABB(post).inflate(24));
+        for (int i = guards.size(); i < 2; i++) {
+            RoboManEntity e = Level94Entities.ROBO_MAN.create(L, EntitySpawnReason.NATURAL);
+            if (e == null) return;
+            BlockPos at = post.offset(i == 0 ? -2 : 2, 0, 0);
+            e.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            e.setPost(at);
+            e.setYRot(0);
+            L.addFreshEntity(e);
         }
     }
 
