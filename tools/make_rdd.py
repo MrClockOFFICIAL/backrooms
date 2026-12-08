@@ -573,7 +573,7 @@ shaped("rdd_casing_1", ["ICI", "C C", "ICI"], {"I": I, "C": C}, B + "rdd_casing_
 shaped("rdd_coil_1", ["CIC", "CRC", " I "], {"C": C, "I": I, "R": RS_}, B + "rdd_coil_1")
 shaped("rdd_regulator_1", ["IRI", "CIC", " R "], {"I": I, "C": C, "R": RS_}, B + "rdd_regulator_1")
 shaped("rdd_computer_1", ["IGI", "RPR", " I "], {"I": I, "G": M + "glass_pane", "R": RS_, "P": M + "paper"}, B + "rdd_computer_1")
-shaped("rdd_core_1", ["ARA", "AXA", " R "], {"A": M + "amethyst_shard", "R": RS_, "X": AA}, B + "rdd_core_1")
+shaped("rdd_core_1", ["ARA", "AXA", " R "], {"A": M + "amethyst_shard", "R": RS_, "X": M + "amethyst_block"}, B + "rdd_core_1")
 shaped("rdd_control_1", ["BIB", "RIR", "I I"], {"B": "#minecraft:buttons", "I": I, "R": RS_}, B + "rdd_control_1")
 shaped("rdd_generator_1", ["III", "CFC", "IRI"], {"I": I, "C": C, "F": M + "furnace", "R": M + "redstone_block"}, B + "rdd_generator_1")
 shaped("rdd_cable_1", ["CW", "WC"], {"C": C, "W": "#minecraft:wool"}, B + "rdd_cable_1", 4)
