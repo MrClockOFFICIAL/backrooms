@@ -217,9 +217,13 @@ public class WallflowerEntity extends Monster {
 
     /** A clear sight line from the player's eyes to the middle of it (only solid, visible blocks get in the way). */
     private boolean canSee(ServerPlayer p) {
-        Vec3 from = p.getEyePosition(), to = getBoundingBox().getCenter();
-        var hit = level().clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
-        return hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || hit.getLocation().distanceTo(to) < 0.7;
+        Vec3 from = p.getEyePosition();
+        for (double h : new double[] {1.0, 1.8, 0.4}) {                       // chest, head, knees: any one in the clear is enough
+            Vec3 to = new Vec3(getX(), getY() + h, getZ());
+            var hit = level().clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+            if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || hit.getLocation().distanceTo(to) < 0.7) return true;
+        }
+        return false;
     }
 
     /** Nobody who can see it is looking its way (a wide cone, with a line of sight). */

@@ -83,7 +83,7 @@ public class WallflowerClientTest implements FabricClientGameTest {
                 System.out.println("[wallflower] debug: " + server.computeOnServer(s -> {
                     var pl = s.getPlayerList().getPlayers().get(0);
                     var to = w.getBoundingBox().getCenter().subtract(pl.getEyePosition());
-                    return "dot " + pl.getLookAngle().dot(to.normalize()) + " dist " + to.length() + " los " + pl.hasLineOfSight(w) + " cell " + w.blockPosition() + " air " + w.level().getBlockState(w.blockPosition()).isAir() + "/" + w.level().getBlockState(w.blockPosition().above()).isAir() + " dim " + pl.level().dimension().identifier() + " yaw " + pl.getYRot();
+                    return "dot " + pl.getLookAngle().dot(to.normalize()) + " dist " + to.length() + " los " + pl.hasLineOfSight(w) + " clip " + w.level().clip(new net.minecraft.world.level.ClipContext(pl.getEyePosition(), w.getBoundingBox().getCenter(), net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, pl)).getType() + "@" + w.level().clip(new net.minecraft.world.level.ClipContext(pl.getEyePosition(), w.getBoundingBox().getCenter(), net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, pl)).getBlockPos() + " eye " + pl.getEyePosition() + " cell " + w.blockPosition() + " air " + w.level().getBlockState(w.blockPosition()).isAir() + "/" + w.level().getBlockState(w.blockPosition().above()).isAir() + " dim " + pl.level().dimension().identifier() + " yaw " + pl.getYRot();
                 }));
                 int f2 = server.computeOnServer(s -> w.form());
                 System.out.println("[wallflower] looking at it: form " + f2);
