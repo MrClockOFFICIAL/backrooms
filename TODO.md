@@ -56,7 +56,7 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 ## 5. In progress / specified (8 Dec)
 
 - [ ] 🔒 **The Lattice**: waits for the Dreamworld. See `docs/plans/the-lattice.md` (note text, trapped-player rules and spoiler status still open).
-- [ ] **Motion rebuild: ask the author the open questions first** (Robo-Men by day, fun-house size, house-exit rarity, stage by stage, where the pit goes).
+- [ ] **Motion rebuild (in progress, 8 Dec):** answers recorded (HANDOFF §13). Done: the pit to the Dreamworld. **Not started:** transparent mountain, fun-house interior (medium, two floors), very rare house exits, custom day/night, Robo-Men (3 Dec gate rule), Animated King, Deathmoths, Smilers, Clayfall/Snowstos, wiping old Motion cells, tilted houses round the pit.
 - [ ] Dreamworld tree canopy still blocky; old Collective one-block trees show half a tree.
 - [x] **The Dreamworld built (8 Dec):** 8 areas, slits, fall, hole to Motion, custom blocks, test. **Still to do:** the entry hole in Motion (waits for the Motion rebuild), per-area biomes/fog, distant mountains, debug area line, hear the chime, play it by hand, release as **Beta 1.1 "Days before Fisher Mill"** (version, README row, jar); 31 reference screenshots saved in `references/dreamworld/` (all areas and the pit; only the Sky Platform walkway itself is missing); open: spoiler status, Motion-rebuild ordering, Momo, name vs old "Dreamed Hills".
 - [ ] **Motion rebuild**: plan posted 8 Dec; awaiting the author's go-ahead and four answers.

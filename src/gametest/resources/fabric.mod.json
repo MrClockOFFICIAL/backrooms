@@ -9,6 +9,7 @@
       "net.lal.backrooms.test.OuroborosAudioClientTest",
       "net.lal.backrooms.test.CollectivePhotosClientTest",
       "net.lal.backrooms.test.CollectiveDecorClientTest",
+      "net.lal.backrooms.test.MotionPitClientTest",
       "net.lal.backrooms.test.CollectiveVoidClientTest",
       "net.lal.backrooms.test.CollectiveGapsClientTest",
       "net.lal.backrooms.test.TapeFilesClientTest",

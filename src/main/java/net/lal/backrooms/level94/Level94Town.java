@@ -46,6 +46,8 @@ public final class Level94Town {
     public static final int CASTLE_I = 0, CASTLE_J = -1;
     /** The castle's cone: radius at the bottom and the top, and its height. */
     public static final int CONE_R = 34, CONE_TOP_R = 12, CONE_H = 58;
+    /** The cell with the terraced pit down to the Dreamworld, out on the hills, and how wide it is at the rim. */
+    public static final int PIT_I = 2, PIT_J = 1, PIT_R = 46, PIT_TUBE = 5;
     private static final int FLAGS = Block.UPDATE_CLIENTS;
     private static final int K_HILL = 0, K_CASTLE = 2;
 
@@ -405,8 +407,49 @@ public final class Level94Town {
         if (i == 0 && j == 0) plaza();
         if (k == K_CASTLE) castle(castleX(), GROUND - 1, castleZ());
         else hilltop(i, j);
+        if (nearPit(i, j)) pit(i, j);
         riverside(i, j);
         roadside(i, j);
+    }
+
+    /** Where the pit is: the middle of its hill (x, z). */
+    public int[] pitCenter() {
+        return new int[]{(int) Math.round(hillX(PIT_I, PIT_J)), (int) Math.round(hillZ(PIT_I, PIT_J))};
+    }
+
+    /** How far a crater's wall has dropped, this far from the middle: shallow at the rim, steepening to the shaft. */
+    private static int pitDepth(double d) {
+        if (d <= PIT_TUBE) return 400;
+        if (d >= PIT_R) return 0;
+        return (int) Math.round(66 * Math.pow(1 - (d - PIT_TUBE) / (PIT_R - PIT_TUBE), 2.4));
+    }
+
+    /** Is any of this cell within reach of the pit? */
+    private boolean nearPit(int i, int j) {
+        int[] c = pitCenter();
+        return c[0] + PIT_R >= i * CELL && c[0] - PIT_R < (i + 1) * CELL && c[1] + PIT_R >= j * CELL && c[1] - PIT_R < (j + 1) * CELL;
+    }
+
+    /**
+     * A huge round crater in the hills: a wide bowl of one-block rings that steepens into a narrow shaft going all the way down.
+     * Fall in and you land in the Dreamworld. Each cell carves only its own part of it (the pit is wider than one cell).
+     */
+    private void pit(int i, int j) {
+        int[] c = pitCenter();
+        int x0 = Math.max(c[0] - PIT_R, i * CELL), x1 = Math.min(c[0] + PIT_R, (i + 1) * CELL - 1);
+        int z0 = Math.max(c[1] - PIT_R, j * CELL), z1 = Math.min(c[1] + PIT_R, (j + 1) * CELL - 1);
+        for (int x = x0; x <= x1; x++)
+            for (int z = z0; z <= z1; z++) {
+                double d = Math.hypot(x - c[0], z - c[1]);
+                if (d >= PIT_R) continue;
+                int top = surfaceY(x, z);
+                int depth = pitDepth(d);
+                int floor = depth >= 400 ? 1 : Math.max(1, top - depth);
+                if (depth >= 400) { for (int y = floor; y <= top + 40; y++) set(x, y, z, Blocks.AIR.defaultBlockState()); continue; }
+                for (int y = floor + 1; y <= top + 40; y++) set(x, y, z, Blocks.AIR.defaultBlockState());
+                int lowest = d <= PIT_TUBE + 2 ? 1 : Math.max(1, floor - 6);          // what shows of a wall is grass, all the way down
+                for (int y = lowest; y <= floor; y++) set(x, y, z, grass(((y / 3) & 1) == 0));
+            }
     }
 
     /** The corner of this cell, the roads along its west and north edges, and the verges beside them. */

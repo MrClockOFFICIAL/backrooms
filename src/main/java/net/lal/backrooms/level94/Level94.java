@@ -212,6 +212,13 @@ public final class Level94 {
                 }
             }
         }
+        Level94Town pit = builder(L);
+        int[] pc = pit.pitCenter();
+        for (ServerPlayer p : new java.util.ArrayList<>(L.players()))
+            if (!p.isSpectator() && p.getY() < Level94Town.GROUND - 4 && Math.hypot(p.getX() - (pc[0] + 0.5), p.getZ() - (pc[1] + 0.5)) < Level94Town.PIT_TUBE - 0.5 && d.hasCell(Level94Town.PIT_I, Level94Town.PIT_J)) {
+                p.fallDistance = 0;
+                net.lal.backrooms.dreamworld.Dreamworld.enter(p);
+            }
         boolean night = isNight(L);
         if (wasNight != null && night != wasNight) {
             if (night) dusk(L, d);
