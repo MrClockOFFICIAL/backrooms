@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/dream_hanging_lamp"
+  },
+  "facing=south": {
+   "model": "backrooms:block/dream_hanging_lamp"
+  },
+  "facing=east": {
+   "model": "backrooms:block/dream_hanging_lamp"
+  },
+  "facing=west": {
+   "model": "backrooms:block/dream_hanging_lamp"
+  }
+ }
+}

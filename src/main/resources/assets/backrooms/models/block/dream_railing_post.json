@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_glass_pane_post",
+ "textures": {
+  "pane": "backrooms:block/dream_railing",
+  "edge": "backrooms:block/dream_railing_top"
+ }
+}

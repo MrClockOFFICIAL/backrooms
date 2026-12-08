@@ -80,6 +80,8 @@ public final class CollectiveBlocks {
     public static final Block BENCH = register("col_bench", p -> new DecorBlock(p, 1, 0, 4, 15, 9, 12), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
     public static final Block RADIATOR = register("col_radiator", p -> new DecorBlock(p, 1, 2, 12, 15, 12, 16), indestructible(MapColor.SNOW, SoundType.METAL).noOcclusion());
     public static final Block PLANT = register("col_potted_tree", p -> new DecorBlock.Ghost(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.PLANT, SoundType.GRASS).noOcclusion());
+    /** The upper half of the two-block Christmas tree (placed above {@link #PLANT}). */
+    public static final Block PLANT_TOP = register("col_potted_tree_top", p -> new DecorBlock.Ghost(p, 3, 0, 3, 13, 16, 13), indestructible(MapColor.PLANT, SoundType.GRASS).noOcclusion());
     public static final Block DEBRIS = register("col_debris", p -> new DecorBlock.Ghost(p, 0, 0, 0, 16, 2, 16), stone().noOcclusion().replaceable());
     public static final Block PUDDLE = register("col_puddle", p -> new DecorBlock.Ghost(p, 0, 0, 0, 16, 0.5, 16), indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().replaceable());
     /**

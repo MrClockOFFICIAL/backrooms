@@ -71,6 +71,18 @@ public class DreamworldClientTest implements FabricClientGameTest {
                 snap(ctx, sp, "hills_house");
             }
 
+            // ---- 2b. the dream tree, grown by hand on the hills, and a lamp post, from close by
+            final int tx = 60, tz = -40;
+            server.runOnServer(sv -> {
+                ServerLevel L = Dreamworld.level(sv);
+                Dreamworld.ensureAround(L, tx, tz, 2);
+                int gy = DreamLayout.natural(tx, tz);
+                Dreamworld.growTree(L, tx, gy, tz, 5);
+            });
+            int gy0 = DreamLayout.natural(tx, tz);
+            look(ctx, server, tx + 3, DreamLayout.natural(tx + 3, tz - 22) + 2, tz - 22, new Vec3(tx, gy0 + 9, tz));
+            snap(ctx, sp, "dream_tree");
+
             // ---- 3. the slits chain: step into each and land where the layout says
             for (DreamLayout.Slit s0 : DreamLayout.slits()) {
                 final DreamLayout.Slit sl = s0;

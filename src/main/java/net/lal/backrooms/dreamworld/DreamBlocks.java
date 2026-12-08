@@ -51,9 +51,49 @@ public final class DreamBlocks {
     public static final Block SOFA = register("dream_sofa", Block::new, solid(MapColor.COLOR_GREEN, SoundType.WOOL));
     public static final Block LAMP = register("dream_lamp", Block::new, solid(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
 
+    // plants: they break at once, and drop themselves
+    private static BlockBehaviour.Properties plant(MapColor c) {
+        return BlockBehaviour.Properties.of().mapColor(c).sound(SoundType.GRASS).noCollision().instabreak().replaceable()
+                .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED);
+    }
+
+    public static final Block SHORT_GRASS = register("dream_short_grass", DreamPlant::new, plant(MapColor.PLANT));
+    public static final Block TALL_GRASS = register("dream_tall_grass", p -> new DreamPlant(p, 15), plant(MapColor.PLANT));
+    public static final Block POPPY = register("dream_poppy", DreamPlant::new, plant(MapColor.COLOR_RED));
+    public static final Block CORNFLOWER = register("dream_cornflower", DreamPlant::new, plant(MapColor.COLOR_BLUE));
+    public static final Block WILDFLOWER = register("dream_wildflower", DreamPlant::new, plant(MapColor.COLOR_YELLOW));
+    public static final Block DREAMBLOOM = register("dream_dreambloom", DreamPlant::new, plant(MapColor.COLOR_PINK));
+
+    // dreamwood: an ordinary breakable wood
+    private static BlockBehaviour.Properties wood(float strength) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).sound(SoundType.WOOD).strength(strength, 3.0F);
+    }
+
+    public static final Block LOG = register("dream_log", net.minecraft.world.level.block.RotatedPillarBlock::new, wood(2.0F));
+    public static final Block STRIPPED_LOG = register("dream_stripped_log", net.minecraft.world.level.block.RotatedPillarBlock::new, wood(2.0F));
+    public static final Block PLANKS = register("dream_planks", Block::new, wood(2.0F));
+    public static final Block WOOD_STAIRS = register("dream_wood_stairs", p -> new BackroomsMod.IndestructibleStairBlock(PLANKS.defaultBlockState(), p), wood(2.0F));
+    public static final Block WOOD_SLAB = register("dream_wood_slab", net.minecraft.world.level.block.SlabBlock::new, wood(2.0F));
+    public static final Block WOOD_FENCE = register("dream_wood_fence", DreamFence::new, wood(2.0F));
+    public static final Block LEAVES = register("dream_leaves", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).sound(SoundType.GRASS)
+            .strength(0.2F).noOcclusion());
+    public static final Block SAPLING = register("dream_sapling", DreamSapling::new, plant(MapColor.PLANT));
+
+    // railings and lights
+    public static final Block RAILING = register("dream_railing", DreamRailing::new, solid(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block HANGING_LAMP = register("dream_hanging_lamp", p -> new net.lal.backrooms.level94.DecorBlock.Ghost(p, 4.5, 4.5, 4.5, 11.5, 16, 11.5),
+            solid(MapColor.GOLD, SoundType.METAL).noOcclusion().lightLevel(s -> 15));
+    public static final Block POST_LAMP = register("dream_post_lamp", p -> new net.lal.backrooms.level94.DecorBlock(p, 4, 0, 4, 12, 14, 12),
+            solid(MapColor.GOLD, SoundType.METAL).noOcclusion().lightLevel(s -> 15));
+    public static final Block STRIP_LIGHT = register("dream_strip_light", p -> new net.lal.backrooms.level94.DecorBlock.Ghost(p, 1, 13, 5, 15, 16, 11),
+            solid(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 15));
+    public static final Block GLOW_GREEN = register("dream_glow_green", Block::new, solid(MapColor.COLOR_LIGHT_GREEN, SoundType.GLASS).lightLevel(s -> 13));
+
     public static final List<Block> ALL = List.of(GRASS, DIRT, STONE, TURF_LIGHT, TURF_DARK, CLIFF, PLASTER, PLASTER_GRAY, PLASTER_BLUE, PLASTER_PINK, TOWER, BEAM,
             ROOF_GRAY, ROOF_BLACK, ROOF_WHITE, ROOF_STAIRS_GRAY, ROOF_STAIRS_BLACK, ROOF_STAIRS_WHITE, SEAT_STAIRS, WINDOW_BLACK, ASPHALT, STRIPE, FLOOR_GRAY, PATH_BLUE,
-            PATH_DIRT, OAK_PANEL, OAK_FLOOR, TRIM_BLUE, CURTAIN, SOFA, LAMP);
+            PATH_DIRT, OAK_PANEL, OAK_FLOOR, TRIM_BLUE, CURTAIN, SOFA, LAMP,
+            SHORT_GRASS, TALL_GRASS, POPPY, CORNFLOWER, WILDFLOWER, DREAMBLOOM, LOG, STRIPPED_LOG, PLANKS, WOOD_STAIRS, WOOD_SLAB, WOOD_FENCE, LEAVES, SAPLING,
+            RAILING, HANGING_LAMP, POST_LAMP, STRIP_LIGHT, GLOW_GREEN);
 
     public static void init() {}
 }

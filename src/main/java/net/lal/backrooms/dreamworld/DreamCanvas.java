@@ -23,6 +23,8 @@ final class DreamCanvas {
     final ServerLevel level;
     int minX, minZ, maxX, maxZ;
     private final BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+    /** Panes, railings and fences placed in this cell, to be joined up once the whole cell is drawn. */
+    final java.util.List<BlockPos> connectors = new java.util.ArrayList<>();
 
     DreamCanvas(ServerLevel level) {
         this.level = level;
@@ -44,6 +46,17 @@ final class DreamCanvas {
         return x1 >= minX && x0 <= maxX && z1 >= minZ && z0 <= maxZ;
     }
 
+    /** For a sapling's tree: no cell to clip to. */
+    void unbounded() {
+        minX = minZ = -30_000_000;
+        maxX = maxZ = 30_000_000;
+    }
+
+    void putIfAir(int x, int y, int z, BlockState s) {
+        if (!in(x, z) || y < 0 || y > 319) return;
+        if (level.getBlockState(m.set(x, y, z)).isAir()) level.setBlock(m, s, FLAGS);
+    }
+
     void put(int x, int y, int z, BlockState s) {
         if (!in(x, z) || y < 0 || y > 319) return;
         level.setBlock(m.set(x, y, z), s, FLAGS);
@@ -57,8 +70,34 @@ final class DreamCanvas {
     void putU(int x, int y, int z, Block b) {
         if (!in(x, z) || y < 0 || y > 319) return;
         BlockPos p = new BlockPos(x, y, z);
+        connectors.add(p);
         BlockState s = Block.updateFromNeighbourShapes(b.defaultBlockState(), level, p);
         level.setBlock(p, s, FLAGS);
+    }
+
+    /** Joins a pane, railing or fence to whatever is round it now. */
+    void connect(BlockPos p) {
+        BlockState st = level.getBlockState(p);
+        if (!(st.getBlock() instanceof net.minecraft.world.level.block.IronBarsBlock || st.getBlock() instanceof net.minecraft.world.level.block.FenceBlock)) return;
+        BlockState ns = Block.updateFromNeighbourShapes(st, level, p);
+        if (ns != st) level.setBlock(p, ns, FLAGS);
+    }
+
+    /** After a cell is drawn: join up everything in it, and the connectors along the edges of the cells round it. */
+    void connectAll() {
+        for (BlockPos p : connectors) connect(p);
+        connectors.clear();
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+        for (int i = -1; i <= CELL; i++)
+            for (int[] band : new int[][]{{60, 74}, {196, 212}})
+                for (int y = band[0]; y <= band[1]; y++) {
+                    if (i >= 0 && i < CELL) {
+                        connect(q.set(minX - 1, y, minZ + i).immutable());
+                        connect(q.set(maxX + 1, y, minZ + i).immutable());
+                        connect(q.set(minX + i, y, minZ - 1).immutable());
+                        connect(q.set(minX + i, y, maxZ + 1).immutable());
+                    }
+                }
     }
 
     void air(int x, int y, int z) {
@@ -86,9 +125,9 @@ final class DreamCanvas {
         return b.defaultBlockState().setValue(StairBlock.FACING, facing).setValue(StairBlock.HALF, top ? Half.TOP : Half.BOTTOM);
     }
 
+    /** Tall grass: one block of it (the dream grass is drawn tall already). */
     void tallPlant(int x, int y, int z, Block b) {
-        put(x, y, z, b.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER));
-        put(x, y + 1, z, b.defaultBlockState().setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER));
+        put(x, y, z, DreamBlocks.TALL_GRASS);
     }
 
     void door(int x, int y, int z, Block b, Direction facing) {

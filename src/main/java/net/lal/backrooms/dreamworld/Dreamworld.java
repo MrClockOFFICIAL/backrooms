@@ -118,6 +118,13 @@ public final class Dreamworld {
         return true;
     }
 
+    /** Grows a dream tree on the ground block at (x, groundY, z) (tests, commands). */
+    public static void growTree(ServerLevel L, int x, int groundY, int z, long seed) {
+        DreamCanvas c = new DreamCanvas(L);
+        c.unbounded();
+        DreamTree.draw(c, x, groundY, z, seed);
+    }
+
     /** The way in, for now: the Village Hills. */
     public static boolean enter(ServerPlayer p) {
         return sendToArea(p, DreamLayout.HILLS);

@@ -260,7 +260,83 @@ deco("col_hatch", "Maintenance Hatch", [box((1, 0, 1), (15, 1, 15), faces(c["ste
 deco("col_railing", "Railing", [box((0, 14, 14.5), (16, 15.5, 16), c["steel"]), box((0, 7, 14.8), (16, 8, 15.8), c["steel"])] + [box((x, 0, 14.5), (x + 1.5, 14, 16), c["steel"]) for x in (0, 14.5)])
 deco("col_bench", "Bench", [box((1, 5, 4), (15, 6.5, 12), c["wood"]), box((1, 6.5, 11), (15, 11, 12), c["wood"])] + [box((x, 0, 5), (x + 1, 5, 11), c["steel"]) for x in (2, 13)])
 deco("col_radiator", "Radiator", [box((1, 2, 12), (15, 12, 16), faces(c["vent"], c["white"], c["white"]))])
-deco("col_potted_tree", "Potted Tree", [box((5, 0, 5), (11, 4, 11), c["pot"])] + [box((8 - s, y, 8 - s), (8 + s, y + 3, 8 + s), c["leaf"]) for y, s in ((4, 6), (7, 5), (10, 3.5), (13, 2))])
+# the Christmas tree: two blocks tall, tiers of dark needles with tinsel, baubles and little lights, a gold star on top
+TS = Sheet("col_tree", grid=4, px=32)
+tc = {}
+
+
+def needles(baubles=(), lights=0, tinsel=False, seed=0):
+    def draw(f, r, p):
+        a = fill((22, 70, 38), p)
+        a[..., :3] += grain(r, 9, p)
+        cols = ((14, 52, 28), (34, 98, 52), (62, 132, 74), (86, 156, 92))
+        for _ in range(130):                                   # needles: short slanting strokes, lighter at the tips
+            x, y, d = int(r.integers(0, p)), int(r.integers(0, p)), int(r.choice([-1, 1]))
+            for k in range(int(r.integers(3, 7))):
+                a[(y + k) % p, (x + d * (k // 2)) % p, :3] = cols[min(3, k // 2 + int(r.integers(0, 2)))]
+        if tinsel:                                             # a gold garland swagged across
+            for x in range(p):
+                y = int(round(p * 0.5 + 5 * np.sin(x / p * 2 * np.pi * 2 + 0.6)))
+                for dy, m in ((0, 1.0), (1, 0.8)):
+                    a[(y + dy) % p, x, :3] = np.array((238, 206, 96)) * m
+                if x % 3 == 0:
+                    a[(y - 1) % p, x, :3] = (255, 244, 170)
+        for bx, by, col in baubles:                            # baubles: a round colour with a bright highlight
+            for dx in range(-2, 3):
+                for dy in range(-2, 3):
+                    if dx * dx + dy * dy <= 4:
+                        a[(by + dy) % p, (bx + dx) % p, :3] = np.array(col) * (1.0 - 0.12 * (dx + dy > 1))
+            a[(by - 1) % p, (bx - 1) % p, :3] = (255, 250, 240)
+            a[(by - 3) % p, bx % p, :3] = (200, 190, 120)
+        for _ in range(lights):                                # fairy lights
+            x, y = int(r.integers(1, p - 1)), int(r.integers(1, p - 1))
+            a[y, x, :3] = (255, 240, 160)
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                a[y + dy, x + dx, :3] = np.array(a[y + dy, x + dx, :3]) * 0.5 + np.array((255, 220, 120)) * 0.5
+        return shade_edges(a, 0.05, p)
+    return draw
+
+
+R_, G_, B_, Y_ = (196, 28, 40), (226, 178, 52), (50, 90, 190), (240, 232, 214)
+tc["need_a"] = TS.cell("need_a", needles(((7, 9, R_), (22, 22, G_), (24, 6, B_), (10, 26, Y_)), 5, True))
+tc["need_b"] = TS.cell("need_b", needles(((20, 10, R_), (8, 21, B_), (26, 25, G_)), 8, False))
+tc["need_c"] = TS.cell("need_c", needles(((12, 14, G_), (24, 24, R_)), 4, True))
+tc["need_d"] = TS.cell("need_d", needles((), 3, False))
+tc["trunk"] = TS.cell("trunk", solid((96, 70, 46), 14, 0.2))
+tc["pot"] = TS.cell("pot", lambda f, r, p: (lambda a: (a.__setitem__((slice(0, 4), slice(None), slice(0, 3)), (178, 96, 66)), a)[1])(solid((142, 76, 54), 12, 0.2)(f, r, p)))
+tc["star"] = TS.cell("star", lambda f, r, p: fill((255, 224, 96), p))
+tc["red"] = TS.cell("red", lambda f, r, p: fill((200, 30, 40), p))
+tc["gold"] = TS.cell("gold", lambda f, r, p: fill((230, 184, 56), p))
+tc["blue"] = TS.cell("blue", lambda f, r, p: fill((52, 96, 196), p))
+tc["lamp"] = TS.cell("lamp", lambda f, r, p: fill((255, 238, 150), p))
+TS.save()
+
+
+def mt(name, els):
+    return model(name, TS, els)
+
+
+def bauble(x, y, z, cell, light=0):
+    return box((x - 0.9, y, z - 0.9), (x + 0.9, y + 1.8, z + 0.9), tc[cell], light=light)
+
+
+def tier(y0, y1, hw, cell):
+    return box((8 - hw, y0, 8 - hw), (8 + hw, y1, 8 + hw), tc[cell])
+
+
+lower = mt("col_potted_tree", [box((4.5, 0, 4.5), (11.5, 4, 11.5), tc["pot"]), box((7, 4, 7), (9, 16, 9), tc["trunk"]),
+                               tier(4, 7, 7, "need_a"), tier(7, 10, 5.6, "need_b"), tier(10, 13, 4.2, "need_a"), tier(13, 16, 2.8, "need_c"),
+                               bauble(1.2, 5, 8, "red"), bauble(14.8, 5.5, 5, "gold"), bauble(5, 5, 14.8, "blue"), bauble(8, 8.5, 2.4, "gold"),
+                               bauble(13.4, 8.5, 9, "red"), bauble(3, 11, 11.5, "red"), bauble(11.5, 11, 12, "blue"),
+                               bauble(2.4, 6, 3, "lamp", 9), bauble(12.5, 9, 3, "lamp", 9), bauble(3.5, 12, 4.5, "lamp", 9)])
+upper = mt("col_potted_tree_top", [box((7, 0, 7), (9, 6, 9), tc["trunk"]), tier(0, 3, 3.9, "need_d"), tier(3, 6, 2.9, "need_b"), tier(6, 9, 1.9, "need_c"), tier(9, 12, 1.0, "need_d"),
+                                   box((7, 12, 7), (9, 15, 9), tc["star"], light=15), box((5.5, 13, 7.4), (10.5, 14.2, 8.6), tc["star"], light=15),
+                                   box((7.4, 13, 5.5), (8.6, 14.2, 10.5), tc["star"], light=15),
+                                   bauble(4.2, 1, 8, "red"), bauble(11.6, 1.2, 8.5, "gold"), bauble(8, 4, 5.8, "blue"), bauble(9.6, 4, 10.4, "red"),
+                                   bauble(5.4, 1.5, 5, "lamp", 9), bauble(10.5, 5, 6.5, "lamp", 9)])
+for nm, mm_, title in (("col_potted_tree", lower, "Christmas Tree"), ("col_potted_tree_top", upper, "Christmas Tree (Top)")):
+    w(R + f"blockstates/{nm}.json", {"variants": fv(mm_)})
+    item(nm, mm_, title)
 deco("col_debris", "Debris", [box((1, 0, 1), (15, 0.6, 15), {"up": c["debris"]}), box((4, 0, 6), (7, 2, 9), c["debris"]), box((10, 0, 3), (12, 1.5, 6), c["debris"])])
 deco("col_puddle", "Puddle", [box((0, 0, 0), (16, 0.3, 16), {"up": c["puddle"]})])
 deco("col_cable_run", "Cable Run", [box((0, 12, 14), (16, 13, 16), c["wire"]), box((0, 13.5, 14.5), (16, 14.5, 16), c["wire"])])

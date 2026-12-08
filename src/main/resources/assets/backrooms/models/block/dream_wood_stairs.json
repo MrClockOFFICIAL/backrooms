@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "backrooms:block/dream_planks",
+  "top": "backrooms:block/dream_planks",
+  "side": "backrooms:block/dream_planks"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/dream_wood_slab"
+  },
+  "type=top": {
+   "model": "backrooms:block/dream_wood_slab_top"
+  },
+  "type=double": {
+   "model": "backrooms:block/dream_planks"
+  }
+ }
+}

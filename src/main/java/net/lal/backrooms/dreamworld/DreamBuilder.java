@@ -39,6 +39,7 @@ final class DreamBuilder {
             case HALLS -> halls();
             default -> wind();
         }
+        c.connectAll();
     }
 
     private void slitEnd(int area) {
@@ -63,10 +64,21 @@ final class DreamBuilder {
         for (int x = Math.max(x0, c.minX); x <= Math.min(x1, c.maxX); x++)
             for (int z = Math.max(z0, c.minZ); z <= Math.min(z1, c.maxZ); z++) {
                 double h = hash(x, z, 31);
-                if (h < poppy) c.put(x, GROUND + 1, z, Blocks.POPPY);
-                else if (h < poppy + tall) c.put(x, GROUND + 1, z, Blocks.SHORT_GRASS);
+                if (h < poppy) c.put(x, GROUND + 1, z, DreamBlocks.POPPY);
+                else if (h < poppy + tall) c.put(x, GROUND + 1, z, DreamBlocks.SHORT_GRASS);
                 else if (h < poppy + tall + flower) c.put(x, GROUND + 1, z, flowerBlock);
-                if (tall > 0.05 && h > 0.97) c.tallPlant(x, GROUND + 1, z, Blocks.TALL_GRASS);
+                if (tall > 0.05 && h > 0.97) c.tallPlant(x, GROUND + 1, z, DreamBlocks.TALL_GRASS);
+            }
+    }
+
+    /** Lone dream trees: one possible in each (spacing x spacing) square, with this chance, where the test allows; ground is the hills or flat. */
+    private void trees(int originX, int originZ, int spacing, double chance, int salt, java.util.function.BiPredicate<Integer, Integer> ok, boolean hills) {
+        for (int gi = Math.floorDiv(c.minX - originX - 14, spacing); gi <= Math.floorDiv(c.maxX - originX + 14, spacing); gi++)
+            for (int gj = Math.floorDiv(c.minZ - originZ - 14, spacing); gj <= Math.floorDiv(c.maxZ - originZ + 14, spacing); gj++) {
+                if (hash(gi, gj, salt) >= chance) continue;
+                int x = originX + gi * spacing + 8 + (int) (hash(gi, gj, salt + 1) * (spacing - 16)), z = originZ + gj * spacing + 8 + (int) (hash(gi, gj, salt + 2) * (spacing - 16));
+                if (!ok.test(x, z)) continue;
+                DreamTree.draw(c, x, hills ? natural(x, z) : GROUND, z, gi * 7919L + gj * 104729L + salt);
             }
     }
 
@@ -83,8 +95,8 @@ final class DreamBuilder {
                 if (pit) bottom = Math.min(bottom, g - 1);
                 for (int y = bottom; y < g; y++) c.put(x, y, z, y >= g - 3 ? DreamBlocks.DIRT : DreamBlocks.STONE);
                 c.put(x, g, z, DreamBlocks.GRASS);
-                if (!pit && hash(x, z, 5) < 0.012) c.put(x, g + 1, z, Blocks.DANDELION);
-                else if (!pit && hash(x, z, 6) < 0.02) c.put(x, g + 1, z, Blocks.SHORT_GRASS);
+                if (!pit && hash(x, z, 5) < 0.012) c.put(x, g + 1, z, DreamBlocks.WILDFLOWER);
+                else if (!pit && hash(x, z, 6) < 0.02) c.put(x, g + 1, z, DreamBlocks.SHORT_GRASS);
             }
         // the houses, far apart
         int hs = k.houseSpacing;
@@ -102,6 +114,9 @@ final class DreamBuilder {
             pad(h[0] - 1, h[1] - 1, h[0] + 9, h[1] + 7, h[2], true);
             c.house(h[0], h[1], h[2], DreamBlocks.PLASTER, DreamBlocks.ROOF_STAIRS_GRAY, DreamBlocks.ROOF_GRAY, DreamBlocks.WINDOW_BLACK);
         }
+        trees(0, 0, 200, 0.22, 1000, (x, z) -> !inPit(x, z) && Math.abs(x - SLIT_HILLS_X) > 14 && (Math.abs(x) > 24 || Math.abs(z) > 24)
+                && hillHouse(Math.floorDiv(x, DreamConfig.get().houseSpacing), Math.floorDiv(z, DreamConfig.get().houseSpacing)) == null
+                && Math.hypot(x - DreamConfig.get().pitX, z - DreamConfig.get().pitZ) > DreamConfig.get().pitRadius + 12, true);
         // the way to the Sky Platform
         Slit s = slitOf(HILLS);
         pad(s.x() - 4, s.z() - 2, s.x() + 4, s.z() + 5, s.y() - 1, false);
@@ -138,24 +153,24 @@ final class DreamBuilder {
         for (int z = Math.max(c.minZ, -20); z <= Math.min(c.maxZ, len + 2); z++) {
             boolean gap = Math.floorMod(z, 12) >= 5 && Math.floorMod(z, 12) <= 6;
             if (!gap) {
-                c.putU(cx - 3, SKY_FLOOR + 1, z, Blocks.IRON_BARS);
-                c.putU(cx + 3, SKY_FLOOR + 1, z, Blocks.IRON_BARS);
-                c.putU(cx - 3, SKY_FLOOR + 2, z, Blocks.IRON_BARS);
-                c.putU(cx + 3, SKY_FLOOR + 2, z, Blocks.IRON_BARS);
+                c.putU(cx - 3, SKY_FLOOR + 1, z, DreamBlocks.RAILING);
+                c.putU(cx + 3, SKY_FLOOR + 1, z, DreamBlocks.RAILING);
+                c.putU(cx - 3, SKY_FLOOR + 2, z, DreamBlocks.RAILING);
+                c.putU(cx + 3, SKY_FLOOR + 2, z, DreamBlocks.RAILING);
             }
             // the lamp arches, repeating
             if (z >= 0 && Math.floorMod(z, 24) == 0 && z < len) {
                 for (int y = SKY_FLOOR + 1; y <= SKY_FLOOR + 7; y++) {
-                    c.put(cx - 3, y, z, Blocks.IRON_BARS);
-                    c.put(cx + 3, y, z, Blocks.IRON_BARS);
+                    c.put(cx - 3, y, z, DreamBlocks.RAILING);
+                    c.put(cx + 3, y, z, DreamBlocks.RAILING);
                 }
                 for (int x = cx - 3; x <= cx + 3; x++) c.put(x, SKY_FLOOR + 8, z, DreamBlocks.PLASTER_GRAY);
                 for (int y = SKY_FLOOR + 5; y <= SKY_FLOOR + 7; y++) c.put(cx, y, z, Blocks.IRON_CHAIN);
-                c.put(cx, SKY_FLOOR + 4, z, Blocks.LANTERN);
+                c.put(cx, SKY_FLOOR + 4, z, DreamBlocks.HANGING_LAMP);
                 c.put(cx - 2, SKY_FLOOR + 7, z, Blocks.IRON_CHAIN);
                 c.put(cx + 2, SKY_FLOOR + 7, z, Blocks.IRON_CHAIN);
-                c.put(cx - 2, SKY_FLOOR + 6, z, Blocks.LANTERN);
-                c.put(cx + 2, SKY_FLOOR + 6, z, Blocks.LANTERN);
+                c.put(cx - 2, SKY_FLOOR + 6, z, DreamBlocks.HANGING_LAMP);
+                c.put(cx + 2, SKY_FLOOR + 6, z, DreamBlocks.HANGING_LAMP);
             }
         }
         // the end: a wall with a slit in it
@@ -181,9 +196,9 @@ final class DreamBuilder {
                 }
                 if (wall) continue;
                 double h = hash(x, z, 41);
-                if (h < 0.22) c.put(x, GROUND + 1, z, Blocks.CORNFLOWER);
-                else if (h < 0.34) c.put(x, GROUND + 1, z, Blocks.SHORT_GRASS);
-                else if (h > 0.985) c.tallPlant(x, GROUND + 1, z, Blocks.TALL_GRASS);
+                if (h < 0.22) c.put(x, GROUND + 1, z, DreamBlocks.CORNFLOWER);
+                else if (h < 0.34) c.put(x, GROUND + 1, z, DreamBlocks.SHORT_GRASS);
+                else if (h > 0.985) c.tallPlant(x, GROUND + 1, z, DreamBlocks.TALL_GRASS);
             }
         for (int z = Math.max(z0 + 1, c.minZ); z <= Math.min(z1 - 1, c.maxZ); z++) {
             int m = Math.floorMod(z, 16);
@@ -221,8 +236,8 @@ final class DreamBuilder {
                     c.put(x, GROUND + 1, z, DreamBlocks.TRIM_BLUE);
                     c.put(x, GROUND + 5, z, DreamBlocks.TRIM_BLUE);
                 }
-            c.put(cx, GROUND + 5, 6, Blocks.LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
-            c.put(cx - 4, GROUND + 1, 11, Blocks.OAK_FENCE);
+            c.put(cx, GROUND + 5, 6, DreamBlocks.HANGING_LAMP);
+            c.put(cx - 4, GROUND + 1, 11, DreamBlocks.WOOD_FENCE);
             c.put(cx - 4, GROUND + 2, 11, Blocks.OAK_PRESSURE_PLATE);
             // the slit: a one-block gap through the thick north wall (z 12 .. 14) into the corridor beyond
             c.box(cx - 6, GROUND + 1, 12, cx + 6, GROUND + 6, 14, DreamBlocks.OAK_PANEL);
@@ -243,7 +258,7 @@ final class DreamBuilder {
             for (int z = Math.max(z0, c.minZ); z <= Math.min(z1, c.maxZ); z++) {
                 c.put(x, GROUND, z, stripeBlock(x, z, cx));
                 for (int y = GROUND - 1; y >= 20; y--) c.put(x, y, z, y >= GROUND - 3 ? DreamBlocks.DIRT : DreamBlocks.CLIFF);
-                if (hash(x, z, 51) < 0.03 && z < 200) c.put(x, GROUND + 1, z, Blocks.SHORT_GRASS);
+                if (hash(x, z, 51) < 0.03 && z < 200) c.put(x, GROUND + 1, z, DreamBlocks.SHORT_GRASS);
             }
         // (a) the blue house with a white roof, in a fenced yard at the cliff's edge, a lantern post at the fence gap
         c.house(cx - 60, -4, GROUND, DreamBlocks.PLASTER_BLUE, DreamBlocks.ROOF_STAIRS_WHITE, DreamBlocks.BEAM, DreamBlocks.WINDOW_BLACK);
@@ -252,8 +267,8 @@ final class DreamBuilder {
             fence(cx - 44, z);
             if (z < -1 || z > 1) fence(cx - 72, z); // the gap faces the cliff
         }
-        for (int y = GROUND + 1; y <= GROUND + 3; y++) c.put(cx - 72, y, -2, Blocks.OAK_FENCE);
-        c.put(cx - 72, GROUND + 4, -2, Blocks.LANTERN);
+        for (int y = GROUND + 1; y <= GROUND + 3; y++) c.put(cx - 72, y, -2, DreamBlocks.WOOD_FENCE);
+        c.put(cx - 72, GROUND + 4, -2, DreamBlocks.POST_LAMP);
         // (b) the pink house with a black roof, down a path between two deep square pits, beside a road with a yellow edge line
         for (int z = 60; z <= 150; z++) {
             for (int x = cx + 12; x <= cx + 16; x++) c.put(x, GROUND, z, DreamBlocks.PATH_DIRT);
@@ -269,6 +284,8 @@ final class DreamBuilder {
         }
         // (c) the distant white house at the end of the striped field, the way on beside it
         c.house(cx + 4, LONELY_HOUSE_Z - 8, GROUND, DreamBlocks.PLASTER, DreamBlocks.ROOF_STAIRS_GRAY, DreamBlocks.CLIFF, DreamBlocks.WINDOW_BLACK);
+        int lcx = cx;
+        trees(0, 0, 60, 0.25, 2000, (x, z) -> z > 200 && z < 1000 && ((x > lcx - 74 && x < lcx - 36) || (x > lcx + 50 && x < lcx + 112)), false);
         Slit s = slitOf(LONELY);
         c.slit(s.x(), s.y(), s.z(), 2, 6, DreamBlocks.PLASTER, true);
     }
@@ -279,7 +296,7 @@ final class DreamBuilder {
     }
 
     private void fence(int x, int z) {
-        c.putU(x, GROUND + 1, z, Blocks.OAK_FENCE);
+        c.putU(x, GROUND + 1, z, DreamBlocks.WOOD_FENCE);
     }
 
     /** A deep square pit (side 2 * r + 1) with a ladder down one side and water at the bottom. */
@@ -301,7 +318,7 @@ final class DreamBuilder {
         int cx = cx(POPPY), end = k.carriages * 16;
         int x0 = cx - 200, x1 = cx + 200, z0 = -200, z1 = end + 300;
         plain(x0, z0, x1, z1, 8);
-        flora(x0, z0, x1, z1, 0.30, 0.18, 0.02, Blocks.DANDELION);
+        flora(x0, z0, x1, z1, 0.30, 0.18, 0.02, DreamBlocks.WILDFLOWER);
         if (!c.touches(cx + 3, -1, cx + 16, end + 4)) return;
         int wx0 = cx + 5, wx1 = cx + 13, mid = cx + 9;
         for (int z = Math.max(0, c.minZ); z <= Math.min(end, c.maxZ); z++) {
@@ -328,6 +345,7 @@ final class DreamBuilder {
                     for (int y = GROUND + 1; y <= GROUND + 3 + (int) (hash(x, z, 62) * 3); y++) c.put(vx, y, z, v);
                 }
             }
+            if (m == 2 || m == 10) c.put(mid, GROUND + 5, z, DreamBlocks.STRIP_LIGHT);
             // the lit strip down the ceiling
             c.put(mid, GROUND + 6, z, DreamBlocks.LAMP);
             // seats along both walls, in bays of four; hanging chains
@@ -364,8 +382,8 @@ final class DreamBuilder {
                     continue;
                 }
                 double h = hash(x, z, 71);
-                if (h < 0.35) c.put(x, GROUND + 1, z, Blocks.SHORT_GRASS);
-                else if (h < 0.5) c.tallPlant(x, GROUND + 1, z, Blocks.TALL_GRASS);
+                if (h < 0.35) c.put(x, GROUND + 1, z, DreamBlocks.SHORT_GRASS);
+                else if (h < 0.5) c.tallPlant(x, GROUND + 1, z, DreamBlocks.TALL_GRASS);
                 boolean pillar = Math.floorMod(lx, 12) >= 8 && Math.floorMod(lx, 12) <= 10 && Math.floorMod(lz, 12) >= 8 && Math.floorMod(lz, 12) <= 10;
                 if (pillar) for (int y = GROUND; y <= top; y++) c.put(x, y, z, DreamBlocks.PLASTER);
                 // the grid ceiling: beams one block thick, gaps of sunlight between them
@@ -385,7 +403,7 @@ final class DreamBuilder {
         DreamConfig k = DreamConfig.get();
         int cx = cx(WIND);
         plain(c.minX, c.minZ, c.maxX, c.maxZ, 8);
-        flora(c.minX, c.minZ, c.maxX, c.maxZ, 0.0, 0.08, 0.01, Blocks.OXEYE_DAISY);
+        flora(c.minX, c.minZ, c.maxX, c.maxZ, 0.0, 0.08, 0.01, DreamBlocks.DREAMBLOOM);
         // the road to the skyline, gray concrete with a dashed yellow line
         for (int x = Math.max(cx + 30, c.minX); x <= Math.min(cx + 1250, c.maxX); x++)
             for (int z = Math.max(-3, c.minZ); z <= Math.min(3, c.maxZ); z++) {
@@ -394,6 +412,7 @@ final class DreamBuilder {
                 if (z == 0 && Math.floorMod(x, 8) < 4) c.put(x, GROUND, z, DreamBlocks.STRIPE);
             }
         villa(cx);
+        trees(cx, 0, 140, 0.3, 3000, (x, z) -> Math.hypot(x - cx, z) > 62 && Math.abs(z) > 10 && x - cx < 900, false);
         turbines(cx, k);
         skyline(cx);
         spheres(cx, k);
@@ -434,8 +453,8 @@ final class DreamBuilder {
                         c.put(x, GROUND + 1, z, hash(x, z, 81) < 0.5 ? Blocks.POTTED_RED_TULIP : Blocks.POTTED_AZURE_BLUET);
                 } else if (r >= 30 && r <= 31.4 && dz <= 14 && Math.floorMod((int) Math.round(Math.atan2(dz, dx) * 30), 9) < 7) {
                     // the hedge
-                    c.put(x, GROUND + 1, z, Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true));
-                    c.put(x, GROUND + 2, z, Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true));
+                    c.put(x, GROUND + 1, z, DreamBlocks.LEAVES);
+                    c.put(x, GROUND + 2, z, DreamBlocks.LEAVES);
                 }
             }
         // the way in: an iron door in the inner wall at the crescent's middle
@@ -464,7 +483,7 @@ final class DreamBuilder {
             else if (h < 0.09 && r > 25) c.put(x, GROUND + 1, z, Blocks.POTTED_FERN);
             else if (h < 0.10 && Math.abs(r - mid) > 1.6) c.put(x, GROUND + 1, z, Blocks.OAK_SLAB);
         }
-        if (hash(x, z, 92) < 0.02) c.put(x, GROUND + 6, z, Blocks.VERDANT_FROGLIGHT);
+        if (hash(x, z, 92) < 0.02) c.put(x, GROUND + 6, z, DreamBlocks.GLOW_GREEN);
     }
 
     private void turbines(int cx, DreamConfig k) {

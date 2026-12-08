@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PPP"
+ ],
+ "key": {
+  "P": "backrooms:dream_planks"
+ },
+ "result": {
+  "id": "backrooms:dream_wood_slab",
+  "count": 6
+ }
+}
