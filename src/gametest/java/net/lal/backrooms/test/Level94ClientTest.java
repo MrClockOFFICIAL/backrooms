@@ -56,7 +56,7 @@ public class Level94ClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
-            server.runCommand("time set 1000");
+            server.runCommand("execute in backrooms:level94 run time set 1000");
             server.runCommand("gamerule doMobSpawning false");
             server.runCommand("effect give @p resistance 99999 255 true");
             server.runCommand("effect give @p regeneration 99999 5 true");
@@ -321,7 +321,7 @@ public class Level94ClientTest implements FabricClientGameTest {
             check(Level94.tunesPlayed > tunes, "the siren poles never played");
 
             // 5. night: the music stops; the Animations come out, and chase you once they see you
-            server.runCommand("time set 14000");
+            server.runCommand("execute in backrooms:level94 run time set 14000");
             ctx.waitTicks(5);
             server.runOnServer(s -> check(Level94.isNight(L94(s)), "not night"));
             server.runCommand("gamemode survival @a");
@@ -399,7 +399,7 @@ public class Level94ClientTest implements FabricClientGameTest {
             });
 
             // 6. sunrise: they're gone
-            server.runCommand("time set 1000");
+            server.runCommand("execute in backrooms:level94 run time set 1000");
             ctx.waitTicks(30);
             int left = server.computeOnServer(s -> L94(s).getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(300)).size());
             check(left == 0, left + " Animations still out after sunrise");

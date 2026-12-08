@@ -406,7 +406,7 @@ public final class Level94Town {
         int k = kind(i, j);
         if (i == 0 && j == 0) plaza();
         if (k == K_CASTLE) castle(castleX(), GROUND - 1, castleZ());
-        else hilltop(i, j);
+        else if (!(i == PIT_I && j == PIT_J)) hilltop(i, j);                 // nothing on the hill with the crater in it
         if (nearPit(i, j)) pit(i, j);
         riverside(i, j);
         roadside(i, j);
