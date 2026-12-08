@@ -29,7 +29,7 @@ public final class DreamConfig {
     /** The Poppy Line: how many carriages. */
     public int carriages = 12;
     /** Wind Farm City: how far apart the turbines stand, and how many glass spheres float over each 160-block square (chance). */
-    public int turbineSpacing = 110;
+    public int turbineSpacing = 150;
     public double sphereChance = 0.5;
     /** How many cells (of 32) are built round each player. */
     public int buildRadius = 4;

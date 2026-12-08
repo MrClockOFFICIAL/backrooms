@@ -13,6 +13,9 @@ public final class LevelSounds {
             COLLECTIVE_BUZZ = register("ambient.backrooms.collective.buzz"), COLLECTIVE_DRIP = register("ambient.backrooms.collective.drip"),
             COLLECTIVE_IMPACT = register("ambient.backrooms.collective.impact"), COLLECTIVE_BOOM = register("ambient.backrooms.collective.boom"),
             COLLECTIVE_CREAK = register("ambient.backrooms.collective.creak"), COLLECTIVE_VENT = register("ambient.backrooms.collective.vent");
+    /** The Dreamworld (tools/make_dreamworld.py): a soft warm breeze everywhere. */
+    public static final SoundEvent DREAM_BREEZE = register("ambient.backrooms.dreamworld.breeze");
+
     /** The Lattice (tools/make_lattice.py): a slow hollow wind everywhere, and the black block's low hum. */
     public static final SoundEvent LATTICE_WIND = register("ambient.backrooms.lattice.wind"), LATTICE_HUM = register("ambient.backrooms.lattice.hum");
     public static final SoundEvent LEVEL0_WEIRD = register("ambient.backrooms.level0.weird");

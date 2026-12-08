@@ -109,7 +109,7 @@ final class DreamBuilder {
                 int bottom = pit ? pitInnerGround(x, z) : g - 4;
                 if (pit) bottom = Math.min(bottom, g - 1);
                 for (int y = bottom; y < g; y++) c.put(x, y, z, y >= g - 3 ? DreamBlocks.DIRT : DreamBlocks.STONE);
-                c.put(x, g, z, DreamBlocks.GRASS);
+                c.put(x, g, z, pit ? DreamBlocks.GRASS : (Math.floorMod(Math.floorDiv(x, 6), 2) == 0 ? DreamBlocks.TURF_LIGHT : DreamBlocks.TURF_DARK));   // mown in stripes
                 if (!pit && hash(x, z, 5) < 0.012) c.put(x, g + 1, z, DreamBlocks.WILDFLOWER);
                 else if (!pit && hash(x, z, 6) < 0.02) c.put(x, g + 1, z, DreamBlocks.SHORT_GRASS);
             }
@@ -121,6 +121,9 @@ final class DreamBuilder {
                 if (h != null) {
                     pad(h[0] - 1, h[1] - 1, h[0] + 9, h[1] + 7, h[2], false);
                     c.house(h[0], h[1], h[2], DreamBlocks.PLASTER, DreamBlocks.ROOF_STAIRS_GRAY, DreamBlocks.ROOF_GRAY, DreamBlocks.WINDOW_BLACK);
+                    c.put(h[0] - 2, h[2] + 1, h[1] - 2, DreamBlocks.POST_LAMP);                    // a lamp at each corner of the yard, and a pot of flowers
+                    c.put(h[0] + 10, h[2] + 1, h[1] + 8, DreamBlocks.POST_LAMP);
+                    c.put(h[0] - 2, h[2] + 1, h[1] + 8, Blocks.POTTED_RED_TULIP);
                 }
             }
         // the houses sunk into the hole's slopes
@@ -333,7 +336,7 @@ final class DreamBuilder {
         int cx = cx(POPPY), end = k.carriages * 16;
         int x0 = cx - 200, x1 = cx + 200, z0 = -200, z1 = end + 300;
         plain(x0, z0, x1, z1, 8);
-        flora(x0, z0, x1, z1, 0.30, 0.18, 0.02, DreamBlocks.WILDFLOWER);
+        flora(x0, z0, x1, z1, 0.44, 0.14, 0.02, DreamBlocks.WILDFLOWER);
         if (!c.touches(cx + 3, -1, cx + 16, end + 4)) return;
         int wx0 = cx + 5, wx1 = cx + 13, mid = cx + 9;
         for (int z = Math.max(0, c.minZ); z <= Math.min(end, c.maxZ); z++) {
@@ -509,7 +512,7 @@ final class DreamBuilder {
                 if (Math.hypot(tx - cx, tz) < 50 || Math.abs(tz) < 10 && tx > cx) continue;
                 if (hash(gi, gj, 103) > 0.8) continue;
                 if (!c.touches(tx - 30, tz - 2, tx + 30, tz + 2)) continue;
-                int h = 55 + (int) (hash(gi, gj, 104) * 25);
+                int h = 75 + (int) (hash(gi, gj, 104) * 30);
                 for (int y = GROUND + 1; y <= GROUND + h; y++)
                     for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
                         if (y > GROUND + h * 2 / 3 && (dx != 0 && dz != 0)) continue;

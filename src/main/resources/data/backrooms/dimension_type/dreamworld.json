@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.12,
+  "ambient_light": 0.3,
   "attributes": {
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "never",
@@ -12,13 +12,13 @@
       "can_sleep": "never",
       "destroy_on_use": false
     },
-    "minecraft:visual/ambient_light_color": "#26303a",
+    "minecraft:visual/ambient_light_color": "#5a5648",
     "minecraft:visual/cloud_color": "#f5ffffff",
     "minecraft:visual/cloud_height": 150.0,
-    "minecraft:visual/fog_color": "#d6e6f6",
-    "minecraft:visual/fog_start_distance": 90.0,
+    "minecraft:visual/fog_color": "#e9f0f4",
+    "minecraft:visual/fog_start_distance": 110.0,
     "minecraft:visual/fog_end_distance": 420.0,
-    "minecraft:visual/sky_color": "#2b63c7"
+    "minecraft:visual/sky_color": "#5b9be0"
   },
   "coordinate_scale": 1.0,
   "has_ceiling": false,

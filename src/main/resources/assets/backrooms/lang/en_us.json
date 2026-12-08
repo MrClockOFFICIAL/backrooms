@@ -1253,5 +1253,6 @@
  "entity.backrooms.lattice_core": "Black Block",
  "subtitles.backrooms.lattice.wind": "Hollow wind",
  "subtitles.backrooms.lattice.hum": "Something hums",
- "block.backrooms.dream_paper": "Paper on the Ground"
+ "block.backrooms.dream_paper": "Paper on the Ground",
+ "subtitles.backrooms.dreamworld.breeze": "Soft breeze"
 }

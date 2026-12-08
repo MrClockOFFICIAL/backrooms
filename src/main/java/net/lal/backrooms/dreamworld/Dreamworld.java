@@ -176,7 +176,7 @@ public final class Dreamworld {
                     continue;
                 }
             }
-            chime(L, p, now);
+            // (the far-off chime is gone: the Dreamworld has a soft breeze instead, played on the client)
         }
         if (!pauseBuilding) {
             Data d = Data.get(L);

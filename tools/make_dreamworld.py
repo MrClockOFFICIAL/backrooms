@@ -505,6 +505,45 @@ lamp_model("dream_strip_light", [el(1, 14, 5, 15, 16, 11, "metal"), el(2, 13, 6,
 
 D0 = "src/main/resources/data/"
 
+# a soft warm breeze: gently filtered noise swelling slowly, with a faint low chord underneath; loops (cross-faded ends). Never heard by ear.
+import os, subprocess, tempfile, wave
+_SR = 32000
+_OUT = R + "sounds/ambient/dreamworld/"
+os.makedirs(_OUT, exist_ok=True)
+_r = np.random.default_rng(88)
+_n = _SR * 30
+_t = np.arange(_n) / _SR
+
+
+def _filt(x, lo, hi):
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / _SR)
+    return np.fft.irfft(X / (1 + (lo / np.maximum(f, 1)) ** 2) / (1 + (f / hi) ** 4), len(x))
+
+
+_breeze = _filt(_r.standard_normal(_n), 120, 700) * (0.5 + 0.5 * np.sin(2 * np.pi * _t / 15 + 1) ** 2)
+_breeze += 0.5 * _filt(_r.standard_normal(_n), 300, 1400) * (0.3 + 0.7 * np.sin(2 * np.pi * _t / 10) ** 2) * 0.4
+_pad = sum(np.sin(2 * np.pi * f * _t + i) * a for i, (f, a) in enumerate(((110, 1.0), (164.8, 0.6), (220, 0.5), (277.2, 0.25)))) * (0.5 + 0.5 * np.sin(2 * np.pi * _t / 30))
+_breeze = _breeze / np.max(np.abs(_breeze)) * 0.8 + _pad / np.max(np.abs(_pad)) * 0.12
+_f = _SR * 3
+_breeze[:_f] = _breeze[:_f] * np.linspace(0, 1, _f) + _breeze[-_f:] * np.linspace(1, 0, _f)
+_breeze = _breeze[:-_f]
+_breeze = _breeze / np.max(np.abs(_breeze)) * 0.6
+with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as _fh:
+    _p = _fh.name
+with wave.open(_p, "wb") as _wv:
+    _wv.setnchannels(1)
+    _wv.setsampwidth(2)
+    _wv.setframerate(_SR)
+    _wv.writeframes((_breeze * 32767).astype(np.int16).tobytes())
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", _p, "-c:a", "libvorbis", "-q:a", "5", _OUT + "breeze.ogg"], check=True)
+os.remove(_p)
+_S = R + "sounds.json"
+_d = json.load(open(_S))
+_d["ambient.backrooms.dreamworld.breeze"] = {"subtitle": "subtitles.backrooms.dreamworld.breeze", "sounds": [{"name": "backrooms:ambient/dreamworld/breeze", "stream": True, "attenuation_distance": 48}]}
+json.dump(_d, open(_S, "w"), indent=1)
+lang["subtitles.backrooms.dreamworld.breeze"] = "Soft breeze"
+
 # a sheet of paper lying in the grass (the Dreamworld's papers; take it to read it)
 _r = rng("dream_paper")
 _a = np.zeros((16, 16, 4), dtype=np.float32)

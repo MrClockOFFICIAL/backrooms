@@ -6571,5 +6571,15 @@
     "attenuation_distance": 24
    }
   ]
+ },
+ "ambient.backrooms.dreamworld.breeze": {
+  "subtitle": "subtitles.backrooms.dreamworld.breeze",
+  "sounds": [
+   {
+    "name": "backrooms:ambient/dreamworld/breeze",
+    "stream": true,
+    "attenuation_distance": 48
+   }
+  ]
  }
 }
