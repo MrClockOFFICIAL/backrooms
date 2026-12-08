@@ -1,0 +1,32 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/fog_color": "#d6e6f6",
+    "minecraft:visual/sky_color": "#2b63c7"
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#3f8fd8",
+    "grass_color": "#4fd13a",
+    "foliage_color": "#3fbf30"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "temperature": 0.7
+}

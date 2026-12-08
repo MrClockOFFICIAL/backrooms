@@ -40,7 +40,8 @@ public final class BackroomsDims {
         return dim == LEVEL0 || dim == FISHER_MILL || dim == PotholesData.DIMENSION || dim == net.lal.backrooms.level94.Level94.KEY
                 || dim == net.lal.backrooms.level1.Level1.KEY
                 || dim == net.lal.backrooms.pools.Poolrooms.KEY
-                || dim == net.lal.backrooms.collective.Collective.KEY;
+                || dim == net.lal.backrooms.collective.Collective.KEY
+                || dim == net.lal.backrooms.dreamworld.Dreamworld.KEY;
     }
 
     public static boolean isBackrooms(Level level) {
@@ -61,6 +62,7 @@ public final class BackroomsDims {
         if (dim == net.lal.backrooms.level1.Level1.KEY) return "the Parking Lot";
         if (dim == net.lal.backrooms.pools.Poolrooms.KEY) return "the Poolrooms";
         if (dim == net.lal.backrooms.collective.Collective.KEY) return "The Collective";
+        if (dim == net.lal.backrooms.dreamworld.Dreamworld.KEY) return "the Dreamworld";
         if (dim == Level.OVERWORLD) return "the Overworld";
         if (dim == Level.NETHER) return "the Nether";
         if (dim == Level.END) return "the End";

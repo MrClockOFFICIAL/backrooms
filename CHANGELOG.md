@@ -11,7 +11,9 @@ Before the README table is next edited, ask the author whether to reword that ro
 
 **Not a release:** the 5 December 2026 documentation commit adds `HANDOFF.md`, `CLAUDE.md`, `TODO.md` and this file. No mod code changed.
 
-**Unreleased:** nothing yet. Beta 1.1 "Days before Fisher Mill Update" is planned (see `TODO.md`).
+**Unreleased:** Beta 1.1 "Days before Fisher Mill" is in progress (see `TODO.md`). So far:
+
+- **Added (8 Dec):** the Dreamworld dimension (`backrooms:dreamworld`): eight areas (Village Hills, Sky Platform, Cornflower Corridor, Wooden Room, Lonely Houses, Poppy Line, Overgrown Halls, Wind Farm City) with no creatures, chained by slits, a random fall from the Sky Platform, a terraced hole back to Motion, 31 new `dream_*` blocks, `config/backrooms_dreamworld.json`, `/backrooms go dreamworld` (op), a gametest. Not yet reachable from Motion.
 
 ## Beta 1.0.02 "Fixes", 3 Dec 2026
 

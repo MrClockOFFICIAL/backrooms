@@ -142,8 +142,18 @@ public final class BackroomsCommands {
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
         var go = Commands.literal("go").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-        for (String where : List.of("level0", "poolrooms", "deep_pools", "parking_lot", "fisher_mill", "potholes", "motion", "collective"))
+        for (String where : List.of("level0", "poolrooms", "deep_pools", "parking_lot", "fisher_mill", "potholes", "motion", "collective", "dreamworld"))
             go.then(Commands.literal(where).executes(c -> go(c, where)));
+        for (int i = 0; i < net.lal.backrooms.dreamworld.DreamLayout.AREAS; i++) {
+            final int area = i;
+            go.then(Commands.literal("dream_" + net.lal.backrooms.dreamworld.DreamLayout.IDS[i]).executes(c -> {
+                if (!net.lal.backrooms.dreamworld.Dreamworld.sendToArea(c.getSource().getPlayerOrException(), area)) {
+                    c.getSource().sendFailure(Component.literal("This world has no Dreamworld."));
+                    return 0;
+                }
+                return 1;
+            }));
+        }
         root.then(go);
         root.then(Commands.literal("kit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "a survival kit",
                 new ItemStack(SanityItems.ALMOND_WATER, 6), new ItemStack(SanityItems.CRACKERS, 6), new ItemStack(FisherMillItems.WALL_CHALK),
@@ -451,6 +461,12 @@ public final class BackroomsCommands {
             case "parking_lot" -> {
                 if (!net.lal.backrooms.level1.Level1.enter(p)) {
                     c.getSource().sendFailure(Component.literal("This world has no Parking Lot."));
+                    return 0;
+                }
+            }
+            case "dreamworld" -> {
+                if (!net.lal.backrooms.dreamworld.Dreamworld.enter(p)) {
+                    c.getSource().sendFailure(Component.literal("This world has no Dreamworld."));
                     return 0;
                 }
             }

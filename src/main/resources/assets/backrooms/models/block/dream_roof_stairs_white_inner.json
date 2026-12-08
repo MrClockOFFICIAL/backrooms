@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "backrooms:block/dream_roof_white",
+  "top": "backrooms:block/dream_roof_white",
+  "side": "backrooms:block/dream_roof_white"
+ }
+}
