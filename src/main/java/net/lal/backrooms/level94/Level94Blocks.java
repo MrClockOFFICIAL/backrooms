@@ -49,6 +49,13 @@ public final class Level94Blocks {
     public static final Block BRICK = cube("l94_brick", MapColor.COLOR_RED, SoundType.STONE);
     public static final Block FOUNTAIN_STONE = cube("l94_fountain_stone", MapColor.QUARTZ, SoundType.STONE);
     public static final Block CASTLE_WALL = cube("l94_castle_wall", MapColor.QUARTZ, SoundType.STONE);
+    public static final Block TRIAL_WALL = cube("l94_trial_wall", MapColor.STONE, SoundType.STONE);
+    public static final Block TRIAL_WHITE = cube("l94_trial_white", MapColor.SNOW, SoundType.STONE);
+    public static final Block TRIAL_BLACK = cube("l94_trial_black", MapColor.COLOR_BLACK, SoundType.STONE);
+    public static final Block TRIAL_FLOOR = cube("l94_trial_floor", MapColor.COLOR_BLACK, SoundType.STONE);
+    public static final Block TRIAL_PILLAR = cube("l94_trial_pillar", MapColor.COLOR_GRAY, SoundType.STONE);
+    /** The castle's gate across the way in: iron bars you can see through but not pass. */
+    public static final Block GATE_BARS = register("l94_gate_bars", net.minecraft.world.level.block.TransparentBlock::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     public static final Block CASTLE_WINDOW = cube("l94_castle_window", MapColor.QUARTZ, SoundType.STONE);
     public static final Block CASTLE_ROOF = cube("l94_castle_roof", MapColor.COLOR_RED, SoundType.STONE);
     public static final Block MIRROR = register("l94_mirror", Block::new, indestructible(MapColor.COLOR_LIGHT_BLUE, SoundType.GLASS).emissiveRendering(st -> true));
@@ -129,7 +136,7 @@ public final class Level94Blocks {
 
     public static final List<Block> ALL = List.of(GRASS, GRASS_DARK, DIRT, ROAD, SIDEWALK, SIDING_CREAM, SIDING_YELLOW, SIDING_BLUE, SIDING_PINK, SIDING_WHITE,
             SIDING_GREEN, TRIM, ROOF_BROWN, ROOF_RED, ROOF_SLATE, ROOF_BROWN_STAIRS, ROOF_RED_STAIRS, ROOF_SLATE_STAIRS, ROOF_BROWN_SLAB, ROOF_RED_SLAB,
-            ROOF_SLATE_SLAB, WINDOW, HOUSE_DOOR, HOUSE_DOOR_TOP, BRICK, FOUNTAIN_STONE, CASTLE_WALL, CASTLE_WINDOW, CASTLE_ROOF, MIRROR, MOUNTAIN, LEAVES, LOG, TANK,
+            ROOF_SLATE_SLAB, WINDOW, HOUSE_DOOR, HOUSE_DOOR_TOP, BRICK, FOUNTAIN_STONE, CASTLE_WALL, TRIAL_WALL, TRIAL_WHITE, TRIAL_BLACK, TRIAL_FLOOR, TRIAL_PILLAR, GATE_BARS, CASTLE_WINDOW, CASTLE_ROOF, MIRROR, MOUNTAIN, LEAVES, LOG, TANK,
             POST, ALMOND_WATER, FOUNTAIN_SPOUT, PICKET_FENCE, STOP_SIGN, SIREN_POLE, CAR_MAROON, CAR_GREEN, CAR_CREAM, CAR_BLACK, CAR_BLUE, MILK_VAN,
             ARMCHAIR, SOFA, RADIO, ICEBOX, ROUND_TABLE, STANDING_LAMP, DOOR, STOVE, SINK_COUNTER, CUPBOARD, FIREPLACE, PIANO, BOOKSHELF, WALL_CLOCK,
             PICTURE, RUG, CEILING_LAMP, BED, DRESSER, NIGHTSTAND, BATHTUB, PEDESTAL_SINK, TOILET, BARREL, PRESERVES_SHELF, WORKBENCH, LANTERN, THRONE,

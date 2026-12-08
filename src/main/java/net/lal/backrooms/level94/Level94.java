@@ -247,6 +247,7 @@ public final class Level94 {
         }
         wasNight = night;
         Level94Trial.tick(L);
+        Level94Weather.tick(L);
         if (now % 20 == 0 && d.hasCell(Level94Town.CASTLE_I, Level94Town.CASTLE_J)) castleGate(L, cc, night);
         if (!night) {
             if (nextTune < 0) nextTune = now + 200;
@@ -281,11 +282,11 @@ public final class Level94 {
         int gx = cc[0] + 3, gz = cc[1] + Level94Town.CONE_R - 2;
         BlockPos g = new BlockPos(gx, Level94Town.GROUND, gz);
         if (!L.isLoaded(g)) return;
-        net.minecraft.world.level.block.state.BlockState want = night ? Blocks.AIR.defaultBlockState() : Blocks.IRON_BARS.defaultBlockState();
+        net.minecraft.world.level.block.state.BlockState want = night ? Blocks.AIR.defaultBlockState() : Level94Blocks.GATE_BARS.defaultBlockState();
         for (int dy = 0; dy <= 2; dy++) {
             BlockPos q = g.above(dy);
             net.minecraft.world.level.block.state.BlockState cur = L.getBlockState(q);
-            if (night ? cur.is(Blocks.IRON_BARS) : cur.isAir()) L.setBlock(q, want, 3);
+            if (night ? cur.is(Level94Blocks.GATE_BARS) : cur.isAir()) L.setBlock(q, want, 3);
         }
         keepKing(L, cc);
         BlockPos post = new BlockPos(gx, Level94Town.GROUND, gz + 5);
@@ -412,6 +413,7 @@ public final class Level94 {
 
     public static void clear() {
         MountainFade.reset();
+        Level94Weather.reset();
         building = null;
         nextTune = -1;
         tuneEnds = 0;

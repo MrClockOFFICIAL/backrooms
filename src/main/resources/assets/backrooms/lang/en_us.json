@@ -1238,5 +1238,11 @@
  "block.backrooms.l94_foam_blue": "Blue Foam",
  "block.backrooms.l94_foam_yellow": "Yellow Foam",
  "block.backrooms.l94_foam_green": "Green Foam",
- "block.backrooms.l94_ball_pit": "Ball Pit"
+ "block.backrooms.l94_ball_pit": "Ball Pit",
+ "block.backrooms.l94_trial_wall": "Trial Wall",
+ "block.backrooms.l94_trial_white": "Trial Tile (White)",
+ "block.backrooms.l94_trial_black": "Trial Tile (Black)",
+ "block.backrooms.l94_trial_floor": "Trial Floor",
+ "block.backrooms.l94_trial_pillar": "Trial Pillar",
+ "block.backrooms.l94_gate_bars": "Castle Gate"
 }

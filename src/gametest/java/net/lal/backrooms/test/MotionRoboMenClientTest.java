@@ -43,7 +43,7 @@ public class MotionRoboMenClientTest implements FabricClientGameTest {
             int[] r = server.computeOnServer(s -> {
                 var L = Level94.level(s);
                 int bars = 0;
-                for (int dy = 0; dy <= 2; dy++) if (L.getBlockState(new BlockPos(gx, G + dy, gz)).is(Blocks.IRON_BARS)) bars++;
+                for (int dy = 0; dy <= 2; dy++) if (L.getBlockState(new BlockPos(gx, G + dy, gz)).is(net.lal.backrooms.level94.Level94Blocks.GATE_BARS)) bars++;
                 int guards = L.getEntitiesOfClass(RoboManEntity.class, new net.minecraft.world.phys.AABB(new BlockPos(gx, G, gz + 5)).inflate(24)).size();
                 return new int[]{bars, guards};
             });
@@ -69,7 +69,7 @@ public class MotionRoboMenClientTest implements FabricClientGameTest {
             int bars = server.computeOnServer(s -> {
                 var L = Level94.level(s);
                 int b = 0;
-                for (int dy = 0; dy <= 2; dy++) if (L.getBlockState(new BlockPos(gx, G + dy, gz)).is(Blocks.IRON_BARS)) b++;
+                for (int dy = 0; dy <= 2; dy++) if (L.getBlockState(new BlockPos(gx, G + dy, gz)).is(net.lal.backrooms.level94.Level94Blocks.GATE_BARS)) b++;
                 return b;
             });
             System.out.println("[robomen] night: bars " + bars);

@@ -19,7 +19,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -215,7 +214,7 @@ public final class Level94Trial {
     private static boolean built(ServerLevel L) {
         int[] o = origin(L);
         L.getChunk(o[0] >> 4, o[1] >> 4);
-        return L.getBlockState(new BlockPos(o[0], Y0 - 1, o[1])).is(Blocks.REINFORCED_DEEPSLATE);
+        return L.getBlockState(new BlockPos(o[0], Y0 - 1, o[1])).is(TRIAL_WALL);
     }
 
     private static void put(ServerLevel L, int x, int y, int z, BlockState s) {
@@ -236,7 +235,7 @@ public final class Level94Trial {
         int[] o = origin(L);
         for (int cx = (o[0] >> 4) - 1; cx <= (o[0] + 24 * 2 + SIZE >> 4) + 1; cx++)
             for (int cz = (o[1] >> 4) - 1; cz <= (o[1] + 48 >> 4) + 1; cz++) L.getChunk(cx, cz);
-        Block wall = Blocks.REINFORCED_DEEPSLATE;
+        Block wall = TRIAL_WALL;
         // 1: the corridor, three wide, forty long, with a dark nook behind the start
         int x = roomX(L, 0), z = o[1];
         box(L, x + 7, Y0 - 1, z - 1, x + 9, Y0 + 4, z + 43, wall, Blocks.AIR);
@@ -249,20 +248,20 @@ public final class Level94Trial {
         x = roomX(L, 1);
         box(L, x - 1, Y0 - 1, z - 1, x + SIZE, Y0 + 5, z + SIZE, wall, Blocks.AIR);
         for (int xx = 0; xx < SIZE; xx++)
-            for (int zz = 0; zz < SIZE; zz++) put(L, x + xx, Y0 - 1, z + zz, ((xx + zz) & 1) == 0 ? Blocks.CONCRETE.white().defaultBlockState() : Blocks.CONCRETE.black().defaultBlockState());
+            for (int zz = 0; zz < SIZE; zz++) put(L, x + xx, Y0 - 1, z + zz, ((xx + zz) & 1) == 0 ? TRIAL_WHITE.defaultBlockState() : TRIAL_BLACK.defaultBlockState());
         for (int[] l : new int[][]{{2, 2}, {14, 2}, {2, 14}, {14, 14}, {8, 8}}) put(L, x + l[0], Y0 + 4, z + l[1], CEILING_LAMP.defaultBlockState().setValue(DecorBlock.FACING, net.minecraft.core.Direction.NORTH));
-        put(L, x + 14, Y0 - 1, z + 14, Blocks.GOLD_BLOCK.defaultBlockState());     // the door's mat
+        put(L, x + 14, Y0 - 1, z + 14, TILE_YELLOW.defaultBlockState());     // the door's mat
         // 3: a dark room, a field of pillars, one candle far away
         x = roomX(L, 2);
         box(L, x - 1, Y0 - 1, z - 1, x + SIZE, Y0 + 5, z + SIZE, wall, Blocks.AIR);
         for (int xx = 0; xx < SIZE; xx++)
-            for (int zz = 0; zz < SIZE; zz++) put(L, x + xx, Y0 - 1, z + zz, Blocks.BLACKSTONE.defaultBlockState());
+            for (int zz = 0; zz < SIZE; zz++) put(L, x + xx, Y0 - 1, z + zz, TRIAL_FLOOR.defaultBlockState());
         for (int xx = 3; xx < SIZE - 1; xx += 3)
             for (int zz = 3; zz < SIZE - 1; zz += 3) {
                 if (Math.abs(xx - 15) <= 1 && Math.abs(zz - 15) <= 1) continue;
-                for (int yy = 0; yy <= 4; yy++) put(L, x + xx + (zz / 3 % 2), Y0 + yy, z + zz, Blocks.POLISHED_BLACKSTONE.defaultBlockState());
+                for (int yy = 0; yy <= 4; yy++) put(L, x + xx + (zz / 3 % 2), Y0 + yy, z + zz, TRIAL_PILLAR.defaultBlockState());
             }
-        put(L, x + 15, Y0, z + 15, Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.LIT, true));
+        put(L, x + 15, Y0, z + 15, CANDELABRA.defaultBlockState().setValue(DecorBlock.FACING, net.minecraft.core.Direction.SOUTH));
         // the marker that says it's built
         put(L, o[0], Y0 - 1, o[1], wall.defaultBlockState());
     }

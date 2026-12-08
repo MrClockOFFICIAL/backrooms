@@ -258,6 +258,56 @@ tex("l94_castle_roof", lambda rng: (lambda a: a)(stone((178, 52, 46), 6)(rng)), 
 cube("l94_castle_roof", "Castle Roof", tex_all="l94_castle_roof")
 
 
+# the King's trial (nightmare rooms) and the castle gate
+def trial_wall(rng):
+    y, x = grid(P)
+    a = stone((88, 92, 84), 8)(rng)
+    a[(x * 7 + y * 3) % 23 == 0, :3] *= 0.7                   # damp streaks
+    a[:, :, :3] *= 0.9 + 0.1 * np.sin(y / 5.0)[..., None]
+    return a
+
+
+def trial_tile(light):
+    def d(rng):
+        a = fill((236, 232, 222) if light else (26, 24, 26), P)
+        a[..., :3] += grain(rng, 14, P)
+        y, x = grid(P)
+        a[(y % P == 0) | (x % P == 0), :3] *= 0.8
+        return crafted(a, rng, 0.12)
+    return d
+
+
+def trial_floor(rng):
+    a = fill((22, 20, 24), P)
+    a[..., :3] += grain(rng, 10, P)
+    return crafted(a, rng, 0.1)
+
+
+def trial_pillar(rng):
+    a = fill((48, 46, 54), P)
+    a[..., :3] += grain(rng, 14, P)
+    y, x = grid(P)
+    a[(y % 8) == 0, :3] *= 0.7
+    return crafted(a, rng, 0.14)
+
+
+def gate_bars(rng):
+    """Iron bars: black-iron uprights and two cross-bars, the gaps see-through."""
+    y, x = grid(P)
+    a = np.zeros((P, P, 4))
+    bar = ((x % 4) < 2) | (y < 2) | (y >= P - 2) | (((y - P // 3) % (P // 3)) < 2)
+    a[bar] = (46, 46, 52, 255)
+    a[bar, :3] += grain(rng, 18, P)[bar]
+    return a
+
+
+for nm, ttl, fn, sd in (("l94_trial_wall", "Trial Wall", trial_wall, 70), ("l94_trial_white", "Trial Tile (White)", trial_tile(True), 71),
+                        ("l94_trial_black", "Trial Tile (Black)", trial_tile(False), 72), ("l94_trial_floor", "Trial Floor", trial_floor, 73),
+                        ("l94_trial_pillar", "Trial Pillar", trial_pillar, 74), ("l94_gate_bars", "Castle Gate", gate_bars, 75)):
+    tex(nm, fn, sd)
+    cube(nm, ttl, tex_all=nm)
+
+
 def mirror(rng):
     y, x = grid(P)
     t = y / P
