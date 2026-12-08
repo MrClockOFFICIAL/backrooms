@@ -64,9 +64,14 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
             out.submitMovingBlock(ps, s.block, s.outlineColor);
         } else {                                                             // unfolded on its back
             float sway = Mth.sin(s.ageInTicks * 0.2f) * 4f;
-            slab(ps, out, s, -0.45f, 0.85f, 0.28f, 0f, 0.9f);                    // the back panel
-            slab(ps, out, s, 0.45f, 0.85f, 0.28f, -50f - sway, 0.45f);           // right flap, swung open
-            slab(ps, out, s, -0.45f, 0.85f, 0.28f, 50f + sway, -0.45f);          // left flap
+            float k = Math.min(1f, s.walkAnimationSpeed * 2f);
+            ps.translate(0, 1.125, 0);                                           // the hips, where the model's body turns
+            ps.rotateDegrees(Axis.XP, -(0.32f + 0.12f * k) * Mth.RAD_TO_DEG);    // the stoop, as the model leans (top forward is -z here)
+            ps.translate(0, 0.375, 0);                                           // up the spine to the chest
+            ps.rotateDegrees(Axis.XP, -0.28f * Mth.RAD_TO_DEG);                  // the chest leans on further
+            slab(ps, out, s, -0.45f, -0.3f, 0.14f, 0f, 0.9f);                    // the back panel, flat against the back and leaning with it
+            slab(ps, out, s, 0.45f, -0.3f, 0.14f, -50f - sway, 0.45f);           // right flap, swung open
+            slab(ps, out, s, -0.45f, -0.3f, 0.14f, 50f + sway, -0.45f);          // left flap
         }
         ps.popPose();
     }
@@ -76,7 +81,7 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
         ps.pushPose();
         ps.translate(x, y, z);
         ps.rotateDegrees(Axis.YP, yaw);
-        ps.scale(Math.abs(w), 1.75f, 0.035f);                                  // a thin sheet
+        ps.scale(Math.abs(w), 1.5f, 0.035f);                                  // a thin sheet
         if (w < 0) ps.translate(-1.0, 0, 0);
         else if (yaw == 0f) ps.translate(0, 0, 0);
         out.submitMovingBlock(ps, s.block, s.outlineColor);
