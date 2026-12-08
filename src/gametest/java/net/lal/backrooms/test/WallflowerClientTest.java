@@ -76,13 +76,15 @@ public class WallflowerClientTest implements FabricClientGameTest {
             server.runCommand("effect give @p night_vision 99999 0 true");
             server.runCommand("effect give @p resistance 99999 255 true");     // a teleport can land you inside a wall: don't suffocate
             // a photo of it as a wall, then close up
-            shotAt(ctx, sp, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5 - 6, new Vec3(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5), "wallflower_hiding");
+            server.runCommand("execute in backrooms:collective as @p run rotate @s facing entity @e[type=backrooms:wallflower,limit=1] eyes");   // face it from where you stand (a known clear floor)
+            ctx.waitTicks(20);
+            ctx.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("970_wallflower_hiding").withSize(1600, 900).disableCounterPrefix().withDestinationDir(java.nio.file.Path.of("screenshots")));
             if (!pillar) {
                 // (the creep and the forms are for pillars only)
             } else {
                 // it creeps while you look away, and freezes again when you look
                 BlockPos from = at;
-                server.runCommand("rotate @p 180 0");                                    // turn your back on it (you are six blocks off, facing it)
+                server.runCommand("execute in backrooms:collective as @p run rotate @s ~180 ~");                                    // turn your back on it (you are six blocks off, facing it)
                 ctx.waitTicks(2);
                 double d0 = server.computeOnServer(s -> w.distanceToSqr(s.getPlayerList().getPlayers().get(0)));
                 ctx.waitTicks(60);                                                       // not long enough to reach you (it wakes within three blocks)
