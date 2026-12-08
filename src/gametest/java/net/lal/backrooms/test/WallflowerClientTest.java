@@ -56,7 +56,17 @@ public class WallflowerClientTest implements FabricClientGameTest {
             // (the real spawn roll puts it 28 to 48 blocks off, outside the built area: place one 8 to 14 blocks off by the same routine)
             WallflowerEntity w = server.computeOnServer(s -> {
                 var L = Collective.level(s);
-                var look = Wallflowers.find(L, spot, 8, 14, L.getRandom());
+                // a hiding place the player can actually see from where they stand (not round a corner), or the test can't tell watching from not watching
+                Wallflowers.Look look = null;
+                for (int i = 0; i < 80 && look == null; i++) {
+                    var cand = Wallflowers.find(L, spot, 6, 12, L.getRandom());
+                    if (cand == null) continue;
+                    var from = new net.minecraft.world.phys.Vec3(spot.getX() + 0.5, spot.getY() + 1.62, spot.getZ() + 0.5);
+                    var c0 = cand.cells().get(0);
+                    var to = new net.minecraft.world.phys.Vec3(c0.getX() + 0.5, c0.getY() + 1.0, c0.getZ() + 0.5);
+                    var hit = L.clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, L.players().get(0)));
+                    if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || hit.getLocation().distanceTo(to) < 0.8) look = cand;
+                }
                 if (look == null) return null;
                 WallflowerEntity e = net.lal.backrooms.collective.CollectiveEntities.WALLFLOWER.create(L, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
                 BlockPos c = look.cells().get(0);
