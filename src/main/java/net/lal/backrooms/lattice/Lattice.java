@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The Lattice: a bright white-and-gray void with no ground, filled with a cubic lattice of square beams (3 x 3 blocks across,
- * every 16 blocks along each axis) in black, white and gray, huge open cells between them, here and there a panel of slats.
+ * The Lattice: a bright white-and-gray void with no ground, filled with a cubic lattice of square beams (12 x 12 blocks across,
+ * every 48 blocks along each axis) in black, white and gray, huge open cells between them, here and there a panel of slats.
  * You walk on the beams. There is no way out for an ordinary survival player; creative players and operators can leave.
  * Built a chunk at a time round whoever is in it ({@link #build}). Falling off the bottom lands you back near the top.
  * See docs/plans/the-lattice.md.
@@ -29,7 +29,7 @@ public final class Lattice {
     private Lattice() {}
 
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "lattice"));
-    public static final int PERIOD = 16, THICK = 3, HEIGHT = 192, VIEW = 5;
+    public static final int PERIOD = 48, THICK = 12, HEIGHT = 192, VIEW = 5;
     /** Odds, per Dreamworld section (32 x 32), that the black block floats in it ([ANSWER 8 Dec]: 1 in 20000). */
     public static final int CORE_ODDS = 20000;
     public static volatile boolean pauseBuilding;
@@ -75,15 +75,15 @@ public final class Lattice {
         }
         // a slatted panel across some cells' faces: one block thick, a gap between every pair of slats
         int ph = (int) Math.floorMod((cx * 31L) ^ (cy * 17L) ^ (cz * 47L) ^ 0x5bd1e995L, 11L);
-        if (ph == 0 && lx == 8 && !ay && !az && (lz % 3) != 2) return LatticeBlocks.SLAT;
-        if (ph == 1 && lz == 8 && !ay && !ax && (ly % 3) != 2) return LatticeBlocks.SLAT;
-        if (ph == 2 && ly == 8 && !ax && !az && (lx % 3) != 2) return LatticeBlocks.SLAT;
+        if (ph == 0 && lx == 24 && !ay && !az && (lz % 3) != 2) return LatticeBlocks.SLAT;
+        if (ph == 1 && lz == 24 && !ay && !ax && (ly % 3) != 2) return LatticeBlocks.SLAT;
+        if (ph == 2 && ly == 24 && !ax && !az && (lx % 3) != 2) return LatticeBlocks.SLAT;
         // a numbered plate on the end of the odd beam
         return null;
     }
 
     private static boolean built(ServerLevel L, int cx, int cz) {
-        return L.getBlockState(new BlockPos(cx * 16, 80, cz * 16)).getBlock() != net.minecraft.world.level.block.Blocks.AIR;     // (0, 0, 0) of a cell is always a joint
+        return L.getBlockState(new BlockPos(cx * 16, 0, cz * 16)).getBlock() != net.minecraft.world.level.block.Blocks.AIR;     // the marker set when a chunk is built
     }
 
     /** Builds one 16 x 16 column of chunk (cx, cz), the full height. */
@@ -98,10 +98,11 @@ public final class Lattice {
                     p.set(x, y, z);
                     L.setBlock(p, b.defaultBlockState(), 2 | 16);
                 }
-        // a numbered plate on the top of a beam, now and then, at a joint's far end
+        L.setBlock(new BlockPos(cx * 16, 0, cz * 16), LatticeBlocks.GRAY.defaultBlockState(), 2 | 16);      // the marker
+        // a numbered plate on the top of a beam, now and then
         long h = net.lal.backrooms.collective.CollectiveBuilder.hash(L.getSeed(), cx, cz, 9090);
         if (Math.floorMod(h, 6L) == 0) {
-            int px = cx * 16 + 4 + (int) Math.floorMod(h >> 8, 8L), py = 16 * (2 + (int) Math.floorMod(h >> 16, 6L)) + THICK, pz = cz * 16 + 1;
+            int px = cx * 16 + 4 + (int) Math.floorMod(h >> 8, 8L), py = PERIOD * (1 + (int) Math.floorMod(h >> 16, 3L)) + THICK, pz = PERIOD * Math.floorDiv(cz * 16 + 8, PERIOD) + 6;
             if (blockAt(px, py - 1, pz) != null && blockAt(px, py, pz) == null) {
                 L.setBlock(new BlockPos(px, py, pz), LatticeBlocks.PLATE.defaultBlockState().setValue(LatticeBlocks.PlateBlock.NUMBER, (int) Math.floorMod(h >> 24, 10L)), 2 | 16);
             }
@@ -120,7 +121,7 @@ public final class Lattice {
     public static boolean enter(ServerPlayer p) {
         ServerLevel L = level(p.level().getServer());
         if (L == null) return false;
-        double x = 8.5, z = 1.5, y = 16 * 5 + THICK;
+        double x = 24.5, z = 6.5, y = PERIOD * 2 + THICK;
         ensureAround(L, x, z, 2);
         BackroomsDims.noteEntry(p);
         BackroomsDims.send(p, L, x, y, z, 0);

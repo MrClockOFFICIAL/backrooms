@@ -99,15 +99,15 @@ public class LatticeClientTest implements FabricClientGameTest {
             ctx.waitTicks(40);
             shot(ctx, "lattice_1");
             server.runCommand("gamemode spectator @p");
-            server.runCommand("execute in backrooms:lattice run tp @p 40 100 30 facing 20 90 10");
+            server.runCommand("execute in backrooms:lattice run tp @p 120 150 90 facing 60 110 30");
             ctx.waitTicks(60);
             try { sp.getConnection().waitForChunksRender(); } catch (AssertionError e) { ctx.waitTicks(100); }
             shot(ctx, "lattice_2");
-            server.runCommand("execute in backrooms:lattice run tp @p 8 88 8 facing 8 88 60");
+            server.runCommand("execute in backrooms:lattice run tp @p 24 120 24 facing 24 120 120");
             ctx.waitTicks(60);
             shot(ctx, "lattice_3");
             server.runCommand("gamemode survival @p");
-            server.runCommand("execute in backrooms:lattice run tp @p 8.5 83 1.5");
+            server.runCommand("execute in backrooms:lattice run tp @p 24.5 108 6.5");
             ctx.waitTicks(20);
             // ---- no way out for a survival player
             boolean[] t = server.computeOnServer(s -> {

@@ -36,8 +36,6 @@ def flat(col, edge=0.93):
     a = np.zeros((16, 16, 4), np.uint8)
     a[..., :3] = col
     a[..., 3] = 255
-    a[0, :, :3] = (np.array(col) * edge).astype(np.uint8)         # a faint seam on two edges so beams read as stacked blocks
-    a[:, 0, :3] = (np.array(col) * edge).astype(np.uint8)
     return Image.fromarray(a)
 
 
@@ -48,9 +46,6 @@ block("lattice_gray", "Lattice Beam (Gray)", flat((142, 144, 150), 0.88))
 slat = np.zeros((16, 16, 4), np.uint8)
 slat[..., :3] = (240, 240, 242)
 slat[..., 3] = 255
-for y in range(16):
-    if y % 4 in (1, 2):
-        slat[y, :, :3] = (212, 212, 216)
 block("lattice_slat", "Lattice Slat", Image.fromarray(slat))
 
 # numbered plates: a gray plate with a black digit, 0-9, picked by block state
