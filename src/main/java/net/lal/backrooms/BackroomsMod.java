@@ -529,6 +529,7 @@ public final class BackroomsMod implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.camp.Camps::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.pools.Poolrooms::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level1.Level1::tick);
+        net.lal.backrooms.vitals.Vitals.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.lights.Lights::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.collective.Collective::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.dreamworld.Dreamworld::tick);

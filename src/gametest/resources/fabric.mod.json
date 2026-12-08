@@ -15,6 +15,7 @@
       "net.lal.backrooms.test.MotionNightCreaturesClientTest",
       "net.lal.backrooms.test.LatticeClientTest",
       "net.lal.backrooms.test.MorePapersClientTest",
+      "net.lal.backrooms.test.VitalsClientTest",
       "net.lal.backrooms.test.MotionWeatherClientTest",
       "net.lal.backrooms.test.MotionMountainClientTest",
       "net.lal.backrooms.test.MotionFunHouseClientTest",
