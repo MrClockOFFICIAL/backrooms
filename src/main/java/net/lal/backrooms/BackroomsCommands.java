@@ -142,18 +142,24 @@ public final class BackroomsCommands {
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
         var go = Commands.literal("go").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-        for (String where : List.of("level0", "poolrooms", "deep_pools", "parking_lot", "fisher_mill", "potholes", "motion", "collective", "dreamworld", "lattice"))
+        for (String where : List.of("level0", "poolrooms", "deep_pools", "parking_lot", "fisher_mill", "potholes", "motion"))
             go.then(Commands.literal(where).executes(c -> go(c, where)));
-        for (int i = 0; i < net.lal.backrooms.dreamworld.DreamLayout.AREAS; i++) {
-            final int area = i;
-            go.then(Commands.literal("dream_" + net.lal.backrooms.dreamworld.DreamLayout.IDS[i]).executes(c -> {
-                if (!net.lal.backrooms.dreamworld.Dreamworld.sendToArea(c.getSource().getPlayerOrException(), area)) {
-                    c.getSource().sendFailure(Component.literal("This world has no Dreamworld."));
-                    return 0;
+        // Secret places are typed, never suggested: one word argument with no suggestions handles them.
+        go.then(Commands.argument("secret", StringArgumentType.word()).executes(c -> {
+            String where = StringArgumentType.getString(c, "secret");
+            if (where.equals("collective") || where.equals("dreamworld") || where.equals("lattice")) return go(c, where);
+            for (int i = 0; i < net.lal.backrooms.dreamworld.DreamLayout.AREAS; i++) {
+                if (where.equals("dream_" + net.lal.backrooms.dreamworld.DreamLayout.IDS[i])) {
+                    if (!net.lal.backrooms.dreamworld.Dreamworld.sendToArea(c.getSource().getPlayerOrException(), i)) {
+                        c.getSource().sendFailure(Component.literal("This world has no Dreamworld."));
+                        return 0;
+                    }
+                    return 1;
                 }
-                return 1;
-            }));
-        }
+            }
+            c.getSource().sendFailure(Component.literal("Unknown place: " + where));
+            return 0;
+        }));
         root.then(go);
         root.then(Commands.literal("kit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "a survival kit",
                 new ItemStack(SanityItems.ALMOND_WATER, 6), new ItemStack(SanityItems.CRACKERS, 6), new ItemStack(FisherMillItems.WALL_CHALK),

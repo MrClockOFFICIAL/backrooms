@@ -141,7 +141,7 @@ Common: levels are built **as you approach** (a cell or section at a time, deter
 
 * **Floors:** every new section is **12 floors**, 8 blocks floor to floor (`L0Config.FLOORS=12, PITCH=8`) **[CODE]**. Only the player's floor and one above and below are built, plus the next section near an edge. **[ANSWER 1 Dec: "Lots of floors…" 12 floors (Rec.)]** The user's wording was *"Several full floors everywhere… Make sure to optimize them. Make it so there's large rooms that span multiple levels, so theoretically you could fall down one, or build something large."*
 * **Sections:** 200×200 blocks on a fixed grid, always joining their neighbours; doorways at fixed positions on each edge so neighbours agree. A final pass guarantees every open space is reachable (passages are knocked through). One to two stairwells per floor, with a railing round the top. **[README]**
-* **Zones** by weight (`config/backrooms_level0.json`): offices **40**, large open rooms **20**, corridors **20**, atriums/multi-floor **1**, unusual **10** (**[CODE]** defaults). **[BRIEF 26 Nov: 40/20/20/10/10]**. ⚠️ The atrium weight in code is **1** (the user answered "About 10x rarer" [ANSWER 2 Dec, not Rec.: the recommendation was about 4x]); **the README table still says 10** (stale: Appendix B).
+* **Zones** by weight (`config/backrooms_level0.json`): offices **40**, large open rooms **20**, corridors **20**, atriums/multi-floor **1**, unusual **10** (**[CODE]** defaults). **[BRIEF 26 Nov: 40/20/20/10/10]**. ⚠️ The atrium weight in code is **1** (the user answered "About 10x rarer" [ANSWER 2 Dec, not Rec.: the recommendation was about 4x]); the README table was corrected to 1 on 8 Dec.
 * **Unusual** sub-weights: storage 30, furniture pile 15, sunken holes 15, colonnade 15, laboratory 15, **garage street 7** (`L0Config`). The user answered "1%-0.5%" for the garage street [ANSWER 1 Dec]; the README says about one zone in a hundred. ⚠️ whether code's weight 7 out of the unusual share really gives 0.5–1% was **not verified**.
 * **Zone size** 26–84 blocks, `repeatDamping` 0.5 (a kind next to the same kind is held back). Atriums are 2–6 floors tall, with balconies or none ("so you really can fall") **[ANSWER 1 Dec (Rec.)]**. Pitfalls drop to the floor below with the ceiling of that floor cut open [ANSWER 2 Dec (Rec.)].
 * **Older sections** (explored before Beta 1.0) keep the old one-floor "district" layout; new sections line up with them. The old generator (`BackroomsGenerator`) is still used for those and for the Generator blocks.
@@ -722,7 +722,7 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 * **The Wikidot references:** Motion's reference images are CC BY-SA; the user's fan-made uploads are only secondary references. Do not ship them in the jar.
 * **Sandbox limits:** no display (Xvfb with lavapipe software rendering), no audio, no outbound network beyond the git proxy. Tests are Fabric client gametests; a narrowed `src/gametest/resources/fabric.mod.json` is produced by `/tmp/claude-0/runtest.sh` during a run and **must never be committed**.
 
-### Appendix B. Stale or conflicting lines in `README.md` (not changed in this task)
+### Appendix B. Stale or conflicting lines in `README.md` (items 1-7, 9 and 11 fixed 8 Dec on the author's word; 8 and 10 still open)
 
 1. **Level 0 zone table:** atrium weight "10" (code 1).
 2. **Stockrooms:** "about one section in two has a stockroom district" vs the user's 1 in 10 and the code.
@@ -827,6 +827,8 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 * **Atrium weight:** README 10 → code 1 ("About 10x rarer" [ANSWER 2 Dec]).
 
 ## 14. Unresolved questions and unconfirmed ideas
+
+*(8 Dec answers: #7 HANDOFF.md stays off `main`; #8 tab-completion hidden and the README/version row reworded to "a secret level"; #14 README fixed. Lattice thirst kept as is. Still open: the rest.)*
 
 *(None of these is decided. Do not decide them silently; ask.)*
 
