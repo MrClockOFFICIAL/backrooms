@@ -244,6 +244,7 @@ public final class Level94 {
             else dawn(L);
         }
         wasNight = night;
+        Level94Trial.tick(L);
         if (now % 20 == 0 && d.hasCell(Level94Town.CASTLE_I, Level94Town.CASTLE_J)) castleGate(L, cc, night);
         if (!night) {
             if (nextTune < 0) nextTune = now + 200;
@@ -260,6 +261,18 @@ public final class Level94 {
         }
     }
 
+    /** The Animated King sits before his throne; one of him, always, once someone is near. */
+    private static void keepKing(ServerLevel L, int[] cc) {
+        BlockPos at = new BlockPos(cc[0], Level94Town.GROUND + Level94Town.CONE_H, cc[1] - 2);
+        if (!L.isLoaded(at) || L.getNearestPlayer(at.getX(), at.getY(), at.getZ(), 40, false) == null) return;
+        if (!L.getEntitiesOfClass(KingEntity.class, new net.minecraft.world.phys.AABB(at).inflate(12)).isEmpty()) return;
+        KingEntity k = Level94Entities.KING.create(L, EntitySpawnReason.NATURAL);
+        if (k == null) return;
+        k.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        k.setYRot(0);
+        L.addFreshEntity(k);
+    }
+
     /** The castle's gate: iron bars across the way in by day, open at night; two Robo-Men keep it by day and stand down at night. */
     private static void castleGate(ServerLevel L, int[] cc, boolean night) {
         int gx = cc[0] + 3, gz = cc[1] + Level94Town.CONE_R - 2;
@@ -271,6 +284,7 @@ public final class Level94 {
             net.minecraft.world.level.block.state.BlockState cur = L.getBlockState(q);
             if (night ? cur.is(Blocks.IRON_BARS) : cur.isAir()) L.setBlock(q, want, 3);
         }
+        keepKing(L, cc);
         BlockPos post = new BlockPos(gx, Level94Town.GROUND, gz + 5);
         if (L.getNearestPlayer(post.getX(), post.getY(), post.getZ(), 64, false) == null) return;
         List<RoboManEntity> guards = L.getEntitiesOfClass(RoboManEntity.class, new net.minecraft.world.phys.AABB(post).inflate(24));

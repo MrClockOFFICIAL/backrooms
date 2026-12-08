@@ -100,7 +100,10 @@ VARIANTS = [
     {"head": (232, 222, 200), "face": face_grinner, "body": (28, 26, 26), "limb": (28, 26, 26), "hat": (24, 22, 22), "shoe": (70, 50, 38)},
     {"head": (186, 158, 112), "face": face_sack, "body": (150, 124, 88), "limb": (60, 52, 44), "hat": (96, 70, 48), "shoe": (40, 34, 30)},
     {"head": (24, 22, 22), "face": face_ink, "body": (80, 78, 76), "limb": (24, 22, 22), "hat": (40, 38, 38), "shoe": (24, 22, 22)},
+    # the Animated King (Motion's castle): a pale, kindly grin, a gold crown, a purple robe
+    {"head": (236, 224, 196), "face": face_grinner, "body": (104, 44, 120), "limb": (226, 214, 190), "hat": (222, 178, 44), "shoe": (150, 40, 40)},
 ]
+NAMES = ["animation_0", "animation_1", "animation_2", "animated_king"]
 
 for i, v in enumerate(VARIANTS):
     rng = np.random.default_rng(940 + i)
@@ -126,7 +129,7 @@ for i, v in enumerate(VARIANTS):
     cube(img, 8, 46, 2, 4, 2, v["limb"], rng)
     cube(img, 16, 46, 4, 2, 6, v["shoe"], rng)                              # big round shoes
     img = sepia(img, rng)
-    Image.fromarray(img.astype(np.uint8)).save(R + f"textures/entity/animation_{i}.png")
+    Image.fromarray(img.astype(np.uint8)).save(R + f"textures/entity/{NAMES[i]}.png")
 
 # film grain (tiles), and a vignette, for Level 94's old-film look
 rng = np.random.default_rng(94)
