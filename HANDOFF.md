@@ -769,6 +769,8 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 * **[ANSWER 8 Dec]** The transparent mountain **keeps the 3 Dec choice**: invisible from afar, fades in as glass within about 30 blocks (the new prompt's "visible from considerable distances" applies to the castle, not the glass).
 * **Not yet answered:** the 3 Dec "ten or eleven smaller ideas" count, and whether the other smaller ideas (bell, grate, house-number door...) are still wanted now that the start date is cancelled (they stay planned, unscheduled).
 
+* **[BRIEF + ANSWERS 8 Dec] 🔒 The Lattice (the "4th dimension"):** specified, **not started, on hold until the Dreamworld exists.** Full brief and decisions in `docs/plans/the-lattice.md` (strict per-player route Portal > Collective > Level 0 > Fisher Mill > Potholes > Collective > Level 0 > Motion > Dreamworld; 1 in 5000 per Dreamworld section a floating black glowing block; no escape; death respawns inside; block visible only to qualifying players; walkable beams; one ten-page rare note; "hollow wind"). The **Dreamworld** (8 areas, entered by a pit in Motion) is likewise only a prompt: not approved, not built. A Motion plan (8 Dec) is awaiting the author's go-ahead.
+
 ### Appendix A. Supersession chains (what changed, in order)
 
 * **Momo's frequency:** Indev: every ~3–4 min → Alpha 1.10 made it 15–20 min after each encounter → 1.10.01 back to 5–7 → 1.10.02 "a little more often" (~4 min backrooms, ~3 min mill) → **1.15.02 four times rarer in Level 0** (~15 min) [ANSWER 25 Nov]. Mill unchanged.
