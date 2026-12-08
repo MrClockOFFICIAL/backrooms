@@ -37,6 +37,8 @@ import net.minecraft.world.level.storage.ValueOutput;
  */
 public class AnimationEntity extends Monster {
     public static final int VARIANTS = 3;
+    /** Textures: the three Animations, then the Animated King's (variant 3, never spawned as a wanderer). */
+    public static final int TEXTURES = 4;
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(AnimationEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_CHASING = SynchedEntityData.defineId(AnimationEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_FROZEN = SynchedEntityData.defineId(AnimationEntity.class, EntityDataSerializers.BOOLEAN);
@@ -71,7 +73,7 @@ public class AnimationEntity extends Monster {
     }
 
     public void setVariant(int v) {
-        entityData.set(DATA_VARIANT, Math.floorMod(v, VARIANTS));
+        entityData.set(DATA_VARIANT, Math.floorMod(v, TEXTURES));
     }
 
     /** The Tin Whistle: stuck on one frame for a while, not moving, not chasing. */

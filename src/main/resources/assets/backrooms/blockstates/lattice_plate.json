@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "number=0": {
+   "model": "backrooms:block/lattice_plate_0"
+  },
+  "number=1": {
+   "model": "backrooms:block/lattice_plate_1"
+  },
+  "number=2": {
+   "model": "backrooms:block/lattice_plate_2"
+  },
+  "number=3": {
+   "model": "backrooms:block/lattice_plate_3"
+  },
+  "number=4": {
+   "model": "backrooms:block/lattice_plate_4"
+  },
+  "number=5": {
+   "model": "backrooms:block/lattice_plate_5"
+  },
+  "number=6": {
+   "model": "backrooms:block/lattice_plate_6"
+  },
+  "number=7": {
+   "model": "backrooms:block/lattice_plate_7"
+  },
+  "number=8": {
+   "model": "backrooms:block/lattice_plate_8"
+  },
+  "number=9": {
+   "model": "backrooms:block/lattice_plate_9"
+  }
+ }
+}

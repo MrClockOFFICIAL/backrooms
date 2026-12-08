@@ -7,10 +7,10 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
 public class AnimationRenderer extends MobRenderer<AnimationEntity, AnimationRenderState, AnimationModel> {
-    private static final Identifier[] TEX = new Identifier[AnimationEntity.VARIANTS];
+    private static final Identifier[] TEX = new Identifier[AnimationEntity.TEXTURES];
 
     static {
-        for (int i = 0; i < TEX.length; i++) TEX[i] = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/animation_" + i + ".png");
+        for (int i = 0; i < TEX.length; i++) TEX[i] = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/" + (i == 3 ? "animated_king" : "animation_" + i) + ".png");
     }
 
     public AnimationRenderer(EntityRendererProvider.Context ctx) {

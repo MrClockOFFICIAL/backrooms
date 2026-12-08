@@ -9,7 +9,7 @@
  "key": {
   "A": "minecraft:amethyst_shard",
   "R": "minecraft:redstone",
-  "X": "backrooms:anomalous_alloy"
+  "X": "minecraft:amethyst_block"
  },
  "result": {
   "id": "backrooms:rdd_core_1",

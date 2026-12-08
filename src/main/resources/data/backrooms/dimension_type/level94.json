@@ -21,7 +21,7 @@
     "minecraft:visual/sky_color": "#86b6e8"
   },
   "coordinate_scale": 1.0,
-  "default_clock": "minecraft:overworld",
+  "default_clock": "backrooms:motion",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
   "has_skylight": true,
@@ -31,5 +31,7 @@
   "min_y": 0,
   "monster_spawn_block_light_limit": 0,
   "monster_spawn_light_level": 0,
-  "timelines": "#minecraft:in_overworld"
+  "timelines": [
+    "backrooms:motion_day"
+  ]
 }

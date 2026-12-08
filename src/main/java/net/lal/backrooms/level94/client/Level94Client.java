@@ -28,6 +28,11 @@ public final class Level94Client {
     public static void init() {
         ModelLayerRegistry.registerModelLayer(AnimationModel.LAYER, AnimationModel::createLayer);
         EntityRendererRegistry.register(Level94Entities.ANIMATION, AnimationRenderer::new);
+        EntityRendererRegistry.register(Level94Entities.KING, AnimationRenderer::new);
+        ModelLayerRegistry.registerModelLayer(DeathmothModel.LAYER, DeathmothModel::createLayer);
+        EntityRendererRegistry.register(Level94Entities.DEATHMOTH, DeathmothRenderer::new);
+        ModelLayerRegistry.registerModelLayer(RoboManModel.LAYER, RoboManModel::createLayer);
+        EntityRendererRegistry.register(Level94Entities.ROBO_MAN, RoboManRenderer::new);
         HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level94_film"), Level94Client::film);
     }
 

@@ -46,6 +46,8 @@ public final class Level94Town {
     public static final int CASTLE_I = 0, CASTLE_J = -1;
     /** The castle's cone: radius at the bottom and the top, and its height. */
     public static final int CONE_R = 34, CONE_TOP_R = 12, CONE_H = 58;
+    /** The cell with the terraced pit down to the Dreamworld, out on the hills, and how wide it is at the rim. */
+    public static final int PIT_I = 2, PIT_J = 1, PIT_R = 46, PIT_TUBE = 5;
     private static final int FLAGS = Block.UPDATE_CLIENTS;
     private static final int K_HILL = 0, K_CASTLE = 2;
 
@@ -404,9 +406,55 @@ public final class Level94Town {
         int k = kind(i, j);
         if (i == 0 && j == 0) plaza();
         if (k == K_CASTLE) castle(castleX(), GROUND - 1, castleZ());
-        else hilltop(i, j);
+        else if (!(i == PIT_I && j == PIT_J)) hilltop(i, j);                 // nothing on the hill with the crater in it
+        if (nearPit(i, j)) pit(i, j);
         riverside(i, j);
         roadside(i, j);
+    }
+
+    /** The castle's middle (x, z). */
+    public int[] castleCenter() {
+        return new int[]{castleX(), castleZ()};
+    }
+
+    /** Where the pit is: the middle of its hill (x, z). */
+    public int[] pitCenter() {
+        return new int[]{(int) Math.round(hillX(PIT_I, PIT_J)), (int) Math.round(hillZ(PIT_I, PIT_J))};
+    }
+
+    /** How far a crater's wall has dropped, this far from the middle: shallow at the rim, steepening to the shaft. */
+    private static int pitDepth(double d) {
+        if (d <= PIT_TUBE) return 400;
+        if (d >= PIT_R) return 0;
+        return (int) Math.round(66 * Math.pow(1 - (d - PIT_TUBE) / (PIT_R - PIT_TUBE), 2.4));
+    }
+
+    /** Is any of this cell within reach of the pit? */
+    private boolean nearPit(int i, int j) {
+        int[] c = pitCenter();
+        return c[0] + PIT_R >= i * CELL && c[0] - PIT_R < (i + 1) * CELL && c[1] + PIT_R >= j * CELL && c[1] - PIT_R < (j + 1) * CELL;
+    }
+
+    /**
+     * A huge round crater in the hills: a wide bowl of one-block rings that steepens into a narrow shaft going all the way down.
+     * Fall in and you land in the Dreamworld. Each cell carves only its own part of it (the pit is wider than one cell).
+     */
+    private void pit(int i, int j) {
+        int[] c = pitCenter();
+        int x0 = Math.max(c[0] - PIT_R, i * CELL), x1 = Math.min(c[0] + PIT_R, (i + 1) * CELL - 1);
+        int z0 = Math.max(c[1] - PIT_R, j * CELL), z1 = Math.min(c[1] + PIT_R, (j + 1) * CELL - 1);
+        for (int x = x0; x <= x1; x++)
+            for (int z = z0; z <= z1; z++) {
+                double d = Math.hypot(x - c[0], z - c[1]);
+                if (d >= PIT_R) continue;
+                int top = surfaceY(x, z);
+                int depth = pitDepth(d);
+                int floor = depth >= 400 ? 1 : Math.max(1, top - depth);
+                if (depth >= 400) { for (int y = floor; y <= top + 40; y++) set(x, y, z, Blocks.AIR.defaultBlockState()); continue; }
+                for (int y = floor + 1; y <= top + 40; y++) set(x, y, z, Blocks.AIR.defaultBlockState());
+                int lowest = d <= PIT_TUBE + 2 ? 1 : Math.max(1, floor - 6);          // what shows of a wall is grass, all the way down
+                for (int y = lowest; y <= floor; y++) set(x, y, z, grass(((y / 3) & 1) == 0));
+            }
     }
 
     /** The corner of this cell, the roads along its west and north edges, and the verges beside them. */
@@ -942,7 +990,7 @@ public final class Level94Town {
                 for (int dz = -ir; dz <= ir; dz++) {
                     double d = Math.hypot(dx, dz);
                     if (k == CONE_H && d <= rad) set(cx + dx, y, cz + dz, GRASS.defaultBlockState());
-                    else if (d <= rad && d > rad - 1.8) set(cx + dx, y, cz + dz, MIRROR.defaultBlockState());
+                    else if (d <= rad && d > rad - 1.8) set(cx + dx, y, cz + dz, MOUNTAIN.defaultBlockState());
                 }
         }
         int top = base + CONE_H, y = top + 1;
@@ -979,12 +1027,13 @@ public final class Level94Town {
                 if (Math.floorMod(a, 2) == 0) set(cx + side[0], y + 7, cz + side[1], CASTLE_WALL.defaultBlockState());
             }
         castleRooms(cx, y, cz);
+        new Level94FunHouse(level, cx, cz).build();
         // the way up: a door in the cone's foot, on the south (the plaza's) side; a shaft with a rope ladder in the middle
         int sx = cx + 3, sz = cz + 3;
         for (int dz = CONE_R + 1; dz >= 3; dz--)
             for (int dy = 0; dy <= 2; dy++) {
                 int z = cz + dz;
-                if (level.getBlockState(new BlockPos(sx, GROUND + dy, z)).is(MIRROR)) set(sx, GROUND + dy, z, Blocks.AIR.defaultBlockState());
+                if (level.getBlockState(new BlockPos(sx, GROUND + dy, z)).is(MOUNTAIN)) set(sx, GROUND + dy, z, Blocks.AIR.defaultBlockState());
             }
         for (int dx = -2; dx <= 2; dx++) set(sx + dx, GROUND + 3, cz + CONE_R - 1, TRIM.defaultBlockState());
         for (int z = cz + CONE_R + 1; z <= cz + CONE_R + 5; z++) set(sx, GROUND - 1, z, PATH.defaultBlockState());
@@ -999,10 +1048,6 @@ public final class Level94Town {
             set(sx, yy, sz, ROPE_LADDER.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
         }
         set(sx, y + 1, sz, ROPE_LADDER.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
-        for (int[] l : new int[][]{{0, 20}, {-12, 10}, {12, 10}, {0, -6}})
-            set(cx + l[0], GROUND + 6, cz + l[1], LANTERN.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
-        for (int[] l : new int[][]{{0, 20}, {-12, 10}, {12, 10}, {0, -6}})
-            for (int yy = GROUND + 7; yy < GROUND + 10; yy++) set(cx + l[0], yy, cz + l[1], POST.defaultBlockState());
     }
 
     /**

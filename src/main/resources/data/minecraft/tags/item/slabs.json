@@ -1,8 +1,9 @@
 {
-  "replace": false,
-  "values": [
-    "backrooms:level0_carpet_slab",
-    "backrooms:pool_tile_slab",
-    "backrooms:dark_pool_tile_slab"
-  ]
+ "replace": false,
+ "values": [
+  "backrooms:level0_carpet_slab",
+  "backrooms:pool_tile_slab",
+  "backrooms:dark_pool_tile_slab",
+  "backrooms:dream_wood_slab"
+ ]
 }

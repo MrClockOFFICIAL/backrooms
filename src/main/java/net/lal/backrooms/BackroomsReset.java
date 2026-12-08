@@ -66,6 +66,7 @@ public final class BackroomsReset {
         // what each part keeps in memory
         Level0Dimension.clear();
         net.lal.backrooms.level94.Level94.clear();
+        net.lal.backrooms.lattice.Lattice.clear();
         net.lal.backrooms.level1.Level1.clear();
         net.lal.backrooms.pools.Poolrooms.clear();
         net.lal.backrooms.potholes.PotholesBuilder.clear();

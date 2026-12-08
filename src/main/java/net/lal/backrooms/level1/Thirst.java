@@ -15,7 +15,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Thirst, in Level 1: 100 when you arrive, and the heat takes it. About a point every 12 seconds in
+ * Thirst: in Level 1 it is 100 when you arrive, and the heat takes it. About a point every 12 seconds in
  * the ordinary 27 degrees, twice as fast in the fog, three times in a heat spike (and both, in both).
  * Almond Water gives back 40, Almond Milk 30, a bottle of puddle water 25 (and Hydrolitis). At 0 you
  * slow down, then it starts to hurt: a point of damage every 5 seconds until you drink. Out of Level 1
@@ -26,11 +26,15 @@ public final class Thirst {
     /** Lost per second in the ordinary heat. */
     public static final float BASE = 1 / 12f;
     public static final AttachmentType<Float> THIRST = AttachmentRegistry.create(
-            Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "thirst"), b -> b.persistent(Codec.FLOAT).initializer(() -> MAX));
+            Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "thirst"), b -> b.persistent(Codec.FLOAT).initializer(() -> MAX)
+                    .syncWith(net.minecraft.network.codec.ByteBufCodecs.FLOAT, net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.targetOnly()));
     /** Test hook: thirst stands still. */
     public static volatile boolean paused;
 
     private Thirst() {}
+
+    /** Loads the class (and so registers the attachment) at start-up, before anyone joins: it is synced to the player's client. */
+    public static void init() {}
 
     public static float get(Player p) {
         Float v = p.getAttached(THIRST);
@@ -58,11 +62,17 @@ public final class Thirst {
         if (inLevel1) Level1Items.fanSecond(L, p);
         if (paused || p.isCreative() || p.isSpectator() || !p.isAlive()) return;
         float before = get(p);
-        if (!inLevel1) {
-            if (before < MAX) set(p, before + 0.5f);
-            return;
+        float now;
+        if (inLevel1) {
+            now = Mth.clamp(before - rate(temperature, fog) * (Level1Items.fanning(p) ? 0.5f : 1f), 0, MAX);
+        } else {
+            double sec = net.lal.backrooms.vitals.Vitals.secondsPerPoint(p.level().dimension());     // the other levels: a rate of their own
+            if (sec <= 0) {
+                if (before < MAX) set(p, before + 0.5f);
+                return;
+            }
+            now = Mth.clamp(before - (float) (1 / sec), 0, MAX);
         }
-        float now = Mth.clamp(before - rate(temperature, fog) * (Level1Items.fanning(p) ? 0.5f : 1f), 0, MAX);
         set(p, now);
         if (before >= 25 && now < 25) p.sendOverlayMessage(Component.literal("Your mouth's dry. You need something to drink."));
         if (before > 0 && now <= 0) p.sendOverlayMessage(Component.literal("Parched. Your head's pounding, your legs are heavy. Drink something."));

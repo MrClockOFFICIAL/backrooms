@@ -22,7 +22,7 @@ public final class Lore {
 
     /** Where each kind of paper turns up. */
     public static final String LEVEL0 = "level0", MILL = "fisher_mill", POTHOLES = "potholes", LEVEL1 = "level1", POOLS = "poolrooms",
-            MOTION = "motion", COLLECTIVE = "collective", CAMP = "camp";
+            MOTION = "motion", COLLECTIVE = "collective", CAMP = "camp", DREAM = "dreamworld";
 
     /** A paper: where it turns up, its title, its pages, and the story it's part of (or null). */
     record Entry(String place, String title, String[] pages, String series) {
@@ -207,6 +207,14 @@ public final class Lore {
 
     public static int count() {
         return ENTRIES.size();
+    }
+
+    /** Always a paper about this place (for something that holds exactly one: a sheet lying on the ground). */
+    public static void pick(String place, RandomSource r, List<ItemStack> out) {
+        List<Integer> pool = BY_PLACE.get(place);
+        if (pool == null || pool.isEmpty()) return;
+        out.add(Rdd.document(pool.get(r.nextInt(pool.size()))));
+        found++;
     }
 
     /** Now and then, a paper about this place among what a container holds. */

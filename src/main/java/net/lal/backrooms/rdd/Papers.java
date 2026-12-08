@@ -86,7 +86,7 @@ public final class Papers {
             case Lore.LEVEL1 -> "The Parking Lot";
             case Lore.POOLS -> "The Poolrooms";
             case Lore.MOTION -> "Motion";
-            case Lore.COLLECTIVE -> "???";
+            case Lore.COLLECTIVE, Lore.DREAM -> "???";
             case Lore.CAMP -> "Camps";
             default -> place;
         };

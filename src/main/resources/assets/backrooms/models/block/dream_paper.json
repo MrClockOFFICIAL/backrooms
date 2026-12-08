@@ -1,0 +1,76 @@
+{
+ "textures": {
+  "particle": "backrooms:block/dream_paper",
+  "p": "backrooms:block/dream_paper"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    2
+   ],
+   "to": [
+    13,
+    0.4,
+    14
+   ],
+   "faces": {
+    "up": {
+     "texture": "#p",
+     "uv": [
+      3,
+      2,
+      13,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#p",
+     "uv": [
+      3,
+      2,
+      13,
+      14
+     ]
+    },
+    "north": {
+     "texture": "#p",
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "south": {
+     "texture": "#p",
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#p",
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "west": {
+     "texture": "#p",
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

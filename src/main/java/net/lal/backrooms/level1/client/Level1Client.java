@@ -34,7 +34,6 @@ public final class Level1Client {
             lastAt = System.currentTimeMillis();
         });
         HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1_air"), Level1Client::air);
-        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1_thirst"), Level1Client::meters);
         ClientTickEvents.END_CLIENT_TICK.register(Level1Client::tick);
         SiteAudio.init();
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(WorkerRenderer.LAYER, WorkerRenderer::createLayer);
@@ -96,19 +95,5 @@ public final class Level1Client {
                 g.fill(0, H - i - 2, W, H - i, c);
             }
         }
-    }
-
-    private static void meters(GuiGraphicsExtractor g, DeltaTracker delta) {
-        Minecraft mc = Minecraft.getInstance();
-        LocalPlayer p = mc.player;
-        if (p == null || p.isCreative() || p.isSpectator() || !here()) return;
-        float v = Mth.clamp(thirstShown, 0, 100) / 100f;
-        int w = 82, h = 5, x = 6, y = g.guiHeight() - 40;
-        int col = v < 0.25f ? 0xFFd05040 : 0xFF3c8ce0;
-        g.text(mc.font, "THIRST", x, y - 10, 0xFF000000 | (v < 0.25f ? 0xe05050 : 0xb8d0e8), true);
-        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xC0101010);
-        g.fill(x, y, x + Math.round(w * v), y + h, col);
-        g.fill(x, y, x + Math.round(w * v), y + 1, 0x40FFFFFF);
-        g.text(mc.font, Integer.toString(Math.round(thirstShown)), x + w + 5, y - 2, 0xFFb8d0e8, true);
     }
 }

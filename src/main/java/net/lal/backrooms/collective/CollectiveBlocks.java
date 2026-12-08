@@ -80,6 +80,10 @@ public final class CollectiveBlocks {
     public static final Block BENCH = register("col_bench", p -> new DecorBlock(p, 1, 0, 4, 15, 9, 12), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
     public static final Block RADIATOR = register("col_radiator", p -> new DecorBlock(p, 1, 2, 12, 15, 12, 16), indestructible(MapColor.SNOW, SoundType.METAL).noOcclusion());
     public static final Block PLANT = register("col_potted_tree", p -> new DecorBlock.Ghost(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.PLANT, SoundType.GRASS).noOcclusion());
+    /** The middle of the three-block Christmas tree (above {@link #PLANT}, below {@link #PLANT_TOP}). */
+    public static final Block PLANT_MID = register("col_potted_tree_mid", p -> new DecorBlock.Ghost(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.PLANT, SoundType.GRASS).noOcclusion());
+    /** The top of the three-block Christmas tree (placed above {@link #PLANT_MID}, or above {@link #PLANT} in an older world's two-block tree). */
+    public static final Block PLANT_TOP = register("col_potted_tree_top", p -> new DecorBlock.Ghost(p, 3, 0, 3, 13, 16, 13), indestructible(MapColor.PLANT, SoundType.GRASS).noOcclusion());
     public static final Block DEBRIS = register("col_debris", p -> new DecorBlock.Ghost(p, 0, 0, 0, 16, 2, 16), stone().noOcclusion().replaceable());
     public static final Block PUDDLE = register("col_puddle", p -> new DecorBlock.Ghost(p, 0, 0, 0, 16, 0.5, 16), indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().replaceable());
     /**
@@ -119,13 +123,14 @@ public final class CollectiveBlocks {
     public static final Block SHAFT = register("col_shaft", Shaft::new, stone().noOcclusion().lightLevel(s -> 2));
     /** The way out: the steel door at the top of a stairwell up to Level 0. */
     public static final Block EXIT_DOOR = register("col_exit_door", Exit::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 4));
+    public static final Block EXIT_DOOR_TOP = register("col_exit_door_top", Exit::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 4));
     /** The endless stair: stepping on its top landing puts you back on the identical landing at its foot. */
     public static final Block LOOP = register("col_stair_loop", Loop::new, stone().noOcclusion().noCollision().replaceable());
 
     public static final List<Block> ALL = List.of(CONCRETE, CONCRETE_BOARD, CONCRETE_STAINED, CONCRETE_CRACKED, CONCRETE_DAMP, CONCRETE_DARK, FLOOR, FLOOR_SLABS, STAIRS, ROCK,
             TILE, CHECKER, PLASTER, PLASTER_DARK, YELLOW_PLASTER, CEILING_TILE, WINDOW, BULB, FLUORESCENT, EMERGENCY_LIGHT, SKYLIGHT, WIRE, STEEL_DOOR, STEEL_DOOR_TOP,
-            DARK_DOOR, BARRIER, PANEL, VENT, DRAIN, HATCH, RAILING, BENCH, RADIATOR, PLANT, DEBRIS, PUDDLE, TIMBER_POST, CABLE_RUN, COT, MAP_BOARD, SIGN, SURVEY_NOTE,
-            SHAFT, EXIT_DOOR);
+            DARK_DOOR, BARRIER, PANEL, VENT, DRAIN, HATCH, RAILING, BENCH, RADIATOR, PLANT, PLANT_MID, PLANT_TOP, DEBRIS, PUDDLE, TIMBER_POST, CABLE_RUN, COT, MAP_BOARD, SIGN, SURVEY_NOTE,
+            SHAFT, EXIT_DOOR, EXIT_DOOR_TOP);
 
     /** A bulb on its wire: a failing one goes out (and comes back) now and then. */
     public static class Bulb extends Block {
@@ -250,9 +255,15 @@ public final class CollectiveBlocks {
         }
     }
 
-    public static class Exit extends DecorBlock {
+    /** A door out is two blocks tall and has no collision: walk into it (or use it) and you are out. */
+    public static class Exit extends DecorBlock.Ghost {
         public Exit(BlockBehaviour.Properties p) {
             super(p, 0, 0, 13, 16, 16, 16);
+        }
+
+        @Override
+        protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier fx, boolean b) {
+            if (entity instanceof ServerPlayer sp && !sp.isSpectator()) Collective.leave(sp);
         }
 
         @Override

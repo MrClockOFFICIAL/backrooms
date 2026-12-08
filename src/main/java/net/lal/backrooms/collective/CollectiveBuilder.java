@@ -722,7 +722,11 @@ public final class CollectiveBuilder {
                     case PILLAR_HALL -> { if (u < 0.006) extra(wx, y, wz, s(CollectiveBlocks.DEBRIS)); }
                     case INSTITUTION -> {
                         if (u < 0.008) extra(wx, y, wz, s(CollectiveBlocks.BARRIER).setValue(HorizontalDirectionalBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(rs(r))));
-                        else if (u < 0.0105 && wallBeside(p, x, z) != null) extra(wx, y, wz, s(CollectiveBlocks.PLANT));
+                        else if (u < 0.0105 && wallBeside(p, x, z) != null && p.h[x][z] >= 4) {          // a three-block fir, so it needs the head room
+                            extra(wx, y, wz, s(CollectiveBlocks.PLANT));
+                            extra(wx, y + 1, wz, s(CollectiveBlocks.PLANT_MID));
+                            extra(wx, y + 2, wz, s(CollectiveBlocks.PLANT_TOP));
+                        }
                     }
                     case WARD -> {
                         Direction wall = wallBeside(p, x, z);
@@ -871,7 +875,9 @@ public final class CollectiveBuilder {
                 }
         if (exit) {
             extra(gx + x0 + 1, top, gz + tz + 1, s(CollectiveBlocks.EXIT_DOOR).setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
-            extra(gx + x0 + 1, top + 2, gz + tz, s(CollectiveBlocks.EMERGENCY_LIGHT).setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+            extra(gx + x0 + 1, top + 1, gz + tz + 1, s(CollectiveBlocks.EXIT_DOOR_TOP).setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+            // mounted on the wall above the door (the door's own wall, to the south), only where there is one
+            if (closed) extra(gx + x0 + 1, top + 2, gz + tz, s(CollectiveBlocks.EMERGENCY_LIGHT).setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         }
         if (loop) for (int x = x0; x <= x0 + 2; x++) extra(gx + x, top, gz + tz, s(CollectiveBlocks.LOOP));
     }
@@ -1016,7 +1022,12 @@ public final class CollectiveBuilder {
                             set(wx, top + 1, wz, s(CollectiveBlocks.FLUORESCENT).setValue(CollectiveBlocks.FAILING, failing || r.nextInt(12) == 0)); }
                         case WARD -> { if (Math.floorMod(wx, 8) == 4 && Math.floorMod(wz, 8) == 4) bulb(wx, top, wz, false); }
                         case PILLAR_HALL -> { if (Math.floorMod(wz, 10) == 6 && Math.floorMod(wx, 3) == 0) set(wx, top + 1, wz, s(CollectiveBlocks.SKYLIGHT)); }
-                        case CISTERN -> { if (Math.floorMod(wx, 14) == 7 && Math.floorMod(wz, 14) == 3) extra(wx, MAIN + 4, wz, s(CollectiveBlocks.EMERGENCY_LIGHT)); }
+                        case CISTERN -> {
+                            // a red lamp fixed to a wall (never hanging in the open): on the block beside it, facing away from it
+                            Direction wall = wallBeside(main, x, z);
+                            if (wall != null && h >= 3 && Math.floorMod(wx * 7 + wz * 13, 17) == 0)
+                                extra(wx, top - 1, wz, s(CollectiveBlocks.EMERGENCY_LIGHT).setValue(HorizontalDirectionalBlock.FACING, wall.getOpposite()));
+                        }
                         case MINE -> { if (Math.floorMod(wx * 3 + wz, 41) == 0) bulb(wx, top, wz, failing); }
                         case VOID -> { if (Math.floorMod(wx, 11) == 0 && Math.floorMod(wz, 11) == 0) set(wx, MAIN + 3, wz, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 9)); }
                     }

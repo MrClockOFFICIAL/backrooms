@@ -258,6 +258,56 @@ tex("l94_castle_roof", lambda rng: (lambda a: a)(stone((178, 52, 46), 6)(rng)), 
 cube("l94_castle_roof", "Castle Roof", tex_all="l94_castle_roof")
 
 
+# the King's trial (nightmare rooms) and the castle gate
+def trial_wall(rng):
+    y, x = grid(P)
+    a = stone((88, 92, 84), 8)(rng)
+    a[(x * 7 + y * 3) % 23 == 0, :3] *= 0.7                   # damp streaks
+    a[:, :, :3] *= 0.9 + 0.1 * np.sin(y / 5.0)[..., None]
+    return a
+
+
+def trial_tile(light):
+    def d(rng):
+        a = fill((236, 232, 222) if light else (26, 24, 26), P)
+        a[..., :3] += grain(rng, 14, P)
+        y, x = grid(P)
+        a[(y % P == 0) | (x % P == 0), :3] *= 0.8
+        return crafted(a, rng, 0.12)
+    return d
+
+
+def trial_floor(rng):
+    a = fill((22, 20, 24), P)
+    a[..., :3] += grain(rng, 10, P)
+    return crafted(a, rng, 0.1)
+
+
+def trial_pillar(rng):
+    a = fill((48, 46, 54), P)
+    a[..., :3] += grain(rng, 14, P)
+    y, x = grid(P)
+    a[(y % 8) == 0, :3] *= 0.7
+    return crafted(a, rng, 0.14)
+
+
+def gate_bars(rng):
+    """Iron bars: black-iron uprights and two cross-bars, the gaps see-through."""
+    y, x = grid(P)
+    a = np.zeros((P, P, 4))
+    bar = ((x % 4) < 2) | (y < 2) | (y >= P - 2) | (((y - P // 3) % (P // 3)) < 2)
+    a[bar] = (46, 46, 52, 255)
+    a[bar, :3] += grain(rng, 18, P)[bar]
+    return a
+
+
+for nm, ttl, fn, sd in (("l94_trial_wall", "Trial Wall", trial_wall, 70), ("l94_trial_white", "Trial Tile (White)", trial_tile(True), 71),
+                        ("l94_trial_black", "Trial Tile (Black)", trial_tile(False), 72), ("l94_trial_floor", "Trial Floor", trial_floor, 73),
+                        ("l94_trial_pillar", "Trial Pillar", trial_pillar, 74), ("l94_gate_bars", "Castle Gate", gate_bars, 75)):
+    tex(nm, fn, sd)
+    cube(nm, ttl, tex_all=nm)
+
+
 def mirror(rng):
     y, x = grid(P)
     t = y / P
@@ -275,6 +325,71 @@ def mirror(rng):
 
 tex("l94_mirror", mirror, 54)
 cube("l94_mirror", "Mirrored Panel", tex_all="l94_mirror")
+
+
+def foam(col):
+    """Soft play-centre foam: a bright colour, stitched in squares, a little worn."""
+    def d(rng):
+        y, x = grid(P)
+        a = fill(col, P)
+        a[..., :3] += grain(rng, 8, P)
+        seam = (x % 16 == 0) | (y % 16 == 0)
+        a[seam, :3] *= 0.78
+        stitch = ((x % 16 == 1) | (y % 16 == 1)) & ((x + y) % 3 == 0)
+        a[stitch, :3] = a[stitch, :3] * 0.7 + 70
+        crafted(a, rng, 0.14)
+        return a
+    return d
+
+
+for nm, col, sd in (("red", (214, 60, 52), 70), ("blue", (60, 112, 214), 71), ("yellow", (240, 200, 60), 72), ("green", (70, 176, 90), 73)):
+    tex(f"l94_foam_{nm}", foam(col), sd)
+    cube(f"l94_foam_{nm}", f"{nm.title()} Foam", tex_all=f"l94_foam_{nm}")
+
+
+def ball_pit(rng):
+    a = fill((40, 40, 56), P)
+    cols = [(224, 64, 56), (60, 120, 224), (246, 206, 60), (70, 184, 96), (236, 120, 196)]
+    for _ in range(26):
+        cx, cy, r = rng.integers(0, P), rng.integers(0, P), rng.integers(3, 5)
+        c = cols[rng.integers(0, len(cols))]
+        yy, xx = grid(P)
+        m = ((xx - cx) ** 2 + (yy - cy) ** 2) <= r * r
+        a[m, :3] = c
+        hl = ((xx - cx + 1) ** 2 + (yy - cy + 1) ** 2) <= 1.2
+        a[hl, :3] = np.minimum(255, np.array(c) * 0.6 + 140)
+    a[..., :3] += grain(rng, 6, P)
+    return a
+
+
+tex("l94_ball_pit", ball_pit, 74)
+cube("l94_ball_pit", "Ball Pit", tex_all="l94_ball_pit")
+
+
+def mountain(alpha):
+    """The transparent mountain: pale blue glass with a faint sheen and panel lines, more or less see-through."""
+    def draw(rng):
+        a = np.zeros((P, P, 4))
+        a[..., 0], a[..., 1], a[..., 2] = 200, 224, 246
+        y, x = grid(P)
+        sheen = np.abs((x - y) % 16 - 3) < 1.5
+        a[sheen, :3] = a[sheen, :3] * 0.6 + 100
+        a[..., :3] += grain(rng, 4, P)
+        a[..., 3] = alpha
+        edge = (x % 16 == 0) | (y % 16 == 0)
+        a[edge, 3] = min(255, alpha * 1.6)
+        return a
+    return draw
+
+
+for stage, alpha in ((1, 40), (2, 95), (3, 150)):
+    tex(f"l94_mountain_{stage}", mountain(alpha), 60 + stage)
+w(R + "models/block/l94_mountain_0.json", {"textures": {"particle": "backrooms:block/l94_mountain_3"}})
+for stage in (1, 2, 3):
+    w(R + f"models/block/l94_mountain_{stage}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"backrooms:block/l94_mountain_{stage}"}})
+w(R + "blockstates/l94_mountain.json", {"variants": {f"stage={k}": {"model": f"backrooms:block/l94_mountain_{k}"} for k in range(4)}})
+w(R + "items/l94_mountain.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/l94_mountain_3"}})
+lang["block.backrooms.l94_mountain"] = "Transparent Mountain"
 
 
 def leaves(rng):

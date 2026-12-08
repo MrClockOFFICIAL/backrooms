@@ -1,8 +1,9 @@
 {
-  "replace": false,
-  "values": [
-    "backrooms:level0_carpet_stairs",
-    "backrooms:pool_tile_stairs",
-    "backrooms:dark_pool_tile_stairs"
-  ]
+ "replace": false,
+ "values": [
+  "backrooms:level0_carpet_stairs",
+  "backrooms:pool_tile_stairs",
+  "backrooms:dark_pool_tile_stairs",
+  "backrooms:dream_wood_stairs"
+ ]
 }

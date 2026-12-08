@@ -24,6 +24,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,6 +51,8 @@ public final class Level94 {
     public static final int TUNE_MIN = 1800, TUNE_MAX = 4200, TUNE_LENGTH = 640;
     /** How many Animations can be out at once, in all, and near any one player. */
     public static final int MAX_ANIMATIONS = 12, MAX_NEAR = 4;
+    /** 1 in this many chances every two seconds of night, per player, for a Male Deathmoth or a Smiler ([DEFAULT]: rare). */
+    public static final int MOTH_ODDS = 150, SMILER_ODDS = 300;
     /** Test hooks. */
     public static volatile boolean noSpawns, noMusic, debugSpawns;
 
@@ -123,9 +126,25 @@ public final class Level94 {
 
     // ------------------------------------------------------------------ getting there and back
 
+    /**
+     * Very few of the odd doors in the houses don't lead back the way you came: about one in eight leads somewhere else that exists
+     * (1 the Parking Lot, 2 the poolrooms). Fixed by where the door is. 0 for an ordinary one.
+     */
+    public static int exitKind(BlockPos door) {
+        long h = door.asLong() * 0x9E3779B97F4A7C15L;
+        h ^= h >>> 29;
+        if (Math.floorMod(h >>> 8, 8L) != 0) return 0;
+        return 1 + (int) Math.floorMod(h >>> 20, 2L);
+    }
+
     /** The odd door: into Level 94 from anywhere else; back out, from Level 94. */
     public static void useDoor(ServerLevel level, ServerPlayer player, BlockPos door, BlockState state) {
         if (level.dimension() == KEY) {
+            switch (exitKind(door)) {
+                case 1 -> { if (net.lal.backrooms.level1.Level1.enter(player)) return; }
+                case 2 -> { if (net.lal.backrooms.pools.Poolrooms.enter(player)) return; }
+                default -> { }
+            }
             leave(player);
             return;
         }
@@ -212,12 +231,24 @@ public final class Level94 {
                 }
             }
         }
+        Level94Town pit = builder(L);
+        int[] cc = pit.castleCenter();
+        MountainFade.tick(L, cc[0], cc[1]);
+        int[] pc = pit.pitCenter();
+        for (ServerPlayer p : new java.util.ArrayList<>(L.players()))
+            if (!p.isSpectator() && p.getY() < Level94Town.GROUND - 4 && Math.hypot(p.getX() - (pc[0] + 0.5), p.getZ() - (pc[1] + 0.5)) < Level94Town.PIT_TUBE - 0.5 && d.hasCell(Level94Town.PIT_I, Level94Town.PIT_J)) {
+                p.fallDistance = 0;
+                net.lal.backrooms.dreamworld.Dreamworld.enter(p);
+            }
         boolean night = isNight(L);
         if (wasNight != null && night != wasNight) {
             if (night) dusk(L, d);
             else dawn(L);
         }
         wasNight = night;
+        Level94Trial.tick(L);
+        Level94Weather.tick(L);
+        if (now % 20 == 0 && d.hasCell(Level94Town.CASTLE_I, Level94Town.CASTLE_J)) castleGate(L, cc, night);
         if (!night) {
             if (nextTune < 0) nextTune = now + 200;
             if (now >= nextTune && !noMusic) {
@@ -230,6 +261,45 @@ public final class Level94 {
             }
         } else if (!noSpawns && now % 40 == 0) {
             spawnAnimations(L);
+            spawnRare(L);
+        }
+    }
+
+    /** The Animated King sits before his throne; one of him, always, once someone is near. */
+    private static void keepKing(ServerLevel L, int[] cc) {
+        BlockPos at = new BlockPos(cc[0], Level94Town.GROUND + Level94Town.CONE_H, cc[1] - 2);
+        if (!L.isLoaded(at) || L.getNearestPlayer(at.getX(), at.getY(), at.getZ(), 40, false) == null) return;
+        if (!L.getEntitiesOfClass(KingEntity.class, new net.minecraft.world.phys.AABB(at).inflate(12)).isEmpty()) return;
+        KingEntity k = Level94Entities.KING.create(L, EntitySpawnReason.NATURAL);
+        if (k == null) return;
+        k.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        k.setYRot(0);
+        L.addFreshEntity(k);
+    }
+
+    /** The castle's gate: iron bars across the way in by day, open at night; two Robo-Men keep it by day and stand down at night. */
+    private static void castleGate(ServerLevel L, int[] cc, boolean night) {
+        int gx = cc[0] + 3, gz = cc[1] + Level94Town.CONE_R - 2;
+        BlockPos g = new BlockPos(gx, Level94Town.GROUND, gz);
+        if (!L.isLoaded(g)) return;
+        net.minecraft.world.level.block.state.BlockState want = night ? Blocks.AIR.defaultBlockState() : Level94Blocks.GATE_BARS.defaultBlockState();
+        for (int dy = 0; dy <= 2; dy++) {
+            BlockPos q = g.above(dy);
+            net.minecraft.world.level.block.state.BlockState cur = L.getBlockState(q);
+            if (night ? cur.is(Level94Blocks.GATE_BARS) : cur.isAir()) L.setBlock(q, want, 3);
+        }
+        keepKing(L, cc);
+        BlockPos post = new BlockPos(gx, Level94Town.GROUND, gz + 5);
+        if (L.getNearestPlayer(post.getX(), post.getY(), post.getZ(), 64, false) == null) return;
+        List<RoboManEntity> guards = L.getEntitiesOfClass(RoboManEntity.class, new net.minecraft.world.phys.AABB(post).inflate(24));
+        for (int i = guards.size(); i < 2; i++) {
+            RoboManEntity e = Level94Entities.ROBO_MAN.create(L, EntitySpawnReason.NATURAL);
+            if (e == null) return;
+            BlockPos at = post.offset(i == 0 ? -2 : 2, 0, 0);
+            e.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            e.setPost(at);
+            e.setYRot(0);
+            L.addFreshEntity(e);
         }
     }
 
@@ -247,6 +317,10 @@ public final class Level94 {
     private static void dawn(ServerLevel L) {
         for (ServerPlayer p : L.players())
             for (AnimationEntity a : L.getEntitiesOfClass(AnimationEntity.class, p.getBoundingBox().inflate(300))) a.fadeAway();
+        for (ServerPlayer p : L.players()) {
+            for (net.lal.backrooms.level1.SmilerEntity m : L.getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, p.getBoundingBox().inflate(300))) m.vanish();
+            for (DeathmothEntity m : L.getEntitiesOfClass(DeathmothEntity.class, p.getBoundingBox().inflate(300))) m.discard();
+        }
         for (ServerPlayer p : L.players()) p.sendOverlayMessage(Component.literal("The sun comes up over the hills. Motion is quiet, and safe again."));
     }
 
@@ -284,6 +358,38 @@ public final class Level94 {
         }
     }
 
+    /** Rarer night things, out of sight: Male Deathmoths (in the air) and Smilers (in the dark), rarely and not many. */
+    public static void spawnRare(ServerLevel L) {
+        RandomSource r = L.getRandom();
+        for (ServerPlayer p : L.players()) {
+            if (p.isSpectator() || p.isCreative()) continue;
+            boolean moth = r.nextInt(MOTH_ODDS) == 0, smiler = !moth && r.nextInt(SMILER_ODDS) == 0;
+            if (!moth && !smiler) continue;
+            if (moth && L.getEntitiesOfClass(DeathmothEntity.class, p.getBoundingBox().inflate(64)).size() >= 2) continue;
+            if (smiler && !L.getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, p.getBoundingBox().inflate(64)).isEmpty()) continue;
+            for (int t = 0; t < 10; t++) {
+                double a = r.nextDouble() * Math.PI * 2, dist = 28 + r.nextDouble() * 20;
+                int x = (int) (p.getX() + Math.cos(a) * dist), z = (int) (p.getZ() + Math.sin(a) * dist);
+                int y = surface(L, x, z);
+                BlockPos at = new BlockPos(x, y, z);
+                if (y < Level94Town.GROUND - 2 || y > Level94Town.GROUND + 40 || !L.getBlockState(at).isAir() || !L.getBlockState(at.above()).isAir() || !L.getBlockState(at.above(2)).isAir()) continue;
+                if (moth) {
+                    DeathmothEntity e = Level94Entities.DEATHMOTH.create(L, EntitySpawnReason.NATURAL);
+                    if (e == null) return;
+                    e.snapTo(x + 0.5, y + 4, z + 0.5, r.nextFloat() * 360, 0);
+                    L.addFreshEntity(e);
+                } else {
+                    if (L.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, at) > 3) continue;      // in the dark only
+                    var e = net.lal.backrooms.level1.Level1Entities.SMILER.create(L, EntitySpawnReason.NATURAL);
+                    if (e == null) return;
+                    e.snapTo(x + 0.5, y, z + 0.5, r.nextFloat() * 360, 0);
+                    L.addFreshEntity(e);
+                }
+                break;
+            }
+        }
+    }
+
     /**
      * Where you'd stand in a column: the first open block over the ground, looking down from well
      * above the tallest hill. (Not the height map: Motion's ground is laid down over the old flat
@@ -306,6 +412,9 @@ public final class Level94 {
     }
 
     public static void clear() {
+        MountainFade.reset();
+        Level94Weather.reset();
+        Level94Trial.reset();
         building = null;
         nextTune = -1;
         tuneEnds = 0;

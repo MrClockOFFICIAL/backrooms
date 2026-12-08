@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "backrooms:dream_stripped_log"
+ ],
+ "result": {
+  "id": "backrooms:dream_planks",
+  "count": 4
+ }
+}

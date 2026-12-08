@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "backrooms:block/dream_log"
+  },
+  "axis=x": {
+   "model": "backrooms:block/dream_log",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z": {
+   "model": "backrooms:block/dream_log",
+   "x": 90
+  }
+ }
+}
