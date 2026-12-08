@@ -116,7 +116,7 @@ public final class Collective {
 
     public static void tick(MinecraftServer server) {
         ServerLevel L = level(server);
-        if (L != null && !L.players().isEmpty()) cries(L);
+        if (L != null && !L.players().isEmpty()) { cries(L); Wallflowers.tick(L); }
         if (L == null || L.players().isEmpty() || pauseBuilding) return;
         Data d = Data.get(L);
         CollectiveBuilder b = builder(L);

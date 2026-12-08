@@ -1256,5 +1256,7 @@
  "block.backrooms.dream_paper": "Paper on the Ground",
  "subtitles.backrooms.dreamworld.breeze": "Soft breeze",
  "block.backrooms.col_potted_tree_mid": "Christmas Tree (Middle)",
- "block.backrooms.col_exit_door_top": "Stairwell Door (Top)"
+ "block.backrooms.col_exit_door_top": "Stairwell Door (Top)",
+ "item.backrooms.tab_header": "Set Header",
+ "item.backrooms.tab_gap": " "
 }

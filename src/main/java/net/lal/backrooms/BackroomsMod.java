@@ -474,6 +474,7 @@ public final class BackroomsMod implements ModInitializer {
     public void onInitialize() {
         // Momo: config first (her attributes come from it), then sounds, entities, spawner, commands
         net.lal.backrooms.cassette.Cassettes.init();
+        TabLayout.init();
         DeathRespawn.init();
         LevelSounds.init();
         net.lal.backrooms.level94.Level94Blocks.init();
@@ -517,6 +518,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.momo.mind.Director.init();
         net.lal.backrooms.momo.mind.MomoDebug.init();
         net.lal.backrooms.collective.Collective.init();
+        net.lal.backrooms.collective.CollectiveEntities.init();
         net.lal.backrooms.dreamworld.DreamBlocks.init();
         net.lal.backrooms.lattice.LatticeBlocks.init();
         net.lal.backrooms.lattice.Lattice.init();
@@ -581,9 +583,13 @@ public final class BackroomsMod implements ModInitializer {
                         .displayItems((params, out) -> {
                             TabList output = new TabList();
                             fillTab(output);
-                            for (Block b : BuiltInRegistries.BLOCK)
-                                if (BuiltInRegistries.BLOCK.getKey(b).getNamespace().equals(MOD_ID)) output.accept(b.asItem());
-                            for (var st : output.stacks) out.accept(st);
+                            for (Block b : BuiltInRegistries.BLOCK) {
+                                Identifier id = BuiltInRegistries.BLOCK.getKey(b);
+                                if (!id.getNamespace().equals(MOD_ID)) continue;
+                                output.group(TabLayout.byName(id.getPath()));
+                                output.accept(b.asItem());
+                            }
+                            for (var st : TabLayout.arrange(output.stacks, output.groups)) out.accept(st);
                         }).build());
         aliasOldFisherMillIds();
     }
@@ -591,6 +597,13 @@ public final class BackroomsMod implements ModInitializer {
     /** Collects the Backrooms tab's stacks, each once, skipping blocks with no item. */
     public static final class TabList {
         public final java.util.List<net.minecraft.world.item.ItemStack> stacks = new java.util.ArrayList<>();
+        public final java.util.List<TabLayout.Group> groups = new java.util.ArrayList<>();
+        private TabLayout.Group current = TabLayout.Group.OTHER;
+
+        /** The set the next things belong to (the first set to claim an item keeps it). */
+        public void group(TabLayout.Group g) {
+            current = g;
+        }
 
         public void accept(net.minecraft.world.level.ItemLike item) {
             if (item.asItem() != net.minecraft.world.item.Items.AIR) accept(new net.minecraft.world.item.ItemStack(item));
@@ -600,32 +613,47 @@ public final class BackroomsMod implements ModInitializer {
             if (st.isEmpty()) return;
             for (var o : stacks) if (net.minecraft.world.item.ItemStack.isSameItemSameComponents(o, st)) return;
             stacks.add(st);
+            groups.add(current);
         }
     }
 
     private static void fillTab(TabList output) {
         {
+            output.group(TabLayout.Group.LEVEL0);
             for (Block b : CREATIVE_ORDER) output.accept(b.asItem());
+            output.group(TabLayout.Group.MOTION);
             for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
+            output.group(TabLayout.Group.LEVEL0);
             for (Block b : net.lal.backrooms.level0.L0Blocks.ALL) output.accept(b.asItem());
+            output.group(TabLayout.Group.RDD);
             for (var st : net.lal.backrooms.rdd.Rdd.creativeItems()) output.accept(st);
+            output.group(TabLayout.Group.COLLECTIVE);
             for (Block b : net.lal.backrooms.collective.CollectiveBlocks.ALL) output.accept(b.asItem());
+            output.group(TabLayout.Group.DREAM);
             for (Block b : net.lal.backrooms.dreamworld.DreamBlocks.ALL) output.accept(b.asItem());
+            output.group(TabLayout.Group.LATTICE);
             for (Block b : net.lal.backrooms.lattice.LatticeBlocks.ALL) output.accept(b.asItem());
+            output.group(TabLayout.Group.SURVIVAL);
             output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_MILK);
             output.accept(net.lal.backrooms.lights.Lights.FLASHLIGHT);
             output.accept(net.lal.backrooms.lights.Lights.BATTERY);
             output.accept(net.lal.backrooms.lights.Lights.LANTERN);
+            output.group(TabLayout.Group.MOTION);
             output.accept(net.lal.backrooms.level94.Level94Entities.ANIMATION_SPAWN_EGG);
             for (var it : net.lal.backrooms.level94.Level94Items.ALL) output.accept(it);
+            output.group(TabLayout.Group.PARKING);
             for (Block b : net.lal.backrooms.level1.Level1Blocks.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.level1.Level1Items.ALL) output.accept(it);
             output.accept(net.lal.backrooms.level1.Level1Entities.WORKER_SPAWN_EGG);
+            output.group(TabLayout.Group.LEVEL0);
             for (Block b : net.lal.backrooms.pools.PoolBlocks.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.pools.PoolItems.ALL) output.accept(it);
+            output.group(TabLayout.Group.PARKING);
             output.accept(net.lal.backrooms.level1.Level1Entities.SMILER_SPAWN_EGG);
             for (Block b : net.lal.backrooms.level1.Level1Decor.ALL) output.accept(b.asItem());
+            output.group(TabLayout.Group.LEVEL0);
             for (Block[] set : ARCHES.values()) for (Block b : set) output.accept(b.asItem());
+            output.group(TabLayout.Group.MILL);
             for (Block b : List.of(FISHER_MILL_GENERATOR, CRAWL_HOLE, FISHER_MILL_CRAWL_HOLE, FISHER_MILL_BRICK, FISHER_MILL_CONCRETE, FISHER_MILL_PLANKS, FISHER_MILL_STAIRS, PLYWOOD, FISHER_MILL_BULB,
                     FISHER_MILL_DEBRIS, RUSTED_PIPE, FISHER_MILL_DUCT, YELLOW_PIPE, FISHER_MILL_CONCRETE_BASE, FISHER_MILL_CONCRETE_TOP, FISHER_MILL_BRICK_TOP, SLIDING_DOOR, DOOR_RAIL,
                     FALLEN_TAPE, DOOR_TRIM, INDUSTRIAL_LAMP, FISHER_MILL_CONCRETE_STAIRS, STAIR_RAIL, GUARD_RAIL, GRAFFITI_DECAL, RUSTED_CHEST, WARD_CANDLE,
@@ -634,20 +662,30 @@ public final class BackroomsMod implements ModInitializer {
             for (var item : List.of(net.lal.backrooms.fisher_mill.FisherMillItems.OLD_BREAD, net.lal.backrooms.fisher_mill.FisherMillItems.CANNED_PEACHES,
                     net.lal.backrooms.fisher_mill.FisherMillItems.OLD_MEDICINE, net.lal.backrooms.fisher_mill.FisherMillItems.RESPIRATOR,
                     net.lal.backrooms.fisher_mill.FisherMillItems.MOMOS_BELL, net.lal.backrooms.fisher_mill.FisherMillItems.WALL_CHALK,
-                    net.lal.backrooms.fisher_mill.FisherMillItems.LOST_COMPASS, net.lal.backrooms.sanity.SanityItems.ALMOND_WATER,
-                    net.lal.backrooms.sanity.SanityItems.CRACKERS)) output.accept(item);
+                    net.lal.backrooms.fisher_mill.FisherMillItems.LOST_COMPASS)) output.accept(item);
+            output.group(TabLayout.Group.SURVIVAL);
+            output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_WATER);
+            output.accept(net.lal.backrooms.sanity.SanityItems.CRACKERS);
+            output.group(TabLayout.Group.POTHOLES);
             for (Block b : POTHOLES_BLOCKS) output.accept(b.asItem());
             for (Block b : List.of(OBELISK_RELIQUARY, OBELISK_GLYPH, SEWER_GRATE)) output.accept(b.asItem());
             for (var item : net.lal.backrooms.potholes.ObeliskItems.ALL) output.accept(item);
+            output.group(TabLayout.Group.MILL);
             for (Block b : FISHER_MILL_CORRUGATED) output.accept(b.asItem());
             for (Block b : FISHER_MILL_GRAFFITI) output.accept(b.asItem());
+            output.group(TabLayout.Group.RDD);
             for (Block b : MACHINES.values()) output.accept(b.asItem());
+            output.group(TabLayout.Group.CAMPS);
             for (Block b : net.lal.backrooms.camp.CampBlocks.ALL) output.accept(b.asItem());
+            output.group(TabLayout.Group.RDD);
             output.accept(Rifts.SENSITIVE.asItem());
+            output.group(TabLayout.Group.LEVEL0);
             output.accept(Noclip.FLICKER.asItem());
             output.accept(Intercoms.SPEAKER.asItem());
+            output.group(TabLayout.Group.CAMPS);
             for (Block b : net.lal.backrooms.camp.CampGear.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.camp.CampItems.ALL) output.accept(it);
+            output.group(TabLayout.Group.CASSETTES);
             output.accept(net.lal.backrooms.cassette.Cassettes.BLANK);
             output.accept(net.lal.backrooms.cassette.Cassettes.WALKMAN);
             output.accept(net.lal.backrooms.cassette.Cassettes.BOOMBOX);
@@ -656,6 +694,7 @@ public final class BackroomsMod implements ModInitializer {
                 if (net.lal.backrooms.Intercoms.WEIGHT[t] > 0) output.accept(net.lal.backrooms.cassette.Cassettes.songTape(t));
             for (int t = 0; t < net.lal.backrooms.cassette.Cassettes.tapeOnlyCount(); t++) output.accept(net.lal.backrooms.cassette.Cassettes.tapeOnly(t));
             output.accept(net.lal.backrooms.cassette.IntercomInput.PANEL);
+            output.group(TabLayout.Group.RDD);
             for (Block b : net.lal.backrooms.rdd.RddInstall.WIRE) output.accept(b);
             output.accept(net.lal.backrooms.rdd.RddInstall.TOWER);
             output.accept(net.lal.backrooms.rdd.RddInstall.RING_FRAME);

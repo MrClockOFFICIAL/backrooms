@@ -1,0 +1,281 @@
+package net.lal.backrooms.collective;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * The Wallflower (the Collective's own, very rare): it stands as a block of the wall it's against, or a framed photograph on it,
+ * and does nothing at all until someone comes within {@link #WAKE_RANGE} blocks of it or stares at it for {@link #STARE_TICKS}.
+ * Then it peels away from the wall, a tall thin grey figure with no face, and goes for them (and its touch can kill, with a
+ * jumpscare). Once it has struck, or lost them, it slips out of sight, goes to some other wall at least {@link #HOP} blocks off and
+ * becomes a block again; for {@link #REST} ticks it won't ambush the same player. Hitting the disguised block wakes it too.
+ * Every number is a [DEFAULT] (the author asked only for: very rare, blends into surroundings, ambusher, can kill, blocks and paintings).
+ */
+public class WallflowerEntity extends Monster {
+    public static final double WAKE_RANGE = 3;
+    public static final int STARE_TICKS = 80, REST = 2400, HOP = 24, LOST = 160, GONE = 1200;
+    /** Damage per hit; three or four of them kill, and so does the lunge's jumpscare once your health is gone. */
+    public static final float DAMAGE = 4;
+
+    private static final EntityDataAccessor<Boolean> DATA_DISGUISED = SynchedEntityData.defineId(WallflowerEntity.class, EntityDataSerializers.BOOLEAN);
+
+    private int stare, lost, alone, struckTicks;
+    private final java.util.Map<java.util.UUID, Long> rested = new java.util.HashMap<>();
+    /** Test hook: how many have woken. */
+    public static volatile int woken;
+
+    public WallflowerEntity(EntityType<? extends WallflowerEntity> type, Level level) {
+        super(type, level);
+        xpReward = 20;
+        setPersistenceRequired();
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 30)
+                .add(Attributes.MOVEMENT_SPEED, 0.24)                      // a little slower than a sprint: it can be outrun
+                .add(Attributes.ATTACK_DAMAGE, DAMAGE)
+                .add(Attributes.FOLLOW_RANGE, 20)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
+                .add(Attributes.STEP_HEIGHT, 1.0);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder b) {
+        super.defineSynchedData(b);
+        b.define(DATA_DISGUISED, true);
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true) {
+            @Override
+            public boolean canUse() {
+                return !isDisguised() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return !isDisguised() && super.canContinueToUse();
+            }
+        });
+        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true) {
+            @Override
+            public boolean canUse() {
+                return !isDisguised() && super.canUse();
+            }
+        });
+    }
+
+    public boolean isDisguised() {
+        return entityData.get(DATA_DISGUISED);
+    }
+
+    /** The blocks it is standing in as (a copy of the wall, or a framed photograph); removed the moment it wakes. */
+    private final java.util.List<BlockPos> placed = new java.util.ArrayList<>();
+    private BlockState look = Blocks.AIR.defaultBlockState();
+
+    public java.util.List<BlockPos> placed() {
+        return placed;
+    }
+
+    /** Becomes a wall: puts the disguise into the world at the spot it stands in. */
+    public void setDisguise(Wallflowers.Look l) {
+        unplace();
+        look = l.state();
+        for (BlockPos p : l.cells()) {
+            level().setBlock(p, look, 3);
+            placed.add(p);
+        }
+        entityData.set(DATA_DISGUISED, true);
+        setInvisible(true);
+        setNoAi(false);
+        getNavigation().stop();
+        setTarget(null);
+        stare = 0;
+        lost = 0;
+        alone = 0;
+        struckTicks = 0;
+    }
+
+    private void unplace() {
+        for (BlockPos p : placed) if (level().getBlockState(p).is(look.getBlock())) level().setBlock(p, Blocks.AIR.defaultBlockState(), 3);
+        placed.clear();
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (!level().isClientSide() && reason.shouldDestroy()) unplace();
+        super.remove(reason);
+    }
+
+    /** Test hook: wake it as if someone had come close. */
+    public void wake(ServerPlayer p) {
+        if (!isDisguised()) return;
+        unplace();
+        entityData.set(DATA_DISGUISED, false);
+        setInvisible(false);
+        setTarget(p);
+        woken++;
+        level().playSound(null, blockPosition(), SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 1.4f, 0.5f);
+        level().playSound(null, blockPosition(), SoundEvents.WARDEN_AGITATED, SoundSource.HOSTILE, 0.6f, 0.6f);
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (isDisguised()) {                                                  // striking it wakes it; it does nothing worse for that
+            if (source.getEntity() instanceof ServerPlayer p) wake(p);
+            return false;
+        }
+        return super.hurtServer(level, source, amount);
+    }
+
+    @Override
+    public boolean isPushable() {
+        return !isDisguised() && super.isPushable();
+    }
+
+    @Override
+    protected void doPush(net.minecraft.world.entity.Entity e) {
+        if (!isDisguised()) super.doPush(e);
+    }
+
+    @Override
+    public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+        return isDisguised() && !(source.getEntity() instanceof Player) || super.isInvulnerableTo(level, source);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!(level() instanceof ServerLevel server)) return;
+        if (isDisguised()) {
+            tickDisguised(server);
+        } else {
+            tickAwake(server);
+        }
+    }
+
+    private void tickDisguised(ServerLevel server) {
+        getNavigation().stop();
+        setDeltaMovement(0, getDeltaMovement().y, 0);
+        ServerPlayer nearest = null;
+        double best = 1e9;
+        for (ServerPlayer p : server.players()) {
+            if (p.isSpectator() || p.isCreative() || !p.isAlive()) continue;
+            double d = p.distanceToSqr(this);
+            if (d < best) { best = d; nearest = p; }
+        }
+        if (nearest == null || best > 64 * 64) {
+            if (++alone > GONE) discard();
+            return;
+        }
+        alone = 0;
+        Long until = rested.get(nearest.getUUID());
+        if (until != null && server.getGameTime() < until) return;           // it has just had them: leave them be a while
+        if (best <= WAKE_RANGE * WAKE_RANGE) {
+            wake(nearest);
+            return;
+        }
+        // a faint dry click as you pass within six blocks: the tell
+        if (best < 36 && tickCount % 60 == 0 && random.nextInt(3) == 0) level().playSound(null, blockPosition(), SoundEvents.COMPARATOR_CLICK, SoundSource.BLOCKS, 0.25f, 0.5f);
+        // staring: looking at it for four seconds
+        Vec3 look = nearest.getLookAngle(), to = getBoundingBox().getCenter().subtract(nearest.getEyePosition());
+        double dist = to.length();
+        boolean looking = dist < 14 && dist > 0.1 && look.dot(to.scale(1 / dist)) > 0.985 && nearest.hasLineOfSight(this);
+        for (BlockPos p : placed) if (!level().getBlockState(p).is(this.look.getBlock())) { wake(nearest); return; }
+        stare = looking ? stare + 1 : Math.max(0, stare - 2);
+        if (stare >= STARE_TICKS) wake(nearest);
+    }
+
+    private void tickAwake(ServerLevel server) {
+        var t = getTarget();
+        if (t instanceof ServerPlayer p && (!p.isAlive() || p.isSpectator() || p.isCreative())) t = null;
+        if (t != null && hasLineOfSight(t) && distanceToSqr(t) < 30 * 30) lost = 0;
+        else lost++;
+        if (struckTicks > 0) struckTicks--;
+        // it has struck, or lost them: slip away and become a wall again, when nobody is looking
+        boolean retreat = struckTicks == 0 && hasStruck || lost > LOST;
+        if (retreat && !seenByAnyone(server)) hide(server, t instanceof ServerPlayer sp ? sp : null);
+    }
+
+    private boolean hasStruck;
+
+    @Override
+    public boolean doHurtTarget(ServerLevel level, net.minecraft.world.entity.Entity target) {
+        boolean hit = super.doHurtTarget(level, target);
+        if (hit) {
+            hasStruck = true;
+            struckTicks = 40;                                                  // a moment to flee in, before it goes
+            level.playSound(null, blockPosition(), SoundEvents.WARDEN_ATTACK_IMPACT, SoundSource.HOSTILE, 1.2f, 0.7f);
+        }
+        return hit;
+    }
+
+    private boolean seenByAnyone(ServerLevel server) {
+        for (ServerPlayer p : server.players()) {
+            if (p.isSpectator() || !p.isAlive()) continue;
+            Vec3 look = p.getLookAngle(), to = getBoundingBox().getCenter().subtract(p.getEyePosition());
+            double d = to.length();
+            if (d < 48 && d > 0.1 && look.dot(to.scale(1 / d)) > 0.35 && p.hasLineOfSight(this)) return true;
+        }
+        return false;
+    }
+
+    private void hide(ServerLevel server, ServerPlayer from) {
+        Wallflowers.Look l = Wallflowers.find(server, blockPosition(), HOP, HOP + 24, random);
+        if (l == null) return;
+        if (from != null) rested.put(from.getUUID(), server.getGameTime() + REST);
+        BlockPos at = l.cells().get(0);
+        snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, random.nextFloat() * 360, 0);
+        hasStruck = false;
+        setDisguise(l);
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double dist) {
+        return false;
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        out.putBoolean("Disguised", isDisguised());
+        out.store("Look", BlockState.CODEC, look);
+        out.putInt("N", placed.size());
+        for (int i = 0; i < placed.size(); i++) out.putLong("P" + i, placed.get(i).asLong());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput in) {
+        super.readAdditionalSaveData(in);
+        entityData.set(DATA_DISGUISED, in.getBooleanOr("Disguised", true));
+        in.read("Look", BlockState.CODEC).ifPresent(s -> look = s);
+        placed.clear();
+        for (int i = 0, n = in.getIntOr("N", 0); i < n; i++) placed.add(BlockPos.of(in.getLongOr("P" + i, 0L)));
+        setInvisible(isDisguised());
+    }
+}
