@@ -16,14 +16,15 @@ import net.minecraft.world.level.block.state.BlockState;
  * miniature of Motion, rooms inside rooms, a long hall of arches; stairs up in one corner, and the rope ladder in the middle room
  * (built by the castle) goes on up to the throne room.
  *
- * <p>Floor 1 is at {@code GROUND} (you stand there), its ceiling is the layer at {@code GROUND + 8}; the layer at {@code GROUND + 9}
- * is floor 2's floor; floor 2's ceiling is the layer at {@code GROUND + 18}.
+ * <p>It is underground, entered by a ladder shaft in the mountain's hollow. Floor 1 is at {@code GROUND - 22} (you stand there), its ceiling is the layer at 8 above; the layer 9 above
+ * is floor 2's floor; floor 2's ceiling is the layer 18 above.
  */
 final class Level94FunHouse {
     private static final int FLAGS = Block.UPDATE_CLIENTS;
     private final ServerLevel level;
     private final int cx, cz;
-    private final int g = Level94Town.GROUND;
+    /** Where you stand on the ground floor: well under the ground. */
+    private final int g = Level94Town.GROUND - 22;
 
     Level94FunHouse(ServerLevel level, int cx, int cz) {
         this.level = level;
@@ -76,7 +77,7 @@ final class Level94FunHouse {
                     room(f, a, b, mx, y0, mz);
                 }
         }
-        for (int dx = 2; dx <= 4; dx++) for (int y = g; y <= g + 2; y++) air(cx + dx, y, cz + 15);        // the way in, in the south wall
+        entrance();
         stairs();
     }
 
@@ -225,6 +226,36 @@ final class Level94FunHouse {
                 for (int u = 0; u < i; u++) set(x + dx, g + u, z, FOAM_RED);
             }
         }
+    }
+
+    /**
+     * The way down: a ladder shaft in the mountain's hollow (a low rim round the hole in the floor), a short passage at the bottom, and
+     * a doorway through the fun-house's south wall into the foyer.
+     */
+    private void entrance() {
+        int sx = cx + 3, sz = cz + 19, top = Level94Town.GROUND - 1;
+        // the passage from the shaft to the foyer door: z = cz + 15 .. 18
+        for (int z = cz + 15; z <= cz + 18; z++) {
+            for (int x = cx + 1; x <= cx + 5; x++) {
+                set(x, g - 1, z, x == cx + 1 || x == cx + 5 ? TRIM : TILE_YELLOW);
+                set(x, g + 3, z, TRIM);
+                for (int y = g; y <= g + 2; y++) set(x, y, z, x == cx + 1 || x == cx + 5 ? TRIM : Blocks.AIR);
+            }
+            set(cx + 3, g + 2, z, CEILING_LAMP.defaultBlockState().setValue(DecorBlock.FACING, Direction.NORTH));
+        }
+        // the shaft itself: walls all round, the ladder up the middle
+        for (int y = g - 1; y <= top + 1; y++)
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dz = -1; dz <= 1; dz++) {
+                    boolean mid = dx == 0 && dz == 0;
+                    if (y == g - 1) { set(sx + dx, y, sz + dz, TILE_BLUE); continue; }
+                    if (mid) { set(sx, y, sz, y > top ? Blocks.AIR.defaultBlockState() : Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, Direction.NORTH)); continue; }
+                    if (y > top + 1) continue;
+                    set(sx + dx, y, sz + dz, y > top ? FOAM_RED : TRIM);
+                }
+        for (int y = g; y <= g + 2; y++) air(sx, y, sz - 1);                                        // out of the shaft, north, at the bottom
+        for (int dx = 2; dx <= 4; dx++) for (int y = g; y <= g + 2; y++) air(cx + dx, y, cz + 15);   // and through the fun-house's south wall
+        set(sx, g + 2, sz, Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, Direction.NORTH));
     }
 
     private void place(int x, int y, int z, Block b) {

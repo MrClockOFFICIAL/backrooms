@@ -1041,7 +1041,7 @@ public final class Level94Town {
             for (int dx = -1; dx <= 1; dx++)
                 for (int dz = -1; dz <= 1; dz++) {
                     if (dx == 0 && dz == 0) continue;
-                    if ((yy <= GROUND + 2 || yy >= GROUND + 10 && yy <= GROUND + 11) && dz == 1 && dx == 0) continue;   // the ways in, from the south: ground floor and first floor
+                    if (yy <= GROUND + 2 && dz == 1 && dx == 0) continue;       // the way in at the bottom, from the south
                     if (yy >= y - 1) continue;                                   // up into the throne room
                     set(sx + dx, yy, sz + dz, CASTLE_WALL.defaultBlockState());
                 }
