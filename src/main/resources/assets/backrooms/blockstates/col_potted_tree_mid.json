@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/col_potted_tree_mid"
+  },
+  "facing=east": {
+   "model": "backrooms:block/col_potted_tree_mid",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/col_potted_tree_mid",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/col_potted_tree_mid",
+   "y": 270
+  }
+ }
+}

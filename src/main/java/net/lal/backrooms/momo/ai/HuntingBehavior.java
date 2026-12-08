@@ -70,6 +70,16 @@ public class HuntingBehavior implements MomoBehavior {
             MomoSoundDirector.play((ServerLevel) momo.level(), momo.getEyePosition(), MomoSounds.ATTACK_SCREAM, 1.6f, 0.95f + 0.1f * r.nextFloat());
             if (momo.doHurtTarget((ServerLevel) momo.level(), target))
                 MomoSoundDirector.play((ServerLevel) momo.level(), momo.position(), MomoSounds.ATTACK, 1f, 0.9f + 0.2f * r.nextFloat());
+            // her touch kills (the author's rule, 8 Dec): whatever the armour, a player she lays a hand on dies, with her jumpscare
+            if (target instanceof net.minecraft.server.level.ServerPlayer sp && sp.isAlive() && !sp.isCreative() && !sp.isSpectator())
+            {
+                var src = momo.level().damageSources().mobAttack(momo);
+                sp.hurtServer((ServerLevel) momo.level(), src, Float.MAX_VALUE);
+                if (sp.isAlive()) {                                                   // a totem or the like: it doesn't save you from her
+                    sp.setHealth(0);
+                    sp.die(src);
+                }
+            }
             momo.attackCooldown = 16;
         }
 

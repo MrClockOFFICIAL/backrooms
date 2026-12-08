@@ -722,9 +722,10 @@ public final class CollectiveBuilder {
                     case PILLAR_HALL -> { if (u < 0.006) extra(wx, y, wz, s(CollectiveBlocks.DEBRIS)); }
                     case INSTITUTION -> {
                         if (u < 0.008) extra(wx, y, wz, s(CollectiveBlocks.BARRIER).setValue(HorizontalDirectionalBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(rs(r))));
-                        else if (u < 0.0105 && wallBeside(p, x, z) != null && p.h[x][z] >= 3) {
+                        else if (u < 0.0105 && wallBeside(p, x, z) != null && p.h[x][z] >= 4) {          // a three-block fir, so it needs the head room
                             extra(wx, y, wz, s(CollectiveBlocks.PLANT));
-                            extra(wx, y + 1, wz, s(CollectiveBlocks.PLANT_TOP));
+                            extra(wx, y + 1, wz, s(CollectiveBlocks.PLANT_MID));
+                            extra(wx, y + 2, wz, s(CollectiveBlocks.PLANT_TOP));
                         }
                     }
                     case WARD -> {
@@ -874,6 +875,7 @@ public final class CollectiveBuilder {
                 }
         if (exit) {
             extra(gx + x0 + 1, top, gz + tz + 1, s(CollectiveBlocks.EXIT_DOOR).setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+            extra(gx + x0 + 1, top + 1, gz + tz + 1, s(CollectiveBlocks.EXIT_DOOR_TOP).setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
             // mounted on the wall above the door (the door's own wall, to the south), only where there is one
             if (closed) extra(gx + x0 + 1, top + 2, gz + tz, s(CollectiveBlocks.EMERGENCY_LIGHT).setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         }

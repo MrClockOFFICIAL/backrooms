@@ -28,11 +28,12 @@ public class CollectiveDecorClientTest implements FabricClientGameTest {
             server.runCommand(in + "fill 4990 99 -3010 5010 99 -2990 backrooms:col_concrete");
             server.runCommand(in + "fill 4994 100 -3004 5006 106 -3004 backrooms:col_concrete");
             server.runCommand(in + "setblock 5000 100 -3000 backrooms:col_potted_tree");
-            server.runCommand(in + "setblock 5000 101 -3000 backrooms:col_potted_tree_top");
+            server.runCommand(in + "setblock 5000 101 -3000 backrooms:col_potted_tree_mid");
+            server.runCommand(in + "setblock 5000 102 -3000 backrooms:col_potted_tree_top");
             // emergency light on the wall at z=-3004: the wall is north of it, so the light faces south
-            server.runCommand(in + "setblock 5004 103 -3003 backrooms:col_emergency_light[facing=south]");
+            server.runCommand(in + "setblock 5004 104 -3003 backrooms:col_emergency_light[facing=south]");
             ctx.waitTicks(20);
-            server.runCommand(in + "tp @p 5002.5 100 -2996.5 160 5");
+            server.runCommand(in + "tp @p 5003.5 100 -2995.5 160 -10");
             ctx.waitTicks(40);
             sp.getConnection().waitForChunksRender();
             ctx.takeScreenshot(TestScreenshotOptions.of("col_decor").withSize(1600, 900).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));

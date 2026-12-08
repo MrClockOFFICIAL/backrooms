@@ -324,17 +324,59 @@ def tier(y0, y1, hw, cell):
     return box((8 - hw, y0, 8 - hw), (8 + hw, y1, 8 + hw), tc[cell])
 
 
-lower = mt("col_potted_tree", [box((4.5, 0, 4.5), (11.5, 4, 11.5), tc["pot"]), box((7, 4, 7), (9, 16, 9), tc["trunk"]),
-                               tier(4, 7, 7, "need_a"), tier(7, 10, 5.6, "need_b"), tier(10, 13, 4.2, "need_a"), tier(13, 16, 2.8, "need_c"),
-                               bauble(1.2, 5, 8, "red"), bauble(14.8, 5.5, 5, "gold"), bauble(5, 5, 14.8, "blue"), bauble(8, 8.5, 2.4, "gold"),
-                               bauble(13.4, 8.5, 9, "red"), bauble(3, 11, 11.5, "red"), bauble(11.5, 11, 12, "blue"),
-                               bauble(2.4, 6, 3, "lamp", 9), bauble(12.5, 9, 3, "lamp", 9), bauble(3.5, 12, 4.5, "lamp", 9)])
-upper = mt("col_potted_tree_top", [box((7, 0, 7), (9, 6, 9), tc["trunk"]), tier(0, 3, 3.9, "need_d"), tier(3, 6, 2.9, "need_b"), tier(6, 9, 1.9, "need_c"), tier(9, 12, 1.0, "need_d"),
-                                   box((7, 12, 7), (9, 15, 9), tc["star"], light=15), box((5.5, 13, 7.4), (10.5, 14.2, 8.6), tc["star"], light=15),
-                                   box((7.4, 13, 5.5), (8.6, 14.2, 10.5), tc["star"], light=15),
-                                   bauble(4.2, 1, 8, "red"), bauble(11.6, 1.2, 8.5, "gold"), bauble(8, 4, 5.8, "blue"), bauble(9.6, 4, 10.4, "red"),
-                                   bauble(5.4, 1.5, 5, "lamp", 9), bauble(10.5, 5, 6.5, "lamp", 9)])
-for nm, mm_, title in (("col_potted_tree", lower, "Christmas Tree"), ("col_potted_tree_top", upper, "Christmas Tree (Top)")):
+# a layered fir three blocks tall (48 px): plates of needles that taper up a thin trunk, a drooping skirt under each, gaps between so the
+# trunk and the light show through; baubles and fairy lights hung on the tiers; the star on top.  Built as one profile, cut into three blocks.
+TREE_H = 42.0
+
+
+def tree_radius(yg):
+    return max(0.9, 7.4 * (1 - (yg - 4.0) / (TREE_H - 4.0)) ** 0.85)
+
+
+def tree_part(k, extra=()):
+    y0 = 16 * k
+    els = []
+    if k == 0:
+        els.append(box((4.5, 0, 4.5), (11.5, 4, 11.5), tc["pot"]))
+    els.append(box((7, max(0, 4 - y0), 7), (9, 16 if k < 2 else 10, 9), tc["trunk"]))
+    cells = ["need_a", "need_b", "need_c", "need_d"]
+    yg, n = 4.0, 0
+    while yg < TREE_H - 2:
+        r = tree_radius(yg)
+        lo, hi = yg - y0, yg + 1.6 - y0
+        if hi > 0 and lo < 16:
+            lo, hi = max(lo, 0), min(hi, 16)
+            c = cells[n % 4]
+            els.append(box((8 - r, lo, 8 - r), (8 + r, hi, 8 + r), tc[c]))
+            lo2, hi2 = yg - 1.5 - y0, yg - y0
+            if hi2 > 0 and lo2 < 16:                                   # the drooping skirt: four tips under the plate's corners
+                lo2, hi2 = max(lo2, 0), min(hi2, 16)
+                t = max(0.8, r * 0.34)
+                for sx in (-1, 1):
+                    for sz in (-1, 1):
+                        cx, cz = 8 + sx * (r - t * 0.5), 8 + sz * (r - t * 0.5)
+                        els.append(box((cx - t * 0.5, lo2, cz - t * 0.5), (cx + t * 0.5, hi2, cz + t * 0.5), tc[cells[(n + 1) % 4]]))
+            # baubles and lights on this tier, hung at the rim
+            if r > 2.2 and 0 <= (yg - y0) < 15:
+                h = (n * 7 + 3) % 8
+                col = ("red", "gold", "blue", "red", "gold", "blue", "red", "gold")[h]
+                bx = 8 + (r + 0.4) * (1 if n % 2 == 0 else -1) * (0.4 + 0.6 * ((h % 3) / 2))
+                bz = 8 + (r + 0.4) * (-1 if (n // 2) % 2 == 0 else 1) * (1 - 0.5 * ((h % 3) / 2))
+                els.append(bauble(max(1.0, min(15.0, bx)), max(0.0, yg - 2.0 - y0), max(1.0, min(15.0, bz)), col))
+                if n % 3 == 1:
+                    els.append(bauble(max(1.0, min(15.0, 16 - bx)), max(0.0, yg - 1.0 - y0), max(1.0, min(15.0, 16 - bz)), "lamp", 9))
+        yg += 3.6
+        n += 1
+    if k == 2:                                                          # the star: a gold cross of boxes, lit
+        els += [box((7, 9, 7), (9, 15, 9), tc["star"], light=15), box((5.2, 11, 7.4), (10.8, 12.4, 8.6), tc["star"], light=15),
+                box((7.4, 11, 5.2), (8.6, 12.4, 10.8), tc["star"], light=15)]
+    return els
+
+
+lower = mt("col_potted_tree", tree_part(0))
+middle = mt("col_potted_tree_mid", tree_part(1))
+upper = mt("col_potted_tree_top", tree_part(2))
+for nm, mm_, title in (("col_potted_tree", lower, "Christmas Tree"), ("col_potted_tree_mid", middle, "Christmas Tree (Middle)"), ("col_potted_tree_top", upper, "Christmas Tree (Top)")):
     w(R + f"blockstates/{nm}.json", {"variants": fv(mm_)})
     item(nm, mm_, title)
 deco("col_debris", "Debris", [box((1, 0, 1), (15, 0.6, 15), {"up": c["debris"]}), box((4, 0, 6), (7, 2, 9), c["debris"]), box((10, 0, 3), (12, 1.5, 6), c["debris"])])
@@ -342,7 +384,8 @@ deco("col_puddle", "Puddle", [box((0, 0, 0), (16, 0.3, 16), {"up": c["puddle"]})
 deco("col_cable_run", "Cable Run", [box((0, 12, 14), (16, 13, 16), c["wire"]), box((0, 13.5, 14.5), (16, 14.5, 16), c["wire"])])
 deco("col_cot", "Field Cot", [box((0, 4, 3), (16, 6, 13), c["cot"])] + [box((x, 0, z), (x + 1, 4, z + 1), c["steel"]) for x in (0, 15) for z in (3, 12)])
 deco("col_map_board", "Survey Map Board", [box((0, 0, 14), (16, 16, 16), faces(c["map"], c["wood"]))])
-deco("col_exit_door", "Stairwell Door", [box((0, 0, 13), (16, 16, 16), faces(c["exit"], c["steel"]))])
+deco("col_exit_door", "Stairwell Door", [box((0, 0, 13), (16, 16, 16), faces(c["steel_door"], c["steel"]))])
+deco("col_exit_door_top", "Stairwell Door (Top)", [box((0, 0, 13), (16, 16, 16), faces(c["exit"], c["steel"]))])
 pil = m("col_timber_post", [box((3, 0, 3), (13, 16, 13), {"north": c["timber"], "south": c["timber"], "east": c["timber"], "west": c["timber"], "up": c["timber_end"], "down": c["timber_end"]})])
 w(R + "blockstates/col_timber_post.json", {"variants": {"axis=y": {"model": pil}, "axis=x": {"model": pil, "x": 90, "y": 90}, "axis=z": {"model": pil, "x": 90}}})
 item("col_timber_post", pil, "Timber Prop")

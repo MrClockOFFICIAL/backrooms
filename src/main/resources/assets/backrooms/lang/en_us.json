@@ -1254,5 +1254,7 @@
  "subtitles.backrooms.lattice.wind": "Hollow wind",
  "subtitles.backrooms.lattice.hum": "Something hums",
  "block.backrooms.dream_paper": "Paper on the Ground",
- "subtitles.backrooms.dreamworld.breeze": "Soft breeze"
+ "subtitles.backrooms.dreamworld.breeze": "Soft breeze",
+ "block.backrooms.col_potted_tree_mid": "Christmas Tree (Middle)",
+ "block.backrooms.col_exit_door_top": "Stairwell Door (Top)"
 }
