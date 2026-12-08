@@ -42,7 +42,10 @@ public class WallflowerClientTest implements FabricClientGameTest {
             server.runCommand("gamemode survival @p");
             ctx.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
             int cx = 40, cz = 40;
-            server.runOnServer(s -> Collective.ensure(Collective.level(s), cx, cz));
+            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {      // build the neighbours too, so no teleport lands in an unbuilt (void) cell
+                int bx = cx + dx, bz = cz + dz;
+                server.runOnServer(s -> Collective.ensure(Collective.level(s), bx, bz));
+            }
             // stand somewhere in the cell
             BlockPos spot = server.computeOnServer(s -> Collective.spotNear(Collective.level(s), cx * 32 + 16, cz * 32 + 16));
             check(spot != null, "no floor found in the cell");
@@ -50,10 +53,19 @@ public class WallflowerClientTest implements FabricClientGameTest {
             ctx.waitTicks(20);
             // the spawn roll: it comes disguised, far off
             Wallflowers.photoOdds = 1_000_000;                                    // a pillar of the wall, for the creep
-            int before = Wallflowers.spawned;
-            server.runOnServer(s -> { Wallflowers.spawnNow = true; Wallflowers.tick(Collective.level(s)); });
-            check(Wallflowers.spawned == before + 1, "no Wallflower was placed");
-            WallflowerEntity w = server.computeOnServer(s -> Collective.level(s).getEntitiesOfClass(WallflowerEntity.class, new net.minecraft.world.phys.AABB(spot).inflate(80)).stream().findFirst().orElse(null));
+            // (the real spawn roll puts it 28 to 48 blocks off, outside the built area: place one 8 to 14 blocks off by the same routine)
+            WallflowerEntity w = server.computeOnServer(s -> {
+                var L = Collective.level(s);
+                var look = Wallflowers.find(L, spot, 8, 14, L.getRandom());
+                if (look == null) return null;
+                WallflowerEntity e = net.lal.backrooms.collective.CollectiveEntities.WALLFLOWER.create(L, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
+                BlockPos c = look.cells().get(0);
+                e.snapTo(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0, 0);
+                L.addFreshEntity(e);
+                e.setDisguise(look);
+                return e;
+            });
+            check(w != null, "no hiding place found near the player");
             check(w != null, "no Wallflower entity");
             BlockPos at = server.computeOnServer(s -> w.placed().get(0));
             check(w.isDisguised(), "it was not disguised");
