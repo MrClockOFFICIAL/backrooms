@@ -78,6 +78,11 @@ public class WallflowerClientTest implements FabricClientGameTest {
                 check(f1 == WallflowerEntity.CROUCH && d1 < d0, "it did not creep toward a player who looked away");
                 server.runCommand("execute in backrooms:collective as @p run rotate @s facing entity @e[type=backrooms:wallflower,limit=1] eyes");
                 ctx.waitTicks(30);
+                System.out.println("[wallflower] debug: " + server.computeOnServer(s -> {
+                    var pl = s.getPlayerList().getPlayers().get(0);
+                    var to = w.getBoundingBox().getCenter().subtract(pl.getEyePosition());
+                    return "dot " + pl.getLookAngle().dot(to.normalize()) + " dist " + to.length() + " los " + pl.hasLineOfSight(w) + " cell " + w.blockPosition() + " air " + w.level().getBlockState(w.blockPosition()).isAir() + "/" + w.level().getBlockState(w.blockPosition().above()).isAir() + " dim " + pl.level().dimension().identifier() + " yaw " + pl.getYRot();
+                }));
                 int f2 = server.computeOnServer(s -> w.form());
                 System.out.println("[wallflower] looking at it: form " + f2);
                 check(f2 == WallflowerEntity.HIDDEN, "it did not freeze when looked at");
