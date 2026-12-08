@@ -131,6 +131,7 @@ public class WallflowerClientTest implements FabricClientGameTest {
             // it wakes when you come close and the block goes
             server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %d %d %d", cur.getX(), cur.getY(), cur.getZ() + 2));
             ctx.waitTicks(10);
+            System.out.println("[wallflower] wake state: " + server.computeOnServer(s -> w.debug(s.getPlayerList().getPlayers().get(0)) + " player " + s.getPlayerList().getPlayers().get(0).position() + " alive " + s.getPlayerList().getPlayers().get(0).isAlive() + " dim " + s.getPlayerList().getPlayers().get(0).level().dimension().identifier() + " entity " + w.position() + " dist2 " + w.distanceToSqr(s.getPlayerList().getPlayers().get(0))));
             check(!server.computeOnServer(s -> w.isDisguised()), "it did not wake when someone stood next to it");
             check(server.computeOnServer(s -> Collective.level(s).getBlockState(cur).isAir()), "its disguise stayed behind when it woke");
             ctx.waitTicks(10);
