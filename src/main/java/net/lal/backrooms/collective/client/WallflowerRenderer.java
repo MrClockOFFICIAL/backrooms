@@ -1,11 +1,22 @@
 package net.lal.backrooms.collective.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.collective.WallflowerEntity;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 
+/**
+ * The Wallflower. Crouched, it is the block it copies with two thin legs sprouting underneath. Awake, it is the tall faceless figure
+ * with the block unfolded on its back: a back panel and two flaps swung open like a cabinet's doors.
+ */
 public class WallflowerRenderer extends MobRenderer<WallflowerEntity, WallflowerRenderState, WallflowerModel> {
     private static final Identifier TEX = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/wallflower.png");
 
@@ -16,6 +27,54 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
     @Override
     public WallflowerRenderState createRenderState() {
         return new WallflowerRenderState();
+    }
+
+    @Override
+    public void extractRenderState(WallflowerEntity e, WallflowerRenderState s, float partialTick) {
+        super.extractRenderState(e, s, partialTick);
+        s.form = e.form();
+        var b = e.block();
+        s.hasBlock = !b.isAir() && e.level() instanceof ClientLevel;
+        if (s.hasBlock) {
+            ClientLevel level = (ClientLevel) e.level();
+            BlockPos at = BlockPos.containing(e.getX(), e.getBoundingBox().maxY, e.getZ());
+            s.block.randomSeedPos = e.blockPosition();
+            s.block.blockPos = at;
+            s.block.blockState = b;
+            s.block.biome = level.getBiome(at);
+            s.block.cardinalLighting = level.cardinalLighting();
+            s.block.lightEngine = level.getLightEngine();
+        }
+    }
+
+    @Override
+    public void submit(WallflowerRenderState s, PoseStack ps, SubmitNodeCollector out, CameraRenderState cam) {
+        super.submit(s, ps, out, cam);
+        if (!s.hasBlock || s.form == 0) return;
+        ps.pushPose();
+        ps.rotateDegrees(Axis.YP, 180f - s.bodyRot);               // local +z is now behind it
+        if (s.form == 1) {                                                   // the whole block, sitting on its legs' hips
+            ps.translate(-0.5, 0.7, -0.5);
+            out.submitMovingBlock(ps, s.block, s.outlineColor);
+        } else {                                                             // unfolded on its back
+            float sway = Mth.sin(s.ageInTicks * 0.2f) * 4f;
+            slab(ps, out, s, -0.55f, 0f, 0.22f, 0f, 1.1f);                    // the back panel
+            slab(ps, out, s, 0.55f, 0f, 0.22f, -50f - sway, 0.6f);           // right flap, swung open
+            slab(ps, out, s, -0.55f, 0f, 0.22f, 50f + sway, -0.6f);          // left flap
+        }
+        ps.popPose();
+    }
+
+    /** One thin panel of the block: hinged at (x, y, z), turned by {@code yaw} degrees, {@code w} wide (negative reaches the other way). */
+    private static void slab(PoseStack ps, SubmitNodeCollector out, WallflowerRenderState s, float x, float y, float z, float yaw, float w) {
+        ps.pushPose();
+        ps.translate(x, y, z);
+        ps.rotateDegrees(Axis.YP, yaw);
+        ps.scale(Math.abs(w), 1.9f, 0.1f);
+        if (w < 0) ps.translate(-1.0, 0, 0);
+        else if (yaw == 0f) ps.translate(0, 0, 0);
+        out.submitMovingBlock(ps, s.block, s.outlineColor);
+        ps.popPose();
     }
 
     @Override

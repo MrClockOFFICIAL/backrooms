@@ -15,6 +15,8 @@ public final class Wallflowers {
     /** One roll per player every {@link #EVERY} ticks; 1 in ODDS means about one meeting an hour (3600 s / 2 s = 1800). */
     public static int ODDS = 1800, EVERY = 40;
     public static boolean spawnNow;
+    /** One disguise in this many is a photograph (the rest are pillars of the wall). */
+    public static int photoOdds = 2;
     public static int spawned;
 
     /** Where it stands as a block: the cells it fills, and what it looks like. */
@@ -39,7 +41,7 @@ public final class Wallflowers {
                     BlockPos w = p.relative(dir);
                     if (!wall(L, w) || !wall(L, w.above())) continue;
                     BlockState wb = L.getBlockState(w);
-                    if (r.nextInt(2) == 0) {                                   // a framed photograph hung on that wall
+                    if (r.nextInt(photoOdds) == 0) {                                   // a framed photograph hung on that wall
                         BlockState photo = CollectiveBlocks.MOMO_PHOTO.defaultBlockState()
                                 .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, dir.getOpposite()).setValue(CollectiveBlocks.PHOTO, r.nextInt(5));
                         return new Look(photo, List.of(p.above()));

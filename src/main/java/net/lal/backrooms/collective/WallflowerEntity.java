@@ -39,7 +39,10 @@ public class WallflowerEntity extends Monster {
     /** Damage per hit; three or four of them kill, and so does the lunge's jumpscare once your health is gone. */
     public static final float DAMAGE = 4;
 
-    private static final EntityDataAccessor<Boolean> DATA_DISGUISED = SynchedEntityData.defineId(WallflowerEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Forms: standing in the world as a block (invisible itself), crouched (a block that has sprouted legs, creeping while unseen), awake (the tall figure). */
+    public static final int HIDDEN = 0, CROUCH = 1, AWAKE = 2;
+    private static final EntityDataAccessor<Integer> DATA_FORM = SynchedEntityData.defineId(WallflowerEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<BlockState> DATA_BLOCK = SynchedEntityData.defineId(WallflowerEntity.class, EntityDataSerializers.BLOCK_STATE);
 
     private int stare, lost, alone, struckTicks;
     private final java.util.Map<java.util.UUID, Long> rested = new java.util.HashMap<>();
@@ -65,7 +68,8 @@ public class WallflowerEntity extends Monster {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder b) {
         super.defineSynchedData(b);
-        b.define(DATA_DISGUISED, true);
+        b.define(DATA_FORM, HIDDEN);
+        b.define(DATA_BLOCK, Blocks.AIR.defaultBlockState());
     }
 
     @Override
@@ -91,7 +95,16 @@ public class WallflowerEntity extends Monster {
     }
 
     public boolean isDisguised() {
-        return entityData.get(DATA_DISGUISED);
+        return entityData.get(DATA_FORM) != AWAKE;
+    }
+
+    public int form() {
+        return entityData.get(DATA_FORM);
+    }
+
+    /** What block it is copying (for drawing the crouched block and the one folded out on its back). */
+    public BlockState block() {
+        return entityData.get(DATA_BLOCK);
     }
 
     /** The blocks it is standing in as (a copy of the wall, or a framed photograph); removed the moment it wakes. */
@@ -106,11 +119,13 @@ public class WallflowerEntity extends Monster {
     public void setDisguise(Wallflowers.Look l) {
         unplace();
         look = l.state();
+        placedIsPhoto = look.getBlock() instanceof CollectiveBlocks.Photo;
         for (BlockPos p : l.cells()) {
             level().setBlock(p, look, 3);
             placed.add(p);
         }
-        entityData.set(DATA_DISGUISED, true);
+        entityData.set(DATA_FORM, HIDDEN);
+        entityData.set(DATA_BLOCK, look);
         setInvisible(true);
         setNoAi(false);
         getNavigation().stop();
@@ -136,7 +151,7 @@ public class WallflowerEntity extends Monster {
     public void wake(ServerPlayer p) {
         if (!isDisguised()) return;
         unplace();
-        entityData.set(DATA_DISGUISED, false);
+        entityData.set(DATA_FORM, AWAKE);
         setInvisible(false);
         setTarget(p);
         woken++;
@@ -168,10 +183,25 @@ public class WallflowerEntity extends Monster {
         return isDisguised() && !(source.getEntity() instanceof Player) || super.isInvulnerableTo(level, source);
     }
 
+    /** Test hook: freezes its behaviour so a still picture can be taken. */
+    public static volatile boolean hold;
+
+    /** Test hook: becomes a wall again where it stands. */
+    public void refreeze() {
+        freeze();
+    }
+
+    /** Test hook: puts it straight into a form. */
+    public void testForm(int f) {
+        unplace();
+        entityData.set(DATA_FORM, f);
+        setInvisible(f == HIDDEN);
+    }
+
     @Override
     public void tick() {
         super.tick();
-        if (!(level() instanceof ServerLevel server)) return;
+        if (hold || !(level() instanceof ServerLevel server)) return;
         if (isDisguised()) {
             tickDisguised(server);
         } else {
@@ -179,9 +209,46 @@ public class WallflowerEntity extends Monster {
         }
     }
 
-    private void tickDisguised(ServerLevel server) {
+    private boolean canCreep() {
+        return !(look.getBlock() instanceof CollectiveBlocks.Photo) && !placedIsPhoto;
+    }
+
+    private boolean placedIsPhoto;
+
+    /** Nobody who can see it is looking its way (a wide cone, with a line of sight). */
+    private boolean watched(ServerLevel server) {
+        for (ServerPlayer p : server.players()) {
+            if (p.isSpectator() || !p.isAlive()) continue;
+            Vec3 lk = p.getLookAngle(), to = getBoundingBox().getCenter().subtract(p.getEyePosition());
+            double d = to.length();
+            if (d < 40 && d > 0.1 && lk.dot(to.scale(1 / d)) > 0.55 && p.hasLineOfSight(this)) return true;
+        }
+        return false;
+    }
+
+    /** Crouches out of the wall: the world block goes and it shows as a block on legs. */
+    private void crouch() {
+        unplace();
+        entityData.set(DATA_FORM, CROUCH);
+        setInvisible(false);
+        level().playSound(null, blockPosition(), SoundEvents.STONE_STEP, SoundSource.HOSTILE, 0.6f, 0.5f);
+    }
+
+    /** Freezes back into the wall where it stands, if the two cells are free. */
+    private void freeze() {
+        BlockPos p = blockPosition();
+        if (!level().getBlockState(p).isAir() || !level().getBlockState(p.above()).isAir()) return;
         getNavigation().stop();
-        setDeltaMovement(0, getDeltaMovement().y, 0);
+        setDeltaMovement(0, 0, 0);
+        snapTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, getYRot(), 0);
+        setDisguise(new Wallflowers.Look(look, java.util.List.of(p, p.above())));
+    }
+
+    private void tickDisguised(ServerLevel server) {
+        if (form() == HIDDEN) {
+            getNavigation().stop();
+            setDeltaMovement(0, getDeltaMovement().y, 0);
+        }
         ServerPlayer nearest = null;
         double best = 1e9;
         for (ServerPlayer p : server.players()) {
@@ -206,7 +273,16 @@ public class WallflowerEntity extends Monster {
         Vec3 look = nearest.getLookAngle(), to = getBoundingBox().getCenter().subtract(nearest.getEyePosition());
         double dist = to.length();
         boolean looking = dist < 14 && dist > 0.1 && look.dot(to.scale(1 / dist)) > 0.985 && nearest.hasLineOfSight(this);
-        for (BlockPos p : placed) if (!level().getBlockState(p).is(this.look.getBlock())) { wake(nearest); return; }
+        if (form() == HIDDEN) for (BlockPos p : placed) if (!level().getBlockState(p).is(this.look.getBlock())) { wake(nearest); return; }
+        // creeping: a pillar of wall crouches out and shuffles toward the nearest player while nobody is looking, and freezes the moment someone does
+        if (canCreep() && best < 26 * 26) {
+            boolean seen = watched(server);
+            if (form() == HIDDEN && !seen && tickCount % 20 == 0) crouch();
+            else if (form() == CROUCH && seen) freeze();
+            else if (form() == CROUCH && tickCount % 10 == 0) getNavigation().moveTo(nearest, 0.45);
+        } else if (form() == CROUCH) {
+            freeze();
+        }
         stare = looking ? stare + 1 : Math.max(0, stare - 2);
         if (stare >= STARE_TICKS) wake(nearest);
     }
@@ -263,7 +339,8 @@ public class WallflowerEntity extends Monster {
     @Override
     protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
-        out.putBoolean("Disguised", isDisguised());
+        out.putInt("Form", form());
+        out.putBoolean("Photo", placedIsPhoto);
         out.store("Look", BlockState.CODEC, look);
         out.putInt("N", placed.size());
         for (int i = 0; i < placed.size(); i++) out.putLong("P" + i, placed.get(i).asLong());
@@ -272,10 +349,12 @@ public class WallflowerEntity extends Monster {
     @Override
     protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
-        entityData.set(DATA_DISGUISED, in.getBooleanOr("Disguised", true));
+        entityData.set(DATA_FORM, in.getIntOr("Form", HIDDEN));
+        placedIsPhoto = in.getBooleanOr("Photo", false);
         in.read("Look", BlockState.CODEC).ifPresent(s -> look = s);
         placed.clear();
         for (int i = 0, n = in.getIntOr("N", 0); i < n; i++) placed.add(BlockPos.of(in.getLongOr("P" + i, 0L)));
-        setInvisible(isDisguised());
+        setInvisible(form() == HIDDEN);
+        entityData.set(DATA_BLOCK, look);
     }
 }

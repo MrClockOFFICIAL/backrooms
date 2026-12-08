@@ -49,6 +49,7 @@ public class WallflowerClientTest implements FabricClientGameTest {
             server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %d %d %d", spot.getX(), spot.getY(), spot.getZ()));
             ctx.waitTicks(20);
             // the spawn roll: it comes disguised, far off
+            Wallflowers.photoOdds = 1_000_000;                                    // a pillar of the wall, for the creep
             int before = Wallflowers.spawned;
             server.runOnServer(s -> { Wallflowers.spawnNow = true; Wallflowers.tick(Collective.level(s)); });
             check(Wallflowers.spawned == before + 1, "no Wallflower was placed");
@@ -56,20 +57,50 @@ public class WallflowerClientTest implements FabricClientGameTest {
             check(w != null, "no Wallflower entity");
             BlockPos at = server.computeOnServer(s -> w.placed().get(0));
             check(w.isDisguised(), "it was not disguised");
+            boolean pillar = !(server.computeOnServer(s -> Collective.level(s).getBlockState(at)).getBlock() instanceof net.lal.backrooms.collective.CollectiveBlocks.Photo);
             boolean there = server.computeOnServer(s -> !Collective.level(s).getBlockState(at).isAir());
             check(there, "its disguise block is not in the world");
             System.out.println("[wallflower] hiding at " + at + " as " + server.computeOnServer(s -> Collective.level(s).getBlockState(at)));
             // a photo of it as a wall, then close up
             shotAt(ctx, sp, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5 - 6, new Vec3(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5), "wallflower_hiding");
-            server.runCommand("effect give @p night_vision 99999 0 true");
-            server.runCommand("effect give @p resistance 99999 255 true");
+            if (!pillar) {
+                // (the creep and the forms are for pillars only)
+            } else {
+                // it creeps while you look away, and freezes again when you look
+                BlockPos from = at;
+                double d0 = server.computeOnServer(s -> w.distanceToSqr(s.getPlayerList().getPlayers().get(0)));
+                server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %.2f %d %.2f 180 0", at.getX() + 0.5, at.getY(), at.getZ() + 0.5 + 12));
+                ctx.waitTicks(100);
+                int f1 = server.computeOnServer(s -> w.form());
+                double d1 = server.computeOnServer(s -> w.distanceToSqr(s.getPlayerList().getPlayers().get(0)));
+                System.out.println("[wallflower] looking away: form " + f1 + ", distance^2 " + (int) d0 + " -> " + (int) d1);
+                check(f1 == WallflowerEntity.CROUCH && d1 < d0, "it did not creep toward a player who looked away");
+                server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %.2f %d %.2f 0 0", server.computeOnServer(s -> w.getX()), at.getY(), server.computeOnServer(s -> w.getZ()) + 9));
+                ctx.waitTicks(30);
+                int f2 = server.computeOnServer(s -> w.form());
+                System.out.println("[wallflower] looking at it: form " + f2);
+                check(f2 == WallflowerEntity.HIDDEN, "it did not freeze when looked at");
+                // stills of its forms
+                WallflowerEntity.hold = true;
+                for (int form : new int[] {WallflowerEntity.CROUCH, WallflowerEntity.AWAKE}) {
+                    server.runOnServer(s -> w.testForm(form));
+                    double wx = server.computeOnServer(s -> w.getX()), wy = server.computeOnServer(s -> w.getY()), wz = server.computeOnServer(s -> w.getZ());
+                    String n = form == WallflowerEntity.CROUCH ? "crouched" : "awake";
+                    shotAt(ctx, sp, server, wx + 2.6, wy + 0.2, wz - 2.6, new Vec3(wx, wy + 1, wz), "wallflower_" + n + "_front");
+                    shotAt(ctx, sp, server, wx - 2.6, wy + 0.2, wz + 2.6, new Vec3(wx, wy + 1, wz), "wallflower_" + n + "_back");
+                }
+                WallflowerEntity.hold = false;
+                server.runOnServer(s -> { w.testForm(WallflowerEntity.CROUCH); w.refreeze(); });
+                check(w.form() == WallflowerEntity.HIDDEN, "it could not freeze back into a wall");
+            }
+            BlockPos cur = server.computeOnServer(s -> w.blockPosition());
             // it wakes when you come close and the block goes
-            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %d %d %d", at.getX(), at.getY(), at.getZ() + 2));
+            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %d %d %d", cur.getX(), cur.getY(), cur.getZ() + 2));
             ctx.waitTicks(10);
             check(!server.computeOnServer(s -> w.isDisguised()), "it did not wake when someone stood next to it");
-            check(server.computeOnServer(s -> Collective.level(s).getBlockState(at).isAir()), "its disguise stayed behind when it woke");
+            check(server.computeOnServer(s -> Collective.level(s).getBlockState(cur).isAir()), "its disguise stayed behind when it woke");
             ctx.waitTicks(10);
-            shotAt(ctx, sp, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5 - 2.5, new Vec3(w.getX(), w.getY() + 1.2, w.getZ()), "wallflower_awake");
+            shotAt(ctx, sp, server, cur.getX() + 0.5, cur.getY(), cur.getZ() + 0.5 - 2.5, new Vec3(w.getX(), w.getY() + 1.2, w.getZ()), "wallflower_awake");
             // and it kills
             server.runCommand("effect clear @p resistance");
             ctx.waitTicks(200);
