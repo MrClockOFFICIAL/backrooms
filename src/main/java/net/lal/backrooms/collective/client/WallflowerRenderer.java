@@ -64,9 +64,9 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
             out.submitMovingBlock(ps, s.block, s.outlineColor);
         } else {                                                             // unfolded on its back
             float sway = Mth.sin(s.ageInTicks * 0.2f) * 4f;
-            slab(ps, out, s, -0.45f, 0f, 0.28f, 0f, 0.9f);                    // the back panel
-            slab(ps, out, s, 0.45f, 0f, 0.28f, -50f - sway, 0.45f);           // right flap, swung open
-            slab(ps, out, s, -0.45f, 0f, 0.28f, 50f + sway, -0.45f);          // left flap
+            slab(ps, out, s, -0.45f, 0.85f, 0.28f, 0f, 0.9f);                    // the back panel
+            slab(ps, out, s, 0.45f, 0.85f, 0.28f, -50f - sway, 0.45f);           // right flap, swung open
+            slab(ps, out, s, -0.45f, 0.85f, 0.28f, 50f + sway, -0.45f);          // left flap
         }
         ps.popPose();
     }
@@ -76,7 +76,7 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
         ps.pushPose();
         ps.translate(x, y, z);
         ps.rotateDegrees(Axis.YP, yaw);
-        ps.scale(Math.abs(w), 2.35f, 0.035f);                                  // a thin sheet
+        ps.scale(Math.abs(w), 1.75f, 0.035f);                                  // a thin sheet
         if (w < 0) ps.translate(-1.0, 0, 0);
         else if (yaw == 0f) ps.translate(0, 0, 0);
         out.submitMovingBlock(ps, s.block, s.outlineColor);
