@@ -618,3 +618,5 @@ The first build, as *Backrooms Wallpaper*.
 ### Added
 
 - The first build, as *Backrooms Wallpaper*: the Level 0 wallpaper block (yellow chevrons joined to stripes)
+
+- Wallflower look: thinner block sheet raised above the hips so the legs don't clip it, jointed gaunt model, layered 256x256 skin with no eyes, tinted toward the wall block's colour.

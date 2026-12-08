@@ -94,7 +94,8 @@ public class WallflowerClientTest implements FabricClientGameTest {
             } else {
                 // it creeps while you look away, and freezes again when you look
                 BlockPos from = at;
-                server.runCommand("execute in backrooms:collective as @p run rotate @s ~180 ~");                                    // turn your back on it (you are six blocks off, facing it)
+                float away = server.computeOnServer(s -> { var pl = s.getPlayerList().getPlayers().get(0); var d = w.position().subtract(pl.position()); return (float) (Math.toDegrees(Math.atan2(-d.x, d.z)) + 180.0); });
+                server.runCommand("execute in backrooms:collective as @p run rotate @s " + away + " 0");                                    // turn your back on it (you are six blocks off, facing it)
                 ctx.waitTicks(2);
                 double d0 = server.computeOnServer(s -> w.distanceToSqr(s.getPlayerList().getPlayers().get(0)));
                 ctx.waitTicks(60);                                                       // not long enough to reach you (it wakes within three blocks)

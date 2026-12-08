@@ -73,3 +73,5 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 - [ ] Lattice note: the rewritten ten reports in `docs/plans/the-lattice-note-draft.md` await approval and a placement (ask the author).
 - [x] Thirst and stamina bars in every backrooms level (8 Dec; see CHANGELOG).
 - [ ] Decide whether the Lattice needs a way to drink (trapped players get thirsty and hurt; ask the author).
+
+- [ ] Wallflower: decide whether to slim limbs and head further (asked, unanswered).
