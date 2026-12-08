@@ -40,11 +40,11 @@ def flat(col, edge=0.93):
 
 
 block("lattice_black", "Lattice Beam (Black)", flat((16, 16, 18), 1.6))
-block("lattice_white", "Lattice Beam (White)", flat((244, 244, 246), 0.9))
-block("lattice_gray", "Lattice Beam (Gray)", flat((142, 144, 150), 0.88))
+block("lattice_white", "Lattice Beam (White)", flat((206, 206, 210), 0.9))
+block("lattice_gray", "Lattice Beam (Gray)", flat((104, 106, 112), 0.88))
 
 slat = np.zeros((16, 16, 4), np.uint8)
-slat[..., :3] = (240, 240, 242)
+slat[..., :3] = (200, 200, 204)
 slat[..., 3] = 255
 block("lattice_slat", "Lattice Slat", Image.fromarray(slat))
 
