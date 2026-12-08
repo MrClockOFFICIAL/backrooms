@@ -69,8 +69,11 @@ public final class TabLayout {
         return st;
     }
 
-    public static ItemStack gap() {
+    public static ItemStack gap(int n) {
         ItemStack st = new ItemStack(GAP);
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        tag.putInt("n", n);                                                   // the tab refuses two identical stacks, so each gap is numbered
+        st.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
         st.set(DataComponents.CUSTOM_NAME, Component.literal(" "));
         st.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, new java.util.LinkedHashSet<>()));
         return st;
@@ -100,9 +103,9 @@ public final class TabLayout {
         for (Group g : Group.values()) {
             List<ItemStack> set = by.get(g);
             if (set == null || set.isEmpty()) continue;
-            while (out.size() % ROW != 0) out.add(gap());
+            while (out.size() % ROW != 0) out.add(gap(out.size()));
             out.add(header(g));
-            for (int i = 1; i < ROW; i++) out.add(gap());
+            for (int i = 1; i < ROW; i++) out.add(gap(out.size()));
             out.addAll(set);
         }
         return out;
