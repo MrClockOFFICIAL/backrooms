@@ -7,7 +7,7 @@
 > or any other player-facing text.
 
 **Written:** 5 December 2026 (a documentation-only task; no mod code was changed).
-**Verified against:** branch `momo-1.0.1`, commit `2b25c2b` plus the 8 Dec Dreamworld comfort rework (unpushed); `main` was at `92365a8`.
+**Verified against:** branch `momo-1.0.1`, the 8 Dec work (Dreamworld, thirst, papers, Wallflower, jumpscares, tab layout; see CHANGELOG); `main` was at `92365a8`.
 **Mod version:** `beta-1.0.02` (Beta 1.0.02, in `gradle.properties` as `mod_version`).
 
 **READ THIS FIRST: how to use this file** (front matter; the document's 14 sections follow, numbered 1 to 14)
@@ -450,6 +450,9 @@ repeats the name of a man who was shouted at near it; a story, not a rule in the
 ### The Animations (`AnimationEntity`, Motion)
 **30 HP, speed 0.25, damage 7, knockback 1.2, follow range 28**, hitbox 0.8 × 2.0; **three kinds: Grinner, Sack, Inkblot** [README]; rubber-hose cartoon figures in stop-motion. By night only (clock 13000–23000),
 at most 4 near a player and 12 in total, gone at sunrise; the flashlight **scares them off** [ANSWER 24 Nov: "Scares off the Animations"]; death jumpscare: yes. Beta 1.1 plans a redesign and new Motion entities (§11).
+
+### 🔒 The Wallflower (`collective/WallflowerEntity`), **implemented 8 Dec, unreleased** [ANSWER 8 Dec: name; "Rare"; "Can kill, with a jumpscare"; "Blocks and paintings"; "Ambusher"]
+Hides as a pillar of the wall's block or a framed photograph, wakes at 3 blocks / a 4 s stare / being struck, chases (30 HP, 0.24, damage 4), re-hides 24 to 48 blocks away, 2 minute rest per player. One roll per player every 2 s at 1 in 1800 in the Collective. All numbers and sounds **[DEFAULT]**. See CHANGELOG 8 Dec. Not played by hand; sound unheard.
 
 ### Creatures not in the game (do not assume they exist)
 Level 1 has **no other creatures** and the user said *"I'll tell you to make it when I come up with an idea"* [ANSWER 24 Nov]. The poolrooms have none ("Not now"). The Potholes' creatures: **none**

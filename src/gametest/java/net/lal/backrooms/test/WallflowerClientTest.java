@@ -60,7 +60,7 @@ public class WallflowerClientTest implements FabricClientGameTest {
             check(there, "its disguise block is not in the world");
             System.out.println("[wallflower] hiding at " + at + " as " + server.computeOnServer(s -> Collective.level(s).getBlockState(at)));
             // a photo of it as a wall, then close up
-            shotAt(ctx, sp, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5 - 3, new Vec3(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5), "wallflower_hiding");
+            shotAt(ctx, sp, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5 - 6, new Vec3(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5), "wallflower_hiding");
             server.runCommand("effect give @p night_vision 99999 0 true");
             server.runCommand("effect give @p resistance 99999 255 true");
             // it wakes when you come close and the block goes

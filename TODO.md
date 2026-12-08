@@ -4,6 +4,12 @@ Companion to `HANDOFF.md` (the full context: §10 partial, §11 planned, §12 li
 every significant task. **Items marked ❓ need a decision from the author first; do not choose for them.** The Collective items
 carry spoilers (🔒).
 
+## 0. Open from the 8 Dec bundle
+
+- [ ] ❓ Where are the "holes in ceilings and walls by the exit of each zone" (Collective)? The author has not said; the stairwell shell checked clean.
+- [ ] Wallflower: real sounds (placeholders now), maybe a reveal tell; old one-block trees in built cells.
+- [ ] Hand-play the exit doors, trees, jumpscares, tab layout and the Wallflower.
+
 ## 1. Beta 1.1 "Days before Fisher Mill Update" (decided; not started; **start date cancelled 8 Dec**)
 
 **8 Dec: the scheduled start is cancelled. A new Motion prompt was merged into the 3 Dec brief (see `HANDOFF.md` §13, update of 8 Dec). Entities: 3 Dec list plus Smilers. A plan for the Motion rebuild is awaiting the author's go-ahead.**
