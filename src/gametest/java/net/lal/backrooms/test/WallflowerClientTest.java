@@ -61,17 +61,21 @@ public class WallflowerClientTest implements FabricClientGameTest {
             System.out.println("[wallflower] hiding at " + at + " as " + server.computeOnServer(s -> Collective.level(s).getBlockState(at)));
             // a photo of it as a wall, then close up
             shotAt(ctx, sp, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5 - 3, new Vec3(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5), "wallflower_hiding");
+            server.runCommand("effect give @p night_vision 99999 0 true");
+            server.runCommand("effect give @p resistance 99999 255 true");
             // it wakes when you come close and the block goes
             server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %d %d %d", at.getX(), at.getY(), at.getZ() + 2));
             ctx.waitTicks(10);
             check(!server.computeOnServer(s -> w.isDisguised()), "it did not wake when someone stood next to it");
             check(server.computeOnServer(s -> Collective.level(s).getBlockState(at).isAir()), "its disguise stayed behind when it woke");
             ctx.waitTicks(10);
-            shotAt(ctx, sp, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5 - 4, new Vec3(w.getX(), w.getY() + 1.2, w.getZ()), "wallflower_awake");
+            shotAt(ctx, sp, server, at.getX() + 0.5, at.getY(), at.getZ() + 0.5 - 2.5, new Vec3(w.getX(), w.getY() + 1.2, w.getZ()), "wallflower_awake");
             // and it kills
+            server.runCommand("effect clear @p resistance");
             ctx.waitTicks(200);
             boolean dead = server.computeOnServer(s -> !s.getPlayerList().getPlayers().get(0).isAlive());
-            System.out.println("[wallflower] player dead after 10 s: " + dead + ", jumpscare " + net.lal.backrooms.scare.DeathJumpscares.lastSent);
+            System.out.println("[wallflower] player dead after 10 s: " + dead + ", jumpscare " + net.lal.backrooms.scare.DeathJumpscares.lastSent
+                    + ", message " + server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).getCombatTracker().getDeathMessage().getString()));
         }
     }
 
