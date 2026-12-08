@@ -96,6 +96,7 @@ public final class Dreamworld {
         if (d.has(ci, cj)) return;
         builder(L).build(ci, cj);
         d.add(ci, cj);
+        net.lal.backrooms.lattice.LatticeCore.rollFor(L, ci, cj, DreamCanvas.CELL);
     }
 
     /** Builds every cell within {@code r} cells of the block (x, z), now. */

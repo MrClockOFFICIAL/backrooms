@@ -12,6 +12,8 @@ public class BackroomsClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(SanityHud::tick);
         SanityHud.register();
         net.lal.backrooms.level94.client.Level94Client.init();
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(net.lal.backrooms.lattice.client.LatticeCoreModel.LAYER, net.lal.backrooms.lattice.client.LatticeCoreModel::createLayer);
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(net.lal.backrooms.lattice.LatticeCore.TYPE, net.lal.backrooms.lattice.client.LatticeCoreRenderer::new);
         net.lal.backrooms.rdd.client.RddClient.init();
         net.lal.backrooms.cassette.client.TapeClient.init();
         net.lal.backrooms.momo.mind.client.PerceptionClient.init();

@@ -41,7 +41,8 @@ public final class BackroomsDims {
                 || dim == net.lal.backrooms.level1.Level1.KEY
                 || dim == net.lal.backrooms.pools.Poolrooms.KEY
                 || dim == net.lal.backrooms.collective.Collective.KEY
-                || dim == net.lal.backrooms.dreamworld.Dreamworld.KEY;
+                || dim == net.lal.backrooms.dreamworld.Dreamworld.KEY
+                || dim == net.lal.backrooms.lattice.Lattice.KEY;
     }
 
     public static boolean isBackrooms(Level level) {
@@ -63,6 +64,7 @@ public final class BackroomsDims {
         if (dim == net.lal.backrooms.pools.Poolrooms.KEY) return "the Poolrooms";
         if (dim == net.lal.backrooms.collective.Collective.KEY) return "The Collective";
         if (dim == net.lal.backrooms.dreamworld.Dreamworld.KEY) return "the Dreamworld";
+        if (dim == net.lal.backrooms.lattice.Lattice.KEY) return "the Lattice";
         if (dim == Level.OVERWORLD) return "the Overworld";
         if (dim == Level.NETHER) return "the Nether";
         if (dim == Level.END) return "the End";
@@ -98,6 +100,8 @@ public final class BackroomsDims {
 
     /** Teleports a player somewhere in a (possibly other) level, noting where they came from if this is their way in. */
     public static void send(Player player, ServerLevel to, double x, double y, double z, float yaw) {
+        if (player.level().dimension() == net.lal.backrooms.lattice.Lattice.KEY && to.dimension() != net.lal.backrooms.lattice.Lattice.KEY
+                && net.lal.backrooms.lattice.Lattice.trapped(player)) return;           // no way out for anyone but creative players and operators
         if (BackroomsReset.busy && isBackrooms(to)) {                       // closed while it's being made over
             player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("The way in won't open. The backrooms are being made over; try again in a moment."));
             return;

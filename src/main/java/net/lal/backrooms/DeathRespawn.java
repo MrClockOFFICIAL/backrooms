@@ -20,6 +20,10 @@ public final class DeathRespawn {
     public static void init() {
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             if (alive || !BackroomsDims.isBackrooms(oldPlayer.level())) return;
+            if (oldPlayer.level().dimension() == net.lal.backrooms.lattice.Lattice.KEY && net.lal.backrooms.lattice.Lattice.trapped(oldPlayer)) {
+                net.lal.backrooms.lattice.Lattice.enter(newPlayer);                       // there is no waking up elsewhere
+                return;
+            }
             ServerLevel L0 = Level0Dimension.level(newPlayer.level().getServer());
             if (L0 == null) return;
             BlockPos at = Level0Dimension.randomSpot(L0, newPlayer.getRandom(), 25);

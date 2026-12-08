@@ -29,11 +29,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE, LATTICE }
 
     private static final Loop[] poolAreas = new Loop[net.lal.backrooms.pools.PoolBuilder.AREA_NAMES.length];
     private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, fabled, motionDay, motionNight;
-    private static Loop colHum, colHall, colBuzz;
+    private static Loop colHum, colHall, colBuzz, latticeWind;
     /** The Collective: what kind of space you're in (0 corridor, 1 great hall, 2 fluorescent rooms, 3 the dark), worked out now and then. */
     private static int colSpace, colDripTimer = 100, colImpactTimer = 600, colBoomTimer = 1200, colCreakTimer = 400, colVentTimer = 300;
     /** Level 1's: drips, a leaking pipe, the ducts groaning. */
@@ -58,7 +58,7 @@ public final class LevelAmbience {
         if (p == null || mc.level == null) {
             place = Place.NONE;
             java.util.Arrays.fill(poolAreas, null);
-            level0 = pools = mill = den = potholes = level1 = gild = gothic = fabled = motionDay = motionNight = colHum = colHall = colBuzz = null;
+            level0 = pools = mill = den = potholes = level1 = gild = gothic = fabled = motionDay = motionNight = colHum = colHall = colBuzz = latticeWind = null;
             return;
         }
         if (--checkTimer <= 0) {
@@ -96,6 +96,7 @@ public final class LevelAmbience {
         }
 
         // The Collective: its sound depends on the space round you (and silence, in the dark)
+        latticeWind = keep(mc, latticeWind, LevelSounds.LATTICE_WIND, place == Place.LATTICE, 0.7f);
         boolean col = place == Place.COLLECTIVE;
         if (col && checkTimer == 20) colSpace = collectiveSpace(mc, p);
         colHum = keep(mc, colHum, LevelSounds.COLLECTIVE_HUM, col && colSpace == 0, 0.5f);
@@ -203,6 +204,7 @@ public final class LevelAmbience {
     /** Looks below and above the player for the blocks each level is made of. */
     static Place detect(Level level, BlockPos at) {
         if (level.dimension() == net.lal.backrooms.potholes.PotholesData.DIMENSION) return Place.POTHOLES;
+        if (level.dimension() == net.lal.backrooms.lattice.Lattice.KEY) return Place.LATTICE;
         if (level.dimension() == net.lal.backrooms.level1.Level1.KEY) return Place.LEVEL1;
         if (level.dimension() == net.lal.backrooms.collective.Collective.KEY) return Place.COLLECTIVE;
         if (level.dimension() == net.lal.backrooms.level94.Level94.KEY) return Place.MOTION;

@@ -6552,5 +6552,24 @@
     "name": "backrooms:site/hum_00_m"
    }
   ]
+ },
+ "ambient.backrooms.lattice.wind": {
+  "subtitle": "subtitles.backrooms.lattice.wind",
+  "sounds": [
+   {
+    "name": "backrooms:ambient/lattice/wind",
+    "stream": true,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "ambient.backrooms.lattice.hum": {
+  "subtitle": "subtitles.backrooms.lattice.hum",
+  "sounds": [
+   {
+    "name": "backrooms:ambient/lattice/hum",
+    "attenuation_distance": 24
+   }
+  ]
  }
 }

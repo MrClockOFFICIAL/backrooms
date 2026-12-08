@@ -1244,5 +1244,13 @@
  "block.backrooms.l94_trial_black": "Trial Tile (Black)",
  "block.backrooms.l94_trial_floor": "Trial Floor",
  "block.backrooms.l94_trial_pillar": "Trial Pillar",
- "block.backrooms.l94_gate_bars": "Castle Gate"
+ "block.backrooms.l94_gate_bars": "Castle Gate",
+ "block.backrooms.lattice_black": "Lattice Beam (Black)",
+ "block.backrooms.lattice_white": "Lattice Beam (White)",
+ "block.backrooms.lattice_gray": "Lattice Beam (Gray)",
+ "block.backrooms.lattice_slat": "Lattice Slat",
+ "block.backrooms.lattice_plate": "Lattice Plate",
+ "entity.backrooms.lattice_core": "Black Block",
+ "subtitles.backrooms.lattice.wind": "Hollow wind",
+ "subtitles.backrooms.lattice.hum": "Something hums"
 }

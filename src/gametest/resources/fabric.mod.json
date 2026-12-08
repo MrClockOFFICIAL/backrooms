@@ -13,6 +13,7 @@
       "net.lal.backrooms.test.MotionRoboMenClientTest",
       "net.lal.backrooms.test.MotionKingTrialClientTest",
       "net.lal.backrooms.test.MotionNightCreaturesClientTest",
+      "net.lal.backrooms.test.LatticeClientTest",
       "net.lal.backrooms.test.MotionWeatherClientTest",
       "net.lal.backrooms.test.MotionMountainClientTest",
       "net.lal.backrooms.test.MotionFunHouseClientTest",

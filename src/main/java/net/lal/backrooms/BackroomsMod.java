@@ -518,6 +518,8 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.momo.mind.MomoDebug.init();
         net.lal.backrooms.collective.Collective.init();
         net.lal.backrooms.dreamworld.DreamBlocks.init();
+        net.lal.backrooms.lattice.LatticeBlocks.init();
+        net.lal.backrooms.lattice.Lattice.init();
         ServerTickEvents.END_SERVER_TICK.register(Intercoms::tick);
         Noclip.init();
         ServerTickEvents.END_SERVER_TICK.register(BackroomsReset::tick);
@@ -545,6 +547,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.rdd.Rdd.clear();
             net.lal.backrooms.collective.Collective.clear();
             net.lal.backrooms.dreamworld.Dreamworld.clear();
+            net.lal.backrooms.lattice.Lattice.clear();
             net.lal.backrooms.rdd.RddPortals.clear();
             Noclip.clear();
             BackroomsReset.clear();
@@ -607,6 +610,7 @@ public final class BackroomsMod implements ModInitializer {
             for (var st : net.lal.backrooms.rdd.Rdd.creativeItems()) output.accept(st);
             for (Block b : net.lal.backrooms.collective.CollectiveBlocks.ALL) output.accept(b.asItem());
             for (Block b : net.lal.backrooms.dreamworld.DreamBlocks.ALL) output.accept(b.asItem());
+            for (Block b : net.lal.backrooms.lattice.LatticeBlocks.ALL) output.accept(b.asItem());
             output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_MILK);
             output.accept(net.lal.backrooms.lights.Lights.FLASHLIGHT);
             output.accept(net.lal.backrooms.lights.Lights.BATTERY);
