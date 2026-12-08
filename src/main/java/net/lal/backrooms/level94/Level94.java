@@ -414,6 +414,7 @@ public final class Level94 {
     public static void clear() {
         MountainFade.reset();
         Level94Weather.reset();
+        Level94Trial.reset();
         building = null;
         nextTune = -1;
         tuneEnds = 0;

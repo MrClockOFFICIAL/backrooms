@@ -70,6 +70,11 @@ public final class Level94Trial {
         enterRoom(L, p, 0);
     }
 
+    public static void reset() {
+        STATE.clear();
+        COPIES.clear();
+    }
+
     public static void forget(ServerPlayer p) {
         STATE.remove(p.getUUID());
     }
