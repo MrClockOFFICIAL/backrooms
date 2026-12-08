@@ -21,6 +21,9 @@ In the Dreamworld, **per section, a 1 in 5000 chance** of a **floating black glo
 * **Findable:** **one rare note, ten pages long** (text to be drafted for the author's approval, in the existing papers' style).
 * **Dependency:** wait for the Dreamworld.
 
+## Answers 8 Dec (later)
+* Creative players and operators can leave; survival players are trapped. Death or reload does not reset the route. The block is 1 in 20000 per section (replaces 1 in 5000). Spoiler: "a secret level" in the README table (not in /backroomshelp).
+
 ## Still open (ask before building)
 * The note's text and where it sits; whether there are other findables beyond the one note ("a few things" vs "1 rare note").
 * Whether creative mode and operators are also trapped; whether `/backrooms go`, Teleporters and commands stop working for a trapped player (op test entry is assumed).
