@@ -24,6 +24,7 @@
       "net.lal.backrooms.test.CollectiveVoidClientTest",
       "net.lal.backrooms.test.CollectiveGapsClientTest",
    "net.lal.backrooms.test.CollectiveExitClientTest",
+   "net.lal.backrooms.test.WallflowerClientTest",
       "net.lal.backrooms.test.TapeFilesClientTest",
       "net.lal.backrooms.test.RddWalkClientTest",
       "net.lal.backrooms.test.DesktopUiClientTest",
