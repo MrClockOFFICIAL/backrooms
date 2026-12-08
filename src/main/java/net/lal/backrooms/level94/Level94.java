@@ -123,9 +123,25 @@ public final class Level94 {
 
     // ------------------------------------------------------------------ getting there and back
 
+    /**
+     * Very few of the odd doors in the houses don't lead back the way you came: about one in eight leads somewhere else that exists
+     * (1 the Parking Lot, 2 the poolrooms). Fixed by where the door is. 0 for an ordinary one.
+     */
+    public static int exitKind(BlockPos door) {
+        long h = door.asLong() * 0x9E3779B97F4A7C15L;
+        h ^= h >>> 29;
+        if (Math.floorMod(h >>> 8, 8L) != 0) return 0;
+        return 1 + (int) Math.floorMod(h >>> 20, 2L);
+    }
+
     /** The odd door: into Level 94 from anywhere else; back out, from Level 94. */
     public static void useDoor(ServerLevel level, ServerPlayer player, BlockPos door, BlockState state) {
         if (level.dimension() == KEY) {
+            switch (exitKind(door)) {
+                case 1 -> { if (net.lal.backrooms.level1.Level1.enter(player)) return; }
+                case 2 -> { if (net.lal.backrooms.pools.Poolrooms.enter(player)) return; }
+                default -> { }
+            }
             leave(player);
             return;
         }

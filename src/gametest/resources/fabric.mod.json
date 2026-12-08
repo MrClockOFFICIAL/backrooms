@@ -12,6 +12,7 @@
       "net.lal.backrooms.test.MotionPitClientTest",
       "net.lal.backrooms.test.MotionMountainClientTest",
       "net.lal.backrooms.test.MotionFunHouseClientTest",
+      "net.lal.backrooms.test.MotionExitsClientTest",
       "net.lal.backrooms.test.CollectiveVoidClientTest",
       "net.lal.backrooms.test.CollectiveGapsClientTest",
       "net.lal.backrooms.test.TapeFilesClientTest",
