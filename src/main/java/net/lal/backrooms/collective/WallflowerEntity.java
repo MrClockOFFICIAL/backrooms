@@ -186,6 +186,13 @@ public class WallflowerEntity extends Monster {
     /** Test hook: freezes its behaviour so a still picture can be taken. */
     public static volatile boolean hold;
 
+    /** Test hook: why it will or won't freeze. */
+    public String debug(ServerPlayer p) {
+        BlockPos c = blockPosition();
+        return "watched " + watched((ServerLevel) level()) + " canSee " + canSee(p) + " cell " + c + " air " + level().getBlockState(c).isAir() + "/" + level().getBlockState(c.above()).isAir()
+                + " canCreep " + canCreep() + " form " + form() + " noAi " + isNoAi() + " tick " + tickCount + " hold " + hold;
+    }
+
     /** Test hook: becomes a wall again where it stands. */
     public void refreeze() {
         freeze();

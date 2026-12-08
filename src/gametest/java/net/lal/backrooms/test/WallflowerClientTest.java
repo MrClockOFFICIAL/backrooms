@@ -94,6 +94,7 @@ public class WallflowerClientTest implements FabricClientGameTest {
                 check(f1 == WallflowerEntity.CROUCH && d1 < d0, "it did not creep toward a player who looked away");
                 server.runCommand("execute in backrooms:collective as @p run rotate @s facing entity @e[type=backrooms:wallflower,limit=1] eyes");
                 ctx.waitTicks(30);
+                System.out.println("[wallflower] state: " + server.computeOnServer(s -> w.debug(s.getPlayerList().getPlayers().get(0))));
                 System.out.println("[wallflower] debug: " + server.computeOnServer(s -> {
                     var pl = s.getPlayerList().getPlayers().get(0);
                     var to = w.getBoundingBox().getCenter().subtract(pl.getEyePosition());
