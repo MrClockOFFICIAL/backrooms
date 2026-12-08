@@ -22,6 +22,8 @@ public class WallflowerModel extends EntityModel<WallflowerRenderState> {
 
     private final ModelPart body, chest, neck, head;
     private final ModelPart[] arm = new ModelPart[2], fore = new ModelPart[2], hand = new ModelPart[2];
+    private final ModelPart backRibs;
+    private final ModelPart[] flap = new ModelPart[2];
     private final ModelPart[] leg = new ModelPart[2], shin = new ModelPart[2], foot = new ModelPart[2];
 
     public WallflowerModel(ModelPart root) {
@@ -30,6 +32,9 @@ public class WallflowerModel extends EntityModel<WallflowerRenderState> {
         chest = body.getChild("chest");
         neck = chest.getChild("neck");
         head = neck.getChild("head");
+        backRibs = chest.getChild("back_ribs");
+        flap[0] = chest.getChild("flap_r");
+        flap[1] = chest.getChild("flap_l");
         for (int i = 0; i < 2; i++) {
             String s = i == 0 ? "r" : "l";
             arm[i] = chest.getChild("arm_" + s);
@@ -49,6 +54,24 @@ public class WallflowerModel extends EntityModel<WallflowerRenderState> {
         PartDefinition chest = body.addOrReplaceChild("chest", CubeListBuilder.create().texOffs(0, 16).addBox(-3.5f, -8, -2, 7, 8, 4), PartPose.offset(0, -6, 0));
         PartDefinition neck = chest.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(20, 0).addBox(-1, -3, -1, 2, 3, 2), PartPose.offset(0, -8, 0));
         neck.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-2.5f, -8, -2.5f, 5, 8, 5), PartPose.offset(0, -3, 0));
+        // the inside of the unfolded block: a spine and rows of ribs on the panel, more ribs on the two flaps (hinged where the renderer hinges them)
+        PartDefinition inner = chest.addOrReplaceChild("back_ribs", CubeListBuilder.create().texOffs(40, 4).addBox(-0.5f, -17, -1.5f, 1, 18, 1), PartPose.offset(0, 0, 4.8f));
+        for (int i = 0; i < 8; i++) {
+            float y = -1 - 2.1f * i;
+            for (int sd = 0; sd < 2; sd++) {
+                float dir = sd == 0 ? 1 : -1;
+                PartDefinition r = inner.addOrReplaceChild("rib" + i + "_" + sd, CubeListBuilder.create().texOffs(40, 0).addBox(sd == 0 ? 0 : -7, -0.5f, -1.5f, 7, 1, 1), PartPose.offset(0, y, 0));
+                r.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(40, 0).addBox(sd == 0 ? 0 : -7, -0.5f, -1.5f, 7, 1, 1), PartPose.offsetAndRotation(dir * 7, 0, 0, 0, dir * 0.45f, 0));
+            }
+        }
+        for (int i = 0; i < 2; i++) {
+            float dir = i == 0 ? 1 : -1;
+            PartDefinition fl = chest.addOrReplaceChild("flap_" + (i == 0 ? "r" : "l"), CubeListBuilder.create(), PartPose.offset(dir * 7.2f, 0, 4.8f));
+            for (int k = 0; k < 8; k++) {
+                float y = -1 - 2.1f * k;
+                PartDefinition r = fl.addOrReplaceChild("rib" + k, CubeListBuilder.create().texOffs(40, 0).addBox(i == 0 ? 0 : -7, -0.5f, -1.5f, 7, 1, 1), PartPose.offset(0, y, 0));
+            }
+        }
         for (int i = 0; i < 2; i++) {
             String s = i == 0 ? "r" : "l";
             float sx = i == 0 ? -1 : 1;
@@ -77,6 +100,7 @@ public class WallflowerModel extends EntityModel<WallflowerRenderState> {
         float stride = Mth.sin(phase * 2f) >= 0 ? 1f : -1f;                  // two poses only, no in-between
         if (s.form == 1) {                                                   // crouched: only the legs show, short quick stiff steps
             body.visible = false;
+            backRibs.visible = flap[0].visible = flap[1].visible = false;
             for (int i = 0; i < 2; i++) {
                 leg[i].yScale = shin[i].yScale = 1f;
                 leg[i].y = 13.5f;                                            // hips lowered so the legs are short and the block sits on them
@@ -87,6 +111,11 @@ public class WallflowerModel extends EntityModel<WallflowerRenderState> {
             return;
         }
         body.visible = true;
+        boolean open = s.form == 2;
+        backRibs.visible = flap[0].visible = flap[1].visible = open;
+        float sway = Mth.sin(s.ageInTicks * 0.2f) * 4f;
+        flap[0].yRot = -(50f + sway) * Mth.DEG_TO_RAD;
+        flap[1].yRot = (50f + sway) * Mth.DEG_TO_RAD;
         body.xRot = 0.32f + 0.12f * k;                                       // stooped, more so when it moves
         chest.xRot = 0.28f;
         neck.xRot = 0.35f;                                                   // the head hangs forward on a long neck

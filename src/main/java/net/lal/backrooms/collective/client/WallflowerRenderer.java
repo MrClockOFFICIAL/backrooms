@@ -69,9 +69,9 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
             ps.rotateDegrees(Axis.XP, -(0.32f + 0.12f * k) * Mth.RAD_TO_DEG);    // the stoop, as the model leans (top forward is -z here)
             ps.translate(0, 0.375, 0);                                           // up the spine to the chest
             ps.rotateDegrees(Axis.XP, -0.28f * Mth.RAD_TO_DEG);                  // the chest leans on further
-            slab(ps, out, s, -0.45f, -0.3f, 0.14f, 0f, 0.9f);                    // the back panel, flat against the back and leaning with it
-            slab(ps, out, s, 0.45f, -0.3f, 0.14f, -50f - sway, 0.45f);           // right flap, swung open
-            slab(ps, out, s, -0.45f, -0.3f, 0.14f, 50f + sway, -0.45f);          // left flap
+            slab(ps, out, s, -0.45f, -0.3f, 0.3f, 0f, 0.9f);                    // the back panel, flat against the back and leaning with it
+            slab(ps, out, s, 0.45f, -0.3f, 0.3f, -50f - sway, 0.45f);           // right flap, swung open
+            slab(ps, out, s, -0.45f, -0.3f, 0.3f, 50f + sway, -0.45f);          // left flap
         }
         ps.popPose();
     }
