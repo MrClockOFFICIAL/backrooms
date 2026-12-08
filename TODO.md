@@ -53,8 +53,8 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 - Collective entities ("let me decide which entities and hazards belong here").
 - Poolrooms creatures ("Not now").
 
-## 5. Specified, on hold (8 Dec)
+## 5. In progress / specified (8 Dec)
 
 - [ ] 🔒 **The Lattice**: waits for the Dreamworld. See `docs/plans/the-lattice.md` (note text, trapped-player rules and spoiler status still open).
-- [ ] **The Dreamworld** (8 areas, pit in Motion): prompt written, not approved or started; 31 reference screenshots saved in `references/dreamworld/` (all areas and the pit; only the Sky Platform walkway itself is missing); open: spoiler status, Motion-rebuild ordering, Momo, name vs old "Dreamed Hills".
+- [ ] **The Dreamworld** (8 areas; ships as **Beta 1.1 "Days before Fisher Mill"**; build started 8 Dec; entry hole in Motion waits for the Motion rebuild); 31 reference screenshots saved in `references/dreamworld/` (all areas and the pit; only the Sky Platform walkway itself is missing); open: spoiler status, Motion-rebuild ordering, Momo, name vs old "Dreamed Hills".
 - [ ] **Motion rebuild**: plan posted 8 Dec; awaiting the author's go-ahead and four answers.
