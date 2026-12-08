@@ -4,7 +4,9 @@ Companion to `HANDOFF.md` (the full context: §10 partial, §11 planned, §12 li
 every significant task. **Items marked ❓ need a decision from the author first; do not choose for them.** The Collective items
 carry spoilers (🔒).
 
-## 1. Beta 1.1 "Days before Fisher Mill Update" (decided; not started)
+## 1. Beta 1.1 "Days before Fisher Mill Update" (decided; not started; **start date cancelled 8 Dec**)
+
+**8 Dec: the scheduled start is cancelled. A new Motion prompt was merged into the 3 Dec brief (see `HANDOFF.md` §13, update of 8 Dec). Entities: 3 Dec list plus Smilers. A plan for the Motion rebuild is awaiting the author's go-ahead.**
 
 Work starts **Tuesday 8 December 2026, 09:00 US Pacific.** The scheduled task `trig_01Gj68YnQ8c9zkCRGhMpi549` fires then. The full brief and every
 decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do not rebuild it from this list. Nothing below has been started.

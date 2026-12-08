@@ -760,6 +760,15 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 **Lore**
 30. About **120 papers**, 1 in 9 containers, collectible; researchers + wanderers disagree; Momo's origin stays ambiguous; no straight answers.
 
+**Update 8 Dec 2026 (after the first version of this file): the Beta 1.1 start was cancelled and a new Motion brief arrived**
+* **[ANSWER 8 Dec]** The scheduled start of Beta 1.1 (`trig_01Gj68YnQ8c9zkCRGhMpi549`) is **cancelled** (the task is disabled, not deleted). Decision 6 above (no Beta 1.1 before 8 Dec 09:00 Pacific) no longer drives anything: nothing starts on a date.
+* **[BRIEF 8 Dec]** New prompt "LEVEL 94: MOTION, complete level implementation" (faithful to the original concept; 1930s–50s handcrafted animated world; town, endless hills, floating castle with a fun-house interior, animation studio, day/night, entities, exits, entrance, generation). It asks to inspect the architecture first and to ask before major assumptions.
+* **[ANSWER 8 Dec, "Merge"]** The new prompt **adds to** the 3 Dec Motion brief; every 3 Dec decision stays (Clayfall/Snowstos, Robo-Men gate rules, the King's death trial, fresh rebuild).
+* **[ANSWER 8 Dec]** Entities in Motion: **the 3 Dec list plus Smilers**: Animations (existing), Robo-Men, Animated King, Male Deathmoths, Smilers. **Skin-Stealers, Hounds and Death Rats stay out** although the new prompt lists them. This closes §14 item 11's Smilers question.
+* **[ANSWER 8 Dec]** Entrance and exits: **keep today's Door to Motion** (Level 0, about 1 section in 40); some houses lead out to **existing** levels. Level 601, The Hub and Levels 7, 9, 53 are **not** built (lore only).
+* **[ANSWER 8 Dec]** The transparent mountain **keeps the 3 Dec choice**: invisible from afar, fades in as glass within about 30 blocks (the new prompt's "visible from considerable distances" applies to the castle, not the glass).
+* **Not yet answered:** the 3 Dec "ten or eleven smaller ideas" count, and whether the other smaller ideas (bell, grate, house-number door...) are still wanted now that the start date is cancelled (they stay planned, unscheduled).
+
 ### Appendix A. Supersession chains (what changed, in order)
 
 * **Momo's frequency:** Indev: every ~3–4 min → Alpha 1.10 made it 15–20 min after each encounter → 1.10.01 back to 5–7 → 1.10.02 "a little more often" (~4 min backrooms, ~3 min mill) → **1.15.02 four times rarer in Level 0** (~15 min) [ANSWER 25 Nov]. Mill unchanged.
