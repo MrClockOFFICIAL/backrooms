@@ -24,6 +24,9 @@ In the Dreamworld, **per section, a 1 in 5000 chance** of a **floating black glo
 ## Answers 8 Dec (later)
 * Creative players and operators can leave; survival players are trapped. Death or reload does not reset the route. The block is 1 in 20000 per section (replaces 1 in 5000). Spoiler: "a secret level" in the README table (not in /backroomshelp).
 
+## Answers 8 Dec (round 2)
+* Black block: pure-black cube, pale edge glow, low hum within ~10 blocks, nearby lit blocks dimmer and the hum cutting to silence at touch. Findables: the note plus a few beam-end markers (engraved plates with single numbers). Any Collective return after Potholes is the 2nd visit. Trapped survival players: Teleporters, /backrooms go and portals are blocked.
+
 ## Still open (ask before building)
 * The note's text and where it sits; whether there are other findables beyond the one note ("a few things" vs "1 rare note").
 * Whether creative mode and operators are also trapped; whether `/backrooms go`, Teleporters and commands stop working for a trapped player (op test entry is assumed).
