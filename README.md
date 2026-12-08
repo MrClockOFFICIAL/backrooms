@@ -44,6 +44,14 @@ Everything the mod adds is in its own **Backrooms** creative tab (Momo and the B
 1.15.02); from Beta 1.0 on, it's the **beta**. A feature update goes up by 0.01 (Beta 1.0, Beta 1.01, ...); fixes to an update add a third number (Beta 1.0.01, ...). The jar is
 `linusisthebestfr-backrooms-mod-beta-<version>.jar`. Every version is listed just below.
 
+## Coming soon
+
+**Beta 1.1, "Days before Fisher Mill"** (not released yet; nothing here is final):
+
+* **The Dreamworld**, a new dimension reached from Motion. A bright, empty, silent world: white buildings, vivid grass, a deep
+  blue sky and soft clouds, huge and slightly wrong. Eight places to find, from endless rolling hills to a very long white
+  hallway of cornflowers, joined together by narrow slits you squeeze through. Nothing lives there.
+
 ## Versions
 
 Newest first; every date is in 2026. Each version has a short description, then a change log of what was **Added**, **Changed**, **Fixed** and **Removed** (a list is left out when there is nothing in it).
