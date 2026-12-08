@@ -210,7 +210,7 @@ Common: levels are built **as you approach** (a cell or section at a time, deter
 * **Items:** Tin Whistle, Film Splicer, Clay Mallet, Picnic Basket, Pocket Sunbeam, Almond Milk (+20 sanity).
 * **Planned redesign** (not started): see §11 and `docs/plans/days-before-fisher-mill-update.md`.
 
-### The Dreamworld (`backrooms:dreamworld`), **implemented 8 Dec, unreleased (Beta 1.1)** — spoiler status unanswered, treated as hidden **[DEFAULT]**
+### The Dreamworld (`backrooms:dreamworld`), **implemented 8 Dec, unreleased (Beta 1.1)** — **not secret [ANSWER 8 Dec: "The dreamworld is not a secret level. Put it in the readme"]**; it is in the README's levels table, contents, its own section and the Beta 1.1 row, and `/backrooms go` suggests it
 
 * **What it is [BRIEF 8 Dec prompt + ANSWERS]:** eight bright, silent, empty areas, a fixed bright day (no weather, no ceiling), **no creatures and no spawns at all** (dimension type and biome spawn lists are empty; the gametest counts zero entities). Code: `dreamworld/` (`Dreamworld` core, `DreamBuilder`, `DreamCanvas`, `DreamLayout`, `DreamConfig`, `DreamBlocks`); resources `dimension/`, `dimension_type/`, `worldgen/biome/dreamworld.json`; assets from `tools/make_dreamworld.py`.
 * **Areas [CODE]:** Village Hills, Sky Platform, Cornflower Corridor, Wooden Room, Lonely Houses, Poppy Line, Overgrown Halls, Wind Farm City, 4096 blocks apart along x. Each is built a 32 x 32 cell at a time round players (saved cell list, one cell per tick), by pure functions of position.
@@ -828,7 +828,7 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 
 ## 14. Unresolved questions and unconfirmed ideas
 
-*(8 Dec answers: #2 Tier 1 core uses amethyst (others alloy); #1 RDD destinations stay as they are ("Not yet"); #7 HANDOFF.md stays off `main`; #8 tab-completion hidden and the README/version row reworded to "a secret level"; #9 SURVEILLANCE is the tenth encounter; #14 README fixed. Lattice thirst kept as is. Still open: the rest.)*
+*(8 Dec answers: #2 Tier 1 core uses amethyst (others alloy); #1 RDD destinations stay as they are ("Not yet"); #7 HANDOFF.md stays off `main`; #8 tab-completion hidden for the Collective and the Lattice (not the Dreamworld, which is public) and the README/version row reworded to "a secret level"; #9 SURVEILLANCE is the tenth encounter; #14 README fixed. Lattice thirst kept as is. Still open: the rest.)*
 
 *(None of these is decided. Do not decide them silently; ask.)*
 
