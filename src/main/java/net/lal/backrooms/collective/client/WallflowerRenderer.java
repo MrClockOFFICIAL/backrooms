@@ -44,6 +44,11 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
             s.block.biome = level.getBiome(at);
             s.block.cardinalLighting = level.cardinalLighting();
             s.block.lightEngine = level.getLightEngine();
+            int c = b.getMapColor(level, e.blockPosition()).col;                 // the wall's own colour, lifted a little so the figure isn't darker than its surroundings
+            int r = Math.min(255, (int) (((c >> 16) & 255) * 1.12)), g = Math.min(255, (int) (((c >> 8) & 255) * 1.12)), bl = Math.min(255, (int) ((c & 255) * 1.12));
+            s.tint = 0xFF000000 | r << 16 | g << 8 | bl;
+        } else {
+            s.tint = 0xFFFFFFFF;
         }
     }
 
@@ -58,9 +63,9 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
             out.submitMovingBlock(ps, s.block, s.outlineColor);
         } else {                                                             // unfolded on its back
             float sway = Mth.sin(s.ageInTicks * 0.2f) * 4f;
-            slab(ps, out, s, -0.55f, 0f, 0.22f, 0f, 1.1f);                    // the back panel
-            slab(ps, out, s, 0.55f, 0f, 0.22f, -50f - sway, 0.6f);           // right flap, swung open
-            slab(ps, out, s, -0.55f, 0f, 0.22f, 50f + sway, -0.6f);          // left flap
+            slab(ps, out, s, -0.45f, 0f, 0.2f, 0f, 0.9f);                    // the back panel
+            slab(ps, out, s, 0.45f, 0f, 0.2f, -50f - sway, 0.45f);           // right flap, swung open
+            slab(ps, out, s, -0.45f, 0f, 0.2f, 50f + sway, -0.45f);          // left flap
         }
         ps.popPose();
     }
@@ -70,11 +75,16 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
         ps.pushPose();
         ps.translate(x, y, z);
         ps.rotateDegrees(Axis.YP, yaw);
-        ps.scale(Math.abs(w), 1.9f, 0.1f);
+        ps.scale(Math.abs(w), 1.9f, 0.035f);                                  // a thin sheet
         if (w < 0) ps.translate(-1.0, 0, 0);
         else if (yaw == 0f) ps.translate(0, 0, 0);
         out.submitMovingBlock(ps, s.block, s.outlineColor);
         ps.popPose();
+    }
+
+    @Override
+    protected int getModelTint(WallflowerRenderState s) {
+        return s.tint;
     }
 
     @Override

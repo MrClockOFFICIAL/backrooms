@@ -8,4 +8,6 @@ public class WallflowerRenderState extends LivingEntityRenderState {
     public int form = 2;
     public final MovingBlockRenderState block = new MovingBlockRenderState();
     public boolean hasBlock;
+    /** The figure takes the colour of the block it copies (ARGB). */
+    public int tint = 0xFFFFFFFF;
 }

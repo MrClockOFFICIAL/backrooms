@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Wallflower (the Collective's very rare ambusher): a tall faceless figure the colour of old, water-stained wallpaper,
+"""The Wallflower (the Collective's very rare ambusher): a tall faceless figure, pale and water-stained, drawn near-white and tinted at render time to the colour of the block it copies,
 with a faint vertical stripe and no features at all except two shallow hollows where a face would be.
 Writes textures/entity/wallflower.png (64x40).
 
@@ -12,7 +12,7 @@ R = "src/main/resources/assets/backrooms/"
 rng = np.random.default_rng(7)
 W, H = 64, 40
 a = np.zeros((H, W, 4))
-base = np.array([196, 184, 140.0])
+base = np.array([232, 230, 224.0])                                # near-white: the renderer tints it with the colour of the block it copies
 a[..., :3] = base
 a[..., 3] = 255
 a[..., :3] += (rng.random((H, W, 1)) - 0.5) * 14
