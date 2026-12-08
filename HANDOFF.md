@@ -452,7 +452,7 @@ repeats the name of a man who was shouted at near it; a story, not a rule in the
 at most 4 near a player and 12 in total, gone at sunrise; the flashlight **scares them off** [ANSWER 24 Nov: "Scares off the Animations"]; death jumpscare: yes. Beta 1.1 plans a redesign and new Motion entities (§11).
 
 ### 🔒 The Wallflower (`collective/WallflowerEntity`), **implemented 8 Dec, unreleased** [ANSWER 8 Dec: name; "Rare"; "Can kill, with a jumpscare"; "Blocks and paintings"; "Ambusher"]
-Hides as a pillar of the wall's block or a framed photograph, wakes at 3 blocks / a 4 s stare / being struck, chases (30 HP, 0.24, damage 4), re-hides 24 to 48 blocks away, 2 minute rest per player. One roll per player every 2 s at 1 in 1800 in the Collective. All numbers and sounds **[DEFAULT]**. See CHANGELOG 8 Dec. Not played by hand; sound unheard.
+Three forms: hidden (a real pillar of the wall's block or a framed photo in the world), crouched (that block on two thin legs, creeping while unseen, freezing when seen), awake (tall faceless figure with the block unfolded on its back, stiff gait) [ANSWER 8 Dec]. Wakes at 3 blocks / a 4 s stare / being struck; chases (30 HP, 0.24, damage 4), re-hides 24 to 48 blocks away, 2 minute rest per player. One roll per player every 2 s at 1 in 1800 in the Collective. All numbers and sounds **[DEFAULT]**. A single strike does not kill a full-health player. See CHANGELOG 8 Dec. Not played by hand; sound unheard.
 
 ### Creatures not in the game (do not assume they exist)
 Level 1 has **no other creatures** and the user said *"I'll tell you to make it when I come up with an idea"* [ANSWER 24 Nov]. The poolrooms have none ("Not now"). The Potholes' creatures: **none**
