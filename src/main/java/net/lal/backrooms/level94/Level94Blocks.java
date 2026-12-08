@@ -52,6 +52,8 @@ public final class Level94Blocks {
     public static final Block CASTLE_WINDOW = cube("l94_castle_window", MapColor.QUARTZ, SoundType.STONE);
     public static final Block CASTLE_ROOF = cube("l94_castle_roof", MapColor.COLOR_RED, SoundType.STONE);
     public static final Block MIRROR = register("l94_mirror", Block::new, indestructible(MapColor.COLOR_LIGHT_BLUE, SoundType.GLASS).emissiveRendering(st -> true));
+    /** The castle's transparent mountain: invisible from afar, glass up close (see {@link MountainFade}). */
+    public static final Block MOUNTAIN = register("l94_mountain", MountainBlock::new, indestructible(MapColor.COLOR_LIGHT_BLUE, SoundType.GLASS).noOcclusion());
     public static final Block LEAVES = register("l94_leaves", Block::new, indestructible(MapColor.PLANT, SoundType.WOOL));
     public static final Block LOG = cube("l94_log", MapColor.WOOD, SoundType.WOOD);
     public static final Block TANK = cube("l94_tank", MapColor.SNOW, SoundType.METAL);
@@ -122,7 +124,7 @@ public final class Level94Blocks {
 
     public static final List<Block> ALL = List.of(GRASS, GRASS_DARK, DIRT, ROAD, SIDEWALK, SIDING_CREAM, SIDING_YELLOW, SIDING_BLUE, SIDING_PINK, SIDING_WHITE,
             SIDING_GREEN, TRIM, ROOF_BROWN, ROOF_RED, ROOF_SLATE, ROOF_BROWN_STAIRS, ROOF_RED_STAIRS, ROOF_SLATE_STAIRS, ROOF_BROWN_SLAB, ROOF_RED_SLAB,
-            ROOF_SLATE_SLAB, WINDOW, HOUSE_DOOR, HOUSE_DOOR_TOP, BRICK, FOUNTAIN_STONE, CASTLE_WALL, CASTLE_WINDOW, CASTLE_ROOF, MIRROR, LEAVES, LOG, TANK,
+            ROOF_SLATE_SLAB, WINDOW, HOUSE_DOOR, HOUSE_DOOR_TOP, BRICK, FOUNTAIN_STONE, CASTLE_WALL, CASTLE_WINDOW, CASTLE_ROOF, MIRROR, MOUNTAIN, LEAVES, LOG, TANK,
             POST, ALMOND_WATER, FOUNTAIN_SPOUT, PICKET_FENCE, STOP_SIGN, SIREN_POLE, CAR_MAROON, CAR_GREEN, CAR_CREAM, CAR_BLACK, CAR_BLUE, MILK_VAN,
             ARMCHAIR, SOFA, RADIO, ICEBOX, ROUND_TABLE, STANDING_LAMP, DOOR, STOVE, SINK_COUNTER, CUPBOARD, FIREPLACE, PIANO, BOOKSHELF, WALL_CLOCK,
             PICTURE, RUG, CEILING_LAMP, BED, DRESSER, NIGHTSTAND, BATHTUB, PEDESTAL_SINK, TOILET, BARREL, PRESERVES_SHELF, WORKBENCH, LANTERN, THRONE,

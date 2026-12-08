@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "backrooms:block/l94_mountain_0"
+  },
+  "stage=1": {
+   "model": "backrooms:block/l94_mountain_1"
+  },
+  "stage=2": {
+   "model": "backrooms:block/l94_mountain_2"
+  },
+  "stage=3": {
+   "model": "backrooms:block/l94_mountain_3"
+  }
+ }
+}

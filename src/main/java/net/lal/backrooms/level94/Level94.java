@@ -213,6 +213,8 @@ public final class Level94 {
             }
         }
         Level94Town pit = builder(L);
+        int[] cc = pit.castleCenter();
+        MountainFade.tick(L, cc[0], cc[1]);
         int[] pc = pit.pitCenter();
         for (ServerPlayer p : new java.util.ArrayList<>(L.players()))
             if (!p.isSpectator() && p.getY() < Level94Town.GROUND - 4 && Math.hypot(p.getX() - (pc[0] + 0.5), p.getZ() - (pc[1] + 0.5)) < Level94Town.PIT_TUBE - 0.5 && d.hasCell(Level94Town.PIT_I, Level94Town.PIT_J)) {
@@ -313,6 +315,7 @@ public final class Level94 {
     }
 
     public static void clear() {
+        MountainFade.reset();
         building = null;
         nextTune = -1;
         tuneEnds = 0;

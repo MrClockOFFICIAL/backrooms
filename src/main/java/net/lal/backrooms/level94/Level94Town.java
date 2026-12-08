@@ -412,6 +412,11 @@ public final class Level94Town {
         roadside(i, j);
     }
 
+    /** The castle's middle (x, z). */
+    public int[] castleCenter() {
+        return new int[]{castleX(), castleZ()};
+    }
+
     /** Where the pit is: the middle of its hill (x, z). */
     public int[] pitCenter() {
         return new int[]{(int) Math.round(hillX(PIT_I, PIT_J)), (int) Math.round(hillZ(PIT_I, PIT_J))};
@@ -985,7 +990,7 @@ public final class Level94Town {
                 for (int dz = -ir; dz <= ir; dz++) {
                     double d = Math.hypot(dx, dz);
                     if (k == CONE_H && d <= rad) set(cx + dx, y, cz + dz, GRASS.defaultBlockState());
-                    else if (d <= rad && d > rad - 1.8) set(cx + dx, y, cz + dz, MIRROR.defaultBlockState());
+                    else if (d <= rad && d > rad - 1.8) set(cx + dx, y, cz + dz, MOUNTAIN.defaultBlockState());
                 }
         }
         int top = base + CONE_H, y = top + 1;
@@ -1027,7 +1032,7 @@ public final class Level94Town {
         for (int dz = CONE_R + 1; dz >= 3; dz--)
             for (int dy = 0; dy <= 2; dy++) {
                 int z = cz + dz;
-                if (level.getBlockState(new BlockPos(sx, GROUND + dy, z)).is(MIRROR)) set(sx, GROUND + dy, z, Blocks.AIR.defaultBlockState());
+                if (level.getBlockState(new BlockPos(sx, GROUND + dy, z)).is(MOUNTAIN)) set(sx, GROUND + dy, z, Blocks.AIR.defaultBlockState());
             }
         for (int dx = -2; dx <= 2; dx++) set(sx + dx, GROUND + 3, cz + CONE_R - 1, TRIM.defaultBlockState());
         for (int z = cz + CONE_R + 1; z <= cz + CONE_R + 5; z++) set(sx, GROUND - 1, z, PATH.defaultBlockState());

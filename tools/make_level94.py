@@ -277,6 +277,32 @@ tex("l94_mirror", mirror, 54)
 cube("l94_mirror", "Mirrored Panel", tex_all="l94_mirror")
 
 
+def mountain(alpha):
+    """The transparent mountain: pale blue glass with a faint sheen and panel lines, more or less see-through."""
+    def draw(rng):
+        a = np.zeros((P, P, 4))
+        a[..., 0], a[..., 1], a[..., 2] = 200, 224, 246
+        y, x = grid(P)
+        sheen = np.abs((x - y) % 16 - 3) < 1.5
+        a[sheen, :3] = a[sheen, :3] * 0.6 + 100
+        a[..., :3] += grain(rng, 4, P)
+        a[..., 3] = alpha
+        edge = (x % 16 == 0) | (y % 16 == 0)
+        a[edge, 3] = min(255, alpha * 1.6)
+        return a
+    return draw
+
+
+for stage, alpha in ((1, 40), (2, 95), (3, 150)):
+    tex(f"l94_mountain_{stage}", mountain(alpha), 60 + stage)
+w(R + "models/block/l94_mountain_0.json", {"textures": {"particle": "backrooms:block/l94_mountain_3"}})
+for stage in (1, 2, 3):
+    w(R + f"models/block/l94_mountain_{stage}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"backrooms:block/l94_mountain_{stage}"}})
+w(R + "blockstates/l94_mountain.json", {"variants": {f"stage={k}": {"model": f"backrooms:block/l94_mountain_{k}"} for k in range(4)}})
+w(R + "items/l94_mountain.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/l94_mountain_3"}})
+lang["block.backrooms.l94_mountain"] = "Transparent Mountain"
+
+
 def leaves(rng):
     a = fill((86, 146, 64), P)
     a[..., :3] += grain(rng, 30, P)
