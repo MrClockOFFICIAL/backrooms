@@ -108,8 +108,8 @@ public class WallflowerClientTest implements FabricClientGameTest {
                     server.runOnServer(s -> w.testForm(form));
                     double wx = server.computeOnServer(s -> w.getX()), wy = server.computeOnServer(s -> w.getY()), wz = server.computeOnServer(s -> w.getZ());
                     String n = form == WallflowerEntity.CROUCH ? "crouched" : "awake";
-                    shotAt(ctx, sp, server, wx + 2.6, wy + 0.2, wz - 2.6, new Vec3(wx, wy + 1, wz), "wallflower_" + n + "_front");
-                    shotAt(ctx, sp, server, wx - 2.6, wy + 0.2, wz + 2.6, new Vec3(wx, wy + 1, wz), "wallflower_" + n + "_back");
+                    shotAt(ctx, sp, server, wx + 2.6, wy + 0.2, wz - 2.6, new Vec3(wx, wy + 1.4, wz), "wallflower_" + n + "_front");
+                    shotAt(ctx, sp, server, wx - 2.6, wy + 0.2, wz + 2.6, new Vec3(wx, wy + 1.4, wz), "wallflower_" + n + "_back");
                 }
                 WallflowerEntity.hold = false;
                 server.runOnServer(s -> { w.testForm(WallflowerEntity.CROUCH); w.refreeze(); });

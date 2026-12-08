@@ -12,33 +12,55 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-/** The Wallflower: a tall, thin, flat-faced figure the colour of old wallpaper, with arms that hang to its knees. */
+/**
+ * The Wallflower: a gaunt, stooped, faceless figure about 2.7 blocks tall, all ribs and joints, with a long neck, arms that hang past
+ * its knees in three segments (upper arm, forearm, hand with three clawed fingers) and legs with locked knees and long flat feet.
+ * Built from the author's three reference pictures (8 Dec). The texture layout is mirrored in {@code tools/make_wallflower.py}.
+ */
 public class WallflowerModel extends EntityModel<WallflowerRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "wallflower"), "main");
 
-    private final ModelPart head, body, armR, armL, legR, legL;
+    private final ModelPart body, chest, neck, head;
+    private final ModelPart[] arm = new ModelPart[2], fore = new ModelPart[2], hand = new ModelPart[2];
+    private final ModelPart[] leg = new ModelPart[2], shin = new ModelPart[2], foot = new ModelPart[2];
 
     public WallflowerModel(ModelPart root) {
         super(root);
-        head = root.getChild("head");
         body = root.getChild("body");
-        armR = root.getChild("arm_r");
-        armL = root.getChild("arm_l");
-        legR = root.getChild("leg_r");
-        legL = root.getChild("leg_l");
+        chest = body.getChild("chest");
+        neck = chest.getChild("neck");
+        head = neck.getChild("head");
+        for (int i = 0; i < 2; i++) {
+            String s = i == 0 ? "r" : "l";
+            arm[i] = chest.getChild("arm_" + s);
+            fore[i] = arm[i].getChild("fore");
+            hand[i] = fore[i].getChild("hand");
+            leg[i] = root.getChild("leg_" + s);
+            shin[i] = leg[i].getChild("shin");
+            foot[i] = shin[i].getChild("foot");
+        }
     }
 
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        // 34 px tall in all (a block is 16): feet at y 24, head top at y -10
-        root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-3, -8, -3, 6, 9, 6), PartPose.offset(0, -3, 0));
-        root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(24, 0).addBox(-3.5f, -2, -1.5f, 7, 16, 3), PartPose.offset(0, -2, 0));
-        root.addOrReplaceChild("arm_r", CubeListBuilder.create().texOffs(0, 16).addBox(-2, -1, -1, 2, 20, 2), PartPose.offset(-3.5f, 0, 0));
-        root.addOrReplaceChild("arm_l", CubeListBuilder.create().texOffs(8, 16).addBox(0, -1, -1, 2, 20, 2), PartPose.offset(3.5f, 0, 0));
-        root.addOrReplaceChild("leg_r", CubeListBuilder.create().texOffs(16, 20).addBox(-1.5f, 0, -1.5f, 3, 14, 3), PartPose.offset(-2, 12, 0));
-        root.addOrReplaceChild("leg_l", CubeListBuilder.create().texOffs(28, 20).addBox(-1.5f, 0, -1.5f, 3, 14, 3), PartPose.offset(2, 12, 0));
-        return LayerDefinition.create(mesh, 64, 40);
+        // ground is y 24; hips at y 6 (18 px up); the whole figure is about 43 px (2.7 blocks)
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(24, 16).addBox(-2.5f, -6, -1.5f, 5, 6, 3), PartPose.offset(0, 6, 0));
+        PartDefinition chest = body.addOrReplaceChild("chest", CubeListBuilder.create().texOffs(0, 16).addBox(-3.5f, -8, -2, 7, 8, 4), PartPose.offset(0, -6, 0));
+        PartDefinition neck = chest.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(20, 0).addBox(-1, -3, -1, 2, 3, 2), PartPose.offset(0, -8, 0));
+        neck.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-2.5f, -8, -2.5f, 5, 8, 5), PartPose.offset(0, -3, 0));
+        for (int i = 0; i < 2; i++) {
+            String s = i == 0 ? "r" : "l";
+            float sx = i == 0 ? -1 : 1;
+            PartDefinition a = chest.addOrReplaceChild("arm_" + s, CubeListBuilder.create().texOffs(0, 30).addBox(-1, 0, -1, 2, 9, 2), PartPose.offset(sx * 4.5f, -6.5f, 0));
+            PartDefinition f = a.addOrReplaceChild("fore", CubeListBuilder.create().texOffs(10, 30).addBox(-1, 0, -1, 2, 10, 2), PartPose.offset(0, 9, 0));
+            PartDefinition h = f.addOrReplaceChild("hand", CubeListBuilder.create().texOffs(20, 30).addBox(-1.5f, 0, -1, 3, 3, 2), PartPose.offset(0, 10, 0));
+            for (int k = 0; k < 3; k++) h.addOrReplaceChild("finger" + k, CubeListBuilder.create().texOffs(30, 30).addBox(-0.5f, 0, -0.5f, 1, 4, 1), PartPose.offset(-1 + k, 3, 0));
+            PartDefinition l = root.addOrReplaceChild("leg_" + s, CubeListBuilder.create().texOffs(0, 44).addBox(-1.5f, 0, -1.5f, 3, 8, 3), PartPose.offset(sx * 2, 6, 0));
+            PartDefinition sh = l.addOrReplaceChild("shin", CubeListBuilder.create().texOffs(14, 44).addBox(-1, 0, -1, 2, 8, 2), PartPose.offset(0, 8, 0));
+            sh.addOrReplaceChild("foot", CubeListBuilder.create().texOffs(24, 44).addBox(-1.5f, 0, -4, 3, 2, 6), PartPose.offset(0, 8, 0));
+        }
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
     /** Rigid, quantised poses: it never eases between them, it snaps (the "wrong" gait). */
@@ -54,30 +76,39 @@ public class WallflowerModel extends EntityModel<WallflowerRenderState> {
         float phase = snap(s.walkAnimationPos * 0.45f, 0.5f);               // the stride advances in jumps
         float stride = Mth.sin(phase * 2f) >= 0 ? 1f : -1f;                  // two poses only, no in-between
         if (s.form == 1) {                                                   // crouched: only the legs show, short quick stiff steps
-            head.visible = false;
             body.visible = false;
-            armR.visible = false;
-            armL.visible = false;
-            legR.xRot = stride * 0.55f * k;
-            legL.xRot = -stride * 0.55f * k;
+            for (int i = 0; i < 2; i++) {
+                leg[i].yScale = shin[i].yScale = 1f;
+                leg[i].y = 13.5f;                                            // hips lowered so the legs are short and the block sits on them
+                leg[i].xScale = leg[i].zScale = 0.9f;
+                leg[i].yScale = 0.62f;
+                leg[i].xRot = (i == 0 ? stride : -stride) * 0.55f * k;
+            }
             return;
         }
-        head.visible = body.visible = armR.visible = armL.visible = true;
-        head.yRot = s.yRot * Mth.DEG_TO_RAD;
-        head.xRot = s.xRot * Mth.DEG_TO_RAD;
-        legR.xRot = stride * 0.75f * k;                                      // straight-legged, locked knees
-        legL.xRot = -stride * 0.75f * k;
-        if (k > 0.05f) {
-            float tick = snap(s.ageInTicks, 3f);                             // every three ticks it twitches
-            head.zRot = ((int) (tick / 6) % 2 == 0 ? 0.3f : -0.3f) * k;       // the head ticks from side to side
-            body.xRot = 0.12f * k;
-            armR.xRot = -1.35f + (((int) (tick / 3) % 2 == 0) ? 0.18f : -0.1f);
-            armL.xRot = -1.35f + (((int) (tick / 3) % 2 == 0) ? -0.1f : 0.18f);
-            armR.zRot = 0.08f;
-            armL.zRot = -0.08f;
-        } else {
-            armR.zRot = 0.04f;
-            armL.zRot = -0.04f;
+        body.visible = true;
+        body.xRot = 0.32f + 0.12f * k;                                       // stooped, more so when it moves
+        chest.xRot = 0.28f;
+        neck.xRot = 0.35f;                                                   // the head hangs forward on a long neck
+        head.xRot = -0.25f + s.xRot * Mth.DEG_TO_RAD * 0.3f;
+        for (int i = 0; i < 2; i++) {
+            float sgn = i == 0 ? 1f : -1f;
+            leg[i].xRot = sgn * stride * 0.7f * k - 0.12f;                   // straight-legged, locked knees
+            shin[i].xRot = 0.12f;
+            foot[i].xRot = -sgn * stride * 0.3f * k;
+            arm[i].zRot = sgn * 0.12f;
+            if (k > 0.05f) {
+                float tick = snap(s.ageInTicks, 3f);                         // every three ticks it twitches
+                boolean beat = (int) (tick / 3) % 2 == 0;
+                arm[i].xRot = -0.9f + (beat == (i == 0) ? 0.2f : -0.1f);     // reaching ahead, the two arms out of step
+                fore[i].xRot = -0.55f + (beat == (i == 0) ? -0.15f : 0.1f);
+                hand[i].xRot = -0.4f;
+                head.zRot = ((int) (tick / 6) % 2 == 0 ? 0.3f : -0.3f) * k;
+            } else {
+                arm[i].xRot = 0.05f;                                         // hanging, a little bent, the hands curled
+                fore[i].xRot = -0.25f;
+                hand[i].xRot = -0.3f;
+            }
         }
     }
 }

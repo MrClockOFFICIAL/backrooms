@@ -12,7 +12,7 @@ import net.minecraft.world.entity.MobCategory;
 
 public final class CollectiveEntities {
     public static final EntityType<WallflowerEntity> WALLFLOWER = register("wallflower",
-            EntityType.Builder.of(WallflowerEntity::new, MobCategory.MONSTER).sized(0.6f, 2.1f).eyeHeight(1.85f).clientTrackingRange(10));
+            EntityType.Builder.of(WallflowerEntity::new, MobCategory.MONSTER).sized(0.6f, 2.7f).eyeHeight(2.4f).clientTrackingRange(10));
 
     private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, name));
