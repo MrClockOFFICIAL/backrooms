@@ -503,6 +503,25 @@ lamp_model("dream_hanging_lamp", [el(7.5, 12, 7.5, 8.5, 16, 8.5, "metal"), el(5,
 lamp_model("dream_post_lamp", [el(6, 0, 6, 10, 3, 10, "metal"), el(4.5, 3, 4.5, 11.5, 11, 11.5, "glass", 15), el(4, 11, 4, 12, 12, 12, "metal"), el(6, 12, 6, 10, 14, 10, "metal")])
 lamp_model("dream_strip_light", [el(1, 14, 5, 15, 16, 11, "metal"), el(2, 13, 6, 14, 14, 10, "glass", 15)])
 
+D0 = "src/main/resources/data/"
+
+# a sheet of paper lying in the grass (the Dreamworld's papers; take it to read it)
+_r = rng("dream_paper")
+_a = np.zeros((16, 16, 4), dtype=np.float32)
+_a[..., :3] = (236, 230, 214)
+_a[..., 3] = 255
+_a[..., :3] *= 1 + 0.03 * _r.standard_normal((16, 16, 1))
+for _y in range(3, 14, 2):
+    _a[_y, 3:13, :3] = (150, 146, 140)
+save("dream_paper", _a)
+w(R + "models/block/dream_paper.json", {"textures": {"particle": "backrooms:block/dream_paper", "p": "backrooms:block/dream_paper"}, "elements": [
+    {"from": [3, 0, 2], "to": [13, 0.4, 14], "faces": {"up": {"texture": "#p", "uv": [3, 2, 13, 14]}, "down": {"texture": "#p", "uv": [3, 2, 13, 14]},
+                                                       "north": {"texture": "#p", "uv": [0, 0, 1, 1]}, "south": {"texture": "#p", "uv": [0, 0, 1, 1]},
+                                                       "east": {"texture": "#p", "uv": [0, 0, 1, 1]}, "west": {"texture": "#p", "uv": [0, 0, 1, 1]}}}]})
+w(R + "blockstates/dream_paper.json", {"variants": {"": {"model": "backrooms:block/dream_paper"}}})
+item("dream_paper", "Paper on the Ground")
+w(D0 + "backrooms/loot_table/blocks/dream_paper.json", {"type": "minecraft:block", "pools": []})
+
 w(R + "lang/en_us.json", lang)
 print("dreamworld assets written")
 

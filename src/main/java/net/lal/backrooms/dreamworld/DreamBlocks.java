@@ -89,11 +89,15 @@ public final class DreamBlocks {
             solid(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 15));
     public static final Block GLOW_GREEN = register("dream_glow_green", Block::new, solid(MapColor.COLOR_LIGHT_GREEN, SoundType.GLASS).lightLevel(s -> 13));
 
+    /** A paper lying on the ground: take it to read it (one of the Dreamworld's fifteen). */
+    public static final Block PAPER = register("dream_paper", DreamPaper::new, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).sound(SoundType.WOOL)
+            .noCollision().instabreak().noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
+
     public static final List<Block> ALL = List.of(GRASS, DIRT, STONE, TURF_LIGHT, TURF_DARK, CLIFF, PLASTER, PLASTER_GRAY, PLASTER_BLUE, PLASTER_PINK, TOWER, BEAM,
             ROOF_GRAY, ROOF_BLACK, ROOF_WHITE, ROOF_STAIRS_GRAY, ROOF_STAIRS_BLACK, ROOF_STAIRS_WHITE, SEAT_STAIRS, WINDOW_BLACK, ASPHALT, STRIPE, FLOOR_GRAY, PATH_BLUE,
             PATH_DIRT, OAK_PANEL, OAK_FLOOR, TRIM_BLUE, CURTAIN, SOFA, LAMP,
             SHORT_GRASS, TALL_GRASS, POPPY, CORNFLOWER, WILDFLOWER, DREAMBLOOM, LOG, STRIPPED_LOG, PLANKS, WOOD_STAIRS, WOOD_SLAB, WOOD_FENCE, LEAVES, SAPLING,
-            RAILING, HANGING_LAMP, POST_LAMP, STRIP_LIGHT, GLOW_GREEN);
+            RAILING, HANGING_LAMP, POST_LAMP, STRIP_LIGHT, GLOW_GREEN, PAPER);
 
     public static void init() {}
 }

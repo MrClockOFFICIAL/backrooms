@@ -62,3 +62,6 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 - [ ] **Motion rebuild**: plan posted 8 Dec; awaiting the author's go-ahead and four answers.
 
 - [ ] **The Lattice (built 8 Dec, partly):** done: route, dimension, black block, trapping, wind. Left: the ten-page note (draft awaiting the author's approval, `docs/plans/the-lattice-note-draft.md`) and where it sits; the black block's emissive glow; unheard sounds; a config; README row at release ("a secret level", above the divider is fine but not in `/backroomshelp`).
+
+- [x] More papers: about 15 per level (not the Lattice), 8 Dec (done; see CHANGELOG).
+- [ ] Lattice note: the rewritten ten reports in `docs/plans/the-lattice-note-draft.md` await approval and a placement (ask the author).

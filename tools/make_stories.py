@@ -12,6 +12,10 @@ from stories_serial import SERIAL
 from stories_history import HISTORY
 from stories_momo import MOMO
 from stories_levels import LEVELS
+from stories_more_a import MORE_A
+from stories_more_b import MORE_B
+from stories_more_c import MORE_C
+from stories_more_d import MORE_D
 
 COLS, ROWS = 33, 12
 
@@ -44,7 +48,7 @@ def java(s):
 
 
 entries = []
-for group in (SERIAL, HISTORY, MOMO, LEVELS):
+for group in (SERIAL, HISTORY, MOMO, LEVELS, MORE_A, MORE_B, MORE_C, MORE_D):
     for series, place, title, text in group:
         pages = []
         for p in text.strip().split("\n---\n"):

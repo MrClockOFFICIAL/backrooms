@@ -39,7 +39,22 @@ final class DreamBuilder {
             case HALLS -> halls();
             default -> wind();
         }
+        papers();
         c.connectAll();
+    }
+
+    /** About one cell in PAPER_ODDS has a sheet of paper lying on the ground, on whatever firm ground its spot has. [DEFAULT] odds. */
+    static final int PAPER_ODDS = 10;
+
+    private void papers() {
+        if (hash(c.minX, c.minZ, 111) * PAPER_ODDS >= 1) return;
+        int x = c.minX + 4 + (int) (hash(c.minX, c.minZ, 112) * (c.maxX - c.minX - 8)), z = c.minZ + 4 + (int) (hash(c.minX, c.minZ, 113) * (c.maxZ - c.minZ - 8));
+        for (int y = GROUND + 12; y > GROUND - 40; y--) {
+            net.minecraft.core.BlockPos p = new net.minecraft.core.BlockPos(x, y, z);
+            if (c.level.getBlockState(p).isAir() || !c.level.getBlockState(p).isFaceSturdy(c.level, p, net.minecraft.core.Direction.UP)) continue;
+            if (c.level.getBlockState(p.above()).isAir()) c.put(x, y + 1, z, DreamBlocks.PAPER);
+            return;
+        }
     }
 
     private void slitEnd(int area) {

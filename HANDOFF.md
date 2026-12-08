@@ -7,7 +7,7 @@
 > or any other player-facing text.
 
 **Written:** 5 December 2026 (a documentation-only task; no mod code was changed).
-**Verified against:** branch `momo-1.0.1`, commit `0d9912a` ("Ouroboros Sector: the construction site is now a sound system, not a loop (Beta 1.0.02)"); `main` was at `92365a8`, a merge of that commit.
+**Verified against:** branch `momo-1.0.1`, commit `cd113d4` plus the 8 Dec more-papers work (unpushed); `main` was at `92365a8`.
 **Mod version:** `beta-1.0.02` (Beta 1.0.02, in `gradle.properties` as `mod_version`).
 
 **READ THIS FIRST: how to use this file** (front matter; the document's 14 sections follow, numbered 1 to 14)
@@ -558,7 +558,9 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 
 **How the lore was decided.** The user did **not** write the lore; they approved its *shape* through questions, and the text is Claude's writing, in code (`tools/stories_*.py` → `rdd/Stories.java`; the original 40 in `rdd/Lore.java`; the 20 research documents and the Build Guide in `rdd/RddDocs.java`).
 **Approved shape [ANSWER 2 Dec]:** the backbone is **both** the facility's researchers' reports **and** wanderers' journals that contradict them; "ambiguous hints" about Momo (**no straight answer about what she is**); about 40 more papers, then **"About 80 more"**, in four families (serial stories, hidden history, Momo's story, level lore); **collectible** (papers you have read are remembered; `/backrooms papers`); **1 in 9** containers hold a paper (kept). The Collective's lore is **"The builders' archive (Rec.)"** [ANSWER 1 Dec].
-**Counts [CODE]:** 120 lore papers (40 original + 80 stories: 16 history, 16 level, 16 Momo, 32 serial), plus the RDD research documents and the Build Guide.
+**Counts [CODE]:** 242 lore papers (40 original + 80 stories: 16 history, 16 level, 16 Momo, 32 serial + **122 added 8 Dec**, see below), plus the RDD research documents and the Build Guide.
+
+**More papers [ANSWERS 8 Dec: "way more notes to each level"; More lore papers per level (Rec.); About 15 each (not Rec.); all levels except the Lattice; Mix of both (Dreamworld tone); Add survivors' scraps too (Collective); Free hand (canon)] (implemented 8 Dec, not played by hand):** about 15 new papers for each of Level 0, poolrooms, Parking Lot, Fisher Mill, Potholes, Motion, Dreamworld, Collective (`tools/stories_more_a.py`..`d.py`; counts per place: level0 45, poolrooms 29, level1 28, fisher_mill 34, potholes 26, motion 26, dreamworld 15, collective 30). **Free hand on canon was the author's choice**: new papers invent details (Brandt's kitchen on Hollins Street, "Jan" the lifeguard, the drive floor, the funhouse studio miniature) but keep the big mysteries open. The Dreamworld's papers lie on the ground as `dream_paper` blocks (**[ANSWER 8 Dec: Lying on the ground, rare (Rec.)]**, 1 cell in 10 is a **[DEFAULT]**). Written by Claude, so the *text* is Claude's, as before. The Lattice has no new papers; its ten-page note is `docs/plans/the-lattice-note-draft.md` (rewritten 8 Dec: **Rewrite it fully**), still unapproved and unplaced.
 
 **Organizations and people (as they appear in the papers; treat as established tone, not hard canon):**
 * **The Department of Spatial Research (DSR)**: studies "non-contiguous architecture"; founded after "the incidents at the Hollins Street car park"; funding discretionary, oversight none. Staff named Hale, Morrow, Brandt, Osei. **Project Threshold** is its programme (the *Threshold Files*). It built the RDD ("assemblies"). All three of its sites (Level 0 labs, the Fisher Mill industrial station, the classified facility in the Potholes' obelisks) *already had its logo on the doors* when it arrived ("we did, later"). It fell: all personnel recalled, assemblies left powered, "Leave the lights on".

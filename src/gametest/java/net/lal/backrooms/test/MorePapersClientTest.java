@@ -1,0 +1,55 @@
+package net.lal.backrooms.test;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.lal.backrooms.dreamworld.DreamBlocks;
+import net.lal.backrooms.dreamworld.Dreamworld;
+import net.lal.backrooms.rdd.Lore;
+
+/** The extra level papers (15 or more for each of Level 0, the poolrooms, the Parking Lot, the Fisher Mill, the Potholes, Motion, the Dreamworld and the Collective),
+ *  and the paper that lies on the Dreamworld's ground. */
+public class MorePapersClientTest implements FabricClientGameTest {
+    private static void check(boolean ok, String msg) {
+        if (!ok) throw new AssertionError(msg);
+    }
+
+    @Override
+    public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.Level0Dimension.paused = true;
+        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.sanity.Sanity.paused = true;
+        net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
+        try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
+            sp.getConnection().waitForChunksRender();
+            TestServerContext server = sp.getServer();
+            String report = server.computeOnServer(s -> {
+                StringBuilder sb = new StringBuilder();
+                for (String place : new String[]{Lore.LEVEL0, Lore.POOLS, Lore.LEVEL1, Lore.MILL, Lore.POTHOLES, Lore.MOTION, Lore.DREAM, Lore.COLLECTIVE}) {
+                    int n = 0;
+                    for (int i = 0; i < Lore.count(); i++) if (place.equals(Lore.placeOf(Lore.FIRST + i))) n++;
+                    sb.append(place).append('=').append(n).append(' ');
+                    if (n < 15) throw new AssertionError(place + " has only " + n + " papers");
+                }
+                return sb.toString();
+            });
+            System.out.println("[papers-test] per place: " + report);
+            // a paper on the ground: use it and you hold a Dreamworld paper, and it's gone
+            int got = server.computeOnServer(s -> {
+                var level = s.getLevel(Dreamworld.KEY);
+                var p = s.getPlayerList().getPlayers().get(0);
+                var pos = new net.minecraft.core.BlockPos(0, 100, 0);
+                level.getChunk(pos);
+                level.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+                level.setBlock(pos, DreamBlocks.PAPER.defaultBlockState(), 3);
+                int before = Lore.found;
+                DreamBlocks.PAPER.defaultBlockState().useWithoutItem(level, p, new net.minecraft.world.phys.BlockHitResult(
+                        net.minecraft.world.phys.Vec3.atCenterOf(pos), net.minecraft.core.Direction.UP, pos, false));
+                check(level.getBlockState(pos).isAir(), "the paper was not taken");
+                return Lore.found - before;
+            });
+            check(got == 1, "taking the ground paper gave " + got + " papers");
+        }
+    }
+}

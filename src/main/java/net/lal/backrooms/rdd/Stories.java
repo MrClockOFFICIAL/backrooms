@@ -274,6 +274,372 @@ final class Stories {
                 "I lowered a lamp into the grate on a rope. Forty metres, sixty, eighty. The rope ran out. The lamp was still lit, far down, swinging.\n\nThen the lamp stopped swinging. Something below had taken hold of it, very gently, the way you'd take a cup somebody offered you."}, null),
             new Lore.Entry("camp", "How to Make a Camp", new String[]{
                 "Pick a dead end. One way in is better than two.\n\nTripwire across the way in, with cans on it. A sleeping bag, a stash box, a light that doesn't need power: ember lamps, glow sticks, candles.",
-                "Leave a note for the next person. Every camp in the backrooms has a note in it. That's the real rule. The tripwires are for the things. The notes are for us.\n\nWe're all walking the same halls. Somebody has to leave the lights on."}, null));
+                "Leave a note for the next person. Every camp in the backrooms has a note in it. That's the real rule. The tripwires are for the things. The notes are for us.\n\nWe're all walking the same halls. Somebody has to leave the lights on."}, null),
+            new Lore.Entry("level0", "Counting the Lights", new String[]{
+                "I decided to count the ceiling lights between two doorways. Forty-one. I went back to check and it was forty-three.\n\nI counted again, slower, touching each tile. Forty-one.",
+                "The lights were the same. I was the one that was different, I think. I don't count in the open any more.\nI count in doorways, where there is only ever one number."}, null),
+            new Lore.Entry("level0", "Room Index Cards", new String[]{
+                "DSR FIELD STANDARD 4: every room entered must be carded. Name the room by its wallpaper and its dominant sound.\n\nExample: CHEVRON / TUBE BUZZ / 3 DOORS.",
+                "Rooms are not to be re-carded. If a room you carded does not match its card on a second visit, do not correct the card.\n\nStart a second card. Staple them. File both."}, null),
+            new Lore.Entry("level0", "The Hum, Taken to a Tuning Fork", new String[]{
+                "Technician Osei brought a fork to Corridor 3 and struck it against the wall. The lights answered within a quarter tone.\n\nNothing in the walls is tuned to anything. Whatever sets the pitch is somewhere we haven't walked.",
+                "Addendum: the pitch drifts upward about a semitone a year. Nobody has said what happens at the top of the scale.\nOsei has been asked to stop bringing the fork."}, null),
+            new Lore.Entry("level0", "Carpet Wear Survey", new String[]{
+                "The carpet is worn in lines. Narrow, straight, soft grey paths from doorway to doorway, in sections where nobody has been.\n\nWe measured one. It is shoulder-width. It bends round furniture that isn't there any more.",
+                "The worn lines in a room always meet at one corner. Every room. A man in a dead room's corner, facing in.\nWe stopped measuring."}, null),
+            new Lore.Entry("level0", "NOTICE: Wallpaper", new String[]{
+                "NOTICE TO ALL PERSONNEL\n\nWallpaper is not to be peeled, scratched, written on or sampled.",
+                "Where wallpaper has been removed, the wall beneath is the same wallpaper.\n\nWhere THAT has been removed, the wall is the same wallpaper.\nDo not remove the wallpaper."}, null),
+            new Lore.Entry("level0", "A Stranger's Directions", new String[]{
+                "She was standing in a doorway when I found her, and she gave me directions without being asked.\n\n\"Left at the third doorway. Under the humming one. Past the room with the chair. You'll know the room.\"",
+                "I found the room with the chair. It was exactly where she said, and the chair was warm.\n\nI never saw her again, but I've told other people her directions. They work for them too. I don't know where they lead."}, null),
+            new Lore.Entry("level0", "Switch Wiring Study", new String[]{
+                "Of 112 wall switches tested in Section B, eleven turned a light on or off. We labelled these WORKING.\n\nThe remaining 101 did nothing, anywhere, at any time. They are not broken. They're drawn.",
+                "Each working switch controls a light in the next room, never its own. If you flip one and hear nothing, walk into the next room.\nIt will be lit, and a small amount warmer."}, null),
+            new Lore.Entry("level0", "Floor Seven: The Atrium", new String[]{
+                "I walked out onto a balcony on the seventh floor and the room under me went down for four more.\n\nA woman had left a lamp on the edge. It was on, and its cord ran off into the air.",
+                "I threw a cracker over the rail. I counted eleven before I heard it land, and what I heard was soft.\n\nIf you fall, you fall into carpet. People have walked away from it. They don't talk about the landing, only the long part before."}, null),
+            new Lore.Entry("level0", "Memo: Stray Furniture", new String[]{
+                "Furniture in Level 0 is found at angles. Desks half in walls. A sofa with one arm in the wallpaper.\n\nStaff are reminded: do not attempt to pull furniture free. The wall will not release it, and it is not the furniture that is stuck.",
+                "It has been suggested the furniture was moved in before the walls were finished. Please do not circulate this suggestion.\nThe walls are finished. The walls were always finished."}, null),
+            new Lore.Entry("level0", "Lost and Found Tag", new String[]{
+                "A paper tag on a ring of keys, found on a desk in a dead room. Handwritten:\n\nKEYS. FOUND IN THE PLACE I LOST THEM. I did not lose them here.",
+                "I have tried the keys on every door I've passed. They fit none.\n\nBut when I hold them, they're a little heavier every day. I think each door they don't fit is added to the ring."}, null),
+            new Lore.Entry("level0", "Pitfall Safety Bulletin", new String[]{
+                "SAFETY BULLETIN 22\n\nHoles in the floor: the ceiling of the floor beneath is cut open directly under each one.\n\nDo not jump after a dropped item. It has already landed, and you will land on top of it.",
+                "A pitfall always lands you in a room you have not been in. Never one you have.\n\nIf you find yourself landing in a room you recognise, stop moving and tell someone. Do not say which room."}, null),
+            new Lore.Entry("level0", "The Outlet That Moved", new String[]{
+                "There was an outlet on the wall of my camp room at about waist height. I used it for three days.\n\nOn the fourth, it was shoulder height, and a little loose. I'd have bet my cracker ration it wasn't there at all, the day before.",
+                "It shook when I leaned on the wall. I stopped leaning on the wall.\n\nSomething small was inside it. I could hear it breathing against the plastic. Please, if you find one that shakes, leave it alone."}, null),
+            new Lore.Entry("level0", "Low Doorways", new String[]{
+                "A quarter of the doorways in Level 0 are two blocks high instead of three. A tall man ducks.\n\nThe thing about the low ones is that the Bacteria don't go through them. Whatever they are, they won't stoop.",
+                "Camp where there's a low doorway. Take the tall rooms to travel, the low rooms to sleep.\n\nStaff of the Department were told to carry this card. Most of us shrank an inch in the first year, and were relieved."}, null),
+            new Lore.Entry("level0", "Crown Molding", new String[]{
+                "The molding where the wall meets the ceiling, a plain white strip. I measured the width of it in different rooms.\n\nIt is exactly the width of my hand, in every room.",
+                "I measured it with a ruler. Not my hand. The ruler said four and a half inches, every time.\n\nI'd hold my hand against it, and my hand was four and a half inches. Rooms don't fit hands. I have not told anyone this."}, null),
+            new Lore.Entry("level0", "Things I Do Each Morning", new String[]{
+                "(torn list, tacked inside a sleeping-bag camp)\n\n1. Check the exit. Same exit.\n2. Eat one cracker. Drink one almond water.\n3. Say my name aloud.",
+                "4. Say my sister's name.\n5. Say what day it is, whether it is or not.\n6. Check the exit again.\n\nIf any of these feels wrong, don't do the rest. Pack up and move on."}, null),
+            new Lore.Entry("poolrooms", "Lifeguard Schedule", new String[]{
+                "POOL STAFF ROTA (laminated, pinned up by a chair on a tall white stand)\n\nOPEN: all hours. CLOSED: never.",
+                "Chair 1: Jan. Chair 2: Jan. Chair 3: Jan.\n\nThere is one name on the rota, and the chairs are all occupied, by the same neat folded towel."}, null),
+            new Lore.Entry("poolrooms", "Tile Count", new String[]{
+                "The tiles in the white poolrooms are small, glossy, six inches square. I counted the tiles along one wall of a long hall.\n\nFour hundred and eight. I counted the opposite wall. Four hundred and eight.",
+                "I counted the same wall a week later, after I had slept. Four hundred and nine.\n\nIt's the only thing in the whole place I've ever seen grow, and it was one tile."}, null),
+            new Lore.Entry("poolrooms", "Water Temperature", new String[]{
+                "A wall thermometer in the shallow pool reads 82 degrees. It has read 82 in every pool I've looked at.\n\nI had a pocket thermometer. It said 82.",
+                "I put my hand in. It was the same temperature as my hand, which is not 82.\n\nThe water is whatever you are. That's why it's so easy to stay."}, null),
+            new Lore.Entry("poolrooms", "Shower Timer", new String[]{
+                "SHOWERS: PUSH BUTTON. WATER RUNS 30 SECONDS.\n\n(The button has been pushed so many times the paint's worn off. Someone has written under it, in dry marker:)",
+                "It runs 30 seconds. Then a pause. Then it runs again, and the same drip repeats.\n\nDon't wait for it to finish. It doesn't finish. It's very nice, that's the problem."}, null),
+            new Lore.Entry("poolrooms", "The Drain Is Not for You", new String[]{
+                "NOTICE (on a white-tiled pillar near a large drain)\n\nDeep drains are for water only. Do not climb into a drain. Do not lower a rope into a drain.",
+                "Do not shout into a drain.\n\nThe reason for that last one is not complicated. It shouts back, a half-second late, in your voice, and it's saying something you haven't said yet."}, null),
+            new Lore.Entry("poolrooms", "Blue Levels", new String[]{
+                "The deep poolrooms are a different blue: night blue, the colour of a screen that is off.\n\nYou can walk in the drowned halls if you keep to the pillars. The water between them is warm, and goes down farther than the light.",
+                "Don't go in without someone holding the rope.\n\nPeople who go in don't scream. They go in slowly, and with their eyes open, and with a look like they've remembered something nice."}, null),
+            new Lore.Entry("poolrooms", "A Note on the Slides", new String[]{
+                "The long waterslides go up, as well as down, if you sit at the bottom and push.\n\nI've been up four times. Each time I came out onto a level I hadn't been on, and each time there was a towel waiting.",
+                "The towels are always dry, always folded, always my size.\n\nThe fifth time, the towel had my name embroidered on the corner. I took the stairs down after that."}, null),
+            new Lore.Entry("poolrooms", "Canal Diving Rules", new String[]{
+                "RULES FOR THE CANALS (stencilled, peeling)\n\n1. No diving.\n2. No running.\n3. No holding your breath.",
+                "(The third rule has been crossed out, and a second hand has written beside it:)\n\nYou'll want to. Don't. The air down there is fine. It's the other thing about it."}, null),
+            new Lore.Entry("poolrooms", "Locker 14", new String[]{
+                "A locker key on a wrist strap, found in a tiled changing room. The locker number is 14.\n\nInside Locker 14: a towel, a pair of goggles, a bag of chlorine tablets, and a paper note.",
+                "The note says: \"If you've found this, take the goggles. The rest is yours too. I'm not coming back for it.\nI have been here so long that I am starting to feel at home, and that's why I'm leaving.\""}, null),
+            new Lore.Entry("poolrooms", "The Clock Over the Pool", new String[]{
+                "A large wall clock over a pool in the dark waterpark. The hands are stopped at 3:15.\n\nI wound it. I set it. It ran for a whole minute and then it was 3:15 again.",
+                "At 3:15 the PA says: \"Adult swim.\" Nobody swims. It's a joke, I think, a good one.\n\nOr it's a request. Either way the pool is empty. Either way the water has just been disturbed."}, null),
+            new Lore.Entry("poolrooms", "Lifebuoys", new String[]{
+                "There's a lifebuoy on every pillar in the arched tunnels. White ring, red stripes, a coil of rope.\n\nI tied one to myself and walked a long channel. At the end the rope was pulled tight, and I looked back and it went on without me.",
+                "I cut it. It didn't spring back.\n\nThe rope was still taut in my hand, pulled from the far end by something that had a very good grip, and wanted me to follow it down."}, null),
+            new Lore.Entry("poolrooms", "Wrong Depth Markers", new String[]{
+                "The depth markers along the pool's edge: 3 FT, 4 FT, 5 FT, 6 FT.\n\nI walked in. It's 3 feet at 3 FT. It's 4 feet at 4 FT. It's 5 feet at 5 FT.",
+                "At 6 FT I stopped. The marker said 6.\n\nThe water was up to my ankles. I'm telling you it's not a trick of the light. The markers weren't lying. The pool was."}, null),
+            new Lore.Entry("poolrooms", "Echo Study", new String[]{
+                "DSR acoustics, Pool Hall A. A clap is returned in 1.4 seconds. In Pool Hall B, 0.2 seconds. In the arched tunnels, never.\n\nIn the shaft rooms, it returns before you clap.",
+                "Do not clap in the shaft rooms. We did. It was a very small sound and the first one came, by our log, a measurable moment before our hands met.\n\nSomeone on the other side wanted very much to be heard."}, null),
+            new Lore.Entry("poolrooms", "Towels", new String[]{
+                "There are towels in every changing room. Fresh, folded, white. A stack of ten.\n\nI took one. I took it away and it was a little damp when I got to camp. In the morning there was one more at the foot of my bag.",
+                "I counted my towels. Nine. I went to the changing room. The stack was ten.\n\nI don't know whose I took. I think of them as a loan."}, null),
+            new Lore.Entry("poolrooms", "Manhole Cover", new String[]{
+                "At the top of the long ladder on the first white level, there's a round metal manhole cover set into the ceiling.\n\nOn the underside: stamped letters, HOLLINS ST. WATER BOARD.",
+                "It lifts. You come up through a floor, into a dry room with carpet, and the light there buzzes.\n\nI stood a long time with my hand on the rim of the hole, smelling chlorine on my sleeves. It's a comfort that the way out is so ordinary. It's also the worst part."}, null),
+            new Lore.Entry("level1", "Sector Names", new String[]{
+                "Painted on the wall by a stairwell: AQUILA SECTOR. It was on a plate, riveted, years old.\n\nSomeone had scratched under it: \"That is what the sign says. It is not what this is called.\"",
+                "We have heard four other names for this garage, from four different people. All four are certain.\n\nWe use Aquila because it was written down first."}, null),
+            new Lore.Entry("level1", "Pillar Letters", new String[]{
+                "Each pillar has a letter painted on it: A, B, C or D, in white, a foot high.\n\nA is on the lowest floor. D is the top. Climbing from A to D I counted 61 steps up. Coming down from D to A, 59.",
+                "Two steps is not much. It's what I notice about it. Somebody leaves two steps behind, every time.\n\nIf you ever find a pillar lettered E, do not mention it to anyone. Just go back down."}, null),
+            new Lore.Entry("level1", "Heat Notice", new String[]{
+                "NOTICE: ELEVATED TEMPERATURE\n\nDuring heat events the garage can reach 50 degrees for up to ninety seconds. Drink before it starts. Do not touch metal.",
+                "Cars are the worst. The alloy takes the heat and keeps it. Someone leaned on a bonnet in a spike and left a print of her hand on it.\n\nIt's still there. When the spike comes, it glows."}, null),
+            new Lore.Entry("level1", "Blackout Procedure", new String[]{
+                "When the lights go out, remain where you are. Do not run. Do not turn on a flashlight until the count of thirty.\n\nHold something solid. A pillar. A pipe. A car.",
+                "The count of thirty is not for the dark. It's for the Smilers. They find the first light, and anything standing next to it.\n\nCount aloud, quietly. Not to the end. Stop at twenty-nine, and wait."}, null),
+            new Lore.Entry("level1", "Scrap Alloy", new String[]{
+                "The cars are not any metal we know. We scraped a bonnet, got twelve grams of it, and the lab hasn't called it back.\n\nIt rings if you tap it. Not a car ring: a bell ring. Very clean, very long.",
+                "The alloy is warm in the middle of a cold spell. It is cold in the middle of a hot one.\n\nIt does the opposite. We'd call that a joke, if there were anyone else here to laugh."}, null),
+            new Lore.Entry("level1", "Ticket Stub", new String[]{
+                "A paper ticket, found in the ashtray of a dead car. Printed:\n\nENTRY 06:12. LEVEL: ?",
+                "There is no pay machine on any floor that takes this ticket. I have looked. There's a barrier at the top of every ramp, and it's always up.\n\nBut the stub is stamped with today's date. Every day I've picked it up. It has been today for a long time."}, null),
+            new Lore.Entry("level1", "Pay Station", new String[]{
+                "On the second floor, a pay station: a grey metal box with a screen and a slot for coins. It was lit.\n\nThe screen said: AMOUNT DUE: 1 CRACKER.",
+                "I put one in the slot. It went through. The screen said: THANK YOU. DRIVE SAFELY.\n\nOut of the dark behind me, a long way off, an engine turned over. Just once. And then it stopped, as if it was satisfied."}, null),
+            new Lore.Entry("level1", "Hydrolitis", new String[]{
+                "MEDICAL NOTE\n\nPuddle water in the garage tastes of copper and coins. It satisfies thirst. It satisfies it too well.",
+                "Hydrolitis: the condition where the body stops asking for water. You feel full. You go on being full while the body dries out.\n\nIf you have drunk from a puddle, drink almond water as well. Not instead. As well."}, null),
+            new Lore.Entry("level1", "Fire Alarm Pulls", new String[]{
+                "Red alarm pulls on pillars on every floor. Do not pull them.\n\nI know what you're thinking. I thought it too. It's an alarm, nothing could be worse than a loud noise in a dead place.",
+                "The Smilers come to the alarm. In the time it takes to run to the stairs, they come in fives and sixes, and they're very fast.\n\nI pulled one. Somebody else is alive because I did. Please don't ask me about that."}, null),
+            new Lore.Entry("level1", "How Thirsty", new String[]{
+                "My thirst here is faster than it ought to be. Mostly one drink every twelve seconds, if I'm counting, and I am.\n\nIt's worse in fog, much worse in the heat. In the full heat I was thirsty before I'd put the bottle down.",
+                "Keep almond water on you. If you're alone, ration it by floor: the first on A, the second on B.\n\nThe thing I keep thinking is: who set the rate? Somebody must have, deliberately, to the second."}, null),
+            new Lore.Entry("level1", "Key Fob", new String[]{
+                "A black key fob on the dashboard of a car with no doors. The button on it clicks.\n\nI pressed it. Somewhere, a car went beep-beep. Not near. Not far. Just somewhere on the floor.",
+                "I followed the beeps for twenty minutes. At the end there was a car, flat, grey, perfectly clean.\nIts boot was open. Inside, in the boot: a child's seat, empty. Buckled in."}, null),
+            new Lore.Entry("level1", "Visiting the Fabled Sector", new String[]{
+                "It is rare, and it is behind a wall. Wooden planks, ochre plaster, a gate with no handle.\n\nYou knock. If anyone's there, they open a slot in the door and look at your hands. They are looking for almond water. They're looking for burns.",
+                "If your hands are clean they let you in. The rule inside is: no running, no shouting, no lying about what you've seen.\n\nI stayed three days. The food is bad. I have never felt so safe in my life, and I left on the fourth because it was starting to feel like the only safe place."}, null),
+            new Lore.Entry("level1", "Stairs", new String[]{
+                "The stairs between floors turn back on themselves in the middle. You can see the landing above and below at the same time.\n\nI took them up thirty times in a row, to see if I'd get dizzy. I didn't. But I got to the top and it was the second floor again.",
+                "The stairs are the only part of the garage that will let you sit and think. If you're feeling hunted, sit on a landing.\n\nThe landing is one place the Smilers don't like to wait. I don't know why. I try not to."}, null),
+            new Lore.Entry("level1", "Charging Outlets", new String[]{
+                "There are outlets on the pillars. They work. The power doesn't flicker, and it never trips.\n\nI charged my flashlight at one for an hour and a half. It was warm and full, and the outlet was cold. It wasn't pulling from the wall.",
+                "I put my hand over the socket and felt a very faint breath going in, not out.\n\nSomeone, somewhere, was being drained a bit. I'd like it to be the building. I'm going to keep thinking it's the building."}, null),
+            new Lore.Entry("level1", "Gothic Sector: A Visitor's Account", new String[]{
+                "Behind a doorway I'd passed ten times, the garage turned into a cathedral. Round columns, vaulted ceilings, a floor of dark stone.\n\nThe walls had been arched and then filled in. The arches were still there, bricked up, smooth, with the grain of the mortar showing.",
+                "I put my ear to one. There was a congregation in there. I could hear the pews creak, and a whisper of a response.\n\nI went round it. I'm not certain there was an in."}, null),
+            new Lore.Entry("level1", "Gild Sector: The Warehouse", new String[]{
+                "A sector of grey racking and cold light. Boxes on shelves to the ceiling, all labelled, none with a word I knew.\n\nThe Gild is where the garage keeps what it doesn't need. A whole floor of spares.",
+                "I found a shelf of nothing but steering wheels. Row on row. Each one a different size.\n\nOne of them was the right size for me. I held it, and for a second I knew exactly where I was driving."}, null),
+            new Lore.Entry("fisher_mill", "Shift Ledger: Rolling Floor", new String[]{
+                "FISHER & SONS. ROLLING FLOOR, 2ND SHIFT.\n\nRolls checked 6:00, 8:00, 10:00. Grind steady. Hands: 11 present, 11 working. Flour 41 sacks.",
+                "Rolls checked 12:00. Grind steady. Hands: 12 present.\n\n(There is no twelfth name in the hand column. The twelve is written large and sure, in a different ink.)"}, null),
+            new Lore.Entry("fisher_mill", "Boiler Room Notes", new String[]{
+                "The boiler is cold and has been for decades, but the gauge reads 90 pounds. I rapped the glass. It dropped to nothing, then climbed back.\n\nThere's a handwritten tag on the valve: DO NOT RELIEVE. HE IS ASLEEP.",
+                "I didn't relieve it. I don't know who \"he\" is and I don't think it's a person.\n\nIf you hear the boiler tick, as if cooling, tiptoe. It's a way of breathing out."}, null),
+            new Lore.Entry("fisher_mill", "Roller Maintenance", new String[]{
+                "MAINTENANCE CARD: ROLLER STAND 14\n\nAdjust gap weekly. Oil bearings. Check for foreign matter between rolls.",
+                "Foreign matter this week: one button, one tooth, a child's mitten, a wedding ring, flour.\n\nThe rolls were still turning, softly, and they didn't have a motor. We put the items in an envelope and left it."}, null),
+            new Lore.Entry("fisher_mill", "The Sifter Floor", new String[]{
+                "The sifters are tall wooden boxes on the fifth floor, hanging from the ceiling on rods. They sway, a little, on their own.\n\nIn each of them, a sieve of silk. And in each sieve, a very fine, very white powder that isn't flour.",
+                "It doesn't smell. It doesn't taste of anything. It piles up in a corner as if from a long time of sifting, and the corner has a footprint in it.\n\nA child's. Walking toward the sifter."}, null),
+            new Lore.Entry("fisher_mill", "Canteen Menu", new String[]{
+                "FISHER & SONS WORKS CANTEEN, WEEK OF 3RD\n\nMon: bread, dripping, tea. Tue: bread, cheese, tea. Wed: bread, tea.",
+                "Thu: bread. Fri: tea.\nSat: the same as the rest of us.\nSun: (a blank line, then, in pencil) WE WERE NEVER ASKED."}, null),
+            new Lore.Entry("fisher_mill", "Safety Poster", new String[]{
+                "A poster, tin, riveted to the wall by the main stair.\n\nKEEP YOUR HANDS FROM THE ROLLS. KEEP YOUR HAIR UNDER YOUR CAP. KEEP YOUR EYES ON YOUR WORK.",
+                "Below, in smaller print: IF YOU HEAR YOUR NAME CALLED FROM THE DRIVE FLOOR, DO NOT ANSWER. THE DRIVE FLOOR IS LOCKED.\n\nI read it twice. I'd been hearing my name for an hour and I hadn't known what the sound was."}, null),
+            new Lore.Entry("fisher_mill", "Union Notice", new String[]{
+                "NOTICE TO ALL HANDS\n\nThe management regrets that the wages for the month cannot be paid in coin.",
+                "They will be paid in kind.\n\nBelow, in pen, in a different hand: the kind is on the drive floor, and so is the management."}, null),
+            new Lore.Entry("fisher_mill", "Boarded Windows", new String[]{
+                "The windows are boarded from inside. That's the first thing you see: every pane, floor after floor, nailed over with planks.\n\nThe planks are wet on the outside. I mean wet from the outside: someone, or something, has been leaning on them in the rain.",
+                "I levered a plank. A grey light fell in on a white yard, a gate, a wall. There was no one in it.\n\nI put the plank back. The nails went in easily, into the same holes. It had been done many times before."}, null),
+            new Lore.Entry("fisher_mill", "Flooded Basement Log", new String[]{
+                "Flooded basement, second level. Water to the knee, black and still. Light goes in about a yard and stops.\n\nThere are pipes along the roof that drip steadily in a rhythm. Count it and you find it isn't random: it's the same twelve beats.",
+                "Tap along and the water answers at the end of the room. Very faintly, a flat, even tapping, back.\n\nI stopped when it started tapping on its own, between my beats."}, null),
+            new Lore.Entry("fisher_mill", "A Lunch Pail", new String[]{
+                "A tin lunch pail on a rail by a stairwell. Open. Inside: a heel of bread, a folded cloth, a sealed envelope.\n\nThe envelope is addressed in a young hand: TO MY FATHER, MR FISHER, THE DRIVE FLOOR.",
+                "I didn't open it. I left it where it was.\n\nWhen I came back in the morning, the envelope had gone, and the lunch pail was full and warm."}, null),
+            new Lore.Entry("fisher_mill", "Drive Floor", new String[]{
+                "The top floor is the drive floor: giant wheels and belts, thirty feet across, in the dark. They don't turn. You can feel they want to.\n\nThe belts hang in the air, tight, going down through the floors, to every roller in the mill.",
+                "This is how all of it works, from the one place. It's powered by a single big wheel, and one idea.\n\nNobody's ever found the idea. That's what the drive floor is for."}, null),
+            new Lore.Entry("fisher_mill", "Taped Doors: Second Inspection", new String[]{
+                "The asbestos doors, taped from the inside. DSR inspected them again today.\n\nThe tape has moved. It had been pasted over the seam on the left. Now it's over the seam on the right.",
+                "The tape is on the inside. We have to ask who has been in there. Whoever it is, they're keeping the door shut against us, and they're taking care of it, as one takes care of a thing one is proud of.\n\nRecommendation: leave it."}, null),
+            new Lore.Entry("fisher_mill", "A Dust Respirator", new String[]{
+                "Rusted chest. Inside: a canvas dust respirator, still in its paper. The paper says: ISSUED TO ALL HANDS. WEAR AT ALL TIMES.\n\nI wore it for an hour in the basement. The shaking stopped. I felt, if I'm honest, less like I was being thought about.",
+                "I think it's not the mask. I think it's the idea of the mask: someone cared enough to hand them out.\n\nWhen I took it off in the daylight of the stairwell, the shaking started again. I've put it back on."}, null),
+            new Lore.Entry("fisher_mill", "Ward Candle: How It Burns", new String[]{
+                "A Ward Candle burns without smoke. The flame is white at the tip, and it doesn't flicker when you walk.\n\nIt will keep something small and angry out of the circle of light, for about as long as you can stand to look at it.",
+                "The wax is grey. When the candle burns down there's a small leftover knot in the dish, the shape of a closed fist.\n\nI keep them. I think the fists are counting something. I don't know what."}, null),
+            new Lore.Entry("fisher_mill", "Heartbeat in the Mud", new String[]{
+                "In the muddy basement, a sound. Slow, wet, patient. Like a heartbeat heard through a wall.\n\nIt comes from a low white shape in the corner, spread out, wide as a table. It rises when I step close, and falls when I step back.",
+                "I stood next to it for ten minutes. It matched my pulse after the first few, so I changed my breathing.\n\nIt matched that too. Politely. I'm still wondering who's matching whom."}, null),
+            new Lore.Entry("potholes", "Pothole Depth Probe", new String[]{
+                "We lowered a weighted line into the nearest pothole. Four hundred feet of it. It went slack at three hundred and ten.\n\nWe pulled it up. The weight was gone. The line had been cut cleanly, and the end was wet.",
+                "Potholes are not holes in the ground. They are holes in the idea of ground.\n\nWe recommend not throwing things into them. Please. They are not hungry. They are just very, very good at keeping what they're given."}, null),
+            new Lore.Entry("potholes", "Obelisk Heights", new String[]{
+                "OBELISK SURVEY, SHEET 2\n\nHeights measured by theodolite: 38, 51, 54, 62, 77, 140, 190 feet. Widths vary.\n\nOf the first hundred measured, one in ten was hollow.",
+                "We have not found two obelisks of the same dimensions. We have found two that, from certain angles, are the same person's.\n\n(Note by Brandt: \"That isn't scientific. I know. Leave it in.\")"}, null),
+            new Lore.Entry("potholes", "The Ladders", new String[]{
+                "The hollow obelisks have iron ladders on the inside, bolted in, bright with use. The rungs are worn smooth in the middle.\n\nSomeone has been going up and down these ladders for a very long time.",
+                "I climbed one. Forty rungs. At the top: a small round room with a window slit and a stone bench.\n\nThe bench was warm. I sat for a while. I wanted to stay. I took the ladder down because the ladder was so inviting."}, null),
+            new Lore.Entry("potholes", "Wayfinding Shard", new String[]{
+                "A fragment of grey glass the size of a thumb. Held up to the light it points: a very faint blue arrow floats inside it.\n\nIt points to the nearest manhole out, whichever way you turn.",
+                "It doesn't point to home. I tried. It doesn't point anywhere else I tried, either.\n\nA shard is, I decided, a form of kindness. I'm not sure whose."}, null),
+            new Lore.Entry("potholes", "Humming Stone", new String[]{
+                "A stone in the shape of an egg, found in a shrine room. It hums one note, constant, below hearing and above feeling.\n\nIf you hold it, you stop being afraid of the dust. If you put it down, you remember being afraid.",
+                "It hums louder near other stones. A pair of them, set a few yards apart, make a chord.\n\nIt is a terrible comfort. When the chord resolves, the walls move a little closer in."}, null),
+            new Lore.Entry("potholes", "Stillwater Vial", new String[]{
+                "A vial of water that doesn't move. You can shake it: the water stays level. You can tip it: it stays level.\n\nIt cures a fever, a cut, a mood. It does not cure sadness, but makes it lighter to carry.",
+                "I drank the vial. It was the quietest I have ever felt.\n\nWhen it was gone I was sitting very still, and it took me a long time to stand up. I walked in a straight line until the dark."}, null),
+            new Lore.Entry("potholes", "Hollow Feather", new String[]{
+                "A white feather as long as an arm, perfectly hollow. It weighs nothing at all.\n\nIf you drop it, it doesn't fall: it drifts upward, tilting, until it hits the roof, and then it stays there, held.",
+                "There are hundreds of them under the roof of the lot, in drifts, in the dark. They were dropped by hundreds of people.\n\nI put mine up there last month. I still know which one it is."}, null),
+            new Lore.Entry("potholes", "Sodium Ember", new String[]{
+                "A coal that burns orange-white and does not consume itself. It gives off a flat hot light, like a sodium street lamp.\n\nI've held one in my bare hand and I wasn't burned. It was the most comfortable thing I've ever held.",
+                "It makes the dust storm part around you. In a storm, hold one up and the dust goes away in a ring.\n\nDon't hold it too long. It makes you want to go back to a street you used to live on."}, null),
+            new Lore.Entry("potholes", "Storm Warning", new String[]{
+                "A STORM'S COMING. YOU'LL KNOW BY THE LIGHT. IT GOES FLAT AND BROWN.\n\nFour hundred and twenty blocks thick, they say, and quick: twenty-five a second.",
+                "There is nothing to do against it but be inside something. An obelisk, a pillar's lee, a pothole if you've nerve.\n\nI was caught in one. I lay down with my head on my arms. The dust sang through my sleeves. It said a word, a ringing syllable, over and over, and I'm afraid I know what it was."}, null),
+            new Lore.Entry("potholes", "The Lamps", new String[]{
+                "The lamps in the lot are sodium: orange, buzzing, on tall poles. There's one every thirty yards.\n\nThey don't light the floor. They light a circle, and the dark stands at the edge of it, waiting.",
+                "When the lamps go out in a wave, from one side to the other, stay where you are. Don't walk toward the dark.\n\nThe wave comes back. The thing that walked across the roof turns round at the far wall, and it passes over again."}, null),
+            new Lore.Entry("potholes", "How High Is the Roof", new String[]{
+                "The roof is fifty blocks above the floor. We know because we measured it with a kite.\n\nThe kite went up to forty-nine and touched. It spun, caught on something, and was pulled up flat against the dark and held there.",
+                "We let go of the string. Someone had taken it.\n\nAt night a person came down the string, very lightly, sweeping the dust, and put the kite back in my hand, folded."}, null),
+            new Lore.Entry("potholes", "Pillars at Twenty", new String[]{
+                "Pillars of concrete, four by four, about every twenty blocks. They go up into the dark, and there's no knowing where they join the roof.\n\nPainted on the base of each, a number. I recorded eight hundred of them. The numbers go up, and they go up, and they do not repeat.",
+                "I tried to find number one. I walked for eleven days. The numbers kept going down in the direction I walked, but the pillars were always getting bigger.\n\nI think one is a very long way away. I think it's the size of a city."}, null),
+            new Lore.Entry("potholes", "Classified: Facility Access", new String[]{
+                "CLASSIFIED. DSR EYES ONLY.\n\nThe classified facility is accessed through hollow obelisks of height 77 feet or more. There is a steel door at the bottom, painted yellow.",
+                "Staff must not remove research from the site. Staff must not remove themselves from the site, except by authorised route.\n\n(Handwritten: \"The site's authorised route is the way we came. The way we came is gone.\")"}, null),
+            new Lore.Entry("potholes", "Strange Rooms", new String[]{
+                "Inside some obelisks: rooms with no purpose. A shrine of stacked stones. A room whose walls are covered in glyphs, in a hand like a child's.\n\nA room that's upside down: the furniture is stuck to the ceiling and the floor is plaster. A room full of embers, glowing, quiet.",
+                "I stayed in the ember room for a day. The embers were pleasant. They gave off a smell I knew from childhood.\n\nI came out reluctantly. It wasn't until later I realised the embers had been in the shape of a house."}, null),
+            new Lore.Entry("potholes", "Sanity Drain", new String[]{
+                "Measured sanity loss in the open Potholes is 0.2 a second. Not fast. A long afternoon will do it.\n\nIt's lower in an obelisk, much lower in a shrine room, lowest by a lit lamp.",
+                "It's no use fighting it. You have to have things around you that tell you who you are.\n\nI carry a photograph. It's a photograph of someone I don't remember. That's good enough."}, null),
+            new Lore.Entry("potholes", "The Stair-Shaft", new String[]{
+                "There's a concrete stair-shaft on the asphalt in one place, alone. A square hatch with a rail and a door, going down.\n\nIt goes down a flight, and a flight, and a flight. I counted to three hundred steps and my light had stopped reaching the walls.",
+                "I came back up. I wasn't followed. Something down there simply hadn't noticed me yet.\n\nI wrote down where the shaft was and then I burned the note. Some places want a map you can't have."}, null),
+            new Lore.Entry("motion", "The Town Plan", new String[]{
+                "A folded plan of the town, found in a letterbox. A street grid, eight by eight, with a plaza in the middle and a castle in the north-east.\n\nStreets named for months. Houses numbered, but only one side of the street: the other side is hills.",
+                "The plan is accurate. I walked it end to end. Everything is exactly where it says, down to the lamp-posts.\n\nThe only thing it doesn't show is me. I was standing on the corner of May and Fifth, and the plan, I swear, had been drawn for a person with a different name."}, null),
+            new Lore.Entry("motion", "The Siren", new String[]{
+                "At dusk the siren: one long note, rising, falling away. It comes from the poles at the corners of the plaza.\n\nYou have until it finishes to get indoors.",
+                "By the time the last of it dies, the streets are empty. The houses all have a light on in an upstairs window.\n\nI have been in town at night exactly once. The light in my window was on when I came down the stairs, and it was not my lamp."}, null),
+            new Lore.Entry("motion", "Calliope", new String[]{
+                "By day, the steam calliope plays in the plaza: three or four tunes on a loop, bright, a little flat.\n\nI stood by it for two hours with a pencil and wrote down the tunes. They don't repeat in an order I could find.",
+                "The order is the order I would have chosen. Every time, the very next tune was the one I'd been wanting.\n\nI don't know what to feel about that. I kept standing there. It played one more, and then, politely, nothing."}, null),
+            new Lore.Entry("motion", "The Fountain in the Plaza", new String[]{
+                "The plaza fountain runs Almond Water. A bronze figure holds a jug, and the jug pours into a wide basin.\n\nIt isn't free. You'd think it was free. But the basin has coins in it, and a note in a small hand: \"Leave what you'd want found.\"",
+                "I dropped in a cracker. I felt very silly.\n\nAt night I looked out and the basin was full of crackers. Hundreds. And a woman in the plaza was stacking them in rows, with her back to me."}, null),
+            new Lore.Entry("motion", "Billboard", new String[]{
+                "A billboard at the town's edge: a smiling family, a big car, a white road. The headline: WE'RE ALL GOING SOMEWHERE.\n\nThe family is faded. The sun's been on it for a hundred years, though the sun has never been the sun here.",
+                "Up close, the people have no features. Just smiles painted in a row, on four ovals.\n\nI turned round to check the road behind me. It was the road in the picture, and I could see the big car in the distance, coming."}, null),
+            new Lore.Entry("motion", "Milk Vans", new String[]{
+                "Cream-coloured milk vans in the streets. Full size, engines off, doors shut. Bottles in the crates, gone sour.\n\nOn the side: THE DAY'S BEST, DELIVERED.",
+                "You can't drive them. I tried. They don't turn over, and the doors, when they open, open on a back seat full of fresh straw.\n\nOne morning I counted fourteen vans. The next morning, eleven. I don't know who needs the milk."}, null),
+            new Lore.Entry("motion", "House Rules", new String[]{
+                "A framed sampler in a front hall. Cross-stitch, red on cream:\n\nIN BY DARK. OUT BY LIGHT. EAT WHAT YOU'RE GIVEN. NEVER WATCH THE WINDOWS.",
+                "Below, a second line, in a different thread, lower down, not framed:\n\nAND DON'T ASK WHO LIVES UP THE STAIRS."}, null),
+            new Lore.Entry("motion", "Gate Guards", new String[]{
+                "Two Robo-Men stand at the castle gate by day, in tin plate, with a lamp for a head and no eyes.\n\nYou can walk up to nine feet. At nine feet, one raises a hand. That's the warning. Stop where you are.",
+                "A heartbeat, a count of fifty, and it hits. It hits hard.\n\nAt night they stand down. The gate goes up. I'd go in by night, if the night weren't what it is."}, null),
+            new Lore.Entry("motion", "The Animated King", new String[]{
+                "In the throne room the King sits in front of the throne, not on it. He's a cartoon: a smiling round thing with a crown that doesn't quite sit.\n\nHe's very polite. He asks if you'd like to play a game. I said yes. I regret it, but I'd do it again.",
+                "There are three rooms to the game. I won't say what's in them. You can't lose and walk away.\n\nHe is not cruel. When it's over he says \"good game\" in a voice like a child's. That's the part that I can't forget."}, null),
+            new Lore.Entry("motion", "Deathmoths", new String[]{
+                "At night, pale moths the size of a cat come for the lights. They're males. We don't know what that means, only that someone said it first.\n\nThey go for whatever's brightest: the plaza lamp, your flashlight, a candle, your face.",
+                "Put your light out and they go. They'd rather not stay.\n\nThey leave a dust on whatever they touch. It's grey and fine. I've seen the dust in my hair for a week."}, null),
+            new Lore.Entry("motion", "Clay Weather", new String[]{
+                "Some mornings it rains clay. Soft pink-grey flakes, like sleet that's forgotten what it is, falling very slowly and doing no harm.\n\nIt makes the town look new-made. Good days, we call them.",
+                "They smell like a potter's shed. Children, if there were children, would make things from them.\n\nI made a small figure of someone. It was dry by noon and I put it on a sill. In the evening, it was facing out."}, null),
+            new Lore.Entry("motion", "Snowstos", new String[]{
+                "The other weather. A warning first: the light goes the colour of milk, and a cold wind runs down the street ahead of it.\n\nThen, snow of a kind. Large, slow, grey-white, drifting. It makes you heavy. It makes you sick. It makes you cold in your bones.",
+                "Under a roof, you're fine. Out in the open, it'll take your legs.\n\nIt doesn't settle. It falls and it's gone, but it takes the cold with it, and brings it round again on the next gust. I was ill three days after."}, null),
+            new Lore.Entry("motion", "The Hole in the Hill", new String[]{
+                "In the outer hills, a vast round crater, terraced, with houses sunk into its slopes. The rings steepen into a shaft.\n\nNobody I've met has been down it on purpose. I hadn't. I stood at the rim and it was so quiet. I leaned.",
+                "The sky at the bottom is the sky of somewhere else. It's brighter. It's the blue of a good day.\n\nThey say if you fall far enough, you wake up in a field and the wind is on your face and nothing, at all, wants you."}, null),
+            new Lore.Entry("motion", "The Funhouse", new String[]{
+                "Under the mountain, below the castle, a funhouse: mirrors, a spinning tunnel, a room of balls, a crawl space, a hall of long arches.\n\nYou find it by a ladder. You go down, and the music stops, and the grin on the sign above the first door gets wider.",
+                "There's a studio at the centre: a miniature of the town on a table, perfect, to scale. Little houses, little lamp-posts, a little castle.\n\nI leaned in to see the little plaza. There was a little figure on the steps, looking up at me. It was waving."}, null),
+            new Lore.Entry("motion", "The Tin Whistle", new String[]{
+                "A tin whistle, left on the arm of a bench in the plaza. Cheap, dented, warm from a pocket.\n\nI blew it. It played one note, the town's note, the one the siren falls to.",
+                "Every curtain on the street moved, one after another, very gently, as though someone had turned to look.\n\nI put it down and left it. When I came back it was on the other arm of the bench, and a little warmer."}, null),
+            new Lore.Entry("dreamworld", "DSR: Observations, First Visit", new String[]{
+                "DSR SURVEY, DAY 1. Fixed daylight. No weather. No sky body visible. Shadows fall at about ten in the morning, from nowhere.\n\nNo fauna. No birds. No insects. No sound but a far-off chime every half minute or so.",
+                "Sanity: stable. Mood: improved. Appetite: normal. Sleep: not required.\n\nRecommend immediate quarantine of the area until the cause of the improvement is understood. (Signed Hale. Underlined: improvement.)"}, null),
+            new Lore.Entry("dreamworld", "Village Hills", new String[]{
+                "Soft green hills with cream houses on them. Red-tiled roofs. A road that goes up over each hill and down the other side.\n\nThe houses are unlocked. Inside, nothing: a table, a window, a chair that's been pushed back as if someone's just got up.",
+                "I sat in the chair. It was the right height. Through the window, the same hill I'd just come over, and the road.\n\nI don't know how long I sat. When I stood, my legs were stiff, and the light was just the same."}, null),
+            new Lore.Entry("dreamworld", "The Slits", new String[]{
+                "A slit is a gap in a wall, one block wide, in a wall three blocks thick. You find them at the ends of things: a hill, a platform, a corridor.\n\nYou go through sideways. It's tight, and the stone is cool and smooth, and then you're somewhere else.",
+                "There's no door, no handle, no light. Just a gap that's there when you need to leave.\n\nI came back and looked for the one I'd used. It had gone. The wall was whole, as though it had never been anything else."}, null),
+            new Lore.Entry("dreamworld", "Sky Platform", new String[]{
+                "A long white platform in the sky with no edge rail. Blue on every side, down as well as up.\n\nIt's very wide. A person who's lost can walk for an hour and still not see the end. At the end, a slit.",
+                "If you fall off, you don't die. You land somewhere gentler, in grass, with a headache.\n\nFourteen people fell, in our group. Fourteen woke up in fourteen different places. We all felt the same: it was a mercy, and a little insulting."}, null),
+            new Lore.Entry("dreamworld", "The Cornflower Corridor", new String[]{
+                "A long corridor of white plaster with blue trim, and one tall window after another down its length, with white curtains lifting.\n\nA breeze blows through it, always from behind you, so you walk with it, never against.",
+                "I walked it for a day. It was the happiest I'd been.\n\nAt the end of it was a wooden room with a table. On the table: a bowl of cornflowers, fresh. I counted the petals. I'd rather not say."}, null),
+            new Lore.Entry("dreamworld", "Lonely Houses", new String[]{
+                "A flat plain of short grass with houses standing on it a long way apart. Each has a single lit window.\n\nYou walk toward one and it doesn't get closer until you stop looking. Then it's just there, on the other side of the lawn.",
+                "I knocked. The door opened on its own and a very kind voice said \"Come in,\" from a room I hadn't seen.\n\nIt was dark inside. I'm told that's where the loneliness comes from: it isn't theirs. It's ours."}, null),
+            new Lore.Entry("dreamworld", "The Poppy Line", new String[]{
+                "A single line of red poppies, running dead straight from one side of the world to the other. Either side: short green grass.\n\nThe line is a block wide. I followed it for eleven hours. It was the best walk of my life.",
+                "It never bends. It never gets thinner. The poppies are all open, all facing the same way, all at the same height.\n\nAt the end, a slit. I didn't go through. I turned round and walked back along it, all eleven hours, to see if it was as good the second time. It was."}, null),
+            new Lore.Entry("dreamworld", "Overgrown Halls", new String[]{
+                "Great halls of stone, grown over with moss and ivy and small white flowers. The roofs are gone. Light falls through in long bars.\n\nEverything is damp and soft. There are stairs that go up to nothing and arches that open on more arches.",
+                "I found a book on a stone shelf, wet, unreadable. I put it back and the shelf closed over it, softly, like a mouth.\n\nI like these halls the best. I don't want to say why."}, null),
+            new Lore.Entry("dreamworld", "Wind Farm City", new String[]{
+                "A city of tall white turbines, turning slowly. Hundreds, standing between low white buildings, in neat rows.\n\nThe wind is steady. The turbines don't make a sound. They turn and turn, the shadow of each blade crossing the road at a measured pace.",
+                "There are no cables. Nothing is connected to anything. I walked under one and put my hand on its tower. It was warm, like a person's back.\n\nIt was turning for no one. It seemed to me that was the whole point of it."}, null),
+            new Lore.Entry("dreamworld", "The Chime", new String[]{
+                "Every thirty seconds or so, a chime. A single clear note, high and soft, from very far off.\n\nIt comes from a different direction each time. We tried to triangulate. We got a point in the sky, every time, a different point.",
+                "The chime isn't a bell. It's the sound of something being put down gently.\n\nSometimes I hear it and I think: it's someone telling me it's all right. Sometimes I hear it and I think: someone just finished."}, null),
+            new Lore.Entry("dreamworld", "Nothing Is Here", new String[]{
+                "(a wanderer's note, pinned under a stone)\n\nThere are no creatures here. I've looked. I've waited. I've stood very still on a hill for a whole day.",
+                "I wanted something to come. I'd have taken Momo. I'd have taken a Smiler. I'd have taken a voice.\n\nNothing came. It was the loneliest place I've ever been, and also the safest. I think that's the trap."}, null),
+            new Lore.Entry("dreamworld", "DSR Memo: Quarantine Lifted", new String[]{
+                "MEMO. To all staff. The quarantine of the bright place is lifted.\n\nNo harm has been recorded. No harm has been recorded in 41 visits. Staff may visit by request.",
+                "Staff are asked not to request.\n\n(In pencil beneath: \"Of the 41, 36 did not come back to work. They were not missing. They had just decided to stay a bit longer.\")"}, null),
+            new Lore.Entry("dreamworld", "The Hole in Motion", new String[]{
+                "A wanderer's account, in blue ink.\n\nI jumped. I'd made up my mind and I jumped, down the shaft in the hills, and I woke on a green hill with the sun on my face.",
+                "I'd been so tired. It was so quiet. I wanted to stay.\n\nBut there was a gap in a wall, one block wide, and something told me I should go through it, so I did. I'm not sure, even now, who was right."}, null),
+            new Lore.Entry("dreamworld", "DSR: On the Improvement", new String[]{
+                "We have been unable to explain the improvement in mood. We checked for gas, for light, for sound, for pollen. Nothing.\n\nOur best guess is that the place has no one in it who wants anything from you.",
+                "We think that's what rest is.\n\nIt is therefore the single most dangerous place we have ever surveyed, and we would not close it for the world."}, null),
+            new Lore.Entry("dreamworld", "What I Left Behind", new String[]{
+                "I took nothing with me when I came here. I mean it. I'd put it all down at the door: my pack, my names, my promises.\n\nI'm writing this on the back of a poppy petal. It's the only paper there is.",
+                "If you find it, don't pick it up. Leave it where it is. It's the only thing I've left, and I'd like it to stay put.\n\nIf you must, read the other side. It says: it was worth it."}, null),
+            new Lore.Entry("collective", "Sector Codes", new String[]{
+                "Stencilled by doorways: a letter and a number. G-14. N-3. R-40.\n\nEvery sector has one. They're the same in every room of the sector, and they don't repeat in the next.",
+                "We have mapped codes for six weeks. They don't read as coordinates: G-14 has no neighbour called G-13.\n\nThe codes appear to have been given in the order the sectors were thought of."}, null),
+            new Lore.Entry("collective", "Survey Note: Chalk", new String[]{
+                "SURVEY NOTE 31. Chalk marks are made on concrete only. A mark lasts nine days.\n\nThe chalk is white. After nine days a mark does not fade. It is simply not there.",
+                "Marks made on the survey's third day were gone by the twelfth. Yet our route home still bore our arrows, going back.\n\nWe did not make those arrows. Our hands are the right size, though."}, null),
+            new Lore.Entry("collective", "Camp B-7: The Inventory", new String[]{
+                "Surveyors' camp at sector B-7. Cots, 6. Lamps, 4. Map board, 1. Tins of peaches, 31. Sets of notes, 9.\n\nThe notes are in the hand of the survey chief. They begin in clear ink and end in a smaller and smaller hand.",
+                "The last set is four lines, and one line is a single word, and the word is HOME.\n\nThe cots are all made. The lamps are all trimmed. Nobody has slept in the camp in a long time and it is kept like a hotel."}, null),
+            new Lore.Entry("collective", "The Hall of Doors", new String[]{
+                "A corridor the length of a sector, all steel doors, left and right. Each has a number plate and a small window.\n\nWe opened forty. Thirty-eight were blank concrete. One was a room far too big, with a chair in the middle and a window onto a field.",
+                "The last was a door to the same corridor, from the inside, at the far end, coming back.\n\nI took the field. I'm told I came back an hour later with my boots wet. I don't remember it at all."}, null),
+            new Lore.Entry("collective", "The Pillar Hall", new String[]{
+                "A hall of square concrete pillars, sixteen high, repeating into the haze in every direction. Slots of daylight fall between them.\n\nYou can walk a very long way in it. It's easy to lose a day. It's easy to lose a reason.",
+                "I counted the pillars in one row until I had to sit down. I'd counted four thousand.\n\nThe daylight was the same afternoon. The row was the same row. I think I walked in a circle the size of a country."}, null),
+            new Lore.Entry("collective", "The Cistern", new String[]{
+                "A hall of giant round columns, twenty high, standing in a floor of shallow water. The drains tick. The emergency lights are red.\n\nIt looks like it has been used for a purpose. It looks like it has been drained and filled many times.",
+                "There's a mark on every column at the same height, about six feet up. A high-water line.\n\nThe water is a few inches deep. That line isn't. I walked to the middle and listened for the tide."}, null),
+            new Lore.Entry("collective", "The Mine", new String[]{
+                "Low rock tunnels, timber-propped, almost lightless. The props are old and silvered, but the ends are still green and sappy.\n\nThe mine is the oldest-looking part and the newest-made. The rock has been cut, and the cuts are still wet.",
+                "In the roof of a gallery there's a bright seam of something, running away, and a tiny pick, left in the wall.\n\nThe handle was warm. I think someone had just gone round the corner."}, null),
+            new Lore.Entry("collective", "The Void Bridges", new String[]{
+                "In the void sectors there's no floor. Railed bridges run across grey fog from tower to tower, and the towers rise from a bottom nobody has seen.\n\nThe bridges are all one width. They cross at every height, in every direction.",
+                "I stood in the middle of one with the fog all round me.\n\nI heard someone say my name, from below. I asked who it was. It said \"Nobody. I'm only the bottom.\""}, null),
+            new Lore.Entry("collective", "The Grate", new String[]{
+                "At the centre of the cylinder plaza, a sunken ring of steps goes down to a round iron grate.\n\nThe DSR lowered a lamp on a line, eighty metres, through the bars. The line went slack. Then, very gently, it was taken hold of.",
+                "It was not pulled. Whatever held it simply held. It held until the line was let go.\n\nWe drew it up in the morning. The lamp was lit. It had a new smell on it, like a kitchen where something good had just been put away."}, null),
+            new Lore.Entry("collective", "Paintings", new String[]{
+                "In the tunnels, framed photographs hang on the concrete. A woman, thin, in profile, in a dark room. A bird in a dark room. A pair of eyes.\n\nThey've been hung level, with brass picture-lights, by someone who measured.",
+                "Don't touch them. If you must, don't strike them. A frame struck sets something crying, far off, and she'll come for you.\n\nDon't ask who put them up. Whoever it was wanted you to look at her. That is all I know."}, null),
+            new Lore.Entry("collective", "The Stairwell That Turns Back", new String[]{
+                "A stair that goes up to a landing, and up to a landing, and up. I climbed ten floors. At the top there was the bottom.\n\nIt was the same stair. The same chip in the same step. The same pencilled arrow, which I'd drawn.",
+                "Another stair, in another sector, is the opposite: it goes down, and then up, and you come out at the top of the stair you're standing on.\n\nThe ones that lead out have a steel door at the top. They are rare. When I found one I wept."}, null),
+            new Lore.Entry("collective", "I Have Been Here Eleven Days", new String[]{
+                "(scrap, written on the back of a survey form)\n\nI have been here eleven days. I think. The lights are on in the corridors and off in the halls. I sleep in the corridors.\n\nI have eaten the last of my crackers. I have found tins in a camp. They were mine.",
+                "I think the place is learning me. The corridors are getting my kind of wallpaper. The doors are my doors.\n\nI came through a rift. It's gone. If you're reading this, tell the others it isn't a place. It's a habit."}, null),
+            new Lore.Entry("collective", "It Knows Our Kitchens", new String[]{
+                "We found a kitchen. A real one: table, stove, kettle, a lamp over the sink.\n\nIt was Brandt's. I mean it was Brandt's kitchen: the one from his flat on Hollins Street, down to the cup rings on the table.",
+                "He sat down at it and wouldn't speak. After an hour he said, quietly, \"It's right. It's all right. Even the kettle.\"\n\nThe building doesn't copy. It remembers. It remembers things that happened to us before we got here."}, null),
+            new Lore.Entry("collective", "Builders' Archive: Index", new String[]{
+                "ARCHIVE INDEX, VOLUME 1 (found in a steel cabinet, labelled in a clean typeface)\n\nDoors: seen. Stairs: seen. Halls: seen. Kitchens: seen. Rooms with a chair and a window: seen, often.",
+                "Faces: seen, not yet understood. Voices: seen, not yet understood. Hunger: seen.\n\nFear: seen. Being found: not yet seen. (A later hand has written beside it: \"Soon.\")"}, null),
+            new Lore.Entry("collective", "The Newest Thing", new String[]{
+                "(a surveyor, on a cassette, transcribed)\n\nIt isn't old. That's what gets me. You expect a ruin. It's all wet paint. It's all new concrete.",
+                "It's being poured now. Somewhere behind us, someone's pouring it, and the shuttering is coming off, and it's still green.\n\nIt's not angry. It's just building. And it builds what it has seen, and it has seen us."}, null));
     }
 }
