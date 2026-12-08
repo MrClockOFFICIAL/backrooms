@@ -722,7 +722,7 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 * **The Wikidot references:** Motion's reference images are CC BY-SA; the user's fan-made uploads are only secondary references. Do not ship them in the jar.
 * **Sandbox limits:** no display (Xvfb with lavapipe software rendering), no audio, no outbound network beyond the git proxy. Tests are Fabric client gametests; a narrowed `src/gametest/resources/fabric.mod.json` is produced by `/tmp/claude-0/runtest.sh` during a run and **must never be committed**.
 
-### Appendix B. Stale or conflicting lines in `README.md` (items 1-7, 9 and 11 fixed 8 Dec on the author's word; 8 and 10 still open)
+### Appendix B. Stale or conflicting lines in `README.md` (items 1-7, 9 and 11 fixed 8 Dec on the author's word; 10 still open; 8 resolved: SURVEILLANCE is the tenth)
 
 1. **Level 0 zone table:** atrium weight "10" (code 1).
 2. **Stockrooms:** "about one section in two has a stockroom district" vs the user's 1 in 10 and the code.
@@ -828,7 +828,7 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 
 ## 14. Unresolved questions and unconfirmed ideas
 
-*(8 Dec answers: #7 HANDOFF.md stays off `main`; #8 tab-completion hidden and the README/version row reworded to "a secret level"; #14 README fixed. Lattice thirst kept as is. Still open: the rest.)*
+*(8 Dec answers: #7 HANDOFF.md stays off `main`; #8 tab-completion hidden and the README/version row reworded to "a secret level"; #9 SURVEILLANCE is the tenth encounter; #14 README fixed. Lattice thirst kept as is. Still open: the rest.)*
 
 *(None of these is decided. Do not decide them silently; ask.)*
 
@@ -840,7 +840,7 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 6. **Rights for the other three commercial tracks.** Only *Christian Dior Denim Flow* had an explicit "bake it in anyway" answer.
 7. **HANDOFF.md and the spoilers.** Should this file go to `main` (a public repository) given it spoils the Collective? The task did not say.
 8. **`/backrooms go` tab-completion** listing `collective`: hide it? And the README intro's "an impossible concrete megastructure" above the divider, and the Beta 1.0.02 version row that names the Collective: acceptable, or reword?
-9. **THE REFLECTION vs SURVEILLANCE:** is SURVEILLANCE the approved tenth encounter? README still says "ten".
+9. ~~THE REFLECTION vs SURVEILLANCE~~ **Resolved [ANSWER 8 Dec]: SURVEILLANCE is the tenth encounter.** The README's list (ending "and the surveillance") is correct as it stands.
 10. **Boombox radius 24 blocks** is a default, not the user's number.
 11. **Smilers in Motion at night:** the brief says "(Smilers also)"; no Q&A confirmed it. Also the **count of "smaller ideas"** (the brief lists 11 and the scheduled task's prompt says "eleven"; the plan file and the question text say ten).
 12. **Was a written Collective design document approved?** The interview happened; no record of the document.
