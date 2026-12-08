@@ -621,3 +621,4 @@ The first build, as *Backrooms Wallpaper*.
 
 - Wallflower look: thinner block sheet raised above the hips so the legs don't clip it, jointed gaunt model, layered 256x256 skin with no eyes, tinted toward the wall block's colour.
 - Wallflower: rib-like spine and ribs on the inside of the unfolded block (panel and both flaps, sway with the flaps).
+- Wallflower: the back ribs are now bent, tapering three-part ribs, no two alike, some cut short.

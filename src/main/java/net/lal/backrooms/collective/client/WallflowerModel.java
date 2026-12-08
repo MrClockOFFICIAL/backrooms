@@ -58,19 +58,13 @@ public class WallflowerModel extends EntityModel<WallflowerRenderState> {
         PartDefinition inner = chest.addOrReplaceChild("back_ribs", CubeListBuilder.create().texOffs(40, 4).addBox(-0.5f, -17, -1.5f, 1, 18, 1), PartPose.offset(0, 0, 4.8f));
         for (int i = 0; i < 8; i++) {
             float y = -1 - 2.1f * i;
-            for (int sd = 0; sd < 2; sd++) {
-                float dir = sd == 0 ? 1 : -1;
-                PartDefinition r = inner.addOrReplaceChild("rib" + i + "_" + sd, CubeListBuilder.create().texOffs(40, 0).addBox(sd == 0 ? 0 : -7, -0.5f, -1.5f, 7, 1, 1), PartPose.offset(0, y, 0));
-                r.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(40, 0).addBox(sd == 0 ? 0 : -7, -0.5f, -1.5f, 7, 1, 1), PartPose.offsetAndRotation(dir * 7, 0, 0, 0, dir * 0.45f, 0));
-            }
+            rib(inner, "rib" + i + "_0", 1, y, i * 2);
+            rib(inner, "rib" + i + "_1", -1, y, i * 2 + 1);
         }
         for (int i = 0; i < 2; i++) {
             float dir = i == 0 ? 1 : -1;
             PartDefinition fl = chest.addOrReplaceChild("flap_" + (i == 0 ? "r" : "l"), CubeListBuilder.create(), PartPose.offset(dir * 7.2f, 0, 4.8f));
-            for (int k = 0; k < 8; k++) {
-                float y = -1 - 2.1f * k;
-                PartDefinition r = fl.addOrReplaceChild("rib" + k, CubeListBuilder.create().texOffs(40, 0).addBox(i == 0 ? 0 : -7, -0.5f, -1.5f, 7, 1, 1), PartPose.offset(0, y, 0));
-            }
+            for (int k = 0; k < 8; k++) rib(fl, "rib" + k, dir, -1 - 2.1f * k, 20 + k * 2 + i);
         }
         for (int i = 0; i < 2; i++) {
             String s = i == 0 ? "r" : "l";
@@ -84,6 +78,20 @@ public class WallflowerModel extends EntityModel<WallflowerRenderState> {
             sh.addOrReplaceChild("foot", CubeListBuilder.create().texOffs(24, 44).addBox(-1.5f, 0, -4, 3, 2, 6), PartPose.offset(0, 8, 0));
         }
         return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    /** One bent, tapering rib: three segments, each shorter than the last and hooked further, no two alike (n picks its own bends). */
+    private static void rib(PartDefinition parent, String name, float dir, float y, int n) {
+        float r1 = frac(n * 0.618f), r2 = frac(n * 0.382f + 0.3f), r3 = frac(n * 0.737f + 0.6f);
+        float len = (1.0f - 0.05f * (n % 8)) * (n % 5 == 3 ? 0.55f : 1f);          // the lower ones and some at random are cut short
+        CubeListBuilder cube = CubeListBuilder.create().texOffs(40, 0).addBox(dir > 0 ? 0 : -7, -0.5f, -1.5f, 7, 1, 1);
+        PartDefinition a = parent.addOrReplaceChild(name, cube, PartPose.offsetAndRotation(0, y, 0, 0, dir * (-0.1f + 0.2f * r1), (r2 - 0.5f) * 0.3f).scaled(len, 1, 1));
+        PartDefinition b = a.addOrReplaceChild("b", cube, PartPose.offsetAndRotation(dir * 7, 0, 0, 0, dir * (0.45f + 0.35f * r2), (r3 - 0.4f) * 0.7f).scaled(0.75f, 1, 1));
+        b.addOrReplaceChild("c", cube, PartPose.offsetAndRotation(dir * 7, 0, 0, 0, dir * (0.8f + 0.5f * r3), (r1 - 0.3f) * 0.9f).scaled(0.5f, 1, 1));   // the hooked tip
+    }
+
+    private static float frac(float v) {
+        return v - (float) Math.floor(v);
     }
 
     /** Rigid, quantised poses: it never eases between them, it snaps (the "wrong" gait). */
