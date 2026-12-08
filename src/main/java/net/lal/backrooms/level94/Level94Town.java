@@ -1027,6 +1027,7 @@ public final class Level94Town {
                 if (Math.floorMod(a, 2) == 0) set(cx + side[0], y + 7, cz + side[1], CASTLE_WALL.defaultBlockState());
             }
         castleRooms(cx, y, cz);
+        new Level94FunHouse(level, cx, cz).build();
         // the way up: a door in the cone's foot, on the south (the plaza's) side; a shaft with a rope ladder in the middle
         int sx = cx + 3, sz = cz + 3;
         for (int dz = CONE_R + 1; dz >= 3; dz--)
@@ -1040,17 +1041,13 @@ public final class Level94Town {
             for (int dx = -1; dx <= 1; dx++)
                 for (int dz = -1; dz <= 1; dz++) {
                     if (dx == 0 && dz == 0) continue;
-                    if (yy <= GROUND + 2 && dz == 1 && dx == 0) continue;       // the way in at the bottom, from the south
+                    if ((yy <= GROUND + 2 || yy >= GROUND + 10 && yy <= GROUND + 11) && dz == 1 && dx == 0) continue;   // the ways in, from the south: ground floor and first floor
                     if (yy >= y - 1) continue;                                   // up into the throne room
                     set(sx + dx, yy, sz + dz, CASTLE_WALL.defaultBlockState());
                 }
             set(sx, yy, sz, ROPE_LADDER.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
         }
         set(sx, y + 1, sz, ROPE_LADDER.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
-        for (int[] l : new int[][]{{0, 20}, {-12, 10}, {12, 10}, {0, -6}})
-            set(cx + l[0], GROUND + 6, cz + l[1], LANTERN.defaultBlockState().setValue(DecorBlock.FACING, Direction.SOUTH));
-        for (int[] l : new int[][]{{0, 20}, {-12, 10}, {12, 10}, {0, -6}})
-            for (int yy = GROUND + 7; yy < GROUND + 10; yy++) set(cx + l[0], yy, cz + l[1], POST.defaultBlockState());
     }
 
     /**

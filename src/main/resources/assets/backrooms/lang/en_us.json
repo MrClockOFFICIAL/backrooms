@@ -1230,5 +1230,10 @@
  "block.backrooms.dream_post_lamp": "Lamp Post Head",
  "block.backrooms.dream_strip_light": "Strip Light",
  "block.backrooms.col_potted_tree_top": "Christmas Tree (Top)",
- "block.backrooms.l94_mountain": "Transparent Mountain"
+ "block.backrooms.l94_mountain": "Transparent Mountain",
+ "block.backrooms.l94_foam_red": "Red Foam",
+ "block.backrooms.l94_foam_blue": "Blue Foam",
+ "block.backrooms.l94_foam_yellow": "Yellow Foam",
+ "block.backrooms.l94_foam_green": "Green Foam",
+ "block.backrooms.l94_ball_pit": "Ball Pit"
 }

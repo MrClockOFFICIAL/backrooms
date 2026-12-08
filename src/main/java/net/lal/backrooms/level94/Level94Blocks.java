@@ -87,6 +87,11 @@ public final class Level94Blocks {
     public static final Block TILE_BLUE = cube("l94_tile_blue", MapColor.COLOR_BLUE, SoundType.STONE);
     public static final Block TILE_YELLOW = cube("l94_tile_yellow", MapColor.COLOR_YELLOW, SoundType.STONE);
     public static final Block CANDY_PILLAR = cube("l94_candy_pillar", MapColor.COLOR_RED, SoundType.STONE);
+    // ---- the castle's fun-house
+    public static final Block FOAM_RED = cube("l94_foam_red", MapColor.COLOR_RED, SoundType.WOOL), FOAM_BLUE = cube("l94_foam_blue", MapColor.COLOR_BLUE, SoundType.WOOL),
+            FOAM_YELLOW = cube("l94_foam_yellow", MapColor.COLOR_YELLOW, SoundType.WOOL), FOAM_GREEN = cube("l94_foam_green", MapColor.COLOR_GREEN, SoundType.WOOL);
+    public static final List<Block> FOAMS = List.of(FOAM_RED, FOAM_BLUE, FOAM_YELLOW, FOAM_GREEN);
+    public static final Block BALL_PIT = register("l94_ball_pit", BallPitBlock::new, indestructible(MapColor.COLOR_RED, SoundType.WOOL).noOcclusion());
     public static final Block STAR_RUG = ghost("l94_star_rug", 0, 0, 0, 16, 0.6, 16);
 
     // ---- insides: the houses' rooms, the hill cellars, the castle
@@ -129,7 +134,7 @@ public final class Level94Blocks {
             ARMCHAIR, SOFA, RADIO, ICEBOX, ROUND_TABLE, STANDING_LAMP, DOOR, STOVE, SINK_COUNTER, CUPBOARD, FIREPLACE, PIANO, BOOKSHELF, WALL_CLOCK,
             PICTURE, RUG, CEILING_LAMP, BED, DRESSER, NIGHTSTAND, BATHTUB, PEDESTAL_SINK, TOILET, BARREL, PRESERVES_SHELF, WORKBENCH, LANTERN, THRONE,
             BANQUET_TABLE, CANDELABRA, TAPESTRY, SUIT_OF_ARMOR, WEAPON_RACK, COFFER, ROPE_LADDER, GRASS_SLAB, GRASS_DARK_SLAB, PATH, CURB, ROAD_LINE,
-            GUARDRAIL, NO_OUTLET_SIGN, CURVE_SIGN, BILLBOARD, TILE_BLUE, TILE_YELLOW, CANDY_PILLAR, STAR_RUG);
+            GUARDRAIL, NO_OUTLET_SIGN, CURVE_SIGN, BILLBOARD, TILE_BLUE, TILE_YELLOW, CANDY_PILLAR, STAR_RUG, FOAM_RED, FOAM_BLUE, FOAM_YELLOW, FOAM_GREEN, BALL_PIT);
 
     private static Block stairs(String name, Block base) {
         return register(name, p -> new BackroomsMod.IndestructibleStairBlock(base.defaultBlockState(), p), indestructible(MapColor.COLOR_BROWN, SoundType.WOOD));

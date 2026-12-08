@@ -277,6 +277,45 @@ tex("l94_mirror", mirror, 54)
 cube("l94_mirror", "Mirrored Panel", tex_all="l94_mirror")
 
 
+def foam(col):
+    """Soft play-centre foam: a bright colour, stitched in squares, a little worn."""
+    def d(rng):
+        y, x = grid(P)
+        a = fill(col, P)
+        a[..., :3] += grain(rng, 8, P)
+        seam = (x % 16 == 0) | (y % 16 == 0)
+        a[seam, :3] *= 0.78
+        stitch = ((x % 16 == 1) | (y % 16 == 1)) & ((x + y) % 3 == 0)
+        a[stitch, :3] = a[stitch, :3] * 0.7 + 70
+        crafted(a, rng, 0.14)
+        return a
+    return d
+
+
+for nm, col, sd in (("red", (214, 60, 52), 70), ("blue", (60, 112, 214), 71), ("yellow", (240, 200, 60), 72), ("green", (70, 176, 90), 73)):
+    tex(f"l94_foam_{nm}", foam(col), sd)
+    cube(f"l94_foam_{nm}", f"{nm.title()} Foam", tex_all=f"l94_foam_{nm}")
+
+
+def ball_pit(rng):
+    a = fill((40, 40, 56), P)
+    cols = [(224, 64, 56), (60, 120, 224), (246, 206, 60), (70, 184, 96), (236, 120, 196)]
+    for _ in range(26):
+        cx, cy, r = rng.integers(0, P), rng.integers(0, P), rng.integers(3, 5)
+        c = cols[rng.integers(0, len(cols))]
+        yy, xx = grid(P)
+        m = ((xx - cx) ** 2 + (yy - cy) ** 2) <= r * r
+        a[m, :3] = c
+        hl = ((xx - cx + 1) ** 2 + (yy - cy + 1) ** 2) <= 1.2
+        a[hl, :3] = np.minimum(255, np.array(c) * 0.6 + 140)
+    a[..., :3] += grain(rng, 6, P)
+    return a
+
+
+tex("l94_ball_pit", ball_pit, 74)
+cube("l94_ball_pit", "Ball Pit", tex_all="l94_ball_pit")
+
+
 def mountain(alpha):
     """The transparent mountain: pale blue glass with a faint sheen and panel lines, more or less see-through."""
     def draw(rng):
