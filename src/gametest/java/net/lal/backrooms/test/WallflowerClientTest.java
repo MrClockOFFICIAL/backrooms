@@ -88,6 +88,7 @@ public class WallflowerClientTest implements FabricClientGameTest {
                 ctx.waitTicks(2);
                 double d0 = server.computeOnServer(s -> w.distanceToSqr(s.getPlayerList().getPlayers().get(0)));
                 ctx.waitTicks(60);                                                       // not long enough to reach you (it wakes within three blocks)
+                System.out.println("[wallflower] away state: " + server.computeOnServer(s -> w.debug(s.getPlayerList().getPlayers().get(0)) + " yaw " + s.getPlayerList().getPlayers().get(0).getYRot() + " look " + s.getPlayerList().getPlayers().get(0).getLookAngle() + " to " + w.getBoundingBox().getCenter().subtract(s.getPlayerList().getPlayers().get(0).getEyePosition())));
                 int f1 = server.computeOnServer(s -> w.form());
                 double d1 = server.computeOnServer(s -> w.distanceToSqr(s.getPlayerList().getPlayers().get(0)));
                 System.out.println("[wallflower] looking away: form " + f1 + ", distance^2 " + (int) d0 + " -> " + (int) d1);
