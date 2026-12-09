@@ -163,6 +163,8 @@ for nm, (u0, v0, wd, h, d) in {"bar": (48, 0, 6, 2, 2), "stem": (48, 8, 1, 3, 1)
 for nm, (u0, v0, wd, h, d) in {"blade_a": (0, 90, 5, 3, 1), "blade_b": (14, 90, 4, 2, 1), "blade_c": (26, 90, 3, 1, 1)}.items():   # the two black blades
     for fname, fx in faces(u0, v0, wd, h, d).items():
         put(fx, np.broadcast_to(np.array([16, 16, 20], np.float32), (fx[3] * S, fx[2] * S, 3)).copy())
+import clock_hats
+clock_hats.paint(tex, S)                                                   # the hats' flat colours (x 96..127)
 os.makedirs(R + "textures/entity", exist_ok=True)
 Image.fromarray(tex.astype(np.uint8), "RGBA").save(R + "textures/entity/clock_man.png")
 lang["entity.backrooms.clock_man"] = "Clock Guy"

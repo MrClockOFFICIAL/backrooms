@@ -38,3 +38,6 @@ underground car park, a dark hallway of glowing clocks.
 * Whether beds skip the night; whether wrong/stopped clock faces exist at all.
 * Gun damage and range; checkpoint warning distance.
 * Names/colours of the 9+ hats; whether fire/medical NPCs ever respond to anything real.
+
+## Built
+* Stage 1 (9 Dec): occupations, hats over the propeller (see CHANGELOG). Not hand-played; stills only. Still to build: town generator, interiors, estate, tunnels, schedules/AI, police/military, anomalies, audio.

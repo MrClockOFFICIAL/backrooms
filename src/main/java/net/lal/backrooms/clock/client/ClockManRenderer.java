@@ -23,6 +23,7 @@ public class ClockManRenderer extends MobRenderer<ClockManEntity, ClockManRender
         super.extractRenderState(e, s, pt);
         s.kind = e.kind();
         s.seed = e.getId() * 17;
+        s.hat = e.job().hat;
     }
 
     @Override

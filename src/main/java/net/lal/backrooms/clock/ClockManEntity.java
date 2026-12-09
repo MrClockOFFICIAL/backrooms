@@ -24,6 +24,8 @@ import net.minecraft.world.level.Level;
 public class ClockManEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> DATA_KIND = SynchedEntityData.defineId(ClockManEntity.class, EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<Integer> DATA_JOB = SynchedEntityData.defineId(ClockManEntity.class, EntityDataSerializers.INT);
+
     public ClockManEntity(EntityType<? extends ClockManEntity> type, Level level) {
         super(type, level);
         setPersistenceRequired();
@@ -37,6 +39,7 @@ public class ClockManEntity extends PathfinderMob {
     protected void defineSynchedData(SynchedEntityData.Builder b) {
         super.defineSynchedData(b);
         b.define(DATA_KIND, -1);
+        b.define(DATA_JOB, 0);
     }
 
     @Override
@@ -54,6 +57,26 @@ public class ClockManEntity extends PathfinderMob {
 
     public void setKind(int k) {
         entityData.set(DATA_KIND, Math.floorMod(k, 3));
+    }
+
+    public Occupation job() {
+        return Occupation.byId(entityData.get(DATA_JOB));
+    }
+
+    public void setJob(Occupation o) {
+        entityData.set(DATA_JOB, o.ordinal());
+    }
+
+    @Override
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        out.putInt("Job", entityData.get(DATA_JOB));
+    }
+
+    @Override
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+        super.readAdditionalSaveData(in);
+        entityData.set(DATA_JOB, in.getIntOr("Job", 0));
     }
 
     @Override

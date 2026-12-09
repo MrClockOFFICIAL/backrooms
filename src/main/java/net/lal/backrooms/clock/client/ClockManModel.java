@@ -24,6 +24,23 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "clock_man"), "main");
     public static final int[] STRIP_W = {6, 10, 12, 14, 14, 16, 16, 16, 16, 16, 16, 14, 14, 12, 10, 6};
     private static final int CORD = 3;
+    /** Hat styles 1..12: boxes {swatch, x, y, z, w, h, d} in the head's space (the stem and bar sit at y -5..0, the blades at y -4). Each swatch is a flat colour in the texture at x 96, y 14 * swatch. */
+    private static final float[][][] HATS = {
+        {},
+        {{0, -4.5f, -8, -3, 9, 8, 6}, {1, -4, -3, -6, 8, 1, 3}},                                   // 1 police cap: navy, black peak
+        {{1, -4.5f, -8, -3, 9, 7, 6}, {8, -4.6f, -3.5f, -3.1f, 9.2f, 1, 6.2f}, {1, -4, -1.5f, -6, 8, 1, 3}},   // 2 security cap: black, grey band
+        {{2, -4.5f, -9, -3, 9, 8, 6}, {2, -5, -1.5f, -3, 10, 1, 6}},                               // 3 military helmet: olive, rim
+        {{3, -4.5f, -8, -3, 9, 7, 6}, {3, -5, -1.5f, -3, 10, 1, 6}},                               // 4 firefighter helmet: red
+        {{4, -4.5f, -7, -3, 9, 7, 6}, {3, -1, -4.5f, -3.1f, 2, 2, 0.2f}},                          // 5 medical cap: white with a red cross-ish mark
+        {{5, -4.5f, -7, -3, 9, 7, 6}, {1, -4, -1.5f, -6, 8, 1, 3}},                                // 6 postal cap: blue, black peak
+        {{6, -4.5f, -8, -3, 9, 7, 6}, {6, -5, -1.5f, -4, 10, 1, 6}, {6, -1, -9, -3, 2, 1, 6}},     // 7 hard hat: yellow, brim, ridge
+        {{4, -4, -8, -3, 8, 7, 6}, {4, -4.5f, -14, -3, 9, 6, 6}},                                  // 8 chef's hat: white, puffed
+        {{7, -4.5f, -7, -3, 9, 7, 6}, {8, -4, -1.5f, -6, 8, 1, 3}},                                // 9 cashier's visor-cap: tan, grey peak
+        {{7, -4, -7, -3, 8, 6, 6}, {7, -5, -1.5f, -3, 10, 1, 6}},                                  // 10 straw hat: tan, wide brim
+        {{8, -4.5f, -6.5f, -3, 9, 6.5f, 6}},                                                       // 11 beret: grey
+        {{8, -4.5f, -6, -3, 9, 6, 6}, {1, -4, -1, -6, 8, 1, 3}},                                   // 12 flat cap: grey, black peak
+    };
+    private final ModelPart[] hats = new ModelPart[HATS.length];
 
     private final ModelPart disc, head, stem, bar, bladeL, bladeR, legL, legR, kneeL, kneeR, armL, armR, elbowL, elbowR;
     private final ModelPart[] cord = new ModelPart[CORD];
@@ -44,6 +61,7 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
         armR = root.getChild("arm_r");
         elbowL = armL.getChild("elbow");
         elbowR = armR.getChild("elbow");
+        for (int h = 1; h < HATS.length; h++) hats[h] = head.getChild("hat" + h);
         ModelPart p = elbowR.getChild("hand");
         for (int i = 0; i < CORD; i++) cord[i] = p = p.getChild("c" + i);
     }
@@ -62,6 +80,11 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0, -4, 0));
         head.addOrReplaceChild("stem", CubeListBuilder.create().texOffs(48, 8).addBox(-0.5f, -3, -0.5f, 1, 3, 1), PartPose.ZERO);
         head.addOrReplaceChild("bar", CubeListBuilder.create().texOffs(48, 0).addBox(-3, -5, -1, 6, 2, 2), PartPose.ZERO);
+        for (int h = 1; h < HATS.length; h++) {
+            CubeListBuilder cb = CubeListBuilder.create();
+            for (float[] b : HATS[h]) cb.texOffs(96, 14 * (int) b[0]).addBox(b[1], b[2], b[3], b[4], b[5], b[6]);
+            head.addOrReplaceChild("hat" + h, cb, PartPose.ZERO);
+        }
         for (int s = 0; s < 2; s++) {
             float sx = s == 0 ? 1 : -1;
             float x0 = s == 0 ? 0 : -5, x1 = s == 0 ? 0 : -4, x2 = s == 0 ? 0 : -3;
@@ -121,6 +144,8 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
         head.y = cy - 8 * ds;
         head.zRot = disc.zRot * 0.5f;
         stem.yScale = 1f;
+        for (int h = 1; h < HATS.length; h++) hats[h].visible = s.hat == h;
+        bladeL.visible = bladeR.visible = s.hat == 0;       // a hat covers the propeller: the blades go under it
         for (int i = 0; i < 2; i++) {
             ModelPart leg = i == 0 ? legL : legR, knee = i == 0 ? kneeL : kneeR, arm = i == 0 ? armL : armR, elbow = i == 0 ? elbowL : elbowR;
             float sx = i == 0 ? 1 : -1, ph = i == 0 ? 0 : Mth.PI;
