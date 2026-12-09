@@ -24,10 +24,17 @@ underground car park, a dark hallway of glowing clocks.
 * Hats at launch: police cap, security cap, military helmet, firefighter helmet, medical cap, postal cap, hard hat, chef hat,
   cashier visor, and a distinct hat/marker for every profession in the brief.
 
+## More decisions [ANSWER 9 Dec, round 2]
+* Shot dead by a soldier: items **confiscated to a locker in the military base** (recoverable by breaking in).
+* Taser: stun plus small damage (1-2 hearts). Town about 1500 blocks outer radius, endless outskirts beyond (**Rec.**).
+* Tunnel entrances: street manholes, building basements/stairwells, locked military doors, hidden entrances in the estate.
+* Anomalies at launch: all house lights on at once, daytime streetlights, distant bells, houses that change and roads that lead elsewhere. (Wrong/stopped clocks not picked.)
+* Momo and Oosna do not appear here (**Rec.**). README may describe the suburbs like the Lattice (**Rec.**).
+* Day length **40 minutes** (not Rec.); sleep rule not chosen.
+
 ## Open questions (ask the author)
-* Does a killed player stay dead for good (normal respawn), and do items drop?
-* Taser effect on players; gun damage/range numbers; do soldiers also shoot Momo/Oosna?
-* Size of the town, number of residents, how tunnels are entered (manholes, stairwells, base doors).
-* Which anomalies and how rare; "houses change between visits" vs old worlds.
-* Does Oosna or Momo appear here? Does this stay secret (README rule) or may players read about it?
-* Wall-clock vs in-game schedule length; sleep; do residents ever leave the dimension?
+* Locker location/how a keycard works; does a locker item ever return on its own?
+* Number of residents; how schedules vary; population caps per player.
+* Whether beds skip the night; whether wrong/stopped clock faces exist at all.
+* Gun damage and range; checkpoint warning distance.
+* Names/colours of the 9+ hats; whether fire/medical NPCs ever respond to anything real.
