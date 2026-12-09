@@ -187,6 +187,11 @@ public final class OosnaDen {
             Item it = junk[(int) Math.floorMod(CollectiveBuilder.hash(seed, rx, rz + i * 3, 5163), (long) junk.length)];
             box.setItem(slot, new ItemStack(it, 1 + (int) Math.floorMod(CollectiveBuilder.hash(seed, rx, i, 5164), 4L)));
         }
+        // the Lattice's papers: one or two in every box in the den [ANSWER 9 Dec: papers in the den's chests]
+        java.util.List<ItemStack> sheets = new java.util.ArrayList<>();
+        int np = 1 + (int) Math.floorMod(CollectiveBuilder.hash(seed, rx, rz, 5170), 2L);
+        for (int i = 0; i < np; i++) net.lal.backrooms.rdd.Lore.pick(net.lal.backrooms.rdd.Lore.LATTICE, L.getRandom(), sheets);
+        for (int i = 0; i < sheets.size(); i++) box.setItem(21 + i, sheets.get(i));
         if (special) box.setItem(13, new ItemStack(net.lal.backrooms.clock.ClockBlocks.SHIELDED_ALLOY.asItem()));
     }
 

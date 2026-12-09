@@ -42,6 +42,8 @@ public class MomoEntity extends AbstractMomo {
     // working state for the behaviours (transient)
     public int stateDuration, huntAt, lurkWait, visibleLimit, lostSightTicks, attackCooldown, stuckTicks;
     public double bestHuntDistance;
+    /** Ticks until her next blow at prey or at Oosna (MomoRivalry). */
+    public int rivalCooldown;
     public boolean willHunt, resumeHunt;
     /** Trailing: she follows this far behind (blocks), never closer, for a minute or two; 0 = the usual stalking. */
     public double trailDistance;
@@ -178,7 +180,10 @@ public class MomoEntity extends AbstractMomo {
             vanishNow();
             return;
         }
-        if (!vanished) brain.tick();
+        if (!vanished) {
+            brain.tick();
+            if (!vanished) MomoRivalry.tick(this, level);
+        }
     }
 
     /** Gone: no death animation, the sounds linger, the encounter is recorded. */

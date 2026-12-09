@@ -69,7 +69,7 @@ public final class BackroomsCommands {
             "A Humming Stone shows you everything alive nearby, through the walls.",
             "A Hollow Feather lets you drop into the deepest pothole without a scratch.",
             "Lost? /backrooms where tells you which level you're in and the nearest way on.",
-            "/backrooms locate finds the nearest crawl hole, sewer grate, manhole or generator, and says where it goes.",
+            "/backrooms locate finds the nearest crawl hole, sewer grate, manhole or generator, and says where it goes. It builds Level 0 ahead if it has to, and also finds momo_den, level0, fisher_mill, motion, parking_lot, potholes and poolrooms.",
             "/backrooms exit takes you back to where you came in, if you've had enough.",
             "Level 0 goes on forever: walk towards its edge and more of it is built ahead of you.",
             "A section with a stair going down in its floor has a basement. It's rarer than the poolrooms.",
@@ -122,7 +122,7 @@ public final class BackroomsCommands {
         root.then(Commands.literal("locate").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> locate(c, "any"))
                 .then(Commands.argument("kind", StringArgumentType.word())
-                        .suggests((c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); return b.buildFuture(); })
+                        .suggests((c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (String k : Locator.PUBLIC) b.suggest(k); return b.buildFuture(); })
                         .executes(c -> locate(c, StringArgumentType.getString(c, "kind")))));
         root.then(Commands.literal("hint").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
             String h = HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)];
@@ -268,7 +268,7 @@ public final class BackroomsCommands {
                     "/backrooms exit: back to where you came in from.",
                     "/backrooms where: which level you're in, how you're holding up, and the nearest way on or out.",
                     "/backrooms papers: the papers you've read, and how much of each story you've found.",
-                    "/backrooms locate [any|crawl_hole|sewer_grate|manhole|door|generator]: the nearest level teleporter: where it is, which way, and where it goes.",
+                    "/backrooms locate [any|crawl_hole|sewer_grate|manhole|door|generator|momo_den|level0|fisher_mill|motion|parking_lot|potholes|poolrooms]: the nearest level teleporter: where it is, which way, and where it goes.",
                     "/backrooms hint: a random hint.",
                     "/backroomskit: 10 crackers and 10 Almond Water.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
@@ -365,6 +365,7 @@ public final class BackroomsCommands {
         ServerPlayer p = c.getSource().getPlayerOrException();
         ServerLevel lv = (ServerLevel) p.level();
         List<net.minecraft.world.level.block.Block> only = null;
+        if (Locator.isPlace(kind)) return locatePlace(c, p, lv, kind);
         if (!kind.equals("any")) {
             only = Teleporters.KINDS.get(kind);
             if (only == null) {
@@ -372,8 +373,16 @@ public final class BackroomsCommands {
                 return 0;
             }
         }
-        List<Teleporters.Found> found = Teleporters.find(lv, p.blockPosition(), only);
+        List<Teleporters.Found> found = new java.util.ArrayList<>(Teleporters.find(lv, p.blockPosition(), only));
+        if (lv.dimension() == BackroomsDims.LEVEL0 && (only == null || only.contains(BackroomsMod.CRAWL_HOLE)))
+            for (Teleporters.Found f : Locator.recordedCrawlHoles(lv.getServer(), lv.dimension()))          // the ones the generator wrote down, however far
+                if (found.stream().noneMatch(x -> x.pos().equals(f.pos()))) found.add(f);
+        found.sort(java.util.Comparator.comparingDouble(f -> f.pos().distSqr(p.blockPosition())));
         String what = kind.equals("any") ? "level teleporter" : kind.replace('_', ' ');
+        if (found.isEmpty() && lv.dimension() == BackroomsDims.LEVEL0 && (only == null || only.contains(BackroomsMod.CRAWL_HOLE)) && Locator.startSeek(p)) {
+            c.getSource().sendSuccess(() -> Component.literal("None built yet. Building Level 0 outward from here until a crawl hole turns up; it will be reported when it does.").withStyle(ChatFormatting.GOLD), false);
+            return 1;
+        }
         if (found.isEmpty()) {
             c.getSource().sendFailure(Component.literal("No " + what + " anywhere near, in " + BackroomsDims.name(lv.dimension()) + "."
                     + (lv.dimension() == BackroomsDims.LEVEL0 ? " Try walking on: crawl holes are low in the walls." : "")));
@@ -390,6 +399,32 @@ public final class BackroomsCommands {
             out.append(Component.literal("[" + at + "]").withStyle(s -> s.withColor(ChatFormatting.GREEN)
                     .withClickEvent(new net.minecraft.network.chat.ClickEvent.SuggestCommand("/tp @s " + at))
                     .withHoverEvent(new net.minecraft.network.chat.HoverEvent.ShowText(Component.literal("Click to fill in a /tp there")))));
+        }
+        c.getSource().sendSuccess(() -> out, false);
+        return found.size();
+    }
+
+    /** A named place (Momo's den, a level's way in, and the typed-only secret ones): always answered. */
+    private static int locatePlace(CommandContext<CommandSourceStack> c, ServerPlayer p, ServerLevel lv, String word) {
+        List<Locator.Place> found = Locator.find(lv.getServer(), word, lv.dimension(), p.blockPosition());
+        if (found.isEmpty()) {
+            if (Locator.PUBLIC.contains(word) && lv.dimension() == BackroomsDims.LEVEL0 && Locator.startSeek(p)) {
+                c.getSource().sendSuccess(() -> Component.literal("Not found yet. Building outward; the way will be reported when one turns up.").withStyle(ChatFormatting.GOLD), false);
+                return 1;
+            }
+            c.getSource().sendFailure(Component.literal("Nothing to point to for " + word + " from here, in " + BackroomsDims.name(lv.dimension()) + "."));
+            return 0;
+        }
+        MutableComponent out = Component.literal("Nearest " + word.replace('_', ' ') + ": ").withStyle(ChatFormatting.GOLD);
+        for (int i = 0; i < Math.min(4, found.size()); i++) {
+            Locator.Place f = found.get(i);
+            BlockPos q = f.pos();
+            String at = q.getX() + " " + q.getY() + " " + q.getZ();
+            boolean same = f.dim() == lv.dimension();
+            out.append(Component.literal((i == 0 ? "" : "\n - ") + f.what() + ", " + (same ? ObeliskItems.describe(p.blockPosition(), q) : "in " + BackroomsDims.name(f.dim())) + " ")
+                    .withStyle(i == 0 ? ChatFormatting.WHITE : ChatFormatting.GRAY));
+            out.append(Component.literal("[" + at + "]").withStyle(s -> s.withColor(ChatFormatting.GREEN)
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent.SuggestCommand(same ? "/tp @s " + at : "/backrooms go " + (f.dim() == BackroomsDims.FISHER_MILL ? "fisher_mill" : "oosna")))));
         }
         c.getSource().sendSuccess(() -> out, false);
         return found.size();

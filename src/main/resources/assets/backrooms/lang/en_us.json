@@ -1271,5 +1271,6 @@
  "entity.backrooms.clock_man": "Clock Guy",
  "subtitles.backrooms.alloy_hum": "Something hums",
  "subtitles.backrooms.crack_open": "A crack opens",
- "subtitles.backrooms.clock_man.tick": "A clock ticks"
+ "subtitles.backrooms.clock_man.tick": "A clock ticks",
+ "block.backrooms.lattice_paper": "Sheet on the Beam"
 }

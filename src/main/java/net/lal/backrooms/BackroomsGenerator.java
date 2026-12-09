@@ -832,7 +832,10 @@ public final class BackroomsGenerator {
         java.util.Random pr = new java.util.Random(L.origin.asLong() * 31 + y);      // (its own dice, so the rest of the section doesn't change)
         if (pr.nextInt(INPUT_RARITY) == 0) L.intercomInput = net.lal.backrooms.cassette.IntercomInput.place(level, L.origin, SIZE, y, pr, flags);
         if (r.nextInt(FLICKER_RARITY) == 0) L.flicker = Noclip.place(level, L.origin, SIZE, y, r, flags);
-        if (r.nextInt(CRAWL_RARITY) == 0) L.crawlHole = placeCrawlHole(level, L.origin, SIZE, y, r, flags);
+        if (r.nextInt(CRAWL_RARITY) == 0) {
+            L.crawlHole = placeCrawlHole(level, L.origin, SIZE, y, r, flags);
+            Landmarks.add(level, "crawl_hole", L.crawlHole);          // (so /backrooms locate can find it from anywhere)
+        }
         if (r.nextInt(CAMP_RARITY) == 0)
             for (int t = 0; t < 900; t++) {                                     // a proper camp if there's room anywhere; a lean-to if not
                 p.set(L.origin.getX() + 6 + r.nextInt(SIZE - 12), y, L.origin.getZ() + 6 + r.nextInt(SIZE - 12));

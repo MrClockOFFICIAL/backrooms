@@ -7,7 +7,7 @@
 > or any other player-facing text.
 
 **Written:** 5 December 2026 (a documentation-only task; no mod code was changed).
-**Verified against:** branch `momo-1.0.1`, the 8-9 Dec work (Dreamworld, thirst, papers, Wallflower, jumpscares, tab layout, Oosna and his den; see CHANGELOG); `main` was at `92365a8`.
+**Verified against:** branch `momo-1.0.1`, the 8-9 Dec work (incl. Lattice papers, Oosna-Momo rivalry, locate extension) (Dreamworld, thirst, papers, Wallflower, jumpscares, tab layout, Oosna and his den; see CHANGELOG); `main` was at `92365a8`.
 **Mod version:** `beta-1.0.02` (Beta 1.0.02, in `gradle.properties` as `mod_version`).
 
 **READ THIS FIRST: how to use this file** (front matter; the document's 14 sections follow, numbered 1 to 14)
@@ -829,6 +829,8 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 * **Commands:** open → op-only (1.14).
 * **Bacteria:** chase-forever → losable (24 Nov) → 40% rarer (1 Dec); never in the poolrooms (24 Nov).
 * **Atrium weight:** README 10 → code 1 ("About 10x rarer" [ANSWER 2 Dec]).
+
+**9 Dec, rivalry, papers, locate ([ANSWER 9 Dec], all chosen as Rec. where marked):** fight only when near (no travel); papers in the den's chests and as loose Lattice sheets (Rec.); locate targets all four; Momo hunts and kills passive mobs on sight (Rec.). Oosna is a demigod rival of Momo in the 16 new `lattice` papers. **[DEFAULT]** rival numbers (Momo sight 40 / reach 2.3 +3.5; Oosna range 7x2, damage 6, cooldown 40), 1-in-9 chunk sheets, 1-2 papers per den box, Momo killable by Oosna (Oosna not). Code: `momo/MomoRivalry`, `OosnaEntity.tick`, `Locator`, `Landmarks`, `tools/stories_lattice.py`. Supersedes "Oosna never retaliates". See CHANGELOG 9 Dec for the locate limits.
 
 ## 14. Unresolved questions and unconfirmed ideas
 
