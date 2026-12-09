@@ -97,6 +97,7 @@ public final class DeathJumpscareClient {
         faceY = height * 0.72f;                                                // the middle of its head and shoulders
         if (e instanceof net.lal.backrooms.fisher_mill.SlimeBlobEntity) faceY = height * 0.55f;
         if (e instanceof net.lal.backrooms.momo.MomoEntity) faceY = height * 0.8f;
+        if (e instanceof net.lal.backrooms.lattice.OosnaEntity) faceY = 2.55f;
         if (e instanceof net.lal.backrooms.fisher_mill.SlimeWalkerEntity) { height = 4.0f; faceY = 3.35f; }   // drawn four blocks tall
         seed = mc.level.getRandom().nextInt();
         started = System.currentTimeMillis();
@@ -117,6 +118,7 @@ public final class DeathJumpscareClient {
         if (e instanceof BacteriaEntity) return BacteriaSounds.of(BacteriaVariant.values()[Math.floorMod(variant, BacteriaVariant.values().length)]).screech();
         if (e instanceof AnimationEntity) return Level94Sounds.ANIMATION_SHRIEK;
         if (e instanceof net.lal.backrooms.level1.SmilerEntity) return net.lal.backrooms.level1.Level1Sounds.SMILER_SCREAM;
+        if (e instanceof net.lal.backrooms.lattice.OosnaEntity) return net.lal.backrooms.lattice.Oosna.NOTICE;
         if (e instanceof net.lal.backrooms.fisher_mill.SlimeWalkerEntity) return BlobSounds.WALKER_DEATH;
         if (e instanceof net.lal.backrooms.fisher_mill.SlimeBlobEntity) return BlobSounds.BURST;
         return MomoSounds.ATTACK_SCREAM;
@@ -181,10 +183,23 @@ public final class DeathJumpscareClient {
         if (state instanceof SlimeWalkerRenderState w) w.attack = 1;
         if (state instanceof BlobRenderState bl) bl.grown = 1;
         if (state instanceof net.lal.backrooms.level1.client.SmilerRenderState sm) sm.chasing = true;
+        if (state instanceof net.lal.backrooms.lattice.client.OosnaRenderState os) { os.reach = 1; os.watching = true; os.gait = 0; }
         Quaternionf tilt = new Quaternionf().rotateX((float) Math.toRadians(8 + (rnd.nextFloat() - 0.5f) * 3 * (1 - hold)));   // from below: it looms over you
         Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI).mul(tilt).rotateZ((float) Math.toRadians((rnd.nextFloat() - 0.5f) * 2.5f));
         Vector3f at = new Vector3f(0, focus, 0);
         g.entity(state, scale, at, rot, tilt, dx - W / 4, (int) (dy + rise) - H / 4, W + W / 4 + dx, (int) (H + H / 4 + dy + rise));
+        if (subject instanceof net.lal.backrooms.lattice.OosnaEntity) {         // his tentacles wrap the screen first, then draw back to its edges
+            float w = ms < 650 ? ease(ms / 420f) : 0.22f + 0.04f * (float) Math.sin(ms / 90.0);
+            for (int k = 0; k < 7; k++) {
+                int y0 = (int) (k * H / 7f + Math.sin(ms / 140.0 + k) * H * 0.02), th = (int) (H / 7f * (0.55f + 0.25f * (float) Math.sin(k * 2.1 + ms / 200.0)));
+                boolean left = k % 2 == 0;
+                int len = (int) (W * (0.45f + 0.55f * (k % 3) / 2f) * w * (ms < 650 ? 1.1f : 1f));
+                int x0 = left ? 0 : W - len, x1 = left ? len : W;
+                g.fill(x0, y0, x1, y0 + th, 0xFFB5AEA6);
+                g.fill(x0, y0, x1, y0 + Math.max(2, th / 6), 0xFF7E7872);
+                g.fill(x0, y0 + th - Math.max(2, th / 6), x1, y0 + th, 0xFF6A645F);
+            }
+        }
         // a red flash when it grabs and each time it lurches; a red pulse at the edges; grain
         if (lurch > 0.3f) g.fill(0, 0, W, H, ((int) (34 * Math.min(1, lurch)) << 24) | 0xC00000);
         int pulse = (int) (60 + 50 * Math.sin(ms / 40.0));

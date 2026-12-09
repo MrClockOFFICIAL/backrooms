@@ -13,6 +13,9 @@ public class OosnaRenderState extends LivingEntityRenderState {
     public boolean watching;
     /** 0 still, 1 walking, 2 running; and the stride's phase and strength (from his real movement, or forced while a gait is set and he is not moving: tests). */
     public int gait;
+    /** 0 to 1: tentacles drawn into his back; and whether (and by which tentacle, 0 or 1) he holds something. */
+    public float retract;
+    public int grabSide = -1;
     public float stridePos, strideSpeed;
     public int seed;
 }

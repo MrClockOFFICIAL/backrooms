@@ -35,13 +35,15 @@ public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, Oo
             s.strideSpeed = 1f;
             s.stridePos = s.ageInTicks * (s.gait == 2 ? 0.9f : 0.5f);
         }
-        Entity w = e.watching() >= 0 ? e.level().getEntity(e.watching()) : null;
+        s.retract = Mth.lerp(pt, e.retractSO, e.retractS);
+        Entity w = e.grabId() >= 0 ? e.level().getEntity(e.grabId()) : e.watching() >= 0 ? e.level().getEntity(e.watching()) : null;
         s.watching = w != null;
         if (w != null) {
             double dx = w.getX() - e.getX(), dz = w.getZ() - e.getZ(), dy = w.getEyeY() - (e.getY() + 2.2);
             double yaw = Math.toDegrees(Math.atan2(-dx, dz));                      // the world yaw of the player from him
             s.relYaw = (float) Math.toRadians(Mth.wrapDegrees(yaw - s.bodyRot));
             s.relPitch = (float) Math.atan2(dy, Math.sqrt(dx * dx + dz * dz));
+            s.grabSide = e.grabId() >= 0 ? (s.relYaw > 0 ? 1 : 0) : -1;
         }
     }
 

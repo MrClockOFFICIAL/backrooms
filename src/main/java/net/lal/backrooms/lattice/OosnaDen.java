@@ -76,6 +76,36 @@ public final class OosnaDen {
         return new BlockPos(o[0] + 5, o[1] + 12, o[2] + 5);
     }
 
+    /** A point of the den in world coordinates, from its (rx, ry, rz) cell plan, centred in the cell. */
+    public static net.minecraft.world.phys.Vec3 at(long seed, double rx, double ry, double rz) {
+        int[] o = origin(seed);
+        return new net.minecraft.world.phys.Vec3(o[0] + rx, o[1] + ry, o[2] + rz);
+    }
+
+    /** Blocks he breaks on his way out: the cage's bars and door, and the solid ring round it [DEFAULT]. */
+    public static boolean breakable(BlockState s) {
+        return s.is(Blocks.IRON_BARS) || s.getBlock() instanceof DoorBlock || s.is(LatticeBlocks.GRAY) || s.getBlock() instanceof LeverBlock;
+    }
+
+    /** Whether any bar or the door of the cage has been opened, broken or removed [ANSWER 9 Dec: "any iron bar or the door is opened/broken/removed"]. */
+    public static boolean cageBroken(ServerLevel L) {
+        long seed = L.getSeed();
+        int[] o = origin(seed);
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int rx = 27; rx <= 33; rx++)
+            for (int rz = 2; rz <= 8; rz++)
+                for (int ry = 2; ry <= 7; ry++) {
+                    BlockState want = state(seed, rx, ry, rz);
+                    if (want == null || !(want.is(Blocks.IRON_BARS) || want.getBlock() instanceof DoorBlock)) continue;
+                    p.set(o[0] + rx, o[1] + ry, o[2] + rz);
+                    if (!L.hasChunkAt(p)) continue;
+                    BlockState have = L.getBlockState(p);
+                    if (have.getBlock() != want.getBlock()) return true;
+                    if (have.getBlock() instanceof DoorBlock && have.getValue(DoorBlock.OPEN)) return true;
+                }
+        return false;
+    }
+
     private static boolean floorHole(int rx, int rz) {
         return (rx >= 12 && rx <= 14 && rz >= 2 && rz <= 5) || (rx >= 17 && rx <= 19 && rz >= 6 && rz <= 9)
                 || (rx >= 20 && rx <= 22 && rz >= 2 && rz <= 5) || (rx == 10 && rz >= 7 && rz <= 8);
