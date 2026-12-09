@@ -93,7 +93,7 @@ public final class ClockVisitors {
             double a = (c.getId() * 2.399963) % (Math.PI * 2), rad = 3.0 + (c.getId() % 3);       // a ring round him, spread by golden angle
             Vec3 spot = o.position().add(Math.cos(a) * rad, 0, Math.sin(a) * rad);
             if (c.distanceToSqr(spot) > 2.5) c.getNavigation().moveTo(spot.x, spot.y, spot.z, 0.9);
-            else { c.getNavigation().stop(); c.getLookControl().setLookAt(o, 60f, 60f); }
+            else { c.getNavigation().stop(); c.getLookControl().setLookAt(o, 60f, 60f); c.setKneeling(true); }
             n++;
         }
     }
@@ -101,11 +101,13 @@ public final class ClockVisitors {
     private static void flee(ServerLevel L, MomoEntity m, long now) {
         for (ClockManEntity c : L.getEntitiesOfClass(ClockManEntity.class, m.getBoundingBox().inflate(FLEE_RANGE), x -> x.isAlive() && x.job() != Occupation.SOLDIER && x.job() != Occupation.POLICE)) {
             c.worshipUntil = 0;
+            c.setKneeling(false);
             c.panicUntil = now + 100;
             Vec3 away = c.position().subtract(m.position()).multiply(1, 0, 1);
             if (away.lengthSqr() < 0.01) away = new Vec3(1, 0, 0);
             Vec3 t = c.position().add(away.normalize().scale(18));
             c.getNavigation().moveTo(t.x, t.y, t.z, 1.4);
+            if (c.distanceTo(m) < 2.5 && c.isAlive()) c.hurtServer(L, L.damageSources().mobAttack(m), 1000f);   // [ANSWER 9 Dec] Momo kills the residents who get close
         }
     }
 

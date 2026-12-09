@@ -673,3 +673,7 @@ The first build, as *Backrooms Wallpaper*.
 - Oosna: every clock guy within 60 blocks drops its day, walks to a ring round him and faces him, ignores the player; police and soldiers stand down. (No kneeling pose yet.)
 - Momo: civilians within 40 blocks run away; soldiers (48 blocks, 4 damage) and police (24 blocks, 3 damage) with line of sight shoot her about once a second, 30% miss. [DEFAULT numbers]
 - Gametest `ClockVisitorsClientTest`: follow, civilians flee, Momo ends up hurt or gone, residents gather (average 8 blocks from Oosna after 20 s). Not hand-played.
+
+### Clockwork Suburbs, stage 8b: kneeling, Momo kills, full windows
+- Worshippers now kneel (new synced flag + pose in `ClockManModel`: hips dropped, shins folded back, body bowed); Momo kills residents who get within 2.5 blocks, which panics those nearby. Seen in stills 998 (not hand-played).
+- Windows in houses, shops, police station and civic buildings are now full glass blocks instead of thin panes, so each window opening is completely filled (new cells only; cells already built keep their panes).

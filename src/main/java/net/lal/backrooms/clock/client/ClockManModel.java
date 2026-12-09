@@ -136,6 +136,7 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
         float swing = Math.min(1f, s.walkAnimationSpeed * 1.6f), pos = s.walkAnimationPos * 0.9f;
         float bob = -Math.abs(Mth.sin(pos)) * 1.1f * swing;                 // the body drops onto each planted foot
         float legLen = 13 * ls, hip = 24 - legLen;
+        if (s.kneel) { swing = 0; bob = 0; hip += 6 * ls; }                   // kneeling: the hips drop to the thigh's length
         float cy = hip - 8 * ds + 1 + bob;                                  // the disc rests on the hips, overlapping them a little
         disc.y = cy;
         disc.xScale = disc.yScale = ds;
@@ -152,6 +153,7 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
             leg.y = hip + bob * 0f;
             leg.yScale = ls;
             leg.zRot = 0.1f * sx;
+            if (s.kneel) { leg.xRot = 0f; knee.xRot = 1.5f; arm.xRot = -0.5f; elbow.xRot = -1.0f; }
             float st = stiff(pos + ph);
             leg.xRot = -st * 0.75f * swing;                                  // the thigh swings, stiffly
             knee.xRot = Math.max(0f, Mth.cos(pos + ph) * 1.25f + 0.1f) * swing + 0.05f;   // the knee bends as the leg passes, then locks straight
@@ -161,7 +163,9 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
             arm.xRot = stiff(pos + ph + Mth.PI) * 0.55f * swing;             // opposite the legs
             elbow.xRot = -(0.25f + 0.55f * Math.max(0f, Mth.cos(pos + ph + Mth.PI * 0.5f))) * (0.3f + 0.7f * swing);   // the elbow stays bent, and bends more at the back of the swing
             elbow.zRot = 0.12f * sx * (1 - swing);
+            if (s.kneel) { leg.xRot = 0f; knee.xRot = 1.5f; arm.xRot = -0.5f; elbow.xRot = -1.0f; }
         }
+        if (s.kneel) { disc.xRot = 0.35f; head.xRot = 0.35f; }                  // bowed
         for (int k = 0; k < CORD; k++) {
             cord[k].visible = showCord;
             cord[k].zRot = 0.25f * Mth.sin(s.ageInTicks * 0.08f + k * 0.9f + s.seed) - 0.2f;

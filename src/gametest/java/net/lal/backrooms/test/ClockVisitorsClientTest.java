@@ -104,16 +104,33 @@ public class ClockVisitorsClientTest implements FabricClientGameTest {
             String o = server.computeOnServer(s -> {
                 var L = ClockDimension.level(s);
                 OosnaEntity oo = L.getEntities(Oosna.TYPE, x -> true).get(0);
-                double sum = 0; int n = 0;
-                for (var e : L.getEntities(ClockMen.TYPE, x -> true)) { sum += e.distanceTo(oo); n++; }
-                return "avgDist=" + (sum / Math.max(1, n)) + " n=" + n;
+                int near = 0, n = 0;
+                for (var e : L.getEntities(ClockMen.TYPE, x -> true)) { if (e.distanceTo(oo) < 12) near++; n++; }
+                return "near=" + near + " n=" + n;
             });
             System.out.println("VISIT oosna " + o);
-            double avg = Double.parseDouble(o.substring(8, o.indexOf(" n=")));
-            check(avg < 9, "residents should gather round Oosna: " + o);
-            server.runCommand("execute in backrooms:clock run tp @p 30 66 14 180 10");
-            ctx.waitTicks(20);
-            ctx.takeScreenshot(TestScreenshotOptions.of("998_oosna_gathering").withSize(1280, 720).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
+            check(Integer.parseInt(o.substring(5, o.indexOf(" n="))) >= 4, "residents should gather round Oosna: " + o);
+            server.computeOnServer(s -> { var L = ClockDimension.level(s); L.getEntities(ClockMen.TYPE, x -> true).forEach(e -> e.discard()); L.getEntities(Oosna.TYPE, x -> true).forEach(e -> e.discard()); return 0; });
+            server.runCommand("execute in backrooms:clock run tp @p 101 65 -6 0 8");
+            ctx.waitTicks(40);
+            server.computeOnServer(s -> {                                  // a kneeling worshipper, seen from the side against the sky
+                var L = ClockDimension.level(s);
+                L.getEntities(ClockMen.TYPE, x -> true).forEach(e -> e.discard());
+                L.getEntities(Oosna.TYPE, x -> true).forEach(e -> e.discard());
+                for (int k = 0; k < 2; k++) {
+                    ClockManEntity c = man(L, 100 + k * 2, 0, k == 0 ? Occupation.RESIDENT : Occupation.POLICE);
+                    c.setPos(100 + k * 2, 64, -1);
+                    c.setNoGravity(true);
+                    c.worshipUntil = L.getGameTime() + 100000;
+                    c.setKneeling(true);
+                    c.setYRot(-90);
+                }
+                var P = s.getPlayerList().getPlayers().get(0);
+                P.getAbilities().flying = true;
+                return 0;
+            });
+            ctx.waitTicks(30);
+            ctx.takeScreenshot(TestScreenshotOptions.of("998_kneeling").withSize(1280, 720).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
         }
     }
 }

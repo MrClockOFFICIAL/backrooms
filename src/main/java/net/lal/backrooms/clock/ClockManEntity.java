@@ -24,6 +24,8 @@ import net.minecraft.world.level.Level;
 public class ClockManEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> DATA_KIND = SynchedEntityData.defineId(ClockManEntity.class, EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<Boolean> DATA_KNEEL = SynchedEntityData.defineId(ClockManEntity.class, EntityDataSerializers.BOOLEAN);
+
     private static final EntityDataAccessor<Integer> DATA_JOB = SynchedEntityData.defineId(ClockManEntity.class, EntityDataSerializers.INT);
 
     /** Where this resident lives and works (null: unemployed / homeless), and how far their day is shifted from the town's (hours, -1 to 1). */
@@ -49,6 +51,7 @@ public class ClockManEntity extends PathfinderMob {
         super.defineSynchedData(b);
         b.define(DATA_KIND, -1);
         b.define(DATA_JOB, 0);
+        b.define(DATA_KNEEL, false);
     }
 
     @Override
@@ -73,6 +76,20 @@ public class ClockManEntity extends PathfinderMob {
 
     public void setKind(int k) {
         entityData.set(DATA_KIND, Math.floorMod(k, 3));
+    }
+
+    public boolean kneeling() {
+        return entityData.get(DATA_KNEEL);
+    }
+
+    public void setKneeling(boolean k) {
+        if (entityData.get(DATA_KNEEL) != k) entityData.set(DATA_KNEEL, k);
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!level().isClientSide() && kneeling() && level().getGameTime() >= worshipUntil) setKneeling(false);   // the worship ended
     }
 
     public Occupation job() {

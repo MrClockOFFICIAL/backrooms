@@ -186,8 +186,8 @@ public final class Suburb {
         p.shell(hx1, 1, hz1, hx2, 1, hz2, Blocks.STONE_BRICKS);                 // a stone base course
         for (int f = 0; f < floors; f++) {
             int y = 1 + f * 4;
-            for (int x = hx1 + 2; x < hx2 - 1; x += 3) { p.box(x, y + 1, hz1, x + 1, y + 2, hz1, Blocks.GLASS_PANE); p.box(x, y + 1, hz2, x + 1, y + 2, hz2, Blocks.GLASS_PANE); }
-            for (int z = hz1 + 2; z < hz2 - 1; z += 3) { p.box(hx1, y + 1, z, hx1, y + 2, z + 1, Blocks.GLASS_PANE); p.box(hx2, y + 1, z, hx2, y + 2, z + 1, Blocks.GLASS_PANE); }
+            for (int x = hx1 + 2; x < hx2 - 1; x += 3) { p.box(x, y + 1, hz1, x + 1, y + 2, hz1, Blocks.GLASS); p.box(x, y + 1, hz2, x + 1, y + 2, hz2, Blocks.GLASS); }
+            for (int z = hz1 + 2; z < hz2 - 1; z += 3) { p.box(hx1, y + 1, z, hx1, y + 2, z + 1, Blocks.GLASS); p.box(hx2, y + 1, z, hx2, y + 2, z + 1, Blocks.GLASS); }
             if (f > 0) p.box(hx1 + 1, y - 1, hz1 + 1, hx2 - 1, y - 1, hz2 - 1, Blocks.SPRUCE_PLANKS);
             p.box(hx1 + 1, y, hz1 + 1, hx2 - 1, y, hz2 - 1, f == 0 ? Blocks.OAK_PLANKS : Blocks.SPRUCE_PLANKS);
             // inner walls: a hall and rooms
@@ -301,7 +301,7 @@ public final class Suburb {
         p.box(1, 0, 1, 24, 0, 24, Blocks.SMOOTH_STONE);
         p.shell(1, 1, 1, 24, h, 24, Blocks.CONCRETE.pick(c));
         p.box(1, h + 1, 1, 24, h + 1, 24, Blocks.SMOOTH_STONE_SLAB);
-        for (int x = 3; x < 24; x += 3) for (int y = 3; y < h; y += 4) { p.box(x, y, 1, x + 1, y + 1, 1, Blocks.GLASS_PANE); p.box(x, y, 24, x + 1, y + 1, 24, Blocks.GLASS_PANE); }
+        for (int x = 3; x < 24; x += 3) for (int y = 3; y < h; y += 4) { p.box(x, y, 1, x + 1, y + 1, 1, Blocks.GLASS); p.box(x, y, 24, x + 1, y + 1, 24, Blocks.GLASS); }
         p.box(11, 1, 1, 13, 3, 1, Blocks.AIR);
         p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
         p.box(10, 4, 0, 14, 4, 0, Blocks.CONCRETE.pick(DyeColor.BLACK));                           // a sign band over the door
@@ -369,7 +369,7 @@ public final class Suburb {
         Block wall = new Block[]{Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY), Blocks.TERRACOTTA, Blocks.BRICKS, Blocks.CONCRETE.pick(DyeColor.WHITE)}[r.nextInt(4)];
         p.box(1, 0, 1, 24, 0, 24, Blocks.SMOOTH_STONE);
         p.shell(1, 1, 1, 24, h, 24, wall);
-        for (int x = 2; x < 24; x += 2) { p.box(x, 2, 1, x, 4, 1, Blocks.GLASS_PANE); p.box(x, 2, 24, x, 4, 24, Blocks.GLASS_PANE); }
+        for (int x = 2; x < 24; x += 2) { p.box(x, 2, 1, x, 4, 1, Blocks.GLASS); p.box(x, 2, 24, x, 4, 24, Blocks.GLASS); }
         p.box(1, h + 1, 1, 24, h + 1, 24, Blocks.SMOOTH_STONE_SLAB);
         p.box(12, 1, 1, 12, 2, 1, Blocks.AIR);
         p.box(9, 4, 0, 15, 4, 0, Blocks.CONCRETE.pick(DyeColor.RED));                         // an awning
@@ -385,7 +385,7 @@ public final class Suburb {
         p.shell(1, 1, 1, 24, 8, 24, Blocks.CONCRETE.pick(DyeColor.BLUE));
         p.box(1, 9, 1, 24, 9, 24, Blocks.SMOOTH_STONE_SLAB);
         p.box(1, 6, 1, 24, 6, 1, Blocks.CONCRETE.pick(DyeColor.WHITE));                      // a white band over the front
-        for (int x = 3; x < 24; x += 3) { p.box(x, 2, 1, x + 1, 4, 1, Blocks.GLASS_PANE); p.box(x, 2, 24, x + 1, 4, 24, Blocks.GLASS_PANE); }
+        for (int x = 3; x < 24; x += 3) { p.box(x, 2, 1, x + 1, 4, 1, Blocks.GLASS); p.box(x, 2, 24, x + 1, 4, 24, Blocks.GLASS); }
         p.box(12, 1, 1, 12, 2, 1, Blocks.AIR);
         p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
         point(p, "police", 12, 3);
