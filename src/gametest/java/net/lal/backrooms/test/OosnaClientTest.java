@@ -125,6 +125,15 @@ public class OosnaClientTest implements FabricClientGameTest {
             shot(ctx, "980_oosna_idle");
             at(server, ctx, door.getX() + 4.5, door.getY(), door.getZ() - 1.5, -45, -8);
             shot(ctx, "981_oosna_idle_closer");
+            double[] op = server.computeOnServer(s -> {
+                OosnaEntity e = Lattice.level(s).getEntitiesOfClass(OosnaEntity.class, new AABB(door).inflate(60)).get(0);
+                return new double[]{e.getX(), e.getY(), e.getZ(), e.getYRot(), e.getEyeY()};
+            });
+            System.out.println("[oosna] at " + op[0] + " " + op[1] + " " + op[2] + " yaw " + op[3] + " eye " + op[4]);
+            at(server, ctx, op[0] - 2.0, op[4] - 0.6, op[2], -90, 0);
+            shot(ctx, "979_oosna_face");
+            at(server, ctx, op[0] - 2.4, op[1] + 1.4, op[2], -90, 0);
+            shot(ctx, "979_oosna_torso");
             // watching the player: tentacles drift towards them, the belly glows
             server.computeOnServer(s -> {
                 OosnaEntity e = Lattice.level(s).getEntitiesOfClass(OosnaEntity.class, new AABB(door).inflate(60)).get(0);

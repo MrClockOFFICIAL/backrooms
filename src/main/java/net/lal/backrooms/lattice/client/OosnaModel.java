@@ -17,7 +17,7 @@ import net.minecraft.util.Mth;
  * Oosna, from the author's sketch (9 Dec): exactly 3 blocks tall (48 px), thin and slouched, a lopsided grin, a ribbed bare chest, a long
  * human right arm and a stub where the left arm was, and two long tentacles growing out of his back (ten tapering segments each,
  * about 5.5 blocks): at rest one stretched out to the side and one hanging and trailing along the floor. A closed vertical slit on his
- * belly glows ember-orange (a separate texture). The texture layout is mirrored in {@code tools/make_oosna.py}.
+ * belly slit is pale like the rest of him. The texture layout is mirrored in {@code tools/make_oosna.py}.
  */
 public class OosnaModel extends EntityModel<OosnaRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "oosna"), "main");
@@ -62,7 +62,7 @@ public class OosnaModel extends EntityModel<OosnaRenderState> {
         chest.addOrReplaceChild("trap_l", CubeListBuilder.create().texOffs(0, 36).addBox(0, -1, -2, 4, 2, 4), PartPose.offsetAndRotation(2f, -8, 0, 0, 0, 0.35f));
         PartDefinition neck = chest.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(24, 0).addBox(-1, -2, -1, 2, 2, 2), PartPose.offset(0, -8, 0));
         PartDefinition head = neck.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-3, -7, -2.5f, 6, 7, 5), PartPose.offset(0, -2, 0));
-        head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 12).addBox(-3, -7, -2.5f, 6, 3, 5, new CubeDeformation(0.4f)), PartPose.ZERO);
+        head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 12).addBox(-3, -7, -2.5f, 6, 2, 5, new CubeDeformation(0.4f)), PartPose.ZERO);
         // messy tufts of hair: a few thin spikes on top and over the brow
         float[][] tufts = {{-2.2f, -7.4f, -0.5f, 0.3f, 0.1f, -0.5f}, {1.6f, -7.5f, 0.6f, -0.2f, 0.2f, 0.45f}, {-0.4f, -7.5f, -2.2f, -0.45f, 0f, 0.1f}, {2.4f, -6.4f, -2.3f, -0.3f, 0f, 0.5f}, {-2.6f, -6.3f, -2.3f, -0.35f, 0f, -0.55f}};
         for (int i = 0; i < tufts.length; i++) {

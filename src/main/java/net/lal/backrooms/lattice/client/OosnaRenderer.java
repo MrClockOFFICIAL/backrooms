@@ -13,7 +13,6 @@ public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, Oo
 
     public OosnaRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new OosnaModel(ctx.bakeLayer(OosnaModel.LAYER)), 0.35f);
-        addLayer(new OosnaGlowLayer(this));
     }
 
     @Override
