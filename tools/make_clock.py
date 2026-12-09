@@ -109,8 +109,7 @@ def disc_master(back, seed):
     r = np.hypot(xx2 - 0.5, yy2 - 0.5)
     aa = 1.0 / n * 1.5
     inside = np.clip((0.46 - r) / aa, 0, 1)
-    ring = np.clip(1 - np.abs(r - 0.44) / 0.028, 0, 1)
-    ring = np.clip(ring * 1.6, 0, 1)
+    ring = np.clip((r - 0.43) / aa, 0, 1)                                       # a solid border hugging the outer edge (Beta 1.1 redesign, option B)
     side = np.clip((np.abs(xx2 - 0.5) - 0.1) / 0.36, 0, 1)                    # smooth: pale in the middle, dark grey at the left and right
     side = side * side * (3 - 2 * side)
     face = PAPER * (1 - 0.0) * np.ones((n, n, 1), np.float32)

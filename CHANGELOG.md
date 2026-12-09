@@ -664,3 +664,6 @@ The first build, as *Backrooms Wallpaper*.
 - Street lamps now have a lit/unlit state: dark by day, lit 19:00-06:00 (`ClockNight`, scanned every 5 s around players; new `street_lamp_off` model). Shops, school, post office, library and town hall swap to iron doors at night (residents cannot open them) and back at dawn. Gametest: lamps unlit and doors wooden at 12:00, lit and iron at 22:00. Old worlds' lamps join in automatically; their doors only if built the new way.
 - Civic buildings now have a first floor reached by a stair on the east wall: hospital wards, classrooms, fire station bunks, post sorting, library mezzanine, council offices (stills 990-995 `_up`). All civic buildings are now 8 high.
 - Break-ins use each house's recorded wall box (`hbox:` points) in new towns; old towns keep the 5-block approximation.
+
+### Clock guy redesign (Beta 1.1)
+- The body disc now has its dark border on the very edge (option B, picked by the author) instead of a ring drawn inside the disc. Changed in `tools/make_clock.py` (`disc_master`); texture regenerated (sounds left as they were, since the script re-synthesises them differently each run). Seen in gametest still 996.
