@@ -148,6 +148,11 @@ public final class Suburb {
         }
     }
 
+    /** Records a place residents can be sent to (the block in front of a door, at standing height). */
+    private static void point(Pad p, String kind, int lx, int lz) {
+        SuburbData.get(p.L).addPoint(kind, p.pos(lx, 1, lz));
+    }
+
     private static void streetlights(ServerLevel L, int x0, int z0, Random r) {
         for (int k = 8; k < CELL - 8; k += 16) {
             lamp(L, x0 + k, z0 + 5);
@@ -198,6 +203,7 @@ public final class Suburb {
         p.set(13, 1, hz1, Blocks.AIR); p.set(13, 2, hz1, Blocks.AIR);
         p.door(13, 1, hz1, Blocks.SPRUCE_DOOR, Direction.NORTH);
         p.set(14, 3, hz1 - 1, Blocks.LANTERN);
+        point(p, "home", 13, hz1 + 3);
         if (floors == 2) {                                                                // a stair to the upper floor in the hall
             for (int k = 0; k < 4; k++) {
                 int z = hz1 + 2 + k;
@@ -291,6 +297,7 @@ public final class Suburb {
         p.box(2, 1, 4, 22, 1, 4, Blocks.OAK_SLAB);                                      // a counter
         for (int x = 3; x < 22; x += 4) p.box(x, 1, 8, x, 3, 18, Blocks.BARREL);          // shelving
         p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
+        point(p, "shop", 12, 3);
     }
 
     /** The police station: a lobby with a desk, offices, a row of holding cells, a back lot with cruisers. */
@@ -301,7 +308,8 @@ public final class Suburb {
         p.box(1, 6, 1, 24, 6, 1, Blocks.CONCRETE.pick(DyeColor.WHITE));                      // a white band over the front
         for (int x = 3; x < 24; x += 3) { p.box(x, 2, 1, x + 1, 4, 1, Blocks.GLASS_PANE); p.box(x, 2, 24, x + 1, 4, 24, Blocks.GLASS_PANE); }
         p.box(12, 1, 1, 12, 2, 1, Blocks.AIR);
-        p.door(12, 1, 1, Blocks.IRON_DOOR, Direction.NORTH);
+        p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
+        point(p, "police", 12, 3);
         p.box(5, 1, 6, 19, 1, 6, Blocks.SMOOTH_STONE_SLAB);                               // the front desk
         p.set(12, 1, 8, Blocks.OAK_STAIRS);
         p.box(2, 1, 10, 23, 4, 10, Blocks.CONCRETE.pick(DyeColor.WHITE));                    // a wall behind the desk
@@ -318,6 +326,7 @@ public final class Suburb {
 
     private static void park(ServerLevel L, int x0, int z0, Random r) {
         Pad p = new Pad(L, x0 + 5, z0 + 5, 54, 0);
+        point(p, "park", 27, 30);
         for (int k = 0; k < 22; k++) tree(p, 1 + r.nextInt(52), 1 + r.nextInt(52));
         p.box(18, -2, 18, 34, 0, 30, Blocks.AIR);
         p.box(18, -3, 18, 34, -3, 30, Blocks.CONCRETE.pick(DyeColor.LIGHT_BLUE));
@@ -333,6 +342,7 @@ public final class Suburb {
         wall.shell(0, 1, 0, 53, 4, 53, Blocks.STONE_BRICK_WALL);                                   // the gate wall
         wall.box(24, 1, 0, 29, 4, 0, Blocks.AIR);
         wall.box(24, 1, 0, 24, 5, 0, Blocks.IRON_BARS); wall.box(29, 1, 0, 29, 5, 0, Blocks.IRON_BARS);
+        point(wall, "gate", 26, -1);
         wall.box(1, 0, 1, 52, 0, 52, ClockBlocks.SUBURB_GRASS);
         lot(new Pad(L, x0 + 5 + 13, z0 + 5 + 5, 27, 0), r, true);
     }
@@ -348,5 +358,7 @@ public final class Suburb {
         p.box(34, 1, 10, 42, 4, 10, Blocks.AIR);
         p.shell(8, 1, 32, 18, 4, 40, Blocks.CONCRETE.pick(DyeColor.BROWN));                                      // supply warehouse
         p.shell(24, 1, 3, 29, 4, 6, Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY));                                  // the guard post
+        point(p, "base", 26, 8);
+        point(p, "basegate", 26, -1);
     }
 }

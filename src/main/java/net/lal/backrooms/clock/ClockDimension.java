@@ -125,29 +125,6 @@ public final class ClockDimension {
         ServerLevel L = level(server);
         if (L == null || L.players().isEmpty()) return;
         if (!pauseBuilding) for (ServerPlayer p : L.players()) if (!p.isSpectator()) Suburb.ensure(L, p, 1);
-        if (L.getGameTime() % 40 != 0) return;
-        // a handful of clock guys wander the plane near each player; ones left far behind are forgotten
-        for (ServerPlayer p : L.players()) {
-            if (p.isSpectator()) continue;
-            AABB box = p.getBoundingBox().inflate(SPAWN_MAX + 10, 20, SPAWN_MAX + 10);
-            var near = L.getEntitiesOfClass(ClockManEntity.class, box);
-            if (near.size() < WANT) {
-                double ang = L.getRandom().nextDouble() * Math.PI * 2, d = SPAWN_MIN + L.getRandom().nextDouble() * (SPAWN_MAX - SPAWN_MIN);
-                int x = (int) Math.floor(p.getX() + Math.cos(ang) * d), z = (int) Math.floor(p.getZ() + Math.sin(ang) * d);
-                L.getChunk(x >> 4, z >> 4);
-                ClockManEntity e = ClockMen.TYPE.create(L, EntitySpawnReason.NATURAL);
-                if (e != null) {
-                    e.setJob(Occupation.byId(L.getRandom().nextInt(Occupation.values().length)));
-                    e.setPos(x + 0.5, FLOOR_Y, z + 0.5);
-                    e.setYRot(L.getRandom().nextFloat() * 360f);
-                    L.addFreshEntity(e);
-                }
-            }
-        }
-        for (ClockManEntity e : L.getEntities(ClockMen.TYPE, c -> true)) {
-            boolean any = false;
-            for (ServerPlayer p : L.players()) if (p.distanceToSqr(e) < FORGET * FORGET) { any = true; break; }
-            if (!any) e.discard();
-        }
+        ClockSchedule.tick(L);
     }
 }

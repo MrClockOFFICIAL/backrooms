@@ -26,9 +26,15 @@ public class ClockManEntity extends PathfinderMob {
 
     private static final EntityDataAccessor<Integer> DATA_JOB = SynchedEntityData.defineId(ClockManEntity.class, EntityDataSerializers.INT);
 
+    /** Where this resident lives and works (null: unemployed / homeless), and how far their day is shifted from the town's (hours, -1 to 1). */
+    public net.minecraft.core.BlockPos home, work;
+    public float shift;
+    public boolean patrols;
+
     public ClockManEntity(EntityType<? extends ClockManEntity> type, Level level) {
         super(type, level);
         setPersistenceRequired();
+        if (getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation g) g.setCanOpenDoors(true);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -44,7 +50,9 @@ public class ClockManEntity extends PathfinderMob {
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(1, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        goalSelector.addGoal(0, new net.minecraft.world.entity.ai.goal.OpenDoorGoal(this, true));
+        goalSelector.addGoal(1, new ClockSchedule.DayGoal(this));
+        goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6));
         goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 10f));
         goalSelector.addGoal(3, new RandomLookAroundGoal(this));
     }
@@ -71,12 +79,18 @@ public class ClockManEntity extends PathfinderMob {
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
         super.addAdditionalSaveData(out);
         out.putInt("Job", entityData.get(DATA_JOB));
+        if (home != null) { out.putInt("HomeX", home.getX()); out.putInt("HomeY", home.getY()); out.putInt("HomeZ", home.getZ()); }
+        if (work != null) { out.putInt("WorkX", work.getX()); out.putInt("WorkY", work.getY()); out.putInt("WorkZ", work.getZ()); }
+        out.putFloat("Shift", shift);
     }
 
     @Override
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
         super.readAdditionalSaveData(in);
         entityData.set(DATA_JOB, in.getIntOr("Job", 0));
+        if (in.getInt("HomeX").isPresent()) home = new net.minecraft.core.BlockPos(in.getIntOr("HomeX", 0), in.getIntOr("HomeY", 0), in.getIntOr("HomeZ", 0));
+        if (in.getInt("WorkX").isPresent()) work = new net.minecraft.core.BlockPos(in.getIntOr("WorkX", 0), in.getIntOr("WorkY", 0), in.getIntOr("WorkZ", 0));
+        shift = in.getFloatOr("Shift", 0f);
     }
 
     @Override
