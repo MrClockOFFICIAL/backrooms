@@ -845,7 +845,7 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 
 *(None of these is decided. Do not decide them silently; ask.)*
 
-* **CLAUDE.md §6 vs the README:** §6 lists Lattice/Oosna/clock guys as secret, yet the README has a public section on them (now including the Clockwork Ring). Which parts are secret? (open, asked of the author implicitly by the 9 Dec work; not decided)
+* **(Partly answered 9 Dec: "Oosna should be a secret"; README row reworded, CLAUDE.md §6 updated. Still open: are the clock guys / Clockwork Suburbs themselves secret?)** CLAUDE.md §6 vs the README: §6 lists Lattice/Oosna/clock guys as secret, yet the README has a public section on them (now including the Clockwork Ring). Which parts are secret? (open, asked of the author implicitly by the 9 Dec work; not decided)
 
 1. **RDD destinations beyond Level 0.** Should Tier 1/2 ever open to the Parking Lot, poolrooms, Fisher Mill, Motion or Potholes (the brief's "Level 1 / Level 2 / other")? "I'll let you know." Should tier 2 have destination calibration and tier 3 exact selection?
 2. **The Tier 1 core / Anomalous Alloy gate.** Intended, or switch to the "amethyst block" version?

@@ -61,6 +61,8 @@ Source tags used in `HANDOFF.md`: **[BRIEF]** the author's written requirement; 
 
 The Collective is a **secret level**. It lives below the "SPOILERS PAST THIS POINT" divider in the README, appears as "a secret level" in the versions table, and is **not** in `/backroomshelp`. Do not add it to player-facing text above the divider, to the version-table wording, to `/backroomshelp`, to release notes or to the mod description. `HANDOFF.md`, `CHANGELOG.md` and `TODO.md` do contain spoilers: they are for development, not for players.
 
+**Oosna is also secret [ANSWER 9 Dec]:** treat him, his den and the Lattice like The Collective: only below the README's spoiler divider, never in the versions table wording, `/backroomshelp`, release notes or the mod description. The Clock Dimension's ring that he can cross through is part of the same secret.
+
 ## 7. Style
 
 * Player-facing names: **The Parking Lot** (not "Level 1"), **Motion** (not "Level 94" / "Dreamed Hills"), **Fisher Mill**, **The Fisher Mill Lifeform**. Internal ids `level1` and `level94` stay.
