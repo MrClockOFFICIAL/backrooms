@@ -6,6 +6,7 @@ import static net.lal.backrooms.BackroomsMod.register;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.lal.backrooms.BackroomsMod;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -46,6 +47,32 @@ public final class ClockBlocks {
     public static final Block SUBURB_FOLIAGE = register("suburb_foliage", Block::new, indestructible(MapColor.PLANT, SoundType.GRASS));
     public static final Block LAMP_POLE = register("street_lamp_pole", p -> new Slim(p, 5, 11), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     public static final Block STREET_LAMP = register("street_lamp", p -> new Slim(p, 3, 13), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 15));
+
+    public static final Block TUNNEL_WALL = register("tunnel_wall", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block TUNNEL_FLOOR = register("tunnel_floor", Block::new, indestructible(MapColor.STONE, SoundType.METAL));
+    public static final Block TUNNEL_LIGHT = register("tunnel_light", Block::new, indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
+    public static final Block TUNNEL_PIPE = register("tunnel_pipe", PipeBlock::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().noCollision());
+
+    /** A steel pipe run along the X or Z axis (the model is a box 8 px thick, rotated by the blockstate). */
+    public static class PipeBlock extends Block {
+        public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction.Axis> AXIS = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS;
+        private static final VoxelShape Z = Block.box(4, 4, 0, 12, 12, 16), X = Block.box(0, 4, 4, 16, 12, 12);
+
+        public PipeBlock(Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.Z));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+            b.add(AXIS);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos p, CollisionContext c) {
+            return s.getValue(AXIS) == Direction.Axis.X ? X : Z;
+        }
+    }
 
     /** A post-shaped block: a square column from {@code lo} to {@code hi} pixels. */
     public static class Slim extends Block {

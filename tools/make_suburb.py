@@ -78,4 +78,35 @@ standard("street_lamp_pole", "Lamp Pole", {"textures": {"m": "backrooms:block/st
                                            "elements": [box([6, 0, 6], [10, 16, 10], "m"), box([5, 0, 5], [11, 2, 11], "m")]})
 standard("street_lamp", "Street Lamp", {"textures": {"m": "backrooms:block/street_lamp_metal", "g": "backrooms:block/street_lamp_glow", "particle": "backrooms:block/street_lamp_metal"},
                                         "elements": [box([6, 0, 6], [10, 3, 10], "m"), box([4, 3, 4], [12, 11, 12], "g"), box([3, 11, 3], [13, 13, 13], "m"), box([6, 13, 6], [10, 15, 10], "m")]})
+
+# the utility tunnels: panelled concrete walls, a grated floor, caged ceiling lights and a steel pipe run
+wall = noise_img((96, 99, 102), 4)
+wall[7:9, :] = (62, 64, 68)
+wall[:, 7:9] = (62, 64, 68)
+wall[0, :] = wall[:, 0] = (80, 82, 86)
+tex("tunnel_wall", wall)
+floor = noise_img((58, 60, 63), 3)
+for y in range(16):
+    for x in range(16):
+        if (x + y) % 4 == 0 or (x - y) % 4 == 0: floor[y, x] = (38, 40, 43)
+tex("tunnel_floor", floor)
+lamp = noise_img((255, 248, 214), 3)
+lamp[0:2, :] = lamp[14:16, :] = lamp[:, 0:2] = lamp[:, 14:16] = (74, 76, 80)
+lamp[7:9, 2:14] = (150, 146, 126)
+lamp[2:14, 7:9] = (150, 146, 126)
+tex("tunnel_light", lamp)
+pipe = noise_img((112, 118, 124), 3)
+pipe[:, 6:10] += 14
+pipe[:, 0:2] = pipe[:, 14:16] = (70, 74, 80)
+pipe[3:5, :] = (150, 74, 40)
+pipe[11:13, :] = (150, 74, 40)
+tex("tunnel_pipe", pipe)
+for n, t in (("tunnel_wall", "Tunnel Wall"), ("tunnel_floor", "Tunnel Floor"), ("tunnel_light", "Tunnel Light")):
+    standard(n, t, {"parent": "minecraft:block/cube_all", "textures": {"all": f"backrooms:block/{n}"}})
+pm = {"textures": {"m": "backrooms:block/tunnel_pipe", "particle": "backrooms:block/tunnel_pipe"}, "elements": [box([4, 4, 0], [12, 12, 16], "m")]}
+w(R + "models/block/tunnel_pipe_z.json", pm)
+w(R + "models/block/tunnel_pipe_x.json", pm)
+w(R + "blockstates/tunnel_pipe.json", {"variants": {"axis=z": {"model": "backrooms:block/tunnel_pipe_z"}, "axis=x": {"model": "backrooms:block/tunnel_pipe_x", "y": 90}}})
+w(R + "items/tunnel_pipe.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/tunnel_pipe_z"}})
+lang["block.backrooms.tunnel_pipe"] = "Tunnel Pipe"
 json.dump(lang, open(R + "lang/en_us.json", "w"), indent=1)

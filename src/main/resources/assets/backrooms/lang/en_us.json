@@ -1276,5 +1276,9 @@
  "block.backrooms.suburb_grass": "Lawn",
  "block.backrooms.suburb_foliage": "Foliage",
  "block.backrooms.street_lamp_pole": "Lamp Pole",
- "block.backrooms.street_lamp": "Street Lamp"
+ "block.backrooms.street_lamp": "Street Lamp",
+ "block.backrooms.tunnel_wall": "Tunnel Wall",
+ "block.backrooms.tunnel_floor": "Tunnel Floor",
+ "block.backrooms.tunnel_light": "Tunnel Light",
+ "block.backrooms.tunnel_pipe": "Tunnel Pipe"
 }

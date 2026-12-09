@@ -286,7 +286,7 @@ public final class Suburb {
         p.shell(1, 1, 1, 24, h, 24, wall);
         for (int x = 2; x < 24; x += 2) { p.box(x, 2, 1, x, 4, 1, Blocks.GLASS_PANE); p.box(x, 2, 24, x, 4, 24, Blocks.GLASS_PANE); }
         p.box(1, h + 1, 1, 24, h + 1, 24, Blocks.SMOOTH_STONE_SLAB);
-        p.box(10, 1, 1, 14, 3, 1, Blocks.AIR);
+        p.box(12, 1, 1, 12, 2, 1, Blocks.AIR);
         p.box(9, 4, 0, 15, 4, 0, Blocks.CONCRETE.pick(DyeColor.RED));                         // an awning
         p.box(2, 1, 4, 22, 1, 4, Blocks.OAK_SLAB);                                      // a counter
         for (int x = 3; x < 22; x += 4) p.box(x, 1, 8, x, 3, 18, Blocks.BARREL);          // shelving
@@ -300,7 +300,7 @@ public final class Suburb {
         p.box(1, 9, 1, 24, 9, 24, Blocks.SMOOTH_STONE_SLAB);
         p.box(1, 6, 1, 24, 6, 1, Blocks.CONCRETE.pick(DyeColor.WHITE));                      // a white band over the front
         for (int x = 3; x < 24; x += 3) { p.box(x, 2, 1, x + 1, 4, 1, Blocks.GLASS_PANE); p.box(x, 2, 24, x + 1, 4, 24, Blocks.GLASS_PANE); }
-        p.box(11, 1, 1, 14, 3, 1, Blocks.AIR);
+        p.box(12, 1, 1, 12, 2, 1, Blocks.AIR);
         p.door(12, 1, 1, Blocks.IRON_DOOR, Direction.NORTH);
         p.box(5, 1, 6, 19, 1, 6, Blocks.SMOOTH_STONE_SLAB);                               // the front desk
         p.set(12, 1, 8, Blocks.OAK_STAIRS);
@@ -326,12 +326,12 @@ public final class Suburb {
                     boolean in = Math.abs(w) <= 1;
                     for (int y = fl; y <= fl + 4; y++) {
                         boolean air = in && y > fl && y < fl + 4;
-                        L.setBlock(new BlockPos(x, y, z), air ? Blocks.AIR.defaultBlockState() : Blocks.CONCRETE.pick(DyeColor.GRAY).defaultBlockState(), 2);
+                        L.setBlock(new BlockPos(x, y, z), air ? Blocks.AIR.defaultBlockState() : (y == fl && in ? ClockBlocks.TUNNEL_FLOOR : ClockBlocks.TUNNEL_WALL).defaultBlockState(), 2);
                     }
                 }
                 int cx = line == 0 ? x0 : x0 + t, cz = line == 0 ? z0 + t : z0;
-                if (t % 8 == 4) L.setBlock(new BlockPos(cx, fl + 4, cz), Blocks.SEA_LANTERN.defaultBlockState(), 2);
-                if (t % 5 == 0) L.setBlock(new BlockPos(line == 0 ? x0 - 1 : cx, fl + 3, line == 0 ? cz : z0 - 1), Blocks.IRON_BARS.defaultBlockState(), 2);   // a pipe run
+                if (t % 8 == 4) L.setBlock(new BlockPos(cx, fl + 4, cz), ClockBlocks.TUNNEL_LIGHT.defaultBlockState(), 2);
+                L.setBlock(new BlockPos(line == 0 ? x0 - 1 : cx, fl + 3, line == 0 ? cz : z0 - 1), ClockBlocks.TUNNEL_PIPE.defaultBlockState().setValue(ClockBlocks.PipeBlock.AXIS, line == 0 ? Direction.Axis.Z : Direction.Axis.X), 2);   // a pipe run
                 if (t % 32 == 10) {
                     int sx = line == 0 ? x0 + 2 : cx, sz = line == 0 ? cz : z0 + 2;
                     Direction face = line == 0 ? Direction.WEST : Direction.NORTH;
