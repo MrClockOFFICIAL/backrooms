@@ -833,6 +833,303 @@ final class Stories {
                 "It is not that we are kind. It is that, if we found one, we would have to arrest it, and that would be a sad day for everyone."}, null),
             new Lore.Entry("clock", "Union Notice: Return of Parts", new String[]{
                 "CLOCK CO UNION. REMINDER.\n\nWhen a placed one is stopped, its parts are to be returned. Gears, springs, a face. Small things. They are needed.\n\nDo not keep them. Do not wear them. Do not try to build a new one.",
-                "There are rumors that parts, enough of them, can make a ring. These are false.\n\nIf you hear such a rumor, return what you have and wait for the chime."}, null));
+                "There are rumors that parts, enough of them, can make a ring. These are false.\n\nIf you hear such a rumor, return what you have and wait for the chime."}, null),
+            new Lore.Entry("clock", "Memoir: The City Before", new String[]{
+                "I remember the city the way you remember a smell.\n\nTowers, and the towers had towers. Trams on wires. A great many of us, all moving the same way at once, and the noise of it like a spring being wound forever.",
+                "Then I was placed. The quiet came all at once. I stood on a lawn and I could hear my own gears.\n\nI did not know that I had been lonely until the noise stopped."}, null),
+            new Lore.Entry("clock", "Tram Timetable, Torn", new String[]{
+                "LINE 9. Foundry Quarter to the Tower of Hours.\n\nEvery 2 minutes, standing room only.\nEvery 6 minutes, the express. Do not board the express if you are not going to the end.",
+                "Last tram: there is no last tram.\n\n(Someone has written in pencil underneath:) there was a last tram. I was on it."}, null),
+            new Lore.Entry("clock", "Memoir of a Tram Conductor", new String[]{
+                "I called the stops. Eleven hours a shift, and the stops never changed, and nobody listened.\n\n\"Foundry Quarter. Ninth Tier. Tower of Hours. Mind the gap.\" A hundred thousand times.",
+                "They placed me here, where there is only the one street and a wagon now and then. Nobody boards. Nobody gets off.\n\nI stand at the corner anyway and I call the stops under my breath. Maple. Third. The park. It is a little like home."}, null),
+            new Lore.Entry("clock", "Rooms by Number", new String[]{
+                "In the city you did not have a home. You had a number.\n\nMine was 4,118. A cot, a hook, a window onto another window. Four thousand one hundred and eighteen of us in the one tower, and I never learned the name of anyone on my floor.",
+                "Here I have a door with a color, and a yard, and a name on the mailbox.\n\nI walk past it sometimes and I do not go in. I am not sure it is mine to go in."}, null),
+            new Lore.Entry("clock", "The Queue", new String[]{
+                "Everything in the city had a queue.\n\nThe bread. The tram. The water. The Hall of Hours. The queue for the queue. You stood, and the one in front stood, and nobody asked what was at the end.",
+                "When I was placed, the first thing I did was stand in line at the market, out of habit.\n\nThere was no line. The cashier asked if I was well. I said I was waiting. It said, \"For what?\" I did not know."}, null),
+            new Lore.Entry("clock", "Letter from the Foundry Quarter", new String[]{
+                "To whoever is placed in the green.\n\nThe foundries never sleep. We pour brass from the fourth hour to the thirty-ninth, and in the fortieth we eat, and then the horn.",
+                "You will not believe how many of us there are. If you stood at the top of the Tower and counted from the first hour you would not be done by the last.\n\nTell them we are well. Tell them the horn still sounds."}, null),
+            new Lore.Entry("clock", "Notes on the Noise", new String[]{
+                "Here you can hear the lamps.\n\nIn the city you could not hear anything. The tram, the horn, the crowd, the drills, the bells, a million springs. It was not noise. It was weather.",
+                "I have been here forty hours and I am still afraid of the quiet. I wake at night and listen for the tram.\n\nA neighbor told me she does the same. We sit on the porch and we make the sound with our mouths, very low."}, null),
+            new Lore.Entry("clock", "Memoir of a Clerk in the Tower of Hours", new String[]{
+                "I stamped forms. Eight thousand a shift. Each form said someone had been wound, or placed, or stopped.\n\nI never saw a face. A form came across the desk and I stamped it and it went to the next desk, and I thought: all of this must be going somewhere.",
+                "In my last hour a form came that had my own number on it. I stamped it. It said PLACED.\n\nI was placed the next morning. I think the clerk after me stamped it very carefully."}, null),
+            new Lore.Entry("clock", "A Crowded Day", new String[]{
+                "Hour 6: the horn. The whole tower stood up at the same moment.\nHour 7: the stairs. Forty thousand of us, all going down.\nHour 8: the platform. I did not choose where to stand. I was carried.",
+                "Hour 9: the tram, and the press of warm brass against me on every side, so close I could feel the others tick.\n\nI miss it. I should not. I miss being so near to someone that I could not be lonely."}, null),
+            new Lore.Entry("clock", "Memoir of a Child of the Towers", new String[]{
+                "The towers had no ground. I was grown on the eighteenth floor and I did not see the earth until I was placed.\n\nThe first time I stepped on grass I fell over. The grass was soft and it moved under my feet, and I thought the whole world had begun to tip.",
+                "I lay there a long time. The sky was white. A policeman came and asked if I was hurt. I said, \"It is so far down.\"\n\nHe said, \"It is the ground.\" I said I knew. I did not."}, null),
+            new Lore.Entry("clock", "Union Notice: Placement in the Open", new String[]{
+                "CLOCK CO UNION. TO THE PLACED.\n\nThe city is full. It has been full for a long time.\n\nThose placed in the Open are asked to understand that this is an honor. You have room. You have quiet. You have a sky.",
+                "Do not ask to return. The city has no space for you. It never had.\n\nDo not be afraid of the grass. It is only grass."}, null),
+            new Lore.Entry("clock", "Union Notice: Housing Allocation", new String[]{
+                "HOUSING ALLOCATION.\n\nEach placed one is given a house in the Open. One house, one hat, one lamp.\n\nIn the city you shared a room with sixty. Here you will share it with no one. This will feel strange. This is normal.",
+                "If the quiet becomes too great, you may visit a neighbor. You may sit. You do not need to speak."}, null),
+            new Lore.Entry("clock", "Postcard, Never Sent", new String[]{
+                "Dear Mother of the Tower,\n\nThe trams here are cars, and they do not carry anyone. The streets are wide enough for a hundred of us to walk side by side and there is only me.",
+                "I wish you could see it. I wish you could be here to be annoyed that it is so empty.\n\nI will keep the lamp on."}, null),
+            new Lore.Entry("clock", "The Market of the Ninth Tier", new String[]{
+                "The Ninth Tier market was a street built over a street built over a street.\n\nYou bought bread on the lowest level and sold it on the highest. A stall was one body wide. If you stood at the wrong place the crowd moved you on.",
+                "Here the market has a door and a floor and a bell. I can reach every shelf.\n\nI do not know why I find it so frightening."}, null),
+            new Lore.Entry("clock", "A Lamplighter of the Avenue", new String[]{
+                "The Avenue had ten thousand lamps and I lit them in a day with a long pole.\n\nWe worked in teams of fifty, one for each block, in a long line, and the light moved down the Avenue like a wave. People stopped to watch.",
+                "Here I light two hundred. It takes me an hour. Nobody watches.\n\nI light them very slowly now, so the wave lasts as long as it can."}, null),
+            new Lore.Entry("clock", "What Sleeps Beneath the City", new String[]{
+                "Everyone in the city knows that below the lowest tier there is a lower one.\n\nThe Union does not speak of it. The trams do not go. A rumor says the bottom of the city is where the parts go, all of them, in heaps.",
+                "I do not believe it. But in the tunnels here, on the quiet nights, the pipes make a sound I have heard before. It is the sound of a very great many of us, far below, waiting."}, null),
+            new Lore.Entry("clock", "Rumor: The City Has No Edge", new String[]{
+                "They say you can ride a tram one hundred hours in any direction and the city does not end.\n\nThey say the Union cannot count how many of us there are, and that is why it sends us out.",
+                "They say the Open is the edge. They say that is why the grass stops.\n\nI asked a soldier what lies past the last road. He said, \"The edge of what they could fit.\""}, null),
+            new Lore.Entry("clock", "The Ones Who Were Not Placed", new String[]{
+                "Not everyone is placed. I know, because I was one of the ones who was not.\n\nThere are those who stay in the city. They are not stopped. They simply stand, at the corners, in the stairwells, and the crowd goes around them like water.",
+                "I think they are the ones the Union forgot. I think I was nearly one.\n\nI am writing this so that somebody here will think of them, once, when they are alone on a quiet street."}, null),
+            new Lore.Entry("clock", "Union Census Form", new String[]{
+                "CENSUS. Please complete.\n\nName: ______\nNumber: ______\nTower: ______\nFloor: ______",
+                "Do you remember your Tower? Y / N\nDo you remember your Floor? Y / N\nDo you remember your Name? Y / N\n\n(Under the form, in a small hand:) I answered N three times and was told to go home."}, null),
+            new Lore.Entry("clock", "Delivery Clerk's Notes", new String[]{
+                "City side. The dock at the foot of the Tower.\n\nEvery hour a hundred crates are loaded and a hundred more arrive. Nobody opens them. Nobody counts them. The loaders just carry, shoulder to shoulder, in a river that never stops.",
+                "One crate was marked OPEN. Everyone looked at it. Nobody touched it. It rode the belt around and around for three days until someone put it on a shelf."}, null),
+            new Lore.Entry("clock", "Traveller: Hearsay of the Union City", new String[]{
+                "I met a cashier who claimed to remember the city.\n\nShe said: \"It was so crowded that the only way to be alone was to close your face. We did, all of us, in the lifts, in the trams. We looked at the floor.\"",
+                "She said there was a saying in the city. \"Be near and be nobody.\"\n\nI asked if she missed it. She said, \"I miss the nobody.\" I think she meant it kindly."}, null),
+            new Lore.Entry("clock", "Letter: I Miss the Crowds", new String[]{
+                "To the placed on Maple Street,\n\nI do not mean to complain. The house is good, the hat fits, and I like my work.\n\nBut sometimes in the evening I go out onto the street and stand where the crowd would be, and I hold very still, and I wait to be pushed.",
+                "Nobody pushes. I stand a while. Then I go in.\n\nIf you are the same, come and stand beside me, will you? We can be a small crowd."}, null),
+            new Lore.Entry("clock", "Memoir: He Kept the Hall", new String[]{
+                "I was wound in the great hall of the Union, the first of my floor. The hall was very large and very still.\n\nAt its end stood Oosna. He was so tall that I could not see his face, only his hands. He was not guarding the door. He was guarding us.",
+                "Nobody told me that. I knew it the way you know your own name.\n\nI have been here a long time now, and the hall is gone, and I still turn my head toward the east whenever I feel afraid."}, null),
+            new Lore.Entry("clock", "The Protector (a lesson)", new String[]{
+                "Class 2. Today's lesson: the Protector.\n\nWho is the Protector? OOSNA.\nWhat does he do? HE PROTECTS.\nWhere is he? ... (the children are silent)",
+                "Teacher's note: the children are not to be told \"he is gone.\" They are told \"he is away.\"\n\nThe word is a kindness. It is not a lie. He is very far away indeed."}, null),
+            new Lore.Entry("clock", "A Kneeling Verse", new String[]{
+                "When the dark comes down on the town,\nkneel.\nWhen the tall shape walks in the street,\nkneel.\nWhen the bell rings and there is no bell,\nkneel for Oosna.",
+                "He kept the hall and he kept the door.\nHe will keep us, and some day more.\nKneel."}, null),
+            new Lore.Entry("clock", "Why We Kneel", new String[]{
+                "Note for the new placed.\n\nWe kneel because he asked us to. Not in words. He lowered his great head once, in the hall, and every one of us lowered ours.",
+                "It is not worship. It is gratitude. We kneel to the one who stood between us and the dark.\n\nWe kneel when we are afraid, and we kneel when we are not. We have kept the habit for a very long time, and I do not think we have forgotten why."}, null),
+            new Lore.Entry("clock", "Memoir of the Old Guard", new String[]{
+                "Before there were soldiers, there was Oosna.\n\nHe needed no rifle. When one of the Late came into the town he simply stood in the road, and the Late stopped, and looked up, and went home.",
+                "Then he was gone. The Union raised the soldiers to take his place. They are brave, and they are loud, and they are not him.\n\nI stood at his post for many hours after he left. Nobody asked me to move."}, null),
+            new Lore.Entry("clock", "Union Notice: Regarding the Protector", new String[]{
+                "CLOCK CO UNION. TO THE PLACED.\n\nThe Protector is away. He will not return soon.\n\nDo not wait at the road for him. Do not leave a lamp on in his name. Do not set a place at the table.",
+                "These are not forbidden. They are merely unnecessary. We have made other arrangements.\n\n(Below, in a different hand:) the arrangements are the rifles."}, null),
+            new Lore.Entry("clock", "A Child's Drawing, Captioned", new String[]{
+                "(A drawing: a very tall figure with a round head, many thin lines coming from its back, and a small round person standing beneath it.)\n\nCaption in the teacher's hand:\n\"OOSNA. He holds the umbrella so I am not wet.\"",
+                "Teacher's note: there is no rain in the town. I asked the child where she had seen him hold an umbrella. She said, \"In my sleep.\""}, null),
+            new Lore.Entry("clock", "Memoir: The Night He Left", new String[]{
+                "I was there. I want that known.\n\nIt was the thirtieth hour of a very long night. The great hall was dark except for a small light. Oosna stood in it, and he turned, and he looked at us for what seemed a very long time.",
+                "Then he went out into the dark with his head bowed, and the door closed, and we did not see him again.\n\nNobody wept. We do not. We went to our rooms and we lay very still, and in the morning the quiet was a different kind of quiet."}, null),
+            new Lore.Entry("clock", "Police Note: Reports of a Tall Shape", new String[]{
+                "Complaint received, hour 22. A resident reports a tall pale figure at the end of Third Street.\n\nOfficer attended. Nothing seen. A hat was found in the road, kneeling.",
+                "Note: three more reports this month. The residents kneel and then do not remember kneeling.\n\nRecommend we do nothing. It is not harming anyone. It may be keeping the street quiet."}, null),
+            new Lore.Entry("clock", "A Soldier's Doubt", new String[]{
+                "They tell us to hold the line. I do. But I ask myself what the line is for.\n\nWhen he was here there was no line. There was a road, and a tall figure on it, and nothing came down it that he did not allow.",
+                "We have rifles now. A rifle is a small thing beside him.\n\nI would give my rifle to see the road empty again and know why."}, null),
+            new Lore.Entry("clock", "Letter: He Will Come Back", new String[]{
+                "Dear Pell,\n\nYou say he will not return. I say he will. He is not the kind to leave a thing unfinished.\n\nHe left us in the green to learn to stand on our own. That is all. It is a long lesson.",
+                "When we have learned it, I think he will come back down the road and we will kneel, and he will look at us and see that we are all still here.\n\nKeep the lamp on."}, null),
+            new Lore.Entry("clock", "DSR Field Note: Oosna (Clock Dimension)", new String[]{
+                "DSR Field Note. The clock guys speak of a figure named OOSNA.\n\nThey describe a protector, tall, with many appendages on the back. They say he \"kept the hall\" in the Union before the placements, and that he \"left.\"",
+                "Compare our own file on the Lattice: a creature of the same name, caged in a hollow beam. The resemblance is exact.\n\nIf the same being, then the clock guys' protector is our prisoner. They do not know. Recommend that they never be told."}, null),
+            new Lore.Entry("clock", "Memoir of a Librarian: What the Books Say", new String[]{
+                "The library has eleven mentions of Oosna.\n\nNine are children's rhymes. One is a map of a hall, with a small circle at its center labeled \"HIM.\" One is a single line, on a card, in a very old hand:",
+                "\"He is not gone. He is somewhere with a door.\"\n\nI have kept that card in my apron. I read it on the nights when the bells ring and there is no bell."}, null),
+            new Lore.Entry("clock", "The Shrine on Maple", new String[]{
+                "There is a small shrine at the corner of Maple and Third. A stone, a lamp, and a cup of water that is never empty.\n\nNobody admits to tending it. The lamp is always lit. When I pass at night I stop and kneel for a count of twelve.",
+                "Once I found a hat in the cup. A police cap. I did not touch it.\n\nIn the morning it was gone, and the water was full again."}, null),
+            new Lore.Entry("clock", "Traveller: The Kneeling", new String[]{
+                "I was walking on a quiet street when a bell rang from nowhere. Every person in sight dropped to their knees, hands flat on the ground.\n\nI stood there like a fool. A child looked up at me and said, \"Kneel, please. He is passing.\"",
+                "I knelt. I felt nothing pass. But the child sighed, a small, grateful sound, and the street went on as before.\n\nI asked who. She said, \"Oosna.\" She said it the way I would say home."}, null),
+            new Lore.Entry("clock", "The Cage Rumor", new String[]{
+                "Some say he was not given leave. Some say he was caged.\n\nThey say the Union found him too tall, too kind, too many-handed. They say it put him somewhere with bars, in a white place, and told us he had gone.",
+                "I do not believe it. But on the nights of the long bells I think of a very tall shape sitting in a very small room, and I do not sleep."}, null),
+            new Lore.Entry("clock", "Rumor: He Was Taken", new String[]{
+                "They say he did not leave. They say he was taken.\n\nThey say a woman came in the dark, tall and white, and he went with her willingly, and the door shut.",
+                "They say she is the one who walks the north road in the long hours and looks at the rifles.\n\nI do not know. But I have seen her. And I have seen the way the soldiers look at the ground when she passes."}, null),
+            new Lore.Entry("clock", "A Prayer for the Lamps", new String[]{
+                "Oosna, who kept the hall,\nkeep the lamps.\nOosna, who kept the door,\nkeep the doors.\nOosna, who is far,\nkeep the far.",
+                "Keep us in the green. Keep us in the hour.\nWhen we are very small, be very large.\nWhen we are very still, be near."}, null),
+            new Lore.Entry("clock", "The Ring and the Protector", new String[]{
+                "The old ones say the brass ring was made to go and find him.\n\nNot to bring him back. To go where he went. A door that opens at the far end of the grass, onto a world we have never seen, to ask: are you well?",
+                "I do not think the Union would allow it. I think that is why they say the ring is a rumor.\n\nI think a rumor is a thing you keep when you cannot keep the truth."}, null),
+            new Lore.Entry("clock", "Memoir of an Old Lamp Keeper: The Night of All Lights", new String[]{
+                "When the lights all came on at once, the old ones said: it is him. He is passing through.\n\nI stood in the street among the lit houses and I felt something very large and very gentle walk past me, so close that my springs hummed.",
+                "It stopped. I knelt. It waited. Then it moved on.\n\nI have never told anyone. It would only make them hope, and hope is the one thing in this town I have never known how to wind."}, null),
+            new Lore.Entry("clock", "A Medic's Note: Healed Back", new String[]{
+                "In my first hour a clock guy came to the hospital with a crack across its face as long as an arm. We bandaged it. It said, \"He healed me before.\"\n\nI asked who. It said, \"Oosna. In the hall. Every one of us was cracked then, and every one was healed.\"",
+                "I do not remember being healed. But I do not remember being cracked, either. Perhaps that is what it means to be healed so well that the wound is gone."}, null),
+            new Lore.Entry("clock", "Union Notice: The Day of the Protector", new String[]{
+                "CLOCK CO UNION.\n\nThe Day of the Protector is hereby discontinued. There will be no gathering, no lamps, no singing.\n\nHe is not coming. We ask that you remember him quietly, and at home.",
+                "(Handwritten across it, in pencil:) We gathered anyway. A hundred of us. We knelt in the park at midnight. The lamps burned all night without a hand on them. The Union did not say a word."}, null),
+            new Lore.Entry("clock", "Notice: Drop Day", new String[]{
+                "DROP DAY. Hour 18.\n\nCrews to the east road with carts. A drop is expected at the edge of the grass.\n\nAll others: indoors. Do not look up. Do not follow the crates.",
+                "After the drop: bread, flour, salt, thread, lamp oil, glass, and one case of the good tea.\n\nPlease collect your share at the market. One share per placed one."}, null),
+            new Lore.Entry("clock", "Memoir of a Haul Crew", new String[]{
+                "We go out to the grass when the light comes down.\n\nIt is not a light you can look at. It is white, like the sky, but it makes a sound, a long low chord, and then the crates fall out of the white onto the ground.",
+                "They do not break. They are made not to. We load them on the carts and we pull them in.\n\nI have hauled four hundred drops. I have never once seen what sends them."}, null),
+            new Lore.Entry("clock", "Manifest, Drop 41", new String[]{
+                "MANIFEST. East drop, hour 18:04.\n\nFlour, 40 sacks.\nSalt, 6 sacks.\nEggs, 300 (cased).\nLamp oil, 12 drums.\nGlass, 2 crates, mind the edges.\nSprings, 1 crate, assorted.",
+                "Short: one case of tea (the usual).\nOver: one crate, unlabeled. Contents: a small brass bell, no clapper.\n\nDisposition: the bell was hung in the east watch house. It rings when no one touches it."}, null),
+            new Lore.Entry("clock", "The Light in the White Sky", new String[]{
+                "Some nights, in the white, there is a place that is whiter.\n\nIt moves very slowly across the sky, like a coin being turned. It makes no sound. It is far above the clouds, if there are clouds.",
+                "We call it the Ship. Nobody has seen it land. It gives us what we need, and it takes what we send back, and in between we do not look up.\n\nMy neighbor says it is looking down. I say it has no eyes."}, null),
+            new Lore.Entry("clock", "What Is in Crate 7", new String[]{
+                "Crate 7 was bread. Plain, round, and cold.\n\nIt had no taste. I want that understood: it did not taste of nothing. It tasted of the idea of bread.",
+                "I ate all of it. I felt full for a long time afterward, and sad, and I did not know why.\n\nThe Union says the food is good for us. I think it is. I just wish it came from someone's hands."}, null),
+            new Lore.Entry("clock", "Grocer's Memo", new String[]{
+                "To the market staff.\n\nThe shelves are full today. Flour, eggs, salt, oil. Please remember that none of it was made here. We do not bake. We do not grow. We only sell what falls.",
+                "Do not put the cans in the window. Do not put the labels where children can read them. The labels say things we do not understand.\n\n(One label reads: \"Packed under a red sun.\")"}, null),
+            new Lore.Entry("clock", "The Ships Do Not Land", new String[]{
+                "Note for the record.\n\nThe Ships do not land. Nothing lands. At the edge of the grass the white comes down and the crates fall out of it, and then the white goes up.",
+                "We have asked the haul crews to wait nearby. They say there is a presence. They say it looks at them, and then at the crates, and then up.\n\nIt does not seem unkind. It seems like a shopkeeper who has delivered an order."}, null),
+            new Lore.Entry("clock", "The Haul Road", new String[]{
+                "The haul road runs east from the last house to the grass, a mile of packed dirt.\n\nIt is the only road that is not on the map. The Union has painted a line down its middle and nobody drives on it unless a cart is going out.",
+                "At the far end, where it stops, there is a post with a number on it. Nobody knows who put it there.\n\nThe number goes up by one on each drop day. It is at 412 now."}, null),
+            new Lore.Entry("clock", "A Cook's Note: Where the Flour Comes From", new String[]{
+                "I have asked everyone. Nobody knows where flour comes from.\n\nThe market says the Ship. The Ship says nothing. The Union says it is a very good flour.",
+                "I make the bread. It rises. I do not know what it is rising out of.\n\nI think about this at night. I think there must be a field, and a wind, and a great many of us, somewhere, cutting wheat in a green that has never been white."}, null),
+            new Lore.Entry("clock", "Hospital Supply Slip", new String[]{
+                "Received by the hospital, hour 19:\nBandage, 400 rolls.\nSprings, 120.\nTonic, 30 flasks.\nOil, 2 drums.",
+                "Missing: the usual box of hearts.\n\nNote: the box of hearts has not come for six drops. If anyone knows what a \"heart\" is, please tell the quartermaster."}, null),
+            new Lore.Entry("clock", "Quartermaster Report: Resources", new String[]{
+                "QUARTERMASTER. Month's drops, summarized.\n\nFood: sufficient. Oil: sufficient. Glass: sufficient. Steel: scarce.",
+                "The Ships have sent less steel since the third drop. They are sending more brass instead.\n\nI do not know why. I have been told not to ask. But I note that brass is what you make rings from."}, null),
+            new Lore.Entry("clock", "Parts Go Up", new String[]{
+                "When the Ship takes the parts, it takes them from the east post.\n\nWe leave the box on the ground at the edge of the grass, with the springs and the gears and the little faces, and we walk back without looking.",
+                "In the morning the box is gone. Nobody hears it go.\n\nI have wondered what is done with them. I have wondered if the new ones are made from the old."}, null),
+            new Lore.Entry("clock", "Letter: The Noise of the Ship", new String[]{
+                "Dear Tilly,\n\nOn drop night the whole town hums. The cups on the shelves, the glass in the windows, the springs in our chests. It is a single note, very low.",
+                "I put my hand on the wall and I could feel it come up through the floor.\n\nI think it is not a sound. I think it is a kind of knocking. I think the Ship is asking to be let in, and we keep not answering."}, null),
+            new Lore.Entry("clock", "A Child's Question", new String[]{
+                "Class 1. A pupil asks: \"Who drives the ships?\"\n\nTeacher: Nobody drives them.\nPupil: Then who sends them?\nTeacher: The Union.\nPupil: Who is the Union?\nTeacher: It is how things go on.",
+                "Pupil: What if it stops?\nTeacher: Then we eat the last of the flour, and we wait.\nPupil: For what?\nTeacher: (no answer recorded)"}, null),
+            new Lore.Entry("clock", "Union Notice: Drop Schedule", new String[]{
+                "CLOCK CO UNION. DROP SCHEDULE.\n\nEast: every sixth hour.\nNorth: every twelfth hour.\nWest: when needed.\nSouth: never.",
+                "Crews are asked to be punctual. The Ship does not wait.\n\nDo not approach the white. Do not touch the post. Do not speak to anything that speaks to you from above."}, null),
+            new Lore.Entry("clock", "Soldier's Log: Watching the Drop", new String[]{
+                "LOG. North post, hour 12.\n\nThe white came down at 12:00 and the crates fell. Rifles trained on the white. It did nothing. It never does.",
+                "12:02: a crate landed on its side. Something moved inside it. Rifles raised.\n\n12:03: a small bell rang. Nothing came out. The crate was taken to the quartermaster, still ringing."}, null),
+            new Lore.Entry("clock", "Traveller: I Followed a Haul Crew", new String[]{
+                "I walked out with a haul crew to the edge of the grass. I stayed back.\n\nThe white came down. It was not a light, it was a hole, as if the sky had a drawer that had been pulled open.",
+                "Crates tumbled out. The crew loaded them. One of them looked at me and put a finger to its mouth, very slowly.\n\nWhen the hole closed I was standing alone in the grass, and I could hear my own heart."}, null),
+            new Lore.Entry("clock", "DSR Field Note: The Ships Are Not Ours", new String[]{
+                "DSR Field Note: the \"Ships\".\n\nWe have no ships that can do this. We have no records of any. The cargo is addressed in a script we cannot read, to a city we have not found.",
+                "The goods are good. The food is real. The tea is exceptional.\n\nWe do not know who is feeding them. We do not know what they are being fattened for."}, null),
+            new Lore.Entry("clock", "Note: What We Do with the Empty Crates", new String[]{
+                "We build with them.\n\nA crate makes a bench. Two make a table. Twelve make a wall. The wood is pale and smooth and smells of something we do not have a word for.",
+                "The children play in the empty ones. They say it is like being inside the Ship.\n\nI do not think they should say that. I do not think the Ship likes to be imagined."}, null),
+            new Lore.Entry("clock", "Memoir of a Builder: The Lumber Drops", new String[]{
+                "The lumber came in the fourth year. Long straight beams, cut by no saw I know.\n\nI raised thirty houses from it. When I was done the lumber was gone, and the houses were done, and a family stood at every door.",
+                "I asked the foreman if he had noticed that. He said, \"It is how things go on.\"\n\nI have started to dislike that phrase. It is a very large door with very little behind it."}, null),
+            new Lore.Entry("clock", "Ration Slip", new String[]{
+                "RATION SLIP. Name: ______ Hour: ______\n\nBread, 1 loaf.\nSalt, a pinch.\nOil, a cup.\nTea, none (the case is short).",
+                "This slip is not to be traded. This slip is not to be lost.\n\n(In pencil, on the back:) the tea is never short for the officers."}, null),
+            new Lore.Entry("clock", "Rumor: The Ship That Did Not Leave", new String[]{
+                "They say one Ship did not leave.\n\nIt came down, they say, at the east edge, in the second year. It did not drop its crates. It stayed, a pale shape in the grass, and the haul crew would not go near.",
+                "After a time it was gone. But where it had been, the grass was flat in a ring five blocks wide, and nothing has grown there since.\n\nDo not go to the ring. Please. It is only grass. But do not."}, null),
+            new Lore.Entry("clock", "Police Report: Kneeling in the Road", new String[]{
+                "Hour 14, Maple and Third. Fourteen residents found kneeling in the road, facing east. No cause.\n\nThey were not in distress. They were quiet. They said they had heard a bell.",
+                "Action: traffic diverted. A cup of water brought to each.\n\nNote: we did not move them. It did not feel right to move them."}, null),
+            new Lore.Entry("clock", "Case File: The Blue Door", new String[]{
+                "CASE 114. The door at 22 Elm.\n\nReported blue at hour 10. Reported red at hour 11. Reported gone at hour 12, though the house stands.",
+                "Interviewed the resident. It said the door \"has been very busy.\"\n\nCase closed. Nothing was stolen. Nothing was lost. Only a little time."}, null),
+            new Lore.Entry("clock", "Night Patrol Notes", new String[]{
+                "PATROL. Hours 19 to 6.\n\nStreetlights on. Streets empty. One officer on foot, one in the car.\n\nThe sound of the lamps is very loud at night. We have agreed not to talk.",
+                "Hour 3: a figure at the end of Third. Very tall. We stopped. We removed our caps.\n\nIt did not move. After a time, we put our caps back on and walked on. Neither of us spoke of it."}, null),
+            new Lore.Entry("clock", "Taser Log", new String[]{
+                "TASER LOG. One entry this week.\n\nHour 8: subject struck a lamp. Subject warned. Subject struck again. Subject tasered.",
+                "Subject was a Late One, a tall wanderer. It looked at me with something that was not anger. It said, \"I only wanted to see if it was real.\"\n\nIt was released at hour 14. I was told it left by the same crack it came in."}, null),
+            new Lore.Entry("clock", "Missing Lamp Report", new String[]{
+                "REPORT. Missing: one streetlamp, corner of Fourth and Oak.\n\nThe pole is there. The glass is there. The light is not.",
+                "Resident says the lamp was on at dusk and then, at hour 21, simply was not.\n\nOfficer note: the glass was warm. Cause unknown. We have posted a guard. It is very dark on the corner now, and the guard keeps looking at the pole."}, null),
+            new Lore.Entry("clock", "Officer Notes: The End of the Street", new String[]{
+                "The cul-de-sac at the end of Willow is the quietest street in the town.\n\nNothing happens there. Nobody drives. The lamp at the center burns the whole night through and nobody has ever been seen to light it.",
+                "I patrol it twice an hour. I always stop at the circle, where the road turns back on itself. It is a very good place to stand and think.\n\nI have never reached a conclusion. It does not feel like a place for conclusions."}, null),
+            new Lore.Entry("clock", "Armoury Inventory", new String[]{
+                "ARMOURY, Base East.\n\nRifles: 80. Rounds: 12,000. Bells: 4.\nHelmets: 120. Boots: 120.",
+                "Item: one large cage-door, iron, taken from a hall. Purpose unknown. Held on the Union's orders.\n\n(Below, in a different hand:) it is warm to the touch. We keep it covered."}, null),
+            new Lore.Entry("clock", "Checkpoint Order", new String[]{
+                "CHECKPOINT ORDER 6.\n\nAll persons approaching the base are to be warned by the bell. All persons crossing the line after the second bell are to be fired on.",
+                "Exemption: any resident kneeling.\nExemption: any figure taller than a house.\n\nIf a tall figure approaches, do not fire. Stand at attention. Wait."}, null),
+            new Lore.Entry("clock", "Motor Pool Log", new String[]{
+                "MOTOR POOL. Six cars, two vans, one wagon.\n\nAll six cars are serviced weekly. None has been driven further than the edge of town.",
+                "We were told the cars are for the day of the drop. We were told they are for evacuation. We were told they are for show.\n\nWe keep them clean. A clean car is a good thing to look at while the bells ring."}, null),
+            new Lore.Entry("clock", "A Soldier's Letter Home", new String[]{
+                "Dear Mother (I have been told I have no mother; I write anyway),\n\nThe base is quiet. We drill at dawn. We stand at the gate. We watch the road.",
+                "Sometimes I think the road is watching us.\n\nI am well. I am on time. I am doing what I was placed to do. I would like it if someone, somewhere, knew that."}, null),
+            new Lore.Entry("clock", "Recipe: Drop Bread", new String[]{
+                "DROP BREAD.\n\nOne sack of the drop flour. One cup of the drop oil. A pinch of salt.\nAdd water until it is not dry.",
+                "Knead for the length of one chime.\n\nIt will taste of nothing. Add a little of what you have. A smile. A hum. A thought of the sea.\n\nIt will taste better."}, null),
+            new Lore.Entry("clock", "A Child's Diary", new String[]{
+                "I am four hundred hours old today.\n\nI went to school. I drew a picture of the tall man. The teacher put it on the wall.",
+                "Mother says I should not talk about him. I said, \"Why?\" She said, \"Because he might hear.\"\n\nI said, \"Good.\" She did not say anything."}, null),
+            new Lore.Entry("clock", "Garden Note", new String[]{
+                "We do not grow anything. The soil is just soil. Nothing takes.\n\nBut I have a row of stones, and every morning I water them. The neighbors think I am foolish.",
+                "Yesterday one of them was green on the underside. I do not know what that means.\n\nI did not tell anyone. I am watching it very closely."}, null),
+            new Lore.Entry("clock", "Placement Anniversary", new String[]{
+                "Today is the anniversary of my placement. Three hundred hours.\n\nI put on my hat. I stood in the yard. I counted the lamps. There were two hundred and four, same as ever.",
+                "Nobody came. I had not expected anyone.\n\nI said a small thing aloud to the sky, in case. I said: \"I am here. I am still here.\" The lamps flickered, once, all together. I will take that."}, null),
+            new Lore.Entry("clock", "Note: The Cars", new String[]{
+                "Please, whoever is driving the blue car: slow down.\n\nIt does not hurt anyone. But it is the only thing in this town that goes fast, and the children run to the window to watch, and then they are sad when it has gone.",
+                "Also: please, the car should stop for the child on Third. The child does not look both ways. It looks at the car."}, null),
+            new Lore.Entry("clock", "Shop Sign Notes", new String[]{
+                "Signs, to be put up this week:\n\nOPEN. (We are open.)\nCLOSED. (We are closed.)\nBACK AT HOUR TEN. (We are not back.)",
+                "PLEASE DO NOT ASK. (This one is for the baker.)\n\nLATE ONES WELCOME. (Please remove this one. The Union will see.)"}, null),
+            new Lore.Entry("clock", "Complaint: The Lamp on the Corner", new String[]{
+                "To the Neighborhood Committee.\n\nThe lamp on the corner is too bright. It shines into my bedroom and I cannot sleep.\n\nI have asked it to dim. It has not.",
+                "Reply from the Committee: we have asked it. It says it cannot. It says it is not a lamp.\n\nWe have decided to hang a curtain."}, null),
+            new Lore.Entry("clock", "Pool Rules", new String[]{
+                "THE POOL, behind the Estate.\n\n1. No running.\n2. No diving.\n3. No touching the water after the chime.\n4. If you see a face under the water, it is not yours. Do not wave.",
+                "5. If the water is warm, leave. If it is cold, leave faster."}, null),
+            new Lore.Entry("clock", "Inscription on a Park Bench", new String[]{
+                "In memory of the one who sat here and is stopped.\n\nIt came every day at hour ten and watched the pond.\n\nIt did not say anything. It did not need to. We sat beside it and we all watched the pond together, and it was the best part of the day."}, null),
+            new Lore.Entry("clock", "The Chime Sheet", new String[]{
+                "THE CHIME. Town Hall.\n\nEvery hour, on the hour, a single bell.\n\nOn the long hour, twelve. On the short hour, one.",
+                "On the hour of drops, a double.\n\nIf you hear a thirteenth, do not count it. Do not name it. Do not tell anyone. It is only the building settling."}, null),
+            new Lore.Entry("clock", "Hat Repair Notice", new String[]{
+                "HATS MENDED. Hour 8 to 16.\n\nPolice caps, helmets, hard hats, chef's hats, visors, berets, flats.\n\nBring your hat and your reason. We do not ask what happened to it. We only sew.",
+                "Note: a hat is not a thing you can lose. It is a thing that comes off. Please come in and let us put it back."}, null),
+            new Lore.Entry("clock", "Weather Note", new String[]{
+                "There is no weather. There is a white sky and a still air.\n\nBut once, in the fortieth hour of a long day, a single cloud crossed the town. It was grey and it was small and it did not rain.",
+                "We all stood in the street and watched it go. We had never seen a thing so far from us move so slowly.\n\nIt was the most beautiful thing I have ever seen. I wish I could tell someone who would understand."}, null),
+            new Lore.Entry("clock", "Traveller: Day Seven", new String[]{
+                "Day seven. I have stopped counting hours.\n\nI have learned to eat the drop bread. I have learned to kneel at the bell. I have learned that they are not afraid of me, and that is the most frightening thing.",
+                "They watch me the way you watch a visitor who has overstayed, with great patience and no words.\n\nI think they are waiting for me to leave. I think they have been waiting for all of us to leave since the very first crossing."}, null),
+            new Lore.Entry("clock", "Traveller: The Cashier and the Sea", new String[]{
+                "A cashier asked me, quietly, what the sea was.\n\nI said: a great deal of water, moving. It said: how much? I said: more than you could count. It said: and it does not stop?",
+                "I said: it never stops. It looked at me for a long time. Then it said, \"That sounds terribly tiring,\" and gave me my change.\n\nI think it was joking. I think it was the first joke I have heard in this place."}, null),
+            new Lore.Entry("clock", "Traveller: I Brought a Gift", new String[]{
+                "I brought a small clock with a face, a real one, with hands that move.\n\nI gave it to a child. It held it for a very long time. Then it said, \"It is so small.\"\n\nI said it was a clock. It said, \"It is a person.\" And it put it gently down and would not touch it again."}, null),
+            new Lore.Entry("clock", "Traveller: I Left", new String[]{
+                "I left by the crack at the end of the park.\n\nIt was very strange to go. They all stopped what they were doing and stood, hands at their sides, and watched me go. A policeman took off his cap.",
+                "On the other side the air was loud. A great deal of noise, and a very great many people, all moving.\n\nI stood a long time, and I did not know whether I had come home or been taken away."}, null),
+            new Lore.Entry("clock", "Traveller: Second Crossing", new String[]{
+                "I came back.\n\nThe town was the same. The lamps were the same. But a baker I had met on my first visit looked at me and said, \"You have changed.\"\n\nI said, \"I have been away three days.\" It said, \"We have been here forty thousand hours.\" And it handed me a loaf, warm, and said, \"Welcome, Late One.\""}, null),
+            new Lore.Entry("clock", "DSR Recommendation: Close the Seam", new String[]{
+                "DSR RECOMMENDATION.\n\nThe crossing into the Clock Dimension is unsafe. The inhabitants are not hostile, but they are not fully independent. A power greater than them places them, feeds them, and takes their parts.",
+                "We recommend the seam be closed and the dimension left alone.\n\nCounter-recommendation, filed by a field officer: we are the Late. We are guests. Let us be good ones, and learn what we can before we are asked to leave."}, null),
+            new Lore.Entry("clock", "Union Notice: Library Hours", new String[]{
+                "CLOCK CO UNION. THE LIBRARY.\n\nOpen: hour 8 to hour 20.\nClosed: otherwise.\n\nBooks may be borrowed for up to forty hours. Late fees: none.",
+                "The library does not hold any book about the Union. Please do not ask for one. The librarian will not find it."}, null),
+            new Lore.Entry("clock", "Union Notice: Hat Colors", new String[]{
+                "HAT COLORS.\n\nPolice: blue. Military: green. Medical: white. Postal: grey. Fire: red.\nBuilders: yellow. Cooks: white and tall.",
+                "Please do not trade hats.\nPlease do not wear another's hat to see how it feels.\nIt will feel like a different life. This is not permitted."}, null),
+            new Lore.Entry("clock", "Union Notice: Quiet Hours", new String[]{
+                "QUIET HOURS. 19 to 6.\n\nAll activity indoors. All lamps on. All doors shut.\n\nIf you hear a knock, do not answer unless you know the knock.",
+                "If you hear a bell, kneel.\nIf you hear a step, kneel.\nIf you hear nothing at all, be very quiet, and kneel."}, null),
+            new Lore.Entry("clock", "Union Notice: Reporting Anomalies", new String[]{
+                "REPORTING ANOMALIES.\n\nIf a door changes color, report it. If a road leads elsewhere, report it. If every lamp lights at once, report it.",
+                "Reports are to be made to the nearest officer, who will write them down and file them.\n\nThey are not to be investigated. They are not to be discussed. They are to be kept, quietly, in a drawer."}, null),
+            new Lore.Entry("clock", "Union Notice: Welcome to the Placed", new String[]{
+                "CLOCK CO UNION. WELCOME.\n\nYou have been placed in the Open. You have a house, a hat, an hour.\n\nBe on time. Be kind. Return what is owed.",
+                "You will have questions. We ask you to keep them.\n\nSomeday a tall one will walk the street, and you will kneel, and for the length of a breath you will know the answer to all of them. Until then, be well."}, null),
+            new Lore.Entry("clock", "Oosna, in Short", new String[]{
+                "For the new placed, who ask.\n\nOosna was the Protector. He is very tall. He has many hands and none of them were ever raised against us.",
+                "He went away long ago. We do not say where. We do not say why.\n\nWe say his name at the end of the day, softly, the way you say goodnight to someone in the next room."}, null));
     }
 }
