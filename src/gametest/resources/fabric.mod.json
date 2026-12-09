@@ -21,6 +21,7 @@
       "net.lal.backrooms.test.ClockTownClientTest",
     "net.lal.backrooms.test.ClockLawClientTest",
     "net.lal.backrooms.test.ClockCivicClientTest",
+    "net.lal.backrooms.test.ClockNightClientTest",
       "net.lal.backrooms.test.OosnaFreeClientTest",
       "net.lal.backrooms.test.LocateRivalryClientTest",
       "net.lal.backrooms.test.MorePapersClientTest",

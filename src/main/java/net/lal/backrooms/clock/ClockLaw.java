@@ -184,7 +184,10 @@ public final class ClockLaw {
 
     private static void breakIns(ServerLevel L, ServerPlayer p, long now) {
         for (ClockManEntity c : L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(10, 4, 10), c -> c.home != null && !c.job().law() && c.isAlive())) {
-            if (Math.abs(c.home.getX() - p.getX()) > 5 || Math.abs(c.home.getZ() - p.getZ()) > 5 || p.getY() < c.home.getY() - 1 || p.getY() > c.home.getY() + 8) { roll.remove(c.getUUID()); continue; }
+            Boolean in = SuburbData.get(L).insideHouse(p.blockPosition(), 30);
+            boolean near = in != null ? in && Math.abs(c.home.getX() - p.getX()) <= 16 && Math.abs(c.home.getZ() - p.getZ()) <= 16
+                : Math.abs(c.home.getX() - p.getX()) <= 5 && Math.abs(c.home.getZ() - p.getZ()) <= 5 && p.getY() >= c.home.getY() - 1 && p.getY() <= c.home.getY() + 8;   // old worlds: no house boxes
+            if (!near) { roll.remove(c.getUUID()); continue; }
             if (c.panicUntil > now) continue;
             Integer r = roll.get(c.getUUID());
             if (r == null) {

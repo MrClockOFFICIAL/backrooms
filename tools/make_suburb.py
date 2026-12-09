@@ -68,6 +68,7 @@ tex("street_lamp_metal", metal)
 glow = noise_img((255, 240, 196), 4)
 glow[0, :] = glow[15, :] = glow[:, 0] = glow[:, 15] = (150, 140, 110)
 tex("street_lamp_glow", glow)
+tex("street_lamp_glow_off", noise_img((92, 90, 80), 3))
 
 
 def box(f, t, tx):
@@ -78,6 +79,10 @@ standard("street_lamp_pole", "Lamp Pole", {"textures": {"m": "backrooms:block/st
                                            "elements": [box([6, 0, 6], [10, 16, 10], "m"), box([5, 0, 5], [11, 2, 11], "m")]})
 standard("street_lamp", "Street Lamp", {"textures": {"m": "backrooms:block/street_lamp_metal", "g": "backrooms:block/street_lamp_glow", "particle": "backrooms:block/street_lamp_metal"},
                                         "elements": [box([6, 0, 6], [10, 3, 10], "m"), box([4, 3, 4], [12, 11, 12], "g"), box([3, 11, 3], [13, 13, 13], "m"), box([6, 13, 6], [10, 15, 10], "m")]})
+
+lamp_els = [box([6, 0, 6], [10, 3, 10], "m"), box([4, 3, 4], [12, 11, 12], "g"), box([3, 11, 3], [13, 13, 13], "m"), box([6, 13, 6], [10, 15, 10], "m")]
+w(R + "models/block/street_lamp_off.json", {"textures": {"m": "backrooms:block/street_lamp_metal", "g": "backrooms:block/street_lamp_glow_off", "particle": "backrooms:block/street_lamp_metal"}, "elements": lamp_els})
+w(R + "blockstates/street_lamp.json", {"variants": {"lit=true": {"model": "backrooms:block/street_lamp"}, "lit=false": {"model": "backrooms:block/street_lamp_off"}}})
 
 # the utility tunnels: panelled concrete walls, a grated floor, caged ceiling lights and a steel pipe run
 wall = noise_img((96, 99, 102), 4)

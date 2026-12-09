@@ -205,6 +205,9 @@ public final class Suburb {
         p.door(13, 1, hz1, Blocks.SPRUCE_DOOR, Direction.NORTH);
         p.set(14, 3, hz1 - 1, Blocks.LANTERN);
         point(p, "home", 13, hz1 + 3);
+        { BlockPos c1 = p.pos(hx1 + 1, 1, hz1 + 1), c2 = p.pos(hx2 - 1, top, hz2 - 1);           // the house's walls, for break-in checks
+          SuburbData.get(p.L).addPoint("hbox:" + Math.max(c1.getX(), c2.getX()) + ":" + Math.max(c1.getY(), c2.getY()) + ":" + Math.max(c1.getZ(), c2.getZ()),
+              new BlockPos(Math.min(c1.getX(), c2.getX()), Math.min(c1.getY(), c2.getY()), Math.min(c1.getZ(), c2.getZ()))); }
         if (floors == 2) {                                                                // a stair to the upper floor in the hall
             for (int k = 0; k < 4; k++) {
                 int z = hz1 + 2 + k;
@@ -294,7 +297,7 @@ public final class Suburb {
     private static void civic(Pad p, String kind) {
         DyeColor c = switch (kind) { case "hospital" -> DyeColor.WHITE; case "school" -> DyeColor.YELLOW; case "firestation" -> DyeColor.RED;
             case "postoffice" -> DyeColor.LIGHT_BLUE; case "library" -> DyeColor.BROWN; default -> DyeColor.LIGHT_GRAY; };
-        int h = kind.equals("townhall") || kind.equals("hospital") ? 12 : 8;
+        int h = 8;
         p.box(1, 0, 1, 24, 0, 24, Blocks.SMOOTH_STONE);
         p.shell(1, 1, 1, 24, h, 24, Blocks.CONCRETE.pick(c));
         p.box(1, h + 1, 1, 24, h + 1, 24, Blocks.SMOOTH_STONE_SLAB);
@@ -309,7 +312,6 @@ public final class Suburb {
                 p.box(3, 1, 5, 22, 3, 5, Blocks.AIR); p.box(2, 1, 12, 23, 4, 12, Blocks.CONCRETE.pick(DyeColor.WHITE)); p.box(11, 1, 12, 13, 3, 12, Blocks.AIR);
                 for (int k = 0; k < 8; k++) { p.set(3 + k * 3, 1, 16, Blocks.WOOL.pick(DyeColor.RED)); p.set(4 + k * 3, 1, 16, Blocks.WOOL.pick(DyeColor.WHITE)); p.set(3 + k * 3, 1, 22, Blocks.WOOL.pick(DyeColor.RED)); }   // beds
                 p.box(2, 1, 2, 2, 1, 2, Blocks.AIR);
-                p.box(1, 9, 1, 24, 9, 24, Blocks.POLISHED_ANDESITE);                                  // an upper ward floor
             }
             case "school" -> {
                 for (int k = 0; k < 3; k++) { p.box(3 + k * 7, 1, 6, 8 + k * 7, 3, 6, Blocks.CONCRETE.pick(DyeColor.WHITE)); p.box(5 + k * 7, 1, 6, 6 + k * 7, 2, 6, Blocks.AIR); }
@@ -336,7 +338,30 @@ public final class Suburb {
                 p.box(12, h + 6, 10, 13, h + 7, 10, Blocks.CONCRETE.pick(DyeColor.WHITE));
             }
         }
+        upper(p, kind);
         point(p, kind, 12, 3);
+    }
+
+    /** A first floor reached by a stair along the east wall: wards, classrooms, offices, a mezzanine, bunks, sorting. */
+    private static void upper(Pad p, String kind) {
+        p.box(2, 5, 13, 22, 5, 23, Blocks.POLISHED_ANDESITE);                                         // the first floor
+        p.box(23, 5, 19, 23, 5, 23, Blocks.POLISHED_ANDESITE);
+        for (int k = 0; k < 5; k++) {                                                                  // the stair, climbing south
+            p.box(23, 1, 14 + k, 23, k, 14 + k, Blocks.SPRUCE_PLANKS);
+            p.set(23, 1 + k, 14 + k, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
+        }
+        p.box(2, 6, 13, 22, 7, 23, Blocks.AIR);
+        for (int x = 3; x < 22; x += 4) p.box(x, 6, 12, x, 7, 12, Blocks.AIR);
+        switch (kind) {
+            case "hospital" -> { for (int z = 15; z <= 21; z += 3) { p.box(2, 6, z, 21, 7, z, Blocks.CONCRETE.pick(DyeColor.WHITE)); for (int x = 4; x < 21; x += 6) p.box(x, 6, z, x, 7, z, Blocks.AIR); }   // ward partitions with doorways
+                for (int z = 14; z <= 22; z += 3) for (int x = 3; x < 21; x += 6) { p.set(x, 6, z, Blocks.WOOL.pick(DyeColor.RED)); p.set(x + 1, 6, z, Blocks.WOOL.pick(DyeColor.WHITE)); } }
+            case "school" -> { for (int z = 15; z <= 21; z += 3) for (int x = 4; x < 21; x += 3) p.set(x, 6, z, Blocks.OAK_PRESSURE_PLATE); p.box(3, 7, 23, 21, 7, 23, Blocks.CONCRETE.pick(DyeColor.GREEN)); }
+            case "firestation" -> { for (int x = 3; x < 21; x += 3) { p.set(x, 6, 20, Blocks.WOOL.pick(DyeColor.RED)); p.set(x + 1, 6, 20, Blocks.WOOL.pick(DyeColor.WHITE)); } }   // bunks
+            case "postoffice" -> { for (int x = 3; x < 21; x += 2) p.set(x, 6, 22, Blocks.BARREL); p.box(3, 6, 17, 21, 6, 17, Blocks.OAK_SLAB); }
+            case "library" -> { for (int z = 15; z <= 21; z += 3) for (int x = 3; x < 21; x++) if (x % 5 != 0) p.box(x, 6, z, x, 7, z, Blocks.BOOKSHELF); }
+            default -> { for (int x = 4; x < 21; x += 5) { p.box(x, 6, 14, x + 2, 7, 14, Blocks.CONCRETE.pick(DyeColor.WHITE)); p.set(x + 1, 6, 16, Blocks.CRAFTING_TABLE); } }   // council offices
+        }
+        for (int x = 4; x < 22; x += 6) p.set(x, 7, 18, Blocks.LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
     }
 
     private static void shop(Pad p, Random r) {

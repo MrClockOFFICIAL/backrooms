@@ -42,6 +42,9 @@ public class ClockCivicClientTest implements FabricClientGameTest {
                 server.runCommand("execute in backrooms:clock run tp @p " + (x0 + 12.5) + " 64 " + (z0 + 4) + " 0 12");
                 ctx.waitTicks(20);
                 ctx.takeScreenshot(TestScreenshotOptions.of(n + "_civic_" + sp2[0] + "_in").withSize(1280, 720).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
+                server.runCommand("execute in backrooms:clock run tp @p " + (x0 + 12.5) + " 69 " + (z0 + 13) + " 0 8");
+                ctx.waitTicks(20);
+                ctx.takeScreenshot(TestScreenshotOptions.of(n + "_civic_" + sp2[0] + "_up").withSize(1280, 720).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
                 n++;
             }
         }

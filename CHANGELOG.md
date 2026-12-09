@@ -659,3 +659,8 @@ The first build, as *Backrooms Wallpaper*.
 - Six civic buildings in the town centre (hospital, school, fire station, post office, library, town hall), each with a door, a coloured shell, windows and a simple interior; they register points and residents now take jobs there (medics, teachers, school admin, janitors, firefighters, postal workers, librarians, municipal staff). Seen in gametest stills (990-995); interiors are basic (no upper floors yet, no vehicles, nothing for the town hall clock tower beyond a block tower).
 - The base locker chest now only opens while holding the Base Locker Key (new item, tripwire-hook look). One soldier in four carries a key and drops it on death.
 - Break-ins now trigger within 5 blocks horizontally of the resident's home point and within y -1..+8 (still an approximation of "inside the walls"). [DEFAULT]
+
+### Clockwork Suburbs, stage 7: dusk, locked doors, upper floors, house bounds
+- Street lamps now have a lit/unlit state: dark by day, lit 19:00-06:00 (`ClockNight`, scanned every 5 s around players; new `street_lamp_off` model). Shops, school, post office, library and town hall swap to iron doors at night (residents cannot open them) and back at dawn. Gametest: lamps unlit and doors wooden at 12:00, lit and iron at 22:00. Old worlds' lamps join in automatically; their doors only if built the new way.
+- Civic buildings now have a first floor reached by a stair on the east wall: hospital wards, classrooms, fire station bunks, post sorting, library mezzanine, council offices (stills 990-995 `_up`). All civic buildings are now 8 high.
+- Break-ins use each house's recorded wall box (`hbox:` points) in new towns; old towns keep the 5-block approximation.

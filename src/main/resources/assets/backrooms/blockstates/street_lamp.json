@@ -1,7 +1,10 @@
 {
  "variants": {
-  "": {
+  "lit=true": {
    "model": "backrooms:block/street_lamp"
+  },
+  "lit=false": {
+   "model": "backrooms:block/street_lamp_off"
   }
  }
 }

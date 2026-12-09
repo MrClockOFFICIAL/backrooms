@@ -55,6 +55,18 @@ public class SuburbData extends SavedData {
         setDirty();
     }
 
+    /** Whether a position is inside the walls of any recorded house; null when no house box is recorded nearby (old worlds). */
+    public Boolean insideHouse(net.minecraft.core.BlockPos q, int searchR) {
+        boolean any = false;
+        for (Point p : points) {
+            if (!p.kind.startsWith("hbox:") || Math.abs(p.pos.getX() - q.getX()) > searchR || Math.abs(p.pos.getZ() - q.getZ()) > searchR) continue;
+            String[] a = p.kind.split(":");
+            any = true;
+            if (q.getX() >= p.pos.getX() && q.getX() <= Integer.parseInt(a[1]) && q.getY() >= p.pos.getY() - 1 && q.getY() <= Integer.parseInt(a[2]) && q.getZ() >= p.pos.getZ() && q.getZ() <= Integer.parseInt(a[3])) return true;
+        }
+        return any ? false : null;
+    }
+
     /** Points of a kind within {@code r} blocks (horizontally) of a position. */
     public List<Point> near(String kind, net.minecraft.core.BlockPos at, int r) {
         List<Point> out = new java.util.ArrayList<>();

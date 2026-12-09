@@ -46,7 +46,7 @@ public final class ClockBlocks {
     public static final Block SUBURB_GRASS = register("suburb_grass", Block::new, indestructible(MapColor.GRASS, SoundType.GRASS));
     public static final Block SUBURB_FOLIAGE = register("suburb_foliage", Block::new, indestructible(MapColor.PLANT, SoundType.GRASS));
     public static final Block LAMP_POLE = register("street_lamp_pole", p -> new Slim(p, 5, 11), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
-    public static final Block STREET_LAMP = register("street_lamp", p -> new Slim(p, 3, 13), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 15));
+    public static final Block STREET_LAMP = register("street_lamp", Lamp::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> s.getValue(Lamp.LIT) ? 15 : 0));
 
     public static final Block TUNNEL_WALL = register("tunnel_wall", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
     public static final Block TUNNEL_FLOOR = register("tunnel_floor", Block::new, indestructible(MapColor.STONE, SoundType.METAL));
@@ -93,6 +93,21 @@ public final class ClockBlocks {
     }
 
     /** A post-shaped block: a square column from {@code lo} to {@code hi} pixels. */
+    /** The street lamp: lit by night (ClockNight switches it), dark by day. */
+    public static class Lamp extends Slim {
+        public static final net.minecraft.world.level.block.state.properties.BooleanProperty LIT = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
+
+        public Lamp(Properties p) {
+            super(p, 3, 13);
+            registerDefaultState(stateDefinition.any().setValue(LIT, true));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+            b.add(LIT);
+        }
+    }
+
     public static class Slim extends Block {
         private final VoxelShape shape;
 
