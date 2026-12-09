@@ -135,7 +135,7 @@ public final class Suburb {
             }
         if (kind == 5) return;
         streetlights(L, x0, z0, r);
-        tunnels(L, x0, z0);
+        Tunnels.build(L, x0, z0, seed);
         switch (kind) {
             case 0 -> centre(L, x0, z0, r, ci == 0 && cj == 0);
             case 1 -> park(L, x0, z0, r);
@@ -314,33 +314,6 @@ public final class Suburb {
         }
         for (int k = 0; k < 3; k++) { p.set(4 + k * 6, 1, 12, Blocks.CRAFTING_TABLE); p.set(4 + k * 6, 1, 13, Blocks.OAK_PRESSURE_PLATE); }   // offices
         for (int k = 0; k < 3; k++) p.box(2 + k * 7, 1, 25, 4 + k * 7, 1, 25, Blocks.CONCRETE.pick(DyeColor.BLUE));   // cruisers
-    }
-
-    /** The utility tunnels: a 3 x 3 passage under every street, lit, with manholes (trapdoors in the road, ladders down). */
-    private static void tunnels(ServerLevel L, int x0, int z0) {
-        int fl = GROUND - 8;
-        for (int line = 0; line < 2; line++)
-            for (int t = 0; t < CELL; t++) {
-                for (int w = -2; w <= 2; w++) {
-                    int x = line == 0 ? x0 + w : x0 + t, z = line == 0 ? z0 + t : z0 + w;
-                    boolean in = Math.abs(w) <= 1;
-                    for (int y = fl; y <= fl + 4; y++) {
-                        boolean air = in && y > fl && y < fl + 4;
-                        L.setBlock(new BlockPos(x, y, z), air ? Blocks.AIR.defaultBlockState() : (y == fl && in ? ClockBlocks.TUNNEL_FLOOR : ClockBlocks.TUNNEL_WALL).defaultBlockState(), 2);
-                    }
-                }
-                int cx = line == 0 ? x0 : x0 + t, cz = line == 0 ? z0 + t : z0;
-                if (t % 8 == 4) L.setBlock(new BlockPos(cx, fl + 4, cz), ClockBlocks.TUNNEL_LIGHT.defaultBlockState(), 2);
-                L.setBlock(new BlockPos(line == 0 ? x0 - 1 : cx, fl + 3, line == 0 ? cz : z0 - 1), ClockBlocks.TUNNEL_PIPE.defaultBlockState().setValue(ClockBlocks.PipeBlock.AXIS, line == 0 ? Direction.Axis.Z : Direction.Axis.X), 2);   // a pipe run
-                if (t % 32 == 10) {
-                    int sx = line == 0 ? x0 + 2 : cx, sz = line == 0 ? cz : z0 + 2;
-                    Direction face = line == 0 ? Direction.WEST : Direction.NORTH;
-                    for (int y = fl + 1; y < GROUND; y++) {
-                        L.setBlock(new BlockPos(sx, y, sz), Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, face), 2);
-                    }
-                    L.setBlock(new BlockPos(sx, GROUND, sz), Blocks.IRON_TRAPDOOR.defaultBlockState().setValue(net.minecraft.world.level.block.TrapDoorBlock.HALF, Half.TOP), 2);
-                }
-            }
     }
 
     private static void park(ServerLevel L, int x0, int z0, Random r) {

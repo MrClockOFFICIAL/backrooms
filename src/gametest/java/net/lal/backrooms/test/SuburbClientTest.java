@@ -70,6 +70,25 @@ public class SuburbClientTest implements FabricClientGameTest {
             shot(ctx, "977_suburb_manhole");
             at(server, ctx, 0.5, 56, 24, 0, 0);
             shot(ctx, "978_suburb_tunnel");
+            at(server, ctx, 0.5, 56, 38, 0, 5);
+            shot(ctx, "979_suburb_tunnel_b");
+            server.computeOnServer(sv -> {
+                var L = ClockDimension.level(sv);
+                for (int x : new int[]{2, 3, 4, 6, 10, 11}) {
+                    StringBuilder b = new StringBuilder("COL x=" + x + ": ");
+                    for (int y = 54; y <= 61; y++) b.append(L.getBlockState(new net.minecraft.core.BlockPos(x, y, 19)).getBlock().getDescriptionId().replace("block.backrooms.", "").replace("block.minecraft.", "m:")).append(",");
+                    System.out.println(b);
+                }
+                return 0;
+            });
+            at(server, ctx, 3.5, 56, 17.5, -50, 12);
+            shot(ctx, "980_tunnel_room_a");
+            at(server, ctx, 3.5, 56, 47.5, -50, 12);
+            shot(ctx, "981_tunnel_room_b");
+            at(server, ctx, 3.5, 56, 30.5, -90, 5);
+            shot(ctx, "982_tunnel_branch");
+            at(server, ctx, 13.5, 56, 30.5, -90, 10);
+            shot(ctx, "983_tunnel_branch_end");
         }
     }
 }

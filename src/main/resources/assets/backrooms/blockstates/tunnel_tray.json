@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=z": {
+   "model": "backrooms:block/tunnel_tray_z"
+  },
+  "axis=x": {
+   "model": "backrooms:block/tunnel_tray_x",
+   "y": 90
+  }
+ }
+}

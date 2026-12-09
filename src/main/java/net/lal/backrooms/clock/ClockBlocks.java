@@ -53,13 +53,31 @@ public final class ClockBlocks {
     public static final Block TUNNEL_LIGHT = register("tunnel_light", Block::new, indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
     public static final Block TUNNEL_PIPE = register("tunnel_pipe", PipeBlock::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().noCollision());
 
+    /** More tunnel detail (all plain blocks, textures from tools/make_suburb.py): looked up by name, e.g. {@code tunnel("wall_panel")}. */
+    private static final java.util.Map<String, Block> TUNNEL = new java.util.HashMap<>();
+    static {
+        for (String n : new String[]{"wall_panel", "wall_hazard", "wall_rust", "wall_moss", "vent", "valve", "wall_sign_a", "wall_sign_b", "wall_warning", "puddle", "drain", "floor_hazard", "light_dead", "crate"})
+            TUNNEL.put(n, register("tunnel_" + n, Block::new, indestructible(MapColor.STONE, n.equals("crate") ? SoundType.WOOD : SoundType.STONE)));
+    }
+    public static final Block TUNNEL_TRAY = register("tunnel_tray", p -> new PipeBlock(p, Block.box(2, 13, 0, 14, 16, 16), Block.box(0, 13, 2, 16, 16, 14)), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().noCollision());
+
+    public static Block tunnel(String n) {
+        return TUNNEL.get(n);
+    }
+
     /** A steel pipe run along the X or Z axis (the model is a box 8 px thick, rotated by the blockstate). */
     public static class PipeBlock extends Block {
         public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction.Axis> AXIS = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS;
-        private static final VoxelShape Z = Block.box(4, 4, 0, 12, 12, 16), X = Block.box(0, 4, 4, 16, 12, 12);
+        private final VoxelShape zShape, xShape;
 
         public PipeBlock(Properties p) {
+            this(p, Block.box(4, 4, 0, 12, 12, 16), Block.box(0, 4, 4, 16, 12, 12));
+        }
+
+        public PipeBlock(Properties p, VoxelShape z, VoxelShape x) {
             super(p);
+            zShape = z;
+            xShape = x;
             registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.Z));
         }
 
@@ -70,7 +88,7 @@ public final class ClockBlocks {
 
         @Override
         protected VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos p, CollisionContext c) {
-            return s.getValue(AXIS) == Direction.Axis.X ? X : Z;
+            return s.getValue(AXIS) == Direction.Axis.X ? xShape : zShape;
         }
     }
 

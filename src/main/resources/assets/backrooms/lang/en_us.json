@@ -1280,5 +1280,20 @@
  "block.backrooms.tunnel_wall": "Tunnel Wall",
  "block.backrooms.tunnel_floor": "Tunnel Floor",
  "block.backrooms.tunnel_light": "Tunnel Light",
- "block.backrooms.tunnel_pipe": "Tunnel Pipe"
+ "block.backrooms.tunnel_pipe": "Tunnel Pipe",
+ "block.backrooms.tunnel_wall_panel": "Junction Box",
+ "block.backrooms.tunnel_wall_hazard": "Hazard Stripe Wall",
+ "block.backrooms.tunnel_wall_rust": "Rusted Tunnel Wall",
+ "block.backrooms.tunnel_wall_moss": "Mossy Tunnel Wall",
+ "block.backrooms.tunnel_vent": "Tunnel Vent",
+ "block.backrooms.tunnel_valve": "Valve Wheel",
+ "block.backrooms.tunnel_wall_sign_a": "Tunnel Sign (left)",
+ "block.backrooms.tunnel_wall_sign_b": "Tunnel Sign (right)",
+ "block.backrooms.tunnel_wall_warning": "Warning Sign",
+ "block.backrooms.tunnel_puddle": "Tunnel Puddle",
+ "block.backrooms.tunnel_drain": "Floor Drain",
+ "block.backrooms.tunnel_floor_hazard": "Hazard Stripe Floor",
+ "block.backrooms.tunnel_light_dead": "Dead Tunnel Light",
+ "block.backrooms.tunnel_crate": "Maintenance Crate",
+ "block.backrooms.tunnel_tray": "Cable Tray"
 }
