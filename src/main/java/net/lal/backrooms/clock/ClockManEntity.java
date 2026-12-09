@@ -32,7 +32,7 @@ public class ClockManEntity extends PathfinderMob {
     public boolean patrols;
     /** Police: chasing a wanted player; everyone: panicking (tick it runs until), so the daily routine yields. */
     public boolean chasing, hasKey;
-    public long panicUntil;
+    public long panicUntil, worshipUntil;
 
     public ClockManEntity(EntityType<? extends ClockManEntity> type, Level level) {
         super(type, level);
@@ -56,7 +56,12 @@ public class ClockManEntity extends PathfinderMob {
         goalSelector.addGoal(0, new net.minecraft.world.entity.ai.goal.OpenDoorGoal(this, true));
         goalSelector.addGoal(1, new ClockSchedule.DayGoal(this));
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6));
-        goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 10f));
+        goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 10f) {
+            @Override
+            public boolean canUse() {
+                return level().getGameTime() >= worshipUntil && super.canUse();      // worshippers ignore the player
+            }
+        });
         goalSelector.addGoal(3, new RandomLookAroundGoal(this));
     }
 

@@ -97,7 +97,7 @@ public final class ClockLaw {
     // ---- police ----
     private static void police(ServerLevel L, ServerPlayer p, long now) {
         UUID id = p.getUUID();
-        List<ClockManEntity> cops = L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(POLICE_HEAR), c -> c.job() == Occupation.POLICE && c.isAlive());
+        List<ClockManEntity> cops = L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(POLICE_HEAR), c -> c.job() == Occupation.POLICE && c.isAlive() && c.worshipUntil <= now);
         // surrender: crouch and stand still while police are near
         Vec3 pos = p.position(), last = lastPos.put(id, pos);
         boolean idle = last != null && pos.distanceToSqr(last) < 0.0004 && p.isShiftKeyDown();
@@ -150,7 +150,7 @@ public final class ClockLaw {
         boolean inBase = Math.abs(ci) <= Suburb.RADIUS && Math.abs(cj) <= Suburb.RADIUS && Suburb.kind(L.getSeed(), ci, cj) == 4;
         if (!inBase) { trespass.remove(id); return; }
         int t = trespass.merge(id, 1, Integer::sum);
-        List<ClockManEntity> guns = L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(SOLDIER_RANGE), c -> c.job() == Occupation.SOLDIER && c.isAlive() && c.hasLineOfSight(p));
+        List<ClockManEntity> guns = L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(SOLDIER_RANGE), c -> c.job() == Occupation.SOLDIER && c.isAlive() && c.worshipUntil <= L.getGameTime() && c.hasLineOfSight(p));
         if (guns.isEmpty()) return;
         if (t == WARN_TICKS) L.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 2f, 0.5f);       // the warning: a low bell
         if (t > WARN_TICKS * 2 && t % 20 == 0) {

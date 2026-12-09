@@ -667,3 +667,9 @@ The first build, as *Backrooms Wallpaper*.
 
 ### Clock guy redesign (Beta 1.1)
 - The body disc now has its dark border on the very edge (option B, picked by the author) instead of a ring drawn inside the disc. Changed in `tools/make_clock.py` (`disc_master`); texture regenerated (sounds left as they were, since the script re-synthesises them differently each run). Seen in gametest still 996.
+
+### Clockwork Suburbs, stage 8: Oosna and Momo visit (Beta 1.1)
+- A Momo that is hunting you, or an Oosna watching you (not caged), within 40 blocks when you step through a clock crack, follows you in at once and appears by the return crack (`ClockVisitors`). Momo is never saved so a new Momo takes over the hunt; Oosna is moved. When you go back Momo vanishes and Oosna is put beside the crack you come out of. Oosna's brain has a suburbs mode (no den to stay near).
+- Oosna: every clock guy within 60 blocks drops its day, walks to a ring round him and faces him, ignores the player; police and soldiers stand down. (No kneeling pose yet.)
+- Momo: civilians within 40 blocks run away; soldiers (48 blocks, 4 damage) and police (24 blocks, 3 damage) with line of sight shoot her about once a second, 30% miss. [DEFAULT numbers]
+- Gametest `ClockVisitorsClientTest`: follow, civilians flee, Momo ends up hurt or gone, residents gather (average 8 blocks from Oosna after 20 s). Not hand-played.

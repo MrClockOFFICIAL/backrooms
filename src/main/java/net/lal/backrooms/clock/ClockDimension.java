@@ -80,6 +80,7 @@ public final class ClockDimension {
         BlockPos rc = returnCrack();
         if (!L.getBlockState(rc).is(ClockBlocks.CLOCK_CRACK)) L.setBlock(rc, ClockBlocks.CLOCK_CRACK.defaultBlockState(), 3);
         COOLDOWN.put(p.getUUID(), L.getGameTime());
+        ClockVisitors.onEnter(p, from);                       // before the player moves: who is hunting them here?
         p.teleportTo(L, 0.5, FLOOR_Y, 0.5, java.util.Set.of(), 180f, 0f, false);
     }
 
@@ -103,6 +104,7 @@ public final class ClockDimension {
         BlockPos spot = freeSpot(to, at);
         COOLDOWN.put(p.getUUID(), to.getGameTime());
         p.teleportTo(to, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, java.util.Set.of(), p.getYRot(), 0f, false);
+        ClockVisitors.onLeave(p, to, spot);
     }
 
     /** A place to stand near the crack you came through (not inside it): two blocks of room and something under the feet. */
@@ -128,5 +130,6 @@ public final class ClockDimension {
         ClockSchedule.tick(L);
         ClockLaw.tick(L);
         ClockNight.tick(L);
+        ClockVisitors.tick(L);
     }
 }

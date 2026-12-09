@@ -139,7 +139,8 @@ public final class OosnaBrain {
 
     private static void out(OosnaEntity o, ServerLevel L, long seed) {
         o.setNoGravity(false);
-        Vec3 home = OosnaDen.at(seed, 22, 12, 6);
+        boolean clock = L.dimension() == net.lal.backrooms.clock.ClockDimension.KEY;                     // a visitor in the Clockwork Suburbs: no den to stay near
+        Vec3 home = clock ? o.position() : OosnaDen.at(seed, 22, 12, 6);
         if (o.grabCool > 0) o.grabCool--;
         Entity held = o.grabbed;
         if (held != null) {
@@ -161,7 +162,7 @@ public final class OosnaBrain {
         if (o.wanderTicks-- <= 0) {
             o.wanderTicks = 60 + o.getRandom().nextInt(120);
             o.crawling = o.getRandom().nextInt(3) != 0;
-            Vec3 w = OosnaDen.at(seed, 10 + o.getRandom().nextInt(25), 12, 3 + o.getRandom().nextInt(7));
+            Vec3 w = clock ? o.position().add(o.getRandom().nextInt(31) - 15, 0, o.getRandom().nextInt(31) - 15) : OosnaDen.at(seed, 10 + o.getRandom().nextInt(25), 12, 3 + o.getRandom().nextInt(7));
             o.wanderTo = w;
         }
         if (o.wanderTo != null) {
