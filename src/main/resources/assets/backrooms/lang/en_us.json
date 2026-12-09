@@ -1272,5 +1272,9 @@
  "subtitles.backrooms.alloy_hum": "Something hums",
  "subtitles.backrooms.crack_open": "A crack opens",
  "subtitles.backrooms.clock_man.tick": "A clock ticks",
- "block.backrooms.lattice_paper": "Sheet on the Beam"
+ "block.backrooms.lattice_paper": "Sheet on the Beam",
+ "block.backrooms.suburb_grass": "Lawn",
+ "block.backrooms.suburb_foliage": "Foliage",
+ "block.backrooms.street_lamp_pole": "Lamp Pole",
+ "block.backrooms.street_lamp": "Street Lamp"
 }

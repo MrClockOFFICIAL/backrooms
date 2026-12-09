@@ -145,7 +145,7 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
         head.zRot = disc.zRot * 0.5f;
         stem.yScale = 1f;
         for (int h = 1; h < HATS.length; h++) hats[h].visible = s.hat == h;
-        bladeL.visible = bladeR.visible = s.hat == 0;       // a hat covers the propeller: the blades go under it
+        stem.visible = bar.visible = bladeL.visible = bladeR.visible = s.hat == 0;   // [ANSWER 9 Dec] with a hat the propeller is removed and the hat sits straight on the head
         for (int i = 0; i < 2; i++) {
             ModelPart leg = i == 0 ? legL : legR, knee = i == 0 ? kneeL : kneeR, arm = i == 0 ? armL : armR, elbow = i == 0 ? elbowL : elbowR;
             float sx = i == 0 ? 1 : -1, ph = i == 0 ? 0 : Mth.PI;

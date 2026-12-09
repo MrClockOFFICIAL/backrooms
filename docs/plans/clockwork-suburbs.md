@@ -41,3 +41,4 @@ underground car park, a dark hallway of glowing clocks.
 
 ## Built
 * Stage 1 (9 Dec): occupations, hats over the propeller (see CHANGELOG). Not hand-played; stills only. Still to build: town generator, interiors, estate, tunnels, schedules/AI, police/military, anomalies, audio.
+* Stage 2 (9 Dec): `Suburb` town builder, custom green grass/foliage/lamps (see CHANGELOG). Surrender = crouch and stand still [ANSWER 9 Dec]; roads: grid downtown, curving suburbs (suburbs are still a grid so far); population about 5000.

@@ -39,6 +39,8 @@ public final class ClockDimension {
     /** Where you came from: "dimension|x|y|z". */
     public static final AttachmentType<String> RETURN = AttachmentRegistry.create(
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "clock_return"), b -> b.persistent(Codec.STRING));
+    /** Test hook: no building in the background. */
+    public static volatile boolean pauseBuilding;
     private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
 
     public static ServerLevel level(MinecraftServer s) {
@@ -122,6 +124,7 @@ public final class ClockDimension {
     private static void tick(MinecraftServer server) {
         ServerLevel L = level(server);
         if (L == null || L.players().isEmpty()) return;
+        if (!pauseBuilding) for (ServerPlayer p : L.players()) if (!p.isSpectator()) Suburb.ensure(L, p, 1);
         if (L.getGameTime() % 40 != 0) return;
         // a handful of clock guys wander the plane near each player; ones left far behind are forgotten
         for (ServerPlayer p : L.players()) {
@@ -134,6 +137,7 @@ public final class ClockDimension {
                 L.getChunk(x >> 4, z >> 4);
                 ClockManEntity e = ClockMen.TYPE.create(L, EntitySpawnReason.NATURAL);
                 if (e != null) {
+                    e.setJob(Occupation.byId(L.getRandom().nextInt(Occupation.values().length)));
                     e.setPos(x + 0.5, FLOOR_Y, z + 0.5);
                     e.setYRot(L.getRandom().nextFloat() * 360f);
                     L.addFreshEntity(e);

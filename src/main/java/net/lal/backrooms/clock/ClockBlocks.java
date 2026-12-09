@@ -41,6 +41,27 @@ public final class ClockBlocks {
     public static final Block CLOCK_CRACK = register("clock_crack", CrackBlock::new,
             indestructible(MapColor.COLOR_BLACK, SoundType.AMETHYST).noOcclusion().noCollision().lightLevel(s -> 6));
 
+    /** The suburbs' own green lawn, foliage, lamp pole and street lamp (tools/make_suburb.py): untinted, so the grey biome cannot dull them. */
+    public static final Block SUBURB_GRASS = register("suburb_grass", Block::new, indestructible(MapColor.GRASS, SoundType.GRASS));
+    public static final Block SUBURB_FOLIAGE = register("suburb_foliage", Block::new, indestructible(MapColor.PLANT, SoundType.GRASS));
+    public static final Block LAMP_POLE = register("street_lamp_pole", p -> new Slim(p, 5, 11), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block STREET_LAMP = register("street_lamp", p -> new Slim(p, 3, 13), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 15));
+
+    /** A post-shaped block: a square column from {@code lo} to {@code hi} pixels. */
+    public static class Slim extends Block {
+        private final VoxelShape shape;
+
+        public Slim(Properties p, int lo, int hi) {
+            super(p);
+            shape = Block.box(lo, 0, lo, hi, 16, hi);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos p, CollisionContext c) {
+            return shape;
+        }
+    }
+
     private static SoundEvent sound(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
