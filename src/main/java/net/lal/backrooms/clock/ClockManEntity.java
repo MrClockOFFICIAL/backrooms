@@ -1,0 +1,78 @@
+package net.lal.backrooms.clock;
+
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+/**
+ * A clock guy, from the author's pencil sketch: a round body with an L on the front (shaded in on the back) on two long thin legs, a bar
+ * on a stem above it. Three kinds (the three in the sketch). In this first version they only wander the Clock Dimension's plane, and
+ * turn to look at a player; they never hurt anyone and cannot be hurt. Real behaviour is for update 1.1.01 or 1.2.
+ */
+public class ClockManEntity extends PathfinderMob {
+    private static final EntityDataAccessor<Integer> DATA_KIND = SynchedEntityData.defineId(ClockManEntity.class, EntityDataSerializers.INT);
+
+    public ClockManEntity(EntityType<? extends ClockManEntity> type, Level level) {
+        super(type, level);
+        setPersistenceRequired();
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return PathfinderMob.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.FOLLOW_RANGE, 16);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder b) {
+        super.defineSynchedData(b);
+        b.define(DATA_KIND, -1);
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(1, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 10f));
+        goalSelector.addGoal(3, new RandomLookAroundGoal(this));
+    }
+
+    /** 0, 1 or 2: the left, middle or right figure of the sketch. */
+    public int kind() {
+        int k = entityData.get(DATA_KIND);
+        return k < 0 ? Math.floorMod(getId(), 3) : k;
+    }
+
+    public void setKind(int k) {
+        entityData.set(DATA_KIND, Math.floorMod(k, 3));
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        return source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) && super.hurtServer(level, source, amount);
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return ClockMen.TICK;
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 160;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 0.5f;
+    }
+}

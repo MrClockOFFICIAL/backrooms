@@ -7,7 +7,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LeverBlock;
@@ -97,6 +103,7 @@ public final class OosnaDen {
                     p.set(x, o[1] + ry, z);
                     boolean shaped = s.getBlock() == Blocks.IRON_BARS || s.getBlock() instanceof DoorBlock || s.getBlock() instanceof LeverBlock;
                     L.setBlock(p, s, shaped ? 3 : 2 | 16);
+                    if (s.is(Blocks.CHEST) || s.is(Blocks.BARREL)) fill(L, p.immutable(), seed, rx, rz);
                 }
         // the one Oosna: spawned when the chunk with his cage is built, once
         BlockPos at = oosnaSpot(seed);
@@ -111,7 +118,7 @@ public final class OosnaDen {
         }
     }
 
-    // The "clock men" the author drew (front: a round clock body marked L under a bar; back: the body filled in).
+    // The "clock guys" the author drew (front: a round clock body marked L under a bar; back: the body filled in).
     // Carved into the cage's two long walls: air in the wall's inner layer, a dark block behind it. [DEFAULT] sizes and places.
     private static final String[][] CLOCK_FRONT = {
         {"xxxxxxx", "..xxx..", ".x...x.", ".x.x.x.", ".x.xxx.", "x.xxx.x", "x.....x", "x.....x"},
@@ -138,6 +145,51 @@ public final class OosnaDen {
         return null;
     }
 
+    /** Tables (rx of the left leg, rz): two wide, pale, against the long walls. */
+    private static final int[][] TABLES = {{19, 9}, {14, 9}, {15, 2}, {23, 2}};
+    /** The chest that holds the Shielded Anomalous Alloy, outside the cage [ANSWER 9 Dec]. */
+    public static final int[] SPECIAL_CHEST = {25, 9};
+    private static final int[][] CHESTS = {{12, 9}, {26, 2}};
+    private static final int[][] BARRELS = {{11, 2}, {11, 3}, {10, 9}, {34, 9}};
+
+    private static BlockState clutter(long seed, int rx, int ry, int rz) {
+        for (int[] t : TABLES) {
+            if (rz != t[1] || rx < t[0] || rx > t[0] + 1) continue;
+            if (ry == 2) return Blocks.DIORITE_WALL.defaultBlockState();
+            if (ry == 3) return Blocks.SMOOTH_QUARTZ_SLAB.defaultBlockState().setValue(BlockStateProperties.SLAB_TYPE, SlabType.TOP);
+            if (ry == 4) {                                                      // something on the table
+                long h = Math.floorMod(CollectiveBuilder.hash(seed, rx, rz, 5160), 5L);
+                return h == 0 ? Blocks.FLOWER_POT.defaultBlockState() : h == 1 ? Blocks.DECORATED_POT.defaultBlockState() : h == 2 ? Blocks.COBWEB.defaultBlockState() : null;
+            }
+        }
+        if (ry != 2 && !(ry == 9 || ry == 3)) return null;
+        if (ry == 2 && rx == SPECIAL_CHEST[0] && rz == SPECIAL_CHEST[1]) return Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH);
+        if (ry == 2) for (int[] t : CHESTS) if (rx == t[0] && rz == t[1]) return Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, t[1] > 5 ? Direction.NORTH : Direction.SOUTH);
+        if (ry == 2) for (int[] t : BARRELS) if (rx == t[0] && rz == t[1]) return Blocks.BARREL.defaultBlockState().setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.UP);
+        if (ry == 2 && rz == 9 && rx == 13) return Blocks.CAULDRON.defaultBlockState();
+        if (ry == 2 && rx >= 23 && rx <= 24 && rz >= 7 && rz <= 8) return Blocks.BONE_BLOCK.defaultBlockState();       // a heap of bones
+        if (ry == 3 && rx == 23 && rz == 7) return Blocks.SKELETON_SKULL.defaultBlockState();
+        if (ry == 9 && ((rx == 10 && rz == 2) || (rx == 26 && rz == 9) || (rx == 34 && rz == 9) || (rx == 16 && rz == 2))) return Blocks.COBWEB.defaultBlockState();
+        return null;
+    }
+
+    /** Puts things in the den's chests and barrels once they are placed: the alloy in the special chest, odds and ends in the rest. */
+    private static void fill(ServerLevel L, BlockPos pos, long seed, int rx, int rz) {
+        if (!(L.getBlockEntity(pos) instanceof Container box)) return;
+        boolean special = rx == SPECIAL_CHEST[0] && rz == SPECIAL_CHEST[1];
+        if (special) box.setItem(13, new ItemStack(net.lal.backrooms.clock.ClockBlocks.SHIELDED_ALLOY.asItem()));
+        Item[] junk = {Items.PAPER, Items.BONE, Items.STRING, Items.BOWL, Items.STICK, Items.LEATHER, Items.FLINT, Items.CLAY_BALL, Items.GLASS_BOTTLE, Items.BOOK,
+                Items.WHEAT_SEEDS, Items.ROTTEN_FLESH, Items.FEATHER, Items.IRON_NUGGET, Items.BREAD, Items.CHARCOAL, Items.COBWEB, Items.SPIDER_EYE};
+        int n = 3 + (int) Math.floorMod(CollectiveBuilder.hash(seed, rx, rz, 5161), 4L);
+        for (int i = 0; i < n; i++) {
+            int slot = (int) Math.floorMod(CollectiveBuilder.hash(seed, rx + i * 7, rz, 5162), 27L);
+            if (special && slot == 13) continue;
+            Item it = junk[(int) Math.floorMod(CollectiveBuilder.hash(seed, rx, rz + i * 3, 5163), (long) junk.length)];
+            box.setItem(slot, new ItemStack(it, 1 + (int) Math.floorMod(CollectiveBuilder.hash(seed, rx, i, 5164), 4L)));
+        }
+        if (special) box.setItem(13, new ItemStack(net.lal.backrooms.clock.ClockBlocks.SHIELDED_ALLOY.asItem()));
+    }
+
     /** What the den puts at (rx, ry, rz), or null to leave the beam as it is. */
     private static BlockState state(long seed, int rx, int ry, int rz) {
         BlockState air = Blocks.AIR.defaultBlockState();
@@ -158,9 +210,9 @@ public final class OosnaDen {
         if (rx >= 3 && rx <= 8 && rz >= 3 && rz <= 8 && ry <= 3) return Blocks.CONCRETE.pick(DyeColor.GRAY).defaultBlockState();
         if (rx >= 4 && rx <= 7 && rz >= 4 && rz <= 7 && ry == 4) return Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY).defaultBlockState();
         // no lights: this is the inside of an obelisk [ANSWER 9 Dec]
-        // the table
-        if (rx >= 19 && rx <= 20 && rz == 9 && ry == 2) return Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState();
-        if (rx >= 19 && rx <= 20 && rz == 9 && ry == 3) return Blocks.POLISHED_BLACKSTONE_SLAB.defaultBlockState();
+        // tables, and what is left lying about on them and the floor [ANSWER 9 Dec: tables and random clutter and items inside the den]
+        BlockState c = clutter(seed, rx, ry, rz);
+        if (c != null) return c;
         // paper on the floor
         if (ry == 2 && paper(seed, rx, rz)) return Blocks.CARPET.pick(DyeColor.WHITE).defaultBlockState();
         // the posts holding the levers, outside and inside the cage

@@ -1,0 +1,87 @@
+package net.lal.backrooms.clock;
+
+import static net.lal.backrooms.BackroomsMod.indestructible;
+import static net.lal.backrooms.BackroomsMod.register;
+
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.lal.backrooms.BackroomsMod;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * The two blocks that lead to the Clock Dimension (9 Dec, the author's idea; textures from tools/make_clock.py).
+ * Shielded Anomalous Alloy sits in a chest in Oosna's den. It glows a little and hums once it is placed; broken, it leaves a crack (a
+ * {@link #CLOCK_CRACK}) in its place that you walk into to reach the Clock Dimension.
+ */
+public final class ClockBlocks {
+    private ClockBlocks() {}
+
+    public static final SoundEvent HUM = sound("block.backrooms.alloy_hum"), CRACK_OPEN = sound("block.backrooms.crack_open");
+
+    public static final Block SHIELDED_ALLOY = register("shielded_anomalous_alloy", AlloyBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.NETHERITE_BLOCK).strength(4.0F, 30.0F).lightLevel(s -> 5).noLootTable());
+    public static final Block CLOCK_CRACK = register("clock_crack", CrackBlock::new,
+            indestructible(MapColor.COLOR_BLACK, SoundType.AMETHYST).noOcclusion().noCollision().lightLevel(s -> 6));
+
+    private static SoundEvent sound(String path) {
+        Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+    }
+
+    public static void init() {
+        // broken by a player: nothing drops, and a crack opens where it was
+        PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, be) -> {
+            if (!state.is(SHIELDED_ALLOY) || !(level instanceof ServerLevel L)) return;
+            L.setBlock(pos, CLOCK_CRACK.defaultBlockState(), 3);
+            L.playSound(null, pos, CRACK_OPEN, SoundSource.BLOCKS, 1.0f, 1.0f);
+        });
+    }
+
+    /** It hums, now and then, for anyone near it: the sound is made on the client. */
+    public static class AlloyBlock extends Block {
+        public AlloyBlock(Properties p) {
+            super(p);
+        }
+
+        @Override
+        public void animateTick(BlockState s, Level level, BlockPos pos, RandomSource r) {
+            if (r.nextInt(45) == 0)
+                level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, HUM, SoundSource.BLOCKS, 0.55f, 0.92f + r.nextFloat() * 0.16f, false);
+        }
+    }
+
+    /** The way in: no collision, walk into it. */
+    public static class CrackBlock extends Block {
+        public CrackBlock(Properties p) {
+            super(p);
+        }
+
+        @Override
+        protected VoxelShape getCollisionShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos p, CollisionContext c) {
+            return Shapes.empty();
+        }
+
+        @Override
+        protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier fx, boolean b) {
+            if (entity instanceof ServerPlayer sp && !sp.isSpectator() && level instanceof ServerLevel L) ClockDimension.step(sp, L, pos);
+        }
+    }
+}

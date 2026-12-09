@@ -158,6 +158,7 @@ public final class BackroomsCommands {
         go.then(Commands.argument("secret", StringArgumentType.word()).executes(c -> {
             String where = StringArgumentType.getString(c, "secret");
             if (where.equals("collective") || where.equals("lattice")) return go(c, where);
+            if (where.equals("clock")) return goClock(c);                 // the Clock Dimension: also typed only
             if (where.equals("oosna")) return goOosna(c);                 // typed only, never suggested (the Lattice is secret)
             c.getSource().sendFailure(Component.literal("Unknown place: " + where));
             return 0;
@@ -417,6 +418,17 @@ public final class BackroomsCommands {
 
     /** Operators: straight to a level. */
     /** Operator test aid: stand in front of Oosna's cage door (the den is built as you arrive). */
+    private static int goClock(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        if (net.lal.backrooms.clock.ClockDimension.level(c.getSource().getServer()) == null) {
+            c.getSource().sendFailure(Component.literal("This world has no Clock Dimension."));
+            return 0;
+        }
+        BackroomsDims.noteEntry(p);
+        net.lal.backrooms.clock.ClockDimension.enter(p, p.level(), p.blockPosition());
+        return 1;
+    }
+
     private static int goOosna(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         ServerLevel L = net.lal.backrooms.lattice.Lattice.level(c.getSource().getServer());

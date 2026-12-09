@@ -42,7 +42,8 @@ public final class BackroomsDims {
                 || dim == net.lal.backrooms.pools.Poolrooms.KEY
                 || dim == net.lal.backrooms.collective.Collective.KEY
                 || dim == net.lal.backrooms.dreamworld.Dreamworld.KEY
-                || dim == net.lal.backrooms.lattice.Lattice.KEY;
+                || dim == net.lal.backrooms.lattice.Lattice.KEY
+                || dim == net.lal.backrooms.clock.ClockDimension.KEY;
     }
 
     public static boolean isBackrooms(Level level) {
@@ -65,6 +66,7 @@ public final class BackroomsDims {
         if (dim == net.lal.backrooms.collective.Collective.KEY) return "The Collective";
         if (dim == net.lal.backrooms.dreamworld.Dreamworld.KEY) return "the Dreamworld";
         if (dim == net.lal.backrooms.lattice.Lattice.KEY) return "the Lattice";
+        if (dim == net.lal.backrooms.clock.ClockDimension.KEY) return "the Clock Dimension";
         if (dim == Level.OVERWORLD) return "the Overworld";
         if (dim == Level.NETHER) return "the Nether";
         if (dim == Level.END) return "the End";

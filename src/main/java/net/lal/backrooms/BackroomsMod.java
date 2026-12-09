@@ -523,6 +523,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.lattice.LatticeBlocks.init();
         net.lal.backrooms.lattice.Lattice.init();
         net.lal.backrooms.lattice.Oosna.init();
+        net.lal.backrooms.clock.ClockDimension.init();
         ServerTickEvents.END_SERVER_TICK.register(Intercoms::tick);
         Noclip.init();
         ServerTickEvents.END_SERVER_TICK.register(BackroomsReset::tick);
@@ -634,6 +635,7 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : net.lal.backrooms.dreamworld.DreamBlocks.ALL) output.accept(b.asItem());
             output.group(TabLayout.Group.LATTICE);
             for (Block b : net.lal.backrooms.lattice.LatticeBlocks.ALL) output.accept(b.asItem());
+            output.accept(net.lal.backrooms.clock.ClockBlocks.SHIELDED_ALLOY.asItem());
             output.group(TabLayout.Group.SURVIVAL);
             output.accept(net.lal.backrooms.sanity.SanityItems.ALMOND_MILK);
             output.accept(net.lal.backrooms.lights.Lights.FLASHLIGHT);

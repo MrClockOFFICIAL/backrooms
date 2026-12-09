@@ -1265,5 +1265,11 @@
  "subtitles.backrooms.oosna.flinch": "Something flinches",
  "subtitles.backrooms.oosna.bars": "Iron creaks",
  "subtitles.backrooms.oosna.twitch": "Something stirs",
- "entity.backrooms.oosna": "Oosna"
+ "entity.backrooms.oosna": "Oosna",
+ "block.backrooms.shielded_anomalous_alloy": "Shielded Anomalous Alloy",
+ "block.backrooms.clock_crack": "Clock Crack",
+ "entity.backrooms.clock_man": "Clock Guy",
+ "subtitles.backrooms.alloy_hum": "Something hums",
+ "subtitles.backrooms.crack_open": "A crack opens",
+ "subtitles.backrooms.clock_man.tick": "A clock ticks"
 }

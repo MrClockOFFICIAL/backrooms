@@ -44,9 +44,9 @@ def line(x, c, wd):
 
 
 SKIN = np.array([238, 230, 222], np.float32)
-CLOTH = np.array([54, 50, 50], np.float32)
+CLOTH = np.array([214, 206, 194], np.float32)
 FLESH = np.array([216, 206, 200], np.float32)
-HAIR = np.array([44, 34, 28], np.float32)
+HAIR = np.array([96, 84, 72], np.float32)
 
 
 def paint(part, face, ww, hh, seed):
@@ -85,9 +85,9 @@ def paint(part, face, ww, hh, seed):
         a *= weave[..., None]
         a *= (1 - 0.35 * line(v, 0.12, 0.06) * (part != "pelvis") - 0.3 * line(v, 0.45, 0.05) * (part == "thigh") - 0.3 * line(v, 0.08, 0.06) * (part == "shin"))[..., None]
         worn = np.clip((noise(h, w, 10, seed + 3) - 0.62) * 6, 0, 1)
-        a += (np.array([92, 86, 82], np.float32) - a) * worn[..., None] * 0.6
+        a += (np.array([168, 160, 150], np.float32) - a) * worn[..., None] * 0.6
         if part == "pelvis" and face in ("front", "back", "left", "right"):
-            a += (np.array([20, 18, 18], np.float32) - a) * line(v, 0.04, 0.12)[..., None] * 0.7     # the waistband
+            a += (np.array([176, 168, 156], np.float32) - a) * line(v, 0.04, 0.12)[..., None] * 0.7     # the waistband
         if part == "shin" and face in ("front", "back", "left", "right"):
             torn = np.clip((v - 0.8 + 0.12 * noise(h, w, 4, seed + 4)) * 14, 0, 1)    # a ragged cuff: skin showing through
             a += (SKIN * 0.88 - a) * torn[..., None]
@@ -126,11 +126,11 @@ def paint(part, face, ww, hh, seed):
             d = ((u - cx) / rx) ** 2 + ((v - 0.5) / ry) ** 2
             inner = np.clip(1 - d, 0, 1)
             lip = np.clip(1 - np.abs(d - 1.05) / 0.35, 0, 1)
-            a += (np.array([78, 40, 40], np.float32) - a) * lip[..., None] * 0.9
-            a += (np.array([24, 8, 8], np.float32) - a) * np.clip(inner * 3, 0, 1)[..., None]
-            a += (np.array([120, 60, 50], np.float32) - a) * (line(u, cx, 0.018) * (np.abs(v - 0.5) < 0.38))[..., None] * 0.7   # the seam
+            a += (np.array([196, 170, 168], np.float32) - a) * lip[..., None] * 0.9
+            a += (np.array([150, 132, 130], np.float32) - a) * np.clip(inner * 3, 0, 1)[..., None]
+            a += (np.array([188, 156, 152], np.float32) - a) * (line(u, cx, 0.018) * (np.abs(v - 0.5) < 0.38))[..., None] * 0.7   # the seam
             cr = np.clip((noise(h, w, 5, seed + 41) - 0.68) * 8, 0, 1) * np.clip(1.6 - d, 0, 1)
-            a += (np.array([90, 40, 36], np.float32) - a) * cr[..., None] * 0.6
+            a += (np.array([176, 148, 146], np.float32) - a) * cr[..., None] * 0.6
     if part == "pelvis":
         pass
     if part == "head":
@@ -138,11 +138,11 @@ def paint(part, face, ww, hh, seed):
     if part == "hair":
         a = hair(a, u, v, h, w, seed)
     if part == "stub" and face == "bottom":
-        a += (np.array([120, 36, 36], np.float32) - a) * (1 - 0.3 * noise(h, w, 4, seed))[..., None] * 0.9     # the raw end
+        a += (np.array([206, 176, 172], np.float32) - a) * (1 - 0.3 * noise(h, w, 4, seed))[..., None] * 0.9     # the raw end
     if part == "stub":
-        a += (np.array([130, 96, 96], np.float32) - a) * (line(v, 0.78, 0.07) * 0.8)[..., None]                    # the scar round it
+        a += (np.array([204, 182, 178], np.float32) - a) * (line(v, 0.78, 0.07) * 0.8)[..., None]                    # the scar round it
     if part == "hand" or part == "finger":
-        a *= (1 - 0.4 * np.clip((v - 0.8) * 5, 0, 1) * (part == "finger"))[..., None] * np.array([1, 0.9, 0.9], np.float32)   # dark nail tips
+        a *= (1 - 0.12 * np.clip((v - 0.8) * 5, 0, 1) * (part == "finger"))[..., None]   # dark nail tips
     if part == "foot":
         for k in (0.2, 0.4, 0.6, 0.8):
             a *= (1 - 0.3 * line(u, k, 0.02) * (v > 0.5))[..., None]
@@ -161,9 +161,9 @@ def hair(a, u, v, h, w, seed):
     xi = np.clip((xs + 1.2 * np.sin(ys / (S * 2.2) + phase)).astype(int), 0, cols - 1)
     sv = strand[xi] * 0.6 + clump[xi] * 0.4
     long = noise(h, w, 12, seed + 80)
-    tone = 0.45 + 0.9 * sv * (0.7 + 0.3 * long)
+    tone = 0.65 + 0.7 * sv * (0.7 + 0.3 * long)
     sheen = np.clip(1 - np.abs(((ys / h) % 0.5) - 0.18) / 0.1, 0, 1) * (0.4 + 0.6 * noise(h, w, 16, seed + 81))
-    base = np.array([46, 34, 26], np.float32)                               # dark brown
+    base = np.array([112, 96, 82], np.float32)                              # ash brown
     out = base * tone[..., None]
     out = out + np.array([70, 58, 48], np.float32) * (sheen * 0.35)[..., None]
     fine = noise(h, w, 1, seed + 82)
@@ -236,21 +236,21 @@ def head(a, face, u, v, h, w, seed):
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(img)
     for cx, tilt in ((0.27, 1), (0.73, -1)):                                # heavy brows, slanted a little
-        d.line([X(cx - 0.17), Y(0.30 + 0.025 * tilt), X(cx + 0.17), Y(0.30 - 0.025 * tilt)], fill=(36, 30, 30), width=int(S * 0.9))
-        d.rectangle([X(cx - 0.12), Y(0.40), X(cx + 0.12), Y(0.455)], fill=(14, 12, 14))                    # narrow dark eyes
-        d.line([X(cx - 0.12), Y(0.40), X(cx + 0.12), Y(0.40)], fill=(70, 60, 64), width=max(1, S // 3))
+        d.line([X(cx - 0.17), Y(0.30 + 0.025 * tilt), X(cx + 0.17), Y(0.30 - 0.025 * tilt)], fill=(128, 114, 102), width=int(S * 0.9))
+        d.rectangle([X(cx - 0.12), Y(0.40), X(cx + 0.12), Y(0.455)], fill=(86, 80, 86))                    # narrow grey eyes
+        d.line([X(cx - 0.12), Y(0.40), X(cx + 0.12), Y(0.40)], fill=(150, 138, 140), width=max(1, S // 3))
     d.line([X(0.5), Y(0.45), X(0.52), Y(0.60)], fill=(196, 176, 172), width=max(1, S // 2))                 # the nose bridge
     # the grin: a wide, lopsided curve, a dark mouth under it, a row of pale teeth
     pts_top = [(X(0.10 + 0.82 * t), Y(0.78 - 0.12 * np.sin(np.pi * t) + 0.07 * (1 - t) - 0.05 * t)) for t in np.linspace(0, 1, 40)]
     pts_bot = [(x, y + Y(0.10 * np.sin(np.pi * t) + 0.02)) for (x, y), t in zip(pts_top, np.linspace(0, 1, 40))]
-    d.polygon(pts_top + pts_bot[::-1], fill=(30, 12, 14))
+    d.polygon(pts_top + pts_bot[::-1], fill=(112, 100, 102))
     teeth = [(x, y + Y(0.015)) for (x, y) in pts_top]
     for i in range(1, 39, 2):
         x0, y0 = teeth[i]
         d.rectangle([x0 - S * 0.5, y0, x0 + S * 0.3, y0 + Y(0.05 * np.sin(np.pi * i / 39) + 0.02)], fill=(226, 218, 196))
-    d.line(pts_top, fill=(70, 30, 34), width=max(1, int(S * 0.5)))
-    d.line([X(0.06), Y(0.74), X(0.12), Y(0.80)], fill=(120, 96, 100), width=max(1, S // 3))                # creases from the grin's ends
-    d.line([X(0.94), Y(0.72), X(0.88), Y(0.78)], fill=(120, 96, 100), width=max(1, S // 3))
+    d.line(pts_top, fill=(176, 150, 150), width=max(1, int(S * 0.5)))
+    d.line([X(0.06), Y(0.74), X(0.12), Y(0.80)], fill=(190, 166, 166), width=max(1, S // 3))                # creases from the grin's ends
+    d.line([X(0.94), Y(0.72), X(0.88), Y(0.78)], fill=(190, 166, 166), width=max(1, S // 3))
     return np.asarray(img).astype(np.float32)
 
 

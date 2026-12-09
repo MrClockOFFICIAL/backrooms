@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""The Clock Dimension's pieces (9 Dec, from the author's sketch of the "clock guys").
+
+    python3 tools/make_clock.py
+
+Writes: textures/block/shielded_anomalous_alloy.png and clock_crack.png (with their models, blockstates, item definitions and names),
+textures/entity/clock_man.png (a 64 x 64 logical map drawn at 8x: mirrors ClockManModel), and the sounds block.backrooms.alloy_hum,
+block.backrooms.crack_open and entity.backrooms.clock_man.tick (sounds/clock/*.ogg, sounds.json, subtitles).
+The sandbox has no audio device: the sounds have never been heard.
+"""
+import json
+import os
+import subprocess
+import tempfile
+import wave
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+R = "src/main/resources/assets/backrooms/"
+rng = np.random.default_rng(1209)
+lang = json.load(open(R + "lang/en_us.json"))
+
+
+def w(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(obj, open(path, "w"), indent=1)
+
+
+def block(name, title, im):
+    os.makedirs(R + "textures/block", exist_ok=True)
+    im.save(R + f"textures/block/{name}.png")
+    w(R + f"models/block/{name}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"backrooms:block/{name}"}})
+    w(R + f"blockstates/{name}.json", {"variants": {"": {"model": f"backrooms:block/{name}"}}})
+    w(R + f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"backrooms:block/{name}"}})
+    lang[f"block.backrooms.{name}"] = title
+
+
+def noise(h, wd, scale, seed):
+    r = np.random.default_rng(seed)
+    g = r.random((max(2, h // scale + 2), max(2, wd // scale + 2))).astype(np.float32)
+    return np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((wd, h), Image.BICUBIC), dtype=np.float32) / 255
+
+
+# ---------------------------------------------------------------- Shielded Anomalous Alloy: a pale steel shell round a violet core
+N = 32
+yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
+a = np.zeros((N, N, 3), np.float32)
+a[:] = np.array([200, 202, 208], np.float32)
+a *= (0.9 + 0.16 * noise(N, N, 4, 1))[..., None]
+edge = np.minimum(np.minimum(xx, N - 1 - xx), np.minimum(yy, N - 1 - yy))
+a[edge < 2] *= 0.74                                                         # a darker frame
+a[(edge >= 2) & (edge < 3)] *= 1.06
+for cx, cy in ((4, 4), (27, 4), (4, 27), (27, 27)):                         # rivets
+    m = (xx - cx) ** 2 + (yy - cy) ** 2 < 2.6
+    a[m] = np.array([236, 238, 242], np.float32)
+    m2 = (xx - cx - 0.8) ** 2 + (yy - cy - 0.8) ** 2 < 1.4
+    a[m2] *= 0.7
+d = np.hypot(xx - 15.5, yy - 15.5)
+win = (np.abs(xx - 15.5) < 8) & (np.abs(yy - 15.5) < 8)                      # the window: the alloy inside, glowing
+core = np.clip(1 - d / 11, 0, 1)
+col = np.stack([108 + 140 * core, 66 + 110 * core, 158 + 97 * core], -1) * (0.85 + 0.3 * noise(N, N, 3, 5))[..., None]
+a[win] = col[win]
+frame = win & ((np.abs(xx - 15.5) > 6.6) | (np.abs(yy - 15.5) > 6.6))
+a[frame] *= 0.5
+seam = ((np.abs(xx - 15.5) < 0.7) | (np.abs(yy - 15.5) < 0.7)) & ~win         # the plates meet in a cross
+a[seam & (edge >= 3)] *= 0.78
+block("shielded_anomalous_alloy", "Shielded Anomalous Alloy", Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
+
+# ---------------------------------------------------------------- the crack: a lens of black with a pale violet edge, jagged, with branches
+N = 32
+im = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+dr = ImageDraw.Draw(im)
+pts_l, pts_r = [], []
+for i in range(N):
+    t = i / (N - 1)
+    half = 1 + 6.5 * np.sin(np.pi * t) ** 0.8
+    c = 15.5 + 2.2 * np.sin(t * 9) + (rng.random() - 0.5) * 1.2
+    pts_l.append((c - half - rng.random() * 1.3, i))
+    pts_r.append((c + half + rng.random() * 1.3, i))
+poly = pts_l + pts_r[::-1]
+dr.polygon([(x + 0, y) for x, y in poly], fill=(232, 222, 255, 255))
+inner = [(x + (1.2 if k < N else -1.2), y) for k, (x, y) in enumerate(poly)]
+dr.polygon(inner, fill=(6, 6, 10, 255))
+for sx, sy, ex, ey in ((13, 9, 3, 6), (18, 20, 28, 24), (14, 24, 6, 29), (18, 6, 27, 3)):   # hairline branches
+    dr.line([sx, sy, (sx + ex) / 2 + rng.integers(-2, 3), (sy + ey) / 2, ex, ey], fill=(214, 204, 244, 255), width=1)
+block("clock_crack", "Clock Crack", im)
+
+# ---------------------------------------------------------------- the clock guy (from the author's pencil sketch: front and back, three of them)
+# A round body (an outline circle with a handwritten L on the front; the back shaded in with pencil hatching) on two long thin legs that
+# end in a short foot pointing outwards, two thin arms from the sides of the circle, and above it a short bar on a stem. The disc is
+# 16 horizontal strips (ClockManModel.STRIP_W) so it is round; each strip's front and back are cut from the master pictures below.
+S = 8
+STRIP_W = [6, 10, 12, 14, 14, 16, 16, 16, 16, 16, 16, 14, 14, 12, 10, 6]
+DEPTH = 4
+PAPER = np.array([238, 234, 224], np.float32)
+GRAPH = np.array([62, 62, 68], np.float32)
+
+
+def faces(u, v, wd, h, d):
+    return {"top": (u + d, v, wd, d), "bottom": (u + d + wd, v, wd, d), "right": (u, v + d, d, h), "front": (u + d, v + d, wd, h),
+            "left": (u + d + wd, v + d, d, h), "back": (u + 2 * d + wd, v + d, wd, h)}
+
+
+def disc_master(back, seed):
+    n = 16 * S
+    yy2, xx2 = np.mgrid[0:n, 0:n].astype(np.float32) / n
+    paper = PAPER * (0.94 + 0.1 * noise(n, n, 6, seed))[..., None]
+    r = np.hypot(xx2 - 0.5, yy2 - 0.5)
+    ang = np.arctan2(yy2 - 0.5, xx2 - 0.5)
+    wob = 0.012 * np.sin(ang * 3 + seed) + 0.008 * np.sin(ang * 7 + seed * 2)          # the circle is hand-drawn, not perfect
+    ring = np.clip(1 - np.abs(r - (0.455 + wob)) / 0.032, 0, 1) * (0.75 + 0.25 * noise(n, n, 3, seed + 1))
+    img = paper * (1 - ring[..., None]) + GRAPH * ring[..., None]
+    if not back:
+        def stroke(x0, y0, x1, y1, wd):
+            t = np.clip(((xx2 - x0) * (x1 - x0) + (yy2 - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)
+            dd = np.hypot(xx2 - (x0 + t * (x1 - x0)), yy2 - (y0 + t * (y1 - y0)))
+            return np.clip(1 - dd / wd, 0, 1) ** 0.6
+        m = np.maximum(stroke(0.42, 0.27, 0.45, 0.73, 0.04), stroke(0.45, 0.73, 0.65, 0.70, 0.04))      # the L, slightly slanted
+        m = m * (0.8 + 0.2 * noise(n, n, 3, seed + 2))
+        img = img * (1 - m[..., None]) + GRAPH * m[..., None]
+    else:                                                                   # pencil shading: long vertical strokes, uneven
+        inside = (r < 0.45 + wob).astype(np.float32)
+        col = np.sin(xx2 * 150 + noise(n, n, 40, seed + 3) * 6) * 0.5 + 0.5
+        hatch = np.clip((col - 0.25) * 1.8, 0, 1) * (0.55 + 0.45 * noise(n, n, 2, seed + 4)) * (0.7 + 0.3 * noise(n, n, 14, seed + 5))
+        shade = 0.38 + 0.5 * hatch
+        img = img * (1 - inside[..., None] * shade[..., None]) + GRAPH * (inside * shade)[..., None] * 0.9 + img * 0 * inside[..., None]
+        img = np.where(inside[..., None] > 0, PAPER * (1 - shade[..., None]) * 0.9 + GRAPH * shade[..., None] * 0.9 + 14, img)
+        img = img * (1 - ring[..., None]) + GRAPH * ring[..., None]
+    return np.clip(img, 0, 255)
+
+
+FRONT, BACK = disc_master(False, 11), disc_master(True, 17)
+ATLAS = 128
+tex = np.zeros((ATLAS * S, ATLAS * S, 4), np.float32)
+
+
+def put(face_xywh, rgb):
+    x, y, ww, hh = face_xywh
+    tex[y * S:(y + hh) * S, x * S:(x + ww) * S, :3] = rgb
+    tex[y * S:(y + hh) * S, x * S:(x + ww) * S, 3] = 255
+
+
+def pencil(ww, hh, seed):
+    f = noise(hh * S, ww * S, 3, seed) * 0.6 + noise(hh * S, ww * S, 1, seed + 1) * 0.4
+    return np.clip(GRAPH * (0.78 + 0.4 * f[..., None]), 0, 255)
+
+
+for i, wd in enumerate(STRIP_W):                                           # the disc strips: ClockManModel puts strip i at texOffs(0, 5 * i)
+    fs = faces(0, 5 * i, wd, 1, DEPTH)
+    x0 = (16 - wd) // 2
+    for name, (x, y, ww, hh) in fs.items():
+        if name == "front":
+            put((x, y, ww, hh), FRONT[i * S:(i + 1) * S, x0 * S:(x0 + wd) * S])
+        elif name == "back":
+            put((x, y, ww, hh), BACK[i * S:(i + 1) * S, x0 * S:(x0 + wd) * S])
+        else:
+            put((x, y, ww, hh), pencil(ww, hh, 100 + i))
+for nm, (u0, v0, wd, h, d) in {"bar": (48, 0, 14, 2, 2), "stem": (48, 8, 1, 3, 1), "arm": (48, 16, 2, 12, 2), "leg": (64, 16, 2, 13, 2),
+                               "foot": (48, 34, 5, 1, 2), "cord": (48, 40, 1, 6, 1)}.items():
+    for fname, fx in faces(u0, v0, wd, h, d).items():
+        put(fx, pencil(fx[2], fx[3], hash(nm + fname) % 1000))
+os.makedirs(R + "textures/entity", exist_ok=True)
+Image.fromarray(tex.astype(np.uint8), "RGBA").save(R + "textures/entity/clock_man.png")
+lang["entity.backrooms.clock_man"] = "Clock Guy"
+
+# ---------------------------------------------------------------- sounds
+SR = 32000
+OUT = R + "sounds/clock/"
+os.makedirs(OUT, exist_ok=True)
+
+
+def t_(n):
+    return np.arange(n) / SR
+
+
+def lp(x, hz, order=4):
+    X = np.fft.rfft(x)
+    fr = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X / (1 + (fr / hz) ** order), len(x))
+
+
+def save(name, x, gain=0.7):
+    x = x / (np.max(np.abs(x)) + 1e-9) * gain
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as fh:
+        p = fh.name
+    with wave.open(p, "wb") as wv:
+        wv.setnchannels(1)
+        wv.setsampwidth(2)
+        wv.setframerate(SR)
+        wv.writeframes((x * 32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", p, "-c:a", "libvorbis", "-q:a", "5", OUT + name + ".ogg"], check=True)
+    os.remove(p)
+
+
+# the alloy's hum: a low steady chord a little out of tune with itself, slow swell, fades at both ends so it can overlap itself
+n = int(SR * 3.2)
+t = t_(n)
+hum = (np.sin(2 * np.pi * 96 * t) + 0.55 * np.sin(2 * np.pi * 144.7 * t + 1) + 0.3 * np.sin(2 * np.pi * 193.3 * t) + 0.12 * np.sin(2 * np.pi * 291 * t))
+hum *= 0.8 + 0.2 * np.sin(2 * np.pi * 2.3 * t)
+hum *= np.minimum(1, np.minimum(t / 0.5, (t[-1] - t) / 0.7))
+save("alloy_hum", lp(hum, 700), 0.5)
+# the crack opening: a dry crunch, a low drop, then a thin whine
+n = int(SR * 1.6)
+t = t_(n)
+r = rng.standard_normal(n)
+crunch = lp(r, 5000) * np.exp(-t / 0.06) * 1.0 + lp(r, 900) * np.exp(-t / 0.25) * 0.6
+for k in range(7):                                                          # snapping pops
+    at = int(SR * (0.02 + 0.07 * k + 0.03 * rng.random()))
+    crunch[at:at + 160] += rng.standard_normal(160) * np.exp(-np.arange(160) / 40) * 0.6
+drop = np.sin(2 * np.pi * (70 - 25 * t) * t) * np.exp(-t / 0.5)
+whine = np.sin(2 * np.pi * (1800 + 500 * t) * t) * np.exp(-t / 0.5) * 0.06 * np.minimum(1, t / 0.2)
+save("crack_open", lp(crunch + drop * 0.9 + whine, 6000), 0.8)
+# a clock guy's tick: a small dry click, then a quieter echo of it
+n = int(SR * 0.4)
+t = t_(n)
+tick = np.sin(2 * np.pi * 2300 * t) * np.exp(-t / 0.012) + 0.5 * np.sin(2 * np.pi * 3100 * t) * np.exp(-t / 0.008)
+tick[int(SR * 0.19):] += (np.sin(2 * np.pi * 1800 * t) * np.exp(-t / 0.012))[:n - int(SR * 0.19)] * 0.45
+save("tick", tick, 0.5)
+
+d = json.load(open(R + "sounds.json"))
+for key, sub, files, att in (("block.backrooms.alloy_hum", "Something hums", "clock/alloy_hum", 16), ("block.backrooms.crack_open", "A crack opens", "clock/crack_open", 24),
+                             ("entity.backrooms.clock_man.tick", "A clock ticks", "clock/tick", 14)):
+    d[key] = {"subtitle": "subtitles.backrooms." + key.split("backrooms.")[1], "sounds": [{"name": "backrooms:" + files, "attenuation_distance": att}]}
+    lang["subtitles.backrooms." + key.split("backrooms.")[1]] = sub
+json.dump(d, open(R + "sounds.json", "w"), indent=1)
+json.dump(lang, open(R + "lang/en_us.json", "w"), indent=1)
+print("wrote the clock dimension's blocks, clock guy texture and sounds")

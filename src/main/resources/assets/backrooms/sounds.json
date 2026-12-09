@@ -6635,5 +6635,32 @@
     "attenuation_distance": 12
    }
   ]
+ },
+ "block.backrooms.alloy_hum": {
+  "subtitle": "subtitles.backrooms.alloy_hum",
+  "sounds": [
+   {
+    "name": "backrooms:clock/alloy_hum",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "block.backrooms.crack_open": {
+  "subtitle": "subtitles.backrooms.crack_open",
+  "sounds": [
+   {
+    "name": "backrooms:clock/crack_open",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.backrooms.clock_man.tick": {
+  "subtitle": "subtitles.backrooms.clock_man.tick",
+  "sounds": [
+   {
+    "name": "backrooms:clock/tick",
+    "attenuation_distance": 14
+   }
+  ]
  }
 }
