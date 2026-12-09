@@ -34,6 +34,24 @@ public final class ClockLaw {
 
     private ClockLaw() {}
 
+    public static net.minecraft.world.item.Item KEY;
+
+    public static void init() {
+        var id = net.minecraft.resources.Identifier.fromNamespaceAndPath(net.lal.backrooms.BackroomsMod.MOD_ID, "base_key");
+        var rk = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, id);
+        KEY = net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.ITEM, rk, new net.minecraft.world.item.Item(new net.minecraft.world.item.Item.Properties().setId(rk).stacksTo(1)));
+        // the base locker only opens for the key
+        net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
+            if (world.isClientSide() || !(world instanceof ServerLevel L) || L != ClockDimension.level(L.getServer())) return net.minecraft.world.InteractionResult.PASS;
+            if (!SuburbData.get(L).near("locker", hit.getBlockPos(), 0).isEmpty() && !player.getMainHandItem().is(KEY) && !player.getOffhandItem().is(KEY)) {
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("block.backrooms.locker_locked"));
+                L.playSound(null, hit.getBlockPos(), SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1f, 1f);
+                return net.minecraft.world.InteractionResult.FAIL;
+            }
+            return net.minecraft.world.InteractionResult.PASS;
+        });
+    }
+
     public static boolean isWanted(ServerPlayer p) { return wanted.getOrDefault(p.getUUID(), 0L) > p.level().getGameTime(); }
     public static boolean isHeld(ServerPlayer p) { return held.containsKey(p.getUUID()); }
     public static void wantPlayer(ServerLevel L, ServerPlayer p) { wanted.put(p.getUUID(), L.getGameTime() + WANTED_TICKS); }
@@ -48,6 +66,7 @@ public final class ClockLaw {
     static void onDeath(ServerLevel L, ClockManEntity victim, DamageSource src) {
         if (src.getEntity() instanceof ServerPlayer p && !p.isCreative()) wantPlayer(L, p);
         panicAround(L, victim, 600);
+        if (victim.hasKey && KEY != null) victim.spawnAtLocation(L, new net.minecraft.world.item.ItemStack(KEY));
     }
 
     private static void panicAround(ServerLevel L, ClockManEntity victim, int ticks) {
@@ -165,7 +184,7 @@ public final class ClockLaw {
 
     private static void breakIns(ServerLevel L, ServerPlayer p, long now) {
         for (ClockManEntity c : L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(10, 4, 10), c -> c.home != null && !c.job().law() && c.isAlive())) {
-            if (Math.abs(c.home.getX() - p.getX()) > 7 || Math.abs(c.home.getZ() - p.getZ()) > 7 || Math.abs(c.home.getY() - p.getY()) > 3) { roll.remove(c.getUUID()); continue; }
+            if (Math.abs(c.home.getX() - p.getX()) > 5 || Math.abs(c.home.getZ() - p.getZ()) > 5 || p.getY() < c.home.getY() - 1 || p.getY() > c.home.getY() + 8) { roll.remove(c.getUUID()); continue; }
             if (c.panicUntil > now) continue;
             Integer r = roll.get(c.getUUID());
             if (r == null) {

@@ -60,7 +60,8 @@ public final class ClockSchedule {
         Occupation job = Occupation.RESIDENT;
         BlockPos work = null;
         int roll = r.nextInt(100);
-        String kind = roll < 45 ? "shop" : roll < 53 ? "police" : roll < 61 ? "basegate" : roll < 66 ? "gate" : roll < 80 ? "park" : "";
+        String kind = roll < 35 ? "shop" : roll < 40 ? "police" : roll < 45 ? "basegate" : roll < 48 ? "gate" : roll < 58 ? "park"
+                : roll < 62 ? "hospital" : roll < 66 ? "school" : roll < 69 ? "firestation" : roll < 72 ? "postoffice" : roll < 75 ? "library" : roll < 78 ? "townhall" : "";
         if (!kind.isEmpty()) {
             List<SuburbData.Point> w = data.near(kind, home, 200);
             if (!w.isEmpty()) {
@@ -70,12 +71,19 @@ public final class ClockSchedule {
                     case "police" -> r.nextInt(5) == 0 ? Occupation.ADMIN : Occupation.POLICE;
                     case "basegate" -> Occupation.SOLDIER;
                     case "gate" -> Occupation.SECURITY;
+                    case "hospital" -> r.nextInt(4) == 0 ? Occupation.RECEPTIONIST : Occupation.MEDIC;
+                    case "school" -> new Occupation[]{Occupation.TEACHER, Occupation.TEACHER, Occupation.SCHOOL_ADMIN, Occupation.JANITOR}[r.nextInt(4)];
+                    case "firestation" -> Occupation.FIREFIGHTER;
+                    case "postoffice" -> r.nextInt(5) == 0 ? Occupation.CLERK : Occupation.POSTAL;
+                    case "library" -> Occupation.LIBRARIAN;
+                    case "townhall" -> new Occupation[]{Occupation.MUNICIPAL, Occupation.ADMIN, Occupation.OFFICE}[r.nextInt(3)];
                     default -> new Occupation[]{Occupation.LANDSCAPER, Occupation.GARDENER, Occupation.PARK_WORKER}[r.nextInt(3)];
                 };
             }
         }
         e.work = work;
         e.setJob(job);
+        e.hasKey = job == Occupation.SOLDIER && r.nextInt(4) == 0;       // one soldier in four carries the base locker key
         e.patrols = job.law() && job != Occupation.SECURITY || job == Occupation.PARK_WORKER;
         e.setPos(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
         e.setYRot(r.nextFloat() * 360f);

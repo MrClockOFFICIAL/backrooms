@@ -654,3 +654,8 @@ The first build, as *Backrooms Wallpaper*.
 ### Clockwork Suburbs, stage 5b: gunfire, locker, break-ins
 - Soldier bullets now do 2 hearts each, with a 30% miss chance [DEFAULT]. About to die to one: the player's items move into a chest in the base warehouse (point "locker", new bases only). The chest is NOT yet locked; how it unlocks is open.
 - Break-ins: a stranger within 7 blocks of a resident's home point gets a one-time roll per resident: 75% they call the police (wanted + bell), 20% they fight (2 hearts per 1 s), 5% they shoot (2 hearts, 30% miss). Untested by hand.
+
+### Clockwork Suburbs, stage 6: civic buildings, locker key, interior break-ins
+- Six civic buildings in the town centre (hospital, school, fire station, post office, library, town hall), each with a door, a coloured shell, windows and a simple interior; they register points and residents now take jobs there (medics, teachers, school admin, janitors, firefighters, postal workers, librarians, municipal staff). Seen in gametest stills (990-995); interiors are basic (no upper floors yet, no vehicles, nothing for the town hall clock tower beyond a block tower).
+- The base locker chest now only opens while holding the Base Locker Key (new item, tripwire-hook look). One soldier in four carries a key and drops it on death.
+- Break-ins now trigger within 5 blocks horizontally of the resident's home point and within y -1..+8 (still an approximation of "inside the walls"). [DEFAULT]

@@ -202,4 +202,8 @@ w(R + "models/block/tunnel_tray_x.json", tm)
 w(R + "blockstates/tunnel_tray.json", {"variants": {"axis=z": {"model": "backrooms:block/tunnel_tray_z"}, "axis=x": {"model": "backrooms:block/tunnel_tray_x", "y": 90}}})
 w(R + "items/tunnel_tray.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/tunnel_tray_z"}})
 lang["block.backrooms.tunnel_tray"] = "Cable Tray"
+w(R + "models/item/base_key.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:block/tripwire_hook"}})
+w(R + "items/base_key.json", {"model": {"type": "minecraft:model", "model": "backrooms:item/base_key"}})
+lang["item.backrooms.base_key"] = "Base Locker Key"
+lang["block.backrooms.locker_locked"] = "The locker is locked."
 json.dump(lang, open(R + "lang/en_us.json", "w"), indent=1)

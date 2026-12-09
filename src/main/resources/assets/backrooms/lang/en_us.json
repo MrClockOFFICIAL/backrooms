@@ -1295,5 +1295,7 @@
  "block.backrooms.tunnel_floor_hazard": "Hazard Stripe Floor",
  "block.backrooms.tunnel_light_dead": "Dead Tunnel Light",
  "block.backrooms.tunnel_crate": "Maintenance Crate",
- "block.backrooms.tunnel_tray": "Cable Tray"
+ "block.backrooms.tunnel_tray": "Cable Tray",
+ "item.backrooms.base_key": "Base Locker Key",
+ "block.backrooms.locker_locked": "The locker is locked."
 }

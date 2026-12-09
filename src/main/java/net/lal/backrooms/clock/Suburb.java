@@ -1,5 +1,6 @@
 package net.lal.backrooms.clock;
 
+import java.util.Map;
 import java.util.Random;
 
 import net.minecraft.core.BlockPos;
@@ -137,7 +138,7 @@ public final class Suburb {
         streetlights(L, x0, z0, r);
         Tunnels.build(L, x0, z0, seed);
         switch (kind) {
-            case 0 -> centre(L, x0, z0, r, ci == 0 && cj == 0);
+            case 0 -> centre(L, x0, z0, r, ci, cj);
             case 1 -> park(L, x0, z0, r);
             case 3 -> estate(L, x0, z0, r);
             case 4 -> base(L, x0, z0, r);
@@ -276,13 +277,66 @@ public final class Suburb {
 
     // ------------------------------------------------------------------ the other kinds of cell
 
-    private static void centre(ServerLevel L, int x0, int z0, Random r, boolean origin) {
+    private static void centre(ServerLevel L, int x0, int z0, Random r, int ci, int cj) {
         for (int a = 0; a < 2; a++)
             for (int b = 0; b < 2; b++) {
                 Pad p = new Pad(L, x0 + 6 + a * 26, z0 + 6 + b * 26, 26, 0);
-                if (origin && a == 0 && b == 0) police(p);
+                String civic = a == 0 && b == 0 ? CIVIC.get(ci + "," + cj) : null;
+                if (ci == 0 && cj == 0 && a == 0 && b == 0) police(p);
+                else if (civic != null) civic(p, civic);
                 else shop(p, r);
             }
+    }
+
+    private static final Map<String, String> CIVIC = Map.of("1,0", "hospital", "-1,0", "school", "0,1", "firestation", "0,-1", "postoffice", "1,1", "library", "-1,-1", "townhall");
+
+    /** Civic buildings of the town centre: hospital, school, fire station, post office, library, town hall. Each has a door, a sign colour and an interior to work in. */
+    private static void civic(Pad p, String kind) {
+        DyeColor c = switch (kind) { case "hospital" -> DyeColor.WHITE; case "school" -> DyeColor.YELLOW; case "firestation" -> DyeColor.RED;
+            case "postoffice" -> DyeColor.LIGHT_BLUE; case "library" -> DyeColor.BROWN; default -> DyeColor.LIGHT_GRAY; };
+        int h = kind.equals("townhall") || kind.equals("hospital") ? 12 : 8;
+        p.box(1, 0, 1, 24, 0, 24, Blocks.SMOOTH_STONE);
+        p.shell(1, 1, 1, 24, h, 24, Blocks.CONCRETE.pick(c));
+        p.box(1, h + 1, 1, 24, h + 1, 24, Blocks.SMOOTH_STONE_SLAB);
+        for (int x = 3; x < 24; x += 3) for (int y = 3; y < h; y += 4) { p.box(x, y, 1, x + 1, y + 1, 1, Blocks.GLASS_PANE); p.box(x, y, 24, x + 1, y + 1, 24, Blocks.GLASS_PANE); }
+        p.box(11, 1, 1, 13, 3, 1, Blocks.AIR);
+        p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
+        p.box(10, 4, 0, 14, 4, 0, Blocks.CONCRETE.pick(DyeColor.BLACK));                           // a sign band over the door
+        for (int x = 4; x < 22; x += 4) p.box(x, 1, 3, x, 3, 3, Blocks.POLISHED_ANDESITE);        // columns in the entrance hall
+        switch (kind) {
+            case "hospital" -> {
+                p.box(3, 1, 6, 22, 1, 6, Blocks.SMOOTH_STONE_SLAB);                                 // the reception desk
+                p.box(3, 1, 5, 22, 3, 5, Blocks.AIR); p.box(2, 1, 12, 23, 4, 12, Blocks.CONCRETE.pick(DyeColor.WHITE)); p.box(11, 1, 12, 13, 3, 12, Blocks.AIR);
+                for (int k = 0; k < 8; k++) { p.set(3 + k * 3, 1, 16, Blocks.WOOL.pick(DyeColor.RED)); p.set(4 + k * 3, 1, 16, Blocks.WOOL.pick(DyeColor.WHITE)); p.set(3 + k * 3, 1, 22, Blocks.WOOL.pick(DyeColor.RED)); }   // beds
+                p.box(2, 1, 2, 2, 1, 2, Blocks.AIR);
+                p.box(1, 9, 1, 24, 9, 24, Blocks.POLISHED_ANDESITE);                                  // an upper ward floor
+            }
+            case "school" -> {
+                for (int k = 0; k < 3; k++) { p.box(3 + k * 7, 1, 6, 8 + k * 7, 3, 6, Blocks.CONCRETE.pick(DyeColor.WHITE)); p.box(5 + k * 7, 1, 6, 6 + k * 7, 2, 6, Blocks.AIR); }
+                for (int x = 4; x < 22; x += 4) for (int z = 10; z < 22; z += 3) { p.set(x, 1, z, Blocks.OAK_PRESSURE_PLATE); p.set(x, 0, z, Blocks.OAK_PLANKS); }   // desks
+                p.box(3, 2, 22, 22, 3, 22, Blocks.CONCRETE.pick(DyeColor.GREEN));                          // the blackboards
+            }
+            case "firestation" -> {
+                p.box(3, 1, 1, 9, 5, 1, Blocks.AIR); p.box(16, 1, 1, 22, 5, 1, Blocks.AIR);           // two engine bay doors
+                p.box(3, 1, 8, 9, 3, 18, Blocks.CONCRETE.pick(DyeColor.RED)); p.box(16, 1, 8, 22, 3, 18, Blocks.CONCRETE.pick(DyeColor.RED));  // the engines
+                p.set(12, 1, 20, Blocks.BARREL); p.set(13, 1, 20, Blocks.BARREL);
+            }
+            case "postoffice" -> {
+                p.box(3, 1, 6, 22, 1, 6, Blocks.OAK_SLAB);
+                for (int k = 0; k < 12; k++) p.set(3 + k * 2, 1, 22, Blocks.BARREL);                  // parcel shelves
+                for (int k = 0; k < 4; k++) p.set(4 + k * 4, 1, 16, Blocks.CHEST);
+            }
+            case "library" -> {
+                for (int z = 6; z < 22; z += 4) for (int x = 3; x < 23; x += 1) { if (x % 6 == 0) continue; p.box(x, 1, z, x, 3, z, Blocks.BOOKSHELF); }
+                p.set(12, 1, 3, Blocks.LECTERN);
+            }
+            default -> {                                                                              // town hall: a council room with a long table and a clock tower
+                p.box(6, 1, 10, 19, 1, 14, Blocks.SPRUCE_PLANKS); p.box(6, 2, 10, 19, 2, 14, Blocks.AIR);
+                p.box(11, h + 2, 11, 14, h + 8, 14, Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY));
+                p.box(12, h + 6, 10, 13, h + 7, 10, Blocks.CONCRETE.pick(DyeColor.WHITE));
+            }
+        }
+        point(p, kind, 12, 3);
     }
 
     private static void shop(Pad p, Random r) {
