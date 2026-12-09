@@ -31,6 +31,7 @@ public class OosnaEntity extends Mob {
     private static final EntityDataAccessor<Integer> DATA_WATCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);      // the player entity id he is watching, or -1
     private static final EntityDataAccessor<Integer> DATA_GLOW = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);       // the belly's glow, 0 to 100
     private static final EntityDataAccessor<Integer> DATA_TWITCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);     // ticks left of a tentacle twitch
+    private static final EntityDataAccessor<Integer> DATA_GAIT = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);       // 0 still, 1 walking, 2 running
     private static final EntityDataAccessor<Integer> DATA_FLINCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);     // ticks left of a flinch
     /** Test hook: hold him in one state (no noticing, no calming). */
     public boolean hold;
@@ -46,7 +47,7 @@ public class OosnaEntity extends Mob {
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 100)
-                .add(Attributes.MOVEMENT_SPEED, 0.2)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)                          // [ANSWER 9 Dec: "Terrifyingly fast"] walk 0.3; the chase runs at 1.85 times that (0.55)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)                  // nothing pushes or pulls him out of the cage
                 .add(Attributes.FOLLOW_RANGE, 16);
     }
@@ -58,12 +59,15 @@ public class OosnaEntity extends Mob {
         b.define(DATA_GLOW, 0);
         b.define(DATA_TWITCH, 0);
         b.define(DATA_FLINCH, 0);
+        b.define(DATA_GAIT, 0);
     }
 
     @Override
     protected void registerGoals() {
         // no goals: he stays where he is. The aggression hook is only added when the author switches it on.
         if (OosnaConfig.get().oosnaAggressive) goalSelector.addGoal(1, new OosnaStrikeGoal(this));
+        // [ANSWER 9 Dec: he walks and runs only when he is out] the chase exists only when he is aggressive or released
+        if (OosnaConfig.get().oosnaAggressive || OosnaConfig.get().oosnaReleased) goalSelector.addGoal(2, new OosnaChaseGoal(this));
     }
 
     public int watching() {
@@ -79,12 +83,27 @@ public class OosnaEntity extends Mob {
         return entityData.get(DATA_TWITCH);
     }
 
+    /** 0 still, 1 walking, 2 running (synced, for the animations). */
+    public int gait() {
+        return entityData.get(DATA_GAIT);
+    }
+
+    public void setGait(int g) {
+        if (entityData.get(DATA_GAIT) != g) entityData.set(DATA_GAIT, g);
+    }
+
     public int flinchTicks() {
         return entityData.get(DATA_FLINCH);
     }
 
     public void twitch() {
         entityData.set(DATA_TWITCH, 14);
+    }
+
+    /** Test hook: show a gait (1 walking, 2 running, 0 still) without moving. */
+    public void testGait(int g) {
+        hold = true;
+        setGait(g);
     }
 
     /** Test hook: show a given state. */
@@ -149,6 +168,7 @@ public class OosnaEntity extends Mob {
         OosnaConfig c = OosnaConfig.get();
         if (c.healBack && getHealth() < getMaxHealth() && tickCount % 20 == 0) heal((float) c.healPerSecond);
         if (hold) return;
+        if (gait() != 2) setGait(getDeltaMovement().horizontalDistanceSqr() > 0.0004 ? 1 : 0);
 
         // his rival: if Momo is near he forgets everyone else, turns to her and lashes out through the bars
         net.lal.backrooms.momo.MomoEntity rival = null;

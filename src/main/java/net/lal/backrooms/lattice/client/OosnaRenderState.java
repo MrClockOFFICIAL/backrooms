@@ -11,5 +11,8 @@ public class OosnaRenderState extends LivingEntityRenderState {
     /** 1 falling to 0: a tentacle twitch, and a flinch. */
     public float twitch, flinch;
     public boolean watching;
+    /** 0 still, 1 walking, 2 running; and the stride's phase and strength (from his real movement, or forced while a gait is set and he is not moving: tests). */
+    public int gait;
+    public float stridePos, strideSpeed;
     public int seed;
 }

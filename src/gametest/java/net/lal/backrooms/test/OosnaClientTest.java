@@ -142,6 +142,26 @@ public class OosnaClientTest implements FabricClientGameTest {
             });
             ctx.waitTicks(120);
             shot(ctx, "982_oosna_watching");
+            at(server, ctx, door.getX() + 6.5, door.getY(), door.getZ() - 1.8, 0, -8);
+            shot(ctx, "982_reach_side");
+            at(server, ctx, door.getX() + 0.5, door.getY() + 9, door.getZ() + 0.5, -90, 80);
+            shot(ctx, "982_reach_top");
+            at(server, ctx, door.getX() + 8.5, door.getY(), door.getZ() + 0.5, 90, -8);
+            shot(ctx, "982_reach_back");
+            for (int g = 1; g <= 2; g++) {
+                int gg = g;
+                server.computeOnServer(s -> {
+                    OosnaEntity e = Lattice.level(s).getEntitiesOfClass(OosnaEntity.class, new AABB(door).inflate(60)).get(0);
+                    e.testState(-1, 0);
+                    e.testGait(gg);
+                    return 0;
+                });
+                ctx.waitTicks(60);
+                at(server, ctx, door.getX() + 6.5, door.getY(), door.getZ() - 1.8, 0, -8);
+                shot(ctx, "982_gait" + g + "_side");
+                ctx.waitTicks(3);
+                shot(ctx, "982_gait" + g + "_side_b");
+            }
             // from the side and from behind, to see the tentacles
             server.computeOnServer(s -> {
                 OosnaEntity e = Lattice.level(s).getEntitiesOfClass(OosnaEntity.class, new AABB(door).inflate(60)).get(0);

@@ -28,6 +28,13 @@ public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, Oo
         s.twitch = e.twitchTicks() / 14f;
         s.flinch = e.flinchTicks() / 10f;
         s.seed = e.getId() * 31;
+        s.gait = e.gait();
+        s.stridePos = s.walkAnimationPos;
+        s.strideSpeed = Mth.clamp(s.walkAnimationSpeed, 0, 1);
+        if (s.gait > 0 && s.strideSpeed < 0.3f) {
+            s.strideSpeed = 1f;
+            s.stridePos = s.ageInTicks * (s.gait == 2 ? 0.9f : 0.5f);
+        }
         Entity w = e.watching() >= 0 ? e.level().getEntity(e.watching()) : null;
         s.watching = w != null;
         if (w != null) {

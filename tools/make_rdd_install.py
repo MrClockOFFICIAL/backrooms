@@ -514,9 +514,42 @@ def glitch_frames(px, frames, seed, rift=False):
     return out
 
 
-Image.fromarray(glitch_frames(64, 16, 21)).save(R + "textures/entity/rdd_window_glitch.png")
+def crack_frames(px, frames, seed, window=False):
+    """The alpha rift, grown to fill the portal: a jagged blue-white glowing crack down the middle, with a pale-blue halo and a few sparks."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((px * frames, px, 4), np.uint8)
+    ys = np.arange(px) / px
+    xs = (np.arange(px) / px)[None, :]
+    for f in range(frames):
+        t = f / frames
+        ph = rng.random(3) * 6.28
+        path = (0.5 + 0.07 * np.sin(ys * 7 + t * 6.28 + ph[0]) + 0.035 * np.sin(ys * 19 - t * 12.56 + ph[1])
+                + 0.012 * np.sin(ys * 51 + t * 18.8 + ph[2]) + (rng.random(px) - 0.5) * 0.012)
+        width = 0.012 + 0.016 * np.sin(ys * np.pi) ** 0.7                       # thin at the ends, thickest in the middle
+        d = np.abs(xs - path[:, None])
+        core = np.exp(-(d / width[:, None]) ** 2)
+        halo = np.exp(-(d / (width[:, None] * 5)) ** 2) * 0.75
+        wide = np.exp(-(d / 0.22) ** 2) * 0.28
+        flick = 0.88 + 0.12 * rng.random()
+        a = np.zeros((px, px, 4))
+        base = np.array([120, 150, 255.])
+        white = np.array([238, 248, 255.])
+        k = np.clip(core * 1.2, 0, 1)[..., None]
+        a[..., :3] = base + (white - base) * k
+        a[..., :3] *= (0.55 + 0.45 * np.clip(halo + core, 0, 1))[..., None]
+        alpha = np.clip(core * 255 + halo * 210 + wide * 120, 0, 255) * flick
+        sp = rng.random((px, px)) < 0.0015
+        sp &= (d < 0.14)
+        a[sp, :3] = white
+        alpha[sp] = 255
+        a[..., 3] = alpha * (1.0 if not window else 0.9)
+        out[f * px:(f + 1) * px] = np.clip(a, 0, 255).astype(np.uint8)
+    return out
+
+
+Image.fromarray(crack_frames(64, 16, 21, window=True)).save(R + "textures/entity/rdd_window_glitch.png")
 for name in ("rdd_rift_in", "rdd_rift_out"):
-    Image.fromarray(glitch_frames(128, 16, 7 if name.endswith("in") else 8, rift=True)).save(R + f"textures/block/{name}.png")
+    Image.fromarray(crack_frames(128, 16, 7 if name.endswith("in") else 8)).save(R + f"textures/block/{name}.png")
     w(R + f"textures/block/{name}.png.mcmeta", {"animation": {"frametime": 2, "interpolate": False}})
 
 # ----------------------------------------------------------------------------- the computer's words

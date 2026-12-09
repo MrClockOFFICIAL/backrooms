@@ -10,6 +10,7 @@ carry spoilers (🔒).
 - [ ] 🔒 Clock Dimension (first version done 9 Dec): decide in 1.1.01 or 1.2 what the clock guys do, what else is on the plane, whether the crack is one-use, thirst there, a way to see the dimension from outside, the real hum loop; hear all the new sounds; hand-play the chest, crack and way back.
 - [ ] 🔒 Oosna: hand-play the den and hear the sounds; add the two papers once the author gives the go-ahead and a place; ❓ dialogue on right-click; ❓ whether the door should open for anyone; ❓ whether to slim the Wallflower's limbs and head.
 - [ ] 🔒 Hand-play: Oosna vs Momo fight (does it look right, is 6 damage / 7-block range fair?), the loose Lattice sheets, `/backrooms locate oosna`; only simulated in gametests, sound unheard. ❓ should crawl holes built before the Landmarks record be scanned for?
+- [ ] 🔒 Hand-play Oosna's reach, walk and run (only seen in stills), and the new blue-crack RDD portal in a real ring; check the tentacle curl from above.
 - [ ] ❓ Where are the "holes in ceilings and walls by the exit of each zone" (Collective)? The author has not said; the stairwell shell checked clean.
 - [ ] Wallflower: real sounds (placeholders now), maybe a reveal tell; old one-block trees in built cells.
 - [ ] Hand-play the exit doors, trees, jumpscares, tab layout and the Wallflower.

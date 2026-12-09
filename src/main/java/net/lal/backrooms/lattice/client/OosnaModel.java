@@ -23,6 +23,8 @@ public class OosnaModel extends EntityModel<OosnaRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "oosna"), "main");
     public static final int SEGS = 10;
     private static final float SEG_LEN = 11f, TAPER = 0.95f;
+    /** How far each segment bends sideways (round the front of his body) when reaching. */
+    static final float CURL = 0.16f;
 
     private final ModelPart body, abdomen, chest, neck, head, armR, foreR, handR, stub;
     private final ModelPart[][] tent = new ModelPart[2][SEGS];
@@ -126,12 +128,34 @@ public class OosnaModel extends EntityModel<OosnaRenderState> {
             shin[i].xRot = 0.05f;
             foot[i].xRot = -0.02f;
         }
+        // walking and running: legs and arm swing, a forward lean and a bob; running is long, fast and bent
+        float mv = s.gait == 0 ? 0 : s.strideSpeed;
+        float run = s.gait == 2 ? mv : 0;
+        float ph = s.stridePos * (0.6662f + 0.35f * run);
+        if (mv > 0) {
+            for (int i = 0; i < 2; i++) {
+                float c = Mth.cos(ph + i * Mth.PI), sn = Mth.sin(ph + i * Mth.PI);
+                leg[i].xRot += c * (0.55f + 0.5f * run) * mv;
+                shin[i].xRot += Math.max(0, -sn) * (0.35f + 0.9f * run) * mv;
+                foot[i].xRot -= 0.1f * mv * c;
+            }
+            body.xRot += (0.06f + 0.38f * run) * mv;
+            abdomen.xRot += 0.1f * run;
+            neck.xRot -= 0.3f * run;
+            body.y += -Math.abs(Mth.sin(ph)) * (0.6f + 1.4f * run) * mv;
+            chest.yRot = Mth.cos(ph) * (0.12f + 0.2f * run) * mv;
+        }
         // the arm that is left: hanging, a little bent, the hand curled; the stub just twitches
         armR.xRot = 0.1f + 0.04f * Mth.sin(t * 0.04f);
         armR.zRot = 0.06f;
         foreR.xRot = -0.18f;
         handR.xRot = -0.25f;
         stub.xRot = 0.03f * Mth.sin(t * 0.07f + 1f);
+        if (mv > 0) {
+            armR.xRot += -Mth.cos(ph) * (0.5f + 0.5f * run) * mv - 0.5f * run;
+            foreR.xRot -= (0.2f + 1.1f * run) * mv;
+            stub.xRot += Mth.cos(ph) * 0.5f * mv;
+        }
         // the tentacles
         float r = s.reach;
         for (int i = 0; i < 2; i++) {
@@ -149,17 +173,21 @@ public class OosnaModel extends EntityModel<OosnaRenderState> {
                 float amp = 0.02f + 0.014f * k + 0.05f * s.flinch;
                 float wx = Mth.sin(t * 0.06f + k * 0.55f + i * 2.1f + s.seed) * amp;
                 float wz = Mth.sin(t * 0.045f + k * 0.42f + i * 1.3f + s.seed) * amp;
+                if (run > 0) {                                                  // streaming out behind him as he runs
+                    if (i == 0 && k == 0) restZ = Mth.lerp(run, restZ, 0.5f);
+                    restX += run * (k == 0 ? 0.75f : 0.1f);
+                }
                 float xr = restX + wx, zr = restZ + wz;
                 if (s.twitch > 0 && i == 0) xr += Mth.sin(s.twitch * 12f - k * 0.8f) * 0.35f * s.twitch * (0.3f + kf);
-                // reaching: swing out and turn to point at the player, then curl down and in so the tips stay short of the bars
+                // reaching: out to the side first, clear of his body, then curling round in front of him, kept above the floor
                 if (r > 0) {
+                    float side = i == 0 ? 1 : -1;                               // (the right tentacle's outward is +zRot; the left's, -zRot)
                     if (k == 0) {
-                        xr = Mth.lerp(r, xr, -1.2f - 0.15f * s.relPitch);
-                        zr = Mth.lerp(r, zr, 0f);
-                        p.yRot = r * (i == 0 ? s.relYaw : s.relYaw);
+                        xr = Mth.lerp(r, xr, 0.25f);
+                        zr = Mth.lerp(r, zr, side * 1.42f);
                     } else {
-                        xr = Mth.lerp(r, xr, 0.16f + 0.03f * k + wx);
-                        zr = Mth.lerp(r, zr, wz * 1.5f);
+                        xr = Mth.lerp(r, xr, CURL + 0.02f * s.relYaw * side + wx * 0.5f);
+                        zr = Mth.lerp(r, zr, -side * 0.035f + wz);
                     }
                 }
                 p.xRot = xr;

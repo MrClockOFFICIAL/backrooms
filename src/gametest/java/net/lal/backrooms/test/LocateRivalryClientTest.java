@@ -36,6 +36,7 @@ public class LocateRivalryClientTest implements FabricClientGameTest {
         net.lal.backrooms.client.MomoJumpscare.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
+        net.lal.backrooms.lattice.OosnaConfig.get().oosnaReleased = true;          // (so his chase goal exists)
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
@@ -122,7 +123,9 @@ public class LocateRivalryClientTest implements FabricClientGameTest {
                 m.begin(s.getPlayerList().getPlayers().get(0), net.lal.backrooms.momo.ai.MomoState.STALKING);
                 return m.getHealth();
             });
-            ctx.waitTicks(200);
+            ctx.waitTicks(30);
+            System.out.println("[rival] Oosna gait while Momo is near: " + server.computeOnServer(s -> Lattice.level(s).getEntitiesOfClass(OosnaEntity.class, new AABB(door).inflate(60)).getFirst().gait()));
+            ctx.waitTicks(170);
             int momos = server.computeOnServer(s -> Lattice.level(s).getEntitiesOfClass(MomoEntity.class, new AABB(door).inflate(60)).size());
             float hp2 = server.computeOnServer(s -> {
                 var l = Lattice.level(s).getEntitiesOfClass(MomoEntity.class, new AABB(door).inflate(60));
