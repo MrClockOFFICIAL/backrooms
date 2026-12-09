@@ -51,6 +51,8 @@ public final class ClockDimension {
         ClockAudio.init();
         ClockBlocks.init();
         ClockMen.init();
+        ClockRdd.init();
+        OosnaRaid.init();
         ServerTickEvents.END_SERVER_TICK.register(ClockDimension::tick);
     }
 
@@ -68,8 +70,29 @@ public final class ClockDimension {
         Long last = COOLDOWN.get(p.getUUID());
         if (last != null && now - last < 60) return;
         COOLDOWN.put(p.getUUID(), now);
-        if (from.dimension() == KEY) leave(p);
-        else enter(p, from, crack);
+        if (from.dimension() == KEY) {
+            BlockPos far = ClockRdd.exitFor(crack);                       // a crack of the Clock RDD: out at 25 times the distance
+            if (far != null) {
+                ServerLevel O = p.level().getServer().overworld();
+                O.getChunk(far.getX() >> 4, far.getZ() >> 4);
+                BlockPos spot = freeSpot(O, far);
+                COOLDOWN.put(p.getUUID(), O.getGameTime());
+                p.teleportTo(O, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, java.util.Set.of(), p.getYRot(), 0f, false);
+            } else leave(p);
+        } else {
+            BlockPos in = ClockRdd.entryFor(crack);                       // an overworld crack of an open Clock RDD: back to its front
+            if (in != null) {
+                ServerLevel L = level(p.level().getServer());
+                if (L != null) {
+                    L.getChunk(in.getX() >> 4, in.getZ() >> 4);
+                    COOLDOWN.put(p.getUUID(), L.getGameTime());
+                    ClockVisitors.onEnter(p, from);
+                    p.teleportTo(L, in.getX() + 0.5, in.getY(), in.getZ() + 0.5, java.util.Set.of(), p.getYRot(), 0f, false);
+                    return;
+                }
+            }
+            enter(p, from, crack);
+        }
     }
 
     public static void enter(ServerPlayer p, ServerLevel from, BlockPos crack) {

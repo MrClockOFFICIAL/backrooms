@@ -166,6 +166,23 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
             if (s.kneel) { leg.xRot = 0f; knee.xRot = 1.5f; arm.xRot = -0.5f; elbow.xRot = -1.0f; }
         }
         if (s.kneel) { disc.xRot = 0.35f; head.xRot = 0.35f; }                  // bowed
+        if (s.mode == 1 && !s.kneel && swing < 0.2f) {                          // at work: both hands busy, the head dipping to the task
+            for (int i = 0; i < 2; i++) {
+                ModelPart arm = i == 0 ? armL : armR, elbow = i == 0 ? elbowL : elbowR;
+                arm.xRot = -0.9f + 0.25f * Mth.sin(s.ageInTicks * 0.45f + i * 1.7f + s.seed);
+                elbow.xRot = -1.2f + 0.3f * Mth.sin(s.ageInTicks * 0.6f + i * 2.1f);
+            }
+            head.xRot = 0.15f + 0.05f * Mth.sin(s.ageInTicks * 0.3f + s.seed);
+        } else if (s.mode == 2) {                                               // panic: arms thrown up and flailing, the body jerking
+            for (int i = 0; i < 2; i++) {
+                ModelPart arm = i == 0 ? armL : armR, elbow = i == 0 ? elbowL : elbowR;
+                float sx = i == 0 ? 1 : -1;
+                arm.zRot = -2.5f * sx + 0.4f * Mth.sin(s.ageInTicks * 1.3f + i * 2f);
+                arm.xRot = 0.5f * Mth.sin(s.ageInTicks * 1.1f + i);
+                elbow.xRot = -0.6f + 0.5f * Mth.sin(s.ageInTicks * 1.7f + i * 3f);
+            }
+            disc.zRot += 0.18f * Mth.sin(s.ageInTicks * 1.5f);
+        }
         for (int k = 0; k < CORD; k++) {
             cord[k].visible = showCord;
             cord[k].zRot = 0.25f * Mth.sin(s.ageInTicks * 0.08f + k * 0.9f + s.seed) - 0.2f;

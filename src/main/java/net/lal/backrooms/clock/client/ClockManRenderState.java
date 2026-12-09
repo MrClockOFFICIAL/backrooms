@@ -7,4 +7,5 @@ public class ClockManRenderState extends LivingEntityRenderState {
     public int seed;
     public int hat;
     public boolean kneel;
+    public int mode;
 }

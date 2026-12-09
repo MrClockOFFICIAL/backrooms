@@ -26,6 +26,9 @@ public class ClockManEntity extends PathfinderMob {
 
     private static final EntityDataAccessor<Boolean> DATA_KNEEL = SynchedEntityData.defineId(ClockManEntity.class, EntityDataSerializers.BOOLEAN);
 
+    /** 0 idle/walking, 1 working, 2 panicking: the model draws the arms to match. */
+    private static final EntityDataAccessor<Integer> DATA_MODE = SynchedEntityData.defineId(ClockManEntity.class, EntityDataSerializers.INT);
+
     private static final EntityDataAccessor<Integer> DATA_JOB = SynchedEntityData.defineId(ClockManEntity.class, EntityDataSerializers.INT);
 
     /** Where this resident lives and works (null: unemployed / homeless), and how far their day is shifted from the town's (hours, -1 to 1). */
@@ -34,7 +37,7 @@ public class ClockManEntity extends PathfinderMob {
     public boolean patrols;
     /** Police: chasing a wanted player; everyone: panicking (tick it runs until), so the daily routine yields. */
     public boolean chasing, hasKey, tunnel;
-    public long panicUntil, worshipUntil;
+    public long panicUntil, worshipUntil, workUntil;
 
     public ClockManEntity(EntityType<? extends ClockManEntity> type, Level level) {
         super(type, level);
@@ -51,6 +54,7 @@ public class ClockManEntity extends PathfinderMob {
         super.defineSynchedData(b);
         b.define(DATA_KIND, -1);
         b.define(DATA_JOB, 0);
+        b.define(DATA_MODE, 0);
         b.define(DATA_KNEEL, false);
     }
 
@@ -90,7 +94,18 @@ public class ClockManEntity extends PathfinderMob {
     public void aiStep() {
         super.aiStep();
         if (!level().isClientSide() && tunnel && tickCount % 200 == 0 && level().getNearestPlayer(this, 100) == null) { discard(); return; }   // crews only exist near someone
+        if (!level().isClientSide()) {
+            long now = level().getGameTime();
+            int mode = panicUntil > now ? 2 : workUntil > now ? 1 : 0;
+            if (entityData.get(DATA_MODE) != mode) entityData.set(DATA_MODE, mode);
+            if (mode == 2 && tickCount % 22 == 0) playSound(ClockMen.TICK, 1.0f, 2.0f);                                  // a high, fast ticking: the scream
+            if (mode == 1 && tickCount % 40 == (getId() & 15)) playSound(ClockMen.TICK, 0.4f, 0.8f);
+        }
         if (!level().isClientSide() && kneeling() && level().getGameTime() >= worshipUntil) setKneeling(false);   // the worship ended
+    }
+
+    public int mode() {
+        return entityData.get(DATA_MODE);
     }
 
     public Occupation job() {
@@ -133,7 +148,11 @@ public class ClockManEntity extends PathfinderMob {
     @Override
     public void die(DamageSource source) {
         super.die(source);
-        if (level() instanceof ServerLevel L) ClockLaw.onDeath(L, this, source);
+        if (level() instanceof ServerLevel L) {
+            ClockLaw.onDeath(L, this, source);
+            int n = getRandom().nextInt(3);                                   // clock parts: nought to two, for the Clock RDD
+            if (n > 0) spawnAtLocation(L, new net.minecraft.world.item.ItemStack(ClockRdd.PART, n));
+        }
     }
 
     @Override

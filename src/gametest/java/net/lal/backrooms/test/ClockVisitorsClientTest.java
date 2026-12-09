@@ -82,8 +82,10 @@ public class ClockVisitorsClientTest implements FabricClientGameTest {
                 float hp = -1;
                 for (var e : L.getEntities(MomoEntities.MOMO, x -> true)) hp = e.getHealth();
                 boolean panic = false;
-                for (var e : L.getEntities(ClockMen.TYPE, x -> x.job() == Occupation.RESIDENT)) panic = e.panicUntil > L.getGameTime() - 100;
-                return "momoHealth=" + hp + " residentPanicked=" + panic;
+                int nres = 0; String where = "";
+                for (var e : L.getEntities(ClockMen.TYPE, x -> x.job() == Occupation.RESIDENT)) { nres++; panic |= e.panicUntil > L.getGameTime() - 100; where += e.blockPosition() + " pu=" + e.panicUntil + " now=" + L.getGameTime() + " "; }
+                for (var e : L.getEntities(MomoEntities.MOMO, x -> true)) where += "momo@" + e.blockPosition();
+                return "momoHealth=" + hp + " residentPanicked=" + panic + " residents=" + nres + " " + where;
             });
             System.out.println("VISIT momo " + m);
             check(m.contains("residentPanicked=true"), "civilians should flee Momo: " + m);

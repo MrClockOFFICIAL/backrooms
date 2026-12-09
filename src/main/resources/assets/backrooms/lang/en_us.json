@@ -1300,5 +1300,20 @@
  "block.backrooms.locker_locked": "The locker is locked.",
  "subtitles.backrooms.town.chime": "A chime",
  "subtitles.backrooms.town.bell_far": "A bell, far away",
- "subtitles.backrooms.town.murmur": "Murmuring"
+ "subtitles.backrooms.town.murmur": "Murmuring",
+ "block.backrooms.suburb_road_asphalt": "Asphalt",
+ "block.backrooms.suburb_road_sidewalk": "Sidewalk",
+ "block.backrooms.suburb_road_line": "Road Paint",
+ "block.backrooms.suburb_wall_stucco": "Stucco",
+ "block.backrooms.suburb_wall_brick": "Brick Wall",
+ "block.backrooms.suburb_wall_siding": "Lap Siding",
+ "entity.backrooms.suburb_car": "Car",
+ "block.backrooms.clock_ring": "Clockwork Ring",
+ "block.backrooms.clock_ring_core": "Clockwork Core",
+ "item.backrooms.clock_part": "Clock Part",
+ "block.backrooms.clock_ring.no_signal": "The ring only answers in the Clock Dimension.",
+ "block.backrooms.clock_ring.already": "A ring is already open here.",
+ "block.backrooms.clock_ring.incomplete": "The ring is not whole: fifteen Clockwork Rings round a Clockwork Core, five across and five high.",
+ "block.backrooms.clock_ring.no_computer": "Nothing answers. A research computer must stand within four blocks.",
+ "block.backrooms.clock_ring.no_power": "The ring is dark. A research generator within eight blocks needs 200 power."
 }

@@ -40,7 +40,7 @@ public class SuburbClientTest implements FabricClientGameTest {
                 long t = System.nanoTime();
                 for (int i = -3; i <= 3; i++) for (int j = -3; j <= 3; j++) Suburb.build(L, i, j);
                 System.out.println("SUBURB 49 cells in " + (System.nanoTime() - t) / 1000000 + " ms");
-                int[] k = new int[6];
+                int[] k = new int[7];
                 for (int i = -3; i <= 3; i++) for (int j = -3; j <= 3; j++) k[Suburb.kind(L.getSeed(), i, j)]++;
                 System.out.println("SUBURB kinds " + java.util.Arrays.toString(k));
                 return 0;

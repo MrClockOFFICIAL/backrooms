@@ -29,14 +29,14 @@ public final class Suburb {
     private Suburb() {}
 
     public static final int CELL = 64, GROUND = 63, RADIUS = 23;
-    private static final Block[] WALLS = {Blocks.CONCRETE.pick(DyeColor.WHITE), Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY), Blocks.SMOOTH_SANDSTONE, Blocks.BRICKS, Blocks.DYED_TERRACOTTA.pick(DyeColor.WHITE), Blocks.CONCRETE.pick(DyeColor.GRAY)};
+    private static final Block[] WALLS = {ClockBlocks.STUCCO, ClockBlocks.SIDING, Blocks.SMOOTH_SANDSTONE, ClockBlocks.BRICK, ClockBlocks.STUCCO, ClockBlocks.SIDING, ClockBlocks.BRICK};
     private static final Block[] ROOFS = {Blocks.DEEPSLATE_TILES, Blocks.BLACKSTONE, Blocks.STONE_BRICKS, Blocks.COBBLED_DEEPSLATE};
 
     public static int cellOf(double v) {
         return Math.floorDiv((int) Math.floor(v), CELL);
     }
 
-    /** 0 centre, 1 park, 2 houses, 3 estate, 4 base, 5 outside the town. */
+    /** 0 centre, 1 park, 2 houses, 3 estate, 4 base, 5 outside the town, 6 a cul-de-sac of small houses round a turning circle. */
     public static int kind(long seed, int i, int j) {
         int d = Math.max(Math.abs(i), Math.abs(j));
         if (d > RADIUS) return 5;
@@ -46,6 +46,7 @@ public final class Suburb {
         if (d >= 4 && roll < 6) return 3;
         if (d >= 6 && roll < 12) return 4;
         if (roll < 22) return 1;
+        if (d >= 3 && roll < 34) return 6;
         return 2;
     }
 
@@ -134,8 +135,8 @@ public final class Suburb {
                 int b = Math.min(Math.min(lx, CELL - 1 - lx), Math.min(lz, CELL - 1 - lz));
                 BlockState top;
                 if (kind == 5) top = ClockBlocks.SUBURB_GRASS.defaultBlockState();
-                else if (b <= 2) top = (b == 0 && ((lx + lz) / 3) % 2 == 0 && (lx == 0 || lz == 0 || lx == CELL - 1 || lz == CELL - 1)) ? Blocks.CONCRETE_POWDER.pick(DyeColor.YELLOW).defaultBlockState() : Blocks.CONCRETE_POWDER.pick(DyeColor.BLACK).defaultBlockState();
-                else if (b <= 4) top = Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY).defaultBlockState();
+                else if (b <= 2) top = (b == 0 && ((lx + lz) / 3) % 2 == 0 && (lx == 0 || lz == 0 || lx == CELL - 1 || lz == CELL - 1)) ? ClockBlocks.ROAD_LINE.defaultBlockState() : ClockBlocks.ASPHALT.defaultBlockState();
+                else if (b <= 4) top = ClockBlocks.SIDEWALK.defaultBlockState();
                 else top = kind == 0 ? Blocks.CONCRETE.pick(DyeColor.GRAY).defaultBlockState() : ClockBlocks.SUBURB_GRASS.defaultBlockState();
                 L.setBlock(new BlockPos(x0 + lx, GROUND, z0 + lz), top, 2);
                 for (int y = GROUND + 1; y < GROUND + 26; y++) if (!L.getBlockState(new BlockPos(x0 + lx, y, z0 + lz)).isAir()) L.setBlock(new BlockPos(x0 + lx, y, z0 + lz), Blocks.AIR.defaultBlockState(), 2);
@@ -148,6 +149,7 @@ public final class Suburb {
             case 1 -> park(L, x0, z0, r);
             case 3 -> { estate(L, x0, z0, r); Secret.estate(L, x0, z0); }
             case 4 -> { base(L, x0, z0, r); Secret.base(L, x0, z0); }
+            case 6 -> culdesac(L, x0, z0, r);
             default -> {
                 for (int a = 0; a < 2; a++)
                     for (int b = 0; b < 2; b++) lot(new Pad(L, x0 + 5 + a * 27, z0 + 5 + b * 27, 27, b == 0 ? (a == 0 ? 0 : 0) : 2), r, false);
@@ -172,6 +174,62 @@ public final class Suburb {
     private static void lamp(ServerLevel L, int x, int z) {
         for (int y = 1; y <= 6; y++) L.setBlock(new BlockPos(x, GROUND + y, z), ClockBlocks.LAMP_POLE.defaultBlockState(), 2);
         L.setBlock(new BlockPos(x, GROUND + 7, z), ClockBlocks.STREET_LAMP.defaultBlockState(), 2);
+    }
+
+
+    // ------------------------------------------------------------------ the cul-de-sac
+
+    /** A cul-de-sac cell: a stub road from the north edge into a round turning circle (a lawn island and a tree in the middle), seven small houses round it. */
+    private static void culdesac(ServerLevel L, int x0, int z0, Random r) {
+        final int C = 32;
+        for (int lx = 5; lx < CELL - 5; lx++)
+            for (int lz = 5; lz < CELL - 5; lz++) {
+                double d = Math.sqrt((lx - C + 0.5) * (lx - C + 0.5) + (lz - C + 0.5) * (lz - C + 0.5));
+                BlockState s = null;
+                if (d < 9) s = ClockBlocks.SUBURB_GRASS.defaultBlockState();
+                else if (d < 15) s = ClockBlocks.ASPHALT.defaultBlockState();
+                else if (d < 17) s = ClockBlocks.SIDEWALK.defaultBlockState();
+                if (lx >= 29 && lx <= 34 && lz < C - 14) s = (lx == 29 || lx == 34) ? ClockBlocks.SIDEWALK.defaultBlockState() : ClockBlocks.ASPHALT.defaultBlockState();    // the stub road
+                if (s != null) L.setBlock(new BlockPos(x0 + lx, GROUND, z0 + lz), s, 2);
+            }
+        Pad island = new Pad(L, x0 + C - 4, z0 + C - 4, 9, 0);
+        tree(island, 4, 4);
+        island.set(1, 1, 1, Blocks.FLOWERING_AZALEA);
+        island.set(7, 1, 7, Blocks.FLOWERING_AZALEA);
+        for (int k = 0; k < 8; k++) {
+            if (k == 6) continue;                                                       // the stub road comes in from the north
+            double a = k * Math.PI / 4;
+            int hx = (int) Math.round(C + Math.cos(a) * 23), hz = (int) Math.round(C + Math.sin(a) * 23);
+            int dx = hx - C, dz = hz - C;
+            int face = Math.abs(dz) >= Math.abs(dx) ? (dz > 0 ? 0 : 2) : (dx > 0 ? 3 : 1);     // the front looks at the circle
+            smallHouse(new Pad(L, x0 + hx - 6, z0 + hz - 6, 13, face), r);
+        }
+    }
+
+    /** A 13 x 13 pad: a small house with its door on the low-z side, a lawn in front, a full-glass window each side, a flat roof. */
+    private static void smallHouse(Pad p, Random r) {
+        Block wall = WALLS[r.nextInt(WALLS.length)];
+        p.box(5, 0, 0, 7, 0, 2, ClockBlocks.SIDEWALK);                                  // the path
+        p.box(1, 0, 2, 11, 0, 11, Blocks.SMOOTH_STONE);
+        p.shell(1, 1, 2, 11, 4, 11, wall);
+        p.box(2, 1, 3, 10, 1, 10, Blocks.OAK_PLANKS);
+        p.box(1, 5, 2, 11, 5, 11, Blocks.SMOOTH_STONE_SLAB);
+        p.shell(1, 6, 2, 11, 6, 11, Blocks.STONE_BRICK_WALL);
+        p.box(3, 2, 2, 4, 3, 2, Blocks.GLASS); p.box(8, 2, 2, 9, 3, 2, Blocks.GLASS);       // front windows, full glass
+        p.box(1, 2, 5, 1, 3, 6, Blocks.GLASS); p.box(11, 2, 5, 11, 3, 6, Blocks.GLASS);
+        p.box(5, 2, 11, 6, 3, 11, Blocks.GLASS);
+        p.set(6, 1, 2, Blocks.AIR); p.set(6, 2, 2, Blocks.AIR);
+        p.door(6, 1, 2, Blocks.SPRUCE_DOOR, Direction.NORTH);
+        p.frame(6, 2);
+        p.set(7, 3, 1, Blocks.LANTERN);
+        p.box(8, 2, 9, 10, 2, 10, Blocks.WOOL.pick(DyeColor.RED));                      // a bed
+        p.set(2, 2, 9, Blocks.CRAFTING_TABLE); p.set(2, 2, 8, Blocks.CHEST); p.set(3, 2, 9, Blocks.BOOKSHELF);
+        p.box(4, 2, 5, 6, 2, 6, Blocks.CARPET.pick(DyeColor.LIGHT_GRAY));
+        point(p, "home", 6, 5);
+        BlockPos c1 = p.pos(2, 1, 3), c2 = p.pos(10, 5, 10);                             // the house's walls, for break-in checks
+        SuburbData.get(p.L).addPoint("hbox:" + Math.max(c1.getX(), c2.getX()) + ":" + Math.max(c1.getY(), c2.getY()) + ":" + Math.max(c1.getZ(), c2.getZ()),
+                new BlockPos(Math.min(c1.getX(), c2.getX()), Math.min(c1.getY(), c2.getY()), Math.min(c1.getZ(), c2.getZ())));
+        tree(p, 1 + r.nextInt(2) * 10, 0);
     }
 
     // ------------------------------------------------------------------ lots and houses

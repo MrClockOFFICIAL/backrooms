@@ -102,7 +102,7 @@ public final class ClockAnomalies {
         int[][] offs = {{2, 0}, {-2, 0}, {0, 2}, {0, -2}, {3, 0}, {-3, 0}, {0, 3}, {0, -3}};
         int[] o = offs[L.getRandom().nextInt(offs.length)];
         int ni = ci + o[0], nj = cj + o[1];
-        if (!d.has(ni, nj) || Suburb.kind(L.getSeed(), ni, nj) > 3) return;
+        if (!d.has(ni, nj) || (Suburb.kind(L.getSeed(), ni, nj) == 4 || Suburb.kind(L.getSeed(), ni, nj) == 5)) return;
         forced = -1;
         next.put(p.getUUID(), now + COOLDOWN);
         p.teleportTo(L, p.getX() + o[0] * Suburb.CELL, p.getY(), p.getZ() + o[1] * Suburb.CELL, java.util.Set.of(), p.getYRot(), p.getXRot(), false);

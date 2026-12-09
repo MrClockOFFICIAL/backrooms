@@ -207,8 +207,135 @@ w(R + "models/block/tunnel_tray_x.json", tm)
 w(R + "blockstates/tunnel_tray.json", {"variants": {"axis=z": {"model": "backrooms:block/tunnel_tray_z"}, "axis=x": {"model": "backrooms:block/tunnel_tray_x", "y": 90}}})
 w(R + "items/tunnel_tray.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/tunnel_tray_z"}})
 lang["block.backrooms.tunnel_tray"] = "Cable Tray"
+
+# ---- the "photo" set (Beta 1.1 final stage): 32 x 32 procedural surfaces with layered noise, wear, grime and cracks. They are drawn by code,
+# not photographed. Asphalt, sidewalk slabs, worn yellow road paint, stucco, red brick and lap siding; the lawn and foliage are redone to match.
+rng2 = np.random.default_rng(2610)
+N = 32
+
+
+def fbm(n=N, octs=(4, 8, 16, 32), amp=1.0):
+    out = np.zeros((n, n), np.float32)
+    for k, o in enumerate(octs):
+        g = rng2.normal(0, 1, (o + 1, o + 1)).astype(np.float32)
+        im = Image.fromarray(g, "F").resize((n, n), Image.BICUBIC)
+        out += np.asarray(im) * (amp / (k + 1.5))
+    return out
+
+
+def rgb(base, n=N):
+    a = np.zeros((n, n, 3), np.float32)
+    a[:] = base
+    return a
+
+
+def crack(a, col, length=60):
+    x, y = rng2.integers(4, N - 4, 2)
+    dx, dy = rng2.choice([-1, 1]), rng2.choice([-1, 0, 1])
+    for _ in range(length):
+        a[y % N, x % N] = col
+        if rng2.random() < 0.5: x += dx
+        if rng2.random() < 0.5: y += dy
+        if rng2.random() < 0.15: dy = rng2.choice([-1, 0, 1])
+
+
+def asphalt():
+    a = rgb((54, 56, 60)) + fbm(amp=7)[..., None] + rng2.normal(0, 5, (N, N, 1))
+    for _ in range(70):                                              # aggregate stones
+        x, y = rng2.integers(0, N, 2)
+        a[y, x] = rng2.choice([86, 98, 40, 34]) + rng2.normal(0, 4, 3)
+    for _ in range(2): crack(a, (24, 24, 26), 26)
+    return a
+
+
+def sidewalk():
+    a = rgb((172, 170, 163)) + fbm(amp=5)[..., None] + rng2.normal(0, 2.5, (N, N, 1))
+    a[:, 0] -= 26; a[0, :] -= 26; a[:, 1] -= 8; a[1, :] -= 8          # slab joints
+    a[:, N // 2] -= 10 * (rng2.random(N) < 0.4)[:, None]
+    for _ in range(40):
+        x, y = rng2.integers(0, N, 2)
+        a[y, x] -= rng2.integers(10, 38)
+    crack(a, (110, 108, 102), 14)
+    return a
+
+
+def road_line():
+    a = asphalt()
+    wear = (fbm(amp=1.0) + rng2.normal(0, 0.5, (N, N))) > -0.6          # worn paint: broken in patches
+    paint = rgb((216, 172, 34)) + rng2.normal(0, 6, (N, N, 1))
+    a = np.where(wear[..., None], 0.18 * a + 0.82 * paint, a)
+    return a
+
+
+def stucco():
+    a = rgb((226, 220, 206)) + fbm(octs=(8, 16, 32), amp=4)[..., None] + rng2.normal(0, 3, (N, N, 1))
+    for x in range(N):                                               # rain streaks down from the top
+        if rng2.random() < 0.22: a[: int(rng2.integers(6, 22)), x] -= rng2.integers(5, 14)
+    return a
+
+
+def brick():
+    a = rgb((176, 168, 156))                                         # mortar
+    for row in range(N // 8):
+        off = 8 if row % 2 else 0
+        for bx in range(-1, 3):
+            x0, y0 = bx * 16 + off, row * 8
+            c = np.array((150, 66, 48)) + rng2.normal(0, 9, 3) + np.array((rng2.normal(0, 10),) * 3) * np.array((1, 0.5, 0.4))
+            for y in range(y0 + 1, y0 + 7):
+                for x in range(x0 + 1, x0 + 15):
+                    if 0 <= x < N and 0 <= y < N: a[y, x] = c + rng2.normal(0, 4, 3)
+    a += fbm(amp=3)[..., None]
+    return a
+
+
+def siding():
+    a = rgb((150, 160, 168))
+    for y in range(N):
+        t = (y % 8) / 7.0
+        a[y] += 14 - 34 * t * t                                      # each board lit at its top edge, shadowed under the lap
+        if y % 8 == 7: a[y] -= 30
+    a += rng2.normal(0, 2.5, (N, N, 1)) + fbm(octs=(2, 4), amp=3)[..., None]
+    for x in range(N):
+        if rng2.random() < 0.3: a[:, x] -= 3
+    return a
+
+
+def lawn_top():
+    a = rgb((70, 130, 44)) + fbm(octs=(4, 8, 16), amp=7)[..., None] * np.array([0.6, 1.0, 0.5]) + rng2.normal(0, 6, (N, N, 1)) * np.array([0.6, 1.0, 0.5])
+    for _ in range(140):
+        x, y = rng2.integers(0, N, 2)
+        a[y, x] = (118, 176, 64) if rng2.random() < 0.5 else (44, 96, 32)
+    for _ in range(6):                                               # clover and a dry blade or two
+        x, y = rng2.integers(0, N, 2)
+        a[y, x] = (160, 150, 70)
+    return a
+
+
+def lawn_side(top):
+    d = rgb((112, 82, 56)) + fbm(octs=(8, 16), amp=5)[..., None] + rng2.normal(0, 6, (N, N, 1))
+    for x in range(N):
+        h = 5 + int(rng2.integers(0, 5))
+        for y in range(h): d[y, x] = top[(y + x) % N, x]
+    return d
+
+
+def foliage_tex():
+    a = rgb((48, 108, 38)) + fbm(octs=(4, 8, 16, 32), amp=8)[..., None] * np.array([0.7, 1.0, 0.6])
+    for _ in range(220):
+        x, y = rng2.integers(0, N, 2)
+        a[y, x] = (86, 150, 52) if rng2.random() < 0.5 else (28, 70, 26)
+    return a
+
+
+tex("road_asphalt", asphalt()); tex("road_sidewalk", sidewalk()); tex("road_line", road_line())
+tex("wall_stucco", stucco()); tex("wall_brick", brick()); tex("wall_siding", siding())
+lt = lawn_top(); tex("suburb_grass_top", lt); tex("suburb_grass_side", lawn_side(lt)); tex("suburb_foliage", foliage_tex())
+for n, t in (("road_asphalt", "Asphalt"), ("road_sidewalk", "Sidewalk"), ("road_line", "Road Paint"), ("wall_stucco", "Stucco"), ("wall_brick", "Brick Wall"), ("wall_siding", "Lap Siding")):
+    standard("suburb_" + n, t, {"parent": "minecraft:block/cube_all", "textures": {"all": f"backrooms:block/{n}"}})
+
 w(R + "models/item/base_key.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:block/tripwire_hook"}})
 w(R + "items/base_key.json", {"model": {"type": "minecraft:model", "model": "backrooms:item/base_key"}})
 lang["item.backrooms.base_key"] = "Base Locker Key"
 lang["block.backrooms.locker_locked"] = "The locker is locked."
+lang["entity.backrooms.suburb_car"] = "Car"
 json.dump(lang, open(R + "lang/en_us.json", "w"), indent=1)

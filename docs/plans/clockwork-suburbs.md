@@ -40,6 +40,7 @@ underground car park, a dark hallway of glowing clocks.
 * Names/colours of the 9+ hats; whether fire/medical NPCs ever respond to anything real.
 
 ## Built
+* 9 Dec (later): visible work, panic, cars, cul-de-sacs, photo-style blocks, fuller military tunnels, and the Clock RDD with Oosna's overworld raid and containment (see CHANGELOG). Clock RDD decisions [ANSWER 9 Dec]: brass ring; needs computer and generator; cheap scrap/clock-part recipe; sealed room of obsidian, crying obsidian, bedrock, reinforced deepslate, alloy.
 * Stage 1 (9 Dec): occupations, hats over the propeller (see CHANGELOG). Not hand-played; stills only. Still to build: town generator, interiors, estate, tunnels, schedules/AI, police/military, anomalies, audio.
 * Stage 2 (9 Dec): `Suburb` town builder, custom green grass/foliage/lamps (see CHANGELOG). Surrender = crouch and stand still [ANSWER 9 Dec]; roads: grid downtown, curving suburbs (suburbs are still a grid so far); population about 5000.
 * Stages 3-9 (9 Dec): tunnels, residents and schedules, law (police, soldiers, locker key, break-ins), civic buildings with first floors, dusk lamps and night-locked doors, Oosna/Momo visits (kneeling worshippers), anomalies, audio, tunnel crews and hiding rooms, the military bunker and the Estate's hidden shed. See CHANGELOG. Still open: photo-realistic blocks, curving streets, visible work, vehicles, panic visuals; [DEFAULT] numbers unapproved.

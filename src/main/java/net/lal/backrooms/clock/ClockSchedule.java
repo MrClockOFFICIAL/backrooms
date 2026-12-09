@@ -34,6 +34,7 @@ public final class ClockSchedule {
 
     public static void tick(ServerLevel L) {
         if (L.getGameTime() % 100 == 51) tunnelCrew(L, SuburbData.get(L));
+        if (L.getGameTime() % 60 == 7) traffic(L);
         if (L.getGameTime() % 30 != 0) return;
         SuburbData data = SuburbData.get(L);
         for (ServerPlayer p : L.players()) {
@@ -52,6 +53,30 @@ public final class ClockSchedule {
         }
     }
 
+    /** Cars: up to six near each player, put on a road lane 36 to 70 blocks off (a fifth of them police cars). */
+    private static void traffic(ServerLevel L) {
+        SuburbData data = SuburbData.get(L);
+        for (ServerPlayer p : L.players()) {
+            if (p.isSpectator() || p.getY() < Suburb.GROUND - 4) continue;
+            BlockPos at = p.blockPosition();
+            if (L.getEntitiesOfClass(CarEntity.class, new AABB(at).inflate(130, 20, 130)).size() >= 6) continue;
+            Random r = new Random(L.getGameTime() * 13 + p.getId());
+            int axis = r.nextInt(2), dir = r.nextBoolean() ? 1 : -1;
+            double ang = r.nextDouble() * Math.PI * 2, dist = 36 + r.nextDouble() * 34;
+            double wx = p.getX() + Math.cos(ang) * dist, wz = p.getZ() + Math.sin(ang) * dist;
+            int line = Math.round((float) ((axis == 1 ? wx : wz) / Suburb.CELL));                 // the nearest road of that direction
+            double along = axis == 1 ? wz : wx;
+            if (Math.abs(line) > Suburb.RADIUS || Math.abs(along) > (Suburb.RADIUS + 1) * Suburb.CELL) continue;
+            int ci = Suburb.cellOf(axis == 1 ? line * Suburb.CELL : along), cj = Suburb.cellOf(axis == 1 ? along : line * Suburb.CELL);
+            if (!data.has(ci, cj)) continue;
+            CarEntity c = ClockMen.CAR.create(L, EntitySpawnReason.NATURAL);
+            if (c == null) continue;
+            c.place(axis, dir, line, along, r.nextInt(5) == 0 ? 4 : r.nextInt(4));
+            if (!L.getEntitiesOfClass(CarEntity.class, c.getBoundingBox().inflate(6)).isEmpty() || L.getBlockState(c.blockPosition().below()).isAir()) continue;
+            L.addFreshEntity(c);
+        }
+    }
+
     /** Maintenance crews (hard hats) and security guards in the utility tunnels, only near a player who is down there. */
     private static void tunnelCrew(ServerLevel L, SuburbData data) {
         for (ServerPlayer p : L.players()) {
@@ -59,15 +84,18 @@ public final class ClockSchedule {
             BlockPos at = p.blockPosition();
             if (L.getEntitiesOfClass(ClockManEntity.class, new AABB(at).inflate(60, 12, 60), x -> x.tunnel).size() >= 3) continue;
             List<SuburbData.Point> pts = data.near("tunnelpt", at, 70);
-            if (pts.isEmpty()) continue;
+            List<SuburbData.Point> mil = data.near("milpt", at, 40);
+            if (pts.isEmpty() && mil.isEmpty()) continue;
             Random r = new Random(L.getGameTime() * 17 + p.getId());
-            SuburbData.Point pt = pts.get(r.nextInt(pts.size()));
-            if (pt.pos().distSqr(at) < 18 * 18) continue;
+            boolean soldier = !mil.isEmpty() && (pts.isEmpty() || r.nextInt(3) > 0);          // the military tunnels are held by soldiers
+            SuburbData.Point pt = soldier ? mil.get(r.nextInt(mil.size())) : pts.get(r.nextInt(pts.size()));
+            if (pt.pos().distSqr(at) < (soldier ? 5 : 18) * (soldier ? 5 : 18)) continue;
+            if (soldier && !L.getEntitiesOfClass(ClockManEntity.class, new AABB(pt.pos()).inflate(8), x -> x.tunnel).isEmpty()) continue;
             ClockManEntity e = ClockMen.TYPE.create(L, EntitySpawnReason.NATURAL);
             if (e == null) continue;
             e.tunnel = true;
             e.setKind(r.nextInt(3));
-            e.setJob(r.nextInt(3) == 0 ? Occupation.SECURITY : new Occupation[]{Occupation.ELECTRICIAN, Occupation.PLUMBER, Occupation.TECHNICIAN}[r.nextInt(3)]);
+            e.setJob(soldier ? Occupation.SOLDIER : r.nextInt(3) == 0 ? Occupation.SECURITY : new Occupation[]{Occupation.ELECTRICIAN, Occupation.PLUMBER, Occupation.TECHNICIAN}[r.nextInt(3)]);
             e.setPos(pt.pos().getX() + 0.5, pt.pos().getY(), pt.pos().getZ() + 0.5);
             L.addFreshEntity(e);
         }
@@ -161,7 +189,13 @@ public final class ClockSchedule {
                 lastPos = e.position();
                 if (stuck >= 6 && L.getNearestPlayer(e, 24) == null) { e.teleportTo(dest.getX() + 0.5, dest.getY(), dest.getZ() + 0.5); stuck = 0; }
             } else if (linger || h >= 20.5f || h < 6.5f) {
-                e.getNavigation().stop();
+                if (linger && !e.patrols) {                                      // at their post: busy, and shuffling about the room now and then
+                    e.workUntil = L.getGameTime() + 80;
+                    if (e.getRandom().nextInt(3) == 0) {
+                        BlockPos s = dest.offset(e.getRandom().nextInt(7) - 3, 0, e.getRandom().nextInt(7) - 3);
+                        e.getNavigation().moveTo(s.getX() + 0.5, s.getY(), s.getZ() + 0.5, 0.45);
+                    } else e.getNavigation().stop();
+                } else e.getNavigation().stop();
             }
         }
     }

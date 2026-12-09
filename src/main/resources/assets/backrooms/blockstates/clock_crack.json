@@ -1,6 +1,63 @@
 {
  "variants": {
-  "": {
+  "axis=x,tile=0": {
+   "model": "backrooms:block/clock_crack_x0"
+  },
+  "axis=x,tile=1": {
+   "model": "backrooms:block/clock_crack_x1"
+  },
+  "axis=x,tile=2": {
+   "model": "backrooms:block/clock_crack_x2"
+  },
+  "axis=x,tile=3": {
+   "model": "backrooms:block/clock_crack_x3"
+  },
+  "axis=x,tile=4": {
+   "model": "backrooms:block/clock_crack_x4"
+  },
+  "axis=x,tile=5": {
+   "model": "backrooms:block/clock_crack_x5"
+  },
+  "axis=x,tile=6": {
+   "model": "backrooms:block/clock_crack_x6"
+  },
+  "axis=x,tile=7": {
+   "model": "backrooms:block/clock_crack_x7"
+  },
+  "axis=x,tile=8": {
+   "model": "backrooms:block/clock_crack_x8"
+  },
+  "axis=x,tile=9": {
+   "model": "backrooms:block/clock_crack"
+  },
+  "axis=z,tile=0": {
+   "model": "backrooms:block/clock_crack_z0"
+  },
+  "axis=z,tile=1": {
+   "model": "backrooms:block/clock_crack_z1"
+  },
+  "axis=z,tile=2": {
+   "model": "backrooms:block/clock_crack_z2"
+  },
+  "axis=z,tile=3": {
+   "model": "backrooms:block/clock_crack_z3"
+  },
+  "axis=z,tile=4": {
+   "model": "backrooms:block/clock_crack_z4"
+  },
+  "axis=z,tile=5": {
+   "model": "backrooms:block/clock_crack_z5"
+  },
+  "axis=z,tile=6": {
+   "model": "backrooms:block/clock_crack_z6"
+  },
+  "axis=z,tile=7": {
+   "model": "backrooms:block/clock_crack_z7"
+  },
+  "axis=z,tile=8": {
+   "model": "backrooms:block/clock_crack_z8"
+  },
+  "axis=z,tile=9": {
    "model": "backrooms:block/clock_crack"
   }
  }

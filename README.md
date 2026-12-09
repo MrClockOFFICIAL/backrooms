@@ -1316,6 +1316,12 @@ Inside his den, in a chest outside the cage, is a block called **Shielded Anomal
 it and it opens a crack you can walk into: **the Clock Dimension**, which is no longer a flat plane but **the Clockwork Suburbs**.
 A crack there leads back to where you came from.
 
+**A Clockwork Ring** (brass, built from scrap alloy and clock parts that clock guys drop) is a second way in and out: build the ring
+five blocks wide, put the core in its top, keep a research computer and a charged generator within eight blocks, and use the core.
+Its crack is one big picture across the whole opening, and it opens a crack 25 times as far away on the surface of the overworld.
+What lives in the suburbs can come through it. To keep something in, shut the ring inside a sealed room of obsidian, crying
+obsidian, bedrock, reinforced deepslate and alloy blocks.
+
 ### The Clockwork Suburbs
 
 A whole American town of **clock guys**: round, thin-legged figures with a bar on a stem, going about their lives. About 23
@@ -1340,6 +1346,9 @@ doors at night. The day is 40 minutes long and the town chimes the hour from the
   **security guards** walk it. Guards chase you if they see you; crouch in a hiding room and they lose you. Manholes lead up to
   the street. Two ways are hidden: under every military base, a **bunker** behind a locked iron door (the key opens it), and in the
   Estate, a **garden shed** with a carpet over a hatch that goes down to the tunnels.
+- **Work, panic and cars.** Residents really work: cooks stir, cashiers ring up, builders hammer, and so on, with sounds. When something
+  frightens them they throw their arms up, scream and run for home. **Cars** drive the town's roads in lanes and stop for anyone in
+  the way. Some streets end in **cul-de-sacs**, and the roads, sidewalks, stucco, brick and siding are now photo-style blocks.
 - **Wrongness.** Now and then, rarely, something is off: every light in every house comes on at once, the streetlights burn in the
   daytime, bells ring far away where there is no bell, houses change colour while you aren't looking, and a road leads
   somewhere it should not.

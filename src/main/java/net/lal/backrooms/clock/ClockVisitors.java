@@ -30,6 +30,11 @@ public final class ClockVisitors {
 
     private ClockVisitors() {}
 
+    /** Oosna went on to the overworld: he is no longer a visitor to send back. */
+    static void forget(UUID id) {
+        visitors.remove(id);
+    }
+
     /** The player stepped through a crack into the suburbs: whatever was hunting them follows. */
     public static void onEnter(ServerPlayer p, ServerLevel from) {
         long now = from.getGameTime();
@@ -103,10 +108,7 @@ public final class ClockVisitors {
             c.worshipUntil = 0;
             c.setKneeling(false);
             c.panicUntil = now + 100;
-            Vec3 away = c.position().subtract(m.position()).multiply(1, 0, 1);
-            if (away.lengthSqr() < 0.01) away = new Vec3(1, 0, 0);
-            Vec3 t = c.position().add(away.normalize().scale(18));
-            c.getNavigation().moveTo(t.x, t.y, t.z, 1.4);
+            ClockLaw.runFrom(L, c, m.position(), 1.4);
             if (c.distanceTo(m) < 2.5 && c.isAlive()) c.hurtServer(L, L.damageSources().mobAttack(m), 1000f);   // [ANSWER 9 Dec] Momo kills the residents who get close
         }
     }

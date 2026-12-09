@@ -139,9 +139,16 @@ public final class OosnaBrain {
 
     private static void out(OosnaEntity o, ServerLevel L, long seed) {
         o.setNoGravity(false);
-        boolean clock = L.dimension() == net.lal.backrooms.clock.ClockDimension.KEY;                     // a visitor in the Clockwork Suburbs: no den to stay near
+        boolean clock = o.rampage || L.dimension() == net.lal.backrooms.clock.ClockDimension.KEY;                     // a visitor in the Clockwork Suburbs: no den to stay near
         Vec3 home = clock ? o.position() : OosnaDen.at(seed, 22, 12, 6);
         if (o.grabCool > 0) o.grabCool--;
+        if (o.ringTicks > 0 && o.ringTarget != null && o.grabbed == null) {                  // the Clock RDD is open: he makes for it
+            o.ringTicks--;
+            o.setGait(2);
+            o.setRetract(0);
+            walkTo(o, o.ringTarget, RUN);
+            return;
+        }
         Entity held = o.grabbed;
         if (held != null) {
             hold(o, L, held);
@@ -157,6 +164,16 @@ public final class OosnaBrain {
             else o.getNavigation().stop();
             if (d <= GRAB_RANGE) seize(o, t);
             return;
+        }
+        if (o.rampage && t == null) {                                                    // raising hell: any player in range is the next one
+            Player far = L.getNearestPlayer(o, 160);
+            if (far != null && !far.isCreative() && !far.isSpectator()) {
+                o.setGait(2);
+                o.setRetract(0);
+                o.getNavigation().moveTo(far, RUN);
+                o.getLookControl().setLookAt(far, 40f, 40f);
+                return;
+            }
         }
         // nothing to hunt: wander the roof, crawling with his tentacles drawn in, or walking with them out
         if (o.wanderTicks-- <= 0) {

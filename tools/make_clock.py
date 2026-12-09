@@ -86,6 +86,45 @@ for sx, sy, ex, ey in ((13, 9, 3, 6), (18, 20, 28, 24), (14, 24, 6, 29), (18, 6,
     dr.line([sx, sy, (sx + ex) / 2 + rng.integers(-2, 3), (sy + ey) / 2, ex, ey], fill=(214, 204, 244, 255), width=1)
 block("clock_crack", "Clock Crack", im)
 
+# The ring's crack is ONE picture across its 3 x 3 opening (not the single block's picture repeated): a 96 x 96 master is cut into nine
+# 32 x 32 tiles crack_t0..t8 (row-major, t0 top-left). Each tile is a thin pane (two faces, like the nether portal), 18 variants by axis.
+M, T = 96, 32
+r2 = np.random.default_rng(1210)
+big = Image.new("RGBA", (M, M), (0, 0, 0, 0))
+bd = ImageDraw.Draw(big)
+pl, pr = [], []
+for i in range(M):
+    t = i / (M - 1)
+    half = 3 + 27 * np.sin(np.pi * t) ** 0.8
+    c = 47.5 + 6 * np.sin(t * 8.5) + 3 * np.sin(t * 23) + (r2.random() - 0.5) * 2.5
+    pl.append((c - half - r2.random() * 3.5, i))
+    pr.append((c + half + r2.random() * 3.5, i))
+poly = pl + pr[::-1]
+bd.polygon(poly, fill=(232, 222, 255, 255))
+bd.polygon([(x + (3.2 if k < M else -3.2), y) for k, (x, y) in enumerate(poly)], fill=(6, 6, 10, 255))
+for sx, sy, ex, ey in ((40, 28, 6, 18), (56, 62, 90, 72), (42, 74, 14, 90), (54, 20, 88, 8), (38, 50, 4, 54), (58, 44, 92, 40)):   # hairline branches
+    mx, my = (sx + ex) / 2 + r2.integers(-5, 6), (sy + ey) / 2 + r2.integers(-3, 4)
+    bd.line([sx, sy, mx, my, ex, ey], fill=(214, 204, 244, 255), width=2)
+for k in range(9):
+    c, r = k % 3, k // 3
+    big.crop((c * T, r * T, c * T + T, r * T + T)).save(R + f"textures/block/clock_crack_t{k}.png")
+bs = {}
+for ax in ("x", "z"):
+    for k in range(9):
+        c, r = k % 3, k // 3
+        full, flip = [0, 0, 16, 16], [16, 0, 0, 16]
+        if ax == "x":
+            faces = {"north": {"uv": flip, "texture": "#t"}, "south": {"uv": full, "texture": "#t"}}
+            rng_ = ([0, 0, 6], [16, 16, 10])
+        else:
+            faces = {"east": {"uv": flip, "texture": "#t"}, "west": {"uv": full, "texture": "#t"}}
+            rng_ = ([6, 0, 0], [10, 16, 16])
+        w(R + f"models/block/clock_crack_{ax}{k}.json", {"textures": {"t": f"backrooms:block/clock_crack_t{k}", "particle": "backrooms:block/clock_crack"},
+                                                         "elements": [{"from": rng_[0], "to": rng_[1], "faces": faces}]})
+        bs[f"axis={ax},tile={k}"] = {"model": f"backrooms:block/clock_crack_{ax}{k}"}
+    bs[f"axis={ax},tile=9"] = {"model": "backrooms:block/clock_crack"}
+w(R + "blockstates/clock_crack.json", {"variants": bs})
+
 # ---------------------------------------------------------------- the clock guy (from the author's pencil sketch: front and back, three of them)
 # A round body (an outline circle with a handwritten L on the front; the back shaded in with pencil hatching) on two long thin legs that
 # end in a short foot pointing outwards, two thin arms from the sides of the circle, and above it a short bar on a stem. The disc is

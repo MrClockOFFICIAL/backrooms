@@ -82,5 +82,5 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 
 - [ ] Wallflower: decide whether to slim limbs and head further (asked, unanswered).
 
-- [ ] **The Clockwork Suburbs** (Beta 1.1; plan and decisions in `docs/plans/clockwork-suburbs.md`; stages 1-9 built, see CHANGELOG): left to do: photo-realistic blocks, curving cul-de-sacs, visible work at buildings, vehicles, a fuller military tunnel network, panic visuals, tuning of [DEFAULT] numbers, hand-playing it.
+- [ ] **The Clockwork Suburbs** (Beta 1.1; plan and decisions in `docs/plans/clockwork-suburbs.md`; stages 1-9 built, see CHANGELOG): visible work, panic visuals, cars, a fuller military network, cul-de-sacs (square, not curving), photo-style blocks (procedural) and the Clock RDD / Oosna overworld raid / containment are built (9 Dec, see CHANGELOG). Left to do: tuning of [DEFAULT] numbers, hand-playing it, a real end-to-end sealed-room containment test, true curving cul-de-sacs, cars off the grid, keeping Clock RDD state across restarts, rebuilding old cells with the new blocks, CLAUDE.md §6 (are Lattice/Oosna/clock guys secret?).
 

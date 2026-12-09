@@ -87,11 +87,25 @@ public final class ClockLaw {
         for (ClockManEntity o : L.getEntitiesOfClass(ClockManEntity.class, victim.getBoundingBox().inflate(24))) {
             if (o == victim || o.job().law()) continue;
             o.panicUntil = L.getGameTime() + ticks;
-            Vec3 away = o.position().subtract(victim.position()).multiply(1, 0, 1);
-            if (away.lengthSqr() < 0.01) away = new Vec3(1, 0, 0);
-            Vec3 t = o.position().add(away.normalize().scale(16));
-            o.getNavigation().moveTo(t.x, t.y, t.z, 1.3);
+            runFrom(L, o, victim.position(), 1.3);
         }
+    }
+
+    /** Panic: run for the nearest home that is not towards the threat (the front door is opened by the walker), or just away from it. */
+    static void runFrom(ServerLevel L, ClockManEntity c, Vec3 threat, double speed) {
+        Vec3 away = c.position().subtract(threat).multiply(1, 0, 1);
+        if (away.lengthSqr() < 0.01) away = new Vec3(1, 0, 0);
+        Vec3 dir = away.normalize();
+        SuburbData.Point best = null;
+        double bd = Double.MAX_VALUE;
+        for (SuburbData.Point h : SuburbData.get(L).near("home", c.blockPosition(), 45)) {
+            Vec3 to = Vec3.atBottomCenterOf(h.pos()).subtract(c.position()).multiply(1, 0, 1);
+            double d = to.length();
+            if (d < 3 || to.normalize().dot(dir) < 0.1) continue;                 // not behind them, not already there
+            if (d < bd) { bd = d; best = h; }
+        }
+        Vec3 t = best != null ? Vec3.atBottomCenterOf(best.pos()) : c.position().add(dir.scale(16));
+        c.getNavigation().moveTo(t.x, t.y, t.z, speed);
     }
 
     public static void tick(ServerLevel L) {

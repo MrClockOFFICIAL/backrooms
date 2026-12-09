@@ -48,6 +48,14 @@ public final class ClockBlocks {
     public static final Block LAMP_POLE = register("street_lamp_pole", p -> new Slim(p, 5, 11), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     public static final Block STREET_LAMP = register("street_lamp", Lamp::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> s.getValue(Lamp.LIT) ? 15 : 0));
 
+    /** The "photo" set (tools/make_suburb.py): road, sidewalk and worn paint are unbreakable ground; the wall surfaces break like stone. */
+    public static final Block ASPHALT = register("suburb_road_asphalt", Block::new, indestructible(MapColor.COLOR_BLACK, SoundType.STONE));
+    public static final Block SIDEWALK = register("suburb_road_sidewalk", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block ROAD_LINE = register("suburb_road_line", Block::new, indestructible(MapColor.COLOR_YELLOW, SoundType.STONE));
+    public static final Block STUCCO = register("suburb_wall_stucco", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).sound(SoundType.STONE).strength(2.0F, 6.0F));
+    public static final Block BRICK = register("suburb_wall_brick", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.STONE).strength(2.0F, 6.0F));
+    public static final Block SIDING = register("suburb_wall_siding", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.STONE).strength(2.0F, 6.0F));
+
     public static final Block TUNNEL_WALL = register("tunnel_wall", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
     public static final Block TUNNEL_FLOOR = register("tunnel_floor", Block::new, indestructible(MapColor.STONE, SoundType.METAL));
     public static final Block TUNNEL_LIGHT = register("tunnel_light", Block::new, indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
@@ -151,8 +159,18 @@ public final class ClockBlocks {
 
     /** The way in: no collision, walk into it. */
     public static class CrackBlock extends Block {
+        public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction.Axis> AXIS = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS;
+        /** 0..8: which ninth of the ring's one big crack picture this block shows (row-major, 0 top-left); 9: a whole crack in one block. */
+        public static final net.minecraft.world.level.block.state.properties.IntegerProperty TILE = net.minecraft.world.level.block.state.properties.IntegerProperty.create("tile", 0, 9);
+
         public CrackBlock(Properties p) {
             super(p);
+            registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(TILE, 9));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+            b.add(AXIS, TILE);
         }
 
         @Override
