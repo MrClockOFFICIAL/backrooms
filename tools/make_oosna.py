@@ -227,7 +227,7 @@ def head(a, face, u, v, h, w, seed):
     shadow = Image.new("L", (w, h), 0)
     sd = ImageDraw.Draw(shadow)
     for cx in (0.28, 0.72):                                                 # sunk eye sockets
-        sd.ellipse([X(cx - 0.2), Y(0.34), X(cx + 0.2), Y(0.72)], fill=30)
+        sd.ellipse([X(cx - 0.15), Y(0.40), X(cx + 0.15), Y(0.68)], fill=30)
     sd.ellipse([X(0.12), Y(0.60), X(0.30), Y(0.82)], fill=60)               # hollow cheeks
     sd.ellipse([X(0.70), Y(0.60), X(0.88), Y(0.82)], fill=60)
     shadow = shadow.filter(ImageFilter.GaussianBlur(S * 0.7))
@@ -235,11 +235,15 @@ def head(a, face, u, v, h, w, seed):
     arr = np.asarray(img).astype(np.float32) * (1 - 0.55 * sh[..., None]) + np.array([60, 48, 60], np.float32) * 0.55 * sh[..., None]
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(img)
-    for cx, tilt in ((0.27, 1), (0.73, -1)):                                # heavy brows, slanted a little
-        d.line([X(cx - 0.17), Y(0.355 + 0.02 * tilt), X(cx + 0.17), Y(0.355 - 0.02 * tilt)], fill=(128, 114, 102), width=int(S * 0.9))
-        d.rectangle([X(cx - 0.18), Y(0.40), X(cx + 0.18), Y(0.70)], fill=(244, 240, 232))                                               # open eyes: pale whites
-        d.rectangle([X(cx - 0.085), Y(0.43), X(cx + 0.085), Y(0.70)], fill=(40, 40, 46))                                               # a dark iris
-        d.rectangle([X(cx - 0.085), Y(0.43), X(cx - 0.01), Y(0.50)], fill=(236, 236, 240))                                              # catchlight
+    for cx, tilt in ((0.30, 1), (0.70, -1)):                                # heavy brows, slanted a little
+        d.line([X(cx - 0.12), Y(0.43 + 0.015 * tilt), X(cx + 0.12), Y(0.43 - 0.015 * tilt)], fill=(128, 114, 102), width=int(S * 0.9))
+        # a small, normal human eye, all black: a narrow almond (about a fifth of the face wide), the inner corner a touch lower
+        sgn = 1 if cx < 0.5 else -1
+        ex0, w2, ey = cx - 0.095, 0.19, 0.55
+        top = [(X(ex0 + w2 * t), Y(ey - 0.065 * np.sin(np.pi * t) + (0.02 if (sgn > 0) == (t > 0.5) else 0))) for t in np.linspace(0, 1, 20)]
+        bot = [(X(ex0 + w2 * t), Y(ey + 0.04 * np.sin(np.pi * t) + (0.02 if (sgn > 0) == (t > 0.5) else 0))) for t in np.linspace(1, 0, 20)]
+        d.polygon(top + bot, fill=(8, 8, 10))
+        d.line([(x, y - Y(0.035)) for x, y in top[2:-2]], fill=(120, 108, 106), width=max(1, S // 3))        # the faint lid crease above
     d.line([X(0.5), Y(0.62), X(0.52), Y(0.72)], fill=(196, 176, 172), width=max(1, S // 2))                 # the nose bridge
     # a blank mouth: a flat, closed, even line, no expression
     d.line([X(0.30), Y(0.80), X(0.70), Y(0.80)], fill=(150, 124, 122), width=max(2, int(S * 0.8)))

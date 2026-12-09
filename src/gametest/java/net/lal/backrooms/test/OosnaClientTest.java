@@ -130,7 +130,7 @@ public class OosnaClientTest implements FabricClientGameTest {
                 return new double[]{e.getX(), e.getY(), e.getZ(), e.getYRot(), e.getEyeY()};
             });
             System.out.println("[oosna] at " + op[0] + " " + op[1] + " " + op[2] + " yaw " + op[3] + " eye " + op[4]);
-            at(server, ctx, op[0] - 2.0, op[4] - 0.6, op[2], -90, 0);
+            at(server, ctx, op[0] - 2.0, op[1] + 1.4, op[2], -90, -42);
             shot(ctx, "979_oosna_face");
             at(server, ctx, op[0] - 2.4, op[1] + 1.4, op[2], -90, 0);
             shot(ctx, "979_oosna_torso");
