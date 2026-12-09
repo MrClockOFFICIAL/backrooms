@@ -29,7 +29,9 @@ public final class Lattice {
     private Lattice() {}
 
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "lattice"));
-    public static final int PERIOD = 48, THICK = 12, HEIGHT = 192, VIEW = 5;
+    public static final int PERIOD = 48, THICK = 12, VIEW = 5;
+    /** The Lattice runs from the void at the bottom of the world to the build limit ([ANSWER 9 Dec: "Tall: -64 to 1024"]); it used to be 0 to 192 (chunks built before 1.1.1 are extended when next visited). */
+    public static final int MIN_Y = -64, MAX_Y = 1024, OLD_MAX_Y = 192;
     /** Odds, per Dreamworld section (32 x 32), that the black block floats in it ([ANSWER 8 Dec]: 1 in 20000). */
     public static final int CORE_ODDS = 20000;
     public static volatile boolean pauseBuilding;
@@ -86,13 +88,33 @@ public final class Lattice {
         return L.getBlockState(new BlockPos(cx * 16, 0, cz * 16)).getBlock() != net.minecraft.world.level.block.Blocks.AIR;     // the marker set when a chunk is built
     }
 
+    /** Whether the column has its full height (a marker at the very top, set when it was built or extended). */
+    private static boolean extended(ServerLevel L, int cx, int cz) {
+        return L.getBlockState(new BlockPos(cx * 16, MAX_Y - 1, cz * 16)).getBlock() == LatticeBlocks.GRAY;
+    }
+
+    /** A column built before 1.1.1 only reached 0 to 192: fills in the rest, below and above, without touching what is there (the den). */
+    private static void extend(ServerLevel L, int cx, int cz) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = cx * 16; x < cx * 16 + 16; x++)
+            for (int z = cz * 16; z < cz * 16 + 16; z++)
+                for (int y = MIN_Y; y < MAX_Y; y++) {
+                    if (y >= 0 && y < OLD_MAX_Y) { y = OLD_MAX_Y - 1; continue; }
+                    Block b = blockAt(x, y, z);
+                    if (b == null) continue;
+                    p.set(x, y, z);
+                    if (L.getBlockState(p).isAir()) L.setBlock(p, b.defaultBlockState(), 2 | 16);
+                }
+        L.setBlock(new BlockPos(cx * 16, MAX_Y - 1, cz * 16), LatticeBlocks.GRAY.defaultBlockState(), 2 | 16);
+    }
+
     /** Builds one 16 x 16 column of chunk (cx, cz), the full height. */
     public static void build(ServerLevel L, int cx, int cz) {
         L.getChunk(cx, cz);
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int x = cx * 16; x < cx * 16 + 16; x++)
             for (int z = cz * 16; z < cz * 16 + 16; z++)
-                for (int y = 0; y < HEIGHT; y++) {
+                for (int y = MIN_Y; y < MAX_Y; y++) {
                     Block b = blockAt(x, y, z);
                     if (b == null) continue;
                     p.set(x, y, z);
@@ -100,6 +122,7 @@ public final class Lattice {
                 }
         OosnaDen.decorate(L, cx, cz);
         L.setBlock(new BlockPos(cx * 16, 0, cz * 16), LatticeBlocks.GRAY.defaultBlockState(), 2 | 16);      // the marker
+        L.setBlock(new BlockPos(cx * 16, MAX_Y - 1, cz * 16), LatticeBlocks.GRAY.defaultBlockState(), 2 | 16);      // and the full-height marker
         // a numbered plate on the top of a beam, now and then
         long h = net.lal.backrooms.collective.CollectiveBuilder.hash(L.getSeed(), cx, cz, 9090);
         if (Math.floorMod(h, 6L) == 0) {
@@ -120,7 +143,7 @@ public final class Lattice {
 
     public static void ensureAround(ServerLevel L, double x, double z, int r) {
         int cx = Math.floorDiv((int) Math.floor(x), 16), cz = Math.floorDiv((int) Math.floor(z), 16);
-        for (int i = cx - r; i <= cx + r; i++) for (int j = cz - r; j <= cz + r; j++) if (!built(L, i, j)) build(L, i, j);
+        for (int i = cx - r; i <= cx + r; i++) for (int j = cz - r; j <= cz + r; j++) if (!built(L, i, j)) build(L, i, j); else if (!extended(L, i, j)) extend(L, i, j);
     }
 
     // ------------------------------------------------------------------ in and out
@@ -143,9 +166,9 @@ public final class Lattice {
         long now = L.getGameTime();
         int built = 0;
         for (ServerPlayer p : new java.util.ArrayList<>(L.players())) {
-            if (p.getY() < 2 && now >= NEXT_WRAP.getOrDefault(p.getUUID(), 0L)) {     // off the bottom: back in at the top
+            if (p.getY() < MIN_Y + 2 && now >= NEXT_WRAP.getOrDefault(p.getUUID(), 0L)) {     // off the bottom: back in at the top
                 NEXT_WRAP.put(p.getUUID(), now + 20);
-                p.teleportTo(L, p.getX(), HEIGHT - 4, p.getZ(), java.util.Set.of(), p.getYRot(), p.getXRot(), true);
+                p.teleportTo(L, p.getX(), MAX_Y - 4, p.getZ(), java.util.Set.of(), p.getYRot(), p.getXRot(), true);
                 p.fallDistance = 0;
             }
             if (pauseBuilding || now % 2 != 0) continue;
@@ -154,8 +177,8 @@ public final class Lattice {
             for (int r = 0; r <= VIEW && built < 1; r++)
                 for (int i = cx - r; i <= cx + r; i++)
                     for (int j = cz - r; j <= cz + r; j++)
-                        if ((Math.abs(i - cx) == r || Math.abs(j - cz) == r) && !built(L, i, j)) {
-                            build(L, i, j);
+                        if ((Math.abs(i - cx) == r || Math.abs(j - cz) == r) && (!built(L, i, j) || !extended(L, i, j))) {
+                            if (!built(L, i, j)) build(L, i, j); else extend(L, i, j);
                             built++;
                             break outer;
                         }
