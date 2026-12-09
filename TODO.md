@@ -81,3 +81,5 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 - [ ] Decide whether the Lattice needs a way to drink (trapped players get thirsty and hurt; ask the author).
 
 - [ ] Wallflower: decide whether to slim limbs and head further (asked, unanswered).
+
+- [ ] **The Clockwork Suburbs** (Beta 1.1; plan and decisions in `docs/plans/clockwork-suburbs.md`; nothing built; more questions open).
