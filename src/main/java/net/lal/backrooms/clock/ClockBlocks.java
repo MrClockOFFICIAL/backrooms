@@ -56,6 +56,15 @@ public final class ClockBlocks {
     public static final Block BRICK = register("suburb_wall_brick", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.STONE).strength(2.0F, 6.0F));
     public static final Block SIDING = register("suburb_wall_siding", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.STONE).strength(2.0F, 6.0F));
 
+    /** A loose sheet in the suburbs: take it to read it (the Clock Dimension's papers, rdd/Lore place "clock"). */
+    public static final Block PAPER = register("clock_paper", p -> new net.lal.backrooms.dreamworld.DreamPaper(p) {
+        @Override
+        protected String place() {
+            return net.lal.backrooms.rdd.Lore.CLOCK;
+        }
+    }, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.WOOL).noCollision().instabreak().noOcclusion()
+            .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
+
     public static final Block TUNNEL_WALL = register("tunnel_wall", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
     public static final Block TUNNEL_FLOOR = register("tunnel_floor", Block::new, indestructible(MapColor.STONE, SoundType.METAL));
     public static final Block TUNNEL_LIGHT = register("tunnel_light", Block::new, indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));

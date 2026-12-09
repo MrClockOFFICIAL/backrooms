@@ -745,6 +745,7 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 
 ## 13. Important established decisions
 
+* **[ANSWER 9 Dec] Clock papers (update 1.1.1, unreleased, not pushed):** 50 papers; written by travellers and the agency, and many memoirs and notes by the clock guys; the clock guys know little of other dimensions and were sent to live here by the Clock Co Union; loose sheets and chests in the suburbs; diaries, military/police reports and residents' words; the clock guys are not secret, Oosna hints allowed. Rates and the topic split are [DEFAULT]. The author will say when to push.
 * **[ANSWER 9 Dec] Clock RDD:** brass clockwork ring (Rec.); needs the research power setup (computer + generator) (not asked as Rec.: author's choice of the listed option); cheap recipe from scrap alloy and clock parts (Rec.); containment is a sealed room of obsidian, crying obsidian, bedrock, reinforced deepslate and alloy blocks "as written". Build scope for the suburbs: visible work, panic visuals, vehicles, fuller military tunnels, cul-de-sacs and photo-style blocks; **[DEFAULT]** numbers kept for now.
 
 *(Grouped for quick reference. Each is a decision the **user** made or a standing instruction. "Rec." = they picked Claude's suggestion. See Appendix A for how some changed over time.)*

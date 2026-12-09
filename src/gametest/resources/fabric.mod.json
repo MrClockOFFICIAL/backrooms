@@ -26,6 +26,7 @@
     "net.lal.backrooms.test.ClockExtrasClientTest",
     "net.lal.backrooms.test.ClockLifeClientTest",
     "net.lal.backrooms.test.ClockRddClientTest",
+    "net.lal.backrooms.test.ClockPapersClientTest",
       "net.lal.backrooms.test.OosnaFreeClientTest",
       "net.lal.backrooms.test.LocateRivalryClientTest",
       "net.lal.backrooms.test.MorePapersClientTest",

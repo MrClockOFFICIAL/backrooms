@@ -155,6 +155,7 @@ public final class Suburb {
                     for (int b = 0; b < 2; b++) lot(new Pad(L, x0 + 5 + a * 27, z0 + 5 + b * 27, 27, b == 0 ? (a == 0 ? 0 : 0) : 2), r, false);
             }
         }
+        ClockPapers.scatter(L, x0, z0, new Random(seed ^ 0x70A9E5L ^ (ci * 31L + cj)));
     }
 
     /** Records a place residents can be sent to (the block in front of a door, at standing height). */

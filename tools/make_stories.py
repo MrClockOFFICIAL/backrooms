@@ -17,6 +17,7 @@ from stories_more_b import MORE_B
 from stories_more_c import MORE_C
 from stories_more_d import MORE_D
 from stories_lattice import LATTICE
+from stories_clock import CLOCK
 
 COLS, ROWS = 33, 12
 
@@ -49,7 +50,7 @@ def java(s):
 
 
 entries = []
-for group in (SERIAL, HISTORY, MOMO, LEVELS, MORE_A, MORE_B, MORE_C, MORE_D, LATTICE):
+for group in (SERIAL, HISTORY, MOMO, LEVELS, MORE_A, MORE_B, MORE_C, MORE_D, LATTICE, CLOCK):
     for series, place, title, text in group:
         pages = []
         for p in text.strip().split("\n---\n"):
