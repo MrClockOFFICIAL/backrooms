@@ -1,0 +1,46 @@
+package net.lal.backrooms.lattice.client;
+
+import net.lal.backrooms.BackroomsMod;
+import net.lal.backrooms.lattice.OosnaEntity;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+
+public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, OosnaModel> {
+    private static final Identifier TEX = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/oosna.png");
+
+    public OosnaRenderer(EntityRendererProvider.Context ctx) {
+        super(ctx, new OosnaModel(ctx.bakeLayer(OosnaModel.LAYER)), 0.35f);
+        addLayer(new OosnaGlowLayer(this));
+    }
+
+    @Override
+    public OosnaRenderState createRenderState() {
+        return new OosnaRenderState();
+    }
+
+    @Override
+    public void extractRenderState(OosnaEntity e, OosnaRenderState s, float pt) {
+        super.extractRenderState(e, s, pt);
+        s.glow = e.glow();
+        s.reach = Mth.lerp(pt, e.reachO, e.reach);
+        s.twitch = e.twitchTicks() / 14f;
+        s.flinch = e.flinchTicks() / 10f;
+        s.seed = e.getId() * 31;
+        Entity w = e.watching() >= 0 ? e.level().getEntity(e.watching()) : null;
+        s.watching = w != null;
+        if (w != null) {
+            double dx = w.getX() - e.getX(), dz = w.getZ() - e.getZ(), dy = w.getEyeY() - (e.getY() + 2.2);
+            double yaw = Math.toDegrees(Math.atan2(-dx, dz));                      // the world yaw of the player from him
+            s.relYaw = (float) Math.toRadians(Mth.wrapDegrees(yaw - s.bodyRot));
+            s.relPitch = (float) Math.atan2(dy, Math.sqrt(dx * dx + dz * dz));
+        }
+    }
+
+    @Override
+    public Identifier getTextureLocation(OosnaRenderState s) {
+        return TEX;
+    }
+}

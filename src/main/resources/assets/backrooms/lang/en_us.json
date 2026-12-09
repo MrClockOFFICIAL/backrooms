@@ -1258,5 +1258,12 @@
  "block.backrooms.col_potted_tree_mid": "Christmas Tree (Middle)",
  "block.backrooms.col_exit_door_top": "Stairwell Door (Top)",
  "item.backrooms.tab_header": "Set Header",
- "item.backrooms.tab_gap": " "
+ "item.backrooms.tab_gap": " ",
+ "subtitles.backrooms.oosna.breath": "Something breathes",
+ "subtitles.backrooms.oosna.hum": "Something hums",
+ "subtitles.backrooms.oosna.notice": "Something notices",
+ "subtitles.backrooms.oosna.flinch": "Something flinches",
+ "subtitles.backrooms.oosna.bars": "Iron creaks",
+ "subtitles.backrooms.oosna.twitch": "Something stirs",
+ "entity.backrooms.oosna": "Oosna"
 }

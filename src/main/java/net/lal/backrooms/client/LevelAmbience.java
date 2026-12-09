@@ -57,6 +57,7 @@ public final class LevelAmbience {
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) {
             place = Place.NONE;
+            net.lal.backrooms.lattice.client.OosnaClient.reset();
             java.util.Arrays.fill(poolAreas, null);
             level0 = pools = mill = den = potholes = level1 = gild = gothic = fabled = motionDay = motionNight = colHum = colHall = colBuzz = latticeWind = dreamBreeze = null;
             return;
@@ -97,7 +98,9 @@ public final class LevelAmbience {
 
         // The Collective: its sound depends on the space round you (and silence, in the dark)
         dreamBreeze = keep(mc, dreamBreeze, LevelSounds.DREAM_BREEZE, place == Place.DREAM, 0.55f);
-        latticeWind = keep(mc, latticeWind, LevelSounds.LATTICE_WIND, place == Place.LATTICE, 0.7f);
+        latticeWind = keep(mc, latticeWind, LevelSounds.LATTICE_WIND, place == Place.LATTICE, net.lal.backrooms.lattice.client.OosnaClient.mainVolume());
+        if (latticeWind != null) latticeWind.pitchTarget = net.lal.backrooms.lattice.client.OosnaClient.mainPitch();
+        net.lal.backrooms.lattice.client.OosnaClient.tick(mc, place == Place.LATTICE);
         boolean col = place == Place.COLLECTIVE;
         if (col && checkTimer == 20) colSpace = collectiveSpace(mc, p);
         colHum = keep(mc, colHum, LevelSounds.COLLECTIVE_HUM, col && colSpace == 0, 0.5f);
@@ -269,6 +272,8 @@ public final class LevelAmbience {
     /** A looping, non-positional ambience track that fades toward a target volume. */
     public static final class Loop extends AbstractTickableSoundInstance {
         public float target;
+        /** The pitch the loop is easing to (the Lattice's wind bends with the way to the den). */
+        public float pitchTarget = 1f;
 
         public Loop(SoundEvent event, float target) {
             super(event, SoundSource.AMBIENT, SoundInstance.createUnseededRandom());
@@ -284,6 +289,7 @@ public final class LevelAmbience {
         public void tick() {
             float step = 0.012f;
             volume += Math.max(-step, Math.min(step, target - volume));
+            pitch += (pitchTarget - pitch) * 0.02f;
             if (target == 0 && volume <= 0.012f) stop();
         }
     }

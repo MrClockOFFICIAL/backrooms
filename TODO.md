@@ -6,6 +6,7 @@ carry spoilers (🔒).
 
 ## 0. Open from the 8 Dec bundle
 
+- [ ] 🔒 Oosna: hand-play the den and hear the sounds; add the two papers once the author gives the go-ahead and a place; ❓ dialogue on right-click; ❓ whether the door should open for anyone; ❓ whether to slim the Wallflower's limbs and head.
 - [ ] ❓ Where are the "holes in ceilings and walls by the exit of each zone" (Collective)? The author has not said; the stairwell shell checked clean.
 - [ ] Wallflower: real sounds (placeholders now), maybe a reveal tell; old one-block trees in built cells.
 - [ ] Hand-play the exit doors, trees, jumpscares, tab layout and the Wallflower.

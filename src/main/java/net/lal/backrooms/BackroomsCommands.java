@@ -158,6 +158,7 @@ public final class BackroomsCommands {
         go.then(Commands.argument("secret", StringArgumentType.word()).executes(c -> {
             String where = StringArgumentType.getString(c, "secret");
             if (where.equals("collective") || where.equals("lattice")) return go(c, where);
+            if (where.equals("oosna")) return goOosna(c);                 // typed only, never suggested (the Lattice is secret)
             c.getSource().sendFailure(Component.literal("Unknown place: " + where));
             return 0;
         }));
@@ -415,6 +416,21 @@ public final class BackroomsCommands {
     }
 
     /** Operators: straight to a level. */
+    /** Operator test aid: stand in front of Oosna's cage door (the den is built as you arrive). */
+    private static int goOosna(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel L = net.lal.backrooms.lattice.Lattice.level(c.getSource().getServer());
+        if (L == null) {
+            c.getSource().sendFailure(Component.literal("This world has no Lattice."));
+            return 0;
+        }
+        BlockPos at = net.lal.backrooms.lattice.OosnaDen.doorSpot(L.getSeed());
+        net.lal.backrooms.lattice.Lattice.ensureAround(L, at.getX(), at.getZ(), 3);
+        BackroomsDims.noteEntry(p);
+        BackroomsDims.send(p, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 90);
+        return 1;
+    }
+
     private static int go(CommandContext<CommandSourceStack> c, String where) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         var server = c.getSource().getServer();
