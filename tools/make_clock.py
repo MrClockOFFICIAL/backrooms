@@ -167,6 +167,21 @@ os.makedirs(R + "textures/entity", exist_ok=True)
 Image.fromarray(tex.astype(np.uint8), "RGBA").save(R + "textures/entity/clock_man.png")
 lang["entity.backrooms.clock_man"] = "Clock Guy"
 
+# a loose sheet on a Lattice beam (the Lattice's papers; take it to read it): the Dreamworld's sheet, greyer
+_p = Image.open(R + "textures/block/dream_paper.png").convert("RGBA")
+_a = np.asarray(_p).astype(np.float32)
+_a[..., :3] = _a[..., :3] * np.array([0.82, 0.82, 0.84], np.float32)
+_p = Image.fromarray(_a.astype(np.uint8), "RGBA")
+_p.save(R + "textures/block/lattice_paper.png")
+_m = json.load(open(R + "models/block/dream_paper.json"))
+_m["textures"] = {"particle": "backrooms:block/lattice_paper", "p": "backrooms:block/lattice_paper"}
+w(R + "models/block/lattice_paper.json", _m)
+w(R + "blockstates/lattice_paper.json", {"variants": {"": {"model": "backrooms:block/lattice_paper"}}})
+w(R + "items/lattice_paper.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/lattice_paper"}})
+lang["block.backrooms.lattice_paper"] = "Sheet on the Beam"
+os.makedirs("src/main/resources/data/backrooms/loot_table/blocks", exist_ok=True)
+w("src/main/resources/data/backrooms/loot_table/blocks/lattice_paper.json", {"type": "minecraft:block", "pools": []})
+
 # ---------------------------------------------------------------- sounds
 SR = 32000
 OUT = R + "sounds/clock/"

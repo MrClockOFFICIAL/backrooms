@@ -108,6 +108,13 @@ public final class Lattice {
                 L.setBlock(new BlockPos(px, py, pz), LatticeBlocks.PLATE.defaultBlockState().setValue(LatticeBlocks.PlateBlock.NUMBER, (int) Math.floorMod(h >> 24, 10L)), 2 | 16);
             }
         }
+        // and, a little more rarely, a loose sheet: one of the Lattice's papers
+        long hp = net.lal.backrooms.collective.CollectiveBuilder.hash(L.getSeed(), cx, cz, 9191);
+        if (Math.floorMod(hp, 9L) == 0) {
+            int px = cx * 16 + 3 + (int) Math.floorMod(hp >> 8, 10L), py = PERIOD * (1 + (int) Math.floorMod(hp >> 16, 3L)) + THICK, pz = PERIOD * Math.floorDiv(cz * 16 + 8, PERIOD) + 3 + (int) Math.floorMod(hp >> 24, 6L);
+            if (blockAt(px, py - 1, pz) != null && blockAt(px, py, pz) == null && L.getBlockState(new BlockPos(px, py, pz)).isAir())
+                L.setBlock(new BlockPos(px, py, pz), LatticeBlocks.PAPER.defaultBlockState(), 2 | 16);
+        }
         chunksBuilt++;
     }
 

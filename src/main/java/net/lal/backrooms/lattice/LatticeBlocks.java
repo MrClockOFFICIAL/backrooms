@@ -21,6 +21,14 @@ public final class LatticeBlocks {
     public static final Block GRAY = register("lattice_gray", Block::new, indestructible(MapColor.COLOR_GRAY, SoundType.STONE));
     public static final Block SLAT = register("lattice_slat", Block::new, indestructible(MapColor.SNOW, SoundType.STONE));
     public static final Block PLATE = register("lattice_plate", PlateBlock::new, indestructible(MapColor.COLOR_LIGHT_GRAY, SoundType.METAL));
+    /** A sheet lying on a beam: take it to read it (the Lattice's papers, rdd/Lore place "lattice"). */
+    public static final Block PAPER = register("lattice_paper", p -> new net.lal.backrooms.dreamworld.DreamPaper(p) {
+        @Override
+        protected String place() {
+            return net.lal.backrooms.rdd.Lore.LATTICE;
+        }
+    }, net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.WOOL)
+            .noCollision().instabreak().noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
     public static final List<Block> ALL = List.of(BLACK, WHITE, GRAY, SLAT, PLATE);
 
     /** A small engraved plate on a beam: a single digit, nothing else. */

@@ -34,7 +34,7 @@ public class OosnaEntity extends Mob {
     private static final EntityDataAccessor<Integer> DATA_FLINCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);     // ticks left of a flinch
     /** Test hook: hold him in one state (no noticing, no calming). */
     public boolean hold;
-    private int noticeCooldown;
+    private int noticeCooldown, rivalCooldown;
     /** 0 to 1: how far his tentacles have drifted towards the player he watches (smoothed, on both sides, for drawing). */
     public float reach, reachO;
 
@@ -150,6 +150,23 @@ public class OosnaEntity extends Mob {
         if (c.healBack && getHealth() < getMaxHealth() && tickCount % 20 == 0) heal((float) c.healPerSecond);
         if (hold) return;
 
+        // his rival: if Momo is near he forgets everyone else, turns to her and lashes out through the bars
+        net.lal.backrooms.momo.MomoEntity rival = null;
+        for (net.lal.backrooms.momo.MomoEntity m : L.getEntitiesOfClass(net.lal.backrooms.momo.MomoEntity.class, getBoundingBox().inflate(c.noticeRange * 2)))
+            if (m.isAlive() && (rival == null || m.distanceToSqr(this) < rival.distanceToSqr(this))) rival = m;
+        if (rival != null) {
+            entityData.set(DATA_WATCH, rival.getId());
+            if (entityData.get(DATA_GLOW) < 100) entityData.set(DATA_GLOW, Math.min(100, entityData.get(DATA_GLOW) + 6));
+            getLookControl().setLookAt(rival, 30f, 30f);
+            if (rivalCooldown > 0) rivalCooldown--;
+            else if (distanceTo(rival) <= c.rivalRange) {
+                rival.hurtServer(L, damageSources().mobAttack(this), (float) c.rivalDamage);
+                twitch();
+                play(Oosna.TWITCH, 0.8f, 0.7f);
+                rivalCooldown = c.rivalCooldown;
+            }
+            return;
+        }
         Player near = L.getNearestPlayer(this, c.noticeRange);
         if (near != null && (near.isSpectator() || !near.isAlive())) near = null;
         int watch = near == null ? -1 : near.getId();

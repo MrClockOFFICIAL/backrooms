@@ -192,6 +192,11 @@ public final class FisherMillGenerator {
         return level.getBlockState(at(x, y, z));
     }
 
+    /** Where the door of Momo's den is, in the mill whose lowest corner (two floors under the ground floor) is {@code min}: the muddy basement's south-west corner. */
+    public static BlockPos denDoorFrom(BlockPos min) {
+        return new BlockPos(min.getX() + DEN_DOOR_X, min.getY() + FH + 1, min.getZ() + DEN_Z0);
+    }
+
     private static int base(int f) {
         return f * FH;
     }

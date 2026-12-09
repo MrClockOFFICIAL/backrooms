@@ -31,6 +31,10 @@ public final class OosnaConfig {
     public int strikeCooldown = 60;
     public double pullStrength = 0.6;
 
+    /** The rivalry with Momo [ANSWER 9 Dec: they are aggressive towards each other and will fight, only when both are near]: how far he lashes at her, damage and cooldown in ticks. */
+    public double rivalRange = 7, rivalDamage = 6;
+    public int rivalCooldown = 40;
+
     private static OosnaConfig INSTANCE;
 
     public static OosnaConfig get() {

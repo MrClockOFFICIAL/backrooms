@@ -88,6 +88,13 @@ public class FisherMills extends SavedData {
         return get(level).inside(e);
     }
 
+    /** Every mill's lowest corner (its den is worked out from it: {@link FisherMillGenerator#denDoorFrom}). */
+    public List<BlockPos> mins() {
+        List<BlockPos> out = new ArrayList<>();
+        for (List<Integer> m : mills) out.add(new BlockPos(m.get(8), m.get(9), m.get(10)));
+        return out;
+    }
+
     /** The nearest crawl hole (in or out of any mill) to {@code at}, or null if there are none. */
     public BlockPos nearestHole(BlockPos at) {
         BlockPos best = null;

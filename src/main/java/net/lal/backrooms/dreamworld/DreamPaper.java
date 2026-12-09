@@ -24,6 +24,11 @@ public class DreamPaper extends Block {
         super(p);
     }
 
+    /** Which place's papers it holds. */
+    protected String place() {
+        return net.lal.backrooms.rdd.Lore.DREAM;
+    }
+
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return SHAPE;
@@ -38,7 +43,7 @@ public class DreamPaper extends Block {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel s) {
             java.util.List<net.minecraft.world.item.ItemStack> out = new java.util.ArrayList<>();
-            net.lal.backrooms.rdd.Lore.pick(net.lal.backrooms.rdd.Lore.DREAM, s.getRandom(), out);
+            net.lal.backrooms.rdd.Lore.pick(place(), s.getRandom(), out);
             for (var st : out) player.getInventory().placeItemBackInInventory(st, net.minecraft.util.Prediction.SERVER_ONLY);
             s.removeBlock(pos, false);
             s.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
