@@ -28,13 +28,22 @@ public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, Oo
         s.twitch = e.twitchTicks() / 14f;
         s.flinch = e.flinchTicks() / 10f;
         s.seed = e.getId() * 31;
-        Entity w = e.watching() >= 0 ? e.level().getEntity(e.watching()) : null;
+        s.gait = e.gait();
+        s.stridePos = s.walkAnimationPos;
+        s.strideSpeed = Mth.clamp(s.walkAnimationSpeed, 0, 1);
+        if (s.gait > 0 && s.strideSpeed < 0.3f) {
+            s.strideSpeed = 1f;
+            s.stridePos = s.ageInTicks * (s.gait == 2 ? 0.9f : 0.5f);
+        }
+        s.retract = Mth.lerp(pt, e.retractSO, e.retractS);
+        Entity w = e.grabId() >= 0 ? e.level().getEntity(e.grabId()) : e.watching() >= 0 ? e.level().getEntity(e.watching()) : null;
         s.watching = w != null;
         if (w != null) {
             double dx = w.getX() - e.getX(), dz = w.getZ() - e.getZ(), dy = w.getEyeY() - (e.getY() + 2.2);
             double yaw = Math.toDegrees(Math.atan2(-dx, dz));                      // the world yaw of the player from him
             s.relYaw = (float) Math.toRadians(Mth.wrapDegrees(yaw - s.bodyRot));
             s.relPitch = (float) Math.atan2(dy, Math.sqrt(dx * dx + dz * dz));
+            s.grabSide = e.grabId() >= 0 ? (s.relYaw > 0 ? 1 : 0) : -1;
         }
     }
 

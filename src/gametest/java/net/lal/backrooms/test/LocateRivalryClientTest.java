@@ -122,7 +122,8 @@ public class LocateRivalryClientTest implements FabricClientGameTest {
                 m.begin(s.getPlayerList().getPlayers().get(0), net.lal.backrooms.momo.ai.MomoState.STALKING);
                 return m.getHealth();
             });
-            ctx.waitTicks(200);
+            ctx.waitTicks(30);
+            ctx.waitTicks(170);
             int momos = server.computeOnServer(s -> Lattice.level(s).getEntitiesOfClass(MomoEntity.class, new AABB(door).inflate(60)).size());
             float hp2 = server.computeOnServer(s -> {
                 var l = Lattice.level(s).getEntitiesOfClass(MomoEntity.class, new AABB(door).inflate(60));

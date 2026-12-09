@@ -31,12 +31,23 @@ public class OosnaEntity extends Mob {
     private static final EntityDataAccessor<Integer> DATA_WATCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);      // the player entity id he is watching, or -1
     private static final EntityDataAccessor<Integer> DATA_GLOW = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);       // the belly's glow, 0 to 100
     private static final EntityDataAccessor<Integer> DATA_TWITCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);     // ticks left of a tentacle twitch
+    private static final EntityDataAccessor<Integer> DATA_GAIT = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);       // 0 still, 1 walking, 2 running
+    private static final EntityDataAccessor<Integer> DATA_RETRACT = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);    // 0..100: tentacles drawn into his back
+    private static final EntityDataAccessor<Integer> DATA_GRAB = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);       // entity id held in a tentacle, or -1
     private static final EntityDataAccessor<Integer> DATA_FLINCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);     // ticks left of a flinch
     /** Test hook: hold him in one state (no noticing, no calming). */
     public boolean hold;
+    /** His brain once the cage is broken (OosnaBrain): the phase (0 caged ... 4 out), the climb's step, the grab, the wander. */
+    public int phase, climbStep, grabTicks, grabCool, wanderTicks;
+    public float struggle;
+    public boolean lastJump, crawling;
+    public net.minecraft.world.entity.LivingEntity grabbed;
+    public net.minecraft.world.phys.Vec3 wanderTo;
     private int noticeCooldown, rivalCooldown;
     /** 0 to 1: how far his tentacles have drifted towards the player he watches (smoothed, on both sides, for drawing). */
     public float reach, reachO;
+    /** 0 to 1: how far his tentacles are drawn into his back, smoothed (the synced value is the target). */
+    public float retractS, retractSO;
 
     public OosnaEntity(EntityType<? extends OosnaEntity> type, Level level) {
         super(type, level);
@@ -46,7 +57,7 @@ public class OosnaEntity extends Mob {
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 100)
-                .add(Attributes.MOVEMENT_SPEED, 0.2)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)                          // [ANSWER 9 Dec: "Terrifyingly fast"] walk 0.3; the chase runs at 1.85 times that (0.55)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)                  // nothing pushes or pulls him out of the cage
                 .add(Attributes.FOLLOW_RANGE, 16);
     }
@@ -58,12 +69,16 @@ public class OosnaEntity extends Mob {
         b.define(DATA_GLOW, 0);
         b.define(DATA_TWITCH, 0);
         b.define(DATA_FLINCH, 0);
+        b.define(DATA_GAIT, 0);
+        b.define(DATA_RETRACT, 0);
+        b.define(DATA_GRAB, -1);
     }
 
     @Override
     protected void registerGoals() {
         // no goals: he stays where he is. The aggression hook is only added when the author switches it on.
         if (OosnaConfig.get().oosnaAggressive) goalSelector.addGoal(1, new OosnaStrikeGoal(this));
+
     }
 
     public int watching() {
@@ -79,12 +94,67 @@ public class OosnaEntity extends Mob {
         return entityData.get(DATA_TWITCH);
     }
 
+    public int retract() {
+        return entityData.get(DATA_RETRACT);
+    }
+
+    public void setRetract(int v) {
+        if (entityData.get(DATA_RETRACT) != v) entityData.set(DATA_RETRACT, v);
+    }
+
+    public int grabId() {
+        return entityData.get(DATA_GRAB);
+    }
+
+    public void setGrabId(int id) {
+        entityData.set(DATA_GRAB, id);
+    }
+
+    public void flinch() {
+        entityData.set(DATA_FLINCH, 10);
+        play(Oosna.FLINCH, 0.9f, 0.8f);
+    }
+
+    /** Out of the cage he still turns to look at, and glows for, whoever is near. */
+    public void setWatchFromBrain(Player near) {
+        int w = near == null ? -1 : near.getId();
+        if (entityData.get(DATA_WATCH) != w) entityData.set(DATA_WATCH, w);
+        if (near != null) getLookControl().setLookAt(near, 30f, 30f);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        out.putInt("Phase", phase);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+        super.readAdditionalSaveData(in);
+        phase = in.getIntOr("Phase", 0);
+    }
+
+    /** 0 still, 1 walking, 2 running, 3 crawling, 4 climbing (synced, for the animations). */
+    public int gait() {
+        return entityData.get(DATA_GAIT);
+    }
+
+    public void setGait(int g) {
+        if (entityData.get(DATA_GAIT) != g) entityData.set(DATA_GAIT, g);
+    }
+
     public int flinchTicks() {
         return entityData.get(DATA_FLINCH);
     }
 
     public void twitch() {
         entityData.set(DATA_TWITCH, 14);
+    }
+
+    /** Test hook: show a gait (1 walking, 2 running, 0 still) without moving. */
+    public void testGait(int g) {
+        hold = true;
+        setGait(g);
     }
 
     /** Test hook: show a given state. */
@@ -141,6 +211,8 @@ public class OosnaEntity extends Mob {
     public void tick() {
         super.tick();
         reachO = reach;
+        retractSO = retractS;
+        retractS += (entityData.get(DATA_RETRACT) / 100f - retractS) * 0.15f;
         reach += ((entityData.get(DATA_WATCH) >= 0 ? 1f : 0f) - reach) * 0.04f;
         if (!(level() instanceof ServerLevel L)) return;
         if (entityData.get(DATA_TWITCH) > 0) entityData.set(DATA_TWITCH, entityData.get(DATA_TWITCH) - 1);
@@ -149,6 +221,16 @@ public class OosnaEntity extends Mob {
         OosnaConfig c = OosnaConfig.get();
         if (c.healBack && getHealth() < getMaxHealth() && tickCount % 20 == 0) heal((float) c.healPerSecond);
         if (hold) return;
+        if (OosnaConfig.get().oosnaReleased && phase == OosnaBrain.CAGED) phase = OosnaBrain.BREAKING;
+        if (phase == OosnaBrain.CAGED && tickCount % 20 == 5 && OosnaDen.cageBroken(L)) {      // [ANSWER 9 Dec] any bar or the door broken, opened or removed
+            phase = OosnaBrain.BREAKING;
+            play(Oosna.TWITCH, 1.0f, 0.5f);
+        }
+        if (phase != OosnaBrain.CAGED) {
+            OosnaBrain.tick(this, L);
+            if (grabbed == null && entityData.get(DATA_GRAB) != -1) setGrabId(-1);
+            return;
+        }
 
         // his rival: if Momo is near he forgets everyone else, turns to her and lashes out through the bars
         net.lal.backrooms.momo.MomoEntity rival = null;
