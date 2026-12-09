@@ -66,7 +66,7 @@ public class OosnaClientTest implements FabricClientGameTest {
                     L.getBlockState(new BlockPos(od[0] + 27, od[1] + 2, od[2] + 5)).is(net.minecraft.world.level.block.Blocks.IRON_DOOR),
                     L.getBlockState(new BlockPos(od[0] + 26, od[1] + 3, od[2] + 5)).is(net.minecraft.world.level.block.Blocks.LEVER),
                     L.getBlockState(new BlockPos(od[0] + 28, od[1] + 3, od[2] + 5)).is(net.minecraft.world.level.block.Blocks.LEVER),
-                    L.getBlockState(new BlockPos(od[0] + 33, od[1] + 3, od[2] + 4)).is(net.minecraft.world.level.block.Blocks.IRON_BARS),
+                    L.getBlockState(new BlockPos(od[0] + 30, od[1] + 3, od[2] + 2)).is(net.minecraft.world.level.block.Blocks.IRON_BARS),
                     L.getBlockState(new BlockPos(od[0] + 5, od[1] + 11, od[2] + 5)).isAir(),
                     L.getBlockState(new BlockPos(od[0] + 13, od[1] + 0, od[2] + 3)).isAir(),
                     !L.getBlockState(new BlockPos(od[0] + 13, od[1] + 0, od[2] + 8)).isAir(),
@@ -150,6 +150,27 @@ public class OosnaClientTest implements FabricClientGameTest {
             shot(ctx, "985_den_roof");
             at(server, ctx, door.getX() - 14.5, door.getY(), door.getZ() + 0.5, -90, 0);
             shot(ctx, "986_den_corridor");
+            server.computeOnServer(s -> {
+                var L = Lattice.level(s);
+                int[] oo = OosnaDen.origin(L.getSeed());
+                for (int rz : new int[]{0, 1, 2}) {
+                    StringBuilder sb = new StringBuilder("[oosna] rz" + rz + "\n");
+                    for (int ry = 9; ry >= 2; ry--) {
+                        for (int rx = 18; rx <= 24; rx++) {
+                            var b = L.getBlockState(new BlockPos(oo[0] + rx, oo[1] + ry, oo[2] + rz)).getBlock();
+                            sb.append(b == net.minecraft.world.level.block.Blocks.AIR ? '.' : b == net.minecraft.world.level.block.Blocks.CONCRETE.pick(net.minecraft.world.item.DyeColor.BLACK) ? 'B' : '#');
+                        }
+                        sb.append('\n');
+                    }
+                    System.out.println(sb);
+                }
+                return 0;
+            });
+            // the clock men carved on the long walls (front on the north wall, back on the south wall)
+            at(server, ctx, door.getX() - 2.5, door.getY(), door.getZ() + 4.0, 180, 0);
+            shot(ctx, "987_clock_men_north");
+            at(server, ctx, door.getX() - 0.5, door.getY(), door.getZ() - 2.5, 0, 0);
+            shot(ctx, "988_clock_men_south");
         }
     }
 

@@ -156,7 +156,6 @@ public class OosnaEntity extends Mob {
         if (watch != entityData.get(DATA_WATCH)) {
             if (watch >= 0 && noticeCooldown == 0) {                       // he has just noticed someone
                 play(Oosna.NOTICE, 0.7f, 1f);
-                flickerLights(L);
                 noticeCooldown = 160;
             }
             entityData.set(DATA_WATCH, watch);
@@ -172,15 +171,5 @@ public class OosnaEntity extends Mob {
         if (tickCount % 140 == 20 && L.getNearestPlayer(this, 24) != null) play(Oosna.BREATH, 0.5f, 0.9f + random.nextFloat() * 0.2f);
         if (tickCount % 440 == 200 && L.getNearestPlayer(this, 24) != null) play(Oosna.HUM, 0.4f, 1f);
         if (near != null && tickCount % 90 == 0 && random.nextInt(2) == 0) play(Oosna.BARS, 0.5f, 0.8f + random.nextFloat() * 0.3f);
-    }
-
-    /** The den's lights stutter when he notices someone: each flickering light within the den is cut for a moment. */
-    private void flickerLights(ServerLevel L) {
-        BlockPos o = blockPosition();
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-16, -1, -8), o.offset(16, 8, 8))) {
-            BlockState s = L.getBlockState(p);
-            if (s.is(net.lal.backrooms.BackroomsMod.LEVEL0_FLICKERING_LIGHT) && s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT))
-                L.setBlock(p, s.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, false), 3);
-        }
     }
 }

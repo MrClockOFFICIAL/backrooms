@@ -111,6 +111,33 @@ public final class OosnaDen {
         }
     }
 
+    // The "clock men" the author drew (front: a round clock body marked L under a bar; back: the body filled in).
+    // Carved into the cage's two long walls: air in the wall's inner layer, a dark block behind it. [DEFAULT] sizes and places.
+    private static final String[][] CLOCK_FRONT = {
+        {"xxxxxxx", "..xxx..", ".x...x.", ".x.x.x.", ".x.xxx.", "x.xxx.x", "x.....x", "x.....x"},
+        {"xxxxxxx", ".xxxxx.", "x.....x", "x..x..x", "x..xxxx", ".xxxxx.", "x.x.x.x", ".x...x."},
+        {"xxxxxxx", "..xxx..", "..x.x..", "..x.xx.", "..xxx..", "x.x.x.x", ".x.x.x.", ".x...x."}};
+    private static final String[][] CLOCK_BACK = {
+        {"xxxxxxx", "..xxx..", ".xxxxx.", ".xxxxx.", ".xxxxx.", "x.xxx.x", "x.....x", "x.....x"},
+        {"xxxxxxx", ".xxxxx.", "xxxxxxx", "xxxxxxx", "xxxxxxx", ".xxxxx.", "x.x.x.x", ".x...x."},
+        {"xxxxxxx", "..xxx..", "..xxx..", "..xxx..", "..xxx..", "x.x.x.x", ".x.x.x.", ".x...x."}};
+    private static final int[] CLOCK_X = {27, 18, 10};
+
+    private static BlockState carving(long seed, int rx, int ry, int rz) {
+        boolean north = rz == 1 || rz == 0, south = rz == 10 || rz == 11;
+        if (!north && !south) return null;
+        if (ry < 2 || ry > 9) return null;
+        for (int i = 0; i < CLOCK_X.length; i++) {
+            int col = rx - CLOCK_X[i], row = 9 - ry;
+            if (col < 0 || col > 6) continue;
+            String[] f = (north ? CLOCK_FRONT : CLOCK_BACK)[i];
+            if (f[row].charAt(col) != 'x') continue;
+            boolean face = rz == 1 || rz == 10;
+            return face ? Blocks.AIR.defaultBlockState() : Blocks.CONCRETE.pick(DyeColor.BLACK).defaultBlockState();
+        }
+        return null;
+    }
+
     /** What the den puts at (rx, ry, rz), or null to leave the beam as it is. */
     private static BlockState state(long seed, int rx, int ry, int rz) {
         BlockState air = Blocks.AIR.defaultBlockState();
@@ -119,6 +146,8 @@ public final class OosnaDen {
         if (rx >= 4 && rx <= 7 && rz >= 4 && rz <= 7 && ry >= 10) return air;
         if (ry <= 1 && floorHole(rx, rz) && rz >= 2 && rz <= 9) return air;
         if (!inside) {
+            BlockState carved = carving(seed, rx, ry, rz);
+            if (carved != null) return carved;
             // scratched walls: light strips in the dark wall's inner face, and drag marks on the floor from the door
             if ((rz == 1 || rz == 10) && ry >= 3 && ry <= 5 && Math.floorMod(CollectiveBuilder.hash(seed, rx, rz, 5152), 7L) == 0) return Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY).defaultBlockState();
             if (ry == 1 && rx >= 9 && rx <= 26 && (rz == 5 || rz == 6) && Math.floorMod(CollectiveBuilder.hash(seed, rx, rz, 5153), 3L) != 0) return Blocks.CONCRETE.pick(DyeColor.GRAY).defaultBlockState();
@@ -128,8 +157,7 @@ public final class OosnaDen {
         // the pile you land on
         if (rx >= 3 && rx <= 8 && rz >= 3 && rz <= 8 && ry <= 3) return Blocks.CONCRETE.pick(DyeColor.GRAY).defaultBlockState();
         if (rx >= 4 && rx <= 7 && rz >= 4 && rz <= 7 && ry == 4) return Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY).defaultBlockState();
-        // lights in the ceiling (they stutter), a few
-        if (ry == 9 && rz == 5 && (rx == 12 || rx == 22 || rx == 30)) return BackroomsMod.LEVEL0_FLICKERING_LIGHT.defaultBlockState();
+        // no lights: this is the inside of an obelisk [ANSWER 9 Dec]
         // the table
         if (rx >= 19 && rx <= 20 && rz == 9 && ry == 2) return Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState();
         if (rx >= 19 && rx <= 20 && rz == 9 && ry == 3) return Blocks.POLISHED_BLACKSTONE_SLAB.defaultBlockState();
@@ -148,6 +176,9 @@ public final class OosnaDen {
                         .setValue(DoorBlock.HALF, ry == 2 ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER);
             }
             if (ry == 7) return Blocks.IRON_BARS.defaultBlockState();
+            // [ANSWER 9 Dec] three sides bars, a solid ring round the door, and the fourth side the obelisk's own wall
+            if (rx == 33 && ry <= 6) return LatticeBlocks.GRAY.defaultBlockState();
+            if (rx == 27 && ry <= 4 && rz >= 4 && rz <= 6) return LatticeBlocks.GRAY.defaultBlockState();
             if (shell && ry <= 6) return Blocks.IRON_BARS.defaultBlockState();
             // inside the cage: a mattress, scattered paper
             if (ry == 2 && rx >= 30 && rx <= 32 && rz >= 6 && rz <= 7) return Blocks.WOOL.pick(DyeColor.LIGHT_GRAY).defaultBlockState();

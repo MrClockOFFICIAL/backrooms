@@ -43,10 +43,10 @@ def line(x, c, wd):
     return np.clip(1 - np.abs(x - c) / wd, 0, 1)
 
 
-SKIN = np.array([226, 216, 206], np.float32)
+SKIN = np.array([238, 230, 222], np.float32)
 CLOTH = np.array([54, 50, 50], np.float32)
-FLESH = np.array([46, 44, 50], np.float32)
-HAIR = np.array([30, 26, 26], np.float32)
+FLESH = np.array([216, 206, 200], np.float32)
+HAIR = np.array([44, 34, 28], np.float32)
 
 
 def paint(part, face, ww, hh, seed):
@@ -63,18 +63,19 @@ def paint(part, face, ww, hh, seed):
         base = HAIR
     a = np.zeros((h, w, 3), np.float32)
     a[:] = base
-    lum = 0.84 + 0.3 * f
+    lum = 0.92 + 0.16 * f
     if part in ("tentacle", "strand"):
         st = noise(h, max(2, w // 2), 40, seed + 7)
         st = np.asarray(Image.fromarray((st * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), dtype=np.float32) / 255
-        lum = 0.55 + 0.9 * st * (0.6 + 0.4 * f)                              # long wet striations
+        lum = 0.78 + 0.34 * st * (0.6 + 0.4 * f)                             # long pale striations
         a *= lum[..., None]
         sheen = np.clip(line(u, 0.3, 0.08) * 0.5 + line(u, 0.72, 0.05) * 0.25, 0, 1) * (0.4 + 0.6 * noise(h, w, 30, seed + 5))
-        a += (np.array([120, 124, 138], np.float32) - a) * sheen[..., None] * 0.55
+        a += (np.array([250, 246, 244], np.float32) - a) * sheen[..., None] * 0.45
         peel = np.clip((noise(h, w, 6, seed + 11) - 0.72) * 8, 0, 1)         # ragged peeling patches
-        a += (np.array([92, 88, 92], np.float32) - a) * peel[..., None] * 0.7
+        a += (np.array([176, 150, 150], np.float32) - a) * peel[..., None] * 0.6
         a *= (1 - 0.5 * np.clip(1 - np.abs(v - 0.5) * 2, 0, 1) * 0.0)[..., None]
-        a *= (1 - 0.35 * line(v, 0.0, 0.1) - 0.35 * line(v, 1.0, 0.08))[..., None]        # a dark ring at each joint
+        a *= (1 - 0.18 * line(v, 0.0, 0.1) - 0.18 * line(v, 1.0, 0.08))[..., None]        # a faint ring at each joint
+        a = tentacle_skin(a, xx, yy, h, w, seed)
         if part == "strand":
             a *= (1 - 0.5 * v)[..., None]
         return np.clip(a, 0, 255)
@@ -92,11 +93,12 @@ def paint(part, face, ww, hh, seed):
             a += (SKIN * 0.88 - a) * torn[..., None]
         return np.clip(a, 0, 255)
     # skin: veins, bruising, bone highlights
+    a = skin_grain(a, xx, yy, h, w, seed)
     ridge = 1 - np.abs(noise(h, w, 10, seed + 21) - 0.5) * 2
     veins = np.clip((ridge - 0.9) * 10, 0, 1)
-    a += (np.array([142, 150, 176], np.float32) - a) * veins[..., None] * 0.5
+    a += (np.array([170, 176, 200], np.float32) - a) * veins[..., None] * 0.4
     bruise = np.clip((noise(h, w, 14, seed + 31) - 0.7) * 5, 0, 1)
-    a += (np.array([150, 130, 150], np.float32) - a) * bruise[..., None] * 0.35
+    a += (np.array([196, 176, 190], np.float32) - a) * bruise[..., None] * 0.3
     if part in ("upper_arm", "forearm", "hand", "finger", "foot", "stub"):
         a += (np.array([190, 188, 190], np.float32) - a) * (line(v, 0.0, 0.07) + line(v, 1.0, 0.05))[..., None].clip(0, 1) * 0.3   # knuckles and joints
     if part == "chest":
@@ -104,21 +106,21 @@ def paint(part, face, ww, hh, seed):
             for i in range(6):                                              # ribs: curved dark grooves with a pale ridge above
                 c = 0.16 + 0.125 * i + (0.05 * np.cos((u - 0.5) * np.pi) if face == "front" else 0.0)
                 g = 0.5 + 0.5 * np.clip(1 - np.abs(u - 0.5) * (1.4 if face == "front" else 0.4), 0, 1)
-                a *= (1 - 0.5 * line(v, c, 0.032) * g)[..., None]
-                a += (np.array([248, 240, 232], np.float32) - a) * (line(v, c - 0.05, 0.026) * 0.35 * g)[..., None]
+                a *= (1 - 0.28 * line(v, c, 0.032) * g)[..., None]
+                a += (np.array([248, 240, 232], np.float32) - a) * (line(v, c - 0.05, 0.026) * 0.3 * g)[..., None]
             if face == "front":
-                a *= (1 - 0.35 * line(u, 0.5, 0.018) * (v > 0.1) * (v < 0.8))[..., None]                       # the sternum
+                a *= (1 - 0.2 * line(u, 0.5, 0.018) * (v > 0.1) * (v < 0.8))[..., None]                       # the sternum
                 a += (np.array([248, 240, 232], np.float32) - a) * (line(v, 0.06, 0.04) * (np.abs(u - 0.5) > 0.1) * 0.4)[..., None]   # collarbones
                 for cu in (0.24, 0.76):
-                    a *= (1 - 0.7 * np.clip(1 - np.hypot((u - cu) * 5, (v - 0.34) * 3) , 0, 1))[..., None] * np.array([1, 0.92, 0.9], np.float32)
+                    a *= (1 - 0.22 * np.clip(1 - np.hypot((u - cu) * 5, (v - 0.34) * 3) , 0, 1))[..., None] * np.array([1, 0.96, 0.95], np.float32)
         if face == "back":
             for i in range(5):                                              # the spine's bumps and the shoulder blades
                 m = np.clip(1 - np.hypot((u - 0.5) * 3, (v - 0.12 - 0.17 * i) * 4), 0, 1)
                 a += (np.array([248, 240, 232], np.float32) - a) * m[..., None] * 0.5
             for cu in (0.22, 0.78):
-                a *= (1 - 0.35 * np.clip(1 - np.hypot((u - cu) * 4, (v - 0.3) * 3), 0, 1))[..., None]
+                a *= (1 - 0.15 * np.clip(1 - np.hypot((u - cu) * 4, (v - 0.3) * 3), 0, 1))[..., None]
     if part == "abdomen":
-        a *= (1 - 0.25 * np.clip(v - 0.55, 0, 1) * 2)[..., None]                                                  # sunken below the ribs
+        a *= (1 - 0.12 * np.clip(v - 0.55, 0, 1) * 2)[..., None]                                                  # sunken below the ribs
         if face == "front":                                                 # the slit: a closed vertical lens, raised dark lips, cracks
             cx, rx, ry = 0.5, 0.15, 0.46
             d = ((u - cx) / rx) ** 2 + ((v - 0.5) / ry) ** 2
@@ -148,9 +150,53 @@ def paint(part, face, ww, hh, seed):
 
 
 def hair(a, u, v, h, w, seed):
-    s = noise(h, max(2, w // 3), 8, seed + 51)
-    s = np.asarray(Image.fromarray((s * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), dtype=np.float32) / 255
-    return HAIR * (0.5 + 1.2 * s)[..., None] + np.array([10, 8, 8], np.float32)
+    """Real-looking hair: thousands of fine strands (a 1-texel-wide streak each), clumped, with a sheen and lighter and darker strands."""
+    r = np.random.default_rng(seed + 77)
+    cols = max(8, w // 2)
+    strand = r.random(cols).astype(np.float32)                              # one value per strand
+    clump = noise(1, cols, 6, seed + 78)[0]                                 # slow variation across strands
+    ys = np.arange(h, dtype=np.float32)[:, None]
+    xs = np.arange(w, dtype=np.float32)[None, :] / w * cols
+    phase = clump[np.clip(xs.astype(int), 0, cols - 1)] * 6                 # the strands drift and kink down their length
+    xi = np.clip((xs + 1.2 * np.sin(ys / (S * 2.2) + phase)).astype(int), 0, cols - 1)
+    sv = strand[xi] * 0.6 + clump[xi] * 0.4
+    long = noise(h, w, 12, seed + 80)
+    tone = 0.45 + 0.9 * sv * (0.7 + 0.3 * long)
+    sheen = np.clip(1 - np.abs(((ys / h) % 0.5) - 0.18) / 0.1, 0, 1) * (0.4 + 0.6 * noise(h, w, 16, seed + 81))
+    base = np.array([46, 34, 26], np.float32)                               # dark brown
+    out = base * tone[..., None]
+    out = out + np.array([70, 58, 48], np.float32) * (sheen * 0.35)[..., None]
+    fine = noise(h, w, 1, seed + 82)
+    out *= (0.88 + 0.24 * fine)[..., None]                                  # fine grain on top
+    grey = (r.random(cols)[xi] > 0.93).astype(np.float32)                   # a few grey strands
+    out += (np.array([130, 124, 118], np.float32) - out) * (grey * 0.45)[..., None]
+    return np.clip(out, 0, 255)
+
+
+def skin_grain(a, xx, yy, h, w, seed):
+    """Fine skin: pores, mottling, creases, scars, goose-flesh and small dry flakes, so the body is not smooth."""
+    fine = noise(h, w, 1, seed + 91)
+    pores = np.clip((noise(h, w, 2, seed + 92) - 0.8) * 9, 0, 1)
+    mottle = noise(h, w, 28, seed + 93)
+    blotch = np.clip((noise(h, w, 16, seed + 94) - 0.62) * 4, 0, 1)
+    flake = np.clip((noise(h, w, 3, seed + 95) - 0.86) * 10, 0, 1)
+    ridge = 1 - np.abs(noise(h, w, 14, seed + 96) - 0.5) * 2
+    crease = np.clip((ridge - 0.93) * 14, 0, 1)
+    a = a * (0.94 + 0.12 * fine)[..., None]
+    a = a * (0.95 + 0.1 * mottle)[..., None]
+    a = a + (np.array([214, 168, 164], np.float32) - a) * (blotch * 0.2)[..., None]          # faint flushed patches
+    a = a * (1 - 0.22 * pores)[..., None]
+    a = a + (np.array([250, 246, 240], np.float32) - a) * (flake * 0.35)[..., None]
+    a = a * (1 - 0.2 * crease)[..., None]
+    return a
+
+
+def tentacle_skin(a, xx, yy, h, w, seed):
+    fine = noise(h, w, 1, seed + 97)
+    scale = np.clip((noise(h, w, 4, seed + 98) - 0.55) * 4, 0, 1)
+    bumps = 0.92 + 0.14 * np.abs(np.sin(xx * 0.9)) * np.abs(np.sin(yy * 0.55))                 # tiny raised scales
+    a = a * (0.9 + 0.2 * fine)[..., None] * bumps[..., None]
+    return a + (np.array([250, 244, 240], np.float32) - a) * (scale * 0.12)[..., None]
 
 
 def head(a, face, u, v, h, w, seed):
@@ -182,7 +228,6 @@ def head(a, face, u, v, h, w, seed):
     sd = ImageDraw.Draw(shadow)
     for cx in (0.28, 0.72):                                                 # sunk eye sockets
         sd.ellipse([X(cx - 0.17), Y(0.30), X(cx + 0.17), Y(0.50)], fill=110)
-    sd.polygon([(X(0.46), Y(0.40)), (X(0.54), Y(0.40)), (X(0.58), Y(0.64)), (X(0.42), Y(0.64))], fill=50)   # the nose's shadow
     sd.ellipse([X(0.12), Y(0.60), X(0.30), Y(0.82)], fill=60)               # hollow cheeks
     sd.ellipse([X(0.70), Y(0.60), X(0.88), Y(0.82)], fill=60)
     shadow = shadow.filter(ImageFilter.GaussianBlur(S * 0.7))
@@ -194,8 +239,7 @@ def head(a, face, u, v, h, w, seed):
         d.line([X(cx - 0.17), Y(0.30 + 0.025 * tilt), X(cx + 0.17), Y(0.30 - 0.025 * tilt)], fill=(36, 30, 30), width=int(S * 0.9))
         d.rectangle([X(cx - 0.12), Y(0.40), X(cx + 0.12), Y(0.455)], fill=(14, 12, 14))                    # narrow dark eyes
         d.line([X(cx - 0.12), Y(0.40), X(cx + 0.12), Y(0.40)], fill=(70, 60, 64), width=max(1, S // 3))
-    d.line([X(0.5), Y(0.45), X(0.53), Y(0.62)], fill=(150, 130, 130), width=max(1, S // 2))                 # the nose
-    d.line([X(0.45), Y(0.64), X(0.57), Y(0.64)], fill=(80, 60, 64), width=max(1, S // 2))
+    d.line([X(0.5), Y(0.45), X(0.52), Y(0.60)], fill=(196, 176, 172), width=max(1, S // 2))                 # the nose bridge
     # the grin: a wide, lopsided curve, a dark mouth under it, a row of pale teeth
     pts_top = [(X(0.10 + 0.82 * t), Y(0.78 - 0.12 * np.sin(np.pi * t) + 0.07 * (1 - t) - 0.05 * t)) for t in np.linspace(0, 1, 40)]
     pts_bot = [(x, y + Y(0.10 * np.sin(np.pi * t) + 0.02)) for (x, y), t in zip(pts_top, np.linspace(0, 1, 40))]
