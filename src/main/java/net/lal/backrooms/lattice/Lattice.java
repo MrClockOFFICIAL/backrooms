@@ -98,6 +98,7 @@ public final class Lattice {
                     p.set(x, y, z);
                     L.setBlock(p, b.defaultBlockState(), 2 | 16);
                 }
+        OosnaDen.decorate(L, cx, cz);
         L.setBlock(new BlockPos(cx * 16, 0, cz * 16), LatticeBlocks.GRAY.defaultBlockState(), 2 | 16);      // the marker
         // a numbered plate on the top of a beam, now and then
         long h = net.lal.backrooms.collective.CollectiveBuilder.hash(L.getSeed(), cx, cz, 9090);

@@ -57,12 +57,12 @@ public class CollectiveExitClientTest implements FabricClientGameTest {
                 Set<String> found = server.computeOnServer(s -> leaks(Collective.level(s), door));
                 System.out.printf(Locale.ROOT, "[exit] cell %d,%d door %s: %d leaks %s%n", cx, cz, door, found.size(), found.stream().limit(12).toList());
                 leaks += found.size();
-                if (k == 0) {
+                if (doors == 1) {
                     shotAt(ctx, sp, server, door.getX() + 0.5, door.getY(), door.getZ() - 2.5, new Vec3(door.getX() + 0.5, door.getY() + 1, door.getZ() + 0.5), "exit_door_close");
                     shotAt(ctx, sp, server, door.getX() + 0.5, door.getY() - 6, door.getZ() - 9.5, new Vec3(door.getX() + 0.5, door.getY() - 3, door.getZ() - 2), "exit_flight_up");
                     shotAt(ctx, sp, server, door.getX() + 0.5, door.getY(), door.getZ() - 2.5, new Vec3(door.getX() + 0.5, door.getY() + 6, door.getZ() - 6), "exit_ceiling");
                     // walking into it takes you out
-                    server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %.2f %d %.2f 0 0", door.getX() + 0.5, door.getY(), door.getZ() - 0.4));
+                    server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %.2f %d %.2f 0 0", door.getX() + 0.5, door.getY(), door.getZ() + 0.35));
                     ctx.waitTicks(40);
                     String dim = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).level().dimension().identifier().getPath());
                     check(dim.equals("level0"), "walking into the exit door didn't take the player out (in " + dim + ")");

@@ -1,0 +1,22 @@
+{
+  "type": "backrooms:clock",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "backrooms:clock",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:light_gray_concrete",
+          "height": 63
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

@@ -91,6 +91,7 @@ public final class DeathJumpscareClient {
         e.setId(-947_000);                                                     // never in the world, but renderers want an id
         if (e instanceof BacteriaEntity b) b.setVariant(BacteriaVariant.values()[Math.floorMod(p.variant(), BacteriaVariant.values().length)]);
         if (e instanceof AnimationEntity a) a.setVariant(p.variant());
+        if (e instanceof net.lal.backrooms.collective.WallflowerEntity) e.setInvisible(false);   // a fresh one is a 'wall' until woken
         subject = e;
         height = e.getBbHeight();
         faceY = height * 0.72f;                                                // the middle of its head and shoulders

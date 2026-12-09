@@ -1,0 +1,175 @@
+package net.lal.backrooms.lattice;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Oosna: half a man and half something else, caged in his den deep in the Lattice. He is a neutral presence: tall, thin, grinning, two
+ * long tentacles from his back. There is exactly one per world (OosnaDen places him when the den is built).
+ *
+ * States (all harmless): IDLE (he stands, sways, tilts his head); NOTICE (a player within the notice range: he stops, turns and watches,
+ * his tentacles drift towards them and stop at the bars, his belly glows brighter the nearer they come, the lights stutter); CALM (they
+ * leave, he goes back to idle). Struck, he flinches and is healed back; he never dies and never retaliates. Right-click: a twitch and a
+ * sound only. Aggression and release are config hooks, off by default (OosnaConfig, OosnaStrikeGoal).
+ */
+public class OosnaEntity extends Mob {
+    private static final EntityDataAccessor<Integer> DATA_WATCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);      // the player entity id he is watching, or -1
+    private static final EntityDataAccessor<Integer> DATA_GLOW = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);       // the belly's glow, 0 to 100
+    private static final EntityDataAccessor<Integer> DATA_TWITCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);     // ticks left of a tentacle twitch
+    private static final EntityDataAccessor<Integer> DATA_FLINCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);     // ticks left of a flinch
+    /** Test hook: hold him in one state (no noticing, no calming). */
+    public boolean hold;
+    private int noticeCooldown;
+    /** 0 to 1: how far his tentacles have drifted towards the player he watches (smoothed, on both sides, for drawing). */
+    public float reach, reachO;
+
+    public OosnaEntity(EntityType<? extends OosnaEntity> type, Level level) {
+        super(type, level);
+        setPersistenceRequired();
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 100)
+                .add(Attributes.MOVEMENT_SPEED, 0.2)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)                  // nothing pushes or pulls him out of the cage
+                .add(Attributes.FOLLOW_RANGE, 16);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder b) {
+        super.defineSynchedData(b);
+        b.define(DATA_WATCH, -1);
+        b.define(DATA_GLOW, 0);
+        b.define(DATA_TWITCH, 0);
+        b.define(DATA_FLINCH, 0);
+    }
+
+    @Override
+    protected void registerGoals() {
+        // no goals: he stays where he is. The aggression hook is only added when the author switches it on.
+        if (OosnaConfig.get().oosnaAggressive) goalSelector.addGoal(1, new OosnaStrikeGoal(this));
+    }
+
+    public int watching() {
+        return entityData.get(DATA_WATCH);
+    }
+
+    /** 0 to 1: how brightly his belly glows. */
+    public float glow() {
+        return entityData.get(DATA_GLOW) / 100f;
+    }
+
+    public int twitchTicks() {
+        return entityData.get(DATA_TWITCH);
+    }
+
+    public int flinchTicks() {
+        return entityData.get(DATA_FLINCH);
+    }
+
+    public void twitch() {
+        entityData.set(DATA_TWITCH, 14);
+    }
+
+    /** Test hook: show a given state. */
+    public void testState(int watchId, int glow100) {
+        hold = true;
+        entityData.set(DATA_WATCH, watchId);
+        entityData.set(DATA_GLOW, glow100);
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double dist) {
+        return false;
+    }
+
+    @Override
+    public boolean canBeLeashed() {
+        return false;
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        boolean byEntity = source.getEntity() != null;
+        if (!byEntity) return false;                                        // no fall, fire or void: only a player's blows reach him
+        entityData.set(DATA_FLINCH, 10);
+        play(Oosna.FLINCH, 0.9f, 0.9f + random.nextFloat() * 0.2f);
+        if (getHealth() - amount <= 1f) {                                   // he cannot die: healed back
+            setHealth(getMaxHealth());
+            return false;
+        }
+        return super.hurtServer(level, source, amount);
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        // HOOK for later dialogue, trades or quests: right-clicking him is harmless and shows only a reaction.
+        if (!level().isClientSide()) {
+            twitch();
+            entityData.set(DATA_WATCH, player.getId());
+            play(Oosna.TWITCH, 0.6f, 1f);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    private void play(SoundEvent e, float vol, float pitch) {
+        level().playSound(null, getX(), getY() + 1.5, getZ(), e, SoundSource.NEUTRAL, vol, pitch);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        reachO = reach;
+        reach += ((entityData.get(DATA_WATCH) >= 0 ? 1f : 0f) - reach) * 0.04f;
+        if (!(level() instanceof ServerLevel L)) return;
+        if (entityData.get(DATA_TWITCH) > 0) entityData.set(DATA_TWITCH, entityData.get(DATA_TWITCH) - 1);
+        if (entityData.get(DATA_FLINCH) > 0) entityData.set(DATA_FLINCH, entityData.get(DATA_FLINCH) - 1);
+        if (noticeCooldown > 0) noticeCooldown--;
+        OosnaConfig c = OosnaConfig.get();
+        if (c.healBack && getHealth() < getMaxHealth() && tickCount % 20 == 0) heal((float) c.healPerSecond);
+        if (hold) return;
+
+        Player near = L.getNearestPlayer(this, c.noticeRange);
+        if (near != null && (near.isSpectator() || !near.isAlive())) near = null;
+        int watch = near == null ? -1 : near.getId();
+        if (watch != entityData.get(DATA_WATCH)) {
+            if (watch >= 0 && noticeCooldown == 0) {                       // he has just noticed someone
+                play(Oosna.NOTICE, 0.7f, 1f);
+                noticeCooldown = 160;
+            }
+            entityData.set(DATA_WATCH, watch);
+        }
+        int glow = entityData.get(DATA_GLOW);
+        int want = near == null ? 0 : (int) Math.round(100 * Math.max(0, 1 - near.distanceTo(this) / c.noticeRange));
+        if (want > glow) glow = Math.min(want, glow + 4);
+        else if (want < glow) glow = Math.max(want, glow - 2);
+        if (glow != entityData.get(DATA_GLOW)) entityData.set(DATA_GLOW, glow);
+        if (near != null) getLookControl().setLookAt(near, 30f, 30f);
+
+        // his own sounds: a slow breath, a hum a little off the wind's pitch, the bars when a tentacle leans on them
+        if (tickCount % 140 == 20 && L.getNearestPlayer(this, 24) != null) play(Oosna.BREATH, 0.5f, 0.9f + random.nextFloat() * 0.2f);
+        if (tickCount % 440 == 200 && L.getNearestPlayer(this, 24) != null) play(Oosna.HUM, 0.4f, 1f);
+        if (near != null && tickCount % 90 == 0 && random.nextInt(2) == 0) play(Oosna.BARS, 0.5f, 0.8f + random.nextFloat() * 0.3f);
+    }
+}
