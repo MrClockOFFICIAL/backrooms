@@ -5,6 +5,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -13,8 +14,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 /**
- * A clock guy as the author drew them (the sketch, front and back, three of them): a round body (an outline circle with an L on the
- * front, shaded in on the back) on two long thin legs that end in a foot pointing outwards, two thin arms from the sides of the circle,
+ * A clock guy as the author drew them (the sketch, front and back, three of them; 9 Dec brief: base it off the sketch): a round body (an outline
+ * circle with an L on the front and dark grey sides, shaded in on the back) on two long thin legs that end in a foot pointing outwards, two thin arms from the sides of the circle,
  * and above it a short bar on a stem. The disc is 16 strips thick-4, widths {@link #STRIP_W}, so it is round; the texture is cut to
  * match by tools/make_clock.py. Three kinds: 0 a middling circle and a bar; 1 a big circle on short wide legs, no bar, with a thin frayed
  * line trailing from the right hand; 2 a small circle on long legs and a high bar.
@@ -24,7 +25,7 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
     public static final int[] STRIP_W = {6, 10, 12, 14, 14, 16, 16, 16, 16, 16, 16, 14, 14, 12, 10, 6};
     private static final int CORD = 3;
 
-    private final ModelPart disc, head, stem, bar, legL, legR, armL, armR;
+    private final ModelPart disc, head, stem, bar, bladeL, bladeR, legL, legR, kneeL, kneeR, armL, armR, elbowL, elbowR;
     private final ModelPart[] cord = new ModelPart[CORD];
 
     public ClockManModel(ModelPart root) {
@@ -33,74 +34,108 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
         head = root.getChild("head");
         stem = head.getChild("stem");
         bar = head.getChild("bar");
+        bladeL = head.getChild("blade_l");
+        bladeR = head.getChild("blade_r");
         legL = root.getChild("leg_l");
         legR = root.getChild("leg_r");
+        kneeL = legL.getChild("knee");
+        kneeR = legR.getChild("knee");
         armL = root.getChild("arm_l");
         armR = root.getChild("arm_r");
-        ModelPart p = armR.getChild("hand");
+        elbowL = armL.getChild("elbow");
+        elbowR = armR.getChild("elbow");
+        ModelPart p = elbowR.getChild("hand");
         for (int i = 0; i < CORD; i++) cord[i] = p = p.getChild("c" + i);
     }
 
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        // ground is y 24; hips at y 11 (13 px legs); the disc is 16 across and sits on them
+        CubeDeformation knob = new CubeDeformation(0.25f);
+        // ground is y 24; hips at y 11 (13 px legs: 7 thigh + 6 shin); the disc is 16 across and sits on them
         PartDefinition disc = root.addOrReplaceChild("disc", CubeListBuilder.create(), PartPose.offset(0, 4, 0));
         for (int i = 0; i < STRIP_W.length; i++) {
             int w = STRIP_W[i];
             disc.addOrReplaceChild("s" + i, CubeListBuilder.create().texOffs(0, 5 * i).addBox(-w / 2f, -8 + i, -2, w, 1, 4), PartPose.ZERO);
         }
+        // the T on top: a short stem and crossbar, and a black blade (three tapering steps, tilted up) at each end
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0, -4, 0));
         head.addOrReplaceChild("stem", CubeListBuilder.create().texOffs(48, 8).addBox(-0.5f, -3, -0.5f, 1, 3, 1), PartPose.ZERO);
-        head.addOrReplaceChild("bar", CubeListBuilder.create().texOffs(48, 0).addBox(-7, -5, -1, 14, 2, 2), PartPose.ZERO);
+        head.addOrReplaceChild("bar", CubeListBuilder.create().texOffs(48, 0).addBox(-3, -5, -1, 6, 2, 2), PartPose.ZERO);
+        for (int s = 0; s < 2; s++) {
+            float sx = s == 0 ? 1 : -1;
+            float x0 = s == 0 ? 0 : -5, x1 = s == 0 ? 0 : -4, x2 = s == 0 ? 0 : -3;
+            PartDefinition b = head.addOrReplaceChild("blade_" + (s == 0 ? "l" : "r"), CubeListBuilder.create().texOffs(0, 90).addBox(x0, -1.5f, -0.5f, 5, 3, 1),
+                    PartPose.offset(3 * sx, -4, 0));
+            PartDefinition b2 = b.addOrReplaceChild("b", CubeListBuilder.create().texOffs(12, 90).addBox(x1, -1, -0.5f, 4, 2, 1), PartPose.offset(5 * sx, 0, 0));
+            b2.addOrReplaceChild("c", CubeListBuilder.create().texOffs(22, 90).addBox(x2, -0.5f, -0.5f, 3, 1, 1), PartPose.offset(4 * sx, 0, 0));
+        }
         for (int s = 0; s < 2; s++) {
             String n = s == 0 ? "l" : "r";
             float sx = s == 0 ? 1 : -1;
-            PartDefinition arm = root.addOrReplaceChild("arm_" + n, CubeListBuilder.create().texOffs(48, 16).addBox(-1, 0, -1, 2, 12, 2), PartPose.offset(8 * sx, 3, 0));
+            // arms: shoulder, upper arm, elbow, forearm (6 + 6)
+            PartDefinition arm = root.addOrReplaceChild("arm_" + n, CubeListBuilder.create().texOffs(88, 50).addBox(-1, -1, -1, 2, 2, 2, knob)
+                    .texOffs(48, 50).addBox(-1, 0, -1, 2, 6, 2), PartPose.offset(8 * sx, 3, 0));
+            PartDefinition elbow = arm.addOrReplaceChild("elbow", CubeListBuilder.create().texOffs(88, 50).addBox(-1, -1, -1, 2, 2, 2, knob)
+                    .texOffs(58, 50).addBox(-1, 0, -1, 2, 6, 2), PartPose.offset(0, 6, 0));
             if (s == 1) {                                                   // a thin line trailing from the right hand: the frayed one of the middle figure
-                PartDefinition p = arm.addOrReplaceChild("hand", CubeListBuilder.create(), PartPose.offset(0, 12, 0));
+                PartDefinition p = elbow.addOrReplaceChild("hand", CubeListBuilder.create(), PartPose.offset(0, 6, 0));
                 for (int i = 0; i < CORD; i++) p = p.addOrReplaceChild("c" + i, CubeListBuilder.create().texOffs(48, 40).addBox(-0.5f, 0, -0.5f, 1, 6, 1), PartPose.offset(0, i == 0 ? 0 : 6, 0));
             }
-            PartDefinition leg = root.addOrReplaceChild("leg_" + n, CubeListBuilder.create().texOffs(64, 16).addBox(-1, 0, -1, 2, 13, 2), PartPose.offset(3 * sx, 11, 0));
-            leg.addOrReplaceChild("foot", CubeListBuilder.create().texOffs(48, 34).addBox(s == 0 ? -1 : -4, 0, -1, 5, 1, 2), PartPose.offset(0, 13, 0));
+            // legs: hip, thigh (7), knee, shin (6), the foot pointing outwards
+            PartDefinition leg = root.addOrReplaceChild("leg_" + n, CubeListBuilder.create().texOffs(88, 50).addBox(-1, -1, -1, 2, 2, 2, knob)
+                    .texOffs(68, 50).addBox(-1, 0, -1, 2, 7, 2), PartPose.offset(3 * sx, 11, 0));
+            PartDefinition knee = leg.addOrReplaceChild("knee", CubeListBuilder.create().texOffs(88, 50).addBox(-1, -1, -1, 2, 2, 2, knob)
+                    .texOffs(78, 50).addBox(-1, 0, -1, 2, 6, 2), PartPose.offset(0, 7, 0));
+            knee.addOrReplaceChild("foot", CubeListBuilder.create().texOffs(48, 34).addBox(s == 0 ? -1 : -4, 0, -1, 5, 1, 2), PartPose.offset(0, 6, 0));
         }
         return LayerDefinition.create(mesh, 128, 128);
+    }
+
+    /** A stiff, snapping wave: it lingers at the ends and moves quickly between them. */
+    private static float stiff(float x) {
+        float v = Mth.sin(x);
+        return Math.signum(v) * (float) Math.pow(Math.abs(v), 0.55);
     }
 
     @Override
     public void setupAnim(ClockManRenderState s) {
         super.setupAnim(s);
         root().getAllParts().forEach(ModelPart::resetPose);
-        // the three figures: [disc scale, leg length scale, arm spread, bar shown, cord shown]
+        // the three figures: [disc scale, leg length scale, arm spread, cord shown]
         float ds, ls, spread;
-        boolean showBar, showCord;
+        boolean showCord;
         switch (s.kind) {
-            case 1 -> { ds = 1.22f; ls = 0.8f; spread = 0.85f; showBar = false; showCord = true; }
-            case 2 -> { ds = 0.78f; ls = 1.25f; spread = 0.5f; showBar = true; showCord = false; }
-            default -> { ds = 1.0f; ls = 1.0f; spread = 0.62f; showBar = true; showCord = false; }
+            case 1 -> { ds = 1.22f; ls = 0.8f; spread = 0.85f; showCord = true; }
+            case 2 -> { ds = 0.78f; ls = 1.25f; spread = 0.5f; showCord = false; }
+            default -> { ds = 1.0f; ls = 1.0f; spread = 0.62f; showCord = false; }
         }
+        float swing = Math.min(1f, s.walkAnimationSpeed * 1.6f), pos = s.walkAnimationPos * 0.9f;
+        float bob = -Math.abs(Mth.sin(pos)) * 1.1f * swing;                 // the body drops onto each planted foot
         float legLen = 13 * ls, hip = 24 - legLen;
-        float cy = hip - 8 * ds + 1;                                        // the disc rests on the hips, overlapping them a little
+        float cy = hip - 8 * ds + 1 + bob;                                  // the disc rests on the hips, overlapping them a little
         disc.y = cy;
         disc.xScale = disc.yScale = ds;
-        disc.zRot = 0.03f * Mth.sin(s.ageInTicks * 0.05f + s.seed);
+        disc.zRot = 0.03f * Mth.sin(s.ageInTicks * 0.05f + s.seed) + 0.09f * Mth.sin(pos) * swing;     // it rocks with the stride
+        disc.yRot = 0.12f * Mth.sin(pos + 0.5f) * swing;
         head.y = cy - 8 * ds;
-        stem.visible = true;
-        bar.visible = showBar;
-        bar.zRot = (s.kind == 2 ? -0.05f : 0.05f);
-        if (!showBar) stem.yScale = 0.35f;
-        float swing = s.walkAnimationSpeed, pos = s.walkAnimationPos * 0.9f;
+        head.zRot = disc.zRot * 0.5f;
+        stem.yScale = 1f;
         for (int i = 0; i < 2; i++) {
-            ModelPart leg = i == 0 ? legL : legR, arm = i == 0 ? armL : armR;
-            float sx = i == 0 ? 1 : -1;
-            leg.y = hip;
+            ModelPart leg = i == 0 ? legL : legR, knee = i == 0 ? kneeL : kneeR, arm = i == 0 ? armL : armR, elbow = i == 0 ? elbowL : elbowR;
+            float sx = i == 0 ? 1 : -1, ph = i == 0 ? 0 : Mth.PI;
+            leg.y = hip + bob * 0f;
             leg.yScale = ls;
             leg.zRot = 0.1f * sx;
-            leg.xRot = Mth.cos(pos + (i == 0 ? 0 : Mth.PI)) * 1.1f * swing;
+            float st = stiff(pos + ph);
+            leg.xRot = -st * 0.75f * swing;                                  // the thigh swings, stiffly
+            knee.xRot = Math.max(0f, Mth.cos(pos + ph) * 1.25f + 0.1f) * swing + 0.05f;   // the knee bends as the leg passes, then locks straight
             arm.y = cy + 1 * ds;
             arm.x = 8 * ds * sx;
             arm.zRot = -spread * sx;                                        // down and out from the sides of the circle
-            arm.xRot = Mth.cos(pos + (i == 0 ? Mth.PI : 0)) * 0.7f * swing;
+            arm.xRot = stiff(pos + ph + Mth.PI) * 0.55f * swing;             // opposite the legs
+            elbow.xRot = -(0.25f + 0.55f * Math.max(0f, Mth.cos(pos + ph + Mth.PI * 0.5f))) * (0.3f + 0.7f * swing);   // the elbow stays bent, and bends more at the back of the swing
+            elbow.zRot = 0.12f * sx * (1 - swing);
         }
         for (int k = 0; k < CORD; k++) {
             cord[k].visible = showCord;

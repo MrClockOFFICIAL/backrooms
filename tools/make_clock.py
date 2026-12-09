@@ -103,31 +103,31 @@ def faces(u, v, wd, h, d):
 
 
 def disc_master(back, seed):
+    """A clean disc: a crisp circular outline, a straight geometric L on the front, smooth dark grey shading down the sides; no pencil texture."""
     n = 16 * S
     yy2, xx2 = np.mgrid[0:n, 0:n].astype(np.float32) / n
-    paper = PAPER * (0.94 + 0.1 * noise(n, n, 6, seed))[..., None]
     r = np.hypot(xx2 - 0.5, yy2 - 0.5)
-    ang = np.arctan2(yy2 - 0.5, xx2 - 0.5)
-    wob = 0.012 * np.sin(ang * 3 + seed) + 0.008 * np.sin(ang * 7 + seed * 2)          # the circle is hand-drawn, not perfect
-    ring = np.clip(1 - np.abs(r - (0.455 + wob)) / 0.032, 0, 1) * (0.75 + 0.25 * noise(n, n, 3, seed + 1))
-    img = paper * (1 - ring[..., None]) + GRAPH * ring[..., None]
+    aa = 1.0 / n * 1.5
+    inside = np.clip((0.46 - r) / aa, 0, 1)
+    ring = np.clip(1 - np.abs(r - 0.44) / 0.028, 0, 1)
+    ring = np.clip(ring * 1.6, 0, 1)
+    side = np.clip((np.abs(xx2 - 0.5) - 0.1) / 0.36, 0, 1)                    # smooth: pale in the middle, dark grey at the left and right
+    side = side * side * (3 - 2 * side)
+    face = PAPER * (1 - 0.0) * np.ones((n, n, 1), np.float32)
+    dark = np.array([66, 66, 72], np.float32)
+    if back:
+        side = np.clip(0.55 + 0.45 * side, 0, 1)                              # the back is shaded more evenly
+    img = face * (1 - 0.95 * side[..., None]) + dark * (0.95 * side[..., None])
+    img = img * (1 - ring[..., None]) + GRAPH * ring[..., None]
     if not back:
-        def stroke(x0, y0, x1, y1, wd):
+        def seg(x0, y0, x1, y1, wd):
             t = np.clip(((xx2 - x0) * (x1 - x0) + (yy2 - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)
             dd = np.hypot(xx2 - (x0 + t * (x1 - x0)), yy2 - (y0 + t * (y1 - y0)))
-            return np.clip(1 - dd / wd, 0, 1) ** 0.6
-        m = np.maximum(stroke(0.42, 0.27, 0.45, 0.73, 0.04), stroke(0.45, 0.73, 0.65, 0.70, 0.04))      # the L, slightly slanted
-        m = m * (0.8 + 0.2 * noise(n, n, 3, seed + 2))
-        img = img * (1 - m[..., None]) + GRAPH * m[..., None]
-    else:                                                                   # pencil shading: long vertical strokes, uneven
-        inside = (r < 0.45 + wob).astype(np.float32)
-        col = np.sin(xx2 * 150 + noise(n, n, 40, seed + 3) * 6) * 0.5 + 0.5
-        hatch = np.clip((col - 0.25) * 1.8, 0, 1) * (0.55 + 0.45 * noise(n, n, 2, seed + 4)) * (0.7 + 0.3 * noise(n, n, 14, seed + 5))
-        shade = 0.38 + 0.5 * hatch
-        img = img * (1 - inside[..., None] * shade[..., None]) + GRAPH * (inside * shade)[..., None] * 0.9 + img * 0 * inside[..., None]
-        img = np.where(inside[..., None] > 0, PAPER * (1 - shade[..., None]) * 0.9 + GRAPH * shade[..., None] * 0.9 + 14, img)
-        img = img * (1 - ring[..., None]) + GRAPH * ring[..., None]
-    return np.clip(img, 0, 255)
+            return np.clip((wd - dd) / aa, 0, 1)
+        m = np.maximum(seg(0.41, 0.27, 0.41, 0.72, 0.03), seg(0.41, 0.72, 0.62, 0.72, 0.03))      # a plain upright L
+        img = img * (1 - m[..., None]) + np.array([30, 30, 34], np.float32) * m[..., None]
+    out = np.where(inside[..., None] > 0, img, img)
+    return np.clip(out, 0, 255)
 
 
 FRONT, BACK = disc_master(False, 11), disc_master(True, 17)
@@ -141,9 +141,8 @@ def put(face_xywh, rgb):
     tex[y * S:(y + hh) * S, x * S:(x + ww) * S, 3] = 255
 
 
-def pencil(ww, hh, seed):
-    f = noise(hh * S, ww * S, 3, seed) * 0.6 + noise(hh * S, ww * S, 1, seed + 1) * 0.4
-    return np.clip(GRAPH * (0.78 + 0.4 * f[..., None]), 0, 255)
+def pencil(ww, hh, seed):                                                  # (name kept) a flat dark grey, no texture
+    return np.broadcast_to(GRAPH * 0.95, (hh * S, ww * S, 3)).copy()
 
 
 for i, wd in enumerate(STRIP_W):                                           # the disc strips: ClockManModel puts strip i at texOffs(0, 5 * i)
@@ -155,11 +154,15 @@ for i, wd in enumerate(STRIP_W):                                           # the
         elif name == "back":
             put((x, y, ww, hh), BACK[i * S:(i + 1) * S, x0 * S:(x0 + wd) * S])
         else:
-            put((x, y, ww, hh), pencil(ww, hh, 100 + i))
-for nm, (u0, v0, wd, h, d) in {"bar": (48, 0, 14, 2, 2), "stem": (48, 8, 1, 3, 1), "arm": (48, 16, 2, 12, 2), "leg": (64, 16, 2, 13, 2),
-                               "foot": (48, 34, 5, 1, 2), "cord": (48, 40, 1, 6, 1)}.items():
+            put((x, y, ww, hh), pencil(ww, hh, 100 + i) * 0.8)       # the thick rim: dark grey
+for nm, (u0, v0, wd, h, d) in {"bar": (48, 0, 6, 2, 2), "stem": (48, 8, 1, 3, 1), "upper_arm": (48, 50, 2, 6, 2), "forearm": (58, 50, 2, 6, 2),
+                               "thigh": (68, 50, 2, 7, 2), "shin": (78, 50, 2, 6, 2), "joint": (88, 50, 2, 2, 2), "foot": (48, 34, 5, 1, 2),
+                               "cord": (48, 40, 1, 6, 1)}.items():
     for fname, fx in faces(u0, v0, wd, h, d).items():
-        put(fx, pencil(fx[2], fx[3], hash(nm + fname) % 1000))
+        put(fx, pencil(fx[2], fx[3], hash(nm + fname) % 1000) * (1.0 if nm != "joint" else 0.8))
+for nm, (u0, v0, wd, h, d) in {"blade_a": (0, 90, 5, 3, 1), "blade_b": (14, 90, 4, 2, 1), "blade_c": (26, 90, 3, 1, 1)}.items():   # the two black blades
+    for fname, fx in faces(u0, v0, wd, h, d).items():
+        put(fx, np.broadcast_to(np.array([16, 16, 20], np.float32), (fx[3] * S, fx[2] * S, 3)).copy())
 os.makedirs(R + "textures/entity", exist_ok=True)
 Image.fromarray(tex.astype(np.uint8), "RGBA").save(R + "textures/entity/clock_man.png")
 lang["entity.backrooms.clock_man"] = "Clock Guy"

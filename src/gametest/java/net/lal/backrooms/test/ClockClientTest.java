@@ -111,6 +111,30 @@ public class ClockClientTest implements FabricClientGameTest {
             at(server, ctx, "backrooms:clock", 0.5, 64, 0.5, 0, 2);
             ctx.waitTicks(20);
             shot(ctx, "991_clock_guys_front");
+            at(server, ctx, "backrooms:clock", 0.5, 64, 4.2, 0, 0);
+            ctx.waitTicks(5);
+            shot(ctx, "994_clock_guy_close");
+            // one walking, seen from the side, to check the stride (frames a few ticks apart)
+            server.computeOnServer(s -> {
+                var L = ClockDimension.level(s);
+                for (ClockManEntity e : L.getEntities(ClockMen.TYPE, x -> true)) e.discard();
+                ClockManEntity e = ClockMen.TYPE.create(L, EntitySpawnReason.TRIGGERED);
+                e.setKind(0);
+                e.setPos(-6.5, ClockDimension.FLOOR_Y, 8.5);
+                e.setYRot(-90f);
+                e.yBodyRot = e.yHeadRot = -90f;
+                L.addFreshEntity(e);
+                return 0;
+            });
+            at(server, ctx, "backrooms:clock", -1.5, 64, 4.2, 0, 0);
+            for (int f = 0; f < 4; f++) {
+                server.computeOnServer(s -> {
+                    for (ClockManEntity e : ClockDimension.level(s).getEntities(ClockMen.TYPE, x -> true)) e.getNavigation().moveTo(40.5, 64, 8.5, 1.4);
+                    return 0;
+                });
+                ctx.waitTicks(f == 0 ? 25 : 4);
+                shot(ctx, "995_clock_walk_" + f);
+            }
             server.computeOnServer(s -> {
                 for (ClockManEntity e : ClockDimension.level(s).getEntities(ClockMen.TYPE, x -> true)) { e.setYRot(0f); e.yBodyRot = e.yHeadRot = 0f; }
                 return 0;
