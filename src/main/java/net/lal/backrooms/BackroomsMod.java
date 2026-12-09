@@ -525,6 +525,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.lattice.Lattice.init();
         net.lal.backrooms.lattice.Oosna.init();
         net.lal.backrooms.clock.ClockDimension.init();
+        net.lal.backrooms.clock.ClockLaw.init();
         ServerTickEvents.END_SERVER_TICK.register(Intercoms::tick);
         Noclip.init();
         ServerTickEvents.END_SERVER_TICK.register(BackroomsReset::tick);

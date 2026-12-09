@@ -6,6 +6,7 @@ import static net.lal.backrooms.BackroomsMod.register;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.lal.backrooms.BackroomsMod;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -41,6 +42,94 @@ public final class ClockBlocks {
     public static final Block CLOCK_CRACK = register("clock_crack", CrackBlock::new,
             indestructible(MapColor.COLOR_BLACK, SoundType.AMETHYST).noOcclusion().noCollision().lightLevel(s -> 6));
 
+    /** The suburbs' own green lawn, foliage, lamp pole and street lamp (tools/make_suburb.py): untinted, so the grey biome cannot dull them. */
+    public static final Block SUBURB_GRASS = register("suburb_grass", Block::new, indestructible(MapColor.GRASS, SoundType.GRASS));
+    public static final Block SUBURB_FOLIAGE = register("suburb_foliage", Block::new, indestructible(MapColor.PLANT, SoundType.GRASS));
+    public static final Block LAMP_POLE = register("street_lamp_pole", p -> new Slim(p, 5, 11), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block STREET_LAMP = register("street_lamp", Lamp::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> s.getValue(Lamp.LIT) ? 15 : 0));
+
+    /** The "photo" set (tools/make_suburb.py): road, sidewalk and worn paint are unbreakable ground; the wall surfaces break like stone. */
+    public static final Block ASPHALT = register("suburb_road_asphalt", Block::new, indestructible(MapColor.COLOR_BLACK, SoundType.STONE));
+    public static final Block SIDEWALK = register("suburb_road_sidewalk", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block ROAD_LINE = register("suburb_road_line", Block::new, indestructible(MapColor.COLOR_YELLOW, SoundType.STONE));
+    public static final Block STUCCO = register("suburb_wall_stucco", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).sound(SoundType.STONE).strength(2.0F, 6.0F));
+    public static final Block BRICK = register("suburb_wall_brick", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.STONE).strength(2.0F, 6.0F));
+    public static final Block SIDING = register("suburb_wall_siding", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.STONE).strength(2.0F, 6.0F));
+
+    public static final Block TUNNEL_WALL = register("tunnel_wall", Block::new, indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block TUNNEL_FLOOR = register("tunnel_floor", Block::new, indestructible(MapColor.STONE, SoundType.METAL));
+    public static final Block TUNNEL_LIGHT = register("tunnel_light", Block::new, indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
+    public static final Block TUNNEL_PIPE = register("tunnel_pipe", PipeBlock::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().noCollision());
+
+    /** More tunnel detail (all plain blocks, textures from tools/make_suburb.py): looked up by name, e.g. {@code tunnel("wall_panel")}. */
+    private static final java.util.Map<String, Block> TUNNEL = new java.util.HashMap<>();
+    static {
+        for (String n : new String[]{"wall_panel", "wall_hazard", "wall_rust", "wall_moss", "vent", "valve", "wall_sign_a", "wall_sign_b", "wall_warning", "puddle", "drain", "floor_hazard", "light_dead", "crate"})
+            TUNNEL.put(n, register("tunnel_" + n, Block::new, indestructible(MapColor.STONE, n.equals("crate") ? SoundType.WOOD : SoundType.STONE)));
+    }
+    public static final Block TUNNEL_TRAY = register("tunnel_tray", p -> new PipeBlock(p, Block.box(2, 13, 0, 14, 16, 16), Block.box(0, 13, 2, 16, 16, 14)), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().noCollision());
+
+    public static Block tunnel(String n) {
+        return TUNNEL.get(n);
+    }
+
+    /** A steel pipe run along the X or Z axis (the model is a box 8 px thick, rotated by the blockstate). */
+    public static class PipeBlock extends Block {
+        public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction.Axis> AXIS = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS;
+        private final VoxelShape zShape, xShape;
+
+        public PipeBlock(Properties p) {
+            this(p, Block.box(4, 4, 0, 12, 12, 16), Block.box(0, 4, 4, 16, 12, 12));
+        }
+
+        public PipeBlock(Properties p, VoxelShape z, VoxelShape x) {
+            super(p);
+            zShape = z;
+            xShape = x;
+            registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.Z));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+            b.add(AXIS);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos p, CollisionContext c) {
+            return s.getValue(AXIS) == Direction.Axis.X ? xShape : zShape;
+        }
+    }
+
+    /** A post-shaped block: a square column from {@code lo} to {@code hi} pixels. */
+    /** The street lamp: lit by night (ClockNight switches it), dark by day. */
+    public static class Lamp extends Slim {
+        public static final net.minecraft.world.level.block.state.properties.BooleanProperty LIT = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
+
+        public Lamp(Properties p) {
+            super(p, 3, 13);
+            registerDefaultState(stateDefinition.any().setValue(LIT, true));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+            b.add(LIT);
+        }
+    }
+
+    public static class Slim extends Block {
+        private final VoxelShape shape;
+
+        public Slim(Properties p, int lo, int hi) {
+            super(p);
+            shape = Block.box(lo, 0, lo, hi, 16, hi);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos p, CollisionContext c) {
+            return shape;
+        }
+    }
+
     private static SoundEvent sound(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
@@ -70,8 +159,18 @@ public final class ClockBlocks {
 
     /** The way in: no collision, walk into it. */
     public static class CrackBlock extends Block {
+        public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction.Axis> AXIS = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS;
+        /** 0..8: which ninth of the ring's one big crack picture this block shows (row-major, 0 top-left); 9: a whole crack in one block. */
+        public static final net.minecraft.world.level.block.state.properties.IntegerProperty TILE = net.minecraft.world.level.block.state.properties.IntegerProperty.create("tile", 0, 9);
+
         public CrackBlock(Properties p) {
             super(p);
+            registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(TILE, 9));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> b) {
+            b.add(AXIS, TILE);
         }
 
         @Override

@@ -39,6 +39,8 @@ public final class ClockDimension {
     /** Where you came from: "dimension|x|y|z". */
     public static final AttachmentType<String> RETURN = AttachmentRegistry.create(
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "clock_return"), b -> b.persistent(Codec.STRING));
+    /** Test hook: no building in the background. */
+    public static volatile boolean pauseBuilding;
     private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
 
     public static ServerLevel level(MinecraftServer s) {
@@ -46,8 +48,11 @@ public final class ClockDimension {
     }
 
     public static void init() {
+        ClockAudio.init();
         ClockBlocks.init();
         ClockMen.init();
+        ClockRdd.init();
+        OosnaRaid.init();
         ServerTickEvents.END_SERVER_TICK.register(ClockDimension::tick);
     }
 
@@ -65,8 +70,29 @@ public final class ClockDimension {
         Long last = COOLDOWN.get(p.getUUID());
         if (last != null && now - last < 60) return;
         COOLDOWN.put(p.getUUID(), now);
-        if (from.dimension() == KEY) leave(p);
-        else enter(p, from, crack);
+        if (from.dimension() == KEY) {
+            BlockPos far = ClockRdd.exitFor(crack);                       // a crack of the Clock RDD: out at 25 times the distance
+            if (far != null) {
+                ServerLevel O = p.level().getServer().overworld();
+                O.getChunk(far.getX() >> 4, far.getZ() >> 4);
+                BlockPos spot = freeSpot(O, far);
+                COOLDOWN.put(p.getUUID(), O.getGameTime());
+                p.teleportTo(O, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, java.util.Set.of(), p.getYRot(), 0f, false);
+            } else leave(p);
+        } else {
+            BlockPos in = ClockRdd.entryFor(crack);                       // an overworld crack of an open Clock RDD: back to its front
+            if (in != null) {
+                ServerLevel L = level(p.level().getServer());
+                if (L != null) {
+                    L.getChunk(in.getX() >> 4, in.getZ() >> 4);
+                    COOLDOWN.put(p.getUUID(), L.getGameTime());
+                    ClockVisitors.onEnter(p, from);
+                    p.teleportTo(L, in.getX() + 0.5, in.getY(), in.getZ() + 0.5, java.util.Set.of(), p.getYRot(), 0f, false);
+                    return;
+                }
+            }
+            enter(p, from, crack);
+        }
     }
 
     public static void enter(ServerPlayer p, ServerLevel from, BlockPos crack) {
@@ -78,6 +104,7 @@ public final class ClockDimension {
         BlockPos rc = returnCrack();
         if (!L.getBlockState(rc).is(ClockBlocks.CLOCK_CRACK)) L.setBlock(rc, ClockBlocks.CLOCK_CRACK.defaultBlockState(), 3);
         COOLDOWN.put(p.getUUID(), L.getGameTime());
+        ClockVisitors.onEnter(p, from);                       // before the player moves: who is hunting them here?
         p.teleportTo(L, 0.5, FLOOR_Y, 0.5, java.util.Set.of(), 180f, 0f, false);
     }
 
@@ -101,6 +128,7 @@ public final class ClockDimension {
         BlockPos spot = freeSpot(to, at);
         COOLDOWN.put(p.getUUID(), to.getGameTime());
         p.teleportTo(to, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, java.util.Set.of(), p.getYRot(), 0f, false);
+        ClockVisitors.onLeave(p, to, spot);
     }
 
     /** A place to stand near the crack you came through (not inside it): two blocks of room and something under the feet. */
@@ -122,28 +150,12 @@ public final class ClockDimension {
     private static void tick(MinecraftServer server) {
         ServerLevel L = level(server);
         if (L == null || L.players().isEmpty()) return;
-        if (L.getGameTime() % 40 != 0) return;
-        // a handful of clock guys wander the plane near each player; ones left far behind are forgotten
-        for (ServerPlayer p : L.players()) {
-            if (p.isSpectator()) continue;
-            AABB box = p.getBoundingBox().inflate(SPAWN_MAX + 10, 20, SPAWN_MAX + 10);
-            var near = L.getEntitiesOfClass(ClockManEntity.class, box);
-            if (near.size() < WANT) {
-                double ang = L.getRandom().nextDouble() * Math.PI * 2, d = SPAWN_MIN + L.getRandom().nextDouble() * (SPAWN_MAX - SPAWN_MIN);
-                int x = (int) Math.floor(p.getX() + Math.cos(ang) * d), z = (int) Math.floor(p.getZ() + Math.sin(ang) * d);
-                L.getChunk(x >> 4, z >> 4);
-                ClockManEntity e = ClockMen.TYPE.create(L, EntitySpawnReason.NATURAL);
-                if (e != null) {
-                    e.setPos(x + 0.5, FLOOR_Y, z + 0.5);
-                    e.setYRot(L.getRandom().nextFloat() * 360f);
-                    L.addFreshEntity(e);
-                }
-            }
-        }
-        for (ClockManEntity e : L.getEntities(ClockMen.TYPE, c -> true)) {
-            boolean any = false;
-            for (ServerPlayer p : L.players()) if (p.distanceToSqr(e) < FORGET * FORGET) { any = true; break; }
-            if (!any) e.discard();
-        }
+        if (!pauseBuilding) for (ServerPlayer p : L.players()) if (!p.isSpectator()) Suburb.ensure(L, p, 1);
+        ClockSchedule.tick(L);
+        ClockLaw.tick(L);
+        ClockNight.tick(L);
+        ClockVisitors.tick(L);
+        ClockAnomalies.tick(L);
+        ClockAudio.tick(L);
     }
 }

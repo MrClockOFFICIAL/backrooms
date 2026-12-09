@@ -24,6 +24,23 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "clock_man"), "main");
     public static final int[] STRIP_W = {6, 10, 12, 14, 14, 16, 16, 16, 16, 16, 16, 14, 14, 12, 10, 6};
     private static final int CORD = 3;
+    /** Hat styles 1..12: boxes {swatch, x, y, z, w, h, d} in the head's space (the stem and bar sit at y -5..0, the blades at y -4). Each swatch is a flat colour in the texture at x 96, y 14 * swatch. */
+    private static final float[][][] HATS = {
+        {},
+        {{0, -4.5f, -8, -3, 9, 8, 6}, {1, -4, -3, -6, 8, 1, 3}},                                   // 1 police cap: navy, black peak
+        {{1, -4.5f, -8, -3, 9, 7, 6}, {8, -4.6f, -3.5f, -3.1f, 9.2f, 1, 6.2f}, {1, -4, -1.5f, -6, 8, 1, 3}},   // 2 security cap: black, grey band
+        {{2, -4.5f, -9, -3, 9, 8, 6}, {2, -5, -1.5f, -3, 10, 1, 6}},                               // 3 military helmet: olive, rim
+        {{3, -4.5f, -8, -3, 9, 7, 6}, {3, -5, -1.5f, -3, 10, 1, 6}},                               // 4 firefighter helmet: red
+        {{4, -4.5f, -7, -3, 9, 7, 6}, {3, -1, -4.5f, -3.1f, 2, 2, 0.2f}},                          // 5 medical cap: white with a red cross-ish mark
+        {{5, -4.5f, -7, -3, 9, 7, 6}, {1, -4, -1.5f, -6, 8, 1, 3}},                                // 6 postal cap: blue, black peak
+        {{6, -4.5f, -8, -3, 9, 7, 6}, {6, -5, -1.5f, -4, 10, 1, 6}, {6, -1, -9, -3, 2, 1, 6}},     // 7 hard hat: yellow, brim, ridge
+        {{4, -4, -8, -3, 8, 7, 6}, {4, -4.5f, -14, -3, 9, 6, 6}},                                  // 8 chef's hat: white, puffed
+        {{7, -4.5f, -7, -3, 9, 7, 6}, {8, -4, -1.5f, -6, 8, 1, 3}},                                // 9 cashier's visor-cap: tan, grey peak
+        {{7, -4, -7, -3, 8, 6, 6}, {7, -5, -1.5f, -3, 10, 1, 6}},                                  // 10 straw hat: tan, wide brim
+        {{8, -4.5f, -6.5f, -3, 9, 6.5f, 6}},                                                       // 11 beret: grey
+        {{8, -4.5f, -6, -3, 9, 6, 6}, {1, -4, -1, -6, 8, 1, 3}},                                   // 12 flat cap: grey, black peak
+    };
+    private final ModelPart[] hats = new ModelPart[HATS.length];
 
     private final ModelPart disc, head, stem, bar, bladeL, bladeR, legL, legR, kneeL, kneeR, armL, armR, elbowL, elbowR;
     private final ModelPart[] cord = new ModelPart[CORD];
@@ -44,6 +61,7 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
         armR = root.getChild("arm_r");
         elbowL = armL.getChild("elbow");
         elbowR = armR.getChild("elbow");
+        for (int h = 1; h < HATS.length; h++) hats[h] = head.getChild("hat" + h);
         ModelPart p = elbowR.getChild("hand");
         for (int i = 0; i < CORD; i++) cord[i] = p = p.getChild("c" + i);
     }
@@ -62,6 +80,11 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0, -4, 0));
         head.addOrReplaceChild("stem", CubeListBuilder.create().texOffs(48, 8).addBox(-0.5f, -3, -0.5f, 1, 3, 1), PartPose.ZERO);
         head.addOrReplaceChild("bar", CubeListBuilder.create().texOffs(48, 0).addBox(-3, -5, -1, 6, 2, 2), PartPose.ZERO);
+        for (int h = 1; h < HATS.length; h++) {
+            CubeListBuilder cb = CubeListBuilder.create();
+            for (float[] b : HATS[h]) cb.texOffs(96, 14 * (int) b[0]).addBox(b[1], b[2], b[3], b[4], b[5], b[6]);
+            head.addOrReplaceChild("hat" + h, cb, PartPose.ZERO);
+        }
         for (int s = 0; s < 2; s++) {
             float sx = s == 0 ? 1 : -1;
             float x0 = s == 0 ? 0 : -5, x1 = s == 0 ? 0 : -4, x2 = s == 0 ? 0 : -3;
@@ -113,6 +136,7 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
         float swing = Math.min(1f, s.walkAnimationSpeed * 1.6f), pos = s.walkAnimationPos * 0.9f;
         float bob = -Math.abs(Mth.sin(pos)) * 1.1f * swing;                 // the body drops onto each planted foot
         float legLen = 13 * ls, hip = 24 - legLen;
+        if (s.kneel) { swing = 0; bob = 0; hip += 6 * ls; }                   // kneeling: the hips drop to the thigh's length
         float cy = hip - 8 * ds + 1 + bob;                                  // the disc rests on the hips, overlapping them a little
         disc.y = cy;
         disc.xScale = disc.yScale = ds;
@@ -121,12 +145,15 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
         head.y = cy - 8 * ds;
         head.zRot = disc.zRot * 0.5f;
         stem.yScale = 1f;
+        for (int h = 1; h < HATS.length; h++) hats[h].visible = s.hat == h;
+        stem.visible = bar.visible = bladeL.visible = bladeR.visible = s.hat == 0;   // [ANSWER 9 Dec] with a hat the propeller is removed and the hat sits straight on the head
         for (int i = 0; i < 2; i++) {
             ModelPart leg = i == 0 ? legL : legR, knee = i == 0 ? kneeL : kneeR, arm = i == 0 ? armL : armR, elbow = i == 0 ? elbowL : elbowR;
             float sx = i == 0 ? 1 : -1, ph = i == 0 ? 0 : Mth.PI;
             leg.y = hip + bob * 0f;
             leg.yScale = ls;
             leg.zRot = 0.1f * sx;
+            if (s.kneel) { leg.xRot = 0f; knee.xRot = 1.5f; arm.xRot = -0.5f; elbow.xRot = -1.0f; }
             float st = stiff(pos + ph);
             leg.xRot = -st * 0.75f * swing;                                  // the thigh swings, stiffly
             knee.xRot = Math.max(0f, Mth.cos(pos + ph) * 1.25f + 0.1f) * swing + 0.05f;   // the knee bends as the leg passes, then locks straight
@@ -136,6 +163,25 @@ public class ClockManModel extends EntityModel<ClockManRenderState> {
             arm.xRot = stiff(pos + ph + Mth.PI) * 0.55f * swing;             // opposite the legs
             elbow.xRot = -(0.25f + 0.55f * Math.max(0f, Mth.cos(pos + ph + Mth.PI * 0.5f))) * (0.3f + 0.7f * swing);   // the elbow stays bent, and bends more at the back of the swing
             elbow.zRot = 0.12f * sx * (1 - swing);
+            if (s.kneel) { leg.xRot = 0f; knee.xRot = 1.5f; arm.xRot = -0.5f; elbow.xRot = -1.0f; }
+        }
+        if (s.kneel) { disc.xRot = 0.35f; head.xRot = 0.35f; }                  // bowed
+        if (s.mode == 1 && !s.kneel && swing < 0.2f) {                          // at work: both hands busy, the head dipping to the task
+            for (int i = 0; i < 2; i++) {
+                ModelPart arm = i == 0 ? armL : armR, elbow = i == 0 ? elbowL : elbowR;
+                arm.xRot = -0.9f + 0.25f * Mth.sin(s.ageInTicks * 0.45f + i * 1.7f + s.seed);
+                elbow.xRot = -1.2f + 0.3f * Mth.sin(s.ageInTicks * 0.6f + i * 2.1f);
+            }
+            head.xRot = 0.15f + 0.05f * Mth.sin(s.ageInTicks * 0.3f + s.seed);
+        } else if (s.mode == 2) {                                               // panic: arms thrown up and flailing, the body jerking
+            for (int i = 0; i < 2; i++) {
+                ModelPart arm = i == 0 ? armL : armR, elbow = i == 0 ? elbowL : elbowR;
+                float sx = i == 0 ? 1 : -1;
+                arm.zRot = -2.5f * sx + 0.4f * Mth.sin(s.ageInTicks * 1.3f + i * 2f);
+                arm.xRot = 0.5f * Mth.sin(s.ageInTicks * 1.1f + i);
+                elbow.xRot = -0.6f + 0.5f * Mth.sin(s.ageInTicks * 1.7f + i * 3f);
+            }
+            disc.zRot += 0.18f * Mth.sin(s.ageInTicks * 1.5f);
         }
         for (int k = 0; k < CORD; k++) {
             cord[k].visible = showCord;

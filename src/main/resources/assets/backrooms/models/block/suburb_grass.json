@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "backrooms:block/suburb_grass_top",
+  "bottom": "backrooms:block/suburb_dirt",
+  "side": "backrooms:block/suburb_grass_side"
+ }
+}

@@ -37,6 +37,11 @@ public class OosnaEntity extends Mob {
     private static final EntityDataAccessor<Integer> DATA_FLINCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);     // ticks left of a flinch
     /** Test hook: hold him in one state (no noticing, no calming). */
     public boolean hold;
+    /** Raising hell in the overworld after coming through the Clock RDD: hunts any player in range, breaks what he can, fires and lightning (OosnaRaid). */
+    public boolean rampage;
+    /** The Clock RDD is open: make for this spot (set every half second by ClockRdd; the brain follows it while ringTicks last). */
+    public net.minecraft.world.phys.Vec3 ringTarget;
+    public int ringTicks;
     /** His brain once the cage is broken (OosnaBrain): the phase (0 caged ... 4 out), the climb's step, the grab, the wander. */
     public int phase, climbStep, grabTicks, grabCool, wanderTicks;
     public float struggle;
@@ -126,12 +131,14 @@ public class OosnaEntity extends Mob {
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
         super.addAdditionalSaveData(out);
         out.putInt("Phase", phase);
+        out.putInt("Rampage", rampage ? 1 : 0);
     }
 
     @Override
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
         super.readAdditionalSaveData(in);
         phase = in.getIntOr("Phase", 0);
+        rampage = in.getIntOr("Rampage", 0) == 1;
     }
 
     /** 0 still, 1 walking, 2 running, 3 crawling, 4 climbing (synced, for the animations). */

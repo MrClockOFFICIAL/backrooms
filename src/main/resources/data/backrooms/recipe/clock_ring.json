@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SPS",
+  "S S",
+  "SPS"
+ ],
+ "key": {
+  "S": "backrooms:scrap_alloy",
+  "P": "backrooms:clock_part"
+ },
+ "result": {
+  "id": "backrooms:clock_ring",
+  "count": 4
+ }
+}

@@ -6662,5 +6662,32 @@
     "attenuation_distance": 14
    }
   ]
+ },
+ "entity.backrooms.town.chime": {
+  "subtitle": "subtitles.backrooms.town.chime",
+  "sounds": [
+   {
+    "name": "backrooms:clock/town_chime",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "entity.backrooms.town.bell_far": {
+  "subtitle": "subtitles.backrooms.town.bell_far",
+  "sounds": [
+   {
+    "name": "backrooms:clock/town_bell_far",
+    "attenuation_distance": 80
+   }
+  ]
+ },
+ "entity.backrooms.town.murmur": {
+  "subtitle": "subtitles.backrooms.town.murmur",
+  "sounds": [
+   {
+    "name": "backrooms:clock/town_murmur",
+    "attenuation_distance": 24
+   }
+  ]
  }
 }
