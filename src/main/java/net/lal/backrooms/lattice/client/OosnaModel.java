@@ -24,7 +24,7 @@ public class OosnaModel extends EntityModel<OosnaRenderState> {
     public static final int SEGS = 10;
     private static final float SEG_LEN = 11f, TAPER = 0.95f;
     /** How far each segment bends sideways (round the front of his body) when reaching. */
-    static final float CURL = 0.16f;
+    static final float CURL = -0.13f;
 
     private final ModelPart body, abdomen, chest, neck, head, armR, foreR, handR, stub;
     private final ModelPart[][] tent = new ModelPart[2][SEGS];
@@ -183,7 +183,7 @@ public class OosnaModel extends EntityModel<OosnaRenderState> {
                 if (r > 0) {
                     float side = i == 0 ? 1 : -1;                               // (the right tentacle's outward is +zRot; the left's, -zRot)
                     if (k == 0) {
-                        xr = Mth.lerp(r, xr, 0.25f);
+                        xr = Mth.lerp(r, xr, -0.05f);
                         zr = Mth.lerp(r, zr, side * 1.42f);
                     } else {
                         xr = Mth.lerp(r, xr, CURL + 0.02f * s.relYaw * side + wx * 0.5f);
