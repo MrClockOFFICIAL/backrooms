@@ -82,7 +82,5 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 
 - [ ] Wallflower: decide whether to slim limbs and head further (asked, unanswered).
 
-- [ ] **The Clockwork Suburbs** (Beta 1.1; plan and decisions in `docs/plans/clockwork-suburbs.md`; nothing built; more questions open).
+- [ ] **The Clockwork Suburbs** (Beta 1.1; plan and decisions in `docs/plans/clockwork-suburbs.md`; stages 1-9 built, see CHANGELOG): left to do: photo-realistic blocks, curving cul-de-sacs, visible work at buildings, vehicles, a fuller military tunnel network, panic visuals, tuning of [DEFAULT] numbers, hand-playing it.
 
-- Clockwork Suburbs law: locker confiscation, break-in 75/20/5, Momo/Oosna reactions, panic polish, tune [DEFAULT] numbers
-- Clockwork Suburbs: civic building interiors (upper floors, vehicles), staff behaviour per building, lamps at dusk, shops closing, Momo/Oosna reactions, tunnel security, photo-realistic blocks, HANDOFF.md update

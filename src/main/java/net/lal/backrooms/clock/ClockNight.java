@@ -14,6 +14,8 @@ public final class ClockNight {
     private static final String[] LOCKING = {"shop", "school", "postoffice", "library", "townhall"};
     /** Test/anomaly hook: 1 forces the lamps on, 0 forces them off, -1 follows the clock. */
     public static volatile int lampOverride = -1;
+    /** The anomaly 'streetlights in daylight': until this game time the lamps burn whatever the hour. */
+    public static volatile long anomalyLampsUntil = 0;
 
     private ClockNight() {}
 
@@ -24,7 +26,7 @@ public final class ClockNight {
 
     public static void tick(ServerLevel L) {
         if (L.getGameTime() % 100 != 7) return;
-        boolean night = night(L), lamps = lampOverride < 0 ? night : lampOverride == 1;
+        boolean night = night(L), lamps = lampOverride < 0 ? (night || L.getGameTime() < anomalyLampsUntil) : lampOverride == 1;
         for (ServerPlayer p : L.players()) {
             if (p.isSpectator()) continue;
             int px = p.getBlockX(), pz = p.getBlockZ(), y = Suburb.GROUND + 7;

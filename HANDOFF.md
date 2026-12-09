@@ -7,7 +7,7 @@
 > or any other player-facing text.
 
 **Written:** 5 December 2026 (a documentation-only task; no mod code was changed).
-**Verified against:** branch `momo-1.0.1`, the 8-9 Dec work (incl. Lattice papers, Oosna-Momo rivalry, locate extension) (Dreamworld, thirst, papers, Wallflower, jumpscares, tab layout, Oosna and his den; see CHANGELOG); `main` was at `92365a8`.
+**Verified against:** branch `momo-1.0.1` at `b201641` plus the Clockwork Suburbs stages 5-9, the 8-9 Dec work (incl. Lattice papers, Oosna-Momo rivalry, locate extension) (Dreamworld, thirst, papers, Wallflower, jumpscares, tab layout, Oosna and his den; see CHANGELOG); `main` was at `92365a8`.
 **Mod version:** `beta-1.0.02` (Beta 1.0.02, in `gradle.properties` as `mod_version`).
 
 **READ THIS FIRST: how to use this file** (front matter; the document's 14 sections follow, numbered 1 to 14)
@@ -645,6 +645,8 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 ## 9. Implemented features
 
 *(Everything here is in the code and was covered by a passing gametest at ship time **unless noted**; versions in brackets are the README's. Rates are the code's unless tagged.)*
+
+**The Clockwork Suburbs (9 Dec, unreleased, Beta 1.1; replaces the flat Clock Dimension plane; plan and every decision in `docs/plans/clockwork-suburbs.md`) [CODE `clock/`; ANSWERS 9 Dec]:** all of it covered by gametest stills and logs only, **nothing hand-played, no sound heard**. Implemented: the 64-block-cell town builder (`Suburb`, radius 23 cells, kinds centre/park/houses/estate/base/outside, grid streets only), custom grass/foliage/lamps/tunnel blocks (`tools/make_suburb.py`), houses with garages/stairs/rooms, the police station (cells), shops, six civic buildings with first floors, parks, the Estate, bases; residents (`ClockManEntity`, 33 `Occupation`s, hats, saved homes/jobs, daily schedules, near-player spawning, `ClockSchedule`); mortality and the law (`ClockLaw`: wanted, taser, arrest and release, surrender by crouching, base warning then gunfire, items to a chest locked by the Base Locker Key, break-in 75/20/5, tunnel guards and hiding rooms); lamps and doors by night (`ClockNight`); Oosna/Momo visits (`ClockVisitors`: follow through the crack, worship and kneel, flee and shoot); anomalies (`ClockAnomalies`: house lights, daytime lamps, far bells, door colours, road jumps); audio (`ClockAudio`, `tools/make_town_audio.py`: hour chime, far bell, murmur); utility tunnels (`Tunnels`) with maintenance crews and guards; secret ways (`Secret`: military bunker behind a key door, estate shed with a hidden hatch). **Not built / approximations:** photo-realistic blocks, curving cul-de-sacs, visible work at buildings, vehicles, military tunnel network beyond the bunker, panic visuals, a Clock RDD, containment; windows/doors fixes apply to newly built cells only; lamps by night/shop door locking only in the town centre built the new way. Numbers tagged [DEFAULT] in the code are Claude's, unapproved.
 
 **The Dreamworld (8 Dec, unreleased):** all eight areas, slit chain, Sky Platform falls, the hole to Motion, custom blocks, config, op entry, gametest (see §3). 
 

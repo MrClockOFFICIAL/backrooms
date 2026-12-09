@@ -33,7 +33,7 @@ public class ClockManEntity extends PathfinderMob {
     public float shift;
     public boolean patrols;
     /** Police: chasing a wanted player; everyone: panicking (tick it runs until), so the daily routine yields. */
-    public boolean chasing, hasKey;
+    public boolean chasing, hasKey, tunnel;
     public long panicUntil, worshipUntil;
 
     public ClockManEntity(EntityType<? extends ClockManEntity> type, Level level) {
@@ -89,6 +89,7 @@ public class ClockManEntity extends PathfinderMob {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (!level().isClientSide() && tunnel && tickCount % 200 == 0 && level().getNearestPlayer(this, 100) == null) { discard(); return; }   // crews only exist near someone
         if (!level().isClientSide() && kneeling() && level().getGameTime() >= worshipUntil) setKneeling(false);   // the worship ended
     }
 
@@ -108,6 +109,7 @@ public class ClockManEntity extends PathfinderMob {
         if (work != null) { out.putInt("WorkX", work.getX()); out.putInt("WorkY", work.getY()); out.putInt("WorkZ", work.getZ()); }
         out.putFloat("Shift", shift);
         out.putInt("Key", hasKey ? 1 : 0);
+        out.putInt("Tunnel", tunnel ? 1 : 0);
     }
 
     @Override
@@ -118,6 +120,7 @@ public class ClockManEntity extends PathfinderMob {
         if (in.getInt("WorkX").isPresent()) work = new net.minecraft.core.BlockPos(in.getIntOr("WorkX", 0), in.getIntOr("WorkY", 0), in.getIntOr("WorkZ", 0));
         shift = in.getFloatOr("Shift", 0f);
         hasKey = in.getIntOr("Key", 0) == 1;
+        tunnel = in.getIntOr("Tunnel", 0) == 1;
     }
 
     @Override

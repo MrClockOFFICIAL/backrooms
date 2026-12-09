@@ -1297,5 +1297,8 @@
  "block.backrooms.tunnel_crate": "Maintenance Crate",
  "block.backrooms.tunnel_tray": "Cable Tray",
  "item.backrooms.base_key": "Base Locker Key",
- "block.backrooms.locker_locked": "The locker is locked."
+ "block.backrooms.locker_locked": "The locker is locked.",
+ "subtitles.backrooms.town.chime": "A chime",
+ "subtitles.backrooms.town.bell_far": "A bell, far away",
+ "subtitles.backrooms.town.murmur": "Murmuring"
 }

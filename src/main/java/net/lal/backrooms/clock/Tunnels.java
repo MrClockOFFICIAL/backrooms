@@ -78,6 +78,8 @@ final class Tunnels {
             Ln n = new Ln(L, x0, z0, line);
             Random r = new Random(seed * 7 + x0 * 31L + z0 * 17L + line);
             corridor(n, r);
+            SuburbData.get(L).addPoint("tunnelpt", n.at(20, 0, FL + 1));
+            SuburbData.get(L).addPoint("tunnelpt", n.at(54, 0, FL + 1));
             int ta = r.nextInt(6);
             room(n, r, 16, ta);
             room(n, r, 46, (ta + 1 + r.nextInt(5)) % 6);
@@ -195,6 +197,7 @@ final class Tunnels {
                 n.fill(t0 + 4, 9, FL + 1, t0 + 5, 10, FL + 2, Blocks.BARREL);
                 n.set(t0 + 3, 11, FL + 3, ClockBlocks.tunnel("vent"));
                 Landmarks.add(n.L, "tunnel_hide", n.at(t0 + 3, 6, FL + 1));
+                SuburbData.get(n.L).addPoint("hide", n.at(t0 + 3, 7, FL + 1));
             }
         }
     }

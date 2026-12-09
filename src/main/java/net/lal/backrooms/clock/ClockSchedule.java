@@ -33,6 +33,7 @@ public final class ClockSchedule {
     }
 
     public static void tick(ServerLevel L) {
+        if (L.getGameTime() % 100 == 51) tunnelCrew(L, SuburbData.get(L));
         if (L.getGameTime() % 30 != 0) return;
         SuburbData data = SuburbData.get(L);
         for (ServerPlayer p : L.players()) {
@@ -48,6 +49,27 @@ public final class ClockSchedule {
             if (d < NEAR_MIN || data.claimed(h.pos())) continue;
             data.claim(h.pos());
             spawn(L, data, h.pos(), r);
+        }
+    }
+
+    /** Maintenance crews (hard hats) and security guards in the utility tunnels, only near a player who is down there. */
+    private static void tunnelCrew(ServerLevel L, SuburbData data) {
+        for (ServerPlayer p : L.players()) {
+            if (p.isSpectator() || p.getY() > Suburb.GROUND - 4) continue;
+            BlockPos at = p.blockPosition();
+            if (L.getEntitiesOfClass(ClockManEntity.class, new AABB(at).inflate(60, 12, 60), x -> x.tunnel).size() >= 3) continue;
+            List<SuburbData.Point> pts = data.near("tunnelpt", at, 70);
+            if (pts.isEmpty()) continue;
+            Random r = new Random(L.getGameTime() * 17 + p.getId());
+            SuburbData.Point pt = pts.get(r.nextInt(pts.size()));
+            if (pt.pos().distSqr(at) < 18 * 18) continue;
+            ClockManEntity e = ClockMen.TYPE.create(L, EntitySpawnReason.NATURAL);
+            if (e == null) continue;
+            e.tunnel = true;
+            e.setKind(r.nextInt(3));
+            e.setJob(r.nextInt(3) == 0 ? Occupation.SECURITY : new Occupation[]{Occupation.ELECTRICIAN, Occupation.PLUMBER, Occupation.TECHNICIAN}[r.nextInt(3)]);
+            e.setPos(pt.pos().getX() + 0.5, pt.pos().getY(), pt.pos().getZ() + 0.5);
+            L.addFreshEntity(e);
         }
     }
 

@@ -43,6 +43,20 @@ public final class ClockLaw {
         // the base locker only opens for the key
         net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
             if (world.isClientSide() || !(world instanceof ServerLevel L) || L != ClockDimension.level(L.getServer())) return net.minecraft.world.InteractionResult.PASS;
+            if (!SuburbData.get(L).near("milock", hit.getBlockPos(), 1).isEmpty()) {                                // a locked military door or hatch
+                var st = L.getBlockState(hit.getBlockPos());
+                boolean key = player.getMainHandItem().is(KEY) || player.getOffhandItem().is(KEY);
+                if (!key) { player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("block.backrooms.locker_locked")); L.playSound(null, hit.getBlockPos(), SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1f, 1f); return net.minecraft.world.InteractionResult.FAIL; }
+                BlockPos lo = st.getBlock() instanceof net.minecraft.world.level.block.DoorBlock && st.getValue(net.minecraft.world.level.block.DoorBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER ? hit.getBlockPos().below() : hit.getBlockPos();
+                var ls = L.getBlockState(lo);
+                if (ls.getBlock() instanceof net.minecraft.world.level.block.DoorBlock) {
+                    boolean open = !ls.getValue(net.minecraft.world.level.block.DoorBlock.OPEN);
+                    L.setBlock(lo, ls.setValue(net.minecraft.world.level.block.DoorBlock.OPEN, open), 10);
+                    L.setBlock(lo.above(), L.getBlockState(lo.above()).setValue(net.minecraft.world.level.block.DoorBlock.OPEN, open), 10);
+                } else if (ls.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock) L.setBlock(lo, ls.cycle(net.minecraft.world.level.block.TrapDoorBlock.OPEN), 10);
+                L.playSound(null, lo, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 1f);
+                return net.minecraft.world.InteractionResult.SUCCESS;
+            }
             if (!SuburbData.get(L).near("locker", hit.getBlockPos(), 0).isEmpty() && !player.getMainHandItem().is(KEY) && !player.getOffhandItem().is(KEY)) {
                 player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("block.backrooms.locker_locked"));
                 L.playSound(null, hit.getBlockPos(), SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1f, 1f);
@@ -89,15 +103,39 @@ public final class ClockLaw {
             if (rel != null) { tickHeld(L, p, rel, now); continue; }
             soldiers(L, p);
             breakIns(L, p, now);
+            tunnelWatch(L, p, now);
             if (now % 5 == 0 && wanted.getOrDefault(id, 0L) > now) police(L, p, now);
             else if (wanted.containsKey(id) && wanted.get(id) <= now) { wanted.remove(id); L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(80)).forEach(c -> c.chasing = false); }
         }
     }
 
+    // ---- the utility tunnels: guards who see you want you, unless you are crouched in a hiding room ----
+    private static final Map<UUID, Integer> hidden = new HashMap<>();
+
+    private static boolean inHide(ServerLevel L, ServerPlayer p) {
+        return p.isShiftKeyDown() && !SuburbData.get(L).near("hide", p.blockPosition(), 5).isEmpty() && p.getY() < Suburb.GROUND - 4;
+    }
+
+    private static void tunnelWatch(ServerLevel L, ServerPlayer p, long now) {
+        if (p.getY() > Suburb.GROUND - 4) { hidden.remove(p.getUUID()); return; }
+        List<ClockManEntity> guards = L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(40), g -> g.tunnel && g.job() == Occupation.SECURITY && g.isAlive());
+        if (guards.isEmpty()) return;
+        boolean hide = inHide(L, p);
+        boolean closeGuard = false;
+        for (ClockManEntity g : guards) if (g.distanceTo(p) < 4 && g.hasLineOfSight(p)) closeGuard = true;
+        if (hide && !closeGuard) {                                                                           // out of sight: after a few seconds they lose you
+            int h = hidden.merge(p.getUUID(), 1, Integer::sum);
+            if (h >= 60 && wanted.containsKey(p.getUUID())) { wanted.remove(p.getUUID()); guards.forEach(g -> g.chasing = false); }
+            return;
+        }
+        hidden.remove(p.getUUID());
+        if (!isWanted(p)) for (ClockManEntity g : guards) if (g.worshipUntil <= now && g.distanceTo(p) < 16 && g.hasLineOfSight(p)) { wantPlayer(L, p); break; }
+    }
+
     // ---- police ----
     private static void police(ServerLevel L, ServerPlayer p, long now) {
         UUID id = p.getUUID();
-        List<ClockManEntity> cops = L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(POLICE_HEAR), c -> c.job() == Occupation.POLICE && c.isAlive() && c.worshipUntil <= now);
+        List<ClockManEntity> cops = L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(POLICE_HEAR), c -> (c.job() == Occupation.POLICE || c.tunnel && c.job() == Occupation.SECURITY) && c.isAlive() && c.worshipUntil <= now);
         // surrender: crouch and stand still while police are near
         Vec3 pos = p.position(), last = lastPos.put(id, pos);
         boolean idle = last != null && pos.distanceToSqr(last) < 0.0004 && p.isShiftKeyDown();

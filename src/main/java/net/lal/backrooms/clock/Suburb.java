@@ -110,6 +110,12 @@ public final class Suburb {
             }
         }
 
+        /** Solid blocks round a one-wide door at (lx, lz): a post each side and a lintel, so no gap is left beside or above it. */
+        void frame(int lx, int lz) {
+            for (int y = 1; y <= 3; y++) { set(lx - 1, y, lz, Blocks.STONE_BRICKS); set(lx + 1, y, lz, Blocks.STONE_BRICKS); }
+            set(lx, 3, lz, Blocks.STONE_BRICKS);
+        }
+
         void door(int lx, int y, int lz, Block door, Direction local) {
             BlockState d = door.defaultBlockState().setValue(DoorBlock.FACING, local);
             set(lx, y, lz, d.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
@@ -140,8 +146,8 @@ public final class Suburb {
         switch (kind) {
             case 0 -> centre(L, x0, z0, r, ci, cj);
             case 1 -> park(L, x0, z0, r);
-            case 3 -> estate(L, x0, z0, r);
-            case 4 -> base(L, x0, z0, r);
+            case 3 -> { estate(L, x0, z0, r); Secret.estate(L, x0, z0); }
+            case 4 -> { base(L, x0, z0, r); Secret.base(L, x0, z0); }
             default -> {
                 for (int a = 0; a < 2; a++)
                     for (int b = 0; b < 2; b++) lot(new Pad(L, x0 + 5 + a * 27, z0 + 5 + b * 27, 27, b == 0 ? (a == 0 ? 0 : 0) : 2), r, false);
@@ -203,6 +209,7 @@ public final class Suburb {
         // front door, with a lamp
         p.set(13, 1, hz1, Blocks.AIR); p.set(13, 2, hz1, Blocks.AIR);
         p.door(13, 1, hz1, Blocks.SPRUCE_DOOR, Direction.NORTH);
+        p.frame(13, hz1);
         p.set(14, 3, hz1 - 1, Blocks.LANTERN);
         point(p, "home", 13, hz1 + 3);
         { BlockPos c1 = p.pos(hx1 + 1, 1, hz1 + 1), c2 = p.pos(hx2 - 1, top, hz2 - 1);           // the house's walls, for break-in checks
@@ -234,7 +241,7 @@ public final class Suburb {
         // garage on the driveway side
         p.box(hx1 - 5, 0, hz1, hx1 - 1, 0, hz1 + 7, Blocks.SMOOTH_STONE);
         p.shell(hx1 - 5, 1, hz1, hx1 - 1, 4, hz1 + 7, wall);
-        p.box(hx1 - 4, 1, hz1, hx1 - 2, 3, hz1, Blocks.IRON_TRAPDOOR);
+        p.box(hx1 - 4, 1, hz1, hx1 - 2, 3, hz1, Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY));    // the garage door: solid panels, no gaps
         p.box(hx1 - 5, 5, hz1, hx1 - 1, 5, hz1 + 7, Blocks.SMOOTH_STONE_SLAB);
         p.box(hx1 - 4, 1, hz1 + 1, hx1 - 2, 1, hz1 + 6, Blocks.CONCRETE.pick(DyeColor.GRAY));
         // a car in it
@@ -302,8 +309,9 @@ public final class Suburb {
         p.shell(1, 1, 1, 24, h, 24, Blocks.CONCRETE.pick(c));
         p.box(1, h + 1, 1, 24, h + 1, 24, Blocks.SMOOTH_STONE_SLAB);
         for (int x = 3; x < 24; x += 3) for (int y = 3; y < h; y += 4) { p.box(x, y, 1, x + 1, y + 1, 1, Blocks.GLASS); p.box(x, y, 24, x + 1, y + 1, 24, Blocks.GLASS); }
-        p.box(11, 1, 1, 13, 3, 1, Blocks.AIR);
+        p.box(12, 1, 1, 12, 2, 1, Blocks.AIR);
         p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
+        p.frame(12, 1);
         p.box(10, 4, 0, 14, 4, 0, Blocks.CONCRETE.pick(DyeColor.BLACK));                           // a sign band over the door
         for (int x = 4; x < 22; x += 4) p.box(x, 1, 3, x, 3, 3, Blocks.POLISHED_ANDESITE);        // columns in the entrance hall
         switch (kind) {
@@ -376,6 +384,7 @@ public final class Suburb {
         p.box(2, 1, 4, 22, 1, 4, Blocks.OAK_SLAB);                                      // a counter
         for (int x = 3; x < 22; x += 4) p.box(x, 1, 8, x, 3, 18, Blocks.BARREL);          // shelving
         p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
+        p.frame(12, 1);
         point(p, "shop", 12, 3);
     }
 
@@ -388,6 +397,7 @@ public final class Suburb {
         for (int x = 3; x < 24; x += 3) { p.box(x, 2, 1, x + 1, 4, 1, Blocks.GLASS); p.box(x, 2, 24, x + 1, 4, 24, Blocks.GLASS); }
         p.box(12, 1, 1, 12, 2, 1, Blocks.AIR);
         p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
+        p.frame(12, 1);
         point(p, "police", 12, 3);
         p.box(5, 1, 6, 19, 1, 6, Blocks.SMOOTH_STONE_SLAB);                               // the front desk
         p.set(12, 1, 8, Blocks.OAK_STAIRS);

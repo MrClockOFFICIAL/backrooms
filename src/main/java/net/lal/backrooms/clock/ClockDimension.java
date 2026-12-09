@@ -48,6 +48,7 @@ public final class ClockDimension {
     }
 
     public static void init() {
+        ClockAudio.init();
         ClockBlocks.init();
         ClockMen.init();
         ServerTickEvents.END_SERVER_TICK.register(ClockDimension::tick);
@@ -131,5 +132,7 @@ public final class ClockDimension {
         ClockLaw.tick(L);
         ClockNight.tick(L);
         ClockVisitors.tick(L);
+        ClockAnomalies.tick(L);
+        ClockAudio.tick(L);
     }
 }

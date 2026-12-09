@@ -677,3 +677,10 @@ The first build, as *Backrooms Wallpaper*.
 ### Clockwork Suburbs, stage 8b: kneeling, Momo kills, full windows
 - Worshippers now kneel (new synced flag + pose in `ClockManModel`: hips dropped, shins folded back, body bowed); Momo kills residents who get within 2.5 blocks, which panics those nearby. Seen in stills 998 (not hand-played).
 - Windows in houses, shops, police station and civic buildings are now full glass blocks instead of thin panes, so each window opening is completely filled (new cells only; cells already built keep their panes).
+
+### Clockwork Suburbs, stage 9: doors, anomalies, audio, tunnel crews, secret ways (Beta 1.1)
+- Doors: the civic doors are one-wide (no air beside or above); every house, shop, civic and police door now has stone-brick posts and a lintel; garage doors are solid panels instead of trapdoors. New cells only.
+- `ClockAnomalies`: every house light on (invisible light blocks for 1 minute), streetlights by day (2 minutes), far bells, door colours changing at houses out of sight, and roads that lead elsewhere (crossing into a new block, you may come out two or three blocks away). At most one per player every 5 minutes, 1 in 10 checks. Not seen by a player.
+- `ClockAudio` and `tools/make_town_audio.py`: an hour chime from the town hall, a far bell, and a crowd murmur where three or more residents stand together (three new ogg files, deterministic). Not heard by ear.
+- Tunnel crews: maintenance workers (hard hats) and security guards appear near a player below ground; guards that see you make you wanted; crouch in a tunnel hiding room (not seen within 4 blocks) for 3 seconds and they lose you.
+- `Secret`: under every base a bunker behind a locked iron door (opens with the Base Locker Key) with a locked hatch and ladder to the barracks; in every Estate a garden shed with a carpet over a hatch and a ladder down to a passage into the utility tunnel. Gametest checks the blocks exist; `ClockExtrasClientTest`.
