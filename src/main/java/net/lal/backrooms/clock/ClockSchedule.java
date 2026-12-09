@@ -96,12 +96,12 @@ public final class ClockSchedule {
 
         @Override
         public boolean canUse() {
-            return e.home != null;
+            return e.home != null && !e.chasing && e.level().getGameTime() >= e.panicUntil;
         }
 
         @Override
         public boolean canContinueToUse() {
-            return e.home != null;
+            return canUse();
         }
 
         @Override

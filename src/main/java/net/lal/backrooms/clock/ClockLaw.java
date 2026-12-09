@@ -1,0 +1,143 @@
+package net.lal.backrooms.clock;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * The law of the Clockwork Suburbs. Hurting or killing a resident makes the player wanted; police in earshot chase, tase (stun plus a
+ * little damage) and arrest them into a holding cell, released after a while with their items. Crouching still near police surrenders.
+ * Standing in a military base gets a warning, then soldiers shoot to kill. Residents who see violence panic. Ticks, chimes, no speech.
+ * [DEFAULT] numbers for the author to tune.
+ */
+public final class ClockLaw {
+    public static final int WANTED_TICKS = 2400, DETAIN_TICKS = 900, WARN_TICKS = 60, SURRENDER_TICKS = 40, TASE_COOLDOWN = 40;
+    public static final double POLICE_HEAR = 40, SOLDIER_RANGE = 48;
+    private static final Map<UUID, Long> wanted = new HashMap<>();        // until game time
+    private static final Map<UUID, Long> held = new HashMap<>();          // release game time
+    private static final Map<UUID, Integer> trespass = new HashMap<>();   // ticks spent in a base
+    private static final Map<UUID, Integer> still = new HashMap<>();
+    private static final Map<UUID, Vec3> lastPos = new HashMap<>();
+    private static final Map<UUID, Long> cooldown = new HashMap<>();
+
+    private ClockLaw() {}
+
+    public static boolean isWanted(ServerPlayer p) { return wanted.getOrDefault(p.getUUID(), 0L) > p.level().getGameTime(); }
+    public static boolean isHeld(ServerPlayer p) { return held.containsKey(p.getUUID()); }
+    public static void wantPlayer(ServerLevel L, ServerPlayer p) { wanted.put(p.getUUID(), L.getGameTime() + WANTED_TICKS); }
+    public static int trespassTicks(ServerPlayer p) { return trespass.getOrDefault(p.getUUID(), 0); }
+
+    /** A resident was hurt: the attacker is wanted, and everyone who can see it panics. */
+    static void onHurt(ServerLevel L, ClockManEntity victim, DamageSource src) {
+        if (src.getEntity() instanceof ServerPlayer p && !p.isCreative() && !p.isSpectator()) wantPlayer(L, p);
+        panicAround(L, victim, 200);
+    }
+
+    static void onDeath(ServerLevel L, ClockManEntity victim, DamageSource src) {
+        if (src.getEntity() instanceof ServerPlayer p && !p.isCreative()) wantPlayer(L, p);
+        panicAround(L, victim, 600);
+    }
+
+    private static void panicAround(ServerLevel L, ClockManEntity victim, int ticks) {
+        for (ClockManEntity o : L.getEntitiesOfClass(ClockManEntity.class, victim.getBoundingBox().inflate(24))) {
+            if (o == victim || o.job().law()) continue;
+            o.panicUntil = L.getGameTime() + ticks;
+            Vec3 away = o.position().subtract(victim.position()).multiply(1, 0, 1);
+            if (away.lengthSqr() < 0.01) away = new Vec3(1, 0, 0);
+            Vec3 t = o.position().add(away.normalize().scale(16));
+            o.getNavigation().moveTo(t.x, t.y, t.z, 1.3);
+        }
+    }
+
+    public static void tick(ServerLevel L) {
+        long now = L.getGameTime();
+        for (ServerPlayer p : L.players()) {
+            if (p.isSpectator() || p.isCreative()) continue;
+            UUID id = p.getUUID();
+            Long rel = held.get(id);
+            if (rel != null) { tickHeld(L, p, rel, now); continue; }
+            soldiers(L, p);
+            if (now % 5 == 0 && wanted.getOrDefault(id, 0L) > now) police(L, p, now);
+            else if (wanted.containsKey(id) && wanted.get(id) <= now) { wanted.remove(id); L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(80)).forEach(c -> c.chasing = false); }
+        }
+    }
+
+    // ---- police ----
+    private static void police(ServerLevel L, ServerPlayer p, long now) {
+        UUID id = p.getUUID();
+        List<ClockManEntity> cops = L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(POLICE_HEAR), c -> c.job() == Occupation.POLICE && c.isAlive());
+        // surrender: crouch and stand still while police are near
+        Vec3 pos = p.position(), last = lastPos.put(id, pos);
+        boolean idle = last != null && pos.distanceToSqr(last) < 0.0004 && p.isShiftKeyDown();
+        int st = idle ? still.merge(id, 5, Integer::sum) : 0;
+        still.put(id, st);
+        for (ClockManEntity c : cops) {
+            c.chasing = true;
+            double d = c.distanceTo(p);
+            if (d > 2.2) { c.getNavigation().moveTo(p, 1.15); continue; }
+            c.getNavigation().stop();
+            c.getLookControl().setLookAt(p);
+            if (st >= SURRENDER_TICKS || p.hasEffect(MobEffects.SLOWNESS) && p.getEffect(MobEffects.SLOWNESS).getAmplifier() >= 4) { arrest(L, p); return; }
+            if (cooldown.getOrDefault(id, 0L) <= now) {
+                cooldown.put(id, now + TASE_COOLDOWN);
+                p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 4));
+                p.hurtServer(L, L.damageSources().mobAttack(c), 3f);
+                L.playSound(null, p.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 0.3f, 2f);
+            }
+        }
+    }
+
+    public static void arrest(ServerLevel L, ServerPlayer p) {
+        BlockPos at = p.blockPosition();
+        var cells = SuburbData.get(L).near("cell", at, 2000);
+        BlockPos cell = cells.isEmpty() ? null : cells.get(0).pos();
+        if (cell == null) { var po = SuburbData.get(L).near("police", at, 2000); if (!po.isEmpty()) cell = po.get(0).pos(); }
+        wanted.remove(p.getUUID());
+        for (ClockManEntity c : L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(80))) c.chasing = false;
+        if (cell == null) return;
+        held.put(p.getUUID(), L.getGameTime() + DETAIN_TICKS);
+        p.teleportTo(cell.getX() + 0.5, cell.getY(), cell.getZ() + 0.5);
+        L.playSound(null, cell, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1f, 0.6f);
+    }
+
+    private static void tickHeld(ServerLevel L, ServerPlayer p, long rel, long now) {
+        p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20, 6, false, false));
+        p.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 20, 128, false, false));
+        if (now < rel) return;
+        held.remove(p.getUUID());
+        p.removeEffect(MobEffects.SLOWNESS);
+        p.removeEffect(MobEffects.JUMP_BOOST);
+        var po = SuburbData.get(L).near("police", p.blockPosition(), 2000);
+        if (!po.isEmpty()) { BlockPos d = po.get(0).pos(); p.teleportTo(d.getX() + 0.5, d.getY(), d.getZ() + 0.5 - 4); }
+    }
+
+    // ---- soldiers ----
+    private static void soldiers(ServerLevel L, ServerPlayer p) {
+        UUID id = p.getUUID();
+        int ci = Suburb.cellOf(p.getX()), cj = Suburb.cellOf(p.getZ());
+        boolean inBase = Math.abs(ci) <= Suburb.RADIUS && Math.abs(cj) <= Suburb.RADIUS && Suburb.kind(L.getSeed(), ci, cj) == 4;
+        if (!inBase) { trespass.remove(id); return; }
+        int t = trespass.merge(id, 1, Integer::sum);
+        List<ClockManEntity> guns = L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(SOLDIER_RANGE), c -> c.job() == Occupation.SOLDIER && c.isAlive() && c.hasLineOfSight(p));
+        if (guns.isEmpty()) return;
+        if (t == WARN_TICKS) L.playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 2f, 0.5f);       // the warning: a low bell
+        if (t > WARN_TICKS * 2 && t % 20 == 0) {
+            ClockManEntity s = guns.get(0);
+            s.getLookControl().setLookAt(p);
+            L.playSound(null, s.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.6f, 2f);
+            p.hurtServer(L, L.damageSources().mobAttack(s), 6f);
+        }
+    }
+}

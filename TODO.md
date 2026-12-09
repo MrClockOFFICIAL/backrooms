@@ -83,3 +83,5 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 - [ ] Wallflower: decide whether to slim limbs and head further (asked, unanswered).
 
 - [ ] **The Clockwork Suburbs** (Beta 1.1; plan and decisions in `docs/plans/clockwork-suburbs.md`; nothing built; more questions open).
+
+- Clockwork Suburbs law: locker confiscation, break-in 75/20/5, Momo/Oosna reactions, panic polish, tune [DEFAULT] numbers

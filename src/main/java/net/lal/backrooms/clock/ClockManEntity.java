@@ -30,6 +30,9 @@ public class ClockManEntity extends PathfinderMob {
     public net.minecraft.core.BlockPos home, work;
     public float shift;
     public boolean patrols;
+    /** Police: chasing a wanted player; everyone: panicking (tick it runs until), so the daily routine yields. */
+    public boolean chasing;
+    public long panicUntil;
 
     public ClockManEntity(EntityType<? extends ClockManEntity> type, Level level) {
         super(type, level);
@@ -95,7 +98,15 @@ public class ClockManEntity extends PathfinderMob {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        return source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) && super.hurtServer(level, source, amount);
+        boolean hurt = super.hurtServer(level, source, amount);
+        if (hurt) ClockLaw.onHurt(level, this, source);
+        return hurt;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (level() instanceof ServerLevel L) ClockLaw.onDeath(L, this, source);
     }
 
     @Override

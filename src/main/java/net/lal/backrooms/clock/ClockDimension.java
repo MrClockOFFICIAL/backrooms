@@ -126,5 +126,6 @@ public final class ClockDimension {
         if (L == null || L.players().isEmpty()) return;
         if (!pauseBuilding) for (ServerPlayer p : L.players()) if (!p.isSpectator()) Suburb.ensure(L, p, 1);
         ClockSchedule.tick(L);
+        ClockLaw.tick(L);
     }
 }

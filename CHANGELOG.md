@@ -60,6 +60,12 @@ Before the README table is next edited, ask the author whether to reword that ro
 - **Changed (8 Dec, Motion):** the castle's cone is now a transparent mountain (`l94_mountain`): invisible beyond about 32 blocks, fading in through three glass stages as you come within 10, 20 and 32 blocks (`MountainFade` sets each sector of the shell from the nearest player). Cells already built keep the old mirror cone. Test `MotionMountainClientTest`.
 - **Changed (8 Dec, Collective):** the Christmas tree is now a real two-block-tall tree (`col_potted_tree` + `col_potted_tree_top`) with needles, tinsel, baubles, fairy lights and a star. Existing worlds keep the old one-block tree, so those show only the lower half. The red emergency lights now sit flush on the wall instead of a block out. New test `CollectiveDecorClientTest`.
 
+### Clockwork Suburbs, stage 5: the law (Beta 1.1, in progress)
+- Added `ClockLaw`: hurting or killing a resident makes the player wanted (2 min); police within 40 blocks chase, tase (slowness + 1.5 hearts, 2 s cooldown) and arrest into a holding cell; crouching still near police surrenders; held 45 s, then released at the station with items kept. Residents nearby panic and flee.
+- Soldiers: standing in a base gets a bell warning after 3 s, then 3 more seconds later 3-heart gunshots every second from a soldier with line of sight. [DEFAULT numbers]
+- Clock men are now mortal. Police cells register "cell" points (new towns only).
+- Not yet: locker confiscation on death by soldier, the 75/20/5 break-in reactions, Momo/Oosna reactions, panic visuals.
+
 ## Beta 1.0.02 "Fixes", 5 Dec 2026
 
 Fixes to the Momo update: Too Hood plays, the research computer and the RDD are easier to use and say what they're waiting for, the Collective's mines and void are patched, and her paintings turn up more often.

@@ -319,6 +319,7 @@ public final class Suburb {
             p.shell(cx, 1, 18, cx + 3, 3, 23, Blocks.IRON_BARS);
             p.box(cx + 1, 1, 22, cx + 1, 1, 22, Blocks.WOOL.pick(DyeColor.GRAY));
             p.box(cx + 1, 1, 18, cx + 2, 2, 18, Blocks.AIR);
+            point(p, "cell", cx + 1, 21);
         }
         for (int k = 0; k < 3; k++) { p.set(4 + k * 6, 1, 12, Blocks.CRAFTING_TABLE); p.set(4 + k * 6, 1, 13, Blocks.OAK_PRESSURE_PLATE); }   // offices
         for (int k = 0; k < 3; k++) p.box(2 + k * 7, 1, 25, 4 + k * 7, 1, 25, Blocks.CONCRETE.pick(DyeColor.BLUE));   // cruisers
