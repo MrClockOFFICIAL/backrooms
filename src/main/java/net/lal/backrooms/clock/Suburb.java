@@ -135,8 +135,9 @@ public final class Suburb {
             }
         if (kind == 5) return;
         streetlights(L, x0, z0, r);
+        tunnels(L, x0, z0);
         switch (kind) {
-            case 0 -> centre(L, x0, z0, r);
+            case 0 -> centre(L, x0, z0, r, ci == 0 && cj == 0);
             case 1 -> park(L, x0, z0, r);
             case 3 -> estate(L, x0, z0, r);
             case 4 -> base(L, x0, z0, r);
@@ -167,7 +168,7 @@ public final class Suburb {
     private static void lot(Pad p, Random r, boolean luxury) {
         int style = r.nextInt(3);
         Block wall = WALLS[r.nextInt(WALLS.length)], roof = ROOFS[r.nextInt(ROOFS.length)];
-        int hx1 = 6, hx2 = luxury ? 22 : 20, hz1 = 8, hz2 = luxury ? 22 : 19;
+        int hx1 = 7, hx2 = luxury ? 22 : 19, hz1 = 8, hz2 = luxury ? 22 : 19;
         // driveway and front path
         p.box(1, 0, 0, 4, 0, 10, Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY));
         p.box(12, 0, 0, 13, 0, 7, Blocks.STONE_BRICKS);
@@ -269,27 +270,76 @@ public final class Suburb {
 
     // ------------------------------------------------------------------ the other kinds of cell
 
-    private static void centre(ServerLevel L, int x0, int z0, Random r) {
+    private static void centre(ServerLevel L, int x0, int z0, Random r, boolean origin) {
         for (int a = 0; a < 2; a++)
             for (int b = 0; b < 2; b++) {
                 Pad p = new Pad(L, x0 + 6 + a * 26, z0 + 6 + b * 26, 26, 0);
-                int h = 6 + r.nextInt(3) * 4;
-                Block wall = new Block[]{Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY), Blocks.DYED_TERRACOTTA.pick(DyeColor.CYAN), Blocks.BRICKS, Blocks.CONCRETE.pick(DyeColor.WHITE)}[r.nextInt(4)];
-                p.shell(1, 1, 1, 24, h, 24, wall);
-                p.box(1, 0, 1, 24, 0, 24, Blocks.SMOOTH_STONE);
-                for (int x = 2; x < 24; x += 2) { p.box(x, 2, 1, x, 4, 1, Blocks.GLASS_PANE); p.box(x, 2, 24, x, 4, 24, Blocks.GLASS_PANE); }
-                p.box(1, h + 1, 1, 24, h + 1, 24, Blocks.SMOOTH_STONE_SLAB);
-                p.box(10, 1, 1, 14, 3, 1, Blocks.AIR);
-                p.box(9, 4, 0, 15, 4, 0, Blocks.CONCRETE.pick(DyeColor.RED));                                  // an awning
-                p.box(2, 1, 4, 22, 1, 4, Blocks.OAK_SLAB);                                      // a counter
-                for (int x = 3; x < 22; x += 4) p.box(x, 1, 8, x, 3, 18, Blocks.BARREL);          // shelving
-                p.box(1, 1, 1, 24, h, 24, Blocks.AIR); // placeholder cleared below
-                p.shell(1, 1, 1, 24, h, 24, wall);
-                p.box(10, 1, 1, 14, 3, 1, Blocks.AIR);
-                p.box(2, 1, 4, 22, 1, 4, Blocks.OAK_SLAB);
-                for (int x = 3; x < 22; x += 4) p.box(x, 1, 8, x, 3, 18, Blocks.BARREL);
-                for (int x = 2; x < 24; x += 2) { p.box(x, 2, 1, x, 4, 1, Blocks.GLASS_PANE); p.box(x, 2, 24, x, 4, 24, Blocks.GLASS_PANE); }
-                p.box(10, 1, 1, 14, 3, 1, Blocks.AIR);
+                if (origin && a == 0 && b == 0) police(p);
+                else shop(p, r);
+            }
+    }
+
+    private static void shop(Pad p, Random r) {
+        int h = 6 + r.nextInt(3) * 4;
+        Block wall = new Block[]{Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY), Blocks.TERRACOTTA, Blocks.BRICKS, Blocks.CONCRETE.pick(DyeColor.WHITE)}[r.nextInt(4)];
+        p.box(1, 0, 1, 24, 0, 24, Blocks.SMOOTH_STONE);
+        p.shell(1, 1, 1, 24, h, 24, wall);
+        for (int x = 2; x < 24; x += 2) { p.box(x, 2, 1, x, 4, 1, Blocks.GLASS_PANE); p.box(x, 2, 24, x, 4, 24, Blocks.GLASS_PANE); }
+        p.box(1, h + 1, 1, 24, h + 1, 24, Blocks.SMOOTH_STONE_SLAB);
+        p.box(10, 1, 1, 14, 3, 1, Blocks.AIR);
+        p.box(9, 4, 0, 15, 4, 0, Blocks.CONCRETE.pick(DyeColor.RED));                         // an awning
+        p.box(2, 1, 4, 22, 1, 4, Blocks.OAK_SLAB);                                      // a counter
+        for (int x = 3; x < 22; x += 4) p.box(x, 1, 8, x, 3, 18, Blocks.BARREL);          // shelving
+        p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
+    }
+
+    /** The police station: a lobby with a desk, offices, a row of holding cells, a back lot with cruisers. */
+    private static void police(Pad p) {
+        p.box(1, 0, 1, 24, 0, 24, Blocks.SMOOTH_STONE);
+        p.shell(1, 1, 1, 24, 8, 24, Blocks.CONCRETE.pick(DyeColor.BLUE));
+        p.box(1, 9, 1, 24, 9, 24, Blocks.SMOOTH_STONE_SLAB);
+        p.box(1, 6, 1, 24, 6, 1, Blocks.CONCRETE.pick(DyeColor.WHITE));                      // a white band over the front
+        for (int x = 3; x < 24; x += 3) { p.box(x, 2, 1, x + 1, 4, 1, Blocks.GLASS_PANE); p.box(x, 2, 24, x + 1, 4, 24, Blocks.GLASS_PANE); }
+        p.box(11, 1, 1, 14, 3, 1, Blocks.AIR);
+        p.door(12, 1, 1, Blocks.IRON_DOOR, Direction.NORTH);
+        p.box(5, 1, 6, 19, 1, 6, Blocks.SMOOTH_STONE_SLAB);                               // the front desk
+        p.set(12, 1, 8, Blocks.OAK_STAIRS);
+        p.box(2, 1, 10, 23, 4, 10, Blocks.CONCRETE.pick(DyeColor.WHITE));                    // a wall behind the desk
+        p.box(11, 1, 10, 13, 3, 10, Blocks.AIR);
+        for (int k = 0; k < 4; k++) {                                                       // four holding cells
+            int cx = 3 + k * 5;
+            p.shell(cx, 1, 18, cx + 3, 3, 23, Blocks.IRON_BARS);
+            p.box(cx + 1, 1, 22, cx + 1, 1, 22, Blocks.WOOL.pick(DyeColor.GRAY));
+            p.box(cx + 1, 1, 18, cx + 2, 2, 18, Blocks.AIR);
+        }
+        for (int k = 0; k < 3; k++) { p.set(4 + k * 6, 1, 12, Blocks.CRAFTING_TABLE); p.set(4 + k * 6, 1, 13, Blocks.OAK_PRESSURE_PLATE); }   // offices
+        for (int k = 0; k < 3; k++) p.box(2 + k * 7, 1, 25, 4 + k * 7, 1, 25, Blocks.CONCRETE.pick(DyeColor.BLUE));   // cruisers
+    }
+
+    /** The utility tunnels: a 3 x 3 passage under every street, lit, with manholes (trapdoors in the road, ladders down). */
+    private static void tunnels(ServerLevel L, int x0, int z0) {
+        int fl = GROUND - 8;
+        for (int line = 0; line < 2; line++)
+            for (int t = 0; t < CELL; t++) {
+                for (int w = -2; w <= 2; w++) {
+                    int x = line == 0 ? x0 + w : x0 + t, z = line == 0 ? z0 + t : z0 + w;
+                    boolean in = Math.abs(w) <= 1;
+                    for (int y = fl; y <= fl + 4; y++) {
+                        boolean air = in && y > fl && y < fl + 4;
+                        L.setBlock(new BlockPos(x, y, z), air ? Blocks.AIR.defaultBlockState() : Blocks.CONCRETE.pick(DyeColor.GRAY).defaultBlockState(), 2);
+                    }
+                }
+                int cx = line == 0 ? x0 : x0 + t, cz = line == 0 ? z0 + t : z0;
+                if (t % 8 == 4) L.setBlock(new BlockPos(cx, fl + 4, cz), Blocks.SEA_LANTERN.defaultBlockState(), 2);
+                if (t % 5 == 0) L.setBlock(new BlockPos(line == 0 ? x0 - 1 : cx, fl + 3, line == 0 ? cz : z0 - 1), Blocks.IRON_BARS.defaultBlockState(), 2);   // a pipe run
+                if (t % 32 == 10) {
+                    int sx = line == 0 ? x0 + 2 : cx, sz = line == 0 ? cz : z0 + 2;
+                    Direction face = line == 0 ? Direction.WEST : Direction.NORTH;
+                    for (int y = fl + 1; y < GROUND; y++) {
+                        L.setBlock(new BlockPos(sx, y, sz), Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, face), 2);
+                    }
+                    L.setBlock(new BlockPos(sx, GROUND, sz), Blocks.IRON_TRAPDOOR.defaultBlockState().setValue(net.minecraft.world.level.block.TrapDoorBlock.HALF, Half.TOP), 2);
+                }
             }
     }
 

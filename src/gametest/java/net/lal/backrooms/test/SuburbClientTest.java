@@ -62,6 +62,14 @@ public class SuburbClientTest implements FabricClientGameTest {
             shot(ctx, "973_suburb_house_inside");
             at(server, ctx, 20, 75, 20, -135, 25);
             shot(ctx, "974_suburb_centre");
+            at(server, ctx, 18, 68, -4, 0, 20);
+            shot(ctx, "975_suburb_police_front");
+            at(server, ctx, 19, 66, 14, 0, 40);
+            shot(ctx, "976_suburb_police_inside");
+            at(server, ctx, 4.5, 65, 14.5, 180, 55);
+            shot(ctx, "977_suburb_manhole");
+            at(server, ctx, 0.5, 56, 24, 0, 0);
+            shot(ctx, "978_suburb_tunnel");
         }
     }
 }
