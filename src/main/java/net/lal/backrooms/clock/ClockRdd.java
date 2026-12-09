@@ -66,12 +66,14 @@ public final class ClockRdd {
     }
 
     /** An open ring: where its opening is, where it leads, and when it shuts. */
-    record Active(BlockPos origin, Direction.Axis axis, long closes, BlockPos far, BlockPos front) {}
+    public record Active(BlockPos origin, Direction.Axis axis, long closes, BlockPos far, BlockPos front) {}
     private static final List<Active> active = new ArrayList<>();
 
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(ClockRdd::tick);
         ServerLifecycleEvents.SERVER_STOPPING.register(s -> { for (Active a : new ArrayList<>(active)) close(s, a); });
+        // rings left open by a crash or a hard stop are picked up again, so they close on time instead of standing for ever
+        ServerLifecycleEvents.SERVER_STARTED.register(s -> { active.clear(); active.addAll(RingData.get(s.overworld()).load()); });
     }
 
     public static class CoreBlock extends Block {
@@ -133,6 +135,7 @@ public final class ClockRdd {
         O.setBlock(far.above(), ClockBlocks.CLOCK_CRACK.defaultBlockState(), 3);
         for (int i = 1; i <= 3; i++) for (int j = 1; j <= 3; j++) L.setBlock(at(s.origin, s.axis, i, j), ClockBlocks.CLOCK_CRACK.defaultBlockState().setValue(ClockBlocks.CrackBlock.AXIS, s.axis).setValue(ClockBlocks.CrackBlock.TILE, (3 - j) * 3 + (i - 1)), 3);
         active.add(new Active(s.origin, s.axis, L.getGameTime() + OPEN_TICKS, far, s.front));
+        RingData.get(O).save(active);
         L.playSound(null, core, ClockBlocks.CRACK_OPEN, SoundSource.BLOCKS, 2f, 0.7f);
         O.playSound(null, far, ClockBlocks.CRACK_OPEN, SoundSource.BLOCKS, 2f, 0.7f);
     }
@@ -161,6 +164,7 @@ public final class ClockRdd {
         ServerLevel O = s.overworld();
         for (BlockPos q : new BlockPos[]{a.far, a.far.above()}) if (O.getBlockState(q).is(ClockBlocks.CLOCK_CRACK)) O.setBlock(q, Blocks.AIR.defaultBlockState(), 3);
         active.remove(a);
+        RingData.get(s.overworld()).save(active);
     }
 
     private static void tick(MinecraftServer server) {
@@ -187,6 +191,8 @@ public final class ClockRdd {
         }
     }
 
+    /** Test hook: how many open rings are saved with the world. */
+    public static int savedCount(MinecraftServer s) { return RingData.get(s.overworld()).load().size(); }
     /** Test hook: how many rings are open. */
     public static int openCount() { return active.size(); }
     /** Test hook: make a fresh Oosna for the tests. */
