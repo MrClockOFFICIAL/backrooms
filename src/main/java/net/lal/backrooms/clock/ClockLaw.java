@@ -69,6 +69,7 @@ public final class ClockLaw {
             Long rel = held.get(id);
             if (rel != null) { tickHeld(L, p, rel, now); continue; }
             soldiers(L, p);
+            breakIns(L, p, now);
             if (now % 5 == 0 && wanted.getOrDefault(id, 0L) > now) police(L, p, now);
             else if (wanted.containsKey(id) && wanted.get(id) <= now) { wanted.remove(id); L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(80)).forEach(c -> c.chasing = false); }
         }
@@ -137,7 +138,52 @@ public final class ClockLaw {
             ClockManEntity s = guns.get(0);
             s.getLookControl().setLookAt(p);
             L.playSound(null, s.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.6f, 2f);
-            p.hurtServer(L, L.damageSources().mobAttack(s), 6f);
+            if (s.getRandom().nextFloat() < 0.3f) { L.playSound(null, p.blockPosition(), SoundEvents.ARROW_HIT, SoundSource.HOSTILE, 1f, 0.5f); return; }   // a miss [DEFAULT 30%]
+            if (p.getHealth() <= 4.5f) confiscate(L, p);
+            p.hurtServer(L, L.damageSources().mobAttack(s), 4f);                                      // 2 hearts per bullet that hits [ANSWER 9 Dec]
+        }
+    }
+
+    /** About to die to a soldier: the items go to the base locker (a chest). */
+    private static void confiscate(ServerLevel L, ServerPlayer p) {
+        var lk = SuburbData.get(L).near("locker", p.blockPosition(), 200);
+        if (lk.isEmpty()) return;
+        if (!(L.getBlockEntity(lk.get(0).pos()) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest)) return;
+        var inv = p.getInventory();
+        int slot = 0;
+        for (int i = 0; i < inv.getContainerSize() && slot < chest.getContainerSize(); i++) {
+            var st = inv.getItem(i);
+            if (st.isEmpty()) continue;
+            chest.setItem(slot++, st.copy());
+            inv.setItem(i, net.minecraft.world.item.ItemStack.EMPTY);
+        }
+        chest.setChanged();
+    }
+
+    // ---- break-ins: a stranger inside a resident's home. 75% police, 20% fight back, 5% shoot [ANSWER 9 Dec] ----
+    private static final Map<UUID, Integer> roll = new HashMap<>();      // resident -> 1 police, 2 fight, 3 shoot
+
+    private static void breakIns(ServerLevel L, ServerPlayer p, long now) {
+        for (ClockManEntity c : L.getEntitiesOfClass(ClockManEntity.class, p.getBoundingBox().inflate(10, 4, 10), c -> c.home != null && !c.job().law() && c.isAlive())) {
+            if (Math.abs(c.home.getX() - p.getX()) > 7 || Math.abs(c.home.getZ() - p.getZ()) > 7 || Math.abs(c.home.getY() - p.getY()) > 3) { roll.remove(c.getUUID()); continue; }
+            if (c.panicUntil > now) continue;
+            Integer r = roll.get(c.getUUID());
+            if (r == null) {
+                int d = c.getRandom().nextInt(100);
+                r = d < 75 ? 1 : d < 95 ? 2 : 3;
+                roll.put(c.getUUID(), r);
+                if (r == 1) { wantPlayer(L, p); L.playSound(null, c.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 1f, 0.5f); }
+            }
+            if (r == 1) { c.getNavigation().stop(); continue; }
+            c.getLookControl().setLookAt(p);
+            double d = c.distanceTo(p);
+            if (r == 2) {
+                if (d > 1.8) c.getNavigation().moveTo(p, 1.1);
+                else if (now % 20 == 0) p.hurtServer(L, L.damageSources().mobAttack(c), 2f);
+            } else if (now % 30 == 0 && d < 14 && c.hasLineOfSight(p)) {
+                L.playSound(null, c.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.6f, 2f);
+                if (c.getRandom().nextFloat() >= 0.3f) p.hurtServer(L, L.damageSources().mobAttack(c), 4f);
+            }
         }
     }
 }

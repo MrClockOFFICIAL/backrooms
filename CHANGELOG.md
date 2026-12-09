@@ -650,3 +650,7 @@ The first build, as *Backrooms Wallpaper*.
 - Wallflower look: thinner block sheet raised above the hips so the legs don't clip it, jointed gaunt model, layered 256x256 skin with no eyes, tinted toward the wall block's colour.
 - Wallflower: rib-like spine and ribs on the inside of the unfolded block (panel and both flaps, sway with the flaps).
 - Wallflower: the back ribs are now bent, tapering three-part ribs, no two alike, some cut short.
+
+### Clockwork Suburbs, stage 5b: gunfire, locker, break-ins
+- Soldier bullets now do 2 hearts each, with a 30% miss chance [DEFAULT]. About to die to one: the player's items move into a chest in the base warehouse (point "locker", new bases only). The chest is NOT yet locked; how it unlocks is open.
+- Break-ins: a stranger within 7 blocks of a resident's home point gets a one-time roll per resident: 75% they call the police (wanted + bell), 20% they fight (2 hearts per 1 s), 5% they shoot (2 hearts, 30% miss). Untested by hand.

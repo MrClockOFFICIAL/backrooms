@@ -359,6 +359,8 @@ public final class Suburb {
         p.box(34, 1, 10, 42, 4, 10, Blocks.AIR);
         p.shell(8, 1, 32, 18, 4, 40, Blocks.CONCRETE.pick(DyeColor.BROWN));                                      // supply warehouse
         p.shell(24, 1, 3, 29, 4, 6, Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY));                                  // the guard post
+        p.set(12, 1, 36, Blocks.CHEST);                                                             // the confiscation locker
+        point(p, "locker", 12, 36);
         point(p, "base", 26, 8);
         point(p, "basegate", 26, -1);
     }
