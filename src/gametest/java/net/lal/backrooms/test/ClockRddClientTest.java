@@ -56,10 +56,10 @@ public class ClockRddClientTest implements FabricClientGameTest {
                 for (int i = 1; i <= 3; i++) for (int j = 1; j <= 3; j++) if (L.getBlockState(new BlockPos(100 + i, 64 + j, 100)).is(ClockBlocks.CLOCK_CRACK)) cracks++;
                 BlockPos far = ClockRdd.exitFor(new BlockPos(102, 66, 100));
                 boolean farCrack = far != null && s.overworld().getBlockState(far).is(ClockBlocks.CLOCK_CRACK);
-                return "noComputerRefused=" + refusedA + " noPowerRefused=" + refusedB + " open=" + ClockRdd.isOpen() + " cracks=" + cracks + " far=" + far + " farCrack=" + farCrack;
+                return "noComputerRefused=" + refusedA + " noPowerRefused=" + refusedB + " open=" + ClockRdd.isOpen() + " saved=" + ClockRdd.savedCount(s) + " cracks=" + cracks + " far=" + far + " farCrack=" + farCrack;
             });
             System.out.println("RDD " + r1);
-            check(r1.contains("noComputerRefused=true") && r1.contains("noPowerRefused=true") && r1.contains("open=true") && r1.contains("cracks=9") && r1.contains("farCrack=true") && r1.contains("far=BlockPos{x=2550"), "ring: " + r1);
+            check(r1.contains("noComputerRefused=true") && r1.contains("noPowerRefused=true") && r1.contains("open=true") && r1.contains("saved=1") && r1.contains("cracks=9") && r1.contains("farCrack=true") && r1.contains("far=BlockPos{x=2550"), "ring: " + r1);
             server.runCommand("execute in backrooms:clock run tp @p 102.5 65 106.5 180 -8");
             ctx.waitTicks(50);
             ctx.takeScreenshot(TestScreenshotOptions.of("996_clock_rdd").withSize(1600, 900).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));

@@ -219,7 +219,19 @@ w(R + "models/block/lattice_paper.json", _m)
 w(R + "blockstates/lattice_paper.json", {"variants": {"": {"model": "backrooms:block/lattice_paper"}}})
 w(R + "items/lattice_paper.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/lattice_paper"}})
 lang["block.backrooms.lattice_paper"] = "Sheet on the Beam"
+# a loose sheet in the Clockwork Suburbs (the Clock Dimension's papers, rdd/Lore place "clock"): the Dreamworld's sheet, warmer
+_p = Image.open(R + "textures/block/dream_paper.png").convert("RGBA")
+_a = np.asarray(_p).astype(np.float32)
+_a[..., :3] = _a[..., :3] * np.array([0.98, 0.93, 0.78], np.float32)
+Image.fromarray(np.clip(_a, 0, 255).astype(np.uint8), "RGBA").save(R + "textures/block/clock_paper.png")
+_m = json.load(open(R + "models/block/dream_paper.json"))
+_m["textures"] = {"particle": "backrooms:block/clock_paper", "p": "backrooms:block/clock_paper"}
+w(R + "models/block/clock_paper.json", _m)
+w(R + "blockstates/clock_paper.json", {"variants": {"": {"model": "backrooms:block/clock_paper"}}})
+w(R + "items/clock_paper.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/clock_paper"}})
+lang["block.backrooms.clock_paper"] = "Loose Sheet"
 os.makedirs("src/main/resources/data/backrooms/loot_table/blocks", exist_ok=True)
+w("src/main/resources/data/backrooms/loot_table/blocks/clock_paper.json", {"type": "minecraft:block", "pools": []})
 w("src/main/resources/data/backrooms/loot_table/blocks/lattice_paper.json", {"type": "minecraft:block", "pools": []})
 
 # ---------------------------------------------------------------- sounds

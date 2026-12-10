@@ -131,11 +131,25 @@ public class LatticeClientTest implements FabricClientGameTest {
             server.runCommand("gamemode survival @p");
             server.computeOnServer(s -> { Lattice.enter(s.getPlayerList().getPlayers().get(0)); return 0; });
             ctx.waitTicks(20);
-            server.runCommand("execute in backrooms:lattice run tp @p 30 1 30");
+            server.runCommand("execute in backrooms:lattice run tp @p 30 -63 30");
             ctx.waitTicks(30);
             double y = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).getY());
             System.out.println("[lattice] y after dropping through the floor: " + y);
-            check(y > 20, "the bottom should drop you back near the top (y " + y + ")");
+            check(y > 900, "the bottom (-64) should drop you back near the top (1024) (y " + y + ")");
+            // the lattice runs from the void to the build limit, and a column built the old way (0 to 192) is extended when visited
+            String h = server.computeOnServer(s -> {
+                var L = Lattice.level(s);
+                int low = 0, high = 0, den = 0;
+                for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int yy = -64; yy < 1024; yy++) {
+                    boolean solid = !L.getBlockState(new net.minecraft.core.BlockPos(x, yy, z)).isAir();
+                    if (solid && yy < 0) low++;
+                    if (solid && yy >= 300) high++;
+                }
+                Lattice.ensureAround(L, 8, 8, 0);
+                return "low=" + low + " high=" + high + " minY=" + L.getMinY() + " maxY=" + L.getMaxY();
+            });
+            System.out.println("[lattice] height " + h);
+            check(!h.contains("low=0 ") && !h.contains("high=0 ") && h.contains("minY=-64"), "the lattice should fill from -64 to 1024: " + h);
         }
     }
 }

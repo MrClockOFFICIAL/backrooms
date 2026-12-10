@@ -31,6 +31,9 @@ public class CarEntity extends Mob {
     /** Travel axis (0 along x, 1 along z), direction (+1 or -1) and speed in blocks per tick. */
     private int axis, dir = 1, lastCross = Integer.MIN_VALUE;
     private double speed;
+    /** Smooth turns: the yaw we are turning to, and the sideways jump of the last turn that is still being eased out. */
+    private float targetYaw;
+    private double offX, offZ;
 
     public CarEntity(EntityType<? extends CarEntity> type, Level level) {
         super(type, level);
@@ -70,11 +73,31 @@ public class CarEntity extends Mob {
     }
 
     private void face() {
-        float yaw = axis == 1 ? (dir > 0 ? 0f : 180f) : (dir > 0 ? -90f : 90f);
+        targetYaw = axis == 1 ? (dir > 0 ? 0f : 180f) : (dir > 0 ? -90f : 90f);
+        if (tickCount == 0) setYaw(targetYaw);                 // just placed: no turning to do
+    }
+
+    private void setYaw(float yaw) {
         setYRot(yaw);
         yRotO = yaw;
         setYHeadRot(yaw);
         setYBodyRot(yaw);
+    }
+
+    /** Turns the car a little each tick towards its heading, and eases out the sideways jump of a turn, so a corner is a curve and not a snap. */
+    private void ease() {
+        float d = net.minecraft.util.Mth.wrapDegrees(targetYaw - getYRot());
+        if (Math.abs(d) > 0.5f) {
+            float y = getYRot() + Math.max(-9f, Math.min(9f, d));
+            yRotO = getYRot();
+            setYRot(y);
+            setYHeadRot(y);
+            setYBodyRot(y);
+        }
+        offX *= 0.82;
+        offZ *= 0.82;
+        if (Math.abs(offX) < 0.02) offX = 0;
+        if (Math.abs(offZ) < 0.02) offZ = 0;
     }
 
     @Override
@@ -115,6 +138,7 @@ public class CarEntity extends Mob {
         if (speed <= 0.001) return;
         double nx = getX() + fx * speed, nz = getZ() + fz * speed;
         double along = axis == 1 ? nz : nx;
+        boolean turned = false;
         // a crossing: the road across runs on the next multiple of the cell size
         int cross = (int) Math.round(along / Suburb.CELL);
         if (cross != lastCross && Math.abs(along - cross * (double) Suburb.CELL) < speed + 0.6) {
@@ -133,6 +157,7 @@ public class CarEntity extends Mob {
                 nx = p[0]; nz = p[1];
                 if (oldAxis == 1) { nx = getX() + (dir > 0 ? 0 : 0); }
                 face();
+                turned = true;
             } else if (edge && Math.abs(cross) >= Suburb.RADIUS) {    // the end of the town: turn round
                 dir = -dir;
                 double[] p = lanePos(line, along);
@@ -142,6 +167,8 @@ public class CarEntity extends Mob {
         }
         BlockPos below = BlockPos.containing(nx, Suburb.GROUND, nz);
         if (!L.hasChunkAt(below) || L.getBlockState(below).isAir()) { dir = -dir; double[] p = lanePos(axis == 1 ? Math.round((float) (getX() / Suburb.CELL)) : Math.round((float) (getZ() / Suburb.CELL)), axis == 1 ? getZ() : getX()); setPos(p[0], getY(), p[1]); face(); return; }
-        setPos(nx, Suburb.GROUND + 1, nz);
+        if (turned) { offX = getX() - nx; offZ = getZ() - nz; }
+        ease();
+        setPos(nx + offX, Suburb.GROUND + 1, nz + offZ);
     }
 }

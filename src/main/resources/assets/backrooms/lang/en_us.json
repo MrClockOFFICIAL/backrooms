@@ -1315,5 +1315,6 @@
  "block.backrooms.clock_ring.already": "A ring is already open here.",
  "block.backrooms.clock_ring.incomplete": "The ring is not whole: fifteen Clockwork Rings round a Clockwork Core, five across and five high.",
  "block.backrooms.clock_ring.no_computer": "Nothing answers. A research computer must stand within four blocks.",
- "block.backrooms.clock_ring.no_power": "The ring is dark. A research generator within eight blocks needs 200 power."
+ "block.backrooms.clock_ring.no_power": "The ring is dark. A research generator within eight blocks needs 200 power.",
+ "block.backrooms.clock_paper": "Loose Sheet"
 }
