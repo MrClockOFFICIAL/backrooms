@@ -900,6 +900,11 @@ public final class BackroomsGenerator {
             case net.lal.backrooms.level0.L0Modules.B_TERMINAL -> net.lal.backrooms.rdd.RddResearch.TERMINAL.defaultBlockState().setValue(net.lal.backrooms.rdd.RddResearch.Terminal.FACING, f)
                     .setValue(net.lal.backrooms.rdd.RddResearch.Terminal.DOC, e.length > 6 ? e[6] : 3);
             case net.lal.backrooms.level0.L0Modules.B_RESEARCH -> net.lal.backrooms.rdd.RddResearch.RESEARCH_COMPUTER.defaultBlockState().setValue(net.lal.backrooms.rdd.RddResearch.Computer.FACING, f);
+            case net.lal.backrooms.level0.L0Modules.B_LEAN -> {
+                int v = e.length > 6 ? e[6] : 40;
+                yield net.lal.backrooms.level0.HomeBlocks.LEANING_PILLAR.defaultBlockState().setValue(net.lal.backrooms.level0.HomeBlocks.LeaningPillar.PAPER, v / 81)
+                        .setValue(net.lal.backrooms.level0.HomeBlocks.LeaningPillar.DX, (v % 81) / 9).setValue(net.lal.backrooms.level0.HomeBlocks.LeaningPillar.DZ, v % 9);
+            }
             default -> Blocks.AIR.defaultBlockState();
         };
     }

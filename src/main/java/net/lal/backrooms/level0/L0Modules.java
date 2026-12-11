@@ -311,7 +311,7 @@ public final class L0Modules {
         int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet,
                 v3 ? cfg.pitGrid : 0, v3 && Math.max(z.w(), z.d()) >= 50 ? cfg.longHall : 0,
                 v3 ? cfg.thresholds : 0, v3 ? cfg.deadLights : 0, v3 ? cfg.breakRoom : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.loneChair : 0,
-                v3 ? cfg.livingCorner : 0, v3 ? cfg.lowRooms : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.exhibit : 0});
+                v3 ? cfg.livingCorner : 0, v3 ? cfg.lowRooms : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.exhibit : 0, v3 && Math.min(z.w(), z.d()) >= 30 ? cfg.leaning : 0});
         if (forceUnusual == 6 && v3 || forceUnusual == 7 && v3 && Math.max(z.w(), z.d()) >= 50 || forceUnusual >= 8 && v3) pick = forceUnusual;
         switch (pick) {
             case 6 -> { pitGrid(c, z); return; }
@@ -323,6 +323,7 @@ public final class L0Modules {
             case 12 -> { livingCorner(c, z); return; }
             case 13 -> { lowRooms(c, z); return; }
             case 14 -> { exhibit(c, z); return; }
+            case 15 -> { leaning(c, z); return; }
             default -> { }
         }
         switch (pick) {
@@ -498,6 +499,31 @@ public final class L0Modules {
             int lx = alongX ? x : mid, lq = alongX ? mid : q;
             if (n % 2 == 0 && c.mine(z, lx, lq)) c.light(lx, lq, 1);
         }
+    }
+
+    /** The Leaning Pillars (ref 41): a big open hall on a grid of wallpapered pillars that lean a little more the further in you go (visual only; the collision is straight). */
+    private static void leaning(Ctx c, Zone z) {
+        z.variant = "leaning_pillars";
+        int h = Math.max(5, c.h(z, 6));
+        z.height = h;
+        int paper = c.r.nextBoolean() ? 0 : 11;
+        z.paper = paper;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = paper;
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if ((x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) && c.mine(z, x, q)) c.wall(x, q, h);
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 5, 5, false);
+        int maxD = Math.max(1, Math.min(z.w(), z.d()) / 2);
+        for (int x = z.x0 + 5; x < z.x1 - 3; x += 6)
+            for (int q = z.z0 + 5; q < z.z1 - 3; q += 6) {
+                if (!c.mine(z, x, q) || c.L.airTop[x][q] < h) continue;
+                double depth = Math.min(Math.min(x - z.x0, z.x1 - x), Math.min(q - z.z0, z.z1 - q)) / (double) maxD;       // 0 at the walls, 1 in the middle
+                double ang = c.r.nextDouble() * Math.PI * 2, mag = 0.15 + 0.85 * depth;                                        // px of lean per block of height
+                c.wall(x, q, h);                                                                                              // (blocks the cell for the walk; the extras below overwrite it)
+                for (int y = 1; y <= h; y++) {
+                    int dx = (int) Math.max(-4, Math.min(4, Math.round(Math.cos(ang) * mag * y * 0.8))), dz = (int) Math.max(-4, Math.min(4, Math.round(Math.sin(ang) * mag * y * 0.8)));
+                    c.L.extras.add(new int[]{x, y, q, K_BLOCK, 2, B_LEAN, (paper == 0 ? 0 : 1) * 81 + (dx + 4) * 9 + (dz + 4)});
+                }
+            }
     }
 
     /** Storage and maintenance: small concrete rooms, shelving, boxes, dim and flickering. */
@@ -830,5 +856,5 @@ public final class L0Modules {
     }
 
     /** Blocks the modules put in by index (K_BLOCK extras): a stop sign, a garage door, a picket fence, the lab terminal. */
-    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5;
+    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5, B_LEAN = 6;
 }

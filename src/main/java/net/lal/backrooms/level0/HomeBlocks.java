@@ -127,6 +127,25 @@ public final class HomeBlocks {
     /** The crawlspaces' ladder (tools/make_level0_ladder.py): a LadderBlock (climbable by tag) in galvanised steel. */
     public static final Block METAL_LADDER = register("level0_metal_ladder", net.minecraft.world.level.block.LadderBlock::new, BlockBehaviour.Properties.of()
             .mapColor(MapColor.METAL).sound(SoundType.METAL).strength(1.0F).noOcclusion());
+    /** A pillar block whose look is shifted a few pixels (tools/make_level0_leaning.py), so a stack of them leans; the collision stays a straight cube. */
+    public static class LeaningPillar extends Block {
+        public static final IntegerProperty PAPER = IntegerProperty.create("paper", 0, 1);
+        public static final IntegerProperty DX = IntegerProperty.create("dx", 0, 8);
+        public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, 8);
+
+        public LeaningPillar(BlockBehaviour.Properties props) {
+            super(props);
+            registerDefaultState(defaultBlockState().setValue(PAPER, 0).setValue(DX, 4).setValue(DZ, 4));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            builder.add(PAPER, DX, DZ);
+        }
+    }
+
+    public static final Block LEANING_PILLAR = register("level0_leaning_pillar", LeaningPillar::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND)
+            .sound(SoundType.WOOL).strength(-1.0F, 3600000.0F).noOcclusion().noLootTable());
     public static final Block WALL_TV = register("home_wall_tv", p -> new DecorBlock.Ghost(p, 1, 3, 13, 15, 13, 16), metal());
 
     /** The pieces the generator places by index (a {@code K_HOME} extra's third number). */
