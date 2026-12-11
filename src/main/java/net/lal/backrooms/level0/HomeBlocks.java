@@ -117,23 +117,33 @@ public final class HomeBlocks {
     public static final Block LEADED_WINDOW = register("home_leaded_window", TransparentBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN)
             .sound(SoundType.GLASS).strength(0.8F).noOcclusion());
 
+    public static final Block RADIATOR = register("home_radiator", p -> new DecorBlock(p, 0.5, 2, 11, 15.5, 15, 16), metal());
+    public static final Block WATER_COOLER = register("home_water_cooler", p -> new DecorBlock(p, 3, 0, 3, 13, 16, 13), metal());
+    public static final Block WAITING_CHAIR = register("home_waiting_chair", p -> new DecorBlock(p, 3, 0, 3, 13, 19, 13), metal());
+    public static final Block BENTWOOD_CHAIR = register("home_bentwood_chair", p -> new DecorBlock(p, 3, 0, 3, 13, 16, 13), wood());
+    public static final Block OCTAGONAL_TABLE = register("home_octagonal_table", p -> new DecorBlock(p, 0, 0, 0, 16, 14, 16), wood());
+    public static final Block CABINET_DESK = register("home_cabinet_desk", p -> new DecorBlock(p, 0, 0, 1, 16, 16, 16), wood());
+    public static final Block WARDROBE = register("home_wardrobe", p -> new DecorBlock(p, 0, 0, 2, 16, 16, 16), wood());
+    public static final Block WALL_TV = register("home_wall_tv", p -> new DecorBlock.Ghost(p, 1, 3, 13, 15, 13, 16), metal());
+
     /** The pieces the generator places by index (a {@code K_HOME} extra's third number). */
     public static final int I_PIANO = 0, I_STOOL = 1, I_TABLE = 2, I_CHAIR = 3, I_SOFA = 4, I_ARMCHAIR = 5, I_NAVY = 6, I_COFFEE = 7, I_BOOKSHELF = 8,
             I_WASHER = 9, I_BASKET = 10, I_BARREL = 11, I_BENCH = 12, I_SAFE = 13, I_TYRE = 14, I_WHEEL = 15, I_PLANKS = 16, I_RUG = 17, I_FIREPLACE = 18,
-            I_PAINTING = 19, I_EASEL = 20, I_FRAME_CARVED = 21, I_FRAME_PATCH = 22, I_FRAME_MINT = 23, I_WINDOW = 24;
+            I_PAINTING = 19, I_EASEL = 20, I_FRAME_CARVED = 21, I_FRAME_PATCH = 22, I_FRAME_MINT = 23, I_WINDOW = 24,
+            I_RADIATOR = 25, I_COOLER = 26, I_WAIT_CHAIR = 27, I_BENTWOOD = 28, I_OCTAGON = 29, I_CABINET = 30, I_WARDROBE = 31, I_WALL_TV = 32;
 
     public static final List<Block> BY_INDEX = List.of(PIANO, PIANO_STOOL, DINING_TABLE, DINING_CHAIR, RED_SOFA, RED_ARMCHAIR, NAVY_CHAIR, COFFEE_TABLE, BOOKSHELF,
             WASHING_MACHINE, WICKER_BASKET, BARREL, BENCH, SAFE, TYRE, WAGON_WHEEL, PLANKS, RUG, FIREPLACE, PAINTING, EASEL, FRAME_CARVED, FRAME_PATCHWORK,
-            FRAME_MINT, LEADED_WINDOW);
+            FRAME_MINT, LEADED_WINDOW, RADIATOR, WATER_COOLER, WAITING_CHAIR, BENTWOOD_CHAIR, OCTAGONAL_TABLE, CABINET_DESK, WARDROBE, WALL_TV);
 
     /** Every block of the set (for the creative tab). */
     public static final List<Block> ALL = List.of(PIANO, PIANO_STOOL, DINING_TABLE, DINING_CHAIR, RED_SOFA, RED_ARMCHAIR, NAVY_CHAIR, COFFEE_TABLE, BOOKSHELF,
             WASHING_MACHINE, WICKER_BASKET, BARREL, BENCH, SAFE, TYRE, WAGON_WHEEL, PLANKS, RUG, FIREPLACE, PAINTING, EASEL, FRAME_CARVED, FRAME_PATCHWORK,
-            FRAME_MINT, LEADED_WINDOW, RED_CARPET);
+            FRAME_MINT, LEADED_WINDOW, RED_CARPET, RADIATOR, WATER_COOLER, WAITING_CHAIR, BENTWOOD_CHAIR, OCTAGONAL_TABLE, CABINET_DESK, WARDROBE, WALL_TV);
 
     /** Whether the piece at this index is in the way of walking (the planner keeps a way through, so it needs to know). */
     public static boolean blocksWalking(int index) {
-        return index != I_RUG && index != I_PAINTING && index != I_FRAME_CARVED && index != I_FRAME_PATCH && index != I_FRAME_MINT;
+        return index != I_RUG && index != I_PAINTING && index != I_FRAME_CARVED && index != I_FRAME_PATCH && index != I_FRAME_MINT && index != I_WALL_TV;
     }
 
     /** The state of a K_HOME extra {x, dy, z, K_HOME, facing, index, variant}. */

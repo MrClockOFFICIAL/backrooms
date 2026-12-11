@@ -147,6 +147,38 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 look(ctx, server, at.getX() + 0.5, at.getY() - Math.min(3, at.getY() - main.origin.getY() - 1), at.getZ() - 2.5, new Vec3(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5));
                 snap(ctx, sp, "v3_light_style" + st);
             }
+            // a photo of the new furniture: one of each in a row on a clear patch of the main floor
+            {
+                var pieces = new net.minecraft.world.level.block.Block[]{net.lal.backrooms.level0.HomeBlocks.RADIATOR, net.lal.backrooms.level0.HomeBlocks.WATER_COOLER,
+                        net.lal.backrooms.level0.HomeBlocks.WAITING_CHAIR, net.lal.backrooms.level0.HomeBlocks.BENTWOOD_CHAIR, net.lal.backrooms.level0.HomeBlocks.OCTAGONAL_TABLE,
+                        net.lal.backrooms.level0.HomeBlocks.CABINET_DESK, net.lal.backrooms.level0.HomeBlocks.WARDROBE, net.lal.backrooms.level0.HomeBlocks.WALL_TV};
+                BlockPos at = server.computeOnServer(s -> {
+                    var lv = s.overworld();
+                    for (Layout Lx : new Layout[]{main, east})
+                        for (int x = 12; x < BackroomsGenerator.SIZE - 20; x += 2)
+                            for (int z = 12; z < BackroomsGenerator.SIZE - 12; z += 2) {
+                                BlockPos q = Lx.origin.offset(x, 0, z);
+                                boolean ok = true;
+                                for (int dx = 0; dx < 9 && ok; dx++) for (int dz = -4; dz <= 1 && ok; dz++) {
+                                    ok = lv.getBlockState(q.offset(dx, 1, dz)).isAir() && lv.getBlockState(q.offset(dx, 3, dz)).isAir() && lv.getBlockState(q.offset(dx, 0, dz)).isSolid();
+                                }
+                                if (ok) return q;
+                            }
+                    return null;
+                });
+                if (at == null) System.out.println("[level0v3] no clear patch for the furniture photo");
+                else {
+                    server.runOnServer(s -> {
+                        for (int i = 0; i < pieces.length; i++) {
+                            var st = pieces[i].defaultBlockState();
+                            if (pieces[i] instanceof net.lal.backrooms.level94.DecorBlock) st = st.setValue(net.lal.backrooms.level94.DecorBlock.FACING, net.minecraft.core.Direction.NORTH);
+                            s.overworld().setBlock(at.offset(i, 1, 0), st, 3);
+                        }
+                    });
+                    look(ctx, server, at.getX() + 4.5, at.getY() + 1, at.getZ() - 3.5, new Vec3(at.getX() + 4.5, at.getY() + 1.5, at.getZ() + 0.5));
+                    snap(ctx, sp, "v3_furniture");
+                }
+            }
             // a photo of each new floor: the first 7x7 patch of it on the main floors (the section and its neighbour)
             net.minecraft.world.level.block.Block[] floorsToFind = {net.lal.backrooms.BackroomsMod.LEVEL0_FLOOR_WOOD, net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_MUSTARD,
                     net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_PALE, net.lal.backrooms.level0.HomeBlocks.RED_CARPET};

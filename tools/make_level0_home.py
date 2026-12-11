@@ -285,6 +285,63 @@ fr = S.cell("fire", fire)
 pa = S.cell("plaster_arch", plaster_arch)
 pk = S.cell("planks", planks_tex)
 spoke = S.cell("spoke", spoke)
+
+# --- Beta 1.2 stage 3: eight more pieces (a waiting room's chairs and water cooler, a radiator, a bentwood chair, an octagonal table,
+# a cabinet-desk, a wardrobe, a wall TV). New swatches go after the old ones so the old models keep their places on the sheet.
+def static_tv(f, rng, p):
+    a = fill((120, 120, 124), p)
+    a[..., :3] += rng.normal(0, 46, (p, p, 1))
+    a[::3, :, :3] *= 0.8
+    return shade_edges(a, 0.1, p)
+
+
+def cooler_front(f, rng, p):
+    y, x = grid(p)
+    a = fill((226, 226, 220), p)
+    a[..., :3] += grain(rng, 6, p)
+    a[(y > p * 0.32) & (y < p * 0.42) & (x > p * 0.3) & (x < p * 0.45), :3] = (60, 110, 190)       # the cold tap
+    a[(y > p * 0.32) & (y < p * 0.42) & (x > p * 0.55) & (x < p * 0.7), :3] = (190, 70, 60)        # the warm tap
+    a[(y > p * 0.5) & (y < p * 0.56) & (x > p * 0.3) & (x < p * 0.7), :3] = (150, 150, 150)        # the drip tray
+    return shade_edges(a, 0.2, p)
+
+
+def desk_front(f, rng, p):
+    y, x = grid(p)
+    a = fill((98, 62, 40), p)
+    a[..., :3] += grain(rng, 10, p)
+    for y0 in (0.1, 0.38, 0.66):                                                                    # three drawers
+        a[(y > p * y0) & (y < p * (y0 + 0.24)) & (x > 2) & (x < p - 3), :3] = (122, 80, 52)
+        a[(y > p * (y0 + 0.1)) & (y < p * (y0 + 0.14)) & (x > p * 0.42) & (x < p * 0.58), :3] = (196, 156, 62)
+    return shade_edges(a, 0.2, p)
+
+
+def wardrobe_front(f, rng, p):
+    y, x = grid(p)
+    a = fill((70, 44, 30), p)
+    a[..., :3] += grain(rng, 10, p)
+    a[(y > 2) & (y < p - 3) & (x > 2) & (x < p / 2 - 1), :3] = (88, 56, 38)                          # two doors
+    a[(y > 2) & (y < p - 3) & (x > p / 2 + 1) & (x < p - 3), :3] = (88, 56, 38)
+    a[(y > p * 0.45) & (y < p * 0.55) & ((np.abs(x - p * 0.45) < 1.5) | (np.abs(x - p * 0.55) < 1.5)), :3] = (196, 156, 62)
+    return shade_edges(a, 0.2, p)
+
+
+def radiator_front(f, rng, p):
+    y, x = grid(p)
+    a = fill((214, 210, 200), p)
+    a[..., :3] += grain(rng, 5, p)
+    a[(x % 4) == 0, :3] *= 0.78                                                                      # the fins
+    return shade_edges(a, 0.15, p)
+
+
+vinyl = c("vinyl", (44, 98, 104), 10, 0.2)
+vinyl_dark = c("vinyl_dark", (30, 70, 76), 10, 0.2)
+bottle = c("bottle", (140, 190, 226), 8, 0.2)
+bent = c("bent", (52, 34, 26), 8, 0.2)
+tvs = S.cell("static_tv", static_tv)
+cf = S.cell("cooler_front", cooler_front)
+dsf = S.cell("desk_front", desk_front)
+wdf = S.cell("wardrobe_front", wardrobe_front)
+rdf = S.cell("radiator_front", radiator_front)
 S.save()
 
 # the red carpet (a block of its own) and the leaded window
@@ -523,6 +580,53 @@ def frame_part(kind, part):
     return els
 
 
+
+def radiator():
+    els = [b((0.5, 2, 11), (15.5, 14, 15), faces(rdf, enamel, enamel)), b((0.5, 14, 11), (15.5, 15, 15), enamel),
+           b((1, 5, 15), (2.5, 7, 16), steel), b((13.5, 5, 15), (15, 7, 16), steel)]
+    return els
+
+
+def water_cooler():
+    return [b((3, 0, 3), (13, 11, 13), faces(cf, enamel, enamel)), b((5, 11, 5), (11, 16, 11), bottle),
+            b((5.5, 0, 2.5), (10.5, 1, 3), steel)]
+
+
+def waiting_chair():
+    els = [b((3, 8, 3), (13, 10, 13), faces(vinyl, vinyl_dark, vinyl)), b((3, 10, 11.5), (13, 19, 13.5), faces(vinyl, vinyl_dark, vinyl))]
+    for x0, z0 in ((3, 3), (11.5, 3), (3, 11.5), (11.5, 11.5)):
+        els.append(b((x0, 0, z0), (x0 + 1.5, 8, z0 + 1.5), steel))
+    els.append(b((3, 10, 3.2), (13, 11, 4.2), steel))
+    return els
+
+
+def bentwood_chair():
+    els = [b((3, 8, 3), (13, 9, 13), bent)]
+    for x0, z0 in ((3.2, 3.2), (11.3, 3.2), (3.2, 11.3), (11.3, 11.3)):
+        els.append(b((x0, 0, z0), (x0 + 1.5, 8, z0 + 1.5), bent))
+    els += [b((3.2, 9, 11.3), (4.7, 22, 12.8), bent), b((11.3, 9, 11.3), (12.8, 22, 12.8), bent),
+            b((4.7, 18, 11.6), (11.3, 19.5, 12.5), bent), b((6, 12, 11.6), (10, 13, 12.5), bent)]
+    return els
+
+
+def octagonal_table():
+    top = {"up": oak, "down": oak_dark, "north": oak_edge, "south": oak_edge, "east": oak_edge, "west": oak_edge}
+    return [b((4, 12, 0), (12, 14, 16), top), b((0, 12, 4), (16, 14, 12), top), b((1, 12, 1), (15, 14, 15), top),
+            b((6, 0, 6), (10, 12, 10), oak_dark), b((3, 0, 3), (13, 1.5, 13), oak_dark)]
+
+
+def cabinet_desk():
+    return [b((0, 0, 2), (16, 14, 16), faces(dsf, oak_dark, oak)), b((0, 14, 1), (16, 16, 16), {"up": oak, "down": oak_dark, "north": oak_edge,
+            "south": oak_edge, "east": oak_edge, "west": oak_edge})]
+
+
+def wardrobe():
+    return [b((0, 0, 2), (16, 16, 16), faces(wdf, oak_dark, oak_dark))]
+
+
+def wall_tv():
+    return [b((1, 3, 13), (15, 13, 16), faces(tvs, rubber, rubber)), b((1.5, 3.5, 12.5), (14.5, 12.5, 13), steel)]
+
 # --------------------------------------------------------------------------- blocks: name -> (title, models-by-variant or one model, shape, extra)
 lang = json.load(open(R + "lang/en_us.json"))
 PIECES = [
@@ -546,6 +650,14 @@ PIECES = [
     ("home_planks", "Leaning Planks", planks, None),
     ("home_rug", "Patterned Rug", rug_model, None),
     ("home_fireplace", "Arched Fireplace", fireplace, None),
+    ("home_radiator", "Radiator", radiator, None),
+    ("home_water_cooler", "Water Cooler", water_cooler, None),
+    ("home_waiting_chair", "Waiting-Room Chair", waiting_chair, None),
+    ("home_bentwood_chair", "Bentwood Chair", bentwood_chair, None),
+    ("home_octagonal_table", "Octagonal Table", octagonal_table, None),
+    ("home_cabinet_desk", "Cabinet Desk", cabinet_desk, None),
+    ("home_wardrobe", "Wardrobe", wardrobe, None),
+    ("home_wall_tv", "Wall TV", wall_tv, None),
 ]
 ART_PIECES = [("home_painting", "Framed Painting", painting), ("home_easel", "Easel", easel)]
 FRAMES = [("home_frame_carved", "Carved Doorway", "carved"), ("home_frame_patchwork", "Patchwork Door Frame", "patch"),
@@ -619,6 +731,14 @@ shaped("home_wagon_wheel", [" S ", "SPS", " S "], {"S": K, "P": P})
 shaped("home_planks", ["###", "###"], {"#": P})
 shaped("home_rug", ["RR"], {"R": RW}, 2)
 shaped("home_fireplace", ["BBB", "B B", "BFB"], {"B": "minecraft:bricks", "F": "minecraft:flint_and_steel"})
+shaped("home_radiator", ["I I", "III", "III"], {"I": I})
+shaped("home_water_cooler", ["G", "I", "I"], {"G": "minecraft:glass", "I": I})
+shaped("home_waiting_chair", ["#  ", "###", "I I"], {"#": "minecraft:cyan_wool", "I": I})
+shaped("home_bentwood_chair", ["#  ", "###", "# #"], {"#": "minecraft:dark_oak_planks"})
+shaped("home_octagonal_table", ["###", "# #", " # "], {"#": P}, 2)
+shaped("home_cabinet_desk", ["###", "D D", "D D"], {"#": P, "D": "minecraft:barrel"})
+shaped("home_wardrobe", ["###", "# #", "###"], {"#": "minecraft:dark_oak_planks"})
+shaped("home_wall_tv", ["III", "IGI", "III"], {"I": I, "G": "minecraft:black_stained_glass_pane"})
 shaped("home_painting", ["SSS", "SPS", "SSS"], {"S": K, "P": PA_}, 2)
 shaped("home_easel", ["SPS", " S ", "S S"], {"S": K, "P": PA_})
 shaped("home_frame_carved", ["#C#", "# #", "# #"], {"#": "minecraft:smooth_sandstone", "C": "minecraft:chiseled_sandstone"})

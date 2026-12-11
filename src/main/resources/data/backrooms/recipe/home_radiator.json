@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "I I",
+  "III",
+  "III"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "backrooms:home_radiator",
+  "count": 1
+ }
+}
