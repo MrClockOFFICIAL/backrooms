@@ -38,6 +38,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         Level0Basement.never = true;
+        checkPlans();
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
@@ -62,9 +63,10 @@ public class Level0V3ClientTest implements FabricClientGameTest {
             check(east != null && east.v3, "the neighbour wasn't built as V3");
             check(east.origin.getY() == base, "the neighbour's main floor isn't at the same height");
             check(east.boundaryOpenings > 0, "no doorways between the section and its neighbour");
-            int lost = server.computeOnServer(s -> unreachable(s.overworld(), main.origin, main.spawn));
-            System.out.printf(Locale.ROOT, "[level0v3] main floor: %d zones, %d standable columns not reachable, neighbour openings %d%n", main.zones.size(), lost, east.boundaryOpenings);
-            check(lost < 40, lost + " columns cut off on the main floor");
+            int lost = server.computeOnServer(s -> walk(s.overworld(), main.origin, main.spawn));
+            System.out.printf(Locale.ROOT, "[level0v3] main floor and its neighbour: %d zones, %d standable columns not reachable, neighbour openings %d%n", main.zones.size(), lost, east.boundaryOpenings);
+            check(lost < 40, lost + " columns cut off on the main floor (stepping up or down no more than half a block at a time)");
+
             Map<String, int[]> seen = new LinkedHashMap<>();
             for (int i = 0; i < main.zones.size(); i++) {
                 int[] z = main.zones.get(i);
@@ -84,46 +86,139 @@ public class Level0V3ClientTest implements FabricClientGameTest {
         Level0Basement.never = false;
     }
 
-    private static int pockets(Layout L) {
-        int n = BackroomsGenerator.SIZE;
-        boolean[][] seen = new boolean[n][n];
-        ArrayDeque<int[]> q = new ArrayDeque<>();
-        int total = 0;
-        for (int x = 1; x < n - 1; x++)
-            for (int z = 1; z < n - 1; z++)
-                if (open(L, x, z)) {
-                    total++;
-                    if (q.isEmpty() && !seen[x][z]) { seen[x][z] = true; q.add(new int[]{x, z}); }
+
+    /** Many V3 plans without building: heights, steps and ceilings. */
+    private static void checkPlans() {
+        int plans = 0, cells = 0, off = 0, steps = 0, badStep = 0, edgeBad = 0, minR = 0, maxR = 0;
+        int[] ceilCount = new int[16];
+        for (long seed = 1; seed <= 6; seed++)
+            for (int tx = 0; tx < 4; tx++) {
+                Layout L = new Layout();
+                L.v2 = true;
+                L.v3 = true;
+                L0Planner.plan(L, seed * 7919, tx, (int) seed, 0, -1, -1);
+                plans++;
+                int n = BackroomsGenerator.SIZE;
+                for (int x = 0; x < n; x++)
+                    for (int z = 0; z < n; z++) {
+                        if (L.airTop[x][z] == 0) continue;
+                        cells++;
+                        int h = L.rise[x][z];
+                        if (h != 0) off++;
+                        minR = Math.min(minR, h);
+                        maxR = Math.max(maxR, h);
+                        ceilCount[Math.min(15, L.ceil[x][z] + (L.fy(x, z)) * 0)]++;
+                        if ((x < 9 || z < 9 || x >= n - 9 || z >= n - 9) && h != 0) edgeBad++;
+                        for (int[] d : new int[][]{{1, 0}, {0, 1}}) {
+                            int nx = x + d[0], nz = z + d[1];
+                            if (nx >= n || nz >= n || L.airTop[nx][nz] == 0) continue;
+                            int dh = Math.abs(h - L.rise[nx][nz]);
+                            if (dh > 1) { if (badStep++ < 6) System.out.printf(Locale.ROOT, "[level0v3]   bad step at %d,%d: %d vs %d (air %d / %d, owner zones %s)%n", x, z, h, L.rise[nx][nz], L.airTop[x][z], L.airTop[nx][nz], L.zones.size()); }
+                            else if (dh == 1) steps++;
+                        }
+                    }
+            }
+        for (long seed = 1; seed <= 6; seed++) {
+            Layout L = new Layout();
+            L.v2 = true;
+            L.v3 = true;
+            L0Planner.plan(L, seed * 7919, 1, (int) seed, 0, -1, -1);
+            int n = BackroomsGenerator.SIZE;
+            int[][] comp = new int[n][n];
+            int comps = 0;
+            int[] sizes = new int[400];
+            for (int x = 1; x < n - 1; x++)
+                for (int z = 1; z < n - 1; z++) {
+                    if (L.airTop[x][z] < 2 || comp[x][z] != 0 || comps >= 399) continue;
+                    comps++;
+                    ArrayDeque<int[]> q = new ArrayDeque<>();
+                    q.add(new int[]{x, z});
+                    comp[x][z] = comps;
+                    while (!q.isEmpty()) {
+                        int[] p = q.poll();
+                        sizes[comps]++;
+                        for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                            int a = p[0] + d[0], b = p[1] + d[1];
+                            if (a < 1 || b < 1 || a >= n - 1 || b >= n - 1 || comp[a][b] != 0 || L.airTop[a][b] < 2 || Math.abs(L.rise[a][b] - L.rise[p[0]][p[1]]) > 1) continue;
+                            comp[a][b] = comps;
+                            q.add(new int[]{a, b});
+                        }
+                    }
                 }
-        int got = q.size();
+            int total = 0, best = 0;
+            for (int i = 1; i <= comps; i++) { total += sizes[i]; best = Math.max(best, sizes[i]); }
+            System.out.printf(Locale.ROOT, "[level0v3] plan seed %d: %d walkable components, largest %d of %d columns%n", seed, comps, best, total);
+        }
+        System.out.printf(Locale.ROOT, "[level0v3] %d plans: %.1f%% of open columns off the main floor (rise %d..%d half-blocks), %d half-steps, %d steps over half a block, %d off-main columns in the edge strip; ceilings %s%n",
+                plans, 100.0 * off / cells, minR, maxR, steps, badStep, edgeBad, java.util.Arrays.toString(ceilCount));
+        check(badStep == 0, badStep + " neighbouring open columns differ by more than a half step");
+        check(edgeBad == 0, edgeBad + " columns near a section edge are off the main floor");
+        check(off > 0 && 100.0 * off / cells < 40, "split levels should be a minority of the floor");
+    }
+
+    private static boolean floorBlock(net.minecraft.world.level.block.state.BlockState st) {
+        var b = st.getBlock();
+        return b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_SLAB || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_STAIRS
+                || b == net.lal.backrooms.BackroomsMod.FISHER_MILL_CONCRETE || b == net.lal.backrooms.BackroomsMod.POTHOLES_ASPHALT
+                || b == net.lal.backrooms.BackroomsMod.POTHOLES_ASPHALT_LINE || b == net.lal.backrooms.level0.HomeBlocks.RED_CARPET || b == net.lal.backrooms.BackroomsMod.PITFALL_WALL;
+    }
+
+    /** The height you stand at in a column (the top of the highest thing under a clear 2 blocks), or NaN. */
+    private static double surface(ServerLevel lv, int x, int z, int yLo, int yHi) {
+        for (int y = yHi; y >= yLo; y--) {
+            BlockPos p = new BlockPos(x, y, z);
+            var st = lv.getBlockState(p);
+            var shape = st.getCollisionShape(lv, p);
+            if (shape.isEmpty()) continue;
+            if (!floorBlock(st)) continue;                                      // furniture, a lamp, a lintel: not a floor (a floor under it only counts with 2 clear blocks)
+            double top = y + shape.max(net.minecraft.core.Direction.Axis.Y);
+            if (lv.getBlockState(p.above()).getCollisionShape(lv, p.above()).isEmpty() && lv.getBlockState(p.above(2)).getCollisionShape(lv, p.above(2)).isEmpty()
+) return top;
+            return Double.NaN;
+        }
+        return Double.NaN;
+    }
+
+    /** Walk two side-by-side built V3 floors (west first) like a player: step to a neighbouring column if its floor is no more than half a block higher or lower. Returns the standable columns (away from the outer edge) not reached from the start. */
+    private static int walk(ServerLevel lv, BlockPos o, BlockPos spawn) {
+        int n = BackroomsGenerator.SIZE, w = 2 * n, yLo = o.getY() - 4, yHi = o.getY() + 2;      // floors run from 3 sunken to 2 raised; the ceilings are above that
+        double[][] surf = new double[w][n];
+        for (int x = 0; x < w; x++) for (int z = 0; z < n; z++) surf[x][z] = surface(lv, o.getX() + x, o.getZ() + z, yLo, yHi);
+        int sx = -1, sz = -1;
+        if (spawn != null && !Double.isNaN(surf[spawn.getX() - o.getX()][spawn.getZ() - o.getZ()])) { sx = spawn.getX() - o.getX(); sz = spawn.getZ() - o.getZ(); }
+        for (int x = 9; x < n - 9 && sx < 0; x++) for (int z = 9; z < n - 9 && sx < 0; z++) if (!Double.isNaN(surf[x][z])) { sx = x; sz = z; }
+        boolean[][] seen = new boolean[w][n];
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        q.add(new int[]{sx, sz});
+        seen[sx][sz] = true;
         while (!q.isEmpty()) {
             int[] p = q.poll();
             for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
                 int x = p[0] + d[0], z = p[1] + d[1];
-                if (x < 1 || z < 1 || x >= n - 1 || z >= n - 1 || seen[x][z] || !open(L, x, z)) continue;
+                if (x < 1 || z < 1 || x >= w - 1 || z >= n - 1 || seen[x][z] || Double.isNaN(surf[x][z])) continue;
+                if (Math.abs(surf[x][z] - surf[p[0]][p[1]]) > 0.5 + 1e-6) continue;
                 seen[x][z] = true;
-                got++;
                 q.add(new int[]{x, z});
             }
         }
-        if (total - got > 0) {
-            int x0 = n, z0 = n, x1 = 0, z1 = 0;
-            for (int x = 1; x < n - 1; x++)
-                for (int z = 1; z < n - 1; z++)
-                    if (open(L, x, z) && !seen[x][z]) { x0 = Math.min(x0, x); z0 = Math.min(z0, z); x1 = Math.max(x1, x); z1 = Math.max(z1, z); }
-            System.out.printf(Locale.ROOT, "[level0v2]   pocket box %d,%d..%d,%d; airTop/ceil at corner %d/%d%n", x0, z0, x1, z1, L.airTop[x0][z0], L.ceil[x0][z0]);
-            StringBuilder sb = new StringBuilder();
-            for (int z = z0 - 2; z <= z1 + 2; z++) {
-                for (int x = x0 - 2; x <= x1 + 2; x++) sb.append(L.noFloor[x][z] ? 'v' : !open(L, x, z) ? '#' : seen[x][z] ? '.' : 'o');
-                sb.append('\n');
-            }
-            System.out.print(sb);
-        }
-        return total - got;
-    }
-
-    private static boolean open(Layout L, int x, int z) {
-        return L.airTop[x][z] >= 2 && !L.noFloor[x][z] && !L.pit[x][z];
+        int lost = 0;
+        for (int x = 1; x < w - 1; x++)
+            for (int z = 1; z < n - 1; z++)
+                if (!seen[x][z] && !Double.isNaN(surf[x][z])) {
+                    lost++;
+                    if (lost <= 12) System.out.printf(Locale.ROOT, "[level0v3]   cut off %d,%d at height %.1f%n", x, z, surf[x][z]);
+                    if (lost == 1) for (int xx = x - 2; xx < x + 4; xx++) {
+                        StringBuilder sb = new StringBuilder("[level0v3] col " + xx + ":");
+                        for (int yy = yHi + 4; yy >= yLo; yy--) sb.append(' ').append(yy - o.getY()).append('=').append(lv.getBlockState(new BlockPos(o.getX() + xx, yy, o.getZ() + z)).getBlock().getDescriptionId().replace("block.backrooms.", ""));
+                        System.out.println(sb);
+                    }
+                    if (lost == 1) for (int zz = Math.max(0, z - 6); zz < z + 14; zz++) {
+                        StringBuilder sb = new StringBuilder(String.format("[level0v3] map z=%3d ", zz));
+                        for (int xx = x - 30; xx < x + 6; xx++) sb.append(xx < 0 || xx >= w ? ' ' : Double.isNaN(surf[xx][zz]) ? (lv.getBlockState(new BlockPos(o.getX() + xx, o.getY() + 1, o.getZ() + zz)).isAir() ? '_' : '#') : seen[xx][zz] ? '.' : 'o');
+                        System.out.println(sb);
+                    }
+                }
+        return lost;
     }
 
     private static boolean standable(ServerLevel lv, BlockPos p) {

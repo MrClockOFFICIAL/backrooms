@@ -152,6 +152,13 @@ public final class BackroomsGenerator {
         /** The new generator's (Beta 1.0): no floor here (an atrium's void, a stairwell's hole, a hole in the floor); no ceiling (open to the floor above); what the floor's made of (0 carpet, 1 concrete, 2 road, 3 road line). */
         public final boolean[][] noFloor = new boolean[SIZE][SIZE], noCeil = new boolean[SIZE][SIZE];
         public final int[][] floorMat = new int[SIZE][SIZE];
+        /** V3 only: each column's floor height above the section's main floor, in half-blocks (even: a full block; odd: a carpet slab on one). Walls hold their lowest neighbour's. */
+        public final int[][] rise = new int[SIZE][SIZE];
+        /** Block offset of a column's floor block (or the slab on it) from the section's main floor. */
+        public int fy(int x, int z) {
+            if (!v3) return 0;
+            return Math.floorDiv(rise[Math.max(0, Math.min(SIZE - 1, x))][Math.max(0, Math.min(SIZE - 1, z))] + 1, 2);
+        }
         /** Which of the section's floors this is (0 the bottom), and whether it was built by the new generator. */
         public int floorIndex;
         public boolean v2;
@@ -664,6 +671,8 @@ public final class BackroomsGenerator {
 
         BlockState[] floors = {carpet, BackroomsMod.FISHER_MILL_CONCRETE.defaultBlockState(), BackroomsMod.POTHOLES_ASPHALT.defaultBlockState(),
                 BackroomsMod.POTHOLES_ASPHALT_LINE.defaultBlockState(), net.lal.backrooms.level0.HomeBlocks.RED_CARPET.defaultBlockState()};
+        if (L.v3) placeColumnsV3(level, L, flags, p, air, papers, boards, crowns, floors, ceiling, lamp, flicker);
+        else
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++) {
                 int c = L.ceil[x][z], a = L.airTop[x][z];
@@ -690,6 +699,7 @@ public final class BackroomsGenerator {
             }
 
         // where a ceiling drops next to a higher one (round an atrium's high middle), wall up the step between them
+        if (!L.v3)
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++) {
                 if (L.noCeil[x][z]) continue;
@@ -719,10 +729,10 @@ public final class BackroomsGenerator {
                 case K_HOME -> net.lal.backrooms.level0.HomeBlocks.state(e);
                 default -> air;
             };
-            set(level, p.set(L.origin.getX() + e[0], L.origin.getY() + e[1], L.origin.getZ() + e[2]), s, flags);
+            set(level, p.set(L.origin.getX() + e[0], L.origin.getY() + L.fy(e[0], e[2]) + e[1], L.origin.getZ() + e[2]), s, flags);
         }
         for (int[] a : L.arches) {
-            BlockPos at = L.origin.offset(a[0], a[1], a[2]);
+            BlockPos at = L.origin.offset(a[0], L.fy(a[0], a[2]) + a[1], a[2]);
             ArchBlock.Shape shape = ArchBlock.Shape.values()[a[3]];
             BlockState below = level.getBlockState(at.below());
             // only where the opening under it is really there (or, for a haunch, its base)
@@ -735,6 +745,52 @@ public final class BackroomsGenerator {
         placeOutlets(level, L, flags);
         placeProps(level, L, flags);
         if (forceOddDoor || new java.util.Random(L.origin.asLong() ^ System.nanoTime()).nextInt(ODD_DOOR_RARITY) == 0) placeOddDoor(level, L, flags);
+    }
+
+    /** V3's floors, walls and ceilings: every column stands on its own floor height (half-block steps: a slab on a block), and the walls and soffits are built to match. */
+    private static void placeColumnsV3(ServerLevel level, Layout L, int flags, BlockPos.MutableBlockPos p, BlockState air, BlockState[] papers, BlockState[] boards,
+                                       BlockState[] crowns, BlockState[] floors, BlockState ceiling, BlockState lamp, BlockState flicker) {
+        int ox = L.origin.getX(), oy = L.origin.getY(), oz = L.origin.getZ();
+        BlockState slab = BackroomsMod.LEVEL0_CARPET_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+        int[][] base = new int[SIZE][SIZE], top = new int[SIZE][SIZE];           // absolute: the floor block, and the ceiling tile
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                base[x][z] = oy + L.fy(x, z);
+                top[x][z] = base[x][z] + L.ceil[x][z] + 1;
+            }
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                int b = base[x][z], c = L.ceil[x][z], a = L.airTop[x][z];
+                boolean odd = (L.rise[x][z] & 1) != 0 && a > 0;
+                if (odd) {                                                    // a half step: a slab on a full block
+                    set(level, p.set(ox + x, b - 1, oz + z), floors[L.floorMat[x][z]], flags);
+                    set(level, p.set(ox + x, b, oz + z), slab, flags);
+                } else set(level, p.set(ox + x, b, oz + z), L.noFloor[x][z] ? air : floors[L.floorMat[x][z]], flags);
+                for (int dy = 1; dy <= c; dy++)
+                    set(level, p.set(ox + x, b + dy, oz + z), dy <= a ? air : (dy == 1 ? boards : dy == c ? crowns : papers)[L.paperAt(x, z)], flags);
+                BlockState tile = L.light[x][z] == 3 ? air : L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;
+                set(level, p.set(ox + x, top[x][z], oz + z), tile, flags);
+            }
+        // where a ceiling is lower than its neighbour's, wall up the step (to the higher ceiling), and trim the lower room's side of it with crown molding
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                    if (nx < 0 || nz < 0 || nx >= SIZE || nz >= SIZE) continue;
+                    boolean open = L.airTop[x][z] > 0, nOpen = L.airTop[nx][nz] > 0;
+                    if (top[nx][nz] > top[x][z] && (open || nOpen))
+                        for (int y = top[x][z] + 1; y <= top[nx][nz]; y++) set(level, p.set(ox + x, y, oz + z), papers[L.paperAt(x, z)], flags);
+                    if (!open && nOpen) {                                      // a wall beside an open cell: the baseboard at that floor, the crown at that ceiling
+                        if (base[nx][nz] > base[x][z]) set(level, p.set(ox + x, base[nx][nz] + 1, oz + z), boards[L.paperAt(x, z)], flags);
+                        if (top[nx][nz] < top[x][z]) set(level, p.set(ox + x, top[nx][nz] - 1, oz + z), crowns[L.paperAt(x, z)], flags);
+                    }
+                }
+            }
+    }
+
+    /** A block in column (x, z), {@code dy} above that column's own floor block (V3 columns can be higher or lower than the main floor). */
+    static BlockPos at(Layout L, int x, int dy, int z) {
+        return L.origin.offset(x, L.fy(x, z) + dy, z);
     }
 
     /** The new generator's odd blocks (K_BLOCK extras): {x, dy, z, K_BLOCK, facing, which}. */
@@ -903,13 +959,13 @@ public final class BackroomsGenerator {
                 // just outside the section: only if that chunk's already loaded (reading it would load it, and the whole
                 // neighbouring section's chunks with it: that was most of the freeze when a section was built)
                 if (edge && level.getChunkSource().getChunkNow((o.getX() + x) >> 4, (o.getZ() + z) >> 4) == null) { open[x + 1][z + 1] = 0; continue; }
-                while (a < 5 && level.getBlockState(o.offset(x, a + 1, z)).isAir()) a++;
+                while (a < 5 && level.getBlockState(at(L, x, a + 1, z)).isAir()) a++;
                 open[x + 1][z + 1] = a;
             }
         java.util.function.BiFunction<Integer, Integer, Integer> air = (x, z) -> open[x + 1][z + 1];
         java.util.function.BiPredicate<Integer, Integer> isDoor = (x, z) -> {
             int a = air.apply(x, z);
-            return (a == 2 || a == 3) && BackroomsMod.isWallpaper(level.getBlockState(o.offset(x, a + 1, z)));
+            return (a == 2 || a == 3) && BackroomsMod.isWallpaper(level.getBlockState(at(L, x, a + 1, z)));
         };
         boolean[][] done = new boolean[SIZE][SIZE];
         for (int axis = 0; axis < 2; axis++) {
@@ -936,22 +992,22 @@ public final class BackroomsGenerator {
                     boolean ok = true;
                     for (int[] j : new int[][]{j0, j1}) {
                         if (level.getChunkSource().getChunkNow((o.getX() + j[0]) >> 4, (o.getZ() + j[1]) >> 4) == null) { ok = false; break; }
-                        for (int dy = 1; dy <= h + 1 && ok; dy++) ok = BackroomsMod.isWallpaper(level.getBlockState(o.offset(j[0], dy, j[1])));
+                        for (int dy = 1; dy <= h + 1 && ok; dy++) ok = BackroomsMod.isWallpaper(level.getBlockState(at(L, j[0], dy, j[1])));
                     }
-                    for (int[] c : run) ok &= BackroomsMod.isWallpaper(level.getBlockState(o.offset(c[0], h + 1, c[1])));
+                    for (int[] c : run) ok &= BackroomsMod.isWallpaper(level.getBlockState(at(L, c[0], h + 1, c[1])));
                     if (!ok) continue;
                     for (int[] c : run) {
                         if (c[0] < SIZE && c[1] < SIZE) done[c[0]][c[1]] = true;
                         DoorFrameBlock frame = frameFor(L, c[0], c[1]);
-                        level.setBlock(o.offset(c[0], h + 1, c[1]), frame.frame(DoorFrameBlock.Part.HEAD, along, h + 1, ceilAt(L, c[0], c[1])), flags);
+                        level.setBlock(at(L, c[0], h + 1, c[1]), frame.frame(DoorFrameBlock.Part.HEAD, along, h + 1, ceilAt(L, c[0], c[1])), flags);
                     }
                     for (int[] j : new int[][]{j0, j1}) {
                         Direction toward = j == j0 ? along : along.getOpposite();
                         DoorFrameBlock frame = frameFor(L, j[0], j[1]);
                         int ceil = ceilAt(L, j[0], j[1]);
                         for (int dy = 1; dy <= h; dy++)
-                            level.setBlock(o.offset(j[0], dy, j[1]), frame.frame(DoorFrameBlock.Part.JAMB, toward, dy, ceil), flags);
-                        level.setBlock(o.offset(j[0], h + 1, j[1]), frame.frame(DoorFrameBlock.Part.CORNER, toward, h + 1, ceil), flags);
+                            level.setBlock(at(L, j[0], dy, j[1]), frame.frame(DoorFrameBlock.Part.JAMB, toward, dy, ceil), flags);
+                        level.setBlock(at(L, j[0], h + 1, j[1]), frame.frame(DoorFrameBlock.Part.CORNER, toward, h + 1, ceil), flags);
                     }
                 }
         }

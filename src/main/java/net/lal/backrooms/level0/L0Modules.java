@@ -69,7 +69,7 @@ public final class L0Modules {
     // ------------------------------------------------------------------ offices
 
     private static void office(Ctx c, Zone z) {
-        int h = c.r.nextInt(6) == 0 ? 3 : 4;
+        int h = c.h(z, c.r.nextInt(6) == 0 ? 3 : 4);
         z.height = h;
         List<int[]> rooms = new ArrayList<>();
         rooms(c, z.x0, z.z0, z.x1, z.z1, 6 + c.r.nextInt(5), 14 + c.r.nextInt(14), rooms, 0);
@@ -180,7 +180,7 @@ public final class L0Modules {
     // ------------------------------------------------------------------ large open rooms
 
     private static void open(Ctx c, Zone z) {
-        int h = 5 + c.r.nextInt(2);
+        int h = c.h(z, 5 + c.r.nextInt(2));
         z.height = h;
         for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
         for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if ((x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) && c.mine(z, x, q)) c.wall(x, q, h);
@@ -215,7 +215,7 @@ public final class L0Modules {
     private static void corridors(Ctx c, Zone z) {
         boolean pits = c.k == 0 && c.r.nextInt(7) == 0 && !c.L.noPits;                               // the pitfalls: wide, dim, holes in the floor
         z.variant = pits ? "pitfalls" : "corridors";
-        int h = pits ? 4 : 3 + c.r.nextInt(2);
+        int h = pits ? 4 : c.h(z, 3 + c.r.nextInt(2));
         z.height = h;
         for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q)) c.wall(x, q, h);
         // a few long halls each way, of different widths, broken here and there (dead ends, L's and T's)
@@ -277,7 +277,7 @@ public final class L0Modules {
     /** Storage and maintenance: small concrete rooms, shelving, boxes, dim and flickering. */
     private static void storage(Ctx c, Zone z) {
         z.variant = "storage";
-        int h = 4;
+        int h = c.h(z, 4);
         z.height = h;
         List<int[]> rooms = new ArrayList<>();
         rooms(c, z.x0, z.z0, z.x1, z.z1, 5, 10, rooms, 0);
@@ -327,7 +327,7 @@ public final class L0Modules {
     /** A long room with a wall of arched windows down one side, onto the room beside it. */
     private static void colonnade(Ctx c, Zone z) {
         z.variant = "colonnade";
-        int h = 5;
+        int h = c.h(z, 5);
         z.height = h;
         boolean alongX = z.w() >= z.d();
         int mid = alongX ? (z.z0 + z.z1) / 2 : (z.x0 + z.x1) / 2;

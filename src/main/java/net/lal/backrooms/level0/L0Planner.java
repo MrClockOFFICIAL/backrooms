@@ -37,6 +37,10 @@ public final class L0Planner {
         public Kind kind;
         public int paper, height;
         public String variant = "";
+        /** The ceiling height this zone was dealt (V3 only; 0 = the module's own choice). */
+        public int want;
+        /** V3: how many blocks higher (+) or lower (-) than the main floor this zone's floor is (0 = the main floor). */
+        public int rise;
 
         Zone(int id, int x0, int z0, int x1, int z1) {
             this.id = id;
@@ -75,6 +79,11 @@ public final class L0Planner {
             this.k = k;
             this.r = r;
             this.tower = tower;
+        }
+
+        /** A module's ceiling height: the zone's dealt one in a V3 section, else the module's own. */
+        public int h(Zone z, int own) {
+            return L.v3 && z.want > 0 ? z.want : own;
         }
 
         public boolean in(int x, int z) {
@@ -155,6 +164,11 @@ public final class L0Planner {
             dsum += (double) z.w() * z.d();
             for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.owner[x][q] = z.id;
         }
+        if (L.v3) for (Zone z : c.zones) {
+            z.want = dealCeiling(c, z, cfg);
+            z.rise = dealRise(c, z, cfg);
+            if (z.want > 0 && z.rise < 0) z.want -= z.rise;                    // a sunken room keeps the ceiling it would have had: it feels taller
+        }
         for (Zone z : c.zones) L0Modules.fill(c, z);
         // 3. the tall spaces and stairwells through this floor
         for (L0Tower.Tall t : tower.talls) if (t.covers(k)) {
@@ -184,10 +198,126 @@ public final class L0Planner {
             c.wall(i, SIZE - 1, L.ceil[i][SIZE - 2]);
         }
         L.extras.removeIf(e -> e[1] >= 1 && e[3] == BackroomsGenerator.K_WALL && L.noFloor[e[0]][e[2]]);
+        if (L.v3) heights(c, spawnX, spawnZ);
         for (Zone z : c.zones) {
             L.zones.add(new int[]{z.x0, z.z0, z.x1, z.z1, z.kind.ordinal()});
             L.zoneVariants.add(z.variant);
         }
+    }
+
+    /** Beta 1.2: how far above or below the main floor a zone's floor sits: most zones none, some raised 1-2 or sunken 1-3. */
+    static int dealRise(Ctx c, Zone z, L0Config cfg) {
+        if (z.kind == Kind.UNUSUAL || z.kind == Kind.FURNISHED || z.want == 0) return 0;     // (the oddities and the furnished rooms keep the main floor for now)
+        if (c.r.nextDouble() >= cfg.splitShare) return 0;
+        int i = pick(c.r, new double[]{cfg.raise1, cfg.raise2, cfg.sunk1, cfg.sunk2, cfg.sunk3});
+        return new int[]{1, 2, -1, -2, -3}[i];
+    }
+
+    /**
+     * Gives every column its floor height (in half-blocks): its zone's, except that anywhere two open columns side by side would differ
+     * by more than a half step, the higher one is brought down (or the lower one up, where the higher is pinned) until they don't,
+     * so every change of level is a run of half-steps (slabs) you can walk up and down without jumping. The strip near the section's
+     * edge, the spawn and any pitfall stay at the main floor, so neighbouring sections always meet at the same height.
+     */
+    private static void heights(Ctx c, int spawnX, int spawnZ) {
+        Layout L = c.L;
+        boolean[][] pin = new boolean[SIZE][SIZE];
+        int strip = 9;
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                int id = c.owner[x][z];
+                L.rise[x][z] = id < 0 ? 0 : 2 * c.zones.get(id).rise;
+                pin[x][z] = x < strip || z < strip || x >= SIZE - strip || z >= SIZE - strip || L.pit[x][z] || L.noFloor[x][z]
+                        || (spawnX > 0 && Math.abs(x - spawnX) < 4 && Math.abs(z - spawnZ) < 4);
+                if (pin[x][z]) L.rise[x][z] = 0;
+            }
+        // 1. nothing near a pinned column may be lower than the slope allows: raise it to (minus its distance from the nearest pinned column)
+        int[][] dist = new int[SIZE][SIZE];
+        for (int[] row : dist) java.util.Arrays.fill(row, Integer.MAX_VALUE);
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++)
+                if (pin[x][z] && L.airTop[x][z] > 0) { dist[x][z] = 0; q.add(new int[]{x, z}); }
+        while (!q.isEmpty()) {
+            int[] a = q.poll();
+            for (int[] d : DIRS) {
+                int bx = a[0] + d[0], bz = a[1] + d[1];
+                if (bx < 0 || bz < 0 || bx >= SIZE || bz >= SIZE || L.airTop[bx][bz] == 0 || dist[bx][bz] != Integer.MAX_VALUE) continue;
+                dist[bx][bz] = dist[a[0]][a[1]] + 1;
+                q.add(new int[]{bx, bz});
+            }
+        }
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++)
+                if (L.airTop[x][z] > 0 && dist[x][z] != Integer.MAX_VALUE && L.rise[x][z] < -dist[x][z]) setRise(c, x, z, -dist[x][z]);
+        // 2. then the lower envelope: no column more than a half step above its neighbour (the higher one comes down: that's where a ramp forms)
+        for (int x = 0; x < SIZE; x++) for (int z = 0; z < SIZE; z++) if (L.airTop[x][z] > 0) q.add(new int[]{x, z});
+        while (!q.isEmpty()) {
+            int[] a = q.poll();
+            int ha = L.rise[a[0]][a[1]];
+            for (int[] d : DIRS) {
+                int bx = a[0] + d[0], bz = a[1] + d[1];
+                if (bx < 0 || bz < 0 || bx >= SIZE || bz >= SIZE || L.airTop[bx][bz] == 0) continue;
+                if (L.rise[bx][bz] > ha + 1) {
+                    setRise(c, bx, bz, ha + 1);
+                    q.add(new int[]{bx, bz});
+                }
+            }
+        }
+        // the walls: stand on the lowest floor beside them and rise to the highest ceiling beside them
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                if (L.airTop[x][z] > 0) continue;
+                int lowRise = Integer.MAX_VALUE, topAbs = Integer.MIN_VALUE;
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dz = -1; dz <= 1; dz++) {
+                        int nx = x + dx, nz = z + dz;
+                        if (nx < 0 || nz < 0 || nx >= SIZE || nz >= SIZE || L.airTop[nx][nz] == 0) continue;
+                        lowRise = Math.min(lowRise, L.rise[nx][nz]);
+                        topAbs = Math.max(topAbs, floorBlock(L.rise[nx][nz]) + L.ceil[nx][nz] + 1);
+                    }
+                if (lowRise == Integer.MAX_VALUE) continue;
+                L.rise[x][z] = lowRise;
+                L.ceil[x][z] = Math.max(L.ceil[x][z], topAbs - floorBlock(lowRise) - 1);
+            }
+    }
+
+    private static int floorBlock(int half) {
+        return Math.floorDiv(half + 1, 2);
+    }
+
+    /** Moves one open column to a new half-block height, keeping its ceiling where it was in the world and clearing what stood on it if it's now a half step. */
+    private static void setRise(Ctx c, int x, int z, int h) {
+        Layout L = c.L;
+        int before = floorBlock(L.rise[x][z]), after = floorBlock(h);
+        if (L.airTop[x][z] == L.ceil[x][z]) L.airTop[x][z] += before - after;
+        L.ceil[x][z] += before - after;
+        L.rise[x][z] = h;
+        if ((h & 1) != 0) {
+            final int fx = x, fz = z;
+            L.extras.removeIf(e -> e[0] == fx && e[2] == fz && e[1] >= 1 && e[3] != BackroomsGenerator.K_WALL);
+            c.blocked[x][z] = false;
+        }
+    }
+
+    /** Beta 1.2: each zone is dealt a ceiling height by the configured shares, leaning by kind (offices and corridors low, open rooms high). */
+    static int dealCeiling(Ctx c, Zone z, L0Config cfg) {
+        if (z.kind == Kind.FURNISHED) return 0;                                // furnished rooms keep their own (5)
+        double low = cfg.ceil3, norm = cfg.ceil4, mid = cfg.ceil56, big = cfg.ceil812;
+        switch (z.kind) {
+            case OFFICE -> { low *= 1.2; mid *= 0.5; big = 0; }
+            case CORRIDORS -> { low *= 2.5; mid *= 0.3; big = 0; }
+            case OPEN -> { low *= 0.2; norm *= 0.5; mid *= 2.0; big *= 2.5; }
+            default -> { big *= 0.4; low *= 0.6; }
+        }
+        if (Math.min(z.w(), z.d()) < 30) big = 0;                              // a tall hall needs floor to match
+        int i = pick(c.r, new double[]{low, norm, mid, big});
+        return switch (i) {
+            case 0 -> 3;
+            case 1 -> 4;
+            case 2 -> 5 + c.r.nextInt(2);
+            default -> 8 + c.r.nextInt(5);
+        };
     }
 
     static int pick(Random r, double[] w) {
