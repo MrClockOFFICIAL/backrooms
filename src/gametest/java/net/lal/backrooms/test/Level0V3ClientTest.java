@@ -150,7 +150,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                         var lv = s.overworld();
                         int b = g.origin.getY() + g.fy(h[0], h[1]);
                         for (int y = b + 1; y <= g.origin.getY() + BackroomsGenerator.CRAWL_Y + 2; y++)
-                            if (!lv.getBlockState(new BlockPos(g.origin.getX() + h[0], y, g.origin.getZ() + h[1])).is(net.minecraft.world.level.block.Blocks.LADDER)) {
+                            if (!lv.getBlockState(new BlockPos(g.origin.getX() + h[0], y, g.origin.getZ() + h[1])).is(net.lal.backrooms.level0.HomeBlocks.METAL_LADDER)) {
                                 System.out.println("[level0v3] ladder gap at dy " + (y - b) + " (ceil " + g.ceil[h[0]][h[1]] + ", airTop " + g.airTop[h[0]][h[1]] + "): " + lv.getBlockState(new BlockPos(g.origin.getX() + h[0], y, g.origin.getZ() + h[1])));
                                 return false;
                             }
@@ -166,6 +166,9 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 BlockPos room = g.origin.offset(h0[0] - d0.getStepX() * 3, g.fy(h0[0], h0[1]) + 1, h0[1] - d0.getStepZ() * 3);
                 look(ctx, server, room.getX() + 0.5, room.getY(), room.getZ() + 0.5, new Vec3(g.origin.getX() + h0[0] + 0.5, room.getY() + 2.5, g.origin.getZ() + h0[1] + 0.5));
                 snap(ctx, sp, "v3_crawl_ladder");
+                look(ctx, server, room.getX() + 0.5, room.getY(), room.getZ() + 0.5, new Vec3(g.origin.getX() + h0[0] + 0.5, room.getY() + 1.4, g.origin.getZ() + h0[1] + 0.5));
+                server.runOnServer(s -> s.overworld().setBlock(g.origin.offset(h0[0] - d0.getStepX() * 2, g.fy(h0[0], h0[1]) + 1, h0[1] - d0.getStepZ() * 2), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3));
+                snap(ctx, sp, "v3_crawl_ladder_close");
                 int[] m1 = g.crawl.get(1);
                 look(ctx, server, mouth.getX() + 0.5, mouth.getY(), mouth.getZ() + 0.5, new Vec3(g.origin.getX() + m1[0] + 0.5, mouth.getY() + 1, g.origin.getZ() + m1[1] + 0.5));
                 snap(ctx, sp, "v3_crawl_tunnel");

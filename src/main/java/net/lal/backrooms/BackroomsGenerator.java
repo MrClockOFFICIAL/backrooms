@@ -807,7 +807,7 @@ public final class BackroomsGenerator {
                     if (level.getBlockState(p.set(ox + x + w.getStepX(), y, oz + z + w.getStepZ())).isAir()) set(level, p.set(ox + x + w.getStepX(), y, oz + z + w.getStepZ()), plank, flags);
                 }
             for (int y = base + 1; y <= y0 + 2; y++)
-                set(level, p.set(ox + x, y, oz + z), net.minecraft.world.level.block.Blocks.LADDER.defaultBlockState()
+                set(level, p.set(ox + x, y, oz + z), net.lal.backrooms.level0.HomeBlocks.METAL_LADDER.defaultBlockState()
                         .setValue(net.minecraft.world.level.block.LadderBlock.FACING, d.getOpposite()), flags);
             set(level, p.set(ox + x, y0 + 3, oz + z), roof, flags);
             shafts.add((long) x * 1000 + z);

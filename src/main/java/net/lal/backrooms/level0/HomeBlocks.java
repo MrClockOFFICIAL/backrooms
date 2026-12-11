@@ -124,6 +124,9 @@ public final class HomeBlocks {
     public static final Block OCTAGONAL_TABLE = register("home_octagonal_table", p -> new DecorBlock(p, 0, 0, 0, 16, 14, 16), wood());
     public static final Block CABINET_DESK = register("home_cabinet_desk", p -> new DecorBlock(p, 0, 0, 1, 16, 16, 16), wood());
     public static final Block WARDROBE = register("home_wardrobe", p -> new DecorBlock(p, 0, 0, 2, 16, 16, 16), wood());
+    /** The crawlspaces' ladder (tools/make_level0_ladder.py): a LadderBlock (climbable by tag) in galvanised steel. */
+    public static final Block METAL_LADDER = register("level0_metal_ladder", net.minecraft.world.level.block.LadderBlock::new, BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL).sound(SoundType.METAL).strength(1.0F).noOcclusion());
     public static final Block WALL_TV = register("home_wall_tv", p -> new DecorBlock.Ghost(p, 1, 3, 13, 15, 13, 16), metal());
 
     /** The pieces the generator places by index (a {@code K_HOME} extra's third number). */
@@ -139,7 +142,7 @@ public final class HomeBlocks {
     /** Every block of the set (for the creative tab). */
     public static final List<Block> ALL = List.of(PIANO, PIANO_STOOL, DINING_TABLE, DINING_CHAIR, RED_SOFA, RED_ARMCHAIR, NAVY_CHAIR, COFFEE_TABLE, BOOKSHELF,
             WASHING_MACHINE, WICKER_BASKET, BARREL, BENCH, SAFE, TYRE, WAGON_WHEEL, PLANKS, RUG, FIREPLACE, PAINTING, EASEL, FRAME_CARVED, FRAME_PATCHWORK,
-            FRAME_MINT, LEADED_WINDOW, RED_CARPET, RADIATOR, WATER_COOLER, WAITING_CHAIR, BENTWOOD_CHAIR, OCTAGONAL_TABLE, CABINET_DESK, WARDROBE, WALL_TV);
+            FRAME_MINT, LEADED_WINDOW, RED_CARPET, RADIATOR, WATER_COOLER, WAITING_CHAIR, BENTWOOD_CHAIR, OCTAGONAL_TABLE, CABINET_DESK, WARDROBE, WALL_TV, METAL_LADDER);
 
     /** Whether the piece at this index is in the way of walking (the planner keeps a way through, so it needs to know). */
     public static boolean blocksWalking(int index) {
