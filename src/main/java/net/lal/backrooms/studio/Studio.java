@@ -163,11 +163,31 @@ public final class Studio {
         p.teleportTo(L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), -90, 0, false);
     }
 
+    /** Sprinting near a speaker, now and then, sets it squealing (feedback): loud, from the speaker itself, and it costs a little sanity. Never explained. */
+    private static void feedback(ServerLevel L) {
+        if (L.getGameTime() % 20 != 0) return;
+        for (ServerPlayer p : L.players()) {
+            if (!p.isSprinting() || p.isCreative() || p.isSpectator() || p.getX() > 300_000 || p.getRandom().nextInt(10) != 0) continue;
+            BlockPos at = p.blockPosition(), best = null;
+            double bd = 144;
+            BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+            for (int dx = -12; dx <= 12; dx++) for (int dz = -12; dz <= 12; dz++) for (int dy = -3; dy <= 6; dy++) {
+                if (!L.getBlockState(m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz)).is(StudioBlocks.SPEAKER)) continue;
+                double d = dx * dx + dz * dz + dy * dy;
+                if (d < bd) { bd = d; best = m.immutable(); }
+            }
+            if (best == null) continue;
+            L.playSound(null, best, net.lal.backrooms.LevelSounds.STUDIO_FEEDBACK, net.minecraft.sounds.SoundSource.AMBIENT, 1.5f, 1f);
+            net.lal.backrooms.sanity.Sanity.add(p, -3f);
+        }
+    }
+
     public static void tick(MinecraftServer server) {
         ServerLevel L = level(server);
         if (L == null || L.players().isEmpty()) return;
         for (ServerPlayer p : new java.util.ArrayList<>(L.players()))
             if (p.getX() >= STAIR_X + STAIR_LEN + 2 && p.getX() < STAIR_X + STAIR_LEN + 40 && Math.abs(p.getZ()) < 6 && cooled(p)) emerge(p);
+        feedback(L);
         if (paused) return;
         int built = 0;
         for (ServerPlayer p : L.players()) {

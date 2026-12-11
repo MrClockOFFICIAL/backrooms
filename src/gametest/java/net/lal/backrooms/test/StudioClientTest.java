@@ -79,10 +79,10 @@ public class StudioClientTest implements FabricClientGameTest {
                 ServerLevel L = Studio.level(s);
                 Studio.ensureAround(L, 16, 16, 3);
                 StudioBuilder b = Studio.builder(L);
-                return new int[]{b.cells, b.speakers, b.cabinets, b.mirrors, b.desks, b.fans, b.towers, b.stageDoors, b.suburbDoors, b.streetDoors};
+                return new int[]{b.cells, b.speakers, b.cabinets, b.mirrors, b.desks, b.fans, b.towers, b.stageDoors, b.suburbDoors, b.streetDoors, b.niches, b.wrecked};
             });
-            System.out.printf(Locale.ROOT, "[studio] cells %d speakers %d cabinets %d mirrors %d desks %d fans %d towers %d stage %d suburb %d street %d%n",
-                    stats[0], stats[1], stats[2], stats[3], stats[4], stats[5], stats[6], stats[7], stats[8], stats[9]);
+            System.out.printf(Locale.ROOT, "[studio] cells %d speakers %d cabinets %d mirrors %d desks %d fans %d towers %d stage %d suburb %d street %d niches %d wrecked %d%n",
+                    stats[0], stats[1], stats[2], stats[3], stats[4], stats[5], stats[6], stats[7], stats[8], stats[9], stats[10], stats[11]);
             check(stats[0] >= 49, "cells weren't built");
             BlockPos start = server.computeOnServer(s -> Studio.builder(Studio.level(s)).arrival(0, 0));
             for (int k = 0; k < 4; k++) {

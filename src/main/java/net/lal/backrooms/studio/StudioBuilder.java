@@ -33,7 +33,7 @@ public final class StudioBuilder {
     private final long seed;
     private final BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
     /** What's been built, for tests. */
-    public int cells, rooms, speakers, cabinets, mirrors, desks, fans, stageDoors, suburbDoors, streetDoors, towers;
+    public int wrecked, niches, cells, rooms, speakers, cabinets, mirrors, desks, fans, stageDoors, suburbDoors, streetDoors, towers;
     public final List<BlockPos> stageDoorSpots = new ArrayList<>(), suburbDoorSpots = new ArrayList<>(), streetDoorSpots = new ArrayList<>();
     /** Test hook: every cell with no north corridor gets this dead end kind (0 stage, 1 suburb, 2 street; -1 by chance). */
     public static volatile int forceStub = -1;
@@ -202,6 +202,30 @@ public final class StudioBuilder {
                 for (int y = FY + 1; y <= FY + 5; y++) if (at(wx, y, wz).is(StudioBlocks.WALL)) put(wx, y, wz, net.lal.backrooms.level94.Level94Blocks.MIRROR);
             }
             mirrors++;
+        }
+        // the mirror's wrecked copy: on another wall, the same mirror with most of its panels gone (dull black concrete behind)
+        if (r.nextDouble() < 0.18) {
+            Direction side = Direction.from2DDataValue(r.nextInt(4));
+            for (int[] c : per) {
+                Direction f = Direction.from2DDataValue(c[2]);
+                if (f != side) continue;
+                int wx = c[0] - f.getStepX(), wz = c[1] - f.getStepZ();
+                for (int y = FY + 1; y <= FY + 5; y++)
+                    if (at(wx, y, wz).is(StudioBlocks.WALL)) put(wx, y, wz, r.nextInt(5) < 2 ? net.lal.backrooms.level94.Level94Blocks.MIRROR : Blocks.CONCRETE.black());
+            }
+            wrecked++;
+        }
+        // a wall niche: a one-block recess, shoulder high, with a lantern standing in it (only where the wall is thick enough)
+        if (r.nextDouble() < 0.35 && !per.isEmpty()) {
+            int[] c = per.get(r.nextInt(per.size()));
+            Direction f = Direction.from2DDataValue(c[2]);
+            int wx = c[0] - f.getStepX(), wz = c[1] - f.getStepZ(), bx = wx - f.getStepX(), bz = wz - f.getStepZ();
+            if (at(wx, FY + 2, wz).is(StudioBlocks.WALL) && at(bx, FY + 2, bz).is(StudioBlocks.WALL) && at(wx, FY + 3, wz).is(StudioBlocks.WALL)) {
+                put(wx, FY + 2, wz, Blocks.AIR);
+                put(wx, FY + 3, wz, Blocks.AIR);
+                put(wx, FY + 2, wz, Blocks.LANTERN);
+                niches++;
+            }
         }
         List<int[]> spk = new ArrayList<>();
         int n = 3 + r.nextInt(5);
