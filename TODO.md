@@ -12,7 +12,7 @@ carry spoilers (🔒).
 - [ ] Studio: split levels/steps, wall niches, the mirror's wrecked copy, the concrete stair up from a stage door (a stage door now teleports to Level 0), `/backrooms locate studio|exit` (and the pit), speakers turning to face you, "bottomless" on any lowest-floor pitfall.
 - [ ] The Lodger, Break Room events, perception events (chair moves, pillar straightens, Dead Lights go out), comfort settings, multiplayer pass, the Showroom catalogue, pathfinding tests, Water Damage papers (about ten).
 - [ ] Water Damage: arrow-change event, drips, Hydrolitis, bedrooms, rubble, empty coolers, rotten floor patch, soaked boxes.
-- [ ] Exit: the white flash, daylight/wind sound, thirst refill, a rate check over many sections, the "deeper" fake (Water Damage stage 4 / the Studio).
+- [ ] Exit: the white flash, the real daylight/wind sound (a vanilla wind-burst stands in; thirst refill done 11 Dec), a rate check over many sections, the "deeper" fake (Water Damage stage 4 / the Studio).
 - [ ] Red Street: red fog, a car that passes unseen, houses that move between loops.
 - [ ] Re-run the whole gametest suite and the Full Backrooms Generator 5x5 timing (about 75 s) before any push.
 
