@@ -39,7 +39,46 @@ public final class StudioBlocks {
     public static final Block LIGHT = register("studio_light", Block::new, indestructible(MapColor.SNOW, SoundType.STONE).lightLevel(s -> 14));
     public static final Block SPEAKER = register("studio_speaker", Facing::new, indestructible(MapColor.COLOR_BLACK, SoundType.WOOD));
     public static final Block CABINET = register("studio_cabinet", Cabinet::new, indestructible(MapColor.METAL, SoundType.METAL));
-    public static final Block DESK = cube("studio_desk", MapColor.COLOR_BLACK, SoundType.WOOD);
+    public static final Block DESK = register("studio_desk", Desk::new, indestructible(MapColor.COLOR_BLACK, SoundType.WOOD));
+
+    /** The mixing desk: use it with a burned tape and the tape plays through the room's speakers; use it again (any hand) to stop it. A loud tape can set a speaker squealing. */
+    public static class Desk extends Block {
+        public Desk(net.minecraft.world.level.block.state.BlockBehaviour.Properties p) {
+            super(p);
+        }
+
+        @Override
+        protected net.minecraft.world.InteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, net.minecraft.world.level.block.state.BlockState state,
+                net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player,
+                net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+            if (!net.lal.backrooms.cassette.Cassettes.isTape(stack)) return net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND;
+            if (level instanceof net.minecraft.server.level.ServerLevel s) {
+                if (net.lal.backrooms.cassette.Broadcasts.panelPlaying(pos)) {
+                    net.lal.backrooms.cassette.Broadcasts.stopPanel(pos);
+                    player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("The desk clicks off."));
+                } else {
+                    var t = net.lal.backrooms.cassette.Cassettes.tapeOf(stack);
+                    if (t == null) player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("The tape is blank."));
+                    else {
+                        net.lal.backrooms.cassette.Broadcasts.startDesk(s.getServer(), pos, t);
+                        player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Faders up. \"" + t.title() + "\" comes out of every speaker."));
+                    }
+                }
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+
+        @Override
+        protected net.minecraft.world.InteractionResult useWithoutItem(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level,
+                net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
+            if (!level.isClientSide() && net.lal.backrooms.cassette.Broadcasts.panelPlaying(pos)) {
+                net.lal.backrooms.cassette.Broadcasts.stopPanel(pos);
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("The desk clicks off."));
+                return net.minecraft.world.InteractionResult.SUCCESS;
+            }
+            return net.minecraft.world.InteractionResult.PASS;
+        }
+    }
     /** What a bottomless pit (KIND 0) or the Red Street's tunnel (KIND 1) is made of: black you fall into. */
     public static final Block VOID = register("studio_void", Void::new, indestructible(MapColor.COLOR_BLACK, SoundType.STONE));
 

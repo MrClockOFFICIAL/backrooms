@@ -33,7 +33,8 @@ public final class StudioBuilder {
     private final long seed;
     private final BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
     /** What's been built, for tests. */
-    public int wrecked, niches, cells, rooms, speakers, cabinets, mirrors, desks, fans, stageDoors, suburbDoors, streetDoors, towers;
+    public final List<BlockPos> platformSpots = new ArrayList<>(), pitSpots = new ArrayList<>(), mezzSpots = new ArrayList<>();
+    public int platforms, pits, mezzanines, wrecked, niches, cells, rooms, speakers, cabinets, mirrors, desks, fans, stageDoors, suburbDoors, streetDoors, towers;
     public final List<BlockPos> stageDoorSpots = new ArrayList<>(), suburbDoorSpots = new ArrayList<>(), streetDoorSpots = new ArrayList<>();
     /** Test hook: every cell with no north corridor gets this dead end kind (0 stage, 1 suburb, 2 street; -1 by chance). */
     public static volatile int forceStub = -1;
@@ -105,6 +106,7 @@ public final class StudioBuilder {
                 for (int y = FY + 1; y <= FY + h; y++) put(x, y, z, Blocks.AIR);
                 put(x, FY + h + 1, z, StudioBlocks.CEILING);
             }
+        splitLevels(R, i, j);
         // corridors: 3 wide on the cell's middle band
         corridor(x0, rx0 + w, x0 + CELL - 1, z0 + 15, true);                       // east
         corridor(x0, x0, rx0 - 1, z0 + 15, true);                                  // west
@@ -133,6 +135,75 @@ public final class StudioBuilder {
             }
         cells++;
         rooms++;
+    }
+
+
+    /**
+     * Some rooms are not flat: a raised stage (two blocks up, three wide stairs), a sunken well (two blocks down, stairs into it) or, in the tallest rooms,
+     * a whole mezzanine floor with a stair up to it and rails round the hole. Chosen per cell, so already-built cells are unchanged.
+     */
+    private void splitLevels(int[] R, int i, int j) {
+        Random sr = new Random(mix(seed, i, j, 7));
+        int x0 = i * CELL, z0 = j * CELL;
+        int rx0 = R[0], rz0 = R[1], w = R[2], d = R[3], h = R[4];
+        double roll = sr.nextDouble();
+        Block stairs = net.lal.backrooms.BackroomsMod.FISHER_MILL_STAIRS;
+        BlockState north = stairs.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.NORTH);
+        if (roll < 0.14 && h >= 9 && rz0 <= z0 + 9 && w >= 10) {                           // a mezzanine over the whole room
+            int sx = rx0, sz = rz0;
+            for (int x = rx0; x < rx0 + w; x++)
+                for (int z = rz0; z < rz0 + d; z++) {
+                    boolean hole = x <= sx + 4 && z <= sz + 2;
+                    if (!hole) put(x, FY + 5, z, ((x - rx0) % 5 == 2 && (z - rz0) % 5 == 2) ? StudioBlocks.LIGHT.defaultBlockState() : StudioBlocks.FLOOR.defaultBlockState());
+                }
+            BlockState up = stairs.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.EAST);
+            for (int k = 0; k <= 4; k++)
+                for (int z = sz; z <= sz + 2; z++) {
+                    for (int y = FY + 1; y < FY + 1 + k; y++) put(sx + k, y, z, StudioBlocks.FLOOR);
+                    put(sx + k, FY + 1 + k, z, up);
+                }
+            for (int x = sx; x <= sx + 4; x++) put(x, FY + 6, sz + 3, Blocks.IRON_BARS);       // rail along the hole's open side
+            mezzanines++;
+            mezzSpots.add(new BlockPos(sx + 4, FY + 1, sz + 1));
+        } else if (roll < 0.34) {                                                           // a raised stage in the north-west quarter
+            int xa = rx0, xb = Math.min(rx0 + w - 1, x0 + 12), za = rz0, zb = Math.min(rz0 + d - 1, z0 + 12);
+            if (xb - xa < 5 || zb - za < 5) return;
+            for (int x = xa; x <= xb; x++)
+                for (int z = za; z <= zb - 2; z++) { put(x, FY + 1, z, StudioBlocks.FLOOR); put(x, FY + 2, z, StudioBlocks.FLOOR); }
+            int mid = (xa + xb) / 2;
+            for (int x = mid - 1; x <= mid + 1; x++) {
+                put(x, FY + 1, zb, north);
+                put(x, FY + 1, zb - 1, StudioBlocks.FLOOR);
+                put(x, FY + 2, zb - 1, north);
+            }
+            platforms++;
+            platformSpots.add(new BlockPos(mid, FY + 1, zb));
+        } else if (roll < 0.49) {                                                           // a sunken well in whichever quarter is big enough
+            int[][] xs = {{rx0, Math.min(x0 + 12, rx0 + w - 1)}, {Math.max(x0 + 20, rx0), rx0 + w - 1}};
+            int[][] zs = {{rz0, Math.min(z0 + 12, rz0 + d - 1)}, {Math.max(z0 + 20, rz0), rz0 + d - 1}};
+            List<int[]> quads = new ArrayList<>();
+            for (int[] a : xs) for (int[] b : zs) if (a[1] - a[0] >= 6 && b[1] - b[0] >= 6) quads.add(new int[]{a[0], a[1], b[0], b[1]});
+            if (quads.isEmpty()) return;
+            int[] q = quads.get(sr.nextInt(quads.size()));
+            int xa = q[0], xb = q[1], za = q[2], zb = q[3];
+            xa += 1; xb -= 1; za += 1; zb -= 1;                                            // a one-block rim
+            for (int x = xa - 1; x <= xb + 1; x++)
+                for (int z = za - 1; z <= zb + 1; z++) {
+                    boolean in = x >= xa && x <= xb && z >= za && z <= zb;
+                    if (in) { put(x, FY - 2, z, StudioBlocks.FLOOR); put(x, FY - 1, z, Blocks.AIR); put(x, FY, z, Blocks.AIR); }
+                    else { put(x, FY - 1, z, StudioBlocks.FLOOR); put(x, FY - 2, z, StudioBlocks.FLOOR); }
+                }
+            int mid = (xa + xb) / 2;
+            for (int x = mid - 1; x <= mid + 1; x++) {
+                put(x, FY, za, north);                                                      // first step down
+                put(x, FY - 1, za, StudioBlocks.FLOOR);
+                put(x, FY - 2, za, StudioBlocks.FLOOR);
+                put(x, FY - 1, za + 1, north);                                              // second
+                put(x, FY - 2, za + 1, StudioBlocks.FLOOR);
+            }
+            pits++;
+            pitSpots.add(new BlockPos(mid, FY + 1, za));
+        }
     }
 
     /** A 3-wide, 4-high corridor from a to b along the band (on x if alongX), centred on {@code mid}. */

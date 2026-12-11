@@ -84,6 +84,28 @@ public final class Broadcasts {
         net.lal.backrooms.momo.MomoDance.started(s, panel, t, now(s));
     }
 
+    /** A tape on a Studio mixing desk: it plays through that studio's speakers (heard within {@link #DESK_RANGE} blocks), until it ends or the desk is used again. */
+    public static void startDesk(MinecraftServer s, BlockPos desk, Cassettes.Tape t) {
+        String k = "p:" + desk.asLong();
+        PLAYING.put(k, new Playback(k, t, now(s), null, desk.immutable()));
+    }
+
+    public static final double DESK_RANGE = 40;
+
+    /** How loud a desk's tape is where a player stands (0 if out of range). */
+    private static float deskVolume(Playback b, ServerPlayer p) {
+        double d = Math.sqrt(Math.pow(b.panel.getX() - p.getX(), 2) + Math.pow(b.panel.getZ() - p.getZ(), 2));
+        return (float) Math.max(0, 1 - d / DESK_RANGE * 0.7);
+    }
+
+    /** Is a tape playing on this desk? */
+    public static boolean deskPlayingNear(net.minecraft.server.level.ServerLevel L, BlockPos at, double r) {
+        if (L.dimension() != net.lal.backrooms.studio.Studio.KEY) return false;
+        for (Playback b : PLAYING.values())
+            if (b.panel != null && b.panel.distSqr(at) < r * r) return true;
+        return false;
+    }
+
     public static void stopPanel(BlockPos panel) {
         PLAYING.remove("p:" + panel.asLong());
     }
@@ -94,9 +116,10 @@ public final class Broadcasts {
 
     /** The panel tape taking over the PA where this player is, if any. */
     static Playback paTape(ServerPlayer p) {
-        if (p.level().dimension() != net.lal.backrooms.BackroomsDims.LEVEL0) return null;
+        boolean studio = p.level().dimension() == net.lal.backrooms.studio.Studio.KEY;
+        if (p.level().dimension() != net.lal.backrooms.BackroomsDims.LEVEL0 && !studio) return null;
         Playback best = null;
-        double bd = PA_RANGE * PA_RANGE;
+        double bd = (studio ? DESK_RANGE : PA_RANGE) * (studio ? DESK_RANGE : PA_RANGE);
         for (Playback b : PLAYING.values()) {
             if (b.panel == null) continue;
             double dx = b.panel.getX() - p.getX(), dz = b.panel.getZ() - p.getZ();
@@ -143,7 +166,7 @@ public final class Broadcasts {
             }
             Playback pa = paTape(p);
             if (pa != null) {
-                float v = Intercoms.volumeAt(Intercoms.Data.get((ServerLevel) p.level()), p.blockPosition());
+                float v = p.level().dimension() == net.lal.backrooms.studio.Studio.KEY ? deskVolume(pa, p) : Intercoms.volumeAt(Intercoms.Data.get((ServerLevel) p.level()), p.blockPosition());
                 want.put(pa.key, new float[]{TapeNet.PA, 0, v});
             }
             Set<String> had = HEARING.computeIfAbsent(p.getUUID(), k -> new HashSet<>());

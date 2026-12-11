@@ -96,6 +96,20 @@ public class StudioClientTest implements FabricClientGameTest {
                 look(ctx, server, a.getX() + 0.5, a.getY(), a.getZ() + 0.5, new Vec3(a.getX() + 6.5, a.getY() + 1.5, a.getZ() + 3.5));
                 snap(ctx, sp, "studio_room_" + c[0] + "_" + c[1]);
             }
+            // split levels: some rooms have a raised stage, a sunken well or a mezzanine
+            var sl = server.computeOnServer(sv -> { var b = Studio.builder(Studio.level(sv)); return new java.util.List[]{b.platformSpots, b.pitSpots, b.mezzSpots}; });
+            System.out.println("[studio] split levels: stages " + sl[0].size() + ", wells " + sl[1].size() + ", mezzanines " + sl[2].size());
+            check(sl[0].size() + sl[1].size() + sl[2].size() > 0, "no split-level rooms in 49 cells");
+            String[] nm = {"stage", "well", "mezzanine"};
+            for (int k = 0; k < 3; k++) {
+                if (sl[k].isEmpty()) continue;
+                BlockPos at = (BlockPos) sl[k].get(0);
+                double ex = k == 2 ? 6 : 0, ez = k == 2 ? 0 : -8;   // stand back: south of a stage's stair; further along for the others
+                double fx = at.getX() + 0.5 + (k == 2 ? 6 : 0), fz = at.getZ() + 0.5 + (k == 0 ? 9 : k == 1 ? -9 : 0);
+                if (k == 1) fz = at.getZ() - 6.5;
+                look(ctx, server, fx, k == 2 ? at.getY() : at.getY(), fz, new Vec3(at.getX() + 0.5 - (k == 2 ? 3 : 0), at.getY() + (k == 2 ? 1.5 : 0.5), at.getZ() + 0.5 + (k == 0 ? -3 : k == 1 ? 3 : 0)));
+                snap(ctx, sp, "studio_split_" + nm[k]);
+            }
             // connectivity: every cell within 3 of the start reaches the start through corridors (the pattern, not the blocks)
             check(server.computeOnServer(sv -> connected(Studio.builder(Studio.level(sv)), 3)), "the cell grid isn't connected");
 

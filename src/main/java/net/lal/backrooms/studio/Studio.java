@@ -167,7 +167,10 @@ public final class Studio {
     private static void feedback(ServerLevel L) {
         if (L.getGameTime() % 20 != 0) return;
         for (ServerPlayer p : L.players()) {
-            if (!p.isSprinting() || p.isCreative() || p.isSpectator() || p.getX() > 300_000 || p.getRandom().nextInt(10) != 0) continue;
+            if (p.isCreative() || p.isSpectator() || p.getX() > 300_000) continue;
+            // a tape through the desk: now and then a speaker squeals
+            boolean tape = net.lal.backrooms.cassette.Broadcasts.deskPlayingNear(L, p.blockPosition(), 30);
+            if (!(p.isSprinting() && p.getRandom().nextInt(10) == 0) && !(tape && p.getRandom().nextInt(20) == 0)) continue;
             BlockPos at = p.blockPosition(), best = null;
             double bd = 144;
             BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
