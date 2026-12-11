@@ -90,6 +90,25 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, mid);
                 snap(ctx, sp, "v3_zone_" + e.getKey());
             }
+            // a photo of a hanging tube
+            {
+                BlockPos at = server.computeOnServer(s -> {
+                    var lv = s.overworld();
+                    for (Layout Lx : new Layout[]{main, east})
+                        for (int x = 12; x < BackroomsGenerator.SIZE - 12; x++)
+                            for (int z = 12; z < BackroomsGenerator.SIZE - 12; z++) {
+                                if (Lx.rise[x][z] != 0 || !Lx.hang[x][z] || Lx.airTop[x][z - 3] < Lx.ceil[x][z] || Lx.rise[x][z - 3] != 0 || Lx.airTop[x][z - 2] < Lx.ceil[x][z] || Lx.airTop[x][z - 1] < Lx.ceil[x][z]) continue;
+                                BlockPos q = Lx.origin.offset(x, Lx.ceil[x][z], z);
+                                if (lv.getBlockState(q).is(net.lal.backrooms.BackroomsMod.LEVEL0_HANGING_TUBE)) return q;
+                            }
+                    return null;
+                });
+                if (at == null) System.out.println("[level0v3] no hanging tube in the two sections");
+                else {
+                    look(ctx, server, at.getX() + 0.5, main.origin.getY() + 1, at.getZ() - 2.5, new Vec3(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5));
+                    snap(ctx, sp, "v3_hanging_tube");
+                }
+            }
             // a photo looking up at each new light style
             for (int style = 1; style <= 3; style++) {
                 final int st = style;
