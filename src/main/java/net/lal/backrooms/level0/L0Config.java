@@ -36,6 +36,8 @@ public final class L0Config {
     /** Beta 1.2 crawlspaces (V3 only) [DEFAULT]: the chance a section has one, and how many ladders it joins. */
     public double crawl = 0.35;
     public int crawlHatches = 3;
+    /** The Exit: how many sections hold one real exit, and one fake [BRIEF: about 1 in 300 and 1 in 30]. */
+    public int exitReal = 300, exitFake = 30;
     public double thresholds = 3, deadLights = 3, breakRoom = 2, loneChair = 3, livingCorner = 3, lowRooms = 2, exhibit = 2, leaning = 2, chamfered = 2, overhang = 2, showroom = 1;
     public double storage = 30, furniturePile = 15, sunkenHoles = 15, colonnade = 15, laboratory = 15, garageStreet = 7;
     /** How much a kind is held back next to a zone of the same kind (1 = not at all, 0 = never side by side). */

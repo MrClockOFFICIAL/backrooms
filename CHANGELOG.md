@@ -13,7 +13,7 @@ Before the README table is next edited, ask the author whether to reword that ro
 
 - **Added (V3 sections only; old sections are unchanged):** one main floor with half-block split levels; ceiling heights 3/4/5-6/8-12; six finishes (classic, pale, arcade, manor, waiting, red) with four new wallpapers, wood/mustard/pale floors, three new light styles (flat, not 3D yet) and a hanging crooked tube (separate block, 5 tilts); zone kinds `pit_grid`, `long_hall`, waiting room, manor suite, study (furnished kinds); a wardrobe and wall TV in lounges; eight new furniture blocks (radiator, water cooler, waiting-room chair, bentwood chair, octagonal table, cabinet desk, wardrobe, wall TV); first versions of the unique areas Thresholds, Dead Lights, Break Room, Lone Chair, Living Corner, Low Rooms and Exhibit Corridor.
 - **Fixed:** flickering wallpaper crashed on the new wallpapers (theme property extended to 0..13).
-- **Not built yet:** the Showroom's roof, fans and window (a first version exists); Water Damage (a first slice exists: see HANDOFF), the Exit, the Abandoned Studio, sound, extras, README release. See `HANDOFF.md` §10.
+- **Not built yet:** the Showroom's roof, fans and window (a first version exists); Water Damage (a first slice exists: see HANDOFF), the Exit (a first version exists), the Abandoned Studio, sound, extras, README release. See `HANDOFF.md` §10.
 
 **Unreleased (11 Dec 2026, Oosna realism; local, NOT pushed, no version bump; Lattice, spoiler):**
 

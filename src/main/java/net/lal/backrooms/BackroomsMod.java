@@ -533,6 +533,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.level0.L0Blocks.init();
         net.lal.backrooms.level0.HomeBlocks.init();
         net.lal.backrooms.level0.WaterBlocks.init();
+        net.lal.backrooms.level0.ExitBlocks.init();
         net.lal.backrooms.rdd.Rdd.init();
         net.lal.backrooms.rdd.Cameras.init();
         // Momo's mind: her config, what's sent to one player's eyes, and the director of what happens to them

@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=north,part=0,real=true": {
+   "model": "backrooms:block/exit_part_0"
+  },
+  "facing=north,part=0,real=false": {
+   "model": "backrooms:block/exit_part_0"
+  },
+  "facing=east,part=0,real=true": {
+   "model": "backrooms:block/exit_part_0",
+   "y": 90
+  },
+  "facing=east,part=0,real=false": {
+   "model": "backrooms:block/exit_part_0",
+   "y": 90
+  },
+  "facing=south,part=0,real=true": {
+   "model": "backrooms:block/exit_part_0",
+   "y": 180
+  },
+  "facing=south,part=0,real=false": {
+   "model": "backrooms:block/exit_part_0",
+   "y": 180
+  },
+  "facing=west,part=0,real=true": {
+   "model": "backrooms:block/exit_part_0",
+   "y": 270
+  },
+  "facing=west,part=0,real=false": {
+   "model": "backrooms:block/exit_part_0",
+   "y": 270
+  },
+  "facing=north,part=1,real=true": {
+   "model": "backrooms:block/exit_part_1"
+  },
+  "facing=north,part=1,real=false": {
+   "model": "backrooms:block/exit_part_1"
+  },
+  "facing=east,part=1,real=true": {
+   "model": "backrooms:block/exit_part_1",
+   "y": 90
+  },
+  "facing=east,part=1,real=false": {
+   "model": "backrooms:block/exit_part_1",
+   "y": 90
+  },
+  "facing=south,part=1,real=true": {
+   "model": "backrooms:block/exit_part_1",
+   "y": 180
+  },
+  "facing=south,part=1,real=false": {
+   "model": "backrooms:block/exit_part_1",
+   "y": 180
+  },
+  "facing=west,part=1,real=true": {
+   "model": "backrooms:block/exit_part_1",
+   "y": 270
+  },
+  "facing=west,part=1,real=false": {
+   "model": "backrooms:block/exit_part_1",
+   "y": 270
+  },
+  "facing=north,part=2,real=true": {
+   "model": "backrooms:block/exit_part_2"
+  },
+  "facing=north,part=2,real=false": {
+   "model": "backrooms:block/exit_part_2"
+  },
+  "facing=east,part=2,real=true": {
+   "model": "backrooms:block/exit_part_2",
+   "y": 90
+  },
+  "facing=east,part=2,real=false": {
+   "model": "backrooms:block/exit_part_2",
+   "y": 90
+  },
+  "facing=south,part=2,real=true": {
+   "model": "backrooms:block/exit_part_2",
+   "y": 180
+  },
+  "facing=south,part=2,real=false": {
+   "model": "backrooms:block/exit_part_2",
+   "y": 180
+  },
+  "facing=west,part=2,real=true": {
+   "model": "backrooms:block/exit_part_2",
+   "y": 270
+  },
+  "facing=west,part=2,real=false": {
+   "model": "backrooms:block/exit_part_2",
+   "y": 270
+  }
+ }
+}

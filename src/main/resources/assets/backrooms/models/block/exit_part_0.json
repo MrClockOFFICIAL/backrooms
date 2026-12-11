@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "particle": "backrooms:block/exit_side",
+  "down": "backrooms:block/exit_side",
+  "up": "backrooms:block/exit_side",
+  "north": "backrooms:block/exit_door_lower",
+  "south": "backrooms:block/exit_side",
+  "west": "backrooms:block/exit_side",
+  "east": "backrooms:block/exit_side"
+ }
+}

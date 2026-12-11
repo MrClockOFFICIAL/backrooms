@@ -217,6 +217,8 @@ public final class BackroomsGenerator {
         public int[] staircase;
         /** The basement under this section, if it has one. */
         public Level0Basement.Built basement;
+        /** The Exit's door (its lowest block), real or fake, if this section has one. */
+        public BlockPos exitDoor;
         /** The steel door at the foot of the stairwell down to Level 1, if this section has one. */
         public BlockPos level1Door;
     }
@@ -751,6 +753,7 @@ public final class BackroomsGenerator {
         placeOutlets(level, L, flags);
         placeProps(level, L, flags);
         if (L.v3) placeCrawl(level, L, flags);
+        if (L.v3) placeExit(level, L, flags);
         if (forceOddDoor || new java.util.Random(L.origin.asLong() ^ System.nanoTime()).nextInt(ODD_DOOR_RARITY) == 0) placeOddDoor(level, L, flags);
     }
 
@@ -907,6 +910,39 @@ public final class BackroomsGenerator {
             }
             default -> Blocks.AIR.defaultBlockState();
         };
+    }
+
+    /** The Exit (Beta 1.2): a real one in about 1 section in 300, a fake in about 1 in 30; the same wall search as the odd door, but the door is set into the wall. */
+    private static void placeExit(ServerLevel level, Layout L, int flags) {
+        net.lal.backrooms.level0.L0Config cfg = net.lal.backrooms.level0.L0Config.get();
+        java.util.Random r = new java.util.Random(level.getSeed() ^ (L.origin.asLong() * 0x9E3779B97F4A7C15L));
+        int roll = net.lal.backrooms.level0.ExitDoors.force;
+        boolean real = roll == 1, fake = roll == 2;
+        if (roll == 0) {
+            double d = r.nextDouble();
+            real = d < 1.0 / Math.max(1, cfg.exitReal);
+            fake = !real && d < 1.0 / Math.max(1, cfg.exitReal) + 1.0 / Math.max(1, cfg.exitFake);
+        }
+        if (!real && !fake) return;
+        int y = L.origin.getY() + 1;
+        for (int t = 0; t < 3000; t++) {
+            BlockPos p = new BlockPos(L.origin.getX() + 3 + r.nextInt(SIZE - 6), y, L.origin.getZ() + 3 + r.nextInt(SIZE - 6));
+            if (!open(level, p) || !level.getBlockState(p.above(2)).isAir() || !level.getBlockState(p.below()).is(BackroomsMod.LEVEL0_CARPET)) continue;
+            if (L.spawn != null && L.spawn.distManhattan(p) < 12) continue;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos w = p.relative(d);
+                boolean wall = true;
+                for (int k = 0; k < 3 && wall; k++) {
+                    Block b = level.getBlockState(w.above(k)).getBlock();
+                    wall = BackroomsMod.WALLPAPERS.contains(b) || BackroomsMod.BASEBOARDS.contains(b);
+                }
+                Direction out = d.getOpposite();
+                if (!wall || !open(level, p.relative(out)) || !open(level, p.relative(out, 2))) continue;
+                net.lal.backrooms.level0.ExitDoors.place(level, w, out, real, flags);
+                L.exitDoor = w;
+                return;
+            }
+        }
     }
 
     /** About one section in this many has the odd door to Level 94 somewhere on a wall. */
