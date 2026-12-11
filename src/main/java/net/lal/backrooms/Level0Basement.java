@@ -92,6 +92,7 @@ public final class Level0Basement {
         boolean water = forceWater || r.nextFloat() < WATER_SHARE;
         int[] counts = water ? net.lal.backrooms.level0.WaterDamage.place(level, P, r, reach, spot[0] + Direction.values()[spot[2]].getStepX() * 12, spot[1] + Direction.values()[spot[2]].getStepZ() * 12)
                 : place(level, P, r, reach);
+        if (water) net.lal.backrooms.level0.WaterDamage.rottenPatch(level, M, P, B, r);
         stair(level, M, B, spot[0], spot[1], dir);
         BackroomsTiles.get(level).addLayer(M.tileX, M.tileZ, B);
         return new Built(P, B, spot[0], spot[1], dir, counts[0], water ? 0 : counts[1], water ? counts[1] : counts[2], water);

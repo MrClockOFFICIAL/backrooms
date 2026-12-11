@@ -182,6 +182,16 @@ def mossy_carpet(base):
     return specks(a, 0.03, (40, 70, 30))
 
 
+def rotten(base):
+    # carpet gone soft: dark, stained brown, slightly mossy, with a few darker boards showing through
+    a = base * 0.5
+    m = np.clip((tnoise(7, 3) - 0.35) / 0.3, 0, 1)
+    a = blend(a, (64, 46, 28), m * 0.8)
+    b = np.clip((tnoise(14, 2) - 0.6) / 0.15, 0, 1)
+    a = blend(a, (36, 26, 16), b * 0.7)
+    return specks(a, 0.035, (30, 40, 22))
+
+
 def wet(base):
     a = concrete_stained(base) * 0.75
     sheen = tnoise(3, 2)
@@ -250,6 +260,7 @@ BUILD = {
     "water_floor_terracotta": terracotta,
     "water_floor_mossy": lambda: mossy_carpet(carpet),
     "water_floor_wet": lambda: wet(conc),
+    "water_floor_rotten": lambda: rotten(carpet),
     "water_ceiling_stained": lambda: ceiling_stained(tile),
     "water_ceiling_popcorn": lambda: popcorn(tile),
     "water_ceiling_joists": joists,
@@ -257,7 +268,7 @@ BUILD = {
 NAMES = {"water_damp_low": "Damp Wallpaper (low)", "water_damp_high": "Damp Wallpaper (high)", "water_peeling": "Peeling Wallpaper",
          "water_mould_dots": "Mouldy Dotted Wallpaper", "water_wainscot": "Dark Wainscoting", "water_mould_plaster": "Green Mould Plaster",
          "water_concrete_stained": "Stained Yellow Concrete", "water_floor_concrete": "Bare Concrete Floor", "water_floor_terracotta": "Terracotta Floor",
-         "water_floor_mossy": "Mossy Carpet", "water_floor_wet": "Wet Concrete", "water_ceiling_stained": "Stained Ceiling Tile",
+         "water_floor_mossy": "Mossy Carpet", "water_floor_wet": "Wet Concrete", "water_floor_rotten": "Rotten Carpet", "water_ceiling_stained": "Stained Ceiling Tile",
          "water_ceiling_popcorn": "Stained Popcorn Ceiling", "water_ceiling_joists": "Collapsed Ceiling", "water_film": "Floodwater Film"}
 
 

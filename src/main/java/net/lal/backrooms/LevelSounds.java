@@ -24,7 +24,7 @@ public final class LevelSounds {
             STUDIO_CLICK = register("ambient.backrooms.studio.click"), STUDIO_SONG = register("ambient.backrooms.studio.song"),
             STUDIO_COUNT = register("ambient.backrooms.studio.count"), STUDIO_FEEDBACK = register("ambient.backrooms.studio.feedback"),
             WATER_DRIP = register("ambient.backrooms.water.drip"), WATER_GROAN = register("ambient.backrooms.water.groan"),
-            WATER_TRICKLE = register("ambient.backrooms.water.trickle"), WATER_FALL = register("ambient.backrooms.water.fall"),
+            WATER_TRICKLE = register("ambient.backrooms.water.trickle"), WATER_FALL = register("ambient.backrooms.water.fall"), WATER_INTERCOM = register("ambient.backrooms.water.intercom"),
             EXIT_WIND = register("ambient.backrooms.exit.wind"), CEILING_SHIFT = register("ambient.backrooms.level0.ceiling");
     public static final SoundEvent[] WATER_LOOP = {register("ambient.backrooms.water1"), register("ambient.backrooms.water2"),
             register("ambient.backrooms.water3"), register("ambient.backrooms.water4")};

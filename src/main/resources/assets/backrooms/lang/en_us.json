@@ -1481,5 +1481,7 @@
  "subtitles.backrooms.water.trickle": "Water trickling",
  "subtitles.backrooms.water.fall": "Something falls",
  "subtitles.backrooms.exit.wind": "Wind",
- "subtitles.backrooms.level0.ceiling": "Something shifts above"
+ "subtitles.backrooms.level0.ceiling": "Something shifts above",
+ "block.backrooms.water_floor_rotten": "Level 0.11 Rotten Carpet",
+ "subtitles.backrooms.water.intercom": "A drowned voice over a speaker"
 }

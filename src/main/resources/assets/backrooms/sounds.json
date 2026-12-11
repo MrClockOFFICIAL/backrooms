@@ -7069,5 +7069,22 @@
     "attenuation_distance": 32
    }
   ]
+ },
+ "ambient.backrooms.water.intercom": {
+  "subtitle": "subtitles.backrooms.water.intercom",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/water_intercom1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "backrooms:beta12/water_intercom2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "backrooms:beta12/water_intercom3",
+    "attenuation_distance": 32
+   }
+  ]
  }
 }

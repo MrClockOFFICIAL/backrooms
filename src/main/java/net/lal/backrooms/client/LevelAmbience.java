@@ -41,7 +41,7 @@ public final class LevelAmbience {
     /** Beta 1.2: the Studio's room tone, the Red Street's hum, Water Damage's four stages, and their one-offs. */
     private static Loop studioLoop, streetLoop;
     private static final Loop[] waterLoops = new Loop[4];
-    private static int waterStage = 1, studioTimer = 400, studioRare = 2400, dripT = 60, waterGroanT = 900, trickleT = 500, fallT = 2400, ceilingT = 6000;
+    private static int waterStage = 1, studioTimer = 400, studioRare = 2400, dripT = 60, intercomT = 1800, waterGroanT = 900, trickleT = 500, fallT = 2400, ceilingT = 6000;
     private static Place place = Place.NONE;
     private static int checkTimer, oneShotTimer = 200;
     /** The mill's one-off sounds, each on its own clock: creaks now and then, a bang less often, the creepy ones rarely. */
@@ -132,6 +132,7 @@ public final class LevelAmbience {
                 }
             }
             if (--dripT <= 0) { dripT = (st >= 3 ? 40 : 100) + r.nextInt(st >= 3 ? 80 : 200); distant(mc, LevelSounds.WATER_DRIP, r, 2, 12); }
+            if (--intercomT <= 0) { intercomT = 2400 + r.nextInt(3600); if (st == 4) fromBlock(mc, LevelSounds.WATER_INTERCOM, r, 1f, net.lal.backrooms.Intercoms.SPEAKER, 20, false); }
             if (--waterGroanT <= 0) { waterGroanT = 1200 + r.nextInt(2400); distant(mc, LevelSounds.WATER_GROAN, r, 8, 24); }
             if (--trickleT <= 0) { trickleT = 500 + r.nextInt(900); if (st >= 2) distant(mc, LevelSounds.WATER_TRICKLE, r, 3, 12); }
             if (--fallT <= 0) { fallT = 2400 + r.nextInt(3600); if (st >= 3) distant(mc, LevelSounds.WATER_FALL, r, 8, 24); }
@@ -244,19 +245,24 @@ public final class LevelAmbience {
     }
 
     /** Plays a sound from the nearest Studio speaker within 24 blocks (or, with none, from some way off). */
-    private static void fromSpeaker(Minecraft mc, SoundEvent e, RandomSource r, float vol) {
+    private static boolean fromSpeaker(Minecraft mc, SoundEvent e, RandomSource r, float vol) {
+        return fromBlock(mc, e, r, vol, net.lal.backrooms.studio.StudioBlocks.SPEAKER, 24, true);
+    }
+
+    private static boolean fromBlock(Minecraft mc, SoundEvent e, RandomSource r, float vol, Block want, int reach, boolean fallback) {
         BlockPos at = mc.player.blockPosition(), best = null;
         double bd = 1e9;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (int dx = -24; dx <= 24; dx += 1)
-            for (int dz = -24; dz <= 24; dz += 1)
+        for (int dx = -reach; dx <= reach; dx += 1)
+            for (int dz = -reach; dz <= reach; dz += 1)
                 for (int dy = -3; dy <= 6; dy++) {
-                    if (!mc.level.getBlockState(m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz)).is(net.lal.backrooms.studio.StudioBlocks.SPEAKER)) continue;
+                    if (!mc.level.getBlockState(m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz)).is(want)) continue;
                     double dd = dx * dx + dz * dz + dy * dy;
                     if (dd < bd) { bd = dd; best = m.immutable(); }
                 }
-        if (best == null) { distant(mc, e, r, 8, 24); return; }
+        if (best == null) { if (fallback) distant(mc, e, r, 8, 24); return false; }
         mc.getSoundManager().play(new SimpleSoundInstance(e, SoundSource.AMBIENT, vol, 1f, r, best.getX() + 0.5, best.getY() + 0.5, best.getZ() + 0.5));
+        return true;
     }
 
     private static void distant(Minecraft mc, SoundEvent e, RandomSource r, int min, int max) {

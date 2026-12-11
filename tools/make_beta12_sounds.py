@@ -201,6 +201,25 @@ def ceiling_shift(v):
     save(f"ceiling_shift{v + 1}", reverb(lowpass(steps * 0.5 + thump, 1600), 0.9, 0.35, 1500), peak=0.45)
 
 
+def water_intercom(v):
+    """A waterlogged intercom: a PA click, then a muffled, bubbling voice saying nothing in particular, and a crackle."""
+    d = 3.6 + 0.4 * v
+    t = snd.t_axis(d)
+    f0 = 105 + 14 * np.sin(2 * np.pi * 0.7 * t + v) + 18 * v
+    voiced = snd.saw(f0 * (1 + 0.015 * np.sin(2 * np.pi * 5.5 * t)))
+    seq = [["o", "a", "u", "e", "o"], ["u", "e", "a", "o", "u"], ["a", "i", "u", "o", "a"]][v % 3]
+    x = snd.formants(voiced, snd.vowel_track(seq, d, bws=(150, 220, 300), gains=(1.0, 0.5, 0.2)))
+    x = x[:len(t)] if len(x) >= len(t) else np.pad(x, (0, len(t) - len(x)))
+    gate = np.clip(np.sin(2 * np.pi * (2.2 + 0.4 * v) * t + 1.3) * 3 + 0.6, 0, 1)         # syllables
+    bub = np.clip(lowpass(snd.noise(d), 18) * 40 + 0.5, 0.05, 1)                          # water over the cone
+    x = lowpass(x * gate * bub, 1000)
+    click = snd.band(snd.noise(0.05), 800, 5000) * snd.env_ad(int(0.05 * snd.SR), 0.002, 60)
+    crackle = snd.band(snd.noise(d), 3000, 8000) * (np.random.default_rng(v).random(len(t)) > 0.995) * 1.5
+    x = x * 0.8 + crackle * 0.15
+    x[:len(click)] += click * 0.6
+    snd.save(f"water_intercom{v + 1}", snd.reverb(x, 0.5, 0.25, 2500), peak=0.6)
+
+
 if __name__ == "__main__":
     studio_loop()
     for v in range(2):
@@ -222,4 +241,6 @@ if __name__ == "__main__":
     exit_wind()
     for v in range(3):
         ceiling_shift(v)
+    for v in range(3):
+        water_intercom(v)
     print("done")

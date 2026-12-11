@@ -145,6 +145,11 @@ public final class WaterDamage {
                     set(level, p, WaterBlocks.PAPER.defaultBlockState(), flags);
                     sheets++;
                 }
+                // rubble: fallen ceiling lying on the floor where it's worst (stages 3 and 4) [DEFAULT rate]
+                if (st >= 3 && noise(seed + 29, x, z) < 0.012f && level.getBlockState(p.set(ox + x, B + 1, oz + z)).isAir()) {
+                    set(level, p, BackroomsMod.FISHER_MILL_DEBRIS.defaultBlockState(), flags);
+                    rubble++;
+                }
                 // a supply box against a wall, rarely (some would be soaked: not yet)
                 if (st <= 3 && noise(seed + 3, x, z) < 0.003f) {
                     for (Direction dir : Direction.Plane.HORIZONTAL)
@@ -179,6 +184,12 @@ public final class WaterDamage {
                         arrows++;
                         continue;
                     }
+                    // a waterlogged intercom speaker, high on a stage 4 wall (it still talks now and then: LevelAmbience) [DEFAULT rate]
+                    if (st == 4 && noise(seed + 37, x * 3 + out.ordinal(), z * 5) < 0.006f && level.getBlockState(p.set(ox + x, B + 3, oz + z)).isAir()) {
+                        set(level, p, net.lal.backrooms.Intercoms.SPEAKER.defaultBlockState().setValue(net.lal.backrooms.level94.DecorBlock.FACING, out), flags);
+                        speakers++;
+                        continue;
+                    }
                     // the things left behind
                     float q = noise(seed + 17, x * 3 + out.ordinal(), z * 11);
                     if (!level.getBlockState(p.set(ox + x, B + 1, oz + z)).isAir()) continue;
@@ -188,6 +199,27 @@ public final class WaterDamage {
                         int[] kinds = {HomeBlocks.I_ARMCHAIR, HomeBlocks.I_WARDROBE, HomeBlocks.I_BOOKSHELF, HomeBlocks.I_CABINET, HomeBlocks.I_COFFEE, HomeBlocks.I_BASKET};
                         piece = kinds[(int) (q / 0.03f * kinds.length) % kinds.length];
                     }
+                    // an empty water cooler by a wall now and then, in the dry-ish stages
+                    if (piece < 0 && st >= 2 && st <= 3 && noise(seed + 23, x * 5 + out.ordinal(), z * 3) < 0.004f) { piece = HomeBlocks.I_COOLER; coolers++; }
+                    // a bedroom set: a bed, a bedside cabinet and a wardrobe along one wall (stages 3 and 4), if there are three clear cells in a row [DEFAULT rate]
+                    if (piece < 0 && st >= 3 && noise(seed + 31, x * 3 + out.ordinal(), z * 7) < 0.003f) {
+                        Direction along = out.getClockWise();
+                        boolean fit = true;
+                        for (int k = 0; k < 3 && fit; k++) {
+                            int cx = x + along.getStepX() * k, cz = z + along.getStepZ() * k;
+                            fit = ok(P, cx, cz) && P.airTop[cx][cz] >= H && P.airTop[cx - out.getStepX()][cz - out.getStepZ()] == 0
+                                    && level.getBlockState(p.set(ox + cx, B + 1, oz + cz)).isAir();
+                        }
+                        if (fit) {
+                            set(level, p.set(ox + x, B + 1, oz + z), net.lal.backrooms.level94.Level94Blocks.BED.defaultBlockState().setValue(net.lal.backrooms.level94.DecorBlock.FACING, out), flags);
+                            set(level, p.set(ox + x + along.getStepX(), B + 1, oz + z + along.getStepZ()),
+                                    HomeBlocks.state(new int[]{0, 1, 0, net.lal.backrooms.BackroomsGenerator.K_HOME, out.ordinal(), HomeBlocks.I_CABINET, 0}), flags);
+                            set(level, p.set(ox + x + along.getStepX() * 2, B + 1, oz + z + along.getStepZ() * 2),
+                                    HomeBlocks.state(new int[]{0, 1, 0, net.lal.backrooms.BackroomsGenerator.K_HOME, out.ordinal(), HomeBlocks.I_WARDROBE, 0}), flags);
+                            bedrooms++;
+                            continue;
+                        }
+                    }
                     if (piece >= 0) set(level, p, HomeBlocks.state(new int[]{0, 1, 0, net.lal.backrooms.BackroomsGenerator.K_HOME, out.ordinal(), piece, 0}), flags);
                 }
             }
@@ -196,6 +228,42 @@ public final class WaterDamage {
 
     private static void set(ServerLevel level, BlockPos pos, BlockState state, int flags) {
         level.setBlock(pos, state, flags);
+    }
+
+
+    /**
+     * A rotten floor patch: on the main level, over a stage 3 room, a 2 x 2 of dark carpet that gives way (see {@link WaterBlocks.RottenFloor});
+     * under it a shaft opens through to the room's ceiling (a hole you can see from below, with light coming down it). One per lower floor, 60% of
+     * the time [DEFAULT]. Returns whether one was placed.
+     */
+    public static volatile boolean forceRotten;
+
+    public static boolean rottenPatch(ServerLevel level, BackroomsGenerator.Layout M, BackroomsGenerator.Layout P, int B, RandomSource r) {
+        if (!forceRotten && r.nextFloat() > 0.6f) return false;
+        int S = BackroomsGenerator.SIZE, F = M.origin.getY(), ox = M.origin.getX(), oz = M.origin.getZ();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int start = r.nextInt(S * S);
+        for (int k = 0; k < S * S; k++) {
+            int x = 3 + (start + k) / S % (S - 6), z = 3 + (start + k) % (S - 6);
+            boolean good = true;
+            for (int dx = 0; dx <= 1 && good; dx++)
+                for (int dz = 0; dz <= 1 && good; dz++) {
+                    int cx = x + dx, cz = z + dz;
+                    good = P.airTop[cx][cz] >= H
+                            && level.getBlockState(p.set(ox + cx, B, oz + cz)).is(WaterBlocks.FLOOR_MOSSY)
+                            && level.getBlockState(p.set(ox + cx, F, oz + cz)).is(BackroomsMod.LEVEL0_CARPET)
+                            && level.getBlockState(p.set(ox + cx, F + 1, oz + cz)).isAir() && level.getBlockState(p.set(ox + cx, F + 2, oz + cz)).isAir();
+                }
+            if (!good) continue;
+            for (int dx = 0; dx <= 1; dx++)
+                for (int dz = 0; dz <= 1; dz++) {
+                    int cx = ox + x + dx, cz = oz + z + dz;
+                    for (int y = F - 1; y >= B + H + 1; y--) level.setBlock(p.set(cx, y, cz), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    level.setBlock(p.set(cx, F, cz), WaterBlocks.FLOOR_ROTTEN.defaultBlockState(), Block.UPDATE_CLIENTS);
+                }
+            return true;
+        }
+        return false;
     }
 
     // ------------------------------------------------------------------ events
@@ -241,6 +309,9 @@ public final class WaterDamage {
                     }
         return any;
     }
+
+    /** Counters for the test: bedrooms, empty coolers and rubble piles placed since the game started. */
+    public static int bedrooms, coolers, rubble, speakers;
 
     /** How many arrows have been turned round since the game started (for the test). */
     public static int arrowsChanged;

@@ -46,12 +46,14 @@ public class WaterDamageClientTest implements FabricClientGameTest {
             ctx.waitTicks(5);
             Level0Basement.force = true;
             Level0Basement.forceWater = true;
+            WaterDamage.forceRotten = true;
             Layout L;
             try {
                 L = server.computeOnServer(s -> BackroomsGenerator.generate(s.overworld(), gen, RandomSource.create(5), false));
             } finally {
                 Level0Basement.force = false;
                 Level0Basement.forceWater = false;
+                WaterDamage.forceRotten = false;
             }
             check(L.basement != null, "no lower floor was built");
             check(L.basement.water(), "the lower floor isn't Water Damage");
@@ -109,6 +111,30 @@ public class WaterDamageClientTest implements FabricClientGameTest {
             });
             System.out.println("[water] an arrow turned behind the player: " + turned + " (" + WaterDamage.arrowsChanged + ")");
             check(turned, "no arrow turned round behind the player");
+            System.out.println("[water] bedrooms " + WaterDamage.bedrooms + ", coolers " + WaterDamage.coolers + ", rubble " + WaterDamage.rubble + ", intercoms " + WaterDamage.speakers);
+            check(WaterDamage.rubble > 0, "no rubble was placed");
+            // the rotten floor patch: on the main level, over a stage 3 room; step on it and it gives way and you fall to the room
+            int[] rot = server.computeOnServer(s -> {
+                BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+                for (int x = 0; x < BackroomsGenerator.SIZE; x++)
+                    for (int z = 0; z < BackroomsGenerator.SIZE; z++)
+                        if (s.overworld().getBlockState(q.set(L.origin.getX() + x, L.origin.getY(), L.origin.getZ() + z)).is(WaterBlocks.FLOOR_ROTTEN)) return new int[]{L.origin.getX() + x, L.origin.getY(), L.origin.getZ() + z};
+                return null;
+            });
+            check(rot != null, "no rotten floor patch on the main level");
+            look(ctx, server, rot[0] + 0.5, rot[1] + 1, rot[2] - 5.5, new Vec3(rot[0] + 0.5, rot[1] + 0.3, rot[2] + 0.5));
+            snap(ctx, sp, "water_rotten_patch");
+            server.runOnServer(s -> {
+                var pl = s.getPlayerList().getPlayers().get(0);
+                pl.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                pl.removeAllEffects();
+                pl.teleportTo(s.overworld(), rot[0] + 0.5, rot[1] + 1, rot[2] + 0.5, java.util.Set.of(), 0, 0, false);
+            });
+            ctx.waitTicks(60);
+            double fellTo = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).getY());
+            System.out.println("[water] after stepping on the rotten patch the player is at y " + fellTo + " (the floor was at " + rot[1] + ")");
+            check(fellTo < rot[1] - 3, "the rotten patch didn't drop the player");
+            snap(ctx, sp, "water_rotten_fallen");
             int[] prop = server.computeOnServer(s -> findBlock(s.overworld(), P, B + 1, null));
             if (prop != null) {
                 net.minecraft.core.Direction o2 = net.minecraft.core.Direction.from3DDataValue(prop[2]);

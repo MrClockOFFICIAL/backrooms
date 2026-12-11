@@ -42,6 +42,36 @@ public final class WaterBlocks {
     public static final Block FLOOR_CONCRETE = solid("water_floor_concrete", MapColor.COLOR_YELLOW, SoundType.STONE);
     public static final Block FLOOR_TERRACOTTA = solid("water_floor_terracotta", MapColor.TERRACOTTA_ORANGE, SoundType.STONE);
     public static final Block FLOOR_MOSSY = solid("water_floor_mossy", MapColor.COLOR_GREEN, SoundType.MOSS);
+    /**
+     * A patch of rotten floor on the main level of Level 0, over a Water Damage room: it looks like dark, stained carpet, and
+     * gives way a moment after something stands on it (dropping you into the room below).
+     */
+    public static final Block FLOOR_ROTTEN = register("water_floor_rotten", RottenFloor::new, indestructible(MapColor.COLOR_BROWN, SoundType.MOSS));
+
+    public static class RottenFloor extends Block {
+        public RottenFloor(BlockBehaviour.Properties props) {
+            super(props);
+        }
+
+        @Override
+        public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+            if (!level.isClientSide() && entity instanceof net.minecraft.world.entity.LivingEntity && !entity.isShiftKeyDown() && level instanceof net.minecraft.server.level.ServerLevel s)
+                s.scheduleTick(pos, this, 10);
+            super.stepOn(level, pos, state, entity);
+        }
+
+        @Override
+        protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource r) {
+            // the whole patch goes: itself and the rotten blocks touching it
+            level.playSound(null, pos, net.minecraft.sounds.SoundEvents.WOOD_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 0.6f);
+            for (int dx = -2; dx <= 2; dx++)
+                for (int dz = -2; dz <= 2; dz++) {
+                    BlockPos q = pos.offset(dx, 0, dz);
+                    if (level.getBlockState(q).is(this)) level.setBlock(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                }
+        }
+    }
+
     public static final Block FLOOR_WET = solid("water_floor_wet", MapColor.COLOR_GRAY, SoundType.STONE);
     public static final Block CEILING_STAINED = solid("water_ceiling_stained", MapColor.SAND, SoundType.STONE);
     public static final Block CEILING_POPCORN = solid("water_ceiling_popcorn", MapColor.SAND, SoundType.STONE);
@@ -96,6 +126,7 @@ public final class WaterBlocks {
             .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
 
     static {
+        ALL.add(FLOOR_ROTTEN);
         ALL.add(FILM);
         ALL.add(ARROW);
     }
