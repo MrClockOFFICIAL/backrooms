@@ -26,7 +26,7 @@ public final class L0Config {
     public double splitShare = 0.22, raise1 = 25, raise2 = 20, sunk1 = 25, sunk2 = 18, sunk3 = 12;
     /** The file's version: an older file has its atrium weight brought down to the new default (atriums are ten times rarer since Beta 1.0.01). */
     public int version = CURRENT;
-    public static final int CURRENT = 2; // bumped to 3 with the rest of the Beta 1.2 settings
+    public static final int CURRENT = 3; // 3 = Beta 1.2: ceiling and split-level settings (an older file keeps its own numbers; the new fields take their defaults)
     /** Of the unusual share, how often each kind turns up (relative). The garage street is meant to be about 0.5-1% of all spaces. */
     public double storage = 30, furniturePile = 15, sunkenHoles = 15, colonnade = 15, laboratory = 15, garageStreet = 7;
     /** How much a kind is held back next to a zone of the same kind (1 = not at all, 0 = never side by side). */

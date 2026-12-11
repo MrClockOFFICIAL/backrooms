@@ -686,6 +686,8 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 | **The brief's Collective interview and design document** | The interview happened (nine questions) | **[UNVERIFIED]** whether a written design document was produced and approved before coding; the user answered "Fold it into Beta 1.0" and the work proceeded | BRIEF 1 Dec |
 | **The field guide** | An archive the user receives (a published page with photos), updated on request | Not part of the repository or the mod; its location is not recorded here | ANSWER 2 Dec |
 
+* **Beta 1.2 stage 2, PARTIAL [CODE, 11 Dec]:** new Level 0 sections are V3 (marker `#v3`): one main floor, no tower, per-column half-block split levels (`Layout.rise`, slab ramps walkable without jumping, sunken zones keep the absolute ceiling), ceiling heights 3/4/5-6/8-12 by share (`L0Config`), soffits and crown trim at ceiling steps. Tested by `Level0V3ClientTest` (24 plans, 0 steps over half a block, world walk over two sections: 0 columns cut off). `L0Config` is version 3. **Not built yet:** the new finishes and blocks (wallpapers, floors, lights, furniture), height bias of the finishes, partial upper/lower floors (+-6..10) with stairwells, V3 outlets/props on raised or sunken columns.
+
 ## 11. Planned features
 
 **Beta 1.1 "Days before Fisher Mill Update" (decided, not started).** The user said *"Ask questions now. Actually start working on Tuesday."* Work starts **Tuesday 8 December 2026, 9:00 US Pacific** (ANSWER 3 Dec: "Morning", "US Pacific (Los Angeles)"). A scheduled task (`trig_01Gj68YnQ8c9zkCRGhMpi549`) is set to fire then. **Nothing from this plan has been started; no stubs exist.** The authoritative brief and decisions are in `docs/plans/days-before-fisher-mill-update.md`; **read it before starting**; it is summarised here, not replaced:
@@ -745,6 +747,8 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 11. **The same 1.0.02 row names The Collective outright** (about six times, e.g. "the Collective's mines and void"), although the author's rule is that the version table says only "a secret level" (the Beta 1.0 and 1.0.01 rows do). The table sits above the spoiler divider, so this is a visible spoiler leak.
 
 * **Furnished rooms limits (11 Dec):** no warm tungsten lights, no bicycle, no piano sound; some rooms are sparse; a floor plan can still leave one or two furniture-enclosed open cells (3 of 216 test floors; no pocket over three cells); explored sections are not rebuilt; seen only in test stills.
+
+* **V3 detail placement [CODE, 11 Dec]:** outlets, props, intercoms, noclip and crawl holes still use the fixed y = origin+1, so they only appear on main-floor-level columns; extras on odd (half-block) columns are cleared. Pits and the edge strip are pinned to the main floor.
 
 ## 13. Important established decisions
 
