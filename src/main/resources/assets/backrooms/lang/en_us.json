@@ -1419,5 +1419,20 @@
  "block.backrooms.level0_wallpaper_gilt_arch_chamfer": "Backrooms Level 0 Wallpaper (Gilt Damask) Chamfer",
  "block.backrooms.level0_wallpaper_silver_arch_chamfer": "Backrooms Level 0 Wallpaper (Silver Damask) Chamfer",
  "block.backrooms.pool_tile_arch_chamfer": "Poolrooms Tile Chamfer",
- "block.backrooms.dark_pool_tile_arch_chamfer": "Dark Poolrooms Tile Chamfer"
+ "block.backrooms.dark_pool_tile_arch_chamfer": "Dark Poolrooms Tile Chamfer",
+ "block.backrooms.water_damp_low": "Level 0.11 Damp Wallpaper (low)",
+ "block.backrooms.water_damp_high": "Level 0.11 Damp Wallpaper (high)",
+ "block.backrooms.water_peeling": "Level 0.11 Peeling Wallpaper",
+ "block.backrooms.water_mould_dots": "Level 0.11 Mouldy Dotted Wallpaper",
+ "block.backrooms.water_wainscot": "Level 0.11 Dark Wainscoting",
+ "block.backrooms.water_mould_plaster": "Level 0.11 Green Mould Plaster",
+ "block.backrooms.water_concrete_stained": "Level 0.11 Stained Yellow Concrete",
+ "block.backrooms.water_floor_concrete": "Level 0.11 Bare Concrete Floor",
+ "block.backrooms.water_floor_terracotta": "Level 0.11 Terracotta Floor",
+ "block.backrooms.water_floor_mossy": "Level 0.11 Mossy Carpet",
+ "block.backrooms.water_floor_wet": "Level 0.11 Wet Concrete",
+ "block.backrooms.water_ceiling_stained": "Level 0.11 Stained Ceiling Tile",
+ "block.backrooms.water_ceiling_popcorn": "Level 0.11 Stained Popcorn Ceiling",
+ "block.backrooms.water_ceiling_joists": "Level 0.11 Collapsed Ceiling",
+ "block.backrooms.water_film": "Level 0.11 Floodwater Film"
 }

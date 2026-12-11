@@ -1,0 +1,155 @@
+package net.lal.backrooms.level0;
+
+import java.util.ArrayDeque;
+
+import net.lal.backrooms.BackroomsGenerator;
+import net.lal.backrooms.BackroomsMod;
+import net.lal.backrooms.BackroomsGenerator.Layout;
+import net.lal.backrooms.SupplyBoxBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Level 0.11 "Water Damage" (Beta 1.2): Level 0's own rooms, rotting more the further in you go. It is a lower floor
+ * (built like the basement, in its place: {@link net.lal.backrooms.Level0Basement}); the way down is the same stair.
+ * Each column picks a stage from how far it is (by walking) from the floor's wettest point, the sump, which is put as
+ * far from the stair as it will go: 1 Damp at the dry edges, 2 Stripped, 3 Rotten, 4 Flooded in the middle. The stage
+ * only follows the walking distance, so it blends and never jumps two at once.
+ *
+ * <p>First version: walls, floors, ceilings, lights and the water, by stage; supply boxes. Not yet: furniture and
+ * clutter, painted arrows, dripping and sounds, the rotten floor above, papers, the title card.
+ */
+public final class WaterDamage {
+    private WaterDamage() {}
+
+    private static final int H = 4;
+
+    /** The stage (1 to 4) a column is in, from its walking distance to the sump. */
+    public static int stage(int dist, int max) {
+        double f = dist / (double) Math.max(1, max);
+        return f < 0.2 ? 4 : f < 0.45 ? 3 : f < 0.72 ? 2 : 1;
+    }
+
+    private static int[][] distances(Layout P, boolean[][] open, int sx, int sz) {
+        int S = BackroomsGenerator.SIZE;
+        int[][] d = new int[S][S];
+        for (int[] row : d) java.util.Arrays.fill(row, -1);
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        d[sx][sz] = 0;
+        q.add(new int[]{sx, sz});
+        while (!q.isEmpty()) {
+            int[] c = q.poll();
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                int x = c[0] + dir.getStepX(), z = c[1] + dir.getStepZ();
+                if (x < 0 || z < 0 || x >= S || z >= S || d[x][z] >= 0 || !open[x][z] || P.airTop[x][z] < 2) continue;
+                d[x][z] = d[c[0]][c[1]] + 1;
+                q.add(new int[]{x, z});
+            }
+        }
+        return d;
+    }
+
+    private static float noise(long seed, int x, int z) {
+        long h = seed ^ (x * 0x9E3779B97F4A7C15L) ^ (z * 0xC2B2AE3D27D4EB4FL);
+        h ^= h >>> 33;
+        h *= 0xFF51AFD7ED558CCDL;
+        h ^= h >>> 33;
+        return (h >>> 40) / (float) (1 << 24);
+    }
+
+    /** Lays the floor into the world; (fx, fz) is the foot of the stair. Returns {lights, supply boxes, deepest stage}. */
+    public static int[] place(ServerLevel level, Layout P, RandomSource r, boolean[][] open, int fx, int fz) {
+        int S = BackroomsGenerator.SIZE, flags = Block.UPDATE_CLIENTS;
+        int B = P.origin.getY(), ox = P.origin.getX(), oz = P.origin.getZ();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        long seed = r.nextLong();
+        // the sump: the walkable cell furthest from the stair
+        int[][] fromStair = distances(P, open, fx, fz);
+        int sx = fx, sz = fz, best = 0;
+        for (int x = 0; x < S; x++) for (int z = 0; z < S; z++) if (fromStair[x][z] > best) { best = fromStair[x][z]; sx = x; sz = z; }
+        int[][] d = distances(P, open, sx, sz);
+        int max = 1;
+        for (int[] row : d) for (int v : row) max = Math.max(max, v);
+
+        BlockState air = Blocks.AIR.defaultBlockState(), water = Blocks.WATER.defaultBlockState();
+        BlockState plain = BackroomsMod.LEVEL0_WALLPAPER.defaultBlockState(), carpet = BackroomsMod.LEVEL0_CARPET.defaultBlockState();
+        BlockState tile = BackroomsMod.LEVEL0_CEILING_TILE.defaultBlockState(), under = BackroomsMod.BASEMENT_CEILING.defaultBlockState();
+        int lights = 0, boxes = 0, deepest = 1;
+        for (int x = 0; x < S; x++)
+            for (int z = 0; z < S; z++) {
+                int a = P.airTop[x][z];
+                // a column's stage: its own walking distance, or (for a wall) its nearest walkable neighbour's
+                int dd = d[x][z];
+                if (dd < 0) for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    int nx = x + dir.getStepX(), nz = z + dir.getStepZ();
+                    if (nx >= 0 && nz >= 0 && nx < S && nz < S && d[nx][nz] >= 0 && (dd < 0 || d[nx][nz] < dd)) dd = d[nx][nz];
+                }
+                int st = dd < 0 ? 1 : stage(dd, max);
+                if (a > 0) deepest = Math.max(deepest, st);
+                float n = 0.7f * noise(seed + 1, x / 3, z / 3) + 0.3f * noise(seed, x, z), room = noise(seed + 5, x / 10, z / 10);
+                BlockState floor = switch (st) {
+                    case 1 -> n < 0.28f ? WaterBlocks.FLOOR_TERRACOTTA.defaultBlockState() : carpet;
+                    case 2 -> WaterBlocks.FLOOR_CONCRETE.defaultBlockState();
+                    case 3 -> n < 0.45f ? WaterBlocks.FLOOR_MOSSY.defaultBlockState() : carpet;
+                    default -> WaterBlocks.FLOOR_WET.defaultBlockState();
+                };
+                set(level, p.set(ox + x, B, oz + z), floor, flags);
+                for (int dy = 1; dy <= H; dy++) {
+                    BlockState s;
+                    if (dy <= a) s = air;
+                    else s = switch (st) {
+                        case 1 -> dy == 1 ? WaterBlocks.DAMP_LOW.defaultBlockState() : dy == 2 ? WaterBlocks.DAMP_HIGH.defaultBlockState() : plain;
+                        case 2 -> WaterBlocks.PEELING.defaultBlockState();
+                        case 3 -> room < 0.5f ? WaterBlocks.MOULD_PLASTER.defaultBlockState()
+                                : dy == 1 ? WaterBlocks.WAINSCOT.defaultBlockState() : WaterBlocks.MOULD_DOTS.defaultBlockState();
+                        default -> WaterBlocks.CONCRETE_STAINED.defaultBlockState();
+                    };
+                    set(level, p.set(ox + x, B + dy, oz + z), s, flags);
+                }
+                BlockState ceil = switch (st) {
+                    case 1 -> n > 0.9f ? WaterBlocks.CEILING_STAINED.defaultBlockState() : tile;
+                    case 2 -> WaterBlocks.CEILING_STAINED.defaultBlockState();
+                    case 3 -> n > 0.86f ? WaterBlocks.CEILING_JOISTS.defaultBlockState() : WaterBlocks.CEILING_POPCORN.defaultBlockState();
+                    default -> WaterBlocks.CEILING_STAINED.defaultBlockState();
+                };
+                set(level, p.set(ox + x, B + H + 1, oz + z), ceil, flags);
+                for (int y = B + H + 2; y < B + net.lal.backrooms.Level0Basement.DEPTH; y++) set(level, p.set(ox + x, y, oz + z), under, flags);
+
+                if (a < H || !open[x][z] || d[x][z] < 0) continue;
+                // the water: a film over the whole core, a block or two of it in the sump
+                if (st == 4) {
+                    boolean deep = d[x][z] <= 2 + (int) (noise(seed + 9, x / 3, z / 3) * 3);
+                    if (deep) {
+                        set(level, p.set(ox + x, B + 1, oz + z), water, flags);
+                        if (d[x][z] <= 1) set(level, p.set(ox + x, B + 2, oz + z), water, flags);
+                    } else set(level, p.set(ox + x, B + 1, oz + z), WaterBlocks.FILM.defaultBlockState(), flags);
+                }
+                // lights: warm and working at the dry edge, fewer and fewer toward the sump
+                double alive = switch (st) { case 1 -> 1.0; case 2 -> 0.5; case 3 -> 0.3; default -> 0.12; };
+                if (Math.floorMod(x * 3 + z * 5, 7) == 0 && Math.floorMod(x + z * 2, 3) == 0 && noise(seed + 2, x, z) < alive) {
+                    set(level, p.set(ox + x, B + H + 1, oz + z), BackroomsMod.LEVEL0_LIGHT.defaultBlockState()
+                            .setValue(net.lal.backrooms.LightPanelBlock.STYLE, 1), flags);
+                    lights++;
+                }
+                // a supply box against a wall, rarely (some would be soaked: not yet)
+                if (st <= 3 && noise(seed + 3, x, z) < 0.003f) {
+                    for (Direction dir : Direction.Plane.HORIZONTAL)
+                        if (P.airTop[x - dir.getStepX()][z - dir.getStepZ()] == 0 && level.getBlockState(p.set(ox + x, B + 1, oz + z)).isAir()) {
+                            set(level, p, BackroomsMod.SUPPLY_BOX.defaultBlockState().setValue(SupplyBoxBlock.FACING, dir), flags);
+                            boxes++;
+                            break;
+                        }
+                }
+            }
+        return new int[]{lights, boxes, deepest};
+    }
+
+    private static void set(ServerLevel level, BlockPos pos, BlockState state, int flags) {
+        level.setBlock(pos, state, flags);
+    }
+}

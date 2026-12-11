@@ -1,0 +1,76 @@
+package net.lal.backrooms.level0;
+
+import static net.lal.backrooms.BackroomsMod.indestructible;
+import static net.lal.backrooms.BackroomsMod.register;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** The blocks of Level 0.11 "Water Damage" (tools/make_level0_water.py). The level's own walls: not craftable, not breakable. */
+public final class WaterBlocks {
+    private WaterBlocks() {}
+
+    public static final List<Block> ALL = new ArrayList<>();
+
+    private static Block solid(String name, MapColor color, SoundType sound) {
+        Block b = register(name, Block::new, indestructible(color, sound));
+        ALL.add(b);
+        return b;
+    }
+
+    public static final Block DAMP_LOW = solid("water_damp_low", MapColor.SAND, SoundType.WOOL);
+    public static final Block DAMP_HIGH = solid("water_damp_high", MapColor.SAND, SoundType.WOOL);
+    public static final Block PEELING = solid("water_peeling", MapColor.SAND, SoundType.WOOL);
+    public static final Block MOULD_DOTS = solid("water_mould_dots", MapColor.COLOR_GREEN, SoundType.WOOL);
+    public static final Block WAINSCOT = solid("water_wainscot", MapColor.WOOD, SoundType.WOOD);
+    public static final Block MOULD_PLASTER = solid("water_mould_plaster", MapColor.COLOR_LIGHT_GREEN, SoundType.STONE);
+    public static final Block CONCRETE_STAINED = solid("water_concrete_stained", MapColor.COLOR_YELLOW, SoundType.STONE);
+    public static final Block FLOOR_CONCRETE = solid("water_floor_concrete", MapColor.COLOR_YELLOW, SoundType.STONE);
+    public static final Block FLOOR_TERRACOTTA = solid("water_floor_terracotta", MapColor.TERRACOTTA_ORANGE, SoundType.STONE);
+    public static final Block FLOOR_MOSSY = solid("water_floor_mossy", MapColor.COLOR_GREEN, SoundType.MOSS);
+    public static final Block FLOOR_WET = solid("water_floor_wet", MapColor.COLOR_GRAY, SoundType.STONE);
+    public static final Block CEILING_STAINED = solid("water_ceiling_stained", MapColor.SAND, SoundType.STONE);
+    public static final Block CEILING_POPCORN = solid("water_ceiling_popcorn", MapColor.SAND, SoundType.STONE);
+    public static final Block CEILING_JOISTS = solid("water_ceiling_joists", MapColor.WOOD, SoundType.WOOD);
+
+    /** The ankle-deep film of standing water: no collision, slows you a little. It does not flow. */
+    public static class Film extends Block {
+        private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
+
+        public Film(BlockBehaviour.Properties props) {
+            super(props);
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+            return SHAPE;
+        }
+
+        @Override
+        protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier fx, boolean b) {
+            entity.makeStuckInBlock(state, new Vec3(0.86, 1.0, 0.86));
+        }
+    }
+
+    public static final Block FILM = register("water_film", Film::new, indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().noCollision());
+
+    static {
+        ALL.add(FILM);
+    }
+
+    public static void init() {}
+}

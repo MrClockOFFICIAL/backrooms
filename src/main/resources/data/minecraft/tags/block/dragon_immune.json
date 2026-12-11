@@ -302,6 +302,21 @@
   "backrooms:level0_wallpaper_gilt_arch_chamfer",
   "backrooms:level0_wallpaper_silver_arch_chamfer",
   "backrooms:pool_tile_arch_chamfer",
-  "backrooms:dark_pool_tile_arch_chamfer"
+  "backrooms:dark_pool_tile_arch_chamfer",
+  "backrooms:water_damp_low",
+  "backrooms:water_damp_high",
+  "backrooms:water_peeling",
+  "backrooms:water_mould_dots",
+  "backrooms:water_wainscot",
+  "backrooms:water_mould_plaster",
+  "backrooms:water_concrete_stained",
+  "backrooms:water_floor_concrete",
+  "backrooms:water_floor_terracotta",
+  "backrooms:water_floor_mossy",
+  "backrooms:water_floor_wet",
+  "backrooms:water_ceiling_stained",
+  "backrooms:water_ceiling_popcorn",
+  "backrooms:water_ceiling_joists",
+  "backrooms:water_film"
  ]
 }

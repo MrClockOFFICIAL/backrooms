@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/water_floor_mossy"
+   },
+   {
+    "model": "backrooms:block/water_floor_mossy_1"
+   },
+   {
+    "model": "backrooms:block/water_floor_mossy_2"
+   },
+   {
+    "model": "backrooms:block/water_floor_mossy_3"
+   }
+  ]
+ }
+}

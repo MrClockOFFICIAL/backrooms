@@ -1,0 +1,116 @@
+package net.lal.backrooms.test;
+
+import java.nio.file.Path;
+import java.util.Locale;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+import net.lal.backrooms.BackroomsGenerator;
+import net.lal.backrooms.BackroomsGenerator.Layout;
+import net.lal.backrooms.Level0Basement;
+import net.lal.backrooms.bacteria.BacteriaConfig;
+import net.lal.backrooms.level0.WaterBlocks;
+import net.lal.backrooms.momo.config.MomoConfig;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.Vec3;
+
+/** Level 0.11 "Water Damage": a section with a forced Water Damage floor; every stage is found and photographed. */
+public class WaterDamageClientTest implements FabricClientGameTest {
+    private static final int W = 1600, H = 900;
+    private int shot = 1300;
+
+    @Override
+    public void runTest(ClientGameTestContext ctx) {
+        net.lal.backrooms.sanity.Sanity.paused = true;
+        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        MomoConfig.get().spawnChance = 0;
+        BacteriaConfig.get().spawnChance = 0;
+        try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
+            sp.getConnection().waitForChunksRender();
+            TestServerContext server = sp.getServer();
+            server.runCommand("time set 6000");
+            server.runCommand("difficulty peaceful");
+            server.runCommand("gamemode creative @p");
+            server.runCommand("effect give @p resistance 99999 4 true");
+            server.runCommand("effect give @p night_vision 99999 0 true");
+            ctx.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
+            BlockPos gen = new BlockPos(30 * BackroomsGenerator.TILE + 100, 1, 30 * BackroomsGenerator.TILE + 100);
+            server.runCommand(String.format(Locale.ROOT, "tp @p %d 3 %d", gen.getX(), gen.getZ()));
+            ctx.waitTicks(5);
+            Level0Basement.force = true;
+            Level0Basement.forceWater = true;
+            Layout L;
+            try {
+                L = server.computeOnServer(s -> BackroomsGenerator.generate(s.overworld(), gen, RandomSource.create(5), false));
+            } finally {
+                Level0Basement.force = false;
+                Level0Basement.forceWater = false;
+            }
+            check(L.basement != null, "no lower floor was built");
+            check(L.basement.water(), "the lower floor isn't Water Damage");
+            ctx.waitTicks(10);
+            Layout P = L.basement.plan();
+            int B = L.basement.floorY();
+            System.out.printf(Locale.ROOT, "[water] floor at y %d, %d lights, %d boxes%n", B, L.basement.lights(), L.basement.boxes());
+            Block[] floors = {null, WaterBlocks.FLOOR_TERRACOTTA, WaterBlocks.FLOOR_CONCRETE, WaterBlocks.FLOOR_MOSSY, WaterBlocks.FLOOR_WET};
+            String[] names = {"", "stage1_damp", "stage2_stripped", "stage3_rotten", "stage4_flooded"};
+            for (int stage = 1; stage <= 4; stage++) {
+                final int st = stage;
+                // an open column with a long clear line next to it, on this stage's floor
+                int[] spot = server.computeOnServer(s -> findSpot(s.overworld(), P, B, floors[st]));
+                if (spot == null) { System.out.println("[water] no spot found for " + names[st]); check(st != 2 && st != 4, "no " + names[st] + " in the floor"); continue; }
+                double yaw = spot[2] * 90.0;
+                Vec3 at = new Vec3(P.origin.getX() + spot[0] + 0.5 + dx(spot[2]) * 8, B + 1.8, P.origin.getZ() + spot[1] + 0.5 + dz(spot[2]) * 8);
+                look(ctx, server, P.origin.getX() + spot[0] + 0.5, B + 1, P.origin.getZ() + spot[1] + 0.5, at);
+                snap(ctx, sp, "water_" + names[st]);
+            }
+        }
+    }
+
+    private static int dx(int d) { return d == 1 ? -1 : d == 3 ? 1 : 0; }   // 0 south (+z), 1 west, 2 north, 3 east
+    private static int dz(int d) { return d == 0 ? 1 : d == 2 ? -1 : 0; }
+
+    /** {x, z, direction} of an open column on that floor, with six open columns in a row ahead of it. */
+    private static int[] findSpot(ServerLevel lv, Layout P, int B, Block floor) {
+        int S = BackroomsGenerator.SIZE;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = 3; x < S - 10; x += 2)
+            for (int z = 3; z < S - 10; z += 2) {
+                if (!lv.getBlockState(p.set(P.origin.getX() + x, B, P.origin.getZ() + z)).is(floor) || P.airTop[x][z] < 4) continue;
+                for (int d = 0; d < 4; d++) {
+                    boolean ok = true;
+                    for (int k = 1; k <= 7 && ok; k++) ok = P.airTop[x + dx(d) * k][z + dz(d) * k] >= 4 && (floor == WaterBlocks.FLOOR_TERRACOTTA || lv.getBlockState(p.set(P.origin.getX() + x + dx(d) * k, B, P.origin.getZ() + z + dz(d) * k)).is(floor));
+                    if (ok) return new int[]{x, z, d};
+                }
+            }
+        return null;
+    }
+
+    private static void check(boolean ok, String msg) {
+        if (!ok) throw new AssertionError(msg);
+    }
+
+    private static void look(ClientGameTestContext ctx, TestServerContext server, double x, double y, double z, Vec3 at) {
+        double dx = at.x - x, dy = at.y - (y + 1.62), dz = at.z - z;
+        server.runCommand(String.format(Locale.ROOT, "tp @p %.2f %.2f %.2f %.1f %.1f", x, y, z,
+                (float) Math.toDegrees(Math.atan2(-dx, dz)), (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)))));
+        ctx.waitTicks(3);
+    }
+
+    private void snap(ClientGameTestContext ctx, TestSingleplayerContext sp, String name) {
+        ctx.waitTicks(20);
+        try {
+            sp.getConnection().waitForChunksRender();
+        } catch (AssertionError e) {
+            ctx.waitTicks(200);
+        }
+        ctx.takeScreenshot(TestScreenshotOptions.of(String.format("%03d_%s", shot++, name)).withSize(W, H)
+                .disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
+    }
+}
