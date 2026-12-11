@@ -210,7 +210,8 @@ public final class L0Planner {
         if (z.kind == Kind.UNUSUAL || z.kind == Kind.FURNISHED || z.want == 0) return 0;     // (the oddities and the furnished rooms keep the main floor for now)
         if (c.r.nextDouble() >= cfg.splitShare) return 0;
         int i = pick(c.r, new double[]{cfg.raise1, cfg.raise2, cfg.sunk1, cfg.sunk2, cfg.sunk3});
-        return new int[]{1, 2, -1, -2, -3}[i];
+        int rise = new int[]{1, 2, -1, -2, -3}[i];
+        return rise > 0 && z.want - rise < 3 ? 0 : rise;       // a raised zone keeps at least 3 blocks of headroom (floor to ceiling)
     }
 
     /**

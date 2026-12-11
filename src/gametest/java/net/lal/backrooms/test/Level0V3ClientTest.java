@@ -90,6 +90,24 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, mid);
                 snap(ctx, sp, "v3_zone_" + e.getKey());
             }
+            // a photo looking up at each new light style
+            for (int style = 1; style <= 3; style++) {
+                final int st = style;
+                BlockPos at = server.computeOnServer(s -> {
+                    var lv = s.overworld();
+                    for (Layout Lx : new Layout[]{main, east})
+                        for (int x = 12; x < BackroomsGenerator.SIZE - 12; x++)
+                            for (int z = 12; z < BackroomsGenerator.SIZE - 12; z++) {
+                                if (Lx.rise[x][z] != 0 || Lx.light[x][z] != 1 || Lx.lightStyle[x][z] != st) continue;
+                                BlockPos q = Lx.origin.offset(x, Lx.ceil[x][z] + 1, z);
+                                if (lv.getBlockState(q).getBlock() instanceof net.lal.backrooms.LightPanelBlock && lv.getBlockState(q).getValue(net.lal.backrooms.LightPanelBlock.STYLE) == st) return q;
+                            }
+                    return null;
+                });
+                if (at == null) { System.out.println("[level0v3] no light of style " + st + " in the two sections"); continue; }
+                look(ctx, server, at.getX() + 0.5, at.getY() - Math.min(3, at.getY() - main.origin.getY() - 1), at.getZ() - 2.5, new Vec3(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5));
+                snap(ctx, sp, "v3_light_style" + st);
+            }
             // a photo of each new floor: the first 7x7 patch of it on the main floors (the section and its neighbour)
             net.minecraft.world.level.block.Block[] floorsToFind = {net.lal.backrooms.BackroomsMod.LEVEL0_FLOOR_WOOD, net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_MUSTARD,
                     net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_PALE, net.lal.backrooms.level0.HomeBlocks.RED_CARPET};
@@ -120,7 +138,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
 
     /** Many V3 plans without building: heights, steps and ceilings. */
     private static void checkPlans() {
-        int plans = 0, cells = 0, off = 0, steps = 0, badStep = 0, edgeBad = 0, minR = 0, maxR = 0;
+        int lowHead = 0, plans = 0, cells = 0, off = 0, steps = 0, badStep = 0, edgeBad = 0, minR = 0, maxR = 0;
         int[] ceilCount = new int[16];
         net.lal.backrooms.level0.L0Modules.finStats = new long[6][3];
         for (long seed = 1; seed <= 6; seed++)
@@ -137,6 +155,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                         cells++;
                         int h = L.rise[x][z];
                         if (h != 0) off++;
+                        if (Math.min(L.airTop[x][z], L.ceil[x][z]) < 2) lowHead++;
                         minR = Math.min(minR, h);
                         maxR = Math.max(maxR, h);
                         ceilCount[Math.min(15, L.ceil[x][z] + (L.fy(x, z)) * 0)]++;
@@ -194,6 +213,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
         System.out.println(fsb);
         check(finArea[0] > 0.45 * fa && finArea[0] < 0.75 * fa, "classic should be about 60% of the area");
         for (int i = 1; i < 6; i++) check(finArea[i] > 0, fn[i] + " never appears");
+        check(lowHead == 0, lowHead + " open columns have less than 2 blocks of headroom");
         check(badStep == 0, badStep + " neighbouring open columns differ by more than a half step");
         check(edgeBad == 0, edgeBad + " columns near a section edge are off the main floor");
         check(off > 0 && 100.0 * off / cells < 40, "split levels should be a minority of the floor");

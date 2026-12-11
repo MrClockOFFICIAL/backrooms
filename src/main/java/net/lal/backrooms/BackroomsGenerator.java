@@ -151,6 +151,7 @@ public final class BackroomsGenerator {
         public final int[][] paper = new int[SIZE][SIZE];    // index into BackroomsMod.WALLPAPERS, per column
         /** The new generator's (Beta 1.0): no floor here (an atrium's void, a stairwell's hole, a hole in the floor); no ceiling (open to the floor above); what the floor's made of (0 carpet, 1 concrete, 2 road, 3 road line). */
         public final boolean[][] noFloor = new boolean[SIZE][SIZE], noCeil = new boolean[SIZE][SIZE];
+        public final byte[][] lightStyle = new byte[SIZE][SIZE];   // V3: the look of the panel in each column (LightPanelBlock.STYLE)
         public final int[][] floorMat = new int[SIZE][SIZE];
         /** V3 only: each column's floor height above the section's main floor, in half-blocks (even: a full block; odd: a carpet slab on one). Walls hold their lowest neighbour's. */
         public final int[][] rise = new int[SIZE][SIZE];
@@ -774,6 +775,7 @@ public final class BackroomsGenerator {
                 for (int dy = 1; dy <= c; dy++)
                     set(level, p.set(ox + x, b + dy, oz + z), dy <= a ? air : (dy == 1 ? boards : dy == c ? crowns : papers)[L.paperAt(x, z)], flags);
                 BlockState tile = L.light[x][z] == 3 ? air : L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;
+                if (L.light[x][z] == 1 || L.light[x][z] == 2) tile = tile.setValue(LightPanelBlock.STYLE, (int) L.lightStyle[x][z]);
                 set(level, p.set(ox + x, top[x][z], oz + z), tile, flags);
             }
         // where a ceiling is lower than its neighbour's, wall up the step (to the higher ceiling), and trim the lower room's side of it with crown molding

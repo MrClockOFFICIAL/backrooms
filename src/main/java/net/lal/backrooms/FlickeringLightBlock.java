@@ -26,7 +26,7 @@ public class FlickeringLightBlock extends Block {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT, LightPanelBlock.SWITCHED_OFF);
+        builder.add(LIT, LightPanelBlock.SWITCHED_OFF, LightPanelBlock.STYLE);
     }
 
     @Override
