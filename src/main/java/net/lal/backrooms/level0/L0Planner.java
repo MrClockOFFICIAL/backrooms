@@ -124,7 +124,7 @@ public final class L0Planner {
 
     public static void plan(Layout L, long seed, int tx, int tz, int k, int spawnX, int spawnZ) {
         L0Config cfg = L0Config.get();
-        L0Tower tower = L0Tower.cached(seed, tx, tz);
+        L0Tower tower = L.v3 ? L0Tower.none(seed, tx, tz) : L0Tower.cached(seed, tx, tz);
         Random r = new Random(L0Tower.hash(seed, tx, tz, 500 + k));
         Ctx c = new Ctx(L, k, r, tower);
         L.floorIndex = k;

@@ -75,7 +75,9 @@ public final class Level0Dimension {
     public static BlockPos openSpot(ServerLevel L0, int tx, int tz, int k, RandomSource r) {
         BackroomsTiles tiles = BackroomsTiles.get(L0);
         Integer floor = tiles.floorY(tx, tz);
-        if (floor != null && tiles.isV2(tx, tz)) {
+        if (floor != null && tiles.isV3(tx, tz)) {                              // Beta 1.2: one main floor; where you arrive no longer depends on height
+            if (!tiles.hasFloor(tx, tz, floor)) BackroomsGenerator.generateFloor(L0, tx, tz, 0, floor, null, r);
+        } else if (floor != null && tiles.isV2(tx, tz)) {
             floor += k * net.lal.backrooms.level0.L0Config.PITCH;
             if (!tiles.hasFloor(tx, tz, floor)) BackroomsGenerator.generateFloor(L0, tx, tz, k, tiles.floorY(tx, tz), null, r);
         }
@@ -121,6 +123,28 @@ public final class Level0Dimension {
             Integer f = tiles.floorY(tx, tz);
             if (f == null) continue;
             int lx = p.getBlockX() - tx * BackroomsGenerator.TILE, lz = p.getBlockZ() - tz * BackroomsGenerator.TILE;
+            if (tiles.isV3(tx, tz)) {                                           // Beta 1.2: the main floor, and the next section on it
+                if (p.getY() < f - 2 || p.getY() > f + 30) continue;
+                if (!tiles.hasFloor(tx, tz, f)) {
+                    if (!chunksReady(L0, tx, tz)) return;
+                    BackroomsGenerator.generateFloor(L0, tx, tz, 0, f, null, L0.getRandom());
+                    lastAny = now;
+                    return;
+                }
+                int[][] sides3 = {{-1, 0, lx < REACH ? 1 : 0}, {1, 0, lx > BackroomsGenerator.TILE - REACH ? 1 : 0}, {0, -1, lz < REACH ? 1 : 0}, {0, 1, lz > BackroomsGenerator.TILE - REACH ? 1 : 0}};
+                for (int[] sd : sides3) {
+                    if (sd[2] == 0) continue;
+                    int nx = tx + sd[0], nz = tz + sd[1];
+                    Integer nb = tiles.floorY(nx, nz);
+                    if (nb != null && (!tiles.isNew(nx, nz) || tiles.hasFloor(nx, nz, f))) continue;
+                    if (!chunksReady(L0, nx, nz)) return;
+                    BackroomsGenerator.generateFloor(L0, nx, nz, 0, f, null, L0.getRandom());
+                    lastAny = now;
+                    lastBuilt.put(p.getUUID(), now);
+                    return;
+                }
+                continue;
+            }
             if (tiles.isV2(tx, tz)) {
                 if (p.getY() < f - 2 || p.getY() > f + net.lal.backrooms.level0.L0Config.FLOORS * net.lal.backrooms.level0.L0Config.PITCH) continue;
                 int k = BackroomsGenerator.floorOf(f, p.getY());
@@ -138,7 +162,7 @@ public final class Level0Dimension {
                     if (sd[2] == 0) continue;
                     int nx = tx + sd[0], nz = tz + sd[1];
                     Integer nb = tiles.floorY(nx, nz);
-                    if (nb != null && (!tiles.isV2(nx, nz) || tiles.hasFloor(nx, nz, y0))) continue;
+                    if (nb != null && (!tiles.isNew(nx, nz) || tiles.hasFloor(nx, nz, y0))) continue;
                     if (!chunksReady(L0, nx, nz)) return;
                     BackroomsGenerator.generateFloor(L0, nx, nz, k, f, null, L0.getRandom());
                     lastAny = now;

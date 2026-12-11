@@ -37,6 +37,7 @@ public class Level0V2ClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.BackroomsGenerator.legacyPlanner = false;
+        net.lal.backrooms.BackroomsGenerator.v2Only = true;                    // this test is about the Beta 1.0 twelve-floor tower (old sections must keep working)
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.client.MomoJumpscare.paused = true;
         MomoConfig.get().spawnChance = 0;
@@ -155,6 +156,7 @@ public class Level0V2ClientTest implements FabricClientGameTest {
             System.out.printf(Locale.ROOT, "[level0v2] arches on the built floors: %d pieces%n", java.util.Arrays.stream(floors).mapToInt(l -> l.arches.size()).sum());
         }
         Level0Basement.never = false;
+        net.lal.backrooms.BackroomsGenerator.v2Only = false;
     }
 
     /** Lots of floors of lots of sections, planned without building: their kinds, and whether anything is shut in. */

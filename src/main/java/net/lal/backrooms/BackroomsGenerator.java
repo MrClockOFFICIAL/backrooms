@@ -155,6 +155,8 @@ public final class BackroomsGenerator {
         /** Which of the section's floors this is (0 the bottom), and whether it was built by the new generator. */
         public int floorIndex;
         public boolean v2;
+        /** Built by the Beta 1.2 generator (one main floor, split levels). Also sets v2, which the shared placing code keys on. */
+        public boolean v3;
         /** Abandoned laboratories on this floor. */
         public int labs;
         /** No pitfalls on this floor (it's to have a basement or a stairwell to Level 1 under it). */
@@ -221,7 +223,7 @@ public final class BackroomsGenerator {
     public static Layout generate(ServerLevel level, BlockPos pos, RandomSource random, boolean forceTallHall) {
         BackroomsTiles tiles = BackroomsTiles.get(level);
         int tx = Math.floorDiv(pos.getX(), TILE), tz = Math.floorDiv(pos.getZ(), TILE);
-        if (!legacyPlanner && !(tiles.has(tx, tz) && !tiles.isV2(tx, tz))) return generateV2(level, pos, random);
+        if (!legacyPlanner && !(tiles.has(tx, tz) && !tiles.isNew(tx, tz))) return generateV2(level, pos, random);
         boolean extended = tiles.has(tx, tz);
         int floorY;
         int si = -1, sj = -1;
@@ -300,6 +302,9 @@ public final class BackroomsGenerator {
     public static final java.util.Map<String, Layout> builtFloors = java.util.Collections.synchronizedMap(new java.util.HashMap<>());
     public static volatile boolean recordFloors;
 
+    /** Test hook: build new sections as the Beta 1.0 twelve-floor tower (V2) instead of the Beta 1.2 layout (V3). */
+    public static volatile boolean v2Only;
+
     /** Test hook: plan sections the old (alpha) way. */
     public static volatile boolean legacyPlanner;
 
@@ -324,7 +329,7 @@ public final class BackroomsGenerator {
             }
             if (base == null) base = pos.getY() - 1;
         }
-        int k = floorOf(base, pos.getY());
+        int k = tiles.isV3(tx, tz) ? 0 : floorOf(base, pos.getY());
         int y0 = base + k * L0Config.PITCH;
         if (!tiles.hasFloor(tx, tz, y0)) return generateFloor(level, tx, tz, k, base, pos, random);
         int lx = pos.getX() - tx * TILE, lz = pos.getZ() - tz * TILE;
@@ -333,7 +338,7 @@ public final class BackroomsGenerator {
         for (Direction d : Direction.Plane.HORIZONTAL) {
             int nx = tx + d.getStepX(), nz = tz + d.getStepZ();
             Integer nb = tiles.floorY(nx, nz);
-            if (nb != null && (!tiles.isV2(nx, nz) || tiles.hasFloor(nx, nz, y0))) continue;
+            if (nb != null && (!tiles.isNew(nx, nz) || tiles.hasFloor(nx, nz, y0))) continue;
             int dist = switch (d) {
                 case EAST -> TILE - lx;
                 case WEST -> lx;
@@ -358,12 +363,14 @@ public final class BackroomsGenerator {
         if (base == null) {
             base = baseHint;
             tiles.add(tx, tz, base);
-            tiles.markV2(tx, tz);
-        } else if (!tiles.isV2(tx, tz)) return null;                          // an old section: left as it was
+            if (legacyPlanner || v2Only) { tiles.markV2(tx, tz); k = Math.max(0, k); } else { tiles.markV3(tx, tz); k = 0; }
+        } else if (!tiles.isNew(tx, tz)) return null;                         // an old section: left as it was
+        else if (tiles.isV3(tx, tz) && k != 0) return null;                  // (upper and lower wings: later)
         int y0 = base + k * L0Config.PITCH;
         if (tiles.hasFloor(tx, tz, y0) || y0 + L0Config.PITCH >= level.getMaxY()) return null;
         Layout L = new Layout();
         L.v2 = true;
+        L.v3 = tiles.isV3(tx, tz);
         L.tileX = tx;
         L.tileZ = tz;
         L.origin = new BlockPos(tx * TILE, y0, tz * TILE);

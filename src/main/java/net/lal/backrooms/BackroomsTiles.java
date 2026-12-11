@@ -93,6 +93,21 @@ public class BackroomsTiles extends SavedData {
         return floors.containsKey(key(tx, tz) + "#v2");
     }
 
+    /** Built by the Beta 1.2 generator: one main floor with split levels, plus partial upper and lower floors (no tower). */
+    public boolean isV3(int tx, int tz) {
+        return floors.containsKey(key(tx, tz) + "#v3");
+    }
+
+    public void markV3(int tx, int tz) {
+        floors.put(key(tx, tz) + "#v3", 1);
+        setDirty();
+    }
+
+    /** Built by either new generator (V2 tower or V3). */
+    public boolean isNew(int tx, int tz) {
+        return isV2(tx, tz) || isV3(tx, tz);
+    }
+
     public void markV2(int tx, int tz) {
         floors.put(key(tx, tz) + "#v2", 1);
         setDirty();
@@ -100,7 +115,7 @@ public class BackroomsTiles extends SavedData {
 
     /** Whether the floor at this height of the section has been built. */
     public boolean hasFloor(int tx, int tz, int y) {
-        return floors.containsKey(layerKey(tx, tz, y)) || !isV2(tx, tz) && Integer.valueOf(y).equals(floorY(tx, tz));
+        return floors.containsKey(layerKey(tx, tz, y)) || !isNew(tx, tz) && Integer.valueOf(y).equals(floorY(tx, tz));
     }
 
     public void addFloor(int tx, int tz, int y) {
