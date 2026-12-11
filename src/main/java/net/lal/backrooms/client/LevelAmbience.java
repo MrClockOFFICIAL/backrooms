@@ -114,6 +114,23 @@ public final class LevelAmbience {
         if (place == Place.WATER) {
             RandomSource r = p.getRandom();
             int st = waterStage;
+            // drips fall from the stained ceilings near you (a drop now and then, more where it's worse)
+            if (r.nextInt(st >= 3 ? 6 : 14) == 0) {
+                BlockPos c = p.blockPosition();
+                for (int tries = 0; tries < 4; tries++) {
+                    BlockPos q = c.offset(r.nextInt(11) - 5, 0, r.nextInt(11) - 5);
+                    for (int dy = 1; dy <= 5; dy++) {
+                        Block b = mc.level.getBlockState(q.above(dy)).getBlock();
+                        if (b == net.lal.backrooms.level0.WaterBlocks.CEILING_STAINED || b == net.lal.backrooms.level0.WaterBlocks.CEILING_POPCORN
+                                || b == net.lal.backrooms.level0.WaterBlocks.CEILING_JOISTS) {
+                            mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.DRIPPING_WATER, q.getX() + r.nextDouble(), q.getY() + dy - 0.1, q.getZ() + r.nextDouble(), 0, 0, 0);
+                            tries = 4;
+                            break;
+                        }
+                        if (!mc.level.getBlockState(q.above(dy)).isAir()) break;
+                    }
+                }
+            }
             if (--dripT <= 0) { dripT = (st >= 3 ? 40 : 100) + r.nextInt(st >= 3 ? 80 : 200); distant(mc, LevelSounds.WATER_DRIP, r, 2, 12); }
             if (--waterGroanT <= 0) { waterGroanT = 1200 + r.nextInt(2400); distant(mc, LevelSounds.WATER_GROAN, r, 8, 24); }
             if (--trickleT <= 0) { trickleT = 500 + r.nextInt(900); if (st >= 2) distant(mc, LevelSounds.WATER_TRICKLE, r, 3, 12); }

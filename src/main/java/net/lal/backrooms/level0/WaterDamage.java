@@ -197,4 +197,51 @@ public final class WaterDamage {
     private static void set(ServerLevel level, BlockPos pos, BlockState state, int flags) {
         level.setBlock(pos, state, flags);
     }
+
+    // ------------------------------------------------------------------ events
+
+    private static final java.util.Map<java.util.UUID, Long> NEXT_ARROW = new java.util.HashMap<>();
+
+    /**
+     * The arrows change: every few minutes, while you walk Water Damage, one painted arrow near you (within 24 blocks, behind you or out of your
+     * sight) is found pointing the other way when you look again. Never announced.
+     */
+    public static void events(net.minecraft.server.level.ServerLevel L) {
+        long now = L.getGameTime();
+        if (now % 40 != 0) return;
+        for (net.minecraft.server.level.ServerPlayer p : L.players()) {
+            if (p.isSpectator()) continue;
+            Long next = NEXT_ARROW.get(p.getUUID());
+            if (next == null) { NEXT_ARROW.put(p.getUUID(), now + 3600 + p.getRandom().nextInt(4800)); continue; }
+            if (now < next) continue;
+            boolean any = turnArrowBehind(L, p);
+            NEXT_ARROW.put(p.getUUID(), now + (any ? 3600 + p.getRandom().nextInt(4800) : 600));
+        }
+    }
+
+
+    /** Turns one arrow near the player round, if there's one behind them; whether it did. */
+    public static boolean turnArrowBehind(net.minecraft.server.level.ServerLevel L, net.minecraft.server.level.ServerPlayer p) {
+        BlockPos c = p.blockPosition();
+            BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+            net.minecraft.world.phys.Vec3 look = p.getLookAngle();
+            boolean any = false;
+            for (int dx = -24; dx <= 24 && !any; dx++)
+                for (int dz = -24; dz <= 24 && !any; dz++)
+                    for (int dy = -2; dy <= 3 && !any; dy++) {
+                        BlockState st = L.getBlockState(m.set(c.getX() + dx, c.getY() + dy, c.getZ() + dz));
+                        if (!st.is(WaterBlocks.ARROW) || dx * dx + dz * dz < 36) continue;
+                        double dot = (dx * look.x + dz * look.z) / Math.sqrt(dx * dx + dz * dz);
+                        if (dot > -0.2) continue;                                      // only behind you
+                        int v = st.getValue(net.lal.backrooms.fisher_mill.WallDecalBlock.VARIANT);
+                        if (v > 1) continue;
+                        L.setBlock(m, st.setValue(net.lal.backrooms.fisher_mill.WallDecalBlock.VARIANT, 1 - v), 3);
+                        arrowsChanged++;
+                        any = true;
+                    }
+        return any;
+    }
+
+    /** How many arrows have been turned round since the game started (for the test). */
+    public static int arrowsChanged;
 }

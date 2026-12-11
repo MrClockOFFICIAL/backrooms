@@ -13,6 +13,7 @@ import net.lal.backrooms.BackroomsGenerator.Layout;
 import net.lal.backrooms.Level0Basement;
 import net.lal.backrooms.bacteria.BacteriaConfig;
 import net.lal.backrooms.level0.WaterBlocks;
+import net.lal.backrooms.level0.WaterDamage;
 import net.lal.backrooms.momo.config.MomoConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -97,6 +98,17 @@ public class WaterDamageClientTest implements FabricClientGameTest {
             double ax = P.origin.getX() + arrow[0] + 0.5, az = P.origin.getZ() + arrow[1] + 0.5;
             look(ctx, server, ax + out.getStepX() * 3, B + 1, az + out.getStepZ() * 3, new Vec3(ax, B + 2.5, az));
             snap(ctx, sp, "water_arrow");
+            // the arrows change behind your back: face each way in turn; with arrows within 24 blocks, one of them turns round
+            boolean turned = server.computeOnServer(s -> {
+                var pl = s.getPlayerList().getPlayers().get(0);
+                for (float yaw : new float[]{0, 90, 180, 270}) {
+                    pl.setYRot(yaw);
+                    if (WaterDamage.turnArrowBehind(s.overworld(), pl)) return true;
+                }
+                return false;
+            });
+            System.out.println("[water] an arrow turned behind the player: " + turned + " (" + WaterDamage.arrowsChanged + ")");
+            check(turned, "no arrow turned round behind the player");
             int[] prop = server.computeOnServer(s -> findBlock(s.overworld(), P, B + 1, null));
             if (prop != null) {
                 net.minecraft.core.Direction o2 = net.minecraft.core.Direction.from3DDataValue(prop[2]);

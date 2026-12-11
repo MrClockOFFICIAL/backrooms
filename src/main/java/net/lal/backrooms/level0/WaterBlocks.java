@@ -64,6 +64,20 @@ public final class WaterBlocks {
         protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier fx, boolean b) {
             entity.makeStuckInBlock(state, new Vec3(0.86, 1.0, 0.86));
         }
+
+        /** Fill a bottle from the floodwater: it's the same grey water as Level 1's puddles (and gives Hydrolitis the same way). */
+        @Override
+        protected net.minecraft.world.InteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
+                net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+            if (!stack.is(net.minecraft.world.item.Items.GLASS_BOTTLE)) return net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND;
+            if (!level.isClientSide()) {
+                player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(stack, player,
+                        new net.minecraft.world.item.ItemStack(net.lal.backrooms.level1.Level1Items.PUDDLE_WATER)));
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.BOTTLE_FILL, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 0.7f);
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Cold, and it smells of wet plaster. You probably shouldn't."));
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
     }
 
     public static final Block FILM = register("water_film", Film::new, indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().noCollision());
