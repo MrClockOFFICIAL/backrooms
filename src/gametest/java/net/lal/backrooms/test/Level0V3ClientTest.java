@@ -90,6 +90,29 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, mid);
                 snap(ctx, sp, "v3_zone_" + e.getKey());
             }
+            // a photo of each new floor: the first 7x7 patch of it on the main floors (the section and its neighbour)
+            net.minecraft.world.level.block.Block[] floorsToFind = {net.lal.backrooms.BackroomsMod.LEVEL0_FLOOR_WOOD, net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_MUSTARD,
+                    net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_PALE, net.lal.backrooms.level0.HomeBlocks.RED_CARPET};
+            for (var fb : floorsToFind) {
+                BlockPos at = server.computeOnServer(s -> {
+                    var lv = s.overworld();
+                    for (Layout Lx : new Layout[]{main, east})
+                        for (int x = 12; x < BackroomsGenerator.SIZE - 12; x += 2)
+                            for (int z = 12; z < BackroomsGenerator.SIZE - 12; z += 2) {
+                                BlockPos q = Lx.origin.offset(x, 0, z);
+                                boolean ok = true;
+                                for (int dx = -3; dx <= 3 && ok; dx++) for (int dz = -3; dz <= 3 && ok; dz++) {
+                                    var st = lv.getBlockState(q.offset(dx, 0, dz));
+                                    ok = st.is(fb) && lv.getBlockState(q.offset(dx, 1, dz)).isAir() && lv.getBlockState(q.offset(dx, 3, dz)).isAir();
+                                }
+                                if (ok) return q;
+                            }
+                    return null;
+                });
+                if (at == null) { System.out.println("[level0v3] no 7x7 patch of " + fb.getDescriptionId() + " in the two sections"); continue; }
+                look(ctx, server, at.getX() + 0.5, at.getY() + 1, at.getZ() - 2.5, new Vec3(at.getX() + 0.5, at.getY() + 0.2, at.getZ() + 3.5));
+                snap(ctx, sp, "v3_floor_" + fb.getDescriptionId().replace("block.backrooms.", "").replace("home_", ""));
+            }
         }
         Level0Basement.never = false;
     }
@@ -180,7 +203,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
         var b = st.getBlock();
         return b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_SLAB || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_STAIRS
                 || b == net.lal.backrooms.BackroomsMod.FISHER_MILL_CONCRETE || b == net.lal.backrooms.BackroomsMod.POTHOLES_ASPHALT
-                || b == net.lal.backrooms.BackroomsMod.POTHOLES_ASPHALT_LINE || b == net.lal.backrooms.level0.HomeBlocks.RED_CARPET || b == net.lal.backrooms.BackroomsMod.PITFALL_WALL;
+                || b == net.lal.backrooms.BackroomsMod.POTHOLES_ASPHALT_LINE || b == net.lal.backrooms.level0.HomeBlocks.RED_CARPET || b == net.lal.backrooms.BackroomsMod.LEVEL0_FLOOR_WOOD || b == net.lal.backrooms.BackroomsMod.LEVEL0_FLOOR_WOOD_SLAB || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_MUSTARD || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_MUSTARD_SLAB || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_PALE || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_PALE_SLAB || b == net.lal.backrooms.BackroomsMod.PITFALL_WALL;
     }
 
     /** The height you stand at in a column (the top of the highest thing under a clear 2 blocks), or NaN. */

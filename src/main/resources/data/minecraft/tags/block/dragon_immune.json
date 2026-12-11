@@ -279,6 +279,12 @@
   "backrooms:level0_wallpaper_diamond_arch_top",
   "backrooms:level0_wallpaper_leaf_arch_top",
   "backrooms:level0_wallpaper_gilt_arch_top",
-  "backrooms:level0_wallpaper_silver_arch_top"
+  "backrooms:level0_wallpaper_silver_arch_top",
+  "backrooms:level0_floor_wood",
+  "backrooms:level0_floor_wood_slab",
+  "backrooms:level0_carpet_mustard",
+  "backrooms:level0_carpet_mustard_slab",
+  "backrooms:level0_carpet_pale",
+  "backrooms:level0_carpet_pale_slab"
  ]
 }

@@ -1386,5 +1386,11 @@
  "block.backrooms.level0_wallpaper_silver_arch_corner": "Backrooms Level 0 Wallpaper (Silver Damask) Arch Corner",
  "block.backrooms.level0_wallpaper_silver_arch_base": "Backrooms Level 0 Wallpaper (Silver Damask) Large Arch Base",
  "block.backrooms.level0_wallpaper_silver_arch_haunch": "Backrooms Level 0 Wallpaper (Silver Damask) Large Arch Haunch",
- "block.backrooms.level0_wallpaper_silver_arch_top": "Backrooms Level 0 Wallpaper (Silver Damask) Large Arch Top"
+ "block.backrooms.level0_wallpaper_silver_arch_top": "Backrooms Level 0 Wallpaper (Silver Damask) Large Arch Top",
+ "block.backrooms.level0_floor_wood": "Backrooms Level 0 Wood Plank Floor",
+ "block.backrooms.level0_floor_wood_slab": "Backrooms Level 0 Wood Plank Floor Slab",
+ "block.backrooms.level0_carpet_mustard": "Backrooms Level 0 Mustard Carpet",
+ "block.backrooms.level0_carpet_mustard_slab": "Backrooms Level 0 Mustard Carpet Slab",
+ "block.backrooms.level0_carpet_pale": "Backrooms Level 0 Pale Carpet",
+ "block.backrooms.level0_carpet_pale_slab": "Backrooms Level 0 Pale Carpet Slab"
 }

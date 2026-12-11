@@ -220,6 +220,14 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block LEVEL0_CARPET_SLAB = register("level0_carpet_slab", SlabBlock::new,
             indestructible(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
 
+    /** Beta 1.2 floors (a block and a slab each): wood planks (Manor), mustard carpet (Waiting rooms), pale carpet (Pale halls). */
+    public static final Block LEVEL0_FLOOR_WOOD = register("level0_floor_wood", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block LEVEL0_FLOOR_WOOD_SLAB = register("level0_floor_wood_slab", SlabBlock::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block LEVEL0_CARPET_MUSTARD = register("level0_carpet_mustard", Block::new, indestructible(MapColor.GOLD, SoundType.WOOL));
+    public static final Block LEVEL0_CARPET_MUSTARD_SLAB = register("level0_carpet_mustard_slab", SlabBlock::new, indestructible(MapColor.GOLD, SoundType.WOOL));
+    public static final Block LEVEL0_CARPET_PALE = register("level0_carpet_pale", Block::new, indestructible(MapColor.TERRACOTTA_WHITE, SoundType.WOOL));
+    public static final Block LEVEL0_CARPET_PALE_SLAB = register("level0_carpet_pale_slab", SlabBlock::new, indestructible(MapColor.TERRACOTTA_WHITE, SoundType.WOOL));
+
     /** Backrooms Level 0 Ceiling Tile: a mineral-fibre drop-ceiling tile in its T-bar grid. */
     public static final Block LEVEL0_CEILING_TILE = register("level0_ceiling_tile", Block::new,
             indestructible(MapColor.TERRACOTTA_WHITE, SoundType.STONE));
@@ -445,12 +453,14 @@ public final class BackroomsMod implements ModInitializer {
             BIG_FORKLIFT, LEVEL0_CHAIR, LEVEL0_OFFICE_CHAIR, LEVEL0_FOLDING_TABLE, LEVEL0_OFFICE_DESK, LEVEL0_FILING_CABINET, LEVEL0_FLOOR_LAMP,
             LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL, WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH,
             WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
+            WALLPAPER_DIAMOND, WALLPAPER_LEAF, WALLPAPER_GILT, WALLPAPER_SILVER,
+            LEVEL0_FLOOR_WOOD, LEVEL0_FLOOR_WOOD_SLAB, LEVEL0_CARPET_MUSTARD, LEVEL0_CARPET_MUSTARD_SLAB, LEVEL0_CARPET_PALE, LEVEL0_CARPET_PALE_SLAB,
             BASEBOARDS.get(0), BASEBOARDS.get(1), BASEBOARDS.get(2), BASEBOARDS.get(3), BASEBOARDS.get(4), BASEBOARDS.get(5),
-            BASEBOARDS.get(6), BASEBOARDS.get(7), BASEBOARDS.get(8), BASEBOARDS.get(9),
+            BASEBOARDS.get(6), BASEBOARDS.get(7), BASEBOARDS.get(8), BASEBOARDS.get(9), BASEBOARDS.get(10), BASEBOARDS.get(11), BASEBOARDS.get(12), BASEBOARDS.get(13),
             CROWNS.get(0), CROWNS.get(1), CROWNS.get(2), CROWNS.get(3), CROWNS.get(4), CROWNS.get(5),
-            CROWNS.get(6), CROWNS.get(7), CROWNS.get(8), CROWNS.get(9),
+            CROWNS.get(6), CROWNS.get(7), CROWNS.get(8), CROWNS.get(9), CROWNS.get(10), CROWNS.get(11), CROWNS.get(12), CROWNS.get(13),
             DOOR_FRAMES.get(0), DOOR_FRAMES.get(1), DOOR_FRAMES.get(2), DOOR_FRAMES.get(3), DOOR_FRAMES.get(4), DOOR_FRAMES.get(5),
-            DOOR_FRAMES.get(6), DOOR_FRAMES.get(7), DOOR_FRAMES.get(8), DOOR_FRAMES.get(9),
+            DOOR_FRAMES.get(6), DOOR_FRAMES.get(7), DOOR_FRAMES.get(8), DOOR_FRAMES.get(9), DOOR_FRAMES.get(10), DOOR_FRAMES.get(11), DOOR_FRAMES.get(12), DOOR_FRAMES.get(13),
             SUPPLY_BOX, BASEMENT_FLOOR, BASEMENT_WALL, BASEMENT_WALL_STAINED, BASEMENT_CEILING, BASEMENT_PUDDLE,
             PITFALL_WALL, WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,

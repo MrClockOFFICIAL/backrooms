@@ -670,7 +670,8 @@ public final class BackroomsGenerator {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 
         BlockState[] floors = {carpet, BackroomsMod.FISHER_MILL_CONCRETE.defaultBlockState(), BackroomsMod.POTHOLES_ASPHALT.defaultBlockState(),
-                BackroomsMod.POTHOLES_ASPHALT_LINE.defaultBlockState(), net.lal.backrooms.level0.HomeBlocks.RED_CARPET.defaultBlockState()};
+                BackroomsMod.POTHOLES_ASPHALT_LINE.defaultBlockState(), net.lal.backrooms.level0.HomeBlocks.RED_CARPET.defaultBlockState(),
+                BackroomsMod.LEVEL0_FLOOR_WOOD.defaultBlockState(), BackroomsMod.LEVEL0_CARPET_MUSTARD.defaultBlockState(), BackroomsMod.LEVEL0_CARPET_PALE.defaultBlockState()};
         if (L.v3) placeColumnsV3(level, L, flags, p, air, papers, boards, crowns, floors, ceiling, lamp, flicker);
         else
         for (int x = 0; x < SIZE; x++)
@@ -751,7 +752,11 @@ public final class BackroomsGenerator {
     private static void placeColumnsV3(ServerLevel level, Layout L, int flags, BlockPos.MutableBlockPos p, BlockState air, BlockState[] papers, BlockState[] boards,
                                        BlockState[] crowns, BlockState[] floors, BlockState ceiling, BlockState lamp, BlockState flicker) {
         int ox = L.origin.getX(), oy = L.origin.getY(), oz = L.origin.getZ();
-        BlockState slab = BackroomsMod.LEVEL0_CARPET_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+        BlockState carpetSlab = BackroomsMod.LEVEL0_CARPET_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
+        BlockState[] slabs = {carpetSlab, carpetSlab, carpetSlab, carpetSlab, carpetSlab,                      // (the slab matching each floorMat)
+                BackroomsMod.LEVEL0_FLOOR_WOOD_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM),
+                BackroomsMod.LEVEL0_CARPET_MUSTARD_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM),
+                BackroomsMod.LEVEL0_CARPET_PALE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM)};
         int[][] base = new int[SIZE][SIZE], top = new int[SIZE][SIZE];           // absolute: the floor block, and the ceiling tile
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++) {
@@ -764,7 +769,7 @@ public final class BackroomsGenerator {
                 boolean odd = (L.rise[x][z] & 1) != 0 && a > 0;
                 if (odd) {                                                    // a half step: a slab on a full block
                     set(level, p.set(ox + x, b - 1, oz + z), floors[L.floorMat[x][z]], flags);
-                    set(level, p.set(ox + x, b, oz + z), slab, flags);
+                    set(level, p.set(ox + x, b, oz + z), slabs[L.floorMat[x][z]], flags);
                 } else set(level, p.set(ox + x, b, oz + z), L.noFloor[x][z] ? air : floors[L.floorMat[x][z]], flags);
                 for (int dy = 1; dy <= c; dy++)
                     set(level, p.set(ox + x, b + dy, oz + z), dy <= a ? air : (dy == 1 ? boards : dy == c ? crowns : papers)[L.paperAt(x, z)], flags);

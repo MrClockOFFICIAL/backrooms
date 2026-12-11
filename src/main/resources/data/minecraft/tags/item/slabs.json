@@ -4,6 +4,9 @@
   "backrooms:level0_carpet_slab",
   "backrooms:pool_tile_slab",
   "backrooms:dark_pool_tile_slab",
-  "backrooms:dream_wood_slab"
+  "backrooms:dream_wood_slab",
+  "backrooms:level0_floor_wood_slab",
+  "backrooms:level0_carpet_mustard_slab",
+  "backrooms:level0_carpet_pale_slab"
  ]
 }

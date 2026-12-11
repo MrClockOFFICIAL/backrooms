@@ -96,8 +96,10 @@ public final class L0Modules {
             case FURNISHED -> L0Home.fill(c, z);
             default -> unusual(c, z);
         }
-        if (c.L.v3 && z.fin == 5 && z.kind != Kind.FURNISHED)                       // red rooms: red carpet
-            for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q) && c.L.floorMat[x][q] == 0) c.L.floorMat[x][q] = 4;
+        if (c.L.v3 && z.kind != Kind.FURNISHED) {                                   // the finish's floor [DEFAULT]: red carpet, wood (manor), pale carpet (pale halls), mustard carpet (waiting rooms)
+            int mat = switch (z.fin) { case 5 -> 4; case 3 -> 5; case 4 -> 6; case 1 -> 7; default -> 0; };
+            if (mat != 0) for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q) && c.L.floorMat[x][q] == 0) c.L.floorMat[x][q] = mat;
+        }
     }
 
     // ------------------------------------------------------------------ offices
