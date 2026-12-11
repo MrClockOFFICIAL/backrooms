@@ -6,6 +6,16 @@ carry spoilers (🔒).
 
 ## 0. Open from the 8 Dec bundle
 
+## Beta 1.2 (built 11 Dec, local, not pushed): what is left
+- [ ] ❓ Pick the Beta 1.2 name (README row says "The Level 0 Update" as a [DEFAULT]; the author asked for three suggestions first: "Under the Hum", "Where the Carpet Ends", "The Long Way Down").
+- [ ] All new sound (stage 7): studio room tone, fan hum, speaker events, feedback squeal, tapes through a desk, Water Damage drips/intercom, the Exit's wind, the Red Street hum. The sandbox cannot play audio.
+- [ ] Studio: split levels/steps, wall niches, the mirror's wrecked copy, the concrete stair up from a stage door (a stage door now teleports to Level 0), `/backrooms locate studio|exit` (and the pit), speakers turning to face you, "bottomless" on any lowest-floor pitfall.
+- [ ] The Lodger, Break Room events, perception events (chair moves, pillar straightens, Dead Lights go out), comfort settings, multiplayer pass, the Showroom catalogue, pathfinding tests, Water Damage papers (about ten).
+- [ ] Water Damage: arrow-change event, drips, Hydrolitis, bedrooms, rubble, empty coolers, rotten floor patch, soaked boxes.
+- [ ] Exit: the white flash, daylight/wind sound, thirst refill, a rate check over many sections, the "deeper" fake (Water Damage stage 4 / the Studio).
+- [ ] Red Street: red fog, a car that passes unseen, houses that move between loops.
+- [ ] Re-run the whole gametest suite and the Full Backrooms Generator 5x5 timing (about 75 s) before any push.
+
 - [ ] **Furnished rooms (built 11 Dec, not pushed; version not named):** hand-play them (seen only in test stills); warm tungsten ceiling lights (the video's look) were NOT done, the lights are the usual white panels; the video's bicycle was left out; rooms are sparse in places (large rooms hold a few pieces); the piano makes no sound (❓ author did not choose "plays notes"); the mint frame is frame-only. ❓ Rebuild of explored sections is not done (CLAUDE.md §1/§7). ❓ README versions row and `mod_version` once the author names the version.
 
 - [x] 🔒 Clock Guy redesign done 9 Dec (see CHANGELOG); not seen walking in real play.
