@@ -91,8 +91,8 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 snap(ctx, sp, "v3_zone_" + e.getKey());
             }
             // the new unusual kinds, forced so they turn up: a section each, photographed from inside
-            String[] unusualNames = {"pit_grid", "long_hall", "thresholds", "dead_lights", "break_room", "lone_chair", "living_corner", "low_rooms", "exhibit_corridor", "leaning_pillars"};
-            for (int kind0 = 6; kind0 <= 15; kind0++) {
+            String[] unusualNames = {"pit_grid", "long_hall", "thresholds", "dead_lights", "break_room", "lone_chair", "living_corner", "low_rooms", "exhibit_corridor", "leaning_pillars", "chamfered_passages"};
+            for (int kind0 = 6; kind0 <= 16; kind0++) {
                 final int kind = kind0;
                 String vname = unusualNames[kind - 6];
                 net.lal.backrooms.level0.L0Modules.forceUnusual = kind;
@@ -111,6 +111,16 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 Vec3 mid = new Vec3(got.origin.getX() + (zz[0] + zz[2]) / 2.0, got.origin.getY() + 1.5, got.origin.getZ() + (zz[1] + zz[3]) / 2.0);
                 System.out.println("[level0v3] " + vname + " zone " + (zz[2] - zz[0] + 1) + " x " + (zz[3] - zz[1] + 1));
                 if (stand != null) { look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, mid); snap(ctx, sp, "v3_" + vname); }
+                if (stand != null && vname.equals("chamfered_passages")) {         // and close up, along the passage toward a chamfered frame
+                    for (int[] a : got.arches) if (a[3] == net.lal.backrooms.ArchBlock.Shape.CHAMFER.ordinal()) {
+                        boolean alongX = a[4] == net.minecraft.core.Direction.SOUTH.ordinal() || a[4] == net.minecraft.core.Direction.NORTH.ordinal();
+                        double fx = got.origin.getX() + a[0] + 0.5, fz = got.origin.getZ() + a[2] + 0.5;
+                        double sx = alongX ? fx - 5 : fx + (a[4] == net.minecraft.core.Direction.EAST.ordinal() ? 0.5 : -0.5), sz = alongX ? fz + (a[4] == net.minecraft.core.Direction.SOUTH.ordinal() ? 0.5 : -0.5) : fz - 5;
+                        look(ctx, server, sx, stand.getY(), sz, new Vec3(fx, got.origin.getY() + 4.2, fz));
+                        snap(ctx, sp, "v3_chamfer_frame");
+                        break;
+                    }
+                }
             }
             // the new furnished kinds, forced: a section each, photographed from inside
             for (String vname : new String[]{"waiting_room", "manor_suite", "study", "lounge"}) {

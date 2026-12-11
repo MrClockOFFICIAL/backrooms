@@ -36,7 +36,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class ArchBlock extends HorizontalDirectionalBlock {
     public enum Shape {
-        ROUND(8, 8, 0), CORNER(16, 16, 0), BASE(32, 32, 0), HAUNCH(32, 32, 16), TOP(32, 16, 16);
+        ROUND(8, 8, 0), CORNER(16, 16, 0), BASE(32, 32, 0), HAUNCH(32, 32, 16), TOP(32, 16, 16), CHAMFER(-1, 0, 0);
 
         /** Radius of the curve, and where its centre sits relative to this block's left-bottom corner (pixels). */
         final int radius, cx, lift;
@@ -56,6 +56,7 @@ public class ArchBlock extends HorizontalDirectionalBlock {
          * curve in the x-y plane. The centre of the circle is at (cx, -lift).
          */
         public boolean solid(int x, int y) {
+            if (radius < 0) return y >= x;                       // the chamfer: a straight 45 degree cut
             double u = x + 0.5 - cx, v = y + 0.5 + lift;
             return u * u + v * v >= (double) radius * radius;
         }

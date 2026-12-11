@@ -11,7 +11,7 @@ import json
 
 R = "src/main/resources/assets/backrooms/"
 D = "src/main/resources/data/minecraft/tags/block/"
-SHAPES = [("ROUND", 8, 8, 0), ("CORNER", 16, 16, 0), ("BASE", 32, 32, 0), ("HAUNCH", 32, 32, 16), ("TOP", 32, 16, 16)]
+SHAPES = [("ROUND", 8, 8, 0), ("CORNER", 16, 16, 0), ("BASE", 32, 32, 0), ("HAUNCH", 32, 32, 16), ("TOP", 32, 16, 16), ("CHAMFER", -1, 0, 0)]
 MATERIALS = [("level0_wallpaper", "level0_wallpaper"), ("level0_wallpaper_dots", "level0_wallpaper_dots"),
              ("level0_wallpaper_floral", "level0_wallpaper_floral"), ("level0_wallpaper_floral_stripe", "level0_wallpaper_floral_stripe"),
              ("level0_wallpaper_grasscloth", "level0_wallpaper_grasscloth"), ("level0_wallpaper_damask", "level0_wallpaper_damask"),
@@ -20,11 +20,13 @@ MATERIALS = [("level0_wallpaper", "level0_wallpaper"), ("level0_wallpaper_dots",
              ("level0_wallpaper_diamond", "level0_wallpaper_diamond"), ("level0_wallpaper_leaf", "level0_wallpaper_leaf"),
              ("level0_wallpaper_gilt", "level0_wallpaper_gilt"), ("level0_wallpaper_silver", "level0_wallpaper_silver"),
              ("pool_tile", "pool_tile"), ("dark_pool_tile", "dark_pool_tile")]
-NAMES = {"ROUND": "Round Arch", "CORNER": "Arch Corner", "BASE": "Large Arch Base", "HAUNCH": "Large Arch Haunch", "TOP": "Large Arch Top"}
+NAMES = {"ROUND": "Round Arch", "CORNER": "Arch Corner", "BASE": "Large Arch Base", "HAUNCH": "Large Arch Haunch", "TOP": "Large Arch Top", "CHAMFER": "Chamfer"}
 
 
 def solid(shape, x, y, grow=0.0):
     _, r, cx, lift = shape
+    if r < 0:                                    # the chamfer: a straight 45 degree cut, solid above the diagonal
+        return y + 0.5 >= x + 0.5 + grow
     u, v = x + 0.5 - cx, y + 0.5 + lift
     return u * u + v * v >= (r + grow) * (r + grow)
 
@@ -56,6 +58,11 @@ def facets(shape, thick=1.8):
     of the arch. Behind them, the stepped boxes are cut back a little so no step pokes through."""
     import math
     _, r, cx, lift = shape
+    if r < 0:                                    # one slab along the diagonal, thickness toward the solid (upper left)
+        f = {"texture": "#all"}
+        return [{"from": [8 - 10.4, 8, 0], "to": [8 + 10.4, 8 + thick, 16],
+                 "rotation": {"axis": "z", "angle": 45, "origin": [8, 8, 8]},
+                 "faces": {"north": dict(f, cullface="north"), "south": dict(f, cullface="south"), "up": f, "down": f}}]
     cy = -lift
     pts = []
     n = 160

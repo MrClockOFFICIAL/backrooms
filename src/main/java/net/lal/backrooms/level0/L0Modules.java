@@ -311,7 +311,8 @@ public final class L0Modules {
         int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet,
                 v3 ? cfg.pitGrid : 0, v3 && Math.max(z.w(), z.d()) >= 50 ? cfg.longHall : 0,
                 v3 ? cfg.thresholds : 0, v3 ? cfg.deadLights : 0, v3 ? cfg.breakRoom : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.loneChair : 0,
-                v3 ? cfg.livingCorner : 0, v3 ? cfg.lowRooms : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.exhibit : 0, v3 && Math.min(z.w(), z.d()) >= 30 ? cfg.leaning : 0});
+                v3 ? cfg.livingCorner : 0, v3 ? cfg.lowRooms : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.exhibit : 0, v3 && Math.min(z.w(), z.d()) >= 30 ? cfg.leaning : 0,
+                v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.chamfered : 0});
         if (forceUnusual == 6 && v3 || forceUnusual == 7 && v3 && Math.max(z.w(), z.d()) >= 50 || forceUnusual >= 8 && v3) pick = forceUnusual;
         switch (pick) {
             case 6 -> { pitGrid(c, z); return; }
@@ -324,6 +325,7 @@ public final class L0Modules {
             case 13 -> { lowRooms(c, z); return; }
             case 14 -> { exhibit(c, z); return; }
             case 15 -> { leaning(c, z); return; }
+            case 16 -> { chamfered(c, z); return; }
             default -> { }
         }
         switch (pick) {
@@ -524,6 +526,43 @@ public final class L0Modules {
                     c.L.extras.add(new int[]{x, y, q, K_BLOCK, 2, B_LEAN, (paper == 0 ? 0 : 1) * 81 + (dx + 4) * 9 + (dz + 4)});
                 }
             }
+    }
+
+    /**
+     * The Chamfered Passages (ref 44): pale striped wallpaper, a 2-wide passage that bends a block at a time, with a
+     * frame every few blocks whose top corners are cut at 45 degrees (the octagonal opening). [DEFAULT: simplified, no curved walls.]
+     */
+    private static void chamfered(Ctx c, Zone z) {
+        z.variant = "chamfered_passages";
+        int h = Math.max(5, c.h(z, 5));
+        z.height = h;
+        z.paper = 7;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = 7;
+        boolean alongX = z.w() >= z.d();
+        int len = alongX ? z.w() : z.d(), lo = alongX ? z.z0 : z.x0, hi = alongX ? z.z1 : z.x1;
+        int[] cen = new int[len + 1];
+        int cur = (lo + hi) / 2;
+        for (int s = 0; s <= len; s++) {
+            if (s % 9 == 8 && c.r.nextBoolean()) cur = Math.max(lo + 2, Math.min(hi - 3, cur + (c.r.nextBoolean() ? 1 : -1)));
+            cen[s] = cur;
+        }
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) {
+            if (!c.mine(z, x, q)) continue;
+            int s = alongX ? x - z.x0 : q - z.z0, across = alongX ? q : x;
+            int pv = cen[s - (s > 0 ? 1 : 0)];
+            boolean inside = s > 0 && s < len && (across == cen[s] || across == cen[s] + 1 || across == pv || across == pv + 1);
+            if (inside) { c.open(x, q, h); if (s % 7 == 3) c.light(x, q, 1); } else c.wall(x, q, h);
+        }
+        for (int s = 4; s < len - 3; s += 5) {                               // a frame: wall above, chamfered corners either side
+            if (cen[s - 1] != cen[s] || cen[s + 1] != cen[s]) continue;
+            for (int k = 0; k < 2; k++) {
+                int x = alongX ? z.x0 + s : cen[s] + k, q = alongX ? cen[s] + k : z.z0 + s;
+                if (!c.mine(z, x, q) || c.L.airTop[x][q] < 5) continue;
+                c.extra(x, 5, q, K_WALL, 0);
+                Direction toward = alongX ? (k == 0 ? Direction.SOUTH : Direction.NORTH) : (k == 0 ? Direction.EAST : Direction.WEST);
+                c.L.arches.add(new int[]{x, 4, q, ArchBlock.Shape.CHAMFER.ordinal(), toward.ordinal()});
+            }
+        }
     }
 
     /** Storage and maintenance: small concrete rooms, shelving, boxes, dim and flickering. */

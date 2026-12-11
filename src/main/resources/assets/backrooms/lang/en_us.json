@@ -1403,5 +1403,21 @@
  "block.backrooms.home_wardrobe": "Wardrobe",
  "block.backrooms.home_wall_tv": "Wall TV",
  "block.backrooms.level0_metal_ladder": "Metal Ladder",
- "block.backrooms.level0_leaning_pillar": "Leaning Pillar"
+ "block.backrooms.level0_leaning_pillar": "Leaning Pillar",
+ "block.backrooms.level0_wallpaper_arch_chamfer": "Backrooms Level 0 Wallpaper Chamfer",
+ "block.backrooms.level0_wallpaper_dots_arch_chamfer": "Backrooms Level 0 Wallpaper (Dots) Chamfer",
+ "block.backrooms.level0_wallpaper_floral_arch_chamfer": "Backrooms Level 0 Wallpaper (Floral) Chamfer",
+ "block.backrooms.level0_wallpaper_floral_stripe_arch_chamfer": "Backrooms Level 0 Wallpaper (Floral Stripe) Chamfer",
+ "block.backrooms.level0_wallpaper_grasscloth_arch_chamfer": "Backrooms Level 0 Wallpaper (Grasscloth) Chamfer",
+ "block.backrooms.level0_wallpaper_damask_arch_chamfer": "Backrooms Level 0 Wallpaper (Damask) Chamfer",
+ "block.backrooms.level0_wallpaper_argyle_arch_chamfer": "Backrooms Level 0 Wallpaper (Argyle) Chamfer",
+ "block.backrooms.level0_wallpaper_pinstripe_arch_chamfer": "Backrooms Level 0 Wallpaper (Pinstripe) Chamfer",
+ "block.backrooms.level0_wallpaper_trellis_arch_chamfer": "Backrooms Level 0 Wallpaper (Trellis) Chamfer",
+ "block.backrooms.level0_wallpaper_stained_arch_chamfer": "Backrooms Level 0 Wallpaper (Stained) Chamfer",
+ "block.backrooms.level0_wallpaper_diamond_arch_chamfer": "Backrooms Level 0 Wallpaper (Diamond) Chamfer",
+ "block.backrooms.level0_wallpaper_leaf_arch_chamfer": "Backrooms Level 0 Wallpaper (Leaf) Chamfer",
+ "block.backrooms.level0_wallpaper_gilt_arch_chamfer": "Backrooms Level 0 Wallpaper (Gilt Damask) Chamfer",
+ "block.backrooms.level0_wallpaper_silver_arch_chamfer": "Backrooms Level 0 Wallpaper (Silver Damask) Chamfer",
+ "block.backrooms.pool_tile_arch_chamfer": "Poolrooms Tile Chamfer",
+ "block.backrooms.dark_pool_tile_arch_chamfer": "Dark Poolrooms Tile Chamfer"
 }
