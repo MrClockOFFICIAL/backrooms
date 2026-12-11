@@ -33,6 +33,9 @@ public final class L0Config {
     /** Beta 1.2 unusual spaces (V3 only): the pit grid and the long hall. */
     public double pitGrid = 10, longHall = 4;
     /** Beta 1.2 unique areas built so far (V3 only), relative weights [DEFAULT]: thresholds, dead lights, break room, lone chair, living corner, low rooms, exhibit corridor. */
+    /** Beta 1.2 crawlspaces (V3 only) [DEFAULT]: the chance a section has one, and how many ladders it joins. */
+    public double crawl = 0.35;
+    public int crawlHatches = 3;
     public double thresholds = 3, deadLights = 3, breakRoom = 2, loneChair = 3, livingCorner = 3, lowRooms = 2, exhibit = 2;
     public double storage = 30, furniturePile = 15, sunkenHoles = 15, colonnade = 15, laboratory = 15, garageStreet = 7;
     /** How much a kind is held back next to a zone of the same kind (1 = not at all, 0 = never side by side). */

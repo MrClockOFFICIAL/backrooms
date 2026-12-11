@@ -152,6 +152,8 @@ public final class BackroomsGenerator {
         /** The new generator's (Beta 1.0): no floor here (an atrium's void, a stairwell's hole, a hole in the floor); no ceiling (open to the floor above); what the floor's made of (0 carpet, 1 concrete, 2 road, 3 road line). */
         public final boolean[][] noFloor = new boolean[SIZE][SIZE], noCeil = new boolean[SIZE][SIZE];
         public final boolean[][] hang = new boolean[SIZE][SIZE];   // V3: a hanging tube light in the top air cell
+        /** V3 crawlspace hatches {x, z, direction to the wall} (set when the section is placed). */
+        public final java.util.List<int[]> crawl = new java.util.ArrayList<>();
         public final byte[][] hangTilt = new byte[SIZE][SIZE];     // its tilt (HangingTubeBlock.TILT)
         public final byte[][] lightStyle = new byte[SIZE][SIZE];   // V3: the look of the panel in each column (LightPanelBlock.STYLE)
         public final int[][] floorMat = new int[SIZE][SIZE];
@@ -748,7 +750,91 @@ public final class BackroomsGenerator {
         frameDoorways(level, L, flags);
         placeOutlets(level, L, flags);
         placeProps(level, L, flags);
+        if (L.v3) placeCrawl(level, L, flags);
         if (forceOddDoor || new java.util.Random(L.origin.asLong() ^ System.nanoTime()).nextInt(ODD_DOOR_RARITY) == 0) placeOddDoor(level, L, flags);
+    }
+
+    /** Test hook: every V3 section gets a crawlspace. */
+    public static volatile boolean forceCrawl;
+    /** The crawlspace's floor, this many blocks above the section's main floor: above every ceiling the section can have. */
+    public static final int CRAWL_Y = 17;
+
+    /**
+     * Beta 1.2 crawlspace (V3 only, [DEFAULT] about 1 section in 3): ladders against walls rising through a hole in the ceiling to a dark
+     * two-high tunnel of planks above the ceilings, which joins the section's hatches (the ladders climb both ways). Not built yet: loose
+     * tiles to look and drop through, muffled sound, ceiling clutter, the Showroom or upper-floor exits, and keeping Momo out.
+     */
+    private static void placeCrawl(ServerLevel level, Layout L, int flags) {
+        java.util.Random r = new java.util.Random(L.origin.asLong() * 31 + 7);
+        L0Config cfg = L0Config.get();
+        if (!forceCrawl && r.nextDouble() >= cfg.crawl) return;
+        java.util.Set<Long> taken = new java.util.HashSet<>();
+        for (int[] e : L.extras) taken.add((long) e[0] * 1000 + e[2]);
+        for (int[] a : L.arches) taken.add((long) a[0] * 1000 + a[2]);
+        java.util.List<int[]> hatches = new java.util.ArrayList<>();       // {x, z, dir to the wall}
+        for (int t = 0; t < 4000 && hatches.size() < cfg.crawlHatches; t++) {
+            int x = 6 + r.nextInt(SIZE - 12), z = 6 + r.nextInt(SIZE - 12);
+            boolean far = true;
+            for (int[] h : hatches) far &= Math.abs(h[0] - x) + Math.abs(h[1] - z) >= 30;
+            if (!far || L.airTop[x][z] < 3 || L.ceil[x][z] < 3 || (L.rise[x][z] & 1) != 0 || L.pit[x][z] || L.noFloor[x][z] || L.light[x][z] != 0 || L.hang[x][z]) continue;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                int bx = x + d.getStepX(), bz = z + d.getStepZ(), fx = x - d.getStepX(), fz = z - d.getStepZ();
+                if (L.airTop[bx][bz] != 0 || L.airTop[fx][fz] < 3 || L.rise[fx][fz] != L.rise[x][z] || L.pit[fx][fz]) continue;
+                if (taken.contains((long) x * 1000 + z) || taken.contains((long) fx * 1000 + fz)) continue;
+                if (L.light[fx][fz] != 0 || L.noFloor[fx][fz]) continue;
+                boolean clearSides = true;
+                for (Direction e : Direction.Plane.HORIZONTAL) if (e.getAxis() != d.getAxis()) clearSides &= !taken.contains((long) (x + e.getStepX()) * 1000 + (z + e.getStepZ()));
+                if (!clearSides) continue;
+                hatches.add(new int[]{x, z, d.ordinal()});
+                break;
+            }
+        }
+        if (hatches.size() < 2) return;
+        L.crawl.addAll(hatches);
+        int oy = L.origin.getY(), ox = L.origin.getX(), oz = L.origin.getZ(), y0 = oy + CRAWL_Y;
+        BlockState plank = net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS.defaultBlockState(), roof = net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState();
+        BlockState air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        java.util.Set<Long> tunnel = new java.util.HashSet<>(), shafts = new java.util.HashSet<>();
+        java.util.List<int[]> mouths = new java.util.ArrayList<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int[] h : hatches) {
+            Direction d = Direction.values()[h[2]];
+            int x = h[0], z = h[1], base = oy + L.fy(x, z);
+            // the ladder, from the floor to the tunnel, with the shaft's back and sides walled above the ceiling
+            for (int y = base + 1; y <= y0 + 2; y++)                        // the walls first (a ladder with nothing behind it pops off)
+                for (Direction w : Direction.Plane.HORIZONTAL) {
+                    if (w == d.getOpposite() || y <= base + L.ceil[x][z]) continue;               // (only above the ceiling: the room's own sides are open)
+                    if (level.getBlockState(p.set(ox + x + w.getStepX(), y, oz + z + w.getStepZ())).isAir()) set(level, p.set(ox + x + w.getStepX(), y, oz + z + w.getStepZ()), plank, flags);
+                }
+            for (int y = base + 1; y <= y0 + 2; y++)
+                set(level, p.set(ox + x, y, oz + z), net.minecraft.world.level.block.Blocks.LADDER.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.LadderBlock.FACING, d.getOpposite()), flags);
+            set(level, p.set(ox + x, y0 + 3, oz + z), roof, flags);
+            shafts.add((long) x * 1000 + z);
+            mouths.add(new int[]{x - d.getStepX(), z - d.getStepZ()});
+        }
+        for (int i = 0; i + 1 < mouths.size(); i++) {                    // join each mouth to the next: along x, then along z
+            int cx = mouths.get(i)[0], cz = mouths.get(i)[1], tx = mouths.get(i + 1)[0], tz = mouths.get(i + 1)[1];
+            tunnel.add((long) cx * 1000 + cz);
+            while (cx != tx) { cx += Integer.signum(tx - cx); tunnel.add((long) cx * 1000 + cz); }
+            while (cz != tz) { cz += Integer.signum(tz - cz); tunnel.add((long) cx * 1000 + cz); }
+        }
+        for (int[] m : mouths) tunnel.add((long) m[0] * 1000 + m[1]);
+        for (long key : tunnel) {
+            int x = (int) (key / 1000), z = (int) (key % 1000);
+            if (shafts.contains(key)) continue;                           // (another hatch's ladder: leave it standing)
+            set(level, p.set(ox + x, y0, oz + z), plank, flags);
+            set(level, p.set(ox + x, y0 + 1, oz + z), air, flags);
+            set(level, p.set(ox + x, y0 + 2, oz + z), air, flags);
+            set(level, p.set(ox + x, y0 + 3, oz + z), roof, flags);
+        }
+        for (long key : tunnel)
+            for (Direction w : Direction.Plane.HORIZONTAL) {
+                int x = (int) (key / 1000) + w.getStepX(), z = (int) (key % 1000) + w.getStepZ();
+                long nk = (long) x * 1000 + z;
+                if (tunnel.contains(nk) || shafts.contains(nk)) continue;
+                for (int y = y0; y <= y0 + 3; y++) if (level.getBlockState(p.set(ox + x, y, oz + z)).isAir()) set(level, p.set(ox + x, y, oz + z), plank, flags);
+            }
     }
 
     /** V3's floors, walls and ceilings: every column stands on its own floor height (half-block steps: a slab on a block), and the walls and soffits are built to match. */

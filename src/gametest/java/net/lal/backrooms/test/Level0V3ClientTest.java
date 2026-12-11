@@ -131,6 +131,45 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 System.out.println("[level0v3] " + vname + " zone " + (zz[2] - zz[0] + 1) + " x " + (zz[3] - zz[1] + 1));
                 if (stand != null) { look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, mid); snap(ctx, sp, "v3_" + vname); }
             }
+            // a crawlspace, forced: the ladder in the room, and inside the tunnel above
+            {
+                BackroomsGenerator.forceCrawl = true;
+                Layout got = null;
+                for (int t = 0; t < 6 && got == null; t++) {
+                    final int tt = t;
+                    Layout Lx = server.computeOnServer(s -> BackroomsGenerator.generateFloor(s.overworld(), 120 + tt, 55, 0, base, null, RandomSource.create(500 + tt)));
+                    if (Lx != null && Lx.crawl.size() >= 2) got = Lx;
+                }
+                BackroomsGenerator.forceCrawl = false;
+                if (got == null) throw new AssertionError("no crawlspace was built in 6 forced sections");
+                final Layout g = got;
+                int[] h0 = g.crawl.get(0), h1 = g.crawl.get(1);
+                // every ladder is continuous from its floor to the tunnel, and the tunnel's floor is planks with two clear blocks above
+                for (int[] h : g.crawl) {
+                    boolean ok = server.computeOnServer(s -> {
+                        var lv = s.overworld();
+                        int b = g.origin.getY() + g.fy(h[0], h[1]);
+                        for (int y = b + 1; y <= g.origin.getY() + BackroomsGenerator.CRAWL_Y + 2; y++)
+                            if (!lv.getBlockState(new BlockPos(g.origin.getX() + h[0], y, g.origin.getZ() + h[1])).is(net.minecraft.world.level.block.Blocks.LADDER)) {
+                                System.out.println("[level0v3] ladder gap at dy " + (y - b) + " (ceil " + g.ceil[h[0]][h[1]] + ", airTop " + g.airTop[h[0]][h[1]] + "): " + lv.getBlockState(new BlockPos(g.origin.getX() + h[0], y, g.origin.getZ() + h[1])));
+                                return false;
+                            }
+                        net.minecraft.core.Direction d = net.minecraft.core.Direction.values()[h[2]];
+                        BlockPos f = new BlockPos(g.origin.getX() + h[0] - d.getStepX(), g.origin.getY() + BackroomsGenerator.CRAWL_Y, g.origin.getZ() + h[1] - d.getStepZ());
+                        return lv.getBlockState(f).isSolid() && lv.getBlockState(f.above()).isAir() && lv.getBlockState(f.above(2)).isAir();
+                    });
+                    if (!ok) throw new AssertionError("crawlspace ladder at " + h[0] + "," + h[1] + " is broken");
+                }
+                System.out.println("[level0v3] crawlspace: " + g.crawl.size() + " hatches, ladders and tunnel mouths checked");
+                net.minecraft.core.Direction d0 = net.minecraft.core.Direction.values()[h0[2]];
+                BlockPos mouth = g.origin.offset(h0[0] - d0.getStepX(), BackroomsGenerator.CRAWL_Y + 1, h0[1] - d0.getStepZ());
+                BlockPos room = g.origin.offset(h0[0] - d0.getStepX() * 3, g.fy(h0[0], h0[1]) + 1, h0[1] - d0.getStepZ() * 3);
+                look(ctx, server, room.getX() + 0.5, room.getY(), room.getZ() + 0.5, new Vec3(g.origin.getX() + h0[0] + 0.5, room.getY() + 2.5, g.origin.getZ() + h0[1] + 0.5));
+                snap(ctx, sp, "v3_crawl_ladder");
+                int[] m1 = g.crawl.get(1);
+                look(ctx, server, mouth.getX() + 0.5, mouth.getY(), mouth.getZ() + 0.5, new Vec3(g.origin.getX() + m1[0] + 0.5, mouth.getY() + 1, g.origin.getZ() + m1[1] + 0.5));
+                snap(ctx, sp, "v3_crawl_tunnel");
+            }
             // a photo of a hanging tube
             {
                 BlockPos at = server.computeOnServer(s -> {
