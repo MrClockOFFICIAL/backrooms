@@ -83,7 +83,7 @@ public final class WaterDamage {
         BlockState air = Blocks.AIR.defaultBlockState(), water = Blocks.WATER.defaultBlockState();
         BlockState plain = BackroomsMod.LEVEL0_WALLPAPER.defaultBlockState(), carpet = BackroomsMod.LEVEL0_CARPET.defaultBlockState();
         BlockState tile = BackroomsMod.LEVEL0_CEILING_TILE.defaultBlockState(), under = BackroomsMod.BASEMENT_CEILING.defaultBlockState();
-        int lights = 0, boxes = 0, deepest = 1;
+        int lights = 0, boxes = 0, deepest = 1, sheets = 0;
         for (int x = 0; x < S; x++)
             for (int z = 0; z < S; z++) {
                 int a = P.airTop[x][z];
@@ -139,6 +139,11 @@ public final class WaterDamage {
                     set(level, p.set(ox + x, B + H + 1, oz + z), BackroomsMod.LEVEL0_LIGHT.defaultBlockState()
                             .setValue(net.lal.backrooms.LightPanelBlock.STYLE, 1), flags);
                     lights++;
+                }
+                // a loose sheet on the floor, now and then, in the open (the papers about the people who stayed) [DEFAULT rate]
+                if (st <= 3 && noise(seed + 4, x, z) < 0.0004f && level.getBlockState(p.set(ox + x, B + 1, oz + z)).isAir()) {
+                    set(level, p, WaterBlocks.PAPER.defaultBlockState(), flags);
+                    sheets++;
                 }
                 // a supply box against a wall, rarely (some would be soaked: not yet)
                 if (st <= 3 && noise(seed + 3, x, z) < 0.003f) {

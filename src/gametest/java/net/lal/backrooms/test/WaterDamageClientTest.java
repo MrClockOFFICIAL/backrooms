@@ -70,6 +70,21 @@ public class WaterDamageClientTest implements FabricClientGameTest {
                 look(ctx, server, P.origin.getX() + spot[0] + 0.5, B + 1, P.origin.getZ() + spot[1] + 0.5, at);
                 snap(ctx, sp, "water_" + names[st]);
             }
+            // the loose sheets: there are some on the floor, and one reads as a Water Damage paper
+            int sheets = server.computeOnServer(s -> {
+                int n = 0;
+                BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+                for (int x = 0; x < BackroomsGenerator.SIZE; x++)
+                    for (int z = 0; z < BackroomsGenerator.SIZE; z++)
+                        if (s.overworld().getBlockState(q.set(P.origin.getX() + x, B + 1, P.origin.getZ() + z)).is(WaterBlocks.PAPER)) n++;
+                return n;
+            });
+            System.out.println("[water] loose sheets on the floor: " + sheets);
+            check(sheets > 0, "no loose sheets on the floor");
+            java.util.List<net.minecraft.world.item.ItemStack> got = new java.util.ArrayList<>();
+            net.lal.backrooms.rdd.Lore.pick(net.lal.backrooms.rdd.Lore.WATER, net.minecraft.util.RandomSource.create(3), got);
+            check(!got.isEmpty(), "the Water Damage papers should give a paper");
+            System.out.println("[water] a Water Damage paper: " + got.get(0));
             // a painted arrow, from three blocks out, and a piece of the furniture left behind
             int[] arrow = server.computeOnServer(s -> findBlock(s.overworld(), P, B + 2, WaterBlocks.ARROW));
             check(arrow != null, "no painted arrows on the floor");

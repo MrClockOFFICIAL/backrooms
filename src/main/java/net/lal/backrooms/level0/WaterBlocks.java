@@ -72,6 +72,15 @@ public final class WaterBlocks {
     public static final Block ARROW = register("water_arrow", net.lal.backrooms.fisher_mill.WallDecalBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1, 3600000).sound(SoundType.STONE).noOcclusion().noCollision());
 
+    /** A loose sheet left on a floor down here: take it to read it (rdd/Lore place "water", tools/stories_water.py). Looks like the Clock Dimension's sheet. */
+    public static final Block PAPER = register("water_paper", p -> new net.lal.backrooms.dreamworld.DreamPaper(p) {
+        @Override
+        protected String place() {
+            return net.lal.backrooms.rdd.Lore.WATER;
+        }
+    }, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.WOOL).noCollision().instabreak().noOcclusion()
+            .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
+
     static {
         ALL.add(FILM);
         ALL.add(ARROW);

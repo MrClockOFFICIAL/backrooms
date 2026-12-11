@@ -346,6 +346,13 @@ lang["block.backrooms.water_arrow"] = "Painted Arrow"
 open(R + "lang/en_us.json", "w").write(json.dumps(lang, indent=1, ensure_ascii=False))
 BUILD["water_arrow"] = None
 
+# the loose sheets (the Clock Dimension's model and texture, a block of their own so they read the Water Damage papers)
+write(R + "blockstates/water_paper.json", {"variants": {"": {"model": "backrooms:block/clock_paper"}}})
+write(R + "items/water_paper.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/clock_paper"}})
+lang = json.load(open(R + "lang/en_us.json"))
+lang["block.backrooms.water_paper"] = "Loose Sheet"
+open(R + "lang/en_us.json", "w").write(json.dumps(lang, indent=1, ensure_ascii=False))
+
 for p in ("data/minecraft/tags/block/wither_immune.json", "data/minecraft/tags/block/dragon_immune.json"):
     path = "src/main/resources/" + p
     d = json.load(open(path))
