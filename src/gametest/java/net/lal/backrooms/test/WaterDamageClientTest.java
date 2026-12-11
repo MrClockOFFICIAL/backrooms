@@ -70,7 +70,37 @@ public class WaterDamageClientTest implements FabricClientGameTest {
                 look(ctx, server, P.origin.getX() + spot[0] + 0.5, B + 1, P.origin.getZ() + spot[1] + 0.5, at);
                 snap(ctx, sp, "water_" + names[st]);
             }
+            // a painted arrow, from three blocks out, and a piece of the furniture left behind
+            int[] arrow = server.computeOnServer(s -> findBlock(s.overworld(), P, B + 2, WaterBlocks.ARROW));
+            check(arrow != null, "no painted arrows on the floor");
+            net.minecraft.core.Direction out = net.minecraft.core.Direction.from3DDataValue(arrow[2]);
+            double ax = P.origin.getX() + arrow[0] + 0.5, az = P.origin.getZ() + arrow[1] + 0.5;
+            look(ctx, server, ax + out.getStepX() * 3, B + 1, az + out.getStepZ() * 3, new Vec3(ax, B + 2.5, az));
+            snap(ctx, sp, "water_arrow");
+            int[] prop = server.computeOnServer(s -> findBlock(s.overworld(), P, B + 1, null));
+            if (prop != null) {
+                net.minecraft.core.Direction o2 = net.minecraft.core.Direction.from3DDataValue(prop[2]);
+                double px = P.origin.getX() + prop[0] + 0.5, pz = P.origin.getZ() + prop[1] + 0.5;
+                look(ctx, server, px + o2.getStepX() * 3, B + 1, pz + o2.getStepZ() * 3, new Vec3(px, B + 1.3, pz));
+                snap(ctx, sp, "water_prop");
+            } else System.out.println("[water] no furniture found");
         }
+    }
+
+    /** {x, z, direction index} of the first of that block at that height whose neighbour (the way it faces) is open. */
+    private static int[] findBlock(ServerLevel lv, Layout P, int y, Block want) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = 3; x < BackroomsGenerator.SIZE - 3; x++)
+            for (int z = 3; z < BackroomsGenerator.SIZE - 3; z++) {
+                var st = lv.getBlockState(p.set(P.origin.getX() + x, y, P.origin.getZ() + z));
+                boolean match = want == null ? st.getBlock() instanceof net.lal.backrooms.level94.DecorBlock : st.is(want);
+                if (!match) continue;
+                var f = st.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING);
+                boolean clear = true;
+                for (int k = 1; k <= 3 && clear; k++) clear = P.airTop[x + f.getStepX() * k][z + f.getStepZ() * k] >= 3;
+                if (clear) return new int[]{x, z, f.get3DDataValue()};
+            }
+        return null;
     }
 
     private static int dx(int d) { return d == 1 ? -1 : d == 3 ? 1 : 0; }   // 0 south (+z), 1 west, 2 north, 3 east

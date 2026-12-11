@@ -68,8 +68,20 @@ public final class WaterBlocks {
 
     public static final Block FILM = register("water_film", Film::new, indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().noCollision());
 
+    /** The painted arrows (variant 0 bends right, 1 left, 2 and 3 are the same crossed out). */
+    public static final Block ARROW = register("water_arrow", net.lal.backrooms.fisher_mill.WallDecalBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1, 3600000).sound(SoundType.STONE).noOcclusion().noCollision());
+
     static {
         ALL.add(FILM);
+        ALL.add(ARROW);
+    }
+
+    private static final java.util.Set<Block> WALLS = java.util.Set.copyOf(ALL);
+
+    /** Whether this block is one of Water Damage's own. */
+    public static boolean is(Block b) {
+        return WALLS.contains(b);
     }
 
     public static void init() {}

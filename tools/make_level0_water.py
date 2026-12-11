@@ -294,10 +294,62 @@ write(R + "items/water_film.json", {"model": {"type": "minecraft:model", "model"
 lang["block.backrooms.water_film"] = "Level 0.11 " + NAMES["water_film"]
 open(R + "lang/en_us.json", "w").write(json.dumps(lang, indent=1, ensure_ascii=False))
 
+# ------------------------------------------------------------------ the painted arrows (ref 16): a wall decal, four variants:
+# 0 a big black curved arrow bending to the right, 1 to the left (mirrored), 2 and 3 the same, crossed out in red
+from PIL import ImageDraw
+M = 128
+
+
+def arrow(flip, crossed):
+    img = Image.new("RGBA", (M * 4, M * 4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    pts = []
+    for i in range(41):                                          # a quadratic curve from the lower left, swinging up and over to the right
+        t = i / 40
+        x = (1 - t) ** 2 * 70 + 2 * (1 - t) * t * 60 + t * t * 400
+        y = (1 - t) ** 2 * 440 + 2 * (1 - t) * t * 40 + t * t * 200
+        pts.append((x, y))
+    d.line(pts, fill=(14, 14, 12, 255), width=34, joint="curve")
+    (x0, y0), (x1, y1) = pts[-3], pts[-1]
+    import math
+    a = math.atan2(y1 - y0, x1 - x0)
+    tip = (x1 + 40 * math.cos(a), y1 + 40 * math.sin(a))
+    L = [(tip[0], tip[1])] + [(x1 + 56 * math.cos(a + k) , y1 + 56 * math.sin(a + k)) for k in (2.5, -2.5)]
+    d.polygon(L, fill=(14, 14, 12, 255))
+    for _ in range(7):                                           # drips
+        x = rng.choice([p[0] for p in pts[::2]])
+        yy = [p[1] for p in pts if abs(p[0] - x) < 12]
+        y = yy[0] + 14 if yy else 200
+        d.line([(x, y), (x, y + rng.integers(20, 90))], fill=(14, 14, 12, 255), width=int(rng.integers(3, 7)))
+    if crossed:
+        d.line([(60, 120), (440, 420)], fill=(120, 18, 14, 255), width=22)
+        d.line([(440, 110), (70, 430)], fill=(120, 18, 14, 255), width=22)
+    img = img.resize((M, M), Image.LANCZOS)
+    if flip:
+        img = img.transpose(Image.FLIP_LEFT_RIGHT)
+    a = np.asarray(img).copy()
+    a[..., 3] = (a[..., 3] * (0.85 + 0.15 * tnoise(8, 2)[::2, ::2][:M, :M])).astype(np.uint8)
+    return Image.fromarray(a, "RGBA")
+
+
+vs = {}
+for v, (flip, crossed) in enumerate(((False, False), (True, False), (False, True), (True, True))):
+    arrow(flip, crossed).save(B + f"water_arrow_{v}.png")
+    write(R + f"models/block/water_arrow_{v}.json", {"parent": "minecraft:block/block", "textures": {"t": f"backrooms:block/water_arrow_{v}", "particle": f"backrooms:block/water_arrow_{v}"},
+          "elements": [{"from": [0, 0, 15.9], "to": [16, 16, 15.9], "faces": {"north": {"texture": "#t", "uv": [0, 0, 16, 16]}}}]})
+    for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        vs[f"facing={f},variant={v}"] = dict({"model": f"backrooms:block/water_arrow_{v}"}, **({"y": y} if y else {}))
+write(R + "blockstates/water_arrow.json", {"variants": vs})
+write(R + "items/water_arrow.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/water_arrow_0"}})
+lang = json.load(open(R + "lang/en_us.json"))
+lang["block.backrooms.water_arrow"] = "Painted Arrow"
+open(R + "lang/en_us.json", "w").write(json.dumps(lang, indent=1, ensure_ascii=False))
+BUILD["water_arrow"] = None
+
 for p in ("data/minecraft/tags/block/wither_immune.json", "data/minecraft/tags/block/dragon_immune.json"):
     path = "src/main/resources/" + p
     d = json.load(open(path))
-    for n in list(BUILD) + ["water_film"]:
+    for n in [k for k in BUILD if BUILD[k]] + ["water_film", "water_arrow"]:
         if "backrooms:" + n not in d["values"]:
             d["values"].append("backrooms:" + n)
     open(path, "w").write(json.dumps(d, indent=1))

@@ -54,6 +54,10 @@ public final class WaterDamage {
         return d;
     }
 
+    private static boolean ok(Layout P, int x, int z) {
+        return x >= 0 && z >= 0 && x < BackroomsGenerator.SIZE && z < BackroomsGenerator.SIZE && P.airTop[x][z] >= 2;
+    }
+
     private static float noise(long seed, int x, int z) {
         long h = seed ^ (x * 0x9E3779B97F4A7C15L) ^ (z * 0xC2B2AE3D27D4EB4FL);
         h ^= h >>> 33;
@@ -146,7 +150,43 @@ public final class WaterDamage {
                         }
                 }
             }
-        return new int[]{lights, boxes, deepest};
+        // painted arrows and the things left behind, on the walls of the open cells
+        int arrows = 0;
+        for (int x = 2; x < S - 2; x++)
+            for (int z = 2; z < S - 2; z++) {
+                if (P.airTop[x][z] < H || !open[x][z] || d[x][z] < 0 || fromStair[x][z] < 0) continue;
+                int st = stage(d[x][z], max);
+                for (Direction out : Direction.Plane.HORIZONTAL) {                       // out: from the wall into the room
+                    int wx = x - out.getStepX(), wz = z - out.getStepZ();
+                    if (P.airTop[wx][wz] != 0) continue;
+                    // arrows: the way to the stair up, every so often along the wall (more of them toward the core)
+                    float h = noise(seed + 11, x * 7 + out.ordinal(), z * 5);
+                    if (h < (st == 4 ? 0.07f : st == 3 ? 0.04f : 0.02f) && level.getBlockState(p.set(ox + x, B + 2, oz + z)).isAir()) {
+                        Direction right = out.getCounterClockWise(), left = out.getClockWise();       // the viewer faces the wall
+                        int ra = ok(P, x + right.getStepX(), z + right.getStepZ()) ? fromStair[x + right.getStepX()][z + right.getStepZ()] : -1;
+                        int la = ok(P, x + left.getStepX(), z + left.getStepZ()) ? fromStair[x + left.getStepX()][z + left.getStepZ()] : -1;
+                        boolean toRight = ra >= 0 && (la < 0 || ra <= la);
+                        float w = noise(seed + 13, x, z);
+                        int variant = w < 0.80f ? (toRight ? 0 : 1) : w < 0.90f ? (toRight ? 1 : 0) : (toRight ? 3 : 2);      // right, wrong, or crossed out the wrong way
+                        set(level, p.set(ox + x, B + 2, oz + z), WaterBlocks.ARROW.defaultBlockState()
+                                .setValue(net.lal.backrooms.fisher_mill.WallDecalBlock.FACING, out)
+                                .setValue(net.lal.backrooms.fisher_mill.WallDecalBlock.VARIANT, variant), flags);
+                        arrows++;
+                        continue;
+                    }
+                    // the things left behind
+                    float q = noise(seed + 17, x * 3 + out.ordinal(), z * 11);
+                    if (!level.getBlockState(p.set(ox + x, B + 1, oz + z)).isAir()) continue;
+                    int piece = -1;
+                    if (st == 1 && q < 0.012f) piece = q < 0.006f ? HomeBlocks.I_STOOL : HomeBlocks.I_BASKET;
+                    else if (st == 3 && q < 0.03f) {
+                        int[] kinds = {HomeBlocks.I_ARMCHAIR, HomeBlocks.I_WARDROBE, HomeBlocks.I_BOOKSHELF, HomeBlocks.I_CABINET, HomeBlocks.I_COFFEE, HomeBlocks.I_BASKET};
+                        piece = kinds[(int) (q / 0.03f * kinds.length) % kinds.length];
+                    }
+                    if (piece >= 0) set(level, p, HomeBlocks.state(new int[]{0, 1, 0, net.lal.backrooms.BackroomsGenerator.K_HOME, out.ordinal(), piece, 0}), flags);
+                }
+            }
+        return new int[]{lights, boxes, deepest, arrows};
     }
 
     private static void set(ServerLevel level, BlockPos pos, BlockState state, int flags) {

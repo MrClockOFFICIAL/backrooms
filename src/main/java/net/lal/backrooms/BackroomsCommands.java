@@ -323,6 +323,7 @@ public final class BackroomsCommands {
             case MILL -> "the Fisher Mill";
             case DEN -> "Momo's den";
             case POTHOLES -> "the Potholes";
+            case WATER_DAMAGE -> "Level 0.11, Water Damage";
             default -> BackroomsDims.isBackrooms(lv) ? "somewhere in " + BackroomsDims.name(lv.dimension()) + " (between places)" : BackroomsDims.name(lv.dimension());
         };
         StringBuilder sb = new StringBuilder("You're in " + level + ".");
