@@ -523,6 +523,8 @@
  "block.backrooms.l1_cutter": "Cutting Saw",
  "block.backrooms.l1_welder": "Welding Rig",
  "subtitles.backrooms.worker.step": "Heavy footsteps",
+ "entity.backrooms.baylin": "Baylin",
+ "item.backrooms.baylin_spawn_egg": "Baylin Spawn Egg",
  "entity.backrooms.ouroboros_worker": "Ouroboros Worker",
  "item.backrooms.ouroboros_worker_spawn_egg": "Ouroboros Worker Spawn Egg",
  "block.backrooms.l1_fabled_floor": "Old Plank Floor",

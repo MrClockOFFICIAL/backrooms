@@ -546,6 +546,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.collective.Collective.init();
         net.lal.backrooms.collective.CollectiveEntities.init();
         net.lal.backrooms.lodger.LodgerEntities.init();
+        net.lal.backrooms.baylin.BaylinEntities.init();
         net.lal.backrooms.dreamworld.DreamBlocks.init();
         net.lal.backrooms.lattice.LatticeBlocks.init();
         net.lal.backrooms.lattice.Lattice.init();
@@ -681,6 +682,7 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : net.lal.backrooms.level1.Level1Blocks.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.level1.Level1Items.ALL) output.accept(it);
             output.accept(net.lal.backrooms.level1.Level1Entities.WORKER_SPAWN_EGG);
+            output.accept(net.lal.backrooms.baylin.BaylinEntities.BAYLIN_SPAWN_EGG);
             output.group(TabLayout.Group.LEVEL0);
             for (Block b : net.lal.backrooms.pools.PoolBlocks.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.pools.PoolItems.ALL) output.accept(it);

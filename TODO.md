@@ -7,6 +7,8 @@ carry spoilers (🔒).
 ## 0. Open from the 8 Dec bundle
 
 ## Beta 1.2 (built 11 Dec, local, not pushed): what is left
+
+- [ ] Baylin: add his voice lines when the author sends them; ask the suburb spawn rate (1 in 1000 per 10 s is my default), stock (4 a day), and whether he is secret.
 - [ ] ❓ Pick the Beta 1.2 name (README row says "The Level 0 Update" as a [DEFAULT]; the author asked for three suggestions first: "Under the Hum", "Where the Carpet Ends", "The Long Way Down").
 - [ ] Sound: all of it is synthesised and wired but NEVER HEARD (`tools/make_beta12_sounds.py`; the sandbox cannot play audio); listen and judge. (Tapes through the desk and the waterlogged intercom are now built, also unheard.)
 - [ ] Studio: speakers turning to face you, `/backrooms locate studio|exit` (and the pit), "bottomless" on any lowest-floor pitfall. (Done 12 Dec: stage-door stair and hatch, wall niches, wrecked mirror copy, feedback squeal.)

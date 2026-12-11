@@ -33,6 +33,7 @@ public final class ClockSchedule {
     }
 
     public static void tick(ServerLevel L) {
+        net.lal.backrooms.baylin.BaylinDirector.suburbs(L);
         if (L.getGameTime() % 100 == 51) tunnelCrew(L, SuburbData.get(L));
         if (L.getGameTime() % 60 == 7) traffic(L);
         if (L.getGameTime() % 30 != 0) return;

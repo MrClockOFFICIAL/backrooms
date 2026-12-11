@@ -17,6 +17,8 @@ public class BackroomsClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(net.lal.backrooms.collective.CollectiveEntities.WALLFLOWER, net.lal.backrooms.collective.client.WallflowerRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(net.lal.backrooms.lodger.client.LodgerModel.LAYER, net.lal.backrooms.lodger.client.LodgerModel::createLayer);
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(net.lal.backrooms.lodger.LodgerEntities.LODGER, net.lal.backrooms.lodger.client.LodgerRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(net.lal.backrooms.baylin.client.BaylinRenderer.LAYER, net.lal.backrooms.baylin.client.BaylinRenderer::createLayer);
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(net.lal.backrooms.baylin.BaylinEntities.BAYLIN, net.lal.backrooms.baylin.client.BaylinRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(net.lal.backrooms.lattice.client.LatticeCoreModel.LAYER, net.lal.backrooms.lattice.client.LatticeCoreModel::createLayer);
         net.lal.backrooms.lattice.client.OosnaClient.init();
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(net.lal.backrooms.clock.client.ClockManModel.LAYER, net.lal.backrooms.clock.client.ClockManModel::createLayer);

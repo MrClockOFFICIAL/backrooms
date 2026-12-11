@@ -1349,6 +1349,8 @@ doors at night. The day is 40 minutes long and the town chimes the hour from the
 
 Every house can be entered: the front door is a wide double door that opens onto a floor level with the path, the rooms inside are tall enough for the residents, and they can be found indoors. Everything in the town, the roads, lawns, lamps and tunnel walls included, can be broken in survival (nothing drops).
 
+**Baylin** is a trader who very rarely turns up (1 in 10000 in Level 0; likelier in the town). He sells a bottle of almond water for two emeralds, four a day.
+
 - **Residents.** Each has a home, a job and a daily routine: sleep at home, commute, work (cashiers, cooks, teachers, medics,
   firefighters, postal workers, librarians, police, security, soldiers, park crews and more), then the park or home. Their job is the
   hat they wear: police cap, military helmet, firefighter helmet, medical cap, postal cap, hard hat, chef hat, cashier visor and
