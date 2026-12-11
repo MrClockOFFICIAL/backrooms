@@ -14,7 +14,8 @@ R = "src/main/resources/assets/backrooms/"
 B = R + "textures/block/"
 N = 512
 PAPERS = ["level0_wallpaper", "level0_wallpaper_dots", "level0_wallpaper_floral", "level0_wallpaper_floral_stripe", "level0_wallpaper_grasscloth",
-          "level0_wallpaper_damask", "level0_wallpaper_argyle", "level0_wallpaper_pinstripe", "level0_wallpaper_trellis", "level0_wallpaper_stained"]
+          "level0_wallpaper_damask", "level0_wallpaper_argyle", "level0_wallpaper_pinstripe", "level0_wallpaper_trellis", "level0_wallpaper_stained",
+          "level0_wallpaper_diamond", "level0_wallpaper_leaf", "level0_wallpaper_gilt", "level0_wallpaper_silver"]
 rng = np.random.default_rng(77)
 
 
@@ -57,9 +58,9 @@ def variant(model, y):
 
 
 w(R + "blockstates/crawl_hole.json", {"variants": {f"facing={f},paper={i}": variant("backrooms:block/crawl_hole" + ("" if i == 0 else f"_{i}"), y)
-                                                   for f, y in ROT.items() for i in range(10)}})
+                                                   for f, y in ROT.items() for i in range(len(PAPERS))}})
 w(R + "blockstates/fisher_mill_crawl_hole.json", {"variants": {f"facing={f},paper={i}": variant("backrooms:block/fisher_mill_crawl_hole", y)
-                                                        for f, y in ROT.items() for i in range(10)}})
+                                                        for f, y in ROT.items() for i in range(len(PAPERS))}})
 
 # the sewer grate: cast iron, rusted, a grid of slots onto blackness
 G = 64

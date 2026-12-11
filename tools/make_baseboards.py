@@ -19,7 +19,8 @@ from make_texture import periodic_noise
 B = "src/main/resources/assets/backrooms/textures/block/"
 PAPERS = ["level0_wallpaper", "level0_wallpaper_dots", "level0_wallpaper_floral",
           "level0_wallpaper_floral_stripe", "level0_wallpaper_grasscloth", "level0_wallpaper_damask",
-          "level0_wallpaper_argyle", "level0_wallpaper_pinstripe", "level0_wallpaper_trellis", "level0_wallpaper_stained"]
+          "level0_wallpaper_argyle", "level0_wallpaper_pinstripe", "level0_wallpaper_trellis", "level0_wallpaper_stained",
+          "level0_wallpaper_diamond", "level0_wallpaper_leaf", "level0_wallpaper_gilt", "level0_wallpaper_silver"]
 rng = np.random.default_rng(1600)
 
 

@@ -35,7 +35,7 @@ public final class L0Planner {
     public static final class Zone {
         public final int id, x0, z0, x1, z1;
         public Kind kind;
-        public int paper, height;
+        public int paper, height, fin;
         public String variant = "";
         /** The ceiling height this zone was dealt (V3 only; 0 = the module's own choice). */
         public int want;

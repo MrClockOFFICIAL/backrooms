@@ -91,6 +91,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
     private static void checkPlans() {
         int plans = 0, cells = 0, off = 0, steps = 0, badStep = 0, edgeBad = 0, minR = 0, maxR = 0;
         int[] ceilCount = new int[16];
+        net.lal.backrooms.level0.L0Modules.finStats = new long[6][3];
         for (long seed = 1; seed <= 6; seed++)
             for (int tx = 0; tx < 4; tx++) {
                 Layout L = new Layout();
@@ -151,6 +152,17 @@ public class Level0V3ClientTest implements FabricClientGameTest {
         }
         System.out.printf(Locale.ROOT, "[level0v3] %d plans: %.1f%% of open columns off the main floor (rise %d..%d half-blocks), %d half-steps, %d steps over half a block, %d off-main columns in the edge strip; ceilings %s%n",
                 plans, 100.0 * off / cells, minR, maxR, steps, badStep, edgeBad, java.util.Arrays.toString(ceilCount));
+        long[][] st = net.lal.backrooms.level0.L0Modules.finStats;
+        net.lal.backrooms.level0.L0Modules.finStats = null;
+        long[] finArea = new long[6], finSunk = new long[6], finRaised = new long[6];
+        long fa = 0, fs = 0, fr = 0;
+        for (int i = 0; i < 6; i++) { finArea[i] = st[i][0] + st[i][1] + st[i][2]; finSunk[i] = st[i][1]; finRaised[i] = st[i][2]; fa += finArea[i]; fs += finSunk[i]; fr += finRaised[i]; }
+        String[] fn = {"classic", "pale", "arcade", "manor", "waiting", "red"};
+        StringBuilder fsb = new StringBuilder("[level0v3] finishes (share of zone area; of sunken; of raised):");
+        for (int i = 0; i < 6; i++) fsb.append(String.format(Locale.ROOT, " %s %.1f%%/%.1f%%/%.1f%%", fn[i], 100.0 * finArea[i] / fa, 100.0 * finSunk[i] / Math.max(1, fs), 100.0 * finRaised[i] / Math.max(1, fr)));
+        System.out.println(fsb);
+        check(finArea[0] > 0.45 * fa && finArea[0] < 0.75 * fa, "classic should be about 60% of the area");
+        for (int i = 1; i < 6; i++) check(finArea[i] > 0, fn[i] + " never appears");
         check(badStep == 0, badStep + " neighbouring open columns differ by more than a half step");
         check(edgeBad == 0, edgeBad + " columns near a section edge are off the main floor");
         check(off > 0 && 100.0 * off / cells < 40, "split levels should be a minority of the floor");

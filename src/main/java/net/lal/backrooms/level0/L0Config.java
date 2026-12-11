@@ -24,6 +24,8 @@ public final class L0Config {
     public double ceil3 = 8, ceil4 = 60, ceil56 = 26, ceil812 = 6;
     /** Beta 1.2 split levels: the share of zones that sit above or below the main floor (the rest are at the main floor), and how common each step is: raised 1, raised 2, sunken 1, 2, 3 blocks. */
     public double splitShare = 0.22, raise1 = 25, raise2 = 20, sunk1 = 25, sunk2 = 18, sunk3 = 12;
+    /** Beta 1.2 finishes, as relative shares of zones: classic (the old papers and carpet), pale halls, arcade, manor, waiting rooms, red rooms; and how many classic zones are "worn" (water-stained), 1 in 10. */
+    public double finClassic = 60, finPale = 12, finArcade = 10, finManor = 8, finWaiting = 5, finRed = 3, wornClassic = 0.10;
     /** The file's version: an older file has its atrium weight brought down to the new default (atriums are ten times rarer since Beta 1.0.01). */
     public int version = CURRENT;
     public static final int CURRENT = 3; // 3 = Beta 1.2: ceiling and split-level settings (an older file keeps its own numbers; the new fields take their defaults)

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "backrooms:block/outlet_hole_13",
+  "side": "backrooms:block/level0_wallpaper_silver_baseboard",
+  "top": "backrooms:block/level0_wallpaper_silver"
+ }
+}

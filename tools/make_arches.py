@@ -17,6 +17,8 @@ MATERIALS = [("level0_wallpaper", "level0_wallpaper"), ("level0_wallpaper_dots",
              ("level0_wallpaper_grasscloth", "level0_wallpaper_grasscloth"), ("level0_wallpaper_damask", "level0_wallpaper_damask"),
              ("level0_wallpaper_argyle", "level0_wallpaper_argyle"), ("level0_wallpaper_pinstripe", "level0_wallpaper_pinstripe"),
              ("level0_wallpaper_trellis", "level0_wallpaper_trellis"), ("level0_wallpaper_stained", "level0_wallpaper_stained"),
+             ("level0_wallpaper_diamond", "level0_wallpaper_diamond"), ("level0_wallpaper_leaf", "level0_wallpaper_leaf"),
+             ("level0_wallpaper_gilt", "level0_wallpaper_gilt"), ("level0_wallpaper_silver", "level0_wallpaper_silver"),
              ("pool_tile", "pool_tile"), ("dark_pool_tile", "dark_pool_tile")]
 NAMES = {"ROUND": "Round Arch", "CORNER": "Arch Corner", "BASE": "Large Arch Base", "HAUNCH": "Large Arch Haunch", "TOP": "Large Arch Top"}
 

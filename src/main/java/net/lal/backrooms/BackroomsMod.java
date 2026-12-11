@@ -80,10 +80,16 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block WALLPAPER_PINSTRIPE = register("level0_wallpaper_pinstripe", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
     public static final Block WALLPAPER_TRELLIS = register("level0_wallpaper_trellis", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
     public static final Block WALLPAPER_STAINED = register("level0_wallpaper_stained", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    // Beta 1.2 finishes: Arcade (diamond), Pale halls (leaf), Manor (gilt), Waiting rooms (silver)
+    public static final Block WALLPAPER_DIAMOND = register("level0_wallpaper_diamond", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_LEAF = register("level0_wallpaper_leaf", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_GILT = register("level0_wallpaper_gilt", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_SILVER = register("level0_wallpaper_silver", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
 
     /** Every wallpaper, the classic chevron first. */
     public static final List<Block> WALLPAPERS = List.of(LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL,
-            WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH, WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED);
+            WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH, WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED,
+            WALLPAPER_DIAMOND, WALLPAPER_LEAF, WALLPAPER_GILT, WALLPAPER_SILVER);
 
     /**
      * The same papers with a white baseboard along the bottom; the generator uses them for

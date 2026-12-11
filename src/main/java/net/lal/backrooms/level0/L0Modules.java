@@ -53,9 +53,41 @@ public final class L0Modules {
         return pool[r.nextInt(pool.length)];
     }
 
+    /** The finishes of a V3 zone [DEFAULT mapping]: 0 classic, 1 pale, 2 arcade, 3 manor, 4 waiting, 5 red. */
+    static int finish(Ctx c, Zone z) {
+        L0Config f = L0Config.get();
+        double[] w = {f.finClassic, f.finPale, f.finArcade, f.finManor, f.finWaiting, f.finRed};
+        double[] bias;
+        if (z.rise < 0) bias = new double[]{1.0, 0.5, 0.2, 0.2, 0.2, 0};            // sunken: leans damp (worn classic below)
+        else if (z.rise == 0) bias = new double[]{1.2, 1, 1, 0.8, 0.8, 0.5};        // the main floor: mostly classic
+        else bias = new double[]{0.4, 1.6, 0.8, 2.2, 2.2, 1.5};                     // raised: manor, waiting, pale
+        double tot = 0;
+        for (int i = 0; i < w.length; i++) tot += w[i] *= bias[i];
+        double roll = c.r.nextDouble() * tot;
+        for (int i = 0; i < w.length; i++) { roll -= w[i]; if (roll < 0) return i; }
+        return 0;
+    }
+
+    /** Test hook: when set, V3 fills add each zone's area to [finish][0 main, 1 sunken, 2 raised]. */
+    public static long[][] finStats;
+
+    private static int paperV3(Ctx c, Zone z) {
+        Random r = c.r;
+        int fin = z.fin = finish(c, z);
+        if (finStats != null) finStats[fin][z.rise < 0 ? 1 : z.rise > 0 ? 2 : 0] += (long) (z.x1 - z.x0 + 1) * (z.z1 - z.z0 + 1);
+        return switch (fin) {
+            case 1 -> 11;                                                            // leaf
+            case 2 -> 10;                                                            // diamond
+            case 3 -> r.nextInt(3) == 0 ? 5 : 12;                                    // gilt (or the old damask)
+            case 4 -> 13;                                                            // silver
+            case 5 -> 2;                                                             // floral, on red carpet
+            default -> (z.rise < 0 && r.nextInt(3) == 0) || r.nextDouble() < L0Config.get().wornClassic ? 9 : paper(r, z.kind);
+        };
+    }
+
     public static void fill(Ctx c, Zone z) {
         Random r = c.r;
-        z.paper = paper(r, z.kind);
+        z.paper = c.L.v3 && z.kind != Kind.FURNISHED ? paperV3(c, z) : paper(r, z.kind);
         for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = z.paper;
         switch (z.kind) {
             case OFFICE -> office(c, z);
@@ -64,6 +96,8 @@ public final class L0Modules {
             case FURNISHED -> L0Home.fill(c, z);
             default -> unusual(c, z);
         }
+        if (c.L.v3 && z.fin == 5 && z.kind != Kind.FURNISHED)                       // red rooms: red carpet
+            for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q) && c.L.floorMat[x][q] == 0) c.L.floorMat[x][q] = 4;
     }
 
     // ------------------------------------------------------------------ offices
