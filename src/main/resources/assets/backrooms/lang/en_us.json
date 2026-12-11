@@ -1260,9 +1260,9 @@
  "item.backrooms.tab_header": "Set Header",
  "item.backrooms.tab_gap": " ",
  "subtitles.backrooms.oosna.breath": "Something breathes",
- "subtitles.backrooms.oosna.hum": "Something hums",
+ "subtitles.backrooms.oosna.hum": "Something moans",
  "subtitles.backrooms.oosna.notice": "Something notices",
- "subtitles.backrooms.oosna.flinch": "Something flinches",
+ "subtitles.backrooms.oosna.flinch": "Something grunts",
  "subtitles.backrooms.oosna.bars": "Iron creaks",
  "subtitles.backrooms.oosna.twitch": "Something stirs",
  "entity.backrooms.oosna": "Oosna",
@@ -1342,5 +1342,13 @@
  "block.backrooms.home_frame_patchwork": "Patchwork Door Frame",
  "block.backrooms.home_frame_mint": "Mint Door Frame",
  "block.backrooms.home_red_carpet": "Red Carpet",
- "block.backrooms.home_leaded_window": "Leaded Window"
+ "block.backrooms.home_leaded_window": "Leaded Window",
+ "subtitles.backrooms.oosna.pant": "Something pants",
+ "subtitles.backrooms.oosna.growl": "Something growls",
+ "subtitles.backrooms.oosna.strain": "Something strains",
+ "subtitles.backrooms.oosna.release": "Something snarls",
+ "subtitles.backrooms.oosna.lash": "A tentacle whips",
+ "subtitles.backrooms.oosna.grab": "Something wet closes",
+ "subtitles.backrooms.oosna.slither": "Something slithers",
+ "subtitles.backrooms.oosna.crawl": "Something drags itself"
 }

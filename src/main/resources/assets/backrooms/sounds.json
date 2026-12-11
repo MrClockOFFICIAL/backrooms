@@ -6586,7 +6586,18 @@
   "subtitle": "subtitles.backrooms.oosna.breath",
   "sounds": [
    {
-    "name": "backrooms:entity/oosna/breath",
+    "name": "backrooms:entity/oosna/breath_1",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:entity/oosna/breath_2",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:entity/oosna/breath_3",
+    "volume": 0.7,
     "attenuation_distance": 16
    }
   ]
@@ -6595,7 +6606,13 @@
   "subtitle": "subtitles.backrooms.oosna.hum",
   "sounds": [
    {
-    "name": "backrooms:entity/oosna/hum",
+    "name": "backrooms:entity/oosna/hum_1",
+    "volume": 0.6,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:entity/oosna/hum_2",
+    "volume": 0.6,
     "attenuation_distance": 24
    }
   ]
@@ -6604,7 +6621,13 @@
   "subtitle": "subtitles.backrooms.oosna.notice",
   "sounds": [
    {
-    "name": "backrooms:entity/oosna/notice",
+    "name": "backrooms:entity/oosna/notice_1",
+    "volume": 0.8,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:entity/oosna/notice_2",
+    "volume": 0.8,
     "attenuation_distance": 16
    }
   ]
@@ -6613,7 +6636,18 @@
   "subtitle": "subtitles.backrooms.oosna.flinch",
   "sounds": [
    {
-    "name": "backrooms:entity/oosna/flinch",
+    "name": "backrooms:entity/oosna/flinch_1",
+    "volume": 0.9,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:entity/oosna/flinch_2",
+    "volume": 0.9,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:entity/oosna/flinch_3",
+    "volume": 0.9,
     "attenuation_distance": 16
    }
   ]
@@ -6622,7 +6656,18 @@
   "subtitle": "subtitles.backrooms.oosna.bars",
   "sounds": [
    {
-    "name": "backrooms:entity/oosna/bars",
+    "name": "backrooms:entity/oosna/bars_1",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:entity/oosna/bars_2",
+    "volume": 0.7,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:entity/oosna/bars_3",
+    "volume": 0.7,
     "attenuation_distance": 16
    }
   ]
@@ -6631,7 +6676,13 @@
   "subtitle": "subtitles.backrooms.oosna.twitch",
   "sounds": [
    {
-    "name": "backrooms:entity/oosna/twitch",
+    "name": "backrooms:entity/oosna/twitch_1",
+    "volume": 0.6,
+    "attenuation_distance": 12
+   },
+   {
+    "name": "backrooms:entity/oosna/twitch_2",
+    "volume": 0.6,
     "attenuation_distance": 12
    }
   ]
@@ -6687,6 +6738,151 @@
    {
     "name": "backrooms:clock/town_murmur",
     "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.backrooms.oosna.pant": {
+  "subtitle": "subtitles.backrooms.oosna.pant",
+  "sounds": [
+   {
+    "name": "backrooms:entity/oosna/pant_1",
+    "volume": 0.75,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:entity/oosna/pant_2",
+    "volume": 0.75,
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.backrooms.oosna.growl": {
+  "subtitle": "subtitles.backrooms.oosna.growl",
+  "sounds": [
+   {
+    "name": "backrooms:entity/oosna/growl_1",
+    "volume": 1.0,
+    "attenuation_distance": 32
+   },
+   {
+    "name": "backrooms:entity/oosna/growl_2",
+    "volume": 1.0,
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.backrooms.oosna.strain": {
+  "subtitle": "subtitles.backrooms.oosna.strain",
+  "sounds": [
+   {
+    "name": "backrooms:entity/oosna/strain_1",
+    "volume": 0.9,
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:entity/oosna/strain_2",
+    "volume": 0.9,
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:entity/oosna/strain_3",
+    "volume": 0.9,
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.backrooms.oosna.release": {
+  "subtitle": "subtitles.backrooms.oosna.release",
+  "sounds": [
+   {
+    "name": "backrooms:entity/oosna/release_1",
+    "volume": 1.0,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:entity/oosna/release_2",
+    "volume": 1.0,
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.backrooms.oosna.lash": {
+  "subtitle": "subtitles.backrooms.oosna.lash",
+  "sounds": [
+   {
+    "name": "backrooms:entity/oosna/lash_1",
+    "volume": 0.9,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:entity/oosna/lash_2",
+    "volume": 0.9,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:entity/oosna/lash_3",
+    "volume": 0.9,
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.backrooms.oosna.grab": {
+  "subtitle": "subtitles.backrooms.oosna.grab",
+  "sounds": [
+   {
+    "name": "backrooms:entity/oosna/grab_1",
+    "volume": 1.0,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:entity/oosna/grab_2",
+    "volume": 1.0,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:entity/oosna/grab_3",
+    "volume": 1.0,
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.backrooms.oosna.slither": {
+  "subtitle": "subtitles.backrooms.oosna.slither",
+  "sounds": [
+   {
+    "name": "backrooms:entity/oosna/slither_1",
+    "volume": 0.8,
+    "attenuation_distance": 18
+   },
+   {
+    "name": "backrooms:entity/oosna/slither_2",
+    "volume": 0.8,
+    "attenuation_distance": 18
+   },
+   {
+    "name": "backrooms:entity/oosna/slither_3",
+    "volume": 0.8,
+    "attenuation_distance": 18
+   }
+  ]
+ },
+ "entity.backrooms.oosna.crawl": {
+  "subtitle": "subtitles.backrooms.oosna.crawl",
+  "sounds": [
+   {
+    "name": "backrooms:entity/oosna/crawl_1",
+    "volume": 0.8,
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:entity/oosna/crawl_2",
+    "volume": 0.8,
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:entity/oosna/crawl_3",
+    "volume": 0.8,
+    "attenuation_distance": 20
    }
   ]
  }

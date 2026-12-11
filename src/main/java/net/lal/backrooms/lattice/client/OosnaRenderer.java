@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 
 public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, OosnaModel> {
     private static final Identifier TEX = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/oosna.png");
@@ -44,6 +45,19 @@ public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, Oo
             s.relYaw = (float) Math.toRadians(Mth.wrapDegrees(yaw - s.bodyRot));
             s.relPitch = (float) Math.atan2(dy, Math.sqrt(dx * dx + dz * dz));
             s.grabSide = e.grabId() >= 0 ? (s.relYaw > 0 ? 1 : 0) : -1;
+        }
+        s.lash = false;
+        Entity lt = e.lashId() >= 0 ? e.level().getEntity(e.lashId()) : null;
+        if (lt != null && e.tipS > 0.02f) {
+            s.lash = true;
+            s.lashSide = e.lashSideSynced();
+            Vec3 sh = OosnaEntity.shoulderOffset(s.bodyRot, s.lashSide);
+            Vec3 pos = e.getPosition(pt);
+            Vec3 c = lt.getPosition(pt).add(0, lt.getBbHeight() * 0.55, 0).subtract(pos);       // the target's middle, from his feet
+            Vec3 dir = c.subtract(sh);
+            Vec3 tip = e.grabId() >= 0 ? c : sh.add(dir.normalize().scale(Mth.lerp(pt, e.tipSO, e.tipS)));
+            s.shX = sh.x; s.shY = sh.y; s.shZ = sh.z;
+            s.tipX = tip.x; s.tipY = tip.y; s.tipZ = tip.z;
         }
     }
 

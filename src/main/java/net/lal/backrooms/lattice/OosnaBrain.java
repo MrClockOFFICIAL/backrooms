@@ -12,6 +12,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -25,8 +28,14 @@ public final class OosnaBrain {
     private OosnaBrain() {}
 
     public static final int CAGED = 0, BREAKING = 1, TO_HOLE = 2, CLIMB = 3, OUT = 4;
-    public static final double RUN = 1.85;
+    /**
+     * [ANSWER 11 Dec: realistic] The chase is about 6 blocks a second (a player sprints at 5.6, sprint-jumps at 7). In this version a mob's ground pace goes with
+     * the square of attribute x navigation speed (measured: 0.14 gave 0.86 blocks/s, so blocks/s = 44 x (0.3 x speed)^2); the old 1.85 was about 14 blocks/s.
+     */
+    public static final double RUN = 1.23;
     public static final double GRAB_RANGE = 9, HOLD_AT = 1.7, LEASH = 45;
+    /** The tentacle: it leaves his shoulder at LASH_SPEED blocks a tick, goes no further than LASH_MAX, and returns at RETRACT_SPEED; a held target is pulled in at PULL blocks a tick. All [DEFAULT]. */
+    public static final double LASH_FROM = 4.8, LASH_SPEED = 0.7, LASH_MAX = 5.6, RETRACT_SPEED = 0.9, PULL = 0.3;
 
     /** Waypoints of the climb out, in the den's plan (rx, ry, rz): up the corridor end, over the pile, up the shaft, onto the roof. */
     private static final double[][] CLIMB_PATH = {{9.5, 6.5, 6.0}, {6.0, 6.5, 6.0}, {6.0, 12.4, 6.0}, {9.5, 12.4, 6.0}};
@@ -154,17 +163,30 @@ public final class OosnaBrain {
             hold(o, L, held);
             return;
         }
+        if (o.lashTarget != null) {
+            lash(o, L);
+            return;
+        }
         LivingEntity t = o.grabCool == 0 ? find(o, L) : null;
         if (t != null && t.position().distanceToSqr(home.x, t.getY(), home.z) < LEASH * LEASH) {
             o.setGait(2);
             o.setRetract(0);
             o.getLookControl().setLookAt(t, 40f, 40f);
-            double d = o.distanceTo(t);
-            if (d > GRAB_RANGE * 0.5) o.getNavigation().moveTo(t, RUN);
-            else o.getNavigation().stop();
-            if (d <= GRAB_RANGE) seize(o, t);
+            if (!o.hunting) {
+                o.hunting = true;
+                o.playSound(Oosna.GROWL, 1.0f, 0.9f + o.getRandom().nextFloat() * 0.2f);
+            }
+            if (o.tickCount % 26 == 0) o.playSound(Oosna.PANT, 0.7f, 0.9f + o.getRandom().nextFloat() * 0.2f);
+            int side = o.sideOf(t.position());
+            Vec3 sh = o.shoulder(side);
+            if (sh.distanceTo(centre(t)) <= LASH_FROM && clearLine(L, o, sh, centre(t))) {           // near enough, and nothing between: the tentacle goes out
+                startLash(o, t, side);
+                return;
+            }
+            o.getNavigation().moveTo(t, RUN);                                       // otherwise he runs at it, at a person's speed
             return;
         }
+        o.hunting = false;
         if (o.rampage && t == null) {                                                    // raising hell: any player in range is the next one
             Player far = L.getNearestPlayer(o, 160);
             if (far != null && !far.isCreative() && !far.isSpectator()) {
@@ -193,12 +215,90 @@ public final class OosnaBrain {
                 o.setGait(0);
             }
         }
+        if (o.gait() == 3 && o.tickCount % 18 == 0) o.playSound(Oosna.CRAWL, 0.8f, 0.9f + o.getRandom().nextFloat() * 0.2f);
         o.setRetract(o.gait() == 1 || o.gait() == 3 ? 100 : 0);                    // drawn in while he only walks or crawls; out when idle or attacking
         Player near = L.getNearestPlayer(o, OosnaConfig.get().noticeRange);
         o.setWatchFromBrain(near);
+        if (o.tickCount % 150 == 30 && L.getNearestPlayer(o, 28) != null) o.playSound(Oosna.BREATH, 0.6f, 0.9f + o.getRandom().nextFloat() * 0.2f);
+        if (o.tickCount % 520 == 260 && L.getNearestPlayer(o, 28) != null) o.playSound(Oosna.HUM, 0.5f, 0.95f + o.getRandom().nextFloat() * 0.1f);
     }
 
-    /** The tentacle lunges: the target is caught and starts to be pulled in. */
+    // ---- the tentacle: it has to travel to its target, and it cannot pass through blocks
+
+    /** Where a body is for the tentacle to find: about the middle of it. */
+    public static Vec3 centre(Entity e) {
+        return e.position().add(0, e.getBbHeight() * 0.55, 0);
+    }
+
+    /** No block between two points (a tentacle is a thing in the world, not a ray). */
+    static boolean clearLine(ServerLevel L, OosnaEntity o, Vec3 a, Vec3 b) {
+        return L.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, o)).getType() == HitResult.Type.MISS;
+    }
+
+    /** The shoulder is free (the tentacle does not start inside a wall) and the way from it to the point is clear. */
+    static boolean clearFrom(ServerLevel L, OosnaEntity o, Vec3 sh, Vec3 to) {
+        return clearLine(L, o, o.position().add(0, 1.8, 0), sh) && clearLine(L, o, sh, to);
+    }
+
+    private static void startLash(OosnaEntity o, LivingEntity t, int side) {
+        o.lashTarget = t;
+        o.lashSide = side;
+        o.lashDist = 0;
+        o.lashPhase = 0;
+        o.getNavigation().stop();
+        o.setGait(0);
+        o.setRetract(0);
+        o.playSound(Oosna.LASH, 1.0f, 0.9f + o.getRandom().nextFloat() * 0.2f);
+    }
+
+    /** The tentacle in flight: out from the shoulder towards the target, a little each tick. It touches the target and grabs; it meets a block and comes back empty. */
+    private static void lash(OosnaEntity o, ServerLevel L) {
+        LivingEntity t = o.lashTarget;
+        o.setGait(0);
+        o.getNavigation().stop();
+        o.setRetract(0);
+        Vec3 sh = o.shoulder(o.lashSide);
+        if (t == null || !t.isAlive() || t.level() != L) {
+            if (o.lashPhase == 0) startRetract(o);
+        }
+        if (o.lashPhase == 1) {                                                     // coming back empty
+            o.lashDist -= RETRACT_SPEED;
+            if (o.lashDist <= 0) {
+                o.lashDist = 0;
+                o.lashTarget = null;
+            }
+            return;
+        }
+        // turn to face it
+        double dx = t.getX() - o.getX(), dz = t.getZ() - o.getZ();
+        float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90f;
+        o.setYRot(Mth.rotLerp(0.4f, o.getYRot(), yaw));
+        o.yBodyRot = o.yHeadRot = o.getYRot();
+        Vec3 aim = centre(t).subtract(sh);
+        double full = aim.length();
+        Vec3 dir = aim.normalize();
+        double before = o.lashDist;
+        o.lashDist += LASH_SPEED;
+        Vec3 from = sh.add(dir.scale(before)), tip = sh.add(dir.scale(o.lashDist));
+        if (!clearFrom(L, o, sh, tip)) {                                            // it met a wall: it does not go through
+            startRetract(o);
+            return;
+        }
+        AABB box = t.getBoundingBox().inflate(0.15);
+        if (box.contains(tip) || box.clip(from, tip).isPresent()) {                 // touched: it grabs
+            seize(o, t);
+            return;
+        }
+        if (o.lashDist >= full + 0.6 || o.lashDist > LASH_MAX) startRetract(o);     // it reached the place and found nothing, or ran out of tentacle
+    }
+
+    private static void startRetract(OosnaEntity o) {
+        o.lashPhase = 1;
+        o.grabCool = 30;
+        o.playSound(Oosna.SLITHER, 0.9f, 0.9f + o.getRandom().nextFloat() * 0.2f);
+    }
+
+    /** It has touched the target and closed round it. */
     private static void seize(OosnaEntity o, LivingEntity t) {
         o.grabbed = t;
         o.grabTicks = 0;
@@ -206,12 +306,16 @@ public final class OosnaBrain {
         o.lastJump = true;
         o.setGrabId(t.getId());
         o.setRetract(0);
-        o.playSound(Oosna.TWITCH, 1.0f, 0.6f);
+        o.playSound(Oosna.GRAB, 1.0f, 0.9f + o.getRandom().nextFloat() * 0.2f);
     }
 
     private static void hold(OosnaEntity o, ServerLevel L, Entity e) {
         LivingEntity t = (LivingEntity) e;
-        if (!t.isAlive() || t.level() != L || t.distanceTo(o) > GRAB_RANGE * 2.5) {
+        o.lashTarget = t;
+        o.lashPhase = 0;
+        Vec3 sh = o.shoulder(o.lashSide);
+        o.lashDist = sh.distanceTo(centre(t));
+        if (!t.isAlive() || t.level() != L || o.lashDist > LASH_MAX + 1.5 || !clearFrom(L, o, sh, centre(t))) {     // dead, gone, too far, or round a corner: the tentacle cannot hold it
             release(o, false);
             return;
         }
@@ -222,16 +326,21 @@ public final class OosnaBrain {
         float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90f;
         o.setYRot(Mth.rotLerp(0.5f, o.getYRot(), yaw));
         o.yBodyRot = o.yHeadRot = o.getYRot();
-        // the pull: to a point in front of his chest
+        // the pull: towards a point in front of his chest, at the tentacle's pace; the target's own collision stops it at a wall
         Vec3 f = Vec3.directionFromRotation(0, o.getYRot());
-        Vec3 hold = o.position().add(f.x * HOLD_AT, 1.1, f.z * HOLD_AT);
+        Vec3 hold = o.position().add(f.x * HOLD_AT, 0.4, f.z * HOLD_AT);
         Vec3 d = hold.subtract(t.position());
         boolean there = d.length() < 0.9;
-        Vec3 v = there ? Vec3.ZERO : d.normalize().scale(Math.min(0.6, d.length()));
-        t.setDeltaMovement(v);
-        t.needsSync = true;
-        if (t instanceof ServerPlayer p) p.connection.teleport(p.getX() + v.x, p.getY() + v.y, p.getZ() + v.z, p.getYRot(), p.getXRot());
+        Vec3 v = there ? Vec3.ZERO : d.normalize().scale(Math.min(PULL, d.length()));
+        if (t instanceof ServerPlayer p) {
+            p.setDeltaMovement(v);                                                  // the player's own client moves them, so blocks stop them
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p.getId(), v));
+        } else if (!there) {
+            t.move(net.minecraft.world.entity.MoverType.SELF, v);                   // collides with blocks
+            t.setDeltaMovement(Vec3.ZERO);
+        }
         t.fallDistance = 0;
+        if (o.grabTicks % 24 == 3) o.playSound(Oosna.STRAIN, 0.8f, 0.9f + o.getRandom().nextFloat() * 0.2f);
         if (!there) return;
         // held
         if (t instanceof ServerPlayer p) {
@@ -264,16 +373,27 @@ public final class OosnaBrain {
         }
     }
 
-    /** Lets go: freed (he recoils and cannot grab for a while) or finished with. */
+    /** Lets go: freed (he recoils and cannot grab for a while) or finished with. The tentacle comes back. */
     private static void release(OosnaEntity o, boolean freed) {
         if (o.grabbed != null && freed) {
             Vec3 f = Vec3.directionFromRotation(0, o.getYRot());
-            o.grabbed.setDeltaMovement(f.x * 0.9, 0.35, f.z * 0.9);
-            o.grabbed.needsSync = true;
+            Vec3 fling = new Vec3(f.x * 0.9, 0.35, f.z * 0.9);
+            o.grabbed.setDeltaMovement(fling);
+            if (o.grabbed instanceof ServerPlayer fp) fp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(fp.getId(), fling));
+            else o.grabbed.needsSync = true;
             o.flinch();
+            o.playSound(Oosna.RELEASE, 1.0f, 1.0f);
         }
+        boolean keep = o.grabbed != null && o.grabbed.isAlive();
         o.grabbed = null;
         o.setGrabId(-1);
         o.grabCool = freed ? 100 : 40;
+        if (keep) {                                                                 // the tentacle draws back (the target is still there to draw it from)
+            o.lashPhase = 1;
+            o.playSound(Oosna.SLITHER, 0.9f, 1f);
+        } else {
+            o.lashTarget = null;
+            o.lashDist = 0;
+        }
     }
 }

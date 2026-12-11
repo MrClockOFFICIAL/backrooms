@@ -53,6 +53,7 @@
       "net.lal.backrooms.test.Level0ClientTest",
       "net.lal.backrooms.test.Level0V2ClientTest",
       "net.lal.backrooms.test.HomeRoomsClientTest",
+      "net.lal.backrooms.test.OosnaGrabClientTest",
       "net.lal.backrooms.test.RddClientTest", "net.lal.backrooms.test.CassetteClientTest",
       "net.lal.backrooms.test.CollectiveClientTest",
       "net.lal.backrooms.test.PotholesClientTest",
