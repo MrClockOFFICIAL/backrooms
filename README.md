@@ -1347,6 +1347,8 @@ streets of houses with garages, cars, yards and sometimes a pool, **the Estate**
 fenced **military bases**. Streetlights burn from 19:00 to 06:00 and the shops, school, post office, library and town hall lock their
 doors at night. The day is 40 minutes long and the town chimes the hour from the town hall.
 
+Every house can be entered: the front door is a wide double door that opens onto a floor level with the path, the rooms inside are tall enough for the residents, and they can be found indoors. Everything in the town, the roads, lawns, lamps and tunnel walls included, can be broken in survival (nothing drops).
+
 - **Residents.** Each has a home, a job and a daily routine: sleep at home, commute, work (cashiers, cooks, teachers, medics,
   firefighters, postal workers, librarians, police, security, soldiers, park crews and more), then the park or home. Their job is the
   hat they wear: police cap, military helmet, firefighter helmet, medical cap, postal cap, hard hat, chef hat, cashier visor and

@@ -18,6 +18,7 @@
       "net.lal.backrooms.test.ClockClientTest",
       "net.lal.backrooms.test.ClockHatsClientTest",
       "net.lal.backrooms.test.SuburbClientTest",
+      "net.lal.backrooms.test.SuburbHousesClientTest",
       "net.lal.backrooms.test.ClockTownClientTest",
     "net.lal.backrooms.test.ClockLawClientTest",
     "net.lal.backrooms.test.ClockCivicClientTest",
