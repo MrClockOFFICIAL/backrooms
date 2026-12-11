@@ -312,7 +312,8 @@ public final class L0Modules {
                 v3 ? cfg.pitGrid : 0, v3 && Math.max(z.w(), z.d()) >= 50 ? cfg.longHall : 0,
                 v3 ? cfg.thresholds : 0, v3 ? cfg.deadLights : 0, v3 ? cfg.breakRoom : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.loneChair : 0,
                 v3 ? cfg.livingCorner : 0, v3 ? cfg.lowRooms : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.exhibit : 0, v3 && Math.min(z.w(), z.d()) >= 30 ? cfg.leaning : 0,
-                v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.chamfered : 0});
+                v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.chamfered : 0,
+                v3 && z.w() >= 24 && z.d() >= 16 ? cfg.overhang : 0});
         if (forceUnusual == 6 && v3 || forceUnusual == 7 && v3 && Math.max(z.w(), z.d()) >= 50 || forceUnusual >= 8 && v3) pick = forceUnusual;
         switch (pick) {
             case 6 -> { pitGrid(c, z); return; }
@@ -326,6 +327,7 @@ public final class L0Modules {
             case 14 -> { exhibit(c, z); return; }
             case 15 -> { leaning(c, z); return; }
             case 16 -> { chamfered(c, z); return; }
+            case 17 -> { overhang(c, z); return; }
             default -> { }
         }
         switch (pick) {
@@ -562,6 +564,37 @@ public final class L0Modules {
                 Direction toward = alongX ? (k == 0 ? Direction.SOUTH : Direction.NORTH) : (k == 0 ? Direction.EAST : Direction.WEST);
                 c.L.arches.add(new int[]{x, 4, q, ArchBlock.Shape.CHAMFER.ordinal(), toward.ordinal()});
             }
+        }
+    }
+
+    /**
+     * The Overhang (ref 40): a tall room; a wide carpeted stair climbs along one wall to an upper level that juts out over the room
+     * as a slab with nothing under it but a low dark gap. [DEFAULT: three steps up, a 2-high gap, no lights under the slab.]
+     */
+    private static void overhang(Ctx c, Zone z) {
+        z.variant = "overhang";
+        int h = 9;
+        z.height = h;
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if ((x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) && c.mine(z, x, q)) c.wall(x, q, h);
+        int px0 = z.x0 + 5, px1 = z.x1 - 1, pz0 = z.z0 + 1, pz1 = Math.min(z.z1 - 3, z.z0 + 10);
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 5, 5, false);
+        for (int x = px0; x <= px1; x++) for (int q = pz0; q <= pz1; q++) {
+            if (!c.mine(z, x, q) || c.L.airTop[x][q] < h) continue;
+            c.L.light[x][q] = 0;                                                   // dark underneath
+            c.extra(x, 3, q, K_WALL, 0);                                            // the slab, held up by nothing
+        }
+        for (int i = 0; i < 3; i++) for (int q = pz0; q <= pz0 + 3; q++) {          // the stair, four wide, up toward +x
+            int x = z.x0 + 1 + i;
+            if (!c.mine(z, x, q) || c.L.airTop[x][q] < h) continue;
+            c.L.light[x][q] = 0;
+            for (int y = 1; y <= i; y++) c.L.extras.add(new int[]{x, y, q, K_CARPET, 0});
+            c.L.extras.add(new int[]{x, i + 1, q, K_STAIRS, Direction.EAST.ordinal()});
+        }
+        for (int q = pz0; q <= pz0 + 3; q++) c.extra(z.x0 + 4, 3, q, K_WALL, 0);    // (the slab's first column, over the foot of the gap)
+        if (c.r.nextBoolean()) {                                                    // something in the dark, at the back
+            int x = px0 + 2 + c.r.nextInt(Math.max(1, px1 - px0 - 4)), q = pz1 - 1;
+            if (c.mine(z, x, q)) c.extra(x, 1, q, K_BOX, Direction.SOUTH.ordinal());
         }
     }
 

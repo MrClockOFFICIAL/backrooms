@@ -91,8 +91,8 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 snap(ctx, sp, "v3_zone_" + e.getKey());
             }
             // the new unusual kinds, forced so they turn up: a section each, photographed from inside
-            String[] unusualNames = {"pit_grid", "long_hall", "thresholds", "dead_lights", "break_room", "lone_chair", "living_corner", "low_rooms", "exhibit_corridor", "leaning_pillars", "chamfered_passages"};
-            for (int kind0 = 6; kind0 <= 16; kind0++) {
+            String[] unusualNames = {"pit_grid", "long_hall", "thresholds", "dead_lights", "break_room", "lone_chair", "living_corner", "low_rooms", "exhibit_corridor", "leaning_pillars", "chamfered_passages", "overhang"};
+            for (int kind0 = 6; kind0 <= 17; kind0++) {
                 final int kind = kind0;
                 String vname = unusualNames[kind - 6];
                 net.lal.backrooms.level0.L0Modules.forceUnusual = kind;
