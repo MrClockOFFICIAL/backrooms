@@ -432,7 +432,26 @@ public final class StudioBuilder {
             buildStreet(ox, oz);
         }
         varyStreet(ox, oz, loop);
+        redden(ox, oz);
         return new BlockPos(ox + 4, FY + 1, oz);
+    }
+
+    /** The street's atmosphere: its chunks get the red_street biome (red fog and sky), so everything in it is seen through red; the blocks keep their own colours. */
+    private void redden(int ox, int oz) {
+        var biome = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
+                .get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath(net.lal.backrooms.BackroomsMod.MOD_ID, "red_street")));
+        if (biome.isEmpty()) return;
+        List<net.minecraft.world.level.chunk.ChunkAccess> done = new ArrayList<>();
+        for (int cx = (ox - 16) >> 4; cx <= (ox + 120) >> 4; cx++)
+            for (int cz = (oz - 48) >> 4; cz <= (oz + 48) >> 4; cz++) {
+                net.minecraft.world.level.chunk.LevelChunk ch = level.getChunk(cx, cz);
+                if (ch.getNoiseBiome(0, 0, 0).is(biome.get())) continue;                  // already red
+                ch.fillBiomesFromNoise((x, y, z) -> biome.get());
+                ch.markUnsaved();
+                done.add(ch);
+            }
+        if (!done.isEmpty()) level.getChunkSource().chunkMap.resendBiomesForChunks(done);
     }
 
     private static final int[] HX = {14, 40, 66};

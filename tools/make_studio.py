@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Abandoned Studio (Beta 1.2): white painted walls with a baseboard and a rail, glossy honey floor, grey drop ceiling, panel lights, speakers,
-cabinets, a mixing desk, plus the Hollow Suburb ('sub_*', natural colours) and the Red Street ('street_*', the same things lit deep red).
+cabinets, a mixing desk, plus the Hollow Suburb ('sub_*', natural colours) and the Red Street ('street_*', normal colours: the red comes from the atmosphere, a client-side tint).
 Writes textures, models, blockstates, items, names. Run from the repository root:  python3 tools/make_studio.py
 """
 import json
@@ -174,7 +174,7 @@ sided("studio_cabinet", "studio_cabinet_front", "studio_cabinet_side", "Metal Ca
 save(desk(True), "studio_desk_top"); save(desk(False), "studio_desk_side")
 BLOCKS["studio_desk"] = ("top", "studio_desk_top", "studio_desk_side"); NAMES["studio_desk"] = "Mixing Desk"
 save(void(), "studio_void"); cube("studio_void", "studio_void", "Bottomless Dark")
-for prefix, red, label in (("sub", False, "Hollow Suburb "), ("street", True, "Red Street ")):
+for prefix, red, label in (("sub", False, "Hollow Suburb "), ("street", False, "Street ")):
     for k, im in pal(red).items():
         save(im, f"{prefix}_{k}")
         cube(f"{prefix}_{k}", f"{prefix}_{k}", label + k.replace("_", " ").title())
@@ -184,8 +184,8 @@ star[28:36, 28:36] = (255, 250, 230)
 star[30:34, 22:42] = (255, 250, 230)
 star[22:42, 30:34] = (255, 250, 230)
 save(img(star), "street_star"); cube("street_star", "street_star", "Star")
-leaves = noisy(np.zeros((N, N, 3)) + np.array([200, 30, 20.0]), 40)
-save(img(leaves), "street_leaves"); cube("street_leaves", "street_leaves", "Red Leaves")
+leaves = noisy(np.zeros((N, N, 3)) + np.array([52, 100, 40.0]), 40)
+save(img(leaves), "street_leaves"); cube("street_leaves", "street_leaves", "Street Leaves")
 
 
 def w(path, obj):
