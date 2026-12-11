@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "R R",
+  "RRR",
+  "# #"
+ ],
+ "key": {
+  "R": "minecraft:red_wool",
+  "#": "minecraft:oak_planks"
+ },
+ "result": {
+  "id": "backrooms:home_red_armchair",
+  "count": 1
+ }
+}

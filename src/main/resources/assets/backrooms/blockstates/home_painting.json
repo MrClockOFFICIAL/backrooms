@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=north,art=0": {
+   "model": "backrooms:block/home_painting_0"
+  },
+  "facing=east,art=0": {
+   "model": "backrooms:block/home_painting_0",
+   "y": 90
+  },
+  "facing=south,art=0": {
+   "model": "backrooms:block/home_painting_0",
+   "y": 180
+  },
+  "facing=west,art=0": {
+   "model": "backrooms:block/home_painting_0",
+   "y": 270
+  },
+  "facing=north,art=1": {
+   "model": "backrooms:block/home_painting_1"
+  },
+  "facing=east,art=1": {
+   "model": "backrooms:block/home_painting_1",
+   "y": 90
+  },
+  "facing=south,art=1": {
+   "model": "backrooms:block/home_painting_1",
+   "y": 180
+  },
+  "facing=west,art=1": {
+   "model": "backrooms:block/home_painting_1",
+   "y": 270
+  },
+  "facing=north,art=2": {
+   "model": "backrooms:block/home_painting_2"
+  },
+  "facing=east,art=2": {
+   "model": "backrooms:block/home_painting_2",
+   "y": 90
+  },
+  "facing=south,art=2": {
+   "model": "backrooms:block/home_painting_2",
+   "y": 180
+  },
+  "facing=west,art=2": {
+   "model": "backrooms:block/home_painting_2",
+   "y": 270
+  },
+  "facing=north,art=3": {
+   "model": "backrooms:block/home_painting_3"
+  },
+  "facing=east,art=3": {
+   "model": "backrooms:block/home_painting_3",
+   "y": 90
+  },
+  "facing=south,art=3": {
+   "model": "backrooms:block/home_painting_3",
+   "y": 180
+  },
+  "facing=west,art=3": {
+   "model": "backrooms:block/home_painting_3",
+   "y": 270
+  },
+  "facing=north,art=4": {
+   "model": "backrooms:block/home_painting_4"
+  },
+  "facing=east,art=4": {
+   "model": "backrooms:block/home_painting_4",
+   "y": 90
+  },
+  "facing=south,art=4": {
+   "model": "backrooms:block/home_painting_4",
+   "y": 180
+  },
+  "facing=west,art=4": {
+   "model": "backrooms:block/home_painting_4",
+   "y": 270
+  },
+  "facing=north,art=5": {
+   "model": "backrooms:block/home_painting_5"
+  },
+  "facing=east,art=5": {
+   "model": "backrooms:block/home_painting_5",
+   "y": 90
+  },
+  "facing=south,art=5": {
+   "model": "backrooms:block/home_painting_5",
+   "y": 180
+  },
+  "facing=west,art=5": {
+   "model": "backrooms:block/home_painting_5",
+   "y": 270
+  }
+ }
+}

@@ -511,6 +511,7 @@ public final class BackroomsMod implements ModInitializer {
         Rifts.init();
         Intercoms.init();
         net.lal.backrooms.level0.L0Blocks.init();
+        net.lal.backrooms.level0.HomeBlocks.init();
         net.lal.backrooms.rdd.Rdd.init();
         net.lal.backrooms.rdd.Cameras.init();
         // Momo's mind: her config, what's sent to one player's eyes, and the director of what happens to them
@@ -630,6 +631,7 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
             output.group(TabLayout.Group.LEVEL0);
             for (Block b : net.lal.backrooms.level0.L0Blocks.ALL) output.accept(b.asItem());
+            for (Block b : net.lal.backrooms.level0.HomeBlocks.ALL) output.accept(b.asItem());
             output.group(TabLayout.Group.RDD);
             for (var st : net.lal.backrooms.rdd.Rdd.creativeItems()) output.accept(st);
             output.group(TabLayout.Group.COLLECTIVE);

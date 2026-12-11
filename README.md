@@ -204,6 +204,7 @@ whole floor. The weights are in `config/backrooms_level0.json`:
 | Large open rooms | 20 | Wide carpeted halls with pillars, lights in a grid, now and then a partial wall |
 | Corridors | 20 | L, T and X junctions, branches, dead ends, widths that change; some have pitfalls |
 | Atriums and multi-floor spaces | 1 | Two to six floors high: some with balconies and railings round a void, some a sheer drop you can fall down |
+| Furnished rooms | 4 | **Lived-in rooms**, each kind its own zone: a piano room, a dining room with an arched fireplace, a laundry and storeroom, a lounge with red sofas, a conference room and a long red-carpeted hall hung with paintings. About one zone in twenty; there can be several in a section, and they open onto the zones round them |
 | Unusual spaces | 10 | Storage and maintenance rooms with shelving, furniture piles, floors full of sunken holes, colonnades of arched windows, abandoned **laboratories** (research for the device, below) and, about one zone in a hundred, an **indoor garage street** |
 
 Zones are joined by doorways (one to three on every shared wall; some round-topped and two wide, now and then a big round
@@ -324,6 +325,12 @@ round arches.
 | | |
 |---|---|
 | ![](samples/58_arch_set.jpg) | ![](samples/59_arch_set_close.jpg) |
+
+### Furnished rooms
+
+Now and then a zone is a furnished room instead of bare offices: a **piano room** (upright piano and stool, round-patterned rug, easels, bookshelves, armchairs), a **dining room** (a long table with chairs, an arched fireplace with a candle, a sideboard), a **laundry and storeroom** (washing machines, wicker baskets, barrels, leaning planks, a wagon wheel, tyres), a **lounge** (red sofas and armchairs round a coffee table), a **conference room** (a long table with navy office chairs) and a **red-carpet hall** (paintings down both walls, benches). Doorways between their rooms have a casing: a **carved** one with an arched head and stepped pediment, a **patchwork** wooden one, or a plain **mint** one (no door, no round window: it's only a frame), and some walls have a **leaded window** onto the room beyond. The ceilings are a block higher than the offices'.
+
+Unlike the level's own blocks, the furniture, paintings, fireplace, door frames, red carpet and window **can be crafted and mined** (each drops itself); they're all in the Backrooms creative tab. Sections you explored before this update keep what they have: only floors built afterwards can hold furnished rooms.
 
 ### Stray furniture
 

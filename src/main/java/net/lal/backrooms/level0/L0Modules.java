@@ -47,6 +47,7 @@ public final class L0Modules {
             case OFFICE -> new int[]{1, 4, 5, 7, 8};
             case OPEN -> new int[]{1, 4, 7, 8};
             case CORRIDORS -> new int[]{3, 6, 9, 2};
+            case FURNISHED -> new int[]{5, 2, 3, 7, 4};
             default -> new int[]{9, 2, 3, 6};
         };
         return pool[r.nextInt(pool.length)];
@@ -60,6 +61,7 @@ public final class L0Modules {
             case OFFICE -> office(c, z);
             case OPEN -> open(c, z);
             case CORRIDORS -> corridors(c, z);
+            case FURNISHED -> L0Home.fill(c, z);
             default -> unusual(c, z);
         }
     }
@@ -88,7 +90,7 @@ public final class L0Modules {
     }
 
     /** Splits a rectangle into rooms between minS and maxS across (sharing their walls). */
-    private static void rooms(Ctx c, int x0, int z0, int x1, int z1, int minS, int maxS, List<int[]> out, int depth) {
+    static void rooms(Ctx c, int x0, int z0, int x1, int z1, int minS, int maxS, List<int[]> out, int depth) {
         int w = x1 - x0, d = z1 - z0;
         if ((w <= maxS && d <= maxS && (depth > 0 && c.r.nextInt(3) != 0 || w <= minS * 2 || d <= minS * 2)) || depth > 12) {
             out.add(new int[]{x0, z0, x1, z1});
@@ -110,7 +112,7 @@ public final class L0Modules {
         }
     }
 
-    private static void roomDoor(Ctx c, Zone z, int[] a, int[] b, int h) {
+    static void roomDoor(Ctx c, Zone z, int[] a, int[] b, int h) {
         if (a[2] == b[0] && a[1] < b[3] && b[1] < a[3]) {
             int from = Math.max(a[1], b[1]) + 1, to = Math.min(a[3], b[3]) - 1;
             if (to - from < 1) return;
@@ -126,7 +128,7 @@ public final class L0Modules {
         }
     }
 
-    private static void lightGrid(Ctx c, Zone z, int x0, int z0, int x1, int z1, int sx, int sz, boolean dim) {
+    static void lightGrid(Ctx c, Zone z, int x0, int z0, int x1, int z1, int sx, int sz, boolean dim) {
         int ox = c.r.nextInt(sx), oz = c.r.nextInt(sz);
         for (int x = x0; x <= x1; x++)
             for (int q = z0; q <= z1; q++)

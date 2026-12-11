@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "BBB",
+  "B B",
+  "BFB"
+ ],
+ "key": {
+  "B": "minecraft:bricks",
+  "F": "minecraft:flint_and_steel"
+ },
+ "result": {
+  "id": "backrooms:home_fireplace",
+  "count": 1
+ }
+}

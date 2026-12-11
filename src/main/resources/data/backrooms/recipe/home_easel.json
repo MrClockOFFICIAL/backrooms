@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SPS",
+  " S ",
+  "S S"
+ ],
+ "key": {
+  "S": "minecraft:stick",
+  "P": "minecraft:paper"
+ },
+ "result": {
+  "id": "backrooms:home_easel",
+  "count": 1
+ }
+}

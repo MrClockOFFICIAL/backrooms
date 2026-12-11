@@ -18,6 +18,8 @@ import net.lal.backrooms.BackroomsMod;
 public final class L0Config {
     /** Traditional yellow offices, large open rooms, corridors, atriums and multi-floor spaces, unusual spaces. */
     public double office = 40, open = 20, corridors = 20, atriums = 1, unusual = 10;
+    /** Furnished rooms (a piano room, a dining room, a laundry, a lounge, a conference room, a red-carpet hall): about 1 zone in 20 [ANSWER 11 Dec]; weight 4 (not the 5 first offered) because the planner's steering toward the weights lands a weight of 5 at about 6.6% of zones. */
+    public double furnished = 4;
     /** The file's version: an older file has its atrium weight brought down to the new default (atriums are ten times rarer since Beta 1.0.01). */
     public int version = CURRENT;
     public static final int CURRENT = 2;

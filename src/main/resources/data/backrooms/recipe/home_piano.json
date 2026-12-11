@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "#N#",
+  "# #"
+ ],
+ "key": {
+  "#": "minecraft:oak_planks",
+  "N": "minecraft:note_block"
+ },
+ "result": {
+  "id": "backrooms:home_piano",
+  "count": 1
+ }
+}

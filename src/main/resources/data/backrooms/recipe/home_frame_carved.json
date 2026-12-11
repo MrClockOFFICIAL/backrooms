@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#C#",
+  "# #",
+  "# #"
+ ],
+ "key": {
+  "#": "minecraft:smooth_sandstone",
+  "C": "minecraft:chiseled_sandstone"
+ },
+ "result": {
+  "id": "backrooms:home_frame_carved",
+  "count": 1
+ }
+}

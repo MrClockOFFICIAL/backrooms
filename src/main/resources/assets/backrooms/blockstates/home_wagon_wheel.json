@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/home_wagon_wheel"
+  },
+  "facing=east": {
+   "model": "backrooms:block/home_wagon_wheel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/home_wagon_wheel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/home_wagon_wheel",
+   "y": 270
+  }
+ }
+}

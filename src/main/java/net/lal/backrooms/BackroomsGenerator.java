@@ -208,7 +208,7 @@ public final class BackroomsGenerator {
     }
 
     // extra-block kinds
-    public static final int K_WALL = 0, K_CARPET = 1, K_STAIRS = 2, K_SLAB = 3, K_AIR = 4, K_BOX = 5, K_SHELVING = 6, K_CAP = 7, K_PROP = 8, K_BLOCK = 9;
+    public static final int K_WALL = 0, K_CARPET = 1, K_STAIRS = 2, K_SLAB = 3, K_AIR = 4, K_BOX = 5, K_SHELVING = 6, K_CAP = 7, K_PROP = 8, K_BLOCK = 9, K_HOME = 10;
 
     private BackroomsGenerator() {}
 
@@ -656,7 +656,7 @@ public final class BackroomsGenerator {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 
         BlockState[] floors = {carpet, BackroomsMod.FISHER_MILL_CONCRETE.defaultBlockState(), BackroomsMod.POTHOLES_ASPHALT.defaultBlockState(),
-                BackroomsMod.POTHOLES_ASPHALT_LINE.defaultBlockState()};
+                BackroomsMod.POTHOLES_ASPHALT_LINE.defaultBlockState(), net.lal.backrooms.level0.HomeBlocks.RED_CARPET.defaultBlockState()};
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++) {
                 int c = L.ceil[x][z], a = L.airTop[x][z];
@@ -709,6 +709,7 @@ public final class BackroomsGenerator {
                 case K_PROP -> BackroomsMod.LEVEL0_PROPS.get(e[5] % BackroomsMod.LEVEL0_PROPS.size()).defaultBlockState().setValue(PropBlock.FACING, Direction.values()[e[4]])
                         .setValue(PropBlock.STYLE, PropBlock.Style.values()[e[6] % PropBlock.Style.values().length]);
                 case K_BLOCK -> extraBlock(e);
+                case K_HOME -> net.lal.backrooms.level0.HomeBlocks.state(e);
                 default -> air;
             };
             set(level, p.set(L.origin.getX() + e[0], L.origin.getY() + e[1], L.origin.getZ() + e[2]), s, flags);

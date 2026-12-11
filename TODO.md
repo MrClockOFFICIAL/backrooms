@@ -6,6 +6,8 @@ carry spoilers (🔒).
 
 ## 0. Open from the 8 Dec bundle
 
+- [ ] **Furnished rooms (built 11 Dec, not pushed; version not named):** hand-play them (seen only in test stills); warm tungsten ceiling lights (the video's look) were NOT done, the lights are the usual white panels; the video's bicycle was left out; rooms are sparse in places (large rooms hold a few pieces); the piano makes no sound (❓ author did not choose "plays notes"); the mint frame is frame-only. ❓ Rebuild of explored sections is not done (CLAUDE.md §1/§7). ❓ README versions row and `mod_version` once the author names the version.
+
 - [x] 🔒 Clock Guy redesign done 9 Dec (see CHANGELOG); not seen walking in real play.
 - [ ] 🔒 Clock Dimension (first version done 9 Dec): decide in 1.1.01 or 1.2 what the clock guys do, what else is on the plane, whether the crack is one-use, thirst there, a way to see the dimension from outside, the real hum loop; hear all the new sounds; hand-play the chest, crack and way back.
 - [ ] 🔒 Oosna: hand-play the den and hear the sounds; add the two papers once the author gives the go-ahead and a place; ❓ dialogue on right-click; ❓ whether the door should open for anyone; ❓ whether to slim the Wallflower's limbs and head.

@@ -29,7 +29,7 @@ public final class L0Planner {
 
     public static final int SIZE = BackroomsGenerator.SIZE;
 
-    public enum Kind { OFFICE, OPEN, CORRIDORS, ATRIUM, UNUSUAL }
+    public enum Kind { OFFICE, OPEN, CORRIDORS, ATRIUM, UNUSUAL, FURNISHED }
 
     /** A zone: the lines it's bounded by (shared with its neighbours), its kind, wallpaper and ceiling height. */
     public static final class Zone {
@@ -139,15 +139,15 @@ public final class L0Planner {
         // 1. zones
         split(c, 0, 0, SIZE - 1, SIZE - 1, cfg, 0);
         // 2. their kinds: weighted, held back next to the same kind
-        double[] target = {cfg.office, cfg.open, cfg.corridors, 0, cfg.unusual}, done = new double[5];
-        double tsum = cfg.office + cfg.open + cfg.corridors + cfg.unusual, dsum = 0;
+        double[] target = {cfg.office, cfg.open, cfg.corridors, 0, cfg.unusual, cfg.furnished}, done = new double[6];
+        double tsum = cfg.office + cfg.open + cfg.corridors + cfg.unusual + cfg.furnished, dsum = 0;
         for (Zone z : c.zones) {
             double[] w = target.clone();
             for (Zone o : c.zones)
                 if (o != z && o.kind != null && touches(z, o)) w[o.kind.ordinal()] *= cfg.repeatDamping;
             // and steered toward the weights over the floor as a whole (the damping on its own favours the rarer kinds)
             if (dsum > 0 && tsum > 0)
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 6; i++)
                     if (target[i] > 0) w[i] *= Math.max(0.25, Math.min(4, (target[i] / tsum) / (done[i] / dsum + 0.02)));
             z.kind = Kind.values()[pick(r, w)];
             KIND_COUNT[z.kind.ordinal()]++;
@@ -175,6 +175,7 @@ public final class L0Planner {
         if (spawnX > 0) c.seeds.add(new int[]{spawnX, spawnZ});
         // 5. nobody shut in
         connectAll(c);
+        plugPockets(c);
         // the edges stay walls (the neighbours open them when they're built)
         for (int i = 0; i < SIZE; i++) {
             c.wall(0, i, L.ceil[1][i]);
@@ -331,6 +332,7 @@ public final class L0Planner {
         for (int[] e : c.L.extras)
             if ((e[1] == 1 || e[1] == 2) && c.in(e[0], e[2]) && switch (e[3]) {
                 case BackroomsGenerator.K_STAIRS, BackroomsGenerator.K_CARPET, BackroomsGenerator.K_SLAB, BackroomsGenerator.K_AIR -> false;
+                case BackroomsGenerator.K_HOME -> HomeBlocks.blocksWalking(e[5]);
                 default -> true;
             }) c.blocked[e[0]][e[2]] = true;
         int[][] mark = new int[SIZE][SIZE];
@@ -357,6 +359,35 @@ public final class L0Planner {
             passagesKnocked++;
             flood(c, mark, lone[0], lone[1]);
         }
+    }
+
+    /** Furniture can leave a cell or two walled in (a corner behind a lamp and a shelf): a basket goes there, so nothing open is cut off. */
+    private static void plugPockets(Ctx c) {
+        boolean any = false;
+        for (int[] e : c.L.extras) if (e[3] == BackroomsGenerator.K_HOME) { any = true; break; }
+        if (!any) return;
+        int[][] mark = new int[SIZE][SIZE];
+        int[] start = null;
+        for (int[] s : c.seeds) if (c.open(s[0], s[1])) { start = s; break; }
+        for (int x = 1; x < SIZE - 1 && start == null; x++) for (int z = 1; z < SIZE - 1 && start == null; z++) if (c.open(x, z)) start = new int[]{x, z};
+        if (start == null) return;
+        flood(c, mark, start[0], start[1]);
+        for (int x = 1; x < SIZE - 1; x++)
+            for (int z = 1; z < SIZE - 1; z++)
+                if (c.open(x, z) && mark[x][z] == 0 && !c.fixed[x][z]) {
+                    int[][] m2 = new int[SIZE][SIZE];
+                    flood(c, m2, x, z);
+                    int size = 0;
+                    for (int i = 1; i < SIZE - 1; i++) for (int j = 1; j < SIZE - 1; j++) if (m2[i][j] == 1) size++;
+                    if (size > 6) continue;
+                    for (int i = 1; i < SIZE - 1; i++)
+                        for (int j = 1; j < SIZE - 1; j++)
+                            if (m2[i][j] == 1) {
+                                c.L.extras.add(new int[]{i, 1, j, BackroomsGenerator.K_HOME, Direction.NORTH.ordinal(), HomeBlocks.I_BASKET, 0});
+                                c.blocked[i][j] = true;
+                                mark[i][j] = 3;
+                            }
+                }
     }
 
     private static void flood(Ctx c, int[][] mark, int x0, int z0) {

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " S ",
+  "SPS",
+  " S "
+ ],
+ "key": {
+  "S": "minecraft:stick",
+  "P": "minecraft:oak_planks"
+ },
+ "result": {
+  "id": "backrooms:home_wagon_wheel",
+  "count": 1
+ }
+}

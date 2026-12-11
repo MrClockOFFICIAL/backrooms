@@ -9,6 +9,13 @@ the README's version table calls the Collective only "a secret level" (the Beta 
 outright** (about six times), and so does this copy of it; that conflicts with the rule and is listed in `HANDOFF.md` §12 (Appendix B) and §14.
 Before the README table is next edited, ask the author whether to reword that row.
 
+**Unreleased (11 Dec 2026, built for the next version the author names; NOT pushed, no version bump):** Level 0's **furnished rooms**, from the Faithful Backrooms video the author shared (props, furniture and some of the architecture).
+
+- **Added:** a sixth Level 0 zone kind, *furnished*, in six separate kinds of zone: piano room, dining room, laundry/storage, lounge, conference room, red-carpet hall (`L0Home`). **[ANSWERS 11 Dec: "New 'furnished room' unusual zone"; "About 1 zone in 20"; all four room groups, "Make each area separate. They can spawn wherever, even multiple inside a section. They can connect."; all four architecture pieces; "Also craftable"; "Frame only, no door or porthole"; "Build it, don't push yet"]**. Weight `furnished` 4 in `config/backrooms_level0.json` (see HANDOFF §13: weight 5 measured 6.6% of zones, weight 4 measures 5.3%). Ceilings 5 high.
+- **Added:** 26 blocks (`HomeBlocks`, `tools/make_level0_home.py`): upright piano, piano stool, dining table, dining chair, red sofa, red armchair, navy office chair, coffee table, bookshelf, washing machine, wicker basket, wooden barrel, wooden bench, safe, tyre, wagon wheel, leaning planks, patterned rug, arched fireplace (lit), framed painting and easel (six paintings), carved / patchwork / mint door frames, red carpet, leaded window. All craftable and mineable (recipes, drop-self loot tables), in the creative tab.
+- **Changed:** `L0Planner.Kind` has `FURNISHED` (ordinal 5); `BackroomsGenerator.K_HOME` extras; floor material 4 is the red carpet; a final `plugPockets` pass drops a basket into any cell of one to six that furniture has walled in.
+- **Tests:** new `HomeRoomsClientTest` (216 plans: furnished 5.3% of zones, garage street 1.03%, labs 1.88%, no pocket of more than three cells; then one section per room kind built and photographed). `Level0V2ClientTest`, `Level0ClientTest`, `GeneratorClientTest`, `ItemsClientTest` and `WallpaperClientTest` pass with it.
+
 **Not a release:** the 5 December 2026 documentation commit adds `HANDOFF.md`, `CLAUDE.md`, `TODO.md` and this file. No mod code changed.
 
 **Beta 1.1.1 "The Clock Guys" (released 10 Dec 2026, jar `linusisthebestfr-backrooms-mod-beta-1.1.1.jar.zip`): everything below dated 9 Dec that is marked "update 1.1.1" or about the Clockwork Suburbs, the Clock RDD, the Clock papers and the Lattice height is in it.** Earlier text: Beta 1.1 "Days before Fisher Mill" is in progress (see `TODO.md`). So far:

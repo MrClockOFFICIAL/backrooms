@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/home_bookshelf"
+  },
+  "facing=east": {
+   "model": "backrooms:block/home_bookshelf",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/home_bookshelf",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/home_bookshelf",
+   "y": 270
+  }
+ }
+}

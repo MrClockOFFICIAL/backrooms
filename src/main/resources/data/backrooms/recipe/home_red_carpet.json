@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "RR"
+ ],
+ "key": {
+  "R": "minecraft:red_wool"
+ },
+ "result": {
+  "id": "backrooms:home_red_carpet",
+  "count": 3
+ }
+}
