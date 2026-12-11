@@ -12,7 +12,8 @@ public final class ExitBlocks {
     private ExitBlocks() {}
 
     public static final Block DOOR = register("exit_door", ExitDoor::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL)
-            .strength(-1, 3600000).lightLevel(s -> s.getValue(ExitDoor.PART) == 2 ? 9 : 0));
+            .strength(-1, 3600000).lightLevel(s -> s.getValue(ExitDoor.PART) == 2 ? 9 : s.getValue(ExitDoor.OPEN) ? 15 : 0)
+            .emissiveRendering(s -> s.getValue(ExitDoor.OPEN) && s.getValue(ExitDoor.PART) < 2));
 
     public static void init() {}
 }

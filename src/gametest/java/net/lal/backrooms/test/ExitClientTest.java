@@ -51,10 +51,17 @@ public class ExitClientTest implements FabricClientGameTest {
             double dx = real.exitDoor.getX() + 0.5 + out.getStepX() * 3.5, dz = real.exitDoor.getZ() + 0.5 + out.getStepZ() * 3.5;
             look(ctx, server, dx, real.exitDoor.getY(), dz, new Vec3(real.exitDoor.getX() + 0.5, real.exitDoor.getY() + 1.4, real.exitDoor.getZ() + 0.5));
             snap(ctx, sp, "exit_door");
-            // open it: out into the overworld at 12 times the position, on the surface
+            // open it: a glowing white doorway, nothing else yet
+            server.runOnServer(s -> ExitDoors.swing(s.overworld(), real.exitDoor));
+            ctx.waitTicks(10);
+            check(server.computeOnServer(s -> s.overworld().getBlockState(real.exitDoor).getValue(ExitDoor.OPEN)), "the door didn't open");
+            check(server.computeOnServer(s -> Math.abs(s.getPlayerList().getPlayers().get(0).getX() - real.exitDoor.getX() * 12) > 100), "opening the door alone took you out");
+            snap(ctx, sp, "exit_open");
+            // walk into the white: out into the overworld at 12 times the position, on the surface
+            server.runOnServer(s -> s.getPlayerList().getPlayers().get(0).teleportTo(real.exitDoor.getX() + 0.5, real.exitDoor.getY(), real.exitDoor.getZ() + 0.5));
+            ctx.waitTicks(20);
             int[] at = server.computeOnServer(s -> {
                 ServerPlayer p = s.getPlayerList().getPlayers().get(0);
-                ExitDoors.open(s.overworld(), real.exitDoor, s.overworld().getBlockState(real.exitDoor), p);
                 return new int[]{p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD ? 1 : 0, p.getBlockX(), p.getBlockY(), p.getBlockZ()};
             });
             System.out.printf(Locale.ROOT, "[exit] real door at %s -> overworld %b, landed %d %d %d%n", real.exitDoor, at[0] == 1, at[1], at[2], at[3]);

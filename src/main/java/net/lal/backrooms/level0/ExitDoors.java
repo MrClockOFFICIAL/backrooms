@@ -61,11 +61,19 @@ public final class ExitDoors {
             level.setBlock(at.above(part), ExitBlocks.DOOR.defaultBlockState().setValue(ExitDoor.FACING, out).setValue(ExitDoor.PART, part).setValue(ExitDoor.REAL, real), flags);
     }
 
-    /** Someone opened a door (either half). */
+    /** Swings the door open: both halves become the glowing white doorway. Nothing else happens until someone walks into it. */
+    public static void swing(ServerLevel level, BlockPos low) {
+        level.playSound(null, low, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 0.9f);
+        for (int part = 0; part < 2; part++) {
+            BlockState s = level.getBlockState(low.above(part));
+            if (s.getBlock() instanceof ExitDoor) level.setBlock(low.above(part), s.setValue(ExitDoor.OPEN, true), Block.UPDATE_ALL);
+        }
+    }
+
+    /** Someone walked into the open doorway (either half). */
     public static void open(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer p) {
         BlockPos low = pos.below(state.getValue(ExitDoor.PART));
         Direction out = state.getValue(ExitDoor.FACING);
-        level.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 0.9f);
         if (state.getValue(ExitDoor.REAL)) {
             getOut(p, low);
             return;
@@ -81,6 +89,8 @@ public final class ExitDoors {
                 BlockState paper = BackroomsMod.LEVEL0_WALLPAPER.defaultBlockState();
                 level.setBlock(low, paper, Block.UPDATE_ALL);
                 level.setBlock(low.above(), paper, Block.UPDATE_ALL);
+                BlockPos in = low.relative(out);                                       // shoved back out of the wall
+                p.teleportTo(level, in.getX() + 0.5, in.getY(), in.getZ() + 0.5, java.util.Set.of(), p.getYRot(), 0, false);
             }
             default -> longWalk(level, low, p);
         }

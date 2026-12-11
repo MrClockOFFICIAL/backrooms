@@ -68,6 +68,14 @@ def side():
     return Image.fromarray(noisy(np.zeros((N, N, 3)) + np.array([104, 108, 110]), 8).astype(np.uint8), "RGB")
 
 
+def glow():
+    """The white behind the door: pure white, a touch brighter at the middle, with a little soft grain."""
+    yy, xx = np.mgrid[0:N, 0:N]
+    a = 245 + 10 * (1 - (np.hypot(xx - N / 2, yy - N / 2) / (N * 0.75)).clip(0, 1))
+    a = np.repeat(a[..., None], 3, 2) * np.array([1.0, 1.0, 0.985])
+    return Image.fromarray(np.clip(noisy(a, 4), 0, 255).astype(np.uint8), "RGB")
+
+
 def w(path, obj):
     with open(path, "w") as fh:
         json.dump(obj, fh, indent=1)
@@ -77,6 +85,10 @@ door(0).save(B + "exit_door_lower.png")
 door(1).save(B + "exit_door_upper.png")
 sign().save(B + "exit_sign.png")
 side().save(B + "exit_side.png")
+glow().save(B + "exit_glow.png")
+w(R + "models/block/exit_open.json", {"ambientocclusion": False, "textures": {"all": "backrooms:block/exit_glow", "particle": "backrooms:block/exit_glow"},
+    "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "shade": False, "faces": {d: {"texture": "#all", "light_emission": 15, "cullface": d}
+                  for d in ("north", "south", "east", "west", "up", "down")}}]})
 vs = {}
 for part, front in enumerate(("exit_door_lower", "exit_door_upper", "exit_sign")):
     for real in ("true", "false"):
@@ -86,7 +98,9 @@ for part, front in enumerate(("exit_door_lower", "exit_door_upper", "exit_sign")
         "south": "backrooms:block/exit_side", "west": "backrooms:block/exit_side", "east": "backrooms:block/exit_side"}})
     for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
         for real in ("true", "false"):
-            vs[f"facing={f},part={part},real={real}"] = dict({"model": f"backrooms:block/exit_part_{part}"}, **({"y": y} if y else {}))
+            for op in ("true", "false"):
+                m = "backrooms:block/exit_open" if op == "true" and part < 2 else f"backrooms:block/exit_part_{part}"
+                vs[f"facing={f},part={part},real={real},open={op}"] = dict({"model": m}, **({"y": y} if y else {}))
 w(R + "blockstates/exit_door.json", {"variants": vs})
 w(R + "items/exit_door.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/exit_part_0"}})
 lang = json.load(open(R + "lang/en_us.json"))
