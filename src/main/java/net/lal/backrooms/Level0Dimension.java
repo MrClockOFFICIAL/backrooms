@@ -115,6 +115,7 @@ public final class Level0Dimension {
         ServerLevel L0 = level(server);
         if (L0 == null || L0.players().isEmpty()) return;
         net.lal.backrooms.level0.WaterDamage.events(L0);
+        net.lal.backrooms.lodger.Lodger.events(L0);
         long now = L0.getGameTime();
         if (now - lastAny < GAP) return;
         BackroomsTiles tiles = BackroomsTiles.get(L0);

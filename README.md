@@ -417,7 +417,7 @@ below it (it can still get one above).
 
 **The Red Street.** The rarest door of all opens onto a street at night, lit deep red by no light you can see: a double yellow line, pavements, picket fences, wooden houses, a hydrant, mailboxes, glowing red trees, a ceiling of stars. The road runs to a tunnel through a huge wall, so dark you cannot see through it. Walk through and you come out at the start of the same street, a little different each time: more streetlights out, other windows lit, a figure standing in one, gates open. Going through the tunnel never gets you out. The way out is the one house whose door is open (a different house each loop); its back door is a stage door up to Level 0. The door you came in by always works too. Sanity drains fast here. `/backrooms go red_street`.
 
-*Not in yet, though planned for this update:* the Lodger itself (for now there are only sounds in the ceilings), `/backrooms locate` for these places.
+*Not in yet, though planned for this update:* `/backrooms locate` for these places.
 
 ## The poolrooms
 

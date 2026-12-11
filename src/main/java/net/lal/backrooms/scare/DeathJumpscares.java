@@ -27,7 +27,8 @@ public final class DeathJumpscares {
         return e instanceof MomoEntity || e instanceof BacteriaEntity || e instanceof AnimationEntity || e instanceof SlimeWalkerEntity || e instanceof SlimeBlobEntity
                 || e instanceof net.lal.backrooms.level1.SmilerEntity
                 || e instanceof net.lal.backrooms.collective.WallflowerEntity
-                || e instanceof net.lal.backrooms.lattice.OosnaEntity;
+                || e instanceof net.lal.backrooms.lattice.OosnaEntity
+                || e instanceof net.lal.backrooms.lodger.LodgerEntity;
     }
 
     public static JumpscarePayload payloadFor(Entity killer) {

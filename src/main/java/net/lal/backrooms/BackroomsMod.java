@@ -544,6 +544,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.momo.mind.MomoDebug.init();
         net.lal.backrooms.collective.Collective.init();
         net.lal.backrooms.collective.CollectiveEntities.init();
+        net.lal.backrooms.lodger.LodgerEntities.init();
         net.lal.backrooms.dreamworld.DreamBlocks.init();
         net.lal.backrooms.lattice.LatticeBlocks.init();
         net.lal.backrooms.lattice.Lattice.init();

@@ -8,10 +8,10 @@ carry spoilers (🔒).
 
 ## Beta 1.2 (built 11 Dec, local, not pushed): what is left
 - [ ] ❓ Pick the Beta 1.2 name (README row says "The Level 0 Update" as a [DEFAULT]; the author asked for three suggestions first: "Under the Hum", "Where the Carpet Ends", "The Long Way Down").
-- [ ] Sound: all of it is synthesised and wired but NEVER HEARD (`tools/make_beta12_sounds.py`; the sandbox cannot play audio); listen and judge. Not built: tapes through a desk, a waterlogged intercom.
-- [ ] Studio: split levels/steps, speakers turning to face you, tapes through a desk, `/backrooms locate studio|exit` (and the pit), "bottomless" on any lowest-floor pitfall. (Done 12 Dec: stage-door stair and hatch, wall niches, wrecked mirror copy, feedback squeal.)
-- [ ] The Lodger as a creature (author: "Sound only for now"; the ceiling sounds are in), Break Room events, perception events (chair moves, pillar straightens, Dead Lights go out), comfort settings, multiplayer pass, the Showroom catalogue, pathfinding tests, 
-- [ ] Water Damage: bedrooms, rubble, empty coolers, rotten floor patch, soaked boxes, waterlogged intercom. (Done 12 Dec: arrow-change event, drips, bottled floodwater with Hydrolitis.)
+- [ ] Sound: all of it is synthesised and wired but NEVER HEARD (`tools/make_beta12_sounds.py`; the sandbox cannot play audio); listen and judge. (Tapes through the desk and the waterlogged intercom are now built, also unheard.)
+- [ ] Studio: speakers turning to face you, `/backrooms locate studio|exit` (and the pit), "bottomless" on any lowest-floor pitfall. (Done 12 Dec: stage-door stair and hatch, wall niches, wrecked mirror copy, feedback squeal.)
+- [ ] (Lodger creature built 12 Dec; see CHANGELOG; rates are [DEFAULT]) Break Room events, perception events (chair moves, pillar straightens, Dead Lights go out), comfort settings, multiplayer pass, the Showroom catalogue, pathfinding tests, 
+- [ ] Water Damage: soaked boxes only. (Done 12 Dec: bedrooms, rubble, empty coolers, rotten floor patch, waterlogged intercom, arrow-change event, drips, bottled floodwater with Hydrolitis.)
 - [ ] Exit: the white flash, hear the wind (synthesised 12 Dec; thirst refill done 11 Dec), a rate check over many sections, the "deeper" fake (Water Damage stage 4 / the Studio).
 - [ ] Red Street: red fog, a car that passes unseen, houses that move between loops.
 - [ ] Re-run the whole gametest suite and the Full Backrooms Generator 5x5 timing (about 75 s) before any push.
