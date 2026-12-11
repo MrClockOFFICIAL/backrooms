@@ -1483,5 +1483,19 @@
  "subtitles.backrooms.exit.wind": "Wind",
  "subtitles.backrooms.level0.ceiling": "Something shifts above",
  "block.backrooms.water_floor_rotten": "Level 0.11 Rotten Carpet",
- "subtitles.backrooms.water.intercom": "A drowned voice over a speaker"
+ "subtitles.backrooms.water.intercom": "A drowned voice over a speaker",
+ "subtitles.backrooms.lodger.click": "Something clicks above",
+ "subtitles.backrooms.lodger.creak": "A ceiling tile creaks",
+ "subtitles.backrooms.lodger.tap": "Fingertips tap the ceiling",
+ "subtitles.backrooms.lodger.dust": "Dust trickles down",
+ "subtitles.backrooms.lodger.breath": "Wet breathing above",
+ "subtitles.backrooms.lodger.jaw": "A jaw clicks open",
+ "subtitles.backrooms.lodger.thud": "Something heavy lands",
+ "subtitles.backrooms.lodger.debris": "Ceiling bits clatter",
+ "subtitles.backrooms.lodger.gasp": "A sharp breath",
+ "subtitles.backrooms.lodger.scramble": "Scrabbling on the ceiling",
+ "subtitles.backrooms.lodger.clack": "A tile clacks",
+ "subtitles.backrooms.lodger.flee": "Skittering",
+ "subtitles.backrooms.lodger.hiss": "A rasping hiss",
+ "subtitles.backrooms.lodger.shriek": "A dry shriek"
 }

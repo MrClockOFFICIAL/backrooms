@@ -497,6 +497,7 @@ public final class BackroomsMod implements ModInitializer {
         TabLayout.init();
         DeathRespawn.init();
         LevelSounds.init();
+        net.lal.backrooms.lodger.LodgerSounds.init();
         net.lal.backrooms.level94.Level94Blocks.init();
         net.lal.backrooms.level94.Level94Sounds.init();
         net.lal.backrooms.level94.Level94Items.init();
