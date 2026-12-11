@@ -313,7 +313,8 @@ public final class L0Modules {
                 v3 ? cfg.thresholds : 0, v3 ? cfg.deadLights : 0, v3 ? cfg.breakRoom : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.loneChair : 0,
                 v3 ? cfg.livingCorner : 0, v3 ? cfg.lowRooms : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.exhibit : 0, v3 && Math.min(z.w(), z.d()) >= 30 ? cfg.leaning : 0,
                 v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.chamfered : 0,
-                v3 && z.w() >= 24 && z.d() >= 16 ? cfg.overhang : 0});
+                v3 && z.w() >= 24 && z.d() >= 16 ? cfg.overhang : 0,
+                v3 && z.w() >= 40 && z.d() >= 14 ? cfg.showroom : 0});
         if (forceUnusual == 6 && v3 || forceUnusual == 7 && v3 && Math.max(z.w(), z.d()) >= 50 || forceUnusual >= 8 && v3) pick = forceUnusual;
         switch (pick) {
             case 6 -> { pitGrid(c, z); return; }
@@ -328,6 +329,7 @@ public final class L0Modules {
             case 15 -> { leaning(c, z); return; }
             case 16 -> { chamfered(c, z); return; }
             case 17 -> { overhang(c, z); return; }
+            case 18 -> { showroom(c, z); return; }
             default -> { }
         }
         switch (pick) {
@@ -596,6 +598,44 @@ public final class L0Modules {
             int x = px0 + 2 + c.r.nextInt(Math.max(1, px1 - px0 - 4)), q = pz1 - 1;
             if (c.mine(z, x, q)) c.extra(x, 1, q, K_BOX, Direction.SOUTH.ordinal());
         }
+    }
+
+    /**
+     * The Showroom (ref 37), adapted: a quiet bright hall of bays, each its own carpet and wallpaper (and its own pillar), a sample of the
+     * finishes. [DEFAULT: built as an ordinary unusual zone, since V3 has no upper floors; no gabled roof, no fans, no glass-block platform,
+     * no blinded window, no Water Damage bay yet.]
+     */
+    private static void showroom(Ctx c, Zone z) {
+        z.variant = "showroom";
+        int h = 5;
+        z.height = h;
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if ((x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) && c.mine(z, x, q)) c.wall(x, q, h);
+        boolean alongX = z.w() >= z.d();
+        int[][] samples = {{0, 0}, {7, 7}, {12, 5}, {13, 6}, {5, 4}, {11, 0}, {6, 7}, {9, 4}};      // paper, floor
+        int len = alongX ? z.w() : z.d(), bay = 8, n = Math.max(1, len / bay);
+        for (int b = 0; b < n; b++) {
+            int[] sm = samples[b % samples.length];
+            int s0 = b * bay, s1 = b == n - 1 ? len : s0 + bay;
+            for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) {
+                int s = alongX ? x - z.x0 : q - z.z0;
+                if (s < s0 || s > s1 || (s == s1 && b < n - 1)) continue;
+                c.L.paper[x][q] = sm[0];
+                if (c.mine(z, x, q) && c.L.airTop[x][q] > 0) c.L.floorMat[x][q] = sm[1];
+            }
+            int mx = alongX ? z.x0 + (s0 + s1) / 2 : (z.x0 + z.x1) / 2, mq = alongX ? (z.z0 + z.z1) / 2 : z.z0 + (s0 + s1) / 2;
+            if (c.mine(z, mx, mq)) { c.wall(mx, mq, h); c.L.paper[mx][mq] = b % 3 == 1 ? 7 : sm[0]; }     // its pillar (every third a striped one)
+            if (b > 0) {                                                                                      // a partition on the bay line, four-wide gap
+                int gap = (alongX ? z.z0 : z.x0) + 2 + c.r.nextInt(Math.max(1, (alongX ? z.d() : z.w()) - 7));
+                for (int a = alongX ? z.z0 + 1 : z.x0 + 1; a < (alongX ? z.z1 : z.x1); a++) {
+                    if (a >= gap && a < gap + 4) continue;
+                    int x = alongX ? z.x0 + s0 : a, q = alongX ? a : z.z0 + s0;
+                    if (c.mine(z, x, q)) c.wall(x, q, h);
+                }
+            }
+        }
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 4, 4, false);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q) && c.L.light[x][q] != 0) c.L.lightStyle[x][q] = 2;
     }
 
     /** Storage and maintenance: small concrete rooms, shelving, boxes, dim and flickering. */
