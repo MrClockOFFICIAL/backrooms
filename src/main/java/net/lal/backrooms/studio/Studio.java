@@ -40,7 +40,7 @@ public final class Studio {
     public static final AttachmentType<Integer> LOOPS = AttachmentRegistry.create(
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "street_loops"), b -> b.persistent(Codec.INT));
     /** Special places sit far out, at fixed spots. */
-    public static final int SUBURB_X = 400_000, STREET_X = 500_000;
+    public static final int SUBURB_X = 400_000, STREET_X = 500_000, STAIR_X = 600_000, STAIR_LEN = 48;
     public static final int BUILD_RADIUS = 2;
     /** Test hook: no building around players on the tick. */
     public static volatile boolean paused;
@@ -110,15 +110,24 @@ public final class Studio {
 
     // ------------------------------------------------------------------ out and about
 
-    /** A stage door: up into Level 0 (somewhere under a storage room's hatch, in effect). */
+    /** A stage door: onto a long concrete stair that climbs to a hatch (see {@link #emerge}). */
     public static void leave(ServerPlayer p) {
+        ServerLevel L = level(p.level().getServer());
+        if (L == null) { emerge(p); return; }
+        BlockPos at = builder(L).stair();
+        p.removeAttached(CAME_FROM);
+        p.teleportTo(L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), -90, 0, false);
+    }
+
+    /** The top of the stair: through the hatch, up into a floor in Level 0, with its hum. */
+    public static void emerge(ServerPlayer p) {
         MinecraftServer server = p.level().getServer();
         ServerLevel to = Level0Dimension.level(server);
         if (to == null) to = server.overworld();
         BlockPos at = to.dimension() == BackroomsDims.LEVEL0 ? Level0Dimension.randomSpot(to, p.getRandom(), 25) : to.getRespawnData().pos();
         p.removeAttached(CAME_FROM);
         BackroomsDims.send(p, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot());
-        p.sendOverlayMessage(Component.literal("A long concrete stair, and a hatch in a floor. Level 0, with its hum."));
+        p.sendOverlayMessage(Component.literal("The hatch opens onto a floor. Level 0, with its hum."));
     }
 
     /** A plain door in a back corridor (kind 1 the Hollow Suburb, 2 the Red Street), or the way back out of either (kind 3). */
@@ -156,7 +165,10 @@ public final class Studio {
 
     public static void tick(MinecraftServer server) {
         ServerLevel L = level(server);
-        if (L == null || paused || L.players().isEmpty()) return;
+        if (L == null || L.players().isEmpty()) return;
+        for (ServerPlayer p : new java.util.ArrayList<>(L.players()))
+            if (p.getX() >= STAIR_X + STAIR_LEN + 2 && p.getX() < STAIR_X + STAIR_LEN + 40 && Math.abs(p.getZ()) < 6 && cooled(p)) emerge(p);
+        if (paused) return;
         int built = 0;
         for (ServerPlayer p : L.players()) {
             if (Math.abs(p.getX()) > 100_000) continue;                         // in the Suburb or the Street, not the cells

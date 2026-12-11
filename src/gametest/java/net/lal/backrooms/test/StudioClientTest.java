@@ -118,8 +118,29 @@ public class StudioClientTest implements FabricClientGameTest {
                 return true;
             });
             ctx.waitTicks(30);
+            // the stage door puts you at the foot of a long concrete stair; the hatch at its top is the way out
+            boolean onStair = server.computeOnServer(s -> { var p = s.getPlayerList().getPlayers().get(0); return p.level().dimension() == Studio.KEY && p.getX() >= Studio.STAIR_X && p.getX() < Studio.STAIR_X + 5; });
+            check(out && onStair, "the stage door should put you at the foot of the stair");
+            ctx.runOnClient(mc -> mc.player.setYRot(-90));
+            ctx.waitTicks(20);
+            snap(ctx, sp, "studio_stair_foot");
+            server.computeOnServer(s -> {
+                var p = s.getPlayerList().getPlayers().get(0);
+                p.teleportTo(Studio.level(s), Studio.STAIR_X + Studio.STAIR_LEN - 6 + 0.5, StudioBuilder.FY + Studio.STAIR_LEN - 6 + 1, 0.5, java.util.Set.of(), -90, -20, false);
+                return true;
+            });
+            ctx.waitTicks(20);
+            snap(ctx, sp, "studio_stair_top");
+            server.computeOnServer(s -> {
+                var p = s.getPlayerList().getPlayers().get(0);
+                p.teleportTo(Studio.level(s), Studio.STAIR_X + Studio.STAIR_LEN + 3.5, StudioBuilder.FY + Studio.STAIR_LEN + 1, 0.5, java.util.Set.of(), -90, -60, false);
+                return true;
+            });
+            ctx.waitTicks(10);
+            snap(ctx, sp, "studio_stair_hatch");
+            ctx.waitTicks(40);
             boolean left = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).level().dimension() != Studio.KEY);
-            check(out && left, "the stage door didn't take you out of the studio");
+            check(left, "the hatch at the top of the stair didn't take you out of the studio");
 
             // 4. the Hollow Suburb
             BlockPos sub = server.computeOnServer(s -> {

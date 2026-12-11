@@ -302,6 +302,35 @@ public final class StudioBuilder {
         return new BlockPos(ox + 48, FY + 15, oz + 4);
     }
 
+    /**
+     * The way up from a stage door: a long, plain concrete stair (48 steps, three wide, a lamp every six) ending in a landing under a hatch.
+     * Walking onto the landing's far end is the way out ({@link Studio#tick}).
+     */
+    public BlockPos stair() {
+        Studio.Data data = Studio.Data.get(level);
+        int ox = Studio.STAIR_X, n = Studio.STAIR_LEN;
+        if (!data.hasKey("stair")) {
+            data.addKey("stair");
+            Block wall = Blocks.CONCRETE.gray(), step = Blocks.POLISHED_ANDESITE_STAIRS;
+            BlockState up = step.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.WEST);
+            for (int i = 0; i <= n + 6; i++) {
+                int y = FY + Math.min(i, n);
+                box(ox + i, FY - 1, -3, ox + i, y + 5, 3, Blocks.AIR);
+                box(ox + i, FY - 1, -2, ox + i, y - 1, 2, wall);                               // the mass under the steps
+                box(ox + i, y + 4, -2, ox + i, y + 4, 2, wall);                                // the ceiling
+                box(ox + i, y, -3, ox + i, y + 4, -3, wall);
+                box(ox + i, y, 3, ox + i, y + 4, 3, wall);
+                if (i < n) for (int z = -1; z <= 1; z++) put(ox + i, y, z, up);
+                else box(ox + i, y, -2, ox + i, y, 2, wall);
+                if (i % 6 == 1 && i < n) put(ox + i, y + 3, 0, Blocks.LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+            }
+            box(ox + n + 3, FY + n + 1, -1, ox + n + 3, FY + n + 3, 1, Blocks.AIR);
+            put(ox + n + 3, FY + n + 4, 0, Blocks.IRON_TRAPDOOR.defaultBlockState().setValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN, false));
+            put(ox + n + 2, FY + n + 3, 0, Blocks.LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+        }
+        return new BlockPos(ox, FY + 1, 0);
+    }
+
     private void box(int x1, int y1, int z1, int x2, int y2, int z2, Block b) {
         BlockState s = b.defaultBlockState();
         for (int x = x1; x <= x2; x++) for (int y = y1; y <= y2; y++) for (int z = z1; z <= z2; z++) put(x, y, z, s);
