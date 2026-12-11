@@ -1,0 +1,110 @@
+package net.lal.backrooms.studio;
+
+import static net.lal.backrooms.BackroomsMod.indestructible;
+import static net.lal.backrooms.BackroomsMod.register;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** The Abandoned Studio's blocks (tools/make_studio.py), and the Hollow Suburb's and Red Street's. All indestructible. */
+public final class StudioBlocks {
+    private StudioBlocks() {}
+
+    private static Block cube(String n, MapColor c, SoundType s) {
+        return register(n, Block::new, indestructible(c, s));
+    }
+
+    public static final Block WALL = cube("studio_wall", MapColor.SNOW, SoundType.STONE);
+    public static final Block WALL_BASE = cube("studio_wall_base", MapColor.SNOW, SoundType.STONE);
+    public static final Block WALL_RAIL = cube("studio_wall_rail", MapColor.SNOW, SoundType.STONE);
+    public static final Block FLOOR = cube("studio_floor", MapColor.WOOD, SoundType.WOOD);
+    public static final Block CEILING = cube("studio_ceiling", MapColor.COLOR_LIGHT_GRAY, SoundType.STONE);
+    public static final Block LIGHT = register("studio_light", Block::new, indestructible(MapColor.SNOW, SoundType.STONE).lightLevel(s -> 14));
+    public static final Block SPEAKER = register("studio_speaker", Facing::new, indestructible(MapColor.COLOR_BLACK, SoundType.WOOD));
+    public static final Block CABINET = register("studio_cabinet", Facing::new, indestructible(MapColor.METAL, SoundType.METAL));
+    public static final Block DESK = cube("studio_desk", MapColor.COLOR_BLACK, SoundType.WOOD);
+    /** What a bottomless pit (KIND 0) or the Red Street's tunnel (KIND 1) is made of: black you fall into. */
+    public static final Block VOID = register("studio_void", Void::new, indestructible(MapColor.COLOR_BLACK, SoundType.STONE));
+
+    public static final Block SUB_WALL = cube("sub_wall", MapColor.SAND, SoundType.WOOD);
+    public static final Block SUB_ROOF = cube("sub_roof", MapColor.COLOR_BLACK, SoundType.STONE);
+    public static final Block SUB_GRASS = cube("sub_grass", MapColor.GRASS, SoundType.GRASS);
+    public static final Block SUB_PATH = cube("sub_path", MapColor.STONE, SoundType.STONE);
+    public static final Block SUB_ROAD = cube("sub_road", MapColor.COLOR_BLACK, SoundType.STONE);
+    public static final Block SUB_ROAD_LINE = cube("sub_road_line", MapColor.COLOR_BLACK, SoundType.STONE);
+    public static final Block SUB_PAVEMENT = cube("sub_pavement", MapColor.STONE, SoundType.STONE);
+    public static final Block SUB_CARPET = cube("sub_carpet", MapColor.COLOR_GREEN, SoundType.WOOL);
+    public static final Block SUB_TRIM = cube("sub_trim", MapColor.SNOW, SoundType.WOOD);
+
+    public static final Block STREET_WALL = cube("street_wall", MapColor.CRIMSON_NYLIUM, SoundType.WOOD);
+    public static final Block STREET_ROOF = cube("street_roof", MapColor.COLOR_BLACK, SoundType.STONE);
+    public static final Block STREET_GRASS = cube("street_grass", MapColor.CRIMSON_NYLIUM, SoundType.GRASS);
+    public static final Block STREET_PATH = cube("street_path", MapColor.CRIMSON_NYLIUM, SoundType.STONE);
+    public static final Block STREET_ROAD = cube("street_road", MapColor.COLOR_BLACK, SoundType.STONE);
+    public static final Block STREET_ROAD_LINE = cube("street_road_line", MapColor.COLOR_BLACK, SoundType.STONE);
+    public static final Block STREET_PAVEMENT = cube("street_pavement", MapColor.CRIMSON_NYLIUM, SoundType.STONE);
+    public static final Block STREET_CARPET = cube("street_carpet", MapColor.CRIMSON_NYLIUM, SoundType.WOOL);
+    public static final Block STREET_TRIM = cube("street_trim", MapColor.CRIMSON_NYLIUM, SoundType.WOOD);
+    public static final Block STREET_STAR = register("street_star", Block::new, indestructible(MapColor.COLOR_BLACK, SoundType.GLASS).lightLevel(s -> 10).emissiveRendering(s -> true));
+    public static final Block STREET_LEAVES = register("street_leaves", Block::new, indestructible(MapColor.COLOR_RED, SoundType.GRASS).lightLevel(s -> 6).emissiveRendering(s -> true));
+
+    public static void init() {}
+
+    /** A block with a front (speakers, cabinets). */
+    public static class Facing extends HorizontalDirectionalBlock {
+        public Facing(BlockBehaviour.Properties props) {
+            super(props);
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(FACING);
+        }
+    }
+
+    /** Black you can walk into: KIND 0 a bottomless pit, 1 the Red Street's tunnel. */
+    public static class Void extends Block {
+        public static final IntegerProperty KIND = IntegerProperty.create("kind", 0, 1);
+
+        public Void(BlockBehaviour.Properties props) {
+            super(props);
+            registerDefaultState(stateDefinition.any().setValue(KIND, 0));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(KIND);
+        }
+
+        @Override
+        protected VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+            return Shapes.empty();
+        }
+
+        @Override
+        protected void entityInside(BlockState s, Level level, BlockPos pos, Entity e, InsideBlockEffectApplier fx, boolean precise) {
+            if (e instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
+                if (s.getValue(KIND) == 0) Studio.fall(sp);
+                else Studio.tunnel(sl, sp);
+            }
+        }
+    }
+}

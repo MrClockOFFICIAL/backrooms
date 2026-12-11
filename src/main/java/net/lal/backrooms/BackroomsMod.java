@@ -527,6 +527,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.scare.DeathJumpscares.init();
         net.lal.backrooms.level1.Level1.init();
         net.lal.backrooms.pools.Poolrooms.init();
+        net.lal.backrooms.studio.Studio.init();
         net.lal.backrooms.camp.CampSounds.init();
         Rifts.init();
         Intercoms.init();
@@ -557,6 +558,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.camp.CampItems.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.camp.Camps::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.pools.Poolrooms::tick);
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.studio.Studio::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level1.Level1::tick);
         net.lal.backrooms.vitals.Vitals.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.lights.Lights::tick);
@@ -572,6 +574,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.level94.Level94.clear();
             net.lal.backrooms.level1.Level1.clear();
             net.lal.backrooms.pools.Poolrooms.clear();
+            net.lal.backrooms.studio.Studio.clear();
             net.lal.backrooms.camp.Camps.clear();
             Rifts.clear();
             Intercoms.clear();

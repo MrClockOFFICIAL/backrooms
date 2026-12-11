@@ -697,7 +697,20 @@ public final class L0Modules {
             for (int q = oz; q < z.z1 - 4; q += step)
                 for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++)
                     if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.pit[x + i][q + j] = !c.L.noPits;
+        // in some pit grids one hole is different: darker, with no bottom you can see; it drops you into the Abandoned Studio
+        if (deepPitForce || c.r.nextDouble() < DEEP_PIT_CHANCE) {
+            java.util.List<int[]> whole = new java.util.ArrayList<>();
+            for (int x = ox; x < z.x1 - 4; x += step)
+                for (int q = oz; q < z.z1 - 4; q += step)
+                    if (c.L.pit[x][q] && c.L.pit[x + 1][q] && c.L.pit[x][q + 1] && c.L.pit[x + 1][q + 1]) whole.add(new int[]{x, q});
+            if (!whole.isEmpty()) c.L.deepPit = whole.get(c.r.nextInt(whole.size()));
+        }
     }
+
+    /** Chance that a pit grid has the bottomless hole [DEFAULT, not set by the brief: 1 in 3]. */
+    public static final double DEEP_PIT_CHANCE = 1.0 / 3;
+    /** Test hook: every pit grid has one. */
+    public static volatile boolean deepPitForce;
 
     /** Beta 1.2 long hall: a dead straight corridor 3 wide down the zone's long side (as long as the zone allows: [DEFAULT] up to its length, not the 180 the brief asks), tubes hanging crooked, more crooked further in. */
     private static void longHall(Ctx c, Zone z) {

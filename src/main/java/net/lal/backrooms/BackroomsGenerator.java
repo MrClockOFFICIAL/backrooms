@@ -147,6 +147,8 @@ public final class BackroomsGenerator {
         public final int[][] ceil = new int[SIZE][SIZE];     // blocks between floor and ceiling
         public final int[][] airTop = new int[SIZE][SIZE];   // air from the floor up; wallpaper above
         public final int[][] light = new int[SIZE][SIZE];    // 0 none, 1 light, 2 flickering
+        /** The bottomless hole (its 2 x 2 corner), if this section's pit grid has one: it drops you into the Abandoned Studio. */
+        public int[] deepPit;
         public final boolean[][] pit = new boolean[SIZE][SIZE];   // a pitfall: no floor, a long drop
         public final int[][] paper = new int[SIZE][SIZE];    // index into BackroomsMod.WALLPAPERS, per column
         /** The new generator's (Beta 1.0): no floor here (an atrium's void, a stairwell's hole, a hole in the floor); no ceiling (open to the floor above); what the floor's made of (0 carpet, 1 concrete, 2 road, 3 road line). */
@@ -1179,6 +1181,8 @@ public final class BackroomsGenerator {
                 if (!L.pit[x][z]) continue;
                 for (int y = floor - depth; y <= floor; y++) set(level, p.set(L.origin.getX() + x, y, L.origin.getZ() + z), air, flags);
                 set(level, p.set(L.origin.getX() + x, floor - depth - 1, L.origin.getZ() + z), wall, flags);
+                if (L.deepPit != null && x >= L.deepPit[0] && x <= L.deepPit[0] + 1 && z >= L.deepPit[1] && z <= L.deepPit[1] + 1)
+                    set(level, p.set(L.origin.getX() + x, floor - 3, L.origin.getZ() + z), net.lal.backrooms.studio.StudioBlocks.VOID.defaultBlockState(), flags);
                 for (int dx = -1; dx <= 1; dx++)
                     for (int dz = -1; dz <= 1; dz++) {
                         int nx = x + dx, nz = z + dz;

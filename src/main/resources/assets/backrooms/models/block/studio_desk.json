@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "backrooms:block/studio_desk_top",
+  "side": "backrooms:block/studio_desk_side"
+ }
+}

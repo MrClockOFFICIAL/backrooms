@@ -1,0 +1,233 @@
+package net.lal.backrooms.studio;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+import com.mojang.serialization.Codec;
+
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.lal.backrooms.BackroomsDims;
+import net.lal.backrooms.BackroomsMod;
+import net.lal.backrooms.Level0Dimension;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+
+/**
+ * The Abandoned Studio ({@code backrooms:studio}): an endless, empty complex of recording and rehearsal studios deep under Level 0, built a
+ * cell at a time around whoever is in it ({@link StudioBuilder}). In: a bottomless pit in one of Level 0's pit grids (or {@code /backrooms go studio}).
+ * Out: a stage door marked EXIT. Rarely a back corridor ends in a plain door onto the Hollow Suburb or the Red Street.
+ */
+public final class Studio {
+    public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "studio"));
+    /** Where a player went into a special place from, "x|y|z" in the studio. */
+    public static final AttachmentType<String> CAME_FROM = AttachmentRegistry.create(
+            Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "studio_came_from"), b -> b.persistent(Codec.STRING));
+    public static final AttachmentType<Integer> LOOPS = AttachmentRegistry.create(
+            Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "street_loops"), b -> b.persistent(Codec.INT));
+    /** Special places sit far out, at fixed spots. */
+    public static final int SUBURB_X = 400_000, STREET_X = 500_000;
+    public static final int BUILD_RADIUS = 2;
+    /** Test hook: no building around players on the tick. */
+    public static volatile boolean paused;
+
+    private static StudioBuilder builder;
+    private static final Map<UUID, Long> MOVED = new HashMap<>();
+
+    private Studio() {}
+
+    public static void init() {
+        StudioBlocks.init();
+    }
+
+    public static ServerLevel level(MinecraftServer s) {
+        return s.getLevel(KEY);
+    }
+
+    public static StudioBuilder builder(ServerLevel L) {
+        if (builder == null || builder.level() != L) builder = new StudioBuilder(L, L.getSeed() ^ 0x57D10L);
+        return builder;
+    }
+
+    public static void clear() {
+        builder = null;
+        MOVED.clear();
+    }
+
+    public static void ensure(ServerLevel L, int i, int j) {
+        Data d = Data.get(L);
+        if (d.has(i, j)) return;
+        builder(L).build(i, j);
+        d.add(i, j);
+    }
+
+    public static void ensureAround(ServerLevel L, int x, int z, int r) {
+        int ci = Math.floorDiv(x, StudioBuilder.CELL), cj = Math.floorDiv(z, StudioBuilder.CELL);
+        for (int i = ci - r; i <= ci + r; i++) for (int j = cj - r; j <= cj + r; j++) ensure(L, i, j);
+    }
+
+    private static boolean cooled(ServerPlayer p) {
+        long now = p.level().getGameTime();
+        Long last = MOVED.get(p.getUUID());
+        if (last != null && now - last < 30 && now >= last) return false;
+        MOVED.put(p.getUUID(), now);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ in
+
+    /** Wakes you on a studio's wooden floor among the cables, unhurt. */
+    public static boolean enter(ServerPlayer p) {
+        ServerLevel L = level(p.level().getServer());
+        if (L == null) return false;
+        ensureAround(L, 16, 16, 1);
+        BlockPos at = builder(L).arrival(0, 0);
+        p.fallDistance = 0;
+        BackroomsDims.send(p, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot());
+        p.fallDistance = 0;
+        return true;
+    }
+
+    /** The bottomless pit: dark, then you wake. */
+    public static void fall(ServerPlayer p) {
+        if (!cooled(p)) return;
+        if (enter(p)) p.sendOverlayMessage(Component.literal("You fall for a long time. Then you are lying on a wooden floor, among the cables, and nothing hurts."));
+    }
+
+    // ------------------------------------------------------------------ out and about
+
+    /** A stage door: up into Level 0 (somewhere under a storage room's hatch, in effect). */
+    public static void leave(ServerPlayer p) {
+        MinecraftServer server = p.level().getServer();
+        ServerLevel to = Level0Dimension.level(server);
+        if (to == null) to = server.overworld();
+        BlockPos at = to.dimension() == BackroomsDims.LEVEL0 ? Level0Dimension.randomSpot(to, p.getRandom(), 25) : to.getRespawnData().pos();
+        p.removeAttached(CAME_FROM);
+        BackroomsDims.send(p, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot());
+        p.sendOverlayMessage(Component.literal("A long concrete stair, and a hatch in a floor. Level 0, with its hum."));
+    }
+
+    /** A plain door in a back corridor (kind 1 the Hollow Suburb, 2 the Red Street), or the way back out of either (kind 3). */
+    public static void useDoor(ServerLevel L, BlockPos door, int kind, ServerPlayer p) {
+        if (!cooled(p)) return;
+        if (kind == 3) {
+            String s = p.getAttached(CAME_FROM);
+            BlockPos at = null;
+            if (s != null) {
+                String[] q = s.split("\\|");
+                at = new BlockPos(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2]));
+            }
+            if (at == null) {
+                leave(p);
+                return;
+            }
+            p.removeAttached(CAME_FROM);
+            p.teleportTo(L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), p.getYRot() + 180, 0, false);
+            return;
+        }
+        p.setAttached(CAME_FROM, door.getX() + "|" + door.getY() + "|" + door.getZ());
+        BlockPos at = kind == 1 ? builder(L).suburb() : builder(L).street(0);
+        if (kind == 2) p.setAttached(LOOPS, 0);
+        p.teleportTo(L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), kind == 1 ? 180 : -90, 0, false);
+    }
+
+    /** The Red Street's tunnel: out at the start of the same street, a little different. */
+    public static void tunnel(ServerLevel L, ServerPlayer p) {
+        if (!cooled(p)) return;
+        int n = (p.getAttachedOrElse(LOOPS, 0)) + 1;
+        p.setAttached(LOOPS, n);
+        BlockPos at = builder(L).street(n);
+        p.teleportTo(L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), -90, 0, false);
+    }
+
+    public static void tick(MinecraftServer server) {
+        ServerLevel L = level(server);
+        if (L == null || paused || L.players().isEmpty()) return;
+        int built = 0;
+        for (ServerPlayer p : L.players()) {
+            if (Math.abs(p.getX()) > 100_000) continue;                         // in the Suburb or the Street, not the cells
+            int ci = Math.floorDiv(p.getBlockX(), StudioBuilder.CELL), cj = Math.floorDiv(p.getBlockZ(), StudioBuilder.CELL);
+            Data d = Data.get(L);
+            for (int i = ci - BUILD_RADIUS; i <= ci + BUILD_RADIUS && built < 3; i++)
+                for (int j = cj - BUILD_RADIUS; j <= cj + BUILD_RADIUS && built < 3; j++)
+                    if (!d.has(i, j)) {
+                        ensure(L, i, j);
+                        built++;
+                    }
+        }
+    }
+
+    // ------------------------------------------------------------------ what's built
+
+    public static class Data extends SavedData {
+        private static final Codec<Data> CODEC = Codec.STRING.listOf().xmap(Data::new, d -> d.entries);
+        public static final SavedDataType<Data> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "studio_dim"), Data::new, CODEC, null);
+        final List<String> entries;
+        private Set<String> set;
+
+        public Data() {
+            this(new ArrayList<>());
+        }
+
+        private Data(List<String> e) {
+            entries = new ArrayList<>(e);
+        }
+
+        public static Data get(ServerLevel L) {
+            return L.getDataStorage().computeIfAbsent(TYPE);
+        }
+
+        private Set<String> set() {
+            if (set == null) set = new HashSet<>(entries);
+            return set;
+        }
+
+        public boolean has(int i, int j) {
+            return set().contains("c|" + i + "|" + j);
+        }
+
+        void add(int i, int j) {
+            addKey("c|" + i + "|" + j);
+        }
+
+        public boolean hasKey(String k) {
+            return set().contains(k);
+        }
+
+        public void addKey(String k) {
+            if (set().add(k)) {
+                entries.add(k);
+                setDirty();
+            }
+        }
+
+        public int count() {
+            return entries.size();
+        }
+
+        /** The door at a position, if one was recorded: its kind. */
+        public int door(BlockPos p) {
+            String pre = "d|" + p.getX() + "|" + p.getZ() + "|";
+            for (int k = 1; k <= 3; k++) if (set().contains(pre + k)) return k;
+            return 0;
+        }
+
+        public void addDoor(BlockPos p, int kind) {
+            addKey("d|" + p.getX() + "|" + p.getZ() + "|" + kind);
+        }
+    }
+}
