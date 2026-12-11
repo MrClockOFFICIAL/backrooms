@@ -63,6 +63,14 @@ public class Level0V3ClientTest implements FabricClientGameTest {
             check(east != null && east.v3, "the neighbour wasn't built as V3");
             check(east.origin.getY() == base, "the neighbour's main floor isn't at the same height");
             check(east.boundaryOpenings > 0, "no doorways between the section and its neighbour");
+            for (boolean v2 : new boolean[]{true, false}) {          // timing: 6 sections each way (V3 second, so the JIT is already warm for it: the comparison favours V3 if anything)
+                BackroomsGenerator.v2Only = v2;
+                int row = v2 ? 40 : 44;
+                long t0 = System.nanoTime();
+                server.runOnServer(s -> { for (int i = 0; i < 6; i++) BackroomsGenerator.generateFloor(s.overworld(), 40 + i, row + (v2 ? 0 : 1), 0, base, null, RandomSource.create(i)); });
+                System.out.printf(Locale.ROOT, "[level0v3] timing: 6 %s sections in %d ms%n", v2 ? "V2" : "V3", (System.nanoTime() - t0) / 1_000_000);
+            }
+            BackroomsGenerator.v2Only = false;
             int lost = server.computeOnServer(s -> walk(s.overworld(), main.origin, main.spawn));
             System.out.printf(Locale.ROOT, "[level0v3] main floor and its neighbour: %d zones, %d standable columns not reachable, neighbour openings %d%n", main.zones.size(), lost, east.boundaryOpenings);
             check(lost < 40, lost + " columns cut off on the main floor (stepping up or down no more than half a block at a time)");
