@@ -24,11 +24,14 @@ PAPERS = ["level0_wallpaper", "level0_wallpaper_dots", "level0_wallpaper_floral"
 rng = np.random.default_rng(1600)
 
 
-def baseboard_band(n):
+DARK = {"level0_wallpaper_gilt": (62, 42, 30), "level0_wallpaper_silver": (54, 40, 32)}      # Beta 1.2: dark wood boards for the manor and waiting papers
+
+
+def baseboard_band(n, col=(252, 251, 246)):
     """RGB band n wide, h tall, plus its height."""
     h = int(round(n * 2.5 / 16))
     yy = np.arange(h)[:, None] / h * np.ones((1, n))
-    base = np.array([252, 251, 246], float)
+    base = np.array(col, float)
     shade = 1.0 - 0.03 * yy                                              # a touch darker toward the floor
     grain = periodic_noise(rng, (h, n), 0.6) * 0.012 + np.repeat(periodic_noise(rng, (1, n), 0.3), h, 0) * 0.01
     img = base * (shade + grain)[..., None]
@@ -47,7 +50,7 @@ def baseboard_band(n):
 for name in PAPERS:
     paper = np.asarray(Image.open(B + name + ".png").convert("RGB"), float)
     n = paper.shape[0]
-    band, h = baseboard_band(n)
+    band, h = baseboard_band(n, DARK.get(name, (252, 251, 246)))
     out = paper.copy()
     out[n - h:] = band
     cl = max(2, n // 256)                                                # caulk line above the board
