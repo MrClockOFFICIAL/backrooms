@@ -309,11 +309,20 @@ public final class L0Modules {
         L0Config cfg = L0Config.get();
         boolean v3 = c.L.v3;
         int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet,
-                v3 ? cfg.pitGrid : 0, v3 && Math.max(z.w(), z.d()) >= 50 ? cfg.longHall : 0});
-        if (forceUnusual == 6 && v3 || forceUnusual == 7 && v3 && Math.max(z.w(), z.d()) >= 50) pick = forceUnusual;
+                v3 ? cfg.pitGrid : 0, v3 && Math.max(z.w(), z.d()) >= 50 ? cfg.longHall : 0,
+                v3 ? cfg.thresholds : 0, v3 ? cfg.deadLights : 0, v3 ? cfg.breakRoom : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.loneChair : 0,
+                v3 ? cfg.livingCorner : 0, v3 ? cfg.lowRooms : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.exhibit : 0});
+        if (forceUnusual == 6 && v3 || forceUnusual == 7 && v3 && Math.max(z.w(), z.d()) >= 50 || forceUnusual >= 8 && v3) pick = forceUnusual;
         switch (pick) {
             case 6 -> { pitGrid(c, z); return; }
             case 7 -> { longHall(c, z); return; }
+            case 8 -> { thresholds(c, z); return; }
+            case 9 -> { deadLights(c, z); return; }
+            case 10 -> { breakRoom(c, z); return; }
+            case 11 -> { loneChair(c, z); return; }
+            case 12 -> { livingCorner(c, z); return; }
+            case 13 -> { lowRooms(c, z); return; }
+            case 14 -> { exhibit(c, z); return; }
             default -> { }
         }
         switch (pick) {
@@ -323,6 +332,171 @@ public final class L0Modules {
             case 3 -> colonnade(c, z);
             case 4 -> laboratory(c, z);
             default -> garage(c, z);
+        }
+    }
+
+    // ------------------------------------------------------------------ Beta 1.2 unique areas (V3 only; each is a variant of an unusual zone)
+
+    private static void home(Ctx c, Zone z, int x, int q, int idx, net.minecraft.core.Direction f) {
+        if (c.mine(z, x, q) && c.L.airTop[x][q] >= 3 && !c.L.pit[x][q]) c.L.extras.add(new int[]{x, 1, q, net.lal.backrooms.BackroomsGenerator.K_HOME, f.ordinal(), idx, 0});
+    }
+
+    private static void repaper(Ctx c, Zone z, int paper, int fin) {
+        z.paper = paper;
+        z.fin = fin;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = paper;
+    }
+
+    /** Fills the zone with walls, then opens 4-wide corridors on a pitch (or whatever the lambda says), so the callers only carve. */
+    private static void solid(Ctx c, Zone z, int h) {
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q)) c.wall(x, q, h);
+    }
+
+    /** The Thresholds (ref 39): a grid of halls made of thick doorframes, damask, a light every few gaps. */
+    private static void thresholds(Ctx c, Zone z) {
+        z.variant = "thresholds";
+        int h = c.h(z, 4);
+        z.height = h;
+        repaper(c, z, 5, 3);
+        solid(c, z, h);
+        for (int x = z.x0 + 1; x < z.x1; x++)
+            for (int q = z.z0 + 1; q < z.z1; q++) {
+                if (!c.mine(z, x, q)) continue;
+                int ax = Math.floorMod(x - z.x0, 7), aq = Math.floorMod(q - z.z0, 7);
+                boolean cx = ax >= 1 && ax <= 4, cq = aq >= 1 && aq <= 4;                    // inside a hall running north-south (cx) or east-west (cq)
+                if (!cx && !cq) continue;
+                c.open(x, q, h);
+                if (cx && cq) continue;                                                      // a crossing: clear
+                int along = cx ? aq : ax, side = cx ? ax : aq;                               // the frame cells are every third gap: the outer two of the four are the posts, the lintel drops to 3
+                int pos = cx ? q - z.z0 : x - z.x0;
+                if (pos % 3 == 0) {
+                    if (side == 1 || side == 4) c.wall(x, q, h);
+                    else c.door(x, q, 3);
+                } else if (pos % 6 == 1 && (side == 2) && h >= 4) c.light(x, q, 1);
+            }
+    }
+
+    /** The Dead Lights (ref 42): rooms where nearly every light is out: one lit panel per room, dark doorways. */
+    private static void deadLights(Ctx c, Zone z) {
+        z.variant = "dead_lights";
+        int h = c.h(z, 4);
+        z.height = h;
+        List<int[]> rooms = new ArrayList<>();
+        rooms(c, z.x0, z.z0, z.x1, z.z1, 6, 11, rooms, 0);
+        for (int[] rm : rooms) {
+            for (int x = rm[0] + 1; x < rm[2]; x++) for (int q = rm[1] + 1; q < rm[3]; q++) if (c.mine(z, x, q)) c.open(x, q, h);
+            for (int x = rm[0]; x <= rm[2]; x++) for (int q = rm[1]; q <= rm[3]; q++) if ((x == rm[0] || x == rm[2] || q == rm[1] || q == rm[3]) && c.mine(z, x, q)) c.wall(x, q, h);
+            int lx = (rm[0] + rm[2]) / 2, lq = (rm[1] + rm[3]) / 2;
+            if (c.mine(z, lx, lq)) c.light(lx, lq, 1);
+        }
+        for (int[] a : rooms) for (int[] b : rooms) if (a != b) roomDoor(c, z, a, b, h);
+    }
+
+    /** The Break Room (ref 38): small plain rooms, white walls, a polished floor, tube lights, a round table with rattan (here: bentwood) chairs. */
+    private static void breakRoom(Ctx c, Zone z) {
+        z.variant = "break_room";
+        int h = c.h(z, 4);
+        z.height = h;
+        repaper(c, z, 13, 4);
+        List<int[]> rooms = new ArrayList<>();
+        rooms(c, z.x0, z.z0, z.x1, z.z1, 7, 10, rooms, 0);
+        for (int[] rm : rooms) {
+            for (int x = rm[0] + 1; x < rm[2]; x++) for (int q = rm[1] + 1; q < rm[3]; q++) if (c.mine(z, x, q)) { c.open(x, q, h); c.L.floorMat[x][q] = 5; }
+            for (int x = rm[0]; x <= rm[2]; x++) for (int q = rm[1]; q <= rm[3]; q++) if ((x == rm[0] || x == rm[2] || q == rm[1] || q == rm[3]) && c.mine(z, x, q)) c.wall(x, q, h);
+            lightGrid(c, z, rm[0] + 1, rm[1] + 1, rm[2] - 1, rm[3] - 1, 4, 5, false);
+            int mx = (rm[0] + rm[2]) / 2, mq = (rm[1] + rm[3]) / 2;
+            home(c, z, mx, mq, HomeBlocks.I_OCTAGON, net.minecraft.core.Direction.NORTH);
+            home(c, z, mx, mq - 1, HomeBlocks.I_BENTWOOD, net.minecraft.core.Direction.SOUTH);
+            home(c, z, mx, mq + 1, HomeBlocks.I_BENTWOOD, net.minecraft.core.Direction.NORTH);
+            home(c, z, mx - 1, mq, HomeBlocks.I_BENTWOOD, net.minecraft.core.Direction.EAST);
+            home(c, z, mx + 1, mq, HomeBlocks.I_BENTWOOD, net.minecraft.core.Direction.WEST);
+        }
+        for (int[] a : rooms) for (int[] b : rooms) if (a != b) roomDoor(c, z, a, b, h);
+    }
+
+    /** The Lone Chair (ref 51): a long plain tan corridor with one dark chair against the wall halfway along. */
+    private static void loneChair(Ctx c, Zone z) {
+        z.variant = "lone_chair";
+        int h = c.h(z, 4);
+        z.height = h;
+        z.paper = 0;
+        boolean alongX = z.w() >= z.d();
+        int mid = alongX ? (z.z0 + z.z1) / 2 : (z.x0 + z.x1) / 2;
+        solid(c, z, h);
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) {
+            if (!c.mine(z, x, q)) continue;
+            int across = alongX ? q : x;
+            if (Math.abs(across - mid) <= 1) c.open(x, q, h);
+        }
+        int len = alongX ? z.w() : z.d();
+        for (int s = 4; s < len - 3; s += 6) {
+            int x = alongX ? z.x0 + s : mid, q = alongX ? mid : z.z0 + s;
+            if (c.mine(z, x, q)) c.light(x, q, 1);
+        }
+        int s = len / 2;
+        int x = alongX ? z.x0 + s : mid - 1, q = alongX ? mid - 1 : z.z0 + s;
+        home(c, z, x, q, HomeBlocks.I_BENTWOOD, alongX ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.EAST);
+    }
+
+    /** The Living Corner (ref 49): an open room with a living room set up in it; the odd thing from outside is a bench here (no sign model yet). */
+    private static void livingCorner(Ctx c, Zone z) {
+        z.variant = "living_corner";
+        open(c, z);
+        int cx = (z.x0 + z.x1) / 2, cq = (z.z0 + z.z1) / 2;
+        for (int t = 0; t < 40; t++) {
+            int x = cx + c.r.nextInt(9) - 4, q = cq + c.r.nextInt(9) - 4;
+            boolean ok = true;
+            for (int dx = -1; dx <= 3 && ok; dx++) for (int dq = -3; dq <= 1 && ok; dq++) ok = c.mine(z, x + dx, q + dq) && c.L.airTop[x + dx][q + dq] >= 4 && !c.L.pit[x + dx][q + dq];
+            if (!ok) continue;
+            home(c, z, x, q, HomeBlocks.I_SOFA, net.minecraft.core.Direction.NORTH);
+            home(c, z, x + 1, q, HomeBlocks.I_SOFA, net.minecraft.core.Direction.NORTH);
+            home(c, z, x + 2, q, HomeBlocks.I_COFFEE, net.minecraft.core.Direction.NORTH);
+            home(c, z, x + 1, q - 2, HomeBlocks.I_BENTWOOD, net.minecraft.core.Direction.SOUTH);
+            home(c, z, x - 1, q - 2, HomeBlocks.I_BENCH, net.minecraft.core.Direction.SOUTH);
+            return;
+        }
+    }
+
+    /** The Low Rooms (ref 47), part: low 3-block rooms with a wall ledge of boxes and a dehumidifier stand-in; not yet sunken or navy. */
+    private static void lowRooms(Ctx c, Zone z) {
+        z.variant = "low_rooms";
+        int h = 3;
+        z.height = h;
+        List<int[]> rooms = new ArrayList<>();
+        rooms(c, z.x0, z.z0, z.x1, z.z1, 6, 9, rooms, 0);
+        for (int[] rm : rooms) {
+            for (int x = rm[0] + 1; x < rm[2]; x++) for (int q = rm[1] + 1; q < rm[3]; q++) if (c.mine(z, x, q)) { c.open(x, q, h); c.L.floorMat[x][q] = 3; }
+            for (int x = rm[0]; x <= rm[2]; x++) for (int q = rm[1]; q <= rm[3]; q++) if ((x == rm[0] || x == rm[2] || q == rm[1] || q == rm[3]) && c.mine(z, x, q)) c.wall(x, q, h);
+            int lx = (rm[0] + rm[2]) / 2, lq = (rm[1] + rm[3]) / 2;
+            if (c.mine(z, lx, lq)) c.light(lx, lq, 1);
+            home(c, z, lx, lq + 1, HomeBlocks.I_WASHER, net.minecraft.core.Direction.NORTH);
+        }
+        for (int[] a : rooms) for (int[] b : rooms) if (a != b) roomDoor(c, z, a, b, h);
+    }
+
+    /** The Exhibit Corridor (ref 53), part: a long corridor with floor-level alcoves down one wall, each a little scene (a chair, a water cooler, a basket); straight and without the fan or the other-level scenes. */
+    private static void exhibit(Ctx c, Zone z) {
+        z.variant = "exhibit_corridor";
+        int h = c.h(z, 4);
+        z.height = h;
+        boolean alongX = z.w() >= z.d();
+        int mid = alongX ? (z.z0 + z.z1) / 2 : (z.x0 + z.x1) / 2;
+        solid(c, z, h);
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) {
+            if (!c.mine(z, x, q)) continue;
+            int across = alongX ? q : x;
+            if (Math.abs(across - mid) <= 1) c.open(x, q, h);
+        }
+        int len = alongX ? z.w() : z.d();
+        int[] scenes = {HomeBlocks.I_BENTWOOD, HomeBlocks.I_COOLER, HomeBlocks.I_BASKET, HomeBlocks.I_STOOL};
+        for (int s = 4, n = 0; s < len - 3; s += 6, n++) {
+            int x = alongX ? z.x0 + s : mid + 2, q = alongX ? mid + 2 : z.z0 + s;               // the alcove, one cell into the wall
+            if (!c.mine(z, x, q)) continue;
+            c.open(x, q, 3);
+            c.L.floorMat[x][q] = 0;
+            home(c, z, x, q, scenes[c.r.nextInt(scenes.length)], alongX ? net.minecraft.core.Direction.NORTH : net.minecraft.core.Direction.WEST);
+            int lx = alongX ? x : mid, lq = alongX ? mid : q;
+            if (n % 2 == 0 && c.mine(z, lx, lq)) c.light(lx, lq, 1);
         }
     }
 
