@@ -38,7 +38,7 @@ public final class StudioBlocks {
     public static final Block CEILING = cube("studio_ceiling", MapColor.COLOR_LIGHT_GRAY, SoundType.STONE);
     public static final Block LIGHT = register("studio_light", Block::new, indestructible(MapColor.SNOW, SoundType.STONE).lightLevel(s -> 14));
     public static final Block SPEAKER = register("studio_speaker", Facing::new, indestructible(MapColor.COLOR_BLACK, SoundType.WOOD));
-    public static final Block CABINET = register("studio_cabinet", Facing::new, indestructible(MapColor.METAL, SoundType.METAL));
+    public static final Block CABINET = register("studio_cabinet", Cabinet::new, indestructible(MapColor.METAL, SoundType.METAL));
     public static final Block DESK = cube("studio_desk", MapColor.COLOR_BLACK, SoundType.WOOD);
     /** What a bottomless pit (KIND 0) or the Red Street's tunnel (KIND 1) is made of: black you fall into. */
     public static final Block VOID = register("studio_void", Void::new, indestructible(MapColor.COLOR_BLACK, SoundType.STONE));
@@ -77,6 +77,36 @@ public final class StudioBlocks {
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
             b.add(FACING);
+        }
+    }
+
+    /** A metal two-door cabinet: now and then (about one in four) it holds a paper about the studio; each holds at most one, taken once. */
+    public static class Cabinet extends Facing {
+        public Cabinet(BlockBehaviour.Properties props) {
+            super(props);
+        }
+
+        @Override
+        protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.player.Player player,
+                net.minecraft.world.phys.BlockHitResult hit) {
+            if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) return net.minecraft.world.InteractionResult.SUCCESS;
+            BlockPos low = level.getBlockState(pos.below()).is(this) ? pos.below() : pos;
+            Studio.Data d = Studio.Data.get(sl);
+            String key = "paper|" + low.getX() + "|" + low.getY() + "|" + low.getZ();
+            long h = sl.getSeed() ^ (low.getX() * 0x9E3779B97F4A7C15L) ^ (low.getZ() * 0xC2B2AE3D27D4EB4FL);
+            h ^= h >>> 29;
+            h *= 0xBF58476D1CE4E5B9L;
+            h ^= h >>> 32;
+            if (d.hasKey(key) || Math.floorMod(h, 4L) != 0) {
+                sp.sendOverlayMessage(net.minecraft.network.chat.Component.literal(d.hasKey(key) ? "Nothing else in here." : "Empty. A few dead batteries."));
+                return net.minecraft.world.InteractionResult.SUCCESS;
+            }
+            d.addKey(key);
+            java.util.List<net.minecraft.world.item.ItemStack> out = new java.util.ArrayList<>();
+            net.lal.backrooms.rdd.Lore.pick(net.lal.backrooms.rdd.Lore.STUDIO, sl.getRandom(), out);
+            for (net.minecraft.world.item.ItemStack st : out) if (!sp.getInventory().add(st)) sp.spawnAtLocation(sl, st);
+            sp.sendOverlayMessage(net.minecraft.network.chat.Component.literal("A paper, folded small, behind the cables."));
+            return net.minecraft.world.InteractionResult.SUCCESS;
         }
     }
 

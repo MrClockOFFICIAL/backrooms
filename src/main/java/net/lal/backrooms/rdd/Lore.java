@@ -22,7 +22,7 @@ public final class Lore {
 
     /** Where each kind of paper turns up. */
     public static final String LEVEL0 = "level0", MILL = "fisher_mill", POTHOLES = "potholes", LEVEL1 = "level1", POOLS = "poolrooms",
-            MOTION = "motion", COLLECTIVE = "collective", CAMP = "camp", DREAM = "dreamworld", LATTICE = "lattice", CLOCK = "clock";
+            MOTION = "motion", COLLECTIVE = "collective", CAMP = "camp", DREAM = "dreamworld", LATTICE = "lattice", CLOCK = "clock", STUDIO = "studio";
 
     /** A paper: where it turns up, its title, its pages, and the story it's part of (or null). */
     record Entry(String place, String title, String[] pages, String series) {

@@ -1151,6 +1151,36 @@ final class Stories {
                 "(Teacher's note: the children chant this at the skipping rope. We have asked them to stop. They are not unkind. They are afraid, and a rhyme makes it small.)"}, null),
             new Lore.Entry("clock", "Note: Oosna and the White Woman", new String[]{
                 "The old ones say they were never friends.\n\nThey say the Protector kept the hall and the White Woman walked the road, and when the two met in the dark, the lamps went out for an hour.",
-                "They say it was she who came for him on the night he left. They say it was not a quarrel. They say it was a kind of tide.\n\nI do not know. I only know that when she walks our street, we kneel to the one who is not here, and we hope it counts."}, null));
+                "They say it was she who came for him on the night he left. They say it was not a quarrel. They say it was a kind of tide.\n\nI do not know. I only know that when she walks our street, we kneel to the one who is not here, and we hope it counts."}, null),
+            new Lore.Entry("studio", "Session Log, Live Room B", new String[]{
+                "SESSION LOG\nLive Room B. Booked by the hour.\n\n19:00  Load in. Four of them, no names on the sheet.\n19:40  Levels. Drums first. Kick is fine. Kick is very fine.\n20:15  They want the room tone on its own. I roll for ninety seconds of nothing.",
+                "20:17  Playback of the room tone has a count-in on it. Someone counting to four, quietly, before the nothing starts.\n20:18  Nobody in the room was counting. I asked. They looked at the speakers, not at me.\n20:30  Session ended early. They left the kit up. They did not come back for it."}, null),
+            new Lore.Entry("studio", "Engineer's Notes: The Hum", new String[]{
+                "Not the fan. I stopped the fans on Tuesday and it is still there. Not the lights, I went round with a meter. Not the desk, the desk was off at the wall.\n\nIt is a note. About a low B flat, a hair sharp. It sits under everything I record and I cannot notch it out without taking the room with it.",
+                "Wednesday: I think the speakers are making it. Not playing it, making it, the way a glass sings if you wet a finger. I put a hand on the big pair in the control room. They are warm. They have been off since Monday."}, null),
+            new Lore.Entry("studio", "Booking Sheet, Week 41", new String[]{
+                "MON  Rehearsal 1   - cancelled\nTUE  Rehearsal 2   - cancelled\nWED  Live Room A   - the Four (again)\nTHU  Live Room A   - the Four (again)\nFRI  Live Room A   - the Four (again)",
+                "Note in the margin, different pen:\nThe Four have paid for the rest of the year. In cash. They have never been seen to arrive.\nPlease stop booking over them. The rooms do not like it."}, null),
+            new Lore.Entry("studio", "A Letter from the Band", new String[]{
+                "Dear whoever keeps the keys,\n\nWe are sorry about the mirrors. We did not break them. They were like that when we got in, and the room on the other side of the glass was already ruined, and already had the lights on.",
+                "We played to it, in the end. We could not think what else to do. It seemed rude not to.\n\nIt clapped. Not loudly. One pair of hands, a long way off. We have not recorded since.\n\nWith love and apologies,\nthe band"}, null),
+            new Lore.Entry("studio", "Maintenance: Ceiling Fans", new String[]{
+                "Fans in Rooms 3, 4 and 7 turn the wrong way for the season. Reversed the switch. Next day they had turned back.\n\nFan in the long rehearsal hall runs with the breaker off. I watched it for twenty minutes. It does not seem to know.",
+                "Do not stand under the long hall fan when it slows. It slows when something is about to be said.\nSigned off by nobody."}, null),
+            new Lore.Entry("studio", "Speaker Cabinet Inventory", new String[]{
+                "Black two-ways, pole mount: 6\nBlack two-ways, floor: 14\nBlack subs, stacked pairs: 3\nSpare drivers: 0\n\nCount by the door does not match count by the desk. The desk count is higher. It has been higher every week. Nobody has bought speakers.",
+                "Added in pencil: one of the subs faces the door now. It did not, yesterday. I turned it back. It is facing the door."}, null),
+            new Lore.Entry("studio", "The Street Under the Stage", new String[]{
+                "Told to me by the man who tuned the pianos.\n\nUnder the big stage there is a door nobody has the key for. It is not locked. It is just that nobody has ever wanted to open it enough.",
+                "He opened it once. A street, at night. Wooden houses, a fire hydrant, a sky full of stars, and a red light that came from nowhere he could see.\n\nHe said the road went one way, to a tunnel, and that he walked it. He said when he came out of the tunnel he was at the start again, and he did not say how many times he did that."}, null),
+            new Lore.Entry("studio", "Notes on the Street: Houses", new String[]{
+                "Someone's pencil, on the back of a booking sheet.\n\nLoop 1: the door of the third house on the left is open.\nLoop 2: the second on the right. The third on the left is shut.\nLoop 3: the first on the left. A lit window with someone in it.",
+                "Loop 6: only one lamp working.\n\nIt is always one house. It is never the same house. If you stop looking for the pattern, there is a door open.\n\nGo in. Do not run. Keep your footsteps quiet; they are too loud there."}, null),
+            new Lore.Entry("studio", "Test Tone", new String[]{
+                "To whoever plays the test tone through the big speakers at night:\n\nI know it is you. I recorded the room with every machine switched off and the tone is on the tape. 1 kHz, steady, then a click, then someone counting in.",
+                "It is a good count-in. Steady. Professional.\n\nI only ask that you stop doing it while I am in the booth. It is very hard to mix with somebody listening."}, null),
+            new Lore.Entry("studio", "Fire Door Checklist", new String[]{
+                "Stage door, rear corridor: OK. Opens onto the stair.\nStage door, east corridor: OK. Opens onto the stair.\nStage door, the one at the end of the back corridor with no sign: not checked.",
+                "Reminder: a stage door marked EXIT always goes up. A door without the sign goes somewhere else, and goes there once. Do not use the unsigned door to test it. Do not send an intern."}, null));
     }
 }
