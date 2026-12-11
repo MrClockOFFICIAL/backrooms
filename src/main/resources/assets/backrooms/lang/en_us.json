@@ -1469,5 +1469,17 @@
  "block.backrooms.street_trim": "Street Trim",
  "block.backrooms.street_star": "Star",
  "block.backrooms.street_leaves": "Street Leaves",
- "block.backrooms.water_paper": "Loose Sheet"
+ "block.backrooms.water_paper": "Loose Sheet",
+ "subtitles.backrooms.studio.kick": "A kick drum, from a speaker",
+ "subtitles.backrooms.studio.tone": "A held tone",
+ "subtitles.backrooms.studio.click": "Clicking",
+ "subtitles.backrooms.studio.song": "A song, through a speaker",
+ "subtitles.backrooms.studio.count": "Someone counting in",
+ "subtitles.backrooms.studio.feedback": "Feedback squeal",
+ "subtitles.backrooms.water.drip": "Dripping",
+ "subtitles.backrooms.water.groan": "The building groans",
+ "subtitles.backrooms.water.trickle": "Water trickling",
+ "subtitles.backrooms.water.fall": "Something falls",
+ "subtitles.backrooms.exit.wind": "Wind",
+ "subtitles.backrooms.level0.ceiling": "Something shifts above"
 }

@@ -69,6 +69,11 @@ public class WaterDamageClientTest implements FabricClientGameTest {
                 Vec3 at = new Vec3(P.origin.getX() + spot[0] + 0.5 + dx(spot[2]) * 8, B + 1.8, P.origin.getZ() + spot[1] + 0.5 + dz(spot[2]) * 8);
                 look(ctx, server, P.origin.getX() + spot[0] + 0.5, B + 1, P.origin.getZ() + spot[1] + 0.5, at);
                 snap(ctx, sp, "water_" + names[st]);
+                // the ambience works out Water Damage and its stage from the finishes (stage 4's flooded core, stage 2's stripped walls, ...)
+                var here = ctx.computeOnClient(mc -> mc.player.blockPosition());
+                int got = ctx.computeOnClient(mc -> net.lal.backrooms.client.LevelAmbience.waterStageAt(mc.level, mc.player.blockPosition()));
+                System.out.println("[water] ambience stage at " + names[st] + ": " + got);
+                check(got > 0, "the ambience should know it's Water Damage at " + names[st]);
             }
             // the loose sheets: there are some on the floor, and one reads as a Water Damage paper
             int sheets = server.computeOnServer(s -> {

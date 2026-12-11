@@ -6885,5 +6885,189 @@
     "attenuation_distance": 20
    }
   ]
+ },
+ "ambient.backrooms.studio": {
+  "sounds": [
+   {
+    "name": "backrooms:beta12/studio_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.street": {
+  "sounds": [
+   {
+    "name": "backrooms:beta12/street_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.water1": {
+  "sounds": [
+   {
+    "name": "backrooms:beta12/water1_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.water2": {
+  "sounds": [
+   {
+    "name": "backrooms:beta12/water2_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.water3": {
+  "sounds": [
+   {
+    "name": "backrooms:beta12/water3_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.water4": {
+  "sounds": [
+   {
+    "name": "backrooms:beta12/water4_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.studio.kick": {
+  "subtitle": "subtitles.backrooms.studio.kick",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/studio_kick1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "backrooms:beta12/studio_kick2",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "ambient.backrooms.studio.tone": {
+  "subtitle": "subtitles.backrooms.studio.tone",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/studio_tone",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "ambient.backrooms.studio.click": {
+  "subtitle": "subtitles.backrooms.studio.click",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/studio_click",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "ambient.backrooms.studio.song": {
+  "subtitle": "subtitles.backrooms.studio.song",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/studio_song",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "ambient.backrooms.studio.count": {
+  "subtitle": "subtitles.backrooms.studio.count",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/studio_count",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "ambient.backrooms.studio.feedback": {
+  "subtitle": "subtitles.backrooms.studio.feedback",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/studio_feedback",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "ambient.backrooms.water.drip": {
+  "subtitle": "subtitles.backrooms.water.drip",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/water_drip1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:beta12/water_drip2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:beta12/water_drip3",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:beta12/water_drip4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "ambient.backrooms.water.groan": {
+  "subtitle": "subtitles.backrooms.water.groan",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/water_groan1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "backrooms:beta12/water_groan2",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "ambient.backrooms.water.trickle": {
+  "subtitle": "subtitles.backrooms.water.trickle",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/water_trickle",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "ambient.backrooms.water.fall": {
+  "subtitle": "subtitles.backrooms.water.fall",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/water_fall",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "ambient.backrooms.exit.wind": {
+  "subtitle": "subtitles.backrooms.exit.wind",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/exit_wind",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "ambient.backrooms.level0.ceiling": {
+  "subtitle": "subtitles.backrooms.level0.ceiling",
+  "sounds": [
+   {
+    "name": "backrooms:beta12/ceiling_shift1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "backrooms:beta12/ceiling_shift2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "backrooms:beta12/ceiling_shift3",
+    "attenuation_distance": 32
+   }
+  ]
  }
 }

@@ -148,7 +148,7 @@ public final class ExitDoors {
         Sanity.set(p, Sanity.MAX);
         net.lal.backrooms.vitals.Vitals.set(p, net.lal.backrooms.vitals.Vitals.MAX);
         net.lal.backrooms.level1.Thirst.set(p, net.lal.backrooms.level1.Thirst.MAX);             // out in the air: not thirsty any more
-        ow.playSound(null, at, SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.AMBIENT, 0.6f, 0.5f);   // a stand-in for the wind (sound not built yet)
+        ow.playSound(null, at, net.lal.backrooms.LevelSounds.EXIT_WIND, SoundSource.AMBIENT, 0.9f, 1f);   // wind (synthesised; not heard by ear)
         p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 30));
         p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("You got out.")));
         var adv = p.level().getServer().getAdvancements().get(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "you_got_out"));
