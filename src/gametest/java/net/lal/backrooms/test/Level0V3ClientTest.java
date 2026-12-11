@@ -110,6 +110,25 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 System.out.println("[level0v3] " + vname + " zone " + (zz[2] - zz[0] + 1) + " x " + (zz[3] - zz[1] + 1));
                 if (stand != null) { look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, mid); snap(ctx, sp, "v3_" + vname); }
             }
+            // the new furnished kinds, forced: a section each, photographed from inside
+            for (String vname : new String[]{"waiting_room", "manor_suite", "study", "lounge"}) {
+                net.lal.backrooms.level0.L0Home.force = vname;
+                Layout got = null;
+                for (int t = 0; t < 16 && got == null; t++) {
+                    final int tt = t;
+                    Layout Lx = server.computeOnServer(s -> BackroomsGenerator.generateFloor(s.overworld(), 90 + tt, 40 + vname.length(), 0, base, null, RandomSource.create(300 + tt)));
+                    if (Lx != null && Lx.zoneVariants.contains(vname)) got = Lx;
+                }
+                net.lal.backrooms.level0.L0Home.force = null;
+                if (got == null) { System.out.println("[level0v3] no " + vname + " zone in 16 forced sections"); continue; }
+                int zi = got.zoneVariants.indexOf(vname);
+                int[] zz = got.zones.get(zi);
+                final Layout g = got;
+                BlockPos stand = server.computeOnServer(s -> standNear(s.overworld(), g.origin, zz));
+                Vec3 mid = new Vec3(got.origin.getX() + (zz[0] + zz[2]) / 2.0, got.origin.getY() + 1.5, got.origin.getZ() + (zz[1] + zz[3]) / 2.0);
+                System.out.println("[level0v3] " + vname + " zone " + (zz[2] - zz[0] + 1) + " x " + (zz[3] - zz[1] + 1));
+                if (stand != null) { look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, mid); snap(ctx, sp, "v3_" + vname); }
+            }
             // a photo of a hanging tube
             {
                 BlockPos at = server.computeOnServer(s -> {

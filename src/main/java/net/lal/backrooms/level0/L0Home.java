@@ -24,7 +24,7 @@ import net.minecraft.core.Direction;
 public final class L0Home {
     private L0Home() {}
 
-    static final String[] THEMES = {"piano_room", "dining_room", "laundry_storage", "lounge", "conference_room", "red_hall"};
+    static final String[] THEMES = {"piano_room", "dining_room", "laundry_storage", "lounge", "conference_room", "red_hall", "waiting_room", "manor_suite", "study"};
     /** Test hook: make every furnished zone this kind. */
     public static volatile String force;
 
@@ -84,11 +84,16 @@ public final class L0Home {
     // ------------------------------------------------------------------------------------------------
 
     static void fill(Ctx c, Zone z) {
-        int theme = c.r.nextInt(THEMES.length);
+        int theme = c.r.nextInt(c.L.v3 ? THEMES.length : 6);                                  // the three new kinds are for V3 sections only (old sections keep their dealing)
         if (force != null) for (int i = 0; i < THEMES.length; i++) if (THEMES[i].equals(force)) theme = i;
         z.variant = THEMES[theme];
         z.height = H;
         St st = new St(c, z);
+        if (theme >= 6) {                                                                        // the new kinds bring their own finish: waiting = silver and mustard carpet, manor/study = gilt and wood
+            z.fin = theme == 6 ? 4 : 3;
+            z.paper = theme == 6 ? 13 : 12;
+            for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = z.paper;
+        }
         if (theme == 5) {
             hall(st);
             return;
@@ -112,6 +117,9 @@ public final class L0Home {
                 case 1 -> diningRoom(st, rm);
                 case 2 -> laundry(st, rm);
                 case 3 -> lounge(st, rm);
+                case 6 -> waitingRoom(st, rm);
+                case 7 -> manorSuite(st, rm);
+                case 8 -> study(st, rm);
                 default -> conference(st, rm);
             }
         }
@@ -426,11 +434,118 @@ public final class L0Home {
             int[] fc = cell(rm, side, len(rm, side) / 2);
             st.stand(fc[0], fc[1], I_FIREPLACE, face(side), 0);
         }
+        if (st.c.L.v3) {                                                                               // V3: a wardrobe and a wall TV with static
+            for (int t = 0; t < 8; t++) {
+                int side = r.nextInt(4);
+                int[] cl = cell(rm, side, r.nextInt(len(rm, side)));
+                if (st.stand(cl[0], cl[1], I_WARDROBE, face(side), 0)) break;
+            }
+            wallTv(st, rm);
+        }
         shelves(st, rm, 1 + r.nextInt(2));
         lamp(st, rm);
         lamp(st, rm);
         paintings(st, rm, 1 + r.nextInt(2));
         windows(st, rm, 1);
+    }
+
+    /** A TV hung on a wall cell (second block up) with a solid wall behind it. */
+    private static void wallTv(St st, int[] rm) {
+        Random r = st.r();
+        for (int t = 0; t < 20; t++) {
+            int side = r.nextInt(4);
+            int[] k = cell(rm, side, r.nextInt(len(rm, side)));
+            Direction f = face(side);
+            int bx = k[0] - f.getStepX(), bq = k[1] - f.getStepZ();
+            if (!st.c.mine(st.z, k[0], k[1]) || st.c.L.airTop[k[0]][k[1]] < 4 || st.art[k[0]][k[1]] || st.lane[k[0]][k[1]] || st.c.L.airTop[bx][bq] != 0) continue;
+            st.put(k[0], 2, k[1], I_WALL_TV, f, 0);
+            st.art[k[0]][k[1]] = true;
+            return;
+        }
+    }
+
+    /** A waiting room: chairs along the walls and back to back in the middle, a water cooler, radiators, a TV. */
+    private static void waitingRoom(St st, int[] rm) {
+        Random r = st.r();
+        int[] k = ix(rm);
+        for (int side = 0; side < 4; side++)
+            for (int i = 0; i < len(rm, side); i++)
+                if (r.nextInt(8) != 0) along(st, rm, side, i, I_WAIT_CHAIR, 0);
+        int w = k[2] - k[0] + 1, d = k[3] - k[1] + 1;
+        if (w >= 9 && d >= 9)                                                                          // two rows back to back, facing out
+            for (int x = k[0] + 3; x <= k[2] - 3; x++) {
+                int q = (k[1] + k[3]) / 2;
+                if (r.nextInt(8) != 0) st.stand(x, q, I_WAIT_CHAIR, Direction.NORTH, 0);
+                if (r.nextInt(8) != 0) st.stand(x, q + 1, I_WAIT_CHAIR, Direction.SOUTH, 0);
+            }
+        int[][] corners = {{k[0], k[1]}, {k[2], k[1]}, {k[0], k[3]}, {k[2], k[3]}};
+        for (int t = 0; t < 4; t++) {
+            int[] cn = corners[(t + r.nextInt(4)) % 4];
+            if (st.occ[cn[0]][cn[1]]) {                                                                // chairs took the corner: swap the chair for the cooler
+                st.occ[cn[0]][cn[1]] = false;
+                st.c.L.extras.removeIf(e -> e[0] == cn[0] && e[2] == cn[1] && e[3] == K_HOME && e[5] == I_WAIT_CHAIR);
+            }
+            if (st.stand(cn[0], cn[1], I_COOLER, cn[0] == k[0] ? Direction.EAST : Direction.WEST, 0)) break;
+        }
+        for (int t = 0, n = 1 + r.nextInt(3); t < 30 && n > 0; t++) {
+            int side = r.nextInt(4);
+            int[] cl = cell(rm, side, r.nextInt(len(rm, side)));
+            if (st.free(cl[0], cl[1]) && st.stand(cl[0], cl[1], I_RADIATOR, face(side), 0)) n--;
+        }
+        wallTv(st, rm);
+    }
+
+    /** A manor suite: wardrobes, a cabinet desk with a bentwood chair (now and then knocked over), books, paintings, a rug. */
+    private static void manorSuite(St st, int[] rm) {
+        Random r = st.r();
+        int[] k = ix(rm);
+        st.rug((k[0] + k[2]) / 2 - 1, (k[1] + k[3]) / 2 - 1, 3, 3);
+        for (int t = 0, n = 1 + r.nextInt(2); t < 30 && n > 0; t++) {
+            int side = r.nextInt(4);
+            int[] cl = cell(rm, side, r.nextInt(len(rm, side)));
+            if (st.stand(cl[0], cl[1], I_WARDROBE, face(side), 0)) n--;
+        }
+        for (int t = 0; t < 30; t++) {
+            int side = r.nextInt(4);
+            int[] cl = cell(rm, side, r.nextInt(len(rm, side)));
+            int[] ch = in(cl, side, 1);
+            if (!st.free(cl[0], cl[1]) || !st.free(ch[0], ch[1])) continue;
+            st.stand(cl[0], cl[1], I_CABINET, face(side), 0);
+            Direction cf = r.nextInt(4) == 0 ? Direction.values()[2 + r.nextInt(4)] : face(side == 0 ? 1 : side == 1 ? 0 : side == 2 ? 3 : 2);   // a quarter are turned away, as if knocked about
+            st.stand(ch[0], ch[1], I_BENTWOOD, cf, 0);
+            break;
+        }
+        shelves(st, rm, r.nextInt(2));
+        paintings(st, rm, 2 + r.nextInt(2));
+        windows(st, rm, 1);
+        lamp(st, rm);
+    }
+
+    /** A study: an octagonal table with bentwood chairs round it, shelves, a desk, sometimes a fireplace. */
+    private static void study(St st, int[] rm) {
+        Random r = st.r();
+        int[] k = ix(rm);
+        int mx = (k[0] + k[2]) / 2, mq = (k[1] + k[3]) / 2;
+        st.rug(mx - 2, mq - 2, 5, 5);
+        if (st.stand(mx, mq, I_OCTAGON, Direction.NORTH, 0)) {
+            st.stand(mx, mq - 1, I_BENTWOOD, Direction.SOUTH, 0);
+            st.stand(mx, mq + 1, I_BENTWOOD, Direction.NORTH, 0);
+            if (r.nextBoolean()) st.stand(mx - 1, mq, I_BENTWOOD, Direction.EAST, 0);
+            if (r.nextBoolean()) st.stand(mx + 1, mq, I_BENTWOOD, Direction.WEST, 0);
+        }
+        shelves(st, rm, 2 + r.nextInt(2));
+        for (int t = 0; t < 20; t++) {
+            int side = r.nextInt(4);
+            int[] cl = cell(rm, side, r.nextInt(len(rm, side)));
+            if (st.stand(cl[0], cl[1], I_CABINET, face(side), 0)) break;
+        }
+        if (r.nextInt(3) == 0) {
+            int side = r.nextInt(4);
+            int[] fc = cell(rm, side, len(rm, side) / 2);
+            st.stand(fc[0], fc[1], I_FIREPLACE, face(side), 0);
+        }
+        paintings(st, rm, 1 + r.nextInt(2));
+        lamp(st, rm);
     }
 
     private static void conference(St st, int[] rm) {
