@@ -7,7 +7,7 @@
 > or any other player-facing text.
 
 **Written:** 5 December 2026 (a documentation-only task; no mod code was changed).
-**Verified against:** branch `momo-1.0.1` at `a478647` plus the 9 Dec Clock RDD / work / cars / cul-de-sac batch (uncommitted at time of writing, committed after), plus the Clockwork Suburbs stages 5-9, the 8-9 Dec work (incl. Lattice papers, Oosna-Momo rivalry, locate extension) (Dreamworld, thirst, papers, Wallflower, jumpscares, tab layout, Oosna and his den; see CHANGELOG); `main` was at `92365a8`.
+**Verified against:** branch `momo-1.0.1` at `b773c61` (11 Dec furnished rooms, local, not pushed); earlier: branch `momo-1.0.1` at `a478647` plus the 9 Dec Clock RDD / work / cars / cul-de-sac batch (uncommitted at time of writing, committed after), plus the Clockwork Suburbs stages 5-9, the 8-9 Dec work (incl. Lattice papers, Oosna-Momo rivalry, locate extension) (Dreamworld, thirst, papers, Wallflower, jumpscares, tab layout, Oosna and his den; see CHANGELOG); `main` was at `92365a8`.
 **Mod version:** `beta-1.0.02` (Beta 1.0.02, in `gradle.properties` as `mod_version`).
 
 **READ THIS FIRST: how to use this file** (front matter; the document's 14 sections follow, numbered 1 to 14)
