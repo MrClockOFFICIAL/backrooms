@@ -7,6 +7,8 @@
 > or any other player-facing text.
 
 **Written:** 5 December 2026 (a documentation-only task; no mod code was changed).
+[ANSWER 12 Dec] Beta 1.2 is named "The Lodger's Update"; main README (88ddd9a0) shows it as Coming soon (the name itself reveals the Lodger).
+
 **Verified against:** (Beta 1.2, 12 Dec, local, not pushed) branch `momo-1.0.1` after the Lodger rework (model, sounds, rules; uncommitted until the build; see `git log`); WaterDamageClientTest, StudioClientTest and LodgerClientTest pass; a full suite run was started after them (see below / CHANGELOG); earlier: branch `momo-1.0.1` at `b773c61` (11 Dec furnished rooms, local, not pushed), plus the 11 Dec Oosna realism work (speed, reaching tentacle, new sounds; committed locally after, not pushed); earlier: branch `momo-1.0.1` at `a478647` plus the 9 Dec Clock RDD / work / cars / cul-de-sac batch (uncommitted at time of writing, committed after), plus the Clockwork Suburbs stages 5-9, the 8-9 Dec work (incl. Lattice papers, Oosna-Momo rivalry, locate extension) (Dreamworld, thirst, papers, Wallflower, jumpscares, tab layout, Oosna and his den; see CHANGELOG); `main` was at `92365a8`.
 **Mod version:** `beta-1.0.02` (Beta 1.0.02, in `gradle.properties` as `mod_version`).
 
