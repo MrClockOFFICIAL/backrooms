@@ -90,6 +90,26 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, mid);
                 snap(ctx, sp, "v3_zone_" + e.getKey());
             }
+            // the new unusual kinds, forced so they turn up: a section each, photographed from inside
+            for (int kind : new int[]{6, 7}) {
+                String vname = kind == 6 ? "pit_grid" : "long_hall";
+                net.lal.backrooms.level0.L0Modules.forceUnusual = kind;
+                Layout got = null;
+                for (int t = 0; t < 12 && got == null; t++) {
+                    final int tt = t;
+                    Layout Lx = server.computeOnServer(s -> BackroomsGenerator.generateFloor(s.overworld(), 60 + (kind - 6) * 20 + tt, 70, 0, base, null, RandomSource.create(100 + tt)));
+                    if (Lx != null && Lx.zoneVariants.contains(vname)) got = Lx;
+                }
+                net.lal.backrooms.level0.L0Modules.forceUnusual = -1;
+                if (got == null) { System.out.println("[level0v3] no " + vname + " zone in 12 forced sections"); continue; }
+                int zi = got.zoneVariants.indexOf(vname);
+                int[] zz = got.zones.get(zi);
+                final Layout g = got;
+                BlockPos stand = server.computeOnServer(s -> standNear(s.overworld(), g.origin, zz));
+                Vec3 mid = new Vec3(got.origin.getX() + (zz[0] + zz[2]) / 2.0, got.origin.getY() + 1.5, got.origin.getZ() + (zz[1] + zz[3]) / 2.0);
+                System.out.println("[level0v3] " + vname + " zone " + (zz[2] - zz[0] + 1) + " x " + (zz[3] - zz[1] + 1));
+                if (stand != null) { look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, mid); snap(ctx, sp, "v3_" + vname); }
+            }
             // a photo of a hanging tube
             {
                 BlockPos at = server.computeOnServer(s -> {
@@ -160,6 +180,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
         int lowHead = 0, plans = 0, cells = 0, off = 0, steps = 0, badStep = 0, edgeBad = 0, minR = 0, maxR = 0;
         int[] ceilCount = new int[16];
         net.lal.backrooms.level0.L0Modules.finStats = new long[6][3];
+        Map<String, Integer> variantCount = new java.util.TreeMap<>();
         for (long seed = 1; seed <= 6; seed++)
             for (int tx = 0; tx < 4; tx++) {
                 Layout L = new Layout();
@@ -167,6 +188,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 L.v3 = true;
                 L0Planner.plan(L, seed * 7919, tx, (int) seed, 0, -1, -1);
                 plans++;
+                for (String vv : L.zoneVariants) variantCount.merge(vv.isEmpty() ? "-" : vv, 1, Integer::sum);
                 int n = BackroomsGenerator.SIZE;
                 for (int x = 0; x < n; x++)
                     for (int z = 0; z < n; z++) {
@@ -174,7 +196,14 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                         cells++;
                         int h = L.rise[x][z];
                         if (h != 0) off++;
-                        if (Math.min(L.airTop[x][z], L.ceil[x][z]) < 2) lowHead++;
+                        if (Math.min(L.airTop[x][z], L.ceil[x][z]) < 2) {
+                            lowHead++;
+                            if (lowHead <= 5) {
+                                String vv = "?";
+                                for (int zi = 0; zi < L.zones.size(); zi++) { int[] zr = L.zones.get(zi); if (x >= zr[0] && x <= zr[2] && z >= zr[1] && z <= zr[3]) vv = L.zoneVariants.get(zi) + "/" + L0Planner.Kind.values()[zr[4]]; }
+                                System.out.printf(Locale.ROOT, "[level0v3]   low headroom at %d,%d: air %d ceil %d rise %d in %s%n", x, z, L.airTop[x][z], L.ceil[x][z], L.rise[x][z], vv);
+                            }
+                        }
                         minR = Math.min(minR, h);
                         maxR = Math.max(maxR, h);
                         ceilCount[Math.min(15, L.ceil[x][z] + (L.fy(x, z)) * 0)]++;
@@ -232,6 +261,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
         System.out.println(fsb);
         check(finArea[0] > 0.45 * fa && finArea[0] < 0.75 * fa, "classic should be about 60% of the area");
         for (int i = 1; i < 6; i++) check(finArea[i] > 0, fn[i] + " never appears");
+        System.out.println("[level0v3] zone variants over the plans: " + variantCount);
         check(lowHead == 0, lowHead + " open columns have less than 2 blocks of headroom");
         check(badStep == 0, badStep + " neighbouring open columns differ by more than a half step");
         check(edgeBad == 0, edgeBad + " columns near a section edge are off the main floor");

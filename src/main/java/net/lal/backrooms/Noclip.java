@@ -40,7 +40,7 @@ public final class Noclip {
     private Noclip() {}
 
     /** The wallpaper it is (index into BackroomsMod.WALLPAPERS), and whether it's the bottom block (with the baseboard). */
-    public static final IntegerProperty THEME = IntegerProperty.create("theme", 0, 9);
+    public static final IntegerProperty THEME = IntegerProperty.create("theme", 0, 13);
     public static final BooleanProperty LOWER = BooleanProperty.create("lower");
 
     public static class Flicker extends Block {

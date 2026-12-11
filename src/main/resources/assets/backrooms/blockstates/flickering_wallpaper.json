@@ -59,6 +59,30 @@
   },
   "lower=false,theme=9": {
    "model": "backrooms:block/flickering_wallpaper_9"
+  },
+  "lower=true,theme=10": {
+   "model": "backrooms:block/flickering_wallpaper_10_lower"
+  },
+  "lower=false,theme=10": {
+   "model": "backrooms:block/flickering_wallpaper_10"
+  },
+  "lower=true,theme=11": {
+   "model": "backrooms:block/flickering_wallpaper_11_lower"
+  },
+  "lower=false,theme=11": {
+   "model": "backrooms:block/flickering_wallpaper_11"
+  },
+  "lower=true,theme=12": {
+   "model": "backrooms:block/flickering_wallpaper_12_lower"
+  },
+  "lower=false,theme=12": {
+   "model": "backrooms:block/flickering_wallpaper_12"
+  },
+  "lower=true,theme=13": {
+   "model": "backrooms:block/flickering_wallpaper_13_lower"
+  },
+  "lower=false,theme=13": {
+   "model": "backrooms:block/flickering_wallpaper_13"
   }
  }
 }

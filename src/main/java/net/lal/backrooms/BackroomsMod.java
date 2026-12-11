@@ -229,7 +229,7 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block LEVEL0_CARPET_PALE_SLAB = register("level0_carpet_pale_slab", SlabBlock::new, indestructible(MapColor.TERRACOTTA_WHITE, SoundType.WOOL));
 
     /** Beta 1.2: a bare tube hanging crooked on two chains in the top air cell under the ceiling. No collision; it gives light. */
-    public static final Block LEVEL0_HANGING_TUBE = register("level0_hanging_tube", Block::new,
+    public static final Block LEVEL0_HANGING_TUBE = register("level0_hanging_tube", HangingTubeBlock::new,
             indestructible(MapColor.QUARTZ, SoundType.GLASS).noCollision().lightLevel(state -> 14).emissiveRendering(state -> true));
 
     /** Backrooms Level 0 Ceiling Tile: a mineral-fibre drop-ceiling tile in its T-bar grid. */

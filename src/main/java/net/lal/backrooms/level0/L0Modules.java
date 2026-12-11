@@ -256,7 +256,7 @@ public final class L0Modules {
     private static void corridors(Ctx c, Zone z) {
         boolean pits = c.k == 0 && c.r.nextInt(7) == 0 && !c.L.noPits;                               // the pitfalls: wide, dim, holes in the floor
         z.variant = pits ? "pitfalls" : "corridors";
-        int h = pits ? 4 : c.h(z, 3 + c.r.nextInt(2));
+        int h = c.h(z, pits ? 4 : 3 + c.r.nextInt(2));
         z.height = h;
         for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q)) c.wall(x, q, h);
         // a few long halls each way, of different widths, broken here and there (dead ends, L's and T's)
@@ -302,9 +302,20 @@ public final class L0Modules {
 
     // ------------------------------------------------------------------ the unusual
 
+    /** Test hook: when >= 0, every unusual zone that can be that kind is (6 pit grid, 7 long hall). */
+    public static int forceUnusual = -1;
+
     private static void unusual(Ctx c, Zone z) {
         L0Config cfg = L0Config.get();
-        int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet});
+        boolean v3 = c.L.v3;
+        int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet,
+                v3 ? cfg.pitGrid : 0, v3 && Math.max(z.w(), z.d()) >= 50 ? cfg.longHall : 0});
+        if (forceUnusual == 6 && v3 || forceUnusual == 7 && v3 && Math.max(z.w(), z.d()) >= 50) pick = forceUnusual;
+        switch (pick) {
+            case 6 -> { pitGrid(c, z); return; }
+            case 7 -> { longHall(c, z); return; }
+            default -> { }
+        }
         switch (pick) {
             case 0 -> storage(c, z);
             case 1 -> pile(c, z);
@@ -363,6 +374,41 @@ public final class L0Modules {
             for (int q = z.z0 + 3; q < z.z1 - 3; q += step)
                 for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.pit[x + i][q + j] = !c.L.noPits;      // (on an upper floor, a hole down into the room below)
 
+    }
+
+    /** Beta 1.2 pit grid: an even grid of square holes (2 x 2) in an open hall, every 6 blocks, dropping to what's below. */
+    private static void pitGrid(Ctx c, Zone z) {
+        z.variant = "pit_grid";
+        open(c, z);
+        int step = 6, ox = z.x0 + 4 + c.r.nextInt(2), oz = z.z0 + 4 + c.r.nextInt(2);
+        for (int x = ox; x < z.x1 - 4; x += step)
+            for (int q = oz; q < z.z1 - 4; q += step)
+                for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++)
+                    if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.pit[x + i][q + j] = !c.L.noPits;
+    }
+
+    /** Beta 1.2 long hall: a dead straight corridor 3 wide down the zone's long side (as long as the zone allows: [DEFAULT] up to its length, not the 180 the brief asks), tubes hanging crooked, more crooked further in. */
+    private static void longHall(Ctx c, Zone z) {
+        z.variant = "long_hall";
+        int h = c.h(z, 4);
+        z.height = h;
+        boolean alongX = z.w() >= z.d();
+        int mid = alongX ? (z.z0 + z.z1) / 2 : (z.x0 + z.x1) / 2;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) {
+            if (!c.mine(z, x, q)) continue;
+            int across = alongX ? q : x;
+            if (Math.abs(across - mid) <= 1 && x > z.x0 && x < z.x1 && q > z.z0 && q < z.z1) c.open(x, q, h);
+            else c.wall(x, q, h);
+        }
+        int len = alongX ? z.w() : z.d();
+        for (int s = 3; s < len - 2; s += 4) {
+            int x = alongX ? z.x0 + s : mid, q = alongX ? mid : z.z0 + s;
+            if (!c.mine(z, x, q) || c.L.airTop[x][q] < 4) continue;
+            double depth = s / (double) len, t = Math.min(depth, 1 - depth) * 2;          // 0 at an end, 1 in the middle
+            int tilt = t < 0.2 ? 0 : c.r.nextDouble() < t ? 3 + c.r.nextInt(2) : 1 + c.r.nextInt(2);
+            c.L.hang[x][q] = true;
+            c.L.hangTilt[x][q] = (byte) (tilt + 1);
+        }
     }
 
     /** A long room with a wall of arched windows down one side, onto the room beside it. */

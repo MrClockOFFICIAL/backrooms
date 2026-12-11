@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms:block/level0_hanging_tube"
+    "tilt=0": {
+      "model": "backrooms:block/level0_hanging_tube_t0"
+    },
+    "tilt=1": {
+      "model": "backrooms:block/level0_hanging_tube_t1"
+    },
+    "tilt=2": {
+      "model": "backrooms:block/level0_hanging_tube_t2"
+    },
+    "tilt=3": {
+      "model": "backrooms:block/level0_hanging_tube_t3"
+    },
+    "tilt=4": {
+      "model": "backrooms:block/level0_hanging_tube_t4"
     }
   }
 }

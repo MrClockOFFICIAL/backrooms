@@ -31,16 +31,24 @@ def box(frm, to, u0, u1, rot=None):
     return e
 
 
-model = {"parent": "minecraft:block/block", "textures": {"t": "backrooms:block/" + NAME, "particle": "backrooms:block/" + NAME},
-         "elements": [
-             box([1.5, 12, 7.5], [2.5, 16, 8.5], 0, 6),                                     # the left chain, straight
-             box([13.5, 14, 7.5], [14.5, 16, 8.5], 0, 6),                                   # the right chain, run out, so the tube hangs slanted
-             box([1, 11, 7], [15, 12.4, 9], 6, 12, {"origin": [8, 12, 8], "axis": "z", "angle": 22.5}),   # the tube
-             box([0, 10.4, 6.5], [1.2, 13.4, 9.5], 12, 16, {"origin": [8, 12, 8], "axis": "z", "angle": 22.5}),   # end caps
-             box([14.8, 10.4, 6.5], [16, 13.4, 9.5], 12, 16, {"origin": [8, 12, 8], "axis": "z", "angle": 22.5})]}
-json.dump(model, open(R + f"models/block/{NAME}.json", "w"), indent=2)
-json.dump({"variants": {"": {"model": "backrooms:block/" + NAME}}}, open(R + f"blockstates/{NAME}.json", "w"), indent=2)
-json.dump({"model": {"type": "minecraft:model", "model": "backrooms:block/" + NAME}}, open(R + f"items/{NAME}.json", "w"), indent=2)
+ANGLES = [0, 22.5, -22.5, 45, -45]                     # tilt 0..4 (a model element may only turn by these); 1 is the usual hang
+
+
+def model(angle):
+    rot = {"origin": [8, 12, 8], "axis": "z", "angle": angle}
+    return {"parent": "minecraft:block/block", "textures": {"t": "backrooms:block/" + NAME, "particle": "backrooms:block/" + NAME},
+            "elements": [
+                box([1.5, 12, 7.5], [2.5, 16, 8.5], 0, 6),                                     # the left chain
+                box([13.5, 14, 7.5], [14.5, 16, 8.5], 0, 6),                                   # the right chain, run out
+                box([1, 11, 7], [15, 12.4, 9], 6, 12, rot),                                    # the tube
+                box([0, 10.4, 6.5], [1.2, 13.4, 9.5], 12, 16, rot),                            # end caps
+                box([14.8, 10.4, 6.5], [16, 13.4, 9.5], 12, 16, rot)]}
+
+
+for i, ang in enumerate(ANGLES):
+    json.dump(model(ang), open(R + f"models/block/{NAME}_t{i}.json", "w"), indent=2)
+json.dump({"variants": {f"tilt={i}": {"model": f"backrooms:block/{NAME}_t{i}"} for i in range(len(ANGLES))}}, open(R + f"blockstates/{NAME}.json", "w"), indent=2)
+json.dump({"model": {"type": "minecraft:model", "model": f"backrooms:block/{NAME}_t1"}}, open(R + f"items/{NAME}.json", "w"), indent=2)
 lang = json.load(open(R + "lang/en_us.json"))
 lang["block.backrooms." + NAME] = "Backrooms Level 0 Hanging Tube Light"
 open(R + "lang/en_us.json", "w").write(json.dumps(lang, indent=1, ensure_ascii=False))
