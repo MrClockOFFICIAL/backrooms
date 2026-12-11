@@ -327,16 +327,16 @@ public final class StudioBuilder {
     }
 
     /**
-     * The way up from a stage door: a long, plain concrete stair (48 steps, three wide, a lamp every six) ending in a landing under a hatch.
+     * The way up from a stage door: a long, plain concrete stair (48 steps, three wide, Fisher Mill concrete stairs and walls, an industrial lamp every six) ending in a landing under a hatch.
      * Walking onto the landing's far end is the way out ({@link Studio#tick}).
      */
     public BlockPos stair() {
         Studio.Data data = Studio.Data.get(level);
         int ox = Studio.STAIR_X, n = Studio.STAIR_LEN;
-        if (!data.hasKey("stair")) {
-            data.addKey("stair");
-            Block wall = Blocks.CONCRETE.gray(), step = Blocks.POLISHED_ANDESITE_STAIRS;
-            BlockState up = step.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.WEST);
+        if (!data.hasKey("stair2")) {
+            data.addKey("stair2");
+            Block wall = net.lal.backrooms.BackroomsMod.FISHER_MILL_CONCRETE, step = net.lal.backrooms.BackroomsMod.FISHER_MILL_CONCRETE_STAIRS;
+            BlockState up = step.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.EAST);   // a stair faces the way you climb it
             for (int i = 0; i <= n + 6; i++) {
                 int y = FY + Math.min(i, n);
                 box(ox + i, FY - 1, -3, ox + i, y + 5, 3, Blocks.AIR);
@@ -346,11 +346,11 @@ public final class StudioBuilder {
                 box(ox + i, y, 3, ox + i, y + 4, 3, wall);
                 if (i < n) for (int z = -1; z <= 1; z++) put(ox + i, y, z, up);
                 else box(ox + i, y, -2, ox + i, y, 2, wall);
-                if (i % 6 == 1 && i < n) put(ox + i, y + 3, 0, Blocks.LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+                if (i % 6 == 1 && i < n) put(ox + i, y + 3, 0, net.lal.backrooms.BackroomsMod.INDUSTRIAL_LAMP.defaultBlockState().setValue(net.lal.backrooms.fisher_mill.IndustrialLampBlock.LIT, true));
             }
             box(ox + n + 3, FY + n + 1, -1, ox + n + 3, FY + n + 3, 1, Blocks.AIR);
             put(ox + n + 3, FY + n + 4, 0, Blocks.IRON_TRAPDOOR.defaultBlockState().setValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN, false));
-            put(ox + n + 2, FY + n + 3, 0, Blocks.LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+            put(ox + n + 2, FY + n + 3, 0, net.lal.backrooms.BackroomsMod.INDUSTRIAL_LAMP.defaultBlockState().setValue(net.lal.backrooms.fisher_mill.IndustrialLampBlock.LIT, true));
         }
         return new BlockPos(ox, FY + 1, 0);
     }
