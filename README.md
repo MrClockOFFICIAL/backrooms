@@ -46,11 +46,9 @@ Everything the mod adds is in its own **Backrooms** creative tab (Momo and the B
 
 ## Coming soon
 
-**Beta 1.1, "Days before Fisher Mill"** (not released yet; nothing here is final):
+**Beta 1.2, "The Lodger's Update"** (coming soon; not released yet):
 
-* **The Dreamworld**, a new dimension reached from Motion. A bright, empty, silent world: white buildings, vivid grass, a deep
-  blue sky and soft clouds, huge and slightly wrong. Eight places to find, from endless rolling hills to a very long white
-  hallway of cornflowers, joined together by narrow slits you squeeze through. Nothing lives there.
+Level 0 is rebuilt: one main floor with half-block steps, taller rooms, new finishes and a lot of new places, and a flooded lower floor. There is a way out that very few will find, somewhere under Level 0, and something in the ceilings.
 
 ## Versions
 
