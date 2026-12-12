@@ -19,6 +19,7 @@ carry spoilers (🔒).
 - [ ] (Lodger reworked 12 Dec: model, sounds, avoidance rules; still to do: a floor shadow, a visibly lifting tile, hear/see it in a real client; see CHANGELOG; rates are [DEFAULT]) Break Room events, perception events (chair moves, pillar straightens, Dead Lights go out), comfort settings, multiplayer pass, the Showroom catalogue, pathfinding tests, 
 - [ ] Water Damage: soaked boxes only. (Done 12 Dec: bedrooms, rubble, empty coolers, rotten floor patch, waterlogged intercom, arrow-change event, drips, bottled floodwater with Hydrolitis.)
 - [ ] Exit: the white flash, hear the wind (synthesised 12 Dec; thirst refill done 11 Dec), a rate check over many sections, the "deeper" fake (Water Damage stage 4 / the Studio).
+- [ ] Level 0 stairs: hand-play the Studio stair, the crawl ledges and the upper-floor stair; ❓ should the Studio move into the Level 0 dimension; upper floors are old-style plans, not V3 (V3 upper floors later); push the 26.4 port (asked, not answered).
 - [ ] Red Street: red fog, a car that passes unseen, houses that move between loops.
 - [ ] Re-run the whole gametest suite and the Full Backrooms Generator 5x5 timing (about 75 s) before any push.
 

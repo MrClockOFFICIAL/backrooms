@@ -105,7 +105,10 @@ public final class Studio {
     /** The bottomless pit: dark, then you wake. */
     public static void fall(ServerPlayer p) {
         if (!cooled(p)) return;
-        if (enter(p)) p.sendOverlayMessage(Component.literal("You fall for a long time. Then you are lying on a wooden floor, among the cables, and nothing hurts."));
+        boolean walked = p.getDeltaMovement().y > -0.6 && p.onGround();      // down the stair, not through a pit
+        if (enter(p)) p.sendOverlayMessage(Component.literal(walked
+                ? "The stairs go on longer than they should. Then you are standing on a wooden floor, among the cables."
+                : "You fall for a long time. Then you are lying on a wooden floor, among the cables, and nothing hurts."));
     }
 
     // ------------------------------------------------------------------ out and about
