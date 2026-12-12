@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "backrooms:block/yellow_woven_burlap"
+  },
+  "axis=x": {
+   "model": "backrooms:block/yellow_woven_burlap",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z": {
+   "model": "backrooms:block/yellow_woven_burlap",
+   "x": 90
+  }
+ }
+}

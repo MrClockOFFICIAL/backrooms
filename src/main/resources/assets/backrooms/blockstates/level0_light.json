@@ -1,16 +1,52 @@
 {
   "variants": {
-    "lit=true,switched_off=false": {
+    "lit=true,switched_off=false,style=0": {
       "model": "backrooms:block/level0_light"
     },
-    "lit=true,switched_off=true": {
+    "lit=true,switched_off=true,style=0": {
       "model": "backrooms:block/level0_light"
     },
-    "lit=false,switched_off=false": {
+    "lit=false,switched_off=false,style=0": {
       "model": "backrooms:block/level0_light_off"
     },
-    "lit=false,switched_off=true": {
+    "lit=false,switched_off=true,style=0": {
       "model": "backrooms:block/level0_light_off"
+    },
+    "lit=true,switched_off=false,style=1": {
+      "model": "backrooms:block/level0_light_s1"
+    },
+    "lit=true,switched_off=true,style=1": {
+      "model": "backrooms:block/level0_light_s1"
+    },
+    "lit=false,switched_off=false,style=1": {
+      "model": "backrooms:block/level0_light_s1_off"
+    },
+    "lit=false,switched_off=true,style=1": {
+      "model": "backrooms:block/level0_light_s1_off"
+    },
+    "lit=true,switched_off=false,style=2": {
+      "model": "backrooms:block/level0_light_s2"
+    },
+    "lit=true,switched_off=true,style=2": {
+      "model": "backrooms:block/level0_light_s2"
+    },
+    "lit=false,switched_off=false,style=2": {
+      "model": "backrooms:block/level0_light_s2_off"
+    },
+    "lit=false,switched_off=true,style=2": {
+      "model": "backrooms:block/level0_light_s2_off"
+    },
+    "lit=true,switched_off=false,style=3": {
+      "model": "backrooms:block/level0_light_s3"
+    },
+    "lit=true,switched_off=true,style=3": {
+      "model": "backrooms:block/level0_light_s3"
+    },
+    "lit=false,switched_off=false,style=3": {
+      "model": "backrooms:block/level0_light_s3_off"
+    },
+    "lit=false,switched_off=true,style=3": {
+      "model": "backrooms:block/level0_light_s3_off"
     }
   }
 }

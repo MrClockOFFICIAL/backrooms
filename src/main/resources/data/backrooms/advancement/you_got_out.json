@@ -1,0 +1,23 @@
+{
+ "parent": "minecraft:story/root",
+ "display": {
+  "icon": {
+   "id": "minecraft:iron_door"
+  },
+  "title": {
+   "translate": "advancements.backrooms.you_got_out.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.you_got_out.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": true
+ },
+ "criteria": {
+  "got_out": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

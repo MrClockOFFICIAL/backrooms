@@ -18,10 +18,27 @@ import net.lal.backrooms.BackroomsMod;
 public final class L0Config {
     /** Traditional yellow offices, large open rooms, corridors, atriums and multi-floor spaces, unusual spaces. */
     public double office = 40, open = 20, corridors = 20, atriums = 1, unusual = 10;
+    /** Furnished rooms (a piano room, a dining room, a laundry, a lounge, a conference room, a red-carpet hall): about 1 zone in 20 [ANSWER 11 Dec]; weight 4 (not the 5 first offered) because the planner's steering toward the weights lands a weight of 5 at about 6.6% of zones. */
+    public double furnished = 4;
+    /** Beta 1.2 ceiling heights, as relative shares of zones: 3 (low, cramped), 4 (normal), 5-6 (open rooms), 8-12 (rare big halls). */
+    public double ceil3 = 8, ceil4 = 60, ceil56 = 26, ceil812 = 6;
+    /** Beta 1.2 split levels: the share of zones that sit above or below the main floor (the rest are at the main floor), and how common each step is: raised 1, raised 2, sunken 1, 2, 3 blocks. */
+    public double splitShare = 0.22, raise1 = 25, raise2 = 20, sunk1 = 25, sunk2 = 18, sunk3 = 12;
+    /** Beta 1.2 finishes, as relative shares of zones: classic (the old papers and carpet), pale halls, arcade, manor, waiting rooms, red rooms; and how many classic zones are "worn" (water-stained), 1 in 10. */
+    public double finClassic = 60, finPale = 12, finArcade = 10, finManor = 8, finWaiting = 5, finRed = 3, wornClassic = 0.10;
     /** The file's version: an older file has its atrium weight brought down to the new default (atriums are ten times rarer since Beta 1.0.01). */
     public int version = CURRENT;
-    public static final int CURRENT = 2;
+    public static final int CURRENT = 3; // 3 = Beta 1.2: ceiling and split-level settings (an older file keeps its own numbers; the new fields take their defaults)
     /** Of the unusual share, how often each kind turns up (relative). The garage street is meant to be about 0.5-1% of all spaces. */
+    /** Beta 1.2 unusual spaces (V3 only): the pit grid and the long hall. */
+    public double pitGrid = 10, longHall = 4;
+    /** Beta 1.2 unique areas built so far (V3 only), relative weights [DEFAULT]: thresholds, dead lights, break room, lone chair, living corner, low rooms, exhibit corridor. */
+    /** Beta 1.2 crawlspaces (V3 only) [DEFAULT]: the chance a section has one, and how many ladders it joins. */
+    public double crawl = 0.35;
+    public int crawlHatches = 3;
+    /** The Exit: how many sections hold one real exit, and one fake [BRIEF: about 1 in 300 and 1 in 30]. */
+    public int exitReal = 300, exitFake = 30;
+    public double thresholds = 3, deadLights = 3, breakRoom = 2, loneChair = 3, livingCorner = 3, lowRooms = 2, exhibit = 2, leaning = 2, chamfered = 2, overhang = 2, showroom = 1;
     public double storage = 30, furniturePile = 15, sunkenHoles = 15, colonnade = 15, laboratory = 15, garageStreet = 7;
     /** How much a kind is held back next to a zone of the same kind (1 = not at all, 0 = never side by side). */
     public double repeatDamping = 0.5;

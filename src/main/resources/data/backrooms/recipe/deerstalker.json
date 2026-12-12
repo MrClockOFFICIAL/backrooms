@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LCL",
+  "C C"
+ ],
+ "key": {
+  "L": "minecraft:leather",
+  "C": "backrooms:hemp_cloth"
+ },
+ "result": {
+  "id": "backrooms:deerstalker",
+  "count": 1
+ }
+}

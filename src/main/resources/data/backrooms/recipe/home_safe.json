@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "III",
+  "IBI",
+  "III"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "B": "minecraft:lever"
+ },
+ "result": {
+  "id": "backrooms:home_safe",
+  "count": 1
+ }
+}

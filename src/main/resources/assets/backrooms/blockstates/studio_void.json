@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "kind=0": {
+   "model": "backrooms:block/studio_void"
+  },
+  "kind=1": {
+   "model": "backrooms:block/studio_void"
+  }
+ }
+}

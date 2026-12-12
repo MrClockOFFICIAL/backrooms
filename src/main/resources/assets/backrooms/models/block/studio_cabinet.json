@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "backrooms:block/studio_cabinet_front",
+  "side": "backrooms:block/studio_cabinet_side",
+  "top": "backrooms:block/studio_cabinet_side"
+ }
+}

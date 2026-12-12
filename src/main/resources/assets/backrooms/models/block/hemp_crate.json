@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "top": "backrooms:block/hemp_crate_top",
+  "front": "backrooms:block/hemp_crate_front",
+  "side": "backrooms:block/hemp_crate_side"
+ }
+}

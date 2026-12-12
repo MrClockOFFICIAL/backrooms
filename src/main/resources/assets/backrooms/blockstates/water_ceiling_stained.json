@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/water_ceiling_stained"
+   },
+   {
+    "model": "backrooms:block/water_ceiling_stained_1"
+   },
+   {
+    "model": "backrooms:block/water_ceiling_stained_2"
+   },
+   {
+    "model": "backrooms:block/water_ceiling_stained_3"
+   }
+  ]
+ }
+}

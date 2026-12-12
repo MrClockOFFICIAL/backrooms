@@ -31,7 +31,10 @@ public final class Oosna {
     public static final EntityType<OosnaEntity> TYPE;
     public static final SoundEvent BREATH = sound("entity.backrooms.oosna.breath"), HUM = sound("entity.backrooms.oosna.hum"),
             NOTICE = sound("entity.backrooms.oosna.notice"), FLINCH = sound("entity.backrooms.oosna.flinch"),
-            BARS = sound("entity.backrooms.oosna.bars"), TWITCH = sound("entity.backrooms.oosna.twitch");
+            BARS = sound("entity.backrooms.oosna.bars"), TWITCH = sound("entity.backrooms.oosna.twitch"),
+            PANT = sound("entity.backrooms.oosna.pant"), GROWL = sound("entity.backrooms.oosna.growl"), STRAIN = sound("entity.backrooms.oosna.strain"),
+            LASH = sound("entity.backrooms.oosna.lash"), GRAB = sound("entity.backrooms.oosna.grab"), RELEASE = sound("entity.backrooms.oosna.release"),
+            SLITHER = sound("entity.backrooms.oosna.slither"), CRAWL = sound("entity.backrooms.oosna.crawl");
 
     static {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "oosna"));

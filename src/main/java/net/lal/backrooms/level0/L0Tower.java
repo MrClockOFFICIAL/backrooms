@@ -78,10 +78,20 @@ public final class L0Tower {
         return CACHE.computeIfAbsent(seed + ":" + tx + ":" + tz, k -> new L0Tower(seed, tx, tz));
     }
 
+    /** V3 sections (Beta 1.2) have no tower: no tall spaces and no stacked stairwells. */
+    public static L0Tower none(long seed, int tx, int tz) {
+        return new L0Tower(seed, tx, tz, true);
+    }
+
     public L0Tower(long seed, int tx, int tz) {
+        this(seed, tx, tz, false);
+    }
+
+    private L0Tower(long seed, int tx, int tz, boolean empty) {
         this.seed = seed;
         this.tx = tx;
         this.tz = tz;
+        if (empty) return;
         Random r = new Random(hash(seed, tx, tz, 77));
         L0Config cfg = L0Config.get();
         double total = cfg.office + cfg.open + cfg.corridors + cfg.atriums + cfg.unusual;

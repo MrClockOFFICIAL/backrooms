@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:woven_burlap",
+  "minecraft:light_gray_dye"
+ ],
+ "result": {
+  "id": "backrooms:light_gray_woven_burlap",
+  "count": 1
+ }
+}

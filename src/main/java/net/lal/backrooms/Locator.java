@@ -106,7 +106,7 @@ public final class Locator {
         BackroomsTiles tiles = BackroomsTiles.get(L0);
         Integer f = tiles.floorY(tx, tz);
         if (f == null) return false;
-        int k = tiles.isV2(tx, tz) ? Math.max(0, BackroomsGenerator.floorOf(f, p.getY())) : 0;
+        int k = tiles.isV2(tx, tz) && !tiles.isV3(tx, tz) ? Math.max(0, BackroomsGenerator.floorOf(f, p.getY())) : 0;
         SEEKS.put(p.getUUID(), new Seek(tx, tz, f, k, Landmarks.get(L0.getServer()).all("crawl_hole").size()));
         return true;
     }
@@ -158,8 +158,8 @@ public final class Locator {
             while (s.n < MAX_TILES && !built) {
                 if (s.cur == null) s.cur = spiral(s.n);
                 int tx = s.tx0 + s.cur[0], tz = s.tz0 + s.cur[1];
-                if (tiles.has(tx, tz) && !tiles.isV2(tx, tz)) { s.n++; s.cur = null; continue; }        // an old section: left as it was
-                if (tiles.isV2(tx, tz) && tiles.hasFloor(tx, tz, tiles.floorY(tx, tz) + s.k * net.lal.backrooms.level0.L0Config.PITCH)) { s.n++; s.cur = null; continue; }
+                if (tiles.has(tx, tz) && !tiles.isNew(tx, tz)) { s.n++; s.cur = null; continue; }        // an old section: left as it was
+                if (tiles.isNew(tx, tz) && tiles.hasFloor(tx, tz, tiles.floorY(tx, tz) + (tiles.isV3(tx, tz) ? 0 : s.k) * net.lal.backrooms.level0.L0Config.PITCH)) { s.n++; s.cur = null; continue; }
                 if (!Level0Dimension.chunksReady(L0, tx, tz)) break;                                    // loading first; try again next time
                 BackroomsGenerator.generateFloor(L0, tx, tz, s.k, s.f, null, L0.getRandom());
                 s.n++;

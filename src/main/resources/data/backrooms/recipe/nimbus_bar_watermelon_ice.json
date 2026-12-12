@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:510_battery",
+  "backrooms:distillate",
+  "backrooms:distillate",
+  "minecraft:melon_slice"
+ ],
+ "result": {
+  "id": "backrooms:nimbus_bar_watermelon_ice",
+  "count": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "HHH",
+  "HPH",
+  "HHH"
+ ],
+ "key": {
+  "H": "backrooms:hemp",
+  "P": "minecraft:oak_planks"
+ },
+ "result": {
+  "id": "backrooms:hemp_crate",
+  "count": 1
+ }
+}

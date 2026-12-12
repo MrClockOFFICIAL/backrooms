@@ -18,4 +18,8 @@ public class OosnaRenderState extends LivingEntityRenderState {
     public int grabSide = -1;
     public float stridePos, strideSpeed;
     public int seed;
+    /** The tentacle in flight or holding: which one (0 his right, 1 left), and its shoulder and tip as offsets from his feet in world axes (blocks). */
+    public boolean lash;
+    public int lashSide;
+    public double shX, shY, shZ, tipX, tipY, tipZ;
 }

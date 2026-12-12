@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE, LATTICE, DREAM }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE, LATTICE, DREAM, STUDIO, STREET, WATER }
 
     private static final Loop[] poolAreas = new Loop[net.lal.backrooms.pools.PoolBuilder.AREA_NAMES.length];
     private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, fabled, motionDay, motionNight;
@@ -38,6 +38,10 @@ public final class LevelAmbience {
     private static int colSpace, colDripTimer = 100, colImpactTimer = 600, colBoomTimer = 1200, colCreakTimer = 400, colVentTimer = 300;
     /** Level 1's: drips, a leaking pipe, the ducts groaning. */
     private static int l1DripTimer = 80, leakTimer = 500, groanTimer = 1500;
+    /** Beta 1.2: the Studio's room tone, the Red Street's hum, Water Damage's four stages, and their one-offs. */
+    private static Loop studioLoop, streetLoop;
+    private static final Loop[] waterLoops = new Loop[4];
+    private static int waterStage = 1, studioTimer = 400, studioRare = 2400, dripT = 60, intercomT = 1800, waterGroanT = 900, trickleT = 500, fallT = 2400, ceilingT = 6000;
     private static Place place = Place.NONE;
     private static int checkTimer, oneShotTimer = 200;
     /** The mill's one-off sounds, each on its own clock: creaks now and then, a bang less often, the creepy ones rarely. */
@@ -59,6 +63,8 @@ public final class LevelAmbience {
             place = Place.NONE;
             net.lal.backrooms.lattice.client.OosnaClient.reset();
             java.util.Arrays.fill(poolAreas, null);
+            java.util.Arrays.fill(waterLoops, null);
+            studioLoop = streetLoop = null;
             level0 = pools = mill = den = potholes = level1 = gild = gothic = fabled = motionDay = motionNight = colHum = colHall = colBuzz = latticeWind = dreamBreeze = null;
             return;
         }
@@ -87,6 +93,51 @@ public final class LevelAmbience {
         boolean night = clock >= 13000 && clock < 23000;
         motionDay = keep(mc, motionDay, net.lal.backrooms.level1.Level1Sounds.MOTION_DAY, motion && !night, 0.5f);
         motionNight = keep(mc, motionNight, net.lal.backrooms.level1.Level1Sounds.MOTION_NIGHT, motion && night, 0.55f);
+
+        studioLoop = keep(mc, studioLoop, LevelSounds.STUDIO_LOOP, place == Place.STUDIO, 0.6f);
+        streetLoop = keep(mc, streetLoop, LevelSounds.STREET_LOOP, place == Place.STREET, 0.6f);
+        for (int k = 0; k < 4; k++) waterLoops[k] = keep(mc, waterLoops[k], LevelSounds.WATER_LOOP[k], place == Place.WATER && waterStage == k + 1, 0.6f);
+        if (place == Place.STUDIO) {
+            RandomSource r = p.getRandom();
+            if (--studioTimer <= 0) {                                                                            // every 40-110 s: a kick or a click from a speaker
+                studioTimer = 800 + r.nextInt(1400);
+                fromSpeaker(mc, r.nextInt(3) == 0 ? LevelSounds.STUDIO_CLICK : LevelSounds.STUDIO_KICK, r, 1f);
+            }
+            if (--studioRare <= 0) {                                                                             // every 2-5 min: a tone, a counted-in song, a few bars of one
+                studioRare = 2400 + r.nextInt(3600);
+                int k = r.nextInt(3);
+                fromSpeaker(mc, k == 0 ? LevelSounds.STUDIO_TONE : k == 1 ? LevelSounds.STUDIO_COUNT : LevelSounds.STUDIO_SONG, r, 1f);
+            }
+            return;
+        }
+        if (place == Place.STREET) return;
+        if (place == Place.WATER) {
+            RandomSource r = p.getRandom();
+            int st = waterStage;
+            // drips fall from the stained ceilings near you (a drop now and then, more where it's worse)
+            if (r.nextInt(st >= 3 ? 6 : 14) == 0) {
+                BlockPos c = p.blockPosition();
+                for (int tries = 0; tries < 4; tries++) {
+                    BlockPos q = c.offset(r.nextInt(11) - 5, 0, r.nextInt(11) - 5);
+                    for (int dy = 1; dy <= 5; dy++) {
+                        Block b = mc.level.getBlockState(q.above(dy)).getBlock();
+                        if (b == net.lal.backrooms.level0.WaterBlocks.CEILING_STAINED || b == net.lal.backrooms.level0.WaterBlocks.CEILING_POPCORN
+                                || b == net.lal.backrooms.level0.WaterBlocks.CEILING_JOISTS) {
+                            mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.DRIPPING_WATER, q.getX() + r.nextDouble(), q.getY() + dy - 0.1, q.getZ() + r.nextDouble(), 0, 0, 0);
+                            tries = 4;
+                            break;
+                        }
+                        if (!mc.level.getBlockState(q.above(dy)).isAir()) break;
+                    }
+                }
+            }
+            if (--dripT <= 0) { dripT = (st >= 3 ? 40 : 100) + r.nextInt(st >= 3 ? 80 : 200); distant(mc, LevelSounds.WATER_DRIP, r, 2, 12); }
+            if (--intercomT <= 0) { intercomT = 2400 + r.nextInt(3600); if (st == 4) fromBlock(mc, LevelSounds.WATER_INTERCOM, r, 1f, net.lal.backrooms.Intercoms.SPEAKER, 20, false); }
+            if (--waterGroanT <= 0) { waterGroanT = 1200 + r.nextInt(2400); distant(mc, LevelSounds.WATER_GROAN, r, 8, 24); }
+            if (--trickleT <= 0) { trickleT = 500 + r.nextInt(900); if (st >= 2) distant(mc, LevelSounds.WATER_TRICKLE, r, 3, 12); }
+            if (--fallT <= 0) { fallT = 2400 + r.nextInt(3600); if (st >= 3) distant(mc, LevelSounds.WATER_FALL, r, 8, 24); }
+            return;
+        }
 
         if (place == Place.LEVEL1) {
             RandomSource r = p.getRandom();
@@ -157,6 +208,12 @@ public final class LevelAmbience {
             }
             return;
         }
+        if (place == Place.LEVEL0 && --ceilingT <= 0) {                       // every 5-12 min: something shifting in the ceiling, just above you
+            RandomSource r = p.getRandom();
+            ceilingT = 6000 + r.nextInt(8400);
+            double a = r.nextDouble() * Math.PI * 2, d = 2 + r.nextInt(6);
+            mc.getSoundManager().play(SimpleSoundInstance.forAmbientMood(LevelSounds.CEILING_SHIFT, r, Math.cos(a) * d, 4 + r.nextInt(3), Math.sin(a) * d));
+        }
         if ((place == Place.LEVEL0 || place == Place.POOLROOMS) && --oneShotTimer <= 0) {
             RandomSource r = p.getRandom();
             boolean l0 = place == Place.LEVEL0;
@@ -187,6 +244,27 @@ public final class LevelAmbience {
         return 0;
     }
 
+    /** Plays a sound from the nearest Studio speaker within 24 blocks (or, with none, from some way off). */
+    private static boolean fromSpeaker(Minecraft mc, SoundEvent e, RandomSource r, float vol) {
+        return fromBlock(mc, e, r, vol, net.lal.backrooms.studio.StudioBlocks.SPEAKER, 24, true);
+    }
+
+    private static boolean fromBlock(Minecraft mc, SoundEvent e, RandomSource r, float vol, Block want, int reach, boolean fallback) {
+        BlockPos at = mc.player.blockPosition(), best = null;
+        double bd = 1e9;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -reach; dx <= reach; dx += 1)
+            for (int dz = -reach; dz <= reach; dz += 1)
+                for (int dy = -3; dy <= 6; dy++) {
+                    if (!mc.level.getBlockState(m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz)).is(want)) continue;
+                    double dd = dx * dx + dz * dz + dy * dy;
+                    if (dd < bd) { bd = dd; best = m.immutable(); }
+                }
+        if (best == null) { if (fallback) distant(mc, e, r, 8, 24); return false; }
+        mc.getSoundManager().play(new SimpleSoundInstance(e, SoundSource.AMBIENT, vol, 1f, r, best.getX() + 0.5, best.getY() + 0.5, best.getZ() + 0.5));
+        return true;
+    }
+
     private static void distant(Minecraft mc, SoundEvent e, RandomSource r, int min, int max) {
         double a = r.nextDouble() * Math.PI * 2, d = min + r.nextInt(max - min);
         mc.getSoundManager().play(SimpleSoundInstance.forAmbientMood(e, r, Math.cos(a) * d, r.nextInt(9) - 4, Math.sin(a) * d));
@@ -214,6 +292,9 @@ public final class LevelAmbience {
         if (level.dimension() == net.lal.backrooms.collective.Collective.KEY) return Place.COLLECTIVE;
         if (level.dimension() == net.lal.backrooms.level94.Level94.KEY) return Place.MOTION;
         if (level.dimension() == net.lal.backrooms.pools.Poolrooms.KEY) return Place.DEEP_POOLS;
+        if (level.dimension() == net.lal.backrooms.studio.Studio.KEY) return at.getX() >= 300_000 ? Place.STREET : Place.STUDIO;
+        int ws = waterStageAt(level, at);
+        if (ws > 0) { waterStage = ws; return Place.WATER; }
         // standing on backrooms carpet is Level 0, even right above the poolrooms
         if (isLevel0Floor(level, at)) return Place.LEVEL0;
         if (isDen(level, at)) return Place.DEN;
@@ -233,6 +314,27 @@ public final class LevelAmbience {
             if (!s.isAir()) break;
         }
         return Place.NONE;
+    }
+
+    /** Water Damage's stage (1-4) from the finishes round you, or 0 if there are none: counts each stage's own blocks in a 7x7 column. */
+    public static int waterStageAt(Level level, BlockPos at) {
+        int[] n = new int[5];
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -3; dx <= 3; dx++)
+            for (int dz = -3; dz <= 3; dz++)
+                for (int dy = -1; dy <= 3; dy++) {
+                    Block b = level.getBlockState(m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz)).getBlock();
+                    if (b == net.lal.backrooms.level0.WaterBlocks.FLOOR_WET || b == net.lal.backrooms.level0.WaterBlocks.CONCRETE_STAINED) n[4]++;
+                    else if (b == net.lal.backrooms.level0.WaterBlocks.FLOOR_MOSSY || b == net.lal.backrooms.level0.WaterBlocks.MOULD_PLASTER
+                            || b == net.lal.backrooms.level0.WaterBlocks.MOULD_DOTS || b == net.lal.backrooms.level0.WaterBlocks.WAINSCOT
+                            || b == net.lal.backrooms.level0.WaterBlocks.CEILING_JOISTS || b == net.lal.backrooms.level0.WaterBlocks.CEILING_POPCORN) n[3]++;
+                    else if (b == net.lal.backrooms.level0.WaterBlocks.FLOOR_CONCRETE || b == net.lal.backrooms.level0.WaterBlocks.PEELING) n[2]++;
+                    else if (b == net.lal.backrooms.level0.WaterBlocks.FLOOR_TERRACOTTA || b == net.lal.backrooms.level0.WaterBlocks.DAMP_LOW
+                            || b == net.lal.backrooms.level0.WaterBlocks.DAMP_HIGH) n[1]++;
+                }
+        int best = 0, bs = 0;
+        for (int k = 1; k <= 4; k++) if (n[k] > bs) { bs = n[k]; best = k; }
+        return bs >= 3 ? best : 0;
     }
 
     /** In Momo's den: her hoard, her nest or her chest all round (they're nowhere else), and no way to see past them. */

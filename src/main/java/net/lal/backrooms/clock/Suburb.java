@@ -117,6 +117,21 @@ public final class Suburb {
             set(lx, 3, lz, Blocks.STONE_BRICKS);
         }
 
+        /**
+         * A doorway the clock guys (0.9 wide, 2.3 tall) can walk through: a double door two blocks wide, with a free block above it
+         * (three high), a post each side and a lintel over it. Needs the wall to be at least four high.
+         */
+        void doorway(int lx, int lz) {
+            for (int dx = 0; dx <= 1; dx++) for (int y = 1; y <= 3; y++) set(lx + dx, y, lz, Blocks.AIR);
+            for (int y = 1; y <= 4; y++) { set(lx - 1, y, lz, Blocks.STONE_BRICKS); set(lx + 2, y, lz, Blocks.STONE_BRICKS); }
+            set(lx, 4, lz, Blocks.STONE_BRICKS); set(lx + 1, 4, lz, Blocks.STONE_BRICKS);
+            for (int dx = 0; dx <= 1; dx++) {
+                BlockState d = Blocks.SPRUCE_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.NORTH).setValue(DoorBlock.HINGE, dx == 0 ? net.minecraft.world.level.block.state.properties.DoorHingeSide.LEFT : net.minecraft.world.level.block.state.properties.DoorHingeSide.RIGHT);
+                set(lx + dx, 1, lz, d.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
+                set(lx + dx, 2, lz, d.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+            }
+        }
+
         void door(int lx, int y, int lz, Block door, Direction local) {
             BlockState d = door.defaultBlockState().setValue(DoorBlock.FACING, local);
             set(lx, y, lz, d.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
@@ -210,22 +225,20 @@ public final class Suburb {
     /** A 13 x 13 pad: a small house with its door on the low-z side, a lawn in front, a full-glass window each side, a flat roof. */
     private static void smallHouse(Pad p, Random r) {
         Block wall = WALLS[r.nextInt(WALLS.length)];
-        p.box(5, 0, 0, 7, 0, 2, ClockBlocks.SIDEWALK);                                  // the path
+        p.box(5, 0, 0, 8, 0, 2, ClockBlocks.SIDEWALK);                                  // the path
         p.box(1, 0, 2, 11, 0, 11, Blocks.SMOOTH_STONE);
         p.shell(1, 1, 2, 11, 4, 11, wall);
-        p.box(2, 1, 3, 10, 1, 10, Blocks.OAK_PLANKS);
+        p.box(2, 0, 3, 10, 0, 10, Blocks.OAK_PLANKS);                              // the floor is level with the path: you walk straight in
         p.box(1, 5, 2, 11, 5, 11, Blocks.SMOOTH_STONE_SLAB);
         p.shell(1, 6, 2, 11, 6, 11, Blocks.STONE_BRICK_WALL);
         p.box(3, 2, 2, 4, 3, 2, Blocks.GLASS); p.box(8, 2, 2, 9, 3, 2, Blocks.GLASS);       // front windows, full glass
         p.box(1, 2, 5, 1, 3, 6, Blocks.GLASS); p.box(11, 2, 5, 11, 3, 6, Blocks.GLASS);
         p.box(5, 2, 11, 6, 3, 11, Blocks.GLASS);
-        p.set(6, 1, 2, Blocks.AIR); p.set(6, 2, 2, Blocks.AIR);
-        p.door(6, 1, 2, Blocks.SPRUCE_DOOR, Direction.NORTH);
-        p.frame(6, 2);
-        p.set(7, 3, 1, Blocks.LANTERN);
-        p.box(8, 2, 9, 10, 2, 10, Blocks.WOOL.pick(DyeColor.RED));                      // a bed
-        p.set(2, 2, 9, Blocks.CRAFTING_TABLE); p.set(2, 2, 8, Blocks.CHEST); p.set(3, 2, 9, Blocks.BOOKSHELF);
-        p.box(4, 2, 5, 6, 2, 6, Blocks.CARPET.pick(DyeColor.LIGHT_GRAY));
+        p.doorway(6, 2);
+        p.set(8, 3, 1, Blocks.LANTERN);
+        p.box(8, 1, 9, 10, 1, 10, Blocks.WOOL.pick(DyeColor.RED));                      // a bed
+        p.set(2, 1, 9, Blocks.CRAFTING_TABLE); p.set(2, 1, 8, Blocks.CHEST); p.set(3, 1, 9, Blocks.BOOKSHELF);
+        p.box(4, 1, 5, 6, 1, 6, Blocks.CARPET.pick(DyeColor.LIGHT_GRAY));
         point(p, "home", 6, 5);
         BlockPos c1 = p.pos(2, 1, 3), c2 = p.pos(10, 5, 10);                             // the house's walls, for break-in checks
         SuburbData.get(p.L).addPoint("hbox:" + Math.max(c1.getX(), c2.getX()) + ":" + Math.max(c1.getY(), c2.getY()) + ":" + Math.max(c1.getZ(), c2.getZ()),
@@ -242,45 +255,44 @@ public final class Suburb {
         int hx1 = 7, hx2 = luxury ? 22 : 19, hz1 = 8, hz2 = luxury ? 22 : 19;
         // driveway and front path
         p.box(1, 0, 0, 4, 0, 10, Blocks.CONCRETE.pick(DyeColor.LIGHT_GRAY));
-        p.box(12, 0, 0, 13, 0, 7, Blocks.STONE_BRICKS);
+        p.box(12, 0, 0, 14, 0, 7, Blocks.STONE_BRICKS);
         // house
         p.box(hx1, 0, hz1, hx2, 0, hz2, Blocks.SMOOTH_STONE);
         int floors = style == 1 ? 2 : (style == 2 ? 1 : 2);
-        int top = floors * 4, mx = (hx1 + hx2) / 2;
+        int top = floors * 4 + (floors - 1), mx = (hx1 + hx2) / 2;
         p.shell(hx1, 1, hz1, hx2, top, hz2, wall);
         p.shell(hx1, 1, hz1, hx2, 1, hz2, Blocks.STONE_BRICKS);                 // a stone base course
         for (int f = 0; f < floors; f++) {
-            int y = 1 + f * 4;
-            for (int x = hx1 + 2; x < hx2 - 1; x += 3) { p.box(x, y + 1, hz1, x + 1, y + 2, hz1, Blocks.GLASS); p.box(x, y + 1, hz2, x + 1, y + 2, hz2, Blocks.GLASS); }
-            for (int z = hz1 + 2; z < hz2 - 1; z += 3) { p.box(hx1, y + 1, z, hx1, y + 2, z + 1, Blocks.GLASS); p.box(hx2, y + 1, z, hx2, y + 2, z + 1, Blocks.GLASS); }
+            int y = f == 0 ? 0 : 1 + f * 4;                                   // the ground floor is level with the path outside
+            int wy = Math.max(y, 1);
+            for (int x = hx1 + 2; x < hx2 - 1; x += 3) { p.box(x, wy + 1, hz1, x + 1, wy + 2, hz1, Blocks.GLASS); p.box(x, wy + 1, hz2, x + 1, wy + 2, hz2, Blocks.GLASS); }
+            for (int z = hz1 + 2; z < hz2 - 1; z += 3) { p.box(hx1, wy + 1, z, hx1, wy + 2, z + 1, Blocks.GLASS); p.box(hx2, wy + 1, z, hx2, wy + 2, z + 1, Blocks.GLASS); }
             if (f > 0) p.box(hx1 + 1, y - 1, hz1 + 1, hx2 - 1, y - 1, hz2 - 1, Blocks.SPRUCE_PLANKS);
             p.box(hx1 + 1, y, hz1 + 1, hx2 - 1, y, hz2 - 1, f == 0 ? Blocks.OAK_PLANKS : Blocks.SPRUCE_PLANKS);
             // inner walls: a hall and rooms
             int mz = (hz1 + hz2) / 2;
             p.box(mx, y + 1, hz1 + 1, mx, y + 3, hz2 - 1, Blocks.CONCRETE.pick(DyeColor.WHITE));
             p.box(hx1 + 1, y + 1, mz, mx, y + 3, mz, Blocks.CONCRETE.pick(DyeColor.WHITE));
-            p.set(mx, y + 1, hz1 + 3, Blocks.AIR); p.set(mx, y + 2, hz1 + 3, Blocks.AIR);       // doorways
-            p.set(mx, y + 1, hz2 - 3, Blocks.AIR); p.set(mx, y + 2, hz2 - 3, Blocks.AIR);
-            p.set(hx1 + 3, y + 1, mz, Blocks.AIR); p.set(hx1 + 3, y + 2, mz, Blocks.AIR);
+            for (int h = 1; h <= 3; h++) {                                                   // doorways, three high: the residents are 2.3 tall
+                p.set(mx, y + h, hz1 + 3, Blocks.AIR); p.set(mx, y + h, hz2 - 3, Blocks.AIR); p.set(hx1 + 3, y + h, mz, Blocks.AIR);
+            }
+            if (f == 0) for (int k = 1; k <= 2; k++) for (int h = 1; h <= 3; h++) p.set(mx, y + h, hz1 + k, Blocks.AIR);   // an entrance hall: the hall wall must not stand right behind the front door
             furnish(p, r, f, hx1, hx2, hz1, hz2, mx, mz, y);
         }
         p.box(hx1 + 1, top, hz1 + 1, hx2 - 1, top, hz2 - 1, Blocks.SMOOTH_STONE);
         // front door, with a lamp
-        p.set(13, 1, hz1, Blocks.AIR); p.set(13, 2, hz1, Blocks.AIR);
-        p.door(13, 1, hz1, Blocks.SPRUCE_DOOR, Direction.NORTH);
-        p.frame(13, hz1);
-        p.set(14, 3, hz1 - 1, Blocks.LANTERN);
+        p.doorway(13, hz1);
+        p.set(15, 3, hz1 - 1, Blocks.LANTERN);
         point(p, "home", 13, hz1 + 3);
         { BlockPos c1 = p.pos(hx1 + 1, 1, hz1 + 1), c2 = p.pos(hx2 - 1, top, hz2 - 1);           // the house's walls, for break-in checks
           SuburbData.get(p.L).addPoint("hbox:" + Math.max(c1.getX(), c2.getX()) + ":" + Math.max(c1.getY(), c2.getY()) + ":" + Math.max(c1.getZ(), c2.getZ()),
               new BlockPos(Math.min(c1.getX(), c2.getX()), Math.min(c1.getY(), c2.getY()), Math.min(c1.getZ(), c2.getZ()))); }
-        if (floors == 2) {                                                                // a stair to the upper floor in the hall
-            for (int k = 0; k < 4; k++) {
+        if (floors == 2) {                                                                // a stair to the upper floor in the hall: five steps, level at both ends
+            for (int k = 0; k < 5; k++) {
                 int z = hz1 + 2 + k;
-                for (int y = 3 + k; y <= 7; y++) p.set(mx - 1, y, z, Blocks.AIR);
-                p.set(mx - 1, 2 + k, z, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
+                for (int y = 2 + k; y <= top - 1; y++) p.set(mx - 1, y, z, Blocks.AIR);
+                p.set(mx - 1, 1 + k, z, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
             }
-            for (int y = 4; y <= 5; y++) p.set(mx - 1, y, hz1 + 6, Blocks.AIR);
         }
         // roof
         if (style == 0) {
@@ -368,9 +380,7 @@ public final class Suburb {
         p.shell(1, 1, 1, 24, h, 24, Blocks.CONCRETE.pick(c));
         p.box(1, h + 1, 1, 24, h + 1, 24, Blocks.SMOOTH_STONE_SLAB);
         for (int x = 3; x < 24; x += 3) for (int y = 3; y < h; y += 4) { p.box(x, y, 1, x + 1, y + 1, 1, Blocks.GLASS); p.box(x, y, 24, x + 1, y + 1, 24, Blocks.GLASS); }
-        p.box(12, 1, 1, 12, 2, 1, Blocks.AIR);
-        p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
-        p.frame(12, 1);
+        p.doorway(12, 1);
         p.box(10, 4, 0, 14, 4, 0, Blocks.CONCRETE.pick(DyeColor.BLACK));                           // a sign band over the door
         for (int x = 4; x < 22; x += 4) p.box(x, 1, 3, x, 3, 3, Blocks.POLISHED_ANDESITE);        // columns in the entrance hall
         switch (kind) {
@@ -438,12 +448,10 @@ public final class Suburb {
         p.shell(1, 1, 1, 24, h, 24, wall);
         for (int x = 2; x < 24; x += 2) { p.box(x, 2, 1, x, 4, 1, Blocks.GLASS); p.box(x, 2, 24, x, 4, 24, Blocks.GLASS); }
         p.box(1, h + 1, 1, 24, h + 1, 24, Blocks.SMOOTH_STONE_SLAB);
-        p.box(12, 1, 1, 12, 2, 1, Blocks.AIR);
         p.box(9, 4, 0, 15, 4, 0, Blocks.CONCRETE.pick(DyeColor.RED));                         // an awning
         p.box(2, 1, 4, 22, 1, 4, Blocks.OAK_SLAB);                                      // a counter
         for (int x = 3; x < 22; x += 4) p.box(x, 1, 8, x, 3, 18, Blocks.BARREL);          // shelving
-        p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
-        p.frame(12, 1);
+        p.doorway(12, 1);
         point(p, "shop", 12, 3);
     }
 
@@ -454,9 +462,7 @@ public final class Suburb {
         p.box(1, 9, 1, 24, 9, 24, Blocks.SMOOTH_STONE_SLAB);
         p.box(1, 6, 1, 24, 6, 1, Blocks.CONCRETE.pick(DyeColor.WHITE));                      // a white band over the front
         for (int x = 3; x < 24; x += 3) { p.box(x, 2, 1, x + 1, 4, 1, Blocks.GLASS); p.box(x, 2, 24, x + 1, 4, 24, Blocks.GLASS); }
-        p.box(12, 1, 1, 12, 2, 1, Blocks.AIR);
-        p.door(12, 1, 1, Blocks.SPRUCE_DOOR, Direction.NORTH);
-        p.frame(12, 1);
+        p.doorway(12, 1);
         point(p, "police", 12, 3);
         p.box(5, 1, 6, 19, 1, 6, Blocks.SMOOTH_STONE_SLAB);                               // the front desk
         p.set(12, 1, 8, Blocks.OAK_STAIRS);

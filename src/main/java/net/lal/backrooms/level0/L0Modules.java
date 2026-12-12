@@ -47,27 +47,70 @@ public final class L0Modules {
             case OFFICE -> new int[]{1, 4, 5, 7, 8};
             case OPEN -> new int[]{1, 4, 7, 8};
             case CORRIDORS -> new int[]{3, 6, 9, 2};
+            case FURNISHED -> new int[]{5, 2, 3, 7, 4};
             default -> new int[]{9, 2, 3, 6};
         };
         return pool[r.nextInt(pool.length)];
     }
 
+    /** The finishes of a V3 zone [DEFAULT mapping]: 0 classic, 1 pale, 2 arcade, 3 manor, 4 waiting, 5 red. */
+    static int finish(Ctx c, Zone z) {
+        L0Config f = L0Config.get();
+        double[] w = {f.finClassic, f.finPale, f.finArcade, f.finManor, f.finWaiting, f.finRed};
+        double[] bias;
+        if (z.rise < 0) bias = new double[]{1.0, 0.5, 0.2, 0.2, 0.2, 0};            // sunken: leans damp (worn classic below)
+        else if (z.rise == 0) bias = new double[]{1.2, 1, 1, 0.8, 0.8, 0.5};        // the main floor: mostly classic
+        else bias = new double[]{0.4, 1.6, 0.8, 2.2, 2.2, 1.5};                     // raised: manor, waiting, pale
+        double tot = 0;
+        for (int i = 0; i < w.length; i++) tot += w[i] *= bias[i];
+        double roll = c.r.nextDouble() * tot;
+        for (int i = 0; i < w.length; i++) { roll -= w[i]; if (roll < 0) return i; }
+        return 0;
+    }
+
+    /** Test hook: when set, V3 fills add each zone's area to [finish][0 main, 1 sunken, 2 raised]. */
+    public static long[][] finStats;
+
+    private static int paperV3(Ctx c, Zone z) {
+        Random r = c.r;
+        int fin = z.fin = finish(c, z);
+        if (finStats != null) finStats[fin][z.rise < 0 ? 1 : z.rise > 0 ? 2 : 0] += (long) (z.x1 - z.x0 + 1) * (z.z1 - z.z0 + 1);
+        return switch (fin) {
+            case 1 -> 11;                                                            // leaf
+            case 2 -> 10;                                                            // diamond
+            case 3 -> r.nextInt(3) == 0 ? 5 : 12;                                    // gilt (or the old damask)
+            case 4 -> 13;                                                            // silver
+            case 5 -> 2;                                                             // floral, on red carpet
+            default -> (z.rise < 0 && r.nextInt(3) == 0) || r.nextDouble() < L0Config.get().wornClassic ? 9 : paper(r, z.kind);
+        };
+    }
+
     public static void fill(Ctx c, Zone z) {
         Random r = c.r;
-        z.paper = paper(r, z.kind);
+        z.paper = c.L.v3 && z.kind != Kind.FURNISHED ? paperV3(c, z) : paper(r, z.kind);
         for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = z.paper;
         switch (z.kind) {
             case OFFICE -> office(c, z);
             case OPEN -> open(c, z);
             case CORRIDORS -> corridors(c, z);
+            case FURNISHED -> L0Home.fill(c, z);
             default -> unusual(c, z);
+        }
+        if (c.L.v3 && (z.kind != Kind.FURNISHED || z.fin > 0)) {                    // the finish's floor [DEFAULT]: red carpet, wood (manor), pale carpet (pale halls), mustard carpet (waiting rooms)
+            int style = switch (z.fin) { case 1, 3 -> 2; case 2 -> 3; case 4 -> 1; case 0 -> c.r.nextInt(4) == 0 ? 1 : 0; default -> 0; };    // [DEFAULT]: round downlights in pale and manor rooms, slits in the arcade, four-tube panels in waiting rooms (and a quarter of the classic)
+            if (style != 0) for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q)) c.L.lightStyle[x][q] = (byte) style;
+            if (z.want >= 4)                                                         // now and then a bare tube hanging crooked [DEFAULT: about 1 column in 400 that has no lamp]
+                for (int x = z.x0 + 2; x <= z.x1 - 2; x++) for (int q = z.z0 + 2; q <= z.z1 - 2; q++)
+                    if (c.mine(z, x, q) && c.L.light[x][q] == 0 && c.r.nextInt(400) == 0) c.L.hang[x][q] = true;
+            int mat = switch (z.fin) { case 5 -> 4; case 3 -> 5; case 4 -> 6; case 1 -> 7; default -> 0; };
+            if (mat != 0) for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q) && c.L.floorMat[x][q] == 0) c.L.floorMat[x][q] = mat;
         }
     }
 
     // ------------------------------------------------------------------ offices
 
     private static void office(Ctx c, Zone z) {
-        int h = c.r.nextInt(6) == 0 ? 3 : 4;
+        int h = c.h(z, c.r.nextInt(6) == 0 ? 3 : 4);
         z.height = h;
         List<int[]> rooms = new ArrayList<>();
         rooms(c, z.x0, z.z0, z.x1, z.z1, 6 + c.r.nextInt(5), 14 + c.r.nextInt(14), rooms, 0);
@@ -88,7 +131,7 @@ public final class L0Modules {
     }
 
     /** Splits a rectangle into rooms between minS and maxS across (sharing their walls). */
-    private static void rooms(Ctx c, int x0, int z0, int x1, int z1, int minS, int maxS, List<int[]> out, int depth) {
+    static void rooms(Ctx c, int x0, int z0, int x1, int z1, int minS, int maxS, List<int[]> out, int depth) {
         int w = x1 - x0, d = z1 - z0;
         if ((w <= maxS && d <= maxS && (depth > 0 && c.r.nextInt(3) != 0 || w <= minS * 2 || d <= minS * 2)) || depth > 12) {
             out.add(new int[]{x0, z0, x1, z1});
@@ -110,7 +153,7 @@ public final class L0Modules {
         }
     }
 
-    private static void roomDoor(Ctx c, Zone z, int[] a, int[] b, int h) {
+    static void roomDoor(Ctx c, Zone z, int[] a, int[] b, int h) {
         if (a[2] == b[0] && a[1] < b[3] && b[1] < a[3]) {
             int from = Math.max(a[1], b[1]) + 1, to = Math.min(a[3], b[3]) - 1;
             if (to - from < 1) return;
@@ -126,7 +169,7 @@ public final class L0Modules {
         }
     }
 
-    private static void lightGrid(Ctx c, Zone z, int x0, int z0, int x1, int z1, int sx, int sz, boolean dim) {
+    static void lightGrid(Ctx c, Zone z, int x0, int z0, int x1, int z1, int sx, int sz, boolean dim) {
         int ox = c.r.nextInt(sx), oz = c.r.nextInt(sz);
         for (int x = x0; x <= x1; x++)
             for (int q = z0; q <= z1; q++)
@@ -178,7 +221,7 @@ public final class L0Modules {
     // ------------------------------------------------------------------ large open rooms
 
     private static void open(Ctx c, Zone z) {
-        int h = 5 + c.r.nextInt(2);
+        int h = c.h(z, 5 + c.r.nextInt(2));
         z.height = h;
         for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
         for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if ((x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) && c.mine(z, x, q)) c.wall(x, q, h);
@@ -213,7 +256,7 @@ public final class L0Modules {
     private static void corridors(Ctx c, Zone z) {
         boolean pits = c.k == 0 && c.r.nextInt(7) == 0 && !c.L.noPits;                               // the pitfalls: wide, dim, holes in the floor
         z.variant = pits ? "pitfalls" : "corridors";
-        int h = pits ? 4 : 3 + c.r.nextInt(2);
+        int h = c.h(z, pits ? 4 : 3 + c.r.nextInt(2));
         z.height = h;
         for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q)) c.wall(x, q, h);
         // a few long halls each way, of different widths, broken here and there (dead ends, L's and T's)
@@ -259,9 +302,36 @@ public final class L0Modules {
 
     // ------------------------------------------------------------------ the unusual
 
+    /** Test hook: when >= 0, every unusual zone that can be that kind is (6 pit grid, 7 long hall). */
+    public static int forceUnusual = -1;
+
     private static void unusual(Ctx c, Zone z) {
         L0Config cfg = L0Config.get();
-        int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet});
+        boolean v3 = c.L.v3;
+        int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet,
+                v3 ? cfg.pitGrid : 0, v3 && Math.max(z.w(), z.d()) >= 50 ? cfg.longHall : 0,
+                v3 ? cfg.thresholds : 0, v3 ? cfg.deadLights : 0, v3 ? cfg.breakRoom : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.loneChair : 0,
+                v3 ? cfg.livingCorner : 0, v3 ? cfg.lowRooms : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.exhibit : 0, v3 && Math.min(z.w(), z.d()) >= 30 ? cfg.leaning : 0,
+                v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.chamfered : 0,
+                v3 && z.w() >= 24 && z.d() >= 16 ? cfg.overhang : 0,
+                v3 && z.w() >= 40 && z.d() >= 14 ? cfg.showroom : 0});
+        if (forceUnusual == 6 && v3 || forceUnusual == 7 && v3 && Math.max(z.w(), z.d()) >= 50 || forceUnusual >= 8 && v3) pick = forceUnusual;
+        switch (pick) {
+            case 6 -> { pitGrid(c, z); return; }
+            case 7 -> { longHall(c, z); return; }
+            case 8 -> { thresholds(c, z); return; }
+            case 9 -> { deadLights(c, z); return; }
+            case 10 -> { breakRoom(c, z); return; }
+            case 11 -> { loneChair(c, z); return; }
+            case 12 -> { livingCorner(c, z); return; }
+            case 13 -> { lowRooms(c, z); return; }
+            case 14 -> { exhibit(c, z); return; }
+            case 15 -> { leaning(c, z); return; }
+            case 16 -> { chamfered(c, z); return; }
+            case 17 -> { overhang(c, z); return; }
+            case 18 -> { showroom(c, z); return; }
+            default -> { }
+        }
         switch (pick) {
             case 0 -> storage(c, z);
             case 1 -> pile(c, z);
@@ -272,10 +342,306 @@ public final class L0Modules {
         }
     }
 
+    // ------------------------------------------------------------------ Beta 1.2 unique areas (V3 only; each is a variant of an unusual zone)
+
+    private static void home(Ctx c, Zone z, int x, int q, int idx, net.minecraft.core.Direction f) {
+        if (c.mine(z, x, q) && c.L.airTop[x][q] >= 3 && !c.L.pit[x][q]) c.L.extras.add(new int[]{x, 1, q, net.lal.backrooms.BackroomsGenerator.K_HOME, f.ordinal(), idx, 0});
+    }
+
+    private static void repaper(Ctx c, Zone z, int paper, int fin) {
+        z.paper = paper;
+        z.fin = fin;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = paper;
+    }
+
+    /** Fills the zone with walls, then opens 4-wide corridors on a pitch (or whatever the lambda says), so the callers only carve. */
+    private static void solid(Ctx c, Zone z, int h) {
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q)) c.wall(x, q, h);
+    }
+
+    /** The Thresholds (ref 39): a grid of halls made of thick doorframes, damask, a light every few gaps. */
+    private static void thresholds(Ctx c, Zone z) {
+        z.variant = "thresholds";
+        int h = c.h(z, 4);
+        z.height = h;
+        repaper(c, z, 5, 3);
+        solid(c, z, h);
+        for (int x = z.x0 + 1; x < z.x1; x++)
+            for (int q = z.z0 + 1; q < z.z1; q++) {
+                if (!c.mine(z, x, q)) continue;
+                int ax = Math.floorMod(x - z.x0, 7), aq = Math.floorMod(q - z.z0, 7);
+                boolean cx = ax >= 1 && ax <= 4, cq = aq >= 1 && aq <= 4;                    // inside a hall running north-south (cx) or east-west (cq)
+                if (!cx && !cq) continue;
+                c.open(x, q, h);
+                if (cx && cq) continue;                                                      // a crossing: clear
+                int along = cx ? aq : ax, side = cx ? ax : aq;                               // the frame cells are every third gap: the outer two of the four are the posts, the lintel drops to 3
+                int pos = cx ? q - z.z0 : x - z.x0;
+                if (pos % 3 == 0) {
+                    if (side == 1 || side == 4) c.wall(x, q, h);
+                    else c.door(x, q, 3);
+                } else if (pos % 6 == 1 && (side == 2) && h >= 4) c.light(x, q, 1);
+            }
+    }
+
+    /** The Dead Lights (ref 42): rooms where nearly every light is out: one lit panel per room, dark doorways. */
+    private static void deadLights(Ctx c, Zone z) {
+        z.variant = "dead_lights";
+        int h = c.h(z, 4);
+        z.height = h;
+        List<int[]> rooms = new ArrayList<>();
+        rooms(c, z.x0, z.z0, z.x1, z.z1, 6, 11, rooms, 0);
+        for (int[] rm : rooms) {
+            for (int x = rm[0] + 1; x < rm[2]; x++) for (int q = rm[1] + 1; q < rm[3]; q++) if (c.mine(z, x, q)) c.open(x, q, h);
+            for (int x = rm[0]; x <= rm[2]; x++) for (int q = rm[1]; q <= rm[3]; q++) if ((x == rm[0] || x == rm[2] || q == rm[1] || q == rm[3]) && c.mine(z, x, q)) c.wall(x, q, h);
+            int lx = (rm[0] + rm[2]) / 2, lq = (rm[1] + rm[3]) / 2;
+            if (c.mine(z, lx, lq)) c.light(lx, lq, 1);
+        }
+        for (int[] a : rooms) for (int[] b : rooms) if (a != b) roomDoor(c, z, a, b, h);
+    }
+
+    /** The Break Room (ref 38): small plain rooms, white walls, a polished floor, tube lights, a round table with rattan (here: bentwood) chairs. */
+    private static void breakRoom(Ctx c, Zone z) {
+        z.variant = "break_room";
+        int h = c.h(z, 4);
+        z.height = h;
+        repaper(c, z, 13, 4);
+        List<int[]> rooms = new ArrayList<>();
+        rooms(c, z.x0, z.z0, z.x1, z.z1, 7, 10, rooms, 0);
+        for (int[] rm : rooms) {
+            for (int x = rm[0] + 1; x < rm[2]; x++) for (int q = rm[1] + 1; q < rm[3]; q++) if (c.mine(z, x, q)) { c.open(x, q, h); c.L.floorMat[x][q] = 5; }
+            for (int x = rm[0]; x <= rm[2]; x++) for (int q = rm[1]; q <= rm[3]; q++) if ((x == rm[0] || x == rm[2] || q == rm[1] || q == rm[3]) && c.mine(z, x, q)) c.wall(x, q, h);
+            lightGrid(c, z, rm[0] + 1, rm[1] + 1, rm[2] - 1, rm[3] - 1, 4, 5, false);
+            int mx = (rm[0] + rm[2]) / 2, mq = (rm[1] + rm[3]) / 2;
+            home(c, z, mx, mq, HomeBlocks.I_OCTAGON, net.minecraft.core.Direction.NORTH);
+            home(c, z, mx, mq - 1, HomeBlocks.I_BENTWOOD, net.minecraft.core.Direction.SOUTH);
+            home(c, z, mx, mq + 1, HomeBlocks.I_BENTWOOD, net.minecraft.core.Direction.NORTH);
+            home(c, z, mx - 1, mq, HomeBlocks.I_BENTWOOD, net.minecraft.core.Direction.EAST);
+            home(c, z, mx + 1, mq, HomeBlocks.I_BENTWOOD, net.minecraft.core.Direction.WEST);
+        }
+        for (int[] a : rooms) for (int[] b : rooms) if (a != b) roomDoor(c, z, a, b, h);
+    }
+
+    /** The Lone Chair (ref 51): a long plain tan corridor with one dark chair against the wall halfway along. */
+    private static void loneChair(Ctx c, Zone z) {
+        z.variant = "lone_chair";
+        int h = c.h(z, 4);
+        z.height = h;
+        z.paper = 0;
+        boolean alongX = z.w() >= z.d();
+        int mid = alongX ? (z.z0 + z.z1) / 2 : (z.x0 + z.x1) / 2;
+        solid(c, z, h);
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) {
+            if (!c.mine(z, x, q)) continue;
+            int across = alongX ? q : x;
+            if (Math.abs(across - mid) <= 1) c.open(x, q, h);
+        }
+        int len = alongX ? z.w() : z.d();
+        for (int s = 4; s < len - 3; s += 6) {
+            int x = alongX ? z.x0 + s : mid, q = alongX ? mid : z.z0 + s;
+            if (c.mine(z, x, q)) c.light(x, q, 1);
+        }
+        int s = len / 2;
+        int x = alongX ? z.x0 + s : mid - 1, q = alongX ? mid - 1 : z.z0 + s;
+        home(c, z, x, q, HomeBlocks.I_BENTWOOD, alongX ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.EAST);
+    }
+
+    /** The Living Corner (ref 49): an open room with a living room set up in it; the odd thing from outside is a bench here (no sign model yet). */
+    private static void livingCorner(Ctx c, Zone z) {
+        z.variant = "living_corner";
+        open(c, z);
+        int cx = (z.x0 + z.x1) / 2, cq = (z.z0 + z.z1) / 2;
+        for (int t = 0; t < 40; t++) {
+            int x = cx + c.r.nextInt(9) - 4, q = cq + c.r.nextInt(9) - 4;
+            boolean ok = true;
+            for (int dx = -1; dx <= 3 && ok; dx++) for (int dq = -3; dq <= 1 && ok; dq++) ok = c.mine(z, x + dx, q + dq) && c.L.airTop[x + dx][q + dq] >= 4 && !c.L.pit[x + dx][q + dq];
+            if (!ok) continue;
+            home(c, z, x, q, HomeBlocks.I_SOFA, net.minecraft.core.Direction.NORTH);
+            home(c, z, x + 1, q, HomeBlocks.I_SOFA, net.minecraft.core.Direction.NORTH);
+            home(c, z, x + 2, q, HomeBlocks.I_COFFEE, net.minecraft.core.Direction.NORTH);
+            home(c, z, x + 1, q - 2, HomeBlocks.I_BENTWOOD, net.minecraft.core.Direction.SOUTH);
+            home(c, z, x - 1, q - 2, HomeBlocks.I_BENCH, net.minecraft.core.Direction.SOUTH);
+            return;
+        }
+    }
+
+    /** The Low Rooms (ref 47), part: low 3-block rooms with a wall ledge of boxes and a dehumidifier stand-in; not yet sunken or navy. */
+    private static void lowRooms(Ctx c, Zone z) {
+        z.variant = "low_rooms";
+        int h = 3;
+        z.height = h;
+        List<int[]> rooms = new ArrayList<>();
+        rooms(c, z.x0, z.z0, z.x1, z.z1, 6, 9, rooms, 0);
+        for (int[] rm : rooms) {
+            for (int x = rm[0] + 1; x < rm[2]; x++) for (int q = rm[1] + 1; q < rm[3]; q++) if (c.mine(z, x, q)) { c.open(x, q, h); c.L.floorMat[x][q] = 3; }
+            for (int x = rm[0]; x <= rm[2]; x++) for (int q = rm[1]; q <= rm[3]; q++) if ((x == rm[0] || x == rm[2] || q == rm[1] || q == rm[3]) && c.mine(z, x, q)) c.wall(x, q, h);
+            int lx = (rm[0] + rm[2]) / 2, lq = (rm[1] + rm[3]) / 2;
+            if (c.mine(z, lx, lq)) c.light(lx, lq, 1);
+            home(c, z, lx, lq + 1, HomeBlocks.I_WASHER, net.minecraft.core.Direction.NORTH);
+        }
+        for (int[] a : rooms) for (int[] b : rooms) if (a != b) roomDoor(c, z, a, b, h);
+    }
+
+    /** The Exhibit Corridor (ref 53), part: a long corridor with floor-level alcoves down one wall, each a little scene (a chair, a water cooler, a basket); straight and without the fan or the other-level scenes. */
+    private static void exhibit(Ctx c, Zone z) {
+        z.variant = "exhibit_corridor";
+        int h = c.h(z, 4);
+        z.height = h;
+        boolean alongX = z.w() >= z.d();
+        int mid = alongX ? (z.z0 + z.z1) / 2 : (z.x0 + z.x1) / 2;
+        solid(c, z, h);
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) {
+            if (!c.mine(z, x, q)) continue;
+            int across = alongX ? q : x;
+            if (Math.abs(across - mid) <= 1) c.open(x, q, h);
+        }
+        int len = alongX ? z.w() : z.d();
+        int[] scenes = {HomeBlocks.I_BENTWOOD, HomeBlocks.I_COOLER, HomeBlocks.I_BASKET, HomeBlocks.I_STOOL};
+        for (int s = 4, n = 0; s < len - 3; s += 6, n++) {
+            int x = alongX ? z.x0 + s : mid + 2, q = alongX ? mid + 2 : z.z0 + s;               // the alcove, one cell into the wall
+            if (!c.mine(z, x, q)) continue;
+            c.open(x, q, 3);
+            c.L.floorMat[x][q] = 0;
+            home(c, z, x, q, scenes[c.r.nextInt(scenes.length)], alongX ? net.minecraft.core.Direction.NORTH : net.minecraft.core.Direction.WEST);
+            int lx = alongX ? x : mid, lq = alongX ? mid : q;
+            if (n % 2 == 0 && c.mine(z, lx, lq)) c.light(lx, lq, 1);
+        }
+    }
+
+    /** The Leaning Pillars (ref 41): a big open hall on a grid of wallpapered pillars that lean a little more the further in you go (visual only; the collision is straight). */
+    private static void leaning(Ctx c, Zone z) {
+        z.variant = "leaning_pillars";
+        int h = Math.max(5, c.h(z, 6));
+        z.height = h;
+        int paper = c.r.nextBoolean() ? 0 : 11;
+        z.paper = paper;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = paper;
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if ((x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) && c.mine(z, x, q)) c.wall(x, q, h);
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 5, 5, false);
+        int maxD = Math.max(1, Math.min(z.w(), z.d()) / 2);
+        for (int x = z.x0 + 5; x < z.x1 - 3; x += 6)
+            for (int q = z.z0 + 5; q < z.z1 - 3; q += 6) {
+                if (!c.mine(z, x, q) || c.L.airTop[x][q] < h) continue;
+                double depth = Math.min(Math.min(x - z.x0, z.x1 - x), Math.min(q - z.z0, z.z1 - q)) / (double) maxD;       // 0 at the walls, 1 in the middle
+                double ang = c.r.nextDouble() * Math.PI * 2, mag = 0.15 + 0.85 * depth;                                        // px of lean per block of height
+                c.wall(x, q, h);                                                                                              // (blocks the cell for the walk; the extras below overwrite it)
+                for (int y = 1; y <= h; y++) {
+                    int dx = (int) Math.max(-4, Math.min(4, Math.round(Math.cos(ang) * mag * y * 0.8))), dz = (int) Math.max(-4, Math.min(4, Math.round(Math.sin(ang) * mag * y * 0.8)));
+                    c.L.extras.add(new int[]{x, y, q, K_BLOCK, 2, B_LEAN, (paper == 0 ? 0 : 1) * 81 + (dx + 4) * 9 + (dz + 4)});
+                }
+            }
+    }
+
+    /**
+     * The Chamfered Passages (ref 44): pale striped wallpaper, a 2-wide passage that bends a block at a time, with a
+     * frame every few blocks whose top corners are cut at 45 degrees (the octagonal opening). [DEFAULT: simplified, no curved walls.]
+     */
+    private static void chamfered(Ctx c, Zone z) {
+        z.variant = "chamfered_passages";
+        int h = Math.max(5, c.h(z, 5));
+        z.height = h;
+        z.paper = 7;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = 7;
+        boolean alongX = z.w() >= z.d();
+        int len = alongX ? z.w() : z.d(), lo = alongX ? z.z0 : z.x0, hi = alongX ? z.z1 : z.x1;
+        int[] cen = new int[len + 1];
+        int cur = (lo + hi) / 2;
+        for (int s = 0; s <= len; s++) {
+            if (s % 9 == 8 && c.r.nextBoolean()) cur = Math.max(lo + 2, Math.min(hi - 3, cur + (c.r.nextBoolean() ? 1 : -1)));
+            cen[s] = cur;
+        }
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) {
+            if (!c.mine(z, x, q)) continue;
+            int s = alongX ? x - z.x0 : q - z.z0, across = alongX ? q : x;
+            int pv = cen[s - (s > 0 ? 1 : 0)];
+            boolean inside = s > 0 && s < len && (across == cen[s] || across == cen[s] + 1 || across == pv || across == pv + 1);
+            if (inside) { c.open(x, q, h); if (s % 7 == 3) c.light(x, q, 1); } else c.wall(x, q, h);
+        }
+        for (int s = 4; s < len - 3; s += 5) {                               // a frame: wall above, chamfered corners either side
+            if (cen[s - 1] != cen[s] || cen[s + 1] != cen[s]) continue;
+            for (int k = 0; k < 2; k++) {
+                int x = alongX ? z.x0 + s : cen[s] + k, q = alongX ? cen[s] + k : z.z0 + s;
+                if (!c.mine(z, x, q) || c.L.airTop[x][q] < 5) continue;
+                c.extra(x, 5, q, K_WALL, 0);
+                Direction toward = alongX ? (k == 0 ? Direction.SOUTH : Direction.NORTH) : (k == 0 ? Direction.EAST : Direction.WEST);
+                c.L.arches.add(new int[]{x, 4, q, ArchBlock.Shape.CHAMFER.ordinal(), toward.ordinal()});
+            }
+        }
+    }
+
+    /**
+     * The Overhang (ref 40): a tall room; a wide carpeted stair climbs along one wall to an upper level that juts out over the room
+     * as a slab with nothing under it but a low dark gap. [DEFAULT: three steps up, a 2-high gap, no lights under the slab.]
+     */
+    private static void overhang(Ctx c, Zone z) {
+        z.variant = "overhang";
+        int h = 9;
+        z.height = h;
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if ((x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) && c.mine(z, x, q)) c.wall(x, q, h);
+        int px0 = z.x0 + 5, px1 = z.x1 - 1, pz0 = z.z0 + 1, pz1 = Math.min(z.z1 - 3, z.z0 + 10);
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 5, 5, false);
+        for (int x = px0; x <= px1; x++) for (int q = pz0; q <= pz1; q++) {
+            if (!c.mine(z, x, q) || c.L.airTop[x][q] < h) continue;
+            c.L.light[x][q] = 0;                                                   // dark underneath
+            c.extra(x, 3, q, K_WALL, 0);                                            // the slab, held up by nothing
+        }
+        for (int i = 0; i < 3; i++) for (int q = pz0; q <= pz0 + 3; q++) {          // the stair, four wide, up toward +x
+            int x = z.x0 + 1 + i;
+            if (!c.mine(z, x, q) || c.L.airTop[x][q] < h) continue;
+            c.L.light[x][q] = 0;
+            for (int y = 1; y <= i; y++) c.L.extras.add(new int[]{x, y, q, K_CARPET, 0});
+            c.L.extras.add(new int[]{x, i + 1, q, K_STAIRS, Direction.EAST.ordinal()});
+        }
+        for (int q = pz0; q <= pz0 + 3; q++) c.extra(z.x0 + 4, 3, q, K_WALL, 0);    // (the slab's first column, over the foot of the gap)
+        if (c.r.nextBoolean()) {                                                    // something in the dark, at the back
+            int x = px0 + 2 + c.r.nextInt(Math.max(1, px1 - px0 - 4)), q = pz1 - 1;
+            if (c.mine(z, x, q)) c.extra(x, 1, q, K_BOX, Direction.SOUTH.ordinal());
+        }
+    }
+
+    /**
+     * The Showroom (ref 37), adapted: a quiet bright hall of bays, each its own carpet and wallpaper (and its own pillar), a sample of the
+     * finishes. [DEFAULT: built as an ordinary unusual zone, since V3 has no upper floors; no gabled roof, no fans, no glass-block platform,
+     * no blinded window, no Water Damage bay yet.]
+     */
+    private static void showroom(Ctx c, Zone z) {
+        z.variant = "showroom";
+        int h = 5;
+        z.height = h;
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if ((x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) && c.mine(z, x, q)) c.wall(x, q, h);
+        boolean alongX = z.w() >= z.d();
+        int[][] samples = {{0, 0}, {7, 7}, {12, 5}, {13, 6}, {5, 4}, {11, 0}, {6, 7}, {9, 4}};      // paper, floor
+        int len = alongX ? z.w() : z.d(), bay = 8, n = Math.max(1, len / bay);
+        for (int b = 0; b < n; b++) {
+            int[] sm = samples[b % samples.length];
+            int s0 = b * bay, s1 = b == n - 1 ? len : s0 + bay;
+            for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) {
+                int s = alongX ? x - z.x0 : q - z.z0;
+                if (s < s0 || s > s1 || (s == s1 && b < n - 1)) continue;
+                c.L.paper[x][q] = sm[0];
+                if (c.mine(z, x, q) && c.L.airTop[x][q] > 0) c.L.floorMat[x][q] = sm[1];
+            }
+            int mx = alongX ? z.x0 + (s0 + s1) / 2 : (z.x0 + z.x1) / 2, mq = alongX ? (z.z0 + z.z1) / 2 : z.z0 + (s0 + s1) / 2;
+            if (c.mine(z, mx, mq)) { c.wall(mx, mq, h); c.L.paper[mx][mq] = b % 3 == 1 ? 7 : sm[0]; }     // its pillar (every third a striped one)
+            if (b > 0) {                                                                                      // a partition on the bay line, four-wide gap
+                int gap = (alongX ? z.z0 : z.x0) + 2 + c.r.nextInt(Math.max(1, (alongX ? z.d() : z.w()) - 7));
+                for (int a = alongX ? z.z0 + 1 : z.x0 + 1; a < (alongX ? z.z1 : z.x1); a++) {
+                    if (a >= gap && a < gap + 4) continue;
+                    int x = alongX ? z.x0 + s0 : a, q = alongX ? a : z.z0 + s0;
+                    if (c.mine(z, x, q)) c.wall(x, q, h);
+                }
+            }
+        }
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 4, 4, false);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) if (c.mine(z, x, q) && c.L.light[x][q] != 0) c.L.lightStyle[x][q] = 2;
+    }
+
     /** Storage and maintenance: small concrete rooms, shelving, boxes, dim and flickering. */
     private static void storage(Ctx c, Zone z) {
         z.variant = "storage";
-        int h = 4;
+        int h = c.h(z, 4);
         z.height = h;
         List<int[]> rooms = new ArrayList<>();
         rooms(c, z.x0, z.z0, z.x1, z.z1, 5, 10, rooms, 0);
@@ -322,10 +688,58 @@ public final class L0Modules {
 
     }
 
+    /** Beta 1.2 pit grid: an even grid of square holes (2 x 2) in an open hall, every 6 blocks, dropping to what's below. */
+    private static void pitGrid(Ctx c, Zone z) {
+        z.variant = "pit_grid";
+        open(c, z);
+        int step = 6, ox = z.x0 + 4 + c.r.nextInt(2), oz = z.z0 + 4 + c.r.nextInt(2);
+        for (int x = ox; x < z.x1 - 4; x += step)
+            for (int q = oz; q < z.z1 - 4; q += step)
+                for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++)
+                    if (c.mine(z, x + i, q + j) && c.L.airTop[x + i][q + j] >= 2) c.L.pit[x + i][q + j] = !c.L.noPits;
+        // in some pit grids one hole is different: darker, with no bottom you can see; it drops you into the Abandoned Studio
+        if (deepPitForce || c.r.nextDouble() < DEEP_PIT_CHANCE) {
+            java.util.List<int[]> whole = new java.util.ArrayList<>();
+            for (int x = ox; x < z.x1 - 4; x += step)
+                for (int q = oz; q < z.z1 - 4; q += step)
+                    if (c.L.pit[x][q] && c.L.pit[x + 1][q] && c.L.pit[x][q + 1] && c.L.pit[x + 1][q + 1]) whole.add(new int[]{x, q});
+            if (!whole.isEmpty()) c.L.deepPit = whole.get(c.r.nextInt(whole.size()));
+        }
+    }
+
+    /** Chance that a pit grid has the bottomless hole [DEFAULT, not set by the brief: 1 in 3]. */
+    public static final double DEEP_PIT_CHANCE = 1.0 / 3;
+    /** Test hook: every pit grid has one. */
+    public static volatile boolean deepPitForce;
+
+    /** Beta 1.2 long hall: a dead straight corridor 3 wide down the zone's long side (as long as the zone allows: [DEFAULT] up to its length, not the 180 the brief asks), tubes hanging crooked, more crooked further in. */
+    private static void longHall(Ctx c, Zone z) {
+        z.variant = "long_hall";
+        int h = c.h(z, 4);
+        z.height = h;
+        boolean alongX = z.w() >= z.d();
+        int mid = alongX ? (z.z0 + z.z1) / 2 : (z.x0 + z.x1) / 2;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) {
+            if (!c.mine(z, x, q)) continue;
+            int across = alongX ? q : x;
+            if (Math.abs(across - mid) <= 1 && x > z.x0 && x < z.x1 && q > z.z0 && q < z.z1) c.open(x, q, h);
+            else c.wall(x, q, h);
+        }
+        int len = alongX ? z.w() : z.d();
+        for (int s = 3; s < len - 2; s += 4) {
+            int x = alongX ? z.x0 + s : mid, q = alongX ? mid : z.z0 + s;
+            if (!c.mine(z, x, q) || c.L.airTop[x][q] < 4) continue;
+            double depth = s / (double) len, t = Math.min(depth, 1 - depth) * 2;          // 0 at an end, 1 in the middle
+            int tilt = t < 0.2 ? 0 : c.r.nextDouble() < t ? 3 + c.r.nextInt(2) : 1 + c.r.nextInt(2);
+            c.L.hang[x][q] = true;
+            c.L.hangTilt[x][q] = (byte) (tilt + 1);
+        }
+    }
+
     /** A long room with a wall of arched windows down one side, onto the room beside it. */
     private static void colonnade(Ctx c, Zone z) {
         z.variant = "colonnade";
-        int h = 5;
+        int h = c.h(z, 5);
         z.height = h;
         boolean alongX = z.w() >= z.d();
         int mid = alongX ? (z.z0 + z.z1) / 2 : (z.x0 + z.x1) / 2;
@@ -567,5 +981,5 @@ public final class L0Modules {
     }
 
     /** Blocks the modules put in by index (K_BLOCK extras): a stop sign, a garage door, a picket fence, the lab terminal. */
-    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5;
+    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5, B_LEAN = 6;
 }

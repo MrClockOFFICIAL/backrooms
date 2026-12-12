@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/home_tyre"
+  },
+  "facing=east": {
+   "model": "backrooms:block/home_tyre",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/home_tyre",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/home_tyre",
+   "y": 270
+  }
+ }
+}

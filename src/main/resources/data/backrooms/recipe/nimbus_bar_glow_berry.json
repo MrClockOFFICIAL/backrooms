@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:510_battery",
+  "backrooms:distillate",
+  "backrooms:distillate",
+  "minecraft:glow_berries"
+ ],
+ "result": {
+  "id": "backrooms:nimbus_bar_glow_berry",
+  "count": 1
+ }
+}

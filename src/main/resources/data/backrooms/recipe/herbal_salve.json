@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:hemp",
+  "backrooms:hemp",
+  "minecraft:honey_bottle"
+ ],
+ "result": {
+  "id": "backrooms:herbal_salve",
+  "count": 1
+ }
+}

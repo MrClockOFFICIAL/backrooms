@@ -46,10 +46,10 @@ public final class Sanity {
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "sanity"),
             b -> b.persistent(Codec.FLOAT).initializer(() -> MAX).syncWith(ByteBufCodecs.FLOAT, AttachmentSyncPredicate.targetOnly()));
 
-    public enum Place { NONE, LEVEL0, BASEMENT, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, COLLECTIVE }
+    public enum Place { NONE, LEVEL0, BASEMENT, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, COLLECTIVE, WATER_DAMAGE, STUDIO, RED_STREET }
 
     /** Sanity lost per second in each place (before the dark, threats and sickness). */
-    public static final float[] DRAIN = {0, 0.09f, 0.16f, 0.05f, 0.12f, 0.45f, 0.2f, 0.1f, 0.06f};
+    public static final float[] DRAIN = {0, 0.09f, 0.16f, 0.05f, 0.12f, 0.45f, 0.2f, 0.1f, 0.06f, 0.13f, 0.05f, 0.3f};
     public static final float REGEN = 0.5f, DARK = 0.12f, MOMO = 0.5f, MOMO_HUNTING = 1.2f, BACTERIA = 0.6f, LIFEFORM = 0.5f, GHOST = 0.3f, SICK = 0.12f;
     /** How much a bottle of Almond Water gives back. */
     public static final float ALMOND_WATER = 35;
@@ -79,6 +79,8 @@ public final class Sanity {
     public static Place place(net.minecraft.world.level.Level level, Player p) {
         BlockPos at = p.blockPosition();
         if (level.dimension() == net.lal.backrooms.collective.Collective.KEY) return Place.COLLECTIVE;
+        if (level.dimension() == net.lal.backrooms.studio.Studio.KEY) return at.getX() > net.lal.backrooms.studio.Studio.STREET_X - 100 ? Place.RED_STREET : Place.STUDIO;       // slowly in the studios, fast on the Red Street
+        if (waterDamageStage(level, at) > 0) return Place.WATER_DAMAGE;
         for (int dy = 0; dy <= 3; dy++) {
             BlockState s = level.getBlockState(at.below(dy));
             if (s.is(BackroomsMod.LEVEL0_CARPET) || s.is(BackroomsMod.LEVEL0_CARPET_SLAB) || s.is(BackroomsMod.LEVEL0_CARPET_STAIRS)) return Place.LEVEL0;
@@ -101,10 +103,33 @@ public final class Sanity {
         return Place.NONE;
     }
 
+    /**
+     * Whether (and how rotten) this is Level 0.11 "Water Damage": 0 if not, else 1 to 4 from the worst of its own blocks within three
+     * columns, so it needs no memory of the floor. [DEFAULT: the stage is read from the blocks, the same way the generator laid them.]
+     */
+    public static int waterDamageStage(net.minecraft.world.level.Level level, BlockPos at) {
+        int stage = 0;
+        for (BlockPos q : BlockPos.betweenClosed(at.offset(-3, -1, -3), at.offset(3, 3, 3))) {
+            var b = level.getBlockState(q).getBlock();
+            if (!net.lal.backrooms.level0.WaterBlocks.is(b)) continue;
+            int st = b == net.lal.backrooms.level0.WaterBlocks.FLOOR_WET || b == net.lal.backrooms.level0.WaterBlocks.FILM || b == net.lal.backrooms.level0.WaterBlocks.CONCRETE_STAINED ? 4
+                    : b == net.lal.backrooms.level0.WaterBlocks.MOULD_PLASTER || b == net.lal.backrooms.level0.WaterBlocks.MOULD_DOTS || b == net.lal.backrooms.level0.WaterBlocks.WAINSCOT
+                    || b == net.lal.backrooms.level0.WaterBlocks.FLOOR_MOSSY || b == net.lal.backrooms.level0.WaterBlocks.CEILING_POPCORN || b == net.lal.backrooms.level0.WaterBlocks.CEILING_JOISTS ? 3
+                    : b == net.lal.backrooms.level0.WaterBlocks.PEELING || b == net.lal.backrooms.level0.WaterBlocks.FLOOR_CONCRETE ? 2 : 1;
+            stage = Math.max(stage, st);
+            if (stage == 4) break;
+        }
+        return stage;
+    }
+
+    /** The shown-once title card of Level 0.11. */
+    private static final java.util.Set<UUID> titled = new java.util.HashSet<>();
+
     /** Sanity change per second for this player right now (negative: losing it). */
     public static float rate(ServerLevel level, ServerPlayer p, Place place) {
         if (place == Place.NONE) return REGEN;
         float d = DRAIN[place.ordinal()];
+        if (place == Place.WATER_DAMAGE) d += new float[]{0, 0, 0.02f, 0.07f, 0.12f}[waterDamageStage(level, p.blockPosition())];     // [DEFAULT] more the further in
         if (level.getMaxLocalRawBrightness(p.blockPosition()) <= 4) d += DARK;
         AABB near = p.getBoundingBox().inflate(32);
         for (var e : level.getEntitiesOfClass(net.lal.backrooms.momo.MomoEntity.class, near, x -> x.isAlive()))
@@ -127,7 +152,13 @@ public final class Sanity {
             if (p.isCreative() || p.isSpectator() || !p.isAlive()) continue;
             ServerLevel level = p.level();
             float before = get(p);
-            float now = Mth.clamp(before + rate(level, p, place(level, p)), 0, MAX);
+            Place here = place(level, p);
+            if (here == Place.WATER_DAMAGE && titled.add(p.getUUID())) {                 // Level 0.11's title card, the first time (this run)
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(20, 70, 30));
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("Water Damage")));
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("Level 0.11")));
+            }
+            float now = Mth.clamp(before + rate(level, p, here), 0, MAX);
             if (now != before) set(p, now);
             effects(level, p, now);
         }

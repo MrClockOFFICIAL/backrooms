@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "BB"
+ ],
+ "key": {
+  "B": "minecraft:bookshelf"
+ },
+ "result": {
+  "id": "backrooms:home_bookshelf",
+  "count": 2
+ }
+}

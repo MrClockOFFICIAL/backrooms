@@ -274,7 +274,9 @@ public final class Rifts {
         if (!tiles.has(tx, tz))
             BackroomsGenerator.generate(L0, new BlockPos(tx * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2, 65, tz * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2), r, false);
         Integer floor = tiles.floorY(tx, tz);
-        if (floor != null && tiles.isV2(tx, tz)) {                             // the new Level 0: the floor that matches how high you were
+        if (floor != null && tiles.isV3(tx, tz)) {                             // Beta 1.2: one main floor
+            if (!tiles.hasFloor(tx, tz, floor)) BackroomsGenerator.generateFloor(L0, tx, tz, 0, floor, null, r);
+        } else if (floor != null && tiles.isV2(tx, tz)) {                      // the Beta 1.0 tower: the floor that matches how high you were
             floor += k * net.lal.backrooms.level0.L0Config.PITCH;
             if (!tiles.hasFloor(tx, tz, floor)) BackroomsGenerator.generateFloor(L0, tx, tz, k, tiles.floorY(tx, tz), null, r);
         }

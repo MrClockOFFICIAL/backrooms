@@ -30,6 +30,18 @@
   "facing=north,paper=9": {
    "model": "backrooms:block/crawl_hole_9"
   },
+  "facing=north,paper=10": {
+   "model": "backrooms:block/crawl_hole_10"
+  },
+  "facing=north,paper=11": {
+   "model": "backrooms:block/crawl_hole_11"
+  },
+  "facing=north,paper=12": {
+   "model": "backrooms:block/crawl_hole_12"
+  },
+  "facing=north,paper=13": {
+   "model": "backrooms:block/crawl_hole_13"
+  },
   "facing=east,paper=0": {
    "model": "backrooms:block/crawl_hole",
    "y": 90
@@ -68,6 +80,22 @@
   },
   "facing=east,paper=9": {
    "model": "backrooms:block/crawl_hole_9",
+   "y": 90
+  },
+  "facing=east,paper=10": {
+   "model": "backrooms:block/crawl_hole_10",
+   "y": 90
+  },
+  "facing=east,paper=11": {
+   "model": "backrooms:block/crawl_hole_11",
+   "y": 90
+  },
+  "facing=east,paper=12": {
+   "model": "backrooms:block/crawl_hole_12",
+   "y": 90
+  },
+  "facing=east,paper=13": {
+   "model": "backrooms:block/crawl_hole_13",
    "y": 90
   },
   "facing=south,paper=0": {
@@ -110,6 +138,22 @@
    "model": "backrooms:block/crawl_hole_9",
    "y": 180
   },
+  "facing=south,paper=10": {
+   "model": "backrooms:block/crawl_hole_10",
+   "y": 180
+  },
+  "facing=south,paper=11": {
+   "model": "backrooms:block/crawl_hole_11",
+   "y": 180
+  },
+  "facing=south,paper=12": {
+   "model": "backrooms:block/crawl_hole_12",
+   "y": 180
+  },
+  "facing=south,paper=13": {
+   "model": "backrooms:block/crawl_hole_13",
+   "y": 180
+  },
   "facing=west,paper=0": {
    "model": "backrooms:block/crawl_hole",
    "y": 270
@@ -148,6 +192,22 @@
   },
   "facing=west,paper=9": {
    "model": "backrooms:block/crawl_hole_9",
+   "y": 270
+  },
+  "facing=west,paper=10": {
+   "model": "backrooms:block/crawl_hole_10",
+   "y": 270
+  },
+  "facing=west,paper=11": {
+   "model": "backrooms:block/crawl_hole_11",
+   "y": 270
+  },
+  "facing=west,paper=12": {
+   "model": "backrooms:block/crawl_hole_12",
+   "y": 270
+  },
+  "facing=west,paper=13": {
+   "model": "backrooms:block/crawl_hole_13",
    "y": 270
   }
  }

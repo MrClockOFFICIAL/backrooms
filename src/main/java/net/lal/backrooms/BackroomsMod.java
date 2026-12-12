@@ -80,10 +80,16 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block WALLPAPER_PINSTRIPE = register("level0_wallpaper_pinstripe", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
     public static final Block WALLPAPER_TRELLIS = register("level0_wallpaper_trellis", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
     public static final Block WALLPAPER_STAINED = register("level0_wallpaper_stained", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    // Beta 1.2 finishes: Arcade (diamond), Pale halls (leaf), Manor (gilt), Waiting rooms (silver)
+    public static final Block WALLPAPER_DIAMOND = register("level0_wallpaper_diamond", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_LEAF = register("level0_wallpaper_leaf", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_GILT = register("level0_wallpaper_gilt", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
+    public static final Block WALLPAPER_SILVER = register("level0_wallpaper_silver", Block::new, indestructible(MapColor.SAND, SoundType.WOOL));
 
     /** Every wallpaper, the classic chevron first. */
     public static final List<Block> WALLPAPERS = List.of(LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL,
-            WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH, WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED);
+            WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH, WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED,
+            WALLPAPER_DIAMOND, WALLPAPER_LEAF, WALLPAPER_GILT, WALLPAPER_SILVER);
 
     /**
      * The same papers with a white baseboard along the bottom; the generator uses them for
@@ -213,6 +219,18 @@ public final class BackroomsMod implements ModInitializer {
 
     public static final Block LEVEL0_CARPET_SLAB = register("level0_carpet_slab", SlabBlock::new,
             indestructible(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
+
+    /** Beta 1.2 floors (a block and a slab each): wood planks (Manor), mustard carpet (Waiting rooms), pale carpet (Pale halls). */
+    public static final Block LEVEL0_FLOOR_WOOD = register("level0_floor_wood", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block LEVEL0_FLOOR_WOOD_SLAB = register("level0_floor_wood_slab", SlabBlock::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block LEVEL0_CARPET_MUSTARD = register("level0_carpet_mustard", Block::new, indestructible(MapColor.GOLD, SoundType.WOOL));
+    public static final Block LEVEL0_CARPET_MUSTARD_SLAB = register("level0_carpet_mustard_slab", SlabBlock::new, indestructible(MapColor.GOLD, SoundType.WOOL));
+    public static final Block LEVEL0_CARPET_PALE = register("level0_carpet_pale", Block::new, indestructible(MapColor.TERRACOTTA_WHITE, SoundType.WOOL));
+    public static final Block LEVEL0_CARPET_PALE_SLAB = register("level0_carpet_pale_slab", SlabBlock::new, indestructible(MapColor.TERRACOTTA_WHITE, SoundType.WOOL));
+
+    /** Beta 1.2: a bare tube hanging crooked on two chains in the top air cell under the ceiling. No collision; it gives light. */
+    public static final Block LEVEL0_HANGING_TUBE = register("level0_hanging_tube", HangingTubeBlock::new,
+            indestructible(MapColor.QUARTZ, SoundType.GLASS).noCollision().lightLevel(state -> 14).emissiveRendering(state -> true));
 
     /** Backrooms Level 0 Ceiling Tile: a mineral-fibre drop-ceiling tile in its T-bar grid. */
     public static final Block LEVEL0_CEILING_TILE = register("level0_ceiling_tile", Block::new,
@@ -439,12 +457,14 @@ public final class BackroomsMod implements ModInitializer {
             BIG_FORKLIFT, LEVEL0_CHAIR, LEVEL0_OFFICE_CHAIR, LEVEL0_FOLDING_TABLE, LEVEL0_OFFICE_DESK, LEVEL0_FILING_CABINET, LEVEL0_FLOOR_LAMP,
             LEVEL0_WALLPAPER, WALLPAPER_DOTS, WALLPAPER_FLORAL, WALLPAPER_FLORAL_STRIPE, WALLPAPER_GRASSCLOTH,
             WALLPAPER_DAMASK, WALLPAPER_ARGYLE, WALLPAPER_PINSTRIPE, WALLPAPER_TRELLIS, WALLPAPER_STAINED, LEVEL0_CARPET, LEVEL0_CARPET_STAIRS, LEVEL0_CARPET_SLAB,
+            WALLPAPER_DIAMOND, WALLPAPER_LEAF, WALLPAPER_GILT, WALLPAPER_SILVER,
+            LEVEL0_HANGING_TUBE, LEVEL0_FLOOR_WOOD, LEVEL0_FLOOR_WOOD_SLAB, LEVEL0_CARPET_MUSTARD, LEVEL0_CARPET_MUSTARD_SLAB, LEVEL0_CARPET_PALE, LEVEL0_CARPET_PALE_SLAB,
             BASEBOARDS.get(0), BASEBOARDS.get(1), BASEBOARDS.get(2), BASEBOARDS.get(3), BASEBOARDS.get(4), BASEBOARDS.get(5),
-            BASEBOARDS.get(6), BASEBOARDS.get(7), BASEBOARDS.get(8), BASEBOARDS.get(9),
+            BASEBOARDS.get(6), BASEBOARDS.get(7), BASEBOARDS.get(8), BASEBOARDS.get(9), BASEBOARDS.get(10), BASEBOARDS.get(11), BASEBOARDS.get(12), BASEBOARDS.get(13),
             CROWNS.get(0), CROWNS.get(1), CROWNS.get(2), CROWNS.get(3), CROWNS.get(4), CROWNS.get(5),
-            CROWNS.get(6), CROWNS.get(7), CROWNS.get(8), CROWNS.get(9),
+            CROWNS.get(6), CROWNS.get(7), CROWNS.get(8), CROWNS.get(9), CROWNS.get(10), CROWNS.get(11), CROWNS.get(12), CROWNS.get(13),
             DOOR_FRAMES.get(0), DOOR_FRAMES.get(1), DOOR_FRAMES.get(2), DOOR_FRAMES.get(3), DOOR_FRAMES.get(4), DOOR_FRAMES.get(5),
-            DOOR_FRAMES.get(6), DOOR_FRAMES.get(7), DOOR_FRAMES.get(8), DOOR_FRAMES.get(9),
+            DOOR_FRAMES.get(6), DOOR_FRAMES.get(7), DOOR_FRAMES.get(8), DOOR_FRAMES.get(9), DOOR_FRAMES.get(10), DOOR_FRAMES.get(11), DOOR_FRAMES.get(12), DOOR_FRAMES.get(13),
             SUPPLY_BOX, BASEMENT_FLOOR, BASEMENT_WALL, BASEMENT_WALL_STAINED, BASEMENT_CEILING, BASEMENT_PUDDLE,
             PITFALL_WALL, WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
@@ -477,6 +497,7 @@ public final class BackroomsMod implements ModInitializer {
         TabLayout.init();
         DeathRespawn.init();
         LevelSounds.init();
+        net.lal.backrooms.lodger.LodgerSounds.init();
         net.lal.backrooms.level94.Level94Blocks.init();
         net.lal.backrooms.level94.Level94Sounds.init();
         net.lal.backrooms.level94.Level94Items.init();
@@ -507,10 +528,14 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.scare.DeathJumpscares.init();
         net.lal.backrooms.level1.Level1.init();
         net.lal.backrooms.pools.Poolrooms.init();
+        net.lal.backrooms.studio.Studio.init();
         net.lal.backrooms.camp.CampSounds.init();
         Rifts.init();
         Intercoms.init();
         net.lal.backrooms.level0.L0Blocks.init();
+        net.lal.backrooms.level0.HomeBlocks.init();
+        net.lal.backrooms.level0.WaterBlocks.init();
+        net.lal.backrooms.level0.ExitBlocks.init();
         net.lal.backrooms.rdd.Rdd.init();
         net.lal.backrooms.rdd.Cameras.init();
         // Momo's mind: her config, what's sent to one player's eyes, and the director of what happens to them
@@ -520,6 +545,10 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.momo.mind.MomoDebug.init();
         net.lal.backrooms.collective.Collective.init();
         net.lal.backrooms.collective.CollectiveEntities.init();
+        net.lal.backrooms.lodger.LodgerEntities.init();
+        net.lal.backrooms.baylin.BaylinEntities.init();
+        net.lal.backrooms.nirvana.Nirvana.init();
+        SpawnEggs.init();
         net.lal.backrooms.dreamworld.DreamBlocks.init();
         net.lal.backrooms.lattice.LatticeBlocks.init();
         net.lal.backrooms.lattice.Lattice.init();
@@ -534,6 +563,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.camp.CampItems.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.camp.Camps::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.pools.Poolrooms::tick);
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.studio.Studio::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level1.Level1::tick);
         net.lal.backrooms.vitals.Vitals.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.lights.Lights::tick);
@@ -549,6 +579,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.level94.Level94.clear();
             net.lal.backrooms.level1.Level1.clear();
             net.lal.backrooms.pools.Poolrooms.clear();
+            net.lal.backrooms.studio.Studio.clear();
             net.lal.backrooms.camp.Camps.clear();
             Rifts.clear();
             Intercoms.clear();
@@ -578,6 +609,7 @@ public final class BackroomsMod implements ModInitializer {
                 Identifier.withDefaultNamespace("spawn_eggs"))).register(output -> {
             output.accept(MomoEntities.MOMO_SPAWN_EGG);
             output.accept(BacteriaEntities.BACTERIA_SPAWN_EGG);
+            for (var egg : SpawnEggs.NEW.values()) output.accept(egg);
         });
 
         // the Backrooms tab: everything the mod adds, in order, then every other backrooms block not listed by hand
@@ -630,6 +662,8 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : net.lal.backrooms.level94.Level94Blocks.ALL) output.accept(b.asItem());
             output.group(TabLayout.Group.LEVEL0);
             for (Block b : net.lal.backrooms.level0.L0Blocks.ALL) output.accept(b.asItem());
+            for (Block b : net.lal.backrooms.level0.HomeBlocks.ALL) output.accept(b.asItem());
+            for (Block b : net.lal.backrooms.level0.WaterBlocks.ALL) output.accept(b.asItem());
             output.group(TabLayout.Group.RDD);
             for (var st : net.lal.backrooms.rdd.Rdd.creativeItems()) output.accept(st);
             output.group(TabLayout.Group.COLLECTIVE);
@@ -644,6 +678,9 @@ public final class BackroomsMod implements ModInitializer {
             output.accept(net.lal.backrooms.lights.Lights.FLASHLIGHT);
             output.accept(net.lal.backrooms.lights.Lights.BATTERY);
             output.accept(net.lal.backrooms.lights.Lights.LANTERN);
+            output.group(TabLayout.Group.OTHER);
+            for (var it : net.lal.backrooms.nirvana.NirvanaItems.ALL) output.accept(it);
+            output.group(TabLayout.Group.SURVIVAL);
             output.group(TabLayout.Group.MOTION);
             output.accept(net.lal.backrooms.level94.Level94Entities.ANIMATION_SPAWN_EGG);
             for (var it : net.lal.backrooms.level94.Level94Items.ALL) output.accept(it);
@@ -651,6 +688,8 @@ public final class BackroomsMod implements ModInitializer {
             for (Block b : net.lal.backrooms.level1.Level1Blocks.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.level1.Level1Items.ALL) output.accept(it);
             output.accept(net.lal.backrooms.level1.Level1Entities.WORKER_SPAWN_EGG);
+            output.accept(net.lal.backrooms.baylin.BaylinEntities.BAYLIN_SPAWN_EGG);
+            for (var egg : SpawnEggs.NEW.values()) output.accept(egg);
             output.group(TabLayout.Group.LEVEL0);
             for (Block b : net.lal.backrooms.pools.PoolBlocks.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.pools.PoolItems.ALL) output.accept(it);

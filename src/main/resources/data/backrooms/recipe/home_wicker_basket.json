@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "S S",
+  "SSS"
+ ],
+ "key": {
+  "S": "minecraft:bamboo"
+ },
+ "result": {
+  "id": "backrooms:home_wicker_basket",
+  "count": 1
+ }
+}

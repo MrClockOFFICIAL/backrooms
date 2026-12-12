@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "###",
+  "D D",
+  "D D"
+ ],
+ "key": {
+  "#": "minecraft:oak_planks",
+  "D": "minecraft:barrel"
+ },
+ "result": {
+  "id": "backrooms:home_cabinet_desk",
+  "count": 1
+ }
+}

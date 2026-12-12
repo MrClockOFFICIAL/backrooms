@@ -142,7 +142,7 @@ public final class BackroomsCommands {
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
         var go = Commands.literal("go").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-        for (String where : List.of("level0", "poolrooms", "deep_pools", "parking_lot", "fisher_mill", "potholes", "motion", "dreamworld"))
+        for (String where : List.of("level0", "poolrooms", "deep_pools", "studio", "hollow_suburb", "red_street", "parking_lot", "fisher_mill", "potholes", "motion", "dreamworld"))
             go.then(Commands.literal(where).executes(c -> go(c, where)));
         for (int i = 0; i < net.lal.backrooms.dreamworld.DreamLayout.AREAS; i++) {
             final int area = i;
@@ -323,6 +323,7 @@ public final class BackroomsCommands {
             case MILL -> "the Fisher Mill";
             case DEN -> "Momo's den";
             case POTHOLES -> "the Potholes";
+            case WATER_DAMAGE -> "Level 0.11, Water Damage";
             default -> BackroomsDims.isBackrooms(lv) ? "somewhere in " + BackroomsDims.name(lv.dimension()) + " (between places)" : BackroomsDims.name(lv.dimension());
         };
         StringBuilder sb = new StringBuilder("You're in " + level + ".");
@@ -527,6 +528,21 @@ public final class BackroomsCommands {
                     c.getSource().sendFailure(Component.literal("This world has no poolrooms dimension."));
                     return 0;
                 }
+            }
+            case "studio" -> {
+                if (!net.lal.backrooms.studio.Studio.enter(p)) {
+                    c.getSource().sendFailure(Component.literal("This world has no Abandoned Studio."));
+                    return 0;
+                }
+            }
+            case "hollow_suburb", "red_street" -> {
+                net.minecraft.server.level.ServerLevel SL = net.lal.backrooms.studio.Studio.level(p.level().getServer());
+                if (SL == null) {
+                    c.getSource().sendFailure(Component.literal("This world has no Abandoned Studio."));
+                    return 0;
+                }
+                net.minecraft.core.BlockPos at = where.equals("red_street") ? net.lal.backrooms.studio.Studio.builder(SL).street(0) : net.lal.backrooms.studio.Studio.builder(SL).suburb();
+                BackroomsDims.send(p, SL, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, where.equals("red_street") ? -90 : 180);
             }
             case "parking_lot" -> {
                 if (!net.lal.backrooms.level1.Level1.enter(p)) {

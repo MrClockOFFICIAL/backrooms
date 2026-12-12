@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "###",
+  "# #"
+ ],
+ "key": {
+  "#": "minecraft:stick"
+ },
+ "result": {
+  "id": "backrooms:home_dining_chair",
+  "count": 2
+ }
+}

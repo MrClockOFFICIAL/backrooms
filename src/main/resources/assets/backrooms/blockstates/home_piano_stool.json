@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/home_piano_stool"
+  },
+  "facing=east": {
+   "model": "backrooms:block/home_piano_stool",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/home_piano_stool",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/home_piano_stool",
+   "y": 270
+  }
+ }
+}

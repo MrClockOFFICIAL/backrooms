@@ -34,6 +34,9 @@ public class OosnaEntity extends Mob {
     private static final EntityDataAccessor<Integer> DATA_GAIT = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);       // 0 still, 1 walking, 2 running
     private static final EntityDataAccessor<Integer> DATA_RETRACT = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);    // 0..100: tentacles drawn into his back
     private static final EntityDataAccessor<Integer> DATA_GRAB = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);       // entity id held in a tentacle, or -1
+    private static final EntityDataAccessor<Integer> DATA_LASH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);        // entity id the tentacle is reaching for or holds, or -1
+    private static final EntityDataAccessor<Integer> DATA_LASH_SIDE = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);   // which tentacle: 0 his right, 1 his left
+    private static final EntityDataAccessor<Integer> DATA_TIP = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);         // how far the tentacle's tip is from his shoulder, in centimetres
     private static final EntityDataAccessor<Integer> DATA_FLINCH = SynchedEntityData.defineId(OosnaEntity.class, EntityDataSerializers.INT);     // ticks left of a flinch
     /** Test hook: hold him in one state (no noticing, no calming). */
     public boolean hold;
@@ -45,7 +48,13 @@ public class OosnaEntity extends Mob {
     /** His brain once the cage is broken (OosnaBrain): the phase (0 caged ... 4 out), the climb's step, the grab, the wander. */
     public int phase, climbStep, grabTicks, grabCool, wanderTicks;
     public float struggle;
-    public boolean lastJump, crawling;
+    /** The tentacle in flight [ANSWER 11 Dec: it must really reach you, and may not pass through blocks]: whom it reaches for, which side, how far out (blocks), and 0 extending / 1 coming back empty. */
+    public net.minecraft.world.entity.LivingEntity lashTarget;
+    public int lashSide, lashPhase;
+    public double lashDist;
+    /** Smoothed tip distance (blocks) for drawing, on both sides. */
+    public float tipS, tipSO;
+    public boolean lastJump, crawling, hunting;
     public net.minecraft.world.entity.LivingEntity grabbed;
     public net.minecraft.world.phys.Vec3 wanderTo;
     private int noticeCooldown, rivalCooldown;
@@ -62,7 +71,7 @@ public class OosnaEntity extends Mob {
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 100)
-                .add(Attributes.MOVEMENT_SPEED, 0.3)                          // [ANSWER 9 Dec: "Terrifyingly fast"] walk 0.3; the chase runs at 1.85 times that (0.55)
+                .add(Attributes.MOVEMENT_SPEED, 0.3)                          // pace goes with the square of (attribute x navigation speed) here; see OosnaBrain.RUN (about 6 blocks/s)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)                  // nothing pushes or pulls him out of the cage
                 .add(Attributes.FOLLOW_RANGE, 16);
     }
@@ -77,6 +86,9 @@ public class OosnaEntity extends Mob {
         b.define(DATA_GAIT, 0);
         b.define(DATA_RETRACT, 0);
         b.define(DATA_GRAB, -1);
+        b.define(DATA_LASH, -1);
+        b.define(DATA_LASH_SIDE, 0);
+        b.define(DATA_TIP, 0);
     }
 
     @Override
@@ -113,6 +125,46 @@ public class OosnaEntity extends Mob {
 
     public void setGrabId(int id) {
         entityData.set(DATA_GRAB, id);
+    }
+
+    public int lashId() {
+        return entityData.get(DATA_LASH);
+    }
+
+    public int lashSideSynced() {
+        return entityData.get(DATA_LASH_SIDE);
+    }
+
+    public int tipCm() {
+        return entityData.get(DATA_TIP);
+    }
+
+    /** Server: keep the three synced lash values in step with the fields the brain drives. */
+    public void syncLash() {
+        int id = lashTarget == null ? -1 : lashTarget.getId();
+        if (entityData.get(DATA_LASH) != id) entityData.set(DATA_LASH, id);
+        if (entityData.get(DATA_LASH_SIDE) != lashSide) entityData.set(DATA_LASH_SIDE, lashSide);
+        int cm = (int) Math.round(lashDist * 100);
+        if (entityData.get(DATA_TIP) != cm) entityData.set(DATA_TIP, cm);
+    }
+
+    /** Where a tentacle comes over his shoulder: out to its side, a little forward, high. The server and the renderer both use this one formula. */
+    public static net.minecraft.world.phys.Vec3 shoulderOffset(float bodyYawDeg, int side) {
+        double b = Math.toRadians(bodyYawDeg);
+        double fx = -Math.sin(b), fz = Math.cos(b);                         // forward
+        double rx = -Math.cos(b), rz = -Math.sin(b);                        // his right
+        double sgn = side == 0 ? 1 : -1;
+        return new net.minecraft.world.phys.Vec3(rx * 0.55 * sgn + fx * 0.15, 2.3, rz * 0.55 * sgn + fz * 0.15);
+    }
+
+    public net.minecraft.world.phys.Vec3 shoulder(int side) {
+        return position().add(shoulderOffset(yBodyRot, side));
+    }
+
+    /** Which tentacle is nearer to a point: 0 right, 1 left. */
+    public int sideOf(net.minecraft.world.phys.Vec3 p) {
+        double b = Math.toRadians(yBodyRot);
+        return (p.x - getX()) * -Math.cos(b) + (p.z - getZ()) * -Math.sin(b) >= 0 ? 0 : 1;
     }
 
     public void flinch() {
@@ -219,6 +271,8 @@ public class OosnaEntity extends Mob {
         super.tick();
         reachO = reach;
         retractSO = retractS;
+        tipSO = tipS;
+        tipS += (entityData.get(DATA_TIP) / 100f - tipS) * 0.6f;
         retractS += (entityData.get(DATA_RETRACT) / 100f - retractS) * 0.15f;
         reach += ((entityData.get(DATA_WATCH) >= 0 ? 1f : 0f) - reach) * 0.04f;
         if (!(level() instanceof ServerLevel L)) return;
@@ -235,6 +289,7 @@ public class OosnaEntity extends Mob {
         }
         if (phase != OosnaBrain.CAGED) {
             OosnaBrain.tick(this, L);
+            syncLash();
             if (grabbed == null && entityData.get(DATA_GRAB) != -1) setGrabId(-1);
             return;
         }

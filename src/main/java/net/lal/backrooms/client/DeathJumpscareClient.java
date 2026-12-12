@@ -98,6 +98,7 @@ public final class DeathJumpscareClient {
         if (e instanceof net.lal.backrooms.fisher_mill.SlimeBlobEntity) faceY = height * 0.55f;
         if (e instanceof net.lal.backrooms.momo.MomoEntity) faceY = height * 0.8f;
         if (e instanceof net.lal.backrooms.lattice.OosnaEntity) faceY = 2.55f;
+        if (e instanceof net.lal.backrooms.lodger.LodgerEntity) faceY = 1.75f;
         if (e instanceof net.lal.backrooms.fisher_mill.SlimeWalkerEntity) { height = 4.0f; faceY = 3.35f; }   // drawn four blocks tall
         seed = mc.level.getRandom().nextInt();
         started = System.currentTimeMillis();

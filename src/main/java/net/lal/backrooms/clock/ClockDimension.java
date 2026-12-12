@@ -151,6 +151,8 @@ public final class ClockDimension {
         ServerLevel L = level(server);
         if (L == null || L.players().isEmpty()) return;
         if (!pauseBuilding) for (ServerPlayer p : L.players()) if (!p.isSpectator()) Suburb.ensure(L, p, 1);
+        BlockPos rc = returnCrack();                                  // the suburb's cell clears the air above its road: put the way back again
+        if (L.hasChunkAt(rc) && !L.getBlockState(rc).is(ClockBlocks.CLOCK_CRACK)) L.setBlock(rc, ClockBlocks.CLOCK_CRACK.defaultBlockState(), 3);
         ClockSchedule.tick(L);
         ClockLaw.tick(L);
         ClockNight.tick(L);

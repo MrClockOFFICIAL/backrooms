@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:hemp_burlap",
+  "minecraft:brown_dye"
+ ],
+ "result": {
+  "id": "backrooms:brown_hemp_burlap",
+  "count": 1
+ }
+}

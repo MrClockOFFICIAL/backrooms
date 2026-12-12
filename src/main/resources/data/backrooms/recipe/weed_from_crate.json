@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:weed_crate"
+ ],
+ "result": {
+  "id": "backrooms:weed",
+  "count": 8
+ }
+}

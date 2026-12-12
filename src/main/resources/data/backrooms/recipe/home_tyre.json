@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " B ",
+  "B B",
+  " B "
+ ],
+ "key": {
+  "B": "minecraft:black_wool"
+ },
+ "result": {
+  "id": "backrooms:home_tyre",
+  "count": 1
+ }
+}

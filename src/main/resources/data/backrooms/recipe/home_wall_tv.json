@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "III",
+  "IGI",
+  "III"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "G": "minecraft:black_stained_glass_pane"
+ },
+ "result": {
+  "id": "backrooms:home_wall_tv",
+  "count": 1
+ }
+}

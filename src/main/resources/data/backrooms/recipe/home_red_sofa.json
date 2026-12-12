@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "RRR",
+  "###"
+ ],
+ "key": {
+  "R": "minecraft:red_wool",
+  "#": "minecraft:oak_planks"
+ },
+ "result": {
+  "id": "backrooms:home_red_sofa",
+  "count": 1
+ }
+}

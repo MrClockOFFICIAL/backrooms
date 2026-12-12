@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CC",
+  "CC"
+ ],
+ "key": {
+  "C": "backrooms:hemp_cloth"
+ },
+ "result": {
+  "id": "backrooms:hemp_burlap",
+  "count": 4
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SSS",
+  "SPS",
+  "SSS"
+ ],
+ "key": {
+  "S": "minecraft:stick",
+  "P": "minecraft:paper"
+ },
+ "result": {
+  "id": "backrooms:home_painting",
+  "count": 2
+ }
+}

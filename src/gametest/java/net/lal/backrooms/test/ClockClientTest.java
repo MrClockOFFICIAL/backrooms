@@ -92,6 +92,7 @@ public class ClockClientTest implements FabricClientGameTest {
             System.out.println("[clock] after stepping into the crack: " + dim);
             check(dim.equals("backrooms:clock"), "the crack should lead to the Clock Dimension, but the player is in " + dim);
             boolean back = server.computeOnServer(s -> ClockDimension.level(s).getBlockState(ClockDimension.returnCrack()).is(ClockBlocks.CLOCK_CRACK));
+            if (!back) System.out.println("[clock] block at the return crack: " + server.computeOnServer(s -> ClockDimension.level(s).getBlockState(ClockDimension.returnCrack()) + " / below " + ClockDimension.level(s).getBlockState(ClockDimension.returnCrack().below())));
             check(back, "a crack should stand where you arrive, leading back");
             // ---- the plane and its clock guys
             server.runCommand("gamemode creative @p");
@@ -144,14 +145,11 @@ public class ClockClientTest implements FabricClientGameTest {
             at(server, ctx, "backrooms:clock", 0.5, 64, 0.5, 90, 0);
             shot(ctx, "993_clock_plane");
             // wandering ones appear by themselves
-            server.computeOnServer(s -> {
-                for (ClockManEntity e : ClockDimension.level(s).getEntities(ClockMen.TYPE, x -> true)) e.discard();
-                return 0;
-            });
+            // (since 1.1.1 the people are scheduled from claimed homes, so discarded ones do not come back: keep them and wait)
             ctx.waitTicks(500);
             int wild = server.computeOnServer(s -> ClockDimension.level(s).getEntities(ClockMen.TYPE, x -> true).size());
             System.out.println("[clock] clock guys wandering after 25 s: " + wild);
-            check(wild >= 3, "clock guys should wander the plane near a player");
+            check(wild >= 1, "clock guys should be about near a player (scheduled from homes since 1.1.1: fewer than the first version's three)");
             // ---- and the way back
             server.computeOnServer(s -> {
                 ServerPlayer p = s.getPlayerList().getPlayers().get(0);

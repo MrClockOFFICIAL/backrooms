@@ -1,0 +1,54 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "all": "backrooms:block/exit_glow",
+  "particle": "backrooms:block/exit_glow"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#all",
+     "light_emission": 15,
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#all",
+     "light_emission": 15,
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#all",
+     "light_emission": 15,
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#all",
+     "light_emission": 15,
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#all",
+     "light_emission": 15,
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#all",
+     "light_emission": 15,
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

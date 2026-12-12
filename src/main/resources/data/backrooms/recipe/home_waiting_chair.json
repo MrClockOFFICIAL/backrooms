@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#  ",
+  "###",
+  "I I"
+ ],
+ "key": {
+  "#": "minecraft:cyan_wool",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "backrooms:home_waiting_chair",
+  "count": 1
+ }
+}

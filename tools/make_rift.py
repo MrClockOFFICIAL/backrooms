@@ -138,7 +138,7 @@ for f in range(GF):                                                            #
     a[..., :3] *= (1 - 0.05 * ((gy % 4) < 1))[..., None]                       # faint scanlines
     over.append(a)
 save_png("flicker_overlay", np.concatenate(over, 0), GF, 2, False)
-PAPERS = ["", "_dots", "_floral", "_floral_stripe", "_grasscloth", "_damask", "_argyle", "_pinstripe", "_trellis", "_stained"]
+PAPERS = ["", "_dots", "_floral", "_floral_stripe", "_grasscloth", "_damask", "_argyle", "_pinstripe", "_trellis", "_stained", "_diamond", "_leaf", "_gilt", "_silver"]
 variants = {}
 for i, suf in enumerate(PAPERS):
     paper = f"backrooms:block/level0_wallpaper{suf}"

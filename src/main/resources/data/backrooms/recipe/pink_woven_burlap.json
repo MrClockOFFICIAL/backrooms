@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:woven_burlap",
+  "minecraft:pink_dye"
+ ],
+ "result": {
+  "id": "backrooms:pink_woven_burlap",
+  "count": 1
+ }
+}

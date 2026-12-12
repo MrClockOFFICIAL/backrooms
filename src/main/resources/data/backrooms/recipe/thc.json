@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WGW",
+  "GWG",
+  "WGW"
+ ],
+ "key": {
+  "W": "backrooms:weed",
+  "G": "minecraft:gunpowder"
+ },
+ "result": {
+  "id": "backrooms:thc",
+  "count": 1
+ }
+}

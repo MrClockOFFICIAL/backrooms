@@ -12,6 +12,9 @@
   "backrooms:camp_pallet_slab",
   "backrooms:camp_carpet_scrap_slab",
   "backrooms:camp_patchwork_slab",
-  "backrooms:dream_wood_slab"
+  "backrooms:dream_wood_slab",
+  "backrooms:level0_floor_wood_slab",
+  "backrooms:level0_carpet_mustard_slab",
+  "backrooms:level0_carpet_pale_slab"
  ]
 }

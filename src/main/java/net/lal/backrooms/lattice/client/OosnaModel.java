@@ -12,6 +12,9 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 /**
  * Oosna, from the author's sketch (9 Dec): exactly 3 blocks tall (48 px), thin and slouched, a lopsided grin, a ribbed bare chest, a long
@@ -238,5 +241,58 @@ public class OosnaModel extends EntityModel<OosnaRenderState> {
                 }
             }
         }
+        if (s.lash) lashChain(s);
+    }
+
+    /** Link length: the distance between one segment's pivot and the next (the model's SEG_LEN, scaled by the taper). */
+    private static final float LINK = SEG_LEN * TAPER;
+
+    /** A point given as an offset from his feet in world axes (blocks), as a point in the model's own space (pixels, y down, forward is -z). */
+    private static Vector3f toModel(float bodyYawDeg, double x, double y, double z) {
+        double b = Math.toRadians(bodyYawDeg);
+        double left = x * Math.cos(b) + z * Math.sin(b), fwd = -x * Math.sin(b) + z * Math.cos(b);
+        return new Vector3f((float) (left * 16), (float) (24 - y * 16), (float) (-fwd * 16));
+    }
+
+    /**
+     * A tentacle in flight or holding: a chain laid along a real path, from its root on his back up and over his shoulder and out to the tip,
+     * link by link; links beyond the tip are hidden and the last is shortened, so the tentacle is exactly as long as the distance it has
+     * travelled and it ends exactly at the target. The same path is what the server checks against blocks.
+     */
+    private void lashChain(OosnaRenderState s) {
+        int i = s.lashSide;
+        Matrix4f m = new Matrix4f();
+        for (ModelPart p : new ModelPart[]{body, abdomen, chest}) m.translate(p.x, p.y, p.z).rotateZYX(p.zRot, p.yRot, p.xRot);
+        ModelPart root = tent[i][0];
+        Vector3f a0 = m.transformPosition(new Vector3f(root.x, root.y, root.z));
+        Quaternionf qp = m.getNormalizedRotation(new Quaternionf());
+        Vector3f sh = toModel(s.bodyRot, s.shX, s.shY, s.shZ), tip = toModel(s.bodyRot, s.tipX, s.tipY, s.tipZ);
+        float l1 = a0.distance(sh), l2 = sh.distance(tip);
+        float max = (SEGS - 1) * LINK + 8f;
+        if (l1 + l2 > max) l2 = Math.max(0.01f, max - l1);
+        float total = l1 + l2;
+        for (int k = 0; k < SEGS; k++) {
+            ModelPart p = tent[i][k];
+            float a = k * LINK, b = Math.min(total, (k + 1) * LINK);
+            if (a >= total - 0.5f) {
+                p.visible = false;
+                continue;
+            }
+            Vector3f pa = along(a0, sh, tip, l1, l2, a), pb = along(a0, sh, tip, l1, l2, b);
+            Vector3f d = pb.sub(pa, new Vector3f()).normalize();
+            Vector3f dl = qp.conjugate(new Quaternionf()).transform(d);
+            p.xRot = (float) Math.asin(Mth.clamp(dl.z, -1f, 1f));
+            p.zRot = (float) Math.atan2(-dl.x, dl.y);
+            p.yRot = 0;
+            p.xScale = p.zScale = 1f;
+            p.yScale = Math.max(0.15f, (b - a) / LINK);
+            p.visible = true;
+            qp = new Quaternionf(qp).mul(new Quaternionf().rotationZYX(p.zRot, 0, p.xRot));
+        }
+    }
+
+    private static Vector3f along(Vector3f a, Vector3f sh, Vector3f tip, float l1, float l2, float d) {
+        if (d <= l1) return a.lerp(sh, l1 < 1e-4f ? 1 : d / l1, new Vector3f());
+        return sh.lerp(tip, Math.min(1f, (d - l1) / Math.max(l2, 1e-4f)), new Vector3f());
     }
 }

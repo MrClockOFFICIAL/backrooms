@@ -41,14 +41,16 @@ public final class ClockNight {
             SuburbData d = SuburbData.get(L);
             for (String k : LOCKING)
                 for (SuburbData.Point pt : d.near(k, p.blockPosition(), 60)) {
-                    BlockPos low = pt.pos().offset(0, 0, -2);          // centre buildings face north: the door is two blocks in front of the point
-                    BlockState cur = L.getBlockState(low);
-                    if (!(cur.getBlock() instanceof DoorBlock)) continue;
-                    boolean iron = cur.is(Blocks.IRON_DOOR);
-                    if (night == iron) continue;
-                    BlockState nw = (night ? Blocks.IRON_DOOR : Blocks.SPRUCE_DOOR).defaultBlockState().setValue(DoorBlock.FACING, cur.getValue(DoorBlock.FACING));
-                    L.setBlock(low, nw.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER), 2);
-                    L.setBlock(low.above(), nw.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), 2);
+                    for (int dx = 0; dx <= 1; dx++) {                    // a double door: both leaves
+                        BlockPos low = pt.pos().offset(dx, 0, -2);       // centre buildings face north: the door is two blocks in front of the point
+                        BlockState cur = L.getBlockState(low);
+                        if (!(cur.getBlock() instanceof DoorBlock)) continue;
+                        boolean iron = cur.is(Blocks.IRON_DOOR);
+                        if (night == iron) continue;
+                        BlockState nw = (night ? Blocks.IRON_DOOR : Blocks.SPRUCE_DOOR).defaultBlockState().setValue(DoorBlock.FACING, cur.getValue(DoorBlock.FACING)).setValue(DoorBlock.HINGE, cur.getValue(DoorBlock.HINGE));
+                        L.setBlock(low, nw.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER), 2);
+                        L.setBlock(low.above(), nw.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), 2);
+                    }
                 }
         }
     }

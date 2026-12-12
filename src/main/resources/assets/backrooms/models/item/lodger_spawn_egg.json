@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "backrooms:item/lodger_spawn_egg"
+ }
+}

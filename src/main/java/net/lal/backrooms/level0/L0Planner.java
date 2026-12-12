@@ -29,14 +29,18 @@ public final class L0Planner {
 
     public static final int SIZE = BackroomsGenerator.SIZE;
 
-    public enum Kind { OFFICE, OPEN, CORRIDORS, ATRIUM, UNUSUAL }
+    public enum Kind { OFFICE, OPEN, CORRIDORS, ATRIUM, UNUSUAL, FURNISHED }
 
     /** A zone: the lines it's bounded by (shared with its neighbours), its kind, wallpaper and ceiling height. */
     public static final class Zone {
         public final int id, x0, z0, x1, z1;
         public Kind kind;
-        public int paper, height;
+        public int paper, height, fin;
         public String variant = "";
+        /** The ceiling height this zone was dealt (V3 only; 0 = the module's own choice). */
+        public int want;
+        /** V3: how many blocks higher (+) or lower (-) than the main floor this zone's floor is (0 = the main floor). */
+        public int rise;
 
         Zone(int id, int x0, int z0, int x1, int z1) {
             this.id = id;
@@ -75,6 +79,11 @@ public final class L0Planner {
             this.k = k;
             this.r = r;
             this.tower = tower;
+        }
+
+        /** A module's ceiling height: the zone's dealt one in a V3 section, else the module's own. */
+        public int h(Zone z, int own) {
+            return L.v3 && z.want > 0 ? z.want : own;
         }
 
         public boolean in(int x, int z) {
@@ -124,7 +133,7 @@ public final class L0Planner {
 
     public static void plan(Layout L, long seed, int tx, int tz, int k, int spawnX, int spawnZ) {
         L0Config cfg = L0Config.get();
-        L0Tower tower = L0Tower.cached(seed, tx, tz);
+        L0Tower tower = L.v3 ? L0Tower.none(seed, tx, tz) : L0Tower.cached(seed, tx, tz);
         Random r = new Random(L0Tower.hash(seed, tx, tz, 500 + k));
         Ctx c = new Ctx(L, k, r, tower);
         L.floorIndex = k;
@@ -139,21 +148,26 @@ public final class L0Planner {
         // 1. zones
         split(c, 0, 0, SIZE - 1, SIZE - 1, cfg, 0);
         // 2. their kinds: weighted, held back next to the same kind
-        double[] target = {cfg.office, cfg.open, cfg.corridors, 0, cfg.unusual}, done = new double[5];
-        double tsum = cfg.office + cfg.open + cfg.corridors + cfg.unusual, dsum = 0;
+        double[] target = {cfg.office, cfg.open, cfg.corridors, 0, cfg.unusual, cfg.furnished}, done = new double[6];
+        double tsum = cfg.office + cfg.open + cfg.corridors + cfg.unusual + cfg.furnished, dsum = 0;
         for (Zone z : c.zones) {
             double[] w = target.clone();
             for (Zone o : c.zones)
                 if (o != z && o.kind != null && touches(z, o)) w[o.kind.ordinal()] *= cfg.repeatDamping;
             // and steered toward the weights over the floor as a whole (the damping on its own favours the rarer kinds)
             if (dsum > 0 && tsum > 0)
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 6; i++)
                     if (target[i] > 0) w[i] *= Math.max(0.25, Math.min(4, (target[i] / tsum) / (done[i] / dsum + 0.02)));
             z.kind = Kind.values()[pick(r, w)];
             KIND_COUNT[z.kind.ordinal()]++;
             done[z.kind.ordinal()] += (double) z.w() * z.d();
             dsum += (double) z.w() * z.d();
             for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.owner[x][q] = z.id;
+        }
+        if (L.v3) for (Zone z : c.zones) {
+            z.want = dealCeiling(c, z, cfg);
+            z.rise = dealRise(c, z, cfg);
+            if (z.want > 0 && z.rise < 0) z.want -= z.rise;                    // a sunken room keeps the ceiling it would have had: it feels taller
         }
         for (Zone z : c.zones) L0Modules.fill(c, z);
         // 3. the tall spaces and stairwells through this floor
@@ -175,6 +189,7 @@ public final class L0Planner {
         if (spawnX > 0) c.seeds.add(new int[]{spawnX, spawnZ});
         // 5. nobody shut in
         connectAll(c);
+        plugPockets(c);
         // the edges stay walls (the neighbours open them when they're built)
         for (int i = 0; i < SIZE; i++) {
             c.wall(0, i, L.ceil[1][i]);
@@ -183,10 +198,127 @@ public final class L0Planner {
             c.wall(i, SIZE - 1, L.ceil[i][SIZE - 2]);
         }
         L.extras.removeIf(e -> e[1] >= 1 && e[3] == BackroomsGenerator.K_WALL && L.noFloor[e[0]][e[2]]);
+        if (L.v3) heights(c, spawnX, spawnZ);
         for (Zone z : c.zones) {
             L.zones.add(new int[]{z.x0, z.z0, z.x1, z.z1, z.kind.ordinal()});
             L.zoneVariants.add(z.variant);
         }
+    }
+
+    /** Beta 1.2: how far above or below the main floor a zone's floor sits: most zones none, some raised 1-2 or sunken 1-3. */
+    static int dealRise(Ctx c, Zone z, L0Config cfg) {
+        if (z.kind == Kind.UNUSUAL || z.kind == Kind.FURNISHED || z.want == 0) return 0;     // (the oddities and the furnished rooms keep the main floor for now)
+        if (c.r.nextDouble() >= cfg.splitShare) return 0;
+        int i = pick(c.r, new double[]{cfg.raise1, cfg.raise2, cfg.sunk1, cfg.sunk2, cfg.sunk3});
+        int rise = new int[]{1, 2, -1, -2, -3}[i];
+        return rise > 0 && z.want - rise < 3 ? 0 : rise;       // a raised zone keeps at least 3 blocks of headroom (floor to ceiling)
+    }
+
+    /**
+     * Gives every column its floor height (in half-blocks): its zone's, except that anywhere two open columns side by side would differ
+     * by more than a half step, the higher one is brought down (or the lower one up, where the higher is pinned) until they don't,
+     * so every change of level is a run of half-steps (slabs) you can walk up and down without jumping. The strip near the section's
+     * edge, the spawn and any pitfall stay at the main floor, so neighbouring sections always meet at the same height.
+     */
+    private static void heights(Ctx c, int spawnX, int spawnZ) {
+        Layout L = c.L;
+        boolean[][] pin = new boolean[SIZE][SIZE];
+        int strip = 9;
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                int id = c.owner[x][z];
+                L.rise[x][z] = id < 0 ? 0 : 2 * c.zones.get(id).rise;
+                pin[x][z] = x < strip || z < strip || x >= SIZE - strip || z >= SIZE - strip || L.pit[x][z] || L.noFloor[x][z]
+                        || (spawnX > 0 && Math.abs(x - spawnX) < 4 && Math.abs(z - spawnZ) < 4);
+                if (pin[x][z]) L.rise[x][z] = 0;
+            }
+        // 1. nothing near a pinned column may be lower than the slope allows: raise it to (minus its distance from the nearest pinned column)
+        int[][] dist = new int[SIZE][SIZE];
+        for (int[] row : dist) java.util.Arrays.fill(row, Integer.MAX_VALUE);
+        ArrayDeque<int[]> q = new ArrayDeque<>();
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++)
+                if (pin[x][z] && L.airTop[x][z] > 0) { dist[x][z] = 0; q.add(new int[]{x, z}); }
+        while (!q.isEmpty()) {
+            int[] a = q.poll();
+            for (int[] d : DIRS) {
+                int bx = a[0] + d[0], bz = a[1] + d[1];
+                if (bx < 0 || bz < 0 || bx >= SIZE || bz >= SIZE || L.airTop[bx][bz] == 0 || dist[bx][bz] != Integer.MAX_VALUE) continue;
+                dist[bx][bz] = dist[a[0]][a[1]] + 1;
+                q.add(new int[]{bx, bz});
+            }
+        }
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++)
+                if (L.airTop[x][z] > 0 && dist[x][z] != Integer.MAX_VALUE && L.rise[x][z] < -dist[x][z]) setRise(c, x, z, -dist[x][z]);
+        // 2. then the lower envelope: no column more than a half step above its neighbour (the higher one comes down: that's where a ramp forms)
+        for (int x = 0; x < SIZE; x++) for (int z = 0; z < SIZE; z++) if (L.airTop[x][z] > 0) q.add(new int[]{x, z});
+        while (!q.isEmpty()) {
+            int[] a = q.poll();
+            int ha = L.rise[a[0]][a[1]];
+            for (int[] d : DIRS) {
+                int bx = a[0] + d[0], bz = a[1] + d[1];
+                if (bx < 0 || bz < 0 || bx >= SIZE || bz >= SIZE || L.airTop[bx][bz] == 0) continue;
+                if (L.rise[bx][bz] > ha + 1) {
+                    setRise(c, bx, bz, ha + 1);
+                    q.add(new int[]{bx, bz});
+                }
+            }
+        }
+        // the walls: stand on the lowest floor beside them and rise to the highest ceiling beside them
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++) {
+                if (L.airTop[x][z] > 0) continue;
+                int lowRise = Integer.MAX_VALUE, topAbs = Integer.MIN_VALUE;
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dz = -1; dz <= 1; dz++) {
+                        int nx = x + dx, nz = z + dz;
+                        if (nx < 0 || nz < 0 || nx >= SIZE || nz >= SIZE || L.airTop[nx][nz] == 0) continue;
+                        lowRise = Math.min(lowRise, L.rise[nx][nz]);
+                        topAbs = Math.max(topAbs, floorBlock(L.rise[nx][nz]) + L.ceil[nx][nz] + 1);
+                    }
+                if (lowRise == Integer.MAX_VALUE) continue;
+                L.rise[x][z] = lowRise;
+                L.ceil[x][z] = Math.max(L.ceil[x][z], topAbs - floorBlock(lowRise) - 1);
+            }
+    }
+
+    private static int floorBlock(int half) {
+        return Math.floorDiv(half + 1, 2);
+    }
+
+    /** Moves one open column to a new half-block height, keeping its ceiling where it was in the world and clearing what stood on it if it's now a half step. */
+    private static void setRise(Ctx c, int x, int z, int h) {
+        Layout L = c.L;
+        int before = floorBlock(L.rise[x][z]), after = floorBlock(h);
+        if (L.airTop[x][z] == L.ceil[x][z]) L.airTop[x][z] += before - after;
+        L.ceil[x][z] += before - after;
+        L.rise[x][z] = h;
+        if ((h & 1) != 0) {
+            final int fx = x, fz = z;
+            L.extras.removeIf(e -> e[0] == fx && e[2] == fz && e[1] >= 1 && e[3] != BackroomsGenerator.K_WALL);
+            c.blocked[x][z] = false;
+        }
+    }
+
+    /** Beta 1.2: each zone is dealt a ceiling height by the configured shares, leaning by kind (offices and corridors low, open rooms high). */
+    static int dealCeiling(Ctx c, Zone z, L0Config cfg) {
+        if (z.kind == Kind.FURNISHED) return 0;                                // furnished rooms keep their own (5)
+        double low = cfg.ceil3, norm = cfg.ceil4, mid = cfg.ceil56, big = cfg.ceil812;
+        switch (z.kind) {
+            case OFFICE -> { low *= 1.2; mid *= 0.5; big = 0; }
+            case CORRIDORS -> { low *= 2.5; mid *= 0.3; big = 0; }
+            case OPEN -> { low *= 0.2; norm *= 0.5; mid *= 2.0; big *= 2.5; }
+            default -> { big *= 0.4; low *= 0.6; }
+        }
+        if (Math.min(z.w(), z.d()) < 30) big = 0;                              // a tall hall needs floor to match
+        int i = pick(c.r, new double[]{low, norm, mid, big});
+        return switch (i) {
+            case 0 -> 3;
+            case 1 -> 4;
+            case 2 -> 5 + c.r.nextInt(2);
+            default -> 8 + c.r.nextInt(5);
+        };
     }
 
     static int pick(Random r, double[] w) {
@@ -331,6 +463,7 @@ public final class L0Planner {
         for (int[] e : c.L.extras)
             if ((e[1] == 1 || e[1] == 2) && c.in(e[0], e[2]) && switch (e[3]) {
                 case BackroomsGenerator.K_STAIRS, BackroomsGenerator.K_CARPET, BackroomsGenerator.K_SLAB, BackroomsGenerator.K_AIR -> false;
+                case BackroomsGenerator.K_HOME -> HomeBlocks.blocksWalking(e[5]);
                 default -> true;
             }) c.blocked[e[0]][e[2]] = true;
         int[][] mark = new int[SIZE][SIZE];
@@ -357,6 +490,35 @@ public final class L0Planner {
             passagesKnocked++;
             flood(c, mark, lone[0], lone[1]);
         }
+    }
+
+    /** Furniture can leave a cell or two walled in (a corner behind a lamp and a shelf): a basket goes there, so nothing open is cut off. */
+    private static void plugPockets(Ctx c) {
+        boolean any = false;
+        for (int[] e : c.L.extras) if (e[3] == BackroomsGenerator.K_HOME) { any = true; break; }
+        if (!any) return;
+        int[][] mark = new int[SIZE][SIZE];
+        int[] start = null;
+        for (int[] s : c.seeds) if (c.open(s[0], s[1])) { start = s; break; }
+        for (int x = 1; x < SIZE - 1 && start == null; x++) for (int z = 1; z < SIZE - 1 && start == null; z++) if (c.open(x, z)) start = new int[]{x, z};
+        if (start == null) return;
+        flood(c, mark, start[0], start[1]);
+        for (int x = 1; x < SIZE - 1; x++)
+            for (int z = 1; z < SIZE - 1; z++)
+                if (c.open(x, z) && mark[x][z] == 0 && !c.fixed[x][z]) {
+                    int[][] m2 = new int[SIZE][SIZE];
+                    flood(c, m2, x, z);
+                    int size = 0;
+                    for (int i = 1; i < SIZE - 1; i++) for (int j = 1; j < SIZE - 1; j++) if (m2[i][j] == 1) size++;
+                    if (size > 6) continue;
+                    for (int i = 1; i < SIZE - 1; i++)
+                        for (int j = 1; j < SIZE - 1; j++)
+                            if (m2[i][j] == 1) {
+                                c.L.extras.add(new int[]{i, 1, j, BackroomsGenerator.K_HOME, Direction.NORTH.ordinal(), HomeBlocks.I_BASKET, 0});
+                                c.blocked[i][j] = true;
+                                mark[i][j] = 3;
+                            }
+                }
     }
 
     private static void flood(Ctx c, int[][] mark, int x0, int z0) {

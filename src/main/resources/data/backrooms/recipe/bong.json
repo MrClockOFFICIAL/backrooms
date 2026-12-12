@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "N",
+  "G",
+  "G"
+ ],
+ "key": {
+  "N": "minecraft:iron_nugget",
+  "G": "minecraft:glass_bottle"
+ },
+ "result": {
+  "id": "backrooms:bong",
+  "count": 1
+ }
+}

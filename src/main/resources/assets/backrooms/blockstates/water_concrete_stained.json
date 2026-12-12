@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/water_concrete_stained"
+   },
+   {
+    "model": "backrooms:block/water_concrete_stained_1"
+   },
+   {
+    "model": "backrooms:block/water_concrete_stained_2"
+   },
+   {
+    "model": "backrooms:block/water_concrete_stained_3"
+   }
+  ]
+ }
+}

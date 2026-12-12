@@ -1151,6 +1151,63 @@ final class Stories {
                 "(Teacher's note: the children chant this at the skipping rope. We have asked them to stop. They are not unkind. They are afraid, and a rhyme makes it small.)"}, null),
             new Lore.Entry("clock", "Note: Oosna and the White Woman", new String[]{
                 "The old ones say they were never friends.\n\nThey say the Protector kept the hall and the White Woman walked the road, and when the two met in the dark, the lamps went out for an hour.",
-                "They say it was she who came for him on the night he left. They say it was not a quarrel. They say it was a kind of tide.\n\nI do not know. I only know that when she walks our street, we kneel to the one who is not here, and we hope it counts."}, null));
+                "They say it was she who came for him on the night he left. They say it was not a quarrel. They say it was a kind of tide.\n\nI do not know. I only know that when she walks our street, we kneel to the one who is not here, and we hope it counts."}, null),
+            new Lore.Entry("studio", "Session Log, Live Room B", new String[]{
+                "SESSION LOG\nLive Room B. Booked by the hour.\n\n19:00  Load in. Four of them, no names on the sheet.\n19:40  Levels. Drums first. Kick is fine. Kick is very fine.\n20:15  They want the room tone on its own. I roll for ninety seconds of nothing.",
+                "20:17  Playback of the room tone has a count-in on it. Someone counting to four, quietly, before the nothing starts.\n20:18  Nobody in the room was counting. I asked. They looked at the speakers, not at me.\n20:30  Session ended early. They left the kit up. They did not come back for it."}, null),
+            new Lore.Entry("studio", "Engineer's Notes: The Hum", new String[]{
+                "Not the fan. I stopped the fans on Tuesday and it is still there. Not the lights, I went round with a meter. Not the desk, the desk was off at the wall.\n\nIt is a note. About a low B flat, a hair sharp. It sits under everything I record and I cannot notch it out without taking the room with it.",
+                "Wednesday: I think the speakers are making it. Not playing it, making it, the way a glass sings if you wet a finger. I put a hand on the big pair in the control room. They are warm. They have been off since Monday."}, null),
+            new Lore.Entry("studio", "Booking Sheet, Week 41", new String[]{
+                "MON  Rehearsal 1   - cancelled\nTUE  Rehearsal 2   - cancelled\nWED  Live Room A   - the Four (again)\nTHU  Live Room A   - the Four (again)\nFRI  Live Room A   - the Four (again)",
+                "Note in the margin, different pen:\nThe Four have paid for the rest of the year. In cash. They have never been seen to arrive.\nPlease stop booking over them. The rooms do not like it."}, null),
+            new Lore.Entry("studio", "A Letter from the Band", new String[]{
+                "Dear whoever keeps the keys,\n\nWe are sorry about the mirrors. We did not break them. They were like that when we got in, and the room on the other side of the glass was already ruined, and already had the lights on.",
+                "We played to it, in the end. We could not think what else to do. It seemed rude not to.\n\nIt clapped. Not loudly. One pair of hands, a long way off. We have not recorded since.\n\nWith love and apologies,\nthe band"}, null),
+            new Lore.Entry("studio", "Maintenance: Ceiling Fans", new String[]{
+                "Fans in Rooms 3, 4 and 7 turn the wrong way for the season. Reversed the switch. Next day they had turned back.\n\nFan in the long rehearsal hall runs with the breaker off. I watched it for twenty minutes. It does not seem to know.",
+                "Do not stand under the long hall fan when it slows. It slows when something is about to be said.\nSigned off by nobody."}, null),
+            new Lore.Entry("studio", "Speaker Cabinet Inventory", new String[]{
+                "Black two-ways, pole mount: 6\nBlack two-ways, floor: 14\nBlack subs, stacked pairs: 3\nSpare drivers: 0\n\nCount by the door does not match count by the desk. The desk count is higher. It has been higher every week. Nobody has bought speakers.",
+                "Added in pencil: one of the subs faces the door now. It did not, yesterday. I turned it back. It is facing the door."}, null),
+            new Lore.Entry("studio", "The Street Under the Stage", new String[]{
+                "Told to me by the man who tuned the pianos.\n\nUnder the big stage there is a door nobody has the key for. It is not locked. It is just that nobody has ever wanted to open it enough.",
+                "He opened it once. A street, at night. Wooden houses, a fire hydrant, a sky full of stars, and a red light that came from nowhere he could see.\n\nHe said the road went one way, to a tunnel, and that he walked it. He said when he came out of the tunnel he was at the start again, and he did not say how many times he did that."}, null),
+            new Lore.Entry("studio", "Notes on the Street: Houses", new String[]{
+                "Someone's pencil, on the back of a booking sheet.\n\nLoop 1: the door of the third house on the left is open.\nLoop 2: the second on the right. The third on the left is shut.\nLoop 3: the first on the left. A lit window with someone in it.",
+                "Loop 6: only one lamp working.\n\nIt is always one house. It is never the same house. If you stop looking for the pattern, there is a door open.\n\nGo in. Do not run. Keep your footsteps quiet; they are too loud there."}, null),
+            new Lore.Entry("studio", "Test Tone", new String[]{
+                "To whoever plays the test tone through the big speakers at night:\n\nI know it is you. I recorded the room with every machine switched off and the tone is on the tape. 1 kHz, steady, then a click, then someone counting in.",
+                "It is a good count-in. Steady. Professional.\n\nI only ask that you stop doing it while I am in the booth. It is very hard to mix with somebody listening."}, null),
+            new Lore.Entry("studio", "Fire Door Checklist", new String[]{
+                "Stage door, rear corridor: OK. Opens onto the stair.\nStage door, east corridor: OK. Opens onto the stair.\nStage door, the one at the end of the back corridor with no sign: not checked.",
+                "Reminder: a stage door marked EXIT always goes up. A door without the sign goes somewhere else, and goes there once. Do not use the unsigned door to test it. Do not send an intern."}, null),
+            new Lore.Entry("water", "Diary, First Week", new String[]{
+                "Day 1. We came down the stairs because the carpet upstairs was starting to feel wrong. Down here it is warm and yellow and there are beds. Someone left beds. I took the one by the wall.\n\nDay 2. The man with the cough says the water is a long way off. I can hear it somewhere under the floor, a long way off.",
+                "Day 4. Counted the rooms. Eleven that have a door. We have a rota for the lamp.\n\nDay 6. Nobody can say who made the beds. They were made when we came."}, null),
+            new Lore.Entry("water", "Diary, the Wet Floor", new String[]{
+                "The carpet is damp at the edges now. I keep telling myself it is the air.\n\nWe moved the beds toward the middle, where it is dry. The man with the cough said that is backwards, the dry is at the edges, the water is in the middle. We moved them back.",
+                "Woke up with my hand hanging over the side of the bed. The back of it was wet. Not the floor under it. Just the hand."}, null),
+            new Lore.Entry("water", "Note Left on a Bed", new String[]{
+                "To whoever has this bed next:\n\nThe quilt is not mine. It was like this when I got here, and it goes dark on the underside when you are not looking at it. Do not turn it over.\n\nThe lamp works if you leave the cord alone. It does not like to be moved."}, null),
+            new Lore.Entry("water", "Rota", new String[]{
+                "LAMP (hall)   M: Ines   T: Ines   W: Paulo   T: Paulo   F: nobody   S: nobody   S: nobody\nWATER CHECK   every morning, ankle, knee, mark the wall",
+                "Wall marks, in pencil:\n  MON  at the skirting\n  TUE  one hand up\n  WED  two hands up\n  THU  (rubbed out)\nPaulo says the wall is lying. Paulo says the water went down on Thursday and the wall just does not know yet."}, null),
+            new Lore.Entry("water", "Who Painted the Arrows", new String[]{
+                "It was one of us. Nobody will say which, so I think it was all of us a bit, on different days, in the black paint from the storeroom.\n\nThe first arrow was easy. It pointed to the stairs. Everyone agreed on the stairs.",
+                "The second person to paint pointed the other way, and said later they had not meant to. Their hand did it. They said the stairs had not been where they thought.\n\nI crossed it out. Someone crossed out my crossing out."}, null),
+            new Lore.Entry("water", "Note on an Arrow", new String[]{
+                "IF THE ARROW LOOKS BACKWARDS, IT IS NOT YOU.\n\nWalk away from it, count to thirty, turn round. If it has changed, it has changed. Do not argue with it.\nIf it has not changed, turn it off with your eyes and go the way it points."}, null),
+            new Lore.Entry("water", "Diary, the Cough", new String[]{
+                "He stopped coughing on the third night and we all thought it was good news.\n\nHe went to sit in the lounge with the mouldy paper and the lamp that is still lit. He said it was nice. He said he did not mind the smell.",
+                "We found him there in the morning, sitting up, hands folded, the paper above his head grown into a soft green. He looked rested.\n\nWe did not move him. We closed the door. It does not stay closed."}, null),
+            new Lore.Entry("water", "A List of Things in the Boxes", new String[]{
+                "Box 1: rags. Rags. Rags. A shoe.\nBox 2: rags, wet.\nBox 3: a child's drawing of a long corridor with a door at the end. The door is drawn very carefully. Behind it, nothing, in pencil, pressed hard.",
+                "Box 4: tins, no labels, all heavy, none of them water.\nBox 5: more rags. Someone has folded them."}, null),
+            new Lore.Entry("water", "Diary, Last Entry I Could Read", new String[]{
+                "The ceiling came down in the long room last night. We heard it as a soft long sound, like a person lying down.\n\nIn the morning the others were gone. All the beds made, the lamp lit, a line of wet footprints from every bed to the stairs. And one set coming back.",
+                "I have stayed. Someone ought to keep the lamp."}, null),
+            new Lore.Entry("water", "Stairs, Written on the Wall", new String[]{
+                "UP IS DRIER.\nUP IS DRIER.\nUP IS DRIER.\n(and underneath, in a different hand, very small)\nthe stairs only go up if you walk like you are going to"}, null));
     }
 }

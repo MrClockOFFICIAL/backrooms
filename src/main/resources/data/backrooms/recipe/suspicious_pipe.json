@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:stuffed_pipe",
+  "minecraft:fermented_spider_eye"
+ ],
+ "result": {
+  "id": "backrooms:suspicious_pipe",
+  "count": 1
+ }
+}

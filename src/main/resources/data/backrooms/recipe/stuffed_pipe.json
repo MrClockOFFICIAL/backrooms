@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:old_pipe",
+  "backrooms:weed"
+ ],
+ "result": {
+  "id": "backrooms:stuffed_pipe",
+  "count": 1
+ }
+}

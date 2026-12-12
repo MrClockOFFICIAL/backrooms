@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "#C#",
+  "# #",
+  "# #"
+ ],
+ "key": {
+  "#": "minecraft:oak_planks",
+  "C": "minecraft:dark_oak_planks"
+ },
+ "result": {
+  "id": "backrooms:home_frame_patchwork",
+  "count": 1
+ }
+}
