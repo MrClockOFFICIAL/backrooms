@@ -393,7 +393,7 @@ public final class Level1Blocks {
                     return InteractionResult.SUCCESS;
                 }
                 server.setBlock(pos, state.setValue(OPENED, true), Block.UPDATE_CLIENTS);
-                server.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 1.0f, 0.8f);
+                server.playSound(null, pos, net.lal.backrooms.Snd.WOOD_BREAK, SoundSource.BLOCKS, 1.0f, 0.8f);
                 List<ItemStack> got = loot(server.getRandom());
                 for (ItemStack s : got) if (!player.getInventory().add(s)) player.spawnAtLocation(server, s);
                 player.sendOverlayMessage(Component.literal(got.isEmpty() ? "You work the lid off. Straw, and nothing else."

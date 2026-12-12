@@ -20,7 +20,7 @@ public class SpawnEggClientTest implements FabricClientGameTest {
                 for (var egg : SpawnEggs.ALL) {
                     n++;
                     if (!(egg instanceof SpawnEggItem se)) { bad.append(egg).append(" not an egg;"); continue; }
-                    var type = SpawnEggItem.getType(new ItemStack(egg));
+                    var type = net.minecraft.world.item.component.TypedEntityData.getType(new ItemStack(egg));
                     if (type == null) { bad.append(egg).append(" no type;"); continue; }
                     var e = type.create(L, net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE);
                     if (e == null) bad.append(type).append(" cannot be created;");

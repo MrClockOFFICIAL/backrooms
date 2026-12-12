@@ -66,7 +66,7 @@ public final class Level94Blocks {
     public static final Block TANK = cube("l94_tank", MapColor.SNOW, BlockSoundSets.METAL);
     public static final Block POST = register("l94_post", p -> new DecorBlock(p, 6, 0, 6, 10, 16, 10), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
     public static final Block ALMOND_WATER = register("l94_almond_water", AlmondWaterPoolBlock::new,
-            indestructible(MapColor.SNOW, BlockSoundSets.EMPTY).noOcclusion().replaceable());
+            indestructible(MapColor.SNOW, BlockSoundSets.GLASS).noSound().noOcclusion().replaceable());
     public static final Block FOUNTAIN_SPOUT = register("l94_fountain_spout", FountainSpoutBlock::new, indestructible(MapColor.QUARTZ, BlockSoundSets.STONE).noOcclusion());
     public static final Block PICKET_FENCE = register("l94_picket_fence", PicketFenceBlock::new, indestructible(MapColor.SNOW, BlockSoundSets.WOOD).noOcclusion());
     public static final Block STOP_SIGN = register("l94_stop_sign", p -> new DecorBlock(p, 7, 0, 7, 9, 16, 9), indestructible(MapColor.COLOR_RED, BlockSoundSets.METAL).noOcclusion());

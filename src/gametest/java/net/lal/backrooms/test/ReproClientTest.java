@@ -21,7 +21,7 @@ public class ReproClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
-            System.out.println("[repro] sound engine loaded: " + ctx.computeOnClient(mc -> mc.getSoundManager().getChannelDebugString()));
+            System.out.println("[repro] sound engine loaded: " + ctx.computeOnClient(mc -> (mc.getSoundManager() != null)));
             // every document, a few pages each
             for (int d = 0; d < RddDocs.ALL.size(); d++) {
                 int doc = d;

@@ -22,7 +22,7 @@ public final class VitalsHud {
     private VitalsHud() {}
 
     public static void init() {
-        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "vitals"), VitalsHud::draw);
+        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "vitals"), g -> VitalsHud.draw(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
         ClientTickEvents.END_CLIENT_TICK.register(VitalsHud::tick);
     }
 
@@ -48,7 +48,7 @@ public final class VitalsHud {
     }
 
     private static void bar(GuiGraphicsExtractor g, Minecraft mc, String label, float shown, int x, int y, int fill, int labelCol, boolean low, int numCol) {
-        float v = Mth.clamp(shown, 0, 100) / 100f;
+        float v = Math.clamp(shown, 0, 100) / 100f;
         int w = 82, h = 5;
         g.text(mc.font, label, x, y - 10, 0xFF000000 | (low ? 0xe05050 : labelCol), true);
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xC0101010);

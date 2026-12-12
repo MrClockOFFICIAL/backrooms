@@ -132,7 +132,7 @@ public class SlimeWalkerModel extends EntityModel<SlimeWalkerRenderState> {
         torso.xRot = 0.32f + 0.95f * c + Mth.sin(t * 0.06f) * 0.03f;          // hunched over, heaving slowly; bent double crouched
         torso.zRot = sway;
         // the head hangs, lolling; it turns, slowly, to look at you
-        head.yRot = Mth.clamp(s.yRot, -60, 60) * Mth.DEG_TO_RAD * 0.7f;
+        head.yRot = Math.clamp(s.yRot, -60, 60) * Mth.DEG_TO_RAD * 0.7f;
         head.xRot = 0.35f - 1.05f * c + s.xRot * Mth.DEG_TO_RAD * 0.4f;     // crouched, it lifts its head to see where it's going
         head.zRot = Mth.sin(t * 0.03f) * 0.22f;
         // arms hang loose and swing out of step

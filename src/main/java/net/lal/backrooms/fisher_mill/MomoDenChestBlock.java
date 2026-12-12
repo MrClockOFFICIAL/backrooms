@@ -75,7 +75,7 @@ public class MomoDenChestBlock extends HorizontalDirectionalBlock {
             player.sendOverlayMessage(Component.literal("The rusted lock snaps off and drops into the mud."));
         } else {
             server.setBlock(pos, state.setValue(HITS, hits), Block.UPDATE_ALL);
-            server.playSound(null, pos, SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.9f, 0.6f + hits * 0.1f);
+            server.playSound(null, pos, net.lal.backrooms.Snd.CHAIN_HIT, SoundSource.BLOCKS, 0.9f, 0.6f + hits * 0.1f);
             player.sendOverlayMessage(Component.literal("The lock rattles."));
         }
     }

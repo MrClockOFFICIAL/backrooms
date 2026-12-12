@@ -218,7 +218,7 @@ public final class Level1 {
             player.sendOverlayMessage(Component.literal("Under the seat, a key fob. Not for this car."));
             return;
         }
-        L.playSound(null, origin, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f, crowbar ? 1.4f : 1.8f);
+        L.playSound(null, origin, net.lal.backrooms.Snd.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f, crowbar ? 1.4f : 1.8f);
         player.sendOverlayMessage(Component.literal(crowbar
                 ? "The crowbar bites under a panel and it tears off: " + n + " Scrap Alloy. Light, grey, very hard. Not steel."
                 : "A loose panel comes away in your hands: Scrap Alloy. Light, grey, very hard. Not steel. The rest won't budge by hand."));
@@ -293,7 +293,7 @@ public final class Level1 {
     private static float ramp(long now, long start, long end, int edge) {
         if (now < start || now >= end) return 0;
         float in = (now - start) / (float) edge, out = (end - now) / (float) edge;
-        return Mth.clamp(Math.min(in, out), 0, 1);
+        return Math.clamp(Math.min(in, out), 0, 1);
     }
 
     public static void tick(MinecraftServer server) {

@@ -121,8 +121,8 @@ public class OosnaModel extends EntityModel<OosnaRenderState> {
         // the head follows whoever he is watching, and tilts now and then (the tilt comes in slow pulses)
         float tilt = 0.1f * Mth.sin(t * 0.021f + s.seed) + 0.24f * (float) Math.pow(Math.max(0, Mth.sin(t * 0.045f + s.seed * 1.7f)), 8);
         head.zRot = tilt * (s.watching ? 1.6f : 1f);
-        head.yRot = Mth.clamp(s.yRot * Mth.DEG_TO_RAD, -1.0f, 1.0f);
-        head.xRot += Mth.clamp(s.xRot * Mth.DEG_TO_RAD, -0.6f, 0.6f);
+        head.yRot = Math.clamp(s.yRot * Mth.DEG_TO_RAD, -1.0f, 1.0f);
+        head.xRot += Math.clamp(s.xRot * Mth.DEG_TO_RAD, -0.6f, 0.6f);
         // legs: straight, loose, the weight a little on one
         for (int i = 0; i < 2; i++) {
             float sgn = i == 0 ? 1 : -1;
@@ -281,7 +281,7 @@ public class OosnaModel extends EntityModel<OosnaRenderState> {
             Vector3f pa = along(a0, sh, tip, l1, l2, a), pb = along(a0, sh, tip, l1, l2, b);
             Vector3f d = pb.sub(pa, new Vector3f()).normalize();
             Vector3f dl = qp.conjugate(new Quaternionf()).transform(d);
-            p.xRot = (float) Math.asin(Mth.clamp(dl.z, -1f, 1f));
+            p.xRot = (float) Math.asin(Math.clamp(dl.z, -1f, 1f));
             p.zRot = (float) Math.atan2(-dl.x, dl.y);
             p.yRot = 0;
             p.xScale = p.zScale = 1f;

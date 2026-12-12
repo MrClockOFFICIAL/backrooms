@@ -30,8 +30,10 @@ public class DocumentScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
-        super.extractRenderState(g, mx, my, pt);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        final int mx = g.mouseX(), my = g.mouseY();
+        final float pt = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        super.extractRenderState(g);
         int w = 220, h = 180, x = (width - w) / 2, y = (height - h) / 2;
         int paper = terminal ? 0xF0080C08 : 0xFFE9E2CC, ink = terminal ? 0xFF59FF7A : 0xFF2A2620, edge = terminal ? 0xFF1E3A22 : 0xFFB8AE8E;
         g.fill(x - 2, y - 2, x + w + 2, y + h + 2, edge);
@@ -44,7 +46,7 @@ public class DocumentScreen extends Screen {
         if (text.startsWith("[img:") && text.endsWith("]")) {                       // a blueprint picture, filling the page
             net.minecraft.resources.Identifier img = net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", "textures/gui/guide/" + text.substring(5, text.length() - 1) + ".png");
             int iw = w - 8, ih = iw * 384 / 512;
-            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, img, x + 4, y + 22, 0, 0, iw, ih, 512, 384, 512, 384, 0xFFFFFFFF);
+            g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, img, x + 4, y + 22, 0, 0, iw, ih, 512, 384, 512, 384, 0xFFFFFFFF);
             g.text(font, (page + 1) + " / " + doc.pages().size(), x + w - 34, y + h - 12, edge, false);
             return;
         }

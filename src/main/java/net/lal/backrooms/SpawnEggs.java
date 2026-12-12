@@ -44,7 +44,7 @@ public final class SpawnEggs {
 
     private static void add(String id, EntityType<? extends Mob> type) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, id + "_spawn_egg"));
-        NEW.put(id, Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(type))));
+        NEW.put(id, Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawns(type))));
     }
 
     private SpawnEggs() {}

@@ -42,7 +42,7 @@ public final class Thirst {
     }
 
     public static void set(Player p, float v) {
-        p.setAttached(THIRST, Mth.clamp(v, 0, MAX));
+        p.setAttached(THIRST, Math.clamp(v, 0, MAX));
     }
 
     public static void add(Player p, float d) {
@@ -52,7 +52,7 @@ public final class Thirst {
     /** Thirst lost per second here and now. */
     public static float rate(float temperature, float fog) {
         float r = BASE;
-        if (temperature > 32) r *= 1 + 2 * Mth.clamp((temperature - 32) / 14f, 0, 1);
+        if (temperature > 32) r *= 1 + 2 * Math.clamp((temperature - 32) / 14f, 0, 1);
         if (fog > 0.2f) r *= 2;
         return r;
     }
@@ -64,14 +64,14 @@ public final class Thirst {
         float before = get(p);
         float now;
         if (inLevel1) {
-            now = Mth.clamp(before - rate(temperature, fog) * (Level1Items.fanning(p) ? 0.5f : 1f), 0, MAX);
+            now = Math.clamp(before - rate(temperature, fog) * (Level1Items.fanning(p) ? 0.5f : 1f), 0, MAX);
         } else {
             double sec = net.lal.backrooms.vitals.Vitals.secondsPerPoint(p.level().dimension());     // the other levels: a rate of their own
             if (sec <= 0) {
                 if (before < MAX) set(p, before + 0.5f);
                 return;
             }
-            now = Mth.clamp(before - (float) (1 / sec), 0, MAX);
+            now = Math.clamp(before - (float) (1 / sec), 0, MAX);
         }
         set(p, now);
         if (before >= 25 && now < 25) p.sendOverlayMessage(Component.literal("Your mouth's dry. You need something to drink."));

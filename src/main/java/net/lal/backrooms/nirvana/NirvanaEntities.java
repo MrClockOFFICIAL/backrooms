@@ -27,7 +27,7 @@ public final class NirvanaEntities {
         THC_MINECART = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
                 EntityType.Builder.<ThcMinecart>of(ThcMinecart::new, MobCategory.MISC).noLootTable().sized(0.98f, 0.7f).passengerAttachments(0.1875f).clientTrackingRange(8).build(key));
         ResourceKey<Item> ik = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "thc_minecart"));
-        THC_MINECART_ITEM = Registry.register(BuiltInRegistries.ITEM, ik, new MinecartItem(THC_MINECART, new Item.Properties().setId(ik).stacksTo(1)));
+        THC_MINECART_ITEM = Registry.register(BuiltInRegistries.ITEM, ik, new MinecartItem(new Item.Properties().setId(ik).stacksTo(1).spawns(THC_MINECART)));
         NirvanaItems.ALL.add(THC_MINECART_ITEM);
     }
 

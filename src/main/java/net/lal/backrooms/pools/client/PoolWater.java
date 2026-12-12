@@ -64,6 +64,6 @@ public final class PoolWater {
         };
         FluidModel.Unbaked water = new FluidModel.Unbaked(new Material(Identifier.withDefaultNamespace("block/water_still")),
                 new Material(Identifier.withDefaultNamespace("block/water_flow")), new Material(Identifier.withDefaultNamespace("block/water_overlay")), tint);
-        FluidRenderingRegistry.register(Fluids.WATER, Fluids.FLOWING_WATER, water);
+        FluidRenderingRegistry.register(Fluids.WATER, water);
     }
 }

@@ -52,7 +52,7 @@ public final class MomoEntities {
 
     private static Item registerEgg() {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "momo_spawn_egg"));
-        return Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(MOMO)));
+        return Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawns(MOMO)));
     }
 
     public static void init() {

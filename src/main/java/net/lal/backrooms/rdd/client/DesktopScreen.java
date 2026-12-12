@@ -74,7 +74,7 @@ public class DesktopScreen extends Screen {
 
     public boolean sourceFocused() { return source != null && source.isFocused(); }
 
-    public int[] sourceBox() { return source == null || !source.visible ? null : px(source.getX(), source.getY(), source.getWidth(), source.getHeight()); }
+    public int[] sourceBox() { return source == null || !source.isVisible() ? null : px(source.getX(), source.getY(), source.getWidth(), source.getHeight()); }
 
     public boolean asking() { return confirmOverwrite; }
     public boolean hasHint() { return controlHint() != null; }
@@ -213,8 +213,8 @@ public class DesktopScreen extends Screen {
     }
 
     void clampWin(Win w) {
-        w.x = Mth.clamp(w.x, sx(), sx() + sw() - w.w);
-        w.y = Mth.clamp(w.y, sy(), taskY() - w.h);
+        w.x = Math.clamp(w.x, sx(), sx() + sw() - w.w);
+        w.y = Math.clamp(w.y, sy(), taskY() - w.h);
     }
 
     Win top() {
@@ -227,7 +227,7 @@ public class DesktopScreen extends Screen {
         if (source == null) return;
         Win b = find("burner");
         boolean show = booted() && b != null && !b.min && top() == b && !confirmOverwrite;
-        source.visible = title.visible = show;
+        source.setVisible(show); title.setVisible(show);
         if (!show) {
             source.setFocused(false);
             title.setFocused(false);
@@ -245,7 +245,9 @@ public class DesktopScreen extends Screen {
     // ---------------------------------------------------------------- drawing
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        final int mx = g.mouseX(), my = g.mouseY();
+        final float pt = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float k = k();
         if (k >= 1f) {
             drawScreen(g, mx, my, pt);
@@ -273,7 +275,7 @@ public class DesktopScreen extends Screen {
         } else {
             desktop(g, x, y, w, h, mx, my);
         }
-        super.extractRenderState(g, mx, my, pt);
+        super.extractRenderState(g);
         if (booted() && confirmOverwrite) confirm(g, mx, my);
         if (net.lal.backrooms.momo.mind.client.PerceptionClient.staticNow() || d.getIntOr("anomaly", -1) == 0 && ticks % 40 < 6) staticOver(g, x, y, w, h);
         // the glass: scanlines, a faint roll, a little vignette
@@ -740,7 +742,7 @@ public class DesktopScreen extends Screen {
             for (FormattedCharSequence l : font.split(Component.translatable("rdd.backrooms.os.cameras.none"), w)) { g.text(font, l, x, y, DIM, false); y += 9; }
             return;
         }
-        camIndex = Mth.clamp(camIndex, 0, cams.size() - 1);
+        camIndex = Math.clamp(camIndex, 0, cams.size() - 1);
         int lw = 44;
         for (int i = 0; i < cams.size(); i++) {
             int by = y + i * 14;
@@ -833,7 +835,7 @@ public class DesktopScreen extends Screen {
             }
             if (clickIn(w, mx, my)) return true;
             for (EditBox box : new EditBox[]{source, title})                    // the text boxes (focused here: the widgets' own click wants a different button than the left one)
-                if (box.visible && box.isMouseOver(mx, my)) {
+                if (box.isVisible() && box.isMouseOver(mx, my)) {
                     setFocused(box);
                     box.onClick(e, doubled);
                     return true;
@@ -910,7 +912,7 @@ public class DesktopScreen extends Screen {
     void slide(double mx, Win w) {
         int[] t = sliderTrack(w, sliding.equals("power") ? 0 : 1);
         int max = sliding.equals("power") ? 120 : 100;
-        slideValue = Mth.clamp((int) Math.round((mx - t[0]) / t[2] * max), 0, max);
+        slideValue = Math.clamp((int) Math.round((mx - t[0]) / t[2] * max), 0, max);
         long now = System.currentTimeMillis();
         if (now - lastSent > 150) {
             send("set", sliding, slideValue);

@@ -22,7 +22,7 @@ public final class MomoCommands {
     private MomoCommands() {}
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
-        var root = Commands.literal("momo").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+        var root = Commands.literal("momo").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
         for (MomoState s : new MomoState[]{MomoState.OBSERVING, MomoState.STALKING, MomoState.HUNTING}) {
             String name = switch (s) { case OBSERVING -> "observe"; case STALKING -> "stalk"; default -> "hunt"; };
             root.then(Commands.literal("spawn").then(Commands.literal(name).executes(c -> {

@@ -25,9 +25,9 @@ public final class RddClient {
                 } else if (mc.gui.screen() instanceof DesktopScreen m && m.pos() == data.getLongOr("pos", 0)) m.update(data);
             }
         };
-        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(Rdd.CONTROLLER, RddRingRenderer::new);
-        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(net.lal.backrooms.rdd.RddInstall.TOWER_ENTITY, TowerRenderer::new);
-        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(net.lal.backrooms.rdd.Cameras.CAMERA_ENTITY, CameraRenderer::new);
+        net.lal.backrooms.client.Renderers.blockEntity(Rdd.CONTROLLER, RddRingRenderer::new);
+        net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.rdd.RddInstall.TOWER_ENTITY, TowerRenderer::new);
+        net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.rdd.Cameras.CAMERA_ENTITY, CameraRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(Rdd.Status.TYPE, (p, ctx) -> Rdd.client.status(p.data()));
     }
 }

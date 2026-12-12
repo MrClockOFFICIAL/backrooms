@@ -285,7 +285,7 @@ public final class RddInstall {
         }
 
         @Override
-        public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
             return saveCustomOnly(registries);
         }
     }

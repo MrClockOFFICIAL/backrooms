@@ -63,7 +63,7 @@ public final class WaterBlocks {
         @Override
         protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource r) {
             // the whole patch goes: itself and the rotten blocks touching it
-            level.playSound(null, pos, net.minecraft.sounds.SoundEvents.WOOD_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 0.6f);
+            level.playSound(null, pos, net.lal.backrooms.Snd.WOOD_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 0.6f);
             for (int dx = -2; dx <= 2; dx++)
                 for (int dz = -2; dz <= 2; dz++) {
                     BlockPos q = pos.offset(dx, 0, dz);

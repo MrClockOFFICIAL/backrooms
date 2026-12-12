@@ -67,8 +67,8 @@ public final class CameraFeed {
             cam.shownPitch = want[1];
         } else if (time != cam.shownAt) {
             float step = 4f * Math.min(20, time - cam.shownAt);
-            cam.shownYaw += Mth.clamp(Mth.wrapDegrees(want[0] - cam.shownYaw), -step, step);
-            cam.shownPitch += Mth.clamp(want[1] - cam.shownPitch, -step, step);
+            cam.shownYaw += Math.clamp(Mth.wrapDegrees(want[0] - cam.shownYaw), -step, step);
+            cam.shownPitch += Math.clamp(want[1] - cam.shownPitch, -step, step);
         }
         cam.shownAt = time;
         return new float[]{cam.shownYaw, cam.shownPitch};
@@ -147,11 +147,11 @@ public final class CameraFeed {
         for (int yy = 0; yy < H; yy++) {
             int shift = noise && r.nextInt(6) == 0 ? r.nextInt(5) - 2 : 0;      // tearing
             for (int xx = 0; xx < W; xx++) {
-                float v = lost ? r.nextFloat() * 0.6f : f.lum[yy * W + Mth.clamp(xx + shift, 0, W - 1)];
+                float v = lost ? r.nextFloat() * 0.6f : f.lum[yy * W + Math.clamp(xx + shift, 0, W - 1)];
                 v += (r.nextFloat() - 0.5f) * (noise ? 0.45f : 0.07f);
                 if (Math.abs(yy - roll) < 2) v += 0.06f;
                 if (noise && r.nextInt(40) == 0) v = r.nextFloat();
-                int c = Mth.clamp((int) (v * 235), 0, 255);
+                int c = Math.clamp((int) (v * 235), 0, 255);
                 g.fill(ox + xx * ps, oy + yy * ps, ox + xx * ps + ps, oy + yy * ps + ps, 0xFF000000 | c << 16 | c << 8 | c);
             }
         }

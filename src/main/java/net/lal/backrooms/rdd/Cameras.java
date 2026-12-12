@@ -149,7 +149,7 @@ public final class Cameras {
                     float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
                     float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
                     float off = Mth.wrapDegrees(yaw - base);
-                    return new float[]{base + Mth.clamp(off, -80, 80), Mth.clamp(pitch, -30, 60)};
+                    return new float[]{base + Math.clamp(off, -80, 80), Math.clamp(pitch, -30, 60)};
                 }
             }
             if (mode == STARE && time < until) return new float[]{stareYaw, starePitch};
@@ -240,7 +240,7 @@ public final class Cameras {
         }
 
         @Override
-        public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
             return saveCustomOnly(registries);
         }
     }

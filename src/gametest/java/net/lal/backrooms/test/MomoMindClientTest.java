@@ -260,7 +260,7 @@ public class MomoMindClientTest implements FabricClientGameTest {
             ctx.waitTicks(5);
             check(ctx.computeOnClient(mc -> PerceptionClient.silence() > 0
                     && PerceptionClient.muted(SimpleSoundInstance.forAmbientAddition(SoundEvents.AMBIENT_CAVE.value()))
-                    && !PerceptionClient.muted(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f))), "the silence isn't silent (or silences the interface)");
+                    && !PerceptionClient.muted(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f, 1f))), "the silence isn't silent (or silences the interface)");
             check(!ctx.computeOnClient(mc -> PerceptionClient.frozen()), "an ordinary silence froze everything");
             String deep = fire(server, Director.Rare.SILENCE, null);
             ctx.waitTicks(5);

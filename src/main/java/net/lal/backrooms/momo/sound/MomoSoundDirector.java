@@ -39,7 +39,7 @@ public final class MomoSoundDirector {
         MomoConfig cfg = MomoConfig.get();
         double dist = momo.distanceTo(target);
         if (dist > 40) return;
-        float closeness = (float) Mth.clamp(1 - dist / 40, 0, 1);   // 0 far .. 1 on top of you
+        float closeness = (float) Math.clamp(1 - dist / 40, 0, 1);   // 0 far .. 1 on top of you
 
         // distorted drone that grows as she approaches
         if (--momo.ambientTimer <= 0) {

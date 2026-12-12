@@ -33,13 +33,13 @@ public final class Level1Client {
             last = payload;
             lastAt = System.currentTimeMillis();
         });
-        HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1_air"), Level1Client::air);
+        HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1_air"), g -> Level1Client.air(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
         ClientTickEvents.END_CLIENT_TICK.register(Level1Client::tick);
         SiteAudio.init();
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(WorkerRenderer.LAYER, WorkerRenderer::createLayer);
-        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(net.lal.backrooms.level1.Level1Entities.WORKER, WorkerRenderer::new);
+        net.lal.backrooms.client.Renderers.entity(net.lal.backrooms.level1.Level1Entities.WORKER, WorkerRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(SmilerModel.LAYER, SmilerModel::createLayer);
-        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(net.lal.backrooms.level1.Level1Entities.SMILER, SmilerRenderer::new);
+        net.lal.backrooms.client.Renderers.entity(net.lal.backrooms.level1.Level1Entities.SMILER, SmilerRenderer::new);
     }
 
     /** Test hook: what the client last heard. */
@@ -61,7 +61,7 @@ public final class Level1Client {
         heatO = heat;
         boolean in = here();
         fog = Mth.approach(fog, in ? last.fog() : 0, 0.02f);
-        heat = Mth.approach(heat, in ? Mth.clamp((last.temperature() - 34) / 14f, 0, 1) : 0, 0.02f);
+        heat = Mth.approach(heat, in ? Math.clamp((last.temperature() - 34) / 14f, 0, 1) : 0, 0.02f);
         thirstShown = Mth.approach(thirstShown, last.thirst(), 1.5f);
         Level1.clientHeat = in ? last.temperature() : Level1.COOL;
         Level1.clientFog = fog;

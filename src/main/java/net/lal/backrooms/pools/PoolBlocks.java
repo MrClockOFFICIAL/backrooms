@@ -148,7 +148,7 @@ public final class PoolBlocks {
             net.lal.backrooms.cassette.Cassettes.maybe(r, got);
             net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.POOLS, r, got);
             for (var st : got) if (!player.getInventory().add(st)) player.spawnAtLocation(L, st);
-            L.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
+            L.playSound(null, pos, net.lal.backrooms.Snd.WOOL_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
             player.sendOverlayMessage(Component.literal("You rummage through damp towels. Someone left things behind."));
             return InteractionResult.SUCCESS;
         }
@@ -174,7 +174,7 @@ public final class PoolBlocks {
         public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource r) {
             double x = pos.getX() + 0.5, y = pos.getY(), z = pos.getZ() + 0.5;
             if (kind == 0) {                                                     // a jet: bubbles boiling up
-                for (int i = 0; i < 4; i++) level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, x + (r.nextDouble() - 0.5), y + 1.1, z + (r.nextDouble() - 0.5), 0, 0.1, 0);
+                for (int i = 0; i < 4; i++) level.addParticle(new net.minecraft.core.particles.BubbleColumnUpParticleOptions(0.0f), x + (r.nextDouble() - 0.5), y + 1.1, z + (r.nextDouble() - 0.5), 0, 0.1, 0);
             } else {                                                             // a fountain: spray
                 for (int i = 0; i < 3; i++)
                     level.addParticle(ParticleTypes.SPLASH, x + (r.nextDouble() - 0.5) * 0.4, y + (kind == 1 ? 1.0 : 0.95), z + (r.nextDouble() - 0.5) * 0.4,

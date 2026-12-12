@@ -93,7 +93,7 @@ public final class BackroomsCommands {
                         .suggests((c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); })
                         .executes(c -> help(c, StringArgumentType.getString(c, "topic")))));
 
-        d.register(Commands.literal("backroomskit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "10 crackers and 10 Almond Water",
+        d.register(Commands.literal("backroomskit").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> give(c, "10 crackers and 10 Almond Water",
                 new ItemStack(SanityItems.CRACKERS, 10), new ItemStack(SanityItems.ALMOND_WATER, 10))));
 
         var root = Commands.literal("backrooms").executes(c -> {
@@ -103,7 +103,7 @@ public final class BackroomsCommands {
             }
             return noclip(c);
         });
-        root.then(Commands.literal("exit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
+        root.then(Commands.literal("exit").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             if (!BackroomsDims.isBackrooms(p.level())) {
                 c.getSource().sendFailure(Component.literal("You're not in the backrooms."));
@@ -119,29 +119,29 @@ public final class BackroomsCommands {
             c.getSource().sendSuccess(() -> net.lal.backrooms.rdd.Papers.summary(who), false);
             return 1;
         }));
-        root.then(Commands.literal("locate").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+        root.then(Commands.literal("locate").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                 .executes(c -> locate(c, "any"))
                 .then(Commands.argument("kind", StringArgumentType.word())
                         .suggests((c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (String k : Locator.PUBLIC) b.suggest(k); return b.buildFuture(); })
                         .executes(c -> locate(c, StringArgumentType.getString(c, "kind")))));
-        root.then(Commands.literal("hint").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
+        root.then(Commands.literal("hint").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
             String h = HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)];
             c.getSource().sendSuccess(() -> Component.literal("Hint: " + h).withStyle(ChatFormatting.YELLOW), false);
             return 1;
         }));
-        root.then(Commands.literal("sanity").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+        root.then(Commands.literal("sanity").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                 .executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     float s = Sanity.get(p);
                     c.getSource().sendSuccess(() -> Component.literal(String.format("Sanity: %.0f / 100 (%s)", s, sanityWord(s))), false);
                     return Math.round(s);
                 })
-                .then(Commands.literal("set").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("set").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                         .then(Commands.argument("value", FloatArgumentType.floatArg(0, 100))
                                 .executes(c -> setSanity(c, List.of(c.getSource().getPlayerOrException())))
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
-        var go = Commands.literal("go").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+        var go = Commands.literal("go").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
         for (String where : List.of("level0", "poolrooms", "deep_pools", "studio", "hollow_suburb", "red_street", "parking_lot", "fisher_mill", "potholes", "motion", "dreamworld"))
             go.then(Commands.literal(where).executes(c -> go(c, where)));
         for (int i = 0; i < net.lal.backrooms.dreamworld.DreamLayout.AREAS; i++) {
@@ -164,11 +164,11 @@ public final class BackroomsCommands {
             return 0;
         }));
         root.then(go);
-        root.then(Commands.literal("kit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "a survival kit",
+        root.then(Commands.literal("kit").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> give(c, "a survival kit",
                 new ItemStack(SanityItems.ALMOND_WATER, 6), new ItemStack(SanityItems.CRACKERS, 6), new ItemStack(FisherMillItems.WALL_CHALK),
                 new ItemStack(BackroomsMod.WARD_CANDLE, 2), new ItemStack(ObeliskItems.SODIUM_EMBER, 6), new ItemStack(ObeliskItems.STILLWATER_VIAL, 2),
                 new ItemStack(ObeliskItems.HOLLOW_FEATHER), new ItemStack(ObeliskItems.HUMMING_STONE))));
-        root.then(Commands.literal("storm").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> {
+        root.then(Commands.literal("storm").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
             ServerLevel ph = c.getSource().getServer().getLevel(PotholesData.DIMENSION);
             if (ph == null || ph.players().isEmpty()) {
                 c.getSource().sendFailure(Component.literal("Nobody's in the Potholes for a storm to roll over."));
@@ -183,12 +183,12 @@ public final class BackroomsCommands {
             c.getSource().sendSuccess(() -> Component.literal("A dust storm is coming. (Again to stop it.)"), true);
             return 1;
         }));
-        root.then(Commands.literal("loosen").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(BackroomsCommands::loosen));
-        root.then(Commands.literal("generators").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "every generator",
+        root.then(Commands.literal("loosen").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(BackroomsCommands::loosen));
+        root.then(Commands.literal("generators").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> give(c, "every generator",
                 stack(BackroomsMod.BACKROOMS_GENERATOR), stack(BackroomsMod.FULL_BACKROOMS_GENERATOR), stack(BackroomsMod.POOLROOMS_GENERATOR),
                 stack(BackroomsMod.FISHER_MILL_GENERATOR), stack(BackroomsMod.POTHOLES_GENERATOR), stack(net.lal.backrooms.level94.Level94Blocks.DOOR),
                 stack(net.lal.backrooms.level1.Level1Blocks.GENERATOR))));
-        root.then(Commands.literal("reset").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+        root.then(Commands.literal("reset").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                 .executes(c -> {
                     c.getSource().sendSuccess(() -> Component.literal("This wipes every backrooms level clean: everything built in them, everything left there, every record of them. "
                             + "Anyone inside is sent out. They'll be built fresh as people come in. To go ahead: /backrooms reset confirm").withStyle(ChatFormatting.RED), false);
@@ -208,7 +208,7 @@ public final class BackroomsCommands {
     }
 
     static boolean op(CommandSourceStack src) {
-        return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(src);
+        return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(src);
     }
 
     private static ItemStack stack(ItemLike i) {
