@@ -90,7 +90,7 @@ public final class BackroomsCommands {
         d.register(Commands.literal("backroomshelp")
                 .executes(c -> help(c, "commands"))
                 .then(Commands.argument("topic", StringArgument.word())
-                        .suggests((c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); })
+                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); }).toBrigadier())
                         .executes(c -> help(c, StringArgument.getString(c, "topic")))));
 
         d.register(Commands.literal("backroomskit").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> give(c, "10 crackers and 10 Almond Water",
@@ -122,7 +122,7 @@ public final class BackroomsCommands {
         root.then(Commands.literal("locate").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                 .executes(c -> locate(c, "any"))
                 .then(Commands.argument("kind", StringArgument.word())
-                        .suggests((c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (String k : Locator.PUBLIC) b.suggest(k); return b.buildFuture(); })
+                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (String k : Locator.PUBLIC) b.suggest(k); return b.buildFuture(); }).toBrigadier())
                         .executes(c -> locate(c, StringArgument.getString(c, "kind")))));
         root.then(Commands.literal("hint").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
             String h = HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)];
