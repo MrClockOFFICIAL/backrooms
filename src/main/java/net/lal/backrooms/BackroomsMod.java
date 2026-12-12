@@ -548,6 +548,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.lodger.LodgerEntities.init();
         net.lal.backrooms.baylin.BaylinEntities.init();
         net.lal.backrooms.nirvana.Nirvana.init();
+        SpawnEggs.init();
         net.lal.backrooms.dreamworld.DreamBlocks.init();
         net.lal.backrooms.lattice.LatticeBlocks.init();
         net.lal.backrooms.lattice.Lattice.init();
@@ -608,6 +609,7 @@ public final class BackroomsMod implements ModInitializer {
                 Identifier.withDefaultNamespace("spawn_eggs"))).register(output -> {
             output.accept(MomoEntities.MOMO_SPAWN_EGG);
             output.accept(BacteriaEntities.BACTERIA_SPAWN_EGG);
+            for (var egg : SpawnEggs.NEW.values()) output.accept(egg);
         });
 
         // the Backrooms tab: everything the mod adds, in order, then every other backrooms block not listed by hand
@@ -687,6 +689,7 @@ public final class BackroomsMod implements ModInitializer {
             for (var it : net.lal.backrooms.level1.Level1Items.ALL) output.accept(it);
             output.accept(net.lal.backrooms.level1.Level1Entities.WORKER_SPAWN_EGG);
             output.accept(net.lal.backrooms.baylin.BaylinEntities.BAYLIN_SPAWN_EGG);
+            for (var egg : SpawnEggs.NEW.values()) output.accept(egg);
             output.group(TabLayout.Group.LEVEL0);
             for (Block b : net.lal.backrooms.pools.PoolBlocks.ALL) output.accept(b.asItem());
             for (var it : net.lal.backrooms.pools.PoolItems.ALL) output.accept(it);

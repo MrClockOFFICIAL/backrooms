@@ -20,6 +20,7 @@ public final class CollectiveEntities {
     }
 
     public static void init() {
+        WallflowerSounds.WAKE.location();
         FabricDefaultAttributeRegistry.register(WALLFLOWER, WallflowerEntity.createAttributes());
     }
 

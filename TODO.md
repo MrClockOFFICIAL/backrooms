@@ -8,6 +8,8 @@ carry spoilers (🔒).
 
 ## Beta 1.2 (built 11 Dec, local, not pushed): what is left
 
+- [ ] Tests: `CollectiveGapsClientTest` fails (2 gaps into the void in the Collective's walls; fails before this session's work too); `LodgerClientTest` is layout-flaky (two different asserts across runs); `ClockNightClientTest`/`LocateRivalryClientTest` flake under load. Listen to the Wallflower and Baylin sounds.
+
 - [ ] Nirvana (built 12 Dec, local): hemp comes only from Baylin (author's answer 12 Dec); unbuilt parts still open: Reefer mob, music disc, painting, banner patterns, brewing recipes; Baylin's prices are [DEFAULT]; listen to the 6 new sounds; THC is not set off by neighbouring fire (this version has no fire hook), only flint and steel, fire charge and redstone; check the deerstalker's worn texture in a real client; every number (hits, charge, durations) is a [DEFAULT].
 
 - [ ] Baylin: (voice lines added 12 Dec; add more if the author sends them; ask the suburb spawn rate (1 in 1000 per 10 s is my default), stock (4 a day), and whether he is secret.

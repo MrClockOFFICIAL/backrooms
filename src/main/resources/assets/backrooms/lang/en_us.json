@@ -1594,5 +1594,19 @@
  "subtitles.backrooms.baylin.greeting": "Baylin: \"Whattup, mud\"",
  "subtitles.backrooms.baylin.menu": "Baylin: \"Watchu want?\"",
  "subtitles.backrooms.baylin.trade_done": "Baylin: \"Trade complete\"",
- "subtitles.backrooms.baylin.leave": "Baylin: \"He leaves\""
+ "subtitles.backrooms.baylin.leave": "Baylin: \"He leaves\"",
+ "subtitles.backrooms.wallflower.wake": "Something wakes in the wall",
+ "subtitles.backrooms.wallflower.step": "Heavy stone steps",
+ "subtitles.backrooms.wallflower.tell": "A dry click",
+ "subtitles.backrooms.wallflower.strike": "A crushing blow",
+ "item.backrooms.wallflower_spawn_egg": "Wallflower Spawn Egg",
+ "item.backrooms.robo_man_spawn_egg": "Robo-Man Spawn Egg",
+ "item.backrooms.animated_king_spawn_egg": "Animated King Spawn Egg",
+ "item.backrooms.deathmoth_spawn_egg": "Male Deathmoth Spawn Egg",
+ "item.backrooms.clock_man_spawn_egg": "Clock Guy Spawn Egg",
+ "item.backrooms.momoling_spawn_egg": "Momoling Spawn Egg",
+ "item.backrooms.slime_blob_spawn_egg": "Pulsing Blob Spawn Egg",
+ "item.backrooms.slime_walker_spawn_egg": "Fisher Mill Lifeform Spawn Egg",
+ "item.backrooms.lodger_spawn_egg": "Lodger Spawn Egg",
+ "item.backrooms.oosna_spawn_egg": "Oosna Spawn Egg"
 }

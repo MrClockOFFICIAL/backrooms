@@ -155,8 +155,7 @@ public class WallflowerEntity extends Monster {
         setInvisible(false);
         setTarget(p);
         woken++;
-        level().playSound(null, blockPosition(), SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 1.4f, 0.5f);
-        level().playSound(null, blockPosition(), SoundEvents.WARDEN_AGITATED, SoundSource.HOSTILE, 0.6f, 0.6f);
+        level().playSound(null, blockPosition(), WallflowerSounds.WAKE, SoundSource.HOSTILE, 1.4f, 1f);
     }
 
     @Override
@@ -249,7 +248,7 @@ public class WallflowerEntity extends Monster {
         unplace();
         entityData.set(DATA_FORM, CROUCH);
         setInvisible(false);
-        level().playSound(null, blockPosition(), SoundEvents.STONE_STEP, SoundSource.HOSTILE, 0.6f, 0.5f);
+        level().playSound(null, blockPosition(), WallflowerSounds.STEP, SoundSource.HOSTILE, 0.8f, 1f);
     }
 
     /** Freezes back into the wall where it stands, if the two cells are free. */
@@ -286,7 +285,7 @@ public class WallflowerEntity extends Monster {
             return;
         }
         // a faint dry click as you pass within six blocks: the tell
-        if (best < 36 && tickCount % 60 == 0 && random.nextInt(3) == 0) level().playSound(null, blockPosition(), SoundEvents.COMPARATOR_CLICK, SoundSource.BLOCKS, 0.25f, 0.5f);
+        if (best < 36 && tickCount % 60 == 0 && random.nextInt(3) == 0) level().playSound(null, blockPosition(), WallflowerSounds.TELL, SoundSource.BLOCKS, 0.4f, 1f);
         // staring: looking at it for four seconds
         Vec3 look = nearest.getLookAngle(), to = getBoundingBox().getCenter().subtract(nearest.getEyePosition());
         double dist = to.length();
@@ -324,7 +323,7 @@ public class WallflowerEntity extends Monster {
         if (hit) {
             hasStruck = true;
             struckTicks = 40;                                                  // a moment to flee in, before it goes
-            level.playSound(null, blockPosition(), SoundEvents.WARDEN_ATTACK_IMPACT, SoundSource.HOSTILE, 1.2f, 0.7f);
+            level.playSound(null, blockPosition(), WallflowerSounds.STRIKE, SoundSource.HOSTILE, 1.2f, 1f);
         }
         return hit;
     }

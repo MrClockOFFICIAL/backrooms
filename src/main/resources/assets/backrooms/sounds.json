@@ -7526,5 +7526,41 @@
     "attenuation_distance": 24
    }
   ]
+ },
+ "entity.backrooms.wallflower.wake": {
+  "subtitle": "subtitles.backrooms.wallflower.wake",
+  "sounds": [
+   {
+    "name": "backrooms:wallflower/wake",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.backrooms.wallflower.step": {
+  "subtitle": "subtitles.backrooms.wallflower.step",
+  "sounds": [
+   {
+    "name": "backrooms:wallflower/step",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.backrooms.wallflower.tell": {
+  "subtitle": "subtitles.backrooms.wallflower.tell",
+  "sounds": [
+   {
+    "name": "backrooms:wallflower/tell",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.backrooms.wallflower.strike": {
+  "subtitle": "subtitles.backrooms.wallflower.strike",
+  "sounds": [
+   {
+    "name": "backrooms:wallflower/strike",
+    "attenuation_distance": 32
+   }
+  ]
  }
 }
