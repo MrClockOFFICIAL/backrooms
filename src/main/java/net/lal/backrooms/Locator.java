@@ -121,7 +121,7 @@ public final class Locator {
         List<String> out = new ArrayList<>();
         out.add("way_in");
         switch (level) {
-            case "level0" -> { out.addAll(L0_WAYS); out.addAll(L0_ROOMS); if (withSecret) out.addAll(L0_SECRET); }
+            case "level0" -> { out.addAll(List.of("rooms", "stairs")); out.addAll(L0_WAYS); out.addAll(L0_ROOMS); if (withSecret) out.addAll(L0_SECRET); }
             case "fisher_mill" -> out.add("momo_den");
             case "dreamworld" -> out.addAll(List.of(net.lal.backrooms.dreamworld.DreamLayout.IDS));
             case "studio" -> out.addAll(List.of("hollow_suburb", "red_street"));
@@ -131,9 +131,18 @@ public final class Locator {
         return out;
     }
 
-    /** The landmark kind Level 0 writes down for a thing, or null if it isn't one of those. */
+    /** The landmark kind(s) Level 0 writes down for a thing (comma-separated for the groups "rooms" and "stairs"), or null if it isn't one of those. */
     public static String l0Kind(String thing) {
+        if (thing.equals("rooms")) return String.join(",", L0_ROOMS.stream().map(r -> "l0:" + r).toList());
+        if (thing.equals("stairs")) return "l0:crawl_ladder,l0:upper_stair";
         return L0_ROOMS.contains(thing) || thing.equals("crawl_ladder") || thing.equals("upper_stair") || L0_SECRET.contains(thing) && !thing.equals("lodger") ? "l0:" + thing : null;
+    }
+
+    /** Every landmark of these kinds (comma-separated). */
+    public static List<Landmarks.At> allOf(MinecraftServer server, String kinds) {
+        List<Landmarks.At> out = new ArrayList<>();
+        for (String k : kinds.split(",")) out.addAll(Landmarks.get(server).all(k));
+        return out;
     }
 
     /** Where {@code thing} of {@code level} is, nearest {@code from} first (empty: none built / none in this world). */
@@ -143,8 +152,9 @@ public final class Locator {
         if (lv == null) return out;
         String k = level.equals("level0") ? l0Kind(thing) : null;
         if (k != null) {
-            for (Landmarks.At a : Landmarks.get(server).all(k))
-                if (a.dimension().equals(lv.dim().identifier().toString())) out.add(new Place(lv.dim(), a.pos(), thing.replace('_', ' '), true));
+            for (String one : k.split(","))
+                for (Landmarks.At a : Landmarks.get(server).all(one))
+                    if (a.dimension().equals(lv.dim().identifier().toString())) out.add(new Place(lv.dim(), a.pos(), one.substring(3).replace('_', ' '), true));
         } else if (thing.equals("lodger")) {
             ServerLevel L0 = server.getLevel(BackroomsDims.LEVEL0);
             if (L0 != null)
@@ -202,7 +212,7 @@ public final class Locator {
         Integer f = tiles.floorY(tx, tz);
         if (f == null) return false;
         int k = tiles.isV2(tx, tz) && !tiles.isV3(tx, tz) ? Math.max(0, BackroomsGenerator.floorOf(f, p.getY())) : 0;
-        Seek sk = new Seek(tx, tz, f, k, Landmarks.get(L0.getServer()).all(kind).size());
+        Seek sk = new Seek(tx, tz, f, k, allOf(L0.getServer(), kind).size());
         sk.kind = kind;
         sk.go = go;
         SEEKS.put(p.getUUID(), sk);
@@ -234,13 +244,13 @@ public final class Locator {
             Seek s = e.getValue();
             if (p == null || L0 == null || p.level() != L0) { it.remove(); continue; }
             if (L0.getGameTime() < s.next) continue;
-            List<Landmarks.At> now = Landmarks.get(server).all(s.kind);
+            List<Landmarks.At> now = allOf(server, s.kind);
             if (now.size() > s.before) {
                 BlockPos best = null;
                 for (Landmarks.At a : now.subList(s.before, now.size()))
                     if (best == null || a.pos().distSqr(p.blockPosition()) < best.distSqr(p.blockPosition())) best = a.pos();
                 String at = best.getX() + " " + best.getY() + " " + best.getZ();
-                String name = s.kind.equals("crawl_hole") ? "a crawl hole into the Fisher Mill" : s.kind.replace("l0:", "").replace('_', ' ');
+                String name = s.kind.equals("crawl_hole") ? "a crawl hole into the Fisher Mill" : s.kind.contains(",") ? "one" : s.kind.replace("l0:", "").replace('_', ' ');
                 if (s.go) {
                     BackroomsDims.noteEntry(p);
                     BackroomsDims.send(p, L0, best.getX() + 0.5, best.getY(), best.getZ() + 0.5, p.getYRot());

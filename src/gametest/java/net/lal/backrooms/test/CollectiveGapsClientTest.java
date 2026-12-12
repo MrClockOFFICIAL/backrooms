@@ -67,6 +67,37 @@ public class CollectiveGapsClientTest implements FabricClientGameTest {
                     });
                     System.out.printf(Locale.ROOT, "[gaps] %s sector %d,%d: %d gaps %s%n", st, s0[0], s0[1], gaps.size(), gaps.stream().limit(4).map(BlockPos::toShortString).toList());
                     total += gaps.size();
+                    if (!gaps.isEmpty()) {
+                        BlockPos g0 = gaps.get(0);
+                        String m = server.computeOnServer(sv -> {
+                            ServerLevel L = Collective.level(sv);
+                            StringBuilder sb = new StringBuilder();
+                            for (int dy : new int[]{-10, -6, -5, -4, -3, -2, 4, 6, 9}) {
+                                sb.append("  dy=").append(dy).append('\n');
+                                for (int dz = -5; dz <= 5; dz++) {
+                                    for (int dx = -8; dx <= 8; dx++) {
+                                        var b = L.getBlockState(g0.offset(dx, dy, dz));
+                                        sb.append(dx == 0 && dz == 0 ? '@' : b.isAir() ? '.' : b.is(net.lal.backrooms.collective.CollectiveBlocks.TIMBER_POST) ? 'P' : b.is(net.lal.backrooms.collective.CollectiveBlocks.ROCK) ? 'R' : 'o');
+                                    }
+                                    sb.append('\n');
+                                }
+                            }
+                            return sb.toString();
+                        });
+                        String who = server.computeOnServer(sv -> {
+                            ServerLevel L = Collective.level(sv);
+                            StringBuilder sb = new StringBuilder();
+                            for (Direction d : Direction.Plane.HORIZONTAL)
+                                for (int dy = -1; dy <= 1; dy++) {
+                                    BlockPos mm = g0.relative(d).above(dy);
+                                    if (stand(L, mm)) sb.append("stand ").append(mm.toShortString()).append(" on ").append(L.getBlockState(mm.below()).getBlock().getDescriptionId()).append("; ");
+                                }
+                            sb.append("g0 below ").append(L.getBlockState(g0.below()).getBlock().getDescriptionId());
+                            return sb.toString();
+                        });
+                        System.out.println("[gaps] who stands next to the gap: " + who);
+                        System.out.println("[gaps] around the first gap " + g0.toShortString() + ":\n" + m);
+                    }
                     if (st != Style.PILLAR_HALL && st != Style.CISTERN && st != Style.PLAZA) {      // (the halls and the plaza are open to the sky on purpose)
                         List<BlockPos> sky = server.computeOnServer(s -> {
                             ServerLevel L = Collective.level(s);

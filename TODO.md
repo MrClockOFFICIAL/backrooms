@@ -8,7 +8,7 @@ carry spoilers (🔒).
 
 ## Beta 1.2 (built 11 Dec, local, not pushed): what is left
 
-- [ ] Tests: `CollectiveGapsClientTest` fails (2 gaps into the void in the Collective's walls; fails before this session's work too); `LodgerClientTest` is layout-flaky (two different asserts across runs); `ClockNightClientTest`/`LocateRivalryClientTest` flake under load. Listen to the Wallflower and Baylin sounds.
+- [ ] Tests: `CollectiveGapsClientTest` still fails (2 gaps: a walkable concrete-board structure in open air at 123,81,-134 in the mine sector 0,-1; cause not found, see HANDOFF); `ClockNightClientTest` flakes under load. Listen to the Wallflower and Baylin sounds.
 
 - [ ] Nirvana (built 12 Dec, local): hemp comes only from Baylin (author's answer 12 Dec); unbuilt parts still open: Reefer mob, music disc, painting, banner patterns, brewing recipes; Baylin's prices are [DEFAULT]; listen to the 6 new sounds; THC is not set off by neighbouring fire (this version has no fire hook), only flint and steel, fire charge and redstone; check the deerstalker's worn texture in a real client; every number (hits, charge, durations) is a [DEFAULT].
 
@@ -20,7 +20,7 @@ carry spoilers (🔒).
 - [ ] Water Damage: soaked boxes only. (Done 12 Dec: bedrooms, rubble, empty coolers, rotten floor patch, waterlogged intercom, arrow-change event, drips, bottled floodwater with Hydrolitis.)
 - [ ] Exit: the white flash, hear the wind (synthesised 12 Dec; thirst refill done 11 Dec), a rate check over many sections, the "deeper" fake (Water Damage stage 4 / the Studio).
 - [ ] Level 0 stairs: hand-play the Studio stair, the crawl ledges and the upper-floor stair; ❓ should the Studio move into the Level 0 dimension; upper floors are old-style plans, not V3 (V3 upper floors later); push the 26.4 port (asked, not answered).
-- [ ] locate/go groups (`rooms`, `stairs`, `levels`, chosen 12 Dec) not built; hand-test `locate level0 <room>` building outward in a real world.
+- [ ] locate groups built (`locate level0 rooms|stairs`, `locate levels`); `go level0 rooms|stairs` works too; `go levels` does not exist. Hand-test `locate level0 <room>` building outward in a real world.
 - [ ] Red Street: red fog, a car that passes unseen, houses that move between loops.
 - [ ] Re-run the whole gametest suite and the Full Backrooms Generator 5x5 timing (about 75 s) before any push.
 

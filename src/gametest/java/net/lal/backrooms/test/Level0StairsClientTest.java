@@ -117,7 +117,7 @@ public class Level0StairsClientTest implements FabricClientGameTest {
             System.out.println("[stairs] landmarks: studio_stair " + marks[0] + ", crawl_ladder " + marks[1] + ", upper_stair " + marks[2] + ", rooms " + marks[3]);
             check(marks[0] > 0 && marks[1] > 0 && marks[2] > 0 && marks[3] > 0, "Level 0 didn't write down its stairs and rooms");
             for (String cmd : new String[]{"backrooms locate level0 studio_stair", "backrooms locate level0 pit_grid", "backrooms locate level0", "backrooms locate studio hollow_suburb",
-                    "backrooms locate dreamworld village_hills", "backrooms locate level0 nonsense"})
+                    "backrooms locate dreamworld village_hills", "backrooms locate level0 nonsense", "backrooms locate levels", "backrooms locate level0 rooms", "backrooms locate level0 stairs"})
                 server.runCommand("execute as @p at @p run " + cmd);
             check(net.lal.backrooms.Locator.things("level0", false).contains("pit_grid") && !net.lal.backrooms.Locator.things("level0", false).contains("exit")
                     && net.lal.backrooms.Locator.things("level0", true).contains("exit"), "the thing lists are wrong (the Exit must be typed only)");

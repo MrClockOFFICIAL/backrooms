@@ -122,7 +122,7 @@ public final class BackroomsCommands {
         root.then(Commands.literal("locate").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                 .executes(c -> locate(c, "any"))
                 .then(Commands.argument("kind", StringArgument.word())
-                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (Locator.Lvl l : Locator.LEVELS) if (!l.secret()) b.suggest(l.word()); b.suggest("momo_den"); return b.buildFuture(); }).toBrigadier())
+                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (Locator.Lvl l : Locator.LEVELS) if (!l.secret()) b.suggest(l.word()); b.suggest("momo_den"); b.suggest("levels"); return b.buildFuture(); }).toBrigadier())
                         .executes(c -> locate(c, StringArgument.getString(c, "kind")))
                         .then(Commands.argument("thing", StringArgument.word())
                                 .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> {
@@ -375,6 +375,7 @@ public final class BackroomsCommands {
         ServerPlayer p = c.getSource().getPlayerOrException();
         ServerLevel lv = (ServerLevel) p.level();
         List<net.minecraft.world.level.block.Block> only = null;
+        if (kind.equals("levels")) return locateLevels(c, p, lv);
         if (Locator.level(kind) != null) return locateThing(c, kind, "way_in");
         if (Locator.isPlace(kind)) return locatePlace(c, p, lv, kind);
         if (!kind.equals("any")) {
@@ -466,6 +467,23 @@ public final class BackroomsCommands {
             return 0;
         }
         return showPlaces(c, p, lv, label, found);
+    }
+
+    /** {@code /backrooms locate levels}: the nearest way into every level that isn't a secret, one line each. */
+    private static int locateLevels(CommandContext<CommandSourceStack> c, ServerPlayer p, ServerLevel lv) {
+        MutableComponent out = Component.literal("Ways into the levels:").withStyle(ChatFormatting.GOLD);
+        int n = 0;
+        for (Locator.Lvl l : Locator.LEVELS) {
+            if (l.secret()) continue;
+            List<Locator.Place> f = Locator.findThing(lv.getServer(), l.word(), "way_in", lv.dimension(), p.blockPosition());
+            out.append(Component.literal("\n" + l.word().replace('_', ' ') + ": ").withStyle(ChatFormatting.WHITE));
+            if (f.isEmpty()) { out.append(Component.literal("none known (try /backrooms go " + l.go() + ")").withStyle(ChatFormatting.GRAY)); continue; }
+            BlockPos q = f.get(0).pos();
+            n++;
+            out.append(Component.literal(f.get(0).what() + ", " + (f.get(0).dim() == lv.dimension() ? ObeliskItems.describe(p.blockPosition(), q) : "in " + BackroomsDims.name(f.get(0).dim())) + " [" + q.getX() + " " + q.getY() + " " + q.getZ() + "]").withStyle(ChatFormatting.GRAY));
+        }
+        c.getSource().sendSuccess(() -> out, false);
+        return n;
     }
 
     /** The typed-only levels for {@code /backrooms go}. */
