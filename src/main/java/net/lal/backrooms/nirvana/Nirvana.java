@@ -7,6 +7,7 @@ public final class Nirvana {
         NirvanaEffects.init();
         NirvanaBlocks.init();
         NirvanaItems.init();
+        NirvanaEntities.init();
     }
 
     private Nirvana() {}

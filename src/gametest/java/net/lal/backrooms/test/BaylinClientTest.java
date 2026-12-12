@@ -60,7 +60,7 @@ public class BaylinClientTest implements FabricClientGameTest {
                 e.setPos(p.getX() + 2, p.getY(), p.getZ());
                 L.addFreshEntity(e);
                 var offers = e.getOffers();
-                if (offers.size() != 1) return "offers " + offers.size();
+                if (offers.size() != 5) return "offers " + offers.size();
                 MerchantOffer o = offers.get(0);
                 if (!o.getResult().is(SanityItems.ALMOND_WATER) || o.getResult().getCount() != 1) return "result " + o.getResult();
                 if (!o.getItemCostA().item().value().equals(Items.EMERALD) || o.getItemCostA().count() != 2) return "cost " + o.getItemCostA();

@@ -133,15 +133,20 @@ public final class NirvanaBlocks {
         public static void puff(Level level, BlockPos pos) {
             if (!(level instanceof ServerLevel L)) return;
             level.removeBlock(pos, false);
-            AreaEffectCloud cloud = new AreaEffectCloud(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5);
+            cloud(L, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5);
+        }
+
+        /** The cloud itself: a Peace cloud 3.5 blocks wide that thins out over 20 seconds, with smoke and a soft whump. */
+        public static void cloud(ServerLevel L, double x, double y, double z) {
+            AreaEffectCloud cloud = new AreaEffectCloud(L, x, y, z);
             cloud.setRadius(3.5f);
             cloud.setDuration(400);
             cloud.setRadiusPerTick(-3.5f / 400f);
             cloud.addEffect(new MobEffectInstance(NirvanaEffects.PEACE, 200, 0));
             cloud.setCustomParticle(ParticleTypes.CLOUD);
-            level.addFreshEntity(cloud);
-            L.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 30, 0.6, 0.4, 0.6, 0.02);
-            level.playSound(null, pos, NirvanaSounds.PUFF, net.minecraft.sounds.SoundSource.BLOCKS, 1f, 1f);
+            L.addFreshEntity(cloud);
+            L.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y + 0.5, z, 30, 0.6, 0.4, 0.6, 0.02);
+            L.playSound(null, x, y, z, NirvanaSounds.PUFF, net.minecraft.sounds.SoundSource.BLOCKS, 1f, 1f);
         }
 
         @Override

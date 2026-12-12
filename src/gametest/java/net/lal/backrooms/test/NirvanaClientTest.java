@@ -45,10 +45,20 @@ public class NirvanaClientTest implements FabricClientGameTest {
                 L.setBlockAndUpdate(at, NirvanaBlocks.THC.defaultBlockState());
                 NirvanaBlocks.Thc.puff(L, at);
                 out.append("thcGone=").append(L.getBlockState(at).isAir()).append(",clouds=").append(L.getEntitiesOfClass(net.minecraft.world.entity.AreaEffectCloud.class, p.getBoundingBox().inflate(8)).size());
+                var cart = net.lal.backrooms.nirvana.NirvanaEntities.THC_MINECART.create(L, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                cart.setPos(p.getX() + 3, p.getY(), p.getZ() + 3);
+                L.addFreshEntity(cart);
+                cart.primeFuse(L.damageSources().generic());
+                for (int i = 0; i < 0; i++) {}
+                out.append(",cartPrimed=").append(cart.isPrimed());
+                var bay = net.lal.backrooms.baylin.BaylinEntities.BAYLIN.create(L, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                bay.setPos(p.getX(), p.getY(), p.getZ() + 5);
+                L.addFreshEntity(bay);
+                out.append(",baylinOffers=").append(bay.getOffers().size());
                 return out.toString();
             });
             System.out.println("[nirvana] " + res);
-            if (!res.contains("pen=true") || !res.contains("buzz=true") || !res.contains("peace=true") || !res.contains("thcGone=true") || !res.contains("clouds=1")) throw new AssertionError(res);
+            if (!res.contains("pen=true") || !res.contains("buzz=true") || !res.contains("peace=true") || !res.contains("thcGone=true") || !res.contains("clouds=1") || !res.contains("cartPrimed=true") || !res.contains("baylinOffers=5")) throw new AssertionError(res);
             ctx.waitTicks(20);
             ctx.takeScreenshot("nirvana_world");
         }

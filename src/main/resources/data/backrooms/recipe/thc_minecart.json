@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:thc",
+  "minecraft:minecart"
+ ],
+ "result": {
+  "id": "backrooms:thc_minecart",
+  "count": 1
+ }
+}

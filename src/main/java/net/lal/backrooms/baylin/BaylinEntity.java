@@ -65,6 +65,11 @@ public class BaylinEntity extends AbstractVillager {
         MerchantOffers offers = getOffers();
         // two emeralds buy a bottle of almond water; STOCK bottles, restocked daily
         offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(SanityItems.ALMOND_WATER), STOCK, 0, 0f));
+        // the Nirvana goods, two of each a day [ANSWER 12 Dec, DEFAULT prices]
+        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 1), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.HEMP_SEEDS, 4), 2, 0, 0f));
+        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.WEED), 2, 0, 0f));
+        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 1), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.JOINT), 2, 0, 0f));
+        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 4), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.BARS[random.nextInt(net.lal.backrooms.nirvana.NirvanaItems.BARS.length)]), 2, 0, 0f));
     }
 
     @Override

@@ -344,6 +344,18 @@ def bar(a, col):
     a.dots([(16, 27.5)], (90, 255, 150), 0.65)
 
 
+@item("thc_minecart")
+def _(a):
+    a.shape(lambda d: d.polygon([P(3, 18), P(29, 18), P(26, 28), P(6, 28)], fill=255), (150, 156, 164), (80, 86, 94), axis=1)
+    a.stroke([(4.5, 20), (27.5, 20)], (205, 212, 220), 0.7, 150)
+    a.shape(lambda d: d.rectangle([P(8, 5), P(24, 18)], fill=255), (110, 175, 60), (50, 115, 35), axis=1)
+    a.stroke([(16, 5.5), (16, 17.5)], (40, 90, 30), 0.6, 160)
+    a.stroke([(8.5, 11.5), (23.5, 11.5)], (40, 90, 30), 0.6, 160)
+    r = np.random.default_rng(14)
+    a.dots([(r.uniform(9, 23), r.uniform(6, 17)) for _ in range(9)], (238, 140, 46), 0.55)
+    a.dots([(9, 29), (23, 29)], (45, 48, 54), 1.7)
+
+
 for fid, fname, col, _ing in FLAV:
     a = Art()
     bar(a, col)
@@ -656,6 +668,7 @@ def write_recipes():
     shaped("hemp_crate", ["HHH", "HPH", "HHH"], {"H": b("hemp"), "P": "minecraft:oak_planks"}, "hemp_crate")
     shaped("weed_crate", ["WWW", "WPW", "WWW"], {"W": b("weed"), "P": "minecraft:oak_planks"}, "weed_crate")
     shaped("thc", ["WGW", "GWG", "WGW"], {"W": b("weed"), "G": "minecraft:gunpowder"}, "thc")
+    shapeless("thc_minecart", [b("thc"), "minecraft:minecart"], "thc_minecart")
     shapeless("hemp_from_crate", [b("hemp_crate")], "hemp", 8)
     shapeless("weed_from_crate", [b("weed_crate")], "weed", 8)
     shapeless("joint", [b("weed"), "minecraft:paper"], "joint")
@@ -678,7 +691,7 @@ def lang_entries():
     L = {}
     names = {"hemp": "Hemp", "hemp_seeds": "Hemp Seeds", "hemp_cloth": "Hemp Cloth", "weed": "Weed Bud", "joint": "Joint", "old_pipe": "Old Pipe", "stuffed_pipe": "Stuffed Pipe",
              "suspicious_pipe": "Suspicious Pipe", "bong": "Bong", "herbal_salve": "Herbal Salve", "weed_brownie": "Weed Brownie", "deerstalker": "Deerstalker",
-             "distillate": "Distillate", "empty_510_cart": "Empty 510 Cart", "510_cart": "510 Cart", "510_battery": "510 Battery", "510_pen": "510 Pen", "dispo_cart": "Dispo Cart"}
+             "distillate": "Distillate", "empty_510_cart": "Empty 510 Cart", "510_cart": "510 Cart", "510_battery": "510 Battery", "510_pen": "510 Pen", "dispo_cart": "Dispo Cart", "thc_minecart": "Minecart with THC"}
     for k, v in names.items():
         L[f"item.backrooms.{k}"] = v
     for fid, fn, _c, _i in FLAV:
@@ -696,6 +709,7 @@ def lang_entries():
         t = c.replace("_", " ").title()
         L[f"block.backrooms.{c}_hemp_burlap"] = f"{t} Hemp Burlap"
         L[f"block.backrooms.{c}_woven_burlap"] = f"{t} Woven Burlap"
+    L["entity.backrooms.thc_minecart"] = "Minecart with THC"
     L["effect.backrooms.peace"] = "Peace"
     L["effect.backrooms.buzz"] = "Buzz"
     L["message.backrooms.bong_empty"] = "Nothing to pack the bowl with."

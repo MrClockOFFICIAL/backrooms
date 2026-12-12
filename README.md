@@ -1349,9 +1349,9 @@ doors at night. The day is 40 minutes long and the town chimes the hour from the
 
 Every house can be entered: the front door is a wide double door that opens onto a floor level with the path, the rooms inside are tall enough for the residents, and they can be found indoors. Everything in the town, the roads, lawns, lamps and tunnel walls included, can be broken in survival (nothing drops).
 
-**Baylin** is a trader who very rarely turns up (1 in 10000 in Level 0; likelier in the town). He sells a bottle of almond water for two emeralds, four a day.
+**Baylin** is a trader who very rarely turns up (1 in 10000 in Level 0; likelier in the town). He sells a bottle of almond water for two emeralds, four a day, and a few other things two a day.
 
-**Hemp and vaping** (a rewrite of the Nirvana mod, with new art and sounds): hemp grows from seeds into a crop; hemp cloth makes 17 colours of burlap and woven burlap; weed buds fill joints, pipes and a bong; a THC block puffs out a cloud of Peace when lit; and a vape set (distillate, 510 carts, battery, pen, dispo cart, six Nimbus Bar flavours) gives a short Buzz. Everything is in the Backrooms creative tab and craftable; none of it is found in the levels yet.
+**Hemp and vaping** (a rewrite of the Nirvana mod, with new art and sounds): hemp grows from seeds into a crop; hemp cloth makes 17 colours of burlap and woven burlap; weed buds fill joints, pipes and a bong; a THC block puffs out a cloud of Peace when lit; and a vape set (distillate, 510 carts, battery, pen, dispo cart, six Nimbus Bar flavours) gives a short Buzz. Everything is in the Backrooms creative tab and craftable; there is also a minecart that carries THC. The only way to find any of it in the world is to trade with Baylin.
 
 - **Residents.** Each has a home, a job and a daily routine: sleep at home, commute, work (cashiers, cooks, teachers, medics,
   firefighters, postal workers, librarians, police, security, soldiers, park crews and more), then the park or home. Their job is the
