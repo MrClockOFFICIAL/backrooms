@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:cocoa_beans",
+  "minecraft:wheat",
+  "backrooms:weed"
+ ],
+ "result": {
+  "id": "backrooms:weed_brownie",
+  "count": 2
+ }
+}

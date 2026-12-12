@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WWW",
+  "WPW",
+  "WWW"
+ ],
+ "key": {
+  "W": "backrooms:weed",
+  "P": "minecraft:oak_planks"
+ },
+ "result": {
+  "id": "backrooms:weed_crate",
+  "count": 1
+ }
+}

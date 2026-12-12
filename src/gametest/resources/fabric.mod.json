@@ -20,6 +20,7 @@
       "net.lal.backrooms.test.SuburbClientTest",
       "net.lal.backrooms.test.SuburbHousesClientTest",
       "net.lal.backrooms.test.BaylinClientTest",
+      "net.lal.backrooms.test.NirvanaClientTest",
       "net.lal.backrooms.test.ClockTownClientTest",
     "net.lal.backrooms.test.ClockLawClientTest",
     "net.lal.backrooms.test.ClockCivicClientTest",

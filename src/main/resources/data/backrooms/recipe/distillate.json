@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:weed",
+  "minecraft:glass_bottle",
+  "minecraft:blaze_powder"
+ ],
+ "result": {
+  "id": "backrooms:distillate",
+  "count": 2
+ }
+}

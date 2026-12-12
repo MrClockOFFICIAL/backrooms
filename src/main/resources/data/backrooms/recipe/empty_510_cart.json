@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "N",
+  "P",
+  "N"
+ ],
+ "key": {
+  "N": "minecraft:iron_nugget",
+  "P": "minecraft:glass_pane"
+ },
+ "result": {
+  "id": "backrooms:empty_510_cart",
+  "count": 2
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "half=lower": {
+   "model": "backrooms:block/bliss_bloom_bottom"
+  },
+  "half=upper": {
+   "model": "backrooms:block/bliss_bloom_top"
+  }
+ }
+}

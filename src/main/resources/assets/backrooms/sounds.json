@@ -7436,5 +7436,59 @@
     "attenuation_distance": 24
    }
   ]
+ },
+ "item.backrooms.bong": {
+  "subtitle": "subtitles.backrooms.bong",
+  "sounds": [
+   {
+    "name": "backrooms:nirvana/bong",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "item.backrooms.smoking": {
+  "subtitle": "subtitles.backrooms.smoking",
+  "sounds": [
+   {
+    "name": "backrooms:nirvana/smoking",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "item.backrooms.salve": {
+  "subtitle": "subtitles.backrooms.salve",
+  "sounds": [
+   {
+    "name": "backrooms:nirvana/salve",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "item.backrooms.vape_pull": {
+  "subtitle": "subtitles.backrooms.vape_pull",
+  "sounds": [
+   {
+    "name": "backrooms:nirvana/vape_pull",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "item.backrooms.vape_exhale": {
+  "subtitle": "subtitles.backrooms.vape_exhale",
+  "sounds": [
+   {
+    "name": "backrooms:nirvana/vape_exhale",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "block.backrooms.thc_puff": {
+  "subtitle": "subtitles.backrooms.thc_puff",
+  "sounds": [
+   {
+    "name": "backrooms:nirvana/thc_puff",
+    "attenuation_distance": 32
+   }
+  ]
  }
 }

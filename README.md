@@ -1351,6 +1351,8 @@ Every house can be entered: the front door is a wide double door that opens onto
 
 **Baylin** is a trader who very rarely turns up (1 in 10000 in Level 0; likelier in the town). He sells a bottle of almond water for two emeralds, four a day.
 
+**Hemp and vaping** (a rewrite of the Nirvana mod, with new art and sounds): hemp grows from seeds into a crop; hemp cloth makes 17 colours of burlap and woven burlap; weed buds fill joints, pipes and a bong; a THC block puffs out a cloud of Peace when lit; and a vape set (distillate, 510 carts, battery, pen, dispo cart, six Nimbus Bar flavours) gives a short Buzz. Everything is in the Backrooms creative tab and craftable; none of it is found in the levels yet.
+
 - **Residents.** Each has a home, a job and a daily routine: sleep at home, commute, work (cashiers, cooks, teachers, medics,
   firefighters, postal workers, librarians, police, security, soldiers, park crews and more), then the park or home. Their job is the
   hat they wear: police cap, military helmet, firefighter helmet, medical cap, postal cap, hard hat, chef hat, cashier visor and
