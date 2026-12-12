@@ -38,7 +38,7 @@ public final class OosnaClient {
 
     /** 0 far away, 1 at the den. */
     public static float closeness() {
-        return distance < 0 ? 0 : Mth.clamp(1f - distance / RANGE, 0f, 1f);
+        return distance < 0 ? 0 : Math.clamp(1f - distance / RANGE, 0f, 1f);
     }
 
     public static float mainVolume() {

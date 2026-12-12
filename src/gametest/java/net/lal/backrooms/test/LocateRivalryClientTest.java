@@ -76,7 +76,22 @@ public class LocateRivalryClientTest implements FabricClientGameTest {
             System.out.println("[locate] crawl holes recorded: " + before + " -> " + after);
             check(after > before, "the seek never produced a crawl hole");
 
-            // ---- Momo hunts a passive mob
+            // ---- Momo hunts a passive mob (on open ground: ten clear blocks to the east, so a wall can't hide the pig)
+            server.computeOnServer(s -> {
+                ServerLevel L0 = Level0Dimension.level(s);
+                ServerPlayer p = s.getPlayerList().getPlayers().get(0);
+                for (int t = 0; t < 400; t++) {
+                    BlockPos at = Level0Dimension.randomSpot(L0, p.getRandom(), 25);
+                    boolean clear = true;
+                    for (int dx = 0; dx <= 10 && clear; dx++)
+                        for (int dz = -1; dz <= 1 && clear; dz++)
+                            clear = L0.getBlockState(at.offset(dx, 0, dz)).getCollisionShape(L0, at.offset(dx, 0, dz)).isEmpty() && L0.getBlockState(at.offset(dx, 1, dz)).getCollisionShape(L0, at.offset(dx, 1, dz)).isEmpty()
+                                    && !L0.getBlockState(at.offset(dx, -1, dz)).isAir();
+                    if (clear) { BackroomsDims.send(p, L0, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0); break; }
+                }
+                return 0;
+            });
+            ctx.waitTicks(40);
             server.computeOnServer(s -> {
                 ServerLevel L0 = Level0Dimension.level(s);
                 ServerPlayer p = s.getPlayerList().getPlayers().get(0);

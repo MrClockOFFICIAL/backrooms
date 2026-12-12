@@ -147,7 +147,7 @@ public class MachineBlock extends HorizontalDirectionalBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server) {
             RandomSource r = server.getRandom();
-            server.playSound(null, pos, kind.storage ? SoundEvents.WOOD_HIT : SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.8f, 0.5f + r.nextFloat() * 0.2f);
+            server.playSound(null, pos, kind.storage ? net.lal.backrooms.Snd.WOOD_HIT : net.lal.backrooms.Snd.CHAIN_HIT, SoundSource.BLOCKS, 0.8f, 0.5f + r.nextFloat() * 0.2f);
             String[] lines = switch (kind) {
                 case CLOCK -> new String[]{"The clock stopped at 4:17. A long time ago.", "The hands don't move."};
                 case CALENDAR -> new String[]{"MARCH 1949. Nobody turned the page.", "Someone circled the 18th."};

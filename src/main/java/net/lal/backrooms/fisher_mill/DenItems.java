@@ -79,7 +79,7 @@ public final class DenItems {
                 }
                 BlockState s = BackroomsMod.CHALK_MARK.defaultBlockState().setValue(WallDecalBlock.FACING, face).setValue(WallDecalBlock.VARIANT, mark);
                 server.setBlock(at, s, net.minecraft.world.level.block.Block.UPDATE_ALL);
-                server.playSound(null, at, SoundEvents.SAND_STEP, SoundSource.PLAYERS, 0.5f, 1.6f);
+                server.playSound(null, at, net.lal.backrooms.Snd.SAND_STEP, SoundSource.PLAYERS, 0.5f, 1.6f);
                 if (ctx.getPlayer() != null) ctx.getItemInHand().hurtAndBreak(1, ctx.getPlayer(), net.minecraft.world.entity.EquipmentSlot.MAINHAND);
             }
             return InteractionResult.SUCCESS;

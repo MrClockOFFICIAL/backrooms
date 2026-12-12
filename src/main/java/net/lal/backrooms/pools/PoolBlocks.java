@@ -25,7 +25,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LadderBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -39,7 +39,7 @@ public final class PoolBlocks {
     private PoolBlocks() {}
 
     private static Block tile(String name, MapColor c, int light) {
-        BlockBehaviour.Properties p = indestructible(c, SoundType.STONE);
+        BlockBehaviour.Properties p = indestructible(c, BlockSoundSets.STONE);
         if (light > 0) p = p.lightLevel(s -> light);
         if (light > 0 && !name.equals("pr_blue_glow")) p = p.emissiveRendering(s -> true);      // (the blue lights' bulbs glow in their model; the tile round them doesn't)
         return register(name, Block::new, p);
@@ -148,7 +148,7 @@ public final class PoolBlocks {
             net.lal.backrooms.cassette.Cassettes.maybe(r, got);
             net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.POOLS, r, got);
             for (var st : got) if (!player.getInventory().add(st)) player.spawnAtLocation(L, st);
-            L.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
+            L.playSound(null, pos, net.lal.backrooms.Snd.WOOL_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
             player.sendOverlayMessage(Component.literal("You rummage through damp towels. Someone left things behind."));
             return InteractionResult.SUCCESS;
         }
@@ -174,7 +174,7 @@ public final class PoolBlocks {
         public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource r) {
             double x = pos.getX() + 0.5, y = pos.getY(), z = pos.getZ() + 0.5;
             if (kind == 0) {                                                     // a jet: bubbles boiling up
-                for (int i = 0; i < 4; i++) level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, x + (r.nextDouble() - 0.5), y + 1.1, z + (r.nextDouble() - 0.5), 0, 0.1, 0);
+                for (int i = 0; i < 4; i++) level.addParticle(new net.minecraft.core.particles.BubbleColumnUpParticleOptions(0.0f), x + (r.nextDouble() - 0.5), y + 1.1, z + (r.nextDouble() - 0.5), 0, 0.1, 0);
             } else {                                                             // a fountain: spray
                 for (int i = 0; i < 3; i++)
                     level.addParticle(ParticleTypes.SPLASH, x + (r.nextDouble() - 0.5) * 0.4, y + (kind == 1 ? 1.0 : 0.95), z + (r.nextDouble() - 0.5) * 0.4,
@@ -255,11 +255,11 @@ public final class PoolBlocks {
         }
     }
 
-    private static BlockBehaviour.Properties props(MapColor c, SoundType s) {
+    private static BlockBehaviour.Properties props(MapColor c, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> s) {
         return indestructible(c, s).noOcclusion().noCollision();
     }
 
-    private static Block fitting(String name, Fitting.Kind kind, MapColor c, SoundType s, double x0, double y0, double z0, double x1, double y1, double z1) {
+    private static Block fitting(String name, Fitting.Kind kind, MapColor c, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> s, double x0, double y0, double z0, double x1, double y1, double z1) {
         return register(name, p -> new Fitting(p, kind, x0, y0, z0, x1, y1, z1), props(c, s));
     }
 
@@ -270,44 +270,44 @@ public final class PoolBlocks {
     public static final List<Block> SLIDES = List.of(tile("pr_slide_red", MapColor.COLOR_RED, 0), tile("pr_slide_yellow", MapColor.COLOR_YELLOW, 0),
             tile("pr_slide_blue", MapColor.COLOR_BLUE, 0), tile("pr_slide_green", MapColor.COLOR_GREEN, 0));
     // the ways about
-    public static final Block DRAIN = register("pr_drain", p -> new Drain(p, false), indestructible(MapColor.METAL, SoundType.METAL));
-    public static final Block DEEP_DRAIN = register("pr_deep_drain", p -> new Drain(p, true), indestructible(MapColor.COLOR_BLACK, SoundType.METAL));
-    public static final Block MANHOLE = register("pr_manhole", Manhole::new, indestructible(MapColor.METAL, SoundType.METAL));
+    public static final Block DRAIN = register("pr_drain", p -> new Drain(p, false), indestructible(MapColor.METAL, BlockSoundSets.METAL));
+    public static final Block DEEP_DRAIN = register("pr_deep_drain", p -> new Drain(p, true), indestructible(MapColor.COLOR_BLACK, BlockSoundSets.METAL));
+    public static final Block MANHOLE = register("pr_manhole", Manhole::new, indestructible(MapColor.METAL, BlockSoundSets.METAL));
     /** A piece of a tunnel's smooth vaulted ceiling (see VaultBlock). */
-    public static final Block VAULT = register("pr_vault", VaultBlock::new, indestructible(MapColor.SNOW, SoundType.STONE).noOcclusion());
-    public static final Block SLIDE_MOUTH = register("pr_slide_mouth", SlideMouth::new, indestructible(MapColor.COLOR_YELLOW, SoundType.STONE).noOcclusion());
-    public static final Block LADDER = register("pr_ladder", LadderBlock::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block VAULT = register("pr_vault", VaultBlock::new, indestructible(MapColor.SNOW, BlockSoundSets.STONE).noOcclusion());
+    public static final Block SLIDE_MOUTH = register("pr_slide_mouth", SlideMouth::new, indestructible(MapColor.COLOR_YELLOW, BlockSoundSets.STONE).noOcclusion());
+    public static final Block LADDER = register("pr_ladder", LadderBlock::new, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
     // things on the floor and in the water
-    public static final Block JET = register("pr_jet", p -> new Bubbler(p, 0, Shapes.block()), indestructible(MapColor.SNOW, SoundType.STONE));
+    public static final Block JET = register("pr_jet", p -> new Bubbler(p, 0, Shapes.block()), indestructible(MapColor.SNOW, BlockSoundSets.STONE));
     public static final Block MUSHROOM = register("pr_mushroom_fountain", p -> new Bubbler(p, 1, Block.box(1, 0, 1, 15, 15, 15)),
-            indestructible(MapColor.COLOR_RED, SoundType.STONE).noOcclusion());
+            indestructible(MapColor.COLOR_RED, BlockSoundSets.STONE).noOcclusion());
     public static final Block ROCK_FOUNTAIN = register("pr_rock_fountain", p -> new Bubbler(p, 2, Block.box(1, 0, 2, 15, 15, 14)),
-            indestructible(MapColor.STONE, SoundType.STONE).noOcclusion());
+            indestructible(MapColor.STONE, BlockSoundSets.STONE).noOcclusion());
     public static final Block BALL_RED = register("pr_ball_red", p -> new Bubbler(p, 3, Block.box(3, 0, 3, 13, 8.5, 13)) {
         @Override
         public void animateTick(BlockState s, Level l, BlockPos q, RandomSource r) {}
-    }, indestructible(MapColor.COLOR_RED, SoundType.WOOL).noOcclusion().noCollision());
+    }, indestructible(MapColor.COLOR_RED, BlockSoundSets.WOOL).noOcclusion().noCollision());
     public static final Block BALL_BLUE = register("pr_ball_blue", p -> new Bubbler(p, 3, Block.box(3, 0, 3, 13, 8.5, 13)) {
         @Override
         public void animateTick(BlockState s, Level l, BlockPos q, RandomSource r) {}
-    }, indestructible(MapColor.COLOR_BLUE, SoundType.WOOL).noOcclusion().noCollision());
-    public static final Block DECK_CHAIR = register("pr_deck_chair", p -> new DecorBlock(p, 2, 0, 1, 14, 9, 15), indestructible(MapColor.COLOR_BLUE, SoundType.WOOD).noOcclusion());
-    public static final Block LIFEGUARD_CHAIR = register("pr_lifeguard_chair", p -> new DecorBlock(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.SNOW, SoundType.WOOD).noOcclusion());
-    public static final Block LOST_PROPERTY = register("pr_lost_property", LostProperty::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    }, indestructible(MapColor.COLOR_BLUE, BlockSoundSets.WOOL).noOcclusion().noCollision());
+    public static final Block DECK_CHAIR = register("pr_deck_chair", p -> new DecorBlock(p, 2, 0, 1, 14, 9, 15), indestructible(MapColor.COLOR_BLUE, BlockSoundSets.WOOD).noOcclusion());
+    public static final Block LIFEGUARD_CHAIR = register("pr_lifeguard_chair", p -> new DecorBlock(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.SNOW, BlockSoundSets.WOOD).noOcclusion());
+    public static final Block LOST_PROPERTY = register("pr_lost_property", LostProperty::new, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
     // on the walls
-    public static final Block RAIL = fitting("pr_rail", Fitting.Kind.RAIL, MapColor.METAL, SoundType.METAL, 2, 2, 13, 14, 14, 16);
-    public static final Block LIFEBUOY = fitting("pr_lifebuoy", Fitting.Kind.LIFEBUOY, MapColor.COLOR_RED, SoundType.WOOL, 1, 1, 15, 15, 16, 16);
-    public static final Block DEPTH_LOW = fitting("pr_depth_low", Fitting.Kind.DEPTH_LOW, MapColor.SNOW, SoundType.STONE, 2, 4, 15.5, 14, 12, 16);
-    public static final Block DEPTH_HIGH = fitting("pr_depth_high", Fitting.Kind.DEPTH_HIGH, MapColor.SNOW, SoundType.STONE, 2, 4, 15.5, 14, 12, 16);
-    public static final Block SHOWER = fitting("pr_shower", Fitting.Kind.SHOWER, MapColor.METAL, SoundType.METAL, 5, 2, 9, 11, 14, 16);
-    public static final Block DRINKING_FOUNTAIN = fitting("pr_drinking_fountain", Fitting.Kind.FOUNTAIN, MapColor.METAL, SoundType.METAL, 3, 6, 8, 13, 12, 16);
-    public static final Block HAND_DRYER = fitting("pr_hand_dryer", Fitting.Kind.DRYER, MapColor.SNOW, SoundType.METAL, 3, 5, 10, 13, 13, 16);
-    public static final Block FIRST_AID = fitting("pr_first_aid", Fitting.Kind.FIRST_AID, MapColor.SNOW, SoundType.METAL, 3, 3, 12, 13, 13, 16);
-    public static final Block SPEAKER = fitting("pr_speaker", Fitting.Kind.SPEAKER, MapColor.METAL, SoundType.METAL, 3, 3, 13, 13, 13, 16);
-    public static final Block CLOCK = fitting("pr_clock", Fitting.Kind.CLOCK, MapColor.COLOR_BLUE, SoundType.STONE, 2, 2, 15, 14, 14, 16);
-    public static final Block SKIMMER = fitting("pr_skimmer", Fitting.Kind.SKIMMER, MapColor.COLOR_BLUE, SoundType.METAL, 4, 0, 10, 12, 16, 16);
-    public static final Block TOWELS = fitting("pr_towel_hook", Fitting.Kind.TOWELS, MapColor.COLOR_RED, SoundType.WOOL, 1, 3, 14, 15, 13, 16);
-    public static final Block PUMP_PANEL = fitting("pr_pump_panel", Fitting.Kind.PUMP, MapColor.METAL, SoundType.METAL, 2, 2, 14, 14, 14, 16);
+    public static final Block RAIL = fitting("pr_rail", Fitting.Kind.RAIL, MapColor.METAL, BlockSoundSets.METAL, 2, 2, 13, 14, 14, 16);
+    public static final Block LIFEBUOY = fitting("pr_lifebuoy", Fitting.Kind.LIFEBUOY, MapColor.COLOR_RED, BlockSoundSets.WOOL, 1, 1, 15, 15, 16, 16);
+    public static final Block DEPTH_LOW = fitting("pr_depth_low", Fitting.Kind.DEPTH_LOW, MapColor.SNOW, BlockSoundSets.STONE, 2, 4, 15.5, 14, 12, 16);
+    public static final Block DEPTH_HIGH = fitting("pr_depth_high", Fitting.Kind.DEPTH_HIGH, MapColor.SNOW, BlockSoundSets.STONE, 2, 4, 15.5, 14, 12, 16);
+    public static final Block SHOWER = fitting("pr_shower", Fitting.Kind.SHOWER, MapColor.METAL, BlockSoundSets.METAL, 5, 2, 9, 11, 14, 16);
+    public static final Block DRINKING_FOUNTAIN = fitting("pr_drinking_fountain", Fitting.Kind.FOUNTAIN, MapColor.METAL, BlockSoundSets.METAL, 3, 6, 8, 13, 12, 16);
+    public static final Block HAND_DRYER = fitting("pr_hand_dryer", Fitting.Kind.DRYER, MapColor.SNOW, BlockSoundSets.METAL, 3, 5, 10, 13, 13, 16);
+    public static final Block FIRST_AID = fitting("pr_first_aid", Fitting.Kind.FIRST_AID, MapColor.SNOW, BlockSoundSets.METAL, 3, 3, 12, 13, 13, 16);
+    public static final Block SPEAKER = fitting("pr_speaker", Fitting.Kind.SPEAKER, MapColor.METAL, BlockSoundSets.METAL, 3, 3, 13, 13, 13, 16);
+    public static final Block CLOCK = fitting("pr_clock", Fitting.Kind.CLOCK, MapColor.COLOR_BLUE, BlockSoundSets.STONE, 2, 2, 15, 14, 14, 16);
+    public static final Block SKIMMER = fitting("pr_skimmer", Fitting.Kind.SKIMMER, MapColor.COLOR_BLUE, BlockSoundSets.METAL, 4, 0, 10, 12, 16, 16);
+    public static final Block TOWELS = fitting("pr_towel_hook", Fitting.Kind.TOWELS, MapColor.COLOR_RED, BlockSoundSets.WOOL, 1, 3, 14, 15, 13, 16);
+    public static final Block PUMP_PANEL = fitting("pr_pump_panel", Fitting.Kind.PUMP, MapColor.METAL, BlockSoundSets.METAL, 2, 2, 14, 14, 14, 16);
 
     public static final List<Block> FITTINGS = List.of(RAIL, LIFEBUOY, DEPTH_LOW, DEPTH_HIGH, SHOWER, DRINKING_FOUNTAIN, HAND_DRYER, FIRST_AID, SPEAKER, CLOCK, SKIMMER, TOWELS, PUMP_PANEL);
     public static final List<Block> ALL = List.of(TILE_CREAM, TILE_MINT, CHECKER, TILE_GLOW, BLUE_GLOW, TILE_BLUE, GROTTO, BALCONY, SLIDES.get(0), SLIDES.get(1), SLIDES.get(2),

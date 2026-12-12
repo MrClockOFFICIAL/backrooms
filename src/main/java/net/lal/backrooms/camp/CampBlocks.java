@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -37,21 +37,21 @@ public final class CampBlocks {
     private CampBlocks() {}
 
     public enum Mat {
-        PLYWOOD("camp_plywood", "Plywood", MapColor.WOOD, SoundType.WOOD, 1.0f),
-        CLOTH("camp_cloth", "Grey Cloth", MapColor.COLOR_LIGHT_GRAY, SoundType.WOOL, 0.5f),
-        TARP("camp_tarp", "Blue Tarp", MapColor.COLOR_BLUE, SoundType.WOOL, 0.5f),
-        CARDBOARD("camp_cardboard", "Cardboard", MapColor.SAND, SoundType.WOOL, 0.3f),
-        SCRAP("camp_scrap_metal", "Corrugated Scrap", MapColor.METAL, SoundType.METAL, 1.5f),
-        PALLET("camp_pallet", "Pallet Boards", MapColor.WOOD, SoundType.WOOD, 0.9f),
-        CARPET("camp_carpet_scrap", "Carpet Scraps", MapColor.SAND, SoundType.WOOL, 0.4f),
-        PATCHWORK("camp_patchwork", "Taped Patchwork", MapColor.COLOR_GRAY, SoundType.WOOL, 0.5f);
+        PLYWOOD("camp_plywood", "Plywood", MapColor.WOOD, BlockSoundSets.WOOD, 1.0f),
+        CLOTH("camp_cloth", "Grey Cloth", MapColor.COLOR_LIGHT_GRAY, BlockSoundSets.WOOL, 0.5f),
+        TARP("camp_tarp", "Blue Tarp", MapColor.COLOR_BLUE, BlockSoundSets.WOOL, 0.5f),
+        CARDBOARD("camp_cardboard", "Cardboard", MapColor.SAND, BlockSoundSets.WOOL, 0.3f),
+        SCRAP("camp_scrap_metal", "Corrugated Scrap", MapColor.METAL, BlockSoundSets.METAL, 1.5f),
+        PALLET("camp_pallet", "Pallet Boards", MapColor.WOOD, BlockSoundSets.WOOD, 0.9f),
+        CARPET("camp_carpet_scrap", "Carpet Scraps", MapColor.SAND, BlockSoundSets.WOOL, 0.4f),
+        PATCHWORK("camp_patchwork", "Taped Patchwork", MapColor.COLOR_GRAY, BlockSoundSets.WOOL, 0.5f);
 
         public final String id, title;
         final MapColor color;
-        final SoundType sound;
+        final net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> sound;
         final float strength;
 
-        Mat(String id, String title, MapColor color, SoundType sound, float strength) {
+        Mat(String id, String title, MapColor color, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> sound, float strength) {
             this.id = id;
             this.title = title;
             this.color = color;

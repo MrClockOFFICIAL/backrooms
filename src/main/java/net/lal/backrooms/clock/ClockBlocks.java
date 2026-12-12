@@ -19,7 +19,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -36,30 +36,30 @@ public final class ClockBlocks {
     private ClockBlocks() {}
 
     /** The suburbs' own ground, roads, lamps and tunnels break like stone [ANSWER 12 Dec: "blocks in the clockwork suburbs should be destructible"]; they drop nothing. */
-    private static net.minecraft.world.level.block.state.BlockBehaviour.Properties soft(MapColor color, SoundType sound) {
+    private static net.minecraft.world.level.block.state.BlockBehaviour.Properties soft(MapColor color, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> sound) {
         return net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(color).sound(sound).strength(2.0F, 6.0F).noLootTable();
     }
 
     public static final SoundEvent HUM = sound("block.backrooms.alloy_hum"), CRACK_OPEN = sound("block.backrooms.crack_open");
 
     public static final Block SHIELDED_ALLOY = register("shielded_anomalous_alloy", AlloyBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.NETHERITE_BLOCK).strength(4.0F, 30.0F).lightLevel(s -> 5).noLootTable());
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.NETHERITE_BLOCK).strength(4.0F, 30.0F).lightLevel(s -> 5).noLootTable());
     public static final Block CLOCK_CRACK = register("clock_crack", CrackBlock::new,
-            net.lal.backrooms.BackroomsMod.indestructible(MapColor.COLOR_BLACK, SoundType.AMETHYST).noOcclusion().noCollision().lightLevel(s -> 6));
+            net.lal.backrooms.BackroomsMod.indestructible(MapColor.COLOR_BLACK, BlockSoundSets.AMETHYST_BLOCK).noOcclusion().noCollision().lightLevel(s -> 6));
 
     /** The suburbs' own green lawn, foliage, lamp pole and street lamp (tools/make_suburb.py): untinted, so the grey biome cannot dull them. */
-    public static final Block SUBURB_GRASS = register("suburb_grass", Block::new, soft(MapColor.GRASS, SoundType.GRASS));
-    public static final Block SUBURB_FOLIAGE = register("suburb_foliage", Block::new, soft(MapColor.PLANT, SoundType.GRASS));
-    public static final Block LAMP_POLE = register("street_lamp_pole", p -> new Slim(p, 5, 11), soft(MapColor.METAL, SoundType.METAL).noOcclusion());
-    public static final Block STREET_LAMP = register("street_lamp", Lamp::new, soft(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> s.getValue(Lamp.LIT) ? 15 : 0));
+    public static final Block SUBURB_GRASS = register("suburb_grass", Block::new, soft(MapColor.GRASS, BlockSoundSets.GRASS));
+    public static final Block SUBURB_FOLIAGE = register("suburb_foliage", Block::new, soft(MapColor.PLANT, BlockSoundSets.GRASS));
+    public static final Block LAMP_POLE = register("street_lamp_pole", p -> new Slim(p, 5, 11), soft(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
+    public static final Block STREET_LAMP = register("street_lamp", Lamp::new, soft(MapColor.METAL, BlockSoundSets.METAL).noOcclusion().lightLevel(s -> s.getValue(Lamp.LIT) ? 15 : 0));
 
     /** The "photo" set (tools/make_suburb.py): road, sidewalk and worn paint are unbreakable ground; the wall surfaces break like stone. */
-    public static final Block ASPHALT = register("suburb_road_asphalt", Block::new, soft(MapColor.COLOR_BLACK, SoundType.STONE));
-    public static final Block SIDEWALK = register("suburb_road_sidewalk", Block::new, soft(MapColor.STONE, SoundType.STONE));
-    public static final Block ROAD_LINE = register("suburb_road_line", Block::new, soft(MapColor.COLOR_YELLOW, SoundType.STONE));
-    public static final Block STUCCO = register("suburb_wall_stucco", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).sound(SoundType.STONE).strength(2.0F, 6.0F));
-    public static final Block BRICK = register("suburb_wall_brick", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.STONE).strength(2.0F, 6.0F));
-    public static final Block SIDING = register("suburb_wall_siding", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.STONE).strength(2.0F, 6.0F));
+    public static final Block ASPHALT = register("suburb_road_asphalt", Block::new, soft(MapColor.COLOR_BLACK, BlockSoundSets.STONE));
+    public static final Block SIDEWALK = register("suburb_road_sidewalk", Block::new, soft(MapColor.STONE, BlockSoundSets.STONE));
+    public static final Block ROAD_LINE = register("suburb_road_line", Block::new, soft(MapColor.COLOR_YELLOW, BlockSoundSets.STONE));
+    public static final Block STUCCO = register("suburb_wall_stucco", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).sound(BlockSoundSets.STONE).strength(2.0F, 6.0F));
+    public static final Block BRICK = register("suburb_wall_brick", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(BlockSoundSets.STONE).strength(2.0F, 6.0F));
+    public static final Block SIDING = register("suburb_wall_siding", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(BlockSoundSets.STONE).strength(2.0F, 6.0F));
 
     /** A loose sheet in the suburbs: take it to read it (the Clock Dimension's papers, rdd/Lore place "clock"). */
     public static final Block PAPER = register("clock_paper", p -> new net.lal.backrooms.dreamworld.DreamPaper(p) {
@@ -67,21 +67,21 @@ public final class ClockBlocks {
         protected String place() {
             return net.lal.backrooms.rdd.Lore.CLOCK;
         }
-    }, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.WOOL).noCollision().instabreak().noOcclusion()
+    }, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(BlockSoundSets.WOOL).noCollision().instabreak().noOcclusion()
             .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
 
-    public static final Block TUNNEL_WALL = register("tunnel_wall", Block::new, soft(MapColor.STONE, SoundType.STONE));
-    public static final Block TUNNEL_FLOOR = register("tunnel_floor", Block::new, soft(MapColor.STONE, SoundType.METAL));
-    public static final Block TUNNEL_LIGHT = register("tunnel_light", Block::new, soft(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
-    public static final Block TUNNEL_PIPE = register("tunnel_pipe", PipeBlock::new, soft(MapColor.METAL, SoundType.METAL).noOcclusion().noCollision());
+    public static final Block TUNNEL_WALL = register("tunnel_wall", Block::new, soft(MapColor.STONE, BlockSoundSets.STONE));
+    public static final Block TUNNEL_FLOOR = register("tunnel_floor", Block::new, soft(MapColor.STONE, BlockSoundSets.METAL));
+    public static final Block TUNNEL_LIGHT = register("tunnel_light", Block::new, soft(MapColor.SNOW, BlockSoundSets.GLASS).lightLevel(s -> 15));
+    public static final Block TUNNEL_PIPE = register("tunnel_pipe", PipeBlock::new, soft(MapColor.METAL, BlockSoundSets.METAL).noOcclusion().noCollision());
 
     /** More tunnel detail (all plain blocks, textures from tools/make_suburb.py): looked up by name, e.g. {@code tunnel("wall_panel")}. */
     private static final java.util.Map<String, Block> TUNNEL = new java.util.HashMap<>();
     static {
         for (String n : new String[]{"wall_panel", "wall_hazard", "wall_rust", "wall_moss", "vent", "valve", "wall_sign_a", "wall_sign_b", "wall_warning", "puddle", "drain", "floor_hazard", "light_dead", "crate"})
-            TUNNEL.put(n, register("tunnel_" + n, Block::new, soft(MapColor.STONE, n.equals("crate") ? SoundType.WOOD : SoundType.STONE)));
+            TUNNEL.put(n, register("tunnel_" + n, Block::new, soft(MapColor.STONE, n.equals("crate") ? BlockSoundSets.WOOD : BlockSoundSets.STONE)));
     }
-    public static final Block TUNNEL_TRAY = register("tunnel_tray", p -> new PipeBlock(p, Block.box(2, 13, 0, 14, 16, 16), Block.box(0, 13, 2, 16, 16, 14)), soft(MapColor.METAL, SoundType.METAL).noOcclusion().noCollision());
+    public static final Block TUNNEL_TRAY = register("tunnel_tray", p -> new PipeBlock(p, Block.box(2, 13, 0, 14, 16, 16), Block.box(0, 13, 2, 16, 16, 14)), soft(MapColor.METAL, BlockSoundSets.METAL).noOcclusion().noCollision());
 
     public static Block tunnel(String n) {
         return TUNNEL.get(n);

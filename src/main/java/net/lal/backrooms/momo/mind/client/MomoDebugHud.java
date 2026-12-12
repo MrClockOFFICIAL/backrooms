@@ -24,7 +24,7 @@ public final class MomoDebugHud {
             LINES.clear();
             for (Tag t : p.data().getListOrEmpty("lines")) LINES.add(t.asString().orElse(""));
         });
-        HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "momo_debug"), (g, d) -> draw(g));
+        HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "momo_debug"), g -> draw(g));
     }
 
     static void draw(GuiGraphicsExtractor g) {

@@ -124,7 +124,7 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
     private static Matrix3f aim(ModelPart part, Matrix3f parentRot, Vector3f dir) {
         Vector3f d = new Vector3f(dir).normalize();
         Vector3f l = new Matrix3f(parentRot).transpose().transform(d, new Vector3f());
-        float a = (float) Math.asin(Mth.clamp(l.z, -1f, 1f));
+        float a = (float) Math.asin(Math.clamp(l.z, -1f, 1f));
         float c = (float) Math.atan2(-l.x, l.y);
         part.xRot = a;
         part.zRot = c;
@@ -140,9 +140,9 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
         Vector3f st = new Vector3f(t).sub(s);
         float dist = st.length();
         float reach = a + b - 0.05f, min = Math.abs(a - b) + 0.05f;
-        float d = Mth.clamp(dist, min, reach);
+        float d = Math.clamp(dist, min, reach);
         Vector3f u = dist < 1e-4f ? new Vector3f(0, 0, -1) : new Vector3f(st).div(dist);
-        float cosA = Mth.clamp((a * a + d * d - b * b) / (2 * a * d), -1f, 1f);
+        float cosA = Math.clamp((a * a + d * d - b * b) / (2 * a * d), -1f, 1f);
         float alpha = (float) Math.acos(cosA);
         Vector3f p = new Vector3f(pole).sub(new Vector3f(u).mul(pole.dot(u)));
         if (p.lengthSquared() < 1e-6f) p.set(0, -1, 0);
@@ -168,7 +168,7 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
         int mode = s.mode;
         boolean onFloor = mode == 3 || mode == 4;
         float age = s.stateAge + (s.ageInTicks - (int) s.ageInTicks);
-        float moving = Mth.clamp(s.speed * 18f, 0f, 1f);                       // 0 at rest, 1 at a brisk crawl
+        float moving = Math.clamp(s.speed * 18f, 0f, 1f);                       // 0 at rest, 1 at a brisk crawl
         float breath = Mth.sin(t * 0.11f);
 
         // ---- the body
@@ -179,11 +179,11 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
         float headLook = 0f;                                                    // 0 forward along the ceiling, 1 arched back to look into the room
         float tilt = Mth.sin(t * 0.045f) * 0.28f;                               // the slow tilt of the head
         if (mode == 2) {
-            float k = Mth.clamp(age / 12f, 0f, 1f);
+            float k = Math.clamp(age / 12f, 0f, 1f);
             pull = ease(k);
             hipsY = 17f + 2.2f * pull;
-            jawOpen = 0.06f + 1.05f * ease(Mth.clamp((age - 3f) / 10f, 0f, 1f));
-            headLook = ease(Mth.clamp(age / 8f, 0f, 1f));
+            jawOpen = 0.06f + 1.05f * ease(Math.clamp((age - 3f) / 10f, 0f, 1f));
+            headLook = ease(Math.clamp(age / 8f, 0f, 1f));
             tilt *= 1f - pull;
         } else if (mode == 3) {                                                  // falling: everything unfolds
             hipsY = 12f;
@@ -215,7 +215,7 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
         neck2.xRot = total * 0.36f;
         head.xRot = total * 0.30f + (mode == 3 ? 0.3f : 0f);
         head.zRot = tilt;
-        float turn = Mth.clamp(s.yRot * 2.6f, -165f, 165f) * Mth.DEG_TO_RAD * (1f - 0.7f * pull * (mode == 2 ? 0f : 1f));
+        float turn = Math.clamp(s.yRot * 2.6f, -165f, 165f) * Mth.DEG_TO_RAD * (1f - 0.7f * pull * (mode == 2 ? 0f : 1f));
         neck.yRot = turn * 0.3f;
         neck2.yRot = turn * 0.3f;
         head.yRot = turn * 0.4f;

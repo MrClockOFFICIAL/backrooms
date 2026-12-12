@@ -75,7 +75,7 @@ public final class TabLayout {
         tag.putInt("n", n);                                                   // the tab refuses two identical stacks, so each gap is numbered
         st.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
         st.set(DataComponents.CUSTOM_NAME, Component.literal(" "));
-        st.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, new java.util.LinkedHashSet<>()));
+        st.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, true, new java.util.LinkedHashSet<>()));
         return st;
     }
 

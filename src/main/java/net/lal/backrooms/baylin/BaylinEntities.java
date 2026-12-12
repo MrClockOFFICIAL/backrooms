@@ -20,7 +20,7 @@ public final class BaylinEntities {
         BAYLIN = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
                 EntityType.Builder.of(BaylinEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10).build(key));
         ResourceKey<Item> ik = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "baylin_spawn_egg"));
-        BAYLIN_SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM, ik, new SpawnEggItem(new Item.Properties().setId(ik).spawnEgg(BAYLIN)));
+        BAYLIN_SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM, ik, new SpawnEggItem(new Item.Properties().setId(ik).spawns(BAYLIN)));
     }
 
     public static void init() {

@@ -41,7 +41,7 @@ public final class SiteSpace {
             if (s.isSolidRender()) thick += 1;
             else if (!s.getCollisionShape(lv, m).isEmpty()) thick += 0.4;
         }
-        double o = Mth.clamp((thick - 0.8) / 1.8, 0, 1);
+        double o = Math.clamp((thick - 0.8) / 1.8, 0, 1);
         o = o * o * (3 - 2 * o);
         if (Math.abs(dv.y) > 2.5 && thick >= 1) o = Math.max(o, 0.85);
         return o;

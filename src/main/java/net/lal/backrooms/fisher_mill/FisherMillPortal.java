@@ -104,11 +104,11 @@ public final class FisherMillPortal {
             face = links.outerFacing(i);
         } else return false;
         if (to == null) return false;
-        level.playSound(null, hole, SoundEvents.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.7f);
+        level.playSound(null, hole, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.7f);
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 2, false, false));
         BackroomsDims.send(player, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, face.toYRot());
-        to.playSound(null, at, SoundEvents.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.6f);
+        to.playSound(null, at, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.6f);
         player.sendOverlayMessage(Component.literal("You crawl through the hole in the wall..."));
         return true;
     }

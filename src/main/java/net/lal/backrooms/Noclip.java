@@ -19,7 +19,7 @@ import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -82,7 +82,7 @@ public final class Noclip {
     }
 
     public static final Block FLICKER = BackroomsMod.register("flickering_wallpaper", Flicker::new,
-            BackroomsMod.indestructible(MapColor.SAND, SoundType.WOOL).noOcclusion().lightLevel(s -> 2));
+            BackroomsMod.indestructible(MapColor.SAND, BlockSoundSets.WOOL).noOcclusion().lightLevel(s -> 2));
 
     private static final Map<UUID, Integer> INSIDE = new HashMap<>();
     /** Test hook: how many have noclipped through. */

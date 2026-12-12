@@ -348,7 +348,7 @@ public final class OosnaBrain {
             if (jump && !o.lastJump) o.struggle += 11f;
             o.lastJump = jump;
             o.struggle -= 0.5f;
-            int bars = Mth.clamp((int) (o.struggle / 5), 0, 20);
+            int bars = Math.clamp((int) (o.struggle / 5), 0, 20);
             p.sendOverlayMessage(Component.literal("SPACE!  [" + "|".repeat(bars) + " ".repeat(20 - bars) + "]"));
             if (o.struggle >= 100f) {
                 p.sendOverlayMessage(Component.literal("You tear free."));

@@ -1,7 +1,7 @@
 package net.lal.backrooms.momo;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 
 import net.lal.backrooms.momo.ai.MomoState;
 import net.lal.backrooms.momo.config.MomoConfig;
@@ -22,7 +22,7 @@ public final class MomoCommands {
     private MomoCommands() {}
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
-        var root = Commands.literal("momo").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+        var root = Commands.literal("momo").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
         for (MomoState s : new MomoState[]{MomoState.OBSERVING, MomoState.STALKING, MomoState.HUNTING}) {
             String name = switch (s) { case OBSERVING -> "observe"; case STALKING -> "stalk"; default -> "hunt"; };
             root.then(Commands.literal("spawn").then(Commands.literal(name).executes(c -> {
@@ -56,9 +56,9 @@ public final class MomoCommands {
                     c.getSource().sendSuccess(() -> Component.literal("Momo has forgotten you."), false);
                     return 1;
                 }))
-                .then(Commands.literal("set").then(Commands.argument("count", IntegerArgumentType.integer(0, 99)).executes(c -> {
+                .then(Commands.literal("set").then(Commands.argument("count", IntegerArgument.integer(0, 99)).executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
-                    int n = IntegerArgumentType.getInteger(c, "count");
+                    int n = IntegerArgument.getInteger(c, "count");
                     EncounterTracker t = EncounterTracker.get(c.getSource().getLevel());
                     t.setEncounters(p.getUUID(), n);
                     t.clearCooldowns(p.getUUID());

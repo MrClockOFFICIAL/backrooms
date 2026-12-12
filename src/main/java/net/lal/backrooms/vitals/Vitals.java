@@ -103,7 +103,7 @@ public final class Vitals {
                 float thirst = net.lal.backrooms.level1.Thirst.get(p);
                 st[0] += (float) (k.recovery / 20 * (thirst < k.thirstySlowBelow ? 0.5 : 1));
             }
-            st[0] = Mth.clamp(st[0], 0, MAX);
+            st[0] = Math.clamp(st[0], 0, MAX);
             st[1] = stillExhausted(st[1] == 1, st[0]) ? 1 : 0;
             if (st[1] == 1) {
                 p.setSprinting(false);
@@ -124,7 +124,7 @@ public final class Vitals {
     /** Test hook: set the exact stamina. */
     public static void set(ServerPlayer p, float v) {
         float[] st = state.computeIfAbsent(p.getUUID(), k -> new float[]{MAX, 0, 1});
-        st[0] = Mth.clamp(v, 0, MAX);
+        st[0] = Math.clamp(v, 0, MAX);
         st[1] = stillExhausted(false, st[0]) ? 1 : 0;
         publish(p, st);
     }

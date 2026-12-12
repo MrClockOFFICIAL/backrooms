@@ -15,7 +15,7 @@ public final class BacteriaCommands {
         var spawn = Commands.literal("spawn").executes(c -> spawn(c.getSource(), null));
         for (BacteriaVariant v : BacteriaVariant.values())
             spawn.then(Commands.literal(v.id).executes(c -> spawn(c.getSource(), v)));
-        d.register(Commands.literal("bacteria").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(spawn));
+        d.register(Commands.literal("bacteria").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).then(spawn));
     }
 
     private static int spawn(CommandSourceStack src, BacteriaVariant v) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

@@ -35,7 +35,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -166,9 +166,9 @@ public final class Rifts {
             TRAVEL = sound("block.backrooms.rift.travel"), FIZZLE = sound("block.backrooms.rift.fizzle");
 
     public static final Block SENSITIVE = BackroomsMod.register("electromagnetic_sensitive_block", Sensitive::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).sound(SoundType.COPPER).strength(2.0f, 6.0f).requiresCorrectToolForDrops().lightLevel(s -> 3));
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).sound(BlockSoundSets.COPPER).strength(2.0f, 6.0f).requiresCorrectToolForDrops().lightLevel(s -> 3));
     public static final Block RIFT = net.lal.backrooms.camp.CampGear.bare("rift", Rift::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.AMETHYST).strength(-1.0f, 3_600_000f).noLootTable()
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(BlockSoundSets.AMETHYST_BLOCK).strength(-1.0f, 3_600_000f).noLootTable()
                     .noCollision().noOcclusion().lightLevel(s -> 13).pushReaction(PushReaction.IMMOVEABLE));
 
     // ------------------------------------------------------------------ opening one

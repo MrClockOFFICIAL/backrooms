@@ -68,7 +68,7 @@ public final class Sanity {
     }
 
     public static void set(Player p, float v) {
-        p.setAttached(SANITY, Mth.clamp(v, 0, MAX));
+        p.setAttached(SANITY, Math.clamp(v, 0, MAX));
     }
 
     public static void add(Player p, float d) {
@@ -158,7 +158,7 @@ public final class Sanity {
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("Water Damage")));
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("Level 0.11")));
             }
-            float now = Mth.clamp(before + rate(level, p, here), 0, MAX);
+            float now = Math.clamp(before + rate(level, p, here), 0, MAX);
             if (now != before) set(p, now);
             effects(level, p, now);
         }

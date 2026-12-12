@@ -25,7 +25,7 @@ public final class SanityHud {
     private SanityHud() {}
 
     public static void register() {
-        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "sanity"), SanityHud::extract);
+        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "sanity"), g -> SanityHud.extract(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
     }
 
     public static void tick(Minecraft mc) {
@@ -53,7 +53,7 @@ public final class SanityHud {
     private static void extract(GuiGraphicsExtractor g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         if (!visible()) return;
-        float v = Mth.clamp(shown, 0, 100) / 100f;
+        float v = Math.clamp(shown, 0, 100) / 100f;
         int w = 82, h = 5, x = 6, y = g.guiHeight() - 14;
         if (v < 0.15f && mc.player != null) {                       // nearly gone: the bar can't hold still
             int t = mc.player.tickCount;

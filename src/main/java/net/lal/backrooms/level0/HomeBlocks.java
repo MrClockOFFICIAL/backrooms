@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,15 +30,15 @@ public final class HomeBlocks {
     private HomeBlocks() {}
 
     private static BlockBehaviour.Properties wood() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(1.0F).noOcclusion();
+        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD).strength(1.0F).noOcclusion();
     }
 
     private static BlockBehaviour.Properties cloth() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOL).strength(0.6F).noOcclusion();
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(BlockSoundSets.WOOL).strength(0.6F).noOcclusion();
     }
 
     private static BlockBehaviour.Properties metal() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).strength(2.0F).noOcclusion();
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).strength(2.0F).noOcclusion();
     }
 
     /** A decor block with a painting (0 to 5) on it: a framed painting, or an easel holding one. */
@@ -102,20 +102,20 @@ public final class HomeBlocks {
     public static final Block BENCH = register("home_bench", p -> new DecorBlock(p, 0, 0, 4, 16, 9, 12), wood());
     public static final Block SAFE = register("home_safe", p -> new DecorBlock(p, 1, 0, 1, 15, 13, 15), metal());
     public static final Block TYRE = register("home_tyre", p -> new DecorBlock(p, 1, 0, 1, 15, 6, 15), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
-            .sound(SoundType.WOOL).strength(0.8F).noOcclusion());
+            .sound(BlockSoundSets.WOOL).strength(0.8F).noOcclusion());
     public static final Block WAGON_WHEEL = register("home_wagon_wheel", p -> new DecorBlock(p, 0, 0, 13, 16, 16, 16), wood());
     public static final Block PLANKS = register("home_planks", p -> new DecorBlock(p, 1, 0, 8, 15, 16, 16), wood());
     public static final Block RUG = register("home_rug", p -> new DecorBlock.Ghost(p, 0, 0, 0, 16, 1, 16), cloth());
     public static final Block FIREPLACE = register("home_fireplace", p -> new DecorBlock(p, 0, 0, 6, 16, 16, 16), BlockBehaviour.Properties.of()
-            .mapColor(MapColor.SAND).sound(SoundType.STONE).strength(2.0F).noOcclusion().lightLevel(s -> 12));
+            .mapColor(MapColor.SAND).sound(BlockSoundSets.STONE).strength(2.0F).noOcclusion().lightLevel(s -> 12));
     public static final Block PAINTING = register("home_painting", p -> new ArtBlock(p, true, 1, 2, 14, 15, 15, 16), wood());
     public static final Block EASEL = register("home_easel", p -> new ArtBlock(p, false, 3, 0, 3, 13, 17, 11), wood());
     public static final Block FRAME_CARVED = register("home_frame_carved", FrameBlock::new, wood());
     public static final Block FRAME_PATCHWORK = register("home_frame_patchwork", FrameBlock::new, wood());
     public static final Block FRAME_MINT = register("home_frame_mint", FrameBlock::new, wood());
-    public static final Block RED_CARPET = register("home_red_carpet", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOL).strength(0.6F));
+    public static final Block RED_CARPET = register("home_red_carpet", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(BlockSoundSets.WOOL).strength(0.6F));
     public static final Block LEADED_WINDOW = register("home_leaded_window", TransparentBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN)
-            .sound(SoundType.GLASS).strength(0.8F).noOcclusion());
+            .sound(BlockSoundSets.GLASS).strength(0.8F).noOcclusion());
 
     public static final Block RADIATOR = register("home_radiator", p -> new DecorBlock(p, 0.5, 2, 11, 15.5, 15, 16), metal());
     public static final Block WATER_COOLER = register("home_water_cooler", p -> new DecorBlock(p, 3, 0, 3, 13, 16, 13), metal());
@@ -126,7 +126,7 @@ public final class HomeBlocks {
     public static final Block WARDROBE = register("home_wardrobe", p -> new DecorBlock(p, 0, 0, 2, 16, 16, 16), wood());
     /** The crawlspaces' ladder (tools/make_level0_ladder.py): a LadderBlock (climbable by tag) in galvanised steel. */
     public static final Block METAL_LADDER = register("level0_metal_ladder", net.minecraft.world.level.block.LadderBlock::new, BlockBehaviour.Properties.of()
-            .mapColor(MapColor.METAL).sound(SoundType.METAL).strength(1.0F).noOcclusion());
+            .mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).strength(1.0F).noOcclusion());
     /** A pillar block whose look is shifted a few pixels (tools/make_level0_leaning.py), so a stack of them leans; the collision stays a straight cube. */
     public static class LeaningPillar extends Block {
         public static final IntegerProperty PAPER = IntegerProperty.create("paper", 0, 1);
@@ -145,7 +145,7 @@ public final class HomeBlocks {
     }
 
     public static final Block LEANING_PILLAR = register("level0_leaning_pillar", LeaningPillar::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND)
-            .sound(SoundType.WOOL).strength(-1.0F, 3600000.0F).noOcclusion().noLootTable());
+            .sound(BlockSoundSets.WOOL).strength(-1.0F, 3600000.0F).noOcclusion().noLootTable());
     public static final Block WALL_TV = register("home_wall_tv", p -> new DecorBlock.Ghost(p, 1, 3, 13, 15, 13, 16), metal());
 
     /** The pieces the generator places by index (a {@code K_HOME} extra's third number). */

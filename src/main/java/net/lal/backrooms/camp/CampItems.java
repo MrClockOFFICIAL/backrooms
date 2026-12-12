@@ -111,7 +111,7 @@ public final class CampItems {
                         : lights ? "Hang the lights on a wall: they'll run across to the wall opposite." : "Tie it to a wall (a tripwire across to the wall opposite), or to a ceiling to hang it down."));
                 return InteractionResult.FAIL;
             }
-            level.playSound(null, start, lights ? SoundEvents.CHAIN_PLACE : CampSounds.TWANG, SoundSource.BLOCKS, 0.7f, 1.2f);
+            level.playSound(null, start, lights ? net.lal.backrooms.Snd.CHAIN_PLACE : CampSounds.TWANG, SoundSource.BLOCKS, 0.7f, 1.2f);
             if (player != null) {
                 ctx.getItemInHand().consume(1, player);
                 player.sendOverlayMessage(Component.literal(hang ? "You tie it off and let it fall: " + n + " blocks of rope to climb."

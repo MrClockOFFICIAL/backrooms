@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -144,7 +144,7 @@ public final class RddInstall {
     static {
         for (int i = 0; i < 3; i++)
             WIRE[i] = block(WIRE_LOOKS[i], Wire::new, BlockBehaviour.Properties.of().mapColor(i == 1 ? MapColor.COLOR_YELLOW : i == 2 ? MapColor.COLOR_GRAY : MapColor.COLOR_BLACK)
-                    .sound(SoundType.WOOL).strength(0.3f).noOcclusion().pushReaction(PushReaction.POPPED), Rarity.COMMON);
+                    .sound(BlockSoundSets.WOOL).strength(0.3f).noOcclusion().pushReaction(PushReaction.POPPED), Rarity.COMMON);
     }
 
     // ---------------------------------------------------------------- the electromagnetic towers
@@ -285,12 +285,12 @@ public final class RddInstall {
         }
 
         @Override
-        public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
             return saveCustomOnly(registries);
         }
     }
 
-    public static final Block TOWER = block("rdd_magnet_tower", Tower::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL)
+    public static final Block TOWER = block("rdd_magnet_tower", Tower::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(BlockSoundSets.METAL)
             .strength(5f, 8f).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.IMMOVEABLE)
             .lightLevel(s -> s.getValue(Tower.PART) == 3 ? 6 : 0), Rarity.UNCOMMON);
 
@@ -332,7 +332,7 @@ public final class RddInstall {
         static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 12, 15);
     }
 
-    public static final Block RING_FRAME = block("rdd_ring_frame", RingFrame::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL)
+    public static final Block RING_FRAME = block("rdd_ring_frame", RingFrame::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(BlockSoundSets.METAL)
             .strength(4f, 6f).requiresCorrectToolForDrops().noOcclusion(), Rarity.COMMON);
 
     // ---------------------------------------------------------------- the research computer: monitor and keyboard
@@ -390,10 +390,10 @@ public final class RddInstall {
     }
 
     public static final Block MONITOR = block("rdd_monitor", p -> new Terminal(p, Block.box(2, 0, 2, 14, 13, 14), Block.box(2, 0, 2, 14, 13, 14)),
-            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.METAL).strength(2f).noOcclusion()
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(BlockSoundSets.METAL).strength(2f).noOcclusion()
                     .lightLevel(s -> s.getValue(Terminal.ON) ? 7 : 0), Rarity.UNCOMMON);
     public static final Block KEYBOARD = block("rdd_keyboard", p -> new Terminal(p, Block.box(1, 0, 4, 15, 2, 12), Block.box(4, 0, 1, 12, 2, 15)),
-            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.STONE).strength(1f).noOcclusion(), Rarity.UNCOMMON);
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(BlockSoundSets.STONE).strength(1f).noOcclusion(), Rarity.UNCOMMON);
 
     /** Switches the monitors near a computer on or off (when its screen is opened or closed, or it's powered down). */
     public static void screens(Level l, BlockPos computer, boolean on) {

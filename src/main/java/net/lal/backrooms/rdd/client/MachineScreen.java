@@ -77,8 +77,10 @@ public class MachineScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
-        super.extractRenderState(g, mx, my, pt);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        final int mx = g.mouseX(), my = g.mouseY();
+        final float pt = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        super.extractRenderState(g);
         int w = W(), h = H(), x = (width - w) / 2, y = (height - h) / 2, fg = fg(), dim = dim();
         int style = style();
         g.fill(x - 3, y - 3, x + w + 3, y + h + 3, style == 3 ? 0xFF9AA6B2 : style == 2 ? 0xFF3A3026 : 0xFF2A2A24);

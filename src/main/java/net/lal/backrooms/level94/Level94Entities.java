@@ -30,7 +30,7 @@ public final class Level94Entities {
 
     private static Item egg() {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "animation_spawn_egg"));
-        return Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(ANIMATION)));
+        return Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawns(ANIMATION)));
     }
 
     public static void init() {

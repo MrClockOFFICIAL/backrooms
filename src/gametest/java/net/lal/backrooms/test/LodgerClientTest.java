@@ -56,6 +56,8 @@ public class LodgerClientTest implements FabricClientGameTest {
                 ServerLevel L0 = Level0Dimension.level(s);
                 var p = s.getPlayerList().getPlayers().get(0);
                 BlockPos at = Level0Dimension.randomSpot(L0, p.getRandom(), 3);
+                // (a spot with open floor beside it to dodge to: Level 0's layouts vary, and the dodge needs somewhere to step)
+                for (int t = 0; t < 200 && !roomy(L0, s, at); t++) at = Level0Dimension.randomSpot(L0, p.getRandom(), 3);
                 net.lal.backrooms.BackroomsDims.send(p, L0, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0);
                 return at;
             });
@@ -340,6 +342,17 @@ public class LodgerClientTest implements FabricClientGameTest {
     }
 
     /** A spot on the floor about d blocks from the spot with clear air above it up to the ceiling, or null. */
+    /** A spot with floor to dodge to and long clear lines on several sides (so a Lodger can be placed on the ceiling with a way to the player). */
+    private static boolean roomy(ServerLevel L, net.minecraft.server.MinecraftServer s, BlockPos at) {
+        if (openAside(s, at, 3.2) == null) return false;
+        int open = 0;
+        for (int k = 0; k < 8; k++) {
+            double a = k * Math.PI / 4;
+            if (lineOpen(L, at, new Vec3(at.getX() + 0.5 + Math.cos(a) * 11, at.getY(), at.getZ() + 0.5 + Math.sin(a) * 11))) open++;
+        }
+        return open >= 2;
+    }
+
     private static Vec3 openAside(net.minecraft.server.MinecraftServer s, BlockPos spot, double d) {
         ServerLevel L = Level0Dimension.level(s);
         for (int k = 0; k < 16; k++) {

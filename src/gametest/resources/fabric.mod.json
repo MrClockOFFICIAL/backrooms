@@ -61,6 +61,7 @@
       "net.lal.backrooms.test.WaterDamageClientTest",
       "net.lal.backrooms.test.ExitClientTest",
       "net.lal.backrooms.test.StudioClientTest",
+      "net.lal.backrooms.test.Level0StairsClientTest",
       "net.lal.backrooms.test.HomeRoomsClientTest",
       "net.lal.backrooms.test.OosnaGrabClientTest",
       "net.lal.backrooms.test.RddClientTest", "net.lal.backrooms.test.CassetteClientTest",

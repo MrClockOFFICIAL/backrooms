@@ -191,7 +191,7 @@ public final class Collective {
         }
         BlockPos at = spotNear(L, shaft.getX(), shaft.getZ());
         BackroomsDims.send(p, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot());
-        L.playSound(null, at, SoundEvents.STONE_STEP, SoundSource.PLAYERS, 1f, 0.6f);
+        L.playSound(null, at, net.lal.backrooms.Snd.STONE_STEP, SoundSource.PLAYERS, 1f, 0.6f);
         p.sendOverlayMessage(Component.translatable("collective.backrooms.arrive_shaft"));
     }
 

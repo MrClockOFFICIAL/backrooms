@@ -90,7 +90,7 @@ public final class RadioClient {
             default -> {
                 // the PA, far off, through the static
                 SoundEvent ev = SoundEvent.createVariableRangeEvent(Identifier.parse("backrooms:block.backrooms.intercom.chime"));
-                mc.getSoundManager().play(SimpleSoundInstance.forUI(ev, 0.55f, 0.25f));
+                mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(ev), 0.55f, 0.25f));
                 carrierFor = 30;
                 echoes++;
             }

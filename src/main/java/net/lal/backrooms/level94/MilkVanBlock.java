@@ -68,7 +68,7 @@ public class MilkVanBlock extends VehicleBlock {
         level.setBlock(o, main.setValue(BOTTLES, n - 1), Block.UPDATE_CLIENTS);
         if (!player.getInventory().add(new ItemStack(SanityItems.ALMOND_MILK))) player.spawnAtLocation((ServerLevel) level, new ItemStack(SanityItems.ALMOND_MILK));
         level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8f, 1.3f);
-        level.playSound(null, pos, SoundEvents.GLASS_HIT, SoundSource.BLOCKS, 0.5f, 1.6f);
+        level.playSound(null, pos, net.lal.backrooms.Snd.GLASS_HIT, SoundSource.BLOCKS, 0.5f, 1.6f);
         player.sendOverlayMessage(Component.literal("You take a cold bottle of Almond Milk from the crates."));
         return InteractionResult.SUCCESS;
     }

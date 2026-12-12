@@ -79,13 +79,13 @@ public class CrawlHoleBlock extends HorizontalDirectionalBlock {
     }
 
     public static void crawl(ServerLevel level, ServerPlayer player, BlockPos from, FisherMills.Exit exit) {
-        level.playSound(null, from, SoundEvents.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.7f);
+        level.playSound(null, from, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.7f);
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 2, false, false));
         BlockPos at = exit.arrival();
         float yaw = exit.facing().toYRot();
         player.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), yaw, 0, false);
-        level.playSound(null, at, SoundEvents.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.6f);
+        level.playSound(null, at, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.6f);
         player.sendOverlayMessage(Component.literal("You crawl through the hole in the wall..."));
     }
 }
