@@ -109,15 +109,26 @@ public class BaylinClientTest implements FabricClientGameTest {
                 for (BaylinEntity b : L.getEntitiesOfClass(BaylinEntity.class, p.getBoundingBox().inflate(300))) b.discard();
                 BaylinDirector.spawned = 0;
                 BaylinEntity e = BaylinDirector.summon(L, p);
-                int near = L.getEntitiesOfClass(BaylinEntity.class, p.getBoundingBox().inflate(40)).size();
+                int near = L.getEntitiesOfClass(BaylinEntity.class, p.getBoundingBox().inflate(101)).size();
                 BaylinEntity again = BaylinDirector.summon(L, p);                 // not a second one
+                double dist = e == null ? 999 : Math.sqrt(e.distanceToSqr(p));
+                for (BaylinEntity b : L.getEntitiesOfClass(BaylinEntity.class, p.getBoundingBox().inflate(300))) b.discard();
+                p.setAttached(BaylinDirector.TIMER, java.util.List.of(BaylinDirector.MIN_TICKS - 100, BaylinDirector.MIN_TICKS));
+                boolean came = BaylinDirector.step(L, p);
+                var after = p.getAttached(BaylinDirector.TIMER);
+                boolean reset = after.get(0) == 0 && after.get(1) >= BaylinDirector.MIN_TICKS && after.get(1) <= BaylinDirector.MAX_TICKS;
+                for (BaylinEntity b : L.getEntitiesOfClass(BaylinEntity.class, p.getBoundingBox().inflate(300))) b.discard();
+                p.setAttached(BaylinDirector.TIMER, java.util.List.of(0, BaylinDirector.MAX_TICKS));
+                boolean quiet = !BaylinDirector.step(L, p);
+                System.out.println("[baylin] dist " + dist + ", timer fired " + came + ", reset " + reset + ", quiet before time " + quiet);
+                if (!(came && reset && quiet && dist <= 100 && dist >= 20)) return new int[]{9, 9, 9};
                 return new int[]{e == null ? 0 : 1, near, again == null ? 0 : 1};
             });
             System.out.println("[baylin] director: summoned " + counts[0] + ", near " + counts[1] + ", second " + counts[2]);
             check(counts[0] == 1 && counts[1] == 1 && counts[2] == 0, "director placement " + counts[0] + "/" + counts[1] + "/" + counts[2]);
             // the odds
-            check(BaylinDirector.LEVEL0_ONE_IN == 10000, "Level 0 odds changed");
-            check(BaylinDirector.SUBURBS_ONE_IN < BaylinDirector.LEVEL0_ONE_IN, "suburbs not likelier");
+            check(BaylinDirector.MIN_TICKS == 72000 && BaylinDirector.MAX_TICKS == 864000 && BaylinDirector.MAX_DIST == 100, "Level 0 timer changed");
+            
         }
     }
 }

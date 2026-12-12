@@ -7,18 +7,45 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.phys.AABB;
 
 /**
- * Decides when Baylin turns up. Every {@link #EVERY} ticks (10 s) each player in Level 0 rolls 1 in {@link #LEVEL0_ONE_IN}, and each
- * player in the Clockwork Suburbs 1 in {@link #SUBURBS_ONE_IN}. [DEFAULT] The author gave "1 in 10000 in Level 0" and "more likely in the
- * suburbs", chose a per-player timer, but no number for the suburbs. One Baylin at a time near a player.
+ * Decides when Baylin turns up. Level 0 [ANSWER 12 Dec, replaces the earlier 1 in 10000]: each player has a timer that counts the time
+ * they spend in Level 0 and goes off at a random point between 1 hour and 12 hours of it; Baylin then appears within {@link #MAX_DIST}
+ * blocks of them and the timer is drawn again. The timer is saved with the player. The Clockwork Suburbs keep the old roll: every
+ * {@link #EVERY} ticks each player there rolls 1 in {@link #SUBURBS_ONE_IN} [DEFAULT]. One Baylin at a time near a player.
  */
 public final class BaylinDirector {
     public static final int EVERY = 200;
-    public static int LEVEL0_ONE_IN = 10000, SUBURBS_ONE_IN = 1000;
+    public static int SUBURBS_ONE_IN = 1000;
+    /** Level 0 play time before he comes: between one and twelve hours, in ticks. */
+    public static final int MIN_TICKS = 20 * 3600, MAX_TICKS = 20 * 3600 * 12;
+    public static final int MAX_DIST = 100;
+    /** Saved per player: {time spent in Level 0, the time at which he comes}. */
+    public static final net.fabricmc.fabric.api.attachment.v1.AttachmentType<java.util.List<Integer>> TIMER = net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry.createPersistent(
+            net.minecraft.resources.Identifier.fromNamespaceAndPath(net.lal.backrooms.BackroomsMod.MOD_ID, "baylin_timer"), com.mojang.serialization.Codec.INT.listOf());
     /** Test hook. */
     public static int spawned;
 
+    public static int draw(net.minecraft.util.RandomSource r) {
+        return MIN_TICKS + r.nextInt(MAX_TICKS - MIN_TICKS + 1);
+    }
+
     public static void level0(ServerLevel L) {
-        roll(L, LEVEL0_ONE_IN, false);
+        if (L.getGameTime() % EVERY != 0) return;
+        for (ServerPlayer p : L.players()) if (!p.isSpectator()) step(L, p);
+    }
+
+    /** One 10-second step of a player's Level 0 timer; true if he came. */
+    public static boolean step(ServerLevel L, ServerPlayer p) {
+        java.util.List<Integer> t = p.getAttached(TIMER);
+        int spent = t == null ? 0 : t.get(0), target = t == null ? draw(p.getRandom()) : t.get(1);
+        spent += EVERY;
+        boolean came = false;
+        if (spent >= target && summon(L, p) != null) {            // no floor yet: try again in 10 s
+            came = true;
+            spent = 0;
+            target = draw(p.getRandom());
+        }
+        p.setAttached(TIMER, java.util.List.of(spent, target));
+        return came;
     }
 
     public static void suburbs(ServerLevel L) {
@@ -35,11 +62,11 @@ public final class BaylinDirector {
         }
     }
 
-    /** Puts one Baylin on open floor 14 to 30 blocks from the player, if there is one nearby. */
+    /** Puts one Baylin on open floor within {@link #MAX_DIST} blocks of the player (20 to 100), if there is one nearby. */
     public static BaylinEntity summon(ServerLevel L, ServerPlayer p) {
         if (!L.getEntitiesOfClass(BaylinEntity.class, new AABB(p.blockPosition()).inflate(96)).isEmpty()) return null;
-        for (int t = 0; t < 80; t++) {
-            double a = p.getRandom().nextDouble() * Math.PI * 2, d = 14 + p.getRandom().nextDouble() * 16;
+        for (int t = 0; t < 300; t++) {
+            double a = p.getRandom().nextDouble() * Math.PI * 2, d = 20 + p.getRandom().nextDouble() * (MAX_DIST - 20);
             int x = (int) Math.floor(p.getX() + Math.cos(a) * d), z = (int) Math.floor(p.getZ() + Math.sin(a) * d);
             for (int dy = 3; dy >= -3; dy--) {
                 BlockPos at = new BlockPos(x, (int) Math.floor(p.getY()) + dy, z);
