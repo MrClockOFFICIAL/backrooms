@@ -10,7 +10,7 @@ carry spoilers (🔒).
 
 - [ ] Nirvana (built 12 Dec, local): hemp comes only from Baylin (author's answer 12 Dec); unbuilt parts still open: Reefer mob, music disc, painting, banner patterns, brewing recipes; Baylin's prices are [DEFAULT]; listen to the 6 new sounds; THC is not set off by neighbouring fire (this version has no fire hook), only flint and steel, fire charge and redstone; check the deerstalker's worn texture in a real client; every number (hits, charge, durations) is a [DEFAULT].
 
-- [ ] Baylin: add his voice lines when the author sends them; ask the suburb spawn rate (1 in 1000 per 10 s is my default), stock (4 a day), and whether he is secret.
+- [ ] Baylin: (voice lines added 12 Dec; add more if the author sends them; ask the suburb spawn rate (1 in 1000 per 10 s is my default), stock (4 a day), and whether he is secret.
 - [ ] ❓ Pick the Beta 1.2 name (README row says "The Level 0 Update" as a [DEFAULT]; the author asked for three suggestions first: "Under the Hum", "Where the Carpet Ends", "The Long Way Down").
 - [ ] Sound: all of it is synthesised and wired but NEVER HEARD (`tools/make_beta12_sounds.py`; the sandbox cannot play audio); listen and judge. (Tapes through the desk and the waterlogged intercom are now built, also unheard.)
 - [ ] Studio: speakers turning to face you, `/backrooms locate studio|exit` (and the pit), "bottomless" on any lowest-floor pitfall. (Done 12 Dec: stage-door stair and hatch, wall niches, wrecked mirror copy, feedback squeal.)

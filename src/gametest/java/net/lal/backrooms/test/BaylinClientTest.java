@@ -60,7 +60,7 @@ public class BaylinClientTest implements FabricClientGameTest {
                 e.setPos(p.getX() + 2, p.getY(), p.getZ());
                 L.addFreshEntity(e);
                 var offers = e.getOffers();
-                if (offers.size() != 5) return "offers " + offers.size();
+                if (offers.size() != 3) return "offers " + offers.size();
                 MerchantOffer o = offers.get(0);
                 if (!o.getResult().is(SanityItems.ALMOND_WATER) || o.getResult().getCount() != 1) return "result " + o.getResult();
                 if (!o.getItemCostA().item().value().equals(Items.EMERALD) || o.getItemCostA().count() != 2) return "cost " + o.getItemCostA();
@@ -68,7 +68,7 @@ public class BaylinClientTest implements FabricClientGameTest {
                 for (int i = 0; i < BaylinEntity.STOCK; i++) o.increaseUses();
                 if (!o.isOutOfStock()) return "not out of stock";
                 e.restock();
-                if (o.isOutOfStock()) return "no restock";
+                if (e.getOffers().get(0).isOutOfStock() || e.getOffers().size() != 3) return "no restock";
                 p.getInventory().clearContent();
                 var res = e.mobInteract(p, InteractionHand.MAIN_HAND);
                 if (!res.consumesAction() || e.getTradingPlayer() != p || !(p.containerMenu instanceof MerchantMenu)) return "talking: " + res + " " + e.getTradingPlayer() + " " + p.containerMenu;

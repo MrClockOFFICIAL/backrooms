@@ -24,6 +24,7 @@ public final class BaylinEntities {
     }
 
     public static void init() {
+        BaylinSounds.init();
         FabricDefaultAttributeRegistry.register(BAYLIN, BaylinEntity.createAttributes());
     }
 

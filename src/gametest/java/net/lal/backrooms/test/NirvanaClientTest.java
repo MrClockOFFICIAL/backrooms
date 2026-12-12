@@ -58,7 +58,7 @@ public class NirvanaClientTest implements FabricClientGameTest {
                 return out.toString();
             });
             System.out.println("[nirvana] " + res);
-            if (!res.contains("pen=true") || !res.contains("buzz=true") || !res.contains("peace=true") || !res.contains("thcGone=true") || !res.contains("clouds=1") || !res.contains("cartPrimed=true") || !res.contains("baylinOffers=5")) throw new AssertionError(res);
+            if (!res.contains("pen=true") || !res.contains("buzz=true") || !res.contains("peace=true") || !res.contains("thcGone=true") || !res.contains("clouds=1") || !res.contains("cartPrimed=true") || !res.contains("baylinOffers=3")) throw new AssertionError(res);
             ctx.waitTicks(20);
             ctx.takeScreenshot("nirvana_world");
         }

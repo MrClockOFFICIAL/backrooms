@@ -7490,5 +7490,41 @@
     "attenuation_distance": 32
    }
   ]
+ },
+ "entity.baylin.greeting": {
+  "subtitle": "subtitles.backrooms.baylin.greeting",
+  "sounds": [
+   {
+    "name": "backrooms:baylin/greeting",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.baylin.menu": {
+  "subtitle": "subtitles.backrooms.baylin.menu",
+  "sounds": [
+   {
+    "name": "backrooms:baylin/menu",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.baylin.trade_done": {
+  "subtitle": "subtitles.backrooms.baylin.trade_done",
+  "sounds": [
+   {
+    "name": "backrooms:baylin/trade_done",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.baylin.leave": {
+  "subtitle": "subtitles.backrooms.baylin.leave",
+  "sounds": [
+   {
+    "name": "backrooms:baylin/leave",
+    "attenuation_distance": 24
+   }
+  ]
  }
 }

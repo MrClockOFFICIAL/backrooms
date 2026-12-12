@@ -60,16 +60,50 @@ public class BaylinEntity extends AbstractVillager {
         goalSelector.addGoal(6, new RandomLookAroundGoal(this));
     }
 
+    /** Bump when the prices or the pool change, so old Baylins rebuild their offers. */
+    private static final int OFFERS_VERSION = 2;
+    private int offersVersion;
+    private boolean greeted, traded;
+
+    /** Almond water is always on offer; two of the four hemp goods rotate in each in-game day [DEFAULT]. Prices raised 12 Dec [ANSWER]. */
+    private void rebuildOffers() {
+        MerchantOffers offers = getOffers();
+        offers.clear();
+        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(SanityItems.ALMOND_WATER), STOCK, 0, 0f));
+        java.util.List<MerchantOffer> pool = new java.util.ArrayList<>();
+        pool.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.HEMP_SEEDS, 4), 2, 0, 0f));
+        pool.add(new MerchantOffer(new ItemCost(Items.EMERALD, 4), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.WEED), 2, 0, 0f));
+        pool.add(new MerchantOffer(new ItemCost(Items.EMERALD, 3), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.JOINT), 2, 0, 0f));
+        pool.add(new MerchantOffer(new ItemCost(Items.EMERALD, 8), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.BARS[random.nextInt(net.lal.backrooms.nirvana.NirvanaItems.BARS.length)]), 2, 0, 0f));
+        java.util.Collections.shuffle(pool, new java.util.Random(random.nextLong()));
+        offers.add(pool.get(0));
+        offers.add(pool.get(1));
+        offersVersion = OFFERS_VERSION;
+    }
+
     @Override
     protected void updateTrades(ServerLevel level) {
-        MerchantOffers offers = getOffers();
-        // two emeralds buy a bottle of almond water; STOCK bottles, restocked daily
-        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(SanityItems.ALMOND_WATER), STOCK, 0, 0f));
-        // the Nirvana goods, two of each a day [ANSWER 12 Dec, DEFAULT prices]
-        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 1), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.HEMP_SEEDS, 4), 2, 0, 0f));
-        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.WEED), 2, 0, 0f));
-        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 1), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.JOINT), 2, 0, 0f));
-        offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 4), new ItemStack(net.lal.backrooms.nirvana.NirvanaItems.BARS[random.nextInt(net.lal.backrooms.nirvana.NirvanaItems.BARS.length)]), 2, 0, 0f));
+        rebuildOffers();
+    }
+
+    @Override
+    public void notifyTrade(MerchantOffer offer) {
+        super.notifyTrade(offer);
+        traded = true;
+    }
+
+    @Override
+    public void setTradingPlayer(Player player) {
+        boolean closing = player == null && getTradingPlayer() != null;
+        super.setTradingPlayer(player);
+        if (closing && traded) {
+            traded = false;
+            playVoice(BaylinSounds.TRADE_DONE);
+        }
+    }
+
+    public void playVoice(SoundEvent e) {
+        if (!level().isClientSide()) level().playSound(null, getX(), getY(), getZ(), e, net.minecraft.sounds.SoundSource.NEUTRAL, 1f, 1f);
     }
 
     @Override
@@ -96,7 +130,9 @@ public class BaylinEntity extends AbstractVillager {
         if (!isAlive() || isTrading()) return super.mobInteract(player, hand);
         if (!level().isClientSide()) {
             if (getOffers().isEmpty()) return InteractionResult.CONSUME;
+            if (offersVersion < OFFERS_VERSION) rebuildOffers();
             setTradingPlayer(player);
+            playVoice(BaylinSounds.MENU);
             openTradingScreen(player, getDisplayName(), 1);
         }
         return InteractionResult.SUCCESS;
@@ -104,7 +140,7 @@ public class BaylinEntity extends AbstractVillager {
 
     /** Fresh stock: once per in-game day. */
     public void restock() {
-        for (MerchantOffer o : getOffers()) o.resetUses();
+        rebuildOffers();
     }
 
     @Override
@@ -114,7 +150,8 @@ public class BaylinEntity extends AbstractVillager {
             long day = L.getGameTime() / 24000L;
             if (restockDay < 0) restockDay = day;
             else if (day != restockDay) { restockDay = day; restock(); }
-            if (++age3 > STAY_TICKS && !isTrading() && L.getNearestPlayer(this, 24) == null) discard();
+            if (!greeted && tickCount % 10 == 0 && L.getNearestPlayer(this, 10) != null) { greeted = true; playVoice(BaylinSounds.GREETING); }
+            if (++age3 > STAY_TICKS && !isTrading() && L.getNearestPlayer(this, 24) == null) { playVoice(BaylinSounds.LEAVE); discard(); }
         }
     }
 
@@ -143,6 +180,8 @@ public class BaylinEntity extends AbstractVillager {
         super.addAdditionalSaveData(out);
         out.putLong("RestockDay", restockDay);
         out.putInt("Stay", age3);
+        out.putInt("OffersVersion", offersVersion);
+        out.putBoolean("Greeted", greeted);
     }
 
     @Override
@@ -150,5 +189,7 @@ public class BaylinEntity extends AbstractVillager {
         super.readAdditionalSaveData(in);
         restockDay = in.getLongOr("RestockDay", -1);
         age3 = in.getIntOr("Stay", 0);
+        offersVersion = in.getIntOr("OffersVersion", 0);
+        greeted = in.getBooleanOr("Greeted", false);
     }
 }

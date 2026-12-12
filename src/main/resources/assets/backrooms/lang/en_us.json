@@ -1590,5 +1590,9 @@
  "subtitles.backrooms.vape_exhale": "Vape exhale",
  "subtitles.backrooms.thc_puff": "THC puffs",
  "item.backrooms.thc_minecart": "Minecart with THC",
- "entity.backrooms.thc_minecart": "Minecart with THC"
+ "entity.backrooms.thc_minecart": "Minecart with THC",
+ "subtitles.backrooms.baylin.greeting": "Baylin: \"Whattup, mud\"",
+ "subtitles.backrooms.baylin.menu": "Baylin: \"Watchu want?\"",
+ "subtitles.backrooms.baylin.trade_done": "Baylin: \"Trade complete\"",
+ "subtitles.backrooms.baylin.leave": "Baylin: \"He leaves\""
 }
