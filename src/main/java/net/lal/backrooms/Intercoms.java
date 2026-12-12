@@ -23,7 +23,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -73,7 +73,7 @@ public final class Intercoms {
 
     /** A PA speaker: a beige box with a grille, bolted high on the wall. */
     public static final Block SPEAKER = BackroomsMod.register("intercom_speaker", p -> new DecorBlock(p, 3, 4, 12, 13, 12, 16),
-            BackroomsMod.indestructible(MapColor.SAND, SoundType.METAL).noOcclusion());
+            BackroomsMod.indestructible(MapColor.SAND, BlockSoundSets.METAL).noOcclusion());
 
     // ------------------------------------------------------------------ what's playing
 

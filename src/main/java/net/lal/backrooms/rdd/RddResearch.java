@@ -33,7 +33,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -201,12 +201,12 @@ public final class RddResearch {
         }
     }
 
-    public static final Block LAB_BENCH = register("rdd_lab_bench", Bench::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
-    public static final Block TERMINAL = register("rdd_terminal", Terminal::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 6));
+    public static final Block LAB_BENCH = register("rdd_lab_bench", Bench::new, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
+    public static final Block TERMINAL = register("rdd_terminal", Terminal::new, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion().lightLevel(s -> 6));
     public static final Block CONTAINMENT = register("rdd_containment_unit", Containment::new,
-            indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 4 + 3 * s.getValue(Containment.CHARGES)));
+            indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion().lightLevel(s -> 4 + 3 * s.getValue(Containment.CHARGES)));
     public static final Block RESEARCH_COMPUTER = register("rdd_research_computer", Computer::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).strength(3.5f).requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 5));
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).strength(3.5f).requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 5));
 
     // ---------------------------------------------------------------- analysis
 

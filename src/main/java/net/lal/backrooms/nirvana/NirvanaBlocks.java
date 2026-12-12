@@ -32,7 +32,7 @@ import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -48,20 +48,20 @@ public final class NirvanaBlocks {
     public static final List<Block> ALL = new ArrayList<>();
     public static final List<Block> BURLAP = new ArrayList<>(), WOVEN = new ArrayList<>();
 
-    public static final Block HEMP_CROP = reg("hemp", HempCrop::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED), false);
-    public static final Block WILD_HEMP = reg("wild_hemp", p -> new Plant(p), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED), true);
+    public static final Block HEMP_CROP = reg("hemp", HempCrop::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP).pushReaction(PushReaction.POPPED), false);
+    public static final Block WILD_HEMP = reg("wild_hemp", p -> new Plant(p), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED), true);
     public static final Block POTTED_WILD_HEMP = reg("potted_wild_hemp", p -> new FlowerPotBlock(WILD_HEMP, p), BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.POPPED), false);
-    public static final Block BLISS_BLOOM = reg("bliss_bloom", Bloom::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED), true);
-    public static final Block HEMP_CRATE = reg("hemp_crate", p -> new Crate(p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD), true);
-    public static final Block WEED_CRATE = reg("weed_crate", p -> new Crate(p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.5f).sound(SoundType.WOOD), true);
-    public static final Block THC = reg("thc", Thc::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5f).sound(SoundType.GRASS), true);
+    public static final Block BLISS_BLOOM = reg("bliss_bloom", Bloom::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED), true);
+    public static final Block HEMP_CRATE = reg("hemp_crate", p -> new Crate(p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(BlockSoundSets.WOOD), true);
+    public static final Block WEED_CRATE = reg("weed_crate", p -> new Crate(p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.5f).sound(BlockSoundSets.WOOD), true);
+    public static final Block THC = reg("thc", Thc::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5f).sound(BlockSoundSets.GRASS), true);
 
     static {
-        BURLAP.add(reg("hemp_burlap", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.8f).sound(SoundType.WOOL), true));
-        WOVEN.add(reg("woven_burlap", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.8f).sound(SoundType.WOOL), true));
+        BURLAP.add(reg("hemp_burlap", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.8f).sound(BlockSoundSets.WOOL), true));
+        WOVEN.add(reg("woven_burlap", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.8f).sound(BlockSoundSets.WOOL), true));
         for (DyeColor c : DyeColor.values()) {
-            BURLAP.add(reg(c.getName() + "_hemp_burlap", Block::new, BlockBehaviour.Properties.of().mapColor(c).strength(0.8f).sound(SoundType.WOOL), true));
-            WOVEN.add(reg(c.getName() + "_woven_burlap", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(c).strength(0.8f).sound(SoundType.WOOL), true));
+            BURLAP.add(reg(c.getName() + "_hemp_burlap", Block::new, BlockBehaviour.Properties.of().mapColor(c).strength(0.8f).sound(BlockSoundSets.WOOL), true));
+            WOVEN.add(reg(c.getName() + "_woven_burlap", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(c).strength(0.8f).sound(BlockSoundSets.WOOL), true));
         }
     }
 

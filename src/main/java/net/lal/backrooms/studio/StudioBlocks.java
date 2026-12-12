@@ -13,7 +13,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -27,19 +27,19 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class StudioBlocks {
     private StudioBlocks() {}
 
-    private static Block cube(String n, MapColor c, SoundType s) {
+    private static Block cube(String n, MapColor c, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> s) {
         return register(n, Block::new, indestructible(c, s));
     }
 
-    public static final Block WALL = cube("studio_wall", MapColor.SNOW, SoundType.STONE);
-    public static final Block WALL_BASE = cube("studio_wall_base", MapColor.SNOW, SoundType.STONE);
-    public static final Block WALL_RAIL = cube("studio_wall_rail", MapColor.SNOW, SoundType.STONE);
-    public static final Block FLOOR = cube("studio_floor", MapColor.WOOD, SoundType.WOOD);
-    public static final Block CEILING = cube("studio_ceiling", MapColor.COLOR_LIGHT_GRAY, SoundType.STONE);
-    public static final Block LIGHT = register("studio_light", Block::new, indestructible(MapColor.SNOW, SoundType.STONE).lightLevel(s -> 14));
-    public static final Block SPEAKER = register("studio_speaker", Facing::new, indestructible(MapColor.COLOR_BLACK, SoundType.WOOD));
-    public static final Block CABINET = register("studio_cabinet", Cabinet::new, indestructible(MapColor.METAL, SoundType.METAL));
-    public static final Block DESK = register("studio_desk", Desk::new, indestructible(MapColor.COLOR_BLACK, SoundType.WOOD));
+    public static final Block WALL = cube("studio_wall", MapColor.SNOW, BlockSoundSets.STONE);
+    public static final Block WALL_BASE = cube("studio_wall_base", MapColor.SNOW, BlockSoundSets.STONE);
+    public static final Block WALL_RAIL = cube("studio_wall_rail", MapColor.SNOW, BlockSoundSets.STONE);
+    public static final Block FLOOR = cube("studio_floor", MapColor.WOOD, BlockSoundSets.WOOD);
+    public static final Block CEILING = cube("studio_ceiling", MapColor.COLOR_LIGHT_GRAY, BlockSoundSets.STONE);
+    public static final Block LIGHT = register("studio_light", Block::new, indestructible(MapColor.SNOW, BlockSoundSets.STONE).lightLevel(s -> 14));
+    public static final Block SPEAKER = register("studio_speaker", Facing::new, indestructible(MapColor.COLOR_BLACK, BlockSoundSets.WOOD));
+    public static final Block CABINET = register("studio_cabinet", Cabinet::new, indestructible(MapColor.METAL, BlockSoundSets.METAL));
+    public static final Block DESK = register("studio_desk", Desk::new, indestructible(MapColor.COLOR_BLACK, BlockSoundSets.WOOD));
 
     /** The mixing desk: use it with a burned tape and the tape plays through the room's speakers; use it again (any hand) to stop it. A loud tape can set a speaker squealing. */
     public static class Desk extends Block {
@@ -80,29 +80,29 @@ public final class StudioBlocks {
         }
     }
     /** What a bottomless pit (KIND 0) or the Red Street's tunnel (KIND 1) is made of: black you fall into. */
-    public static final Block VOID = register("studio_void", Void::new, indestructible(MapColor.COLOR_BLACK, SoundType.STONE));
+    public static final Block VOID = register("studio_void", Void::new, indestructible(MapColor.COLOR_BLACK, BlockSoundSets.STONE));
 
-    public static final Block SUB_WALL = cube("sub_wall", MapColor.SAND, SoundType.WOOD);
-    public static final Block SUB_ROOF = cube("sub_roof", MapColor.COLOR_BLACK, SoundType.STONE);
-    public static final Block SUB_GRASS = cube("sub_grass", MapColor.GRASS, SoundType.GRASS);
-    public static final Block SUB_PATH = cube("sub_path", MapColor.STONE, SoundType.STONE);
-    public static final Block SUB_ROAD = cube("sub_road", MapColor.COLOR_BLACK, SoundType.STONE);
-    public static final Block SUB_ROAD_LINE = cube("sub_road_line", MapColor.COLOR_BLACK, SoundType.STONE);
-    public static final Block SUB_PAVEMENT = cube("sub_pavement", MapColor.STONE, SoundType.STONE);
-    public static final Block SUB_CARPET = cube("sub_carpet", MapColor.COLOR_GREEN, SoundType.WOOL);
-    public static final Block SUB_TRIM = cube("sub_trim", MapColor.SNOW, SoundType.WOOD);
+    public static final Block SUB_WALL = cube("sub_wall", MapColor.SAND, BlockSoundSets.WOOD);
+    public static final Block SUB_ROOF = cube("sub_roof", MapColor.COLOR_BLACK, BlockSoundSets.STONE);
+    public static final Block SUB_GRASS = cube("sub_grass", MapColor.GRASS, BlockSoundSets.GRASS);
+    public static final Block SUB_PATH = cube("sub_path", MapColor.STONE, BlockSoundSets.STONE);
+    public static final Block SUB_ROAD = cube("sub_road", MapColor.COLOR_BLACK, BlockSoundSets.STONE);
+    public static final Block SUB_ROAD_LINE = cube("sub_road_line", MapColor.COLOR_BLACK, BlockSoundSets.STONE);
+    public static final Block SUB_PAVEMENT = cube("sub_pavement", MapColor.STONE, BlockSoundSets.STONE);
+    public static final Block SUB_CARPET = cube("sub_carpet", MapColor.COLOR_GREEN, BlockSoundSets.WOOL);
+    public static final Block SUB_TRIM = cube("sub_trim", MapColor.SNOW, BlockSoundSets.WOOD);
 
-    public static final Block STREET_WALL = cube("street_wall", MapColor.CRIMSON_NYLIUM, SoundType.WOOD);
-    public static final Block STREET_ROOF = cube("street_roof", MapColor.COLOR_BLACK, SoundType.STONE);
-    public static final Block STREET_GRASS = cube("street_grass", MapColor.CRIMSON_NYLIUM, SoundType.GRASS);
-    public static final Block STREET_PATH = cube("street_path", MapColor.CRIMSON_NYLIUM, SoundType.STONE);
-    public static final Block STREET_ROAD = cube("street_road", MapColor.COLOR_BLACK, SoundType.STONE);
-    public static final Block STREET_ROAD_LINE = cube("street_road_line", MapColor.COLOR_BLACK, SoundType.STONE);
-    public static final Block STREET_PAVEMENT = cube("street_pavement", MapColor.CRIMSON_NYLIUM, SoundType.STONE);
-    public static final Block STREET_CARPET = cube("street_carpet", MapColor.CRIMSON_NYLIUM, SoundType.WOOL);
-    public static final Block STREET_TRIM = cube("street_trim", MapColor.CRIMSON_NYLIUM, SoundType.WOOD);
-    public static final Block STREET_STAR = register("street_star", Block::new, indestructible(MapColor.COLOR_BLACK, SoundType.GLASS).lightLevel(s -> 10).emissiveRendering(s -> true));
-    public static final Block STREET_LEAVES = register("street_leaves", Block::new, indestructible(MapColor.COLOR_RED, SoundType.GRASS).lightLevel(s -> 6).emissiveRendering(s -> true));
+    public static final Block STREET_WALL = cube("street_wall", MapColor.CRIMSON_NYLIUM, BlockSoundSets.WOOD);
+    public static final Block STREET_ROOF = cube("street_roof", MapColor.COLOR_BLACK, BlockSoundSets.STONE);
+    public static final Block STREET_GRASS = cube("street_grass", MapColor.CRIMSON_NYLIUM, BlockSoundSets.GRASS);
+    public static final Block STREET_PATH = cube("street_path", MapColor.CRIMSON_NYLIUM, BlockSoundSets.STONE);
+    public static final Block STREET_ROAD = cube("street_road", MapColor.COLOR_BLACK, BlockSoundSets.STONE);
+    public static final Block STREET_ROAD_LINE = cube("street_road_line", MapColor.COLOR_BLACK, BlockSoundSets.STONE);
+    public static final Block STREET_PAVEMENT = cube("street_pavement", MapColor.CRIMSON_NYLIUM, BlockSoundSets.STONE);
+    public static final Block STREET_CARPET = cube("street_carpet", MapColor.CRIMSON_NYLIUM, BlockSoundSets.WOOL);
+    public static final Block STREET_TRIM = cube("street_trim", MapColor.CRIMSON_NYLIUM, BlockSoundSets.WOOD);
+    public static final Block STREET_STAR = register("street_star", Block::new, indestructible(MapColor.COLOR_BLACK, BlockSoundSets.GLASS).lightLevel(s -> 10).emissiveRendering(s -> true));
+    public static final Block STREET_LEAVES = register("street_leaves", Block::new, indestructible(MapColor.COLOR_RED, BlockSoundSets.GRASS).lightLevel(s -> 6).emissiveRendering(s -> true));
 
     public static void init() {}
 

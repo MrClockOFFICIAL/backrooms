@@ -32,7 +32,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -55,9 +55,9 @@ public final class ClockRdd {
     public static final int SCALE = 25, OPEN_TICKS = 600, POWER = 200;
 
     public static final Block RING = BackroomsMod.register("clock_ring", Block::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.COPPER).strength(3.0F, 12.0F).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(BlockSoundSets.COPPER).strength(3.0F, 12.0F).requiresCorrectToolForDrops());
     public static final Block CORE = BackroomsMod.register("clock_ring_core", CoreBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.COPPER).strength(3.0F, 12.0F).lightLevel(s -> 8));
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(BlockSoundSets.COPPER).strength(3.0F, 12.0F).lightLevel(s -> 8));
     public static final Item PART;
 
     static {

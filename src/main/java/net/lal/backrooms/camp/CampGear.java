@@ -42,7 +42,7 @@ import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
@@ -77,7 +77,7 @@ public final class CampGear {
         return Registry.register(BuiltInRegistries.BLOCK, key, f.apply(p.setId(key)));
     }
 
-    private static BlockBehaviour.Properties soft(MapColor c, SoundType s) {
+    private static BlockBehaviour.Properties soft(MapColor c, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> s) {
         return BlockBehaviour.Properties.of().mapColor(c).sound(s).strength(0.4f, 1.0f).noOcclusion();
     }
 
@@ -456,32 +456,32 @@ public final class CampGear {
     }
 
     public static final Block SLEEPING_BAG = register("sleeping_bag", SleepingBag::new,
-            soft(MapColor.COLOR_GREEN, SoundType.WOOL).strength(0.3f));
+            soft(MapColor.COLOR_GREEN, BlockSoundSets.WOOL).strength(0.3f));
     public static final Block STASH = register("camp_stash", Stash::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).sound(SoundType.METAL).strength(1.2f, 4f).noOcclusion());
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).sound(BlockSoundSets.METAL).strength(1.2f, 4f).noOcclusion());
     public static final BlockEntityType<StashEntity> STASH_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "camp_stash"), new BlockEntityType<>(StashEntity::new, Set.of(STASH)));
 
     public static final Block CAMP_LANTERN = register("camp_lantern", p -> new DecorBlock(p, 5, 0, 5, 11, 10, 11),
-            soft(MapColor.COLOR_ORANGE, SoundType.LANTERN).lightLevel(s -> 14));
+            soft(MapColor.COLOR_ORANGE, BlockSoundSets.LANTERN).lightLevel(s -> 14));
     public static final Block JAR_CANDLE = register("jar_candle", p -> new Burner(p, false, 2.5, 6),
-            soft(MapColor.COLOR_YELLOW, SoundType.GLASS).lightLevel(s -> 12));
+            soft(MapColor.COLOR_YELLOW, BlockSoundSets.GLASS).lightLevel(s -> 12));
     public static final Block CAN_STOVE = register("can_stove", p -> new Burner(p, true, 4, 8),
-            soft(MapColor.METAL, SoundType.METAL).lightLevel(s -> 13));
+            soft(MapColor.METAL, BlockSoundSets.METAL).lightLevel(s -> 13));
     public static final String[] CHEM_COLOURS = {"green", "blue", "orange", "pink", "yellow"};
     public static final List<Block> CHEM_LIGHTS = new ArrayList<>();
 
     static {
         for (String c : CHEM_COLOURS)
-            CHEM_LIGHTS.add(register("chem_light_" + c, ChemLight::new, soft(MapColor.COLOR_LIGHT_GREEN, SoundType.GLASS).instabreak().lightLevel(s -> 10)));
+            CHEM_LIGHTS.add(register("chem_light_" + c, ChemLight::new, soft(MapColor.COLOR_LIGHT_GREEN, BlockSoundSets.GLASS).instabreak().lightLevel(s -> 10)));
     }
 
     public static final Block FLARE = bare("burning_flare", Flare::new,
-            soft(MapColor.COLOR_RED, SoundType.STONE).instabreak().noLootTable().lightLevel(s -> Flare.burning(s) ? 15 : 0));
-    public static final Block FAIRY_LIGHTS = bare("fairy_lights", Line::new, soft(MapColor.COLOR_YELLOW, SoundType.WOOL).instabreak().lightLevel(s -> 10));
-    public static final Block TRIPWIRE = bare("tripwire_rope", TripLine::new, soft(MapColor.WOOD, SoundType.WOOL).instabreak());
-    public static final Block HANGING_ROPE = bare("hanging_rope", HangingRope::new, soft(MapColor.WOOD, SoundType.WOOL).strength(0.2f));
-    public static final Block SPIKE_BOARD = register("spike_board", SpikeBoard::new, soft(MapColor.WOOD, SoundType.WOOD).strength(0.6f));
+            soft(MapColor.COLOR_RED, BlockSoundSets.STONE).instabreak().noLootTable().lightLevel(s -> Flare.burning(s) ? 15 : 0));
+    public static final Block FAIRY_LIGHTS = bare("fairy_lights", Line::new, soft(MapColor.COLOR_YELLOW, BlockSoundSets.WOOL).instabreak().lightLevel(s -> 10));
+    public static final Block TRIPWIRE = bare("tripwire_rope", TripLine::new, soft(MapColor.WOOD, BlockSoundSets.WOOL).instabreak());
+    public static final Block HANGING_ROPE = bare("hanging_rope", HangingRope::new, soft(MapColor.WOOD, BlockSoundSets.WOOL).strength(0.2f));
+    public static final Block SPIKE_BOARD = register("spike_board", SpikeBoard::new, soft(MapColor.WOOD, BlockSoundSets.WOOD).strength(0.6f));
 
     public static final List<Block> ALL = new ArrayList<>(List.of(SLEEPING_BAG, STASH, CAMP_LANTERN, JAR_CANDLE, CAN_STOVE, SPIKE_BOARD));
 
