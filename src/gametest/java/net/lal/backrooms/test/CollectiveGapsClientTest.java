@@ -270,6 +270,9 @@ public class CollectiveGapsClientTest implements FabricClientGameTest {
     }
 
     static boolean stand(ServerLevel L, BlockPos p) {
+        // (an exit door is a way out, not a gap: walking into it takes you to Level 0, so the walk stops there)
+        if (L.getBlockState(p).is(net.lal.backrooms.collective.CollectiveBlocks.EXIT_DOOR) || L.getBlockState(p).is(net.lal.backrooms.collective.CollectiveBlocks.EXIT_DOOR_TOP)
+                || L.getBlockState(p.above()).is(net.lal.backrooms.collective.CollectiveBlocks.EXIT_DOOR_TOP)) return false;
         return L.getBlockState(p).getCollisionShape(L, p).isEmpty() && L.getBlockState(p.above()).getCollisionShape(L, p.above()).isEmpty()
                 && !L.getBlockState(p.below()).getCollisionShape(L, p.below()).isEmpty();
     }
