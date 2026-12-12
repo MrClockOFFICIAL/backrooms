@@ -225,6 +225,8 @@ public final class BackroomsGenerator {
         public Level0Basement.Built basement;
         /** The Exit's door (its lowest block), real or fake, if this section has one. */
         public BlockPos exitDoor;
+        /** Whether {@link #exitDoor} is the real Exit (else a fake). */
+        public boolean exitReal;
         /** The steel door at the foot of the stairwell down to Level 1, if this section has one. */
         public BlockPos level1Door;
     }
@@ -571,6 +573,7 @@ public final class BackroomsGenerator {
         buildStairs(level, lower, spot[0], spot[1], dir);
         M.otherFloor = O;
         M.staircase = new int[]{spot[0], spot[1], dir.ordinal(), lower.origin.getY(), lower.origin.getY() + FLOOR_GAP};
+        if (M.v3) Landmarks.add(level, "l0:upper_stair", new BlockPos(M.origin.getX() + spot[0], lower.origin.getY() + 1, M.origin.getZ() + spot[1]));
     }
 
     /** Columns k0..k1 along {@code dir} from (x0, z0), 4 wide, all open floor with an ordinary ceiling. */
@@ -764,9 +767,28 @@ public final class BackroomsGenerator {
         if (L.v3) placeCrawl(level, L, flags);
         if (L.v3) placeStudioStair(level, L, flags);
         if (L.v3) placeExit(level, L, flags);
+        if (L.v3) recordLandmarks(level, L);
         if (forceOddDoor || new java.util.Random(L.origin.asLong() ^ System.nanoTime()).nextInt(ODD_DOOR_RARITY) == 0) placeOddDoor(level, L, flags);
     }
 
+
+
+    /** What {@code /backrooms locate level0 <thing>} can find from anywhere: where this V3 section's rooms, stairs and doors are, written down as they're built. */
+    private static void recordLandmarks(ServerLevel level, Layout L) {
+        if (level.getServer() == null) return;
+        int ox = L.origin.getX(), oy = L.origin.getY(), oz = L.origin.getZ();
+        for (int i = 0; i < L.zones.size() && i < L.zoneVariants.size(); i++) {
+            int[] z = L.zones.get(i);
+            String v = L.zoneVariants.get(i);
+            BlockPos c = new BlockPos(ox + (z[0] + z[2]) / 2, oy + L.fy((z[0] + z[2]) / 2, (z[1] + z[3]) / 2) + 1, oz + (z[1] + z[3]) / 2);
+            if (v != null && !v.isEmpty()) Landmarks.add(level, "l0:" + v, c);
+            if (z[4] == net.lal.backrooms.level0.L0Planner.Kind.FURNISHED.ordinal()) Landmarks.add(level, "l0:furnished", c);
+        }
+        for (int[] h : L.crawl) Landmarks.add(level, "l0:crawl_ladder", new BlockPos(ox + h[0], oy + L.fy(h[0], h[1]) + 1, oz + h[1]));
+        if (L.studioStair != null) Landmarks.add(level, "l0:studio_stair", new BlockPos(ox + L.studioStair[0], oy + L.fy(L.studioStair[0], L.studioStair[1]) + 1, oz + L.studioStair[1]));
+        if (L.deepPit != null) Landmarks.add(level, "l0:deep_pit", new BlockPos(ox + L.deepPit[0], oy + 1, oz + L.deepPit[1]));
+        if (L.exitDoor != null) Landmarks.add(level, L.exitReal ? "l0:exit" : "l0:fake_exit", L.exitDoor);
+    }
 
     /** Chance a V3 section has a staircase down to the Abandoned Studio [DEFAULT, not set by the author: about 1 section in 25]. */
     public static final double STUDIO_STAIR_CHANCE = 0.04;
@@ -1033,6 +1055,7 @@ public final class BackroomsGenerator {
                 if (!wall || !open(level, p.relative(out)) || !open(level, p.relative(out, 2))) continue;
                 net.lal.backrooms.level0.ExitDoors.place(level, w, out, real, flags);
                 L.exitDoor = w;
+                L.exitReal = real;
                 return;
             }
         }

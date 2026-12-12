@@ -122,8 +122,16 @@ public final class BackroomsCommands {
         root.then(Commands.literal("locate").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                 .executes(c -> locate(c, "any"))
                 .then(Commands.argument("kind", StringArgument.word())
-                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (String k : Locator.PUBLIC) b.suggest(k); return b.buildFuture(); }).toBrigadier())
-                        .executes(c -> locate(c, StringArgument.getString(c, "kind")))));
+                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (Locator.Lvl l : Locator.LEVELS) if (!l.secret()) b.suggest(l.word()); b.suggest("momo_den"); return b.buildFuture(); }).toBrigadier())
+                        .executes(c -> locate(c, StringArgument.getString(c, "kind")))
+                        .then(Commands.argument("thing", StringArgument.word())
+                                .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> {
+                                    String lv = StringArgument.getString(c, "kind");
+                                    Locator.Lvl l = Locator.level(lv);
+                                    if (l != null && !l.secret()) for (String t : Locator.things(lv, false)) b.suggest(t);
+                                    return b.buildFuture();
+                                }).toBrigadier())
+                                .executes(c -> locateThing(c, StringArgument.getString(c, "kind"), StringArgument.getString(c, "thing"))))));
         root.then(Commands.literal("hint").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
             String h = HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)];
             c.getSource().sendSuccess(() -> Component.literal("Hint: " + h).withStyle(ChatFormatting.YELLOW), false);
@@ -142,8 +150,14 @@ public final class BackroomsCommands {
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
         var go = Commands.literal("go").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
-        for (String where : List.of("level0", "poolrooms", "deep_pools", "studio", "hollow_suburb", "red_street", "parking_lot", "fisher_mill", "potholes", "motion", "dreamworld"))
-            go.then(Commands.literal(where).executes(c -> go(c, where)));
+        for (String where : List.of("level0", "poolrooms", "deep_pools", "studio", "hollow_suburb", "red_street", "parking_lot", "fisher_mill", "potholes", "motion", "dreamworld")) {
+            var node = Commands.literal(where).executes(c -> go(c, where));
+            if (Locator.level(where) != null)                                          // /backrooms go <level> <thing>
+                node.then(Commands.argument("thing", StringArgument.word())
+                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String t : Locator.things(where, false)) b.suggest(t); return b.buildFuture(); }).toBrigadier())
+                        .executes(c -> goThing(c, where, StringArgument.getString(c, "thing"))));
+            go.then(node);
+        }
         for (int i = 0; i < net.lal.backrooms.dreamworld.DreamLayout.AREAS; i++) {
             final int area = i;
             go.then(Commands.literal("dream_" + net.lal.backrooms.dreamworld.DreamLayout.IDS[i]).executes(c -> {
@@ -155,14 +169,8 @@ public final class BackroomsCommands {
             }));
         }
         // Secret places are typed, never suggested: one word argument with no suggestions handles them.
-        go.then(Commands.argument("secret", StringArgument.word()).executes(c -> {
-            String where = StringArgument.getString(c, "secret");
-            if (where.equals("collective") || where.equals("lattice")) return go(c, where);
-            if (where.equals("clock")) return goClock(c);                 // the Clock Dimension: also typed only
-            if (where.equals("oosna")) return goOosna(c);                 // typed only, never suggested (the Lattice is secret)
-            c.getSource().sendFailure(Component.literal("Unknown place: " + where));
-            return 0;
-        }));
+        go.then(Commands.argument("secret", StringArgument.word()).executes(c -> goSecret(c, StringArgument.getString(c, "secret")))
+                .then(Commands.argument("thing", StringArgument.word()).executes(c -> goThing(c, StringArgument.getString(c, "secret"), StringArgument.getString(c, "thing")))));
         root.then(go);
         root.then(Commands.literal("kit").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> give(c, "a survival kit",
                 new ItemStack(SanityItems.ALMOND_WATER, 6), new ItemStack(SanityItems.CRACKERS, 6), new ItemStack(FisherMillItems.WALL_CHALK),
@@ -268,7 +276,8 @@ public final class BackroomsCommands {
                     "/backrooms exit: back to where you came in from.",
                     "/backrooms where: which level you're in, how you're holding up, and the nearest way on or out.",
                     "/backrooms papers: the papers you've read, and how much of each story you've found.",
-                    "/backrooms locate [any|crawl_hole|sewer_grate|manhole|door|generator|momo_den|level0|fisher_mill|motion|parking_lot|potholes|poolrooms]: the nearest level teleporter: where it is, which way, and where it goes.",
+                    "/backrooms locate [any|crawl_hole|sewer_grate|manhole|door|generator]: the nearest level teleporter: where it is, which way, and where it goes.",
+                    "/backrooms locate <level> [thing] and /backrooms go <level> [thing]: a level's way in, or a room, stair or door in it (level0: pit_grid, long_hall, showroom, crawl_ladder, upper_stair...; fisher_mill: momo_den; dreamworld: its areas). Level 0 builds outward to look if none exists yet.",
                     "/backrooms hint: a random hint.",
                     "/backroomskit: 10 crackers and 10 Almond Water.",
                     "/backrooms sanity: how you're holding up. (Operators: /backrooms sanity set <0-100> [players].)",
@@ -366,6 +375,7 @@ public final class BackroomsCommands {
         ServerPlayer p = c.getSource().getPlayerOrException();
         ServerLevel lv = (ServerLevel) p.level();
         List<net.minecraft.world.level.block.Block> only = null;
+        if (Locator.level(kind) != null) return locateThing(c, kind, "way_in");
         if (Locator.isPlace(kind)) return locatePlace(c, p, lv, kind);
         if (!kind.equals("any")) {
             only = Teleporters.KINDS.get(kind);
@@ -416,19 +426,110 @@ public final class BackroomsCommands {
             c.getSource().sendFailure(Component.literal("Nothing to point to for " + word + " from here, in " + BackroomsDims.name(lv.dimension()) + "."));
             return 0;
         }
-        MutableComponent out = Component.literal("Nearest " + word.replace('_', ' ') + ": ").withStyle(ChatFormatting.GOLD);
+        return showPlaces(c, p, lv, word, found);
+    }
+
+    private static int showPlaces(CommandContext<CommandSourceStack> c, ServerPlayer p, ServerLevel lv, String label, List<Locator.Place> found) {
+        MutableComponent out = Component.literal("Nearest " + label.replace('_', ' ') + ": ").withStyle(ChatFormatting.GOLD);
         for (int i = 0; i < Math.min(4, found.size()); i++) {
             Locator.Place f = found.get(i);
             BlockPos q = f.pos();
             String at = q.getX() + " " + q.getY() + " " + q.getZ();
             boolean same = f.dim() == lv.dimension();
+            String click = f.go() != null ? "/backrooms go " + f.go() : same ? "/tp @s " + at : "/backrooms go " + (f.dim() == BackroomsDims.FISHER_MILL ? "fisher_mill" : "oosna");
             out.append(Component.literal((i == 0 ? "" : "\n - ") + f.what() + ", " + (same ? ObeliskItems.describe(p.blockPosition(), q) : "in " + BackroomsDims.name(f.dim())) + " ")
                     .withStyle(i == 0 ? ChatFormatting.WHITE : ChatFormatting.GRAY));
             out.append(Component.literal("[" + at + "]").withStyle(s -> s.withColor(ChatFormatting.GREEN)
-                    .withClickEvent(new net.minecraft.network.chat.ClickEvent.SuggestCommand(same ? "/tp @s " + at : "/backrooms go " + (f.dim() == BackroomsDims.FISHER_MILL ? "fisher_mill" : "oosna")))));
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent.SuggestCommand(click))));
         }
         c.getSource().sendSuccess(() -> out, false);
         return found.size();
+    }
+
+    /** {@code /backrooms locate <level> [thing]}: a room, stair, door or way in, in a level. Level 0's are written down as they're built, and built ahead if none is. */
+    private static int locateThing(CommandContext<CommandSourceStack> c, String level, String thing) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel lv = (ServerLevel) p.level();
+        if (Locator.level(level) == null || !Locator.things(level, true).contains(thing)) {
+            c.getSource().sendFailure(Component.literal("No such thing in " + level + ": " + thing + ". Try " + String.join(", ", Locator.things(level, false)) + "."));
+            return 0;
+        }
+        List<Locator.Place> found = Locator.findThing(lv.getServer(), level, thing, lv.dimension(), p.blockPosition());
+        String label = level.replace('_', ' ') + (thing.equals("way_in") ? "" : " " + thing);
+        String kind = level.equals("level0") ? Locator.l0Kind(thing) : null;
+        if (found.isEmpty() && kind != null && lv.dimension() == BackroomsDims.LEVEL0 && Locator.startSeek(p, kind, false)) {
+            c.getSource().sendSuccess(() -> Component.literal("None built yet. Building Level 0 outward from here until one turns up; it will be reported when it does.").withStyle(ChatFormatting.GOLD), false);
+            return 1;
+        }
+        if (found.isEmpty()) {
+            c.getSource().sendFailure(Component.literal("None found for " + label + (kind != null ? ". Stand in Level 0 and it will build outward to look." : ".")));
+            return 0;
+        }
+        return showPlaces(c, p, lv, label, found);
+    }
+
+    /** The typed-only levels for {@code /backrooms go}. */
+    private static int goSecret(CommandContext<CommandSourceStack> c, String where) throws CommandSyntaxException {
+        if (where.equals("collective") || where.equals("lattice")) return go(c, where);
+        if (where.equals("clock")) return goClock(c);                 // the Clock Dimension: also typed only
+        if (where.equals("oosna")) return goOosna(c);                 // typed only, never suggested (the Lattice is secret)
+        c.getSource().sendFailure(Component.literal("Unknown place: " + where));
+        return 0;
+    }
+
+    /** {@code /backrooms go <level> <thing>}: to the nearest of it (Level 0's are built ahead if none yet), or to the level's own way in. */
+    private static int goThing(CommandContext<CommandSourceStack> c, String level, String thing) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        Locator.Lvl l = Locator.level(level);
+        if (l == null) {
+            c.getSource().sendFailure(Component.literal("Unknown place: " + level));
+            return 0;
+        }
+        if (!Locator.things(level, true).contains(thing)) {
+            c.getSource().sendFailure(Component.literal("No such thing in " + level + ": " + thing + ". Try " + String.join(", ", Locator.things(level, false)) + "."));
+            return 0;
+        }
+        if (thing.equals("way_in")) return l.secret() ? goSecret(c, l.go()) : go(c, l.go());
+        var server = c.getSource().getServer();
+        List<Locator.Place> found = Locator.findThing(server, level, thing, p.level().dimension(), p.blockPosition());
+        String kind = level.equals("level0") ? Locator.l0Kind(thing) : null;
+        if (found.isEmpty() && kind != null) {
+            if (p.level().dimension() != BackroomsDims.LEVEL0) {
+                int r = go(c, "level0");
+                if (r == 0) return 0;
+            }
+            if (Locator.startSeek(p, kind, true)) {
+                c.getSource().sendSuccess(() -> Component.literal("None built yet. Building Level 0 outward; you'll be taken there when one turns up.").withStyle(ChatFormatting.GOLD), false);
+                return 1;
+            }
+        }
+        if (found.isEmpty()) {
+            c.getSource().sendFailure(Component.literal("None found for " + level + " " + thing + "."));
+            return 0;
+        }
+        Locator.Place f = found.get(0);
+        if (f.go() != null) return f.go().equals("oosna") ? goOosna(c) : l.secret() && !f.go().equals("studio") ? goSecret(c, f.go()) : goWord(c, f.go());
+        ServerLevel to = server.getLevel(f.dim());
+        if (to == null) {
+            c.getSource().sendFailure(Component.literal("This world has no " + BackroomsDims.name(f.dim()) + "."));
+            return 0;
+        }
+        BackroomsDims.noteEntry(p);
+        BackroomsDims.send(p, to, f.pos().getX() + 0.5, f.pos().getY(), f.pos().getZ() + 0.5, p.getYRot());
+        return 1;
+    }
+
+    /** A {@code go} word typed through a code path ("dream_village_hills", "hollow_suburb", ...). */
+    private static int goWord(CommandContext<CommandSourceStack> c, String word) throws CommandSyntaxException {
+        if (word.startsWith("dream_")) {
+            int area = net.lal.backrooms.dreamworld.DreamLayout.byName(word.substring(6));
+            if (area < 0 || !net.lal.backrooms.dreamworld.Dreamworld.sendToArea(c.getSource().getPlayerOrException(), area)) {
+                c.getSource().sendFailure(Component.literal("This world has no such dream area."));
+                return 0;
+            }
+            return 1;
+        }
+        return go(c, word);
     }
 
     /** Operators: the outlet you're looking at (or the nearest, within 8 blocks) turns loose: something's behind it now. */

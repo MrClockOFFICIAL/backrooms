@@ -20,6 +20,7 @@ carry spoilers (🔒).
 - [ ] Water Damage: soaked boxes only. (Done 12 Dec: bedrooms, rubble, empty coolers, rotten floor patch, waterlogged intercom, arrow-change event, drips, bottled floodwater with Hydrolitis.)
 - [ ] Exit: the white flash, hear the wind (synthesised 12 Dec; thirst refill done 11 Dec), a rate check over many sections, the "deeper" fake (Water Damage stage 4 / the Studio).
 - [ ] Level 0 stairs: hand-play the Studio stair, the crawl ledges and the upper-floor stair; ❓ should the Studio move into the Level 0 dimension; upper floors are old-style plans, not V3 (V3 upper floors later); push the 26.4 port (asked, not answered).
+- [ ] locate/go groups (`rooms`, `stairs`, `levels`, chosen 12 Dec) not built; hand-test `locate level0 <room>` building outward in a real world.
 - [ ] Red Street: red fog, a car that passes unseen, houses that move between loops.
 - [ ] Re-run the whole gametest suite and the Full Backrooms Generator 5x5 timing (about 75 s) before any push.
 
