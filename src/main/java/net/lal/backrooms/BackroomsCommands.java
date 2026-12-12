@@ -3,8 +3,8 @@ package net.lal.backrooms;
 import java.util.List;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.FloatArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
@@ -89,9 +89,9 @@ public final class BackroomsCommands {
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("backroomshelp")
                 .executes(c -> help(c, "commands"))
-                .then(Commands.argument("topic", StringArgumentType.word())
+                .then(Commands.argument("topic", StringArgument.word())
                         .suggests((c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); })
-                        .executes(c -> help(c, StringArgumentType.getString(c, "topic")))));
+                        .executes(c -> help(c, StringArgument.getString(c, "topic")))));
 
         d.register(Commands.literal("backroomskit").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> give(c, "10 crackers and 10 Almond Water",
                 new ItemStack(SanityItems.CRACKERS, 10), new ItemStack(SanityItems.ALMOND_WATER, 10))));
@@ -121,9 +121,9 @@ public final class BackroomsCommands {
         }));
         root.then(Commands.literal("locate").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                 .executes(c -> locate(c, "any"))
-                .then(Commands.argument("kind", StringArgumentType.word())
+                .then(Commands.argument("kind", StringArgument.word())
                         .suggests((c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (String k : Locator.PUBLIC) b.suggest(k); return b.buildFuture(); })
-                        .executes(c -> locate(c, StringArgumentType.getString(c, "kind")))));
+                        .executes(c -> locate(c, StringArgument.getString(c, "kind")))));
         root.then(Commands.literal("hint").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
             String h = HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)];
             c.getSource().sendSuccess(() -> Component.literal("Hint: " + h).withStyle(ChatFormatting.YELLOW), false);
@@ -137,7 +137,7 @@ public final class BackroomsCommands {
                     return Math.round(s);
                 })
                 .then(Commands.literal("set").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
-                        .then(Commands.argument("value", FloatArgumentType.floatArg(0, 100))
+                        .then(Commands.argument("value", FloatArgument.floatArg(0, 100))
                                 .executes(c -> setSanity(c, List.of(c.getSource().getPlayerOrException())))
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
@@ -155,8 +155,8 @@ public final class BackroomsCommands {
             }));
         }
         // Secret places are typed, never suggested: one word argument with no suggestions handles them.
-        go.then(Commands.argument("secret", StringArgumentType.word()).executes(c -> {
-            String where = StringArgumentType.getString(c, "secret");
+        go.then(Commands.argument("secret", StringArgument.word()).executes(c -> {
+            String where = StringArgument.getString(c, "secret");
             if (where.equals("collective") || where.equals("lattice")) return go(c, where);
             if (where.equals("clock")) return goClock(c);                 // the Clock Dimension: also typed only
             if (where.equals("oosna")) return goOosna(c);                 // typed only, never suggested (the Lattice is secret)
@@ -299,7 +299,7 @@ public final class BackroomsCommands {
     }
 
     private static int setSanity(CommandContext<CommandSourceStack> c, List<ServerPlayer> players) {
-        float v = FloatArgumentType.getFloat(c, "value");
+        float v = FloatArgument.getFloat(c, "value");
         for (ServerPlayer p : players) Sanity.set(p, v);
         c.getSource().sendSuccess(() -> Component.literal("Set sanity to " + Math.round(v) + " for " + players.size() + (players.size() == 1 ? " player." : " players.")), true);
         return players.size();
