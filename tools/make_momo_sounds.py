@@ -27,7 +27,7 @@ import wave
 import numpy as np
 
 SR = 44100
-OUT = "src/main/resources/assets/backrooms/sounds/momo"
+OUT = "src/main/resources/assets/backrooms/sounds/momo/classic"
 rng = np.random.default_rng(2077)
 
 

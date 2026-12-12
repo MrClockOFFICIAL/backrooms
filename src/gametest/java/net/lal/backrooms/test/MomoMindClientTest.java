@@ -412,13 +412,14 @@ public class MomoMindClientTest implements FabricClientGameTest {
             });
             ctx.waitTicks(10);
             check(ctx.computeOnClient(mc -> RadioClient.on()), "the radio isn't playing");
-            float calm = RadioClient.lastIntensity;
+            float calm = ctx.computeOnClient(mc -> RadioClient.lastIntensity);
             MomoEntity near = server.computeOnServer(s -> place(s, A.getX() + 0.5, A.getY(), A.getZ() + 42.5, MomoState.OBSERVING));
-            ctx.waitTicks(60);
-            float scared = RadioClient.lastIntensity;
+            float scared = 0;
+            for (int q = 0; q < 30 && scared <= calm + 0.2f; q++) { ctx.waitTicks(10); scared = ctx.computeOnClient(mc -> RadioClient.lastIntensity); }
             check(scared > calm + 0.2f, "the radio doesn't hiss worse near her: " + calm + " -> " + scared);
             server.runOnServer(s -> near.discard());
-            check(RadioClient.testRms(0.9f, 22050) > RadioClient.testRms(0, 22050) * 2, "the radio's static doesn't get louder");
+            for (int q = 0; q < 100 && ctx.computeOnClient(mc -> net.lal.backrooms.momo.mind.client.PerceptionClient.silence() > 0); q++) ctx.waitTicks(10);   // a silence mutes the radio too
+            check(ctx.computeOnClient(mc -> RadioClient.testRms(0.9f, 22050) > RadioClient.testRms(0, 22050) * 2), "the radio's static doesn't get louder");
             int heard = RadioClient.numbersHeard;
             boolean got = server.computeOnServer(s -> Cameras.radio(player(s), 1, "120 -45"));
             ctx.waitTicks(5);

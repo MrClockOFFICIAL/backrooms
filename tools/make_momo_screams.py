@@ -43,7 +43,7 @@ def scream(v):
     if v == 2:                                                                  # it breaks up into a stutter
         env *= 0.55 + 0.45 * (np.sin(2 * np.pi * 11 * tt) > -0.3)
     x = crush(x * env, 10, 2)
-    snd.OUT = "src/main/resources/assets/backrooms/sounds/momo"
+    snd.OUT = "src/main/resources/assets/backrooms/sounds/momo/classic"
     save(f"scream{v + 1}", reverb(band(x, 120, 9000), 1.6, 0.35, 5000), peak=0.95)
 
 
@@ -95,7 +95,7 @@ def stalk(v):
 
 
 if __name__ == "__main__":
-    snd.OUT = "src/main/resources/assets/backrooms/sounds/momo"
+    snd.OUT = "src/main/resources/assets/backrooms/sounds/momo/classic"
     for v in range(4):
         scream(v)
     for v in range(3):

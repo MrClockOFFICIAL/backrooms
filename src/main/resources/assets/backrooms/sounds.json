@@ -1,194 +1,4 @@
 {
- "entity.momo.ambient": {
-  "subtitle": "subtitles.backrooms.momo.ambient",
-  "sounds": [
-   {
-    "name": "backrooms:momo/ambient1",
-    "attenuation_distance": 32,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/ambient2",
-    "attenuation_distance": 32,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/ambient3",
-    "attenuation_distance": 32,
-    "volume": 1.0
-   }
-  ]
- },
- "entity.momo.whisper": {
-  "subtitle": "subtitles.backrooms.momo.whisper",
-  "sounds": [
-   {
-    "name": "backrooms:momo/whisper1",
-    "attenuation_distance": 12,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/whisper2",
-    "attenuation_distance": 12,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/whisper3",
-    "attenuation_distance": 12,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/whisper4",
-    "attenuation_distance": 12,
-    "volume": 1.0
-   }
-  ]
- },
- "entity.momo.laugh": {
-  "subtitle": "subtitles.backrooms.momo.laugh",
-  "sounds": [
-   {
-    "name": "backrooms:momo/laugh1",
-    "attenuation_distance": 20,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/laugh2",
-    "attenuation_distance": 20,
-    "volume": 1.0
-   }
-  ]
- },
- "entity.momo.footstep": {
-  "subtitle": "subtitles.backrooms.momo.footstep",
-  "sounds": [
-   {
-    "name": "backrooms:momo/footstep1",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/footstep2",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/footstep3",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/footstep4",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   }
-  ]
- },
- "entity.momo.vanish": {
-  "subtitle": "subtitles.backrooms.momo.vanish",
-  "sounds": [
-   {
-    "name": "backrooms:momo/vanish1",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/vanish2",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   }
-  ]
- },
- "entity.momo.stinger": {
-  "subtitle": "subtitles.backrooms.momo.stinger",
-  "sounds": [
-   {
-    "name": "backrooms:momo/stinger1",
-    "attenuation_distance": 48,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/stinger2",
-    "attenuation_distance": 48,
-    "volume": 1.0
-   }
-  ]
- },
- "entity.momo.attack": {
-  "subtitle": "subtitles.backrooms.momo.attack",
-  "sounds": [
-   {
-    "name": "backrooms:momo/attack1",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/attack2",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/attack3",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   }
-  ]
- },
- "entity.momo.hurt": {
-  "subtitle": "subtitles.backrooms.momo.hurt",
-  "sounds": [
-   {
-    "name": "backrooms:momo/hurt1",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/hurt2",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/hurt3",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   }
-  ]
- },
- "entity.momo.heartbeat": {
-  "subtitle": "subtitles.backrooms.momo.heartbeat",
-  "sounds": [
-   {
-    "name": "backrooms:momo/heartbeat1",
-    "attenuation_distance": 8,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/heartbeat2",
-    "attenuation_distance": 8,
-    "volume": 1.0
-   }
-  ]
- },
- "entity.momo.light_buzz": {
-  "subtitle": "subtitles.backrooms.momo.light_buzz",
-  "sounds": [
-   {
-    "name": "backrooms:momo/light_buzz1",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/light_buzz2",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   },
-   {
-    "name": "backrooms:momo/light_buzz3",
-    "attenuation_distance": 16,
-    "volume": 1.0
-   }
-  ]
- },
  "entity.bacteria.ambient": {
   "subtitle": "subtitles.backrooms.bacteria.ambient",
   "sounds": [
@@ -769,128 +579,6 @@
   ],
   "subtitle": "subtitles.backrooms.mill.creepy"
  },
- "entity.momo.scream": {
-  "subtitle": "subtitles.backrooms.momo.scream",
-  "sounds": [
-   {
-    "name": "backrooms:momo/scream1",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "backrooms:momo/scream2",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "backrooms:momo/scream3",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "backrooms:momo/scream4",
-    "attenuation_distance": 48
-   }
-  ]
- },
- "entity.momo.attack_scream": {
-  "subtitle": "subtitles.backrooms.momo.scream",
-  "sounds": [
-   {
-    "name": "backrooms:momo/attack_scream1",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "backrooms:momo/attack_scream2",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "backrooms:momo/attack_scream3",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "entity.momo.stalk": {
-  "subtitle": "subtitles.backrooms.momo.stalk",
-  "sounds": [
-   {
-    "name": "backrooms:momo/stalk1",
-    "attenuation_distance": 12
-   },
-   {
-    "name": "backrooms:momo/stalk2",
-    "attenuation_distance": 12
-   },
-   {
-    "name": "backrooms:momo/stalk3",
-    "attenuation_distance": 12
-   },
-   {
-    "name": "backrooms:momo/stalk4",
-    "attenuation_distance": 12
-   },
-   {
-    "name": "backrooms:momo/stalk5",
-    "attenuation_distance": 12
-   }
-  ]
- },
- "entity.momoling.squeak": {
-  "subtitle": "subtitles.backrooms.momoling.squeak",
-  "sounds": [
-   {
-    "name": "backrooms:momo/momoling_squeak1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:momo/momoling_squeak2",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:momo/momoling_squeak3",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:momo/momoling_squeak4",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:momo/momoling_squeak5",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:momo/momoling_squeak6",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "entity.momoling.hurt": {
-  "subtitle": "subtitles.backrooms.momoling.hurt",
-  "sounds": [
-   {
-    "name": "backrooms:momo/momoling_hurt1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:momo/momoling_hurt2",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "entity.momoling.angry": {
-  "subtitle": "subtitles.backrooms.momoling.angry",
-  "sounds": [
-   {
-    "name": "backrooms:momo/momoling_angry1",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "backrooms:momo/momoling_angry2",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "backrooms:momo/momoling_angry3",
-    "attenuation_distance": 24
-   }
-  ]
- },
  "entity.slime_blob.heartbeat": {
   "subtitle": "subtitles.backrooms.slime_blob.heartbeat",
   "sounds": [
@@ -1039,47 +727,109 @@
   "subtitle": "subtitles.backrooms.den.creak"
  },
  "ambient.backrooms.den.musicbox": {
+  "subtitle": "subtitles.backrooms.den.musicbox",
   "sounds": [
    {
-    "name": "backrooms:ambience/den_musicbox1",
-    "volume": 0.45
+    "name": "backrooms:momo/den_musicbox1",
+    "attenuation_distance": 14,
+    "volume": 0.6
    },
    {
-    "name": "backrooms:ambience/den_musicbox2",
-    "volume": 0.45
+    "name": "backrooms:momo/den_musicbox2",
+    "attenuation_distance": 14,
+    "volume": 0.6
    },
    {
-    "name": "backrooms:ambience/den_musicbox3",
-    "volume": 0.45
+    "name": "backrooms:momo/den_musicbox3",
+    "attenuation_distance": 14,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_musicbox4",
+    "attenuation_distance": 14,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_musicbox5",
+    "attenuation_distance": 14,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_musicbox6",
+    "attenuation_distance": 14,
+    "volume": 0.6
    }
-  ],
-  "subtitle": "subtitles.backrooms.den.musicbox"
+  ]
  },
  "ambient.backrooms.den.hum": {
+  "subtitle": "subtitles.backrooms.den.hum",
   "sounds": [
    {
-    "name": "backrooms:ambience/den_hum1",
-    "volume": 0.35
+    "name": "backrooms:momo/den_hum1",
+    "attenuation_distance": 14,
+    "volume": 0.55
    },
    {
-    "name": "backrooms:ambience/den_hum2",
-    "volume": 0.35
+    "name": "backrooms:momo/den_hum2",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/den_hum3",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/den_hum4",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/den_hum5",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/den_hum6",
+    "attenuation_distance": 14,
+    "volume": 0.55
    }
-  ],
-  "subtitle": "subtitles.backrooms.den.hum"
+  ]
  },
  "ambient.backrooms.den.breath": {
+  "subtitle": "subtitles.backrooms.den.breath",
   "sounds": [
    {
-    "name": "backrooms:ambience/den_breath1",
-    "volume": 0.55
+    "name": "backrooms:momo/den_breath1",
+    "attenuation_distance": 10,
+    "volume": 0.6
    },
    {
-    "name": "backrooms:ambience/den_breath2",
-    "volume": 0.55
+    "name": "backrooms:momo/den_breath2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_breath3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_breath4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_breath5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_breath6",
+    "attenuation_distance": 10,
+    "volume": 0.6
    }
-  ],
-  "subtitle": "subtitles.backrooms.den.breath"
+  ]
  },
  "level94.siren_tune": {
   "subtitle": "subtitles.backrooms.level94.siren_tune",
@@ -2177,27 +1927,6 @@
    {
     "name": "fabric-sound-api-v1:empty",
     "stream": true
-   }
-  ]
- },
- "entity.momo.cry": {
-  "subtitle": "subtitles.backrooms.momo.cry",
-  "sounds": [
-   {
-    "name": "backrooms:momo/cry1",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "backrooms:momo/cry2",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "backrooms:momo/cry3",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "backrooms:momo/cry4",
-    "attenuation_distance": 64
    }
   ]
  },
@@ -7560,6 +7289,6024 @@
    {
     "name": "backrooms:wallflower/strike",
     "attenuation_distance": 32
+   }
+  ]
+ },
+ "ambient.backrooms.den.nest": {
+  "subtitle": "subtitles.backrooms.den.nest",
+  "sounds": [
+   {
+    "name": "backrooms:momo/nest_shift1",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift2",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift3",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift4",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift5",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift6",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift7",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift8",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   }
+  ]
+ },
+ "ambient.backrooms.den.cluck": {
+  "subtitle": "subtitles.backrooms.den.cluck",
+  "sounds": [
+   {
+    "name": "backrooms:momo/den_cluck1",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck2",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck3",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck4",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck5",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck6",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck7",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck8",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   }
+  ]
+ },
+ "ambient.backrooms.den.preen": {
+  "subtitle": "subtitles.backrooms.den.preen",
+  "sounds": [
+   {
+    "name": "backrooms:momo/pick_skin1",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/pick_skin2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/pick_skin3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/pick_skin4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/pick_skin5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/pick_skin6",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.breath_nasal": {
+  "subtitle": "subtitles.backrooms.momo.breath_nasal",
+  "sounds": [
+   {
+    "name": "backrooms:momo/breath_nasal1",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_nasal2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_nasal3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_nasal4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_nasal5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_nasal6",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_nasal7",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_nasal8",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_nasal9",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_nasal10",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.breath_mouth": {
+  "subtitle": "subtitles.backrooms.momo.breath_mouth",
+  "sounds": [
+   {
+    "name": "backrooms:momo/breath_mouth1",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_mouth2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_mouth3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_mouth4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_mouth5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_mouth6",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_mouth7",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_mouth8",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.breath_wet": {
+  "subtitle": "subtitles.backrooms.momo.breath_wet",
+  "sounds": [
+   {
+    "name": "backrooms:momo/breath_wet1",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_wet2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_wet3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_wet4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_wet5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_wet6",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.breath_held": {
+  "subtitle": "subtitles.backrooms.momo.breath_held",
+  "sounds": [
+   {
+    "name": "backrooms:momo/breath_held1",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_held2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_held3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_held4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_held5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/breath_held6",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.breath_slow": {
+  "subtitle": "subtitles.backrooms.momo.breath_slow",
+  "sounds": [
+   {
+    "name": "backrooms:momo/breath_slow1",
+    "attenuation_distance": 10,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/breath_slow2",
+    "attenuation_distance": 10,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/breath_slow3",
+    "attenuation_distance": 10,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/breath_slow4",
+    "attenuation_distance": 10,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/breath_slow5",
+    "attenuation_distance": 10,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/breath_slow6",
+    "attenuation_distance": 10,
+    "volume": 0.55
+   }
+  ]
+ },
+ "entity.momo.inhale_sharp": {
+  "subtitle": "subtitles.backrooms.momo.inhale_sharp",
+  "sounds": [
+   {
+    "name": "backrooms:momo/inhale_sharp1",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/inhale_sharp2",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/inhale_sharp3",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/inhale_sharp4",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/inhale_sharp5",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/inhale_sharp6",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.sniff": {
+  "subtitle": "subtitles.backrooms.momo.sniff",
+  "sounds": [
+   {
+    "name": "backrooms:momo/sniff1",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/sniff2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/sniff3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/sniff4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/sniff5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/sniff6",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/sniff7",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/sniff8",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.pant": {
+  "subtitle": "subtitles.backrooms.momo.pant",
+  "sounds": [
+   {
+    "name": "backrooms:momo/pant1",
+    "attenuation_distance": 28,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/pant2",
+    "attenuation_distance": 28,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/pant3",
+    "attenuation_distance": 28,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/pant4",
+    "attenuation_distance": 28,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/pant5",
+    "attenuation_distance": 28,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/pant6",
+    "attenuation_distance": 28,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/pant7",
+    "attenuation_distance": 28,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/pant8",
+    "attenuation_distance": 28,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.vanish": {
+  "subtitle": "subtitles.backrooms.momo.vanish",
+  "sounds": [
+   {
+    "name": "backrooms:momo/vanish1",
+    "attenuation_distance": 24,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/vanish2",
+    "attenuation_distance": 24,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/vanish3",
+    "attenuation_distance": 24,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/vanish4",
+    "attenuation_distance": 24,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/vanish5",
+    "attenuation_distance": 24,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/vanish6",
+    "attenuation_distance": 24,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.lose_you": {
+  "subtitle": "subtitles.backrooms.momo.lose_you",
+  "sounds": [
+   {
+    "name": "backrooms:momo/lose_you1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/lose_you2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/lose_you3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/lose_you4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/lose_you5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/lose_you6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.stalk": {
+  "subtitle": "subtitles.backrooms.momo.stalk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/stalk1",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/stalk2",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/stalk3",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/stalk4",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/stalk5",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/stalk6",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/stalk7",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/stalk8",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/stalk9",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/stalk10",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.radio_breath": {
+  "subtitle": "subtitles.backrooms.momo.radio_breath",
+  "sounds": [
+   {
+    "name": "backrooms:momo/radio_breath1",
+    "attenuation_distance": 8,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/radio_breath2",
+    "attenuation_distance": 8,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/radio_breath3",
+    "attenuation_distance": 8,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/radio_breath4",
+    "attenuation_distance": 8,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/radio_breath5",
+    "attenuation_distance": 8,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/radio_breath6",
+    "attenuation_distance": 8,
+    "volume": 0.5
+   }
+  ]
+ },
+ "entity.momo.cluck": {
+  "subtitle": "subtitles.backrooms.momo.cluck",
+  "sounds": [
+   {
+    "name": "backrooms:momo/cluck1",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/cluck2",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/cluck3",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/cluck4",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/cluck5",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/cluck6",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/cluck7",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/cluck8",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/cluck9",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/cluck10",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.throat_click": {
+  "subtitle": "subtitles.backrooms.momo.throat_click",
+  "sounds": [
+   {
+    "name": "backrooms:momo/throat_click1",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/throat_click2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/throat_click3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/throat_click4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/throat_click5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/throat_click6",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/throat_click7",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/throat_click8",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/throat_click9",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/throat_click10",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.gurgle": {
+  "subtitle": "subtitles.backrooms.momo.gurgle",
+  "sounds": [
+   {
+    "name": "backrooms:momo/gurgle1",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/gurgle2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/gurgle3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/gurgle4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/gurgle5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/gurgle6",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.tilt_click": {
+  "subtitle": "subtitles.backrooms.momo.tilt_click",
+  "sounds": [
+   {
+    "name": "backrooms:momo/tilt_click1",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/tilt_click2",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/tilt_click3",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/tilt_click4",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/tilt_click5",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/tilt_click6",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.hum": {
+  "subtitle": "subtitles.backrooms.momo.hum",
+  "sounds": [
+   {
+    "name": "backrooms:momo/hum1",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/hum2",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/hum3",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/hum4",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/hum5",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/hum6",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   }
+  ]
+ },
+ "entity.momo.scream": {
+  "subtitle": "subtitles.backrooms.momo.scream",
+  "sounds": [
+   {
+    "name": "backrooms:momo/scream1",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream2",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream3",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream4",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream5",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream6",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream7",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream8",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.scream_muffled": {
+  "subtitle": "subtitles.backrooms.momo.scream",
+  "sounds": [
+   {
+    "name": "backrooms:momo/scream_muffled1",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_muffled2",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_muffled3",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_muffled4",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_muffled5",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_muffled6",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_muffled7",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_muffled8",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.scream_ring": {
+  "subtitle": "subtitles.backrooms.momo.scream",
+  "sounds": [
+   {
+    "name": "backrooms:momo/scream_ring1",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_ring2",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_ring3",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_ring4",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_ring5",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_ring6",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_ring7",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/scream_ring8",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.stinger": {
+  "subtitle": "subtitles.backrooms.momo.stinger",
+  "sounds": [
+   {
+    "name": "backrooms:momo/stinger1",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger2",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger3",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger4",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger5",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger6",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.stinger_muffled": {
+  "subtitle": "subtitles.backrooms.momo.stinger",
+  "sounds": [
+   {
+    "name": "backrooms:momo/stinger_muffled1",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger_muffled2",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger_muffled3",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger_muffled4",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger_muffled5",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger_muffled6",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.stinger_ring": {
+  "subtitle": "subtitles.backrooms.momo.stinger",
+  "sounds": [
+   {
+    "name": "backrooms:momo/stinger_ring1",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger_ring2",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger_ring3",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger_ring4",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger_ring5",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/stinger_ring6",
+    "attenuation_distance": 56,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.attack_scream": {
+  "subtitle": "subtitles.backrooms.momo.attack_scream",
+  "sounds": [
+   {
+    "name": "backrooms:momo/attack_scream1",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream2",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream3",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream4",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream5",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream6",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.attack_scream_muffled": {
+  "subtitle": "subtitles.backrooms.momo.attack_scream",
+  "sounds": [
+   {
+    "name": "backrooms:momo/attack_scream_muffled1",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream_muffled2",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream_muffled3",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream_muffled4",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream_muffled5",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream_muffled6",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.attack_scream_ring": {
+  "subtitle": "subtitles.backrooms.momo.attack_scream",
+  "sounds": [
+   {
+    "name": "backrooms:momo/attack_scream_ring1",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream_ring2",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream_ring3",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream_ring4",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream_ring5",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_scream_ring6",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.screech": {
+  "subtitle": "subtitles.backrooms.momo.screech",
+  "sounds": [
+   {
+    "name": "backrooms:momo/screech1",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech2",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech3",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech4",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech5",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech6",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech7",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech8",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.screech_muffled": {
+  "subtitle": "subtitles.backrooms.momo.screech",
+  "sounds": [
+   {
+    "name": "backrooms:momo/screech_muffled1",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_muffled2",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_muffled3",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_muffled4",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_muffled5",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_muffled6",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_muffled7",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_muffled8",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.screech_ring": {
+  "subtitle": "subtitles.backrooms.momo.screech",
+  "sounds": [
+   {
+    "name": "backrooms:momo/screech_ring1",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_ring2",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_ring3",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_ring4",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_ring5",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_ring6",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_ring7",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/screech_ring8",
+    "attenuation_distance": 40,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.hurt": {
+  "subtitle": "subtitles.backrooms.momo.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:momo/hurt1",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt2",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt3",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt4",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt5",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt6",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt7",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt8",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.hurt_muffled": {
+  "subtitle": "subtitles.backrooms.momo.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:momo/hurt_muffled1",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_muffled2",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_muffled3",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_muffled4",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_muffled5",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_muffled6",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_muffled7",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_muffled8",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.hurt_ring": {
+  "subtitle": "subtitles.backrooms.momo.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:momo/hurt_ring1",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_ring2",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_ring3",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_ring4",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_ring5",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_ring6",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_ring7",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hurt_ring8",
+    "attenuation_distance": 36,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.hiss": {
+  "subtitle": "subtitles.backrooms.momo.hiss",
+  "sounds": [
+   {
+    "name": "backrooms:momo/hiss1",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss2",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss3",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss4",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss5",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss6",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss7",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss8",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.hiss_snap": {
+  "subtitle": "subtitles.backrooms.momo.hiss_snap",
+  "sounds": [
+   {
+    "name": "backrooms:momo/hiss_snap1",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap2",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap3",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap4",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap5",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap6",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap7",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap8",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.hiss_snap_muffled": {
+  "subtitle": "subtitles.backrooms.momo.hiss_snap",
+  "sounds": [
+   {
+    "name": "backrooms:momo/hiss_snap_muffled1",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_muffled2",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_muffled3",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_muffled4",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_muffled5",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_muffled6",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_muffled7",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_muffled8",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.hiss_snap_ring": {
+  "subtitle": "subtitles.backrooms.momo.hiss_snap",
+  "sounds": [
+   {
+    "name": "backrooms:momo/hiss_snap_ring1",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_ring2",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_ring3",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_ring4",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_ring5",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_ring6",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_ring7",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/hiss_snap_ring8",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.skin_creak": {
+  "subtitle": "subtitles.backrooms.momo.skin_creak",
+  "sounds": [
+   {
+    "name": "backrooms:momo/skin_creak1",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/skin_creak2",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/skin_creak3",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/skin_creak4",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/skin_creak5",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/skin_creak6",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/skin_creak7",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/skin_creak8",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/skin_creak9",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/skin_creak10",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.skin_settle": {
+  "subtitle": "subtitles.backrooms.momo.skin_settle",
+  "sounds": [
+   {
+    "name": "backrooms:momo/skin_settle1",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/skin_settle2",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/skin_settle3",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/skin_settle4",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/skin_settle5",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/skin_settle6",
+    "attenuation_distance": 12,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.skin_shake": {
+  "subtitle": "subtitles.backrooms.momo.skin_shake",
+  "sounds": [
+   {
+    "name": "backrooms:momo/skin_shake1",
+    "attenuation_distance": 14,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/skin_shake2",
+    "attenuation_distance": 14,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/skin_shake3",
+    "attenuation_distance": 14,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/skin_shake4",
+    "attenuation_distance": 14,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/skin_shake5",
+    "attenuation_distance": 14,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/skin_shake6",
+    "attenuation_distance": 14,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.wing_twitch": {
+  "subtitle": "subtitles.backrooms.momo.wing_twitch",
+  "sounds": [
+   {
+    "name": "backrooms:momo/wing_twitch1",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/wing_twitch2",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/wing_twitch3",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/wing_twitch4",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/wing_twitch5",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/wing_twitch6",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/wing_twitch7",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/wing_twitch8",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.wing_beat": {
+  "subtitle": "subtitles.backrooms.momo.wing_beat",
+  "sounds": [
+   {
+    "name": "backrooms:momo/wing_beat1",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_beat2",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_beat3",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_beat4",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_beat5",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_beat6",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_beat7",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_beat8",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.wing_flail": {
+  "subtitle": "subtitles.backrooms.momo.wing_flail",
+  "sounds": [
+   {
+    "name": "backrooms:momo/wing_flail1",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_flail2",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_flail3",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_flail4",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_flail5",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/wing_flail6",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.neck_pop": {
+  "subtitle": "subtitles.backrooms.momo.neck_pop",
+  "sounds": [
+   {
+    "name": "backrooms:momo/neck_pop1",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/neck_pop2",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/neck_pop3",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/neck_pop4",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/neck_pop5",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/neck_pop6",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/neck_pop7",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/neck_pop8",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.neck_creak": {
+  "subtitle": "subtitles.backrooms.momo.neck_creak",
+  "sounds": [
+   {
+    "name": "backrooms:momo/neck_creak1",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/neck_creak2",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/neck_creak3",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/neck_creak4",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/neck_creak5",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/neck_creak6",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.hair_drag": {
+  "subtitle": "subtitles.backrooms.momo.hair_drag",
+  "sounds": [
+   {
+    "name": "backrooms:momo/hair_drag1",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/hair_drag2",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/hair_drag3",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/hair_drag4",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/hair_drag5",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/hair_drag6",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/hair_drag7",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/hair_drag8",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.teeth_click": {
+  "subtitle": "subtitles.backrooms.momo.teeth_click",
+  "sounds": [
+   {
+    "name": "backrooms:momo/teeth_click1",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/teeth_click2",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/teeth_click3",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/teeth_click4",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/teeth_click5",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/teeth_click6",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/teeth_click7",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/teeth_click8",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.smile_open": {
+  "subtitle": "subtitles.backrooms.momo.smile_open",
+  "sounds": [
+   {
+    "name": "backrooms:momo/smile_open1",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/smile_open2",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/smile_open3",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/smile_open4",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/smile_open5",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/smile_open6",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.swallow": {
+  "subtitle": "subtitles.backrooms.momo.swallow",
+  "sounds": [
+   {
+    "name": "backrooms:momo/swallow1",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/swallow2",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/swallow3",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/swallow4",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/swallow5",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/swallow6",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.pick_skin": {
+  "subtitle": "subtitles.backrooms.momo.pick_skin",
+  "sounds": [
+   {
+    "name": "backrooms:momo/pick_skin1",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/pick_skin2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/pick_skin3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/pick_skin4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/pick_skin5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/pick_skin6",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.bite": {
+  "subtitle": "subtitles.backrooms.momo.bite",
+  "sounds": [
+   {
+    "name": "backrooms:momo/bite1",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/bite2",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/bite3",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/bite4",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/bite5",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/bite6",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/bite7",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/bite8",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.talon_tear": {
+  "subtitle": "subtitles.backrooms.momo.talon_tear",
+  "sounds": [
+   {
+    "name": "backrooms:momo/talon_tear1",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/talon_tear2",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/talon_tear3",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/talon_tear4",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/talon_tear5",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/talon_tear6",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.attack": {
+  "subtitle": "subtitles.backrooms.momo.attack",
+  "sounds": [
+   {
+    "name": "backrooms:momo/attack1",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack2",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack3",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack4",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack5",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack6",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack7",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack8",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.attack_muffled": {
+  "subtitle": "subtitles.backrooms.momo.attack",
+  "sounds": [
+   {
+    "name": "backrooms:momo/attack_muffled1",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_muffled2",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_muffled3",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_muffled4",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_muffled5",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_muffled6",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_muffled7",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_muffled8",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.attack_ring": {
+  "subtitle": "subtitles.backrooms.momo.attack",
+  "sounds": [
+   {
+    "name": "backrooms:momo/attack_ring1",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_ring2",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_ring3",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_ring4",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_ring5",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_ring6",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_ring7",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/attack_ring8",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.body_knock": {
+  "subtitle": "subtitles.backrooms.momo.body_knock",
+  "sounds": [
+   {
+    "name": "backrooms:momo/body_knock1",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock2",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock3",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock4",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock5",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock6",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.body_knock_muffled": {
+  "subtitle": "subtitles.backrooms.momo.body_knock",
+  "sounds": [
+   {
+    "name": "backrooms:momo/body_knock_muffled1",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock_muffled2",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock_muffled3",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock_muffled4",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock_muffled5",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock_muffled6",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.body_knock_ring": {
+  "subtitle": "subtitles.backrooms.momo.body_knock",
+  "sounds": [
+   {
+    "name": "backrooms:momo/body_knock_ring1",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock_ring2",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock_ring3",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock_ring4",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock_ring5",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/body_knock_ring6",
+    "attenuation_distance": 24,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.claw_test": {
+  "subtitle": "subtitles.backrooms.momo.claw_test",
+  "sounds": [
+   {
+    "name": "backrooms:momo/claw_test1",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/claw_test2",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/claw_test3",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/claw_test4",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/claw_test5",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/claw_test6",
+    "attenuation_distance": 12,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.step_carpet_walk": {
+  "subtitle": "subtitles.backrooms.momo.step_carpet_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_carpet_walk1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk9",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk10",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_carpet_walk_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_carpet_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_carpet_walk_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk_muffled7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk_muffled8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk_muffled9",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_walk_muffled10",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_carpet_creep": {
+  "subtitle": "subtitles.backrooms.momo.step_carpet_creep",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_carpet_creep1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_creep2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_creep3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_creep4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_creep5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_creep6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_carpet_run": {
+  "subtitle": "subtitles.backrooms.momo.step_carpet_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_carpet_run1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_run2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_run3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_run4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_run5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_run6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_carpet_run_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_carpet_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_carpet_run_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_run_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_run_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_run_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_run_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_run_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_carpet_land": {
+  "subtitle": "subtitles.backrooms.momo.step_carpet_land",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_carpet_land1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_land2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_land3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_land4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_land5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_land6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_carpet_scrape": {
+  "subtitle": "subtitles.backrooms.momo.step_carpet_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_carpet_scrape1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_scrape2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_scrape3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_scrape4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_scrape5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_carpet_scrape6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_tile_walk": {
+  "subtitle": "subtitles.backrooms.momo.step_tile_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_tile_walk1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_tile_walk_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_tile_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_tile_walk_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_muffled7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_muffled8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_tile_walk_ring": {
+  "subtitle": "subtitles.backrooms.momo.step_tile_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_tile_walk_ring1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_ring2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_ring3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_ring4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_ring5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_ring6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_ring7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_walk_ring8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_tile_creep": {
+  "subtitle": "subtitles.backrooms.momo.step_tile_creep",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_tile_creep1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_creep2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_creep3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_creep4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_creep5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_creep6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_tile_run": {
+  "subtitle": "subtitles.backrooms.momo.step_tile_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_tile_run1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_tile_run_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_tile_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_tile_run_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_tile_run_ring": {
+  "subtitle": "subtitles.backrooms.momo.step_tile_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_tile_run_ring1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run_ring2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run_ring3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run_ring4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run_ring5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_run_ring6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_tile_land": {
+  "subtitle": "subtitles.backrooms.momo.step_tile_land",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_tile_land1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_land2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_land3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_land4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_land5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_land6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_tile_scrape": {
+  "subtitle": "subtitles.backrooms.momo.step_tile_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_tile_scrape1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_scrape2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_scrape3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_scrape4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_scrape5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_tile_scrape6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_wood_walk": {
+  "subtitle": "subtitles.backrooms.momo.step_wood_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_wood_walk1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_wood_walk_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_wood_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_wood_walk_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk_muffled7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_walk_muffled8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_wood_creep": {
+  "subtitle": "subtitles.backrooms.momo.step_wood_creep",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_wood_creep1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_creep2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_creep3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_creep4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_creep5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_creep6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_wood_run": {
+  "subtitle": "subtitles.backrooms.momo.step_wood_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_wood_run1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_run2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_run3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_run4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_run5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_run6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_wood_run_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_wood_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_wood_run_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_run_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_run_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_run_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_run_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_run_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_wood_land": {
+  "subtitle": "subtitles.backrooms.momo.step_wood_land",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_wood_land1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_land2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_land3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_land4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_land5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_land6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_wood_scrape": {
+  "subtitle": "subtitles.backrooms.momo.step_wood_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_wood_scrape1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_scrape2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_scrape3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_scrape4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_scrape5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_wood_scrape6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_concrete_walk": {
+  "subtitle": "subtitles.backrooms.momo.step_concrete_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_concrete_walk1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_concrete_walk_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_concrete_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_concrete_walk_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_muffled7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_muffled8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_concrete_walk_ring": {
+  "subtitle": "subtitles.backrooms.momo.step_concrete_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_concrete_walk_ring1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_ring2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_ring3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_ring4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_ring5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_ring6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_ring7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_walk_ring8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_concrete_creep": {
+  "subtitle": "subtitles.backrooms.momo.step_concrete_creep",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_concrete_creep1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_creep2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_creep3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_creep4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_creep5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_creep6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_concrete_run": {
+  "subtitle": "subtitles.backrooms.momo.step_concrete_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_concrete_run1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_concrete_run_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_concrete_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_concrete_run_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_concrete_run_ring": {
+  "subtitle": "subtitles.backrooms.momo.step_concrete_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_concrete_run_ring1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run_ring2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run_ring3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run_ring4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run_ring5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_run_ring6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_concrete_land": {
+  "subtitle": "subtitles.backrooms.momo.step_concrete_land",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_concrete_land1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_land2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_land3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_land4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_land5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_land6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_concrete_scrape": {
+  "subtitle": "subtitles.backrooms.momo.step_concrete_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_concrete_scrape1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_scrape2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_scrape3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_scrape4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_scrape5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_concrete_scrape6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_metal_walk": {
+  "subtitle": "subtitles.backrooms.momo.step_metal_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_metal_walk1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_metal_walk_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_metal_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_metal_walk_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_muffled7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_muffled8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_metal_walk_ring": {
+  "subtitle": "subtitles.backrooms.momo.step_metal_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_metal_walk_ring1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_ring2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_ring3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_ring4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_ring5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_ring6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_ring7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_walk_ring8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_metal_creep": {
+  "subtitle": "subtitles.backrooms.momo.step_metal_creep",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_metal_creep1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_creep2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_creep3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_creep4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_creep5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_creep6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_metal_run": {
+  "subtitle": "subtitles.backrooms.momo.step_metal_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_metal_run1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_metal_run_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_metal_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_metal_run_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_metal_run_ring": {
+  "subtitle": "subtitles.backrooms.momo.step_metal_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_metal_run_ring1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run_ring2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run_ring3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run_ring4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run_ring5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_run_ring6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_metal_land": {
+  "subtitle": "subtitles.backrooms.momo.step_metal_land",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_metal_land1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_land2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_land3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_land4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_land5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_land6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_metal_scrape": {
+  "subtitle": "subtitles.backrooms.momo.step_metal_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_metal_scrape1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_scrape2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_scrape3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_scrape4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_scrape5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_metal_scrape6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_water_walk": {
+  "subtitle": "subtitles.backrooms.momo.step_water_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_water_walk1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_water_walk_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_water_walk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_water_walk_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk_muffled7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_walk_muffled8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_water_creep": {
+  "subtitle": "subtitles.backrooms.momo.step_water_creep",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_water_creep1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_creep2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_creep3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_creep4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_creep5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_creep6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_water_run": {
+  "subtitle": "subtitles.backrooms.momo.step_water_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_water_run1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_run2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_run3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_run4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_run5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_run6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_water_run_muffled": {
+  "subtitle": "subtitles.backrooms.momo.step_water_run",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_water_run_muffled1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_run_muffled2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_run_muffled3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_run_muffled4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_run_muffled5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_run_muffled6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_water_land": {
+  "subtitle": "subtitles.backrooms.momo.step_water_land",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_water_land1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_land2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_land3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_land4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_land5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_land6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.step_water_scrape": {
+  "subtitle": "subtitles.backrooms.momo.step_water_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:momo/step_water_scrape1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_scrape2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_scrape3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_scrape4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_scrape5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/step_water_scrape6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.footstep": {
+  "subtitle": "subtitles.backrooms.momo.footstep",
+  "sounds": [
+   {
+    "name": "backrooms:momo/footstep1",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/footstep2",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/footstep3",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/footstep4",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/footstep5",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/footstep6",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/footstep7",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/footstep8",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/footstep9",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/footstep10",
+    "attenuation_distance": 20,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momo.mimic_step_carpet": {
+  "subtitle": "subtitles.backrooms.momo.mimic_step_carpet",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_step_carpet1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_carpet2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_carpet3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_carpet4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_carpet5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_carpet6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_step_tile": {
+  "subtitle": "subtitles.backrooms.momo.mimic_step_tile",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_step_tile1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_tile2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_tile3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_tile4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_tile5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_tile6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_step_wood": {
+  "subtitle": "subtitles.backrooms.momo.mimic_step_wood",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_step_wood1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_wood2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_wood3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_wood4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_wood5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_wood6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_step_concrete": {
+  "subtitle": "subtitles.backrooms.momo.mimic_step_concrete",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_step_concrete1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_concrete2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_concrete3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_concrete4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_concrete5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_concrete6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_step_metal": {
+  "subtitle": "subtitles.backrooms.momo.mimic_step_metal",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_step_metal1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_metal2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_metal3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_metal4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_metal5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_metal6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_step_water": {
+  "subtitle": "subtitles.backrooms.momo.mimic_step_water",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_step_water1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_water2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_water3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_water4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_water5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_step_water6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_switch": {
+  "subtitle": "subtitles.backrooms.momo.mimic_switch",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_switch1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_switch2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_switch3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_switch4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_switch5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_switch6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_cooler": {
+  "subtitle": "subtitles.backrooms.momo.mimic_cooler",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_cooler1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_cooler2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_cooler3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_cooler4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_cooler5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_cooler6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_chime": {
+  "subtitle": "subtitles.backrooms.momo.mimic_chime",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_chime1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_chime2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_chime3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_chime4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_chime5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_chime6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_door": {
+  "subtitle": "subtitles.backrooms.momo.mimic_door",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_door1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_door2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_door3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_door4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_door5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_door6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_squeak": {
+  "subtitle": "subtitles.backrooms.momo.mimic_squeak",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_squeak1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_squeak2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_squeak3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_squeak4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_squeak5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_squeak6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_cough": {
+  "subtitle": "subtitles.backrooms.momo.mimic_cough",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_cough1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_cough2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_cough3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_cough4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_cough5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_cough6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.mimic_hm": {
+  "subtitle": "subtitles.backrooms.momo.mimic_hm",
+  "sounds": [
+   {
+    "name": "backrooms:momo/mimic_hm1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_hm2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_hm3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_hm4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_hm5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/mimic_hm6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.cry": {
+  "subtitle": "subtitles.backrooms.momo.cry",
+  "sounds": [
+   {
+    "name": "backrooms:momo/cry1",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry2",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry3",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry4",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry5",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry6",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry7",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry8",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.cry_muffled": {
+  "subtitle": "subtitles.backrooms.momo.cry",
+  "sounds": [
+   {
+    "name": "backrooms:momo/cry_muffled1",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry_muffled2",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry_muffled3",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry_muffled4",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry_muffled5",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry_muffled6",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry_muffled7",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/cry_muffled8",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.den_breath": {
+  "subtitle": "subtitles.backrooms.momo.den_breath",
+  "sounds": [
+   {
+    "name": "backrooms:momo/den_breath1",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_breath2",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_breath3",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_breath4",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_breath5",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_breath6",
+    "attenuation_distance": 10,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.den_hum": {
+  "subtitle": "subtitles.backrooms.momo.den_hum",
+  "sounds": [
+   {
+    "name": "backrooms:momo/den_hum1",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/den_hum2",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/den_hum3",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/den_hum4",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/den_hum5",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   },
+   {
+    "name": "backrooms:momo/den_hum6",
+    "attenuation_distance": 14,
+    "volume": 0.55
+   }
+  ]
+ },
+ "entity.momo.den_musicbox": {
+  "subtitle": "subtitles.backrooms.momo.den_musicbox",
+  "sounds": [
+   {
+    "name": "backrooms:momo/den_musicbox1",
+    "attenuation_distance": 14,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_musicbox2",
+    "attenuation_distance": 14,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_musicbox3",
+    "attenuation_distance": 14,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_musicbox4",
+    "attenuation_distance": 14,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_musicbox5",
+    "attenuation_distance": 14,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/den_musicbox6",
+    "attenuation_distance": 14,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.nest_shift": {
+  "subtitle": "subtitles.backrooms.momo.nest_shift",
+  "sounds": [
+   {
+    "name": "backrooms:momo/nest_shift1",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift2",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift3",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift4",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift5",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift6",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift7",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/nest_shift8",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.den_cluck": {
+  "subtitle": "subtitles.backrooms.momo.den_cluck",
+  "sounds": [
+   {
+    "name": "backrooms:momo/den_cluck1",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck2",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck3",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck4",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck5",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck6",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck7",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   },
+   {
+    "name": "backrooms:momo/den_cluck8",
+    "attenuation_distance": 10,
+    "volume": 0.5
+   }
+  ]
+ },
+ "entity.momo.dance_wing": {
+  "subtitle": "subtitles.backrooms.momo.dance_wing",
+  "sounds": [
+   {
+    "name": "backrooms:momo/dance_wing1",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_wing2",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_wing3",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_wing4",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_wing5",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_wing6",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_wing7",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_wing8",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.dance_tap": {
+  "subtitle": "subtitles.backrooms.momo.dance_tap",
+  "sounds": [
+   {
+    "name": "backrooms:momo/dance_tap1",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_tap2",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_tap3",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_tap4",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_tap5",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_tap6",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_tap7",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/dance_tap8",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.heartbeat": {
+  "subtitle": "subtitles.backrooms.momo.heartbeat",
+  "sounds": [
+   {
+    "name": "backrooms:momo/heartbeat1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/heartbeat2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/heartbeat3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/heartbeat4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/heartbeat5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/heartbeat6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.light_buzz": {
+  "subtitle": "subtitles.backrooms.momo.light_buzz",
+  "sounds": [
+   {
+    "name": "backrooms:momo/light_buzz1",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/light_buzz2",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/light_buzz3",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/light_buzz4",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/light_buzz5",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/light_buzz6",
+    "attenuation_distance": 24,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momoling.squeak": {
+  "subtitle": "subtitles.backrooms.momoling.squeak",
+  "sounds": [
+   {
+    "name": "backrooms:momo/momoling_squeak1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_squeak2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_squeak3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_squeak4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_squeak5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_squeak6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_squeak7",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_squeak8",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_squeak9",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_squeak10",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momoling.beg": {
+  "subtitle": "subtitles.backrooms.momoling.beg",
+  "sounds": [
+   {
+    "name": "backrooms:momo/momoling_beg1",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_beg2",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_beg3",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_beg4",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_beg5",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_beg6",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_beg7",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/momoling_beg8",
+    "attenuation_distance": 16,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momoling.angry": {
+  "subtitle": "subtitles.backrooms.momoling.angry",
+  "sounds": [
+   {
+    "name": "backrooms:momo/momoling_angry1",
+    "attenuation_distance": 16,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/momoling_angry2",
+    "attenuation_distance": 16,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/momoling_angry3",
+    "attenuation_distance": 16,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/momoling_angry4",
+    "attenuation_distance": 16,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/momoling_angry5",
+    "attenuation_distance": 16,
+    "volume": 0.9
+   },
+   {
+    "name": "backrooms:momo/momoling_angry6",
+    "attenuation_distance": 16,
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.momoling.hurt": {
+  "subtitle": "subtitles.backrooms.momoling.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:momo/momoling_hurt1",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/momoling_hurt2",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/momoling_hurt3",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/momoling_hurt4",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/momoling_hurt5",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/momoling_hurt6",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momoling.scrabble": {
+  "subtitle": "subtitles.backrooms.momoling.scrabble",
+  "sounds": [
+   {
+    "name": "backrooms:momo/momoling_scrabble1",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_scrabble2",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_scrabble3",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_scrabble4",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_scrabble5",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_scrabble6",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_scrabble7",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_scrabble8",
+    "attenuation_distance": 10,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momoling.mimic_step": {
+  "subtitle": "subtitles.backrooms.momoling.mimic_step",
+  "sounds": [
+   {
+    "name": "backrooms:momo/momoling_mimic_step1",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_mimic_step2",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_mimic_step3",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_mimic_step4",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_mimic_step5",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/momoling_mimic_step6",
+    "attenuation_distance": 12,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.ambient": {
+  "subtitle": "subtitles.backrooms.momo.ambient",
+  "sounds": [
+   {
+    "name": "backrooms:momo/ambient1",
+    "attenuation_distance": 24,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/ambient2",
+    "attenuation_distance": 24,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/ambient3",
+    "attenuation_distance": 24,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/ambient4",
+    "attenuation_distance": 24,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/ambient5",
+    "attenuation_distance": 24,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/ambient6",
+    "attenuation_distance": 24,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/ambient7",
+    "attenuation_distance": 24,
+    "volume": 0.6
+   },
+   {
+    "name": "backrooms:momo/ambient8",
+    "attenuation_distance": 24,
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.momo.whisper": {
+  "subtitle": "subtitles.backrooms.momo.whisper",
+  "sounds": [
+   {
+    "name": "backrooms:momo/whisper1",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/whisper2",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/whisper3",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/whisper4",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/whisper5",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/whisper6",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/whisper7",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   },
+   {
+    "name": "backrooms:momo/whisper8",
+    "attenuation_distance": 14,
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.momo.laugh": {
+  "subtitle": "subtitles.backrooms.momo.laugh",
+  "sounds": [
+   {
+    "name": "backrooms:momo/laugh1",
+    "attenuation_distance": 20,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/laugh2",
+    "attenuation_distance": 20,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/laugh3",
+    "attenuation_distance": 20,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/laugh4",
+    "attenuation_distance": 20,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/laugh5",
+    "attenuation_distance": 20,
+    "volume": 0.8
+   },
+   {
+    "name": "backrooms:momo/laugh6",
+    "attenuation_distance": 20,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.momo.classic.ambient": {
+  "subtitle": "subtitles.backrooms.momo.ambient",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/ambient1",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/ambient2",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/ambient3",
+    "attenuation_distance": 32,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.classic.whisper": {
+  "subtitle": "subtitles.backrooms.momo.whisper",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/whisper1",
+    "attenuation_distance": 12,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/whisper2",
+    "attenuation_distance": 12,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/whisper3",
+    "attenuation_distance": 12,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/whisper4",
+    "attenuation_distance": 12,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.classic.laugh": {
+  "subtitle": "subtitles.backrooms.momo.laugh",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/laugh1",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/laugh2",
+    "attenuation_distance": 20,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.classic.footstep": {
+  "subtitle": "subtitles.backrooms.momo.footstep",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/footstep1",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/footstep2",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/footstep3",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/footstep4",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.classic.vanish": {
+  "subtitle": "subtitles.backrooms.momo.vanish",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/vanish1",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/vanish2",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.classic.stinger": {
+  "subtitle": "subtitles.backrooms.momo.stinger",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/stinger1",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/stinger2",
+    "attenuation_distance": 48,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.classic.attack": {
+  "subtitle": "subtitles.backrooms.momo.attack",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/attack1",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/attack2",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/attack3",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.classic.hurt": {
+  "subtitle": "subtitles.backrooms.momo.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/hurt1",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/hurt2",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/hurt3",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.classic.heartbeat": {
+  "subtitle": "subtitles.backrooms.momo.heartbeat",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/heartbeat1",
+    "attenuation_distance": 8,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/heartbeat2",
+    "attenuation_distance": 8,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.classic.light_buzz": {
+  "subtitle": "subtitles.backrooms.momo.light_buzz",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/light_buzz1",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/light_buzz2",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   },
+   {
+    "name": "backrooms:momo/classic/light_buzz3",
+    "attenuation_distance": 16,
+    "volume": 1.0
+   }
+  ]
+ },
+ "entity.momo.classic.scream": {
+  "subtitle": "subtitles.backrooms.momo.scream",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/scream1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "backrooms:momo/classic/scream2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "backrooms:momo/classic/scream3",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "backrooms:momo/classic/scream4",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "entity.momo.classic.attack_scream": {
+  "subtitle": "subtitles.backrooms.momo.scream",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/attack_scream1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "backrooms:momo/classic/attack_scream2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "backrooms:momo/classic/attack_scream3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.momo.classic.stalk": {
+  "subtitle": "subtitles.backrooms.momo.stalk",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/stalk1",
+    "attenuation_distance": 12
+   },
+   {
+    "name": "backrooms:momo/classic/stalk2",
+    "attenuation_distance": 12
+   },
+   {
+    "name": "backrooms:momo/classic/stalk3",
+    "attenuation_distance": 12
+   },
+   {
+    "name": "backrooms:momo/classic/stalk4",
+    "attenuation_distance": 12
+   },
+   {
+    "name": "backrooms:momo/classic/stalk5",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.momoling.classic.squeak": {
+  "subtitle": "subtitles.backrooms.momoling.squeak",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/momoling_squeak1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:momo/classic/momoling_squeak2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:momo/classic/momoling_squeak3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:momo/classic/momoling_squeak4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:momo/classic/momoling_squeak5",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:momo/classic/momoling_squeak6",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.momoling.classic.hurt": {
+  "subtitle": "subtitles.backrooms.momoling.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/momoling_hurt1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:momo/classic/momoling_hurt2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.momoling.classic.angry": {
+  "subtitle": "subtitles.backrooms.momoling.angry",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/momoling_angry1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:momo/classic/momoling_angry2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:momo/classic/momoling_angry3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.momo.classic.cry": {
+  "subtitle": "subtitles.backrooms.momo.cry",
+  "sounds": [
+   {
+    "name": "backrooms:momo/classic/cry1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "backrooms:momo/classic/cry2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "backrooms:momo/classic/cry3",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "backrooms:momo/classic/cry4",
+    "attenuation_distance": 64
    }
   ]
  }

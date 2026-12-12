@@ -8,16 +8,24 @@ round corners, as if a microphone had caught it by accident and the tape has sin
 
 Built from a voice (glottal pulses with jitter, shimmer and a tremble, breath noise, vowel formants), breaths (shaky,
 hitching inhales; broken exhales; sniffs) and silences, all at irregular times; then through distance (high end gone, walls,
-a long corridor's reverb, sometimes a corner) and corruption (tape wow and flutter, dropouts, a few stutters, hiss).
+a long corridor's reverb, sometimes a corner) and corruption (tape wow and flutter, a few soft dropouts, hiss).
+
+Rebuilt on Momo's voice model (tools/momo_voice.py: a glottal source with jitter, shimmer, breath and fry, through a tract), so the
+crying is the same throat as the rest of her; no stutters or sample-and-hold, nothing that clicks. The tape is only wow and hiss.
 
     python3 tools/make_distant_crying.py
 """
 import json
+import os
 import subprocess
+import sys
 
 import numpy as np
 
-SR = 44100
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import momo_voice as mv
+
+SR = mv.SR
 R = "src/main/resources/assets/backrooms/"
 OUT = R + "sounds/ambient/crying/"
 
@@ -69,54 +77,41 @@ class Voice:
         return np.interp(np.arange(n), np.linspace(0, n, k), pts)
 
     def voiced(self, dur, f0a, f0b, vowel="uh", breathy=0.35, tremble=0.04, crack=False):
-        """One voiced sound: a sob, a whimper, a held wail. Pitch glides f0a -> f0b, with jitter and a shaky tremble."""
+        """One voiced sound: a sob, a whimper, a held wail. Pitch glides f0a -> f0b on the glottal model."""
         rng = self.rng
-        n = int(dur * SR)
-        t = np.arange(n) / SR
-        f0 = np.interp(t, [0, dur], [f0a, f0b]) * (1 + self.smooth_noise(n, 30, 0.012))           # jitter
-        f0 *= 1 + tremble * np.sin(2 * np.pi * (5 + rng.random() * 3) * t + rng.random() * 6) * self.smooth_noise(n, 3, 1)
-        if crack:                                                                             # the voice breaks
-            at = rng.uniform(0.3, 0.7) * dur
-            f0 *= np.where(t > at, 1.35 + rng.random() * 0.3, 1.0)
-        ph = np.cumsum(f0) / SR
-        src = np.zeros(n)
-        for k in range(1, 40):
-            amp = k ** -1.4 * (k * f0 < 5000)
-            src += amp * np.sin(2 * np.pi * k * ph + k * 0.3)
-        src *= 1 + self.smooth_noise(n, 40, 0.12)                                            # shimmer
-        pulse = (0.5 + 0.5 * np.cos(2 * np.pi * ph)) ** 6                                    # breath on each glottal pulse
-        noise = rng.normal(0, 1, n) * (0.3 + pulse)
-        x = (1 - breathy) * src / 3 + breathy * noise * 0.6
-        fs, bws, amps = VOWELS[vowel]
-        fs = [f * (1 + rng.normal(0, 0.04)) for f in fs]
-        x = shape(x, peaks(fs, bws, amps))
+        at = rng.uniform(0.3, 0.7) * dur
+        jump = 1.35 + rng.random() * 0.3
+        vw = {"ah": "a", "uh": "uh", "ih": "i", "mm": "nasal"}[vowel]
+
+        def f0(t):
+            f = f0a + (f0b - f0a) * t / dur
+            return f * (jump if crack and t > at else 1.0)
+        x = mv.voice(dur, f0, rng, [(0, vw), (dur, vw)], rd=0.55 + 0.25 * breathy, breath=0.1 + 0.3 * breathy, jitter=0.02,
+                     shimmer=0.1, tremor=tremble, sub=0.2 if crack else 0.05, fry=0.05, nasal=0.6 if vowel == "mm" else 0.15)
+        t = np.arange(len(x)) / SR
         a, r = min(0.06, dur / 4), min(0.18, dur / 2.5)
-        env = np.minimum(1, t / a) * np.minimum(1, (dur - t) / r) * (0.8 + self.smooth_noise(n, 8, 0.15))
-        return x * np.clip(env, 0, None) * 2.2
+        e = np.minimum(1, t / a) * np.minimum(1, (dur - t) / r) * (0.8 + self.smooth_noise(len(x), 8, 0.15))
+        return x / (np.std(x) + 1e-9) * np.clip(e, 0, None) * 0.5
 
     def breath(self, dur, inhale=True, shaky=0, level=1.0):
-        """A breath in (higher, sharper) or out (lower, softer); a shaky one catches 2-5 times on the way."""
+        """A breath in or out; a shaky one catches 2-5 times on the way."""
         rng = self.rng
-        n = int(dur * SR)
+        x = mv.breath(dur, rng, "nasal" if inhale else "mouth", inhale)
+        n = len(x)
         t = np.arange(n) / SR
-        x = rng.normal(0, 1, n)
-        x = shape(x, band(900, 4200) if inhale else band(300, 2200))
-        x = shape(x, peaks([1500 if inhale else 700, 2600], [1400, 1600], [1, 0.5]))
-        env = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** (0.7 if inhale else 1.2)
         if shaky:                                                                             # hitching: catches and starts
             catches = np.sort(rng.uniform(0.1, 0.9, shaky)) * dur
             gate = np.ones(n)
             for c in catches:
-                w = rng.uniform(0.025, 0.06)
+                w = rng.uniform(0.03, 0.07)
                 gate *= 1 - 0.85 * np.exp(-((t - c) / w) ** 2)
-            env *= gate
-        env *= 1 + self.smooth_noise(n, 12, 0.2)
-        return x * env * level * 0.28
+            x = x * gate
+        return x / (np.std(x) + 1e-9) * level * 0.22
 
     def sniff(self):
-        n = int(self.rng.uniform(0.09, 0.16) * SR)
-        x = shape(self.rng.normal(0, 1, n), band(2000, 6000))
-        return x * np.sin(np.pi * np.arange(n) / n) ** 0.5 * 0.35
+        d = self.rng.uniform(0.1, 0.18)
+        x = mv.breath(d, self.rng, "nasal", True, rough=0.8)
+        return x / (np.std(x) + 1e-9) * 0.25
 
 
 # ------------------------------------------------------------------ putting a recording together
@@ -223,31 +218,18 @@ def corrupt(x, rng, amount):
     wob = 0.0025 * amount * np.sin(2 * np.pi * 0.6 * t + rng.random() * 6) + 0.0009 * amount * np.sin(2 * np.pi * 7.3 * t)
     pos = np.clip(np.cumsum(1 + wob) - 1, 0, n - 1)
     x = np.interp(pos, np.arange(n), x)
-    # stutters: a few tiny moments repeat
-    for _ in range(rng.integers(1, 2 + int(3 * amount))):
-        i = rng.integers(int(0.5 * SR), max(int(0.6 * SR), n - int(SR)))
-        w = int(rng.uniform(0.03, 0.09) * SR)
-        reps = rng.integers(2, 4)
-        seg = x[i:i + w].copy()
-        for k in range(1, reps):
-            j = i + k * w
-            if j + w < n: x[j:j + w] = seg * (0.85 ** k)
     # dropouts: the signal falls away, briefly
     env = np.ones(n)
     for _ in range(rng.integers(1, 2 + int(4 * amount))):
         c, w = rng.uniform(0.5, n / SR - 0.5), rng.uniform(0.04, 0.2)
         env *= 1 - rng.uniform(0.6, 0.95) * np.exp(-((t - c) / w) ** 6)
-    x *= env
-    # a coarse moment or two: sample-and-hold, as if the recording was damaged
-    for _ in range(rng.integers(0, 1 + int(2 * amount))):
-        i = rng.integers(int(0.5 * SR), max(int(0.6 * SR), n - int(SR)))
-        w = int(rng.uniform(0.08, 0.25) * SR)
-        step = rng.integers(4, 9)
-        seg = x[i:i + w]
-        x[i:i + w] = np.repeat(seg[::step], step)[: len(seg)]
+    x *= env      # (smooth dips only: nothing stutters or steps)
     # hiss, and a soft saturation
     hiss = shape(rng.normal(0, 1, n), band(1500, 7000)) * 0.004 * (0.6 + amount)
     return np.tanh((x + hiss) * 1.4) / 1.4
+
+
+RMS_DB = {'distant_sobbing': -19.8, 'crying_between_breaths': -22.3, 'broken_whimpering': -20.6, 'stifled_crying': -21.5, 'crying_dying_down': -20.2, 'barely_there': -29.7}
 
 
 def finish(name, x, rng, cutoff, wet, rt60, corner, corrupt_amount, level):
@@ -257,10 +239,11 @@ def finish(name, x, rng, cutoff, wet, rt60, corner, corrupt_amount, level):
     y = corrupt(y, rng, corrupt_amount)
     fade = int(0.25 * SR)
     y[-fade:] *= np.linspace(1, 0, fade)
-    y = y / (np.abs(y).max() + 1e-9) * level
+    y = y / (y.std() + 1e-9) * 10 ** (RMS_DB[name] / 20)                                 # as quiet as the old recordings were
+    y = y / max(1.0, np.abs(y).max() / 0.98)
     pcm = (y * 32767).astype(np.int16).tobytes()
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                    "-c:a", "libvorbis", "-q:a", "4", OUT + name + ".ogg"], input=pcm, check=True)
+                    "-c:a", "libvorbis", "-q:a", "3", OUT + name + ".ogg"], input=pcm, check=True)
     print(f"{name}: {len(y) / SR:.1f} s")
 
 

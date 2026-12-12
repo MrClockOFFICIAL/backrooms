@@ -56,7 +56,7 @@ public class MomoEntity extends AbstractMomo {
     }
     public BlockPos lurkTarget;
     public String outcome = "vanished";
-    public int ambientTimer = 40, footstepTimer = 120, lightTimer = 30, screamTimer = 40, stalkSoundTimer = 60;
+    public int ambientTimer = 40, footstepTimer = 120, lightTimer = 30, screamTimer = 40, stalkSoundTimer = 60, moodSoundTimer = 60;
     public List<BlockPos> lightCache = List.of();
     public BlockPos lightCacheCentre;
     public int lightCacheRadius;
@@ -190,7 +190,7 @@ public class MomoEntity extends AbstractMomo {
     public void vanishNow() {
         if (vanished || !(level() instanceof ServerLevel level)) return;
         vanished = true;
-        MomoSoundDirector.lingerAfterVanish(level, position(), getRandom());
+        MomoSoundDirector.lingerAfterVanish(level, position(), getRandom(), net.lal.backrooms.momo.config.MomoConfig.classicSounds(getUUID()));
         ServerPlayer t = targetPlayer();
         if (t != null) {
             EncounterTracker tracker = EncounterTracker.get(level);
@@ -230,7 +230,7 @@ public class MomoEntity extends AbstractMomo {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return MomoSounds.HURT;
+        return net.lal.backrooms.momo.config.MomoConfig.classicSounds(getUUID()) ? MomoSounds.classicOf(MomoSounds.HURT) : MomoSounds.HURT;
     }
 
     @Override
@@ -238,9 +238,20 @@ public class MomoEntity extends AbstractMomo {
         return null;
     }
 
+    private int lastStepSound;
+
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
         // barely audible: you hear her mostly through the footsteps the director places
-        playSound(MomoSounds.FOOTSTEP, 0.12f, 0.9f);
+        if (net.lal.backrooms.momo.config.MomoConfig.classicSounds(getUUID())) {
+            playSound(MomoSounds.FOOTSTEP, 0.12f, 0.9f);
+            return;
+        }
+        // her feet on whatever she is on: a heel, the toes, the talons; creeping while she follows, running while she hunts
+        if (level().isClientSide() || tickCount - lastStepSound < 3) return;
+        lastStepSound = tickCount;
+        String gait = isHunting() ? "run" : brainState() == net.lal.backrooms.momo.ai.MomoState.STALKING ? "creep" : "walk";
+        net.lal.backrooms.momo.sound.MomoSoundDirector.playNamed(this, (net.minecraft.server.level.ServerLevel) level(), position(),
+                "step_" + net.lal.backrooms.momo.sound.MimicLog.floorOf(state) + "_" + gait, isHunting() ? 0.9f : 0.35f);
     }
 }

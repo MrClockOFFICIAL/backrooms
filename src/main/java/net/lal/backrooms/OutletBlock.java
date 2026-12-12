@@ -112,6 +112,7 @@ public class OutletBlock extends WallFixtureBlock {
         m.setPersistenceRequired();
         level.addFreshEntity(m);
         level.playSound(null, pos, MomoSounds.MOMOLING_SQUEAK, SoundSource.HOSTILE, 1.0f, 1.3f);
+        net.lal.backrooms.momo.sound.MimicLog.heardNear(level, net.minecraft.world.phys.Vec3.atCenterOf(pos), net.lal.backrooms.momo.sound.MimicLog.Kind.SQUEAK, 16);
         if (who != null && !who.isCreative() && !who.isSpectator()) m.anger(who);
         return m;
     }

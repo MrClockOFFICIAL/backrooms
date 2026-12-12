@@ -66,6 +66,13 @@ public final class RadioClient {
             near = Math.max(near, 1 - (float) (m.distanceTo(mc.player) / 32));
         float goal = Math.max(near, PerceptionClient.staticNow() ? 0.9f : 0);
         intensity += (goal - intensity) * 0.1f;
+        // near her, under the static, now and then her breathing comes through; once in a while one of her copies
+        if (near > 0.15f && !net.lal.backrooms.momo.config.MomoConfig.classicSoundsForced() && mc.player.getRandom().nextInt(600) == 0) {
+            var r = mc.player.getRandom();
+            String[] copies = {"mimic_chime", "mimic_door", "mimic_switch", "mimic_hm", "mimic_cough", "mimic_squeak"};
+            var ev = net.lal.backrooms.momo.sound.MomoSounds.get(r.nextInt(5) == 0 ? copies[r.nextInt(copies.length)] : "radio_breath");
+            if (ev != null) mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(ev), 1f, 0.35f + 0.5f * near));
+        }
         lastIntensity = intensity;
         if (carrierFor > 0) carrierFor--;
     }

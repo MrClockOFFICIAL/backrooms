@@ -49,7 +49,7 @@ public final class LevelAmbience {
     /** Momo's den's, likewise: the hoard shifting, drips, the shelving, a music box, humming, a breath behind you. */
     /** The Potholes', likewise: gusts, far-off clangs, a sputtering lamp, distant rumbles. */
     private static int gustTimer = 200, clangTimer = 600, buzzTimer = 400, rumbleTimer = 1200;
-    private static int rustleTimer = 120, dripTimer = 60, denCreakTimer = 300, musicTimer = 600, humTimer = 1800, breathTimer = 2400;
+    private static int rustleTimer = 120, dripTimer = 60, denCreakTimer = 300, musicTimer = 600, humTimer = 1800, breathTimer = 2400, nestTimer = 1400, cluckTimer = 1000, preenTimer = 1900;
 
     private LevelAmbience() {}
 
@@ -184,6 +184,9 @@ public final class LevelAmbience {
             if (--denCreakTimer <= 0) { denCreakTimer = 400 + r.nextInt(400); distant(mc, LevelSounds.DEN_CREAK, r, 3, 8); }     // every 20-40 s
             if (--musicTimer <= 0) { musicTimer = 1200 + r.nextInt(1200); distant(mc, LevelSounds.DEN_MUSICBOX, r, 4, 9); }      // every 1-2 minutes
             if (--humTimer <= 0) { humTimer = 1800 + r.nextInt(2400); distant(mc, LevelSounds.DEN_HUM, r, 6, 12); }              // every 1.5-3.5 minutes
+            if (--nestTimer <= 0) { nestTimer = 1200 + r.nextInt(1800); distant(mc, LevelSounds.DEN_NEST, r, 4, 10); }           // the nest shifting, every 1-2.5 minutes
+            if (--cluckTimer <= 0) { cluckTimer = 900 + r.nextInt(1500); distant(mc, LevelSounds.DEN_CLUCK, r, 4, 10); }        // soft clucks to the momolings
+            if (--preenTimer <= 0) { preenTimer = 1800 + r.nextInt(2400); distant(mc, LevelSounds.DEN_PREEN, r, 4, 10); }       // picking at her bare skin
             if (--breathTimer <= 0) {                                                                                             // every 2-4 minutes, right behind you
                 breathTimer = 2400 + r.nextInt(2400);
                 double back = Math.toRadians(p.getYRot() + 90 + 180);

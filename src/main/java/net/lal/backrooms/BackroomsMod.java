@@ -506,6 +506,8 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.fisher_mill.FisherMillItems.init();
         MomoConfig.load();
         MomoSounds.init();
+        net.lal.backrooms.momo.sound.MimicLog.init();
+        net.lal.backrooms.momo.sound.MomoSoundDebug.init();
         MomoEntities.init();
         ServerTickEvents.END_LEVEL_TICK.register(MomoSpawner::tick);
         // The Bacteria
@@ -572,6 +574,8 @@ public final class BackroomsMod implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             MomoSoundDirector.clear();
+            net.lal.backrooms.momo.sound.MimicLog.clear();
+            net.lal.backrooms.momo.sound.MomoSoundDebug.clear();
             net.lal.backrooms.sanity.Sanity.clear();
             net.lal.backrooms.potholes.PotholesBuilder.clear();
             Level0Dimension.clear();

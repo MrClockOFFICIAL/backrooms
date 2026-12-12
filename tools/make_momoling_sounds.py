@@ -10,7 +10,7 @@ import make_momo_sounds as snd
 
 SR = snd.SR
 rng = np.random.default_rng(777)
-snd.OUT = "src/main/resources/assets/backrooms/sounds/momo"
+snd.OUT = "src/main/resources/assets/backrooms/sounds/momo/classic"
 t_axis, noise, band, formants, drive, env_ad, reverb, place, save, vowel_track = (
     snd.t_axis, snd.noise, snd.band, snd.formants, snd.drive, snd.env_ad, snd.reverb, snd.place, snd.save, snd.vowel_track)
 

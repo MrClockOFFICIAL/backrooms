@@ -1,5 +1,7 @@
 package net.lal.backrooms.momo;
 
+import java.util.List;
+
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.arguments.IntegerArgument;
 
@@ -66,11 +68,43 @@ public final class MomoCommands {
                     return 1;
                 }))));
         // her mind: the debug panel, and making things happen now
-        root.then(Commands.literal("debug").executes(c -> {
+        var dbg = Commands.literal("debug").executes(c -> {
             boolean on = net.lal.backrooms.momo.mind.MomoDebug.toggle(c.getSource().getPlayerOrException());
             c.getSource().sendSuccess(() -> Component.literal("Momo debug " + (on ? "on" : "off") + "."), false);
             return 1;
+        });
+        // /momo debug sounds: play her events, or a mood's whole palette, one after another, to listen in game
+        var snd = Commands.literal("sounds");
+        snd.then(Commands.literal("list").executes(c -> {
+            c.getSource().sendSuccess(() -> Component.literal(net.lal.backrooms.momo.sound.MomoSounds.names().size() + " events: "
+                    + String.join(", ", net.lal.backrooms.momo.sound.MomoSounds.names())), false);
+            return 1;
         }));
+        snd.then(Commands.literal("play").then(Commands.argument("event", net.minecraft.commands.arguments.StringArgument.word())
+                .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String t : net.lal.backrooms.momo.sound.MomoSounds.names()) b.suggest(t); return b.buildFuture(); }).toBrigadier())
+                .executes(c -> {
+                    String n = net.minecraft.commands.arguments.StringArgument.getString(c, "event");
+                    int k = net.lal.backrooms.momo.sound.MomoSoundDebug.schedule(c.getSource().getPlayerOrException(), List.of(n), 1);
+                    c.getSource().sendSuccess(() -> Component.literal(k == 0 ? "No such event: " + n : "Playing " + n), false);
+                    return k;
+                })));
+        var moods = Commands.literal("mood");
+        for (var disp : net.lal.backrooms.momo.mind.Personality.Disposition.values())
+            moods.then(Commands.literal(disp.name().toLowerCase()).executes(c -> {
+                var names = net.lal.backrooms.momo.sound.MomoSoundDebug.palette(disp);
+                int k = net.lal.backrooms.momo.sound.MomoSoundDebug.schedule(c.getSource().getPlayerOrException(), names, 50);
+                c.getSource().sendSuccess(() -> Component.literal(disp.name().toLowerCase() + " palette: " + names), false);
+                return k;
+            }));
+        snd.then(moods);
+        snd.then(Commands.literal("all").executes(c -> {
+            int k = net.lal.backrooms.momo.sound.MomoSoundDebug.schedule(c.getSource().getPlayerOrException(),
+                    new java.util.ArrayList<>(net.lal.backrooms.momo.sound.MomoSounds.names()), 36);
+            c.getSource().sendSuccess(() -> Component.literal("Playing all " + k + " events, one every 1.8 s."), false);
+            return k;
+        }));
+        dbg.then(snd);
+        root.then(dbg);
         var trigger = Commands.literal("trigger");
         var rare = Commands.literal("rare");
         for (net.lal.backrooms.momo.mind.Director.Rare k : net.lal.backrooms.momo.mind.Director.Rare.values())

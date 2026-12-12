@@ -45,6 +45,10 @@ public final class LevelSounds {
     public static final SoundEvent DEN_MUSICBOX = register("ambient.backrooms.den.musicbox");
     public static final SoundEvent DEN_HUM = register("ambient.backrooms.den.hum");
     public static final SoundEvent DEN_BREATH = register("ambient.backrooms.den.breath");
+    /** Momo settling into her nest, clucking to her young, picking at her own bare skin (tools/make_momo_voice_sounds.py). */
+    public static final SoundEvent DEN_NEST = register("ambient.backrooms.den.nest");
+    public static final SoundEvent DEN_CLUCK = register("ambient.backrooms.den.cluck");
+    public static final SoundEvent DEN_PREEN = register("ambient.backrooms.den.preen");
 
     /** The Potholes: wind over a huge empty lot under a roof, the sodium lamps' buzz; gusts, far-off clangs, a lamp sputtering, distant rumbles. */
     public static final SoundEvent POTHOLES_LOOP = register("ambient.backrooms.potholes");

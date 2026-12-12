@@ -58,7 +58,7 @@ public class MomolingEntity extends AbstractMomo {
         angry = true;
         setTarget(who);
         syncState(MomoState.HUNTING);
-        playSound(MomoSounds.MOMOLING_ANGRY, 0.8f, getVoicePitch());
+        playSound(voice(MomoSounds.MOMOLING_ANGRY), 0.8f, getVoicePitch());
     }
 
     /** Momo's bell: they settle down again. */
@@ -85,7 +85,23 @@ public class MomolingEntity extends AbstractMomo {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return angry ? MomoSounds.MOMOLING_ANGRY : MomoSounds.MOMOLING_SQUEAK;
+        if (angry) return voice(MomoSounds.MOMOLING_ANGRY);
+        // chicks cheep, beg, and scrabble about
+        int k = random.nextInt(8);
+        SoundEvent e = k < 5 ? MomoSounds.MOMOLING_SQUEAK : MomoSounds.get(k < 7 ? "momoling_beg" : "momoling_scrabble");
+        return voice(e == null ? MomoSounds.MOMOLING_SQUEAK : e);
+    }
+
+    /** The new chick voice, or the old squeaks if the config forces the classic sounds. */
+    private static SoundEvent voice(SoundEvent e) {
+        return net.lal.backrooms.momo.config.MomoConfig.classicSoundsForced() ? MomoSounds.classicOf(e) : e;
+    }
+
+    @Override
+    public void playAmbientSound() {
+        super.playAmbientSound();
+        if (!angry && level() instanceof net.minecraft.server.level.ServerLevel sl)       // she may copy this squeak later
+            net.lal.backrooms.momo.sound.MimicLog.heardNear(sl, position(), net.lal.backrooms.momo.sound.MimicLog.Kind.SQUEAK, 14);
     }
 
     @Override
@@ -95,12 +111,12 @@ public class MomolingEntity extends AbstractMomo {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return MomoSounds.MOMOLING_HURT;
+        return voice(MomoSounds.MOMOLING_HURT);
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return MomoSounds.MOMOLING_HURT;
+        return voice(MomoSounds.MOMOLING_HURT);
     }
 
     @Override

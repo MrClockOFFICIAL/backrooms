@@ -8,6 +8,7 @@ carry spoilers (🔒).
 
 ## Beta 1.2 (built 11 Dec, local, not pushed): what is left
 
+- [ ] **Listen to Momo's new sounds** (never heard): breath, clucks, each floor's steps, the seven moods, the mimic copies, muffled/ring, the crying. Tune by ear; `/momo debug sounds all`. ❓ questions (a)-(e) in HANDOFF §14 (version number, keep old crying as classic, momolings/jumpscare use new set, config version).
 - [ ] Tests: `ClockNightClientTest` flakes under load. Listen to the Wallflower and Baylin sounds.
 
 - [ ] Nirvana (built 12 Dec, local): hemp comes only from Baylin (author's answer 12 Dec); unbuilt parts still open: Reefer mob, music disc, painting, banner patterns, brewing recipes; Baylin's prices are [DEFAULT]; listen to the 6 new sounds; THC is not set off by neighbouring fire (this version has no fire hook), only flint and steel, fire charge and redstone; check the deerstalker's worn texture in a real client; every number (hits, charge, durations) is a [DEFAULT].

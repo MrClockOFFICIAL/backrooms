@@ -72,6 +72,7 @@ public class MomoApparition extends AbstractMomo {
     public net.minecraft.world.phys.Vec3 lookAt;
     public net.minecraft.world.entity.Entity watching;
     private int lookedAt;
+    private int lastBeat = -1;
 
     @Override
     public boolean broadcastToPlayer(ServerPlayer player) {
@@ -94,6 +95,18 @@ public class MomoApparition extends AbstractMomo {
         if (shy && p instanceof ServerPlayer sp && tickCount % 2 == 0) {
             lookedAt = net.lal.backrooms.momo.ai.PlayerObservation.isLookingAt(sp, this, 64) ? lookedAt + 2 : 0;
             if (lookedAt > 6) { discard(); return; }                      // looked at: there's nothing there
+        }
+        // dancing: her stub wings twitch and a talon taps on the beat, with a soft cluck now and then
+        if (dancing() && level() instanceof ServerLevel sl && !net.lal.backrooms.momo.config.MomoConfig.classicSounds(getUUID())) {
+            int b = (int) Math.floor(danceBeat(0));
+            if (b > lastBeat) {
+                lastBeat = b;
+                if (b >= 0) {
+                    net.lal.backrooms.momo.sound.MomoSoundDirector.playNamed(null, sl, position(), "dance_tap", 0.7f, getRandom());
+                    if (b % 2 == 1) net.lal.backrooms.momo.sound.MomoSoundDirector.playNamed(null, sl, position().add(0, 0.8, 0), "dance_wing", 0.7f, getRandom());
+                    if (getRandom().nextInt(10) == 0) net.lal.backrooms.momo.sound.MomoSoundDirector.playNamed(null, sl, getEyePosition(), "cluck", 0.5f, getRandom());
+                }
+            }
         }
         // keep facing the viewer, like she does (or whatever she's watching instead)
         double tx = p.getX(), tz = p.getZ();

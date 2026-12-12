@@ -1,0 +1,982 @@
+{
+ "breath_nasal": {
+  "takes": 10,
+  "peak": -20,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.breath_nasal"
+ },
+ "breath_mouth": {
+  "takes": 8,
+  "peak": -19,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.breath_mouth"
+ },
+ "breath_wet": {
+  "takes": 6,
+  "peak": -19,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.breath_wet"
+ },
+ "breath_held": {
+  "takes": 6,
+  "peak": -20,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.breath_held"
+ },
+ "breath_slow": {
+  "takes": 6,
+  "peak": -22,
+  "voiced": false,
+  "vol": 0.55,
+  "event": "entity.momo.breath_slow"
+ },
+ "inhale_sharp": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.inhale_sharp"
+ },
+ "sniff": {
+  "takes": 8,
+  "peak": -18,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.sniff"
+ },
+ "pant": {
+  "takes": 8,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.pant"
+ },
+ "vanish": {
+  "takes": 6,
+  "peak": -16,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.vanish"
+ },
+ "lose_you": {
+  "takes": 6,
+  "peak": -17,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.lose_you"
+ },
+ "stalk": {
+  "takes": 10,
+  "peak": -18,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.stalk"
+ },
+ "radio_breath": {
+  "takes": 6,
+  "peak": -18,
+  "voiced": false,
+  "vol": 0.5,
+  "event": "entity.momo.radio_breath"
+ },
+ "cluck": {
+  "takes": 10,
+  "peak": -13,
+  "voiced": true,
+  "vol": 0.7,
+  "event": "entity.momo.cluck"
+ },
+ "throat_click": {
+  "takes": 10,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.throat_click"
+ },
+ "gurgle": {
+  "takes": 6,
+  "peak": -17,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.gurgle"
+ },
+ "tilt_click": {
+  "takes": 6,
+  "peak": -15,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.tilt_click"
+ },
+ "hum": {
+  "takes": 6,
+  "peak": -19,
+  "voiced": true,
+  "vol": 0.55,
+  "event": "entity.momo.hum"
+ },
+ "scream": {
+  "takes": 8,
+  "peak": -3,
+  "voiced": true,
+  "vol": 1.4,
+  "event": "entity.momo.scream"
+ },
+ "scream_muffled": {
+  "takes": 8,
+  "peak": -5,
+  "voiced": false,
+  "vol": 1.4,
+  "event": "entity.momo.scream_muffled"
+ },
+ "scream_ring": {
+  "takes": 8,
+  "peak": -3,
+  "voiced": false,
+  "vol": 1.4,
+  "event": "entity.momo.scream_ring"
+ },
+ "stinger": {
+  "takes": 6,
+  "peak": -3,
+  "voiced": true,
+  "vol": 1.4,
+  "event": "entity.momo.stinger"
+ },
+ "stinger_muffled": {
+  "takes": 6,
+  "peak": -5,
+  "voiced": false,
+  "vol": 1.4,
+  "event": "entity.momo.stinger_muffled"
+ },
+ "stinger_ring": {
+  "takes": 6,
+  "peak": -3,
+  "voiced": false,
+  "vol": 1.4,
+  "event": "entity.momo.stinger_ring"
+ },
+ "attack_scream": {
+  "takes": 6,
+  "peak": -2,
+  "voiced": true,
+  "vol": 1.4,
+  "event": "entity.momo.attack_scream"
+ },
+ "attack_scream_muffled": {
+  "takes": 6,
+  "peak": -4,
+  "voiced": false,
+  "vol": 1.4,
+  "event": "entity.momo.attack_scream_muffled"
+ },
+ "attack_scream_ring": {
+  "takes": 6,
+  "peak": -2,
+  "voiced": false,
+  "vol": 1.4,
+  "event": "entity.momo.attack_scream_ring"
+ },
+ "screech": {
+  "takes": 8,
+  "peak": -4,
+  "voiced": true,
+  "vol": 1.2,
+  "event": "entity.momo.screech"
+ },
+ "screech_muffled": {
+  "takes": 8,
+  "peak": -6,
+  "voiced": false,
+  "vol": 1.2,
+  "event": "entity.momo.screech_muffled"
+ },
+ "screech_ring": {
+  "takes": 8,
+  "peak": -4,
+  "voiced": false,
+  "vol": 1.2,
+  "event": "entity.momo.screech_ring"
+ },
+ "hurt": {
+  "takes": 8,
+  "peak": -4,
+  "voiced": true,
+  "vol": 1.1,
+  "event": "entity.momo.hurt"
+ },
+ "hurt_muffled": {
+  "takes": 8,
+  "peak": -6,
+  "voiced": false,
+  "vol": 1.1,
+  "event": "entity.momo.hurt_muffled"
+ },
+ "hurt_ring": {
+  "takes": 8,
+  "peak": -4,
+  "voiced": false,
+  "vol": 1.1,
+  "event": "entity.momo.hurt_ring"
+ },
+ "hiss": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.hiss"
+ },
+ "hiss_snap": {
+  "takes": 8,
+  "peak": -7,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.hiss_snap"
+ },
+ "hiss_snap_muffled": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.hiss_snap_muffled"
+ },
+ "hiss_snap_ring": {
+  "takes": 8,
+  "peak": -7,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.hiss_snap_ring"
+ },
+ "skin_creak": {
+  "takes": 10,
+  "peak": -15,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.skin_creak"
+ },
+ "skin_settle": {
+  "takes": 6,
+  "peak": -17,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.skin_settle"
+ },
+ "skin_shake": {
+  "takes": 6,
+  "peak": -13,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.skin_shake"
+ },
+ "wing_twitch": {
+  "takes": 8,
+  "peak": -15,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.wing_twitch"
+ },
+ "wing_beat": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.wing_beat"
+ },
+ "wing_flail": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.wing_flail"
+ },
+ "neck_pop": {
+  "takes": 8,
+  "peak": -13,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.neck_pop"
+ },
+ "neck_creak": {
+  "takes": 6,
+  "peak": -15,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.neck_creak"
+ },
+ "hair_drag": {
+  "takes": 8,
+  "peak": -17,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.hair_drag"
+ },
+ "teeth_click": {
+  "takes": 8,
+  "peak": -13,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.teeth_click"
+ },
+ "smile_open": {
+  "takes": 6,
+  "peak": -15,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.smile_open"
+ },
+ "swallow": {
+  "takes": 6,
+  "peak": -15,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.swallow"
+ },
+ "pick_skin": {
+  "takes": 6,
+  "peak": -17,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.pick_skin"
+ },
+ "bite": {
+  "takes": 8,
+  "peak": -6,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.bite"
+ },
+ "talon_tear": {
+  "takes": 6,
+  "peak": -8,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.talon_tear"
+ },
+ "attack": {
+  "takes": 8,
+  "peak": -4,
+  "voiced": false,
+  "vol": 1.1,
+  "event": "entity.momo.attack"
+ },
+ "attack_muffled": {
+  "takes": 8,
+  "peak": -6,
+  "voiced": false,
+  "vol": 1.1,
+  "event": "entity.momo.attack_muffled"
+ },
+ "attack_ring": {
+  "takes": 8,
+  "peak": -4,
+  "voiced": false,
+  "vol": 1.1,
+  "event": "entity.momo.attack_ring"
+ },
+ "body_knock": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.body_knock"
+ },
+ "body_knock_muffled": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.body_knock_muffled"
+ },
+ "body_knock_ring": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momo.body_knock_ring"
+ },
+ "claw_test": {
+  "takes": 6,
+  "peak": -15,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.claw_test"
+ },
+ "step_carpet_walk": {
+  "takes": 10,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_carpet_walk"
+ },
+ "step_carpet_walk_muffled": {
+  "takes": 10,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_carpet_walk_muffled"
+ },
+ "step_carpet_creep": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_carpet_creep"
+ },
+ "step_carpet_run": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_carpet_run"
+ },
+ "step_carpet_run_muffled": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_carpet_run_muffled"
+ },
+ "step_carpet_land": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_carpet_land"
+ },
+ "step_carpet_scrape": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_carpet_scrape"
+ },
+ "step_tile_walk": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_tile_walk"
+ },
+ "step_tile_walk_muffled": {
+  "takes": 8,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_tile_walk_muffled"
+ },
+ "step_tile_walk_ring": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_tile_walk_ring"
+ },
+ "step_tile_creep": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_tile_creep"
+ },
+ "step_tile_run": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_tile_run"
+ },
+ "step_tile_run_muffled": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_tile_run_muffled"
+ },
+ "step_tile_run_ring": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_tile_run_ring"
+ },
+ "step_tile_land": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_tile_land"
+ },
+ "step_tile_scrape": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_tile_scrape"
+ },
+ "step_wood_walk": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_wood_walk"
+ },
+ "step_wood_walk_muffled": {
+  "takes": 8,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_wood_walk_muffled"
+ },
+ "step_wood_creep": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_wood_creep"
+ },
+ "step_wood_run": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_wood_run"
+ },
+ "step_wood_run_muffled": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_wood_run_muffled"
+ },
+ "step_wood_land": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_wood_land"
+ },
+ "step_wood_scrape": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_wood_scrape"
+ },
+ "step_concrete_walk": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_concrete_walk"
+ },
+ "step_concrete_walk_muffled": {
+  "takes": 8,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_concrete_walk_muffled"
+ },
+ "step_concrete_walk_ring": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_concrete_walk_ring"
+ },
+ "step_concrete_creep": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_concrete_creep"
+ },
+ "step_concrete_run": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_concrete_run"
+ },
+ "step_concrete_run_muffled": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_concrete_run_muffled"
+ },
+ "step_concrete_run_ring": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_concrete_run_ring"
+ },
+ "step_concrete_land": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_concrete_land"
+ },
+ "step_concrete_scrape": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_concrete_scrape"
+ },
+ "step_metal_walk": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_metal_walk"
+ },
+ "step_metal_walk_muffled": {
+  "takes": 8,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_metal_walk_muffled"
+ },
+ "step_metal_walk_ring": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_metal_walk_ring"
+ },
+ "step_metal_creep": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_metal_creep"
+ },
+ "step_metal_run": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_metal_run"
+ },
+ "step_metal_run_muffled": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_metal_run_muffled"
+ },
+ "step_metal_run_ring": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_metal_run_ring"
+ },
+ "step_metal_land": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_metal_land"
+ },
+ "step_metal_scrape": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_metal_scrape"
+ },
+ "step_water_walk": {
+  "takes": 8,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_water_walk"
+ },
+ "step_water_walk_muffled": {
+  "takes": 8,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_water_walk_muffled"
+ },
+ "step_water_creep": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_water_creep"
+ },
+ "step_water_run": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_water_run"
+ },
+ "step_water_run_muffled": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_water_run_muffled"
+ },
+ "step_water_land": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_water_land"
+ },
+ "step_water_scrape": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.step_water_scrape"
+ },
+ "footstep": {
+  "takes": 10,
+  "peak": -9,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.footstep"
+ },
+ "mimic_step_carpet": {
+  "takes": 6,
+  "peak": -12,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_step_carpet"
+ },
+ "mimic_step_tile": {
+  "takes": 6,
+  "peak": -12,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_step_tile"
+ },
+ "mimic_step_wood": {
+  "takes": 6,
+  "peak": -12,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_step_wood"
+ },
+ "mimic_step_concrete": {
+  "takes": 6,
+  "peak": -12,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_step_concrete"
+ },
+ "mimic_step_metal": {
+  "takes": 6,
+  "peak": -12,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_step_metal"
+ },
+ "mimic_step_water": {
+  "takes": 6,
+  "peak": -12,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_step_water"
+ },
+ "mimic_switch": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_switch"
+ },
+ "mimic_cooler": {
+  "takes": 6,
+  "peak": -12,
+  "voiced": true,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_cooler"
+ },
+ "mimic_chime": {
+  "takes": 6,
+  "peak": -12,
+  "voiced": true,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_chime"
+ },
+ "mimic_door": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_door"
+ },
+ "mimic_squeak": {
+  "takes": 6,
+  "peak": -12,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_squeak"
+ },
+ "mimic_cough": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": true,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_cough"
+ },
+ "mimic_hm": {
+  "takes": 6,
+  "peak": -13,
+  "voiced": true,
+  "vol": 0.8,
+  "event": "entity.momo.mimic_hm"
+ },
+ "cry": {
+  "takes": 8,
+  "peak": -4,
+  "voiced": true,
+  "vol": 1.3,
+  "event": "entity.momo.cry"
+ },
+ "cry_muffled": {
+  "takes": 8,
+  "peak": -6,
+  "voiced": false,
+  "vol": 1.3,
+  "event": "entity.momo.cry_muffled"
+ },
+ "den_breath": {
+  "takes": 6,
+  "peak": -20,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.den_breath"
+ },
+ "den_hum": {
+  "takes": 6,
+  "peak": -19,
+  "voiced": true,
+  "vol": 0.55,
+  "event": "entity.momo.den_hum"
+ },
+ "den_musicbox": {
+  "takes": 6,
+  "peak": -22,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.den_musicbox"
+ },
+ "nest_shift": {
+  "takes": 8,
+  "peak": -17,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.nest_shift"
+ },
+ "den_cluck": {
+  "takes": 8,
+  "peak": -16,
+  "voiced": true,
+  "vol": 0.5,
+  "event": "entity.momo.den_cluck"
+ },
+ "dance_wing": {
+  "takes": 8,
+  "peak": -14,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.dance_wing"
+ },
+ "dance_tap": {
+  "takes": 8,
+  "peak": -12,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.dance_tap"
+ },
+ "heartbeat": {
+  "takes": 6,
+  "peak": -10,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momo.heartbeat"
+ },
+ "light_buzz": {
+  "takes": 6,
+  "peak": -11,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momo.light_buzz"
+ },
+ "momoling_squeak": {
+  "takes": 10,
+  "peak": -12,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momoling.squeak"
+ },
+ "momoling_beg": {
+  "takes": 8,
+  "peak": -12,
+  "voiced": false,
+  "vol": 0.8,
+  "event": "entity.momoling.beg"
+ },
+ "momoling_angry": {
+  "takes": 6,
+  "peak": -10,
+  "voiced": false,
+  "vol": 0.9,
+  "event": "entity.momoling.angry"
+ },
+ "momoling_hurt": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": false,
+  "vol": 1.0,
+  "event": "entity.momoling.hurt"
+ },
+ "momoling_scrabble": {
+  "takes": 8,
+  "peak": -15,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momoling.scrabble"
+ },
+ "momoling_mimic_step": {
+  "takes": 6,
+  "peak": -15,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momoling.mimic_step"
+ },
+ "ambient": {
+  "takes": 8,
+  "peak": -18,
+  "voiced": false,
+  "vol": 0.6,
+  "event": "entity.momo.ambient"
+ },
+ "whisper": {
+  "takes": 8,
+  "peak": -17,
+  "voiced": false,
+  "vol": 0.7,
+  "event": "entity.momo.whisper"
+ },
+ "laugh": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": true,
+  "vol": 0.8,
+  "event": "entity.momo.laugh"
+ }
+}

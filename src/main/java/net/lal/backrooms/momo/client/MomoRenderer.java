@@ -31,11 +31,7 @@ public class MomoRenderer extends MobRenderer<AbstractMomo, MomoRenderState, Ent
 
     /** Whether this Momo wears her original look. */
     public static boolean classic(AbstractMomo momo) {
-        return switch (MomoConfig.get().look) {
-            case "classic" -> true;
-            case "new" -> false;
-            default -> (momo.getUUID().getLeastSignificantBits() & 1) == 0;
-        };
+        return MomoConfig.classicLook(momo.getUUID());
     }
 
     @Override
