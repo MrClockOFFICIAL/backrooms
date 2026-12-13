@@ -1208,6 +1208,113 @@ final class Stories {
                 "The ceiling came down in the long room last night. We heard it as a soft long sound, like a person lying down.\n\nIn the morning the others were gone. All the beds made, the lamp lit, a line of wet footprints from every bed to the stairs. And one set coming back.",
                 "I have stayed. Someone ought to keep the lamp."}, null),
             new Lore.Entry("water", "Stairs, Written on the Wall", new String[]{
-                "UP IS DRIER.\nUP IS DRIER.\nUP IS DRIER.\n(and underneath, in a different hand, very small)\nthe stairs only go up if you walk like you are going to"}, null));
+                "UP IS DRIER.\nUP IS DRIER.\nUP IS DRIER.\n(and underneath, in a different hand, very small)\nthe stairs only go up if you walk like you are going to"}, null),
+            new Lore.Entry("level0", "Trader's Hours", new String[]{
+                "Met a man in the yellow today. Said his name was Baylin. Said it like I should know it.\n\n\"Whattup mud.\" That was all, then he opened his coat and it was full of bottles. Almond water, two emeralds. I had two.",
+                "He had other things in there too. A green smell came out with them. I did not ask.\n\nHe stood in the hall for a while like he was waiting for a bus. Then he was not there."}, null),
+            new Lore.Entry("level0", "Receipt, Pencil", new String[]{
+                "BAYLIN, as told to me:\n almond water ... 2 emeralds\n seeds (4) ..... 1 emerald\n the green ..... 2 emeralds\n rolled ........ 1 emerald\n\nHe changes what he has every day. Never the water.",
+                "Bought one rolled. Held it in my teeth on the long hall. My hands stopped shaking by the third door. I don't say it was the smoke. I say the hands stopped."}, null),
+            new Lore.Entry("level0", "He Does Not Stay", new String[]{
+                "If you meet Baylin, do not follow him.\n\nHe is there about a quarter of an hour. He sells, he talks about nothing, and when he has had enough of the room he walks off, and the walls on that side are the same walls as before.",
+                "Nobody has ever seen him come in. I think he is just where the door was."}, null),
+            new Lore.Entry("level0", "What Baylin Said", new String[]{
+                "\"It helps, mud. You smoke, the hum gets farther away. Your head gets quiet.\"\n\nI said I had a head that was quiet enough, thanks.\n\n\"Not for long.\"",
+                "He is right that the hum got farther away. He is wrong about the quiet. Something farther away does not stop. It only stops being yours to deal with."}, null),
+            new Lore.Entry("level0", "Green Smell", new String[]{
+                "Smelled something in the carpet near the long corridor. Not damp. Green. Like a garden somebody burned slowly.\n\nI followed it eleven rooms. There was a roach on the floor, no bigger than a fingernail, still warm.",
+                "I took it as a sign that someone is still living this way. Warm things are good."}, null),
+            new Lore.Entry("level0", "Sanity Log, Smoke", new String[]{
+                "Day 3. Sanity felt like a full cup, edge to edge. Smoked a little. For a minute the cup was bigger.\n\nDay 4. The cup was bigger again. Then smaller than before. The minute costs more than a minute.",
+                "Day 5. I will keep the smoke for the hours when the hum is at its worst, and not otherwise.\n\nIt steadies me. I am sure of that. I am only not sure what it is taking for the steadying."}, null),
+            new Lore.Entry("level0", "Do Not Overdo It", new String[]{
+                "Too much of the green and you stop feeling it. You have to take more to feel the same. Then the walls get thin, and the sounds in them get close, and some are not yours.\n\nI heard my own step behind me, a little late, like I was following myself.",
+                "Rest a day. It comes back down. Mostly."}, null),
+            new Lore.Entry("level0", "I Don't Think It Helps", new String[]{
+                "They say it helps the sanity. I tried it on purpose, with a notebook.\n\nBefore: nervous. During: not nervous. After: nervous, and sure I had missed a door.\n\nIt does not help. It moves the nerves to later. Later is where the lights are."}, null),
+            new Lore.Entry("level0", "Mark on the Third Door", new String[]{
+                "Somebody has scratched a small X into the third door of the long hall. Not to mark it. To say they were here.\n\nI added my own below it. A smaller X.\n\nWhen I came back it was gone and the first X was bigger."}, null),
+            new Lore.Entry("level0", "Tile Count, Again", new String[]{
+                "Floor tiles, one room: 144. Ceiling tiles, same room: 143.\n\nOne tile of the ceiling is missing and I cannot find the gap. I have looked up for an hour and every tile is there."}, null),
+            new Lore.Entry("level0", "Quiet Hall", new String[]{
+                "There is a hall where the hum stops. I think it is the hum holding its breath.\n\nDo not speak in it. The first time I coughed the whole hall coughed back, a little later, from the wrong side."}, null),
+            new Lore.Entry("level0", "Wallpaper Complaint", new String[]{
+                "It is the third pattern I have been fond of this week and each one has been taken away.\n\nI do not mean painted. I mean when I come back there are only the others."}, null),
+            new Lore.Entry("level0", "A Short List of Safe Things", new String[]{
+                "1. A lit fluorescent tube, steady.\n2. Carpet that is slightly damp. It means it is the old carpet.\n3. Almond water.\n4. Your own step.\n\nCross out the fourth if you can hear it twice."}, null),
+            new Lore.Entry("level0", "Instructions for the Mono-Yellow", new String[]{
+                "If you can no longer tell the rooms apart, tie a thread to your belt and let it out behind you.\n\nIf you reach the end of the thread and it is still attached to something, stop.\n\nDo not pull."}, null),
+            new Lore.Entry("level0", "Outlet Notes", new String[]{
+                "Outlets in the walls that hum. Do not plug anything in unless it is a flashlight. A flashlight takes it gladly.\n\nDo not plug in a second flashlight in the same room. The first one knows."}, null),
+            new Lore.Entry("level0", "The Man in the Next Room", new String[]{
+                "He is always in the next room. If I step in, he is in the next one.\n\nHe does not run. He walks at my speed, exactly, a door ahead.\n\nI have started to feel responsible for him."}, null),
+            new Lore.Entry("level0", "Hum Frequency", new String[]{
+                "Measured the hum with a coin dropped in a glass. It is somewhere around a low B.\n\nTonight it was a B flat. Please, if you are reading this and you have an instrument, tell me it is just the pipes."}, null),
+            new Lore.Entry("level0", "On Being Followed by a Light", new String[]{
+                "Each time I turn, a tube two rooms back is on and the others are not.\n\nI tested it. I walked backwards for twenty minutes. The one light stayed exactly two rooms behind.\n\nIt was not following me. It was keeping me."}, null),
+            new Lore.Entry("level0", "Almond Water", new String[]{
+                "It is the only thing that tastes the same here as anywhere. Everything else has a second taste, like the room.\n\nKeep a bottle for the hour you think you may be someone else."}, null),
+            new Lore.Entry("level0", "Corridor Etiquette", new String[]{
+                "If you meet another person, say nothing for three seconds. Then nod.\n\nIf they nod before the three seconds are up, it is not a person."}, null),
+            new Lore.Entry("level0", "The Stain", new String[]{
+                "A brown stain on the wallpaper the shape of a hand. Not a handprint. A hand: five fingers, relaxed, as if resting.\n\nIt was lower yesterday."}, null),
+            new Lore.Entry("level0", "Overheard", new String[]{
+                "Two voices behind a wall. One said, \"He is not ready yet.\" The other said, \"He will be.\"\n\nI knocked. Both stopped. After a while one of them knocked back, three times, slowly, to show me how."}, null),
+            new Lore.Entry("level0", "Fire Exit Sign", new String[]{
+                "There is a green EXIT sign over a door. It has been lit for six days.\n\nThe door opens onto the same hall. I have tried it nine times. The hall is not quite the same each time, and I think I am slowly being given a better one."}, null),
+            new Lore.Entry("level0", "Note to Whoever Moves the Chairs", new String[]{
+                "Please stop.\n\nI do not mind the rooms with chairs. I mind that they were facing the wall when I left and now they are facing me."}, null),
+            new Lore.Entry("level0", "Dust", new String[]{
+                "The dust on the carpet is the only clean thing. It shows where people have walked. Mine ends in the middle of a room.\n\nI found no other prints leaving."}, null),
+            new Lore.Entry("level0", "A Warning About Counting", new String[]{
+                "Do not count the doors in a hall that has an even number. It will have an odd one when you come back.\n\nDo not count the doors in a hall that has an odd number either."}, null),
+            new Lore.Entry("level0", "Thirst", new String[]{
+                "You will be more thirsty here than you should be. It is the dry air, or the lights, or the fact that no one is breathing near you.\n\nDrink before you want to."}, null),
+            new Lore.Entry("level0", "Letter I Did Not Send", new String[]{
+                "Dear Mum,\n\nThe job is fine. The flat is yellow. Everyone here is quiet and kind and tired.\n\nI will be home soon.\n\nI keep writing \"soon\". I think it is the only word I have left that is still mine."}, null),
+            new Lore.Entry("level1", "Roach in the Ashtray", new String[]{
+                "Somebody left a tiny roach in the ashtray of the third car on the ramp. Still warm.\n\nThe headlights of that car were on. The engine was cold. The seat was set for a very short person."}, null),
+            new Lore.Entry("level1", "Parking Rules", new String[]{
+                "Do not park where the paint is fresh. Do not read the numbers on the pillars aloud. Do not trust an empty bay with a puddle in it.\n\nThe attendant's booth has no attendant. It still gives change."}, null),
+            new Lore.Entry("level1", "Heat Spike", new String[]{
+                "The pipes in the Parking Lot get hot all at once, like a held breath. Stay by a pillar. Stay low. It passes in under a minute.\n\nThe cars tick for a long time after."}, null),
+            new Lore.Entry("level1", "Level Ticket", new String[]{
+                "A parking ticket, stamped with a time that has not happened yet.\n\nPay at the machine on the next floor down. I tried. The machine asked me for a number I did not have, and then thanked me anyway."}, null),
+            new Lore.Entry("level1", "Alarm Without a Car", new String[]{
+                "A car alarm is going off two floors down. It has been going for eleven hours.\n\nI checked. There is no car. There is a little patch of oil, still wet, in the shape of a bay."}, null),
+            new Lore.Entry("level1", "Water in the Gutters", new String[]{
+                "Do not drink what runs along the lowest lane. It looks clear. It is not.\n\nIf you do, lie still and let it pass."}, null),
+            new Lore.Entry("poolrooms", "Tile Rule", new String[]{
+                "Never run on the tiles. They are wetter than the water.\n\nNever wear your goggles for more than an hour. After that you start to see what is under the surface even when you have taken them off."}, null),
+            new Lore.Entry("poolrooms", "Lane Lines", new String[]{
+                "The lane lines on the pool floor were painted by someone who did not understand what a lane was for.\n\nThey run into the walls. They run through the walls."}, null),
+            new Lore.Entry("poolrooms", "Sound of Swimmers", new String[]{
+                "In the blue rooms you can hear swimmers. Splashes, a laugh, a whistle.\n\nThere is nobody in the water. Do not whistle back."}, null),
+            new Lore.Entry("poolrooms", "Chlorine", new String[]{
+                "The smell is so strong you stop noticing it. That is when it is working.\n\nI keep a handkerchief with me so I can still smell my own pocket."}, null),
+            new Lore.Entry("fisher_mill", "Shift Board", new String[]{
+                "The shift board at the mill lists names and hours. Mine is on it. The hours are for tomorrow, and the next day, and every day.\n\nSomebody has put a small tick beside tomorrow."}, null),
+            new Lore.Entry("fisher_mill", "Pipe in the Locker", new String[]{
+                "Opened a locker and found a small clay pipe, packed, never lit. A note with it: \"For the long shift. Do not tell the foreman.\"\n\nI did not smoke it. I put it back. I left a note of my own: \"The foreman knows.\""}, null),
+            new Lore.Entry("fisher_mill", "Machine Hum", new String[]{
+                "Not the hum of the Yellow. This one has a rhythm. Eight beats, rest, eight beats, rest.\n\nCount along if you must. Do not clap."}, null),
+            new Lore.Entry("fisher_mill", "Lamps", new String[]{
+                "The mill lamps are warm and orange and they make you want to sit. Do not sit. Walk. Sitting here lasts a very long time."}, null),
+            new Lore.Entry("potholes", "Dust Wall Notice", new String[]{
+                "When you see the brown wall on the horizon, you have about two minutes. Find a hole in the ground, any hole, and get your face in your sleeve.\n\nIt goes over in about ten. It does not know you are there. It only thinks you are in the way."}, null),
+            new Lore.Entry("potholes", "The Floor Is Honest", new String[]{
+                "In the Potholes you can see where the floor has given way. That is the nice thing about it. Everywhere else the floor lies."}, null),
+            new Lore.Entry("potholes", "Counting Holes", new String[]{
+                "I counted four hundred and twelve holes between the culvert and the fence. A hole is a good place to wait for dust.\n\nI have not been back to count. I do not want to be a number one higher."}, null),
+            new Lore.Entry("motion", "Town Rules", new String[]{
+                "In Motion, nothing is ever finished. The houses are drawn to the edge and then they stop.\n\nDo not go to the edge. It is only paint, but it is deep paint."}, null),
+            new Lore.Entry("motion", "Hill Song", new String[]{
+                "Somebody sings on the hills at dusk. The words change with the wind. I learned two lines before I realised they were about me."}, null),
+            new Lore.Entry("motion", "Siren", new String[]{
+                "When the siren sounds, go indoors. Do not look out.\n\nIf somebody knocks on a window, count five. Then, if they are still knocking, it is a person."}, null),
+            new Lore.Entry("level0", "Stub", new String[]{
+                "Found the end of a hand-rolled one on the carpet, burnt down to the paper. It was still warm.\n\nSomeone had been in this room a minute before me and had not stepped on the carpet again after. The nap was undisturbed. There was only the stub, sitting on top of it like it had been put down from above."}, null),
+            new Lore.Entry("camp", "Camp Rules", new String[]{
+                "1. One person on the lamp at a time.\n2. Nobody sleeps while the rope is slack.\n3. The green stays in the tin by the door. A little, if you must, and only after the watch is changed.\n4. If a visitor says his name is Baylin, give him a bottle and let him go."}, null));
     }
 }

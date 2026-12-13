@@ -37,10 +37,10 @@ public final class DiseaseShake {
     public static float[] offset(float partialTick) {
         LocalPlayer p = Minecraft.getInstance().player;
         float l = Mth.lerp(partialTick, levelO, level), f = Mth.lerp(partialTick, flareO, flare);
-        float mad = SanityHud.sway(partialTick);
-        if (p == null || l <= 0 && f <= 0 && mad <= 0) return new float[]{0, 0};
+        float mad = SanityHud.sway(partialTick), high = WeedClient.sway(partialTick);
+        if (p == null || l <= 0 && f <= 0 && mad <= 0 && high <= 0) return new float[]{0, 0};
         float t = p.tickCount + partialTick;
-        float amp = BASE * l + FLARE * f * f + SANITY_SWAY * mad;
+        float amp = BASE * l + FLARE * f * f + SANITY_SWAY * mad + WeedClient.SWAY * high;
         float yaw = (Mth.sin(t * 0.21f) * 0.55f + Mth.sin(t * 0.67f + 1.3f) * 0.3f + Mth.sin(t * 1.93f + 2.1f) * 0.15f) * amp;
         float pitch = (Mth.sin(t * 0.17f + 0.8f) * 0.5f + Mth.sin(t * 0.83f + 2.6f) * 0.32f + Mth.sin(t * 2.31f) * 0.18f) * amp * 0.8f;
         return new float[]{yaw, pitch};

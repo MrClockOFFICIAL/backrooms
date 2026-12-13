@@ -35,6 +35,7 @@
       "net.lal.backrooms.test.LocateRivalryClientTest",
       "net.lal.backrooms.test.MorePapersClientTest",
       "net.lal.backrooms.test.VitalsClientTest",
+      "net.lal.backrooms.test.WeedClientTest",
       "net.lal.backrooms.test.MotionWeatherClientTest",
       "net.lal.backrooms.test.MotionMountainClientTest",
       "net.lal.backrooms.test.MotionFunHouseClientTest",

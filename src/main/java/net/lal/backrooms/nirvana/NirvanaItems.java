@@ -49,7 +49,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class NirvanaItems {
     public static final List<Item> ALL = new ArrayList<>();
-    public static final int CART_HITS = 12, DISPO_HITS = 8, BAR_HITS = 20, HIT_COST = 5;
+    public static final int JOINT_HITS = 8, CART_HITS = 12, DISPO_HITS = 8, BAR_HITS = 20, HIT_COST = 5;
 
     public record Flavor(String id, String name, int color) {}
 
@@ -62,6 +62,7 @@ public final class NirvanaItems {
     public static final Item HEMP_CLOTH = reg("hemp_cloth", new Item.Properties(), Item::new);
     public static final Item WEED = reg("weed", new Item.Properties(), Item::new);
     public static final Item JOINT = reg("joint", new Item.Properties().stacksTo(16), p -> new Smokable(p, Kind.JOINT));
+    public static final Item ROACH = reg("roach", new Item.Properties(), Item::new);
     public static final Item OLD_PIPE = reg("old_pipe", new Item.Properties().stacksTo(1), Item::new);
     public static final Item STUFFED_PIPE = reg("stuffed_pipe", new Item.Properties().stacksTo(1), p -> new Smokable(p, Kind.PIPE));
     public static final Item SUSPICIOUS_PIPE = reg("suspicious_pipe", new Item.Properties().stacksTo(1), p -> new Smokable(p, Kind.SUSPICIOUS));
@@ -182,7 +183,7 @@ public final class NirvanaItems {
         @Override
         public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity e) {
             if (!(level instanceof ServerLevel L) || !(e instanceof Player p)) return stack;
-            int peace = switch (kind) { case JOINT -> 20 * 75; case PIPE, SUSPICIOUS -> 20 * 100; case BONG -> 20 * 150; };
+            int peace = switch (kind) { case JOINT -> 20 * 9; case PIPE, SUSPICIOUS -> 20 * 100; case BONG -> 20 * 150; };
             ItemStack out = stack;
             if (kind == Kind.BONG) {
                 ItemStack w = findWeed(p);
@@ -200,7 +201,23 @@ public final class NirvanaItems {
                     CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.remove("potion"));
                 }
             } else if (kind == Kind.JOINT) {
-                if (!p.isCreative()) stack.shrink(1);
+                // eight hits: each one burns it down a stage (its model changes); the last leaves nothing
+                int left = geti(stack, "hits", JOINT_HITS) - 1;
+                ItemStack rest = stack.getCount() > 1 ? stack.copyWithCount(stack.getCount() - 1) : ItemStack.EMPTY;     // the others stay as they were
+                if (left <= 0) {
+                    out = new ItemStack(ROACH);                       // the last hit leaves a roach
+                } else {
+                    out = stack.copyWithCount(1);
+                    puti(out, "hits", left);
+                    out.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(List.of((float) (JOINT_HITS - left)), List.of(), List.of(), List.of()));
+                }
+                if (!rest.isEmpty()) {
+                    // a stack: the others stay in the hand, the one being smoked goes to the inventory (or drops)
+                    ItemStack smoked = out;
+                    if (!smoked.isEmpty() && !p.getInventory().add(smoked)) p.spawnAtLocation(L, smoked);
+                    out = rest;
+                }
+                if (p.isCreative() && !out.isEmpty()) out = out.copy();
             } else {
                 if (kind == Kind.SUSPICIOUS) {
                     Holder<net.minecraft.world.effect.MobEffect>[] pool = new Holder[]{MobEffects.NIGHT_VISION, MobEffects.JUMP_BOOST, MobEffects.SPEED, MobEffects.BLINDNESS, MobEffects.NAUSEA, MobEffects.SLOW_FALLING, MobEffects.SATURATION};
@@ -209,6 +226,7 @@ public final class NirvanaItems {
                 if (!p.isCreative()) out = new ItemStack(OLD_PIPE);
             }
             p.addEffect(new MobEffectInstance(NirvanaEffects.PEACE, peace, 0));
+            if (p instanceof net.minecraft.server.level.ServerPlayer sp) Weed.hit(sp, kind == Kind.BONG ? 2.2f : kind == Kind.JOINT ? 1f : 1.5f);
             Vapor.exhale(L, p, 0xdfe6df, p.isShiftKeyDown());
             return out;
         }

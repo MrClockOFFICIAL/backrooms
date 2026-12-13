@@ -63,6 +63,6 @@ public final class VitalsHud {
         int H = g.guiHeight();
         bar(g, mc, "THIRST", thirstShown, 6, H - 40, 0xFF3c8ce0, 0xb8d0e8, thirstShown < 25, 0xb8d0e8);
         boolean flash = exhausted && (mc.player.tickCount / 4) % 2 == 0;
-        bar(g, mc, "STAMINA", staminaShown, 6, H - 66, 0xFFd8c040, 0xe8e0b0, flash || staminaShown < 15, 0xe8e0b0);
+        bar(g, mc, "STAMINA", staminaShown, 6, H - 66, 0xFFd8c040, 0xe8e0b0, flash || staminaShown < 25, 0xe8e0b0);
     }
 }

@@ -1700,5 +1700,8 @@
  "subtitles.backrooms.momoling.mimic_step": "Tiny footsteps",
  "subtitles.backrooms.den.nest": "The nest shifts",
  "subtitles.backrooms.den.cluck": "Momo clucks softly",
- "subtitles.backrooms.den.preen": "Something picks at itself"
+ "subtitles.backrooms.den.preen": "Something picks at itself",
+ "item.backrooms.roach": "Roach",
+ "effect.backrooms.high": "High",
+ "message.backrooms.tolerance": "Tolerance"
 }

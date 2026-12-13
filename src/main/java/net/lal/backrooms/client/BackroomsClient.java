@@ -11,6 +11,8 @@ public class BackroomsClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(DiseaseShake::tick);
         ClientTickEvents.END_CLIENT_TICK.register(SanityHud::tick);
         SanityHud.register();
+        WeedClient.register();
+        ClientTickEvents.END_CLIENT_TICK.register(WeedClient::tick);
         net.lal.backrooms.vitals.client.VitalsHud.init();
         net.lal.backrooms.level94.client.Level94Client.init();
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(net.lal.backrooms.collective.client.WallflowerModel.LAYER, net.lal.backrooms.collective.client.WallflowerModel::createLayer);

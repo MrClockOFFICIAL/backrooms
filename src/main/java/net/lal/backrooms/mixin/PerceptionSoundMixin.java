@@ -10,11 +10,11 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.client.sounds.SoundManager;
 
-/** The silence: while it lasts, nothing but your own sounds is heard. */
+/** The silence: while it lasts, nothing but your own sounds is heard; and, when high, the far-off ones go missing now and then. */
 @Mixin(SoundManager.class)
 public class PerceptionSoundMixin {
     @Inject(method = "play", at = @At("HEAD"), cancellable = true)
     private void backrooms$silence(SoundInstance s, CallbackInfoReturnable<SoundEngine.PlayResult> cir) {
-        if (PerceptionClient.muted(s)) cir.setReturnValue(SoundEngine.PlayResult.NOT_STARTED);
+        if (PerceptionClient.muted(s) || net.lal.backrooms.client.WeedClient.dulls(s)) cir.setReturnValue(SoundEngine.PlayResult.NOT_STARTED);
     }
 }

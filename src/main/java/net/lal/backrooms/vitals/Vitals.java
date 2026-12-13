@@ -62,7 +62,7 @@ public final class Vitals {
 
     /** Whether someone who is, or was, at 0 is still too tired to sprint (the same rule runs on the client from the synced value). */
     public static boolean stillExhausted(boolean was, float stamina) {
-        if (stamina <= 0.5f) return true;
+        if (stamina <= VitalsConfig.get().walkOnlyAt) return true;
         return was && stamina < VitalsConfig.get().exhaustedUntil;
     }
 

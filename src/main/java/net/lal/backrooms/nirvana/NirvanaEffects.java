@@ -14,6 +14,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 public final class NirvanaEffects {
     public static final Holder<MobEffect> PEACE = reg("peace", new Fx(MobEffectCategory.NEUTRAL, 0x9fd48c)
             .addAttributeModifier(Attributes.MOVEMENT_SPEED, id("effect.peace"), -0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    /** The high: what the hits add up to. Its amplifier is how far gone you are (0 to 3, from your tolerance); the work is in {@link Weed}. */
+    public static final Holder<MobEffect> HIGH = reg("high", new Fx(MobEffectCategory.NEUTRAL, 0xb6c060));
     public static final Holder<MobEffect> BUZZ = reg("buzz", new Fx(MobEffectCategory.BENEFICIAL, 0xd9e8f5)
             .addAttributeModifier(Attributes.MOVEMENT_SPEED, id("effect.buzz.speed"), 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(Attributes.ATTACK_SPEED, id("effect.buzz.hands"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));

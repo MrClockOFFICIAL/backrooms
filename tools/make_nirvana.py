@@ -207,6 +207,16 @@ def _(a):
     paper_roll(a)
 
 
+@item("roach")
+def _(a):
+    """What is left of a joint: a stub of burnt paper and the filter, ash on the end."""
+    ang = np.radians(-45)
+    a.shape(lambda d: d.polygon(rot_poly(16, 16, [(-6, -2.3), (2, -2.6), (3, 2.6), (-6, 2.3)], ang), fill=255), (176, 150, 108), (120, 94, 64), axis=1)
+    a.shape(lambda d: d.polygon(rot_poly(16, 16, [(2, -2.8), (6.5, -2.4), (6.5, 2.4), (3, 2.8)], ang), fill=255), (70, 62, 56), (40, 36, 34), axis=1, outline=False)
+    a.dots([(20.5, 11.5), (21.5, 12.7)], (150, 146, 140), 0.9)
+    a.stroke([(11, 18), (16, 13)], (96, 130, 70), 0.7, 110)
+
+
 def pipe(a, fill=None):
     def f(d):
         d.polygon([P(8, 11), P(20, 11), P(21, 25), P(10, 27), P(7, 18)], fill=255)
@@ -530,10 +540,13 @@ def write_block_textures():
 
 
 def write_effect_icons():
-    for name, col, glyph in (("peace", (150, 215, 140), "p"), ("buzz", (200, 225, 245), "b")):
+    for name, col, glyph in (("peace", (150, 215, 140), "p"), ("buzz", (200, 225, 245), "b"), ("high", (190, 200, 96), "h")):
         a = Art(18)
         a.shape(lambda d: d.ellipse([P(1.5, 1.5), P(16.5, 16.5)], fill=255), col, tuple(int(c * 0.6) for c in col), axis=1)
-        if glyph == "p":
+        if glyph == "h":                      # a curl of smoke
+            a.stroke([(5, 13), (8, 10), (7, 7), (10, 4.5), (12, 7), (11, 10), (14, 12)], (245, 248, 225), 1.2, 230)
+            a.stroke([(5, 14.5), (13, 14.5)], (225, 232, 200), 0.8, 180)
+        elif glyph == "p":
             for ang in (-90, -50, -130):
                 leaf(a, 9, 12, np.radians(ang), 6.5 if ang == -90 else 5, 1.3, (240, 255, 235), (190, 235, 180))
         else:
@@ -588,6 +601,8 @@ def write_models_and_states():
         item_def(name, f"backrooms:item/{name}")
 
     for k in ITEMS:
+        if k in ("joint", "bong"):             # 3D now: tools/make_weed_models.py draws them (eight burn stages; the glass beaker)
+            continue
         flat_item(k)
     flat_item("wild_hemp"); flat_item("bliss_bloom")
     # the hemp crop: 8 ages over 3 pictures
@@ -689,7 +704,7 @@ def write_recipes():
 
 def lang_entries():
     L = {}
-    names = {"hemp": "Hemp", "hemp_seeds": "Hemp Seeds", "hemp_cloth": "Hemp Cloth", "weed": "Weed Bud", "joint": "Joint", "old_pipe": "Old Pipe", "stuffed_pipe": "Stuffed Pipe",
+    names = {"hemp": "Hemp", "hemp_seeds": "Hemp Seeds", "hemp_cloth": "Hemp Cloth", "weed": "Weed Bud", "joint": "Joint", "roach": "Roach", "old_pipe": "Old Pipe", "stuffed_pipe": "Stuffed Pipe",
              "suspicious_pipe": "Suspicious Pipe", "bong": "Bong", "herbal_salve": "Herbal Salve", "weed_brownie": "Weed Brownie", "deerstalker": "Deerstalker",
              "distillate": "Distillate", "empty_510_cart": "Empty 510 Cart", "510_cart": "510 Cart", "510_battery": "510 Battery", "510_pen": "510 Pen", "dispo_cart": "Dispo Cart", "thc_minecart": "Minecart with THC"}
     for k, v in names.items():
@@ -712,6 +727,8 @@ def lang_entries():
     L["entity.backrooms.thc_minecart"] = "Minecart with THC"
     L["effect.backrooms.peace"] = "Peace"
     L["effect.backrooms.buzz"] = "Buzz"
+    L["effect.backrooms.high"] = "High"
+    L["message.backrooms.tolerance"] = "Tolerance"
     L["message.backrooms.bong_empty"] = "Nothing to pack the bowl with."
     L["message.backrooms.head_rush"] = "Head rush."
     L["message.backrooms.charged"] = "Recharged."
