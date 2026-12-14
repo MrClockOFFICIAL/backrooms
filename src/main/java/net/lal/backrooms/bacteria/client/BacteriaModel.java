@@ -31,11 +31,11 @@ public class BacteriaModel extends EntityModel<BacteriaRenderState> {
 
     /** The knot is here; the feet are at 24. */
     private static final float TOP = -12;
-    private static final int LEGS = 4, SEGS = 5, FINGERS = 4;
+    private static final int LEGS = 4, SEGS = 8, FINGERS = 4;
     /** Segment lengths of a leg: thigh, three shins, ankle. */
-    private static final float[] LEN = {10f, 9f, 8f, 7f, 2f};
+    private static final float[] LEN = {6.5f, 5.5f, 5.5f, 5f, 5f, 4.5f, 3.5f, 2f};
     /** Where the four limbs leave the shoulder bar: two long outer ones at its ends, two thinner inner ones near the middle. */
-    private static final float[] HX = {-11, 11, -3.5f, 3.5f}, HZ = {0, 0, -1.2f, 1.2f};
+    private static final float[] HX = {-11.5f, 11.5f, -1.8f, 1.8f}, HZ = {0, 0, -1f, 1f};
     private static final float[] SX = {-1, 1, -1, 1}, SZ = {0, 0, -1, 1};
 
     private final ModelPart head, headTilt, lid, knot, bar;
@@ -122,80 +122,84 @@ public class BacteriaModel extends EntityModel<BacteriaRenderState> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        // the knot: narrow, with two hoops round it
-        PartDefinition knot = root.addOrReplaceChild("knot", box(LIMB_U, LIMB_V + 30, -1.6f, -5, -1.6f, 3.2f, 5, 3.2f), PartPose.offset(0, TOP, 0));
+        // the knot: a short neck; the head-mass sits right on the shoulder bar (as in the photos)
+        PartDefinition knot = root.addOrReplaceChild("knot", box(LIMB_U, LIMB_V + 30, -1.8f, -2.5f, -1.8f, 3.6f, 2.5f, 3.6f), PartPose.offset(0, TOP, 0));
         for (int h = 0; h < 2; h++) {
-            float s = 4.2f + h * 1.4f, y = -1.5f - h * 2.6f;
+            float s = 4.6f + h * 1.2f, y = -0.8f - h * 1.2f;
             PartDefinition ring = knot.addOrReplaceChild("hoop" + h, CubeListBuilder.create(), PartPose.offsetAndRotation(0, y, 0, 0.05f * h, h * 0.4f, 0.04f));
-            ring.addOrReplaceChild("a", box(LIMB_U, LIMB_V + 40, -s, 0, -s, 2 * s, 0.7f, 0.7f), PartPose.ZERO);
-            ring.addOrReplaceChild("b", box(LIMB_U, LIMB_V + 40, -s, 0, s - 0.7f, 2 * s, 0.7f, 0.7f), PartPose.ZERO);
-            ring.addOrReplaceChild("c", box(LIMB_U, LIMB_V + 40, -s, 0, -s + 0.7f, 0.7f, 0.7f, 2 * s - 1.4f), PartPose.ZERO);
-            ring.addOrReplaceChild("d", box(LIMB_U, LIMB_V + 40, s - 0.7f, 0, -s + 0.7f, 0.7f, 0.7f, 2 * s - 1.4f), PartPose.ZERO);
+            ring.addOrReplaceChild("a", box(LIMB_U, LIMB_V + 40, -s, 0, -s, 2 * s, 0.6f, 0.6f), PartPose.ZERO);
+            ring.addOrReplaceChild("b", box(LIMB_U, LIMB_V + 40, -s, 0, s - 0.6f, 2 * s, 0.6f, 0.6f), PartPose.ZERO);
+            ring.addOrReplaceChild("c", box(LIMB_U, LIMB_V + 40, -s, 0, -s + 0.6f, 0.6f, 0.6f, 2 * s - 1.2f), PartPose.ZERO);
+            ring.addOrReplaceChild("d", box(LIMB_U, LIMB_V + 40, s - 0.6f, 0, -s + 0.6f, 0.6f, 0.6f, 2 * s - 1.2f), PartPose.ZERO);
         }
 
-        // the shoulder bar the limbs hang from, with a wire loop at each end (as in the drawings)
-        PartDefinition bar = root.addOrReplaceChild("bar", box(LIMB_U, LIMB_V + 10, -11.5f, -0.7f, -0.7f, 23, 1.4f, 1.4f), PartPose.offset(0, TOP + 0.5f, 0));
-        bar.addOrReplaceChild("lump", box(LIMB_U, LIMB_V + 30, -2.5f, -2f, -1.8f, 5, 3.6f, 3.6f), PartPose.ZERO);
+        // the shoulder: a flat bundle of wires sweeping out to the leg tops, ends lifted a little, a small wire loop each side of the head
+        PartDefinition bar = root.addOrReplaceChild("bar", box(LIMB_U, LIMB_V + 10, -4f, -0.8f, -1.6f, 8, 1.6f, 3.2f), PartPose.offset(0, TOP + 0.5f, 0));
         for (int side = -1; side <= 1; side += 2) {
-            PartDefinition lp = bar.addOrReplaceChild("loop" + side, CubeListBuilder.create(), PartPose.offsetAndRotation(side * 10f, -0.5f, 0, 0, 0, side * 0.15f));
-            lp.addOrReplaceChild("a", box(LIMB_U, LIMB_V + 40, -0.4f, -3, -0.4f, 0.8f, 3, 0.8f), PartPose.offsetAndRotation(side * 1.8f, 0, 0, 0, 0, 0));
-            lp.addOrReplaceChild("b", box(LIMB_U, LIMB_V + 40, -0.4f, -3, -0.4f, 0.8f, 3, 0.8f), PartPose.offsetAndRotation(side * -1.8f, 0, 0, 0, 0, 0));
-            lp.addOrReplaceChild("c", box(LIMB_U, LIMB_V + 40, -2.2f, -3.8f, -0.4f, 4.4f, 0.8f, 0.8f), PartPose.ZERO);
+            PartDefinition w1 = bar.addOrReplaceChild("wire" + side, box(LIMB_U, LIMB_V + 10, side < 0 ? -7.5f : 0, -0.6f, -0.8f, 7.5f, 1.2f, 1.6f), PartPose.offsetAndRotation(side * 4f, 0, 0.6f, 0, 0, side * -0.05f));
+            w1.addOrReplaceChild("w2", box(LIMB_U, LIMB_V + 10, side < 0 ? -2.6f : 0, -0.5f, -0.7f, 2.6f, 1f, 1.4f), PartPose.offsetAndRotation(side * 7.4f, -0.1f, -0.2f, 0, 0, side * -0.18f));
+            PartDefinition lp = bar.addOrReplaceChild("loop" + side, CubeListBuilder.create(), PartPose.offsetAndRotation(side * 6.5f, -0.5f, 0, 0.5f, 0, side * 0.3f));
+            lp.addOrReplaceChild("a", box(LIMB_U, LIMB_V + 40, -0.35f, -3.2f, -0.35f, 0.7f, 3.2f, 0.7f), PartPose.offset(-1.3f, 0, 0));
+            lp.addOrReplaceChild("b", box(LIMB_U, LIMB_V + 40, -0.35f, -3.2f, -0.35f, 0.7f, 3.2f, 0.7f), PartPose.offset(1.3f, 0, 0));
+            lp.addOrReplaceChild("c", box(LIMB_U, LIMB_V + 40, -1.65f, -3.8f, -0.35f, 3.3f, 0.7f, 0.7f), PartPose.ZERO);
         }
 
-        // the head-mass: a core and many lumps, hollow growths, trailing strands
-        PartDefinition head = knot.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0, -5, 0));
-        PartDefinition mass = head.addOrReplaceChild("mass", head(-4.2f, -6, -3.4f, 8.4f, 6, 6.8f), PartPose.ZERO);
-        mass.addOrReplaceChild("l1", head(-6.5f, -8.5f, -2, 5, 5, 5), PartPose.rotation(0.2f, 0.4f, 0.3f));
-        mass.addOrReplaceChild("l2", head(2, -10, -4, 5, 5, 6), PartPose.rotation(-0.15f, -0.3f, -0.25f));
-        mass.addOrReplaceChild("l3", head(-3, -11.5f, 0, 5, 4, 5), PartPose.rotation(0.3f, 0.2f, 0.1f));
-        mass.addOrReplaceChild("l4", head(3.5f, -6, 0.5f, 4, 4, 4), PartPose.rotation(0.1f, 0.5f, -0.4f));
-        mass.addOrReplaceChild("l5", head(-4, -4, -6, 4, 4, 3), PartPose.rotation(0.4f, 0.2f, 0.2f));
-        mass.addOrReplaceChild("l6", head(-1, -9, -5, 3, 3, 3), PartPose.rotation(-0.3f, 0.1f, 0.5f));
-        mass.addOrReplaceChild("l7", head(-7, -3, 1, 3, 4, 3), PartPose.rotation(0.1f, -0.2f, 0.6f));
-        mass.addOrReplaceChild("ridge", head(-2, -13, -2, 2, 3, 6), PartPose.rotation(0.4f, 0, -0.2f));
+        // the head-mass: wide, low and lumpy, upturned petals at the corners, hollow growths, a few trailing strands
+        PartDefinition head = knot.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0, -1.5f, 0));
+        PartDefinition mass = head.addOrReplaceChild("mass", head(-6.5f, -4.5f, -3.6f, 13, 4.5f, 7.2f), PartPose.ZERO);
+        mass.addOrReplaceChild("l1", head(-7f, -6.5f, -2.4f, 5, 4, 5), PartPose.rotation(0.2f, 0.4f, 0.4f));
+        mass.addOrReplaceChild("l2", head(2.5f, -7.5f, -3.4f, 5, 4, 5.5f), PartPose.rotation(-0.15f, -0.3f, -0.35f));
+        mass.addOrReplaceChild("l3", head(-3.5f, -7f, 0.2f, 4.5f, 3.5f, 4.5f), PartPose.rotation(0.3f, 0.2f, 0.1f));
+        mass.addOrReplaceChild("l4", head(3f, -5.5f, 0.6f, 4, 3.5f, 4), PartPose.rotation(0.1f, 0.5f, -0.4f));
+        mass.addOrReplaceChild("l5", head(-2f, -5.5f, -5.2f, 4, 3, 3), PartPose.rotation(0.4f, 0.2f, 0.2f));
+        mass.addOrReplaceChild("l6", head(-1f, -9f, -2f, 3, 3, 3.5f), PartPose.rotation(-0.3f, 0.1f, 0.5f));
+        // upturned, curled plates at the corners, like leaves
+        mass.addOrReplaceChild("petalL", head(-7.5f, -10.5f, -1.5f, 1f, 7f, 5f), PartPose.rotation(0.1f, 0, 0.55f));
+        mass.addOrReplaceChild("petalR", head(6.5f, -10.5f, -2.5f, 1f, 7.5f, 5.5f), PartPose.rotation(-0.1f, 0, -0.5f));
+        mass.addOrReplaceChild("petalB", head(-3.5f, -9.5f, 2.6f, 6f, 5.5f, 1f), PartPose.rotation(-0.35f, 0, 0.1f));
         // the one that opens when it howls, and three that don't
-        PartDefinition mouth = tube(head, "mouth", 1.5f, -7, -2, 4.4f, 4.5f, -0.35f, 0.1f);
-        mouth.addOrReplaceChild("lid", box(HOLLOW_U + 30, HOLLOW_V + 20, -2.2f, -0.6f, -2.2f, 4.4f, 0.6f, 4.4f), PartPose.offset(0, -4.5f, 0));
-        tube(head, "growth1", -4, -8, 0, 3.6f, 4f, 0.3f, -0.4f);
-        tube(head, "growth2", 4, -5, 2.5f, 3f, 3.5f, 0.2f, 0.5f);
-        tube(head, "growth3", -1, -11, 2.5f, 3.2f, 4f, 0.5f, 0.05f);
+        PartDefinition mouth = tube(head, "mouth", 2.2f, -5.5f, -1.8f, 4.2f, 4.2f, -0.35f, 0.1f);
+        mouth.addOrReplaceChild("lid", box(HOLLOW_U + 30, HOLLOW_V + 20, -2.2f, -0.6f, -2.2f, 4.4f, 0.6f, 4.4f), PartPose.offset(0, -4.2f, 0));
+        tube(head, "growth1", -3.5f, -6.5f, 0.5f, 3.4f, 4f, 0.3f, -0.4f);
+        tube(head, "growth2", 4.8f, -4.2f, 2f, 2.8f, 3.2f, 0.2f, 0.5f);
+        tube(head, "growth3", -0.5f, -8.5f, 1.5f, 3f, 3.6f, 0.5f, 0.05f);
         for (int i = 0; i < 6; i++) {
             float a = i * Mth.TWO_PI / 6;
-            PartDefinition t0 = limb(head, "tendril" + i, 4.5f, 0.7f, PartPose.offsetAndRotation(Mth.cos(a) * 3.5f, -1, Mth.sin(a) * 3, 0.2f * Mth.sin(a), 0, -0.2f * Mth.cos(a)));
-            PartDefinition t1 = limb(t0, "t1", 4f, 0.6f, PartPose.offset(0, 4.5f, 0));
-            limb(t1, "t2", 3.5f, 0.5f, PartPose.offset(0, 4, 0));
+            PartDefinition t0 = limb(head, "tendril" + i, 3.5f, 0.6f, PartPose.offsetAndRotation(Mth.cos(a) * 4.5f, -0.5f, Mth.sin(a) * 3, 0.2f * Mth.sin(a), 0, -0.2f * Mth.cos(a)));
+            PartDefinition t1 = limb(t0, "t1", 3.5f, 0.5f, PartPose.offset(0, 3.5f, 0));
+            limb(t1, "t2", 3f, 0.4f, PartPose.offset(0, 3.5f, 0));
         }
 
-        // four limbs: each a chain of five segments, every pivot exactly at the end of the one above (and a joint knob there),
-        // ending in a hand of three or four claws. The outer two reach the floor from the ends of the bar.
+        // four long limbs of wire: a chain of eight short segments (kinked as in the photos), every pivot exactly at the end of
+        // the one above with a joint knob there, ending in a hand of splayed claws. Outer legs leave the ends of the shoulder;
+        // the inner two leave the middle side by side and part company lower down.
         for (int i = 0; i < LEGS; i++) {
             boolean outer = i < 2;
-            float scale = outer ? 1.45f : 1.2f;
-            PartDefinition p = root.addOrReplaceChild("leg" + i, box(CLAW_U, CLAW_V, -1.1f, -1.1f, -1.1f, 2.2f, 2.2f, 2.2f), PartPose.offset(HX[i], TOP + 0.5f, HZ[i]));
+            float scale = outer ? 0.9f : 0.8f;
+            PartDefinition p = root.addOrReplaceChild("leg" + i, box(CLAW_U, CLAW_V, -0.9f, -0.9f, -0.9f, 1.8f, 1.8f, 1.8f), PartPose.offset(HX[i], TOP + 0.5f, HZ[i]));
             PartDefinition at = p;
             for (int k = 0; k < SEGS; k++) {
-                float thick = (k == 0 ? 1.7f : k < 3 ? 1.4f : k == 3 ? 1.2f : 1.0f) * scale;
+                float thick = (k < 2 ? 1.5f : k < 6 ? 1.3f : 1.1f) * scale;
                 at = limb(at, "s" + k, LEN[k], thick, k == 0 ? PartPose.ZERO : PartPose.offset(0, LEN[k - 1], 0));
-                if (k > 0) at.addOrReplaceChild("knob", box(CLAW_U, CLAW_V, -thick * 0.85f, -thick * 0.85f, -thick * 0.85f, thick * 1.7f, thick * 1.7f, thick * 1.7f), PartPose.ZERO);
-                if (k == 4) {
+                if (k > 0) at.addOrReplaceChild("knob", box(CLAW_U, CLAW_V, -thick * 0.65f, -thick * 0.65f, -thick * 0.65f, thick * 1.3f, thick * 1.3f, thick * 1.3f), PartPose.ZERO);
+                if (k == SEGS - 1) {
                     int claws = outer ? 3 : 4;
                     for (int f = 0; f < FINGERS; f++) {
                         if (f >= claws) { at.addOrReplaceChild("f" + f, CubeListBuilder.create(), PartPose.ZERO).addOrReplaceChild("tip", CubeListBuilder.create(), PartPose.ZERO); continue; }
-                        float spread = (f - (claws - 1) / 2f) * 0.55f;
-                        PartDefinition fa = at.addOrReplaceChild("f" + f, box(CLAW_U, CLAW_V, -0.4f, 0, -0.4f, 0.8f, 4f, 0.8f), PartPose.offsetAndRotation(0, LEN[4], 0, 0.35f, spread, spread * 0.6f));
-                        fa.addOrReplaceChild("tip", box(CLAW_U + 20, CLAW_V, -0.3f, 0, -0.3f, 0.6f, 3.5f, 0.6f), PartPose.offsetAndRotation(0, 4, 0, 0.55f, 0, 0));
+                        float spread = (f - (claws - 1) / 2f) * 0.7f;
+                        PartDefinition fa = at.addOrReplaceChild("f" + f, box(CLAW_U, CLAW_V, -0.4f, 0, -0.4f, 0.8f, 4.5f, 0.8f), PartPose.offsetAndRotation(0, LEN[SEGS - 1], 0, 0.4f, spread, spread * 0.8f));
+                        fa.addOrReplaceChild("tip", box(CLAW_U + 20, CLAW_V, -0.3f, 0, -0.3f, 0.6f, 4f, 0.6f), PartPose.offsetAndRotation(0, 4.5f, 0, 0.6f, 0, 0));
                     }
                 }
             }
         }
 
-        // the shorter limb that hangs and is never still
-        PartDefinition h0 = limb(root, "hang", 9f, 1.7f, PartPose.offset(0.5f, TOP + 1, 0.5f));
-        PartDefinition h1 = limb(h0, "h1", 8f, 1.5f, PartPose.offset(0, 9f, 0));
-        PartDefinition h2 = limb(h1, "h2", 6f, 1.2f, PartPose.offset(0, 8f, 0));
+        // the shorter, tangled limb that hangs from the middle and is never still
+        PartDefinition h0 = limb(root, "hang", 9f, 1.5f, PartPose.offset(0.5f, TOP + 1, 0.5f));
+        PartDefinition h1 = limb(h0, "h1", 8f, 1.3f, PartPose.offset(0, 9f, 0));
+        PartDefinition h2 = limb(h1, "h2", 6f, 1.1f, PartPose.offset(0, 8f, 0));
         for (int f = 0; f < 3; f++) {
-            float spread = (f - 1) * 0.55f;
+            float spread = (f - 1) * 0.6f;
             PartDefinition fa = h2.addOrReplaceChild("f" + f, box(CLAW_U, CLAW_V, -0.35f, 0, -0.35f, 0.7f, 3.5f, 0.7f), PartPose.offsetAndRotation(0, 6f, 0, 0.2f, spread, spread * 0.5f));
             fa.addOrReplaceChild("tip", box(CLAW_U + 20, CLAW_V, -0.3f, 0, -0.3f, 0.6f, 3f, 0.6f), PartPose.offsetAndRotation(0, 3.3f, 0, 0.5f, 0, 0));
         }
@@ -225,14 +229,14 @@ public class BacteriaModel extends EntityModel<BacteriaRenderState> {
             float stride = c * move * (hunting ? 0.55f : 0.38f);
             // resting zig-zag: out, in, out, in, a little out
             boolean outer = i < 2;
-            float[] z = outer ? new float[]{-0.1f, 0.3f, -0.34f, 0.28f, -0.3f} : new float[]{-0.15f, 0.6f, -0.5f, 0.45f, -0.2f};
+            float[] z = outer ? new float[]{-0.12f, 0.3f, -0.3f, 0.32f, -0.28f, 0.26f, -0.2f, 0.1f} : new float[]{0f, 0.35f, 0.05f, -0.3f, 0.2f, -0.35f, 0.2f, -0.15f};
             // crawling: the legs fold out and up like a spider's (knees high, shins drop)
-            float[] zc = outer ? new float[]{-1.1f, 0.85f, -0.3f, 0.2f, 0f} : new float[]{-0.9f, 1.0f, -0.5f, 0.3f, 0f};
+            float[] zc = outer ? new float[]{-1.1f, 0.9f, -0.4f, 0.3f, -0.2f, 0.1f, 0f, 0f} : new float[]{-0.9f, 1.0f, -0.5f, 0.3f, -0.2f, 0.1f, 0f, 0f};
             for (int k = 0; k < SEGS; k++) {
                 float zr = Mth.lerp(crawl, z[k], zc[k]);
                 seg[i][k].zRot = -sx * zr;
                 float sway = (k == 0 ? stride : stride * (k % 2 == 0 ? 0.55f : -0.6f)) - lift * (k == 1 ? 0.8f : k == 2 ? -0.3f : 0.2f) * 0.8f;
-                seg[i][k].xRot = sz * (-0.12f) + sway + (k >= 2 ? Mth.sin(t * 0.05f + i * 1.7f + k) * 0.02f : 0);
+                seg[i][k].xRot = sz * (-0.12f) + (k % 2 == 0 ? 0.1f : -0.1f) + sway + (k >= 2 ? Mth.sin(t * 0.05f + i * 1.7f + k) * 0.02f : 0);
                 seg[i][k].yRot = Mth.sin(t * 0.03f + i + k) * 0.03f;     // the braid slowly twists
             }
             for (int f = 0; f < FINGERS; f++) {
