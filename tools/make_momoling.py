@@ -90,7 +90,7 @@ face = img[fy0:fy1, fx0:fx1]
 # soft pink cheeks
 for cx in (1.7, 6.3):
     d = np.hypot(xx - cx, yy - 5.0)
-    face[..., :3] = np.where((d < 1.1)[..., None], face[..., :3] * [1.0, 0.9, 0.88], face[..., :3])
+    face[..., :3] = np.where((d < 1.3)[..., None], face[..., :3] * [1.12, 0.8, 0.8], face[..., :3])
 # a faint shadow round the eye sockets, under the eyes that stick out of them
 for cx in (2.0, 6.0):
     d = np.hypot(xx - cx, yy - 3.0)
@@ -99,7 +99,7 @@ for cx in (2.0, 6.0):
 for x in np.arange(0.9, 7.1, 1 / S):
     t = (x - 4) / 3.1
     yc = 5.75 + 0.75 * (1 - t * t)
-    th = 0.55 * (1 - 0.6 * t * t) + 0.12
+    th = 0.22 * (1 - 0.6 * t * t) + 0.1
     px = int(x * S)
     for y in np.arange(yc - th - 0.3, yc + th + 0.3, 1 / S):
         py = int(y * S)
@@ -138,10 +138,10 @@ for u in (36, 44):
     c = (x1 - x0) / 2
     d = np.hypot(ex - c, ey - c)
     eye = img[y0:y1, x0:x1]
-    eye[..., :3] = np.where((d < 5.2)[..., None], [214, 214, 208], eye[..., :3])
-    eye[..., :3] = np.where((d < 4.0)[..., None], [10, 9, 9], eye[..., :3])
-    eye[..., :3] = np.where((d < 2.2)[..., None], [6, 6, 6], eye[..., :3])
-    eye[3, 4, :3] = eye[4, 4, :3] = [255, 255, 255]          # a little shine
+    eye[..., :3] = np.where((d < 5.2)[..., None], [236, 236, 230], eye[..., :3])
+    eye[..., :3] = np.where((d < 3.7)[..., None], [8, 8, 9], eye[..., :3])
+    eye[..., :3] = np.where((d < 3.7)[..., None], [8, 8, 9], eye[..., :3])
+    eye[2:4, 3:5, :3] = [255, 255, 255]; eye[7, 8, :3] = [235, 235, 240]   # sparkles: cute
     edge = (d >= 5.2)
     eye[..., :3] = np.where(edge[..., None], [34, 24, 24], eye[..., :3])
 
@@ -208,7 +208,7 @@ for k in ("front",):                                                            
     for cx in (2.0, 6.0):                                                        # dark hollows round the eyes
         yy2, xx2 = np.mgrid[0:fy1 - fy0, 0:fx1 - fx0] / S
         d = np.hypot(xx2 - cx, (yy2 - 3.0) * 0.9)
-        t = np.clip(1.25 - d / 1.9, 0, 1)[..., None] * 0.8
+        t = np.clip(1.25 - d / 1.9, 0, 1)[..., None] * 0.42
         img[fy0:fy1, fx0:fx1, :3] *= 1 - t
 for k in ("front", "back", "left", "right"):
     bx0, by0, bx1, by1 = body[k]

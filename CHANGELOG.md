@@ -137,6 +137,7 @@ Before the README table is next edited, ask the author whether to reword that ro
 - Changed: momolings (`MomolingModel`, `tools/make_momoling.py`): same idea, more unsettling [ANSWER 14 Dec]: unequal bulging eyes, a wider-than-face wet grin with teeth, drool, long thin neck, two unlike vestigial wings, belly sag, jointed taloned toes, waxy veined wet skin.
 - Added: `LifeformLookClientTest` (photos in `screenshots/lifeform/`).
 - Changed [ANSWER 14 Dec]: momolings made to resemble the new Momo: dark eye sockets with grey-white eyes and big black pupils, layered bangs and long ragged hair strands, gaunt ribbed body, brown scaly brick-pattern legs (replaces "leave them as they are", HANDOFF §4).
+- Changed [ANSWER 14 Dec]: momoling eyes now flat in dark sockets (no popping out) and the smile is painted thin and wide like Momo's (the lip slab and drool are gone); made cuter than Momo with equal round eyes with sparkles, pink cheeks and softer sockets.
 - Changed [ANSWER 14 Dec]: the Life Form's third leg is now shorter, crooked and out to the right side, hung low on the flank and barely taking weight (the other two legs and the gait are unchanged).
 
 ## Beta 1.0.02 "Fixes", 5 Dec 2026

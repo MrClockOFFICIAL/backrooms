@@ -58,13 +58,10 @@ public class MomolingModel extends EntityModel<MomoRenderState> {
         PartDefinition head = root.addOrReplaceChild("head",
                 CubeListBuilder.create().texOffs(0, 0).addBox(-4, -8, -3.5f, 8, 8, 7), PartPose.offset(0, 7, -0.5f));
         head.addOrReplaceChild("eye_l",
-                CubeListBuilder.create().texOffs(36, 30).addBox(0.4f, -7f, -4.5f, 3, 3, 1, new CubeDeformation(0.55f)), PartPose.ZERO);
+                CubeListBuilder.create().texOffs(36, 30).addBox(0.5f, -6.5f, -3.85f, 3, 3, 0.4f), PartPose.ZERO);
         head.addOrReplaceChild("eye_r",
-                CubeListBuilder.create().texOffs(44, 30).addBox(-3.7f, -6.2f, -4.5f, 3, 3, 1, new CubeDeformation(0.1f)), PartPose.ZERO);
-        // the grin: a wide wet slab of lips, wider than the face, and a string of drool from one corner
-        head.addOrReplaceChild("mouth", CubeListBuilder.create().texOffs(0, 54).addBox(-4.5f, -3.4f, -4.3f, 9, 2, 1),
-                PartPose.rotation(0, 0, 0.04f));
-        head.addOrReplaceChild("drool", CubeListBuilder.create().texOffs(40, 48).addBox(-0.3f, 0, -0.3f, 0.6f, 4, 0.6f), PartPose.offset(2.9f, -1.6f, -4f));
+                CubeListBuilder.create().texOffs(44, 30).addBox(-3.5f, -6.5f, -3.85f, 3, 3, 0.4f), PartPose.ZERO);
+        // the smile is painted on the face, flat, like Momo's
         head.addOrReplaceChild("nose",
                 CubeListBuilder.create().texOffs(52, 30).addBox(-0.5f, -4, -4.3f, 1, 2, 1), PartPose.ZERO);
         head.addOrReplaceChild("hair_top",
