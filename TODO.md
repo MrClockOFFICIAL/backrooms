@@ -6,6 +6,16 @@ carry spoilers (🔒).
 
 ## 0. Open from the 8 Dec bundle
 
+## The Bacteria rework (14 Dec, local): what is left
+
+- [ ] **Listen to the Bacteria's sounds** (never heard): far howl, hunt howls 1-3, growl, mimic cry, knocks, scrapes, breath. Judge by ear; tune `tools/make_bacteria_sounds.py`.
+- [ ] ❓ **Model:** the author asked for "exactly like my photos"; it is close, not exact (stiff boxes, dark head). Ask whether to smooth the limbs / enlarge the head.
+- [ ] World noise sources not wired: boombox, Walkman and tape (24-32), furniture, Water Damage collapse, Lodger, Studio feedback, momolings (only the player's own sounds, howls and mimicry emit).
+- [ ] Rerun the regression suites after the rework (Level 0, Momo, Rdd, Vitals, Pool …); only the Bacteria tests, `JumpscareClientTest` ran.
+- [ ] Measure the server tick with five hunting again after the model/voice work (stage 1: 1.82 ms average); the repetition run over a long session.
+- [ ] ❓ Version number/name for this update; `mod_version=beta-1.2` still names the jar. Delete the GitHub release `Beta 1.2` and tag `beta-1.2-wip` by hand (the session got 403).
+- [ ] `dist/…beta-1.2.jar.zip` is 103.6 MB, over GitHub's 100 MiB limit (untracked 14 Dec).
+
 ## the Level 0 update (built 11 Dec, local, not pushed): what is left
 
 - [ ] **Geek Bars (built 14 Dec, local):** play them; read the 50 papers in `tools/stories_weed.py` (never read by the author). **Not built from the supplied Smoking Mod jar (asked 14 Dec, not yet decided): the placed Bong block with potions, Reefer mob, Jam music disc, Peace banner pattern, Bliss Bloom, hemp crate/burlap colours check.** Vending machine, Smoke Shop Generator and Mevius were refused for the backrooms [ANSWER 14 Dec].

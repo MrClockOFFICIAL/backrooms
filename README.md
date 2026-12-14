@@ -252,8 +252,8 @@ wall. Both are indestructible like the rest.
 then 2 wide; wide-open walls are rare. Every doorway has a white **casing**: trim that
 stands proud of the wall on both sides, running up the jambs and across the head, with
 the inside of the frame lined in white (the "Door Frame" block of each wallpaper). The
-Bacteria are 2.9 blocks tall, so a 2-high doorway is somewhere they can't follow you;
-they only ever turn up where they can walk to you.
+Bacteria are 2.9 blocks tall, but they crawl through a 2-high doorway (slowly and noisily); anything
+lower, they can't enter. They only ever turn up where they can walk to you.
 
 | | |
 |---|---|
@@ -1584,40 +1584,39 @@ To use your own recordings, replace the .ogg files (mono Ogg Vorbis) or edit `so
 
 ### The Bacteria
 
-A 3-block-tall, glossy black lumpy mass on four long tangled stilt legs with claws,
-and a fifth limb dangling from the middle. It is aggressive: once it finds you it
-screeches and runs you down. It **always chases on foot**: when vanilla pathfinding
-gives up on a long maze route, it floods the floor out from you and follows the
-shortest walkable way (only through 3-high spaces, so the 2-high crawlspaces are the
-only escape). It never teleports. It turns up now and then in Level 0 (roughly one every 14 minutes).
+There is one kind. It stands about 2.9 blocks tall: a small, lumpy, wet black head-mass with a few hollow
+growths (and no face) sitting on a wide shoulder of wire, over four very long, thin, braided limbs that kink at every
+joint and end in clawed hands, and a shorter fifth limb that dangles and is never still. One of the growths opens when it
+howls. It is glossy black with a green-brown tint, and it **eats light**: however bright the room, it is only ever lit as if by a dim lamp. **120 health, speed 0.27, 10 damage** (all in the config). It **always walks**; it never teleports.
+It turns up now and then in Level 0 only (roughly one every 14 minutes), at least 40 blocks away and out of your sight,
+and most of the time you only hear it or glimpse it.
 
-**You can lose it.** It hunts by sight. Once it's seen you, it knows where you are only while it can see you, and for about 3 seconds after you break its line of sight (it smells you); then it heads for where it last saw you and looks about. If it doesn't catch sight of you again within about 6 more seconds, or you're out of sight and more than 36 blocks off, it gives up, wanders, and soon leaves. It won't take up the chase with you again for half a minute unless you run right into it (within 10 blocks). Most kinds are a little slower than you sprinting, so run, turn corners and duck through doorways. (When it first turns up it already knows roughly where you are, for long enough to come and find you.)
+**It listens before it looks.** What it does is decided on the server by a small mind with seven states: *wandering*,
+*listening*, *investigating*, *noticing*, *hunting*, *searching* and *leaving*. It builds up suspicion from what it
+hears and half-sees, and **one footstep never starts a chase**. Noise carries as far as it is loud: walking 8 blocks,
+sprinting 16, jumping or landing 10, sneaking about nothing, doors 12, breaking blocks 16, placing 10, using things
+6 to 10, tapes, a boombox or a Walkman 24 to 32, eating 4, being hurt 12. A wall halves how far a sound goes and makes the
+place it came from vague; hard floors are louder than carpet; wading is loud. It takes longer to notice you in the dark,
+from far off, or while you crouch. Once it has really taken you in it hunts, and if you break its line of sight it
+goes to where it last knew you and **searches**, then gives up, wanders, and soon leaves.
 
-It comes in five kinds, each with **its own model, texture and voice** (stats are
-multiples of the base values in the config):
+**It behaves.** It watches from corners (silent, one eye's worth of its head round the edge), observes you from far off,
+stops for no reason, backs off and comes back, copies sounds it has heard (a knock, a cry, never quite right), leaves
+a thin **black mould** on the floor where it has been (it fades in a day or two) and returns to **nests** where players
+have died, which are ringed with mould. Spawns can come out of a nest.
 
-* **The Bacteria:** a lumpy black mass on a brim, four tangled stilt legs and a dangling limb.
-* **Skittering Bacteria:** a small knotted body slung between six hair-thin legs whose knees
-  arch high above it, with whipping feelers; scuttles in a fast tripod gait. Higher, clickier voice.
-* **Bacteria Hulk:** a huge hunched mass knuckle-walking on massive clawed forelimbs, growths
-  heaped on its back, a sagging maw hung with tendrils; slams both fists down. Deep, heavy voice.
-* **Shade Bacteria:** tall, starved and almost human, arms to the floor, a drooping head that
-  snaps sideways, a ragged veil of strands; glides. Muffled, breathy voice.
-* **Blighted Bacteria:** a bloated, breathing sac of pustules with vent tubes, staggering on five
-  uneven legs, dripping tendrils. Wet, gurgling voice.
+**Crawling.** It can go through 2-high gaps and doorways, on its knees, at about 40% of its speed and noisily, and its hitbox
+shrinks to match. It cannot get into anything lower than two blocks, so one-block vents and crawlspaces are where you are safe.
 
-| Kind | Look | Health | Speed | Damage | Special |
-|---|---|---|---|---|---|
-| The Bacteria (40%) | glossy black | 120 | 0.27 | 10 | |
-| Skittering Bacteria (22%) | rust brown, scratched | 66 | 0.36 | 6 | small, attacks almost twice as fast |
-| Bacteria Hulk (14%) | black, veined red | 228 | 0.22 | 16 | can't be knocked back, knocks you flying |
-| Shade Bacteria (14%) | ash pale | 96 | 0.30 | 9 | silent: no screech, no clicking, doesn't disturb lights |
-| Blighted Bacteria (10%) | green-black, pustules | 120 | 0.26 | 7 | Poison II and Nausea on hit |
+**Its voice** is built from a model of real voices, not an animal's: air pushed through hollow growths. Every cue has six or
+more takes, a Bacteria never uses the same one twice running, and no two Bacteria are exactly alike in pitch. It has one voice at a
+time and **never more than two howl at once**. It is quiet while stalking and silent while watching from a corner. All of its
+sounds are the *hostile creatures* volume slider, and every one has a subtitle.
 
-**Both entities spawn only in Level 0, never in the poolrooms.** Config:
-`config/backrooms-bacteria.json` (base stats and `variantWeights`). Spawn egg in the
-Spawn Eggs tab (random kind). Operators: `/bacteria spawn [common|skitterer|hulk|shade|blight]`,
-or `/summon backrooms:bacteria ~ ~ ~ {Variant:2}` (0-4 in the table's order).
+**Both entities spawn only in Level 0, never in the poolrooms.** Config: `config/backrooms-bacteria.json` (base stats, hearing
+scale, spawn distance and rate, how long it listens, notices, searches and idles, the behaviours, mimicry, mould, nests, the
+voice's pitch and loudness spread). Spawn egg in the Spawn Eggs tab. Operators: `/bacteria spawn [hunt]`,
+`/bacteria debug [on|off]` (shows each one's state, suspicion and what it believes), `/bacteria nest [clear]`.
 
 ### The others
 
@@ -1778,14 +1777,14 @@ Operators only:
 | `/backrooms loosen` | Makes the outlet you're looking at a loose one |
 | `/backrooms reset confirm` | Wipes every backrooms level clean (everyone in them is sent home first); they're rebuilt fresh as people go back in |
 | `/momo ...` | Spawn, reset or reload Momo (see her config); `debug`, `trigger rare\|small <name>`, `forget` |
-| `/bacteria spawn [common\|skitterer\|hulk\|shade\|blight]` | Spawn one of the Bacteria |
+| `/bacteria spawn [hunt]`, `debug [on\|off]`, `nest [clear]` | Spawn one of the Bacteria; show what each one is thinking; record or forget a nest |
 
 ## Config files
 
 | File | What's in it |
 |---|---|
 | `config/backrooms-momo.json` | Momo: spawning, stats, encounter progression (`/momo reload`) |
-| `config/backrooms-bacteria.json` | The Bacteria: base stats and how often each kind turns up |
+| `config/backrooms-bacteria.json` | The Bacteria: base stats, hearing, spawning, timings, behaviours, mould, nests, voice |
 | `config/backrooms_level0.json` | Level 0: the weights of each kind of space, zone sizes |
 | `config/backrooms_rdd.json` | The Reality Displacement Device: timings, power, heat, malfunctions, misfires, research time |
 | `config/backrooms_collective.json` | The Collective: sector style weights, landmark and hazard rarity, stairwells, camps, notes |
