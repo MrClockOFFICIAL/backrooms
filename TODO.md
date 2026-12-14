@@ -11,7 +11,7 @@ carry spoilers (🔒).
 - [ ] **Listen to the Bacteria's sounds** (never heard): far howl, hunt howls 1-3, growl, mimic cry, knocks, scrapes, breath. Judge by ear; tune `tools/make_bacteria_sounds.py`.
 - [ ] ❓ **Model:** the author asked for "exactly like my photos"; it is close, not exact (stiff boxes, dark head). Ask whether to smooth the limbs / enlarge the head.
 - [ ] World noise sources not wired: boombox, Walkman and tape (24-32), furniture, Water Damage collapse, Lodger, Studio feedback, momolings (only the player's own sounds, howls and mimicry emit).
-- [ ] Rerun the regression suites after the rework (Level 0, Momo, Rdd, Vitals, Pool …); only the Bacteria tests, `JumpscareClientTest` ran.
+- [ ] Rerun the rest of the regression suites after the rework (Rdd, Collective, Baylin, Nirvana …); Bacteria tests, Jumpscare, Momo, Vitals, Level0V3 and Pool were rerun and pass (Pool flaked once on a water check: `water is loose on the floor`).
 - [ ] Measure the server tick with five hunting again after the model/voice work (stage 1: 1.82 ms average); the repetition run over a long session.
 - [ ] ❓ Version number/name for this update; `mod_version=beta-1.2` still names the jar. Delete the GitHub release `Beta 1.2` and tag `beta-1.2-wip` by hand (the session got 403).
 - [ ] `dist/…beta-1.2.jar.zip` is 103.6 MB, over GitHub's 100 MiB limit (untracked 14 Dec).
