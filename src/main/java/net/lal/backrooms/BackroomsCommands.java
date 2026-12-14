@@ -255,7 +255,7 @@ public final class BackroomsCommands {
             case "creatures" -> List.of(
                     "Momo: watches from the end of hallways, stalks you, then hunts. Look at her and she freezes. Lights die around her. Ward Candles and her bell keep her off.",
                     "Momolings: Momo's little ones, in her den. Rob the den and they get angry, and she comes.",
-                    "The Bacteria (poolrooms): five kinds. The Skitterer is fast, the Hulk hits hard and can't be knocked back, the Shade hides in the dark, the Blight poisons.",
+                    "The Bacteria (Level 0): tall, black and thin-limbed. It hears far better than it sees, and it can crawl where you can.",
                     "The Animations (Motion, at night only): old rubber-hose cartoon figures, jerking along in stop-motion. They wander and giggle until one sees you; then it shrieks and comes at you fast, and hits hard. At sunrise they vanish.",
                     "The blob (muddy basement): white, pulsing like a heartbeat. Harmless, until you punch it.",
                     "The Fisher Mill Lifeform: what climbs out of the blob. Four blocks tall, three legs, nearly as fast as Momo. It crouches to follow you into low spaces.");

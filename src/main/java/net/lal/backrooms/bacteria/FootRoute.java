@@ -1,6 +1,5 @@
 package net.lal.backrooms.bacteria;
 
-import java.util.ArrayDeque;
 import java.util.Arrays;
 
 import net.lal.backrooms.momo.ai.LurkPointFinder;
@@ -11,14 +10,22 @@ import net.minecraft.world.entity.Entity;
 
 /**
  * Finds the way to its prey on foot through the maze. Vanilla pathfinding gives up on
- * long, winding routes, so this floods the floor outward from the prey (only through
- * spaces tall enough for the walker), then lets the walker follow the falling distance
- * toward them. It hands out a waypoint a short walk ahead, which vanilla navigation can
+ * long, winding routes, so this floods the floor outward from the goal (cheapest route
+ * first), then lets the walker follow the falling cost toward it. Spaces tall enough to
+ * stand in cost 1 a step; 2-high gaps it can crawl through cost {@link #CRAWL_COST}; lower
+ * is a wall. It hands out a waypoint a short walk ahead, which vanilla navigation can
  * always reach. The flood is cached and only redone when the prey moves.
  */
 final class FootRoute {
     private static final int R = 80, SIZE = R * 2 + 1, LOOKAHEAD = 10;
+    /** What a step through a 2-high gap costs against a step in the open. */
+    static final int CRAWL_COST = 3;
+    /** The tallest it stands (the flood treats anything with this much room as open), and the least it crawls through. */
+    static final int STAND = 3, CRAWL = 2;
     private final int[] dist = new int[SIZE * SIZE], ys = new int[SIZE * SIZE];
+    private final boolean[] tight = new boolean[SIZE * SIZE];
+    /** Set when a flood hit its cap (for the tests: the work is bounded). */
+    int lastFlooded;
     private int cx, cz;
     private boolean valid;
     private BlockPos preyCell;
@@ -35,9 +42,24 @@ final class FootRoute {
         return next(level, walker, prey, height, LOOKAHEAD);
     }
 
+    /** As {@link #next(ServerLevel, Entity, Entity, int)}, to any spot. */
+    BlockPos nextTo(ServerLevel level, Entity walker, BlockPos goal, int height, int lookahead) {
+        return nextImpl(level, walker, goal, height, lookahead);
+    }
+
+    /** Whether the cell at {@code pos} is one it must crawl through (valid after a flood that covered it). */
+    boolean tightAt(BlockPos pos) {
+        int i = index(pos.getX(), pos.getZ());
+        return i >= 0 && dist[i] >= 0 && tight[i];
+    }
+
     /** As {@link #next(ServerLevel, Entity, Entity, int)}, looking only {@code lookahead} steps ahead. */
     BlockPos next(ServerLevel level, Entity walker, Entity prey, int height, int lookahead) {
-        BlockPos p = LurkPointFinder.settle(level, prey.getBlockX(), prey.getBlockY(), prey.getBlockZ());
+        return nextImpl(level, walker, BlockPos.containing(prey.position()), height, lookahead);
+    }
+
+    private BlockPos nextImpl(ServerLevel level, Entity walker, BlockPos goal, int height, int lookahead) {
+        BlockPos p = LurkPointFinder.settle(level, goal.getX(), goal.getY(), goal.getZ());
         if (p == null) return null;
         long now = level.getGameTime();
         if (!valid || preyCell == null || preyCell.distManhattan(p) > 3 || now - builtAt > 100) flood(level, p, height, walker.blockPosition());
@@ -78,7 +100,7 @@ final class FootRoute {
      * A random spot {@code minSteps}-{@code maxSteps} steps' walk from the prey, with room
      * for something {@code height} tall, that the prey can't see. Null if there is none.
      */
-    static BlockPos hiddenWalkable(ServerLevel level, net.minecraft.server.level.ServerPlayer prey, int minSteps, int maxSteps, int height,
+    static BlockPos hiddenWalkable(ServerLevel level, net.minecraft.server.level.ServerPlayer prey, int minSteps, int maxSteps, int height, double minStraight,
                                    net.minecraft.util.RandomSource r) {
         BlockPos p = LurkPointFinder.settle(level, prey.getBlockX(), prey.getBlockY(), prey.getBlockZ());
         if (p == null) return null;
@@ -89,8 +111,9 @@ final class FootRoute {
         for (int i = 0; i < SIZE; i++)
             for (int k = 0; k < SIZE; k++) {
                 int d = f.dist[i * SIZE + k];
-                if (d < minSteps || d > maxSteps) continue;
+                if (d < minSteps || d > maxSteps || f.tight[i * SIZE + k]) continue;
                 BlockPos c = new BlockPos(f.cx + i - R, f.ys[i * SIZE + k], f.cz + k - R);
+                if (Math.sqrt(c.distSqr(prey.blockPosition())) < minStraight) continue;           // as the crow flies, too
                 if (net.lal.backrooms.momo.ai.PlayerObservation.couldSee(prey, net.minecraft.world.phys.Vec3.atBottomCenterOf(c).add(0, 2.5, 0), 64)) continue;
                 if (r.nextInt(++seen) == 0) pick = c;         // reservoir sampling: uniform over the candidates
             }
@@ -113,27 +136,39 @@ final class FootRoute {
         int s = index(from.getX(), from.getZ());
         if (s < 0) return;
         dist[s] = 0;
+        tight[s] = false;
         ys[s] = from.getY();
-        ArrayDeque<int[]> q = new ArrayDeque<>();
-        q.add(new int[]{from.getX(), from.getZ()});
-        while (!q.isEmpty()) {
+        // cheapest-first flood (Dijkstra on a small grid); the open floor costs 1 a step, a 2-high gap CRAWL_COST
+        java.util.PriorityQueue<int[]> q = new java.util.PriorityQueue<>((u, v) -> Integer.compare(u[0], v[0]));
+        q.add(new int[]{0, from.getX(), from.getZ()});
+        int budget = SIZE * SIZE;
+        while (!q.isEmpty() && budget-- > 0) {
             int[] c = q.poll();
-            int ci = index(c[0], c[1]), y = ys[ci];
+            int ci = index(c[1], c[2]);
+            if (c[0] > dist[ci]) continue;
+            int y = ys[ci];
             for (Direction dir : Direction.Plane.HORIZONTAL) {
-                int nx = c[0] + dir.getStepX(), nz = c[1] + dir.getStepZ(), ni = index(nx, nz);
-                if (ni < 0 || dist[ni] >= 0) continue;
+                int nx = c[1] + dir.getStepX(), nz = c[2] + dir.getStepZ(), ni = index(nx, nz);
+                if (ni < 0) continue;
                 BlockPos next = LurkPointFinder.settle(level, nx, y, nz);
-                if (next == null || Math.abs(next.getY() - y) > 1 || !headroom(level, next, height)) continue;
-                dist[ni] = dist[ci] + 1;
+                if (next == null || Math.abs(next.getY() - y) > 1) continue;
+                int room = room(level, next, height);
+                if (room < CRAWL) continue;
+                int cost = c[0] + (room >= height ? 1 : CRAWL_COST);
+                if (dist[ni] >= 0 && dist[ni] <= cost) continue;
+                dist[ni] = cost;
                 ys[ni] = next.getY();
-                q.add(new int[]{nx, nz});
+                tight[ni] = room < height;
+                q.add(new int[]{cost, nx, nz});
             }
         }
+        lastFlooded = SIZE * SIZE - budget;
     }
 
-    private static boolean headroom(ServerLevel level, BlockPos feet, int height) {
-        for (int dy = 0; dy < height; dy++)
-            if (!level.getBlockState(feet.above(dy)).getCollisionShape(level, feet.above(dy)).isEmpty()) return false;
-        return true;
+    /** How much clear height there is above the floor cell (up to {@code height}). */
+    private static int room(ServerLevel level, BlockPos feet, int height) {
+        int n = 0;
+        while (n < height && level.getBlockState(feet.above(n)).getCollisionShape(level, feet.above(n)).isEmpty()) n++;
+        return n;
     }
 }

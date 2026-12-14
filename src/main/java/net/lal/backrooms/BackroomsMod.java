@@ -515,6 +515,8 @@ public final class BackroomsMod implements ModInitializer {
         BacteriaSounds.init();
         BacteriaEntities.init();
         ServerTickEvents.END_LEVEL_TICK.register(BacteriaSpawner::tick);
+        net.lal.backrooms.bacteria.BacteriaNoise.init();
+        ServerTickEvents.END_LEVEL_TICK.register(net.lal.backrooms.bacteria.BacteriaDebug::tick);
         // sanity, and what restores it
         net.lal.backrooms.sanity.Sanity.init();
         net.lal.backrooms.potholes.ObeliskItems.init();
@@ -597,6 +599,8 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.lights.Lights.clear();
             net.lal.backrooms.potholes.DustStorm.clear();
             BacteriaSpawner.clear();
+            net.lal.backrooms.bacteria.BacteriaNoise.clear();
+            net.lal.backrooms.bacteria.BacteriaVoice.clear();
             net.lal.backrooms.cassette.Broadcasts.clear();
             net.lal.backrooms.cassette.TapeNet.clear();
             net.lal.backrooms.momo.mind.Director.clear();

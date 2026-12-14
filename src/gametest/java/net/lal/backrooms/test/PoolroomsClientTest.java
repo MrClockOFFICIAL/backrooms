@@ -17,7 +17,6 @@ import net.lal.backrooms.bacteria.BacteriaConfig;
 import net.lal.backrooms.bacteria.BacteriaEntities;
 import net.lal.backrooms.bacteria.BacteriaEntity;
 import net.lal.backrooms.bacteria.BacteriaSpawner;
-import net.lal.backrooms.bacteria.BacteriaVariant;
 import net.lal.backrooms.momo.config.MomoConfig;
 import net.lal.backrooms.momo.spawn.MomoSpawner;
 import net.minecraft.core.BlockPos;
@@ -314,16 +313,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             look(ctx, server, cx, floor + 1, cz, still.position().add(0, 1.8, 0));
             ctx.waitTicks(10);
             snap(ctx, sp, "bacteria_portrait");
-            for (BacteriaVariant v : BacteriaVariant.values()) {
-                if (v == BacteriaVariant.COMMON) continue;
-                server.runOnServer(s -> still.setVariant(v));
-                ctx.waitTicks(4);
-                float maxHp = server.computeOnServer(s -> still.getMaxHealth());
-                check(Math.abs(maxHp - BacteriaConfig.get().maxHealth * v.health) < 0.01, v + " has wrong health " + maxHp);
-                check(still.getBbHeight() < 3f, v + " is too tall for doorways: " + still.getBbHeight());
-                snap(ctx, sp, "bacteria_portrait_" + v.id);
-            }
-            server.runOnServer(s -> still.setVariant(BacteriaVariant.COMMON));
+            check(Math.abs(server.computeOnServer(s -> still.getMaxHealth()) - BacteriaConfig.get().maxHealth) < 0.01, "wrong health");
             double ax = bx + 0.5 + dx * 4, az = bz + 0.5 + dz * 4;
             look(ctx, server, ax, floor + 1, az, still.position().add(0, 1.6, 0));
             ctx.waitTicks(5);
@@ -344,13 +334,11 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 tp(ctx, server, px + 0.5, py + 1, pz + 13.5, 180, 0);
                 ctx.waitTicks(40);
                 java.util.List<BacteriaEntity> lineup = new java.util.ArrayList<>();
-                BacteriaVariant[] all = BacteriaVariant.values();
-                for (int i = 0; i < all.length; i++) {
+                for (int i = 0; i < 1; i++) {
                     final int k = i;
                     lineup.add(server.computeOnServer(s -> {
                         BacteriaEntity e = BacteriaEntities.BACTERIA.create(lvl(s), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-                        e.setVariant(all[k]);
-                        e.snapTo(px + 0.5 + (k - 2) * 4.5, py + 1, pz + 0.5, 0, 0);   // yaw 0 faces +z, the camera
+                        e.snapTo(px + 0.5, py + 1, pz + 0.5, 0, 0);   // yaw 0 faces +z, the camera
                         e.setYHeadRot(0);
                         e.setYBodyRot(0);
                         e.setNoAi(true);
@@ -361,12 +349,12 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 look(ctx, server, px + 0.5, py + 1, pz + 13.5, new Vec3(px + 0.5, py + 1.6, pz + 0.5));
                 ctx.waitTicks(20);
                 snap(ctx, sp, "bacteria_lineup");
-                for (int i = 0; i < all.length; i++) {
+                for (int i = 0; i < lineup.size(); i++) {
                     BacteriaEntity e = lineup.get(i);
                     Vec3 c = e.position();
                     look(ctx, server, c.x + 2.2, py + 1, c.z + 4.2, c.add(0, 1.5, 0));
                     ctx.waitTicks(6);
-                    snap(ctx, sp, "bacteria_model_" + all[i].id);
+                    snap(ctx, sp, "bacteria_model");
                 }
                 server.runOnServer(s -> lineup.forEach(BacteriaEntity::discard));
                 tp(ctx, server, back.x, back.y, back.z, 0, 0);
@@ -376,11 +364,10 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             }
 
             // every kind must run the player down on foot: no teleporting, only walking
-            for (BacteriaVariant v : BacteriaVariant.values()) {
+            {
                 server.runOnServer(s -> { player(s).setHealth(20); player(s).removeAllEffects(); });
-                BacteriaEntity b = server.computeOnServer(s -> BacteriaSpawner.spawnFor(lvl(s), player(s), v));
-                check(b != null, "The Bacteria (" + v + ") found no place to spawn");
-                check(b.variant() == v, "spawned the wrong kind");
+                BacteriaEntity b = server.computeOnServer(s -> BacteriaSpawner.spawnFor(lvl(s), player(s), true));
+                check(b != null, "The Bacteria (" + "hunt" + ") found no place to spawn");
                 double d0 = server.computeOnServer(s -> b.distanceTo(player(s)));
                 int ticks = 0;
                 double closest = d0, maxStep = 0;
@@ -395,10 +382,10 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 }
                 float hp = server.computeOnServer(s -> player(s).getHealth());
                 System.out.printf(Locale.ROOT, "[pool-test] The Bacteria (%s): spawned %.1f blocks away out of sight, walked to and hit the player after %d ticks"
-                        + " (health 20 -> %.1f, closest %.1f, largest move in one tick %.2f)%n", v.id, d0, ticks, hp, closest, maxStep);
-                check(maxStep < 1.5, v + " jumped " + maxStep + " blocks in one tick (teleported?)");
+                        + " (health 20 -> %.1f, closest %.1f, largest move in one tick %.2f)%n", "hunt", d0, ticks, hp, closest, maxStep);
+                check(maxStep < 1.5, "it jumped " + maxStep + " blocks in one tick (teleported?)");
                 if (hp >= 20f) server.runOnServer(s -> {
-                    System.out.println("[pool-test] stuck " + v + " at " + b.position() + ", player at " + player(s).position()
+                    System.out.println("[pool-test] stuck at " + b.position() + ", player at " + player(s).position()
                             + ", target " + b.getTarget() + ", path " + b.getNavigation().getPath() + ", box " + b.getBoundingBox());
                     BlockPos bp = b.blockPosition();
                     for (int qy = 0; qy <= 3; qy++) {                       // what's around it, row by row
@@ -413,7 +400,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                         System.out.println(sb);
                     }
                 });
-                check(hp < 20f, "The Bacteria (" + v + ") never reached the player");
+                check(hp < 20f, "The Bacteria (" + "hunt" + ") never reached the player");
                 server.runOnServer(s -> b.discard());
             }
 
@@ -425,7 +412,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 int seen = 0;
                 for (int attempt = 0; attempt < 3 && seen == 0; attempt++) {         // (some spawn spots never get a line of sight)
                     if (b != null) { BacteriaEntity old = b; server.runOnServer(s -> old.discard()); }
-                    BacteriaEntity nb = server.computeOnServer(s -> BacteriaSpawner.spawnFor(lvl(s), player(s), BacteriaVariant.COMMON));
+                    BacteriaEntity nb = server.computeOnServer(s -> BacteriaSpawner.spawnFor(lvl(s), player(s), true));
                     check(nb != null, "The Bacteria found no place to spawn for the escape");
                     b = nb;
                     for (int t = 1; t < 1200 && seen == 0; t++) {
