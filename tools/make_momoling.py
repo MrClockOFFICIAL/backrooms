@@ -16,10 +16,10 @@ W = H = 64 * S
 rng = np.random.default_rng(77)
 img = np.zeros((H, W, 4), np.float64)
 
-SKIN = np.array([222, 205, 178])
-BODY = np.array([216, 198, 168])
+SKIN = np.array([214, 206, 192])
+BODY = np.array([204, 190, 166])
 HAIR = np.array([20, 18, 18])
-SCALE_A, SCALE_B = np.array([150, 128, 104]), np.array([110, 102, 96])
+SCALE_A, SCALE_B = np.array([132, 124, 112]), np.array([86, 88, 90])
 TALON = np.array([60, 52, 46])
 
 
@@ -148,6 +148,68 @@ for u in (0, 8, 16):
     checker(faces(u, 48, 1, 1, 3), cell=1.0)
 checker(faces(24, 48, 1, 1, 2), cell=1.0)
 box(32, 48, 1, 1, 1, TALON)
+
+# ---- the grin slab (0,54 9x2x1): wet red lips, a dark mouth, a row of tiny teeth
+m = box(0, 54, 9, 2, 1, np.array([150, 40, 44]), grain=0.05)
+x0, y0, x1, y1 = m["front"]
+img[y0 + S // 2:y1 - S // 2, x0 + S // 2:x1 - S // 2, :3] = (38, 8, 12)
+for x in range(x0 + S, x1 - S, S // 2):                                         # teeth: small, even, wrong
+    img[y0 + S // 2:y0 + S // 2 + 3, x:x + 2, :3] = (226, 220, 200)
+    img[y1 - S // 2 - 3:y1 - S // 2, x + 1:x + 3, :3] = (214, 208, 188)
+# ---- wings (22,54 1x6x3): bare pimpled skin with a few stubs of dark feather
+w = box(22, 54, 1, 6, 3, BODY * 0.85)
+for r in w.values():
+    wx0, wy0, wx1, wy1 = r
+    for _ in range(max(1, (wx1 - wx0) * (wy1 - wy0) // 40)):
+        img[rng.integers(wy0, max(wy0 + 1, wy1)), rng.integers(wx0, max(wx0 + 1, wx1)), :3] = (46, 40, 40)
+# ---- drool (40,48 1x4x1): a pale glistening string
+box(40, 48, 1, 4, 1, np.array([226, 232, 230]), grain=0.02)
+
+
+def wetten(x0, y0, x1, y1, n=30):
+    """Wet it: dark pooled creases, thin bluish veins, and glossy streaks running down."""
+    for _ in range(n):
+        x = int(rng.integers(x0, x1))
+        ya = int(rng.integers(y0, y1))
+        for i in range(int(rng.integers(3, 14))):
+            if ya + i >= y1:
+                break
+            a = 0.5 * (1 - i / 14)
+            img[ya + i, x, :3] = img[ya + i, x, :3] * (1 - a) + np.array([246, 248, 250]) * a
+    sh = np.linspace(1.0, 0.82, y1 - y0)[:, None, None]
+    img[y0:y1, x0:x1, :3] *= sh
+
+
+def veins(x0, y0, x1, y1, n=9):
+    for _ in range(n):
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        ang = rng.uniform(0, 6.28)
+        for _ in range(int(rng.integers(6, 22))):
+            ang += rng.normal(0, 0.5)
+            x = min(max(x + np.cos(ang), x0), x1 - 1)
+            y = min(max(y + np.sin(ang), y0), y1 - 1)
+            img[int(y), int(x), :3] = img[int(y), int(x), :3] * 0.6 + np.array([96, 108, 128]) * 0.4
+
+
+for k in ("front",):                                                            # the face: waxy, veined, dark under the eyes, wet
+    fx0, fy0, fx1, fy1 = head[k]
+    veins(fx0, fy0, fx1, fy1, 14)
+    wetten(fx0, fy0, fx1, fy1, 40)
+    sy = (fy1 - fy0)
+    for cx in (2.0, 6.0):                                                        # dark hollows round the eyes
+        yy2, xx2 = np.mgrid[0:fy1 - fy0, 0:fx1 - fx0] / S
+        d = np.hypot(xx2 - cx, (yy2 - 3.0) * 0.9)
+        t = np.clip(1 - d / 2.2, 0, 1)[..., None] * 0.35
+        img[fy0:fy1, fx0:fx1, :3] *= 1 - t
+for k in ("front", "back", "left", "right"):
+    bx0, by0, bx1, by1 = body[k]
+    veins(bx0, by0, bx1, by1, 6)
+    wetten(bx0, by0, bx1, by1, 24)
+for u in (36, 44):
+    pass
+for rr in (faces(36, 34, 2, 7, 2), faces(44, 34, 2, 7, 2)):                     # the legs: slick with it
+    for r in rr.values():
+        wetten(*r, n=8)
 
 Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGBA").save(
     "src/main/resources/assets/backrooms/textures/entity/momoling.png")

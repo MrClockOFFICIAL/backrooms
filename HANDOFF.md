@@ -949,3 +949,7 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 
 * **Version number and name of the Bacteria update, and of the Level 0 update's jar** (`mod_version=beta-1.2` still names the jar; the author asked for mentions of 1.2 to go) [asked 14 Dec; open].
 * **Does the author want the Bacteria's limbs smoother (more segments) and the head bigger and lighter?** [asked 14 Dec; open].
+
+## Addendum 14 Dec: Life Form / momoling overhaul
+- [ANSWER 14 Dec] Life Form wetness is texture-only (no special render layer). Momolings: "same idea, more unsettling". Both rebuilt in one batch. Implemented, looked at in screenshots only; the render layer is opaque so translucency is painted, not real. [DEFAULT] choices: asymmetric shoulders/arms, hand/foot designs, wing stubs and drool on momolings.
+- Tests run: LifeformLookClientTest (photos), DenClientTest, JumpscareClientTest passed.

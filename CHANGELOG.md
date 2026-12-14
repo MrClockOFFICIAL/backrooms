@@ -132,6 +132,11 @@ Before the README table is next edited, ask the author whether to reword that ro
 - Clock men are now mortal. Police cells register "cell" points (new towns only).
 - Not yet: locker confiscation on death by soldier, the 75/20/5 break-in reactions, Momo/Oosna reactions, panic visuals.
 
+### Life Form and momoling visual overhaul (unreleased)
+- Changed: the Life Form (`SlimeWalkerModel`, `tools/make_blob.py`): same part names, pivots, hitbox and animation; added organic overlapping swellings (waist, chest, uneven shoulders, back ridge, neck, cranium, jaw, bicep/elbow/wrist, thigh/knee/calf), chest folds, a thick leaning neck, a left arm longer than the right, five- and six-fingered hands with bending fingers (the two unlike), splayed four-toed feet; new pale grey/off-white skin texture with dark discolouration, cracks, creases, per-part shades, darker wet skin at joints, and a mucus coat painted as texture only (no render layer) [ANSWER 14 Dec: texture-only wetness].
+- Changed: momolings (`MomolingModel`, `tools/make_momoling.py`): same idea, more unsettling [ANSWER 14 Dec]: unequal bulging eyes, a wider-than-face wet grin with teeth, drool, long thin neck, two unlike vestigial wings, belly sag, jointed taloned toes, waxy veined wet skin.
+- Added: `LifeformLookClientTest` (photos in `screenshots/lifeform/`).
+
 ## Beta 1.0.02 "Fixes", 5 Dec 2026
 
 Fixes to the Momo update: Too Hood plays, the research computer and the RDD are easier to use and say what they're waiting for, the Collective's mines and void are patched, and her paintings turn up more often.
