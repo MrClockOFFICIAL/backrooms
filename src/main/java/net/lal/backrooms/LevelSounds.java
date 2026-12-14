@@ -18,7 +18,7 @@ public final class LevelSounds {
 
     /** The Lattice (tools/make_lattice.py): a slow hollow wind everywhere, and the black block's low hum. */
     public static final SoundEvent LATTICE_WIND = register("ambient.backrooms.lattice.wind"), LATTICE_HUM = register("ambient.backrooms.lattice.hum");
-    /** Beta 1.2 (tools/make_beta12_sounds.py; none of it has been heard by ear): the Abandoned Studio, Water Damage, the Red Street, the Exit's wind and the ceilings. */
+    /** the Level 0 update (tools/make_beta12_sounds.py; none of it has been heard by ear): the Abandoned Studio, Water Damage, the Red Street, the Exit's wind and the ceilings. */
     public static final SoundEvent STUDIO_LOOP = register("ambient.backrooms.studio"), STREET_LOOP = register("ambient.backrooms.street"),
             STUDIO_KICK = register("ambient.backrooms.studio.kick"), STUDIO_TONE = register("ambient.backrooms.studio.tone"),
             STUDIO_CLICK = register("ambient.backrooms.studio.click"), STUDIO_SONG = register("ambient.backrooms.studio.song"),

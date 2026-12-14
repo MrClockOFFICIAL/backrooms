@@ -149,9 +149,9 @@ public final class BackroomsGenerator {
         public final int[][] light = new int[SIZE][SIZE];    // 0 none, 1 light, 2 flickering
         /** The bottomless hole (its 2 x 2 corner), if this section's pit grid has one: it drops you into the Abandoned Studio. */
         public int[] deepPit;
-        /** Beta 1.2: the rare staircase down to the Abandoned Studio: {x, z of its top step, direction ordinal}, or null. */
+        /** the Level 0 update: the rare staircase down to the Abandoned Studio: {x, z of its top step, direction ordinal}, or null. */
         public int[] studioStair;
-        /** Beta 1.2: shelves cut into the crawlspace tunnel's sides. */
+        /** the Level 0 update: shelves cut into the crawlspace tunnel's sides. */
         public int ledges;
         public final boolean[][] pit = new boolean[SIZE][SIZE];   // a pitfall: no floor, a long drop
         public final int[][] paper = new int[SIZE][SIZE];    // index into BackroomsMod.WALLPAPERS, per column
@@ -173,7 +173,7 @@ public final class BackroomsGenerator {
         /** Which of the section's floors this is (0 the bottom), and whether it was built by the new generator. */
         public int floorIndex;
         public boolean v2;
-        /** Built by the Beta 1.2 generator (one main floor, split levels). Also sets v2, which the shared placing code keys on. */
+        /** Built by the the Level 0 update generator (one main floor, split levels). Also sets v2, which the shared placing code keys on. */
         public boolean v3;
         /** Abandoned laboratories on this floor. */
         public int labs;
@@ -324,7 +324,7 @@ public final class BackroomsGenerator {
     public static final java.util.Map<String, Layout> builtFloors = java.util.Collections.synchronizedMap(new java.util.HashMap<>());
     public static volatile boolean recordFloors;
 
-    /** Test hook: build new sections as the Beta 1.0 twelve-floor tower (V2) instead of the Beta 1.2 layout (V3). */
+    /** Test hook: build new sections as the Beta 1.0 twelve-floor tower (V2) instead of the the Level 0 update layout (V3). */
     public static volatile boolean v2Only;
 
     /** Test hook: plan sections the old (alpha) way. */
@@ -421,7 +421,7 @@ public final class BackroomsGenerator {
         lastPlaceMs = (System.nanoTime() - t0) / 1_000_000;
         BackroomsMod.LOGGER.debug("[l0-timing] floor {} of {},{}: placed in {} ms", k, tx, tz, lastPlaceMs);
         tiles.addFloor(tx, tz, y0);
-        // Beta 1.2: now and then a whole upper floor, up a staircase (not where the crawlspace's tunnel already runs above the ceilings)
+        // the Level 0 update: now and then a whole upper floor, up a staircase (not where the crawlspace's tunnel already runs above the ceilings)
         if (L.v3 && k == 0 && L.crawl.isEmpty() && (forceStairs || (!noStairs && random.nextFloat() < V3_UPPER_CHANCE))) addFloor(level, L, random, tiles, false);
         if (recordFloors) builtFloors.put(tx + "," + tz + "@" + y0, L);
         // a tall space through this floor is built all the way up at once, so you never look up (or down) into nothing
@@ -858,7 +858,7 @@ public final class BackroomsGenerator {
     public static final int CRAWL_Y = 17;
 
     /**
-     * Beta 1.2 crawlspace (V3 only, [DEFAULT] about 1 section in 3): ladders against walls rising through a hole in the ceiling to a dark
+     * the Level 0 update crawlspace (V3 only, [DEFAULT] about 1 section in 3): ladders against walls rising through a hole in the ceiling to a dark
      * two-high tunnel of planks above the ceilings, which joins the section's hatches (the ladders climb both ways). Not built yet: loose
      * tiles to look and drop through, muffled sound, ceiling clutter, the Showroom or upper-floor exits, and keeping Momo out.
      */
@@ -1027,7 +1027,7 @@ public final class BackroomsGenerator {
         };
     }
 
-    /** The Exit (Beta 1.2): a real one in about 1 section in 300, a fake in about 1 in 30; the same wall search as the odd door, but the door is set into the wall. */
+    /** The Exit (the Level 0 update): a real one in about 1 section in 300, a fake in about 1 in 30; the same wall search as the odd door, but the door is set into the wall. */
     private static void placeExit(ServerLevel level, Layout L, int flags) {
         net.lal.backrooms.level0.L0Config cfg = net.lal.backrooms.level0.L0Config.get();
         java.util.Random r = new java.util.Random(level.getSeed() ^ (L.origin.asLong() * 0x9E3779B97F4A7C15L));

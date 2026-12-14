@@ -75,7 +75,7 @@ public final class Level0Dimension {
     public static BlockPos openSpot(ServerLevel L0, int tx, int tz, int k, RandomSource r) {
         BackroomsTiles tiles = BackroomsTiles.get(L0);
         Integer floor = tiles.floorY(tx, tz);
-        if (floor != null && tiles.isV3(tx, tz)) {                              // Beta 1.2: one main floor; where you arrive no longer depends on height
+        if (floor != null && tiles.isV3(tx, tz)) {                              // the Level 0 update: one main floor; where you arrive no longer depends on height
             if (!tiles.hasFloor(tx, tz, floor)) BackroomsGenerator.generateFloor(L0, tx, tz, 0, floor, null, r);
         } else if (floor != null && tiles.isV2(tx, tz)) {
             floor += k * net.lal.backrooms.level0.L0Config.PITCH;
@@ -126,7 +126,7 @@ public final class Level0Dimension {
             Integer f = tiles.floorY(tx, tz);
             if (f == null) continue;
             int lx = p.getBlockX() - tx * BackroomsGenerator.TILE, lz = p.getBlockZ() - tz * BackroomsGenerator.TILE;
-            if (tiles.isV3(tx, tz)) {                                           // Beta 1.2: the main floor, and the next section on it
+            if (tiles.isV3(tx, tz)) {                                           // the Level 0 update: the main floor, and the next section on it
                 if (p.getY() < f - 2 || p.getY() > f + 30) continue;
                 if (!tiles.hasFloor(tx, tz, f)) {
                     if (!chunksReady(L0, tx, tz)) return;

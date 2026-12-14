@@ -342,7 +342,7 @@ public final class L0Modules {
         }
     }
 
-    // ------------------------------------------------------------------ Beta 1.2 unique areas (V3 only; each is a variant of an unusual zone)
+    // ------------------------------------------------------------------ the Level 0 update unique areas (V3 only; each is a variant of an unusual zone)
 
     private static void home(Ctx c, Zone z, int x, int q, int idx, net.minecraft.core.Direction f) {
         if (c.mine(z, x, q) && c.L.airTop[x][q] >= 3 && !c.L.pit[x][q]) c.L.extras.add(new int[]{x, 1, q, net.lal.backrooms.BackroomsGenerator.K_HOME, f.ordinal(), idx, 0});
@@ -688,7 +688,7 @@ public final class L0Modules {
 
     }
 
-    /** Beta 1.2 pit grid: an even grid of square holes (2 x 2) in an open hall, every 6 blocks, dropping to what's below. */
+    /** the Level 0 update pit grid: an even grid of square holes (2 x 2) in an open hall, every 6 blocks, dropping to what's below. */
     private static void pitGrid(Ctx c, Zone z) {
         z.variant = "pit_grid";
         open(c, z);
@@ -712,7 +712,7 @@ public final class L0Modules {
     /** Test hook: every pit grid has one. */
     public static volatile boolean deepPitForce;
 
-    /** Beta 1.2 long hall: a dead straight corridor 3 wide down the zone's long side (as long as the zone allows: [DEFAULT] up to its length, not the 180 the brief asks), tubes hanging crooked, more crooked further in. */
+    /** the Level 0 update long hall: a dead straight corridor 3 wide down the zone's long side (as long as the zone allows: [DEFAULT] up to its length, not the 180 the brief asks), tubes hanging crooked, more crooked further in. */
     private static void longHall(Ctx c, Zone z) {
         z.variant = "long_hall";
         int h = c.h(z, 4);

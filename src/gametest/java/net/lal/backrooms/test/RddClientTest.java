@@ -205,7 +205,7 @@ public class RddClientTest implements FabricClientGameTest {
             check(p1.toDim().equals("backrooms:level0"), "the rift doesn't lead to Level 0");
             int ex = Math.floorDiv(o1.getX() + 4, 12), ez = Math.floorDiv(o1.getZ(), 12);
             check(Math.abs(p1.to().getX() - ex) <= 60 && Math.abs(p1.to().getZ() - ez) <= 60, "the far end " + p1.to() + " isn't near " + ex + ", " + ez);
-            // (Beta 1.2's V3 sections have one main floor, so the far end is on it whatever the machine's height; the old twelve-floor sections still match the height)
+            // (the Level 0 update's V3 sections have one main floor, so the far end is on it whatever the machine's height; the old twelve-floor sections still match the height)
             boolean v3 = server.computeOnServer(s -> net.lal.backrooms.BackroomsTiles.get(Level0Dimension.level(s)).isV3(Math.floorDiv(ex, 200), Math.floorDiv(ez, 200)));
             int floorK = v3 ? 0 : Level0Dimension.arrivalFloor(o1.getY());
             int base = server.computeOnServer(s -> net.lal.backrooms.BackroomsTiles.get(Level0Dimension.level(s)).floorY(Math.floorDiv(ex, 200), Math.floorDiv(ez, 200)));

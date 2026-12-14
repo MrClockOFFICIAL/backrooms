@@ -9,7 +9,7 @@ the README's version table calls the Collective only "a secret level" (the Beta 
 outright** (about six times), and so does this copy of it; that conflicts with the rule and is listed in `HANDOFF.md` §12 (Appendix B) and §14.
 Before the README table is next edited, ask the author whether to reword that row.
 
-**Beta 1.2 "The Level 0 Update" (11 Dec 2026; built locally in stages, NOT pushed; the name is a [DEFAULT] placeholder: the author picks it at README time, three suggestions were due first).**
+**the Level 0 update "The Level 0 Update" (11 Dec 2026; built locally in stages, NOT pushed; the name is a [DEFAULT] placeholder: the author picks it at README time, three suggestions were due first).**
 
 > **14 Dec, tolerance bar [ANSWER 14 Dec: "Yeah add a tolerance bar"]:** `nirvana/Tolerance.java` (saved, synced 0-100%) and `client/ToleranceHud.java`: a TOLERANCE bar with an up/down arrow, shown only while weed, a joint, a pipe, the bong or a brownie is in the hotbar. **[DEFAULT mechanic, author gave none after the High was removed]:** each hit adds 7% (pipe 1.5x, bong 2.2x), it wears off at 5% a minute, and each hit's Peace is shortened by half the tolerance you had (a joint's 9 s: 100% less 50% at full). `ToleranceClientTest` and `NirvanaClientTest` pass.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A metal ladder for Level 0's crawlspaces (Beta 1.2): 3D modelled, galvanised steel. Two round-looking rails (an
+"""A metal ladder for Level 0's crawlspaces (the Level 0 update): 3D modelled, galvanised steel. Two round-looking rails (an
 octagonal section made of a straight and a turned box), four round rungs per block, a quarter of a block apart, and flat standoff brackets that bolt the rails to the wall. Facing north: the wall is behind it (south side).
 
     PYTHONPATH=tools python3 tools/make_level0_ladder.py

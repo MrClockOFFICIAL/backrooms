@@ -286,7 +286,7 @@ pa = S.cell("plaster_arch", plaster_arch)
 pk = S.cell("planks", planks_tex)
 spoke = S.cell("spoke", spoke)
 
-# --- Beta 1.2 stage 3: eight more pieces (a waiting room's chairs and water cooler, a radiator, a bentwood chair, an octagonal table,
+# --- the Level 0 update stage 3: eight more pieces (a waiting room's chairs and water cooler, a radiator, a bentwood chair, an octagonal table,
 # a cabinet-desk, a wardrobe, a wall TV). New swatches go after the old ones so the old models keep their places on the sheet.
 def static_tv(f, rng, p):
     a = fill((120, 120, 124), p)

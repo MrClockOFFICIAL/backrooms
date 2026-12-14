@@ -1,4 +1,4 @@
-# Papers for the weed update (Beta 1.2): fifty found loose in the backrooms. (series or None, place, title, pages). Pages split at "---".
+# Papers for the weed update (the Level 0 update): fifty found loose in the backrooms. (series or None, place, title, pages). Pages split at "---".
 # Mostly Level 0. Four name Baylin (all Level 0); eight mention weed (one says it steadies the mind, one doubts it). No secrets in them.
 # [DEFAULT] Written by Claude on the author's brief (13 Dec: "about 50 papers, 4 mention Baylin, 8 mention weed"); not yet read by the author.
 WEED = [

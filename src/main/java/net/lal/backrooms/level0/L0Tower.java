@@ -78,7 +78,7 @@ public final class L0Tower {
         return CACHE.computeIfAbsent(seed + ":" + tx + ":" + tz, k -> new L0Tower(seed, tx, tz));
     }
 
-    /** V3 sections (Beta 1.2) have no tower: no tall spaces and no stacked stairwells. */
+    /** V3 sections (the Level 0 update) have no tower: no tall spaces and no stacked stairwells. */
     public static L0Tower none(long seed, int tx, int tz) {
         return new L0Tower(seed, tx, tz, true);
     }

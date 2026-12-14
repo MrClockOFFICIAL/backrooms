@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Level 0.11 "Water Damage" (Beta 1.2): Level 0's own rooms, rotting more the further in you go. It is a lower floor
+ * Level 0.11 "Water Damage" (the Level 0 update): Level 0's own rooms, rotting more the further in you go. It is a lower floor
  * (built like the basement, in its place: {@link net.lal.backrooms.Level0Basement}); the way down is the same stair.
  * Each column picks a stage from how far it is (by walking) from the floor's wettest point, the sump, which is put as
  * far from the stair as it will go: 1 Damp at the dry edges, 2 Stripped, 3 Rotten, 4 Flooded in the middle. The stage

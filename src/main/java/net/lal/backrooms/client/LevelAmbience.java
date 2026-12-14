@@ -38,7 +38,7 @@ public final class LevelAmbience {
     private static int colSpace, colDripTimer = 100, colImpactTimer = 600, colBoomTimer = 1200, colCreakTimer = 400, colVentTimer = 300;
     /** Level 1's: drips, a leaking pipe, the ducts groaning. */
     private static int l1DripTimer = 80, leakTimer = 500, groanTimer = 1500;
-    /** Beta 1.2: the Studio's room tone, the Red Street's hum, Water Damage's four stages, and their one-offs. */
+    /** the Level 0 update: the Studio's room tone, the Red Street's hum, Water Damage's four stages, and their one-offs. */
     private static Loop studioLoop, streetLoop;
     private static final Loop[] waterLoops = new Loop[4];
     private static int waterStage = 1, studioTimer = 400, studioRare = 2400, dripT = 60, intercomT = 1800, waterGroanT = 900, trickleT = 500, fallT = 2400, ceilingT = 6000;

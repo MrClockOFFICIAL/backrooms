@@ -6,7 +6,7 @@ carry spoilers (🔒).
 
 ## 0. Open from the 8 Dec bundle
 
-## Beta 1.2 (built 11 Dec, local, not pushed): what is left
+## the Level 0 update (built 11 Dec, local, not pushed): what is left
 
 - [ ] **Geek Bars (built 14 Dec, local):** play them; read the 50 papers in `tools/stories_weed.py` (never read by the author). **Not built from the supplied Smoking Mod jar (asked 14 Dec, not yet decided): the placed Bong block with potions, Reefer mob, Jam music disc, Peace banner pattern, Bliss Bloom, hemp crate/burlap colours check.** Vending machine, Smoke Shop Generator and Mevius were refused for the backrooms [ANSWER 14 Dec].
 - [ ] **Listen to Momo's new sounds** (never heard): breath, clucks, each floor's steps, the seven moods, the mimic copies, muffled/ring, the crying. Tune by ear; `/momo debug sounds all`. ❓ questions (a)-(e) in HANDOFF §14 (version number, keep old crying as classic, momolings/jumpscare use new set, config version).
@@ -15,7 +15,7 @@ carry spoilers (🔒).
 - [ ] Nirvana (built 12 Dec, local): hemp comes only from Baylin (author's answer 12 Dec); unbuilt parts still open: Reefer mob, music disc, painting, banner patterns, brewing recipes; Baylin's prices are [DEFAULT]; listen to the 6 new sounds; THC is not set off by neighbouring fire (this version has no fire hook), only flint and steel, fire charge and redstone; check the deerstalker's worn texture in a real client; every number (hits, charge, durations) is a [DEFAULT].
 
 - [ ] Baylin: (voice lines added 12 Dec; add more if the author sends them; ask the suburb spawn rate (1 in 1000 per 10 s is my default), stock (4 a day), and whether he is secret.
-- [ ] ❓ Pick the Beta 1.2 name (README row says "The Level 0 Update" as a [DEFAULT]; the author asked for three suggestions first: "Under the Hum", "Where the Carpet Ends", "The Long Way Down").
+- [ ] ❓ Pick the the Level 0 update name (README row says "The Level 0 Update" as a [DEFAULT]; the author asked for three suggestions first: "Under the Hum", "Where the Carpet Ends", "The Long Way Down").
 - [ ] Sound: all of it is synthesised and wired but NEVER HEARD (`tools/make_beta12_sounds.py`; the sandbox cannot play audio); listen and judge. (Tapes through the desk and the waterlogged intercom are now built, also unheard.)
 - [ ] Studio: speakers turning to face you, `/backrooms locate studio|exit` (and the pit), "bottomless" on any lowest-floor pitfall. (Done 12 Dec: stage-door stair and hatch, wall niches, wrecked mirror copy, feedback squeal.)
 - [ ] (Lodger reworked 12 Dec: model, sounds, avoidance rules; still to do: a floor shadow, a visibly lifting tile, hear/see it in a real client; see CHANGELOG; rates are [DEFAULT]) Break Room events, perception events (chair moves, pillar straightens, Dead Lights go out), comfort settings, multiplayer pass, the Showroom catalogue, pathfinding tests, 
@@ -109,4 +109,4 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 - [ ] **The Clockwork Suburbs** (Beta 1.1; plan and decisions in `docs/plans/clockwork-suburbs.md`; stages 1-9 built, see CHANGELOG): visible work, panic visuals, cars, a fuller military network, cul-de-sacs (square, not curving), photo-style blocks (procedural) and the Clock RDD / Oosna overworld raid / containment are built (9 Dec, see CHANGELOG). Left to do: tuning of [DEFAULT] numbers, hand-playing it, a real end-to-end sealed-room containment test, true curving cul-de-sacs, cars off the grid, rebuilding old cells with the new blocks, CLAUDE.md §6 (are Lattice/Oosna/clock guys secret?).
 
 
-- Release size: the Beta 1.2 zip is 103,638,833 bytes (98.8 MiB), only ~1.2 MiB under GitHub's 100 MiB limit. `tools/shrink_textures.py` palette-reduces the 95 large PNGs (run it after the `make_*.py` generators and before `gradlew build`); it saved 14 MB. Next release needs more savings (smaller wallpaper textures, or drop old tape audio).
+- Release size: the the Level 0 update zip is 103,638,833 bytes (98.8 MiB), only ~1.2 MiB under GitHub's 100 MiB limit. `tools/shrink_textures.py` palette-reduces the 95 large PNGs (run it after the `make_*.py` generators and before `gradlew build`); it saved 14 MB. Next release needs more savings (smaller wallpaper textures, or drop old tape audio).

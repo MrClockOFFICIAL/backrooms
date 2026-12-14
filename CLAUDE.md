@@ -37,7 +37,7 @@ Source tags used in `HANDOFF.md`: **[BRIEF]** the author's written requirement; 
 * **Show your work:** photos, GIFs and clips for each stage. The sandbox cannot play sound, so say plainly what could not be heard.
 * **Be honest about status.** Report failing tests with their output; say what was not tested; never call something done that is not verified.
 * **Rarer is the author's usual preference.** When a rate is unspecified, ask.
-* **Do not start Beta 1.1 ("Days before Fisher Mill Update") before Tuesday 8 December 2026, 09:00 US Pacific.** The brief and decisions are in `docs/plans/days-before-fisher-mill-update.md`; a scheduled task (`trig_01Gj68YnQ8c9zkCRGhMpi549`) was to start it; **disabled 11 Dec [ANSWER 11 Dec]** because Beta 1.1.1 shipped and Beta 1.2 (the Level 0 update) is being built first.
+* **Do not start Beta 1.1 ("Days before Fisher Mill Update") before Tuesday 8 December 2026, 09:00 US Pacific.** The brief and decisions are in `docs/plans/days-before-fisher-mill-update.md`; a scheduled task (`trig_01Gj68YnQ8c9zkCRGhMpi549`) was to start it; **disabled 11 Dec [ANSWER 11 Dec]** because Beta 1.1.1 shipped and the Level 0 update is being built first.
 
 ## 4. Git and release rules
 
@@ -63,7 +63,7 @@ The Collective is a **secret level**. It lives below the "SPOILERS PAST THIS POI
 
 **Oosna is also secret [ANSWER 9 Dec]:** treat him, his den and the Lattice like The Collective: only below the README's spoiler divider, never in the versions table wording, `/backroomshelp`, release notes or the mod description. The Clock Dimension's ring that he can cross through is part of the same secret.
 
-**Beta 1.2 secrets [ANSWER 11 Dec]:** the Exit, the Abandoned Studio (with the Hollow Suburb and the Red Street) and the Lodger are secret too. Above the README's spoiler line the public wordings are only: "a way out that very few will find" (Exit), "somewhere under Level 0" (Studio, Red Street) and "something in the ceilings" (Lodger). Never in `/backroomshelp` or the Showroom catalogue.
+**Level 0 update secrets [ANSWER 11 Dec]:** the Exit, the Abandoned Studio (with the Hollow Suburb and the Red Street) and the Lodger are secret too. Above the README's spoiler line the public wordings are only: "a way out that very few will find" (Exit), "somewhere under Level 0" (Studio, Red Street) and "something in the ceilings" (Lodger). Never in `/backroomshelp` or the Showroom catalogue.
 
 ## 7. Style
 

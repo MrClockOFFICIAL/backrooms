@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The hanging crooked tube light (Beta 1.2): a bare fluorescent tube on two chains, one chain
+"""The hanging crooked tube light (the Level 0 update): a bare fluorescent tube on two chains, one chain
 slipped so it hangs at a slant. A separate block that sits in the top air cell under the ceiling
 tile (the user chose a separate hanging block, 11 Dec). Writes the texture, model, blockstate, item and name.
 

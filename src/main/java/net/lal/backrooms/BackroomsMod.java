@@ -80,7 +80,7 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block WALLPAPER_PINSTRIPE = register("level0_wallpaper_pinstripe", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
     public static final Block WALLPAPER_TRELLIS = register("level0_wallpaper_trellis", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
     public static final Block WALLPAPER_STAINED = register("level0_wallpaper_stained", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
-    // Beta 1.2 finishes: Arcade (diamond), Pale halls (leaf), Manor (gilt), Waiting rooms (silver)
+    // the Level 0 update finishes: Arcade (diamond), Pale halls (leaf), Manor (gilt), Waiting rooms (silver)
     public static final Block WALLPAPER_DIAMOND = register("level0_wallpaper_diamond", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
     public static final Block WALLPAPER_LEAF = register("level0_wallpaper_leaf", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
     public static final Block WALLPAPER_GILT = register("level0_wallpaper_gilt", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
@@ -220,7 +220,7 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block LEVEL0_CARPET_SLAB = register("level0_carpet_slab", SlabBlock::new,
             indestructible(MapColor.TERRACOTTA_YELLOW, BlockSoundSets.WOOL));
 
-    /** Beta 1.2 floors (a block and a slab each): wood planks (Manor), mustard carpet (Waiting rooms), pale carpet (Pale halls). */
+    /** the Level 0 update floors (a block and a slab each): wood planks (Manor), mustard carpet (Waiting rooms), pale carpet (Pale halls). */
     public static final Block LEVEL0_FLOOR_WOOD = register("level0_floor_wood", Block::new, indestructible(MapColor.WOOD, BlockSoundSets.WOOD));
     public static final Block LEVEL0_FLOOR_WOOD_SLAB = register("level0_floor_wood_slab", SlabBlock::new, indestructible(MapColor.WOOD, BlockSoundSets.WOOD));
     public static final Block LEVEL0_CARPET_MUSTARD = register("level0_carpet_mustard", Block::new, indestructible(MapColor.GOLD, BlockSoundSets.WOOL));
@@ -228,7 +228,7 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block LEVEL0_CARPET_PALE = register("level0_carpet_pale", Block::new, indestructible(MapColor.TERRACOTTA_WHITE, BlockSoundSets.WOOL));
     public static final Block LEVEL0_CARPET_PALE_SLAB = register("level0_carpet_pale_slab", SlabBlock::new, indestructible(MapColor.TERRACOTTA_WHITE, BlockSoundSets.WOOL));
 
-    /** Beta 1.2: a bare tube hanging crooked on two chains in the top air cell under the ceiling. No collision; it gives light. */
+    /** the Level 0 update: a bare tube hanging crooked on two chains in the top air cell under the ceiling. No collision; it gives light. */
     public static final Block LEVEL0_HANGING_TUBE = register("level0_hanging_tube", HangingTubeBlock::new,
             indestructible(MapColor.QUARTZ, BlockSoundSets.GLASS).noCollision().lightLevel(state -> 14).emissiveRendering(state -> true));
 

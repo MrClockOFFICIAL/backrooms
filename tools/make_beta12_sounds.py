@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthesise the Beta 1.2 sounds (all original; NONE of them has been heard by the author or by Claude: the sandbox has no audio device).
+"""Synthesise the the Level 0 update sounds (all original; NONE of them has been heard by the author or by Claude: the sandbox has no audio device).
 
 Abandoned Studio   studio_loop      seamless room tone, a slow ceiling-fan whoosh, a low hum a hair sharp of B flat
                    studio_kick1-2   a far-off kick drum through walls

@@ -1,6 +1,6 @@
 # Level 0 references (11 Dec 2026)
 
-Images the author attached to the **Level 0 redesign** prompt (Beta 1.2). Numbers follow the prompt's reference list (`level0_redesign_prompt.md`, 1-54). **Not shipped in the jar**; repository only. Sources unknown (mostly fan-made Backrooms renders and photos; ref 4 is someone else's artwork, @OzM.Wizart: mood only, do not copy its creature). Mood references: build in the mod's own style, do not copy any one image's layout.
+Images the author attached to the **Level 0 redesign** prompt (the Level 0 update). Numbers follow the prompt's reference list (`level0_redesign_prompt.md`, 1-54). **Not shipped in the jar**; repository only. Sources unknown (mostly fan-made Backrooms renders and photos; ref 4 is someone else's artwork, @OzM.Wizart: mood only, do not copy its creature). Mood references: build in the mod's own style, do not copy any one image's layout.
 
 **Matching note [DEFAULT]:** the author sent 57 images with no numbers; they were matched to the prompt's descriptions by looking at them. Ref 54 (a repeat of ref 45) had no separate image. Four images matched no description and are kept as `extra_1..4.jpg` (a figure in a yellow suit in a pit room, a debris-covered floor, a burnt-out room with two windows, and a wood-panelled stair with a blue floor). The author should correct any mismatch.
 
