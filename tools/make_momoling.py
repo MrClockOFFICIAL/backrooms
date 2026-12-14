@@ -16,10 +16,10 @@ W = H = 64 * S
 rng = np.random.default_rng(77)
 img = np.zeros((H, W, 4), np.float64)
 
-SKIN = np.array([214, 206, 192])
-BODY = np.array([204, 190, 166])
+SKIN = np.array([176, 166, 156])
+BODY = np.array([204, 192, 176])
 HAIR = np.array([20, 18, 18])
-SCALE_A, SCALE_B = np.array([132, 124, 112]), np.array([86, 88, 90])
+SCALE_A, SCALE_B = np.array([124, 98, 84]), np.array([92, 72, 62])
 TALON = np.array([60, 52, 46])
 
 
@@ -59,19 +59,24 @@ def hair(fs):
             if rng.random() < 0.3:
                 img[y0:y1, x, :3] *= 1 + rng.random() * 1.2
             img[y0:y1, x, :3] = np.clip(img[y0:y1, x, :3], 0, 70)
+        for x in range(x0, x1):                       # ragged, uneven ends like Momo's
+            if rng.random() < 0.55:
+                img[y1 - int(rng.integers(1, 7 * S // 2)):y1, x, 3] = 0
 
 
 def checker(fs, cell=1.0):
-    """Scaly legs: a check of light brown and grey, each scale a little shaded."""
-    c = int(cell * S)
+    """Scaly legs, as on Momo: courses of brown scales, a dark mortar line between, offset every other row."""
+    c = max(2, int(cell * S))
     for r in fs.values():
         x0, y0, x1, y1 = r
         for y in range(y0, y1):
+            row = (y - y0) // (c // 2 or 1)
             for x in range(x0, x1):
-                k = ((x - x0) // c + (y - y0) // c) % 2
+                off = (row % 2) * (c // 2)
+                k = ((x - x0 + off) // c + row) % 2
                 col = SCALE_A if k else SCALE_B
-                edge = (x - x0) % c == c - 1 or (y - y0) % c == c - 1
-                img[y, x, :3] = col * (0.72 if edge else 1.0) * (1 + rng.normal(0, 0.04))
+                edge = (y - y0) % (c // 2 or 1) == 0 or (x - x0 + off) % c == 0
+                img[y, x, :3] = col * (0.55 if edge else 1.0) * (1 + rng.normal(0, 0.05))
                 img[y, x, 3] = 255
 
 
@@ -113,6 +118,10 @@ for k in ("front", "back", "left", "right"):
     x0, y0, x1, y1 = body[k]
     img[y0:y1, x0:x1, :3] *= np.linspace(1.04, 0.86, y1 - y0)[:, None, None]
 fill(body["bottom"], BODY * 0.75)
+for k in ("front", "back", "left", "right"):                                     # gaunt: ribs showing, like Momo's
+    x0, y0, x1, y1 = body[k]
+    for y in range(y0 + S, y1, int(S * 1.1)):
+        img[y:y + max(1, S // 4), x0:x1, :3] *= 0.7
 
 # ---- hair: top cap, back, both sides, fringe
 hair(box(0, 15, 9, 2, 9, HAIR))
@@ -129,12 +138,12 @@ for u in (36, 44):
     c = (x1 - x0) / 2
     d = np.hypot(ex - c, ey - c)
     eye = img[y0:y1, x0:x1]
-    eye[..., :3] = np.where((d < 5.2)[..., None], [236, 230, 218], eye[..., :3])
-    eye[..., :3] = np.where((d < 3.0)[..., None], [70, 78, 58], eye[..., :3])
-    eye[..., :3] = np.where((d < 1.6)[..., None], [12, 12, 12], eye[..., :3])
+    eye[..., :3] = np.where((d < 5.2)[..., None], [214, 214, 208], eye[..., :3])
+    eye[..., :3] = np.where((d < 4.0)[..., None], [10, 9, 9], eye[..., :3])
+    eye[..., :3] = np.where((d < 2.2)[..., None], [6, 6, 6], eye[..., :3])
     eye[3, 4, :3] = eye[4, 4, :3] = [255, 255, 255]          # a little shine
     edge = (d >= 5.2)
-    eye[..., :3] = np.where(edge[..., None], [128, 72, 56], eye[..., :3])
+    eye[..., :3] = np.where(edge[..., None], [34, 24, 24], eye[..., :3])
 
 # ---- nose (52,30 1x2x1) and neck (56,30 2x2x2)
 box(52, 30, 1, 2, 1, SKIN * 0.9)
@@ -150,9 +159,9 @@ checker(faces(24, 48, 1, 1, 2), cell=1.0)
 box(32, 48, 1, 1, 1, TALON)
 
 # ---- the grin slab (0,54 9x2x1): wet red lips, a dark mouth, a row of tiny teeth
-m = box(0, 54, 9, 2, 1, np.array([150, 40, 44]), grain=0.05)
+m = box(0, 54, 9, 2, 1, np.array([120, 30, 34]), grain=0.05)
 x0, y0, x1, y1 = m["front"]
-img[y0 + S // 2:y1 - S // 2, x0 + S // 2:x1 - S // 2, :3] = (38, 8, 12)
+img[y0 + S // 3:y1 - S // 3, x0 + S // 3:x1 - S // 3, :3] = (24, 5, 8)
 for x in range(x0 + S, x1 - S, S // 2):                                         # teeth: small, even, wrong
     img[y0 + S // 2:y0 + S // 2 + 3, x:x + 2, :3] = (226, 220, 200)
     img[y1 - S // 2 - 3:y1 - S // 2, x + 1:x + 3, :3] = (214, 208, 188)
@@ -199,7 +208,7 @@ for k in ("front",):                                                            
     for cx in (2.0, 6.0):                                                        # dark hollows round the eyes
         yy2, xx2 = np.mgrid[0:fy1 - fy0, 0:fx1 - fx0] / S
         d = np.hypot(xx2 - cx, (yy2 - 3.0) * 0.9)
-        t = np.clip(1 - d / 2.2, 0, 1)[..., None] * 0.35
+        t = np.clip(1.25 - d / 1.9, 0, 1)[..., None] * 0.8
         img[fy0:fy1, fx0:fx1, :3] *= 1 - t
 for k in ("front", "back", "left", "right"):
     bx0, by0, bx1, by1 = body[k]

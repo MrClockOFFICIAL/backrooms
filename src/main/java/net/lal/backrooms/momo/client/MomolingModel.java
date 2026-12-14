@@ -69,6 +69,12 @@ public class MomolingModel extends EntityModel<MomoRenderState> {
                 CubeListBuilder.create().texOffs(52, 30).addBox(-0.5f, -4, -4.3f, 1, 2, 1), PartPose.ZERO);
         head.addOrReplaceChild("hair_top",
                 CubeListBuilder.create().texOffs(0, 15).addBox(-4.5f, -9, -4, 9, 2, 9), PartPose.ZERO);
+        // layered bangs and long uneven strands over the face, as on Momo
+        head.addOrReplaceChild("bangs", CubeListBuilder.create().texOffs(36, 28).addBox(-4.2f, -8.8f, -4.15f, 8.4f, 2.2f, 0.4f), PartPose.ZERO);
+        head.addOrReplaceChild("bangs2", CubeListBuilder.create().texOffs(36, 28).addBox(-3.6f, -8.2f, -4.45f, 3.2f, 2.6f, 0.3f), PartPose.rotation(0, 0, -0.06f));
+        head.addOrReplaceChild("bangs3", CubeListBuilder.create().texOffs(36, 28).addBox(0.6f, -8.2f, -4.45f, 3f, 1.9f, 0.3f), PartPose.rotation(0, 0, 0.08f));
+        head.addOrReplaceChild("strand_l", CubeListBuilder.create().texOffs(36, 28).addBox(-0.2f, 0, -0.2f, 0.4f, 9f, 0.4f), PartPose.offsetAndRotation(3.6f, -8f, -4.2f, 0, 0, -0.04f));
+        head.addOrReplaceChild("strand_r", CubeListBuilder.create().texOffs(36, 28).addBox(-0.2f, 0, -0.2f, 0.4f, 6f, 0.4f), PartPose.offsetAndRotation(-3.6f, -8f, -4.2f, 0, 0, 0.05f));
         head.addOrReplaceChild("fringe",
                 CubeListBuilder.create().texOffs(36, 28).addBox(-4, -7.6f, -3.9f, 8, 1, 1), PartPose.ZERO);
         head.addOrReplaceChild("hair_back",

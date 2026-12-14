@@ -953,3 +953,4 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 ## Addendum 14 Dec: Life Form / momoling overhaul
 - [ANSWER 14 Dec] Life Form wetness is texture-only (no special render layer). Momolings: "same idea, more unsettling". Both rebuilt in one batch. Implemented, looked at in screenshots only; the render layer is opaque so translucency is painted, not real. [DEFAULT] choices: asymmetric shoulders/arms, hand/foot designs, wing stubs and drool on momolings.
 - Tests run: LifeformLookClientTest (photos), DenClientTest, JumpscareClientTest passed.
+- [ANSWER 14 Dec] Momolings should resemble the new Momo model; the older "Leave them as they are" decision is superseded. Life Form third leg: shorter, crooked, to the side (hip low on the right flank, thigh 11 / shin 10 long, hangs with a twitch). Looked at in screenshots only.

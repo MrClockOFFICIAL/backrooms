@@ -24,7 +24,8 @@ public class SlimeWalkerModel extends EntityModel<SlimeWalkerRenderState> {
             new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "slime_walker"), "main");
 
     private static final float HIP = -8;
-    private static final float[][] LEGS = {{-4.5f, -2.5f}, {4.5f, -2.5f}, {0, 4}};      // x, z of each hip
+    private static final float[][] LEGS = {{-4.5f, -2.5f}, {4.5f, -2.5f}, {-6.5f, 2.5f}};      // the third hip is low on the right flank
+    private static final float[] HIP_DY = {0, 0, 11};      // x, z of each hip
 
     private final ModelPart pelvis, torso, head, armL, armR;
     private final ModelPart[] thigh = new ModelPart[3], shin = new ModelPart[3], foot = new ModelPart[3];
@@ -138,17 +139,19 @@ public class SlimeWalkerModel extends EntityModel<SlimeWalkerRenderState> {
         // three legs: thick thighs, a knee that swells, thin shins with a calf lump, a splayed foot of four long toes
         for (int i = 0; i < 3; i++) {
             float lean = i == 1 ? 0.25f : 0;
+            boolean gimp = i == 2;                         // the third leg: shorter, crooked, out to the side
+            float lt = gimp ? 11 : 17, ls = gimp ? 10 : 15;
             PartDefinition t = root.addOrReplaceChild("thigh" + i,
-                    CubeListBuilder.create().texOffs(20 + i * 14, 32).addBox(-1.5f, 0, -1.5f, 3, 17, 3), PartPose.offset(LEGS[i][0], HIP, LEGS[i][1]));
-            slime(t, 20 + i * 14, 32, -1.5f, 0, -1.5f, 3, 17, 3, 0.3f, 0.6f);
+                    CubeListBuilder.create().texOffs(20 + i * 14, 32).addBox(-1.5f, 0, -1.5f, 3, lt, 3), PartPose.offset(LEGS[i][0], HIP + HIP_DY[i], LEGS[i][1]));
+            slime(t, 20 + i * 14, 32, -1.5f, 0, -1.5f, 3, lt, 3, 0.3f, 0.6f);
             lump(t, "thigh_swell", 0.2f, 4.5f, 0, 4.4f, 8, 4.2f, 0, 0, 0.06f * (i - 1));
             PartDefinition sh = t.addOrReplaceChild("shin",
-                    CubeListBuilder.create().texOffs(62 + i * 14, 32).addBox(-1.2f, 0, -1.2f, 2.4f, 15, 2.4f), PartPose.offset(0, 17, 0));
-            slime(sh, 62 + i * 14, 32, -1.2f, 0, -1.2f, 2.4f, 15, 2.4f, 0.3f, 0.5f);
+                    CubeListBuilder.create().texOffs(62 + i * 14, 32).addBox(-1.2f, 0, -1.2f, 2.4f, ls, 2.4f), PartPose.offset(0, lt, 0));
+            slime(sh, 62 + i * 14, 32, -1.2f, 0, -1.2f, 2.4f, ls, 2.4f, 0.3f, 0.5f);
             lump(sh, "knee", 0, 0, -0.2f, 3.4f, 3f, 3.4f, 0, 0, 0);
             lump(sh, "calf", 0, 3.4f, 0.5f, 3.2f, 5f, 3f, -0.1f, 0, 0);
             PartDefinition foot = sh.addOrReplaceChild("foot",
-                    CubeListBuilder.create().texOffs(i * 20, 64).addBox(-3, 0, -3.5f, 6, 1.2f, 6), PartPose.offset(0, 15, 0));
+                    CubeListBuilder.create().texOffs(i * 20, 64).addBox(-3, 0, -3.5f, 6, 1.2f, 6), PartPose.offset(0, ls, 0));
             lump(foot, "heel", 0, -1, 2f, 3, 2.4f, 2.6f, 0, 0, 0);
             for (int k = 0; k < 4; k++) {
                 float spread = (k - 1.5f) * 0.42f + lean * 0.5f;
@@ -175,6 +178,19 @@ public class SlimeWalkerModel extends EntityModel<SlimeWalkerRenderState> {
             thigh[i].zRot = i == 0 ? 0.1f : i == 1 ? -0.1f : 0;
             shin[i].xRot = 0.12f + lift * 0.7f * speed;
             foot[i].xRot = -thigh[i].xRot - shin[i].xRot;
+            if (i == 2) {                                   // the withered one: hangs crooked, twitching, barely taking weight
+                thigh[i].xRot = -0.1f + Mth.sin(ph) * 0.18f * speed;
+                thigh[i].zRot = 0.55f;
+                thigh[i].yRot = -0.3f;
+                shin[i].xRot = 0.35f + lift * 0.3f * speed;
+                shin[i].zRot = -0.8f;
+                shin[i].yRot = 0.5f;
+                foot[i].xRot = -thigh[i].xRot - shin[i].xRot;
+                foot[i].zRot = 0.25f;
+                foot[i].yRot = -0.5f;
+                bob += lift * 0.4f;
+                continue;
+            }
             bob += lift;
         }
         // crouching: knees right up, hips dropped, bent double, head pushed forward, arms reaching ahead

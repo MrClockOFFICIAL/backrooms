@@ -136,6 +136,8 @@ Before the README table is next edited, ask the author whether to reword that ro
 - Changed: the Life Form (`SlimeWalkerModel`, `tools/make_blob.py`): same part names, pivots, hitbox and animation; added organic overlapping swellings (waist, chest, uneven shoulders, back ridge, neck, cranium, jaw, bicep/elbow/wrist, thigh/knee/calf), chest folds, a thick leaning neck, a left arm longer than the right, five- and six-fingered hands with bending fingers (the two unlike), splayed four-toed feet; new pale grey/off-white skin texture with dark discolouration, cracks, creases, per-part shades, darker wet skin at joints, and a mucus coat painted as texture only (no render layer) [ANSWER 14 Dec: texture-only wetness].
 - Changed: momolings (`MomolingModel`, `tools/make_momoling.py`): same idea, more unsettling [ANSWER 14 Dec]: unequal bulging eyes, a wider-than-face wet grin with teeth, drool, long thin neck, two unlike vestigial wings, belly sag, jointed taloned toes, waxy veined wet skin.
 - Added: `LifeformLookClientTest` (photos in `screenshots/lifeform/`).
+- Changed [ANSWER 14 Dec]: momolings made to resemble the new Momo: dark eye sockets with grey-white eyes and big black pupils, layered bangs and long ragged hair strands, gaunt ribbed body, brown scaly brick-pattern legs (replaces "leave them as they are", HANDOFF §4).
+- Changed [ANSWER 14 Dec]: the Life Form's third leg is now shorter, crooked and out to the right side, hung low on the flank and barely taking weight (the other two legs and the gait are unchanged).
 
 ## Beta 1.0.02 "Fixes", 5 Dec 2026
 
