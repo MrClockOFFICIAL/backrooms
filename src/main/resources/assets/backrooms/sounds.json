@@ -155,350 +155,6 @@
    }
   ]
  },
- "entity.bacteria.skitterer.ambient": {
-  "subtitle": "subtitles.backrooms.bacteria.ambient",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/skitterer/ambient1",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "backrooms:bacteria/skitterer/ambient2",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "backrooms:bacteria/skitterer/ambient3",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "entity.bacteria.skitterer.step": {
-  "subtitle": "subtitles.backrooms.bacteria.step",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/skitterer/step1",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "backrooms:bacteria/skitterer/step2",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "backrooms:bacteria/skitterer/step3",
-    "attenuation_distance": 24
-   }
-  ]
- },
- "entity.bacteria.skitterer.screech": {
-  "subtitle": "subtitles.backrooms.bacteria.screech",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/skitterer/screech1",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "backrooms:bacteria/skitterer/screech2",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "entity.bacteria.skitterer.attack": {
-  "subtitle": "subtitles.backrooms.bacteria.attack",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/skitterer/attack1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/skitterer/attack2",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/skitterer/attack3",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "entity.bacteria.skitterer.hurt": {
-  "subtitle": "subtitles.backrooms.bacteria.hurt",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/skitterer/hurt1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/skitterer/hurt2",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "entity.bacteria.skitterer.death": {
-  "subtitle": "subtitles.backrooms.bacteria.death",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/skitterer/death1",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "entity.bacteria.hulk.ambient": {
-  "subtitle": "subtitles.backrooms.bacteria.ambient",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/hulk/ambient1",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "backrooms:bacteria/hulk/ambient2",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "backrooms:bacteria/hulk/ambient3",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "entity.bacteria.hulk.step": {
-  "subtitle": "subtitles.backrooms.bacteria.step",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/hulk/step1",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "backrooms:bacteria/hulk/step2",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "backrooms:bacteria/hulk/step3",
-    "attenuation_distance": 24
-   }
-  ]
- },
- "entity.bacteria.hulk.screech": {
-  "subtitle": "subtitles.backrooms.bacteria.screech",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/hulk/screech1",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "backrooms:bacteria/hulk/screech2",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "entity.bacteria.hulk.attack": {
-  "subtitle": "subtitles.backrooms.bacteria.attack",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/hulk/attack1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/hulk/attack2",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/hulk/attack3",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "entity.bacteria.hulk.hurt": {
-  "subtitle": "subtitles.backrooms.bacteria.hurt",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/hulk/hurt1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/hulk/hurt2",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "entity.bacteria.hulk.death": {
-  "subtitle": "subtitles.backrooms.bacteria.death",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/hulk/death1",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "entity.bacteria.shade.ambient": {
-  "subtitle": "subtitles.backrooms.bacteria.ambient",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/shade/ambient1",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "backrooms:bacteria/shade/ambient2",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "backrooms:bacteria/shade/ambient3",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "entity.bacteria.shade.step": {
-  "subtitle": "subtitles.backrooms.bacteria.step",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/shade/step1",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "backrooms:bacteria/shade/step2",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "backrooms:bacteria/shade/step3",
-    "attenuation_distance": 24
-   }
-  ]
- },
- "entity.bacteria.shade.screech": {
-  "subtitle": "subtitles.backrooms.bacteria.screech",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/shade/screech1",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "backrooms:bacteria/shade/screech2",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "entity.bacteria.shade.attack": {
-  "subtitle": "subtitles.backrooms.bacteria.attack",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/shade/attack1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/shade/attack2",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/shade/attack3",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "entity.bacteria.shade.hurt": {
-  "subtitle": "subtitles.backrooms.bacteria.hurt",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/shade/hurt1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/shade/hurt2",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "entity.bacteria.shade.death": {
-  "subtitle": "subtitles.backrooms.bacteria.death",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/shade/death1",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "entity.bacteria.blight.ambient": {
-  "subtitle": "subtitles.backrooms.bacteria.ambient",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/blight/ambient1",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "backrooms:bacteria/blight/ambient2",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "backrooms:bacteria/blight/ambient3",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "entity.bacteria.blight.step": {
-  "subtitle": "subtitles.backrooms.bacteria.step",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/blight/step1",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "backrooms:bacteria/blight/step2",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "backrooms:bacteria/blight/step3",
-    "attenuation_distance": 24
-   }
-  ]
- },
- "entity.bacteria.blight.screech": {
-  "subtitle": "subtitles.backrooms.bacteria.screech",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/blight/screech1",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "backrooms:bacteria/blight/screech2",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "entity.bacteria.blight.attack": {
-  "subtitle": "subtitles.backrooms.bacteria.attack",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/blight/attack1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/blight/attack2",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/blight/attack3",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "entity.bacteria.blight.hurt": {
-  "subtitle": "subtitles.backrooms.bacteria.hurt",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/blight/hurt1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "backrooms:bacteria/blight/hurt2",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "entity.bacteria.blight.death": {
-  "subtitle": "subtitles.backrooms.bacteria.death",
-  "sounds": [
-   {
-    "name": "backrooms:bacteria/blight/death1",
-    "attenuation_distance": 32
-   }
-  ]
- },
  "ambient.backrooms.mill": {
   "sounds": [
    {
@@ -13307,6 +12963,1248 @@
    {
     "name": "backrooms:momo/classic/cry4",
     "attenuation_distance": 64
+   }
+  ]
+ },
+ "entity.bacteria.voice.far_howl_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.far_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/far_howl1",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "entity.bacteria.voice.far_howl_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.far_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/far_howl2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "entity.bacteria.voice.far_howl_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.far_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/far_howl3",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "entity.bacteria.voice.far_howl_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.far_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/far_howl4",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "entity.bacteria.voice.far_howl_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.far_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/far_howl5",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "entity.bacteria.voice.far_howl_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.far_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/far_howl6",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "entity.bacteria.voice.far_howl_7": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.far_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/far_howl7",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "entity.bacteria.voice.far_howl_8": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.far_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/far_howl8",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "entity.bacteria.voice.cut_howl_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.cut_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/cut_howl1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "entity.bacteria.voice.cut_howl_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.cut_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/cut_howl2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "entity.bacteria.voice.cut_howl_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.cut_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/cut_howl3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "entity.bacteria.voice.cut_howl_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.cut_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/cut_howl4",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "entity.bacteria.voice.cut_howl_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.cut_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/cut_howl5",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "entity.bacteria.voice.cut_howl_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.cut_howl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/cut_howl6",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_1_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_1",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_11",
+    "attenuation_distance": 80
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_1_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_1",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_12",
+    "attenuation_distance": 80
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_1_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_1",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_13",
+    "attenuation_distance": 80
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_1_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_1",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_14",
+    "attenuation_distance": 80
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_1_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_1",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_15",
+    "attenuation_distance": 80
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_1_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_1",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_16",
+    "attenuation_distance": 80
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_2_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_2",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_21",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_2_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_2",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_22",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_2_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_2",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_23",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_2_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_2",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_24",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_2_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_2",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_25",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_2_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_2",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_26",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_3_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_3",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_31",
+    "attenuation_distance": 112
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_3_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_3",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_32",
+    "attenuation_distance": 112
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_3_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_3",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_33",
+    "attenuation_distance": 112
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_3_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_3",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_34",
+    "attenuation_distance": 112
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_3_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_3",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_35",
+    "attenuation_distance": 112
+   }
+  ]
+ },
+ "entity.bacteria.voice.hunt_howl_3_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hunt_howl_3",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hunt_howl_36",
+    "attenuation_distance": 112
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_call_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_call",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_call1",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_call_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_call",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_call2",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_call_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_call",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_call3",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_call_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_call",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_call4",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_call_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_call",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_call5",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_call_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_call",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_call6",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.mimic_cry_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.mimic_cry",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/mimic_cry1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.mimic_cry_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.mimic_cry",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/mimic_cry2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.mimic_cry_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.mimic_cry",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/mimic_cry3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.mimic_cry_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.mimic_cry",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/mimic_cry4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.mimic_cry_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.mimic_cry",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/mimic_cry5",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.mimic_cry_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.mimic_cry",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/mimic_cry6",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.growl_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/growl1",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.growl_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/growl2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.growl_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/growl3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.growl_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/growl4",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.growl_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/growl5",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.growl_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/growl6",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.growl_7": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/growl7",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.growl_8": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/growl8",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_growl_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_growl1",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_growl_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_growl2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_growl_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_growl3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_growl_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_growl4",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_growl_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_growl5",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.search_growl_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.search_growl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/search_growl6",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.bacteria.voice.sniff_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.sniff",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/sniff1",
+    "attenuation_distance": 10
+   }
+  ]
+ },
+ "entity.bacteria.voice.sniff_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.sniff",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/sniff2",
+    "attenuation_distance": 10
+   }
+  ]
+ },
+ "entity.bacteria.voice.sniff_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.sniff",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/sniff3",
+    "attenuation_distance": 10
+   }
+  ]
+ },
+ "entity.bacteria.voice.sniff_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.sniff",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/sniff4",
+    "attenuation_distance": 10
+   }
+  ]
+ },
+ "entity.bacteria.voice.sniff_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.sniff",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/sniff5",
+    "attenuation_distance": 10
+   }
+  ]
+ },
+ "entity.bacteria.voice.sniff_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.sniff",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/sniff6",
+    "attenuation_distance": 10
+   }
+  ]
+ },
+ "entity.bacteria.voice.sniff_7": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.sniff",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/sniff7",
+    "attenuation_distance": 10
+   }
+  ]
+ },
+ "entity.bacteria.voice.sniff_8": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.sniff",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/sniff8",
+    "attenuation_distance": 10
+   }
+  ]
+ },
+ "entity.bacteria.voice.intake_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.intake",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/intake1",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.intake_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.intake",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/intake2",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.intake_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.intake",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/intake3",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.intake_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.intake",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/intake4",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.intake_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.intake",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/intake5",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.intake_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.intake",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/intake6",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.breath_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.breath",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/breath1",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.breath_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.breath",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/breath2",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.breath_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.breath",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/breath3",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.breath_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.breath",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/breath4",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.breath_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.breath",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/breath5",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.breath_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.breath",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/breath6",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.breath_7": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.breath",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/breath7",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.breath_8": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.breath",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/breath8",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "entity.bacteria.voice.attack_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.attack",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/attack1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.attack_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.attack",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/attack2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.attack_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.attack",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/attack3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.attack_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.attack",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/attack4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.attack_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.attack",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/attack5",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.attack_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.attack",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/attack6",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.hurt_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hurt1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.hurt_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hurt2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.hurt_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hurt3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.hurt_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hurt4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.hurt_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hurt5",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.hurt_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.hurt",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/hurt6",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.death_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.death",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/death1",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.death_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.death",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/death2",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.death_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.death",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/death3",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.death_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.death",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/death4",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.death_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.death",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/death5",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.death_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.death",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/death6",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "entity.bacteria.voice.clicks_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.clicks",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/clicks1",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.bacteria.voice.clicks_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.clicks",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/clicks2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.bacteria.voice.clicks_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.clicks",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/clicks3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.bacteria.voice.clicks_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.clicks",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/clicks4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.bacteria.voice.clicks_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.clicks",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/clicks5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.bacteria.voice.clicks_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.clicks",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/clicks6",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.bacteria.voice.clicks_7": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.clicks",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/clicks7",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.bacteria.voice.clicks_8": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.clicks",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/clicks8",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "entity.bacteria.voice.crawl_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.crawl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/crawl1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.crawl_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.crawl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/crawl2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.crawl_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.crawl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/crawl3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.crawl_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.crawl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/crawl4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.crawl_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.crawl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/crawl5",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.crawl_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.crawl",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/crawl6",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.creak_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.creak",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/creak1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.creak_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.creak",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/creak2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.creak_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.creak",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/creak3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.creak_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.creak",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/creak4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.creak_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.creak",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/creak5",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.creak_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.creak",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/creak6",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.creak_7": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.creak",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/creak7",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.creak_8": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.creak",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/creak8",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.tile_scrape_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.tile_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/tile_scrape1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.tile_scrape_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.tile_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/tile_scrape2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.tile_scrape_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.tile_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/tile_scrape3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.tile_scrape_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.tile_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/tile_scrape4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.tile_scrape_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.tile_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/tile_scrape5",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.tile_scrape_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.tile_scrape",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/tile_scrape6",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "entity.bacteria.voice.panel_knock_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.panel_knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/panel_knock1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.panel_knock_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.panel_knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/panel_knock2",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.panel_knock_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.panel_knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/panel_knock3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.panel_knock_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.panel_knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/panel_knock4",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.panel_knock_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.panel_knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/panel_knock5",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.panel_knock_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.panel_knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/panel_knock6",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.knock_1": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/knock1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.knock_2": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/knock2",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.knock_3": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/knock3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.knock_4": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/knock4",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.knock_5": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/knock5",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "entity.bacteria.voice.knock_6": {
+  "subtitle": "subtitles.backrooms.bacteria.voice.knock",
+  "sounds": [
+   {
+    "name": "backrooms:bacteria/knock6",
+    "attenuation_distance": 32
    }
   ]
  }

@@ -38,6 +38,7 @@
       "net.lal.backrooms.test.ToleranceClientTest",
       "net.lal.backrooms.test.BacteriaBrainClientTest",
       "net.lal.backrooms.test.BacteriaLookClientTest",
+      "net.lal.backrooms.test.BacteriaSoundsClientTest",
       "net.lal.backrooms.test.MotionWeatherClientTest",
       "net.lal.backrooms.test.MotionMountainClientTest",
       "net.lal.backrooms.test.MotionFunHouseClientTest",

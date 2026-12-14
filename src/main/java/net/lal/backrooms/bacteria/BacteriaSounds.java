@@ -1,10 +1,14 @@
 package net.lal.backrooms.bacteria;
 
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import net.lal.backrooms.BackroomsMod;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,32 +32,25 @@ public final class BacteriaSounds {
             HURT = register("entity.bacteria.hurt"), DEATH = register("entity.bacteria.death");
 
     static {
-        // stage 1: the old recordings stand in until the new voice takes are generated
-        use(BacteriaVoice.Cue.FAR_HOWL, AMBIENT, 60, 110);
-        use(BacteriaVoice.Cue.GROWL, AMBIENT, 40, 24);
-        use(BacteriaVoice.Cue.CUT_HOWL, AMBIENT, 30, 48);
-        use(BacteriaVoice.Cue.SNIFF, STEP, 10, 10);
-        use(BacteriaVoice.Cue.INTAKE, STEP, 10, 12);
-        use(BacteriaVoice.Cue.CLICKS, STEP, 10, 16);
-        use(BacteriaVoice.Cue.HUNT_HOWL_1, SCREECH, 50, 64);
-        use(BacteriaVoice.Cue.HUNT_HOWL_2, SCREECH, 50, 80);
-        use(BacteriaVoice.Cue.HUNT_HOWL_3, SCREECH, 50, 96);
-        use(BacteriaVoice.Cue.BREATH, STEP, 20, 12);
-        use(BacteriaVoice.Cue.SEARCH_CALL, AMBIENT, 50, 64);
-        use(BacteriaVoice.Cue.SEARCH_GROWL, AMBIENT, 40, 20);
-        use(BacteriaVoice.Cue.ATTACK, ATTACK, 15, 24);
-        use(BacteriaVoice.Cue.HURT, HURT, 15, 32);
-        use(BacteriaVoice.Cue.DEATH, DEATH, 40, 48);
-        use(BacteriaVoice.Cue.MIMIC_CRY, HURT, 20, 40);
-        use(BacteriaVoice.Cue.CRAWL, STEP, 10, 24);
-        use(BacteriaVoice.Cue.CREAK, STEP, 10, 24);
-        use(BacteriaVoice.Cue.TILE_SCRAPE, STEP, 10, 24);
-        use(BacteriaVoice.Cue.PANEL_KNOCK, STEP, 10, 24);
-        use(BacteriaVoice.Cue.KNOCK, STEP, 10, 24);
-    }
-
-    private static void use(BacteriaVoice.Cue cue, SoundEvent e, int ticks, double reach) {
-        TAKES.computeIfAbsent(cue, c -> new ArrayList<>()).add(new Take(e, TAKES.getOrDefault(cue, List.of()).size(), ticks, reach));
+        // every take is its own event, listed in bacteria_voice.json by tools/make_bacteria_sounds.py
+        try (var in = BacteriaSounds.class.getResourceAsStream("/assets/" + BackroomsMod.MOD_ID + "/bacteria_voice.json")) {
+            if (in == null) throw new IllegalStateException("bacteria_voice.json is missing");
+            JsonObject all = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            for (BacteriaVoice.Cue cue : BacteriaVoice.Cue.values()) {
+                JsonObject c = all.getAsJsonObject(cue.name().toLowerCase(java.util.Locale.ROOT));
+                if (c == null) continue;
+                double reach = c.get("reach").getAsDouble();
+                List<Take> list = TAKES.computeIfAbsent(cue, k -> new ArrayList<>());
+                for (var el : c.getAsJsonArray("takes")) {
+                    JsonObject t = el.getAsJsonObject();
+                    String key = t.get("event").getAsString();
+                    int ticks = (int) Math.ceil(t.get("seconds").getAsDouble() * 20);
+                    list.add(new Take(register(key), list.size(), ticks, reach));
+                }
+            }
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     public static List<Take> takes(BacteriaVoice.Cue cue) {
