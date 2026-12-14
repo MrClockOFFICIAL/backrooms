@@ -8,7 +8,7 @@ Met a man in the yellow today. Said his name was Baylin. Said it like I should k
 
 "Whattup mud." That was all, then he opened his coat and it was full of bottles. Almond water, two emeralds. I had two.
 ---
-He had other things in there too. A green smell came out with them. I did not ask.
+He had other things in there too. Weed, mostly, in little baggies, and the whole coat smelled like it. I did not ask. He saw me looking and said, "Dank, mud. Real dank."
 
 He stood in the hall for a while like he was waiting for a bus. Then he was not there.
 """),
@@ -16,12 +16,12 @@ He stood in the hall for a while like he was waiting for a bus. Then he was not 
 BAYLIN, as told to me:
  almond water ... 2 emeralds
  seeds (4) ..... 1 emerald
- the green ..... 2 emeralds
- rolled ........ 1 emerald
+ weed (one bud) ... 2 emeralds
+ a joint ......... 1 emerald
 
 He changes what he has every day. Never the water.
 
-Bought one rolled. Held it in my teeth on the long hall. My hands stopped shaking by the third door. I don't say it was the smoke. I say the hands stopped.
+Bought a joint. Lit it on the long hall and took a few hits. My hands stopped shaking by the third door. I don't say it was the weed. I say the hands stopped.
 """),
 (None, "level0", "He Does Not Stay", """
 If you meet Baylin, do not follow him.
@@ -31,7 +31,7 @@ He is there about a quarter of an hour. He sells, he talks about nothing, and wh
 Nobody has ever seen him come in. I think he is just where the door was.
 """),
 (None, "level0", "What Baylin Said", """
-"It helps, mud. You smoke, the hum gets farther away. Your head gets quiet."
+"It helps, mud. You spark a joint, the hum gets farther away. Your head gets quiet. Get baked, get calm."
 
 I said I had a head that was quiet enough, thanks.
 
@@ -41,32 +41,32 @@ He is right that the hum got farther away. He is wrong about the quiet. Somethin
 """),
 # ------------------------------------------------------------------ Level 0: weed (4 more)
 (None, "level0", "Green Smell", """
-Smelled something in the carpet near the long corridor. Not damp. Green. Like a garden somebody burned slowly.
+Smelled something in the carpet near the long corridor. Not damp. Weed. Somebody had been smoking a joint here not long ago, and the smell had soaked into the carpet like a stain.
 
-I followed it eleven rooms. There was a roach on the floor, no bigger than a fingernail, still warm.
+I followed it eleven rooms. There was a roach on the floor, the burnt end of a joint no bigger than a fingernail, still warm.
 
 I took it as a sign that someone is still living this way. Warm things are good.
 """),
 (None, "level0", "Sanity Log, Smoke", """
-Day 3. Sanity felt like a full cup, edge to edge. Smoked a little. For a minute the cup was bigger.
+Day 3. Sanity felt like a full cup, edge to edge. Smoked a joint. For a minute the cup was bigger. Stoned, a little, and glad of it.
 
 Day 4. The cup was bigger again. Then smaller than before. The minute costs more than a minute.
 ---
-Day 5. I will keep the smoke for the hours when the hum is at its worst, and not otherwise.
+Day 5. I will keep the weed for the hours when the hum is at its worst, and not otherwise.
 
 It steadies me. I am sure of that. I am only not sure what it is taking for the steadying.
 """),
 (None, "level0", "Do Not Overdo It", """
-Too much of the green and you stop feeling it. You have to take more to feel the same. Then the walls get thin, and the sounds in them get close, and some are not yours.
+Too much weed and you stop feeling it. You have to hit the bong harder to feel the same. Your tolerance climbs. Then the walls get thin, and the sounds in them get close, and some are not yours.
 
 I heard my own step behind me, a little late, like I was following myself.
 
 Rest a day. It comes back down. Mostly.
 """),
 (None, "level0", "I Don't Think It Helps", """
-They say it helps the sanity. I tried it on purpose, with a notebook.
+They say weed helps the sanity. I tried it on purpose, with a notebook and a bong.
 
-Before: nervous. During: not nervous. After: nervous, and sure I had missed a door.
+Before: nervous. During: baked, not nervous. After: nervous, hungry, and sure I had missed a door.
 
 It does not help. It moves the nerves to later. Later is where the lights are.
 """),
@@ -88,11 +88,6 @@ There is a hall where the hum stops. I think it is the hum holding its breath.
 
 Do not speak in it. The first time I coughed the whole hall coughed back, a little later, from the wrong side.
 """),
-(None, "level0", "Wallpaper Complaint", """
-It is the third pattern I have been fond of this week and each one has been taken away.
-
-I do not mean painted. I mean when I come back there are only the others.
-"""),
 (None, "level0", "A Short List of Safe Things", """
 1. A lit fluorescent tube, steady.
 2. Carpet that is slightly damp. It means it is the old carpet.
@@ -100,13 +95,6 @@ I do not mean painted. I mean when I come back there are only the others.
 4. Your own step.
 
 Cross out the fourth if you can hear it twice.
-"""),
-(None, "level0", "Instructions for the Mono-Yellow", """
-If you can no longer tell the rooms apart, tie a thread to your belt and let it out behind you.
-
-If you reach the end of the thread and it is still attached to something, stop.
-
-Do not pull.
 """),
 (None, "level0", "Outlet Notes", """
 Outlets in the walls that hum. Do not plug anything in unless it is a flashlight. A flashlight takes it gladly.
@@ -162,6 +150,16 @@ Please stop.
 
 I do not mind the rooms with chairs. I mind that they were facing the wall when I left and now they are facing me.
 """),
+(None, "level0", "Bong Water", """
+Found a glass bong standing on a carpet in the middle of a hall, upright, not a drop spilled. The water in it was green and the bowl was still packed.
+
+Took one rip. The hum went to the other end of the building. Put it back where I found it, because it felt like somebody's.
+"""),
+(None, "level0", "Munchies", """
+Nobody tells you. You smoke a joint down here and an hour later you would kill for a cracker.
+
+Keep crackers on you. Keep almond water on you. A stoned person at the end of a long hall with nothing to eat is the kind of person the walls like.
+"""),
 (None, "level0", "Dust", """
 The dust on the carpet is the only clean thing. It shows where people have walked. Mine ends in the middle of a room.
 
@@ -188,7 +186,7 @@ I keep writing "soon". I think it is the only word I have left that is still min
 """),
 # ------------------------------------------------------------------ Other levels
 (None, "level1", "Roach in the Ashtray", """
-Somebody left a tiny roach in the ashtray of the third car on the ramp. Still warm.
+Somebody left a joint roach in the ashtray of the third car on the ramp. Still warm. The whole car smelled of weed.
 
 The headlights of that car were on. The engine was cold. The seat was set for a very short person.
 """),
@@ -243,9 +241,9 @@ The shift board at the mill lists names and hours. Mine is on it. The hours are 
 Somebody has put a small tick beside tomorrow.
 """),
 (None, "fisher_mill", "Pipe in the Locker", """
-Opened a locker and found a small clay pipe, packed, never lit. A note with it: "For the long shift. Do not tell the foreman."
+Opened a locker and found a small clay pipe, packed with weed, never lit, and a rolled joint beside it. A note with it: "For the long shift. Do not tell the foreman."
 
-I did not smoke it. I put it back. I left a note of my own: "The foreman knows."
+I did not light either. I put them back. I left a note of my own: "The foreman knows."
 """),
 (None, "fisher_mill", "Machine Hum", """
 Not the hum of the Yellow. This one has a rhythm. Eight beats, rest, eight beats, rest.
@@ -282,14 +280,14 @@ When the siren sounds, go indoors. Do not look out.
 If somebody knocks on a window, count five. Then, if they are still knocking, it is a person.
 """),
 (None, "level0", "Stub", """
-Found the end of a hand-rolled one on the carpet, burnt down to the paper. It was still warm.
+Found the roach of a joint on the carpet, smoked down to the paper. It was still warm.
 
 Someone had been in this room a minute before me and had not stepped on the carpet again after. The nap was undisturbed. There was only the stub, sitting on top of it like it had been put down from above.
 """),
 (None, "camp", "Camp Rules", """
 1. One person on the lamp at a time.
 2. Nobody sleeps while the rope is slack.
-3. The green stays in the tin by the door. A little, if you must, and only after the watch is changed.
+3. The weed stays in the tin by the door. A little, if you must (a toke, not a bowl), and only after the watch is changed.
 4. If a visitor says his name is Baylin, give him a bottle and let him go.
 """),
 ]
