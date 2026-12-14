@@ -312,7 +312,7 @@ final class Stories {
                 "There was an outlet on the wall of my camp room at about waist height. I used it for three days.\n\nOn the fourth, it was shoulder height, and a little loose. I'd have bet my cracker ration it wasn't there at all, the day before.",
                 "It shook when I leaned on the wall. I stopped leaning on the wall.\n\nSomething small was inside it. I could hear it breathing against the plastic. Please, if you find one that shakes, leave it alone."}, null),
             new Lore.Entry("level0", "Low Doorways", new String[]{
-                "A quarter of the doorways in Level 0 are two blocks high instead of three. A tall man ducks.\n\nThe thing about the low ones is that the Bacteria don't go through them. Whatever they are, they won't stoop.",
+                "A quarter of the doorways in Level 0 are two blocks high instead of three. A tall man ducks.\n\nThe thing about the low ones is that the Bacteria do go through them, but they have to go down on their knees to do it, and they are slow and loud about it. Anything lower than that, they can't.",
                 "Camp where there's a low doorway. Take the tall rooms to travel, the low rooms to sleep.\n\nStaff of the Department were told to carry this card. Most of us shrank an inch in the first year, and were relieved."}, null),
             new Lore.Entry("level0", "Crown Molding", new String[]{
                 "The molding where the wall meets the ceiling, a plain white strip. I measured the width of it in different rooms.\n\nIt is exactly the width of my hand, in every room.",
@@ -1315,6 +1315,26 @@ final class Stories {
             new Lore.Entry("level0", "Stub", new String[]{
                 "Found the roach of a joint on the carpet, smoked down to the paper. It was still warm.\n\nSomeone had been in this room a minute before me and had not stepped on the carpet again after. The nap was undisturbed. There was only the stub, sitting on top of it like it had been put down from above."}, null),
             new Lore.Entry("camp", "Camp Rules", new String[]{
-                "1. One person on the lamp at a time.\n2. Nobody sleeps while the rope is slack.\n3. The weed stays in the tin by the door. A little, if you must (a toke, not a bowl), and only after the watch is changed.\n4. If a visitor says his name is Baylin, give him a bottle and let him go."}, null));
+                "1. One person on the lamp at a time.\n2. Nobody sleeps while the rope is slack.\n3. The weed stays in the tin by the door. A little, if you must (a toke, not a bowl), and only after the watch is changed.\n4. If a visitor says his name is Baylin, give him a bottle and let him go."}, null),
+            new Lore.Entry("level0", "Field Note: Listening", new String[]{
+                "It does not chase what it can't place. I watched one stop in a corridor for four minutes because a door somewhere clicked. It stood with its head on one side and did not breathe, and neither did I.\n\nWalking is nothing to it. I walked past a junction it was standing beyond and it never turned.",
+                "A sprint turned it. I know because I did it by accident. Fifteen, twenty blocks of carpet and it was suddenly very interested in my corridor.\n\nIt didn't run at me. It came slowly, and stopped often, and listened again. Quiet beats fast. Always."}, null),
+            new Lore.Entry("level0", "Do Not Run", new String[]{
+                "Written on the back of a ceiling tile.\n\nRunning is loud. Jumping is louder. Tile and concrete are louder than carpet. Wading is loudest of all, so stay out of the wet rooms when you can hear it.",
+                "A wall halves how far a sound goes. Two walls, you are mostly safe. But it will know SOMEWHERE, and it will come to the somewhere.",
+                "If you have to move, crouch. If you have to open a door, open it slowly and hold the handle until it clicks. If you have to eat, eat in a corner with your back to a wall and chew slowly.\n\nEating is quiet. Almost nothing is as quiet as that."}, null),
+            new Lore.Entry("level0", "Corner", new String[]{
+                "I thought it was a coat stand. Round the corner at the end of the hall there was something tall and thin, a little way in, with its head at the very edge of the wall.\n\nI looked at it for an hour. It looked at nothing. Then I understood it was looking at the hall, at me, one eye's worth of it, just around the edge.",
+                "I backed up. It did not come. It stayed exactly where it was until I was out of sight, and then I think it went on watching the place where I had been.\n\nIt is patient. Patience is the worst thing about it."}, null),
+            new Lore.Entry("level0", "The Black Film", new String[]{
+                "Where it has been the floor goes dull, as if someone had breathed on a dark window. A thin black film, a few blocks of it, like mould. If you step on it it does nothing. In a day it is paler. In two it is gone.\n\nSo the film means it was here lately. Lately is not the same as now. But it is close.",
+                "There are places where the film is thick and goes on and on, and there is one spot in the middle where somebody fell. I will not say who. The ones who fell are where it comes back to.\n\nDo not go and look at the middle of the film. I did."}, null),
+            new Lore.Entry("level0", "Calls", new String[]{
+                "I counted the calls over three nights. There are two kinds.\n\nThe long one, from far off, goes up, then holds, then comes down, and you feel it in your chest before your ears. It happens once, and then nothing for a minute or two, and the quiet afterwards is worse.",
+                "The other kind is short and wrong. It stops half way, as if something has put a hand over its mouth.\n\nThe first time I thought it was somebody crying. Then I heard it again, exactly the same, and I knew people never cry exactly the same twice. It is a copy, and it has only ever heard it once."}, null),
+            new Lore.Entry("level0", "Letter, Unsent", new String[]{
+                "Marta,\n\nSomething knocks. Three knocks on the wall of the room where I sleep, and then it waits. I did not knock back.",
+                "My neighbour did. The next night he was not there. His door was open and the carpet outside it was dull and black in a long smear, as if something had stood there a long time.",
+                "So I have decided what I do. I stay quiet. I breathe through my nose. I keep to the carpet and away from the tile. If it knocks I let it knock.\n\nIt cannot get into anything lower than two blocks. I measured the vent in the east wall: one block. I am going to live in the vent.\n\nTell Dad I am fine."}, null));
     }
 }
