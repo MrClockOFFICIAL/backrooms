@@ -59,6 +59,14 @@ public final class BacteriaSpawner {
         if (active.size() >= cfg.maxActive) return null;
         RandomSource r = level.getRandom();
         BlockPos at = null;
+        if (!hunt && cfg.nests && r.nextDouble() < cfg.nestSpawnChance) {                  // out of a nest, if one is far enough and unseen
+            for (BlockPos n : BacteriaNests.get(level).all()) {
+                double d = Math.sqrt(n.distSqr(player.blockPosition()));
+                if (d < cfg.minSpawnDistance || d > cfg.maxSpawnDistance + 32 || !roomy(level, n)) continue;
+                if (PlayerObservation.couldSee(player, Vec3.atBottomCenterOf(n).add(0, 2.5, 0), 80)) continue;
+                if (FootRoute.reaches(level, player, n, FootRoute.STAND)) { at = n; break; }
+            }
+        }
         for (int tries = 0; tries < 10 && at == null; tries++) {
             BlockPos p = LurkPointFinder.find(level, player, player.position(), cfg.minSpawnDistance, cfg.maxSpawnDistance,
                     LurkPointFinder.Visibility.HIDDEN, null, r);

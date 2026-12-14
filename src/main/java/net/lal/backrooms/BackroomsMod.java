@@ -367,6 +367,9 @@ public final class BackroomsMod implements ModInitializer {
             indestructible(MapColor.COLOR_GREEN, BlockSoundSets.MOSS_CARPET).noOcclusion().noCollision());
     public static final Block MOSS_CARPET = register("fisher_mill_moss_carpet", net.lal.backrooms.fisher_mill.DebrisBlock::new,
             indestructible(MapColor.COLOR_GREEN, BlockSoundSets.MOSS_CARPET).noOcclusion().noCollision());
+    /** A film of black mould where a Bacteria has been (tools/make_bacteria_mould.py); fades by itself. */
+    public static final Block BLACK_MOULD = register("black_mould", net.lal.backrooms.bacteria.BlackMouldBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0f).sound(BlockSoundSets.MOSS_CARPET).noOcclusion().noCollision().randomTicks());
     public static final Block STEEL_SHELVING = register("fisher_mill_steel_shelving", net.lal.backrooms.fisher_mill.SteelShelvingBlock::new,
             indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
     public static final Block BLOOD_STAIN = register("fisher_mill_blood_stain", net.lal.backrooms.fisher_mill.BloodDecalBlock::new,
@@ -516,6 +519,7 @@ public final class BackroomsMod implements ModInitializer {
         BacteriaEntities.init();
         ServerTickEvents.END_LEVEL_TICK.register(BacteriaSpawner::tick);
         net.lal.backrooms.bacteria.BacteriaNoise.init();
+        net.lal.backrooms.bacteria.BacteriaNests.init();
         ServerTickEvents.END_LEVEL_TICK.register(net.lal.backrooms.bacteria.BacteriaDebug::tick);
         // sanity, and what restores it
         net.lal.backrooms.sanity.Sanity.init();

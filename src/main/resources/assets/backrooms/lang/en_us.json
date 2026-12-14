@@ -1725,5 +1725,6 @@
  "subtitles.backrooms.bacteria.voice.creak": "Something creaks",
  "subtitles.backrooms.bacteria.voice.tile_scrape": "Something scrapes tile",
  "subtitles.backrooms.bacteria.voice.panel_knock": "Something knocks on the ceiling",
- "subtitles.backrooms.bacteria.voice.knock": "Something knocks"
+ "subtitles.backrooms.bacteria.voice.knock": "Something knocks",
+ "block.backrooms.black_mould": "Black Mould"
 }

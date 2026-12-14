@@ -385,6 +385,7 @@ public final class BacteriaBrain extends Goal {
     }
 
     private void wander(ServerLevel level, BacteriaConfig cfg) {
+        if (cfg.mould && e.tickCount % 400 == 0 && r.nextInt(3) == 0) BacteriaNests.place(level, e.blockPosition());   // it leaves black mould where it has been
         if (act != Act.NONE) { act(level, cfg); return; }
         if (e.tickCount % 20 == 0) maybeStartAct(level, cfg);
         if (--farHowlIn <= 0) {

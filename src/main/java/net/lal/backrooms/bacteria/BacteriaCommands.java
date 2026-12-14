@@ -18,8 +18,10 @@ public final class BacteriaCommands {
                 .executes(c -> debug(c.getSource(), !BacteriaDebug.on(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("on").executes(c -> debug(c.getSource(), true)))
                 .then(Commands.literal("off").executes(c -> debug(c.getSource(), false)));
+        var nest = Commands.literal("nest").executes(c -> nest(c.getSource(), false))
+                .then(Commands.literal("clear").executes(c -> nest(c.getSource(), true)));
         d.register(Commands.literal("bacteria").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
-                .then(spawn).then(debug));
+                .then(spawn).then(debug).then(nest));
     }
 
     private static int spawn(CommandSourceStack src, boolean hunt) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
@@ -35,5 +37,19 @@ public final class BacteriaCommands {
         BacteriaDebug.set(src.getPlayerOrException(), on);
         src.sendSuccess(() -> Component.literal("Bacteria debug " + (on ? "on: state, suspicion, guess and last-known marks above each one." : "off.")), false);
         return 1;
+    }
+
+    private static int nest(CommandSourceStack src, boolean clear) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        var nests = BacteriaNests.get(src.getLevel());
+        if (clear) {
+            nests.clearAll();
+            src.sendSuccess(() -> Component.literal("All nests forgotten."), false);
+            return 1;
+        }
+        boolean added = nests.add(p.blockPosition());
+        if (added) BacteriaNests.scatter(src.getLevel(), p.blockPosition(), 3, 9);
+        src.sendSuccess(() -> Component.literal(added ? "A nest here (" + nests.all().size() + " in all)." : "There is already a nest within 12 blocks."), false);
+        return added ? 1 : 0;
     }
 }
