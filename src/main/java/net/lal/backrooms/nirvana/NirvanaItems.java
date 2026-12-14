@@ -212,6 +212,7 @@ public final class NirvanaItems {
                 }
                 if (!p.isCreative()) out = new ItemStack(OLD_PIPE);
             }
+            peace = Math.round(peace * Tolerance.hit(p, kind == Kind.BONG ? 2.2f : kind == Kind.JOINT ? 1f : 1.5f));        // more tolerance, shorter Peace
             p.addEffect(new MobEffectInstance(NirvanaEffects.PEACE, peace, 0));
             Vapor.exhale(L, p, 0xdfe6df, p.isShiftKeyDown());
             return out;
