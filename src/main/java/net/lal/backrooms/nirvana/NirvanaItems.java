@@ -43,26 +43,29 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Hemp and the things made from it: seeds, cloth, buds, joints, pipes, a bong, a salve, brownies and a deerstalker; and the vape set: a
- * 510 battery, empty and filled 510 carts, the pen they screw into, a dispo cart and six flavours of Nimbus Bar disposable.
+ * 510 battery, empty and filled 510 carts, the pen they screw into, a dispo cart and fourteen flavours of Geek Bar disposable (3D, with a live puff and battery screen).
  *
  * <p>Everything stateful (hits left, battery charge, what is in the bong) lives in the item's custom data. All numbers [DEFAULT].
  */
 public final class NirvanaItems {
     public static final List<Item> ALL = new ArrayList<>();
-    public static final int JOINT_HITS = 8, CART_HITS = 12, DISPO_HITS = 8, BAR_HITS = 20, HIT_COST = 5;
+    public static final int CART_HITS = 12, DISPO_HITS = 8, BAR_HITS = 20, HIT_COST = 5;
 
     public record Flavor(String id, String name, int color) {}
 
-    public static final Flavor[] FLAVORS = {new Flavor("watermelon_ice", "Watermelon Ice", 0xff5a6e), new Flavor("blue_razz_ice", "Blue Razz Ice", 0x4678ff),
-            new Flavor("sour_apple", "Sour Apple", 0x8cdc3c), new Flavor("glow_berry", "Glow Berry", 0xffaa3c),
-            new Flavor("cherry_blossom", "Cherry Blossom", 0xffaac8), new Flavor("cool_mint", "Cool Mint", 0x78ffdc)};
+    public static final Flavor[] FLAVORS = {new Flavor("pulse_x_watermelon_ice", "Pulse X (Watermelon Ice)", 0xff5a6e), new Flavor("pulse_blue_razz_ice", "Pulse (Blue Razz Ice)", 0x4678ff),
+            new Flavor("pulse_juicy_peach_ice", "Pulse (Juicy Peach Ice)", 0xffaa6e), new Flavor("pulse_white_gummy_ice", "Pulse (White Gummy Ice)", 0xebebf5),
+            new Flavor("pulse_miami_mint", "Pulse (Miami Mint)", 0x6ee6c8), new Flavor("pulse_strawberry_banana", "Pulse (Strawberry Banana)", 0xff7896),
+            new Flavor("pulse_tropical_rainbow_blast", "Pulse (Tropical Rainbow Blast)", 0xffbe3c), new Flavor("pulse_fcuking_fab", "Pulse (Fcuking Fab)", 0xff3cc8),
+            new Flavor("pulse_sour_apple_ice", "Pulse (Sour Apple Ice)", 0x8cdc3c), new Flavor("pulse_pink_lemonade", "Pulse (Pink Lemonade)", 0xffa0c8),
+            new Flavor("pulse_meta_moon", "Pulse (Meta Moon)", 0x966eff), new Flavor("lemon_hubba", "Lemon Hubba", 0xffe646),
+            new Flavor("blue_razz_hubba", "Blue Razz Hubba", 0x3c64f0), new Flavor("strawberry_watermelon_hubba", "Strawberry Watermelon Hubba", 0xff5064)};
 
     public static final Item HEMP = reg("hemp", new Item.Properties(), Item::new);
     public static final Item HEMP_SEEDS = reg("hemp_seeds", new Item.Properties().useItemDescriptionPrefix(), p -> new net.minecraft.world.item.BlockItem(NirvanaBlocks.HEMP_CROP, p));
     public static final Item HEMP_CLOTH = reg("hemp_cloth", new Item.Properties(), Item::new);
     public static final Item WEED = reg("weed", new Item.Properties(), Item::new);
     public static final Item JOINT = reg("joint", new Item.Properties().stacksTo(16), p -> new Smokable(p, Kind.JOINT));
-    public static final Item ROACH = reg("roach", new Item.Properties(), Item::new);
     public static final Item OLD_PIPE = reg("old_pipe", new Item.Properties().stacksTo(1), Item::new);
     public static final Item STUFFED_PIPE = reg("stuffed_pipe", new Item.Properties().stacksTo(1), p -> new Smokable(p, Kind.PIPE));
     public static final Item SUSPICIOUS_PIPE = reg("suspicious_pipe", new Item.Properties().stacksTo(1), p -> new Smokable(p, Kind.SUSPICIOUS));
@@ -85,7 +88,7 @@ public final class NirvanaItems {
     public static final Item[] BARS = new Item[FLAVORS.length];
 
     static {
-        for (int i = 0; i < FLAVORS.length; i++) BARS[i] = reg("nimbus_bar_" + FLAVORS[i].id(), new Item.Properties().stacksTo(1), Vape::new);
+        for (int i = 0; i < FLAVORS.length; i++) BARS[i] = reg("geek_bar_" + FLAVORS[i].id(), new Item.Properties().stacksTo(1).component(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(List.of(10f, 4f), List.of(), List.of(), List.of())), Vape::new);
     }
 
     public enum Kind { JOINT, PIPE, SUSPICIOUS, BONG }
@@ -183,7 +186,7 @@ public final class NirvanaItems {
         @Override
         public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity e) {
             if (!(level instanceof ServerLevel L) || !(e instanceof Player p)) return stack;
-            int peace = switch (kind) { case JOINT -> 20 * 9; case PIPE, SUSPICIOUS -> 20 * 100; case BONG -> 20 * 150; };
+            int peace = switch (kind) { case JOINT -> 20 * 75; case PIPE, SUSPICIOUS -> 20 * 100; case BONG -> 20 * 150; };
             ItemStack out = stack;
             if (kind == Kind.BONG) {
                 ItemStack w = findWeed(p);
@@ -201,23 +204,7 @@ public final class NirvanaItems {
                     CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.remove("potion"));
                 }
             } else if (kind == Kind.JOINT) {
-                // eight hits: each one burns it down a stage (its model changes); the last leaves nothing
-                int left = geti(stack, "hits", JOINT_HITS) - 1;
-                ItemStack rest = stack.getCount() > 1 ? stack.copyWithCount(stack.getCount() - 1) : ItemStack.EMPTY;     // the others stay as they were
-                if (left <= 0) {
-                    out = new ItemStack(ROACH);                       // the last hit leaves a roach
-                } else {
-                    out = stack.copyWithCount(1);
-                    puti(out, "hits", left);
-                    out.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(List.of((float) (JOINT_HITS - left)), List.of(), List.of(), List.of()));
-                }
-                if (!rest.isEmpty()) {
-                    // a stack: the others stay in the hand, the one being smoked goes to the inventory (or drops)
-                    ItemStack smoked = out;
-                    if (!smoked.isEmpty() && !p.getInventory().add(smoked)) p.spawnAtLocation(L, smoked);
-                    out = rest;
-                }
-                if (p.isCreative() && !out.isEmpty()) out = out.copy();
+                if (!p.isCreative()) stack.shrink(1);
             } else {
                 if (kind == Kind.SUSPICIOUS) {
                     Holder<net.minecraft.world.effect.MobEffect>[] pool = new Holder[]{MobEffects.NIGHT_VISION, MobEffects.JUMP_BOOST, MobEffects.SPEED, MobEffects.BLINDNESS, MobEffects.NAUSEA, MobEffects.SLOW_FALLING, MobEffects.SATURATION};
@@ -226,7 +213,6 @@ public final class NirvanaItems {
                 if (!p.isCreative()) out = new ItemStack(OLD_PIPE);
             }
             p.addEffect(new MobEffectInstance(NirvanaEffects.PEACE, peace, 0));
-            if (p instanceof net.minecraft.server.level.ServerPlayer sp) Weed.hit(sp, kind == Kind.BONG ? 2.2f : kind == Kind.JOINT ? 1f : 1.5f);
             Vapor.exhale(L, p, 0xdfe6df, p.isShiftKeyDown());
             return out;
         }
@@ -308,6 +294,13 @@ public final class NirvanaItems {
             return 0xe8eef2;
         }
 
+        /** Keeps the screen on a Geek Bar in step with what is in it: puffs left (0..10 segments) and battery (0..4 bars). */
+        public static void syncScreen(ItemStack s) {
+            int hits = geti(s, "hits", BAR_HITS), charge = geti(s, "charge", 100);
+            s.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(
+                    List.of((float) Math.ceil(10f * hits / BAR_HITS), (float) Math.ceil(4f * charge / 100f)), List.of(), List.of(), List.of()));
+        }
+
         @Override
         public boolean isBarVisible(ItemStack s) {
             return s.is(BATTERY) || s.is(PEN) || s.is(CART) || s.is(DISPO_CART) || isBar();
@@ -356,6 +349,7 @@ public final class NirvanaItems {
             if ((s.is(BATTERY) || s.is(PEN) || isBar()) && other.is(Items.REDSTONE)) {
                 if (!p.isCreative()) other.shrink(1);
                 puti(s, "charge", 100);
+                if (isBar()) syncScreen(s);
                 p.sendOverlayMessage(Component.translatable("message.backrooms.charged"));
                 return InteractionResult.SUCCESS;
             }
@@ -388,6 +382,7 @@ public final class NirvanaItems {
                 if (charge <= 0) { p.sendOverlayMessage(Component.translatable(isBar() ? "message.backrooms.bar_dead" : "message.backrooms.pen_dead")); return InteractionResult.FAIL; }
                 puti(s, "hits", hits - 1);
                 if (!s.is(DISPO_CART)) puti(s, "charge", Math.max(0, charge - HIT_COST));
+                if (isBar()) syncScreen(s);
                 Vapor.hit(L, p, flavorColor());
                 Vapor.exhale(L, p, flavorColor(), p.isShiftKeyDown());
                 if (s.is(DISPO_CART) && hits - 1 <= 0 && !p.isCreative()) { /* spent, but kept: it is empty */ }

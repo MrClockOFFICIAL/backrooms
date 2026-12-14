@@ -8,7 +8,6 @@ public final class Nirvana {
         NirvanaBlocks.init();
         NirvanaItems.init();
         NirvanaEntities.init();
-        Weed.init();
     }
 
     private Nirvana() {}

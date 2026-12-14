@@ -473,43 +473,6 @@ public final class Director {
         send(p, t);
     }
 
-    /**
-     * What weed does to a mind that has had too much of it [ANSWER 13 Dec: "Momo-related paranoia must be EXTREMELY RARE"]. Mostly it has
-     * nothing to do with her: a sound from too far off to name, a door that isn't open, a stretch of wall that isn't quite the pattern,
-     * a breath of silence. Only "momo" is hers, and then it is only a sound, never her (no apparition, no spawn, nothing that follows).
-     * Returns whether something happened. Not part of her mind: it leaves her memory, her pace and her spawn rate alone.
-     */
-    public static boolean weed(ServerPlayer p, RandomSource r, String kind) {
-        ServerLevel L = (ServerLevel) p.level();
-        switch (kind) {
-            case "sound" -> {
-                String[] sounds = {"minecraft:block.chest.close", "minecraft:block.iron_door.close", "minecraft:block.gravel.step", "minecraft:block.wooden_door.open",
-                        "minecraft:block.metal.hit", "minecraft:block.chain.step", "minecraft:block.wool.step", "minecraft:block.glass.break"};
-                Vec3 at = p.position().add(Vec3.directionFromRotation(0, r.nextFloat() * 360).scale(14 + r.nextInt(14))).add(0, r.nextInt(3) - 1, 0);
-                sound(p, at, sounds[r.nextInt(sounds.length)], 0.2f + r.nextFloat() * 0.25f);
-                return true;
-            }
-            case "door" -> { return small(p, Small.DOOR, r); }
-            case "shift" -> { return familiarity(p, r, false); }
-            case "silence" -> {
-                silence(p, 30 + r.nextInt(50), false);
-                return true;
-            }
-            case "momo" -> {
-                // a sound that could be hers; it proves nothing, and nothing follows it
-                Vec3 at = p.position().add(Vec3.directionFromRotation(0, r.nextFloat() * 360).scale(16 + r.nextInt(14)));
-                sound(p, at, r.nextBoolean() ? "backrooms:entity.momo.footstep" : "backrooms:entity.momo.whisper", 0.18f + r.nextFloat() * 0.14f);
-                return true;
-            }
-            default -> { return false; }
-        }
-    }
-
-    /** A sound only this player hears, at a place (public for the weed's echoes). */
-    public static void phantom(ServerPlayer p, Vec3 at, String id, float vol) {
-        sound(p, at, id, vol);
-    }
-
     static void silence(ServerPlayer p, int ticks, boolean deep) {
         CompoundTag t = percept("silence");
         t.putInt("ticks", ticks);

@@ -8,7 +8,7 @@ carry spoilers (🔒).
 
 ## Beta 1.2 (built 11 Dec, local, not pushed): what is left
 
-- [ ] **Weed (built 13 Dec, local):** read the 50 papers in `tools/stories_weed.py` (written by Claude, never read by the author); play the High for real (sway, haze, missing far sounds, echoed step, silences) and tune the `[DEFAULT]` numbers in `Weed.java` (relief 20 s, drain 0.04-0.20/s, vision 1-4.5%/s, tolerance +7% per joint hit, 5% per minute wear-off); judge the joint in hand and the bong; decide whether the old stamina numbers in an existing `backrooms_vitals.json` should be kept (version 2 replaces them).
+- [ ] **Geek Bars (built 14 Dec, local):** play them; read the 50 papers in `tools/stories_weed.py` (never read by the author). **Not built from the supplied Smoking Mod jar (asked 14 Dec, not yet decided): the placed Bong block with potions, Reefer mob, Jam music disc, Peace banner pattern, Bliss Bloom, hemp crate/burlap colours check.** Vending machine, Smoke Shop Generator and Mevius were refused for the backrooms [ANSWER 14 Dec].
 - [ ] **Listen to Momo's new sounds** (never heard): breath, clucks, each floor's steps, the seven moods, the mimic copies, muffled/ring, the crying. Tune by ear; `/momo debug sounds all`. ❓ questions (a)-(e) in HANDOFF §14 (version number, keep old crying as classic, momolings/jumpscare use new set, config version).
 - [ ] Tests: `ClockNightClientTest` flakes under load. Listen to the Wallflower and Baylin sounds.
 
