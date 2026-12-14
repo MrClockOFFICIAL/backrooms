@@ -872,6 +872,13 @@ public final class BacteriaBrain extends Goal {
     public Mood mood() { return mood; }
     public Act act() { return act; }
 
+    /** Test hook: be in the middle of this behaviour. */
+    public void forceAct(Act a, Player target) {
+        setMood(Mood.WANDER);
+        setAct(a);
+        if (target != null) this.target = target.getUUID();
+    }
+
     /** Test hook: stand still (wandering) for this long. */
     public void hold(int ticks) { idleLeft = ticks; goal = null; }
 

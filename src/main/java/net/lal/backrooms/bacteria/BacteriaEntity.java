@@ -126,6 +126,11 @@ public class BacteriaEntity extends Monster {
                 net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
 
+    /** Test hook: pose it crawling (or not) with no AI running. */
+    public void setCrawlingForTest(boolean c) {
+        setCrawling(c);
+    }
+
     public boolean canStandHere() {
         return level().noCollision(this, getDimensions(Pose.STANDING).makeBoundingBox(position()));
     }
@@ -148,9 +153,38 @@ public class BacteriaEntity extends Monster {
 
     // ------------------------------------------------------------------ boilerplate
 
+    /** Client: smoothed animation amounts (see BacteriaRenderState) and last tick's, for interpolation. */
+    public final float[] anim = new float[8], animOld = new float[8];
+
+    private void tickAnim() {
+        var m = mood();
+        var a = act();
+        float[] want = new float[8];
+        want[0] = crawling() ? 1 : 0;
+        want[1] = m == BacteriaBrain.Mood.LISTEN ? 1 : 0;
+        want[2] = m == BacteriaBrain.Mood.NOTICE ? 1 : 0;
+        want[3] = a == BacteriaBrain.Act.PAUSE || a == BacteriaBrain.Act.CORNER_WATCH || a == BacteriaBrain.Act.OBSERVE ? 1 : 0;
+        want[4] = m == BacteriaBrain.Mood.SEARCH ? 1 : 0;
+        want[5] = m == BacteriaBrain.Mood.INVESTIGATE ? 1 : 0;
+        want[6] = howlTicks() > 0 ? Math.min(1f, howlTicks() / 6f) : 0;
+        // lean toward whichever side is closer to a wall (it hugs corridors)
+        float lean = 0;
+        double yaw = Math.toRadians(yBodyRot);
+        double sx = Math.cos(yaw), sz = Math.sin(yaw);
+        boolean left = !level().getBlockState(BlockPos.containing(getX() - sx * 1.4, getY() + 1, getZ() - sz * 1.4)).getCollisionShape(level(), BlockPos.containing(getX() - sx * 1.4, getY() + 1, getZ() - sz * 1.4)).isEmpty();
+        boolean right = !level().getBlockState(BlockPos.containing(getX() + sx * 1.4, getY() + 1, getZ() + sz * 1.4)).getCollisionShape(level(), BlockPos.containing(getX() + sx * 1.4, getY() + 1, getZ() + sz * 1.4)).isEmpty();
+        if (left != right) lean = left ? -1 : 1;
+        want[7] = lean;
+        for (int i = 0; i < 8; i++) {
+            animOld[i] = anim[i];
+            anim[i] += (want[i] - anim[i]) * (i == 2 ? 0.45f : i == 6 ? 0.5f : 0.18f);
+        }
+    }
+
     @Override
     public void tick() {
         super.tick();
+        if (level().isClientSide()) tickAnim();
         if (level().isClientSide() && attackAnimTicks > 0) attackAnimTicks--;
         if (!level().isClientSide() && howlTicks() > 0) setHowlTicks(howlTicks() - 1);
     }
