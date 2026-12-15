@@ -139,6 +139,7 @@ Before the README table is next edited, ask the author whether to reword that ro
 - Changed [ANSWER 14 Dec]: momolings made to resemble the new Momo: dark eye sockets with grey-white eyes and big black pupils, layered bangs and long ragged hair strands, gaunt ribbed body, brown scaly brick-pattern legs (replaces "leave them as they are", HANDOFF §4).
 - Changed [ANSWER 14 Dec]: momoling eyes now flat in dark sockets (no popping out) and the smile is painted thin and wide like Momo's (the lip slab and drool are gone); made cuter than Momo with equal round eyes with sparkles, pink cheeks and softer sockets.
 - Changed [ANSWER 14 Dec]: momolings are now Momo's own model (`MomoParts`: layered head, long neck, plucked-bird body, wing stubs, bird legs) made smaller, chubbier and softer: wider body, bigger rounder head, short thick legs, flattened round eyes, pale warm softened texture with pink cheeks (`tools/make_momoling.py` now derives `momoling.png` from `momo.png`). Replaces the earlier hand-built momoling box model.
+- Changed [ANSWER 15 Dec]: den momolings are now 0.25 to 1.25 blocks tall (was 0.25 to 0.75).
 - Changed [ANSWER 14 Dec]: the Life Form's third leg is now shorter, crooked and out to the right side, hung low on the flank and barely taking weight (the other two legs and the gait are unchanged).
 
 ## Beta 1.0.02 "Fixes", 5 Dec 2026

@@ -1447,7 +1447,7 @@ public final class FisherMillGenerator {
             if (!(here.isAir() || here.is(BackroomsMod.MOMO_HOARD) || here.is(BackroomsMod.FISHER_MILL_DEBRIS))) continue;
             MomolingEntity m = net.lal.backrooms.momo.MomoEntities.MOMOLING.create(level, net.minecraft.world.entity.EntitySpawnReason.STRUCTURE);
             if (m == null) break;
-            m.setHeightBlocks(0.25 + r.nextDouble() * 0.5);
+            m.setHeightBlocks(0.25 + r.nextDouble() * 1.0);
             m.snapTo(at.getX() + 0.5, at.getY() + (here.isAir() ? 0 : 0.4), at.getZ() + 0.5, r.nextFloat() * 360, 0);
             m.setPersistenceRequired();
             level.addFreshEntity(m);
