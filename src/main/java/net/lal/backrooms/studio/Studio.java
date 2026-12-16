@@ -156,6 +156,10 @@ public final class Studio {
             p.teleportTo(L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), p.getYRot() + 180, 0, false);
             return;
         }
+        if (kind == 4) {
+            net.lal.backrooms.layers.Layers.enter(p, net.lal.backrooms.layers.Layers.BASEMENT);
+            return;
+        }
         p.setAttached(CAME_FROM, door.getX() + "|" + door.getY() + "|" + door.getZ());
         BlockPos at = kind == 1 ? builder(L).suburb() : builder(L).street(0);
         if (kind == 2) p.setAttached(LOOPS, 0);
@@ -265,7 +269,7 @@ public final class Studio {
         /** The door at a position, if one was recorded: its kind. */
         public int door(BlockPos p) {
             String pre = "d|" + p.getX() + "|" + p.getZ() + "|";
-            for (int k = 1; k <= 3; k++) if (set().contains(pre + k)) return k;
+            for (int k = 1; k <= 4; k++) if (set().contains(pre + k)) return k;
             return 0;
         }
 

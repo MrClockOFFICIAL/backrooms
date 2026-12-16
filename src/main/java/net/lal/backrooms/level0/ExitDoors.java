@@ -77,7 +77,7 @@ public final class ExitDoors {
         if (level.dimension() == net.lal.backrooms.studio.Studio.KEY) {                       // the studio's own doors
             int k = net.lal.backrooms.studio.Studio.Data.get(level).door(low);
             if (k > 0) {
-                if (k < 3) {
+                if (k < 3 || k == 4) {
                     BlockPos in = low.relative(out);
                     net.lal.backrooms.studio.Studio.useDoor(level, in, k, p);
                 } else net.lal.backrooms.studio.Studio.useDoor(level, low, 3, p);
