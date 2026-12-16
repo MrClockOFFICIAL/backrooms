@@ -288,7 +288,7 @@ public final class StudioBuilder {
             }
             wrecked++;
         }
-        // a wall niche: a one-block recess, shoulder high, with a lantern standing in it (only where the wall is thick enough)
+        // a wall niche: a one-block recess, shoulder high, mostly empty (a lantern or a candle in a few) (only where the wall is thick enough)
         if (r.nextDouble() < 0.35 && !per.isEmpty()) {
             int[] c = per.get(r.nextInt(per.size()));
             Direction f = Direction.from2DDataValue(c[2]);
@@ -296,7 +296,8 @@ public final class StudioBuilder {
             if (at(wx, FY + 2, wz).is(StudioBlocks.WALL) && at(bx, FY + 2, bz).is(StudioBlocks.WALL) && at(wx, FY + 3, wz).is(StudioBlocks.WALL)) {
                 put(wx, FY + 2, wz, Blocks.AIR);
                 put(wx, FY + 3, wz, Blocks.AIR);
-                put(wx, FY + 2, wz, Blocks.LANTERN);
+                if (r.nextInt(3) == 0) put(wx, FY + 2, wz, Blocks.LANTERN);       // mostly empty: one niche in three holds a lantern [ANSWER 16 Dec]
+                else if (r.nextInt(4) == 0) put(wx, FY + 2, wz, Blocks.CANDLE);
                 niches++;
             }
         }

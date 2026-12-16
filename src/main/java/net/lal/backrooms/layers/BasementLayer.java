@@ -43,6 +43,73 @@ final class BasementLayer {
         rottenPatch(L, P, r, reach);
         furnish(L, P, r, reach);
         ironDoor(L, P, r, reach);
+        passages(L, P, r, reach);
+        pierNumbers(L, P);
+    }
+
+    /**
+     * Service passages: a straight 1-wide, 2-high cut through solid wall from one open cell to another open cell up to passageLen blocks off, kept only where both
+     * flanks are solid the whole way (so it never breaks into a room). Pipes run along the roof and a pull-chain lamp hangs every ninth block.
+     */
+    static void passages(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
+        BasementConfig cfg = BasementConfig.get();
+        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = Layers.FLOOR_Y + 1;
+        net.minecraft.core.BlockPos.MutableBlockPos m = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int made = 0, tries = 0; made < cfg.passages && tries < 4000; tries++) {
+            int x = 3 + r.nextInt(S - 6), z = 3 + r.nextInt(S - 6);
+            net.minecraft.core.Direction d = net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(r);
+            if (!reach[x][z] || P.airTop[x][z] < Layers.H) continue;
+            int len = 0;
+            boolean ok = false;
+            for (int k = 1; k <= cfg.passageLen; k++) {
+                int cx = x + d.getStepX() * k, cz = z + d.getStepZ() * k;
+                if (cx < 2 || cz < 2 || cx >= S - 2 || cz >= S - 2) break;
+                if (reach[cx][cz] && P.airTop[cx][cz] >= Layers.H) { ok = k >= 3; len = k; break; }
+                boolean solid = L.getBlockState(m.set(ox + cx, y, oz + cz)).isSolid() && L.getBlockState(m.set(ox + cx, y + 1, oz + cz)).isSolid()
+                        && L.getBlockState(m.set(ox + cx, y + 2, oz + cz)).isSolid() && L.getBlockState(m.set(ox + cx, y - 1, oz + cz)).isSolid();
+                if (!solid) break;
+            }
+            if (!ok) continue;
+            for (int k = 1; k < len; k++) {
+                int cx = ox + x + d.getStepX() * k, cz = oz + z + d.getStepZ() * k;
+                L.setBlock(m.set(cx, y, cz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+                L.setBlock(m.set(cx, y + 1, cz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+                net.minecraft.world.level.block.state.BlockState roof = k % 9 == 4 ? net.lal.backrooms.BackroomsMod.PULL_CHAIN_LAMP.defaultBlockState()
+                        : net.lal.backrooms.BackroomsMod.YELLOW_PIPE.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, d.getAxis());
+                L.setBlock(m.set(cx, y + 2, cz), roof, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            }
+            made++;
+        }
+    }
+
+    /**
+     * Numbers on the Vault piers [ANSWER 16 Dec: numbers that skip or repeat]: a stencilled number on one open face of each pier, counting along its row of piers,
+     * except that now and then a pier has none, repeats its neighbour's number, or is out of order. Never explained.
+     */
+    static void pierNumbers(ServerLevel L, Layout P) {
+        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = Layers.FLOOR_Y + 2;
+        for (int x = 0; x < S; x++)
+            for (int z = 0; z < S; z++) {
+                int wx = ox + x, wz = oz + z;
+                if (wx % 8 != 0 || wz % 8 != 0 || kind(L.getSeed(), wx, wz) != 2) continue;
+                net.minecraft.core.BlockPos pier = new net.minecraft.core.BlockPos(wx, y, wz);
+                if (!L.getBlockState(pier).is(net.lal.backrooms.BackroomsMod.BASEMENT_PIER)) continue;
+                long h = Layers.mix(L.getSeed(), wx, wz, 0x4E0B3AL);
+                int n = Math.floorMod(wx / 8, 60) + 1, roll = (int) ((h >>> 20) % 100);
+                if (roll < 12) continue;                                           // no number
+                if (roll < 22) n = Math.max(1, n - 1);                             // the same as the one before
+                else if (roll < 30) n += 2 + (int) ((h >>> 40) % 5);              // out of order
+                for (net.minecraft.core.Direction f : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                    net.minecraft.core.BlockPos at = pier.relative(f);
+                    if (!L.getBlockState(at).isAir() || !L.getBlockState(at.below()).isAir()) continue;
+                    L.setBlock(at, net.minecraft.world.level.block.Blocks.OAK_WALL_SIGN.defaultBlockState().setValue(net.minecraft.world.level.block.WallSignBlock.FACING, f), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+                    if (L.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) {
+                        sign.setText(new net.minecraft.world.level.block.entity.SignText(java.util.List.of(net.minecraft.network.chat.Component.empty(), net.minecraft.network.chat.Component.literal(String.valueOf(n)), net.minecraft.network.chat.Component.empty(), net.minecraft.network.chat.Component.empty()),
+                                java.util.Collections.nCopies(4, net.minecraft.network.chat.Component.empty()), net.minecraft.world.item.DyeColor.BLACK, false), net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+                    }
+                    break;
+                }
+            }
     }
 
     /** One section in this many has a 3x3 patch of rotten floor somewhere in the open; it gives way and drops you into Water Damage [DEFAULT]. */

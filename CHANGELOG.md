@@ -2,6 +2,13 @@
 
 ## Unreleased (16 Dec)
 
+### Added (16 Dec, later; spoilers)
+- Basement: service passages (1 wide, 2 high, yellow pipes overhead, a pull-chain lamp every ninth block) cut through thick wall masses (config `passages`, `passageLen`); numbers on the Vault piers (black ink on a sign) that count along a row but sometimes skip, repeat or go out of order.
+- Water Damage: ceiling drips (sound and a falling drop, a few to a room), Hydrolitis from wading in deep water for 20 s (same effect as Level 1), sodden bedrooms (straw bed, wardrobe, candle; config `bedrooms` 0.25).
+- Studio: speakers always hum quietly (new sound `studio_speaker_hum`, tools/acoustics/make_studio_hum.py); wall niches are now mostly empty (a lantern in one in three, a candle in a few).
+- Test: LayerExtrasClientTest.
+- Cancelled by the author: the Smoking Mod Reefer; bongs are for weed, later.
+
 ### Added (Basement, 16 Dec; spoilers)
 - The figure: far down a long straight hall a still figure (a silent Wallflower body) stands; it vanishes when approached or after 90 s, and sometimes a pull-chain lamp comes on.
 - A one-way iron door (`BASEMENT_IRON_DOOR`) that opens into the Abandoned Studio and then seals itself.

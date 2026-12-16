@@ -14275,5 +14275,13 @@
     "attenuation_distance": 20
    }
   ]
+ },
+ "ambient.backrooms.studio.hum": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/studio_speaker_hum",
+    "attenuation_distance": 14
+   }
+  ]
  }
 }

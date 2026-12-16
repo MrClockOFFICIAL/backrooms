@@ -20,7 +20,7 @@ public final class LevelSounds {
     public static final SoundEvent LATTICE_WIND = register("ambient.backrooms.lattice.wind"), LATTICE_HUM = register("ambient.backrooms.lattice.hum");
     /** the Level 0 update (tools/make_beta12_sounds.py; none of it has been heard by ear): the Abandoned Studio, Water Damage, the Red Street, the Exit's wind and the ceilings. */
     public static final SoundEvent STUDIO_LOOP = register("ambient.backrooms.studio"), STREET_LOOP = register("ambient.backrooms.street"),
-            STUDIO_KICK = register("ambient.backrooms.studio.kick"), STUDIO_TONE = register("ambient.backrooms.studio.tone"),
+            STUDIO_KICK = register("ambient.backrooms.studio.kick"), STUDIO_HUM = register("ambient.backrooms.studio.hum"), STUDIO_TONE = register("ambient.backrooms.studio.tone"),
             STUDIO_CLICK = register("ambient.backrooms.studio.click"), STUDIO_SONG = register("ambient.backrooms.studio.song"),
             STUDIO_COUNT = register("ambient.backrooms.studio.count"), STUDIO_FEEDBACK = register("ambient.backrooms.studio.feedback"),
             WATER_DRIP = register("ambient.backrooms.water.drip"), WATER_GROAN = register("ambient.backrooms.water.groan"),

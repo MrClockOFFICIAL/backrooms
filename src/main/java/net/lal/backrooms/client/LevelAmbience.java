@@ -42,7 +42,7 @@ public final class LevelAmbience {
     private static Loop studioLoop, streetLoop, basementLoop;
     private static int bsmKnockT = 900, bsmDripT = 120, bsmThudT = 2400, bsmVentT = 1500;
     private static final Loop[] waterLoops = new Loop[4];
-    private static int waterStage = 1, studioTimer = 400, studioRare = 2400, dripT = 60, intercomT = 1800, waterGroanT = 900, trickleT = 500, fallT = 2400, ceilingT = 6000;
+    private static int waterStage = 1, studioTimer = 400, speakerHumT = 0, studioRare = 2400, dripT = 60, intercomT = 1800, waterGroanT = 900, trickleT = 500, fallT = 2400, ceilingT = 6000;
     private static Place place = Place.NONE;
     private static int checkTimer, oneShotTimer = 200;
     /** The mill's one-off sounds, each on its own clock: creaks now and then, a bang less often, the creepy ones rarely. */
@@ -109,6 +109,10 @@ public final class LevelAmbience {
         for (int k = 0; k < 4; k++) waterLoops[k] = keep(mc, waterLoops[k], LevelSounds.WATER_LOOP[k], place == Place.WATER && waterStage == k + 1, 0.6f);
         if (place == Place.STUDIO) {
             RandomSource r = p.getRandom();
+            if (--speakerHumT <= 0) {                                                                            // the speakers always hum, quietly: six seconds, seamless, from the nearest one within 14 blocks
+                speakerHumT = 120;
+                fromBlock(mc, LevelSounds.STUDIO_HUM, r, 0.35f, net.lal.backrooms.studio.StudioBlocks.SPEAKER, 14, false);
+            }
             if (--studioTimer <= 0) {                                                                            // every 40-110 s: a kick or a click from a speaker
                 studioTimer = 800 + r.nextInt(1400);
                 fromSpeaker(mc, r.nextInt(3) == 0 ? LevelSounds.STUDIO_CLICK : LevelSounds.STUDIO_KICK, r, 1f);

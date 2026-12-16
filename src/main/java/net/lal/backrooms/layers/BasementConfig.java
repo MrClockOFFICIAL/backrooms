@@ -39,6 +39,12 @@ public final class BasementConfig {
     /** How long a way up that skips the Studio and goes straight to Level 0 is, in steps (a normal flight is 10); it falls back to 10 where no stretch is that long [DEFAULT]. */
     public int skipSteps = 60;
 
+    /** Service passages per section: 1 wide, 2 high, pipes overhead, cut through the walls between two open places up to passageLen blocks apart [ANSWER 16 Dec: narrow pipe corridors]. */
+    public int passages = 4, passageLen = 32;
+
+    /** The chance a Water Damage section has a sodden bedroom [DEFAULT]. */
+    public double bedrooms = 0.25;
+
     private static BasementConfig INSTANCE;
 
     public static BasementConfig get() {

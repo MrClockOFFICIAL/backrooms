@@ -120,3 +120,5 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 
 
 - Release size: the the Level 0 update zip is 103,638,833 bytes (98.8 MiB), only ~1.2 MiB under GitHub's 100 MiB limit. `tools/shrink_textures.py` palette-reduces the 95 large PNGs (run it after the `make_*.py` generators and before `gradlew build`); it saved 14 MB. Next release needs more savings (smaller wallpaper textures, or drop old tape audio).
+
+- Smoking Mod: Jam music disc and Peace banner pattern still open (the Reefer is cancelled; bongs wait for weed). Basement passages are short (thin walls); consider thickening wall masses if longer ones are wanted.

@@ -995,3 +995,8 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 * **Hydrolitis in Water Damage: "Same as Level 1: wading in deep water for a while"** (Rec.).
 * **Studio wall niches: "Mostly empty, a few hold a prop"** (Rec.).
 * **Studio mirror and speakers** [ANSWER 16 Dec, not Rec.]: the mirror shows the room smashed (wrecked copy); **speakers always quietly hum**.
+
+### 16 Dec (later): built from those answers [CODE]
+* **Implemented:** Basement service passages (`BasementLayer.passages`; they only fit where wall mass is three or more cells thick in a straight line, so they are short, about 3-6 blocks, and the flanks are not checked: a passage can open into a neighbouring hall; ~65 pipe cells per 200-block section at `passages` = 12); Vault pier numbers (`pierNumbers`: 12% of piers have none, 10% repeat the previous, 8% out of order, count 1-60 by pier column); Water Damage bedrooms (`WaterLayer.bedrooms`, config `bedrooms` 0.25), ceiling drips and Hydrolitis from wading (`LayerExtras`, 20 s in water over half a block deep -> Hydrolitis 60 s); Studio speaker hum (client, from the nearest speaker within 14 blocks, every 6 s) and mostly-empty niches. The Studio's wrecked mirror copy (18%) and niches already existed before 16 Dec.
+* **Not built:** stairwells "further down" (answer: nothing deeper than Water Damage, so no work); Jam disc and Peace banner pattern (not covered by the "no Reefer" answer; still open, and bongs wait for weed).
+* **Unverified:** no sound heard; the hum is spectrogram-checked only by construction, not by `check_realism.py`; passages never viewed in a screenshot.

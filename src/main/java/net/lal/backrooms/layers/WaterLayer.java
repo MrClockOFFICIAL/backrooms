@@ -22,6 +22,7 @@ final class WaterLayer {
         WaterDamage.place(L, P, r, reach, mid[0], mid[1]);
         int ox = P.origin.getX(), oz = P.origin.getZ();
         d.add("o|" + tx + "|" + tz + "|" + (ox + mid[0]) + "|" + (oz + mid[1]));
+        bedrooms(L, P, r, reach);
         java.util.List<Layers.Flight> mine = new java.util.ArrayList<>();
         for (int n = 0; n < 2; n++) {                                   // two ways up per section
             Layers.Flight f = Layers.findFlight(P, r, false, Layers.FLOOR_Y, mine, ox, oz, false);
@@ -49,6 +50,33 @@ final class WaterLayer {
             if (L.getBlockState(in).isAir())
                 L.setBlock(in, net.lal.backrooms.level0.WaterBlocks.ARROW.defaultBlockState().setValue(net.lal.backrooms.fisher_mill.WallDecalBlock.FACING, inward),
                         net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /**
+     * Sodden bedrooms, rare [ANSWER 16 Dec]: a bed (the dead colour of old bedding), a wardrobe against the wall, a candle on the floor. One section in four has one,
+     * on a 3 x 4 patch of open floor.
+     */
+    static void bedrooms(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
+        if (r.nextFloat() >= BasementConfig.get().bedrooms) return;
+        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = Layers.FLOOR_Y + 1;
+        for (int tries = 0; tries < 300; tries++) {
+            int x = 4 + r.nextInt(S - 10), z = 4 + r.nextInt(S - 10);
+            boolean ok = true;
+            for (int dx = 0; dx < 3 && ok; dx++) for (int dz = 0; dz < 4; dz++) {
+                net.minecraft.core.BlockPos c = new net.minecraft.core.BlockPos(ox + x + dx, y, oz + z + dz);
+                if (!reach[x + dx][z + dz] || !L.getBlockState(c).isAir() || !L.getBlockState(c.above()).isAir() || !L.getBlockState(c.below()).isSolid()) { ok = false; break; }
+            }
+            if (!ok) continue;
+            net.minecraft.core.BlockPos foot = new net.minecraft.core.BlockPos(ox + x, y, oz + z), head = foot.south();
+            var bed = net.minecraft.world.level.block.Blocks.STRAW_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING, net.minecraft.core.Direction.SOUTH);
+            L.setBlock(foot, bed.setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.FOOT), 3);
+            L.setBlock(head, bed.setValue(net.minecraft.world.level.block.BedBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD), 3);
+            var wd = net.lal.backrooms.level0.HomeBlocks.WARDROBE.defaultBlockState();
+            if (wd.hasProperty(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING)) wd = wd.setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, net.minecraft.core.Direction.WEST);
+            L.setBlock(foot.east(2).south(2), wd, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            L.setBlock(foot.east(2), net.minecraft.world.level.block.Blocks.CANDLE.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            return;
         }
     }
 }
