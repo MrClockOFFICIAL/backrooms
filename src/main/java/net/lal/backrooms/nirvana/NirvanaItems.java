@@ -124,6 +124,24 @@ public final class NirvanaItems {
             kind = k;
         }
 
+        /** Sneak-use on a block: set the bong down on it. */
+        @Override
+        public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext c) {
+            Player p = c.getPlayer();
+            if (kind != Kind.BONG || p == null || !p.isShiftKeyDown()) return InteractionResult.PASS;
+            Level level = c.getLevel();
+            net.minecraft.core.BlockPos at = c.getClickedPos().relative(c.getClickedFace());
+            net.minecraft.world.level.block.state.BlockState st = NirvanaBlocks.PLACED_BONG.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, p.getDirection().getOpposite());
+            if (!level.getBlockState(at).canBeReplaced() || !st.canSurvive(level, at)) return InteractionResult.FAIL;
+            if (!level.isClientSide()) {
+                level.setBlock(at, st, 3);
+                level.playSound(null, at, net.minecraft.sounds.SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1f, 1f);
+                if (!p.isCreative()) c.getItemInHand().shrink(1);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         @Override
         public InteractionResult use(Level level, Player player, InteractionHand hand) {
             ItemStack s = player.getItemInHand(hand);

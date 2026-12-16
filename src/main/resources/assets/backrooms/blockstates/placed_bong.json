@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/placed_bong",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "backrooms:block/placed_bong",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/placed_bong",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/placed_bong",
+   "y": 270
+  }
+ }
+}

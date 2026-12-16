@@ -18,7 +18,7 @@ carry spoilers (🔒).
 
 ## the Level 0 update (built 11 Dec, local, not pushed): what is left
 
-- [ ] **Geek Bars (built 14 Dec, local):** play them; read the 50 papers in `tools/stories_weed.py` (never read by the author). **Not built from the supplied Smoking Mod jar (asked 14 Dec, not yet decided): the placed Bong block with potions, Reefer mob, Jam music disc, Peace banner pattern, Bliss Bloom, hemp crate/burlap colours check.** Vending machine, Smoke Shop Generator and Mevius were refused for the backrooms [ANSWER 14 Dec].
+- [ ] **Geek Bars (built 14 Dec, local):** play them; read the 50 papers in `tools/stories_weed.py` (never read by the author). **Not built from the supplied Smoking Mod jar (asked 14 Dec, not yet decided): the placed bong's potions (the placed bong itself is built, 16 Dec), Reefer mob, Jam music disc, Peace banner pattern, Bliss Bloom, hemp crate/burlap colours check.** Vending machine, Smoke Shop Generator and Mevius were refused for the backrooms [ANSWER 14 Dec].
 - [ ] **Listen to Momo's new sounds** (never heard): breath, clucks, each floor's steps, the seven moods, the mimic copies, muffled/ring, the crying. Tune by ear; `/momo debug sounds all`. ❓ questions (a)-(e) in HANDOFF §14 (version number, keep old crying as classic, momolings/jumpscare use new set, config version).
 - [ ] Tests: `ClockNightClientTest` flakes under load. Listen to the Wallflower and Baylin sounds.
 
