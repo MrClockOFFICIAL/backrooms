@@ -13,6 +13,7 @@
 - Holes in Level 0 ceilings (the "missing tile" lights).
 
 ### Added
+- Three creative-only RDD debug blocks (one per tier): right-click builds a whole working device with its parts.
 - Eight Basement papers, found in its supply boxes; `config/backrooms_basement.json`.
 - Pull-chain lamps in the Basement: dark until pulled.
 - Basement panelling, pier and vault brick blocks; the Basement is made of plain, panelled, Vault and bare-concrete districts.

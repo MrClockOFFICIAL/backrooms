@@ -1730,5 +1730,8 @@
  "block.backrooms.basement_panelling": "Basement Panelling",
  "block.backrooms.basement_pier": "Basement Pier",
  "block.backrooms.basement_vault_brick": "Vault Brick",
- "block.backrooms.pull_chain_lamp": "Pull-Chain Lamp"
+ "block.backrooms.pull_chain_lamp": "Pull-Chain Lamp",
+ "block.backrooms.rdd_debug_1": "RDD Debug Block (Rudimentary, Creative)",
+ "block.backrooms.rdd_debug_2": "RDD Debug Block (Intermediate, Creative)",
+ "block.backrooms.rdd_debug_3": "RDD Debug Block (Advanced, Creative)"
 }
