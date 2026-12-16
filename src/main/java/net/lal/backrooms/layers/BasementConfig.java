@@ -31,6 +31,9 @@ public final class BasementConfig {
     public double figureVanishRange = 14;
     public int figureSeconds = 90;
 
+    /** The chance a Basement section has a one-way iron door in one of its walls [DEFAULT]. */
+    public double ironDoor = 0.2;
+
     private static BasementConfig INSTANCE;
 
     public static BasementConfig get() {

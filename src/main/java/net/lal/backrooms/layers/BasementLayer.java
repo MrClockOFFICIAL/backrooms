@@ -36,6 +36,7 @@ final class BasementLayer {
         districts(L, P);
         rottenPatch(L, P, r, reach);
         furnish(L, P, r, reach);
+        ironDoor(L, P, r, reach);
     }
 
     /** One section in this many has a 3x3 patch of rotten floor somewhere in the open; it gives way and drops you into Water Damage [DEFAULT]. */
@@ -98,6 +99,24 @@ final class BasementLayer {
                 if (kind == 1) L.setBlock(cells[0].above(), net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
                 made++;
             }
+    }
+
+    /** A one-way iron door set into a wall, facing the open floor in front of it. */
+    static void ironDoor(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
+        if (r.nextFloat() >= BasementConfig.get().ironDoor) return;
+        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = Layers.FLOOR_Y + 1;
+        for (int tries = 0; tries < 300; tries++) {
+            int x = 4 + r.nextInt(S - 8), z = 4 + r.nextInt(S - 8);
+            net.minecraft.core.Direction out = net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(r);
+            if (!reach[x][z] || P.airTop[x][z] < Layers.H) continue;
+            net.minecraft.core.BlockPos in = new net.minecraft.core.BlockPos(ox + x, y, oz + z), wall = in.relative(out.getOpposite());
+            if (!L.getBlockState(in).isAir() || !L.getBlockState(in.above()).isAir() || !L.getBlockState(in.below()).isSolid()) continue;
+            if (!L.getBlockState(wall).isSolid() || !L.getBlockState(wall.above()).isSolid()) continue;
+            var door = net.lal.backrooms.BackroomsMod.BASEMENT_IRON_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, out);
+            L.setBlock(wall, door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER), 3);
+            L.setBlock(wall.above(), door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 3);
+            return;
+        }
     }
 
     /** The kinds of place the Basement is made of, by 24-block district: 0 plain concrete, 1 panelled rooms, 2 the Vaults (brick, with piers), 3 unfinished (bare poured concrete). */

@@ -1734,5 +1734,6 @@
  "block.backrooms.rdd_debug_1": "RDD Debug Block (Rudimentary, Creative)",
  "block.backrooms.rdd_debug_2": "RDD Debug Block (Intermediate, Creative)",
  "block.backrooms.rdd_debug_3": "RDD Debug Block (Advanced, Creative)",
- "block.backrooms.placed_bong": "Bong"
+ "block.backrooms.placed_bong": "Bong",
+ "block.backrooms.basement_iron_door": "Iron Door"
 }
