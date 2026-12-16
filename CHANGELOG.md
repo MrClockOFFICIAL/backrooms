@@ -2,6 +2,12 @@
 
 ## Unreleased (16 Dec)
 
+### Added (Basement, 16 Dec; spoilers)
+- The figure: far down a long straight hall a still figure (a silent Wallflower body) stands; it vanishes when approached or after 90 s, and sometimes a pull-chain lamp comes on.
+- A one-way iron door (`BASEMENT_IRON_DOOR`) that opens into the Abandoned Studio and then seals itself.
+- Stair variants: fake stairs (3-5 steps then a wall, no way on), a very long skip stair to Level 0 (60 steps where one fits, else 10), wet lowest steps with arrow decals on the way up out of Water Damage.
+- Tests: BasementFigureClientTest, BasementIronDoorClientTest, LayerStairsClientTest.
+
 ### Changed
 - Momolings are at most half a block tall (a quarter to a half; was up to 1.25).
 

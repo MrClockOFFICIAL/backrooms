@@ -262,15 +262,20 @@ public final class Layers {
 
     /** Finds room for a flight in a plan: an open stretch, away from the others. */
     static Flight findFlight(Layout P, RandomSource r, boolean down, int floorY, List<Flight> others, int ox, int oz, boolean toLevel0) {
+        return findFlight(P, r, down, floorY, others, ox, oz, toLevel0, STEPS);
+    }
+
+    /** As above, with its own length (a skip stair is long, a fake one short): null if no open stretch is that long. */
+    static Flight findFlight(Layout P, RandomSource r, boolean down, int floorY, List<Flight> others, int ox, int oz, boolean toLevel0, int steps) {
         int S = BackroomsGenerator.SIZE;
         for (int t = 0; t < 3000; t++) {
             Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(r);
             int x0 = 8 + r.nextInt(S - 16), z0 = 8 + r.nextInt(S - 16);
-            if (!Level0Basement.stretch(P, x0, z0, dir, -2, STEPS + 3)) continue;
+            if (!Level0Basement.stretch(P, x0, z0, dir, -2, steps + 3)) continue;
             boolean near = false;
             for (Flight o : others) if (Math.abs(o.x() - (ox + x0)) + Math.abs(o.z() - (oz + z0)) < 30) near = true;
             if (near) continue;
-            return new Flight(ox + x0, oz + z0, dir, down, floorY, STEPS, toLevel0);
+            return new Flight(ox + x0, oz + z0, dir, down, floorY, steps, toLevel0);
         }
         return null;
     }
@@ -392,7 +397,7 @@ public final class Layers {
                     continue;
                 }
                 for (Flight f : d.flights()) {
-                    if (Math.abs(f.x() - p.getX()) > STEPS + 6 || Math.abs(f.z() - p.getZ()) > STEPS + 6) continue;
+                    if (Math.abs(f.x() - p.getX()) > f.steps() + 6 || Math.abs(f.z() - p.getZ()) > f.steps() + 6) continue;
                     if (f.triggered(p)) {
                         use(L, p, f);
                         break;

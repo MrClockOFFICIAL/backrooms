@@ -34,6 +34,11 @@ public final class BasementConfig {
     /** The chance a Basement section has a one-way iron door in one of its walls [DEFAULT]. */
     public double ironDoor = 0.2;
 
+    /** The chance a section has a fake stair (a few steps that end at a blank wall) [DEFAULT]. */
+    public double fakeStairs = 0.3;
+    /** How long a way up that skips the Studio and goes straight to Level 0 is, in steps (a normal flight is 10); it falls back to 10 where no stretch is that long [DEFAULT]. */
+    public int skipSteps = 60;
+
     private static BasementConfig INSTANCE;
 
     public static BasementConfig get() {

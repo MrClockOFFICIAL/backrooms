@@ -27,8 +27,14 @@ final class BasementLayer {
         java.util.List<Layers.Flight> mine = new java.util.ArrayList<>();
         Layers.Flight dn = Layers.findFlight(P, r, true, Layers.FLOOR_Y, mine, ox, oz, false);
         if (dn != null) { Layers.buildFlight(L, dn); mine.add(dn); d.add(dn.key()); }
-        Layers.Flight up = Layers.findFlight(P, r, false, Layers.FLOOR_Y, mine, ox, oz, r.nextFloat() < toLevel0());
+        boolean skip = r.nextFloat() < toLevel0();
+        Layers.Flight up = skip ? Layers.findFlight(P, r, false, Layers.FLOOR_Y, mine, ox, oz, true, BasementConfig.get().skipSteps) : null;       // a very long stair that skips the Studio
+        if (up == null) up = Layers.findFlight(P, r, false, Layers.FLOOR_Y, mine, ox, oz, skip);
         if (up != null) { Layers.buildFlight(L, up); mine.add(up); d.add(up.key()); }
+        if (r.nextFloat() < BasementConfig.get().fakeStairs) {                                  // and now and then a stair that goes nowhere: a few steps, then a wall
+            Layers.Flight f = Layers.findFlight(P, r, r.nextBoolean(), Layers.FLOOR_Y, mine, ox, oz, false);
+            if (f != null) Layers.buildFlight(L, new Layers.Flight(f.x(), f.z(), f.dir(), f.down(), f.floorY(), 3 + r.nextInt(3), false));   // never registered: there is no trigger
+        }
     }
 
     static void fit(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
