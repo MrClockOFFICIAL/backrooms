@@ -13,6 +13,7 @@
 - Holes in Level 0 ceilings (the "missing tile" lights).
 
 ### Added
+- Eight Basement papers, found in its supply boxes; `config/backrooms_basement.json`.
 - Pull-chain lamps in the Basement: dark until pulled.
 - Basement panelling, pier and vault brick blocks; the Basement is made of plain, panelled, Vault and bare-concrete districts.
 - A plain door in some Studio back corridors leads down to the Basement.

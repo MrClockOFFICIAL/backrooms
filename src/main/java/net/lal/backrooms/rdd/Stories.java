@@ -1335,6 +1335,23 @@ final class Stories {
             new Lore.Entry("level0", "Letter, Unsent", new String[]{
                 "Marta,\n\nSomething knocks. Three knocks on the wall of the room where I sleep, and then it waits. I did not knock back.",
                 "My neighbour did. The next night he was not there. His door was open and the carpet outside it was dull and black in a long smear, as if something had stood there a long time.",
-                "So I have decided what I do. I stay quiet. I breathe through my nose. I keep to the carpet and away from the tile. If it knocks I let it knock.\n\nIt cannot get into anything lower than two blocks. I measured the vent in the east wall: one block. I am going to live in the vent.\n\nTell Dad I am fine."}, null));
+                "So I have decided what I do. I stay quiet. I breathe through my nose. I keep to the carpet and away from the tile. If it knocks I let it knock.\n\nIt cannot get into anything lower than two blocks. I measured the vent in the east wall: one block. I am going to live in the vent.\n\nTell Dad I am fine."}, null),
+            new Lore.Entry("basement", "Pull the Chain", new String[]{
+                "There is a light on a cord every so often, and the cord has a little chain, and you pull it.\n\nDo not leave one on behind you. I am not saying why. I am saying what I do."}, null),
+            new Lore.Entry("basement", "Pier Eleven", new String[]{
+                "The brick rooms are called the Vaults by whoever labelled them. Each pier has a number painted low down, in white, by someone who was not in a hurry.\n\nI stood at eleven for an hour to be sure it was not moving. It was not. I still went the other way."}, null),
+            new Lore.Entry("basement", "Dry", new String[]{
+                "It is dry down here. After the damp floors above, that should be a comfort.\n\nDry is quieter. Your steps do not splash. Neither do anyone else's."}, null),
+            new Lore.Entry("basement", "Low Ceilings", new String[]{
+                "Four blocks, never five. I have measured it with a stick, and with my hand, and with my head.\n\nAnything taller than a person has to stoop here. I think about that more than I should.",
+                "Something moves in the panelled rooms without stooping."}, null),
+            new Lore.Entry("basement", "Inventory, Boiler Room", new String[]{
+                "BOILER, one. Out of use.\nPIPES, many. Out of use.\nCHAIN, one, hanging. In use.\n\nSomeone has been through with a pencil and ticked the boiler twice."}, null),
+            new Lore.Entry("basement", "The Figure", new String[]{
+                "In the long service passage, far down, there was a person standing very still, lit from nowhere.\n\nI raised my light. Nobody. I lowered it. Nobody. It is when I stopped looking that I heard it breathe in."}, null),
+            new Lore.Entry("basement", "Stairs Down", new String[]{
+                "Every flight down is longer than the last. I counted, to keep from thinking.\n\nAt the bottom, the air is warmer and smells of a swimming pool that has been shut a long time."}, null),
+            new Lore.Entry("basement", "Unfinished", new String[]{
+                "Some rooms were never finished. The concrete is poured and bare, and the forms are still in the walls, little round holes in rows.\n\nNobody finished them. I would like to know why they stopped."}, null));
     }
 }
