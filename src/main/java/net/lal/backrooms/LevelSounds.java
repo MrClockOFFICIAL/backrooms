@@ -26,6 +26,10 @@ public final class LevelSounds {
             WATER_DRIP = register("ambient.backrooms.water.drip"), WATER_GROAN = register("ambient.backrooms.water.groan"),
             WATER_TRICKLE = register("ambient.backrooms.water.trickle"), WATER_FALL = register("ambient.backrooms.water.fall"), WATER_INTERCOM = register("ambient.backrooms.water.intercom"),
             EXIT_WIND = register("ambient.backrooms.exit.wind"), CEILING_SHIFT = register("ambient.backrooms.level0.ceiling");
+    /** The Basement (tools/acoustics/make_basement_sounds.py, through the room-acoustics toolkit; none of it heard by ear). */
+    public static final SoundEvent BASEMENT_LOOP = register("ambient.backrooms.basement"), BASEMENT_KNOCK = register("ambient.backrooms.basement.knock"),
+            BASEMENT_DRIP = register("ambient.backrooms.basement.drip"), BASEMENT_THUD = register("ambient.backrooms.basement.thud"),
+            BASEMENT_VENT = register("ambient.backrooms.basement.vent"), PULL_CHAIN = register("block.backrooms.pull_chain");
     public static final SoundEvent[] WATER_LOOP = {register("ambient.backrooms.water1"), register("ambient.backrooms.water2"),
             register("ambient.backrooms.water3"), register("ambient.backrooms.water4")};
     public static final SoundEvent LEVEL0_WEIRD = register("ambient.backrooms.level0.weird");

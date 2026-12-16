@@ -48,7 +48,7 @@ public class PullChainBlock extends Block {
         if (level instanceof ServerLevel server) {
             boolean on = !state.getValue(LIT);
             server.setBlock(pos, state.setValue(LIT, on), Block.UPDATE_ALL);
-            server.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.6f, on ? 1.1f : 0.9f);
+            server.playSound(null, pos, net.lal.backrooms.LevelSounds.PULL_CHAIN, SoundSource.BLOCKS, 0.7f, on ? 1.0f : 0.92f);
         }
         return InteractionResult.SUCCESS;
     }

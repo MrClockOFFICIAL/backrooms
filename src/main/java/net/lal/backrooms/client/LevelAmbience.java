@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE, LATTICE, DREAM, STUDIO, STREET, WATER }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE, LATTICE, DREAM, STUDIO, STREET, WATER, BASEMENT }
 
     private static final Loop[] poolAreas = new Loop[net.lal.backrooms.pools.PoolBuilder.AREA_NAMES.length];
     private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, fabled, motionDay, motionNight;
@@ -39,7 +39,8 @@ public final class LevelAmbience {
     /** Level 1's: drips, a leaking pipe, the ducts groaning. */
     private static int l1DripTimer = 80, leakTimer = 500, groanTimer = 1500;
     /** the Level 0 update: the Studio's room tone, the Red Street's hum, Water Damage's four stages, and their one-offs. */
-    private static Loop studioLoop, streetLoop;
+    private static Loop studioLoop, streetLoop, basementLoop;
+    private static int bsmKnockT = 900, bsmDripT = 120, bsmThudT = 2400, bsmVentT = 1500;
     private static final Loop[] waterLoops = new Loop[4];
     private static int waterStage = 1, studioTimer = 400, studioRare = 2400, dripT = 60, intercomT = 1800, waterGroanT = 900, trickleT = 500, fallT = 2400, ceilingT = 6000;
     private static Place place = Place.NONE;
@@ -64,7 +65,7 @@ public final class LevelAmbience {
             net.lal.backrooms.lattice.client.OosnaClient.reset();
             java.util.Arrays.fill(poolAreas, null);
             java.util.Arrays.fill(waterLoops, null);
-            studioLoop = streetLoop = null;
+            studioLoop = streetLoop = basementLoop = null;
             level0 = pools = mill = den = potholes = level1 = gild = gothic = fabled = motionDay = motionNight = colHum = colHall = colBuzz = latticeWind = dreamBreeze = null;
             return;
         }
@@ -96,6 +97,15 @@ public final class LevelAmbience {
 
         studioLoop = keep(mc, studioLoop, LevelSounds.STUDIO_LOOP, place == Place.STUDIO, 0.6f);
         streetLoop = keep(mc, streetLoop, LevelSounds.STREET_LOOP, place == Place.STREET, 0.6f);
+        basementLoop = keep(mc, basementLoop, LevelSounds.BASEMENT_LOOP, place == Place.BASEMENT, 0.55f);
+        if (place == Place.BASEMENT) {
+            RandomSource r = p.getRandom();
+            if (--bsmDripT <= 0) { bsmDripT = 160 + r.nextInt(400); distant(mc, LevelSounds.BASEMENT_DRIP, r, 3, 12); }            // every 8-28 s
+            if (--bsmKnockT <= 0) { bsmKnockT = 1200 + r.nextInt(2400); distant(mc, LevelSounds.BASEMENT_KNOCK, r, 10, 24); }      // every 1-3 min, far along the pipes
+            if (--bsmVentT <= 0) { bsmVentT = 1800 + r.nextInt(2400); distant(mc, LevelSounds.BASEMENT_VENT, r, 6, 18); }
+            if (--bsmThudT <= 0) { bsmThudT = 3000 + r.nextInt(4800); distant(mc, LevelSounds.BASEMENT_THUD, r, 10, 26); }        // something heavy, a floor above
+            return;
+        }
         for (int k = 0; k < 4; k++) waterLoops[k] = keep(mc, waterLoops[k], LevelSounds.WATER_LOOP[k], place == Place.WATER && waterStage == k + 1, 0.6f);
         if (place == Place.STUDIO) {
             RandomSource r = p.getRandom();
@@ -295,6 +305,7 @@ public final class LevelAmbience {
         if (level.dimension() == net.lal.backrooms.collective.Collective.KEY) return Place.COLLECTIVE;
         if (level.dimension() == net.lal.backrooms.level94.Level94.KEY) return Place.MOTION;
         if (level.dimension() == net.lal.backrooms.pools.Poolrooms.KEY) return Place.DEEP_POOLS;
+        if (level.dimension() == net.lal.backrooms.layers.Layers.BASEMENT) return Place.BASEMENT;
         if (level.dimension() == net.lal.backrooms.studio.Studio.KEY) return at.getX() >= 300_000 ? Place.STREET : Place.STUDIO;
         int ws = waterStageAt(level, at);
         if (ws > 0) { waterStage = ws; return Place.WATER; }
