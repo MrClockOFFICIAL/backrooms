@@ -76,7 +76,7 @@ p = R + "lang/en_us.json"
 d = json.load(open(p))
 d.update(lang)
 json.dump(d, open(p, "w"), indent=1, ensure_ascii=False)
-for tag in ("dragon_immune", "wither_immune"):
+for tag in ():
     tp = f"src/main/resources/data/minecraft/tags/block/{tag}.json"
     t = json.load(open(tp))
     for name in lang:
@@ -85,3 +85,30 @@ for tag in ("dragon_immune", "wither_immune"):
             t["values"].append(v)
     json.dump(t, open(tp, "w"), indent=2)
 print("ok")
+
+# ---- the pull-chain lamp: a bulb on a cord, dark and lit
+def lamp():
+    tex = np.zeros((16, 16, 4), np.uint8)
+    tex[:] = (0, 0, 0, 0)
+    tex[:, 7:9] = (30, 28, 26, 255)                       # the cord
+    tex[8:13, 5:11] = (200, 190, 150, 255)               # the bulb
+    tex[13:15, 6:10] = (200, 190, 150, 255)
+    tex[5:8, 6:10] = (70, 64, 58, 255)                    # the socket
+    Image.fromarray(tex, "RGBA").save(B + "pull_chain_lamp.png")
+    lit = tex.copy()
+    lit[8:15, 5:11][lit[8:15, 5:11][..., 3] > 0] = (255, 244, 190, 255)
+    Image.fromarray(lit, "RGBA").save(B + "pull_chain_lamp_lit.png")
+    for name, t in (("pull_chain_lamp", "pull_chain_lamp"), ("pull_chain_lamp_lit", "pull_chain_lamp_lit")):
+        w(R + f"models/block/{name}.json", {"parent": "minecraft:block/block", "textures": {"all": f"backrooms:block/{t}", "particle": f"backrooms:block/{t}"},
+          "elements": [{"from": [8, 0, 8], "to": [8, 16, 8], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45},
+                        "faces": {"north": {"texture": "#all"}, "south": {"texture": "#all"}}},
+                       {"from": [8, 0, 8], "to": [8, 16, 8], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": -45},
+                        "faces": {"north": {"texture": "#all"}, "south": {"texture": "#all"}}}]})
+    w(R + "blockstates/pull_chain_lamp.json", {"variants": {"lit=false": {"model": "backrooms:block/pull_chain_lamp"}, "lit=true": {"model": "backrooms:block/pull_chain_lamp_lit"}}})
+    w(R + "items/pull_chain_lamp.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/pull_chain_lamp"}})
+    d = json.load(open(R + "lang/en_us.json"))
+    d["block.backrooms.pull_chain_lamp"] = "Pull-Chain Lamp"
+    json.dump(d, open(R + "lang/en_us.json", "w"), indent=1, ensure_ascii=False)
+
+
+lamp()

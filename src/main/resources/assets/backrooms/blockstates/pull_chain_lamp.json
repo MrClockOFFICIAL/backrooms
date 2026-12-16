@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "backrooms:block/pull_chain_lamp"
+  },
+  "lit=true": {
+   "model": "backrooms:block/pull_chain_lamp_lit"
+  }
+ }
+}

@@ -51,6 +51,9 @@ final class BasementLayer {
         for (int x = 0; x < S; x++)
             for (int z = 0; z < S; z++) {
                 int wx = P.origin.getX() + x, wz = P.origin.getZ() + z, k = kind(L.getSeed(), wx, wz);
+                c.set(wx, Layers.FLOOR_Y + Layers.H, wz);
+                if (L.getBlockState(c).isAir() && ((Layers.mix(L.getSeed(), wx, wz, 0x1A3BL) >>> 9) & 0xFFFF) < 65536 / 70)
+                    L.setBlock(c, net.lal.backrooms.BackroomsMod.PULL_CHAIN_LAMP.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
                 if (k == 0) continue;
                 net.minecraft.world.level.block.state.BlockState to = k == 1 ? net.lal.backrooms.BackroomsMod.BASEMENT_PANELLING.defaultBlockState()
                         : k == 2 ? ((wx % 8 == 0 && wz % 8 == 0) ? net.lal.backrooms.BackroomsMod.BASEMENT_PIER.defaultBlockState() : net.lal.backrooms.BackroomsMod.BASEMENT_VAULT_BRICK.defaultBlockState())

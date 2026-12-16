@@ -10,6 +10,7 @@
 - Holes in Level 0 ceilings (the "missing tile" lights).
 
 ### Added
+- Pull-chain lamps in the Basement: dark until pulled.
 - Basement panelling, pier and vault brick blocks; the Basement is made of plain, panelled, Vault and bare-concrete districts.
 - A plain door in some Studio back corridors leads down to the Basement.
 * Added: the Basement and Level 0.11 Water Damage as endless layers with stairs between them (`backrooms:basement`, `backrooms:water_damage`); `/backrooms go|locate` words.
