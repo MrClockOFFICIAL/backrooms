@@ -13,6 +13,7 @@
 - Holes in Level 0 ceilings (the "missing tile" lights).
 
 ### Added
+- The Basement has its own sounds (room tone, far pipe knocks, drips, vents, thuds from the floor above, a pull-chain rattle), made through a new room-acoustics toolkit (`tools/acoustics/`: Sabine reverberation, air absorption, wall transmission) and measured by `tools/acoustics/check_realism.py`. None of it heard by ear.
 - Rotten floor patches in the Basement drop you into Water Damage.
 - A bong you can set down on a block and draw from (sneak-use the bong on a block).
 - Three creative-only RDD debug blocks (one per tier): right-click builds a whole working device with its parts.
