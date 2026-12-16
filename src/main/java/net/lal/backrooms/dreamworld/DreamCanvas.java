@@ -161,8 +161,8 @@ final class DreamCanvas {
         for (int k = 0; k <= 3; k++) {
             int y = padY + 6 + k;
             for (int x = x0 - 1; x <= x0 + 9; x++) {
-                put(x, y - 1 + 0, z0 - 1 + k, stairs(roofStairs, Direction.NORTH, false));
-                put(x, y - 1 + 0, z0 + 7 - k, stairs(roofStairs, Direction.SOUTH, false));
+                put(x, y - 1 + 0, z0 - 1 + k, stairs(roofStairs, Direction.SOUTH, false));
+                put(x, y - 1 + 0, z0 + 7 - k, stairs(roofStairs, Direction.NORTH, false));
             }
             if (k >= 1) for (int z = z0 + k; z <= z0 + 6 - k; z++) {
                 put(x0, y - 1, z, wall);

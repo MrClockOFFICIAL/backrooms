@@ -150,7 +150,7 @@ public final class BackroomsCommands {
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
         var go = Commands.literal("go").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
-        for (String where : List.of("level0", "poolrooms", "deep_pools", "studio", "hollow_suburb", "red_street", "parking_lot", "fisher_mill", "potholes", "motion", "dreamworld")) {
+        for (String where : List.of("level0", "poolrooms", "deep_pools", "studio", "basement", "water_damage", "hollow_suburb", "red_street", "parking_lot", "fisher_mill", "potholes", "motion", "dreamworld")) {
             var node = Commands.literal(where).executes(c -> go(c, where));
             if (Locator.level(where) != null)                                          // /backrooms go <level> <thing>
                 node.then(Commands.argument("thing", StringArgument.word())
@@ -158,6 +158,13 @@ public final class BackroomsCommands {
                         .executes(c -> goThing(c, where, StringArgument.getString(c, "thing"))));
             go.then(node);
         }
+        go.then(Commands.literal("dream_hole").executes(c -> {
+            if (!net.lal.backrooms.dreamworld.Dreamworld.sendToHole(c.getSource().getPlayerOrException())) {
+                c.getSource().sendFailure(Component.literal("This world has no Dreamworld."));
+                return 0;
+            }
+            return 1;
+        }));
         for (int i = 0; i < net.lal.backrooms.dreamworld.DreamLayout.AREAS; i++) {
             final int area = i;
             go.then(Commands.literal("dream_" + net.lal.backrooms.dreamworld.DreamLayout.IDS[i]).executes(c -> {
@@ -539,6 +546,13 @@ public final class BackroomsCommands {
 
     /** A {@code go} word typed through a code path ("dream_village_hills", "hollow_suburb", ...). */
     private static int goWord(CommandContext<CommandSourceStack> c, String word) throws CommandSyntaxException {
+        if (word.equals("dream_hole")) {
+            if (!net.lal.backrooms.dreamworld.Dreamworld.sendToHole(c.getSource().getPlayerOrException())) {
+                c.getSource().sendFailure(Component.literal("This world has no Dreamworld."));
+                return 0;
+            }
+            return 1;
+        }
         if (word.startsWith("dream_")) {
             int area = net.lal.backrooms.dreamworld.DreamLayout.byName(word.substring(6));
             if (area < 0 || !net.lal.backrooms.dreamworld.Dreamworld.sendToArea(c.getSource().getPlayerOrException(), area)) {
@@ -645,6 +659,12 @@ public final class BackroomsCommands {
             case "deep_pools" -> {
                 if (!net.lal.backrooms.pools.Poolrooms.enter(p)) {
                     c.getSource().sendFailure(Component.literal("This world has no poolrooms dimension."));
+                    return 0;
+                }
+            }
+            case "basement", "water_damage" -> {
+                if (!net.lal.backrooms.layers.Layers.enter(p, where.equals("basement") ? net.lal.backrooms.layers.Layers.BASEMENT : net.lal.backrooms.layers.Layers.WATER)) {
+                    c.getSource().sendFailure(Component.literal("This world has no " + (where.equals("basement") ? "Basement." : "Water Damage layer.")));
                     return 0;
                 }
             }

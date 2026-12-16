@@ -102,6 +102,11 @@ public final class Studio {
         return true;
     }
 
+    /** Up from the Basement: onto a studio floor among the cables (the same wake as {@link #enter}, with the stair behind you). */
+    public static void enterFromBelow(ServerPlayer p) {
+        if (enter(p)) p.sendOverlayMessage(Component.literal("The stairs end at a door. Past it, a wooden floor, among the cables."));
+    }
+
     /** The bottomless pit: dark, then you wake. */
     public static void fall(ServerPlayer p) {
         if (!cooled(p)) return;

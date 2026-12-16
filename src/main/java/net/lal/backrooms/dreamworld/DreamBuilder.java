@@ -132,7 +132,7 @@ final class DreamBuilder {
             pad(h[0] - 1, h[1] - 1, h[0] + 9, h[1] + 7, h[2], true);
             c.house(h[0], h[1], h[2], DreamBlocks.PLASTER, DreamBlocks.ROOF_STAIRS_GRAY, DreamBlocks.ROOF_GRAY, DreamBlocks.WINDOW_BLACK);
         }
-        trees(0, 0, 200, 0.22, 1000, (x, z) -> !inPit(x, z) && Math.abs(x - SLIT_HILLS_X) > 14 && (Math.abs(x) > 24 || Math.abs(z) > 24)
+        trees(0, 0, 100, 0.4, 1000, (x, z) -> !inPit(x, z) && Math.abs(x - SLIT_HILLS_X) > 14 && (Math.abs(x) > 24 || Math.abs(z) > 24)
                 && hillHouse(Math.floorDiv(x, DreamConfig.get().houseSpacing), Math.floorDiv(z, DreamConfig.get().houseSpacing)) == null
                 && Math.hypot(x - DreamConfig.get().pitX, z - DreamConfig.get().pitZ) > DreamConfig.get().pitRadius + 12, true);
         // the way to the Sky Platform
@@ -303,7 +303,7 @@ final class DreamBuilder {
         // (c) the distant white house at the end of the striped field, the way on beside it
         c.house(cx + 4, LONELY_HOUSE_Z - 8, GROUND, DreamBlocks.PLASTER, DreamBlocks.ROOF_STAIRS_GRAY, DreamBlocks.CLIFF, DreamBlocks.WINDOW_BLACK);
         int lcx = cx;
-        trees(0, 0, 60, 0.25, 2000, (x, z) -> z > 200 && z < 1000 && ((x > lcx - 74 && x < lcx - 36) || (x > lcx + 50 && x < lcx + 112)), false);
+        trees(0, 0, 40, 0.4, 2000, (x, z) -> z > 200 && z < 1000 && ((x > lcx - 74 && x < lcx - 36) || (x > lcx + 50 && x < lcx + 112)), false);
         Slit s = slitOf(LONELY);
         c.slit(s.x(), s.y(), s.z(), 2, 6, DreamBlocks.PLASTER, true);
     }
@@ -430,7 +430,7 @@ final class DreamBuilder {
                 if (z == 0 && Math.floorMod(x, 8) < 4) c.put(x, GROUND, z, DreamBlocks.STRIPE);
             }
         villa(cx);
-        trees(cx, 0, 140, 0.3, 3000, (x, z) -> Math.hypot(x - cx, z) > 62 && Math.abs(z) > 10 && x - cx < 900, false);
+        trees(cx, 0, 80, 0.4, 3000, (x, z) -> Math.hypot(x - cx, z) > 62 && Math.abs(z) > 10 && x - cx < 900, false);
         turbines(cx, k);
         skyline(cx);
         spheres(cx, k);

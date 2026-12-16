@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (16 Dec)
+* Added: the Basement and Level 0.11 Water Damage as endless layers with stairs between them (`backrooms:basement`, `backrooms:water_damage`); `/backrooms go|locate` words.
+* Changed: Dreamworld areas 1024 blocks apart (was 4096); more trees; roof stairs fixed; `locate dreamworld hole`.
+
 What was implemented, release by release, newest first. Every date is in 2026. Each version has a short description, then
 what was **Added**, **Changed**, **Fixed** and **Removed** (a list is left out when there is nothing in it).
 

@@ -528,6 +528,7 @@ public final class BackroomsMod implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(Level0Dimension::tick);
         ServerTickEvents.END_SERVER_TICK.register(Locator::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level94.Level94::tick);
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.layers.Layers::tick);
         net.lal.backrooms.potholes.DustStorm.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.DustStorm::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.PotholesBuilder::tick);
@@ -590,6 +591,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.level1.Level1.clear();
             net.lal.backrooms.pools.Poolrooms.clear();
             net.lal.backrooms.studio.Studio.clear();
+            net.lal.backrooms.layers.Layers.clear();
             net.lal.backrooms.camp.Camps.clear();
             Rifts.clear();
             Intercoms.clear();
