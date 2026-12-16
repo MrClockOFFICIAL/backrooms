@@ -1,6 +1,16 @@
 # Changelog
 
 ## Unreleased (16 Dec)
+
+### Changed (Level 0)
+- Stockrooms are smaller and rarer; atriums and taller multi-storey halls are more common (config version 4).
+- New basements no longer drop into Water Damage.
+
+### Fixed
+- Holes in Level 0 ceilings (the "missing tile" lights).
+
+### Added
+- A plain door in some Studio back corridors leads down to the Basement.
 * Added: the Basement and Level 0.11 Water Damage as endless layers with stairs between them (`backrooms:basement`, `backrooms:water_damage`); `/backrooms go|locate` words.
 * Changed: Dreamworld areas 1024 blocks apart (was 4096); more trees; roof stairs fixed; `locate dreamworld hole`.
 
