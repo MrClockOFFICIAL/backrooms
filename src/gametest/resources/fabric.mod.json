@@ -7,6 +7,7 @@
   "entrypoints": {
     "fabric-client-gametest": [
       "net.lal.backrooms.test.OuroborosAudioClientTest",
+      "net.lal.backrooms.test.Level0HolesClientTest",
       "net.lal.backrooms.test.LayersClientTest",
       "net.lal.backrooms.test.DreamHouseClientTest",
       "net.lal.backrooms.test.CollectivePhotosClientTest",

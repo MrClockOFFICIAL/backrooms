@@ -704,7 +704,7 @@ public final class BackroomsGenerator {
                     for (int dy = c + 1; dy < L0Config.PITCH; dy++) set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z), air, flags);
                     continue;
                 }
-                BlockState top = L.light[x][z] == 3 ? air : L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;   // 3: a missing tile
+                BlockState top = L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;   // (3, a missing tile, used to open a hole to the void: 16 Dec, now a plain tile)
                 set(level, p.set(L.origin.getX() + x, L.origin.getY() + c + 1, L.origin.getZ() + z), top, flags);
                 if (L.v2) {                                                   // round a hole up through the floors, the gap between them walled in
                     boolean byHole = false;
@@ -712,9 +712,9 @@ public final class BackroomsGenerator {
                         int nx = x + d.getStepX(), nz = z + d.getStepZ();
                         if (nx >= 0 && nz >= 0 && nx < SIZE && nz < SIZE && L.noCeil[nx][nz]) byHole = true;
                     }
-                    if (byHole || L.light[x][z] == 3)
+                    if (byHole)
                         for (int dy = c + 2; dy < L0Config.PITCH; dy++)
-                            set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z), L.light[x][z] == 3 && !byHole ? air : ceiling, flags);
+                            set(level, p.set(L.origin.getX() + x, L.origin.getY() + dy, L.origin.getZ() + z), ceiling, flags);
                 }
             }
 
@@ -980,7 +980,8 @@ public final class BackroomsGenerator {
                 } else set(level, p.set(ox + x, b, oz + z), L.noFloor[x][z] ? air : floors[L.floorMat[x][z]], flags);
                 for (int dy = 1; dy <= c; dy++)
                     set(level, p.set(ox + x, b + dy, oz + z), dy <= a ? air : (dy == 1 ? boards : dy == c ? crowns : papers)[L.paperAt(x, z)], flags);
-                BlockState tile = L.light[x][z] == 3 ? air : L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;
+                BlockState tile = L.light[x][z] == 2 ? flicker : L.light[x][z] == 1 ? lamp : ceiling;      // (kind 3, a missing tile, left a hole to the void: now a recess with the slab above it)
+                if (L.light[x][z] == 3) { set(level, p.set(ox + x, top[x][z] + 1, oz + z), ceiling, flags); tile = air; }
                 if (L.light[x][z] == 1 || L.light[x][z] == 2) tile = tile.setValue(LightPanelBlock.STYLE, (int) L.lightStyle[x][z]);
                 set(level, p.set(ox + x, top[x][z], oz + z), tile, flags);
                 if (L.hang[x][z] && a >= c && c >= 4) set(level, p.set(ox + x, top[x][z] - 1, oz + z), BackroomsMod.LEVEL0_HANGING_TUBE.defaultBlockState().setValue(HangingTubeBlock.TILT, L.hangTilt[x][z] == 0 ? 1 : (int) L.hangTilt[x][z] - 1), flags);
