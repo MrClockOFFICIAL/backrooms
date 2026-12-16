@@ -1726,5 +1726,8 @@
  "subtitles.backrooms.bacteria.voice.tile_scrape": "Something scrapes tile",
  "subtitles.backrooms.bacteria.voice.panel_knock": "Something knocks on the ceiling",
  "subtitles.backrooms.bacteria.voice.knock": "Something knocks",
- "block.backrooms.black_mould": "Black Mould"
+ "block.backrooms.black_mould": "Black Mould",
+ "block.backrooms.basement_panelling": "Basement Panelling",
+ "block.backrooms.basement_pier": "Basement Pier",
+ "block.backrooms.basement_vault_brick": "Vault Brick"
 }

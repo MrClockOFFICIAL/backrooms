@@ -120,6 +120,9 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block BASEMENT_WALL = register("basement_wall", Block::new, indestructible(MapColor.COLOR_LIGHT_GRAY, BlockSoundSets.STONE));
     public static final Block BASEMENT_WALL_STAINED = register("basement_wall_stained", Block::new, indestructible(MapColor.COLOR_LIGHT_GRAY, BlockSoundSets.STONE));
     public static final Block BASEMENT_CEILING = register("basement_ceiling", Block::new, indestructible(MapColor.STONE, BlockSoundSets.STONE));
+    public static final Block BASEMENT_PANELLING = register("basement_panelling", Block::new, indestructible(MapColor.WOOD, BlockSoundSets.STONE));
+    public static final Block BASEMENT_PIER = register("basement_pier", Block::new, indestructible(MapColor.STONE, BlockSoundSets.STONE));
+    public static final Block BASEMENT_VAULT_BRICK = register("basement_vault_brick", Block::new, indestructible(MapColor.COLOR_BROWN, BlockSoundSets.STONE));
     public static final Block BASEMENT_PUDDLE = register("basement_puddle", net.lal.backrooms.fisher_mill.DebrisBlock::new,
             indestructible(MapColor.WATER, BlockSoundSets.MUD).noOcclusion().noCollision());
 
@@ -468,7 +471,7 @@ public final class BackroomsMod implements ModInitializer {
             CROWNS.get(6), CROWNS.get(7), CROWNS.get(8), CROWNS.get(9), CROWNS.get(10), CROWNS.get(11), CROWNS.get(12), CROWNS.get(13),
             DOOR_FRAMES.get(0), DOOR_FRAMES.get(1), DOOR_FRAMES.get(2), DOOR_FRAMES.get(3), DOOR_FRAMES.get(4), DOOR_FRAMES.get(5),
             DOOR_FRAMES.get(6), DOOR_FRAMES.get(7), DOOR_FRAMES.get(8), DOOR_FRAMES.get(9), DOOR_FRAMES.get(10), DOOR_FRAMES.get(11), DOOR_FRAMES.get(12), DOOR_FRAMES.get(13),
-            SUPPLY_BOX, BASEMENT_FLOOR, BASEMENT_WALL, BASEMENT_WALL_STAINED, BASEMENT_CEILING, BASEMENT_PUDDLE,
+            SUPPLY_BOX, BASEMENT_FLOOR, BASEMENT_WALL, BASEMENT_WALL_STAINED, BASEMENT_CEILING, BASEMENT_PANELLING, BASEMENT_PIER, BASEMENT_VAULT_BRICK, BASEMENT_PUDDLE,
             PITFALL_WALL, WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
             POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOL_STRIP_LIGHT, POOL_FLOOR_LIGHT, POOL_WALL_LIGHT,

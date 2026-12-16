@@ -33,5 +33,33 @@ final class BasementLayer {
 
     static void fit(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
         Level0Basement.place(L, P, r, reach);
+        districts(L, P);
+    }
+
+    /** The kinds of place the Basement is made of, by 24-block district: 0 plain concrete, 1 panelled rooms, 2 the Vaults (brick, with piers), 3 unfinished (bare poured concrete). */
+    static int kind(long seed, int wx, int wz) {
+        long h = Layers.mix(seed, Math.floorDiv(wx, 24), Math.floorDiv(wz, 24), 0xD157L);
+        double v = ((h >>> 11) & 0xFFFF) / 65536.0;
+        return v < 0.30 ? 0 : v < 0.55 ? 1 : v < 0.75 ? 2 : 3;
+    }
+
+    private static void districts(ServerLevel L, Layout P) {
+        int S = net.lal.backrooms.BackroomsGenerator.SIZE;
+        net.minecraft.world.level.block.state.BlockState plain = net.lal.backrooms.BackroomsMod.BASEMENT_WALL.defaultBlockState(),
+                stained = net.lal.backrooms.BackroomsMod.BASEMENT_WALL_STAINED.defaultBlockState();
+        net.minecraft.core.BlockPos.MutableBlockPos c = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int x = 0; x < S; x++)
+            for (int z = 0; z < S; z++) {
+                int wx = P.origin.getX() + x, wz = P.origin.getZ() + z, k = kind(L.getSeed(), wx, wz);
+                if (k == 0) continue;
+                net.minecraft.world.level.block.state.BlockState to = k == 1 ? net.lal.backrooms.BackroomsMod.BASEMENT_PANELLING.defaultBlockState()
+                        : k == 2 ? ((wx % 8 == 0 && wz % 8 == 0) ? net.lal.backrooms.BackroomsMod.BASEMENT_PIER.defaultBlockState() : net.lal.backrooms.BackroomsMod.BASEMENT_VAULT_BRICK.defaultBlockState())
+                        : net.lal.backrooms.BackroomsMod.BASEMENT_PIER.defaultBlockState();
+                for (int y = Layers.FLOOR_Y + 1; y <= Layers.FLOOR_Y + Layers.H; y++) {
+                    c.set(wx, y, wz);
+                    net.minecraft.world.level.block.state.BlockState b = L.getBlockState(c);
+                    if (b.is(plain.getBlock()) || b.is(stained.getBlock())) L.setBlock(c, to, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+                }
+            }
     }
 }
