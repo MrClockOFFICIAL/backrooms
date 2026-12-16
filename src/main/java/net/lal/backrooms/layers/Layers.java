@@ -386,6 +386,7 @@ public final class Layers {
                             built = true;
                         }
                 }
+                if (k == BASEMENT && p.tickCount % 20 == 0) BasementFigure.tick(L, p, false);
                 if (k == BASEMENT && p.getY() < FLOOR_Y - 1.5 && p.getY() > FLOOR_Y - 40) {      // fell through a rotten patch
                     fallInto(p, WATER);
                     continue;

@@ -14,6 +14,7 @@
       "net.lal.backrooms.test.BasementDropClientTest",
       "net.lal.backrooms.test.BasementPapersClientTest",
       "net.lal.backrooms.test.BasementFurnishClientTest",
+      "net.lal.backrooms.test.BasementFigureClientTest",
       "net.lal.backrooms.test.LayersClientTest",
       "net.lal.backrooms.test.DreamHouseClientTest",
       "net.lal.backrooms.test.CollectivePhotosClientTest",

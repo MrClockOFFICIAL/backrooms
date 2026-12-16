@@ -25,6 +25,12 @@ public final class BasementConfig {
     /** How many workshops (a bench, a grindstone, an anvil, barrels) and storage closets (barrels, shelving, a supply box) are set against the walls of each section, at most. */
     public int workshops = 3, closets = 3;
 
+    /** The figure at the end of a long hall: the chance each second that one appears for a player in the Basement (1 in 2700 is about once in 45 minutes) [DEFAULT]. */
+    public double figureChance = 1 / 2700.0;
+    /** How close you may walk before it is gone, in blocks, and how long it stays if you don't, in seconds. */
+    public double figureVanishRange = 14;
+    public int figureSeconds = 90;
+
     private static BasementConfig INSTANCE;
 
     public static BasementConfig get() {
