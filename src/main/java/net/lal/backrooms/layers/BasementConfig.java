@@ -1,0 +1,49 @@
+package net.lal.backrooms.layers;
+
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
+import net.fabricmc.loader.api.FabricLoader;
+import net.lal.backrooms.BackroomsMod;
+
+/** The Basement, adjustable (config/backrooms_basement.json). The district shares are relative; they don't need to add to 100. All defaults are [DEFAULT], not the author's numbers. */
+public final class BasementConfig {
+    /** Relative shares of 24-block districts: plain concrete, panelled rooms, the Vaults (brick and piers), unfinished (bare poured concrete). */
+    public double plain = 30, panelled = 25, vaults = 20, unfinished = 25;
+    /** The chance a ceiling cell holds a pull-chain lamp (they start dark). */
+    public double lampChance = 1 / 70.0;
+    /** The chance a Basement section's way up leads straight to Level 0 instead of the Abandoned Studio. */
+    public double toLevel0 = 1 / 12.0;
+
+    private static BasementConfig INSTANCE;
+
+    public static BasementConfig get() {
+        if (INSTANCE == null) INSTANCE = load();
+        return INSTANCE;
+    }
+
+    private static BasementConfig load() {
+        Gson g = new GsonBuilder().setPrettyPrinting().create();
+        Path p = FabricLoader.getInstance().getConfigDir().resolve("backrooms_basement.json");
+        try {
+            if (Files.exists(p)) try (Reader r = Files.newBufferedReader(p)) {
+                BasementConfig c = g.fromJson(r, BasementConfig.class);
+                if (c != null) return c;
+            }
+            BasementConfig c = new BasementConfig();
+            Files.createDirectories(p.getParent());
+            try (Writer w = Files.newBufferedWriter(p)) {
+                g.toJson(c, w);
+            }
+            return c;
+        } catch (Exception e) {
+            BackroomsMod.LOGGER.warn("Couldn't read {}; using the defaults", p, e);
+            return new BasementConfig();
+        }
+    }
+}

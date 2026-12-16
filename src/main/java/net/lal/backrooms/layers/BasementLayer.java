@@ -14,7 +14,7 @@ final class BasementLayer {
     private BasementLayer() {}
 
     /** One section in this many has its way up lead straight to Level 0 [DEFAULT]. */
-    static final float TO_LEVEL0 = 1 / 12f;
+    static float toLevel0() { return (float) BasementConfig.get().toLevel0; }
 
     static void build(ServerLevel L, Layers.Data d, int tx, int tz) {
         RandomSource r = RandomSource.create(Layers.mix(L.getSeed(), tx, tz, 0xBA5E3EL));
@@ -27,7 +27,7 @@ final class BasementLayer {
         java.util.List<Layers.Flight> mine = new java.util.ArrayList<>();
         Layers.Flight dn = Layers.findFlight(P, r, true, Layers.FLOOR_Y, mine, ox, oz, false);
         if (dn != null) { Layers.buildFlight(L, dn); mine.add(dn); d.add(dn.key()); }
-        Layers.Flight up = Layers.findFlight(P, r, false, Layers.FLOOR_Y, mine, ox, oz, r.nextFloat() < TO_LEVEL0);
+        Layers.Flight up = Layers.findFlight(P, r, false, Layers.FLOOR_Y, mine, ox, oz, r.nextFloat() < toLevel0());
         if (up != null) { Layers.buildFlight(L, up); mine.add(up); d.add(up.key()); }
     }
 
@@ -40,7 +40,9 @@ final class BasementLayer {
     static int kind(long seed, int wx, int wz) {
         long h = Layers.mix(seed, Math.floorDiv(wx, 24), Math.floorDiv(wz, 24), 0xD157L);
         double v = ((h >>> 11) & 0xFFFF) / 65536.0;
-        return v < 0.30 ? 0 : v < 0.55 ? 1 : v < 0.75 ? 2 : 3;
+        BasementConfig c = BasementConfig.get();
+        double t = Math.max(1e-9, c.plain + c.panelled + c.vaults + c.unfinished), a = v * t;
+        return a < c.plain ? 0 : a < c.plain + c.panelled ? 1 : a < c.plain + c.panelled + c.vaults ? 2 : 3;
     }
 
     private static void districts(ServerLevel L, Layout P) {
@@ -52,7 +54,7 @@ final class BasementLayer {
             for (int z = 0; z < S; z++) {
                 int wx = P.origin.getX() + x, wz = P.origin.getZ() + z, k = kind(L.getSeed(), wx, wz);
                 c.set(wx, Layers.FLOOR_Y + Layers.H, wz);
-                if (L.getBlockState(c).isAir() && ((Layers.mix(L.getSeed(), wx, wz, 0x1A3BL) >>> 9) & 0xFFFF) < 65536 / 70)
+                if (L.getBlockState(c).isAir() && ((Layers.mix(L.getSeed(), wx, wz, 0x1A3BL) >>> 9) & 0xFFFF) < (int) (65536 * BasementConfig.get().lampChance))
                     L.setBlock(c, net.lal.backrooms.BackroomsMod.PULL_CHAIN_LAMP.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
                 if (k == 0) continue;
                 net.minecraft.world.level.block.state.BlockState to = k == 1 ? net.lal.backrooms.BackroomsMod.BASEMENT_PANELLING.defaultBlockState()
