@@ -17,6 +17,8 @@ public final class BasementConfig {
     public double plain = 30, panelled = 25, vaults = 20, unfinished = 25;
     /** The chance a ceiling cell holds a pull-chain lamp (they start dark). */
     public double lampChance = 1 / 70.0;
+    /** The chance a Basement section has a patch of rotten floor that drops you into Water Damage. */
+    public double rottenPatch = 0.5;
     /** The chance a Basement section's way up leads straight to Level 0 instead of the Abandoned Studio. */
     public double toLevel0 = 1 / 12.0;
 

@@ -386,6 +386,10 @@ public final class Layers {
                             built = true;
                         }
                 }
+                if (k == BASEMENT && p.getY() < FLOOR_Y - 1.5 && p.getY() > FLOOR_Y - 40) {      // fell through a rotten patch
+                    fallInto(p, WATER);
+                    continue;
+                }
                 for (Flight f : d.flights()) {
                     if (Math.abs(f.x() - p.getX()) > STEPS + 6 || Math.abs(f.z() - p.getZ()) > STEPS + 6) continue;
                     if (f.triggered(p)) {
@@ -395,6 +399,28 @@ public final class Layers {
                 }
             }
         }
+    }
+
+    /** Drops you into the layer below at the same x,z: onto the nearest open floor cell there (within 14 blocks), else the middle of its first section. */
+    static void fallInto(ServerPlayer p, ResourceKey<Level> key) {
+        ServerLevel T = level(p.level().getServer(), key);
+        if (T == null) return;
+        ensureAround(T, p.getX(), p.getZ(), 0);
+        int px = p.getBlockX(), pz = p.getBlockZ();
+        net.minecraft.core.BlockPos.MutableBlockPos c = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int r = 0; r <= 14; r++)
+            for (int dx = -r; dx <= r; dx++)
+                for (int dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    c.set(px + dx, FLOOR_Y + 1, pz + dz);
+                    if (!T.getBlockState(c).isAir() || !T.getBlockState(c.above()).isAir() || T.getBlockState(c.below()).isAir()) continue;
+                    p.fallDistance = 0;
+                    p.teleportTo(T, c.getX() + 0.5, FLOOR_Y + 1, c.getZ() + 0.5, Set.of(), p.getYRot(), 0, false);
+                    p.fallDistance = 0;
+                    p.sendOverlayMessage(Component.literal("The floor gives way. Down you go."));
+                    return;
+                }
+        enter(p, key);
     }
 
     public static ServerLevel levelOf(MinecraftServer s, ResourceKey<Level> k) {

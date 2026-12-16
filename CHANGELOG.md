@@ -13,6 +13,7 @@
 - Holes in Level 0 ceilings (the "missing tile" lights).
 
 ### Added
+- Rotten floor patches in the Basement drop you into Water Damage.
 - A bong you can set down on a block and draw from (sneak-use the bong on a block).
 - Three creative-only RDD debug blocks (one per tier): right-click builds a whole working device with its parts.
 - Eight Basement papers, found in its supply boxes; `config/backrooms_basement.json`.

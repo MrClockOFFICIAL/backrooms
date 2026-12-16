@@ -34,6 +34,25 @@ final class BasementLayer {
     static void fit(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
         Level0Basement.place(L, P, r, reach);
         districts(L, P);
+        rottenPatch(L, P, r, reach);
+    }
+
+    /** One section in this many has a 3x3 patch of rotten floor somewhere in the open; it gives way and drops you into Water Damage [DEFAULT]. */
+    static float patchChance() { return (float) BasementConfig.get().rottenPatch; }
+
+    private static void rottenPatch(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
+        if (r.nextFloat() >= patchChance()) return;
+        int S = net.lal.backrooms.BackroomsGenerator.SIZE;
+        for (int tries = 0; tries < 60; tries++) {
+            int x = 6 + r.nextInt(S - 12), z = 6 + r.nextInt(S - 12);
+            boolean ok = true;
+            for (int dx = -1; dx <= 1 && ok; dx++) for (int dz = -1; dz <= 1; dz++) if (!reach[x + dx][z + dz] || P.airTop[x + dx][z + dz] < Layers.H) { ok = false; break; }
+            if (!ok) continue;
+            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++)
+                L.setBlock(new net.minecraft.core.BlockPos(P.origin.getX() + x + dx, Layers.FLOOR_Y, P.origin.getZ() + z + dz),
+                        net.lal.backrooms.level0.WaterBlocks.FLOOR_ROTTEN.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            return;
+        }
     }
 
     /** The kinds of place the Basement is made of, by 24-block district: 0 plain concrete, 1 panelled rooms, 2 the Vaults (brick, with piers), 3 unfinished (bare poured concrete). */
