@@ -35,6 +35,7 @@ final class BasementLayer {
         Level0Basement.place(L, P, r, reach);
         districts(L, P);
         rottenPatch(L, P, r, reach);
+        furnish(L, P, r, reach);
     }
 
     /** One section in this many has a 3x3 patch of rotten floor somewhere in the open; it gives way and drops you into Water Damage [DEFAULT]. */
@@ -53,6 +54,50 @@ final class BasementLayer {
                         net.lal.backrooms.level0.WaterBlocks.FLOOR_ROTTEN.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
             return;
         }
+    }
+
+    /**
+     * Workshops and storage closets against the walls: a run of three cells along a wall, each a vanilla fitting or one of ours. Needs open floor, two blocks of air,
+     * and a wall behind. The number per section is in the config; where they land is random.
+     */
+    private static void furnish(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
+        BasementConfig cfg = BasementConfig.get();
+        int S = net.lal.backrooms.BackroomsGenerator.SIZE;
+        int[] want = {cfg.workshops, cfg.closets};
+        int ox = P.origin.getX(), oz = P.origin.getZ(), y = Layers.FLOOR_Y + 1;
+        for (int kind = 0; kind < 2; kind++)
+            for (int made = 0, tries = 0; made < want[kind] && tries < 200; tries++) {
+                int x = 4 + r.nextInt(S - 8), z = 4 + r.nextInt(S - 8);
+                net.minecraft.core.Direction wall = net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(r);
+                net.minecraft.core.Direction along = wall.getClockWise();
+                net.minecraft.core.BlockPos[] cells = new net.minecraft.core.BlockPos[3];
+                boolean ok = true;
+                for (int i = 0; i < 3 && ok; i++) {
+                    int cx = x + along.getStepX() * i, cz = z + along.getStepZ() * i;
+                    if (!reach[cx][cz] || P.airTop[cx][cz] < Layers.H) { ok = false; break; }
+                    net.minecraft.core.BlockPos c = new net.minecraft.core.BlockPos(ox + cx, y, oz + cz);
+                    ok = L.getBlockState(c).isAir() && L.getBlockState(c.above()).isAir() && L.getBlockState(c.below()).isSolid()
+                            && L.getBlockState(c.relative(wall)).isSolid() && !L.getBlockState(c.relative(wall)).is(net.lal.backrooms.BackroomsMod.PULL_CHAIN_LAMP);
+                    cells[i] = c;
+                }
+                if (!ok) continue;
+                net.minecraft.world.level.block.state.BlockState[] set = new net.minecraft.world.level.block.state.BlockState[3];
+                net.minecraft.core.Direction face = wall.getOpposite();
+                if (kind == 0) {
+                    set[0] = net.minecraft.world.level.block.Blocks.CRAFTING_TABLE.defaultBlockState();
+                    set[1] = net.minecraft.world.level.block.Blocks.GRINDSTONE.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.GrindstoneBlock.FACE, net.minecraft.world.level.block.state.properties.AttachFace.FLOOR)
+                            .setValue(net.minecraft.world.level.block.GrindstoneBlock.FACING, face);
+                    set[2] = net.minecraft.world.level.block.Blocks.ANVIL.defaultBlockState().setValue(net.minecraft.world.level.block.AnvilBlock.FACING, along);
+                } else {
+                    set[0] = net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState().setValue(net.minecraft.world.level.block.BarrelBlock.FACING, net.minecraft.core.Direction.UP);
+                    set[1] = net.lal.backrooms.BackroomsMod.SUPPLY_BOX.defaultBlockState();
+                    set[2] = net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState().setValue(net.minecraft.world.level.block.BarrelBlock.FACING, face);
+                }
+                for (int i = 0; i < 3; i++) L.setBlock(cells[i], set[i], net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+                if (kind == 1) L.setBlock(cells[0].above(), net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+                made++;
+            }
     }
 
     /** The kinds of place the Basement is made of, by 24-block district: 0 plain concrete, 1 panelled rooms, 2 the Vaults (brick, with piers), 3 unfinished (bare poured concrete). */

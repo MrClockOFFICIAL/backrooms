@@ -22,6 +22,9 @@ public final class BasementConfig {
     /** The chance a Basement section's way up leads straight to Level 0 instead of the Abandoned Studio. */
     public double toLevel0 = 1 / 12.0;
 
+    /** How many workshops (a bench, a grindstone, an anvil, barrels) and storage closets (barrels, shelving, a supply box) are set against the walls of each section, at most. */
+    public int workshops = 3, closets = 3;
+
     private static BasementConfig INSTANCE;
 
     public static BasementConfig get() {
