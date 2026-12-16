@@ -48,6 +48,20 @@ public class BasementLampClientTest implements FabricClientGameTest {
                 }
                 return new int[]{n, lit, bx, by, bz};
             });
+            String holes = server.computeOnServer(s -> {
+                ServerLevel L = s.getLevel(Layers.BASEMENT);
+                int n = 0; String first = "";
+                BlockPos.MutableBlockPos c = new BlockPos.MutableBlockPos();
+                for (int x = 0; x < 200; x++) for (int z = 0; z < 200; z++) {
+                    c.set(x, Layers.FLOOR_Y + 1, z);
+                    if (!L.getBlockState(c).isAir()) continue;
+                    boolean sealed = false;
+                    for (int y = Layers.FLOOR_Y + 1; y < Layers.FLOOR_Y + 12 && !sealed; y++) { c.setY(y); sealed = !L.getBlockState(c).isAir(); }
+                    if (!sealed) { if (n++ == 0) first = x + "," + z; }
+                }
+                return n + " first " + first;
+            });
+            System.out.println("[lamp] open-to-void columns: " + holes);
             System.out.println("[lamp] lamps=" + found[0] + " lit at start=" + found[1] + " first=" + found[2] + "," + found[4]);
             if (found[0] == 0) throw new AssertionError("no pull-chain lamps in the first Basement section");
             if (found[1] != 0) throw new AssertionError("a lamp starts lit");
