@@ -32,7 +32,7 @@ public final class Level0Basement {
     /** Test hook: every basement is Level 0.11 Water Damage. */
     public static volatile boolean forceWater;
     /** The share of lower floors that are Water Damage instead of the muddy basement [DEFAULT]. */
-    public static final float WATER_SHARE = 0.34f;
+    public static final float WATER_SHARE = 0f;   // the Level 0 update: Water Damage is its own layer now; old sections keep theirs [DEFAULT]
     /** Test hook: no basements at all (for tests that build poolrooms under a section). */
     public static volatile boolean never;
 
