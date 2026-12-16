@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Exit (Beta 1.2): an ordinary grey commercial door with a push bar and a thin line of daylight round its edges (three blocks: the
+"""The Exit (the Level 0 update): an ordinary grey commercial door with a push bar and a thin line of daylight round its edges (three blocks: the
 lower and upper door, and a glowing green EXIT sign over it). Writes textures, models, blockstate, item and name.
 
     python3 tools/make_level0_exit.py

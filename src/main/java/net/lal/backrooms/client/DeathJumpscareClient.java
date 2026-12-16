@@ -10,7 +10,6 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.bacteria.BacteriaEntity;
 import net.lal.backrooms.bacteria.BacteriaSounds;
-import net.lal.backrooms.bacteria.BacteriaVariant;
 import net.lal.backrooms.bacteria.client.BacteriaRenderState;
 import net.lal.backrooms.level94.AnimationEntity;
 import net.lal.backrooms.level94.Level94Sounds;
@@ -89,7 +88,6 @@ public final class DeathJumpscareClient {
         Entity e = type.create(mc.level, EntitySpawnReason.LOAD);
         if (e == null) return;
         e.setId(-947_000);                                                     // never in the world, but renderers want an id
-        if (e instanceof BacteriaEntity b) b.setVariant(BacteriaVariant.values()[Math.floorMod(p.variant(), BacteriaVariant.values().length)]);
         if (e instanceof AnimationEntity a) a.setVariant(p.variant());
         if (e instanceof net.lal.backrooms.collective.WallflowerEntity) e.setInvisible(false);   // a fresh one is a 'wall' until woken
         subject = e;
@@ -116,7 +114,7 @@ public final class DeathJumpscareClient {
     }
 
     private static SoundEvent scream(Entity e, int variant) {
-        if (e instanceof BacteriaEntity) return BacteriaSounds.of(BacteriaVariant.values()[Math.floorMod(variant, BacteriaVariant.values().length)]).screech();
+        if (e instanceof BacteriaEntity) return BacteriaSounds.SCREECH;
         if (e instanceof AnimationEntity) return Level94Sounds.ANIMATION_SHRIEK;
         if (e instanceof net.lal.backrooms.level1.SmilerEntity) return net.lal.backrooms.level1.Level1Sounds.SMILER_SCREAM;
         if (e instanceof net.lal.backrooms.lattice.OosnaEntity) return net.lal.backrooms.lattice.Oosna.NOTICE;

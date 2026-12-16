@@ -342,7 +342,7 @@ public final class L0Modules {
         }
     }
 
-    // ------------------------------------------------------------------ Beta 1.2 unique areas (V3 only; each is a variant of an unusual zone)
+    // ------------------------------------------------------------------ the Level 0 update unique areas (V3 only; each is a variant of an unusual zone)
 
     private static void home(Ctx c, Zone z, int x, int q, int idx, net.minecraft.core.Direction f) {
         if (c.mine(z, x, q) && c.L.airTop[x][q] >= 3 && !c.L.pit[x][q]) c.L.extras.add(new int[]{x, 1, q, net.lal.backrooms.BackroomsGenerator.K_HOME, f.ordinal(), idx, 0});
@@ -639,12 +639,28 @@ public final class L0Modules {
     }
 
     /** Storage and maintenance: small concrete rooms, shelving, boxes, dim and flickering. */
+    /** A stockroom block is small [ANSWER 16 Dec: shelves area smaller and rarer]: a window of at most this many blocks, set into a plain hall. */
+    static final int STORAGE_MAX = 30;
+
     private static void storage(Ctx c, Zone z) {
         z.variant = "storage";
         int h = c.h(z, 4);
         z.height = h;
+        // the rest of the zone is an ordinary hall; the stockrooms sit in a corner of it
+        boolean small = z.w() > STORAGE_MAX + 6 || z.d() > STORAGE_MAX + 6;
+        int wx0 = z.x0, wz0 = z.z0, wx1 = z.x1, wz1 = z.z1;
+        if (small) {
+            open(c, z);
+            h = z.height;
+            int ww = Math.min(z.w(), STORAGE_MAX - c.r.nextInt(8)), wd = Math.min(z.d(), STORAGE_MAX - c.r.nextInt(8));
+            wx0 = c.r.nextBoolean() ? z.x0 + 2 : z.x1 - ww - 1;
+            wz0 = c.r.nextBoolean() ? z.z0 + 2 : z.z1 - wd - 1;
+            wx1 = wx0 + ww;
+            wz1 = wz0 + wd;
+            z.variant = "storage";
+        }
         List<int[]> rooms = new ArrayList<>();
-        rooms(c, z.x0, z.z0, z.x1, z.z1, 5, 10, rooms, 0);
+        rooms(c, wx0, wz0, wx1, wz1, 5, 10, rooms, 0);
         for (int[] rm : rooms) {
             for (int x = rm[0] + 1; x < rm[2]; x++) for (int q = rm[1] + 1; q < rm[3]; q++) if (c.mine(z, x, q)) {
                 c.open(x, q, h);
@@ -661,6 +677,16 @@ public final class L0Modules {
             if (c.r.nextInt(15) == 0) closet(c, z, rm);
         }
         for (int[] a : rooms) for (int[] b : rooms) if (a != b) roomDoor(c, z, a, b, h);
+        if (small) {
+            // a way out into the hall from each room that borders it
+            for (int[] rm : rooms) {
+                int mx = (rm[0] + rm[2]) / 2, mz = (rm[1] + rm[3]) / 2;
+                if (rm[0] == wx0 && wx0 > z.x0 + 1 && c.mine(z, rm[0], mz)) c.door(rm[0], mz, 3);
+                else if (rm[2] == wx1 && wx1 < z.x1 - 1 && c.mine(z, rm[2], mz)) c.door(rm[2], mz, 3);
+                else if (rm[1] == wz0 && wz0 > z.z0 + 1 && c.mine(z, mx, rm[1])) c.door(mx, rm[1], 3);
+                else if (rm[3] == wz1 && wz1 < z.z1 - 1 && c.mine(z, mx, rm[3])) c.door(mx, rm[3], 3);
+            }
+        }
     }
 
     /** A heap of furniture in the middle of an empty hall. */
@@ -688,7 +714,7 @@ public final class L0Modules {
 
     }
 
-    /** Beta 1.2 pit grid: an even grid of square holes (2 x 2) in an open hall, every 6 blocks, dropping to what's below. */
+    /** the Level 0 update pit grid: an even grid of square holes (2 x 2) in an open hall, every 6 blocks, dropping to what's below. */
     private static void pitGrid(Ctx c, Zone z) {
         z.variant = "pit_grid";
         open(c, z);
@@ -712,7 +738,7 @@ public final class L0Modules {
     /** Test hook: every pit grid has one. */
     public static volatile boolean deepPitForce;
 
-    /** Beta 1.2 long hall: a dead straight corridor 3 wide down the zone's long side (as long as the zone allows: [DEFAULT] up to its length, not the 180 the brief asks), tubes hanging crooked, more crooked further in. */
+    /** the Level 0 update long hall: a dead straight corridor 3 wide down the zone's long side (as long as the zone allows: [DEFAULT] up to its length, not the 180 the brief asks), tubes hanging crooked, more crooked further in. */
     private static void longHall(Ctx c, Zone z) {
         z.variant = "long_hall";
         int h = c.h(z, 4);

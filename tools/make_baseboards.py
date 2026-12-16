@@ -24,7 +24,7 @@ PAPERS = ["level0_wallpaper", "level0_wallpaper_dots", "level0_wallpaper_floral"
 rng = np.random.default_rng(1600)
 
 
-DARK = {"level0_wallpaper_gilt": (62, 42, 30), "level0_wallpaper_silver": (54, 40, 32)}      # Beta 1.2: dark wood boards for the manor and waiting papers
+DARK = {"level0_wallpaper_gilt": (62, 42, 30), "level0_wallpaper_silver": (54, 40, 32)}      # the Level 0 update: dark wood boards for the manor and waiting papers
 
 
 def baseboard_band(n, col=(252, 251, 246)):

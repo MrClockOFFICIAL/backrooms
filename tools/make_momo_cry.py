@@ -8,7 +8,7 @@ import subprocess
 import numpy as np
 
 SR = 44100
-OUT = "src/main/resources/assets/backrooms/sounds/momo/"
+OUT = "src/main/resources/assets/backrooms/sounds/momo/classic/"
 
 
 def formant(x, f, bw):

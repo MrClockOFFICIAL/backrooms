@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Abandoned Studio (Beta 1.2): white painted walls with a baseboard and a rail, glossy honey floor, grey drop ceiling, panel lights, speakers,
+"""The Abandoned Studio (the Level 0 update): white painted walls with a baseboard and a rail, glossy honey floor, grey drop ceiling, panel lights, speakers,
 cabinets, a mixing desk, plus the Hollow Suburb ('sub_*', natural colours) and the Red Street ('street_*', normal colours: the red comes from the atmosphere, a client-side tint).
 Writes textures, models, blockstates, items, names. Run from the repository root:  python3 tools/make_studio.py
 """

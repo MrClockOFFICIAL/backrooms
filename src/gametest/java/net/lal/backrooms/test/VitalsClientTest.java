@@ -45,7 +45,7 @@ public class VitalsClientTest implements FabricClientGameTest {
                 return sb.toString();
             });
             System.out.println("[vitals-test] seconds per point: " + rates);
-            check(Vitals.stillExhausted(false, 0) && Vitals.stillExhausted(true, 10) && !Vitals.stillExhausted(true, 25) && !Vitals.stillExhausted(false, 10),
+            check(Vitals.stillExhausted(false, 0) && Vitals.stillExhausted(false, 25) && Vitals.stillExhausted(true, 30) && !Vitals.stillExhausted(true, 35) && !Vitals.stillExhausted(false, 26),
                     "the exhausted rule is wrong");
             // in the Overworld: no bars
             ctx.waitTicks(10);
@@ -67,14 +67,21 @@ public class VitalsClientTest implements FabricClientGameTest {
             ctx.waitTicks(40);
             float spent = server.computeOnServer(s -> Vitals.stamina(player(s)));
             Vitals.testSprint = false;
-            check(spent < 92, "sprinting for 2 seconds only left stamina at " + spent);
+            check(spent < 94 && spent > 88, "sprinting for 2 seconds should leave about 92 (4 a second), got " + spent);
             ctx.waitTicks(40);
             float back = server.computeOnServer(s -> Vitals.stamina(player(s)));
-            check(back > spent + 15, "stamina didn't come back: " + spent + " -> " + back);
+            check(back > spent + 5, "stamina didn't come back: " + spent + " -> " + back);
             // at 0 you cannot sprint
             server.runOnServer(s -> Vitals.set(player(s), 0));
             ctx.waitTicks(5);
             check(ctx.computeOnClient(c -> VitalsHud.exhausted()), "the client doesn't know it's exhausted");
+            // at 25 you can only walk, until it has come back to 35
+            server.runOnServer(s -> Vitals.set(player(s), 25));
+            ctx.waitTicks(5);
+            check(ctx.computeOnClient(c -> VitalsHud.exhausted()), "at 25 you can still sprint");
+            server.runOnServer(s -> Vitals.set(player(s), 60));
+            ctx.waitTicks(5);
+            check(!ctx.computeOnClient(c -> VitalsHud.exhausted()), "at 60 you still can't sprint");
             // thirsty: slower recovery
             server.runOnServer(s -> { Thirst.set(player(s), 10); Vitals.set(player(s), 30); });
             ctx.waitTicks(20);

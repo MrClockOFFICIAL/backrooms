@@ -50,7 +50,7 @@ Newest first; every date is in 2026. Each version has a short description, then 
 
 | Version | Date | Changes |
 |---|---|---|
-| **Beta 1.2** *The Level 0 Update* | 11 Dec | Level 0 is rebuilt: one main floor with half-block steps, taller rooms, new finishes and a lot of new places, a flooded lower floor, and a way out that very few will find. There is also somewhere under Level 0, and something in the ceilings.<br><br>**Added**<br>• **A new Level 0.** One main floor with half-block split levels instead of stacked storeys, ceilings from 3 to 12 blocks, and six finishes: classic, pale, arcade, manor, waiting and red, with new wallpapers, floors, lights and a metal ladder. Round arches now come in 16 materials<br>• **New places in Level 0:** pit grids, a very long hall, thresholds, dead lights, a break room, a lone chair, a living corner, low rooms, an exhibit corridor, leaning pillars, chamfered passages, an overhang and a showroom of finishes. More furnished rooms: a waiting room, a manor suite and a study<br>• **Water Damage (Level 0.11).** A lower floor under some stairs: rooms in four stages of flooding, from damp to under ankle-deep water, with painted arrows on the walls that mostly point the right way. It has its own title card and wears your sanity faster<br>• **A way out that very few will find.** Look for a plain door with a green sign. Most are not what they seem<br>• **Somewhere under Level 0.** Not everything down there is a hole<br>• **Ten new papers** to find<br><br>**Changed**<br>• Operators can use `/backrooms go` for the new places<br><br>**Fixed**<br>• Flickering wallpaper no longer crashes with the new wallpapers<br> |
+| **Beta 1.2** *The Level 0 Update* | 16 Dec | Level 0 is rebuilt: one main floor with half-block steps, taller rooms, new finishes and a lot of new places, a flooded lower floor, and a way out that very few will find. There is also somewhere under Level 0, and something in the ceilings.<br><br>**Added**<br>• **A new Level 0.** One main floor with half-block split levels instead of stacked storeys, ceilings from 3 to 12 blocks, and six finishes: classic, pale, arcade, manor, waiting and red, with new wallpapers, floors, lights and a metal ladder. Round arches now come in 16 materials<br>• **New places in Level 0:** pit grids, a very long hall, thresholds, dead lights, a break room, a lone chair, a living corner, low rooms, an exhibit corridor, leaning pillars, chamfered passages, an overhang and a showroom of finishes. More furnished rooms: a waiting room, a manor suite and a study<br>• **Water Damage (Level 0.11).** A lower floor under some stairs: rooms in four stages of flooding, from damp to under ankle-deep water, with painted arrows on the walls that mostly point the right way. It has its own title card and wears your sanity faster<br>• **A way out that very few will find.** Look for a plain door with a green sign. Most are not what they seem<br>• **Somewhere under Level 0.** Not everything down there is a hole<br>• **Ten new papers** to find<br>• **Realistic sound for the new places.** Each one is made as a room with a real size and real walls, so a dripping pipe sounds different in a concrete hall than in a panelled one. (None of it has been tuned by ear yet)<br>• **A bong** you can set down on a block and draw from (sneak-use the bong on a block)<br>• **Three creative-only RDD debug blocks**, one per tier: right-click builds a whole working device with its parts<br>• **A new voice for Momo**, with a classic set to switch back to (`sounds` in her config), and new sounds for her moods, the hunt, her den and the momolings<br><br>**Changed**<br>• Operators can use `/backrooms go` and `/backrooms locate` for the new places, down to a room, stair or area inside a level<br>• **Level 0 stockrooms are smaller and rarer**; atriums and tall multi-storey halls are more common<br>• **Momolings are at most half a block tall** (a quarter to a half; they were up to 1.25)<br>• **The Bacteria think for themselves.** They have moods and suspicion, they listen for noise, and a chase can be lost<br>• **The Dreamworld is more compact**: its areas are 1024 blocks apart (they were 4096), with more trees, and the roof stairs on its houses face the right way<br><br>**Fixed**<br>• Flickering wallpaper no longer crashes with the new wallpapers<br>• Holes in Level 0's ceilings (the missing-tile lights)<br> |
 | **Beta 1.1.1** *The Clock Guys* | 10 Dec | The clock guys' town comes alive: they work and panic, cars drive the streets, there are cul-de-sacs and military tunnels, and there is a lot more to read.<br><br>**Added**<br>• **The Clockwork Suburbs come alive.** Residents really work at their jobs, with poses and sounds, and throw up their arms, scream and run for home when frightened. Cars drive the roads in lanes and stop for anyone in the way. Some streets end in cul-de-sacs, the roads, sidewalks and house walls have new photo-style blocks, and under the military bases there are barracks, an armoury, a checkpoint and a motor pool<br>• **A way in and out of the Clock Dimension that you build yourself**, a brass ring you make from scrap alloy and clock parts, powered from the research setup. Its crack is one big picture across the opening<br>• **157 new papers** in the Clockwork Suburbs, on loose sheets and in chests: travellers' diaries, memoirs and notes from the clock guys themselves, police and military reports, and notices from the Clock Co Union<br><br>**Changed**<br>• **A secret level is much taller**, running from the very bottom of the world to the build limit<br><br>**Fixed**<br>• Open rings are remembered if the world stops suddenly, and cars turn corners smoothly<br> |
 | **Beta 1.1** *Days before Fisher Mill* | 9 Dec | Thirst and stamina in every level, a lot more papers to find, Motion rebuilt with a king, guards, moths and weather, and a new dreamworld to wander.<br><br>**Added**<br>• **`/backrooms locate` always finds somewhere.** It remembers every crawl hole the world has built, builds Level 0 ahead if it has to, and also takes `momo_den`, `level0`, `fisher_mill`, `motion`, `parking_lot`, `potholes` and `poolrooms`.<br>• **Momo hunts animals.** She kills passive mobs she sees.<br>• **Another secret level**, with things in it that are not named here<br>• **Thirst and stamina in every level.** The thirst bar that used to be the Parking Lot's now runs in every level of the backrooms, at a pace of its own for each (slowest in the quiet places, fastest in the Fisher Mill and the Potholes), and there's a stamina bar under it: sprinting, jumping and swimming spend it, it comes back when you rest, and being thirsty slows it. At no thirst you're slowed and then hurt, as in the Parking Lot. `config/backrooms_vitals.json` holds the numbers<br>• **122 new papers**: about 15 more for each of Level 0, the poolrooms, the Parking Lot, the Fisher Mill, the Potholes, Motion and the places beyond, journals, reports and letters that don't always agree (`/backrooms papers` counts them). Papers you've already read keep their numbers<br>• **Motion's Animated King**: he sits before the throne and cannot be hurt. Speak to him and he offers a little game: three nightmare rooms under the castle (the wrong way, the copy, the dark). Pass and you're sent on; fail and he lunges<br>• **Motion's Robo-Men**: two steel guards keep the castle gate by day and stand down at night<br>• **Motion's night**: Male Deathmoths drift toward lights and attack inside a circle of them; Smilers wait in the dark. Both are rare, and gone at dawn<br>• **Motion's weather**: rarely, by day, Clayfall (harmless) or Snowstos (a warning first, then a snow that isn't snow: get under a roof)<br>• **A fun-house inside the castle's mountain**: two floors of ball pits, crawl tunnels, giant toys and a stage, reached by a ladder shaft in the hollow<br>• **Motion's mountain** fades in as you come near and is gone from afar; Motion also has its own 20-minute day and night; a very few house doors now lead to the Parking Lot or the poolrooms<br>• **The Dreamworld**, a new level: a bright, quiet dream of eight places (striped hills, a poppy field with a long white building, a wind farm over a glass city, and more) with nothing alive in it, linked by slits in the walls, with its own wood, turf, poppies and lamps, a breeze, and papers lying on the ground<br>• **A hole in Motion**, a huge crater that steepens into a shaft going down to the bottom of the world. It leads to the Dreamworld<br>• **A new secret level**, and a way to be taken there that very few will find. It is not on `/backroomshelp`<br><br>**Changed**<br>• **The RDD's rudimentary core** is now made with an amethyst block where it needed Anomalous Alloy, so a new player can start the research without a Tier 3 part. The other tiers still use Anomalous Alloy<br>• The README's numbers for the atriums, stockrooms, Momo's config, the Fisher Mill, her pictures and the perception events are brought up to date<br>• `/backrooms go` no longer suggests the secret levels (they still work if you type them)<br><br>**Fixed**<br>• The README's Beta 1.0.02 row, which named a secret level, now calls it only "a secret level" |
 | **Beta 1.0.02** *Fixes* | 5 Dec | Fixes to the Momo update: Too Hood plays, the research computer and the RDD are easier to use and say what they're waiting for, a secret level's mines and void are patched, and her paintings turn up more often.<br><br>**Added**<br>• **Her paintings**, on a secret level's main level: 1 cell in 12 of the wards, institutions and concrete halls hangs a framed photograph of her at eye height (the same pictures, the rare tongue-out one still 1 in 200; strike one and she comes; the mines, plaza, cistern and pillar hall have none)<br>• A tape whose audio can't be decoded now says so in the log, and every song the mod ships is decoded in a test<br>• **The research computer**: RDD CONTROL can be used from the keyboard as well as the mouse (O switches it on and off, up and down move POWER, right and left move FIELD), and says why nothing is happening when it's switched on with no power, or when a stage is held short of the power it needs to go on<br>• **The Ouroboros Sector's sound, rebuilt**: a working construction site that goes on whether or not you're near it. 105 takes in 24 kinds (nails into timber, hammer blows on sheet steel, beams and pipe, the sledge and the chisel on concrete, hammer drills, wood and metal drills and a driver, circular and hand saws, an angle grinder, welding, a compressor, generators, fans and a hum, and pipes, tools, boards and chains dropped), each baked at six distances (close and across the hall, in a tight room or on the big floor, far off, and behind a wall). The game picks the one to play from the real distance, the blocks in the way and the room; a drill's two takes (clear and muffled) are mixed by the walls as you move. Nothing is ever pitch-shifted or played in a loop of one take. Up to nine posts on every floor (nailing, concrete, metalwork, a drill, a saw, a welder, a compressor and generator, a yard where things get dropped, a ventilation hum) each keep their own time, worked out from the game clock, so the site is the same for everyone and carries on while you're elsewhere; each generator and fan runs for its own long stretch and some are cut off<br>• The workers' own hammering (on concrete, insulation or scaffolding steel), their saw and torch, and what they drop now go through the same system, so they're heard from where they are, through the walls between<br>• `config/backrooms_site_audio.json`: volume, how busy the site is, how far sound carries, how much walls muffle, the most voices at once, workers' sounds on or off<br><br>**Changed**<br>• **Her paintings**, down in a secret level's tunnels: 1 cell in 5 now has a framed photograph of her on a wall (was 1 in 8)<br>• **The RDD**: switched on from nothing (no power and no field set), it starts at full power with the field matched; the sliders still change it<br>• **The RDD**: held short of the power its last stage needs (67%), the window stays a small unsteady one rather than filling the ring as if it were open<br>• **A secret level**: the void has no tunnels under it any more, and the tunnels of the sectors beside it stop short of it, with rock between<br>• **The Ouroboros Sector**: its own sound is the construction site above (it no longer has a looping track), and the Ambience slider and subtitles still apply to it<br><br>**Fixed**<br>• **Too Hood plays.** Its file held two Ogg streams, which the game's decoder can't read, so the tape fell back to static; it's one stream now<br>• **The research computer**: the Cassette Burner's text boxes take a click (a left click never focused them, so nothing could be typed to burn)<br>• **The research computer**: Escape closes the computer<br>• **The research computer**: the Start button closes its menu when you click it again<br>• **The research computer**: an icon needs two clicks on itself to open (a quick click on something else before it no longer counts)<br>• **The research computer**: new windows open clear of the icon names<br>• **The research computer**: on a small window or a high GUI scale the whole desktop is drawn smaller to fit, where before its windows were squeezed until their buttons were off them<br>• **The RDD**: walking into an open opening teleports you (it's now also checked every tick against the rift's own cells, not only when the block notices you)<br>• **The RDD**: if the place it leads to can't be reached it says so instead of doing nothing<br>• **A secret level**: the timber posts in the mines no longer let the void and sky show round them (the post's block hid the faces of the blocks beside it)<br>• **A secret level**: a cell's ceiling with a gap in it is patched<br>• **The RDD**: anyone standing in an open rift's opening is taken through, whether or not a rift block is still in the cell they stand in<br>• **A secret level**: the void's towers and the walls round it run all the way down to the bottom of the world, with no gap where the tunnels were<br><br>**Removed**<br>• **A secret level**: the concrete boxes that hung in the open air of the void (the big open area of towers); only the towers, their drums and the bridges are there now<br>• **The Ouroboros Sector**: the looping track (hammering and drilling somewhere, a radio murmuring through static), and the four sounds the workers used to make (the hammer, the saw, the torch, the drop) |
@@ -113,7 +113,7 @@ hunting you and how it thinks. If you'd rather find it all yourself, stop readin
 - [The levels](#the-levels)
 - [Getting in, and around](#getting-in-and-around)
 - [Level 0](#level-0)
-- [Beneath Level 0 (Beta 1.2)](#beneath-level-0-beta-12)
+- [Beneath Level 0](#beneath-level-0)
 - [The poolrooms](#the-poolrooms)
 - [The Parking Lot](#the-parking-lot)
 - [The Fisher Mill](#the-fisher-mill)
@@ -253,8 +253,8 @@ wall. Both are indestructible like the rest.
 then 2 wide; wide-open walls are rare. Every doorway has a white **casing**: trim that
 stands proud of the wall on both sides, running up the jambs and across the head, with
 the inside of the frame lined in white (the "Door Frame" block of each wallpaper). The
-Bacteria are 2.9 blocks tall, so a 2-high doorway is somewhere they can't follow you;
-they only ever turn up where they can walk to you.
+Bacteria are 2.9 blocks tall, but they crawl through a 2-high doorway (slowly and noisily); anything
+lower, they can't enter. They only ever turn up where they can walk to you.
 
 | | |
 |---|---|
@@ -405,9 +405,13 @@ stretch of Level 0, in a little stairwell walled in that area's wallpaper; its t
 step is flush with the carpet. A section with a basement never also gets a floor
 below it (it can still get one above).
 
-## Beneath Level 0 (Beta 1.2)
+## Beneath Level 0 
 
 **Water Damage (Level 0.11).** Some stairs on Level 0's floor go down into rooms that are slowly flooding. The deeper you walk, the worse it gets: stage 1 is a damp terracotta floor and stained yellow walls, stage 2 peeling paper and mould, stage 3 sagging ceilings, wardrobes and armchairs standing in the wet, stage 4 a sump under ankle-deep water. Big painted arrows on the walls usually point the way back up; a few are wrong, and some are crossed out in red. Sanity drains faster the further in you are.
+
+**The layers.** Under Level 0 the rooms stack in four layers, each its own dimension at the same x and z as the one above: Level 0, then the Abandoned Studio, then the Basement, then Water Damage. Stairs join them, and you arrive at the matching spot, so a long walk down is still a walk you can retrace. *Implemented:* the Basement and Water Damage as layers with stairs in both directions, a plain door in some Studio back corridors down to the Basement, and rotten floor patches in the Basement that drop you into Water Damage. Also in: a one-way iron door in some Basement walls (it opens into the Studio and then seals), fake stairs that end at a blank wall, now and then a very long stair that skips the Studio and climbs straight to Level 0, and wet lowest steps with painted arrows on the way up out of Water Damage.
+
+**The Basement (`backrooms:basement`).** A cold, endless run of low rooms under everything, made in 24-block districts: plain concrete rooms (about 30 in 100), panelled rooms with dark wood and brass (25), the Vaults, brick-lined rooms with numbered piers (20), and unfinished stretches of bare concrete (25). The lamps are pull-chain lamps: dark until you pull the chain, and one in about 70 ceiling cells has one. Somewhere in the floor, about half the sections have a 3 by 3 patch of rotten boards; step on it and you fall into Water Damage. Its supply boxes hold eight papers of their own, and about one stair in twelve climbs back up to Level 0. The shares are in `config/backrooms_basement.json`. Along the walls there are workshops (a bench, a grindstone and an anvil in a row) and storage closets (barrels round a supply box), up to three of each to a section. Narrow service passages with pipes overhead cut through the thickest walls, the Vault piers carry numbers that count along a row but sometimes skip, repeat or go out of order, and very rarely, far down a long straight hall, a figure stands still and is gone when you walk towards it. Water Damage drips from its ceilings, wading in its deep water for a while gives Hydrolitis, and now and then there is a sodden bedroom. Nothing is built below Water Damage.
 
 **The Exit.** About one Level 0 section in 300 has the real one: an ordinary grey door with a push bar, a thin line of daylight round its edge and a green EXIT sign over it. About one section in 30 has a fake that looks exactly the same. Opening a door swings it into a glowing white doorway; walking in does the rest. The real one puts you in the overworld at twelve times the door's position (so a door at 100, 100 puts you at 1200, 1200), on the surface, with your sanity and stamina filled and "You got out." on the screen. A fake always does the same thing for the same door: a closet (the door behind you takes you back), a long walk to somewhere else in Level 0, or a wall.
 
@@ -821,9 +825,9 @@ mill's basements. They're sealed: the stairs are the only way in or out.
   every den; a den uses around 35 to 40 different ones). Every stain:
 
   ![](samples/blood_all.png)
-- **Momolings** are her babies: little Momos between a quarter and three quarters of a block
-  tall: big square heads, black hair down the sides, bulging eyes and a wide smile, boxy little
-  bodies and chunky scaly bird legs. They're passive and potter about squeaking: cute, squeaky little noises, higher the
+- **Momolings** are her babies: little Momos between a quarter of a block and half a block
+  tall: big round heads, long black hair and bangs, big flat round eyes and a wide smile, plump little
+  bodies and short chunky scaly bird legs. They're passive and potter about squeaking: cute, squeaky little noises, higher the
   smaller they are, and never quite the same pitch twice.
 - **The rusted chest** next to the nest is padlocked, and the lock's rusted through: punch
   it **five times with your bare fist** to knock it off (with anything in your hand you
@@ -1351,7 +1355,7 @@ Every house can be entered: the front door is a wide double door that opens onto
 
 **Baylin** is a trader who very rarely turns up (1 in 10000 in Level 0; likelier in the town). He sells a bottle of almond water for two emeralds, four a day, and a few other things two a day.
 
-**Hemp and vaping** (a rewrite of the Nirvana mod, with new art and sounds): hemp grows from seeds into a crop; hemp cloth makes 17 colours of burlap and woven burlap; weed buds fill joints, pipes and a bong; a THC block puffs out a cloud of Peace when lit; and a vape set (distillate, 510 carts, battery, pen, dispo cart, six Nimbus Bar flavours) gives a short Buzz. Everything is in the Backrooms creative tab and craftable; there is also a minecart that carries THC. The only way to find any of it in the world is to trade with Baylin.
+**Hemp and vaping** (a rewrite of the Nirvana mod, with new art and sounds): hemp grows from seeds into a crop; hemp cloth makes 17 colours of burlap and woven burlap; weed buds fill joints, pipes and a bong; a THC block puffs out a cloud of Peace when lit; and a vape set (distillate, 510 carts, battery, pen, dispo cart, fourteen 3D Geek Bar flavours with a live puff and battery screen) gives a short Buzz. Everything is in the Backrooms creative tab and craftable; there is also a minecart that carries THC. The only way to find any of it in the world is to trade with Baylin.
 
 - **Residents.** Each has a home, a job and a daily routine: sleep at home, commute, work (cashiers, cooks, teachers, medics,
   firefighters, postal workers, librarians, police, security, soldiers, park crews and more), then the park or home. Their job is the
@@ -1538,68 +1542,86 @@ Health, speed and damage apply to Momo spawned after a restart.
 | `resumeHuntChance` | 0.25 | chance a broken-off hunt resumes from elsewhere |
 | `huntRandomBreakOffChancePerTick` | 0.0006 | |
 | `huntLoseTrackTicks` | 220 | |
+| `sounds` | `match` | `new` (the Beta 1.2 voice), `classic` (the older synthesised set) or `match` (follows her `look` setting) |
 | `ambientSoundIntervalTicks` | 90 | drone/whisper frequency |
 | `footstepIntervalTicks` | 160 | phantom footsteps frequency |
 | `lightFlickerIntervalTicks` | 70 | light disturbance frequency |
 | `darknessChance` | 0.3 | per disturbance during a hunt |
 | `stages[]` | (see the table above) | the progression, one entry per encounter |
 
-#### Sounds
+#### Momo's Sounds 
 
-All of Momo's sounds are original, synthesised by `tools/make_momo_sounds.py` into
-`assets/backrooms/sounds/momo/`, with 2–4 variants of each: a wavering distorted drone
-that grows as she approaches, breathy wordless whispers (some reversed), a slow
-broken laugh while she stalks you out of sight, footsteps on carpet with talons
-clicking, a sliding screech when a hunt begins, a wet crunching bite, a distorted
-shriek when hurt, a heartbeat when she's close, a dying ballast buzz when lights fail,
-and a reversed rush of air that cuts off dead when she vanishes.
+Her sounds are rebuilt on a model of a throat rather than a tone: a glottal source with jitter, shimmer, breath, fry and
+period doubling, through a long, narrow tract (she has a long neck), and for her calls a two-sided bird syrinx whose
+halves pull apart. They are written by `tools/make_momo_voice_sounds.py` on the engine in `tools/momo_voice.py` and
+land in `assets/backrooms/sounds/momo/`, six to twelve takes of each event (about 157 events, 1000+ files, about 10 MB).
+No reversed sounds, no bit-crush, no sine drones, no stingers.
 
-She **screams** when she hunts: a long, rising, distorted shriek of several voices at
-once as the hunt begins, again every few seconds while she chases you (heard up to 48
-blocks off), and a short, sharp shriek each time she lunges at you. While she's only
-**watching or stalking** (her first two stages) she isn't silent either, just quiet: every
-few seconds, ragged breathing, a clicking in her throat, a wet rattle, a long creaking
-exhale or a whispered hum, heard only within about 12 blocks. These are made by
-`tools/make_momo_screams.py`.
+* **Body:** breath (nasal, mouth, wet, held, slow), clucks, throat clicks, a gurgle, a tilted-head click, skin
+  (plucked, creaking, a slap), stub wings, hair dragged over the floor, neck pops, teeth, a swallow, a smile opening.
+* **Feet:** `step_<floor>_<gait>` for carpet, tile, wood, concrete, metal and water, each as walk, creep, run, land and
+  scrape. She uses the floor under her and the gait that matches what she is doing (run in a hunt, creep when stalking).
+* **Moods:** seven palettes, one per disposition. `WATCHFUL` is breath only; `DETACHED` is mostly silence with now and then
+  a low tuneless hum; `AGGRESSIVE` and `WATCHFUL` share nothing. The nearer she is, the quieter she gets
+  (`volume * (0.35 + 0.65 * near)`) [DEFAULT]. A `DECEPTIVE` Momo waits longer the more encounters you have had.
+* **Mimicry:** she keeps a log of what players near her did (doors, switches, the water cooler, steps on each floor, an
+  outlet's squeak, a word typed, a cough when hurt) and plays back her own *synthesised* copy of it, almost right,
+  ending in a bird click or a breath. A small hurt sound is logged as a cough and a chat line as a "hm?" [DEFAULT]. With
+  nothing heard near the player she copies nothing. Her crying is not mimicry: it is the same voice without the click.
+* **Rooms:** sounds with room versions are baked as `_muffled` (a wall between you and her, with a thump from the wall)
+  and `_ring` (a hard floor: tiled stairwells and the like). The server chooses per listener by stepping a ray from her to
+  them; Minecraft's sound packets carry only volume and pitch, so the filter is chosen, not computed.
+* **The den, the Too Hood dance and the radio:** a breath, a hum, a music box in bar mode, nest shifting, a cluck; a tap and a
+  wing on each beat; her breathing, and now and then a copy, under the static.
+* **Momolings:** squeak, beg, angry, hurt, scrabble and a small mimicking step, no longer the old tones.
+* **The `sounds` setting** in `config/backrooms-momo.json`: `match` (default), `new` or `classic`. The old set lives in
+  `sounds/momo/classic/` and is the same recordings as before; `/momo debug sounds list | play <event> | mood <disposition> | all`
+  plays them (operators). The older generators (`make_momo_sounds.py`, `make_momo_screams.py`, `make_momoling_sounds.py`,
+  `make_momo_cry.py`) now write to `classic/`.
+
+Checking: `python3 tools/check_momo_sounds.py` measures every take (peak, RMS, clipping, steadiness, at least six takes,
+how alike two takes are, and for voiced events a harmonics-to-noise ratio and jitter/shimmer bands). Spectrograms of the
+main events, with each mimicry copy next to its source, are in `docs/audio/momo/` (`python3 tools/make_momo_spectrograms.py`).
+**These are measurements, not listening**: the sandbox this was made in has no audio device, so nobody has heard the
+set yet. The jitter measure has a floor of about 3–5 % even for a synthetic 0 %, so its band only catches impossible steadiness.
 
 To use your own recordings, replace the .ogg files (mono Ogg Vorbis) or edit `sounds.json`.
 
 ### The Bacteria
 
-A 3-block-tall, glossy black lumpy mass on four long tangled stilt legs with claws,
-and a fifth limb dangling from the middle. It is aggressive: once it finds you it
-screeches and runs you down. It **always chases on foot**: when vanilla pathfinding
-gives up on a long maze route, it floods the floor out from you and follows the
-shortest walkable way (only through 3-high spaces, so the 2-high crawlspaces are the
-only escape). It never teleports. It turns up now and then in Level 0 (roughly one every 14 minutes).
+There is one kind. It stands about 2.9 blocks tall: a small, lumpy, wet black head-mass with a few hollow
+growths (and no face) sitting on a wide shoulder of wire, over four very long, thin, braided limbs that kink at every
+joint and end in clawed hands, and a shorter fifth limb that dangles and is never still. One of the growths opens when it
+howls. It is glossy black with a green-brown tint, and it **eats light**: however bright the room, it is only ever lit as if by a dim lamp. **120 health, speed 0.27, 10 damage** (all in the config). It **always walks**; it never teleports.
+It turns up now and then in Level 0 only (roughly one every 14 minutes), at least 40 blocks away and out of your sight,
+and most of the time you only hear it or glimpse it.
 
-**You can lose it.** It hunts by sight. Once it's seen you, it knows where you are only while it can see you, and for about 3 seconds after you break its line of sight (it smells you); then it heads for where it last saw you and looks about. If it doesn't catch sight of you again within about 6 more seconds, or you're out of sight and more than 36 blocks off, it gives up, wanders, and soon leaves. It won't take up the chase with you again for half a minute unless you run right into it (within 10 blocks). Most kinds are a little slower than you sprinting, so run, turn corners and duck through doorways. (When it first turns up it already knows roughly where you are, for long enough to come and find you.)
+**It listens before it looks.** What it does is decided on the server by a small mind with seven states: *wandering*,
+*listening*, *investigating*, *noticing*, *hunting*, *searching* and *leaving*. It builds up suspicion from what it
+hears and half-sees, and **one footstep never starts a chase**. Noise carries as far as it is loud: walking 8 blocks,
+sprinting 16, jumping or landing 10, sneaking about nothing, doors 12, breaking blocks 16, placing 10, using things
+6 to 10, tapes, a boombox or a Walkman 24 to 32, eating 4, being hurt 12. A wall halves how far a sound goes and makes the
+place it came from vague; hard floors are louder than carpet; wading is loud. It takes longer to notice you in the dark,
+from far off, or while you crouch. Once it has really taken you in it hunts, and if you break its line of sight it
+goes to where it last knew you and **searches**, then gives up, wanders, and soon leaves.
 
-It comes in five kinds, each with **its own model, texture and voice** (stats are
-multiples of the base values in the config):
+**It behaves.** It watches from corners (silent, one eye's worth of its head round the edge), observes you from far off,
+stops for no reason, backs off and comes back, copies sounds it has heard (a knock, a cry, never quite right), leaves
+a thin **black mould** on the floor where it has been (it fades in a day or two) and returns to **nests** where players
+have died, which are ringed with mould. Spawns can come out of a nest.
 
-* **The Bacteria:** a lumpy black mass on a brim, four tangled stilt legs and a dangling limb.
-* **Skittering Bacteria:** a small knotted body slung between six hair-thin legs whose knees
-  arch high above it, with whipping feelers; scuttles in a fast tripod gait. Higher, clickier voice.
-* **Bacteria Hulk:** a huge hunched mass knuckle-walking on massive clawed forelimbs, growths
-  heaped on its back, a sagging maw hung with tendrils; slams both fists down. Deep, heavy voice.
-* **Shade Bacteria:** tall, starved and almost human, arms to the floor, a drooping head that
-  snaps sideways, a ragged veil of strands; glides. Muffled, breathy voice.
-* **Blighted Bacteria:** a bloated, breathing sac of pustules with vent tubes, staggering on five
-  uneven legs, dripping tendrils. Wet, gurgling voice.
+**Crawling.** It can go through 2-high gaps and doorways, on its knees, at about 40% of its speed and noisily, and its hitbox
+shrinks to match. It cannot get into anything lower than two blocks, so one-block vents and crawlspaces are where you are safe.
 
-| Kind | Look | Health | Speed | Damage | Special |
-|---|---|---|---|---|---|
-| The Bacteria (40%) | glossy black | 120 | 0.27 | 10 | |
-| Skittering Bacteria (22%) | rust brown, scratched | 66 | 0.36 | 6 | small, attacks almost twice as fast |
-| Bacteria Hulk (14%) | black, veined red | 228 | 0.22 | 16 | can't be knocked back, knocks you flying |
-| Shade Bacteria (14%) | ash pale | 96 | 0.30 | 9 | silent: no screech, no clicking, doesn't disturb lights |
-| Blighted Bacteria (10%) | green-black, pustules | 120 | 0.26 | 7 | Poison II and Nausea on hit |
+**Its voice** is built from a model of real voices, not an animal's: air pushed through hollow growths. Every cue has six or
+more takes, a Bacteria never uses the same one twice running, and no two Bacteria are exactly alike in pitch. It has one voice at a
+time and **never more than two howl at once**. It is quiet while stalking and silent while watching from a corner. All of its
+sounds are the *hostile creatures* volume slider, and every one has a subtitle.
 
-**Both entities spawn only in Level 0, never in the poolrooms.** Config:
-`config/backrooms-bacteria.json` (base stats and `variantWeights`). Spawn egg in the
-Spawn Eggs tab (random kind). Operators: `/bacteria spawn [common|skitterer|hulk|shade|blight]`,
-or `/summon backrooms:bacteria ~ ~ ~ {Variant:2}` (0-4 in the table's order).
+**Both entities spawn only in Level 0, never in the poolrooms.** Config: `config/backrooms-bacteria.json` (base stats, hearing
+scale, spawn distance and rate, how long it listens, notices, searches and idles, the behaviours, mimicry, mould, nests, the
+voice's pitch and loudness spread). Spawn egg in the Spawn Eggs tab. Operators: `/bacteria spawn [hunt]`,
+`/bacteria debug [on|off]` (shows each one's state, suspicion and what it believes), `/bacteria nest [clear]`.
 
 ### The others
 
@@ -1760,16 +1782,17 @@ Operators only:
 | `/backrooms loosen` | Makes the outlet you're looking at a loose one |
 | `/backrooms reset confirm` | Wipes every backrooms level clean (everyone in them is sent home first); they're rebuilt fresh as people go back in |
 | `/momo ...` | Spawn, reset or reload Momo (see her config); `debug`, `trigger rare\|small <name>`, `forget` |
-| `/bacteria spawn [common\|skitterer\|hulk\|shade\|blight]` | Spawn one of the Bacteria |
+| `/bacteria spawn [hunt]`, `debug [on\|off]`, `nest [clear]` | Spawn one of the Bacteria; show what each one is thinking; record or forget a nest |
 
 ## Config files
 
 | File | What's in it |
 |---|---|
 | `config/backrooms-momo.json` | Momo: spawning, stats, encounter progression (`/momo reload`) |
-| `config/backrooms-bacteria.json` | The Bacteria: base stats and how often each kind turns up |
+| `config/backrooms-bacteria.json` | The Bacteria: base stats, hearing, spawning, timings, behaviours, mould, nests, voice |
 | `config/backrooms_level0.json` | Level 0: the weights of each kind of space, zone sizes |
 | `config/backrooms_rdd.json` | The Reality Displacement Device: timings, power, heat, malfunctions, misfires, research time |
+| `config/backrooms_basement.json` | The Basement (spoiler): the share of each district kind, lamp and rotten-patch rates, how often the stairs lead back to Level 0, how many workshops and closets |
 | `config/backrooms_collective.json` | The Collective: sector style weights, landmark and hazard rarity, stairwells, camps, notes |
 | `config/backrooms_site_audio.json` | The Ouroboros Sector's construction-site sound: volume, how busy, range, muffling, voices, workers |
 

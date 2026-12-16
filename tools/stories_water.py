@@ -1,4 +1,4 @@
-# Water Damage, Level 0.11 (Beta 1.2): papers about the people who stayed, found loose on its floors. (series or None, place, title, pages). Pages split at "---".
+# Water Damage, Level 0.11 (the Level 0 update): papers about the people who stayed, found loose on its floors. (series or None, place, title, pages). Pages split at "---".
 # [DEFAULT] Written by Claude on the brief ("their diaries, notes left on beds, and whoever painted the arrows"); not yet read by the author.
 WATER = [
 (None, "water", "Diary, First Week", """

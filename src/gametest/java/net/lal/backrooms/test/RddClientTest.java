@@ -205,7 +205,7 @@ public class RddClientTest implements FabricClientGameTest {
             check(p1.toDim().equals("backrooms:level0"), "the rift doesn't lead to Level 0");
             int ex = Math.floorDiv(o1.getX() + 4, 12), ez = Math.floorDiv(o1.getZ(), 12);
             check(Math.abs(p1.to().getX() - ex) <= 60 && Math.abs(p1.to().getZ() - ez) <= 60, "the far end " + p1.to() + " isn't near " + ex + ", " + ez);
-            // (Beta 1.2's V3 sections have one main floor, so the far end is on it whatever the machine's height; the old twelve-floor sections still match the height)
+            // (the Level 0 update's V3 sections have one main floor, so the far end is on it whatever the machine's height; the old twelve-floor sections still match the height)
             boolean v3 = server.computeOnServer(s -> net.lal.backrooms.BackroomsTiles.get(Level0Dimension.level(s)).isV3(Math.floorDiv(ex, 200), Math.floorDiv(ez, 200)));
             int floorK = v3 ? 0 : Level0Dimension.arrivalFloor(o1.getY());
             int base = server.computeOnServer(s -> net.lal.backrooms.BackroomsTiles.get(Level0Dimension.level(s)).floorY(Math.floorDiv(ex, 200), Math.floorDiv(ez, 200)));
@@ -393,7 +393,7 @@ public class RddClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             int faults = 0;
             float lowest = 20;
-            for (int run = 0; run < 8; run++) {
+            for (int run = 0; run < 8 || (RddController.shocks == 0 && run < 30); run++) {   // a shock is a roll: keep going (up to 30 runs) until one has landed
                 server.runOnServer(s -> {
                     RddController c1 = (RddController) s.overworld().getBlockEntity(comp1);
                     if (c1.stage() != 0) c1.action(player(s), 1);
@@ -416,7 +416,7 @@ public class RddClientTest implements FabricClientGameTest {
                 check(server.computeOnServer(s -> player(s).isAlive()), "a shock killed the player");
             }
             String wornLog = server.computeOnServer(s -> String.join(" | ", ((RddController) s.overworld().getBlockEntity(comp1)).log()));
-            System.out.printf(Locale.ROOT, "[rdd] %d of 8 runs went wrong; lowest health %.1f; log: %s%n", faults, lowest, wornLog);
+            System.out.printf(Locale.ROOT, "[rdd] %d runs went wrong; lowest health %.1f; log: %s%n", faults, lowest, wornLog);
             System.out.println("[rdd] shocks given: " + RddController.shocks);
             check(faults >= 3, "malfunctions never happened");
             check(RddController.shocks > 0 && lowest < 20, "no shock ever landed");

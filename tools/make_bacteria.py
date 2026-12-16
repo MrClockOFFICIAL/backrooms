@@ -19,35 +19,6 @@ from make_texture import periodic_noise
 T = "src/main/resources/assets/backrooms/textures/"
 rng = np.random.default_rng(31)
 
-# ------------------------------------------------------------------ texture (256x256 on a 64x64 UV map)
-n = 256
-base = 14 + periodic_noise(rng, (n, n), 6) * 5 + periodic_noise(rng, (n, n), 1.2) * 3
-streak = np.clip(np.repeat(periodic_noise(rng, (n // 16, n), 0.8), 16, axis=0), 0, None)
-gloss = np.clip(periodic_noise(rng, (n, n), 3), 1.2, None) - 1.2
-tone = base + streak * 18 + gloss * 70
-img = np.stack([tone, tone * 0.97, tone * 1.05], -1)
-Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB").save(T + "entity/bacteria.png", optimize=True)
-print("wrote", T + "entity/bacteria.png")
-
-# ------------------------------------------------------------------ spawn egg: black, with tangled pale strands
-m = 32
-yy, xx = np.mgrid[0:m, 0:m] + 0.5
-egg = ((xx - 16) / 10.5) ** 2 + ((yy - 17.5) / 13) ** 2 * np.where(yy < 17.5, 1.0, 1.25)
-inside = egg < 1
-e = np.zeros((m, m, 4))
-shade = np.clip(1.1 - 0.4 * egg - 0.25 * (xx - 12) / 20, 0.4, 1.1)
-e[..., :3] = np.array([26, 25, 28]) * shade[..., None]
-for k in range(5):
-    x = rng.uniform(9, 23)
-    for y in range(8, 29):
-        x += rng.normal(0, 0.8)
-        xi = int(x)
-        if 0 <= xi < m and inside[y, xi]:
-            e[y, xi, :3] = (88, 86, 92)
-e[..., 3] = inside * 255
-Image.fromarray(np.clip(e, 0, 255).astype(np.uint8), "RGBA").save(T + "item/bacteria_spawn_egg.png", optimize=True)
-print("wrote", T + "item/bacteria_spawn_egg.png")
-
 # ------------------------------------------------------------------ sounds
 snd.OUT = "src/main/resources/assets/backrooms/sounds/bacteria"
 t_axis, noise, band, drive, reverb, place, env_ad, save = (snd.t_axis, snd.noise, snd.band, snd.drive,

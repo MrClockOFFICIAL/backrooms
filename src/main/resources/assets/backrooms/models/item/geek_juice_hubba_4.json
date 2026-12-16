@@ -1,0 +1,374 @@
+{
+ "textures": {
+  "t": "backrooms:item/geek_screen",
+  "particle": "backrooms:item/geek_screen"
+ },
+ "elements": [
+  {
+   "from": [
+    6.55,
+    8.14,
+    9.56
+   ],
+   "to": [
+    6.75,
+    9.24,
+    9.6
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false,
+   "light_emission": 6
+  },
+  {
+   "from": [
+    6.85,
+    8.14,
+    9.56
+   ],
+   "to": [
+    7.05,
+    9.24,
+    9.6
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false,
+   "light_emission": 6
+  },
+  {
+   "from": [
+    7.15,
+    8.14,
+    9.56
+   ],
+   "to": [
+    7.35,
+    9.24,
+    9.6
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false,
+   "light_emission": 6
+  },
+  {
+   "from": [
+    7.45,
+    8.14,
+    9.56
+   ],
+   "to": [
+    7.65,
+    9.24,
+    9.6
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false,
+   "light_emission": 6
+  },
+  {
+   "from": [
+    7.75,
+    8.14,
+    9.56
+   ],
+   "to": [
+    7.95,
+    9.24,
+    9.6
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      8.0,
+      0.0,
+      16.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    8.05,
+    8.14,
+    9.56
+   ],
+   "to": [
+    8.25,
+    9.24,
+    9.6
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      8.0,
+      0.0,
+      16.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    8.35,
+    8.14,
+    9.56
+   ],
+   "to": [
+    8.55,
+    9.24,
+    9.6
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      8.0,
+      0.0,
+      16.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    8.65,
+    8.14,
+    9.56
+   ],
+   "to": [
+    8.85,
+    9.24,
+    9.6
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      8.0,
+      0.0,
+      16.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    8.95,
+    8.14,
+    9.56
+   ],
+   "to": [
+    9.15,
+    9.24,
+    9.6
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      8.0,
+      0.0,
+      16.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    9.25,
+    8.14,
+    9.56
+   ],
+   "to": [
+    9.45,
+    9.24,
+    9.6
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      8.0,
+      0.0,
+      16.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    -15,
+    -35,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.05,
+    1.05,
+    1.05
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    90,
+    20
+   ],
+   "translation": [
+    0,
+    2.5,
+    1
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    -90,
+    -20
+   ],
+   "translation": [
+    0,
+    2.5,
+    1
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    -20,
+    10
+   ],
+   "translation": [
+    -1,
+    4,
+    1
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    20,
+    -10
+   ],
+   "translation": [
+    -1,
+    4,
+    1
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ },
+ "gui_light": "front"
+}

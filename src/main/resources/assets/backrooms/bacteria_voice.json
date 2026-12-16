@@ -1,0 +1,659 @@
+{
+ "far_howl": {
+  "reach": 110,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.far_howl_1",
+    "seconds": 4.916
+   },
+   {
+    "event": "entity.bacteria.voice.far_howl_2",
+    "seconds": 3.224
+   },
+   {
+    "event": "entity.bacteria.voice.far_howl_3",
+    "seconds": 3.206
+   },
+   {
+    "event": "entity.bacteria.voice.far_howl_4",
+    "seconds": 4.083
+   },
+   {
+    "event": "entity.bacteria.voice.far_howl_5",
+    "seconds": 3.241
+   },
+   {
+    "event": "entity.bacteria.voice.far_howl_6",
+    "seconds": 3.798
+   },
+   {
+    "event": "entity.bacteria.voice.far_howl_7",
+    "seconds": 4.708
+   },
+   {
+    "event": "entity.bacteria.voice.far_howl_8",
+    "seconds": 4.29
+   }
+  ]
+ },
+ "cut_howl": {
+  "reach": 48,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.cut_howl_1",
+    "seconds": 1.057
+   },
+   {
+    "event": "entity.bacteria.voice.cut_howl_2",
+    "seconds": 0.727
+   },
+   {
+    "event": "entity.bacteria.voice.cut_howl_3",
+    "seconds": 0.885
+   },
+   {
+    "event": "entity.bacteria.voice.cut_howl_4",
+    "seconds": 0.738
+   },
+   {
+    "event": "entity.bacteria.voice.cut_howl_5",
+    "seconds": 1.155
+   },
+   {
+    "event": "entity.bacteria.voice.cut_howl_6",
+    "seconds": 1.142
+   }
+  ]
+ },
+ "hunt_howl_1": {
+  "reach": 80,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.hunt_howl_1_1",
+    "seconds": 2.239
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_1_2",
+    "seconds": 2.291
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_1_3",
+    "seconds": 2.173
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_1_4",
+    "seconds": 2.12
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_1_5",
+    "seconds": 1.897
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_1_6",
+    "seconds": 1.897
+   }
+  ]
+ },
+ "hunt_howl_2": {
+  "reach": 96,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.hunt_howl_2_1",
+    "seconds": 2.352
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_2_2",
+    "seconds": 2.283
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_2_3",
+    "seconds": 2.162
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_2_4",
+    "seconds": 2.592
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_2_5",
+    "seconds": 2.095
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_2_6",
+    "seconds": 2.453
+   }
+  ]
+ },
+ "hunt_howl_3": {
+  "reach": 112,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.hunt_howl_3_1",
+    "seconds": 2.694
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_3_2",
+    "seconds": 2.827
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_3_3",
+    "seconds": 2.566
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_3_4",
+    "seconds": 2.851
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_3_5",
+    "seconds": 2.657
+   },
+   {
+    "event": "entity.bacteria.voice.hunt_howl_3_6",
+    "seconds": 2.876
+   }
+  ]
+ },
+ "search_call": {
+  "reach": 64,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.search_call_1",
+    "seconds": 1.113
+   },
+   {
+    "event": "entity.bacteria.voice.search_call_2",
+    "seconds": 1.225
+   },
+   {
+    "event": "entity.bacteria.voice.search_call_3",
+    "seconds": 1.354
+   },
+   {
+    "event": "entity.bacteria.voice.search_call_4",
+    "seconds": 1.707
+   },
+   {
+    "event": "entity.bacteria.voice.search_call_5",
+    "seconds": 1.563
+   },
+   {
+    "event": "entity.bacteria.voice.search_call_6",
+    "seconds": 1.327
+   }
+  ]
+ },
+ "mimic_cry": {
+  "reach": 40,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.mimic_cry_1",
+    "seconds": 1.34
+   },
+   {
+    "event": "entity.bacteria.voice.mimic_cry_2",
+    "seconds": 1.441
+   },
+   {
+    "event": "entity.bacteria.voice.mimic_cry_3",
+    "seconds": 0.926
+   },
+   {
+    "event": "entity.bacteria.voice.mimic_cry_4",
+    "seconds": 1.293
+   },
+   {
+    "event": "entity.bacteria.voice.mimic_cry_5",
+    "seconds": 1.212
+   },
+   {
+    "event": "entity.bacteria.voice.mimic_cry_6",
+    "seconds": 0.948
+   }
+  ]
+ },
+ "growl": {
+  "reach": 24,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.growl_1",
+    "seconds": 1.898
+   },
+   {
+    "event": "entity.bacteria.voice.growl_2",
+    "seconds": 2.359
+   },
+   {
+    "event": "entity.bacteria.voice.growl_3",
+    "seconds": 2.278
+   },
+   {
+    "event": "entity.bacteria.voice.growl_4",
+    "seconds": 2.361
+   },
+   {
+    "event": "entity.bacteria.voice.growl_5",
+    "seconds": 2.399
+   },
+   {
+    "event": "entity.bacteria.voice.growl_6",
+    "seconds": 1.407
+   },
+   {
+    "event": "entity.bacteria.voice.growl_7",
+    "seconds": 1.913
+   },
+   {
+    "event": "entity.bacteria.voice.growl_8",
+    "seconds": 1.908
+   }
+  ]
+ },
+ "search_growl": {
+  "reach": 20,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.search_growl_1",
+    "seconds": 1.092
+   },
+   {
+    "event": "entity.bacteria.voice.search_growl_2",
+    "seconds": 1.3
+   },
+   {
+    "event": "entity.bacteria.voice.search_growl_3",
+    "seconds": 1.688
+   },
+   {
+    "event": "entity.bacteria.voice.search_growl_4",
+    "seconds": 0.968
+   },
+   {
+    "event": "entity.bacteria.voice.search_growl_5",
+    "seconds": 1.131
+   },
+   {
+    "event": "entity.bacteria.voice.search_growl_6",
+    "seconds": 1.03
+   }
+  ]
+ },
+ "sniff": {
+  "reach": 10,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.sniff_1",
+    "seconds": 0.757
+   },
+   {
+    "event": "entity.bacteria.voice.sniff_2",
+    "seconds": 0.518
+   },
+   {
+    "event": "entity.bacteria.voice.sniff_3",
+    "seconds": 0.927
+   },
+   {
+    "event": "entity.bacteria.voice.sniff_4",
+    "seconds": 1.094
+   },
+   {
+    "event": "entity.bacteria.voice.sniff_5",
+    "seconds": 0.643
+   },
+   {
+    "event": "entity.bacteria.voice.sniff_6",
+    "seconds": 1.027
+   },
+   {
+    "event": "entity.bacteria.voice.sniff_7",
+    "seconds": 0.676
+   },
+   {
+    "event": "entity.bacteria.voice.sniff_8",
+    "seconds": 0.695
+   }
+  ]
+ },
+ "intake": {
+  "reach": 12,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.intake_1",
+    "seconds": 1.411
+   },
+   {
+    "event": "entity.bacteria.voice.intake_2",
+    "seconds": 0.924
+   },
+   {
+    "event": "entity.bacteria.voice.intake_3",
+    "seconds": 1.317
+   },
+   {
+    "event": "entity.bacteria.voice.intake_4",
+    "seconds": 1.436
+   },
+   {
+    "event": "entity.bacteria.voice.intake_5",
+    "seconds": 1.169
+   },
+   {
+    "event": "entity.bacteria.voice.intake_6",
+    "seconds": 1.398
+   }
+  ]
+ },
+ "breath": {
+  "reach": 12,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.breath_1",
+    "seconds": 3.511
+   },
+   {
+    "event": "entity.bacteria.voice.breath_2",
+    "seconds": 2.604
+   },
+   {
+    "event": "entity.bacteria.voice.breath_3",
+    "seconds": 3.458
+   },
+   {
+    "event": "entity.bacteria.voice.breath_4",
+    "seconds": 3.1
+   },
+   {
+    "event": "entity.bacteria.voice.breath_5",
+    "seconds": 3.077
+   },
+   {
+    "event": "entity.bacteria.voice.breath_6",
+    "seconds": 3.4
+   },
+   {
+    "event": "entity.bacteria.voice.breath_7",
+    "seconds": 3.225
+   },
+   {
+    "event": "entity.bacteria.voice.breath_8",
+    "seconds": 3.55
+   }
+  ]
+ },
+ "attack": {
+  "reach": 24,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.attack_1",
+    "seconds": 0.502
+   },
+   {
+    "event": "entity.bacteria.voice.attack_2",
+    "seconds": 0.58
+   },
+   {
+    "event": "entity.bacteria.voice.attack_3",
+    "seconds": 0.595
+   },
+   {
+    "event": "entity.bacteria.voice.attack_4",
+    "seconds": 0.489
+   },
+   {
+    "event": "entity.bacteria.voice.attack_5",
+    "seconds": 0.592
+   },
+   {
+    "event": "entity.bacteria.voice.attack_6",
+    "seconds": 0.356
+   }
+  ]
+ },
+ "hurt": {
+  "reach": 32,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.hurt_1",
+    "seconds": 0.616
+   },
+   {
+    "event": "entity.bacteria.voice.hurt_2",
+    "seconds": 0.501
+   },
+   {
+    "event": "entity.bacteria.voice.hurt_3",
+    "seconds": 0.452
+   },
+   {
+    "event": "entity.bacteria.voice.hurt_4",
+    "seconds": 0.649
+   },
+   {
+    "event": "entity.bacteria.voice.hurt_5",
+    "seconds": 0.632
+   },
+   {
+    "event": "entity.bacteria.voice.hurt_6",
+    "seconds": 0.725
+   }
+  ]
+ },
+ "death": {
+  "reach": 48,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.death_1",
+    "seconds": 2.046
+   },
+   {
+    "event": "entity.bacteria.voice.death_2",
+    "seconds": 2.466
+   },
+   {
+    "event": "entity.bacteria.voice.death_3",
+    "seconds": 1.878
+   },
+   {
+    "event": "entity.bacteria.voice.death_4",
+    "seconds": 2.57
+   },
+   {
+    "event": "entity.bacteria.voice.death_5",
+    "seconds": 2.048
+   },
+   {
+    "event": "entity.bacteria.voice.death_6",
+    "seconds": 2.173
+   }
+  ]
+ },
+ "clicks": {
+  "reach": 16,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.clicks_1",
+    "seconds": 0.926
+   },
+   {
+    "event": "entity.bacteria.voice.clicks_2",
+    "seconds": 0.91
+   },
+   {
+    "event": "entity.bacteria.voice.clicks_3",
+    "seconds": 1.585
+   },
+   {
+    "event": "entity.bacteria.voice.clicks_4",
+    "seconds": 0.676
+   },
+   {
+    "event": "entity.bacteria.voice.clicks_5",
+    "seconds": 0.761
+   },
+   {
+    "event": "entity.bacteria.voice.clicks_6",
+    "seconds": 1.651
+   },
+   {
+    "event": "entity.bacteria.voice.clicks_7",
+    "seconds": 0.843
+   },
+   {
+    "event": "entity.bacteria.voice.clicks_8",
+    "seconds": 1.361
+   }
+  ]
+ },
+ "crawl": {
+  "reach": 24,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.crawl_1",
+    "seconds": 1.471
+   },
+   {
+    "event": "entity.bacteria.voice.crawl_2",
+    "seconds": 1.085
+   },
+   {
+    "event": "entity.bacteria.voice.crawl_3",
+    "seconds": 1.279
+   },
+   {
+    "event": "entity.bacteria.voice.crawl_4",
+    "seconds": 1.182
+   },
+   {
+    "event": "entity.bacteria.voice.crawl_5",
+    "seconds": 1.474
+   },
+   {
+    "event": "entity.bacteria.voice.crawl_6",
+    "seconds": 1.53
+   }
+  ]
+ },
+ "creak": {
+  "reach": 24,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.creak_1",
+    "seconds": 0.92
+   },
+   {
+    "event": "entity.bacteria.voice.creak_2",
+    "seconds": 0.408
+   },
+   {
+    "event": "entity.bacteria.voice.creak_3",
+    "seconds": 0.729
+   },
+   {
+    "event": "entity.bacteria.voice.creak_4",
+    "seconds": 0.716
+   },
+   {
+    "event": "entity.bacteria.voice.creak_5",
+    "seconds": 0.545
+   },
+   {
+    "event": "entity.bacteria.voice.creak_6",
+    "seconds": 0.588
+   },
+   {
+    "event": "entity.bacteria.voice.creak_7",
+    "seconds": 0.554
+   },
+   {
+    "event": "entity.bacteria.voice.creak_8",
+    "seconds": 0.88
+   }
+  ]
+ },
+ "tile_scrape": {
+  "reach": 24,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.tile_scrape_1",
+    "seconds": 0.51
+   },
+   {
+    "event": "entity.bacteria.voice.tile_scrape_2",
+    "seconds": 1.141
+   },
+   {
+    "event": "entity.bacteria.voice.tile_scrape_3",
+    "seconds": 0.899
+   },
+   {
+    "event": "entity.bacteria.voice.tile_scrape_4",
+    "seconds": 0.643
+   },
+   {
+    "event": "entity.bacteria.voice.tile_scrape_5",
+    "seconds": 0.887
+   },
+   {
+    "event": "entity.bacteria.voice.tile_scrape_6",
+    "seconds": 0.521
+   }
+  ]
+ },
+ "panel_knock": {
+  "reach": 32,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.panel_knock_1",
+    "seconds": 2.148
+   },
+   {
+    "event": "entity.bacteria.voice.panel_knock_2",
+    "seconds": 1.941
+   },
+   {
+    "event": "entity.bacteria.voice.panel_knock_3",
+    "seconds": 1.104
+   },
+   {
+    "event": "entity.bacteria.voice.panel_knock_4",
+    "seconds": 1.367
+   },
+   {
+    "event": "entity.bacteria.voice.panel_knock_5",
+    "seconds": 1.915
+   },
+   {
+    "event": "entity.bacteria.voice.panel_knock_6",
+    "seconds": 0.977
+   }
+  ]
+ },
+ "knock": {
+  "reach": 32,
+  "takes": [
+   {
+    "event": "entity.bacteria.voice.knock_1",
+    "seconds": 1.98
+   },
+   {
+    "event": "entity.bacteria.voice.knock_2",
+    "seconds": 3.171
+   },
+   {
+    "event": "entity.bacteria.voice.knock_3",
+    "seconds": 1.753
+   },
+   {
+    "event": "entity.bacteria.voice.knock_4",
+    "seconds": 3.175
+   },
+   {
+    "event": "entity.bacteria.voice.knock_5",
+    "seconds": 2.228
+   },
+   {
+    "event": "entity.bacteria.voice.knock_6",
+    "seconds": 2.617
+   }
+  ]
+ }
+}

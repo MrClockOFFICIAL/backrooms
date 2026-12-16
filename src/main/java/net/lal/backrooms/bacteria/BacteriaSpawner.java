@@ -46,33 +46,43 @@ public final class BacteriaSpawner {
     }
 
     public static BacteriaEntity spawnFor(ServerLevel level, ServerPlayer player) {
-        return spawnFor(level, player, null);
+        return spawnFor(level, player, false);
     }
 
-    /** Spawns one (of the given kind, or a random one) out of the player's sight, already hunting them. */
-    public static BacteriaEntity spawnFor(ServerLevel level, ServerPlayer player, BacteriaVariant kind) {
+    /**
+     * Spawns one out of the player's sight, far away (at least the configured minimum): it walks in
+     * as if it had wandered this way, or, with {@code hunt}, comes straight for them (the op shortcut).
+     */
+    public static BacteriaEntity spawnFor(ServerLevel level, ServerPlayer player, boolean hunt) {
         BacteriaConfig cfg = BacteriaConfig.get();
         List<? extends BacteriaEntity> active = level.getEntities(BacteriaEntities.BACTERIA, e -> e.isAlive());
         if (active.size() >= cfg.maxActive) return null;
         RandomSource r = level.getRandom();
         BlockPos at = null;
+        if (!hunt && cfg.nests && r.nextDouble() < cfg.nestSpawnChance) {                  // out of a nest, if one is far enough and unseen
+            for (BlockPos n : BacteriaNests.get(level).all()) {
+                double d = Math.sqrt(n.distSqr(player.blockPosition()));
+                if (d < cfg.minSpawnDistance || d > cfg.maxSpawnDistance + 32 || !roomy(level, n)) continue;
+                if (PlayerObservation.couldSee(player, Vec3.atBottomCenterOf(n).add(0, 2.5, 0), 80)) continue;
+                if (FootRoute.reaches(level, player, n, FootRoute.STAND)) { at = n; break; }
+            }
+        }
         for (int tries = 0; tries < 10 && at == null; tries++) {
             BlockPos p = LurkPointFinder.find(level, player, player.position(), cfg.minSpawnDistance, cfg.maxSpawnDistance,
                     LurkPointFinder.Visibility.HIDDEN, null, r);
             // only somewhere it could actually walk to them from (it can't fit 2-high doorways)
-            if (p != null && roomy(level, p) && FootRoute.reaches(level, player, p, 3)) at = p;
+            if (p != null && roomy(level, p) && FootRoute.reaches(level, player, p, FootRoute.STAND)) at = p;
         }
-        if (at == null) at = FootRoute.hiddenWalkable(level, player, (int) cfg.minSpawnDistance, (int) cfg.maxSpawnDistance + 16, 3, r);
+        if (at == null) at = FootRoute.hiddenWalkable(level, player, (int) cfg.minSpawnDistance, (int) cfg.maxSpawnDistance + 16, FootRoute.STAND, cfg.minSpawnDistance, r);
         if (at == null) return null;
         Vec3 pos = Vec3.atBottomCenterOf(at);
-        if (PlayerObservation.couldSee(player, pos.add(0, 2.5, 0), 64)) return null;
+        if (PlayerObservation.couldSee(player, pos.add(0, 2.5, 0), 80)) return null;
         BacteriaEntity b = BacteriaEntities.BACTERIA.create(level, EntitySpawnReason.EVENT);
         if (b == null) return null;
         float yaw = (float) (Math.toDegrees(Math.atan2(player.getZ() - pos.z, player.getX() - pos.x)) - 90);
-        b.setVariant(kind != null ? kind : BacteriaVariant.random(r));
         b.snapTo(pos.x, pos.y, pos.z, yaw, 0);
         level.addFreshEntity(b);
-        b.hunt(player);
+        if (hunt) b.hunt(player); else b.brain.walkIn(player.position());
         return b;
     }
 

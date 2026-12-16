@@ -18,8 +18,14 @@ import net.fabricmc.loader.api.FabricLoader;
 public final class VitalsConfig {
     /** Seconds per point of thirst, per level. */
     public double level0 = 24, poolrooms = 36, mill = 20, potholes = 10, motion = 30, collective = 24, dreamworld = 60, lattice = 24;
-    /** Stamina (out of 100): sprinting per second, a jump, swimming per second, recovery per second, and the level it must recover to after hitting 0. */
-    public double sprintCost = 12, jumpCost = 8, swimCost = 6, recovery = 15, exhaustedUntil = 20;
+    /** Bumped when the stamina defaults change, so an older file is replaced (13 Dec: costs cut to a third, and walking-only at 25). */
+    public int configVersion = 2;
+    /**
+     * Stamina (out of 100): sprinting per second, a jump, swimming per second, recovery per second; {@code walkOnlyAt}: at or under this you can only
+     * walk (no sprinting); {@code exhaustedUntil}: the level it must recover to before you can sprint again. [ANSWER 13 Dec: "go down a lot slower",
+     * "once it hits 25% you can only walk"; the third and the 35 are [DEFAULT].]
+     */
+    public double sprintCost = 4, jumpCost = 2.5, swimCost = 2, recovery = 15, walkOnlyAt = 25, exhaustedUntil = 35;
     /** Below this thirst, stamina recovers at half speed. */
     public double thirstySlowBelow = 25;
 
@@ -36,7 +42,7 @@ public final class VitalsConfig {
         try {
             if (Files.exists(p)) try (Reader r = Files.newBufferedReader(p)) {
                 VitalsConfig c = g.fromJson(r, VitalsConfig.class);
-                if (c != null) return c;
+                if (c != null && c.configVersion >= 2) return c;      // (an older file has the old, faster costs: it is replaced)
             }
             VitalsConfig c = new VitalsConfig();
             Files.createDirectories(p.getParent());

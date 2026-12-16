@@ -32,7 +32,7 @@ public final class Level0Basement {
     /** Test hook: every basement is Level 0.11 Water Damage. */
     public static volatile boolean forceWater;
     /** The share of lower floors that are Water Damage instead of the muddy basement [DEFAULT]. */
-    public static final float WATER_SHARE = 0.34f;
+    public static final float WATER_SHARE = 0f;   // the Level 0 update: Water Damage is its own layer now; old sections keep theirs [DEFAULT]
     /** Test hook: no basements at all (for tests that build poolrooms under a section). */
     public static volatile boolean never;
 
@@ -154,7 +154,7 @@ public final class Level0Basement {
     }
 
     /** Columns k0..k1 along {@code dir} from (x0, z0), 4 wide, all open floor with an ordinary ceiling. */
-    private static boolean stretch(Layout L, int x0, int z0, Direction dir, int k0, int k1) {
+    public static boolean stretch(Layout L, int x0, int z0, Direction dir, int k0, int k1) {
         Direction side = dir.getClockWise();
         int S = BackroomsGenerator.SIZE;
         for (int k = k0; k <= k1; k++)
@@ -169,7 +169,7 @@ public final class Level0Basement {
         return true;
     }
 
-    private static boolean noExtras(Layout L, int x0, int z0, Direction dir, int k0, int k1) {
+    public static boolean noExtras(Layout L, int x0, int z0, Direction dir, int k0, int k1) {
         Direction side = dir.getClockWise();
         for (int[] e : L.extras)
             for (int k = k0; k <= k1; k++)
@@ -178,7 +178,7 @@ public final class Level0Basement {
         return true;
     }
 
-    private static boolean[][] reach(Layout L, int sx, int sz) {
+    public static boolean[][] reach(Layout L, int sx, int sz) {
         int S = BackroomsGenerator.SIZE;
         boolean[][] seen = new boolean[S][S];
         java.util.ArrayDeque<int[]> q = new java.util.ArrayDeque<>();
@@ -197,7 +197,7 @@ public final class Level0Basement {
     }
 
     /** Lays the basement into the world; returns {lights, machines, supply boxes}. */
-    private static int[] place(ServerLevel level, Layout P, RandomSource r, boolean[][] open) {
+    public static int[] place(ServerLevel level, Layout P, RandomSource r, boolean[][] open) {
         int S = BackroomsGenerator.SIZE, flags = Block.UPDATE_CLIENTS;
         BlockState air = Blocks.AIR.defaultBlockState(), floor = BackroomsMod.BASEMENT_FLOOR.defaultBlockState();
         BlockState wall = BackroomsMod.BASEMENT_WALL.defaultBlockState(), stained = BackroomsMod.BASEMENT_WALL_STAINED.defaultBlockState();

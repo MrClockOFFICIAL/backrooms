@@ -33,8 +33,10 @@ public class HuntingBehavior implements MomoBehavior {
         momo.bestHuntDistance = momo.distanceTo(target);
         momo.lostDecided = false;
         momo.tactic = null;
-        MomoSoundDirector.play((ServerLevel) momo.level(), momo.position(), MomoSounds.STINGER, 1.6f, 0.95f + 0.1f * r.nextFloat());
-        MomoSoundDirector.play((ServerLevel) momo.level(), momo.getEyePosition(), MomoSounds.SCREAM, 1.8f, 0.95f + 0.1f * r.nextFloat());
+        // the hunt starts: the old stinger sweep and scream, or (the new set) a sharp inhale and the first scream in one
+        MomoSoundDirector.play(momo, momo.position(), MomoSounds.STINGER, 1.6f, 0.95f + 0.1f * r.nextFloat());
+        if (net.lal.backrooms.momo.config.MomoConfig.classicSounds(momo.getUUID()))
+            MomoSoundDirector.play(momo, momo.getEyePosition(), MomoSounds.SCREAM, 1.8f, 0.95f + 0.1f * r.nextFloat());
         momo.screamTimer = 40 + r.nextInt(40);
         MomoEnvironment.huntBurst(momo);
     }
@@ -67,9 +69,9 @@ public class HuntingBehavior implements MomoBehavior {
         double reach = 1.2 + momo.getBbWidth();
         if (momo.attackCooldown <= 0 && momo.distanceToSqr(target) <= reach * reach && momo.hasLineOfSight(target)) {
             momo.broadcastAttack();
-            MomoSoundDirector.play((ServerLevel) momo.level(), momo.getEyePosition(), MomoSounds.ATTACK_SCREAM, 1.6f, 0.95f + 0.1f * r.nextFloat());
+            MomoSoundDirector.play(momo, momo.getEyePosition(), MomoSounds.ATTACK_SCREAM, 1.6f, 0.95f + 0.1f * r.nextFloat());
             if (momo.doHurtTarget((ServerLevel) momo.level(), target))
-                MomoSoundDirector.play((ServerLevel) momo.level(), momo.position(), MomoSounds.ATTACK, 1f, 0.9f + 0.2f * r.nextFloat());
+                MomoSoundDirector.play(momo, momo.position(), MomoSounds.ATTACK, 1f, 0.9f + 0.2f * r.nextFloat());
             // her touch kills (the author's rule, 8 Dec): whatever the armour, a player she lays a hand on dies, with her jumpscare
             if (target instanceof net.minecraft.server.level.ServerPlayer sp && sp.isAlive() && !sp.isCreative() && !sp.isSpectator())
             {
@@ -109,6 +111,9 @@ public class HuntingBehavior implements MomoBehavior {
             String habit = mem.habit(target.getUUID(), lv.getGameTime());
             mem.escaped(target.getUUID(), kind, lv.getGameTime());
             momo.personality().nudge(r, net.lal.backrooms.momo.mind.Personality.Disposition.INVESTIGATIVE);
+            // losing you: she stops, breathes, sniffs, and moves on
+            if (!net.lal.backrooms.momo.config.MomoConfig.classicSounds(momo.getUUID()))
+                MomoSoundDirector.playNamed(momo, lv, momo.getEyePosition(), "lose_you", 0.8f);
             var c = net.lal.backrooms.momo.mind.Deception.decide(net.lal.backrooms.momo.mind.Deception.Moment.LOST, momo, target, true);
             if (c == net.lal.backrooms.momo.mind.Tactic.INVESTIGATE) {
                 net.lal.backrooms.momo.mind.Tactics.start(momo, target, c);

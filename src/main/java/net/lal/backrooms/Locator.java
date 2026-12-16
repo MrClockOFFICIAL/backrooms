@@ -100,6 +100,8 @@ public final class Locator {
             new Lvl("poolrooms", net.lal.backrooms.pools.Poolrooms.KEY, false, "poolrooms"),
             new Lvl("dreamworld", net.lal.backrooms.dreamworld.Dreamworld.KEY, false, "dreamworld"),
             new Lvl("studio", net.lal.backrooms.studio.Studio.KEY, true, "studio"),
+            new Lvl("basement", net.lal.backrooms.layers.Layers.BASEMENT, false, "basement"),
+            new Lvl("water_damage", net.lal.backrooms.layers.Layers.WATER, false, "water_damage"),
             new Lvl("collective", net.lal.backrooms.collective.Collective.KEY, true, "collective"),
             new Lvl("clock", net.lal.backrooms.clock.ClockDimension.KEY, true, "clock"),
             new Lvl("lattice", Lattice.KEY, true, "oosna"));
@@ -123,7 +125,7 @@ public final class Locator {
         switch (level) {
             case "level0" -> { out.addAll(List.of("rooms", "stairs")); out.addAll(L0_WAYS); out.addAll(L0_ROOMS); if (withSecret) out.addAll(L0_SECRET); }
             case "fisher_mill" -> out.add("momo_den");
-            case "dreamworld" -> out.addAll(List.of(net.lal.backrooms.dreamworld.DreamLayout.IDS));
+            case "dreamworld" -> { out.addAll(List.of(net.lal.backrooms.dreamworld.DreamLayout.IDS)); out.add("hole"); }
             case "studio" -> out.addAll(List.of("hollow_suburb", "red_street"));
             case "lattice" -> out.addAll(List.of("den", "entrance"));
             default -> { }
@@ -177,7 +179,10 @@ public final class Locator {
         else if (level.equals("studio") && (thing.equals("hollow_suburb") || thing.equals("red_street")))
             out.add(new Place(lv.dim(), new BlockPos(thing.equals("red_street") ? net.lal.backrooms.studio.Studio.STREET_X : net.lal.backrooms.studio.Studio.SUBURB_X, 40, 0),
                     thing.replace('_', ' '), true, thing));
-        else if (level.equals("dreamworld")) out.add(new Place(lv.dim(), BlockPos.ZERO.atY(64), "the dream area " + thing.replace('_', ' '), true, "dream_" + thing));
+        else if (level.equals("dreamworld") && thing.equals("hole")) {
+            var dc = net.lal.backrooms.dreamworld.DreamConfig.get();
+            out.add(new Place(lv.dim(), new BlockPos(dc.pitX, net.lal.backrooms.dreamworld.DreamLayout.natural(dc.pitX, dc.pitZ), dc.pitZ), "the hole back to Motion", true, "dream_hole"));
+        } else if (level.equals("dreamworld")) out.add(new Place(lv.dim(), BlockPos.ZERO.atY(64), "the dream area " + thing.replace('_', ' '), true, "dream_" + thing));
         else if (level.equals("lattice")) out.addAll(find(server, thing.equals("den") ? "oosna" : "oosna_entrance", dim, from));
         out.sort(java.util.Comparator.comparingDouble(p -> p.dim() == dim ? p.pos().distSqr(from) : Double.MAX_VALUE));
         return out;

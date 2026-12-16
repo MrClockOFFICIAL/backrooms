@@ -1,6 +1,0 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "backrooms:item/nimbus_bar_glow_berry"
- }
-}

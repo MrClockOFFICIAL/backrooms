@@ -33,6 +33,12 @@ public final class MomoConfig {
     /** Her look: "random" (each Momo one or the other, half and half), "new" (the bird-human hybrid of Beta 1.0.01) or "classic" (Alpha and Beta 1.0). */
     public String look = "random";
 
+    /**
+     * Her sounds: "match" (the default: a classic-look Momo uses the old sounds, a new-look one the new voice),
+     * "new" (always the new set) or "classic" (always the old set: drone, reversed vanish, stinger sweep).
+     */
+    public String sounds = "match";
+
     public int spawnCheckIntervalTicks = 600;
     /** Chance per roll that something happens (a real encounter or a false sighting). */
     public double spawnChance = 0.4;
@@ -121,6 +127,29 @@ public final class MomoConfig {
         s.add(new Stage("6th: from now on she may hunt, now and then", 16, 30, 0.35, 0.08, 0.6, 0.6));
         s.add(new Stage("7th+: hunts happen, but most encounters are still watching or following", 14, 28, 0.35, 0.15, 0.65, 0.9));
         return s;
+    }
+
+    /** Whether this Momo wears her original look (the "look" setting; "random" is half and half by her id). */
+    public static boolean classicLook(java.util.UUID id) {
+        return switch (get().look) {
+            case "classic" -> true;
+            case "new" -> false;
+            default -> (id.getLeastSignificantBits() & 1) == 0;
+        };
+    }
+
+    /** Whether this Momo uses the classic sounds, by the "sounds" setting. */
+    public static boolean classicSounds(java.util.UUID id) {
+        return switch (get().sounds == null ? "match" : get().sounds) {
+            case "classic" -> true;
+            case "new" -> false;
+            default -> classicLook(id);
+        };
+    }
+
+    /** For sounds with no Momo behind them (her young, the jumpscare): classic only if the setting forces it. */
+    public static boolean classicSoundsForced() {
+        return "classic".equals(get().sounds);
     }
 
     public Stage stage(int encounters) {

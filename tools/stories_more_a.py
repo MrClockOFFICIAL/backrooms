@@ -110,7 +110,7 @@ Something small was inside it. I could hear it breathing against the plastic. Pl
 (None, "level0", "Low Doorways", """
 A quarter of the doorways in Level 0 are two blocks high instead of three. A tall man ducks.
 
-The thing about the low ones is that the Bacteria don't go through them. Whatever they are, they won't stoop.
+The thing about the low ones is that the Bacteria do go through them, but they have to go down on their knees to do it, and they are slow and loud about it. Anything lower than that, they can't.
 ---
 Camp where there's a low doorway. Take the tall rooms to travel, the low rooms to sleep.
 

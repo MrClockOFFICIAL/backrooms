@@ -12,7 +12,7 @@ public final class DreamLayout {
     private DreamLayout() {}
 
     public static final int HILLS = 0, SKY = 1, CORRIDOR = 2, ROOM = 3, LONELY = 4, POPPY = 5, HALLS = 6, WIND = 7, AREAS = 8;
-    public static final int SPACING = 4096;
+    public static final int SPACING = 1024;
     public static final String[] NAMES = {"Village Hills", "Sky Platform", "Cornflower Corridor", "Wooden Room", "Lonely Houses", "Poppy Line",
             "Overgrown Halls", "Wind Farm City"};
     public static final String[] IDS = {"village_hills", "sky_platform", "cornflower_corridor", "wooden_room", "lonely_houses", "poppy_line",

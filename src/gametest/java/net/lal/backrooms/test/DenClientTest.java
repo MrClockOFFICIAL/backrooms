@@ -210,7 +210,7 @@ public class DenClientTest implements FabricClientGameTest {
             check(bl[0] >= 20 && bl[2] >= 5 && bl[1] >= 5, "the den should have lots of different blood stains, of different sizes, off the block grid");
             check(bl[3] == 0, "the same blood stain within 12 blocks of itself");
             check(lings.size() >= 6 && lings.size() <= 9, "momolings: wrong number");
-            check(minH >= 0.24 && maxH <= 0.76, "momolings should be a quarter of a block to three quarters of a block tall");
+            check(minH >= 0.24 && maxH <= 1.26, "momolings should be a quarter of a block to 1.25 blocks tall");
             check(lings.stream().noneMatch(MomolingEntity::isAngry) && lings.stream().allMatch(m -> m.getTarget() == null), "momolings should be passive");
             check(server.computeOnServer(s -> lvl(s).getBlockState(chest).getValue(MomoDenChestBlock.LOCKED)), "the den chest isn't locked");
 

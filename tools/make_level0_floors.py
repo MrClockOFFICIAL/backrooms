@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Three more Level 0 floors for Beta 1.2's finishes, each a full block and a slab (the half steps of
+"""Three more Level 0 floors for the Level 0 update's finishes, each a full block and a slab (the half steps of
 the split levels): a wood plank floor (Manor), a mustard carpet (Waiting rooms) and a pale carpet
 (Pale halls). Writes textures, models, blockstates, items, names and the slab tags.
 

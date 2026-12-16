@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Level 0.11 "Water Damage" (Beta 1.2): the blocks of Level 0 after the water got in. Rising-damp wallpaper (a low and a
+"""Level 0.11 "Water Damage" (the Level 0 update): the blocks of Level 0 after the water got in. Rising-damp wallpaper (a low and a
 high block, so the stain climbs two blocks), peeling chevron showing plaster, mouldy dotted paper over dark wainscoting,
 green-mould plaster, stained yellow concrete; bare concrete, terracotta, mossy carpet and wet shiny concrete floors; a
 stained drop ceiling, a stained popcorn ceiling, and a collapsed ceiling with joists; and the ankle-deep water film.

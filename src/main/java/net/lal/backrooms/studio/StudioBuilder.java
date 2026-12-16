@@ -34,6 +34,7 @@ public final class StudioBuilder {
     private final BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
     /** What's been built, for tests. */
     public final List<BlockPos> platformSpots = new ArrayList<>(), pitSpots = new ArrayList<>(), mezzSpots = new ArrayList<>();
+    public int basementDoors;
     public int platforms, pits, mezzanines, wrecked, niches, cells, rooms, speakers, cabinets, mirrors, desks, fans, stageDoors, suburbDoors, streetDoors, towers;
     public final List<BlockPos> stageDoorSpots = new ArrayList<>(), suburbDoorSpots = new ArrayList<>(), streetDoorSpots = new ArrayList<>();
     /** Test hook: every cell with no north corridor gets this dead end kind (0 stage, 1 suburb, 2 street; -1 by chance). */
@@ -115,7 +116,7 @@ public final class StudioBuilder {
         int stub = -1;
         if (!N) {                                                                  // a dead end, maybe, with a door
             double s = roll(i, j, 3);
-            stub = forceStub >= 0 ? forceStub : s < 0.0066 ? 2 : s < 0.0266 ? 1 : s < 0.19 ? 0 : -1;
+            stub = forceStub >= 0 ? forceStub : s < 0.0066 ? 2 : s < 0.0266 ? 1 : s < 0.19 ? 0 : s < 0.23 ? 4 : -1;
             if (stub >= 0) stub(x0, z0, rz0, i, j, stub);
         }
         // lights
@@ -232,7 +233,8 @@ public final class StudioBuilder {
         if (kind == 0) { stageDoors++; stageDoorSpots.add(door); }
         else {
             Studio.Data.get(level).addDoor(door, kind);
-            if (kind == 1) { suburbDoors++; suburbDoorSpots.add(door); } else { streetDoors++; streetDoorSpots.add(door); }
+            if (kind == 4) basementDoors++;
+            else if (kind == 1) { suburbDoors++; suburbDoorSpots.add(door); } else { streetDoors++; streetDoorSpots.add(door); }
         }
     }
 
@@ -286,7 +288,7 @@ public final class StudioBuilder {
             }
             wrecked++;
         }
-        // a wall niche: a one-block recess, shoulder high, with a lantern standing in it (only where the wall is thick enough)
+        // a wall niche: a one-block recess, shoulder high, mostly empty (a lantern or a candle in a few) (only where the wall is thick enough)
         if (r.nextDouble() < 0.35 && !per.isEmpty()) {
             int[] c = per.get(r.nextInt(per.size()));
             Direction f = Direction.from2DDataValue(c[2]);
@@ -294,7 +296,8 @@ public final class StudioBuilder {
             if (at(wx, FY + 2, wz).is(StudioBlocks.WALL) && at(bx, FY + 2, bz).is(StudioBlocks.WALL) && at(wx, FY + 3, wz).is(StudioBlocks.WALL)) {
                 put(wx, FY + 2, wz, Blocks.AIR);
                 put(wx, FY + 3, wz, Blocks.AIR);
-                put(wx, FY + 2, wz, Blocks.LANTERN);
+                if (r.nextInt(3) == 0) put(wx, FY + 2, wz, Blocks.LANTERN);       // mostly empty: one niche in three holds a lantern [ANSWER 16 Dec]
+                else if (r.nextInt(4) == 0) put(wx, FY + 2, wz, Blocks.CANDLE);
                 niches++;
             }
         }

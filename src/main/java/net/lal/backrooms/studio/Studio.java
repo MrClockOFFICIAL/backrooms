@@ -102,6 +102,11 @@ public final class Studio {
         return true;
     }
 
+    /** Up from the Basement: onto a studio floor among the cables (the same wake as {@link #enter}, with the stair behind you). */
+    public static void enterFromBelow(ServerPlayer p) {
+        if (enter(p)) p.sendOverlayMessage(Component.literal("The stairs end at a door. Past it, a wooden floor, among the cables."));
+    }
+
     /** The bottomless pit: dark, then you wake. */
     public static void fall(ServerPlayer p) {
         if (!cooled(p)) return;
@@ -149,6 +154,10 @@ public final class Studio {
             }
             p.removeAttached(CAME_FROM);
             p.teleportTo(L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), p.getYRot() + 180, 0, false);
+            return;
+        }
+        if (kind == 4) {
+            net.lal.backrooms.layers.Layers.enter(p, net.lal.backrooms.layers.Layers.BASEMENT);
             return;
         }
         p.setAttached(CAME_FROM, door.getX() + "|" + door.getY() + "|" + door.getZ());
@@ -260,7 +269,7 @@ public final class Studio {
         /** The door at a position, if one was recorded: its kind. */
         public int door(BlockPos p) {
             String pre = "d|" + p.getX() + "|" + p.getZ() + "|";
-            for (int k = 1; k <= 3; k++) if (set().contains(pre + k)) return k;
+            for (int k = 1; k <= 4; k++) if (set().contains(pre + k)) return k;
             return 0;
         }
 

@@ -61,6 +61,8 @@ public final class NirvanaBlocks {
     public static final Block BLISS_BLOOM = reg("bliss_bloom", Bloom::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED), true);
     public static final Block HEMP_CRATE = reg("hemp_crate", p -> new Crate(p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(BlockSoundSets.WOOD), true);
     public static final Block WEED_CRATE = reg("weed_crate", p -> new Crate(p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.5f).sound(BlockSoundSets.WOOD), true);
+    /** A bong set down on a block (no item of its own: the bong item places it). */
+    public static final Block PLACED_BONG = reg("placed_bong", PlacedBongBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.5f).sound(BlockSoundSets.GLASS).noOcclusion(), false);
     public static final Block THC = reg("thc", Thc::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5f).sound(BlockSoundSets.GRASS), true);
 
     static {

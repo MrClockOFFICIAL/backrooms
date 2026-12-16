@@ -1,0 +1,107 @@
+{
+ "far_howl": {
+  "takes": 8,
+  "peak": -14,
+  "voiced": true
+ },
+ "cut_howl": {
+  "takes": 6,
+  "peak": -13,
+  "voiced": true
+ },
+ "hunt_howl_1": {
+  "takes": 6,
+  "peak": -7,
+  "voiced": true
+ },
+ "hunt_howl_2": {
+  "takes": 6,
+  "peak": -6,
+  "voiced": true
+ },
+ "hunt_howl_3": {
+  "takes": 6,
+  "peak": -5,
+  "voiced": true
+ },
+ "search_call": {
+  "takes": 6,
+  "peak": -15,
+  "voiced": true
+ },
+ "mimic_cry": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": true
+ },
+ "growl": {
+  "takes": 8,
+  "peak": -14,
+  "voiced": true
+ },
+ "search_growl": {
+  "takes": 6,
+  "peak": -16,
+  "voiced": true
+ },
+ "sniff": {
+  "takes": 8,
+  "peak": -22,
+  "voiced": false
+ },
+ "intake": {
+  "takes": 6,
+  "peak": -18,
+  "voiced": false
+ },
+ "breath": {
+  "takes": 8,
+  "peak": -20,
+  "voiced": false
+ },
+ "attack": {
+  "takes": 6,
+  "peak": -7,
+  "voiced": true
+ },
+ "hurt": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": true
+ },
+ "death": {
+  "takes": 6,
+  "peak": -9,
+  "voiced": true
+ },
+ "clicks": {
+  "takes": 8,
+  "peak": -18,
+  "voiced": false
+ },
+ "crawl": {
+  "takes": 6,
+  "peak": -16,
+  "voiced": false
+ },
+ "creak": {
+  "takes": 8,
+  "peak": -17,
+  "voiced": false
+ },
+ "tile_scrape": {
+  "takes": 6,
+  "peak": -15,
+  "voiced": false
+ },
+ "panel_knock": {
+  "takes": 6,
+  "peak": -14,
+  "voiced": false
+ },
+ "knock": {
+  "takes": 6,
+  "peak": -13,
+  "voiced": false
+ }
+}

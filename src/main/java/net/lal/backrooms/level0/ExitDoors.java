@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
- * The Exit (Beta 1.2, ultra rare): a grey commercial door under a green EXIT sign, in a wall of Level 0. About one section in
+ * The Exit (the Level 0 update, ultra rare): a grey commercial door under a green EXIT sign, in a wall of Level 0. About one section in
  * {@link L0Config#exitReal} has the real one; fakes look exactly alike and are about ten times as common. A fake always does the same
  * thing (picked from its position and the world's seed), for everyone.
  *
@@ -77,7 +77,7 @@ public final class ExitDoors {
         if (level.dimension() == net.lal.backrooms.studio.Studio.KEY) {                       // the studio's own doors
             int k = net.lal.backrooms.studio.Studio.Data.get(level).door(low);
             if (k > 0) {
-                if (k < 3) {
+                if (k < 3 || k == 4) {
                     BlockPos in = low.relative(out);
                     net.lal.backrooms.studio.Studio.useDoor(level, in, k, p);
                 } else net.lal.backrooms.studio.Studio.useDoor(level, low, 3, p);

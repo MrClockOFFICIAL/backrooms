@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE, LATTICE, DREAM, STUDIO, STREET, WATER }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE, LATTICE, DREAM, STUDIO, STREET, WATER, BASEMENT }
 
     private static final Loop[] poolAreas = new Loop[net.lal.backrooms.pools.PoolBuilder.AREA_NAMES.length];
     private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, fabled, motionDay, motionNight;
@@ -38,10 +38,11 @@ public final class LevelAmbience {
     private static int colSpace, colDripTimer = 100, colImpactTimer = 600, colBoomTimer = 1200, colCreakTimer = 400, colVentTimer = 300;
     /** Level 1's: drips, a leaking pipe, the ducts groaning. */
     private static int l1DripTimer = 80, leakTimer = 500, groanTimer = 1500;
-    /** Beta 1.2: the Studio's room tone, the Red Street's hum, Water Damage's four stages, and their one-offs. */
-    private static Loop studioLoop, streetLoop;
+    /** the Level 0 update: the Studio's room tone, the Red Street's hum, Water Damage's four stages, and their one-offs. */
+    private static Loop studioLoop, streetLoop, basementLoop;
+    private static int bsmKnockT = 900, bsmDripT = 120, bsmThudT = 2400, bsmVentT = 1500;
     private static final Loop[] waterLoops = new Loop[4];
-    private static int waterStage = 1, studioTimer = 400, studioRare = 2400, dripT = 60, intercomT = 1800, waterGroanT = 900, trickleT = 500, fallT = 2400, ceilingT = 6000;
+    private static int waterStage = 1, studioTimer = 400, speakerHumT = 0, studioRare = 2400, dripT = 60, intercomT = 1800, waterGroanT = 900, trickleT = 500, fallT = 2400, ceilingT = 6000;
     private static Place place = Place.NONE;
     private static int checkTimer, oneShotTimer = 200;
     /** The mill's one-off sounds, each on its own clock: creaks now and then, a bang less often, the creepy ones rarely. */
@@ -49,7 +50,7 @@ public final class LevelAmbience {
     /** Momo's den's, likewise: the hoard shifting, drips, the shelving, a music box, humming, a breath behind you. */
     /** The Potholes', likewise: gusts, far-off clangs, a sputtering lamp, distant rumbles. */
     private static int gustTimer = 200, clangTimer = 600, buzzTimer = 400, rumbleTimer = 1200;
-    private static int rustleTimer = 120, dripTimer = 60, denCreakTimer = 300, musicTimer = 600, humTimer = 1800, breathTimer = 2400;
+    private static int rustleTimer = 120, dripTimer = 60, denCreakTimer = 300, musicTimer = 600, humTimer = 1800, breathTimer = 2400, nestTimer = 1400, cluckTimer = 1000, preenTimer = 1900;
 
     private LevelAmbience() {}
 
@@ -64,7 +65,7 @@ public final class LevelAmbience {
             net.lal.backrooms.lattice.client.OosnaClient.reset();
             java.util.Arrays.fill(poolAreas, null);
             java.util.Arrays.fill(waterLoops, null);
-            studioLoop = streetLoop = null;
+            studioLoop = streetLoop = basementLoop = null;
             level0 = pools = mill = den = potholes = level1 = gild = gothic = fabled = motionDay = motionNight = colHum = colHall = colBuzz = latticeWind = dreamBreeze = null;
             return;
         }
@@ -96,9 +97,22 @@ public final class LevelAmbience {
 
         studioLoop = keep(mc, studioLoop, LevelSounds.STUDIO_LOOP, place == Place.STUDIO, 0.6f);
         streetLoop = keep(mc, streetLoop, LevelSounds.STREET_LOOP, place == Place.STREET, 0.6f);
+        basementLoop = keep(mc, basementLoop, LevelSounds.BASEMENT_LOOP, place == Place.BASEMENT, 0.55f);
+        if (place == Place.BASEMENT) {
+            RandomSource r = p.getRandom();
+            if (--bsmDripT <= 0) { bsmDripT = 160 + r.nextInt(400); distant(mc, LevelSounds.BASEMENT_DRIP, r, 3, 12); }            // every 8-28 s
+            if (--bsmKnockT <= 0) { bsmKnockT = 1200 + r.nextInt(2400); distant(mc, LevelSounds.BASEMENT_KNOCK, r, 10, 24); }      // every 1-3 min, far along the pipes
+            if (--bsmVentT <= 0) { bsmVentT = 1800 + r.nextInt(2400); distant(mc, LevelSounds.BASEMENT_VENT, r, 6, 18); }
+            if (--bsmThudT <= 0) { bsmThudT = 3000 + r.nextInt(4800); distant(mc, LevelSounds.BASEMENT_THUD, r, 10, 26); }        // something heavy, a floor above
+            return;
+        }
         for (int k = 0; k < 4; k++) waterLoops[k] = keep(mc, waterLoops[k], LevelSounds.WATER_LOOP[k], place == Place.WATER && waterStage == k + 1, 0.6f);
         if (place == Place.STUDIO) {
             RandomSource r = p.getRandom();
+            if (--speakerHumT <= 0) {                                                                            // the speakers always hum, quietly: six seconds, seamless, from the nearest one within 14 blocks
+                speakerHumT = 120;
+                fromBlock(mc, LevelSounds.STUDIO_HUM, r, 0.35f, net.lal.backrooms.studio.StudioBlocks.SPEAKER, 14, false);
+            }
             if (--studioTimer <= 0) {                                                                            // every 40-110 s: a kick or a click from a speaker
                 studioTimer = 800 + r.nextInt(1400);
                 fromSpeaker(mc, r.nextInt(3) == 0 ? LevelSounds.STUDIO_CLICK : LevelSounds.STUDIO_KICK, r, 1f);
@@ -184,6 +198,9 @@ public final class LevelAmbience {
             if (--denCreakTimer <= 0) { denCreakTimer = 400 + r.nextInt(400); distant(mc, LevelSounds.DEN_CREAK, r, 3, 8); }     // every 20-40 s
             if (--musicTimer <= 0) { musicTimer = 1200 + r.nextInt(1200); distant(mc, LevelSounds.DEN_MUSICBOX, r, 4, 9); }      // every 1-2 minutes
             if (--humTimer <= 0) { humTimer = 1800 + r.nextInt(2400); distant(mc, LevelSounds.DEN_HUM, r, 6, 12); }              // every 1.5-3.5 minutes
+            if (--nestTimer <= 0) { nestTimer = 1200 + r.nextInt(1800); distant(mc, LevelSounds.DEN_NEST, r, 4, 10); }           // the nest shifting, every 1-2.5 minutes
+            if (--cluckTimer <= 0) { cluckTimer = 900 + r.nextInt(1500); distant(mc, LevelSounds.DEN_CLUCK, r, 4, 10); }        // soft clucks to the momolings
+            if (--preenTimer <= 0) { preenTimer = 1800 + r.nextInt(2400); distant(mc, LevelSounds.DEN_PREEN, r, 4, 10); }       // picking at her bare skin
             if (--breathTimer <= 0) {                                                                                             // every 2-4 minutes, right behind you
                 breathTimer = 2400 + r.nextInt(2400);
                 double back = Math.toRadians(p.getYRot() + 90 + 180);
@@ -292,6 +309,7 @@ public final class LevelAmbience {
         if (level.dimension() == net.lal.backrooms.collective.Collective.KEY) return Place.COLLECTIVE;
         if (level.dimension() == net.lal.backrooms.level94.Level94.KEY) return Place.MOTION;
         if (level.dimension() == net.lal.backrooms.pools.Poolrooms.KEY) return Place.DEEP_POOLS;
+        if (level.dimension() == net.lal.backrooms.layers.Layers.BASEMENT) return Place.BASEMENT;
         if (level.dimension() == net.lal.backrooms.studio.Studio.KEY) return at.getX() >= 300_000 ? Place.STREET : Place.STUDIO;
         int ws = waterStageAt(level, at);
         if (ws > 0) { waterStage = ws; return Place.WATER; }

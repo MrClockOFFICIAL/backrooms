@@ -205,7 +205,7 @@ public final class L0Planner {
         }
     }
 
-    /** Beta 1.2: how far above or below the main floor a zone's floor sits: most zones none, some raised 1-2 or sunken 1-3. */
+    /** the Level 0 update: how far above or below the main floor a zone's floor sits: most zones none, some raised 1-2 or sunken 1-3. */
     static int dealRise(Ctx c, Zone z, L0Config cfg) {
         if (z.kind == Kind.UNUSUAL || z.kind == Kind.FURNISHED || z.want == 0) return 0;     // (the oddities and the furnished rooms keep the main floor for now)
         if (c.r.nextDouble() >= cfg.splitShare) return 0;
@@ -301,7 +301,7 @@ public final class L0Planner {
         }
     }
 
-    /** Beta 1.2: each zone is dealt a ceiling height by the configured shares, leaning by kind (offices and corridors low, open rooms high). */
+    /** the Level 0 update: each zone is dealt a ceiling height by the configured shares, leaning by kind (offices and corridors low, open rooms high). */
     static int dealCeiling(Ctx c, Zone z, L0Config cfg) {
         if (z.kind == Kind.FURNISHED) return 0;                                // furnished rooms keep their own (5)
         double low = cfg.ceil3, norm = cfg.ceil4, mid = cfg.ceil56, big = cfg.ceil812;

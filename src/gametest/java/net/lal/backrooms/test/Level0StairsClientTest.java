@@ -18,7 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 
-/** Beta 1.2: the rare staircase down to the Studio, shelves in the crawlspace, and upper floors up a staircase. */
+/** the Level 0 update: the rare staircase down to the Studio, shelves in the crawlspace, and upper floors up a staircase. */
 public class Level0StairsClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {

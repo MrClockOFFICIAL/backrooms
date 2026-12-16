@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Three more ceiling light looks for Beta 1.2 (the `style` of the Level 0 light and flickering light
+"""Three more ceiling light looks for the Level 0 update (the `style` of the Level 0 light and flickering light
 blocks; style 0 is the old panel): 1 a square four-tube panel, 2 a round downlight, 3 a long slit light.
 Drawn over the ceiling tile, lit and off. Writes the textures, models and both blockstates.
 

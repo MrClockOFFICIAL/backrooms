@@ -22,7 +22,7 @@ public class NirvanaClientTest implements FabricClientGameTest {
                 var L = (net.minecraft.server.level.ServerLevel) p.level();
                 StringBuilder out = new StringBuilder();
                 // recipes + loot exist
-                out.append(server.getRecipeManager().getRecipes().stream().filter(r -> r.id().identifier().getNamespace().equals("backrooms") && r.id().identifier().getPath().contains("nimbus")).count()).append(",");
+                out.append(server.getRecipeManager().getRecipes().stream().filter(r -> r.id().identifier().getNamespace().equals("backrooms") && r.id().identifier().getPath().contains("geek_bar")).count()).append(",");
                 // a pen is built from a battery and a cart, then unscrewed
                 p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(NirvanaItems.BATTERY));
                 p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(NirvanaItems.CART));
@@ -59,6 +59,35 @@ public class NirvanaClientTest implements FabricClientGameTest {
             });
             System.out.println("[nirvana] " + res);
             if (!res.contains("pen=true") || !res.contains("buzz=true") || !res.contains("peace=true") || !res.contains("thcGone=true") || !res.contains("clouds=1") || !res.contains("cartPrimed=true") || !res.contains("baylinOffers=3")) throw new AssertionError(res);
+            // the Geek Bars' screens follow their puffs and battery
+            String screens = sp.getServer().computeOnServer(server -> {
+                var p = server.getPlayerList().getPlayers().get(0);
+                p.getInventory().clearContent();
+                StringBuilder o = new StringBuilder();
+                int[][] st = {{20, 100}, {12, 60}, {5, 30}, {1, 5}};
+                for (int i = 0; i < st.length; i++) {
+                    ItemStack b = new ItemStack(NirvanaItems.BARS[i * 3]);
+                    NirvanaItems.Vape.syncScreen(b);
+                    net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, b, t -> { });
+                    var tag = new net.minecraft.nbt.CompoundTag();
+                    tag.putInt("hits", st[i][0]); tag.putInt("charge", st[i][1]);
+                    b.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
+                    NirvanaItems.Vape.syncScreen(b);
+                    var c = b.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
+                    o.append(c.floats()).append(' ');
+                    p.getInventory().setItem(i, b);
+                }
+                p.getInventory().setSelectedSlot(1);
+                return o.toString();
+            });
+            System.out.println("[nirvana] screens " + screens);
+            if (!screens.equals("[10.0, 4.0] [6.0, 3.0] [3.0, 2.0] [1.0, 1.0] ")) throw new AssertionError(screens);
+            ctx.waitTicks(10);
+            ctx.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("geek_bar_hand").withDestinationDir(java.nio.file.Path.of("/tmp/claude-0/weed")));
+            ctx.runOnClient(mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
+            ctx.waitTicks(5);
+            ctx.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("geek_bar_inventory").withDestinationDir(java.nio.file.Path.of("/tmp/claude-0/weed")));
+            ctx.runOnClient(mc -> mc.gui.setScreen(null));
             ctx.waitTicks(20);
             ctx.takeScreenshot("nirvana_world");
         }

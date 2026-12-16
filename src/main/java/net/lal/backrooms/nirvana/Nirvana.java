@@ -8,6 +8,7 @@ public final class Nirvana {
         NirvanaBlocks.init();
         NirvanaItems.init();
         NirvanaEntities.init();
+        Tolerance.init();
     }
 
     private Nirvana() {}

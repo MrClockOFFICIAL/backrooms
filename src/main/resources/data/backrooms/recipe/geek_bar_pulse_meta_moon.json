@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:510_battery",
+  "backrooms:distillate",
+  "backrooms:distillate",
+  "minecraft:amethyst_shard"
+ ],
+ "result": {
+  "id": "backrooms:geek_bar_pulse_meta_moon",
+  "count": 1
+ }
+}

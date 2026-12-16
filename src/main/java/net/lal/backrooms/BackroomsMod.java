@@ -80,7 +80,7 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block WALLPAPER_PINSTRIPE = register("level0_wallpaper_pinstripe", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
     public static final Block WALLPAPER_TRELLIS = register("level0_wallpaper_trellis", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
     public static final Block WALLPAPER_STAINED = register("level0_wallpaper_stained", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
-    // Beta 1.2 finishes: Arcade (diamond), Pale halls (leaf), Manor (gilt), Waiting rooms (silver)
+    // the Level 0 update finishes: Arcade (diamond), Pale halls (leaf), Manor (gilt), Waiting rooms (silver)
     public static final Block WALLPAPER_DIAMOND = register("level0_wallpaper_diamond", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
     public static final Block WALLPAPER_LEAF = register("level0_wallpaper_leaf", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
     public static final Block WALLPAPER_GILT = register("level0_wallpaper_gilt", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL));
@@ -120,6 +120,15 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block BASEMENT_WALL = register("basement_wall", Block::new, indestructible(MapColor.COLOR_LIGHT_GRAY, BlockSoundSets.STONE));
     public static final Block BASEMENT_WALL_STAINED = register("basement_wall_stained", Block::new, indestructible(MapColor.COLOR_LIGHT_GRAY, BlockSoundSets.STONE));
     public static final Block BASEMENT_CEILING = register("basement_ceiling", Block::new, indestructible(MapColor.STONE, BlockSoundSets.STONE));
+    public static final Block BASEMENT_PANELLING = register("basement_panelling", Block::new, indestructible(MapColor.WOOD, BlockSoundSets.STONE));
+    public static final Block BASEMENT_PIER = register("basement_pier", Block::new, indestructible(MapColor.STONE, BlockSoundSets.STONE));
+    public static final Block BASEMENT_VAULT_BRICK = register("basement_vault_brick", Block::new, indestructible(MapColor.COLOR_BROWN, BlockSoundSets.STONE));
+    /** A bare bulb on a cord in the Basement: pull the chain to light it. */
+    public static final Block PULL_CHAIN_LAMP = register("pull_chain_lamp", PullChainBlock::new,
+            indestructible(MapColor.COLOR_YELLOW, BlockSoundSets.GLASS).noOcclusion().lightLevel(s -> s.getValue(PullChainBlock.LIT) ? 13 : 0));
+    /** The way up that closes behind you (one-way) [ANSWER 16 Dec]. */
+    public static final Block BASEMENT_IRON_DOOR = register("basement_iron_door", OneWayDoorBlock::new,
+            indestructible(MapColor.METAL, BlockSoundSets.STONE).noOcclusion());
     public static final Block BASEMENT_PUDDLE = register("basement_puddle", net.lal.backrooms.fisher_mill.DebrisBlock::new,
             indestructible(MapColor.WATER, BlockSoundSets.MUD).noOcclusion().noCollision());
 
@@ -220,7 +229,7 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block LEVEL0_CARPET_SLAB = register("level0_carpet_slab", SlabBlock::new,
             indestructible(MapColor.TERRACOTTA_YELLOW, BlockSoundSets.WOOL));
 
-    /** Beta 1.2 floors (a block and a slab each): wood planks (Manor), mustard carpet (Waiting rooms), pale carpet (Pale halls). */
+    /** the Level 0 update floors (a block and a slab each): wood planks (Manor), mustard carpet (Waiting rooms), pale carpet (Pale halls). */
     public static final Block LEVEL0_FLOOR_WOOD = register("level0_floor_wood", Block::new, indestructible(MapColor.WOOD, BlockSoundSets.WOOD));
     public static final Block LEVEL0_FLOOR_WOOD_SLAB = register("level0_floor_wood_slab", SlabBlock::new, indestructible(MapColor.WOOD, BlockSoundSets.WOOD));
     public static final Block LEVEL0_CARPET_MUSTARD = register("level0_carpet_mustard", Block::new, indestructible(MapColor.GOLD, BlockSoundSets.WOOL));
@@ -228,7 +237,7 @@ public final class BackroomsMod implements ModInitializer {
     public static final Block LEVEL0_CARPET_PALE = register("level0_carpet_pale", Block::new, indestructible(MapColor.TERRACOTTA_WHITE, BlockSoundSets.WOOL));
     public static final Block LEVEL0_CARPET_PALE_SLAB = register("level0_carpet_pale_slab", SlabBlock::new, indestructible(MapColor.TERRACOTTA_WHITE, BlockSoundSets.WOOL));
 
-    /** Beta 1.2: a bare tube hanging crooked on two chains in the top air cell under the ceiling. No collision; it gives light. */
+    /** the Level 0 update: a bare tube hanging crooked on two chains in the top air cell under the ceiling. No collision; it gives light. */
     public static final Block LEVEL0_HANGING_TUBE = register("level0_hanging_tube", HangingTubeBlock::new,
             indestructible(MapColor.QUARTZ, BlockSoundSets.GLASS).noCollision().lightLevel(state -> 14).emissiveRendering(state -> true));
 
@@ -367,6 +376,9 @@ public final class BackroomsMod implements ModInitializer {
             indestructible(MapColor.COLOR_GREEN, BlockSoundSets.MOSS_CARPET).noOcclusion().noCollision());
     public static final Block MOSS_CARPET = register("fisher_mill_moss_carpet", net.lal.backrooms.fisher_mill.DebrisBlock::new,
             indestructible(MapColor.COLOR_GREEN, BlockSoundSets.MOSS_CARPET).noOcclusion().noCollision());
+    /** A film of black mould where a Bacteria has been (tools/make_bacteria_mould.py); fades by itself. */
+    public static final Block BLACK_MOULD = register("black_mould", net.lal.backrooms.bacteria.BlackMouldBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0f).sound(BlockSoundSets.MOSS_CARPET).noOcclusion().noCollision().randomTicks());
     public static final Block STEEL_SHELVING = register("fisher_mill_steel_shelving", net.lal.backrooms.fisher_mill.SteelShelvingBlock::new,
             indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
     public static final Block BLOOD_STAIN = register("fisher_mill_blood_stain", net.lal.backrooms.fisher_mill.BloodDecalBlock::new,
@@ -465,7 +477,7 @@ public final class BackroomsMod implements ModInitializer {
             CROWNS.get(6), CROWNS.get(7), CROWNS.get(8), CROWNS.get(9), CROWNS.get(10), CROWNS.get(11), CROWNS.get(12), CROWNS.get(13),
             DOOR_FRAMES.get(0), DOOR_FRAMES.get(1), DOOR_FRAMES.get(2), DOOR_FRAMES.get(3), DOOR_FRAMES.get(4), DOOR_FRAMES.get(5),
             DOOR_FRAMES.get(6), DOOR_FRAMES.get(7), DOOR_FRAMES.get(8), DOOR_FRAMES.get(9), DOOR_FRAMES.get(10), DOOR_FRAMES.get(11), DOOR_FRAMES.get(12), DOOR_FRAMES.get(13),
-            SUPPLY_BOX, BASEMENT_FLOOR, BASEMENT_WALL, BASEMENT_WALL_STAINED, BASEMENT_CEILING, BASEMENT_PUDDLE,
+            SUPPLY_BOX, BASEMENT_FLOOR, BASEMENT_WALL, BASEMENT_WALL_STAINED, BASEMENT_CEILING, BASEMENT_PANELLING, BASEMENT_PIER, BASEMENT_VAULT_BRICK, PULL_CHAIN_LAMP, BASEMENT_IRON_DOOR, BASEMENT_PUDDLE,
             PITFALL_WALL, WALL_OUTLET, LIGHT_SWITCH, THERMOSTAT, LEVEL0_CEILING_TILE, LEVEL0_LIGHT, LEVEL0_FLICKERING_LIGHT, BACKROOMS_GENERATOR,
             POOL_TILE, POOL_TILE_STAIRS, POOL_TILE_SLAB, DARK_POOL_TILE, DARK_POOL_TILE_STAIRS, DARK_POOL_TILE_SLAB,
             POOL_LIGHT, POOL_LAMP, DARK_POOL_LAMP, POOL_STRIP_LIGHT, POOL_FLOOR_LIGHT, POOL_WALL_LIGHT,
@@ -506,6 +518,8 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.fisher_mill.FisherMillItems.init();
         MomoConfig.load();
         MomoSounds.init();
+        net.lal.backrooms.momo.sound.MimicLog.init();
+        net.lal.backrooms.momo.sound.MomoSoundDebug.init();
         MomoEntities.init();
         ServerTickEvents.END_LEVEL_TICK.register(MomoSpawner::tick);
         // The Bacteria
@@ -513,6 +527,9 @@ public final class BackroomsMod implements ModInitializer {
         BacteriaSounds.init();
         BacteriaEntities.init();
         ServerTickEvents.END_LEVEL_TICK.register(BacteriaSpawner::tick);
+        net.lal.backrooms.bacteria.BacteriaNoise.init();
+        net.lal.backrooms.bacteria.BacteriaNests.init();
+        ServerTickEvents.END_LEVEL_TICK.register(net.lal.backrooms.bacteria.BacteriaDebug::tick);
         // sanity, and what restores it
         net.lal.backrooms.sanity.Sanity.init();
         net.lal.backrooms.potholes.ObeliskItems.init();
@@ -520,6 +537,7 @@ public final class BackroomsMod implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(Level0Dimension::tick);
         ServerTickEvents.END_SERVER_TICK.register(Locator::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level94.Level94::tick);
+        ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.layers.Layers::tick);
         net.lal.backrooms.potholes.DustStorm.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.DustStorm::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.PotholesBuilder::tick);
@@ -572,6 +590,8 @@ public final class BackroomsMod implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.sanity.Sanity::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             MomoSoundDirector.clear();
+            net.lal.backrooms.momo.sound.MimicLog.clear();
+            net.lal.backrooms.momo.sound.MomoSoundDebug.clear();
             net.lal.backrooms.sanity.Sanity.clear();
             net.lal.backrooms.potholes.PotholesBuilder.clear();
             Level0Dimension.clear();
@@ -580,6 +600,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.level1.Level1.clear();
             net.lal.backrooms.pools.Poolrooms.clear();
             net.lal.backrooms.studio.Studio.clear();
+            net.lal.backrooms.layers.Layers.clear();
             net.lal.backrooms.camp.Camps.clear();
             Rifts.clear();
             Intercoms.clear();
@@ -593,6 +614,8 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.lights.Lights.clear();
             net.lal.backrooms.potholes.DustStorm.clear();
             BacteriaSpawner.clear();
+            net.lal.backrooms.bacteria.BacteriaNoise.clear();
+            net.lal.backrooms.bacteria.BacteriaVoice.clear();
             net.lal.backrooms.cassette.Broadcasts.clear();
             net.lal.backrooms.cassette.TapeNet.clear();
             net.lal.backrooms.momo.mind.Director.clear();

@@ -12,7 +12,6 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.lal.backrooms.bacteria.BacteriaEntities;
 import net.lal.backrooms.bacteria.BacteriaEntity;
-import net.lal.backrooms.bacteria.BacteriaVariant;
 import net.lal.backrooms.client.DeathJumpscareClient;
 import net.lal.backrooms.level94.AnimationEntity;
 import net.lal.backrooms.level94.Level94Entities;
@@ -53,7 +52,7 @@ public class JumpscareClientTest implements FabricClientGameTest {
 
             List<Killer> killers = new ArrayList<>();
             killers.add(new Killer("momo", MomoEntities.MOMO, 0));
-            for (BacteriaVariant v : BacteriaVariant.values()) killers.add(new Killer("bacteria_" + v.id, BacteriaEntities.BACTERIA, v.ordinal()));
+            killers.add(new Killer("bacteria", BacteriaEntities.BACTERIA, 0));
             killers.add(new Killer("animation", Level94Entities.ANIMATION, 0));
             killers.add(new Killer("fisher_mill_lifeform", MomoEntities.SLIME_WALKER, 0));
             killers.add(new Killer("blob", MomoEntities.SLIME_BLOB, 0));
@@ -64,7 +63,6 @@ public class JumpscareClientTest implements FabricClientGameTest {
                 DeathJumpscares.lastSent = null;
                 Entity killer = server.computeOnServer(s -> {
                     Entity e = k.type().create(lvl(s), EntitySpawnReason.COMMAND);
-                    if (e instanceof BacteriaEntity b) b.setVariant(BacteriaVariant.values()[k.variant()]);
                     if (e instanceof AnimationEntity a) a.setVariant(k.variant());
                     if (e instanceof Mob m) m.setNoAi(true);
                     e.snapTo(0.5, -60, 4.5, 180, 0);

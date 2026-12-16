@@ -5,84 +5,48 @@ import net.lal.backrooms.momo.ai.MomoState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 /**
- * A momoling: a chunky little Momo, 24 model pixels (1.5 blocks before scaling) tall. A big
- * square head with black hair over the top and hanging down the sides past the chin, round
- * bulging eyes, a little nose and a wide smile; a short neck; a boxy body with no arms; and
- * two chunky scaly bird legs with three toes forward and one back.
+ * A momoling: Momo's own model (see {@link MomoParts}: layered rounded head, long neck, plucked-bird body
+ * with stub wings, bird legs and claws) made smaller, chubbier and softer: a bigger, rounder head, a plump
+ * body, short thick legs, flat round eyes that do not pop out, and a softened texture.
  *
- * <p>Calm, it toddles about with a bouncy waddle, its head tilting curiously this way and that.
- * Angry, it leans in, head down, and its stubby legs go as fast as they can (which isn't very).
+ * <p>Calm, it toddles about with a bouncy waddle, its head tilting curiously. Angry, it leans in, head down,
+ * and its stubby legs go as fast as they can (which isn't very).
  */
 public class MomolingModel extends EntityModel<MomoRenderState> {
     public static final ModelLayerLocation LAYER =
             new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "momoling"), "main");
 
-    private final ModelPart body, head, legR, legL;
+    private static final float DROP = 4.5f;      // the legs are short, so the whole body sits lower
+
+    private final ModelPart body, neck, head, eyeL, eyeR, wingL, wingR, thighR, thighL, shinR, shinL, footR, footL;
 
     public MomolingModel(ModelPart root) {
         super(root);
         body = root.getChild("body");
-        head = root.getChild("head");
-        legR = root.getChild("leg_r");
-        legL = root.getChild("leg_l");
+        neck = body.getChild("neck");
+        head = neck.getChild("head");
+        eyeL = head.getChild("eye_l");
+        eyeR = head.getChild("eye_r");
+        wingL = body.getChild("wing_l");
+        wingR = body.getChild("wing_r");
+        thighR = root.getChild("thigh_r");
+        thighL = root.getChild("thigh_l");
+        shinR = thighR.getChild("shin");
+        shinL = thighL.getChild("shin");
+        footR = shinR.getChild("foot");
+        footL = shinL.getChild("foot");
     }
 
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-
-        // the body, pivoting at the hips (y 16), up to the shoulders (y 9)
-        PartDefinition body = root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(30, 0).addBox(-3.5f, -7, -3, 7, 7, 6), PartPose.offset(0, 16, 0));
-        body.addOrReplaceChild("neck",
-                CubeListBuilder.create().texOffs(56, 30).addBox(-1, -1.5f, -1, 2, 2, 2), PartPose.offset(0, -7, -0.5f));
-
-        // the head, pivoting on the neck (y 9)
-        PartDefinition head = root.addOrReplaceChild("head",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-4, -8, -3.5f, 8, 8, 7), PartPose.offset(0, 9, -0.5f));
-        head.addOrReplaceChild("eye_l",
-                CubeListBuilder.create().texOffs(36, 30).addBox(0.5f, -6.5f, -4.5f, 3, 3, 1), PartPose.ZERO);
-        head.addOrReplaceChild("eye_r",
-                CubeListBuilder.create().texOffs(44, 30).addBox(-3.5f, -6.5f, -4.5f, 3, 3, 1), PartPose.ZERO);
-        head.addOrReplaceChild("nose",
-                CubeListBuilder.create().texOffs(52, 30).addBox(-0.5f, -4, -4.3f, 1, 2, 1), PartPose.ZERO);
-        head.addOrReplaceChild("hair_top",
-                CubeListBuilder.create().texOffs(0, 15).addBox(-4.5f, -9, -4, 9, 2, 9), PartPose.ZERO);
-        head.addOrReplaceChild("fringe",
-                CubeListBuilder.create().texOffs(36, 28).addBox(-4, -7.6f, -3.9f, 8, 1, 1), PartPose.ZERO);
-        head.addOrReplaceChild("hair_back",
-                CubeListBuilder.create().texOffs(36, 15).addBox(-4.5f, -8, 3.4f, 9, 11, 2), PartPose.ZERO);
-        head.addOrReplaceChild("hair_left",
-                CubeListBuilder.create().texOffs(0, 28).addBox(3.9f, -8, -4, 1, 12, 8), PartPose.ZERO);
-        head.addOrReplaceChild("hair_right",
-                CubeListBuilder.create().texOffs(18, 28).addBox(-4.9f, -8, -4, 1, 12, 8), PartPose.ZERO);
-
-        // chunky scaly legs from the hips (y 16) to the ankles (y 23), feet on the ground (y 24)
-        for (int side = 0; side < 2; side++) {
-            PartDefinition leg = root.addOrReplaceChild(side == 0 ? "leg_r" : "leg_l",
-                    CubeListBuilder.create().texOffs(36 + side * 8, 34).addBox(-1, 0, -1, 2, 7, 2),
-                    PartPose.offset(side == 0 ? -1.8f : 1.8f, 16, 0.3f));
-            PartDefinition foot = leg.addOrReplaceChild("foot", CubeListBuilder.create(), PartPose.offset(0, 7, 0));
-            float[] spread = {-0.4f, 0, 0.4f};
-            for (int t = 0; t < 3; t++) {
-                PartDefinition toe = foot.addOrReplaceChild("toe" + t,
-                        CubeListBuilder.create().texOffs(t * 8, 48).addBox(-0.5f, 0, -3, 1, 1, 3), PartPose.rotation(0, spread[t], 0));
-                toe.addOrReplaceChild("talon",
-                        CubeListBuilder.create().texOffs(32, 48).addBox(-0.5f, 0.2f, -3.8f, 1, 1, 1), PartPose.ZERO);
-            }
-            foot.addOrReplaceChild("toe_back",
-                    CubeListBuilder.create().texOffs(24, 48).addBox(-0.5f, 0, 0.5f, 1, 1, 2), PartPose.ZERO);
-        }
-        return LayerDefinition.create(mesh, 64, 64);
+        MomoParts.build(mesh.getRoot());
+        return LayerDefinition.create(mesh, MomoParts.TEX_W, MomoParts.TEX_H);
     }
 
     @Override
@@ -93,31 +57,43 @@ public class MomolingModel extends EntityModel<MomoRenderState> {
         boolean angry = s.momoState == MomoState.HUNTING;
         float phase = s.seed * 1.7f;
 
-        // the waddle: legs swing, the body rocks side to side and bobs a little on every step
+        // chubby: a plump body, thick short legs (feet stay a little wider), a big round head
+        body.xScale = 1.5f; body.zScale = 1.45f; body.yScale = 1.1f;
+        head.xScale = 1.3f; head.yScale = 1.2f; head.zScale = 1.25f;
+        for (ModelPart leg : new ModelPart[]{thighR, thighL}) { leg.xScale = 1.7f; leg.zScale = 1.7f; leg.yScale = 0.72f; }
+        wingL.xScale = wingR.xScale = 1.5f;
+        // flat, round eyes: the layers squashed back against the face so they don't pop out
+        for (ModelPart e : new ModelPart[]{eyeL, eyeR}) { e.zScale = 0.35f; e.z = -2.5f; }
+        body.y += DROP;
+        thighR.y += DROP;
+        thighL.y += DROP;
+
         float rate = angry ? 1.3f : 0.9f;
         float swing = Mth.sin(walk * rate) * 0.9f * speed;
-        legR.xRot = swing;
-        legL.xRot = -swing;
+        thighR.xRot = -0.25f + swing;
+        thighL.xRot = -0.25f - swing;
+        shinR.xRot = 0.25f - Math.max(0, Mth.sin(walk * rate)) * 0.6f * speed;
+        shinL.xRot = 0.25f - Math.max(0, -Mth.sin(walk * rate)) * 0.6f * speed;
+        footR.xRot = -thighR.xRot - shinR.xRot;
+        footL.xRot = -thighL.xRot - shinL.xRot;
         float rock = Mth.sin(walk * rate) * 0.14f * speed;
         float bob = Math.abs(Mth.cos(walk * rate)) * 0.8f * speed;
-        float breathe = Mth.sin(t * 0.12f + phase) * 0.15f;
-
-        float lean = angry ? 0.35f : 0.06f;
-        body.xRot = lean;
-        body.zRot = rock;
         body.y -= bob;
-        // the head sits on the shoulders, which move forward and down as the body leans
-        float shoulderDrop = 7 * (1 - Mth.cos(lean)), shoulderFwd = 7 * Mth.sin(lean);
-        head.y += shoulderDrop - bob + breathe;
-        head.z -= shoulderFwd;
+        body.zRot = rock;
+        float lean = angry ? 0.4f : 0.12f;
+        body.xRot = lean;
+        neck.xRot = -0.35f + (angry ? 0.25f : 0);
+        float breathe = Mth.sin(t * 0.12f + phase) * 0.15f;
+        neck.y += breathe;
 
-        // looking about: follows where it's facing, with a curious tilt that comes and goes
+        // looking about, with a curious tilt that comes and goes
+        float carry = lean + neck.xRot;
         head.yRot = s.yRot * Mth.DEG_TO_RAD;
-        head.xRot = s.xRot * Mth.DEG_TO_RAD + (angry ? 0.25f : 0);
+        head.xRot = s.xRot * Mth.DEG_TO_RAD - carry + (angry ? 0.25f : 0);
         float curious = Mth.sin(t * 0.045f + phase);
         head.zRot = (angry ? Mth.sin(t * 1.9f) * 0.12f : curious * curious * curious * 0.4f) + rock * 0.6f;
-
-        // a bite: a quick nod forward
+        wingL.zRot = -0.25f - (angry ? 0.2f + Mth.sin(t * 2.3f) * 0.1f : 0);
+        wingR.zRot = 0.25f + (angry ? 0.2f + Mth.sin(t * 2.3f) * 0.1f : 0);
         if (s.attack > 0) head.xRot += Mth.sin(s.attack * Mth.PI) * 0.6f;
     }
 }

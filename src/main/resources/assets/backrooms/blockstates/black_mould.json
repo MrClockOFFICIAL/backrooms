@@ -1,0 +1,76 @@
+{
+ "variants": {
+  "age=0": [
+   {
+    "model": "backrooms:block/black_mould_0",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/black_mould_0",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/black_mould_0",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/black_mould_0",
+    "y": 270
+   }
+  ],
+  "age=1": [
+   {
+    "model": "backrooms:block/black_mould_1",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/black_mould_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/black_mould_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/black_mould_1",
+    "y": 270
+   }
+  ],
+  "age=2": [
+   {
+    "model": "backrooms:block/black_mould_2",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/black_mould_2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/black_mould_2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/black_mould_2",
+    "y": 270
+   }
+  ],
+  "age=3": [
+   {
+    "model": "backrooms:block/black_mould_3",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/black_mould_3",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/black_mould_3",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/black_mould_3",
+    "y": 270
+   }
+  ]
+ }
+}

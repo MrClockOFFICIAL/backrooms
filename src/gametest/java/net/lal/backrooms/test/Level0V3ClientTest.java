@@ -24,7 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
-/** Beta 1.2's Level 0 (V3): one main floor, no tower. Stage 2 checks grow here as the height model is built. */
+/** the Level 0 update's Level 0 (V3): one main floor, no tower. Stage 2 checks grow here as the height model is built. */
 public class Level0V3ClientTest implements FabricClientGameTest {
     private static final int W = 1600, H = 900;
     private int shot = 1200;

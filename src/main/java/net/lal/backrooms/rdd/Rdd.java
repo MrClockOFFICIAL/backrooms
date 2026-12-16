@@ -119,6 +119,16 @@ public final class Rdd {
         })[tier - 1];
     }
 
+    /** Debug blocks, one per tier (creative only): right-click builds a whole working device of that tier beside it. */
+    public static final Block[] DEBUG = new Block[3];
+    static {
+        for (int i = 0; i < 3; i++) {
+            final int t = i + 1;
+            DEBUG[i] = BackroomsMod.register("rdd_debug_" + t, p -> new RddDebugBlock(p, t),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).sound(BlockSoundSets.METAL).strength(2f, 6f));
+        }
+    }
+
     public static final Block RIFT = BackroomsMod.register("rdd_rift", RddBlocks.Rift::new,
             BackroomsMod.indestructible(MapColor.COLOR_YELLOW, BlockSoundSets.AMETHYST_BLOCK).noCollision().noOcclusion().lightLevel(s -> 11).replaceable());
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Four more Level 0 wallpapers for Beta 1.2's finishes (original, procedural, seamless 512x512),
+"""Four more Level 0 wallpapers for the Level 0 update's finishes (original, procedural, seamless 512x512),
 and every derived block for each (same pipeline as make_wallpapers2.py):
 
   diamond   a green-yellow field of small raised diamonds with a dot in each (the Arcade halls)

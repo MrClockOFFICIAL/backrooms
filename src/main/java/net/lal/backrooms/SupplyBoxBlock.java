@@ -70,7 +70,7 @@ public class SupplyBoxBlock extends HorizontalDirectionalBlock {
         server.playSound(null, pos, SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.BLOCKS, 0.8f, 0.8f);
         server.playSound(null, pos, net.lal.backrooms.Snd.WOOL_BREAK, SoundSource.BLOCKS, 0.6f, 1.3f);
         Vec3 out = Vec3.atCenterOf(pos).add(0, 0.5, 0);
-        List<ItemStack> loot = roll(server.getRandom());
+        List<ItemStack> loot = roll(server.getRandom(), net.lal.backrooms.layers.Layers.BASEMENT.equals(server.dimension()));
         for (ItemStack stack : loot) {
             ItemEntity e = new ItemEntity(server, out.x, out.y, out.z, stack);
             e.setDefaultPickUpDelay();
@@ -87,6 +87,11 @@ public class SupplyBoxBlock extends HorizontalDirectionalBlock {
 
     /** What's in a box: one to three things, about half of them Almond Water (and, once in a blue moon, a Potholes Generator). */
     public static List<ItemStack> roll(RandomSource r) {
+        return roll(r, false);
+    }
+
+    /** {@code basement}: the boxes down in the Basement give its own papers. */
+    public static List<ItemStack> roll(RandomSource r, boolean basement) {
         List<ItemStack> out = new ArrayList<>();
         int n = 1 + r.nextInt(3);
         if (r.nextInt(POTHOLES_ODDS) == 0) out.add(new ItemStack(BackroomsMod.POTHOLES_GENERATOR));   // ultra rare
@@ -102,7 +107,7 @@ public class SupplyBoxBlock extends HorizontalDirectionalBlock {
             else out.add(new ItemStack(Items.STRING, 1 + r.nextInt(3)));
         }
         net.lal.backrooms.cassette.Cassettes.maybe(r, out);
-        net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.LEVEL0, r, out);   // and now and then, a paper                    // now and then, a cassette
+        net.lal.backrooms.rdd.Lore.maybe(basement ? net.lal.backrooms.rdd.Lore.BASEMENT : net.lal.backrooms.rdd.Lore.LEVEL0, r, out);   // and now and then, a paper                    // now and then, a cassette
         return out;
     }
 }

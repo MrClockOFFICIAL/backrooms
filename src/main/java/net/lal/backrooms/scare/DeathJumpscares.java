@@ -33,8 +33,7 @@ public final class DeathJumpscares {
 
     public static JumpscarePayload payloadFor(Entity killer) {
         int variant = 0;
-        if (killer instanceof BacteriaEntity b) variant = b.variant().ordinal();
-        else if (killer instanceof AnimationEntity a) variant = a.getVariant();
+        if (killer instanceof AnimationEntity a) variant = a.getVariant();
         return new JumpscarePayload(BuiltInRegistries.ENTITY_TYPE.getKey(killer.getType()).toString(), variant);
     }
 

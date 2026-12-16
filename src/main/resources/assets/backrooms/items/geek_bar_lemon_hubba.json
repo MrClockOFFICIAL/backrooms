@@ -1,0 +1,131 @@
+{
+ "model": {
+  "type": "minecraft:composite",
+  "models": [
+   {
+    "type": "minecraft:model",
+    "model": "backrooms:item/geek_bar_lemon_hubba"
+   },
+   {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "fallback": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/geek_juice_hubba_0"
+    },
+    "entries": [
+     {
+      "threshold": 1.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_hubba_1"
+      }
+     },
+     {
+      "threshold": 2.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_hubba_2"
+      }
+     },
+     {
+      "threshold": 3.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_hubba_3"
+      }
+     },
+     {
+      "threshold": 4.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_hubba_4"
+      }
+     },
+     {
+      "threshold": 5.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_hubba_5"
+      }
+     },
+     {
+      "threshold": 6.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_hubba_6"
+      }
+     },
+     {
+      "threshold": 7.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_hubba_7"
+      }
+     },
+     {
+      "threshold": 8.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_hubba_8"
+      }
+     },
+     {
+      "threshold": 9.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_hubba_9"
+      }
+     },
+     {
+      "threshold": 10.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_hubba_10"
+      }
+     }
+    ]
+   },
+   {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 1,
+    "fallback": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/geek_battery_hubba_0"
+    },
+    "entries": [
+     {
+      "threshold": 1.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_battery_hubba_1"
+      }
+     },
+     {
+      "threshold": 2.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_battery_hubba_2"
+      }
+     },
+     {
+      "threshold": 3.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_battery_hubba_3"
+      }
+     },
+     {
+      "threshold": 4.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_battery_hubba_4"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

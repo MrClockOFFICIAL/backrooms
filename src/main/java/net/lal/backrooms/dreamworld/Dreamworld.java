@@ -119,6 +119,19 @@ public final class Dreamworld {
         return true;
     }
 
+    /** Puts a player down on the rim of the terraced hole (the way back to Motion). */
+    public static boolean sendToHole(ServerPlayer p) {
+        ServerLevel L = level(p.level().getServer());
+        if (L == null) return false;
+        DreamConfig c = DreamConfig.get();
+        int x = c.pitX + c.pitRadius + 2, z = c.pitZ;
+        ensureAround(L, x, z, 2);
+        BackroomsDims.noteEntry(p);
+        BackroomsDims.send(p, L, x + 0.5, DreamLayout.natural(x, z) + 1, z + 0.5, 90);
+        LINK_COOLDOWN.put(p.getUUID(), L.getGameTime() + 40);
+        return true;
+    }
+
     /** Grows a dream tree on the ground block at (x, groundY, z) (tests, commands). */
     public static void growTree(ServerLevel L, int x, int groundY, int z, long seed) {
         DreamCanvas c = new DreamCanvas(L);

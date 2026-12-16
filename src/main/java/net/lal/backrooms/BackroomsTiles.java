@@ -93,7 +93,7 @@ public class BackroomsTiles extends SavedData {
         return floors.containsKey(key(tx, tz) + "#v2");
     }
 
-    /** Built by the Beta 1.2 generator: one main floor with split levels, plus partial upper and lower floors (no tower). */
+    /** Built by the the Level 0 update generator: one main floor with split levels, plus partial upper and lower floors (no tower). */
     public boolean isV3(int tx, int tz) {
         return floors.containsKey(key(tx, tz) + "#v3");
     }

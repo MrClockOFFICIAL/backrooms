@@ -1,4 +1,4 @@
-# The Abandoned Studio (Beta 1.2): papers found in its cabinets. (series or None, place, title, pages). Pages split at "---".
+# The Abandoned Studio (the Level 0 update): papers found in its cabinets. (series or None, place, title, pages). Pages split at "---".
 # [DEFAULT] Written by Claude on the brief's list (session logs, an engineer's notes, booking sheets, a band's letters, notes about the street "under the stage"); not yet read by the author.
 STUDIO = [
 (None, "studio", "Session Log, Live Room B", """

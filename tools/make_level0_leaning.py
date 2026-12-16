@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leaning pillars for Level 0's pillar hall (Beta 1.2): a wallpapered block whose faces are shifted a few pixels, so a stack of them
+"""Leaning pillars for Level 0's pillar hall (the Level 0 update): a wallpapered block whose faces are shifted a few pixels, so a stack of them
 leans a few degrees. Visual only: the block's collision stays a straight full cube. Papers: 0 classic, 1 leaf. Offsets -4..+4 px on x and z.
 
     python3 tools/make_level0_leaning.py

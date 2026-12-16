@@ -1,0 +1,131 @@
+{
+ "model": {
+  "type": "minecraft:composite",
+  "models": [
+   {
+    "type": "minecraft:model",
+    "model": "backrooms:item/geek_bar_pulse_x_watermelon_ice"
+   },
+   {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "fallback": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/geek_juice_pulse_x_0"
+    },
+    "entries": [
+     {
+      "threshold": 1.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_pulse_x_1"
+      }
+     },
+     {
+      "threshold": 2.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_pulse_x_2"
+      }
+     },
+     {
+      "threshold": 3.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_pulse_x_3"
+      }
+     },
+     {
+      "threshold": 4.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_pulse_x_4"
+      }
+     },
+     {
+      "threshold": 5.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_pulse_x_5"
+      }
+     },
+     {
+      "threshold": 6.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_pulse_x_6"
+      }
+     },
+     {
+      "threshold": 7.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_pulse_x_7"
+      }
+     },
+     {
+      "threshold": 8.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_pulse_x_8"
+      }
+     },
+     {
+      "threshold": 9.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_pulse_x_9"
+      }
+     },
+     {
+      "threshold": 10.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_juice_pulse_x_10"
+      }
+     }
+    ]
+   },
+   {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 1,
+    "fallback": {
+     "type": "minecraft:model",
+     "model": "backrooms:item/geek_battery_pulse_x_0"
+    },
+    "entries": [
+     {
+      "threshold": 1.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_battery_pulse_x_1"
+      }
+     },
+     {
+      "threshold": 2.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_battery_pulse_x_2"
+      }
+     },
+     {
+      "threshold": 3.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_battery_pulse_x_3"
+      }
+     },
+     {
+      "threshold": 4.0,
+      "model": {
+       "type": "minecraft:model",
+       "model": "backrooms:item/geek_battery_pulse_x_4"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
