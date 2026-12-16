@@ -2,6 +2,9 @@
 
 ## Unreleased (16 Dec)
 
+### Changed
+- Momolings are at most half a block tall (a quarter to a half; was up to 1.25).
+
 ### Changed (Level 0)
 - Stockrooms are smaller and rarer; atriums and taller multi-storey halls are more common (config version 4).
 - New basements no longer drop into Water Damage.

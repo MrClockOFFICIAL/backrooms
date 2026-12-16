@@ -820,7 +820,7 @@ mill's basements. They're sealed: the stairs are the only way in or out.
   every den; a den uses around 35 to 40 different ones). Every stain:
 
   ![](samples/blood_all.png)
-- **Momolings** are her babies: little Momos between a quarter of a block and 1.25 blocks
+- **Momolings** are her babies: little Momos between a quarter of a block and half a block
   tall: big round heads, long black hair and bangs, big flat round eyes and a wide smile, plump little
   bodies and short chunky scaly bird legs. They're passive and potter about squeaking: cute, squeaky little noises, higher the
   smaller they are, and never quite the same pitch twice.

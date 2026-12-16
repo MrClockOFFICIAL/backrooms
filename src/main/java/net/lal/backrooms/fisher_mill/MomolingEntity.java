@@ -71,9 +71,11 @@ public class MomolingEntity extends AbstractMomo {
         return angry;
     }
 
-    /** A quarter of a block to 1.25 blocks tall (she is 1.5). */
+    /** A quarter of a block to half a block tall, never more [ANSWER 16 Dec] (she is 1.5). */
+    public static final double MAX_HEIGHT = 0.5;
+
     public void setHeightBlocks(double blocks) {
-        getAttribute(Attributes.SCALE).setBaseValue(blocks / 1.5);
+        getAttribute(Attributes.SCALE).setBaseValue(Math.min(blocks, MAX_HEIGHT) / 1.5);
         refreshDimensions();
     }
 
