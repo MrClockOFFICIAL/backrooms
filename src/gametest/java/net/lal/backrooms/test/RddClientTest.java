@@ -393,7 +393,7 @@ public class RddClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             int faults = 0;
             float lowest = 20;
-            for (int run = 0; run < 8; run++) {
+            for (int run = 0; run < 8 || (RddController.shocks == 0 && run < 30); run++) {   // a shock is a roll: keep going (up to 30 runs) until one has landed
                 server.runOnServer(s -> {
                     RddController c1 = (RddController) s.overworld().getBlockEntity(comp1);
                     if (c1.stage() != 0) c1.action(player(s), 1);
@@ -416,7 +416,7 @@ public class RddClientTest implements FabricClientGameTest {
                 check(server.computeOnServer(s -> player(s).isAlive()), "a shock killed the player");
             }
             String wornLog = server.computeOnServer(s -> String.join(" | ", ((RddController) s.overworld().getBlockEntity(comp1)).log()));
-            System.out.printf(Locale.ROOT, "[rdd] %d of 8 runs went wrong; lowest health %.1f; log: %s%n", faults, lowest, wornLog);
+            System.out.printf(Locale.ROOT, "[rdd] %d runs went wrong; lowest health %.1f; log: %s%n", faults, lowest, wornLog);
             System.out.println("[rdd] shocks given: " + RddController.shocks);
             check(faults >= 3, "malfunctions never happened");
             check(RddController.shocks > 0 && lowest < 20, "no shock ever landed");
