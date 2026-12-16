@@ -984,3 +984,14 @@ Server-authoritative; clients render only; optimise renderers (only drawn when n
 * **Iron door: "Door that is always one-way"** [ANSWER 16 Dec]: opens easily but closes and locks behind you; leads up to the Studio; no way back through it.
 * **Stairs [ANSWER 16 Dec]:** all three wanted: fake stairs (end at a ceiling or blank wall after a few steps), very long skip stairs (60+ steps, skipping a layer), wet lowest steps (the bottom steps of the flight into Water Damage are slick and flooded, painted arrows point back up).
 * **Smoking Mod [ANSWER 16 Dec]:** all four wanted, clean-room: potions in a placed bong, Reefer mob, Jam music disc, Peace banner pattern. The Reefer's design (size, look, home) is still the author's to give; mine will be a [DEFAULT].
+
+### 16 Dec (later): further author answers [ANSWER 16 Dec, via questions]
+* **No Reefer mob** [ANSWER 16 Dec]: the Smoking Mod Reefer is cancelled. **Bongs are for smoking weed in and that comes later**: do not build the potions-in-a-placed-bong item now. (This supersedes the "all four wanted" line above; Jam disc and Peace banner pattern are not mentioned in this answer and stay open.)
+* **Basement service passages: "Narrow pipe corridors"** (Rec.): 1 wide, low, pipes along the ceiling, a few lamps; link far-apart halls.
+* **Stairwells further down: "Only one more layer: Water Damage"** [ANSWER 16 Dec]: nothing deeper than Level 0.11 is built; just more ways down.
+* **Vault pier numbers: "Numbers that skip or repeat"** [ANSWER 16 Dec, not Rec.-tagged]: mostly counting, but a pier is sometimes missing, repeated or out of order; never explained.
+* **Water Damage bedrooms: "Sodden bedrooms, rare"** (Rec.): ruined beds, a lamp, a wardrobe; very rare.
+* **Water Damage drips: "Sound plus drip particles, a few per room"** (Rec.).
+* **Hydrolitis in Water Damage: "Same as Level 1: wading in deep water for a while"** (Rec.).
+* **Studio wall niches: "Mostly empty, a few hold a prop"** (Rec.).
+* **Studio mirror and speakers** [ANSWER 16 Dec, not Rec.]: the mirror shows the room smashed (wrecked copy); **speakers always quietly hum**.
