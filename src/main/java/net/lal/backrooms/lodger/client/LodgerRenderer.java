@@ -28,6 +28,8 @@ public class LodgerRenderer extends MobRenderer<LodgerEntity, LodgerRenderState,
     public void extractRenderState(LodgerEntity e, LodgerRenderState s, float partialTick) {
         super.extractRenderState(e, s, partialTick);
         s.mode = e.state();
+        s.prevMode = e.prevState;
+        s.seed = (e.getUUID().hashCode() & 0xFFFF) / 65536f;
         s.stateAge = e.stateAge;
         s.crawl = Mth.lerp(partialTick, e.crawlO, e.crawl);
         s.speed = Mth.lerp(partialTick, e.speedO, e.speedNow);

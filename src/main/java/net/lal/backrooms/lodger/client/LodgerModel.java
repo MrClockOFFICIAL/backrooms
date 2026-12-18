@@ -160,24 +160,17 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
 
     // ------------------------------------------------------------------------------------------------------------ poses
 
-    @Override
-    public void setupAnim(LodgerRenderState s) {
-        super.setupAnim(s);
-        root().getAllParts().forEach(ModelPart::resetPose);
-        float t = s.ageInTicks;
-        int mode = s.mode;
-        boolean onFloor = mode == 3 || mode == 4;
-        float age = s.stateAge + (s.ageInTicks - (int) s.ageInTicks);
-        float moving = Math.clamp(s.speed * 18f, 0f, 1f);                       // 0 at rest, 1 at a brisk crawl
-        float breath = Mth.sin(t * 0.11f);
+    private static final float BLEND = 10f;
 
-        // ---- the body
+    /** The body pose of a state: {hipsY, pitch, pull, jaw, headLook, tilt}. {@code age} is the ticks spent in the state (30 = settled). */
+    private static float[] bodyPose(int mode, float age, float t, float breath, float seed) {
+        boolean onFloor = mode == 3 || mode == 4;
         float hipsY = onFloor ? 15.5f : 17f;
         float pitch = 1.50f;                                                    // torso nearly horizontal, head leading
         float pull = 0f;                                                        // 0 limbs out, 1 pulled in tight (the warning)
         float jawOpen = 0.06f + 0.03f * breath;
         float headLook = 0f;                                                    // 0 forward along the ceiling, 1 arched back to look into the room
-        float tilt = Mth.sin(t * 0.045f) * 0.28f;                               // the slow tilt of the head
+        float tilt = Mth.sin(t * (0.035f + 0.02f * seed) + seed * 6.2832f) * (0.2f + 0.16f * seed);   // the slow tilt of the head, different for each
         if (mode == 2) {
             float k = Math.clamp(age / 12f, 0f, 1f);
             pull = ease(k);
@@ -200,6 +193,28 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
             headLook = 0.4f;
             jawOpen = 0.8f;
         }
+        return new float[] {hipsY, pitch, pull, jawOpen, headLook, tilt};
+    }
+
+    @Override
+    public void setupAnim(LodgerRenderState s) {
+        super.setupAnim(s);
+        root().getAllParts().forEach(ModelPart::resetPose);
+        float t = s.ageInTicks;
+        int mode = s.mode;
+        boolean onFloor = mode == 3 || mode == 4;
+        float age = s.stateAge + (s.ageInTicks - (int) s.ageInTicks);
+        float moving = Math.clamp(s.speed * 18f, 0f, 1f);                       // 0 at rest, 1 at a brisk crawl
+        float breath = Mth.sin(t * (0.09f + 0.04f * s.seed) + s.seed * 6.2832f); // each one breathes at its own rate
+
+        // ---- the body: the pose of the state it is in, melted from the pose of the state it just left [ANSWER 16 Dec: smooth, its own animation]
+        float[] cur = bodyPose(mode, age, t, breath, s.seed);
+        if (s.prevMode >= 0 && s.prevMode != mode && age < BLEND) {
+            float[] old = bodyPose(s.prevMode, 30f, t, breath, s.seed);
+            float k = ease(age / BLEND);
+            for (int q = 0; q < cur.length; q++) cur[q] = Mth.lerp(k, old[q], cur[q]);
+        }
+        float hipsY = cur[0], pitch = cur[1], pull = cur[2], jawOpen = cur[3], headLook = cur[4], tilt = cur[5];
         if (s.flinch) { hipsY += 1.5f; pull = Math.max(pull, 0.7f); }
         body.y = hipsY + 0.5f * breath;
         body.xRot = pitch;
@@ -227,7 +242,7 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
         Matrix3f chestRot = rot(body).mul(rot(abdomen)).mul(rot(chest));
         Matrix3f bodyRot = rot(body);
         Matrix4f bw = local(body);
-        float gait = s.crawl * 1.0f;
+        float gait = s.crawl * (0.88f + 0.28f * s.seed);                       // its own cadence
         float fidget = (1f - moving);
         for (int i = 0; i < 4; i++) {
             boolean isHand = i < 2;

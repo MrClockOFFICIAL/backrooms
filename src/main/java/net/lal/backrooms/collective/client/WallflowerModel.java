@@ -94,58 +94,86 @@ public class WallflowerModel extends EntityModel<WallflowerRenderState> {
         return v - (float) Math.floor(v);
     }
 
-    /** Rigid, quantised poses: it never eases between them, it snaps (the "wrong" gait). */
-    private static float snap(float v, float step) {
-        return Math.round(v / step) * step;
+    /** Smooth easing 0..1 (no snapping anywhere in the gait). */
+    static float ease(float x) {
+        x = Math.max(0f, Math.min(1f, x));
+        return x * x * (3f - 2f * x);
     }
 
+    /** How far it leans over (radians): stooped, more so when it moves, with a slow breathing drift of its own. The renderer leans the unfolded block the same amount. */
+    public static float stoop(WallflowerRenderState s, float k) {
+        return 0.32f + 0.12f * k + 0.015f * Mth.sin(s.ageInTicks * 0.045f + s.seed * 6.2832f);
+    }
+
+    /** The flaps' swing (degrees), slow and different for each creature. */
+    public static float flapSway(WallflowerRenderState s) {
+        return Mth.sin(s.ageInTicks * 0.13f + s.seed * 6.2832f) * 4f;
+    }
+
+    private float[] last = new float[6];
+
+    /** The last pose set, for the motion test: leg, shin, arm, head roll, body roll, body height. */
+    public float[] pose() {
+        return last.clone();
+    }
+
+    /**
+     * Continuous motion [ANSWER 16 Dec: smooth easing and weight, its own animation set]: the stride is a sine of the walked distance, the weight shifts
+     * hip to hip with a counter-twist of the chest, the knee lifts on the swing and the foot rolls, the arms and head drift on slow sums of sines,
+     * and every creature has its own cadence, lean and drift (seeded from its id).
+     */
     @Override
     public void setupAnim(WallflowerRenderState s) {
         super.setupAnim(s);
         root().getAllParts().forEach(ModelPart::resetPose);
-        float k = Math.min(1f, s.walkAnimationSpeed * 2f);
-        float phase = snap(s.walkAnimationPos * 0.45f, 0.5f);               // the stride advances in jumps
-        float stride = Mth.sin(phase * 2f) >= 0 ? 1f : -1f;                  // two poses only, no in-between
-        if (s.form == 1) {                                                   // crouched: only the legs show, short quick stiff steps
+        float k = ease(Math.min(1f, s.walkAnimationSpeed * 2f));
+        float cadence = 0.45f * (0.88f + 0.28f * s.seed);
+        float ph = s.walkAnimationPos * cadence;
+        float stride = Mth.sin(ph * 2f);
+        float age = s.ageInTicks;
+        float sd = s.seed * 6.2832f;
+        if (s.form == 1) {                                                   // crouched: only the legs show, short quick steps
             body.visible = false;
             backRibs.visible = flap[0].visible = flap[1].visible = false;
             for (int i = 0; i < 2; i++) {
+                float sg = i == 0 ? 1f : -1f;
                 leg[i].yScale = shin[i].yScale = 1f;
                 leg[i].y = 13.5f;                                            // hips lowered so the legs are short and the block sits on them
                 leg[i].xScale = leg[i].zScale = 0.9f;
                 leg[i].yScale = 0.62f;
-                leg[i].xRot = (i == 0 ? stride : -stride) * 0.55f * k;
+                leg[i].xRot = sg * stride * 0.55f * k;
             }
+            last = new float[] {leg[0].xRot, 0, 0, 0, 0, 0};
             return;
         }
         body.visible = true;
         boolean open = s.form == 2;
         backRibs.visible = flap[0].visible = flap[1].visible = open;
-        float sway = Mth.sin(s.ageInTicks * 0.2f) * 4f;
+        float sway = flapSway(s);
         flap[0].yRot = -(50f + sway) * Mth.DEG_TO_RAD;
         flap[1].yRot = (50f + sway) * Mth.DEG_TO_RAD;
-        body.xRot = 0.32f + 0.12f * k;                                       // stooped, more so when it moves
+        body.xRot = stoop(s, k);
+        body.zRot = stride * 0.05f * k;                                      // the weight rolls from hip to hip
+        body.y += -Math.abs(Mth.sin(ph * 2f)) * 0.5f * k;                    // and rises a little over each planted foot
         chest.xRot = 0.28f;
-        neck.xRot = 0.35f;                                                   // the head hangs forward on a long neck
-        head.xRot = -0.25f + s.xRot * Mth.DEG_TO_RAD * 0.3f;
+        chest.yRot = -stride * 0.10f * k + 0.03f * Mth.sin(age * 0.05f + sd); // the chest twists against the hips
+        neck.xRot = 0.35f + 0.04f * Mth.sin(age * 0.06f + sd);               // the head hangs forward on a long neck
+        head.xRot = -0.25f + s.xRot * Mth.DEG_TO_RAD * 0.3f + 0.03f * Mth.sin(age * 0.09f + sd * 2f);
+        head.zRot = (Mth.sin(age * 0.07f + sd) + 0.5f * Mth.sin(age * 0.113f + 1.7f * sd)) * (0.05f + 0.08f * k);
+        head.yRot = 0.10f * Mth.sin(age * 0.045f + sd * 3f);
         for (int i = 0; i < 2; i++) {
             float sgn = i == 0 ? 1f : -1f;
-            leg[i].xRot = sgn * stride * 0.7f * k - 0.12f;                   // straight-legged, locked knees
-            shin[i].xRot = 0.12f;
-            foot[i].xRot = -sgn * stride * 0.3f * k;
-            arm[i].zRot = sgn * 0.12f;
-            if (k > 0.05f) {
-                float tick = snap(s.ageInTicks, 3f);                         // every three ticks it twitches
-                boolean beat = (int) (tick / 3) % 2 == 0;
-                arm[i].xRot = -0.9f + (beat == (i == 0) ? 0.2f : -0.1f);     // reaching ahead, the two arms out of step
-                fore[i].xRot = -0.55f + (beat == (i == 0) ? -0.15f : 0.1f);
-                hand[i].xRot = -0.4f;
-                head.zRot = ((int) (tick / 6) % 2 == 0 ? 0.3f : -0.3f) * k;
-            } else {
-                arm[i].xRot = 0.05f;                                         // hanging, a little bent, the hands curled
-                fore[i].xRot = -0.25f;
-                hand[i].xRot = -0.3f;
-            }
+            float legPh = Mth.sin(ph * 2f + (i == 0 ? 0f : Mth.PI));        // each leg half a stride behind the other
+            float lift = Math.max(0f, Mth.cos(ph * 2f + (i == 0 ? 0f : Mth.PI)));
+            leg[i].xRot = legPh * 0.7f * k - 0.12f;                           // long strides, nearly straight legs
+            shin[i].xRot = 0.12f + lift * 0.55f * k;                          // the knee gives as the foot is lifted
+            foot[i].xRot = -legPh * 0.3f * k - lift * 0.15f * k;              // the foot rolls over
+            arm[i].zRot = sgn * (0.12f + 0.05f * Mth.sin(age * 0.05f + sd + i));
+            float drift = Mth.sin(age * 0.063f + sd + i * 1.9f) * 0.05f + Mth.sin(age * 0.11f + sd * 2f + i) * 0.03f;
+            arm[i].xRot = Mth.lerp(k, 0.05f, -0.9f) + legPh * -0.18f * k * sgn + drift;   // reaching ahead as it moves, the arms swinging against the legs
+            fore[i].xRot = Mth.lerp(k, -0.25f, -0.55f) + drift * 0.8f;
+            hand[i].xRot = Mth.lerp(k, -0.3f, -0.4f) + drift * 0.5f;
         }
+        last = new float[] {leg[0].xRot, shin[0].xRot, arm[0].xRot, head.zRot, body.zRot, body.y};
     }
 }

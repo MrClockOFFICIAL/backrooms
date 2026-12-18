@@ -19,6 +19,7 @@
       "net.lal.backrooms.test.LayerStairsClientTest",
       "net.lal.backrooms.test.LayerExtrasClientTest",
       "net.lal.backrooms.test.AudioTestClientTest",
+      "net.lal.backrooms.test.CreatureMotionClientTest",
       "net.lal.backrooms.test.LayersClientTest",
       "net.lal.backrooms.test.DreamHouseClientTest",
       "net.lal.backrooms.test.CollectivePhotosClientTest",

@@ -208,10 +208,31 @@ public class WallflowerEntity extends Monster {
     public void tick() {
         super.tick();
         if (hold || !(level() instanceof ServerLevel server)) return;
+        gaitSounds();
         if (isDisguised()) {
             tickDisguised(server);
         } else {
             tickAwake(server);
+        }
+    }
+
+    private double strideDist;
+    private net.minecraft.world.phys.Vec3 lastGait;
+
+    /** A footfall every 0.9 blocks walked awake (every 0.5 crouched, short quick steps), and now and then a rattle of loose ribs [ANSWER 16 Dec: new takes tied to each move]. */
+    private void gaitSounds() {
+        Vec3 now = position();
+        if (lastGait != null && form() != 0) {
+            double d = Math.hypot(now.x - lastGait.x, now.z - lastGait.z);
+            if (d < 2) strideDist += d;
+        }
+        lastGait = now;
+        double every = form() == 1 ? 0.5 : 0.9;
+        if (strideDist >= every) {
+            strideDist -= every;
+            level().playSound(null, getX(), getY(), getZ(), WallflowerSounds.STRIDE, SoundSource.HOSTILE, form() == 1 ? 0.5f : 0.8f, 0.9f + random.nextFloat() * 0.2f);
+            if (form() == 2 && random.nextInt(5) == 0)
+                level().playSound(null, getX(), getY() + 1.5, getZ(), WallflowerSounds.RATTLE, SoundSource.HOSTILE, 0.5f, 0.9f + random.nextFloat() * 0.2f);
         }
     }
 

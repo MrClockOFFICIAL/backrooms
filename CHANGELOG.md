@@ -2,6 +2,14 @@
 
 ## Unreleased (16 Dec)
 
+### Added / Changed (16 Dec, rebuilt after the sandbox was replaced; spoilers)
+- `/backrooms audio test <place>` (operators): plays every registered sound of a place near you, one after another, each cut off after 8 s with a 1 s gap and a chat line naming it; `/backrooms audio stop`. 15 places (`AudioTest.PLACES`). Test: AudioTestClientTest. [ANSWER 16 Dec] (no tab-completion: this Minecraft version only accepts built-in suggestion types)
+- Level 0: classic yellow halls are about 95 in 100 (`finClassic` 95; pale 1.8, arcade 1.5, waiting 1.2, manor 0.3, red 0.2); unusual spaces 10 to 4, furnished rooms 4 to 2, split levels 22% to 10%. Config version 5 brings an older file to these. [ANSWER 16 Dec]
+- Lodger made by a spawn egg or `/summon` now works: it takes the nearest non-spectator player within 64 blocks, hangs from any solid ceiling near that spot (the director's own Lodgers keep to ceiling tiles) or lies on the floor when there is none, and waits a minute for a player before it goes. [ANSWER 16 Dec]
+- Lodger animation: poses melt over 10 ticks when its state changes; each one has its own gait cadence, breathing and head tilt (seeded from its id). Limb targets are not yet blended across state changes.
+- Wallflower motion rewritten as continuous easing with weight (the 8 Dec snapping gait is superseded): sine stride, knee lift, hip roll, chest counter-twist, bob, drifting head and arms, a per-creature seed. Test: CreatureMotionClientTest (largest frame-to-frame change 0.093 rad, limit 0.12; a summoned Lodger takes a player).
+- New sounds tied to each move (tools/acoustics/make_creature_move_sounds.py, 14 oggs in `sounds/creature/`): Lodger fingertip presses and hand drags on the ceiling; Wallflower strides (one per 0.9 blocks awake, 0.5 crouched) and rib rattles. Never heard by ear.
+
 ### Added (16 Dec, later; spoilers)
 - Basement: service passages (1 wide, 2 high, yellow pipes overhead, a pull-chain lamp every ninth block) cut through thick wall masses (config `passages`, `passageLen`); numbers on the Vault piers (black ink on a sign) that count along a row but sometimes skip, repeat or go out of order.
 - Water Damage: ceiling drips (sound and a falling drop, a few to a room), Hydrolitis from wading in deep water for 20 s (same effect as Level 1), sodden bedrooms (straw bed, wardrobe, candle; config `bedrooms` 0.25).

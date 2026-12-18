@@ -14283,5 +14283,77 @@
     "attenuation_distance": 14
    }
   ]
+ },
+ "ambient.backrooms.lodger.press": {
+  "sounds": [
+   {
+    "name": "backrooms:creature/lodger_press1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:creature/lodger_press2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:creature/lodger_press3",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:creature/lodger_press4",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "ambient.backrooms.lodger.scrape": {
+  "sounds": [
+   {
+    "name": "backrooms:creature/lodger_scrape1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:creature/lodger_scrape2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:creature/lodger_scrape3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "entity.backrooms.wallflower.stride": {
+  "sounds": [
+   {
+    "name": "backrooms:creature/wallflower_stride1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "backrooms:creature/wallflower_stride2",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "backrooms:creature/wallflower_stride3",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "backrooms:creature/wallflower_stride4",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "entity.backrooms.wallflower.rattle": {
+  "sounds": [
+   {
+    "name": "backrooms:creature/wallflower_rattle1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:creature/wallflower_rattle2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:creature/wallflower_rattle3",
+    "attenuation_distance": 24
+   }
+  ]
  }
 }

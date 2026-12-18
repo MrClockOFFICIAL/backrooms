@@ -54,6 +54,8 @@ public class LodgerEntity extends Mob {
     public float crawl, crawlO, speedNow, speedO;
     public int stateAge;
     private int lastState = -1;
+    /** The state it was in before the current one (-1 if none): the renderer melts the old pose into the new. */
+    public int prevState = -1;
     private Vec3 lastPos = null;
 
     public LodgerEntity(EntityType<? extends LodgerEntity> type, Level level) {
@@ -94,6 +96,33 @@ public class LodgerEntity extends Mob {
         int s = state();
         EntityDimensions d = s == FALL ? EntityDimensions.scalable(0.6f, 1.9f) : s == FLOOR ? EntityDimensions.scalable(0.8f, 1.1f) : EntityDimensions.scalable(0.8f, 0.9f);
         return d.withEyeHeight(d.height() * 0.8f);
+    }
+
+    private int orphan;
+    /** Set for a Lodger that nobody's director sent: it may hang from any full solid block. */
+    private boolean anyCeiling;
+    private float lastPress;
+
+    /** A Lodger made by a spawn egg or /summon: take the nearest player (any gamemode but spectator) within 64 blocks and get onto the ceiling over its spot, or lie on the floor where there is none. [ANSWER 16 Dec] */
+    private void adopt(ServerLevel sl) {
+        ServerPlayer best = null;
+        for (ServerPlayer q : sl.players()) if (!q.isSpectator() && q.distanceToSqr(this) < 64 * 64 && (best == null || q.distanceToSqr(this) < best.distanceToSqr(this))) best = q;
+        if (best == null) return;
+        setTarget(best);
+        orphan = 0;
+        anyCeiling = true;
+        if (state() == FALL || state() == FLOOR) return;
+        for (int r = 0; r <= 6; r++)
+            for (int dx = -r; dx <= r; dx++)
+                for (int dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    double x = getX() + dx, z = getZ() + dz;
+                    double c = ceilingAt(sl, x, z, getY());
+                    if (Double.isNaN(c)) continue;
+                    setPos(x, c - getBbHeight(), z);
+                    if (!Double.isNaN(ceilingFor(x, z)) && sl.noCollision(this, getBoundingBox())) { ceilY = c; return; }
+                }
+        setState(FLOOR);                                                  // no ceiling to hang from here: it stalks along the floor
     }
 
     public void setTarget(ServerPlayer p) { target = p.getUUID(); anchor = p.position(); }
@@ -140,7 +169,7 @@ public class LodgerEntity extends Mob {
             double cy = ceilingAt(level(), x + o[0], z + o[1], getY() + getBbHeight() - 3.0);
             if (Double.isNaN(cy)) return Double.NaN;
             BlockState st = level().getBlockState(BlockPos.containing(x + o[0], cy, z + o[1]));
-            if (!isTile(st) || isLit(st)) return Double.NaN;
+            if (!(isTile(st) || anyCeiling && st.canOcclude()) || isLit(st)) return Double.NaN;      // [ANSWER 16 Dec] one made by egg or /summon hangs from any solid ceiling; the director's keep to tiles
             if (o[0] == 0 && o[1] == 0) c = cy;
             else if (Math.abs(cy - c) > 3.01) return Double.NaN;
         }
@@ -251,10 +280,16 @@ public class LodgerEntity extends Mob {
             if (mv < 2) { crawl += (float) mv; speedNow += ((float) mv - speedNow) * 0.25f; }
         }
         lastPos = position();
-        if (state() != lastState) { lastState = state(); stateAge = 0; } else stateAge++;
+        if (state() != lastState) { prevState = lastState; lastState = state(); stateAge = 0; } else stateAge++;
         if (!(level() instanceof ServerLevel sl)) return;
         LodgerConfig cfg = LodgerConfig.get();
+        if (hanging() && crawl - lastPress >= 0.34f) {                      // a fingertip lands on the tile at every stride; now and then a hand drags
+            lastPress = crawl;
+            sound(random.nextInt(6) == 0 ? LodgerSounds.SCRAPE : LodgerSounds.PRESS, random.nextInt(6) == 0 ? 0.4f : 0.5f);
+        }
+        if (target == null) adopt(sl);                                   // spawned by egg or /summon: no director sent it, so it picks the nearest player itself
         ServerPlayer p = target == null ? null : (sl.getPlayerByUUID(target) instanceof ServerPlayer sp ? sp : null);
+        if (target == null && cfg.enabled && ++orphan < 1200) return;      // nobody near yet: wait a minute before giving up
         if (p == null || p.isSpectator() || p.level() != sl || !cfg.enabled) { discard(); return; }
         int st = state();
         if (++age2 > cfg.ticks(cfg.giveUpMinutes * 60) && st <= CREEP) setState(FLEE);
