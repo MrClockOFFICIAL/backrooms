@@ -17,18 +17,18 @@ import net.lal.backrooms.BackroomsMod;
  */
 public final class L0Config {
     /** Traditional yellow offices, large open rooms, corridors, atriums and multi-floor spaces, unusual spaces. */
-    public double office = 40, open = 20, corridors = 20, atriums = 4, unusual = 10;
+    public double office = 40, open = 20, corridors = 20, atriums = 4, unusual = 4;
     /** Furnished rooms (a piano room, a dining room, a laundry, a lounge, a conference room, a red-carpet hall): about 1 zone in 20 [ANSWER 11 Dec]; weight 4 (not the 5 first offered) because the planner's steering toward the weights lands a weight of 5 at about 6.6% of zones. */
-    public double furnished = 4;
+    public double furnished = 2;
     /** the Level 0 update ceiling heights, as relative shares of zones: 3 (low, cramped), 4 (normal), 5-6 (open rooms), 8-12 (rare big halls). */
     public double ceil3 = 8, ceil4 = 56, ceil56 = 24, ceil812 = 16;
     /** the Level 0 update split levels: the share of zones that sit above or below the main floor (the rest are at the main floor), and how common each step is: raised 1, raised 2, sunken 1, 2, 3 blocks. */
-    public double splitShare = 0.22, raise1 = 25, raise2 = 20, sunk1 = 25, sunk2 = 18, sunk3 = 12;
+    public double splitShare = 0.10, raise1 = 25, raise2 = 20, sunk1 = 25, sunk2 = 18, sunk3 = 12;
     /** the Level 0 update finishes, as relative shares of zones: classic (the old papers and carpet), pale halls, arcade, manor, waiting rooms, red rooms; and how many classic zones are "worn" (water-stained), 1 in 10. */
-    public double finClassic = 60, finPale = 12, finArcade = 10, finManor = 8, finWaiting = 5, finRed = 3, wornClassic = 0.10;
+    public double finClassic = 95, finPale = 1.8, finArcade = 1.5, finManor = 0.3, finWaiting = 1.2, finRed = 0.2, wornClassic = 0.10;
     /** The file's version: an older file has its atrium weight brought down to the new default (atriums are ten times rarer since Beta 1.0.01). */
     public int version = CURRENT;
-    public static final int CURRENT = 4; // 3 = the Level 0 update: ceiling and split-level settings (an older file keeps its own numbers; the new fields take their defaults)
+    public static final int CURRENT = 5; // 3 = the Level 0 update: ceiling and split-level settings (an older file keeps its own numbers; the new fields take their defaults)
     /** Of the unusual share, how often each kind turns up (relative). The garage street is meant to be about 0.5-1% of all spaces. */
     /** the Level 0 update unusual spaces (V3 only): the pit grid and the long hall. */
     public double pitGrid = 10, longHall = 4;
@@ -68,6 +68,13 @@ public final class L0Config {
                         c.atriums = Math.max(c.atriums, new L0Config().atriums);
                         c.ceil812 = Math.max(c.ceil812, new L0Config().ceil812);
                     } else c.atriums = Math.min(c.atriums, new L0Config().atriums);
+                    if (c.version < 5) {            // 16 Dec [ANSWER 16 Dec]: the classic yellow halls about 95 in 100; unusual spaces, furnished rooms and split levels rarer; red and manor rarest
+                        L0Config d = new L0Config();
+                        c.finClassic = d.finClassic; c.finPale = d.finPale; c.finArcade = d.finArcade; c.finManor = d.finManor; c.finWaiting = d.finWaiting; c.finRed = d.finRed;
+                        c.unusual = Math.min(c.unusual, d.unusual);
+                        c.furnished = Math.min(c.furnished, d.furnished);
+                        c.splitShare = Math.min(c.splitShare, d.splitShare);
+                    }
                     c.version = CURRENT;
                     try (Writer w = Files.newBufferedWriter(p)) {
                         g.toJson(c, w);

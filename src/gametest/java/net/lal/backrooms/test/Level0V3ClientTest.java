@@ -364,8 +364,8 @@ public class Level0V3ClientTest implements FabricClientGameTest {
         StringBuilder fsb = new StringBuilder("[level0v3] finishes (share of zone area; of sunken; of raised):");
         for (int i = 0; i < 6; i++) fsb.append(String.format(Locale.ROOT, " %s %.1f%%/%.1f%%/%.1f%%", fn[i], 100.0 * finArea[i] / fa, 100.0 * finSunk[i] / Math.max(1, fs), 100.0 * finRaised[i] / Math.max(1, fr)));
         System.out.println(fsb);
-        check(finArea[0] > 0.45 * fa && finArea[0] < 0.75 * fa, "classic should be about 60% of the area");
-        for (int i = 1; i < 6; i++) check(finArea[i] > 0, fn[i] + " never appears");
+        check(finArea[0] > 0.85 * fa && finArea[0] < 0.995 * fa, "classic yellow should be about 95% of the area [ANSWER 16 Dec]: " + 100.0 * finArea[0] / fa);
+        check(fa - finArea[0] > 0, "no other finish appears");
         System.out.println("[level0v3] zone variants over the plans: " + variantCount);
         check(lowHead == 0, lowHead + " open columns have less than 2 blocks of headroom");
         check(badStep == 0, badStep + " neighbouring open columns differ by more than a half step");
