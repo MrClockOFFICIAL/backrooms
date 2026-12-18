@@ -219,6 +219,27 @@ public final class BackroomsCommands {
                             + ". They're closed until it's done.").withStyle(ChatFormatting.GOLD), true);
                     return 1;
                 })));
+        root.then(Commands.literal("audio").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+                .then(Commands.literal("test").then(Commands.argument("place", StringArgument.word())
+                        .executes(c -> {
+                            String place = StringArgument.getString(c, "place");
+                            if (!AudioTest.PLACES.containsKey(place)) {
+                                c.getSource().sendFailure(Component.literal("No such place: " + place + ". Try " + String.join(", ", AudioTest.PLACES.keySet()) + "."));
+                                return 0;
+                            }
+                            int n = AudioTest.start(c.getSource().getPlayerOrException(), place);
+                            if (n == 0) {
+                                c.getSource().sendFailure(Component.literal(place + " has no sounds registered."));
+                                return 0;
+                            }
+                            c.getSource().sendSuccess(() -> Component.literal("Playing " + n + " sounds of " + place + ", each cut after 8 seconds. /backrooms audio stop to end it.").withStyle(ChatFormatting.GOLD), false);
+                            return n;
+                        })))
+                .then(Commands.literal("stop").executes(c -> {
+                    boolean was = AudioTest.stop(c.getSource().getPlayerOrException());
+                    c.getSource().sendSuccess(() -> Component.literal(was ? "Audio test stopped." : "No audio test is running."), false);
+                    return was ? 1 : 0;
+                })));
         d.register(root);
     }
 

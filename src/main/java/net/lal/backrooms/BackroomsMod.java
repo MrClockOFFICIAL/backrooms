@@ -538,6 +538,7 @@ public final class BackroomsMod implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(Locator::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.level94.Level94::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.layers.Layers::tick);
+        AudioTest.init();
         net.lal.backrooms.potholes.DustStorm.init();
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.DustStorm::tick);
         ServerTickEvents.END_SERVER_TICK.register(net.lal.backrooms.potholes.PotholesBuilder::tick);
