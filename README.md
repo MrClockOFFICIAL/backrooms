@@ -198,8 +198,8 @@ whole floor. The weights are in `config/backrooms_level0.json`:
 | Large open rooms | 20 | Wide carpeted halls with pillars, lights in a grid, now and then a partial wall |
 | Corridors | 20 | L, T and X junctions, branches, dead ends, widths that change; some have pitfalls |
 | Atriums and multi-floor spaces | 1 | Two to six floors high: some with balconies and railings round a void, some a sheer drop you can fall down |
-| Furnished rooms | 4 | **Lived-in rooms**, each kind its own zone: a piano room, a dining room with an arched fireplace, a laundry and storeroom, a lounge with red sofas, a conference room and a long red-carpeted hall hung with paintings. About one zone in twenty; there can be several in a section, and they open onto the zones round them |
-| Unusual spaces | 10 | Storage and maintenance rooms with shelving, furniture piles, floors full of sunken holes, colonnades of arched windows, abandoned **laboratories** (research for the device, below) and, about one zone in a hundred, an **indoor garage street** |
+| Furnished rooms | 2 | **Lived-in rooms**, each kind its own zone: a piano room, a dining room with an arched fireplace, a laundry and storeroom, a lounge with red sofas, a conference room and a long red-carpeted hall hung with paintings. About one zone in twenty; there can be several in a section, and they open onto the zones round them |
+| Unusual spaces | 4 | Storage and maintenance rooms with shelving, furniture piles, floors full of sunken holes, colonnades of arched windows, abandoned **laboratories** (research for the device, below) and, about one zone in a hundred, an **indoor garage street** |
 
 Zones are joined by doorways (one to three on every shared wall; some round-topped and two wide, now and then a big round
 arch four wide, now and then a wide opening). Every floor has fixed doorways on each edge that the neighbouring section
@@ -216,7 +216,7 @@ pillar halls, parallel halls, offices, partitions, rooms within rooms, cubicle f
 halls, and the rare Pitfalls), and new sections line up with them.
 
 **Wallpapers.** Ten wallpapers come in big regions laid over the whole world, about 220 blocks across, so the wallpaper
-carries on across sections: classic chevron (the most common), dots, floral, floral stripe, grasscloth, damask, argyle,
+carries on across sections: classic chevron (by far the most common: about 95 in 100), dots, floral, floral stripe, grasscloth, damask, argyle,
 pinstripe, trellis, and water-stained.
 
 ### The Backrooms Generator and the Full Backrooms Generator
@@ -1780,6 +1780,9 @@ Operators only:
 | `/backrooms generators` | One of every generator block, and a Door to Motion |
 | `/backrooms storm` | Starts (or stops) a dust storm in the Potholes |
 | `/backrooms loosen` | Makes the outlet you're looking at a loose one |
+| `/backrooms level0 reset confirm` | Wipes only Level 0 (everyone in it is sent out first); it is rebuilt fresh as people go back in |
+| `/backrooms level0 defaults` | Puts `config/backrooms_level0.json` back to the default weights |
+| `/backrooms audio test <place>` / `audio stop` | Plays every sound of one place near you, one after another, and says each one's name in chat |
 | `/backrooms reset confirm` | Wipes every backrooms level clean (everyone in them is sent home first); they're rebuilt fresh as people go back in |
 | `/momo ...` | Spawn, reset or reload Momo (see her config); `debug`, `trigger rare\|small <name>`, `forget` |
 | `/bacteria spawn [hunt]`, `debug [on\|off]`, `nest [clear]` | Spawn one of the Bacteria; show what each one is thinking; record or forget a nest |
