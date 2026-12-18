@@ -221,6 +221,7 @@ public final class BackroomsCommands {
                 })));
         root.then(Commands.literal("audio").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                 .then(Commands.literal("test").then(Commands.argument("place", StringArgument.word())
+                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String k : AudioTest.PLACES.keySet()) b.suggest(k); return b.buildFuture(); }).toBrigadier())
                         .executes(c -> {
                             String place = StringArgument.getString(c, "place");
                             if (!AudioTest.PLACES.containsKey(place)) {
@@ -239,6 +240,30 @@ public final class BackroomsCommands {
                     boolean was = AudioTest.stop(c.getSource().getPlayerOrException());
                     c.getSource().sendSuccess(() -> Component.literal(was ? "Audio test stopped." : "No audio test is running."), false);
                     return was ? 1 : 0;
+                })));
+        root.then(Commands.literal("level0").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+                .then(Commands.literal("reset")
+                        .executes(c -> {
+                            c.getSource().sendSuccess(() -> Component.literal("This wipes only Level 0: everything built in it and left there. Other levels are untouched. Anyone inside is sent out. To go ahead: /backrooms level0 reset confirm").withStyle(ChatFormatting.RED), false);
+                            return 0;
+                        })
+                        .then(Commands.literal("confirm").executes(c -> {
+                            if (BackroomsReset.busy) {
+                                c.getSource().sendFailure(Component.literal("A reset's already under way."));
+                                return 0;
+                            }
+                            int n = BackroomsReset.startLevel0(c.getSource().getServer());
+                            if (n < 0) {
+                                c.getSource().sendFailure(Component.literal("This world has no Level 0."));
+                                return 0;
+                            }
+                            c.getSource().sendSuccess(() -> Component.literal("Making Level 0 over" + (n > 0 ? " (" + n + (n == 1 ? " player" : " players") + " sent out)" : "") + ". The backrooms are closed until it's done.").withStyle(ChatFormatting.GOLD), true);
+                            return 1;
+                        })))
+                .then(Commands.literal("defaults").executes(c -> {
+                    net.lal.backrooms.level0.L0Config.resetToDefaults();
+                    c.getSource().sendSuccess(() -> Component.literal("Level 0's weights are back to the defaults (config/backrooms_level0.json). Areas already built stay as they are; /backrooms level0 reset confirm rebuilds them.").withStyle(ChatFormatting.GOLD), true);
+                    return 1;
                 })));
         d.register(root);
     }

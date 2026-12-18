@@ -62,6 +62,41 @@ public class CreatureMotionClientTest implements FabricClientGameTest {
             });
             System.out.printf("[creature] wallflower largest frame-to-frame change: leg %.3f shin %.3f arm %.3f head %.3f roll %.3f bob %.3f%n", worst[0], worst[1], worst[2], worst[3], worst[4], worst[5]);
             for (int q = 0; q < 5; q++) if (worst[q] > 0.12f) throw new AssertionError("the Wallflower's motion jumps (part " + q + " changes " + worst[q] + " rad in one frame)");
+            // the Lodger's limbs and body glide when its state changes (stalking to warning, warning to fleeing, falling to the floor)
+            int lid = server.computeOnServer(s -> {
+                var p = s.getPlayerList().getPlayers().get(0);
+                var l = p.level().getEntitiesOfClass(LodgerEntity.class, new AABB(p.blockPosition()).inflate(60));
+                return l.isEmpty() ? -1 : l.get(0).getId();
+            });
+            if (lid < 0) throw new AssertionError("the summoned Lodger is gone");
+            int[][] changes = {{0, 2}, {2, 6}, {3, 4}, {1, 0}};
+            for (int[] ch : changes) {
+                float[] jump = ctx.computeOnClient(mc -> {
+                    var r = (net.lal.backrooms.lodger.client.LodgerRenderer) (Object) mc.getEntityRenderDispatcher().getRenderer(mc.level.getEntity(lid));
+                    float[] prev = null;
+                    float wTip = 0, wBody = 0;
+                    for (int age = 0; age <= 20; age++) {
+                        var st = r.createRenderState();
+                        st.prevMode = ch[0];
+                        st.mode = ch[1];
+                        st.stateAge = age;
+                        st.seed = 0.5f;
+                        st.speed = 0f;
+                        st.ageInTicks = 100 + age;
+                        r.model().setupAnim(st);
+                        float[] tips = r.model().measureTips().clone();
+                        float belly = r.model().bellyY();
+                        if (prev != null) {
+                            for (int q = 0; q < 4; q++) wTip = Math.max(wTip, Math.abs(tips[q] - prev[q]));
+                            wBody = Math.max(wBody, Math.abs(belly - prev[4]));
+                        }
+                        prev = new float[] {tips[0], tips[1], tips[2], tips[3], belly};
+                    }
+                    return new float[] {wTip, wBody};
+                });
+                System.out.printf("[creature] lodger %d to %d: largest one-tick move of a fingertip or toe %.2f px, of the belly %.2f px%n", ch[0], ch[1], jump[0], jump[1]);
+                if (jump[0] > 6f || jump[1] > 3f) throw new AssertionError("the Lodger jumps changing state " + ch[0] + " to " + ch[1] + ": " + jump[0] + " px, belly " + jump[1] + " px");
+            }
             // two creatures with different seeds do not move alike
             float[] a = ctx.computeOnClient(mc -> poseAt(mc, wid, 0.1f)), b = ctx.computeOnClient(mc -> poseAt(mc, wid, 0.9f));
             if (Math.abs(a[0] - b[0]) < 1e-4 && Math.abs(a[2] - b[2]) < 1e-4) throw new AssertionError("two different seeds move identically");

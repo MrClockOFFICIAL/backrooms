@@ -160,7 +160,60 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
 
     // ------------------------------------------------------------------------------------------------------------ poses
 
+    /** Where a limb reaches to in a state: {rx, ry, rz, dz, lift, tapCurl, free(1 or 0)}, model pixels, relative to the hips. */
+    private static float[] limbTarget(int mode, float age, int i, boolean isHand, float sx, float pull, float gait, float moving, float t) {
+        // the rest point to touch (model space, relative to the hips): hands well ahead and out, feet behind and out
+        float spread = 1f - 0.45f * pull;
+        float rx = sx * (isHand ? 8.5f : 7.0f) * spread;
+        float rz = isHand ? -20f + 7f * pull : 4f - 2f * pull;
+        float ry = isHand ? 21.0f : 21.6f;                                    // wrist height so that the fingertips end on the ground plane
+        float lift = 0f, dz = 0f, tapCurl = 0f;
+        if (mode == 3) {                                                      // airborne: arms flung up and out, legs trailing
+            rx = sx * (isHand ? 15f : 9f);
+            rz = isHand ? -10f : 6f;
+            ry = isHand ? 6f : 18f;
+        } else {
+            float cyc = 1.0f + (mode == 5 || mode == 6 ? 0.55f : 0f);
+            float u = ((gait * cyc + PHASE[i]) % 1f + 1f) % 1f;
+            float sw = SWING[i];
+            float stride = isHand ? 9f : 7f;
+            if (moving > 0.02f) {
+                if (u < sw) {                                                 // swing: lift, reach, and feel for the tile with the tips
+                    float q = u / sw;
+                    dz = Mth.lerp(ease(q), stride * 0.5f, -stride * 0.5f);
+                    lift = 4.6f * Mth.sin(q * Mth.PI) * moving;
+                    tapCurl = q > 0.7f ? 1f : 0f;
+                } else {                                                      // stance: it slides back under the body as the body goes on
+                    float q = (u - sw) / (1f - sw);
+                    dz = Mth.lerp(q, -stride * 0.5f, stride * 0.5f);
+                }
+                dz *= moving;
+            } else {                                                          // at rest: one limb now and then lifts a little and sets down again
+                float slot = (t * 0.02f + PHASE[i] * 7f) % 5f;
+                if (slot < 0.5f) lift = 1.6f * Mth.sin(slot * 2f * Mth.PI);
+            }
+        }
+        if (mode == 4) { lift *= 0.5f; }
+        float free = mode == 3 ? 1f : 0f;                                        // 1 for a limb that is not on the ceiling
+        if (mode == 6 && i == 0 && age < 14f) {                                  // one arm thrown over its face, easing back to the ceiling as the recoil ends (never a snap)
+            float w = recoil(age);
+            rx = Mth.lerp(w, rx, -1.5f);
+            rz = Mth.lerp(w, rz, -30f);
+            ry = Mth.lerp(w, ry, 3f);
+            dz *= 1f - w;
+            lift *= 1f - w;
+            tapCurl *= 1f - w;
+            free = w;
+        }
+        return new float[] {rx, ry, rz, dz, lift, tapCurl, free};
+    }
+
     private static final float BLEND = 10f;
+
+    /** How much of the recoil from the light is still on (1 for the first 6 ticks of fleeing, easing to 0 by tick 14). */
+    private static float recoil(float age) {
+        return age < 6f ? 1f : 1f - ease(Math.clamp((age - 6f) / 8f, 0f, 1f));
+    }
 
     /** The body pose of a state: {hipsY, pitch, pull, jaw, headLook, tilt}. {@code age} is the ticks spent in the state (30 = settled). */
     private static float[] bodyPose(int mode, float age, float t, float breath, float seed) {
@@ -188,10 +241,11 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
             pitch = 1.0f;
             jawOpen = 0.45f + 0.2f * breath;
             tilt = Mth.sin(t * 0.2f) * 0.2f;
-        } else if (mode == 6 && age < 12) {                                     // recoil from the light
-            hipsY = 19f;
-            headLook = 0.4f;
-            jawOpen = 0.8f;
+        } else if (mode == 6 && age < 14) {                                     // recoil from the light, easing off
+            float w = recoil(age);
+            hipsY = Mth.lerp(w, hipsY, 19f);
+            headLook = Mth.lerp(w, headLook, 0.4f);
+            jawOpen = Mth.lerp(w, jawOpen, 0.8f);
         }
         return new float[] {hipsY, pitch, pull, jawOpen, headLook, tilt};
     }
@@ -209,10 +263,13 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
 
         // ---- the body: the pose of the state it is in, melted from the pose of the state it just left [ANSWER 16 Dec: smooth, its own animation]
         float[] cur = bodyPose(mode, age, t, breath, s.seed);
-        if (s.prevMode >= 0 && s.prevMode != mode && age < BLEND) {
+        boolean blending = s.prevMode >= 0 && s.prevMode != mode && age < BLEND;
+        float blendK = 1f, oldPull = 0f;
+        if (blending) {
             float[] old = bodyPose(s.prevMode, 30f, t, breath, s.seed);
-            float k = ease(age / BLEND);
-            for (int q = 0; q < cur.length; q++) cur[q] = Mth.lerp(k, old[q], cur[q]);
+            blendK = ease(age / BLEND);
+            oldPull = old[2];
+            for (int q = 0; q < cur.length; q++) cur[q] = Mth.lerp(blendK, old[q], cur[q]);
         }
         float hipsY = cur[0], pitch = cur[1], pull = cur[2], jawOpen = cur[3], headLook = cur[4], tilt = cur[5];
         if (s.flinch) { hipsY += 1.5f; pull = Math.max(pull, 0.7f); }
@@ -252,49 +309,18 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
             ModelPart upper = isHand ? arm[side] : leg[side];
             Matrix4f parent = isHand ? cw : bw;
             Vector3f root = parent.transformPosition(new Vector3f(upper.x, upper.y, upper.z));
-            // the rest point to touch (model space, relative to the hips): hands well ahead and out, feet behind and out
-            float spread = 1f - 0.45f * pull;
-            float rx = sx * (isHand ? 8.5f : 7.0f) * spread;
-            float rz = isHand ? -20f + 7f * pull : 4f - 2f * pull;
-            float ry = isHand ? 21.0f : 21.6f;                                    // wrist height so that the fingertips end on the ground plane
-            float lift = 0f, dz = 0f, tapCurl = 0f;
-            if (mode == 3) {                                                      // airborne: arms flung up and out, legs trailing
-                rx = sx * (isHand ? 15f : 9f);
-                rz = isHand ? -10f : 6f;
-                ry = isHand ? 6f : 18f;
-            } else if (mode == 6 && age < 12 && i == 0) {                         // one arm thrown over its face
-                rx = -1.5f;
-                rz = -30f;
-                ry = 3f;
-            } else {
-                float cyc = 1.0f + (mode == 5 || mode == 6 ? 0.55f : 0f);
-                float u = ((gait * cyc + PHASE[i]) % 1f + 1f) % 1f;
-                float sw = SWING[i];
-                float stride = isHand ? 9f : 7f;
-                if (moving > 0.02f) {
-                    if (u < sw) {                                                 // swing: lift, reach, and feel for the tile with the tips
-                        float q = u / sw;
-                        dz = Mth.lerp(ease(q), stride * 0.5f, -stride * 0.5f);
-                        lift = 4.6f * Mth.sin(q * Mth.PI) * moving;
-                        tapCurl = q > 0.7f ? 1f : 0f;
-                    } else {                                                      // stance: it slides back under the body as the body goes on
-                        float q = (u - sw) / (1f - sw);
-                        dz = Mth.lerp(q, -stride * 0.5f, stride * 0.5f);
-                    }
-                    dz *= moving;
-                } else {                                                          // at rest: one limb now and then lifts a little and sets down again
-                    float slot = (t * 0.02f + PHASE[i] * 7f) % 5f;
-                    if (slot < 0.5f) lift = 1.6f * Mth.sin(slot * 2f * Mth.PI);
-                }
+            // where it reaches to: the target of the state it is in, melted from the target of the state it left (the limbs glide, they never jump)
+            float[] tg = limbTarget(mode, age, i, isHand, sx, pull, gait, moving, t);
+            float wContact = 1f - tg[6];
+            if (blending) {
+                float[] og = limbTarget(s.prevMode, 30f, i, isHand, sx, oldPull, gait, moving, t);
+                for (int q = 0; q < 5; q++) tg[q] = Mth.lerp(blendK, og[q], tg[q]);
+                wContact = Mth.lerp(blendK, 1f - og[6], wContact);
             }
-            if (mode == 4) { lift *= 0.5f; }
-            boolean free = mode == 3 || (mode == 6 && age < 12 && i == 0);           // limbs that are not on the ceiling
+            float rx = tg[0], ry = tg[1], rz = tg[2], dz = tg[3], lift = tg[4], tapCurl = tg[5];
             Vector3f pole = new Vector3f(sx * (isHand ? 0.55f : 0.8f), -1f, isHand ? 0.15f : -0.25f);
-            float off = 0f;
-            if (!free) {                                                              // find where the tips land and shift the wrist so that they touch (never gap, never go through)
-                float low = placeLimb(i, side, sx, isHand, upper, root, new Vector3f(rx, ry, rz + dz), pole, parentRotOf(isHand, chestRot, bodyRot), mode, tapCurl, fidget, t);
-                off = CONTACT - low;
-            }
+            float low = placeLimb(i, side, sx, isHand, upper, root, new Vector3f(rx, ry, rz + dz), pole, parentRotOf(isHand, chestRot, bodyRot), mode, tapCurl, fidget, t);
+            float off = (CONTACT - low) * wContact;                                  // find where the tips land and shift the wrist so that they touch (never gap, never go through)
             placeLimb(i, side, sx, isHand, upper, root, new Vector3f(rx, ry + off - lift, rz + dz), pole, parentRotOf(isHand, chestRot, bodyRot), mode, tapCurl, fidget, t);
         }
     }

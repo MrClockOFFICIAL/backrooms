@@ -245,6 +245,8 @@ public class LodgerClientTest implements FabricClientGameTest {
         cfg.lingerSeconds = 99999;
         cfg.stareLimitSeconds = 4;
         LodgerEntity h = place(ctx, server, spot, 11);
+        tpLook(server, h);                                           // the stare has to be in force before the start position is taken, or it takes a step first
+        ctx.waitTicks(4);
         Vec3 p0 = h.position();
         for (int i = 0; i < 8; i++) {
             tpLook(server, h);

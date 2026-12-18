@@ -94,6 +94,17 @@ public final class L0Config {
         }
     }
 
+    /** Puts every weight back to the shipped defaults and writes the file (the shapes of spaces, ceilings, finishes: all of it). [ANSWER 16 Dec] */
+    public static void resetToDefaults() {
+        INSTANCE = new L0Config();
+        Path p = FabricLoader.getInstance().getConfigDir().resolve("backrooms_level0.json");
+        try (Writer w = Files.newBufferedWriter(p)) {
+            new GsonBuilder().setPrettyPrinting().create().toJson(INSTANCE, w);
+        } catch (Exception e) {
+            BackroomsMod.LOGGER.warn("Couldn't write {}", p, e);
+        }
+    }
+
     public static void set(L0Config c) {
         INSTANCE = c;
     }

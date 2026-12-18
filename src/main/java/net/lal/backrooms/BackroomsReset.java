@@ -81,6 +81,29 @@ public final class BackroomsReset {
         return out;
     }
 
+    /**
+     * /backrooms level0 reset confirm [ANSWER 16 Dec: both as two commands]: only Level 0 is made over (its sections, kept in its own saved data, and every chunk saved
+     * in it); the other levels, the layers under it and Momo's records stay. Returns how many players were sent out, or -1 if this world has no Level 0.
+     */
+    public static int startLevel0(MinecraftServer server) {
+        ServerLevel L0 = Level0Dimension.level(server);
+        if (L0 == null) return -1;
+        int out = 0;
+        for (ServerPlayer p : List.copyOf(server.getPlayerList().getPlayers()))
+            if (p.level() == L0) {
+                BackroomsDims.leave(p);
+                p.sendSystemMessage(Component.literal("The walls fold away like paper, and you're standing outside again. Level 0 is being made over.").withStyle(ChatFormatting.GRAY));
+                out++;
+            }
+        fresh(L0, BackroomsTiles.TYPE);
+        Level0Dimension.clear();
+        pending = new ArrayList<>(List.of(L0));
+        waited = 0;
+        lastWiped = 0;
+        busy = true;
+        return out;
+    }
+
     /** Once a tick: when a level's chunks have all unloaded (or after half a minute anyway), delete every chunk saved for it. */
     public static void tick(MinecraftServer server) {
         if (!busy) return;
