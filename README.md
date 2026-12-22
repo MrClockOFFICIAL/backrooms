@@ -1,8 +1,8 @@
 # linusisthebestfr's backrooms mod
 
-*A Fabric mod for Minecraft 26.3. Current version: **Beta 1.1 "Days before Fisher Mill"** (see Versions).*
+*A Fabric mod for Minecraft. Current version: **Beta 1.2 "The Level 0 Update"** (see Versions). The download is for Minecraft 26.3; the next one will be for 26.4.*
 
-The backrooms, as a place you can get lost in: endless yellow offices twelve floors deep, flooded poolrooms, a concrete
+The backrooms, as a place you can get lost in: endless yellow offices, sometimes several floors of them, flooded poolrooms, a concrete
 parking garage, an abandoned flour mill, a moonlit lot of potholes and obelisks, a stop-motion town of hills, a bright and quiet dreamworld, and a
 secret level. Each is its own dimension, built around you as you go. Things live in them. Your
 sanity wears down. Some of it you can build your own way into.
@@ -10,14 +10,18 @@ sanity wears down. Some of it you can build your own way into.
 ## Installing
 
 **Where the jar is.** The mod comes zipped, in the [`dist`](dist) folder of this repository:
-[`dist/linusisthebestfr-backrooms-mod-beta-1.1.jar.zip`](dist/linusisthebestfr-backrooms-mod-beta-1.1.jar.zip).
+[`dist/linusisthebestfr-backrooms-mod-beta-1.2.jar.zip`](dist/linusisthebestfr-backrooms-mod-beta-1.2.jar.zip).
 On that page, click **Download raw file** (the download arrow at the top right of the file view).
 
-**Extracting it.** The download is a `.zip` with the jar inside: `linusisthebestfr-backrooms-mod-beta-1.1.jar`.
+**What's in it.** That jar was built on 11 December, for Minecraft **26.3**. Beta 1.2 has kept growing since, and has moved to
+Minecraft 26.4. The Beta 1.2 row below says what is in the download now, what is built and comes with the next jar, and what is
+still planned. The spoiler section describes the next jar.
+
+**Extracting it.** The download is a `.zip` with the jar inside: `linusisthebestfr-backrooms-mod-beta-1.2.jar`.
 
 - **Windows:** right-click the `.zip`, choose **Extract All...**, then **Extract**. The jar is in the folder that opens.
 - **macOS:** double-click the `.zip`. The jar appears next to it, in the same folder (usually Downloads).
-- **Linux:** `unzip linusisthebestfr-backrooms-mod-beta-1.1.jar.zip`
+- **Linux:** `unzip linusisthebestfr-backrooms-mod-beta-1.2.jar.zip`
 
 Don't unzip the jar itself: Minecraft loads the `.jar` file as it is.
 
@@ -35,7 +39,7 @@ Don't unzip the jar itself: Minecraft loads the `.jar` file as it is.
 4. Start Minecraft with the **Fabric** profile. Java 25 is needed (the launcher's own Java is fine).
 
 Only keep the newest backrooms jar in your `mods` folder: take an older one out before you put a new one in. If you
-build it yourself instead (`./gradlew build`), the jar is `build/libs/linusisthebestfr-backrooms-mod-beta-1.1.jar`.
+build it yourself instead (`./gradlew build`), it is for Minecraft 26.4 (with Fabric API `0.169.3+26.4`), and the jar is `build/libs/linusisthebestfr-backrooms-mod-beta-1.2.jar`.
 
 Everything the mod adds is in its own **Backrooms** creative tab (Momo and the Bacteria in Spawn Eggs too).
 
@@ -50,7 +54,7 @@ Newest first; every date is in 2026. Each version has a short description, then 
 
 | Version | Date | Changes |
 |---|---|---|
-| **Beta 1.2** *The Level 0 Update* | 16 Dec | Level 0 is rebuilt: one main floor with half-block steps, taller rooms, new finishes and a lot of new places, a flooded lower floor, and a way out that very few will find. There is also somewhere under Level 0, and something in the ceilings.<br><br>**Added**<br>• **A new Level 0.** One main floor with half-block split levels instead of stacked storeys, ceilings from 3 to 12 blocks, and six finishes: classic, pale, arcade, manor, waiting and red, with new wallpapers, floors, lights and a metal ladder. Round arches now come in 16 materials<br>• **New places in Level 0:** pit grids, a very long hall, thresholds, dead lights, a break room, a lone chair, a living corner, low rooms, an exhibit corridor, leaning pillars, chamfered passages, an overhang and a showroom of finishes. More furnished rooms: a waiting room, a manor suite and a study<br>• **Water Damage (Level 0.11).** A lower floor under some stairs: rooms in four stages of flooding, from damp to under ankle-deep water, with painted arrows on the walls that mostly point the right way. It has its own title card and wears your sanity faster<br>• **A way out that very few will find.** Look for a plain door with a green sign. Most are not what they seem<br>• **Somewhere under Level 0.** Not everything down there is a hole<br>• **Ten new papers** to find<br>• **Realistic sound for the new places.** Each one is made as a room with a real size and real walls, so a dripping pipe sounds different in a concrete hall than in a panelled one. (None of it has been tuned by ear yet)<br>• **A bong** you can set down on a block and draw from (sneak-use the bong on a block)<br>• **Three creative-only RDD debug blocks**, one per tier: right-click builds a whole working device with its parts<br>• **A new voice for Momo**, with a classic set to switch back to (`sounds` in her config), and new sounds for her moods, the hunt, her den and the momolings<br><br>**Changed**<br>• Operators can use `/backrooms go` and `/backrooms locate` for the new places, down to a room, stair or area inside a level<br>• **Level 0 stockrooms are smaller and rarer**; atriums and tall multi-storey halls are more common<br>• **Momolings are at most half a block tall** (a quarter to a half; they were up to 1.25)<br>• **The Bacteria think for themselves.** They have moods and suspicion, they listen for noise, and a chase can be lost<br>• **The Dreamworld is more compact**: its areas are 1024 blocks apart (they were 4096), with more trees, and the roof stairs on its houses face the right way<br><br>**Fixed**<br>• Flickering wallpaper no longer crashes with the new wallpapers<br>• Holes in Level 0's ceilings (the missing-tile lights)<br> |
+| **Beta 1.2** *The Level 0 Update* | 16 Dec | Level 0 is rebuilt, the poolrooms are redesigned, there are places under Level 0 that few will find, Momo and the Bacteria are rebuilt, and Momo can text you. The full list, with spoilers, is in [Everything in Beta 1.2](#everything-in-beta-12).<br><br>**In the download now** (built 11 Dec, Minecraft 26.3)<br>• **A new Level 0.** One main floor with half-block split levels, ceilings from 3 to 12 blocks, and six finishes (classic, pale, arcade, manor, waiting and red), with new wallpapers, floors and lights, and round arches in 16 materials<br>• **New places in Level 0:** pit grids, a very long hall, thresholds, dead lights, a break room, a lone chair, a living corner, low rooms, an exhibit corridor, leaning pillars, chamfered passages, an overhang, a showroom, and crawlspaces up a metal ladder<br>• **Furnished rooms:** a piano room, a dining room, a laundry, a lounge, a conference room, a red-carpet hall, a waiting room, a manor suite and a study, with more than 30 new pieces of furniture<br>• **Somewhere under Level 0**, with papers of its own to find<br>• **A way out that very few will find**<br>• Fixed: flickering wallpaper no longer crashes on the newer wallpapers<br><br>**Built, coming with the next jar** (Minecraft 26.4)<br>• **The poolrooms are redesigned.** New ground is one great main floor instead of five stacked levels: pool halls, flooded halls, sunken courts, ring tunnels, barrel vaults, terraces, light corridors, bathhouses, lap halls and many more, with some rare areas. There are floors under it that get darker the deeper you go, walkways over it, and spiral stairs, ladders, waterfalls and slides between them. New tiles, curved and sloped pieces, skylights and moving light on the water. Pools you have already explored stay as they are<br>• **A glowing doorway into the poolrooms** at the bottom of the deepest old pool<br>• **Upstairs in Level 0.** About half of the new sections have at least one floor above, up staircases with landings, each darker and emptier than the last, and now and then a balcony over a deep void with a pool at the bottom. You always arrive on the lowest floor<br>• **Six more places in Level 0:** halls of deep door frames, an auditorium, an attic hall with skylights, a mannequin room, an abandoned store and a wall of windows<br>• **A yellower, calmer Level 0:** classic halls are about 95 in 100, split levels, odd rooms, furnished rooms and stockrooms are rarer, and stockrooms are smaller<br>• **More under Level 0.** It goes deeper, you walk or fall down to it with no teleport, and the ways down are easier to find<br>• **Something in the ceilings**<br>• **Momo can text you**, if the Mobile Networks mod is installed too. Nothing changes without it<br>• **A new voice for Momo**, with a classic set to switch back to (`sounds` in her config), and new sounds for her moods, the hunt, her den and the momolings<br>• **The Bacteria are rebuilt:** one kind, with a new body and voice. They have moods and suspicion, they listen for noise, they crawl, they leave mould and nests, and a chase can be lost<br>• **The Fisher Mill Lifeform and the momolings are redrawn.** Momolings are at most half a block tall<br>• **A rare trader** who turns up in Level 0<br>• **Hemp and vapes:** a hemp crop, burlaps, crates, joints, pipes, a bong you can set down, brownies, a salve, a deerstalker, carts, pens and fourteen Geek Bars, with a tolerance bar<br>• **More than 60 new papers**, and *Warm Nights* on the intercom<br>• **Realistic sound for the new places**, each made as a room with a real size and real walls. (None of it has been tuned by ear yet)<br>• **`/backrooms go` and `/backrooms locate`** take a level and then a place, room or stair inside it, and build outward until they find it<br>• **For operators and creative:** `/backrooms level0 reset confirm`, `/backrooms level0 defaults`, `/backrooms audio test`, spawn eggs for every mob, and three blocks that build a whole working RDD, one per tier<br>• **Slower stamina drain**, a more compact Dreamworld (areas 1024 blocks apart, were 4096) with more trees, and enterable houses in the Clockwork Suburbs<br>• Fixed: holes in Level 0's ceilings, claws sinking into the floor, and the roof stairs on Dreamworld houses<br>• Now needs Minecraft 26.4<br><br>**Planned for 1.2, not built yet**<br>• **Poolrooms fittings:** lockers, starting blocks, lane ropes, pool covers, wall jets and fountains, an emergency stop button, footbaths, signs, benches and more<br>• **Poolrooms items:** a locker key, a kickboard, swim fins, a snorkel, a waterproof torch and a pool test kit<br>• **New poolrooms sound**, modelled on real water, pumps and tiled rooms<br>• **More poolrooms shapes and rooms**, such as changing rooms, thin tile slabs and rounder rings<br>• **Photos in Momo's texts**, and numbers you can text<br>• **More small events in Level 0**, and finishing touches to the places under it |
 | **Beta 1.1.1** *The Clock Guys* | 10 Dec | The clock guys' town comes alive: they work and panic, cars drive the streets, there are cul-de-sacs and military tunnels, and there is a lot more to read.<br><br>**Added**<br>• **The Clockwork Suburbs come alive.** Residents really work at their jobs, with poses and sounds, and throw up their arms, scream and run for home when frightened. Cars drive the roads in lanes and stop for anyone in the way. Some streets end in cul-de-sacs, the roads, sidewalks and house walls have new photo-style blocks, and under the military bases there are barracks, an armoury, a checkpoint and a motor pool<br>• **A way in and out of the Clock Dimension that you build yourself**, a brass ring you make from scrap alloy and clock parts, powered from the research setup. Its crack is one big picture across the opening<br>• **157 new papers** in the Clockwork Suburbs, on loose sheets and in chests: travellers' diaries, memoirs and notes from the clock guys themselves, police and military reports, and notices from the Clock Co Union<br><br>**Changed**<br>• **A secret level is much taller**, running from the very bottom of the world to the build limit<br><br>**Fixed**<br>• Open rings are remembered if the world stops suddenly, and cars turn corners smoothly<br> |
 | **Beta 1.1** *Days before Fisher Mill* | 9 Dec | Thirst and stamina in every level, a lot more papers to find, Motion rebuilt with a king, guards, moths and weather, and a new dreamworld to wander.<br><br>**Added**<br>• **`/backrooms locate` always finds somewhere.** It remembers every crawl hole the world has built, builds Level 0 ahead if it has to, and also takes `momo_den`, `level0`, `fisher_mill`, `motion`, `parking_lot`, `potholes` and `poolrooms`.<br>• **Momo hunts animals.** She kills passive mobs she sees.<br>• **Another secret level**, with things in it that are not named here<br>• **Thirst and stamina in every level.** The thirst bar that used to be the Parking Lot's now runs in every level of the backrooms, at a pace of its own for each (slowest in the quiet places, fastest in the Fisher Mill and the Potholes), and there's a stamina bar under it: sprinting, jumping and swimming spend it, it comes back when you rest, and being thirsty slows it. At no thirst you're slowed and then hurt, as in the Parking Lot. `config/backrooms_vitals.json` holds the numbers<br>• **122 new papers**: about 15 more for each of Level 0, the poolrooms, the Parking Lot, the Fisher Mill, the Potholes, Motion and the places beyond, journals, reports and letters that don't always agree (`/backrooms papers` counts them). Papers you've already read keep their numbers<br>• **Motion's Animated King**: he sits before the throne and cannot be hurt. Speak to him and he offers a little game: three nightmare rooms under the castle (the wrong way, the copy, the dark). Pass and you're sent on; fail and he lunges<br>• **Motion's Robo-Men**: two steel guards keep the castle gate by day and stand down at night<br>• **Motion's night**: Male Deathmoths drift toward lights and attack inside a circle of them; Smilers wait in the dark. Both are rare, and gone at dawn<br>• **Motion's weather**: rarely, by day, Clayfall (harmless) or Snowstos (a warning first, then a snow that isn't snow: get under a roof)<br>• **A fun-house inside the castle's mountain**: two floors of ball pits, crawl tunnels, giant toys and a stage, reached by a ladder shaft in the hollow<br>• **Motion's mountain** fades in as you come near and is gone from afar; Motion also has its own 20-minute day and night; a very few house doors now lead to the Parking Lot or the poolrooms<br>• **The Dreamworld**, a new level: a bright, quiet dream of eight places (striped hills, a poppy field with a long white building, a wind farm over a glass city, and more) with nothing alive in it, linked by slits in the walls, with its own wood, turf, poppies and lamps, a breeze, and papers lying on the ground<br>• **A hole in Motion**, a huge crater that steepens into a shaft going down to the bottom of the world. It leads to the Dreamworld<br>• **A new secret level**, and a way to be taken there that very few will find. It is not on `/backroomshelp`<br><br>**Changed**<br>• **The RDD's rudimentary core** is now made with an amethyst block where it needed Anomalous Alloy, so a new player can start the research without a Tier 3 part. The other tiers still use Anomalous Alloy<br>• The README's numbers for the atriums, stockrooms, Momo's config, the Fisher Mill, her pictures and the perception events are brought up to date<br>• `/backrooms go` no longer suggests the secret levels (they still work if you type them)<br><br>**Fixed**<br>• The README's Beta 1.0.02 row, which named a secret level, now calls it only "a secret level" |
 | **Beta 1.0.02** *Fixes* | 5 Dec | Fixes to the Momo update: Too Hood plays, the research computer and the RDD are easier to use and say what they're waiting for, a secret level's mines and void are patched, and her paintings turn up more often.<br><br>**Added**<br>• **Her paintings**, on a secret level's main level: 1 cell in 12 of the wards, institutions and concrete halls hangs a framed photograph of her at eye height (the same pictures, the rare tongue-out one still 1 in 200; strike one and she comes; the mines, plaza, cistern and pillar hall have none)<br>• A tape whose audio can't be decoded now says so in the log, and every song the mod ships is decoded in a test<br>• **The research computer**: RDD CONTROL can be used from the keyboard as well as the mouse (O switches it on and off, up and down move POWER, right and left move FIELD), and says why nothing is happening when it's switched on with no power, or when a stage is held short of the power it needs to go on<br>• **The Ouroboros Sector's sound, rebuilt**: a working construction site that goes on whether or not you're near it. 105 takes in 24 kinds (nails into timber, hammer blows on sheet steel, beams and pipe, the sledge and the chisel on concrete, hammer drills, wood and metal drills and a driver, circular and hand saws, an angle grinder, welding, a compressor, generators, fans and a hum, and pipes, tools, boards and chains dropped), each baked at six distances (close and across the hall, in a tight room or on the big floor, far off, and behind a wall). The game picks the one to play from the real distance, the blocks in the way and the room; a drill's two takes (clear and muffled) are mixed by the walls as you move. Nothing is ever pitch-shifted or played in a loop of one take. Up to nine posts on every floor (nailing, concrete, metalwork, a drill, a saw, a welder, a compressor and generator, a yard where things get dropped, a ventilation hum) each keep their own time, worked out from the game clock, so the site is the same for everyone and carries on while you're elsewhere; each generator and fan runs for its own long stretch and some are cut off<br>• The workers' own hammering (on concrete, insulation or scaffolding steel), their saw and torch, and what they drop now go through the same system, so they're heard from where they are, through the walls between<br>• `config/backrooms_site_audio.json`: volume, how busy the site is, how far sound carries, how much walls muffle, the most voices at once, workers' sounds on or off<br><br>**Changed**<br>• **Her paintings**, down in a secret level's tunnels: 1 cell in 5 now has a framed photograph of her on a wall (was 1 in 8)<br>• **The RDD**: switched on from nothing (no power and no field set), it starts at full power with the field matched; the sliders still change it<br>• **The RDD**: held short of the power its last stage needs (67%), the window stays a small unsteady one rather than filling the ring as if it were open<br>• **A secret level**: the void has no tunnels under it any more, and the tunnels of the sectors beside it stop short of it, with rock between<br>• **The Ouroboros Sector**: its own sound is the construction site above (it no longer has a looping track), and the Ambience slider and subtitles still apply to it<br><br>**Fixed**<br>• **Too Hood plays.** Its file held two Ogg streams, which the game's decoder can't read, so the tape fell back to static; it's one stream now<br>• **The research computer**: the Cassette Burner's text boxes take a click (a left click never focused them, so nothing could be typed to burn)<br>• **The research computer**: Escape closes the computer<br>• **The research computer**: the Start button closes its menu when you click it again<br>• **The research computer**: an icon needs two clicks on itself to open (a quick click on something else before it no longer counts)<br>• **The research computer**: new windows open clear of the icon names<br>• **The research computer**: on a small window or a high GUI scale the whole desktop is drawn smaller to fit, where before its windows were squeezed until their buttons were off them<br>• **The RDD**: walking into an open opening teleports you (it's now also checked every tick against the rift's own cells, not only when the block notices you)<br>• **The RDD**: if the place it leads to can't be reached it says so instead of doing nothing<br>• **A secret level**: the timber posts in the mines no longer let the void and sky show round them (the post's block hid the faces of the blocks beside it)<br>• **A secret level**: a cell's ceiling with a gap in it is patched<br>• **The RDD**: anyone standing in an open rift's opening is taken through, whether or not a rift block is still in the cell they stand in<br>• **A secret level**: the void's towers and the walls round it run all the way down to the bottom of the world, with no gap where the tunnels were<br><br>**Removed**<br>• **A secret level**: the concrete boxes that hung in the open air of the void (the big open area of towers); only the towers, their drums and the bridges are there now<br>• **The Ouroboros Sector**: the looping track (hammering and drilling somewhere, a radio murmuring through static), and the four sounds the workers used to make (the hammer, the saw, the torch, the drop) |
@@ -110,6 +114,7 @@ hunting you and how it thinks. If you'd rather find it all yourself, stop readin
 ## Contents
 
 - [Versions](#versions)
+- [Everything in Beta 1.2](#everything-in-beta-12)
 - [The levels](#the-levels)
 - [Getting in, and around](#getting-in-and-around)
 - [Level 0](#level-0)
@@ -134,12 +139,109 @@ hunting you and how it thinks. If you'd rather find it all yourself, stop readin
 - [Building and testing](#building-and-testing)
 - [Credits](#credits)
 
+## Everything in Beta 1.2
+
+The whole update in one place, secrets included. **In the download** means the 11 December jar in [`dist`](dist) (Minecraft
+26.3). **Next jar** means it is built, but not in the download yet (Minecraft 26.4). **Planned** means it is meant for 1.2 and is
+not built; planned things may still change. All the new sounds are made by scripts, and nobody has tuned them by ear yet.
+
+### Level 0
+
+**In the download**
+- One main floor with half-block split levels, ceilings 3 to 12 blocks high, and six finishes: classic, pale, arcade, manor, waiting and red.
+- Four new wallpapers, wood, mustard and pale floors, three new light styles and a crooked hanging tube. Round arches come in 16 materials, and there is a chamfered arch shape.
+- Places: Pit Grid, Long Hall, Thresholds, Dead Lights, Break Room, Lone Chair, Living Corner, Low Rooms, Exhibit Corridor, Leaning Pillars, Chamfered Passages, Overhang and Showroom. Crawlspaces over the ceiling, up a 3D metal ladder.
+- Furnished rooms: piano room, dining room, laundry and storage, lounge, conference room, red-carpet hall, waiting room, manor suite and study. 26 craftable pieces (piano, fireplace, sofa, safe, rug, paintings and more), and eight more such as the radiator, water cooler, wardrobe and wall TV.
+- Flickering wallpaper no longer crashes on the newer wallpapers.
+
+**Next jar**
+- Upper floors on about half of the new sections, up to six, by staircases with landings. Each has its own random look, and is darker and emptier than the one below. Some have a raised gallery up a long ramp.
+- Atriums on about one upper floor in ten: a balcony with railings round a void, with a pool three deep at the bottom and a ladder out.
+- Every way in brings you to the lowest floor.
+- Six more places: deep-frame halls, an auditorium, an attic hall (sloped ceiling, pressed tin, skylights, green columns), a mannequin room, an abandoned store and a window wall with a ladder to a bare hole. With them: mannequins, a chandelier, a monitor rack, folding chairs and floor decals.
+- Classic yellow halls about 95 in 100. Split levels in only about one section in 50, always 1 or 2 blocks, with longer ramps. Unusual and furnished rooms are rarer, and stockrooms smaller and rarer.
+- Ledges in the crawlspace tunnels, and the open side of the ladder shaft walled up. No more holes in the ceilings.
+- *Warm Nights* on the intercom and on old tapes.
+
+**Planned:** events in the Break Room, small changes when you look away (a chair that has moved, a pillar that has straightened,
+lights going out), comfort settings and a multiplayer pass.
+
+### Under Level 0
+
+**In the download**
+- **Water Damage:** four stages of flooding, painted arrows (some wrong), furniture that gets stranger the wetter it is, and ten papers.
+- **The Exit**, one real door in about 300 sections, and its fakes. Getting out also refills your thirst.
+- **The Abandoned Studio**, with ten papers, **the Hollow Suburb** and **the Red Street**.
+
+**Next jar**
+- **The Basement**, a new layer: plain, panelled, Vault and bare-concrete districts, pull-chain lamps, workshops, storage closets, service passages, piers with numbers that don't always add up, rotten floor patches, wet steps, fake stairs, a one-way iron door, eight papers, its own sounds, and a figure at the end of a long hall.
+- The Studio, the Basement and Water Damage are stacked under Level 0 in the same dimension. You go down spiral stairwells or fall through pits, with no teleport. About three Level 0 sections in four have a stairwell down, and sections you already have gain them as you walk near.
+- **Water Damage** is endless now, with dripping ceilings, Hydrolitis from wading too long, sodden bedrooms, rubble, rotten carpet that gives way, a drowned intercom, floodwater you can bottle, and arrows that turn round behind you.
+- **The Studio** has stages, sunken wells and mezzanines, wall niches, a wrecked mirror, humming speakers, feedback when you run past them, a mixing desk that plays your tapes through the room, and a long concrete stair behind its stage doors.
+- Momo can come to the Basement and Water Damage.
+
+**Planned:** speakers that turn to face you, a white flash at the Exit and a fake that leads deeper, red fog, a passing car and
+houses that move on the Red Street, soaked boxes in Water Damage, and fog of its own for each layer.
+
+### The poolrooms
+
+**Next jar**
+- The way in is a glowing doorway instead of a drain.
+- One great main floor. Areas: classic pool halls, round-pillar floods and winding rivers, courts, ring tunnels, vaults and arcades, sculpted terraces with arched alcoves, mint rooms, light corridors, narrow pool corridors, split-level channels, the infinity view, tiled corridors, stepped basins, pillar forests, lap halls and the competition hall, the drained pool, the long lane, the children's pool, the wave pool, bathhouses and hot tub rooms.
+- Under it: plant rooms, service tunnels, the flooded undercroft and the dark deep, and deep basins. The deeper you go, the darker it gets. A few pools have a glass floor.
+- Over it: walkways along the walls and round terraces.
+- Between them: spiral stairs, pool ladders, waterfalls you can swim and slides. One manhole out in every 64 regions.
+- A new family of tiles (stained and cracked variants, large tile, coping, four accent colours, stairs, slabs and thin panels), round columns, curved walls and pool edges, true slopes, fake skylights, patches and beams of light, rippling light from the water, pool glass, pipes and slides.
+- Brighter light, mint water, and a green haze in the mint rooms.
+- `config/backrooms_poolrooms.json`. Pools you have already explored keep their old layout.
+
+**Planned**
+- Thin tile slabs on the terrace steps and vault ribs, grates over the undercroft, full round rings, bell-shaped arches, curving light corridors, a curtain of water in the dark deep, water spilling between channels, and a setting to turn the rippling light off.
+- Skylight courts with galleries, and changing rooms with showers.
+- Fittings: lockers, starting blocks, lane ropes, a pool cover and its roller, wall jets and fountains, an emergency stop button, footbaths, signs (a few of them wrong), benches, plastic plants, a lifeguard stand, wet floor signs and a kickboard rack.
+- Items: Locker Key, Kickboard, Swim Fins, Snorkel, Waterproof Torch and Pool Test Kit.
+- New sound for every area: water, pumps, lockers, wet footsteps and what you hear with your head under, each with the echo of its own room.
+
+### Creatures and people
+
+**In the download**
+- **Oosna** runs at a believable speed, reaches for you with tentacles that really travel to you, and has new sounds.
+
+**Next jar**
+- **Momo's phone** (needs the Mobile Networks mod): over 2,200 written lines, answers to what you write, lies she remembers, and texts when you are hurt, after you die and late at night. If you tell her where you are while she is after you, she goes and looks. Nothing can be ordered in the backrooms. See [Her phone](#her-phone).
+- **Momo's voice** is rebuilt: about 157 sounds, footsteps for each kind of floor, seven moods, muffled and echoing versions, and her own copies of sounds you make.
+- **Momolings** are small, chubby versions of the new Momo, a quarter to half a block tall.
+- **The Fisher Mill Lifeform** has a new, lumpier body, with a short, crooked third leg.
+- **The Bacteria** are one kind now, with a new model and voice. They have moods and suspicion, hear noise, crawl through low gaps, watch from corners, fake a retreat, mimic, and leave black mould and nests. Six papers.
+- **[The Lodger](#the-lodger)** lives in Level 0's and the Studio's ceilings.
+- **The Wallflower** moves smoothly, and has sounds of its own.
+- **Baylin**, a rare trader with a voice, turns up after 1 to 12 hours in Level 0, and more often in the Clockwork Suburbs. His stock changes daily.
+- Spawn eggs for every mob.
+
+**Planned:** photos in Momo's texts, numbers you can text, her walking towards her den when you name it, money back for a delivery that was on its way when you
+entered the backrooms, and a shadow on the floor and a lifting ceiling tile for the Lodger.
+
+### Things and places
+
+**Next jar**
+- **Hemp, joints and vapes:** a hemp crop, wild hemp, bliss bloom, hemp cloth, plain and dyed burlaps, crates, a THC block and minecart, joints, three pipes, a bong you can set down and draw from, a herbal salve, weed brownies, a deerstalker, carts, a battery, a pen, a dispo cart and fourteen Geek Bars with a working screen. Peace, Buzz and a tolerance bar. The hemp comes only from Baylin. 50 papers.
+- **Slower stamina:** sprinting costs a third of what it did.
+- **The Dreamworld** is more compact, with more trees, and its roof stairs are fixed.
+- **The Clockwork Suburbs:** every house can be entered, with double front doors and level floors, and its newer blocks can be broken.
+- **Three creative-only RDD blocks**, one per tier, that build a whole working device.
+
+### Commands
+
+**Next jar:** `/backrooms go` and `/backrooms locate` with a level and a place, `/backrooms locate levels`,
+`/backrooms level0 reset confirm`, `/backrooms level0 defaults`, `/backrooms audio test <place>` and `audio stop`,
+`/momo text`, `/momo phone` and `/momo debug sounds`, and `/bacteria debug` and `nest`.
+
 ## The levels
 
 | Level | Dimension | What it is |
 |---|---|---|
-| **Level 0** | `backrooms:level0` | The yellow rooms: twelve floors of offices, open halls, corridors, atriums and stranger spaces, endless in every direction; with basements under some of it, and the old pools |
-| **The poolrooms** | `backrooms:poolrooms` | White-tiled pool halls and tunnels five levels deep, three white and two blue |
+| **Level 0** | `backrooms:level0` | The yellow rooms: offices, open halls, corridors, atriums and stranger spaces, endless in every direction, some of them several floors high; with basements under some of it, and the old pools |
+| **The poolrooms** | `backrooms:poolrooms` | Endless white-tiled pool halls, tunnels, vaults and baths on one great main floor, with darker floors under some of it and walkways over some (older ground: five stacked levels, three white and two blue) |
 | **The Parking Lot** | `backrooms:level1` | An endless concrete parking garage four floors deep, with its sectors (Gild, Gothic, Ouroboros, Fabled) |
 | **The Fisher Mill** | `backrooms:fisher_mill` | Abandoned ten-storey flour mills, with flooded and muddy basements and Momo's den |
 | **The Potholes** | `backrooms:potholes` | A dark lot of asphalt and potholes under a concrete roof, with hollow obelisks and dust storms |
@@ -161,7 +263,7 @@ All of it is indestructible in survival (except what you build yourself, and the
 - **A Backrooms Generator** (creative, or `/backrooms generators`): place it and right-click it.
 
 Whichever way, you come out in Level 0 **at the matching place: one block in the backrooms is twelve out in the world**
-(x and z divided by 12), on the floor that matches how deep or high you were (bedrock to sky, split into twelve).
+(x and z divided by 12), always on the lowest floor.
 The first time you step into the backrooms from outside, your spot is saved, and `/backrooms exit` (operators) takes you
 back there.
 
@@ -170,7 +272,7 @@ back there.
 | From | To | Way |
 |---|---|---|
 | Level 0 | The Parking Lot | A rare stairwell going down to a steel door; or a patch of flickering wallpaper (about one section in six) |
-| Level 0 | The poolrooms | The old pools under Level 0, where the floor gives way; the deep drain at the bottom of their deepest pool |
+| Level 0 | The poolrooms | The old pools under Level 0, where the floor gives way; the glowing doorway at the bottom of their deepest pool |
 | Level 0 | The Fisher Mill | A crawl hole low in a wall (about one section in twenty); each leads to its own mill, and back |
 | Level 0 | Motion | The Door to Motion, a mint-green door on a wall in about one section in forty |
 | Level 0 | The overworld | A Reality Displacement Device built in Level 0 (out at twelve times the distance) |
@@ -184,9 +286,11 @@ work: see [Rifts](#rifts-the-old-way-in).
 
 ## Level 0
 
-Every new section of Level 0 is **twelve floors** high (floor to floor 8 blocks), and only the floors near you are built:
-the one you're on and the ones just above and below, and the next section along when you get near its edge. Through a
-rift, you arrive on the floor that matches how high you were in the overworld (bedrock to sky, split into twelve bands).
+Every new section of Level 0 has one main floor, and about half have more above it, up a staircase with landings (each one
+has a two in five chance of another above it; a few reach six). Each upper floor is darker and emptier than the last, with
+its own random look, now and then a long ramp up to a raised gallery, and about one in ten has a balcony round a deep void
+with a pool at the bottom. Whichever way you come in, you arrive on the lowest floor, whatever your height in the overworld.
+Sections built by older versions keep the floors they had (up to twelve).
 
 Each floor is split into **zones** of very different sizes, and each zone is a kind of space picked by weight, held back
 next to a zone of the same kind (so the same thing doesn't repeat side by side), and steered toward the weights over the
@@ -198,8 +302,8 @@ whole floor. The weights are in `config/backrooms_level0.json`:
 | Large open rooms | 20 | Wide carpeted halls with pillars, lights in a grid, now and then a partial wall |
 | Corridors | 20 | L, T and X junctions, branches, dead ends, widths that change; some have pitfalls |
 | Atriums and multi-floor spaces | 1 | Two to six floors high: some with balconies and railings round a void, some a sheer drop you can fall down |
-| Furnished rooms | 4 | **Lived-in rooms**, each kind its own zone: a piano room, a dining room with an arched fireplace, a laundry and storeroom, a lounge with red sofas, a conference room and a long red-carpeted hall hung with paintings. About one zone in twenty; there can be several in a section, and they open onto the zones round them |
-| Unusual spaces | 10 | Storage and maintenance rooms with shelving, furniture piles, floors full of sunken holes, colonnades of arched windows, abandoned **laboratories** (research for the device, below) and, about one zone in a hundred, an **indoor garage street** |
+| Furnished rooms | 2 | **Lived-in rooms**, each kind its own zone: a piano room, a dining room with an arched fireplace, a laundry and storeroom, a lounge with red sofas, a conference room and a long red-carpeted hall hung with paintings. About one zone in twenty; there can be several in a section, and they open onto the zones round them |
+| Unusual spaces | 4 | Storage and maintenance rooms with shelving, furniture piles, floors full of sunken holes, colonnades of arched windows, abandoned **laboratories** (research for the device, below) and, about one zone in a hundred, an **indoor garage street** |
 
 Zones are joined by doorways (one to three on every shared wall; some round-topped and two wide, now and then a big round
 arch four wide, now and then a wide opening). Every floor has fixed doorways on each edge that the neighbouring section
@@ -216,7 +320,7 @@ pillar halls, parallel halls, offices, partitions, rooms within rooms, cubicle f
 halls, and the rare Pitfalls), and new sections line up with them.
 
 **Wallpapers.** Ten wallpapers come in big regions laid over the whole world, about 220 blocks across, so the wallpaper
-carries on across sections: classic chevron (the most common), dots, floral, floral stripe, grasscloth, damask, argyle,
+carries on across sections: classic chevron (by far the most common: about 95 in 100), dots, floral, floral stripe, grasscloth, damask, argyle,
 pinstripe, trellis, and water-stained.
 
 ### The Backrooms Generator and the Full Backrooms Generator
@@ -374,7 +478,7 @@ As it falls you're told so (at 70, 45, 20 and 0), and:
 
 ### The intercom
 
-Level 0 has a PA. About ten **intercom speakers** to a section, beige boxes with slotted grilles, bolted high on the walls, all on one line: the same track plays through every one of them at once. Its tracks: *All That Follows Is True*, *Old Home Not Yet Built*, *Still Life*, *Sealed Away*, *Furniture Lament*, *Childishly Fresh Eyes*, *Heavenly Windows* and *Into Each Other's Eyes*, in random order (never the same one twice running), each starting straight in, with twenty seconds to a minute of quiet between; and, rarely (one pick in thirty), *Pipes*. (*Furnished Dead End* is off the air for now.)
+Level 0 has a PA. About ten **intercom speakers** to a section, beige boxes with slotted grilles, bolted high on the walls, all on one line: the same track plays through every one of them at once. Its tracks: *All That Follows Is True*, *Old Home Not Yet Built*, *Still Life*, *Sealed Away*, *Furniture Lament*, *Childishly Fresh Eyes*, *Heavenly Windows*, *Into Each Other's Eyes* and *Warm Nights*, in random order (never the same one twice running), each starting straight in, with twenty seconds to a minute of quiet between; and, rarely (one pick in thirty), *Pipes*. (*Furnished Dead End* is off the air for now.)
 
 You can hear it anywhere in Level 0. Right by a speaker it's clear; the further you are from the nearest one the quieter it gets, until, a long way from any, it's only a whisper. (A floor up or down counts for more than the same distance across.) It plays on the Jukebox/Note Blocks volume slider. It's one broadcast for everyone: come into Level 0 partway through a track and you hear it from the same moment everyone else is at, not from the top.
 
@@ -407,21 +511,21 @@ below it (it can still get one above).
 
 ## Beneath Level 0 
 
-**Water Damage (Level 0.11).** Some stairs on Level 0's floor go down into rooms that are slowly flooding. The deeper you walk, the worse it gets: stage 1 is a damp terracotta floor and stained yellow walls, stage 2 peeling paper and mould, stage 3 sagging ceilings, wardrobes and armchairs standing in the wet, stage 4 a sump under ankle-deep water. Big painted arrows on the walls usually point the way back up; a few are wrong, and some are crossed out in red. Sanity drains faster the further in you are.
+**Water Damage (Level 0.11).** At the very bottom, under the Basement, are rooms that are slowly flooding. The deeper you walk, the worse it gets: stage 1 is a damp terracotta floor and stained yellow walls, stage 2 peeling paper and mould, stage 3 sagging ceilings, wardrobes and armchairs standing in the wet, stage 4 a sump under ankle-deep water. Big painted arrows on the walls usually point the way back up; a few are wrong, and some are crossed out in red. Sanity drains faster the further in you are.
 
-**The layers.** Under Level 0 the rooms stack in four layers, each its own dimension at the same x and z as the one above: Level 0, then the Abandoned Studio, then the Basement, then Water Damage. Stairs join them, and you arrive at the matching spot, so a long walk down is still a walk you can retrace. *Implemented:* the Basement and Water Damage as layers with stairs in both directions, a plain door in some Studio back corridors down to the Basement, and rotten floor patches in the Basement that drop you into Water Damage. Also in: a one-way iron door in some Basement walls (it opens into the Studio and then seals), fake stairs that end at a blank wall, now and then a very long stair that skips the Studio and climbs straight to Level 0, and wet lowest steps with painted arrows on the way up out of Water Damage.
+**The layers.** Under Level 0 the rooms are stacked in the same dimension: Level 0, then the Abandoned Studio, then the Basement, then Water Damage. Spiral stairwells of about 200 steps join them, so a long walk down is a walk you can retrace, and pits and rotten floors drop you through. About three Level 0 sections in four have a stairwell down. There is also a one-way iron door in some Basement walls (it opens into the Studio and then seals), fake stairs that end at a blank wall, and wet lowest steps with painted arrows on the way up out of Water Damage.
 
-**The Basement (`backrooms:basement`).** A cold, endless run of low rooms under everything, made in 24-block districts: plain concrete rooms (about 30 in 100), panelled rooms with dark wood and brass (25), the Vaults, brick-lined rooms with numbered piers (20), and unfinished stretches of bare concrete (25). The lamps are pull-chain lamps: dark until you pull the chain, and one in about 70 ceiling cells has one. Somewhere in the floor, about half the sections have a 3 by 3 patch of rotten boards; step on it and you fall into Water Damage. Its supply boxes hold eight papers of their own, and about one stair in twelve climbs back up to Level 0. The shares are in `config/backrooms_basement.json`. Along the walls there are workshops (a bench, a grindstone and an anvil in a row) and storage closets (barrels round a supply box), up to three of each to a section. Narrow service passages with pipes overhead cut through the thickest walls, the Vault piers carry numbers that count along a row but sometimes skip, repeat or go out of order, and very rarely, far down a long straight hall, a figure stands still and is gone when you walk towards it. Water Damage drips from its ceilings, wading in its deep water for a while gives Hydrolitis, and now and then there is a sodden bedroom. Nothing is built below Water Damage.
+**The Basement (under the Studio, in the Level 0 dimension).** A cold, endless run of low rooms under everything, made in 24-block districts: plain concrete rooms (about 30 in 100), panelled rooms with dark wood and brass (25), the Vaults, brick-lined rooms with numbered piers (20), and unfinished stretches of bare concrete (25). The lamps are pull-chain lamps: dark until you pull the chain, and one in about 70 ceiling cells has one. Somewhere in the floor, about half the sections have a 3 by 3 patch of rotten boards; step on it and you fall into Water Damage. Two spiral stairwells also go down to it. Its supply boxes hold eight papers of their own, and its stairwells climb up to the Studio. The shares are in `config/backrooms_basement.json`. Along the walls there are workshops (a bench, a grindstone and an anvil in a row) and storage closets (barrels round a supply box), up to three of each to a section. Narrow service passages with pipes overhead cut through the thickest walls, the Vault piers carry numbers that count along a row but sometimes skip, repeat or go out of order, and very rarely, far down a long straight hall, a figure stands still and is gone when you walk towards it. Water Damage drips from its ceilings, wading in its deep water for a while gives Hydrolitis, and now and then there is a sodden bedroom. Nothing is built below Water Damage.
 
-**The Exit.** About one Level 0 section in 300 has the real one: an ordinary grey door with a push bar, a thin line of daylight round its edge and a green EXIT sign over it. About one section in 30 has a fake that looks exactly the same. Opening a door swings it into a glowing white doorway; walking in does the rest. The real one puts you in the overworld at twelve times the door's position (so a door at 100, 100 puts you at 1200, 1200), on the surface, with your sanity and stamina filled and "You got out." on the screen. A fake always does the same thing for the same door: a closet (the door behind you takes you back), a long walk to somewhere else in Level 0, or a wall.
+**The Exit.** About one Level 0 section in 300 has the real one: an ordinary grey door with a push bar, a thin line of daylight round its edge and a green EXIT sign over it. About one section in 30 has a fake that looks exactly the same. Opening a door swings it into a glowing white doorway; walking in does the rest. The real one puts you in the overworld at twelve times the door's position (so a door at 100, 100 puts you at 1200, 1200), on the surface, with your sanity, stamina and thirst filled and "You got out." on the screen. A fake always does the same thing for the same door: a closet (the door behind you takes you back), a long walk to somewhere else in Level 0, or a wall.
 
-**The Abandoned Studio (`backrooms:studio`).** An endless, quiet complex of recording and rehearsal studios deep under Level 0, built around you as you walk: tall rooms (8 to 10 blocks) with white walls, a baseboard and a rail, glossy honey-coloured floors, drop ceilings with panel lights, slow fans, black speakers (on the floor, stacked, on poles), cables, metal cabinets, mirror walls and mixing desks, joined by plain white corridors. In some pit grids on Level 0 one hole is darker than the rest and has no visible bottom: step into it and you wake lying on a studio floor, unhurt. Stage doors with an EXIT sign at the end of back corridors take you up to Level 0. Cabinets sometimes hold one of ten papers. Sanity drains slowly. Operators can use `/backrooms go studio`.
+**The Abandoned Studio (below Level 0, in the same dimension).** An endless, quiet complex of recording and rehearsal studios deep under Level 0, built around you as you walk: tall rooms (8 to 10 blocks) with white walls, a baseboard and a rail, glossy honey-coloured floors, drop ceilings with panel lights, slow fans, black speakers (on the floor, stacked, on poles), cables, metal cabinets, mirror walls and mixing desks, joined by plain white corridors. In some pit grids on Level 0 one hole is darker than the rest and has no visible bottom: step into it and you fall a long way onto a studio floor, unhurt. Spiral stairwells also lead down from Level 0, and stage doors with an EXIT sign at the end of back corridors have a stair up to it. No teleports: it is all one dimension. Cabinets sometimes hold one of ten papers. Sanity drains slowly. Operators can use `/backrooms go studio`.
 
 **The Hollow Suburb.** Rarely, a plain door at the end of a studio's back corridor opens onto a mezzanine with a wooden balustrade and green carpet. Below, in a dark hall far too big to be underground (ceiling 44 blocks, held up by black pillars), is a small suburb: cream houses with dark roofs, picket fences, lawns, one streetlight glowing. The houses can be entered; they are furnished and dusty and empty. `/backrooms go hollow_suburb`.
 
 **The Red Street.** The rarest door of all opens onto a street at night, lit deep red by no light you can see: a double yellow line, pavements, picket fences, wooden houses, a hydrant, mailboxes, glowing red trees, a ceiling of stars. The road runs to a tunnel through a huge wall, so dark you cannot see through it. Walk through and you come out at the start of the same street, a little different each time: more streetlights out, other windows lit, a figure standing in one, gates open. Going through the tunnel never gets you out. The way out is the one house whose door is open (a different house each loop); its back door is a stage door up to Level 0. The door you came in by always works too. Sanity drains fast here. `/backrooms go red_street`.
 
-*Not in yet, though planned for this update:* `/backrooms locate` for these places.
+Operators can also find these places with `/backrooms locate`, by typing their names in full.
 
 ## The poolrooms
 
@@ -490,7 +594,28 @@ you place takes its place, and it is kept clear of running water.
 
 ### The poolrooms dimension
 
-The pools under Level 0 were only ever the top of it. At the bottom of their deepest pool there's a **deep drain**, a dark swirling grate: stand on it in the water and it pulls you down a long pipe into **the poolrooms**, endless, built around you as you go, a 64-block cell of one level at a time, the levels just above and below yours first. (`/backrooms go deep_pools` goes straight there.)
+The pools under Level 0 were only ever the top of it. At the bottom of their deepest pool there's a **glowing doorway** in a tiled frame, a soft pane of light: walk into it and you step through into **the poolrooms**, endless, built around you as you go, a 64-block cell of one level at a time, the levels just above and below yours first. (`/backrooms go deep_pools` goes straight there.)
+
+**The main floor.** New ground is one great floor, and every 128-block region of it is one kind of place, joined to the next by
+doorways. The common ones are pool halls, flooded halls, courts with sunken pools, ring tunnels and barrel vaults. Rarer:
+sculpted terraces with arched alcoves, light corridors with windows in the walls, narrow pool corridors, split-level channels,
+tiled corridors, stepped basins, pillar forests, lap halls (one in three is a competition hall with stands) and bathhouses.
+Rarest: the drained pool, the long lane, the children's pool, the wave pool, the mint rooms with their green haze, and the
+infinity view. A few areas are rarer still.
+
+**Under it and over it.** Close to three regions in ten have a floor underneath: plant rooms full of pipes and balance tanks,
+service tunnels, a flooded undercroft, or the dark deep. It gets darker the further down you go. Some pools drop into deep
+round basins. Above, some halls have walkways along their walls, and some have a round terrace. You get between them by spiral
+stairs, pool ladders, waterfalls you can swim down, and slides. There are no drains on the new ground.
+
+**The way out** is a **manhole** up a ladder, in one region out of every 64. Right-click it to climb out.
+(`/backrooms locate poolrooms manhole` finds one, for operators.)
+
+How common each kind of place is, and the old layout (`"layout": "v1"`), are in `config/backrooms_poolrooms.json`.
+
+#### Older ground: the five levels
+
+Poolrooms explored before the redesign stay exactly as they were, and this is how they are laid out.
 
 **Five levels.** Three white levels, 24 blocks apart, and far below them two blue ones. Every 128-block region of every level is one area:
 
@@ -1587,6 +1712,18 @@ set yet. The jitter measure has a floor of about 3–5 % even for a synthetic 0 
 
 To use your own recordings, replace the .ogg files (mono Ogg Vorbis) or edit `sounds.json`.
 
+### Her phone
+
+If the **Mobile Networks** mod is installed too, Momo can text you. Nothing changes without it (the mod only *suggests* it, never needs it).
+
+- She appears in Messages as **momo**, with her picture, and her first text includes her number, (131) 513 1519. She can be texted in the backrooms, and in the overworld only once a Reality Displacement Device has opened a rift in that world. She makes first contact only in the backrooms, and only rarely: after something with her, or very occasionally out of nowhere.
+- She writes in lowercase, short and odd and sometimes sharp, from a large written bank of lines (no AI). She answers what you write: names of places, begging, her den, her pictures, insults, questions about who she is. Every text tells her roughly where you are; several in a row make her curious. If you lie about where you are, she remembers, and after a couple of lies she stops believing you.
+- She also texts when you are hurt, near death, after you die, and late at night. Now and then she brings up what you wrote to a friend in your own chats (never anyone else's, never operator or bank messages). Turn that off for yourself with `/momo phone privacy on` (no operator permission needed). In multiplayer, very rarely, a text can appear to come from a friend.
+- **Nothing can be ordered in the backrooms.** Manny, trapeatzbeatz, DoorDash and the shops do not work there, and nobody from the phone mod will come.
+- Server settings are in the `phone` section of `config/backrooms-momo.json` (`enabled`, reply speed, first-text chances, `swearing`, `gore`, `fourth_wall.*`, `named_players`, `read_chats`, `friendImpersonation`, `lateNight`, `blockOrdering`). Extra lines of your own go in `config/backrooms_momo_custom.json` (an example file is written next to it); her picture can be replaced with `config/backrooms_momo_avatar.jpg`. Commands (operator): `/momo text <player> [situation] [kind]` and `/momo phone text|reveal|forget|reload|status`.
+- Her profile picture is a photo of the *Mother Bird* sculpture by Keisuke Aisawa (Link Factory).
+- Not working yet: photos in chat (her selfies and photos), texting numbers, voice messages, calls. These need changes to the phone mod's own screen.
+
 ### The Bacteria
 
 There is one kind. It stands about 2.9 blocks tall: a small, lumpy, wet black head-mass with a few hollow
@@ -1771,8 +1908,9 @@ Operators only:
 |---|---|
 | `/backrooms` | Noclip: drops you into a random part of Level 0 (built first if need be) |
 | `/backrooms exit` | Back to where you came into the backrooms from |
-| `/backrooms go <level0\|poolrooms\|deep_pools\|parking_lot\|fisher_mill\|potholes\|motion\|dreamworld\|collective>` | Straight to that level |
+| `/backrooms go <level> [place]` | Straight to a level (`level0`, `poolrooms`, `deep_pools`, `parking_lot`, `fisher_mill`, `potholes`, `motion`, `dreamworld`, `collective` ...), or to a place, room or stair inside it, such as `poolrooms walkway` |
 | `/backrooms locate [any\|crawl_hole\|sewer_grate\|manhole\|door\|generator]` | The nearest level teleporter block |
+| `/backrooms locate <level> [place]` | The nearest way into a level, or the nearest of a place inside it, such as `level0 attic` |
 | `/backrooms hint` | A random hint |
 | `/backrooms sanity` / `/backrooms sanity set <0-100> [players]` | Your sanity / set it |
 | `/backroomskit` | 10 crackers and 10 Almond Water |
@@ -1780,6 +1918,9 @@ Operators only:
 | `/backrooms generators` | One of every generator block, and a Door to Motion |
 | `/backrooms storm` | Starts (or stops) a dust storm in the Potholes |
 | `/backrooms loosen` | Makes the outlet you're looking at a loose one |
+| `/backrooms level0 reset confirm` | Wipes only Level 0 (everyone in it is sent out first); it is rebuilt fresh as people go back in |
+| `/backrooms level0 defaults` | Puts `config/backrooms_level0.json` back to the default weights |
+| `/backrooms audio test <place>` / `audio stop` | Plays every sound of one place near you, one after another, and says each one's name in chat |
 | `/backrooms reset confirm` | Wipes every backrooms level clean (everyone in them is sent home first); they're rebuilt fresh as people go back in |
 | `/momo ...` | Spawn, reset or reload Momo (see her config); `debug`, `trigger rare\|small <name>`, `forget` |
 | `/bacteria spawn [hunt]`, `debug [on\|off]`, `nest [clear]` | Spawn one of the Bacteria; show what each one is thinking; record or forget a nest |
@@ -1791,6 +1932,7 @@ Operators only:
 | `config/backrooms-momo.json` | Momo: spawning, stats, encounter progression (`/momo reload`) |
 | `config/backrooms-bacteria.json` | The Bacteria: base stats, hearing, spawning, timings, behaviours, mould, nests, voice |
 | `config/backrooms_level0.json` | Level 0: the weights of each kind of space, zone sizes |
+| `config/backrooms_poolrooms.json` | The poolrooms: how common each kind of place is on the main floor, the floors under and over it, the manhole, the old or new layout |
 | `config/backrooms_rdd.json` | The Reality Displacement Device: timings, power, heat, malfunctions, misfires, research time |
 | `config/backrooms_basement.json` | The Basement (spoiler): the share of each district kind, lamp and rotten-patch rates, how often the stairs lead back to Level 0, how many workshops and closets |
 | `config/backrooms_collective.json` | The Collective: sector style weights, landmark and hazard rarity, stairwells, camps, notes |
