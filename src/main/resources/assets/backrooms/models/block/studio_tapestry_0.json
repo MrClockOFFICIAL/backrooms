@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/persian",
+  "t1": "backrooms:block/st/velvet",
+  "particle": "backrooms:block/st/persian"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2,
+    15.2
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      8.0,
+      8.5333,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      16,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.8,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.8,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ]
+    }
+   }
+  }
+ ]
+}

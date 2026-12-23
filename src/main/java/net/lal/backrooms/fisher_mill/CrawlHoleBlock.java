@@ -29,7 +29,7 @@ import net.lal.backrooms.BackroomsMod;
  */
 public class CrawlHoleBlock extends HorizontalDirectionalBlock {
     /** Which of Level 0's wallpapers is round the hole (as in {@link BackroomsMod#WALLPAPERS}), so it matches the wall it's in. */
-    public static final IntegerProperty PAPER = IntegerProperty.create("paper", 0, 13);
+    public static final IntegerProperty PAPER = IntegerProperty.create("paper", 0, 14);
 
     public CrawlHoleBlock(BlockBehaviour.Properties props) {
         super(props);

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_clock_5"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_clock_5",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_clock_5",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_clock_5",
+   "y": 270
+  }
+ }
+}

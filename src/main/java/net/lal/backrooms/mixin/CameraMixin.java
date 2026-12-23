@@ -22,7 +22,9 @@ public abstract class CameraMixin {
 
     @Inject(method = "alignWithEntity", at = @At("TAIL"))
     private void backrooms$diseaseShake(float partialTick, CallbackInfo ci) {
-        float[] o = DiseaseShake.offset(partialTick);
+        float[] o = DiseaseShake.offset(partialTick), v = net.lal.backrooms.momo.phone.client.PhoneFxClient.offset(partialTick);
+        o[0] += v[0];
+        o[1] += v[1];
         if (o[0] != 0 || o[1] != 0) setRotation(yRot() + o[0], xRot() + o[1]);
     }
 }

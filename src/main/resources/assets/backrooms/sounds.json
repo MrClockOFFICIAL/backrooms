@@ -14355,5 +14355,643 @@
     "attenuation_distance": 24
    }
   ]
+ },
+ "music.backrooms.intercom.warm_nights": {
+  "subtitle": "subtitles.backrooms.intercom.warm_nights",
+  "sounds": [
+   {
+    "name": "backrooms:music/intercom_warm_nights",
+    "stream": true
+   }
+  ]
+ },
+ "momo.phone.buzz": {
+  "subtitle": "subtitles.backrooms.momo.phone.buzz",
+  "sounds": [
+   {
+    "name": "backrooms:momo_phone/phone_buzz1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:momo_phone/phone_buzz2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "backrooms:momo_phone/phone_buzz3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "momo.phone.ring": {
+  "subtitle": "subtitles.backrooms.momo.phone.ring",
+  "sounds": [
+   {
+    "name": "backrooms:momo_phone/phone_ring",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "momo.gift.take": {
+  "subtitle": "subtitles.backrooms.momo.gift.take",
+  "sounds": [
+   {
+    "name": "backrooms:momo_phone/paper_take",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "ambient.backrooms.studio.carpet": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/carpet_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.studio.long": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/long_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.studio.antenna": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/antenna_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.studio.hiss": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/hiss_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.studio.booth": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/booth_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.studio.glass": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/glass_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.studio.panels": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/panels_loop",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.studio.step": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/step1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:studio/step2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:studio/step3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "ambient.backrooms.studio.step_late": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/late1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "backrooms:studio/late2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "backrooms:studio/late3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "ambient.backrooms.studio.string": {
+  "subtitle": "subtitles.backrooms.studio.string",
+  "sounds": [
+   {
+    "name": "backrooms:studio/string1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:studio/string2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:studio/string3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "ambient.backrooms.studio.thump": {
+  "subtitle": "subtitles.backrooms.studio.thump",
+  "sounds": [
+   {
+    "name": "backrooms:studio/thump",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "block.backrooms.studio_switch": {
+  "subtitle": "subtitles.backrooms.studio.switch",
+  "sounds": [
+   {
+    "name": "backrooms:studio/switch1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:studio/switch2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "ambient.backrooms.pools.tight": {
+  "subtitle": "subtitles.backrooms.pools.tight",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_tight",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.culvert": {
+  "subtitle": "subtitles.backrooms.pools.culvert",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_culvert",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.showers": {
+  "subtitle": "subtitles.backrooms.pools.showers",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_showers",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.pumps": {
+  "subtitle": "subtitles.backrooms.pools.pumps",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_pumps",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.steam": {
+  "subtitle": "subtitles.backrooms.pools.steam",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_steam",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.pump_heart": {
+  "subtitle": "subtitles.backrooms.pools.pump_heart",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_pump_heart",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.cistern": {
+  "subtitle": "subtitles.backrooms.pools.cistern",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_cistern",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.overflow": {
+  "subtitle": "subtitles.backrooms.pools.overflow",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_overflow",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.mirror": {
+  "subtitle": "subtitles.backrooms.pools.mirror",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_mirror",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.tubes": {
+  "subtitle": "subtitles.backrooms.pools.tubes",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_tubes",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.quiet": {
+  "subtitle": "subtitles.backrooms.pools.quiet",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_quiet",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.chapel": {
+  "subtitle": "subtitles.backrooms.pools.chapel",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_chapel",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.gallery": {
+  "subtitle": "subtitles.backrooms.pools.gallery",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_gallery",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.dry": {
+  "subtitle": "subtitles.backrooms.pools.dry",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_dry",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.nursery": {
+  "subtitle": "subtitles.backrooms.pools.nursery",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_nursery",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.hush": {
+  "subtitle": "subtitles.backrooms.pools.hush",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_hush",
+    "stream": true
+   }
+  ]
+ },
+ "ambient.backrooms.pools.far_pump": {
+  "subtitle": "subtitles.backrooms.pools.far_pump",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_far_pump",
+    "stream": false
+   }
+  ]
+ },
+ "ambient.backrooms.pools.far_water": {
+  "subtitle": "subtitles.backrooms.pools.far_water",
+  "sounds": [
+   {
+    "name": "backrooms:ambience/pools_far_water",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.po.clock": {
+  "subtitle": "subtitles.backrooms.po.clock",
+  "sounds": [
+   {
+    "name": "backrooms:block/po_clock",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.po.radio_static": {
+  "subtitle": "subtitles.backrooms.po.radio_static",
+  "sounds": [
+   {
+    "name": "backrooms:block/po_radio_static",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.po.radio_music": {
+  "subtitle": "subtitles.backrooms.po.radio_music",
+  "sounds": [
+   {
+    "name": "backrooms:block/po_radio_music",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.po.phone_tone": {
+  "subtitle": "subtitles.backrooms.po.phone_tone",
+  "sounds": [
+   {
+    "name": "backrooms:block/po_phone_tone",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.po.phone_voice": {
+  "subtitle": "subtitles.backrooms.po.phone_voice",
+  "sounds": [
+   {
+    "name": "backrooms:block/po_phone_voice",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.po.tap": {
+  "subtitle": "subtitles.backrooms.po.tap",
+  "sounds": [
+   {
+    "name": "backrooms:block/po_tap",
+    "stream": false
+   }
+  ]
+ },
+ "block.backrooms.po.rope": {
+  "subtitle": "subtitles.backrooms.po.rope",
+  "sounds": [
+   {
+    "name": "backrooms:block/po_rope",
+    "stream": false
+   }
+  ]
+ },
+ "ambient.backrooms.still_life.rustle": {
+  "subtitle": "subtitles.backrooms.still_life.rustle",
+  "sounds": [
+   {
+    "name": "backrooms:still_life/rustle1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:still_life/rustle2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:still_life/rustle3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:still_life/rustle4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:still_life/rustle5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "ambient.backrooms.still_life.step": {
+  "subtitle": "subtitles.backrooms.still_life.step",
+  "sounds": [
+   {
+    "name": "backrooms:still_life/step1",
+    "attenuation_distance": 18
+   },
+   {
+    "name": "backrooms:still_life/step2",
+    "attenuation_distance": 18
+   },
+   {
+    "name": "backrooms:still_life/step3",
+    "attenuation_distance": 18
+   },
+   {
+    "name": "backrooms:still_life/step4",
+    "attenuation_distance": 18
+   },
+   {
+    "name": "backrooms:still_life/step5",
+    "attenuation_distance": 18
+   }
+  ]
+ },
+ "ambient.backrooms.still_life.heavy_step": {
+  "subtitle": "subtitles.backrooms.still_life.heavy_step",
+  "sounds": [
+   {
+    "name": "backrooms:still_life/heavy_step1",
+    "attenuation_distance": 22
+   },
+   {
+    "name": "backrooms:still_life/heavy_step2",
+    "attenuation_distance": 22
+   },
+   {
+    "name": "backrooms:still_life/heavy_step3",
+    "attenuation_distance": 22
+   },
+   {
+    "name": "backrooms:still_life/heavy_step4",
+    "attenuation_distance": 22
+   },
+   {
+    "name": "backrooms:still_life/heavy_step5",
+    "attenuation_distance": 22
+   }
+  ]
+ },
+ "ambient.backrooms.still_life.zip": {
+  "subtitle": "subtitles.backrooms.still_life.zip",
+  "sounds": [
+   {
+    "name": "backrooms:still_life/zip1",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "backrooms:still_life/zip2",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "backrooms:still_life/zip3",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "backrooms:still_life/zip4",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "backrooms:still_life/zip5",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "ambient.backrooms.still_life.buckle": {
+  "subtitle": "subtitles.backrooms.still_life.buckle",
+  "sounds": [
+   {
+    "name": "backrooms:still_life/buckle1",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "backrooms:still_life/buckle2",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "backrooms:still_life/buckle3",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "backrooms:still_life/buckle4",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "backrooms:still_life/buckle5",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "ambient.backrooms.still_life.creak": {
+  "subtitle": "subtitles.backrooms.still_life.creak",
+  "sounds": [
+   {
+    "name": "backrooms:still_life/creak1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:still_life/creak2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:still_life/creak3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:still_life/creak4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "backrooms:still_life/creak5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "ambient.backrooms.still_life.thud": {
+  "subtitle": "subtitles.backrooms.still_life.thud",
+  "sounds": [
+   {
+    "name": "backrooms:still_life/thud1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:still_life/thud2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:still_life/thud3",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:still_life/thud4",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "backrooms:still_life/thud5",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "ambient.backrooms.still_life.rush": {
+  "subtitle": "subtitles.backrooms.still_life.rush",
+  "sounds": [
+   {
+    "name": "backrooms:still_life/rush1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "backrooms:still_life/rush2",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "backrooms:still_life/rush3",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "backrooms:still_life/rush4",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "backrooms:still_life/rush5",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "ambient.backrooms.still_life.clothes": {
+  "subtitle": "subtitles.backrooms.still_life.clothes",
+  "sounds": [
+   {
+    "name": "backrooms:still_life/clothes1",
+    "attenuation_distance": 18
+   },
+   {
+    "name": "backrooms:still_life/clothes2",
+    "attenuation_distance": 18
+   },
+   {
+    "name": "backrooms:still_life/clothes3",
+    "attenuation_distance": 18
+   },
+   {
+    "name": "backrooms:still_life/clothes4",
+    "attenuation_distance": 18
+   },
+   {
+    "name": "backrooms:still_life/clothes5",
+    "attenuation_distance": 18
+   }
+  ]
+ },
+ "ambient.backrooms.studio.cold": {
+  "sounds": [
+   {
+    "name": "backrooms:studio/cold_loop",
+    "stream": true
+   }
+  ]
+ },
+ "music.backrooms.studio.air_conditioning": {
+  "subtitle": "subtitles.backrooms.studio.air_conditioning",
+  "sounds": [
+   {
+    "name": "backrooms:music/studio_air_conditioning",
+    "stream": true
+   }
+  ]
  }
 }

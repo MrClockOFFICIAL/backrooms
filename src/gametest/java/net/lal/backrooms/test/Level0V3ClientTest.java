@@ -91,8 +91,8 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 snap(ctx, sp, "v3_zone_" + e.getKey());
             }
             // the new unusual kinds, forced so they turn up: a section each, photographed from inside
-            String[] unusualNames = {"pit_grid", "long_hall", "thresholds", "dead_lights", "break_room", "lone_chair", "living_corner", "low_rooms", "exhibit_corridor", "leaning_pillars", "chamfered_passages", "overhang", "showroom"};
-            for (int kind0 = 6; kind0 <= 18; kind0++) {
+            String[] unusualNames = {"pit_grid", "long_hall", "thresholds", "dead_lights", "break_room", "lone_chair", "living_corner", "low_rooms", "exhibit_corridor", "leaning_pillars", "chamfered_passages", "overhang", "showroom", "deep_frames", "auditorium", "attic", "mannequins", "store", "window_wall"};
+            for (int kind0 = 6; kind0 <= 24; kind0++) {
                 final int kind = kind0;
                 String vname = unusualNames[kind - 6];
                 net.lal.backrooms.level0.L0Modules.forceUnusual = kind;
@@ -107,10 +107,13 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 int zi = got.zoneVariants.indexOf(vname);
                 int[] zz = got.zones.get(zi);
                 final Layout g = got;
-                BlockPos stand = server.computeOnServer(s -> standNear(s.overworld(), g.origin, zz));
-                Vec3 mid = new Vec3(got.origin.getX() + (zz[0] + zz[2]) / 2.0, got.origin.getY() + 1.5, got.origin.getZ() + (zz[1] + zz[3]) / 2.0);
                 System.out.println("[level0v3] " + vname + " zone " + (zz[2] - zz[0] + 1) + " x " + (zz[3] - zz[1] + 1));
+                if (vname.equals("auditorium")) zz = new int[]{zz[0], zz[1], Math.min(zz[2], zz[0] + 46), Math.min(zz[3], zz[1] + 38), zz[4]};      // (the room itself is at the zone's near corner)
+                final int[] zr = zz;
+                BlockPos stand = server.computeOnServer(s -> standNear(s.overworld(), g.origin, zr));
+                Vec3 mid = new Vec3(got.origin.getX() + (zz[0] + zz[2]) / 2.0, got.origin.getY() + 1.5, got.origin.getZ() + (zz[1] + zz[3]) / 2.0);
                 if (stand != null) { look(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, mid); snap(ctx, sp, "v3_" + vname); }
+                if (kind >= 19) checkNewArea(server, g, zz, vname);
                 if (stand != null && vname.equals("chamfered_passages")) {         // and close up, along the passage toward a chamfered frame
                     for (int[] a : got.arches) if (a[3] == net.lal.backrooms.ArchBlock.Shape.CHAMFER.ordinal()) {
                         boolean alongX = a[4] == net.minecraft.core.Direction.SOUTH.ordinal() || a[4] == net.minecraft.core.Direction.NORTH.ordinal();
@@ -166,6 +169,12 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                             }
                         net.minecraft.core.Direction d = net.minecraft.core.Direction.values()[h[2]];
                         BlockPos f = new BlockPos(g.origin.getX() + h[0] - d.getStepX(), g.origin.getY() + BackroomsGenerator.CRAWL_Y, g.origin.getZ() + h[1] - d.getStepZ());
+                        int fx = h[0] - d.getStepX(), fz = h[1] - d.getStepZ();         // the side you step off to is walled from its ceiling up to the tunnel's floor
+                        for (int y = g.origin.getY() + g.fy(fx, fz) + g.ceil[fx][fz] + 1; y < g.origin.getY() + BackroomsGenerator.CRAWL_Y; y++)
+                            if (lv.getBlockState(new BlockPos(g.origin.getX() + fx, y, g.origin.getZ() + fz)).isAir()) {
+                                System.out.println("[level0v3] ladder shaft open on its front side at y " + y);
+                                return false;
+                            }
                         return lv.getBlockState(f).isSolid() && lv.getBlockState(f.above()).isAir() && lv.getBlockState(f.above(2)).isAir();
                     });
                     if (!ok) throw new AssertionError("crawlspace ladder at " + h[0] + "," + h[1] + " is broken");
@@ -286,6 +295,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
         int[] ceilCount = new int[16];
         net.lal.backrooms.level0.L0Modules.finStats = new long[6][3];
         Map<String, Integer> variantCount = new java.util.TreeMap<>();
+        net.lal.backrooms.level0.L0Config.get().splitSections = 0.25;           // (in play only about 1 section in 50 has split levels: measure them on more)
         for (long seed = 1; seed <= 6; seed++)
             for (int tx = 0; tx < 4; tx++) {
                 Layout L = new Layout();
@@ -492,6 +502,42 @@ public class Level0V3ClientTest implements FabricClientGameTest {
     }
 
     /** A spot to stand in a zone, as far back from its middle as possible with a clear view of it, so the photo takes in the room. */
+    /** What each of the 20 Dec areas must contain, counted in the built blocks of its zone. */
+    private static void checkNewArea(TestServerContext server, Layout g, int[] zz, String vname) {
+        java.util.Map<String, Integer> n = server.computeOnServer(s -> {
+            var lv = s.overworld();
+            java.util.Map<String, Integer> m = new java.util.HashMap<>();
+            java.util.Set<Integer> heights = new java.util.HashSet<>();
+            for (int x = zz[0]; x <= zz[2]; x++) for (int q = zz[1]; q <= zz[3]; q++) {
+                if (g.airTop[x][q] > 0) heights.add(g.airTop[x][q]);
+                for (int y = 0; y <= 9; y++) {
+                    var b = lv.getBlockState(g.origin.offset(x, g.fy(x, q) + y, q)).getBlock();
+                    String key = b == net.lal.backrooms.level0.HomeBlocks.BENTWOOD_CHAIR ? "chair" : b == net.lal.backrooms.level0.HomeBlocks.MANNEQUIN || b == net.lal.backrooms.level0.HomeBlocks.MANNEQUIN_SEATED
+                            || b == net.lal.backrooms.level0.HomeBlocks.MANNEQUIN_LYING ? "mannequin" : b == net.lal.backrooms.level0.HomeBlocks.CHANDELIER ? "chandelier"
+                            : b == net.lal.backrooms.level0.HomeBlocks.MONITOR_RACK ? "rack" : b == net.lal.backrooms.level0.HomeBlocks.METAL_LADDER ? "ladder"
+                            : b == net.lal.backrooms.BackroomsMod.LEVEL0_CEILING_TIN ? "tin" : b == net.lal.backrooms.BackroomsMod.LEVEL0_SKYLIGHT ? "skylight"
+                            : b == net.lal.backrooms.BackroomsMod.WALLPAPER_GREEN || b == net.lal.backrooms.BackroomsMod.BASEBOARDS.get(14) || b == net.lal.backrooms.BackroomsMod.CROWNS.get(14) ? "green"
+                            : b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_STORE || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_STORE_SLAB ? "storecarpet"
+                            : b == net.lal.backrooms.level0.HomeBlocks.FLOOR_DECAL ? "decal" : b == net.lal.backrooms.level0.HomeBlocks.FOLDING_CHAIR ? "folding" : null;
+                    if (key != null) m.merge(key, 1, Integer::sum);
+                }
+            }
+            m.put("heights", heights.size());
+            return m;
+        });
+        System.out.println("[level0v3] " + vname + " contents: " + n);
+        switch (vname) {
+            case "auditorium" -> check(n.getOrDefault("chair", 0) >= 20, "the auditorium has only " + n.getOrDefault("chair", 0) + " chairs");
+            case "mannequins" -> check(n.getOrDefault("mannequin", 0) >= 4, "the mannequin room has only " + n.getOrDefault("mannequin", 0) + " mannequins");
+            case "attic" -> { check(n.getOrDefault("heights", 0) >= 3, "the attic's ceiling doesn't slope (" + n.getOrDefault("heights", 0) + " heights)"); check(n.getOrDefault("chandelier", 0) >= 1, "the attic has no chandelier");
+                check(n.getOrDefault("tin", 0) >= 50, "the attic has no pressed-tin ceiling (" + n.getOrDefault("tin", 0) + ")"); check(n.getOrDefault("skylight", 0) >= 2, "the attic has no skylights");
+                check(n.getOrDefault("green", 0) >= 4, "the attic's columns aren't green"); }
+            case "window_wall" -> { check(n.getOrDefault("rack", 0) >= 1, "no monitor rack in the window wall's security room"); check(n.getOrDefault("ladder", 0) >= 3, "no ladder up the window wall"); check(n.getOrDefault("folding", 0) >= 1, "no lone folding chair"); }
+            case "store" -> { check(n.getOrDefault("decal", 0) >= 1, "no floor decal in the store"); check(n.getOrDefault("storecarpet", 0) >= 100, "the store's carpet isn't the store carpet (" + n.getOrDefault("storecarpet", 0) + ")"); }
+            default -> { }
+        }
+    }
+
     private static BlockPos standNear(ServerLevel lv, BlockPos o, int[] z) {
         Vec3 mid = new Vec3(o.getX() + (z[0] + z[2]) / 2.0, o.getY() + 2.5, o.getZ() + (z[1] + z[3]) / 2.0);
         return clearView(lv, o.getX() + z[0] + 1, o.getZ() + z[1] + 1, o.getX() + z[2] - 1, o.getZ() + z[3] - 1, o.getY() + 1, mid, 40);

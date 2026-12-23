@@ -46,7 +46,7 @@ public final class MomoSpawner {
             boolean rollCheck = (now + (player.getUUID().hashCode() & 0x7fff)) % interval == 0;
             if (!comebackCheck && !rollCheck) continue;
             boolean mill = net.lal.backrooms.fisher_mill.FisherMills.inMill(level, player);
-            if (player.isSpectator() || !player.isAlive() || !(mill || inBackrooms(level, player))) continue;
+            if (player.isSpectator() || !player.isAlive() || !(mill || inLayers(level, player) || inBackrooms(level, player))) continue;
             EncounterTracker tracker = EncounterTracker.get(level);
 
             if (comebackCheck) {
@@ -85,21 +85,34 @@ public final class MomoSpawner {
 
     private static void roll(ServerLevel level, ServerPlayer player, EncounterTracker tracker, long now, RandomSource r, boolean mill) {
         MomoConfig cfg = MomoConfig.get();
+        boolean layers = inLayers(level, player);
         int connected = connectedSections(level, player);
-        if (!mill && connected < cfg.minConnectedSections) return;
+        if (!mill && !layers && connected < cfg.minConnectedSections) return;
         // prefers large, interconnected backrooms: up to 1.5x as likely deep inside a big area
-        double chance = mill ? cfg.spawnChance * FISHER_MILL_CHANCE : cfg.spawnChance * Math.min(1.5, 0.6 + 0.15 * connected) * LEVEL0_CHANCE;
+        double chance = layers ? cfg.spawnChance * LAYER_CHANCE : mill ? cfg.spawnChance * FISHER_MILL_CHANCE : cfg.spawnChance * Math.min(1.5, 0.6 + 0.15 * connected) * LEVEL0_CHANCE;
         chance *= net.lal.backrooms.momo.mind.Director.attention(level, player);     // groups mostly left alone; the one she's fixed on, more
         if (r.nextDouble() >= chance) return;
         EncounterTracker.Record rec = tracker.get(player.getUUID());
         if (tracker.hasComeback(player.getUUID())) return;
         if (r.nextDouble() < cfg.apparitionChance) {
-            if (now - rec.lastApparition() >= (mill ? cfg.apparitionCooldownTicks : cfg.apparitionCooldownTicks * LEVEL0_COOLDOWN)) spawnApparition(level, player);
+            if (now - rec.lastApparition() >= (mill ? cfg.apparitionCooldownTicks : layers ? (long) (cfg.apparitionCooldownTicks * LAYER_COOLDOWN) : cfg.apparitionCooldownTicks * LEVEL0_COOLDOWN)) spawnApparition(level, player);
             return;
         }
-        long cooldown = mill ? (long) (cfg.encounterCooldownTicks * FISHER_MILL_COOLDOWN) : (long) (cfg.encounterCooldownTicks * LEVEL0_COOLDOWN);
+        long cooldown = mill ? (long) (cfg.encounterCooldownTicks * FISHER_MILL_COOLDOWN) : layers ? (long) (cfg.encounterCooldownTicks * LAYER_COOLDOWN) : (long) (cfg.encounterCooldownTicks * LEVEL0_COOLDOWN);
         if (now - rec.lastEncounter() < cooldown || !hasRoomFor(level, player)) return;
-        spawnMomo(level, player, EncounterProgression.openingState(rec, r), true);
+        MomoState open = EncounterProgression.openingState(rec, r);
+        if (open == MomoState.HUNTING && !net.lal.backrooms.momo.mind.Bonds.tempered(true, true, player, r)) open = MomoState.STALKING;    // someone she likes is followed instead, mostly
+        spawnMomo(level, player, open, true);
+    }
+
+    /** Momo's rates in the Basement and Water Damage, under Level 0 (20 Dec, author: "increase momos spawn rate"; amount [DEFAULT]: as in the Fisher Mill, about 6 times Level 0's chance and its encounters 5 times sooner). */
+    public static final double LAYER_CHANCE = 1.6, LAYER_COOLDOWN = 0.75;
+
+    /** In the Level 0 dimension, down in the Basement or Water Damage (their floors are not Level 0 sections, so {@link #inBackrooms} does not know them). */
+    public static boolean inLayers(ServerLevel level, ServerPlayer player) {
+        if (!net.lal.backrooms.Strata.isLevel0Dim(level)) return false;
+        int b = net.lal.backrooms.Strata.at(player.getBlockY());
+        return b == net.lal.backrooms.Strata.BASEMENT || b == net.lal.backrooms.Strata.WATER;
     }
 
     /** Standing on the floor of a generated section. */

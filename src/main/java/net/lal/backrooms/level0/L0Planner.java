@@ -63,7 +63,11 @@ public final class L0Planner {
     public static final class Ctx {
         public final Layout L;
         public final int k;
+        /** This floor's own finish weights (upper floors), worked out the first time a zone asks. */
+        public double[] floorMood;
         public final Random r;
+        /** Whether this section is one of the rare ones with split levels (about 1 in 50) [ANSWER 19 Dec]. */
+        public boolean splitSection;
         public final L0Tower tower;
         /** Which zone owns a column (-1 nobody: a stair or a tall space). */
         public final int[][] owner = new int[SIZE][SIZE];
@@ -149,6 +153,7 @@ public final class L0Planner {
         split(c, 0, 0, SIZE - 1, SIZE - 1, cfg, 0);
         // 2. their kinds: weighted, held back next to the same kind
         double[] target = {cfg.office, cfg.open, cfg.corridors, 0, cfg.unusual, cfg.furnished}, done = new double[6];
+        if (k > 0) { target[4] *= 0.5; target[5] *= 0.5; }                           // [ANSWER 19 Dec] the upper floors are emptier: fewer oddities and furnished rooms
         double tsum = cfg.office + cfg.open + cfg.corridors + cfg.unusual + cfg.furnished, dsum = 0;
         for (Zone z : c.zones) {
             double[] w = target.clone();
@@ -164,6 +169,7 @@ public final class L0Planner {
             dsum += (double) z.w() * z.d();
             for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.owner[x][q] = z.id;
         }
+        c.splitSection = c.r.nextDouble() < cfg.splitSections;
         if (L.v3) for (Zone z : c.zones) {
             z.want = dealCeiling(c, z, cfg);
             z.rise = dealRise(c, z, cfg);
@@ -199,6 +205,10 @@ public final class L0Planner {
         }
         L.extras.removeIf(e -> e[1] >= 1 && e[3] == BackroomsGenerator.K_WALL && L.noFloor[e[0]][e[2]]);
         if (L.v3) heights(c, spawnX, spawnZ);
+        if (k > 0) {                                                               // [ANSWER 19 Dec] darker going up: every floor loses more of its lights
+            double gone = Math.min(0.7, 0.18 * k + 0.1 * c.r.nextDouble());
+            for (int x = 0; x < SIZE; x++) for (int z = 0; z < SIZE; z++) if (L.light[x][z] != 0 && c.r.nextDouble() < gone) L.light[x][z] = 0;
+        }
         for (Zone z : c.zones) {
             L.zones.add(new int[]{z.x0, z.z0, z.x1, z.z1, z.kind.ordinal()});
             L.zoneVariants.add(z.variant);
@@ -208,9 +218,10 @@ public final class L0Planner {
     /** the Level 0 update: how far above or below the main floor a zone's floor sits: most zones none, some raised 1-2 or sunken 1-3. */
     static int dealRise(Ctx c, Zone z, L0Config cfg) {
         if (z.kind == Kind.UNUSUAL || z.kind == Kind.FURNISHED || z.want == 0) return 0;     // (the oddities and the furnished rooms keep the main floor for now)
-        if (c.r.nextDouble() >= cfg.splitShare) return 0;
-        int i = pick(c.r, new double[]{cfg.raise1, cfg.raise2, cfg.sunk1, cfg.sunk2, cfg.sunk3});
-        int rise = new int[]{1, 2, -1, -2, -3}[i];
+        if (c.k > 0 && z.kind == Kind.OPEN && z.want - 2 >= 3 && c.r.nextInt(6) == 0) return 1 + c.r.nextInt(2);   // [ANSWER 19 Dec] a large open room upstairs: a long ramp up to a raised gallery
+        if (!c.splitSection || c.r.nextDouble() >= cfg.splitShare) return 0;
+        int i = pick(c.r, new double[]{cfg.raise1, cfg.raise2, cfg.sunk1, cfg.sunk2});
+        int rise = new int[]{1, 2, -1, -2}[i];
         return rise > 0 && z.want - rise < 3 ? 0 : rise;       // a raised zone keeps at least 3 blocks of headroom (floor to ceiling)
     }
 
@@ -250,21 +261,26 @@ public final class L0Planner {
         }
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++)
-                if (L.airTop[x][z] > 0 && dist[x][z] != Integer.MAX_VALUE && L.rise[x][z] < -dist[x][z]) setRise(c, x, z, -dist[x][z]);
-        // 2. then the lower envelope: no column more than a half step above its neighbour (the higher one comes down: that's where a ramp forms)
-        for (int x = 0; x < SIZE; x++) for (int z = 0; z < SIZE; z++) if (L.airTop[x][z] > 0) q.add(new int[]{x, z});
+                if (L.airTop[x][z] > 0 && dist[x][z] != Integer.MAX_VALUE && L.rise[x][z] < -(dist[x][z] / 2)) setRise(c, x, z, -(dist[x][z] / 2));
+        // 2. then the lower envelope: no column more than a quarter step per column above its neighbour, so a change of level is a long gentle
+        // ramp (a half-block step every two columns) [ANSWER 19 Dec: gradual]
+        int[][] F = new int[SIZE][SIZE];
+        for (int x = 0; x < SIZE; x++) for (int z = 0; z < SIZE; z++) { F[x][z] = 2 * L.rise[x][z]; if (L.airTop[x][z] > 0) q.add(new int[]{x, z}); }
         while (!q.isEmpty()) {
             int[] a = q.poll();
-            int ha = L.rise[a[0]][a[1]];
+            int fa = F[a[0]][a[1]];
             for (int[] d : DIRS) {
                 int bx = a[0] + d[0], bz = a[1] + d[1];
                 if (bx < 0 || bz < 0 || bx >= SIZE || bz >= SIZE || L.airTop[bx][bz] == 0) continue;
-                if (L.rise[bx][bz] > ha + 1) {
-                    setRise(c, bx, bz, ha + 1);
+                if (F[bx][bz] > fa + 1) {
+                    F[bx][bz] = fa + 1;
                     q.add(new int[]{bx, bz});
                 }
             }
         }
+        for (int x = 0; x < SIZE; x++)
+            for (int z = 0; z < SIZE; z++)
+                if (L.airTop[x][z] > 0 && Math.floorDiv(F[x][z], 2) < L.rise[x][z]) setRise(c, x, z, Math.floorDiv(F[x][z], 2));
         // the walls: stand on the lowest floor beside them and rise to the highest ceiling beside them
         for (int x = 0; x < SIZE; x++)
             for (int z = 0; z < SIZE; z++) {

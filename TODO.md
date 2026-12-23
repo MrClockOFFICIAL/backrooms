@@ -4,6 +4,18 @@ Companion to `HANDOFF.md` (the full context: §10 partial, §11 planned, §12 li
 every significant task. **Items marked ❓ need a decision from the author first; do not choose for them.** The Collective items
 carry spoilers (🔒).
 
+## Floors, stairs and creature contact (19 Dec, local, uncommitted): what is left
+
+- [ ] The Studio's new rooms, posters and song (23 Dec): nothing heard by ear; not tried with two players or on a dedicated server; the horde's speed (5.2 blocks a second) and damage (5) are guesses to play against.
+- [ ] `StudioThingsClientTest` failed once in four runs on 23 Dec ("still in the ring": the figure in the tape room was still there 2 seconds after being looked at), with another test running beside it. Find out if it is only the test.
+- [ ] Endless upper floors (built 22 Dec, `Level0UpperClientTest` passes): hand-play a long walk upstairs; a Backrooms Generator used upstairs still builds the main floor, not the one you're on.
+- [ ] Atriums (built 19 Dec, `AtriumClientTest` passes): look at a photo; the pool is a dead end (ladder back up only, no door into the lower floor); only one per section tested; the void is dark apart from wall lights.
+- [ ] ❓ Landings every 2 blocks were chosen; I built every 4 (a landing every 2 would make the stairwell 30 columns long) **[DEFAULT]**.
+- [ ] ❓ The author said the Basement (both versions), Water Damage, the Studio, the Red Street and the Hollow Suburb are "inside the same dimension" as Level 0 and then answered "keep them in Level 0, fix something else" without saying what.
+- [ ] Look at photos of the new stairwell landings and an upper floor in a real world (the generator test's own photos show a death screen); measure how long a section with several floors takes to build.
+- [ ] Moods per floor are finishes, lights and odd rooms only; no per-floor sounds or fog.
+- [ ] Docs: README (floors, arrival, split levels) not yet updated.
+
 ## 0. Open from the 8 Dec bundle
 
 ## The Bacteria rework (14 Dec, local): what is left
@@ -25,7 +37,7 @@ carry spoilers (🔒).
 - [ ] Nirvana (built 12 Dec, local): hemp comes only from Baylin (author's answer 12 Dec); unbuilt parts still open: Reefer mob, music disc, painting, banner patterns, brewing recipes; Baylin's prices are [DEFAULT]; listen to the 6 new sounds; THC is not set off by neighbouring fire (this version has no fire hook), only flint and steel, fire charge and redstone; check the deerstalker's worn texture in a real client; every number (hits, charge, durations) is a [DEFAULT].
 
 - [ ] Baylin: (voice lines added 12 Dec; add more if the author sends them; ask the suburb spawn rate (1 in 1000 per 10 s is my default), stock (4 a day), and whether he is secret.
-- [ ] ❓ Pick the the Level 0 update name (README row says "The Level 0 Update" as a [DEFAULT]; the author asked for three suggestions first: "Under the Hum", "Where the Carpet Ends", "The Long Way Down").
+- [x] Beta 1.2 named "The update that probably comes before the fisher mill update" [ANSWER 22 Dec].
 - [ ] Sound: all of it is synthesised and wired but NEVER HEARD (`tools/make_beta12_sounds.py`; the sandbox cannot play audio); listen and judge. (Tapes through the desk and the waterlogged intercom are now built, also unheard.)
 - [ ] Studio: speakers turning to face you, `/backrooms locate studio|exit` (and the pit), "bottomless" on any lowest-floor pitfall. (Done 12 Dec: stage-door stair and hatch, wall niches, wrecked mirror copy, feedback squeal.)
 - [ ] Unheard: the new Lodger/Wallflower move sounds, the audio test. LodgerClientTest's "no Lodger could be placed on the ceiling" can still appear in some generated worlds.
@@ -123,3 +135,57 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 - Release size: the the Level 0 update zip is 103,638,833 bytes (98.8 MiB), only ~1.2 MiB under GitHub's 100 MiB limit. `tools/shrink_textures.py` palette-reduces the 95 large PNGs (run it after the `make_*.py` generators and before `gradlew build`); it saved 14 MB. Next release needs more savings (smaller wallpaper textures, or drop old tape audio).
 
 - Smoking Mod: Jam music disc and Peace banner pattern still open (the Reefer is cancelled; bongs wait for weed). Basement passages are short (thin walls); consider thickening wall masses if longer ones are wanted.
+
+
+## New Level 0 areas (20 Dec, local, uncommitted): what is left
+- [x] Attic: pressed-tin ceiling, skylights and green columns done 20 Dec (the skylight is a lit texture, not real sky).
+- [ ] A photo of the attic that shows the slope from the side.
+- [x] Store: purple-grey carpet done 20 Dec.
+- [ ] Store: the clothing racks are plain steel shelving.
+- [ ] Walk-test the new rooms by hand; measure build time of the large auditorium and mannequin zones.
+- [ ] Decide whether the new areas belong in the README (they are not mentioned yet).
+- [ ] Merge the Studio, Basement and Water Damage into the Level 0 dimension (answers recorded 20 Dec, not started).
+
+## Same-dimension merge (20 Dec): what is left
+- [ ] Look at photos of a stairwell (foot, middle, head), the deep-pit landing and the Basement/Water arrival.
+- [ ] Per-band fog (the bands share Level 0's fog now).
+- [ ] Check that old worlds with builds above -64 load after the `min_y` change.
+- [ ] Rerun the whole suite.
+
+## Deep Poolrooms redesign (20 Dec)
+- [x] Stage 2 groundwork
+- [x] Stage 3 shapes and look, first pass (see HANDOFF 21 Dec); waiting for author review
+- [ ] Stage 3 leftovers: full rings, bell arch, round spiral stair, ring ceilings, caustic on/off setting, hidden glow block for the generator
+- [x] Stage 4 family 1: classic pool halls (first pass; arched waterline openings, raised walkways, sunlight patches still to do)
+- [x] Stage 4 family 2: round-pillar floods (first pass; true curved river edges, steel ladder, sunlight patches still to do)
+- [x] Stage 4 family 3: ring tunnels (rough: stepped circle; true ring pieces still to do)
+- [x] Stage 4 done (families 7-11 and the floor-plan lore areas, first passes; see HANDOFF). Left over from it: [ ] curving light corridors and the grey variant, [ ] water curtain and the red stain (dark deep), [ ] fittings and moving parts of the lore areas (stage 6), [ ] plant rooms, service tunnels, undercrofts, deep basins, glass floor, mezzanines (stage 5), [ ] side-by-side photo comparisons for every family. (old line follows) Stage 4 families 7-11 (family 5, terraces: first pass with alcove arcade, no slab fascias or spiral stair; thin panels still to use in vault ribs and window frames; family 6, mint rooms: first pass, fog tint not judged) and the lore areas (family 4, vaults: first pass done, needs light and a look)
+- [x] Stage 5: floors under and over the deck, ways between, manhole, glass floor, stain (first pass; see HANDOFF 22 Dec)
+- [ ] Stage 5 leftovers: grates over the undercroft, a test that old cells are never written into (the main-floor `dark` area is gone, 22 Dec)
+- [x] Thin slabs on terrace steps and vault ribs (22 Dec, `PoolThinClientTest`). [ ] Still wanted: thin window and partition frames [ANSWER 21 Dec].
+- [ ] Next: stage 6, fittings and items [ANSWER 22 Dec]; ask the design questions first.
+- [ ] Stages 6-8 (fittings, sound, README/screenshots)
+
+## Beta 1.2, still to come (all four 22 Dec prompts go in 1.2)
+- [x] Momo: relationships, gifts, mentions, calls, silences, buzzing, typing, broken messages (22 Dec, uncommitted)
+- [x] Studio redesign, steps 2 to 10 (22 Dec, uncommitted)
+- [ ] Studio, not tested: a dedicated server, a second player (tapes sent to them, the figures with two people in a room), any sound by ear
+- [x] Studio: the author's first tape is in the local run folder only, and found and played by the game (22 Dec)
+- [ ] ❓ Older models use `"shade": false` (263) and per-face `light_emission` (11), which Minecraft 26.4 ignores: lamps, skylights and rifts are duller than meant. Convert to `shade_direction_override` / element `light_emission`? (Changes how approved areas look.)
+- [x] Poolrooms maze, enclosed spaces, 20 one-of-a-kind areas, objects and sound (22 Dec, uncommitted) [ANSWER 22 Dec]
+- [ ] Poolrooms maze, not tested: any sound by ear, a player on a dedicated server (it starts without errors), two players
+- [ ] ❓ The 1.2 jar is 121 MiB and GitHub's limit is 100 MiB: make it smaller (music, block textures), or publish it as a GitHub release file instead of in `dist/`?
+- [ ] Momo, not tested: a dedicated server, two players at once (jealousy, other people's phones), Simple Voice Chat; nothing heard by ear
+- [ ] Momo, blocked by the phone mod: calling her back, audio under a voicemail, photos in a flood, replies from the easter egg numbers, blocking her
+
+## Momo's phone (Mobile Networks), brief in the author's uploads
+- [x] Investigate the jar; plan shown; pictures converted (avatar, close-up, tongue)
+- [ ] Doorway selfie (author to send)
+- [x] Groundwork: optional loading, hidden contact, first text, no-service delivery, RDD flag, tests with and without the phone mod
+- [x] Line bank, replies, first-text triggers, hurt/death/late night texts, chat quotes + privacy, friend texts, `/momo text` and `/momo phone`
+- [ ] Blocked on the author (phone mod limits): photos in chat, texting numbers (her number, 2813308004, 6789998212), voice messages, block/delete (typing indicator and calls built 22 Dec)
+- [ ] Line data (all of momo_phone_lines.md), moods, replies, special messages, calls, config, commands, ordering block, README, changelog
+
+- [x] Still Lifes (Beta 1.2): built 22 Dec
+- [ ] Still Lifes: try with two real players and on a dedicated server (impostors, skins sent by the server); listen to the 9 sounds
+- [ ] Office floors: the author will add them later (22 Dec); Still Lifes then use `spawn.office`

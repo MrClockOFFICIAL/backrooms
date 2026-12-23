@@ -54,9 +54,22 @@ public class ClockVisitorsClientTest implements FabricClientGameTest {
                 ClockDimension.enter(P, ow, P.blockPosition());
                 return 0;
             });
-            ctx.waitTicks(5);
-            int followed = server.computeOnServer(s -> ClockDimension.level(s).getEntities(MomoEntities.MOMO, x -> true).size());
-            System.out.println("VISIT follow momoInClock=" + followed);
+            // she must arrive, and still be there three seconds later
+            int followed = 0;
+            StringBuilder seen = new StringBuilder();
+            for (int t = 1; t <= 60; t++) {
+                ctx.waitTick();
+                String now = server.computeOnServer(s -> {
+                    var L = ClockDimension.level(s);
+                    var P = s.getPlayerList().getPlayers().get(0);
+                    StringBuilder sb = new StringBuilder();
+                    for (var e : L.getEntities(MomoEntities.MOMO, x -> true)) sb.append(e.brainState()).append(" at ").append(e.blockPosition().toShortString()).append(" age ").append(e.tickCount).append(" outcome ").append(e.outcome);
+                    return sb + " | player " + P.level().dimension().identifier() + " " + P.blockPosition().toShortString() + " ticking " + L.isPositionEntityTicking(ClockDimension.returnCrack());
+                });
+                followed = now.startsWith(" |") ? 0 : 1;
+                if (t <= 8 || t % 10 == 0) seen.append("\nVISIT follow t").append(t).append(": ").append(now);
+            }
+            System.out.println("VISIT follow" + seen);
             check(followed == 1, "a hunting Momo should follow you through the crack");
             server.computeOnServer(s -> { ClockDimension.level(s).getEntities(MomoEntities.MOMO, x -> true).forEach(e -> e.discard()); return 0; });
             server.computeOnServer(s -> {

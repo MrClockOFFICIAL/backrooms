@@ -1,0 +1,5618 @@
+{
+ "topics": [
+  {
+   "id": "j1",
+   "name": "Kanye West / Ye / Yeezy",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "kanye west"
+    },
+    {
+     "a": "kanye"
+    },
+    {
+     "a": "yeezy"
+    },
+    {
+     "a": "yeezus"
+    },
+    {
+     "a": "ye",
+     "near": [
+      "music",
+      "song",
+      "songs",
+      "rapper",
+      "album",
+      "albums",
+      "listen",
+      "artist",
+      "goat"
+     ]
+    },
+    {
+     "a": "college dropout"
+    },
+    {
+     "a": "kanyewest"
+    },
+    {
+     "a": "kayne"
+    }
+   ]
+  },
+  {
+   "id": "j2",
+   "name": "Snoop Dogg",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "snoop dogg"
+    },
+    {
+     "a": "snoop"
+    },
+    {
+     "a": "snoop dog"
+    },
+    {
+     "a": "snoopdogg"
+    },
+    {
+     "a": "fo shizzle"
+    }
+   ]
+  },
+  {
+   "id": "j3",
+   "name": "xaviersobased",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "xaviersobased"
+    },
+    {
+     "a": "xavier so based"
+    },
+    {
+     "a": "xavier sobased"
+    },
+    {
+     "a": "xaviersobase"
+    }
+   ]
+  },
+  {
+   "id": "j4",
+   "name": "Mike Jones",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "mike jones"
+    }
+   ]
+  },
+  {
+   "id": "j5",
+   "name": "Soulja Boy",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "soulja boy"
+    },
+    {
+     "a": "soulja"
+    },
+    {
+     "a": "souljaboy"
+    },
+    {
+     "a": "tellem"
+    }
+   ]
+  },
+  {
+   "id": "j6",
+   "name": "Travis Scott",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "travis scott"
+    },
+    {
+     "a": "travis scot"
+    },
+    {
+     "a": "sicko mode"
+    },
+    {
+     "a": "astroworld"
+    },
+    {
+     "a": "la flame"
+    },
+    {
+     "a": "travis",
+     "near": [
+      "music",
+      "song",
+      "songs",
+      "rapper",
+      "album",
+      "listen",
+      "concert"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j7",
+   "name": "Drake",
+   "category": "music",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "drake"
+    },
+    {
+     "a": "drizzy"
+    },
+    {
+     "a": "champagne papi"
+    }
+   ]
+  },
+  {
+   "id": "j8",
+   "name": "Playboi Carti",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "playboi carti"
+    },
+    {
+     "a": "playboy carti"
+    },
+    {
+     "a": "carti"
+    },
+    {
+     "a": "whole lotta red"
+    },
+    {
+     "a": "wlr"
+    },
+    {
+     "a": "slatt"
+    }
+   ]
+  },
+  {
+   "id": "j9",
+   "name": "Lil Uzi Vert",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "lil uzi vert"
+    },
+    {
+     "a": "lil uzi"
+    },
+    {
+     "a": "uzi vert"
+    },
+    {
+     "a": "uzi"
+    }
+   ]
+  },
+  {
+   "id": "j10",
+   "name": "Kendrick Lamar",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "kendrick lamar"
+    },
+    {
+     "a": "kendrick"
+    },
+    {
+     "a": "k dot"
+    },
+    {
+     "a": "not like us"
+    }
+   ]
+  },
+  {
+   "id": "j11",
+   "name": "Future",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "future",
+     "near": [
+      "rapper",
+      "music",
+      "song",
+      "songs",
+      "album",
+      "listen",
+      "metro"
+     ]
+    },
+    {
+     "a": "future hendrix"
+    }
+   ]
+  },
+  {
+   "id": "j12",
+   "name": "Young Thug",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "young thug"
+    },
+    {
+     "a": "thugger"
+    },
+    {
+     "a": "youngthug"
+    },
+    {
+     "a": "slime season"
+    }
+   ]
+  },
+  {
+   "id": "j13",
+   "name": "21 Savage",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "21 savage"
+    },
+    {
+     "a": "21savage"
+    },
+    {
+     "a": "twenty one savage"
+    }
+   ]
+  },
+  {
+   "id": "j14",
+   "name": "Tyler, the Creator",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "tyler the creator"
+    },
+    {
+     "a": "tyler"
+    },
+    {
+     "a": "tyler creator"
+    },
+    {
+     "a": "igor",
+     "near": [
+      "album",
+      "song",
+      "music",
+      "tyler"
+     ]
+    },
+    {
+     "a": "golf wang"
+    }
+   ]
+  },
+  {
+   "id": "j15",
+   "name": "Frank Ocean",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "frank ocean"
+    },
+    {
+     "a": "frankocean"
+    },
+    {
+     "a": "blonde",
+     "near": [
+      "album",
+      "frank",
+      "song"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j16",
+   "name": "Juice WRLD",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "juice wrld"
+    },
+    {
+     "a": "juice world"
+    },
+    {
+     "a": "juicewrld"
+    },
+    {
+     "a": "lucid dreams"
+    }
+   ]
+  },
+  {
+   "id": "j17",
+   "name": "XXXTentacion",
+   "category": "music",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "xxxtentacion"
+    },
+    {
+     "a": "xxx tentacion"
+    },
+    {
+     "a": "xxtentacion"
+    },
+    {
+     "a": "tentacion"
+    }
+   ]
+  },
+  {
+   "id": "j18",
+   "name": "Lil Peep",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "lil peep"
+    },
+    {
+     "a": "lilpeep"
+    }
+   ]
+  },
+  {
+   "id": "j19",
+   "name": "Ken Carson",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "ken carson"
+    },
+    {
+     "a": "kencarson"
+    },
+    {
+     "a": "opium",
+     "near": [
+      "music",
+      "label",
+      "carti",
+      "ken",
+      "song"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j20",
+   "name": "Destroy Lonely",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "destroy lonely"
+    },
+    {
+     "a": "destroylonely"
+    }
+   ]
+  },
+  {
+   "id": "j21",
+   "name": "Yeat",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "yeat"
+    },
+    {
+     "a": "tonka",
+     "near": [
+      "yeat",
+      "song"
+     ]
+    },
+    {
+     "a": "yeet yeat"
+    }
+   ]
+  },
+  {
+   "id": "j22",
+   "name": "Lil Baby / Gunna",
+   "category": "music",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "lil baby"
+    },
+    {
+     "a": "gunna"
+    },
+    {
+     "a": "lilbaby"
+    }
+   ]
+  },
+  {
+   "id": "j23",
+   "name": "Lil Wayne",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "lil wayne"
+    },
+    {
+     "a": "lilwayne"
+    },
+    {
+     "a": "weezy"
+    },
+    {
+     "a": "tunechi"
+    }
+   ]
+  },
+  {
+   "id": "j24",
+   "name": "Eminem",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "eminem"
+    },
+    {
+     "a": "slim shady"
+    },
+    {
+     "a": "marshall mathers"
+    },
+    {
+     "a": "eminen"
+    }
+   ]
+  },
+  {
+   "id": "j25",
+   "name": "Tupac / Biggie",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "tupac"
+    },
+    {
+     "a": "2pac"
+    },
+    {
+     "a": "biggie"
+    },
+    {
+     "a": "notorious big"
+    },
+    {
+     "a": "biggie smalls"
+    }
+   ]
+  },
+  {
+   "id": "j26",
+   "name": "50 Cent",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "50 cent"
+    },
+    {
+     "a": "50cent"
+    },
+    {
+     "a": "fifty cent"
+    },
+    {
+     "a": "fiddy"
+    }
+   ]
+  },
+  {
+   "id": "j27",
+   "name": "Metro Boomin",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "metro boomin"
+    },
+    {
+     "a": "metro booming"
+    },
+    {
+     "a": "metroboomin"
+    },
+    {
+     "a": "metro",
+     "near": [
+      "boomin",
+      "music",
+      "producer",
+      "trust"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j28",
+   "name": "Nicki Minaj / Cardi B / Doja Cat / Ice Spice",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "nicki minaj"
+    },
+    {
+     "a": "nicki"
+    },
+    {
+     "a": "cardi b"
+    },
+    {
+     "a": "cardi"
+    },
+    {
+     "a": "doja cat"
+    },
+    {
+     "a": "doja"
+    },
+    {
+     "a": "ice spice"
+    },
+    {
+     "a": "icespice"
+    },
+    {
+     "a": "megan thee stallion"
+    }
+   ]
+  },
+  {
+   "id": "j29",
+   "name": "Taylor Swift",
+   "category": "music",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "taylor swift"
+    },
+    {
+     "a": "taylorswift"
+    },
+    {
+     "a": "swiftie"
+    },
+    {
+     "a": "tswift"
+    },
+    {
+     "a": "taylor",
+     "near": [
+      "music",
+      "song",
+      "songs",
+      "album",
+      "concert",
+      "listen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j30",
+   "name": "Billie Eilish",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "billie eilish"
+    },
+    {
+     "a": "billie"
+    },
+    {
+     "a": "billy eilish"
+    },
+    {
+     "a": "eilish"
+    }
+   ]
+  },
+  {
+   "id": "j31",
+   "name": "Ariana Grande",
+   "category": "music",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "ariana grande"
+    },
+    {
+     "a": "ariana"
+    },
+    {
+     "a": "thank u next"
+    }
+   ]
+  },
+  {
+   "id": "j32",
+   "name": "The Weeknd",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "the weeknd"
+    },
+    {
+     "a": "weeknd"
+    },
+    {
+     "a": "the weekend",
+     "near": [
+      "singer",
+      "music",
+      "song",
+      "songs",
+      "album"
+     ]
+    },
+    {
+     "a": "blinding lights"
+    },
+    {
+     "a": "abel tesfaye"
+    }
+   ]
+  },
+  {
+   "id": "j33",
+   "name": "Michael Jackson",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "michael jackson"
+    },
+    {
+     "a": "micheal jackson"
+    },
+    {
+     "a": "moonwalk"
+    },
+    {
+     "a": "thriller",
+     "near": [
+      "song",
+      "michael",
+      "music",
+      "album",
+      "dance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j34",
+   "name": "Phonk (HATE: she absolutely hates it, more than anything else on the list)",
+   "category": "music",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "phonk"
+    },
+    {
+     "a": "funk phonk"
+    },
+    {
+     "a": "drift phonk"
+    },
+    {
+     "a": "phonks"
+    },
+    {
+     "a": "brazilian phonk"
+    },
+    {
+     "a": "fonk"
+    }
+   ]
+  },
+  {
+   "id": "j35",
+   "name": "Metal",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "metal",
+     "near": [
+      "music",
+      "band",
+      "bands",
+      "song",
+      "songs",
+      "listen",
+      "heavy",
+      "screamo",
+      "like metal"
+     ]
+    },
+    {
+     "a": "heavy metal"
+    },
+    {
+     "a": "metallica"
+    },
+    {
+     "a": "slipknot"
+    },
+    {
+     "a": "screamo"
+    }
+   ]
+  },
+  {
+   "id": "j36",
+   "name": "Pop",
+   "category": "music",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "pop music"
+    },
+    {
+     "a": "pop songs"
+    },
+    {
+     "a": "pop",
+     "near": [
+      "music",
+      "song",
+      "songs",
+      "singer",
+      "listen",
+      "like pop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j37",
+   "name": "Country",
+   "category": "music",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "country music"
+    },
+    {
+     "a": "country songs"
+    },
+    {
+     "a": "country",
+     "near": [
+      "music",
+      "song",
+      "songs",
+      "singer",
+      "like country"
+     ]
+    },
+    {
+     "a": "morgan wallen"
+    }
+   ]
+  },
+  {
+   "id": "j38",
+   "name": "Jazz",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "jazz"
+    }
+   ]
+  },
+  {
+   "id": "j39",
+   "name": "Classical",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "classical music"
+    },
+    {
+     "a": "classical"
+    },
+    {
+     "a": "mozart"
+    },
+    {
+     "a": "beethoven"
+    },
+    {
+     "a": "bach"
+    }
+   ]
+  },
+  {
+   "id": "j40",
+   "name": "K-pop",
+   "category": "music",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "kpop"
+    },
+    {
+     "a": "k pop"
+    },
+    {
+     "a": "bts"
+    },
+    {
+     "a": "blackpink"
+    },
+    {
+     "a": "stray kids"
+    },
+    {
+     "a": "newjeans"
+    }
+   ]
+  },
+  {
+   "id": "j41",
+   "name": "Lo-fi / ambient",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "lofi"
+    },
+    {
+     "a": "lo fi"
+    },
+    {
+     "a": "ambient music"
+    },
+    {
+     "a": "ambient",
+     "near": [
+      "music",
+      "song",
+      "songs",
+      "listen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j42",
+   "name": "Christian Dior Denim Flow / Too Hood / the mod's tapes",
+   "category": "music",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "christian dior denim flow"
+    },
+    {
+     "a": "denim flow"
+    },
+    {
+     "a": "the tapes"
+    },
+    {
+     "a": "your tapes"
+    },
+    {
+     "a": "rare tape"
+    }
+   ]
+  },
+  {
+   "id": "j44",
+   "name": "Gucci Mane and Pooh Shiesty",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "gucci mane"
+    },
+    {
+     "a": "gucci"
+    },
+    {
+     "a": "guwop"
+    },
+    {
+     "a": "pooh shiesty"
+    },
+    {
+     "a": "pooh sheisty"
+    },
+    {
+     "a": "pooh shysty"
+    },
+    {
+     "a": "shiesty"
+    },
+    {
+     "a": "sheisty"
+    },
+    {
+     "a": "big30"
+    },
+    {
+     "a": "big 30"
+    }
+   ]
+  },
+  {
+   "id": "l1",
+   "name": "Minecraft itself",
+   "category": "game",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "minecraft"
+    },
+    {
+     "a": "mine craft"
+    },
+    {
+     "a": "mincraft"
+    },
+    {
+     "a": "minecarft"
+    },
+    {
+     "a": "notch",
+     "near": [
+      "minecraft",
+      "game"
+     ]
+    },
+    {
+     "a": "mojang"
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "name": "Creepers, endermen, zombies and other mobs",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "creeper"
+    },
+    {
+     "a": "creepers"
+    },
+    {
+     "a": "enderman"
+    },
+    {
+     "a": "endermen"
+    },
+    {
+     "a": "zombie"
+    },
+    {
+     "a": "zombies"
+    },
+    {
+     "a": "skeleton"
+    },
+    {
+     "a": "skeletons"
+    },
+    {
+     "a": "villager"
+    },
+    {
+     "a": "villagers"
+    },
+    {
+     "a": "warden",
+     "near": [
+      "minecraft",
+      "mob",
+      "deep dark"
+     ]
+    },
+    {
+     "a": "ghast"
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "name": "The Nether and the End",
+   "category": "game",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "the nether"
+    },
+    {
+     "a": "nether"
+    },
+    {
+     "a": "the end",
+     "near": [
+      "minecraft",
+      "dragon",
+      "portal"
+     ]
+    },
+    {
+     "a": "ender dragon"
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "name": "Steve and Alex",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "steve",
+     "near": [
+      "minecraft",
+      "alex",
+      "skin"
+     ]
+    },
+    {
+     "a": "steve and alex"
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "name": "Roblox",
+   "category": "game",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "roblox"
+    },
+    {
+     "a": "robux"
+    },
+    {
+     "a": "roblos"
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "name": "Fortnite",
+   "category": "game",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "fortnite"
+    },
+    {
+     "a": "fort nite"
+    },
+    {
+     "a": "fornite"
+    },
+    {
+     "a": "victory royale"
+    },
+    {
+     "a": "fortnight",
+     "near": [
+      "game",
+      "play",
+      "playing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "name": "FNAF / Five Nights at Freddy's",
+   "category": "game",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "fnaf"
+    },
+    {
+     "a": "five nights at freddys"
+    },
+    {
+     "a": "five nights"
+    },
+    {
+     "a": "freddy fazbear"
+    },
+    {
+     "a": "fazbear"
+    },
+    {
+     "a": "foxy",
+     "near": [
+      "fnaf",
+      "freddy",
+      "bonnie",
+      "chica"
+     ]
+    },
+    {
+     "a": "golden freddy"
+    },
+    {
+     "a": "springtrap"
+    }
+   ]
+  },
+  {
+   "id": "l8",
+   "name": "Poppy Playtime / Huggy Wuggy",
+   "category": "game",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "poppy playtime"
+    },
+    {
+     "a": "huggy wuggy"
+    },
+    {
+     "a": "huggywuggy"
+    },
+    {
+     "a": "kissy missy"
+    },
+    {
+     "a": "poppy",
+     "near": [
+      "game",
+      "play",
+      "huggy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l9",
+   "name": "GTA",
+   "category": "game",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "gta"
+    },
+    {
+     "a": "gta 5"
+    },
+    {
+     "a": "gta 6"
+    },
+    {
+     "a": "gta v"
+    },
+    {
+     "a": "grand theft auto"
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "name": "Among Us",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "among us"
+    },
+    {
+     "a": "amongus"
+    },
+    {
+     "a": "amogus"
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "name": "Horror games in general",
+   "category": "game",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "horror games"
+    },
+    {
+     "a": "horror game"
+    },
+    {
+     "a": "scary games"
+    },
+    {
+     "a": "scary game"
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "name": "Backrooms games, videos and the Kane Pixels series",
+   "category": "game",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "kane pixels"
+    },
+    {
+     "a": "backrooms game"
+    },
+    {
+     "a": "backrooms games"
+    },
+    {
+     "a": "backrooms videos"
+    },
+    {
+     "a": "backrooms video"
+    },
+    {
+     "a": "backrooms series"
+    },
+    {
+     "a": "backrooms movie"
+    },
+    {
+     "a": "found footage"
+    },
+    {
+     "a": "escape the backrooms"
+    },
+    {
+     "a": "inside the backrooms"
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "name": "Lethal Company / Content Warning",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "lethal company"
+    },
+    {
+     "a": "content warning"
+    },
+    {
+     "a": "repo",
+     "near": [
+      "game",
+      "play",
+      "playing",
+      "robots"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "name": "Phasmophobia",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "phasmophobia"
+    },
+    {
+     "a": "phasmo"
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "name": "Granny / Slendrina / Slender",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "granny",
+     "near": [
+      "game",
+      "play",
+      "horror"
+     ]
+    },
+    {
+     "a": "slendrina"
+    },
+    {
+     "a": "slender",
+     "near": [
+      "game",
+      "man",
+      "pages"
+     ]
+    },
+    {
+     "a": "slender the eight pages"
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "name": "Undertale / Deltarune",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "undertale"
+    },
+    {
+     "a": "deltarune"
+    },
+    {
+     "a": "sans",
+     "near": [
+      "undertale",
+      "skeleton",
+      "game",
+      "papyrus"
+     ]
+    },
+    {
+     "a": "papyrus"
+    },
+    {
+     "a": "toby fox"
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "name": "Pokemon",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "pokemon"
+    },
+    {
+     "a": "pokmon"
+    },
+    {
+     "a": "pikachu"
+    },
+    {
+     "a": "charizard"
+    },
+    {
+     "a": "mewtwo"
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "name": "Mario / Nintendo",
+   "category": "game",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "mario"
+    },
+    {
+     "a": "super mario"
+    },
+    {
+     "a": "nintendo"
+    },
+    {
+     "a": "luigi"
+    },
+    {
+     "a": "zelda"
+    },
+    {
+     "a": "kirby",
+     "near": [
+      "game",
+      "nintendo",
+      "play"
+     ]
+    },
+    {
+     "a": "mario kart"
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "name": "Call of Duty / shooters",
+   "category": "game",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "call of duty"
+    },
+    {
+     "a": "cod",
+     "near": [
+      "game",
+      "play",
+      "playing",
+      "zombies",
+      "warzone"
+     ]
+    },
+    {
+     "a": "warzone"
+    },
+    {
+     "a": "shooter games"
+    },
+    {
+     "a": "black ops"
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "name": "Elden Ring / Dark Souls",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "elden ring"
+    },
+    {
+     "a": "dark souls"
+    },
+    {
+     "a": "bloodborne"
+    },
+    {
+     "a": "sekiro"
+    },
+    {
+     "a": "eldenring"
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "name": "The Sims",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "the sims"
+    },
+    {
+     "a": "sims 4"
+    },
+    {
+     "a": "sims",
+     "near": [
+      "game",
+      "play",
+      "playing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "name": "Terraria / Stardew / cozy games",
+   "category": "game",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "terraria"
+    },
+    {
+     "a": "stardew valley"
+    },
+    {
+     "a": "stardew"
+    },
+    {
+     "a": "cozy games"
+    },
+    {
+     "a": "animal crossing"
+    }
+   ]
+  },
+  {
+   "id": "l23",
+   "name": "Geometry Dash / rage games",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "geometry dash"
+    },
+    {
+     "a": "rage games"
+    },
+    {
+     "a": "rage game"
+    },
+    {
+     "a": "getting over it"
+    },
+    {
+     "a": "geometrydash"
+    }
+   ]
+  },
+  {
+   "id": "l24",
+   "name": "Valorant / League",
+   "category": "game",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "valorant"
+    },
+    {
+     "a": "league of legends"
+    },
+    {
+     "a": "league",
+     "near": [
+      "game",
+      "play",
+      "playing",
+      "legends"
+     ]
+    },
+    {
+     "a": "valo"
+    }
+   ]
+  },
+  {
+   "id": "l25",
+   "name": "Subway Surfers / mobile games",
+   "category": "game",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "subway surfers"
+    },
+    {
+     "a": "mobile games"
+    },
+    {
+     "a": "candy crush"
+    },
+    {
+     "a": "clash royale"
+    },
+    {
+     "a": "brawl stars"
+    },
+    {
+     "a": "clash of clans"
+    },
+    {
+     "a": "temple run"
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "name": "Horror films in general",
+   "category": "show",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "horror movies"
+    },
+    {
+     "a": "horror movie"
+    },
+    {
+     "a": "horror films"
+    },
+    {
+     "a": "horror film"
+    },
+    {
+     "a": "scary movies"
+    },
+    {
+     "a": "scary movie"
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "name": "It / Pennywise",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "pennywise"
+    },
+    {
+     "a": "stephen kings it"
+    },
+    {
+     "a": "it chapter"
+    },
+    {
+     "a": "it",
+     "near": [
+      "pennywise",
+      "movie",
+      "film",
+      "clown"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "name": "The Shining",
+   "category": "show",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "the shining"
+    },
+    {
+     "a": "overlook hotel"
+    },
+    {
+     "a": "redrum"
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "name": "Scream / Ghostface",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "ghostface"
+    },
+    {
+     "a": "scream",
+     "near": [
+      "movie",
+      "film",
+      "movies",
+      "ghostface"
+     ]
+    },
+    {
+     "a": "ghost face"
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "name": "Halloween / Michael Myers",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "michael myers"
+    },
+    {
+     "a": "micheal myers"
+    },
+    {
+     "a": "halloween",
+     "near": [
+      "movie",
+      "film",
+      "movies",
+      "myers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "name": "Friday the 13th / Jason",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "friday the 13th"
+    },
+    {
+     "a": "jason voorhees"
+    },
+    {
+     "a": "jason",
+     "near": [
+      "friday",
+      "mask",
+      "machete",
+      "voorhees"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m7",
+   "name": "A Nightmare on Elm Street / Freddy Krueger",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "freddy krueger"
+    },
+    {
+     "a": "freddy kruger"
+    },
+    {
+     "a": "elm street"
+    },
+    {
+     "a": "nightmare on elm street"
+    }
+   ]
+  },
+  {
+   "id": "m8",
+   "name": "Saw",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "jigsaw"
+    },
+    {
+     "a": "saw",
+     "near": [
+      "movie",
+      "movies",
+      "film",
+      "traps",
+      "jigsaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m9",
+   "name": "The Conjuring / Annabelle",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "the conjuring"
+    },
+    {
+     "a": "conjuring"
+    },
+    {
+     "a": "annabelle"
+    },
+    {
+     "a": "the nun",
+     "near": [
+      "movie",
+      "film",
+      "conjuring"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m10",
+   "name": "Five Nights at Freddy's movie",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "fnaf movie"
+    },
+    {
+     "a": "five nights at freddys movie"
+    }
+   ]
+  },
+  {
+   "id": "m11",
+   "name": "Stranger Things",
+   "category": "show",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "stranger things"
+    },
+    {
+     "a": "strangerthings"
+    },
+    {
+     "a": "demogorgon"
+    },
+    {
+     "a": "vecna"
+    },
+    {
+     "a": "the upside down"
+    }
+   ]
+  },
+  {
+   "id": "m12",
+   "name": "The Twilight Zone / Black Mirror",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "twilight zone"
+    },
+    {
+     "a": "black mirror"
+    }
+   ]
+  },
+  {
+   "id": "m13",
+   "name": "Squid Game",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "squid game"
+    },
+    {
+     "a": "squid games"
+    },
+    {
+     "a": "squidgame"
+    }
+   ]
+  },
+  {
+   "id": "m14",
+   "name": "SpongeBob",
+   "category": "show",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "spongebob"
+    },
+    {
+     "a": "sponge bob"
+    },
+    {
+     "a": "spongebob squarepants"
+    },
+    {
+     "a": "squidward"
+    },
+    {
+     "a": "patrick star"
+    },
+    {
+     "a": "krusty krab"
+    }
+   ]
+  },
+  {
+   "id": "m15",
+   "name": "The Simpsons / Family Guy",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "the simpsons"
+    },
+    {
+     "a": "simpsons"
+    },
+    {
+     "a": "family guy"
+    },
+    {
+     "a": "homer simpson"
+    },
+    {
+     "a": "peter griffin"
+    },
+    {
+     "a": "south park"
+    }
+   ]
+  },
+  {
+   "id": "m16",
+   "name": "Adventure Time / Gravity Falls / cartoons",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "adventure time"
+    },
+    {
+     "a": "gravity falls"
+    },
+    {
+     "a": "bill cipher"
+    },
+    {
+     "a": "cartoons"
+    },
+    {
+     "a": "regular show"
+    }
+   ]
+  },
+  {
+   "id": "m17",
+   "name": "Courage the Cowardly Dog",
+   "category": "show",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "courage the cowardly dog"
+    },
+    {
+     "a": "cowardly dog"
+    },
+    {
+     "a": "king ramses"
+    }
+   ]
+  },
+  {
+   "id": "m18",
+   "name": "Rick and Morty",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "rick and morty"
+    },
+    {
+     "a": "rick n morty"
+    },
+    {
+     "a": "pickle rick"
+    }
+   ]
+  },
+  {
+   "id": "m19",
+   "name": "Anime in general",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "anime"
+    },
+    {
+     "a": "manga"
+    },
+    {
+     "a": "animes"
+    },
+    {
+     "a": "weeb"
+    }
+   ]
+  },
+  {
+   "id": "m20",
+   "name": "Naruto",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "naruto"
+    },
+    {
+     "a": "sasuke"
+    },
+    {
+     "a": "kakashi"
+    },
+    {
+     "a": "hokage"
+    }
+   ]
+  },
+  {
+   "id": "m21",
+   "name": "Attack on Titan",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "attack on titan"
+    },
+    {
+     "a": "aot"
+    },
+    {
+     "a": "eren yeager"
+    },
+    {
+     "a": "levi ackerman"
+    }
+   ]
+  },
+  {
+   "id": "m22",
+   "name": "Dragon Ball",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "dragon ball"
+    },
+    {
+     "a": "dragonball"
+    },
+    {
+     "a": "goku"
+    },
+    {
+     "a": "vegeta"
+    },
+    {
+     "a": "dbz"
+    }
+   ]
+  },
+  {
+   "id": "m23",
+   "name": "One Piece / Jujutsu Kaisen / Demon Slayer / Chainsaw Man",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "one piece"
+    },
+    {
+     "a": "jujutsu kaisen"
+    },
+    {
+     "a": "jjk"
+    },
+    {
+     "a": "demon slayer"
+    },
+    {
+     "a": "chainsaw man"
+    },
+    {
+     "a": "luffy"
+    },
+    {
+     "a": "gojo"
+    },
+    {
+     "a": "tanjiro"
+    },
+    {
+     "a": "denji"
+    }
+   ]
+  },
+  {
+   "id": "m24",
+   "name": "Studio Ghibli / Spirited Away",
+   "category": "show",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "studio ghibli"
+    },
+    {
+     "a": "ghibli"
+    },
+    {
+     "a": "spirited away"
+    },
+    {
+     "a": "no face",
+     "near": [
+      "ghibli",
+      "spirited",
+      "movie"
+     ]
+    },
+    {
+     "a": "totoro"
+    },
+    {
+     "a": "howls moving castle"
+    },
+    {
+     "a": "ponyo"
+    }
+   ]
+  },
+  {
+   "id": "m25",
+   "name": "Coraline",
+   "category": "show",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "coraline"
+    },
+    {
+     "a": "other mother"
+    }
+   ]
+  },
+  {
+   "id": "m26",
+   "name": "Spongebob, Shrek and kids' films",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "shrek"
+    },
+    {
+     "a": "kids movies"
+    },
+    {
+     "a": "spongebob movie"
+    },
+    {
+     "a": "minions"
+    },
+    {
+     "a": "despicable me"
+    }
+   ]
+  },
+  {
+   "id": "m27",
+   "name": "The Matrix",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "the matrix"
+    },
+    {
+     "a": "matrix",
+     "near": [
+      "movie",
+      "film",
+      "pill",
+      "neo"
+     ]
+    },
+    {
+     "a": "red pill blue pill"
+    }
+   ]
+  },
+  {
+   "id": "m28",
+   "name": "Inside Out / Pixar",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "inside out",
+     "near": [
+      "movie",
+      "film",
+      "pixar",
+      "joy",
+      "anger",
+      "sadness"
+     ]
+    },
+    {
+     "a": "pixar"
+    },
+    {
+     "a": "toy story"
+    },
+    {
+     "a": "finding nemo"
+    },
+    {
+     "a": "disney"
+    }
+   ]
+  },
+  {
+   "id": "m29",
+   "name": "Marvel / superheroes",
+   "category": "show",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "marvel"
+    },
+    {
+     "a": "spiderman"
+    },
+    {
+     "a": "spider man"
+    },
+    {
+     "a": "batman"
+    },
+    {
+     "a": "superman"
+    },
+    {
+     "a": "superhero"
+    },
+    {
+     "a": "superheroes"
+    },
+    {
+     "a": "avengers"
+    },
+    {
+     "a": "iron man"
+    },
+    {
+     "a": "dc comics"
+    }
+   ]
+  },
+  {
+   "id": "m30",
+   "name": "Star Wars",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "star wars"
+    },
+    {
+     "a": "starwars"
+    },
+    {
+     "a": "darth vader"
+    },
+    {
+     "a": "yoda"
+    },
+    {
+     "a": "jedi"
+    },
+    {
+     "a": "baby yoda"
+    }
+   ]
+  },
+  {
+   "id": "m31",
+   "name": "Breaking Bad",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "breaking bad"
+    },
+    {
+     "a": "walter white"
+    },
+    {
+     "a": "heisenberg"
+    },
+    {
+     "a": "jesse pinkman"
+    },
+    {
+     "a": "better call saul"
+    }
+   ]
+  },
+  {
+   "id": "m32",
+   "name": "YouTubers who make horror and backrooms videos",
+   "category": "creator",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "horror youtubers"
+    },
+    {
+     "a": "horror youtuber"
+    },
+    {
+     "a": "backrooms youtubers"
+    },
+    {
+     "a": "backrooms youtuber"
+    },
+    {
+     "a": "nexpo"
+    },
+    {
+     "a": "wendigoon"
+    }
+   ]
+  },
+  {
+   "id": "m33",
+   "name": "MrBeast",
+   "category": "creator",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "mrbeast"
+    },
+    {
+     "a": "mr beast"
+    },
+    {
+     "a": "mister beast"
+    }
+   ]
+  },
+  {
+   "id": "m34",
+   "name": "Streamers",
+   "category": "creator",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "streamer"
+    },
+    {
+     "a": "streamers"
+    },
+    {
+     "a": "twitch"
+    },
+    {
+     "a": "kai cenat"
+    },
+    {
+     "a": "ishowspeed"
+    },
+    {
+     "a": "speed",
+     "near": [
+      "streamer",
+      "stream",
+      "youtuber"
+     ]
+    },
+    {
+     "a": "xqc"
+    },
+    {
+     "a": "caseoh"
+    },
+    {
+     "a": "streaming"
+    }
+   ]
+  },
+  {
+   "id": "m35",
+   "name": "Markiplier / horror game YouTubers",
+   "category": "creator",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "markiplier"
+    },
+    {
+     "a": "jacksepticeye"
+    },
+    {
+     "a": "coryxkenshin"
+    },
+    {
+     "a": "coryx"
+    },
+    {
+     "a": "dashie"
+    },
+    {
+     "a": "markipler"
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "name": "Skibidi Toilet",
+   "category": "meme",
+   "opinion": "hate",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "skibidi toilet"
+    },
+    {
+     "a": "skibidi"
+    },
+    {
+     "a": "skibidy"
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "name": "\"Rizz\"",
+   "category": "meme",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "rizz"
+    },
+    {
+     "a": "rizzler"
+    },
+    {
+     "a": "rizzed"
+    },
+    {
+     "a": "w rizz"
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "name": "\"Sigma\" / \"alpha\"",
+   "category": "meme",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "sigma"
+    },
+    {
+     "a": "alpha male"
+    },
+    {
+     "a": "alpha",
+     "near": [
+      "male",
+      "sigma",
+      "wolf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "name": "\"Ohio\"",
+   "category": "meme",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "ohio"
+    },
+    {
+     "a": "only in ohio"
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "name": "\"Gyatt\" / \"fanum tax\" / brainrot",
+   "category": "meme",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "gyatt"
+    },
+    {
+     "a": "gyat"
+    },
+    {
+     "a": "fanum tax"
+    },
+    {
+     "a": "fanum"
+    },
+    {
+     "a": "brainrot"
+    },
+    {
+     "a": "brain rot"
+    },
+    {
+     "a": "italian brainrot"
+    },
+    {
+     "a": "tralalero tralala"
+    },
+    {
+     "a": "tung tung tung sahur"
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "name": "\"Bro\", \"bruh\", \"fr\", \"no cap\", \"on god\"",
+   "category": "meme",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "bro",
+     "near": [
+      "bruh",
+      "fr",
+      "cap"
+     ]
+    },
+    {
+     "a": "bruh"
+    },
+    {
+     "a": "no cap"
+    },
+    {
+     "a": "on god"
+    },
+    {
+     "a": "frfr"
+    },
+    {
+     "a": "fr fr"
+    },
+    {
+     "a": "deadass"
+    },
+    {
+     "a": "ong"
+    }
+   ]
+  },
+  {
+   "id": "n7",
+   "name": "\"Mid\"",
+   "category": "meme",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "mid",
+     "near": [
+      "thats",
+      "so",
+      "kinda",
+      "is",
+      "ur",
+      "youre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n8",
+   "name": "\"L\" and \"W\"",
+   "category": "meme",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "take the l"
+    },
+    {
+     "a": "big w"
+    },
+    {
+     "a": "massive w"
+    },
+    {
+     "a": "huge w"
+    },
+    {
+     "a": "massive l"
+    },
+    {
+     "a": "big l"
+    },
+    {
+     "a": "common w"
+    },
+    {
+     "a": "common l"
+    },
+    {
+     "a": "huge l"
+    }
+   ]
+  },
+  {
+   "id": "n9",
+   "name": "\"Sus\" / \"based\" / \"cringe\"",
+   "category": "meme",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "sus"
+    },
+    {
+     "a": "based",
+     "near": [
+      "thats",
+      "so",
+      "ur",
+      "youre",
+      "is"
+     ]
+    },
+    {
+     "a": "cringe"
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "name": "\"6 7\" / \"six seven\"",
+   "category": "meme",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "6 7"
+    },
+    {
+     "a": "six seven"
+    },
+    {
+     "a": "67"
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "name": "Rickroll",
+   "category": "meme",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "rickroll"
+    },
+    {
+     "a": "rick roll"
+    },
+    {
+     "a": "rick astley"
+    },
+    {
+     "a": "never gonna give you up"
+    },
+    {
+     "a": "rickrolled"
+    }
+   ]
+  },
+  {
+   "id": "n12",
+   "name": "Trollface / old memes",
+   "category": "meme",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "trollface"
+    },
+    {
+     "a": "troll face"
+    },
+    {
+     "a": "old memes"
+    },
+    {
+     "a": "rage comics"
+    },
+    {
+     "a": "nyan cat"
+    },
+    {
+     "a": "meme"
+    },
+    {
+     "a": "memes"
+    }
+   ]
+  },
+  {
+   "id": "n13",
+   "name": "Doge / cats / animal memes",
+   "category": "meme",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "doge"
+    },
+    {
+     "a": "animal memes"
+    },
+    {
+     "a": "cat memes"
+    },
+    {
+     "a": "cat meme"
+    },
+    {
+     "a": "grumpy cat"
+    },
+    {
+     "a": "cheems"
+    }
+   ]
+  },
+  {
+   "id": "n14",
+   "name": "\"It's giving\" / \"slay\" / \"ate\"",
+   "category": "meme",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "its giving"
+    },
+    {
+     "a": "slay"
+    },
+    {
+     "a": "ate and left no crumbs"
+    },
+    {
+     "a": "slayed"
+    },
+    {
+     "a": "serving looks"
+    }
+   ]
+  },
+  {
+   "id": "n15",
+   "name": "\"Touch grass\"",
+   "category": "meme",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "touch grass"
+    },
+    {
+     "a": "touching grass"
+    },
+    {
+     "a": "touched grass"
+    }
+   ]
+  },
+  {
+   "id": "n16",
+   "name": "Food in general",
+   "category": "food",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "food"
+    },
+    {
+     "a": "eating"
+    },
+    {
+     "a": "dinner"
+    },
+    {
+     "a": "lunch"
+    },
+    {
+     "a": "breakfast"
+    },
+    {
+     "a": "snack"
+    },
+    {
+     "a": "snacks"
+    }
+   ]
+  },
+  {
+   "id": "n17",
+   "name": "Pizza",
+   "category": "food",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "pizza"
+    },
+    {
+     "a": "pepperoni"
+    }
+   ]
+  },
+  {
+   "id": "n18",
+   "name": "Burgers / fries / McDonald's",
+   "category": "food",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "burger"
+    },
+    {
+     "a": "burgers"
+    },
+    {
+     "a": "fries"
+    },
+    {
+     "a": "cheeseburger"
+    },
+    {
+     "a": "hamburger"
+    },
+    {
+     "a": "mcdonalds"
+    },
+    {
+     "a": "mcdonald"
+    },
+    {
+     "a": "big mac"
+    }
+   ]
+  },
+  {
+   "id": "n19",
+   "name": "Chicken nuggets",
+   "category": "food",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "chicken nuggets"
+    },
+    {
+     "a": "nuggets"
+    },
+    {
+     "a": "chicken nugget"
+    },
+    {
+     "a": "nuggies"
+    },
+    {
+     "a": "tendies"
+    }
+   ]
+  },
+  {
+   "id": "n20",
+   "name": "Sushi",
+   "category": "food",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "sushi"
+    }
+   ]
+  },
+  {
+   "id": "n21",
+   "name": "Ramen / noodles",
+   "category": "food",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "ramen"
+    },
+    {
+     "a": "noodles"
+    },
+    {
+     "a": "noodle"
+    }
+   ]
+  },
+  {
+   "id": "n22",
+   "name": "Candy / sweets",
+   "category": "food",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "candy"
+    },
+    {
+     "a": "sweets"
+    },
+    {
+     "a": "chocolate"
+    },
+    {
+     "a": "gummy bears"
+    },
+    {
+     "a": "skittles"
+    }
+   ]
+  },
+  {
+   "id": "n23",
+   "name": "Spicy food / Takis / hot chips",
+   "category": "food",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "takis"
+    },
+    {
+     "a": "hot cheetos"
+    },
+    {
+     "a": "flamin hot"
+    },
+    {
+     "a": "spicy food"
+    },
+    {
+     "a": "hot chips"
+    },
+    {
+     "a": "spicy chips"
+    }
+   ]
+  },
+  {
+   "id": "n24",
+   "name": "Vegetables",
+   "category": "food",
+   "opinion": "dislike",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "vegetables"
+    },
+    {
+     "a": "vegetable"
+    },
+    {
+     "a": "broccoli"
+    },
+    {
+     "a": "salad"
+    },
+    {
+     "a": "carrots"
+    },
+    {
+     "a": "veggies"
+    }
+   ]
+  },
+  {
+   "id": "n25",
+   "name": "Coffee / energy drinks",
+   "category": "food",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "coffee"
+    },
+    {
+     "a": "energy drink"
+    },
+    {
+     "a": "energy drinks"
+    },
+    {
+     "a": "red bull"
+    },
+    {
+     "a": "espresso"
+    },
+    {
+     "a": "starbucks"
+    }
+   ]
+  },
+  {
+   "id": "n26",
+   "name": "Water / almond water",
+   "category": "food",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "almond water"
+    },
+    {
+     "a": "drinking water"
+    }
+   ]
+  },
+  {
+   "id": "n27",
+   "name": "School",
+   "category": "everyday",
+   "opinion": "dislike",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "school"
+    },
+    {
+     "a": "homework"
+    },
+    {
+     "a": "teacher"
+    },
+    {
+     "a": "class",
+     "near": [
+      "school",
+      "math",
+      "late",
+      "history"
+     ]
+    },
+    {
+     "a": "exam"
+    },
+    {
+     "a": "exams"
+    },
+    {
+     "a": "college"
+    }
+   ]
+  },
+  {
+   "id": "n28",
+   "name": "Work / jobs",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "my job"
+    },
+    {
+     "a": "my boss"
+    },
+    {
+     "a": "coworker"
+    },
+    {
+     "a": "a job"
+    },
+    {
+     "a": "at work"
+    },
+    {
+     "a": "from work"
+    },
+    {
+     "a": "my work"
+    },
+    {
+     "a": "to work"
+    }
+   ]
+  },
+  {
+   "id": "n29",
+   "name": "Parents / mom",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "my mom"
+    },
+    {
+     "a": "my dad"
+    },
+    {
+     "a": "my parents"
+    },
+    {
+     "a": "parents"
+    },
+    {
+     "a": "my mother"
+    },
+    {
+     "a": "my father"
+    },
+    {
+     "a": "my mum"
+    }
+   ]
+  },
+  {
+   "id": "n30",
+   "name": "Pets: dogs and cats",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "my dog"
+    },
+    {
+     "a": "my cat"
+    },
+    {
+     "a": "dogs"
+    },
+    {
+     "a": "cats"
+    },
+    {
+     "a": "puppy"
+    },
+    {
+     "a": "kitten"
+    },
+    {
+     "a": "a dog"
+    },
+    {
+     "a": "a cat"
+    },
+    {
+     "a": "my pet"
+    }
+   ]
+  },
+  {
+   "id": "n31",
+   "name": "Birds",
+   "category": "everyday",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "birds"
+    },
+    {
+     "a": "bird"
+    },
+    {
+     "a": "pigeon"
+    },
+    {
+     "a": "crow"
+    },
+    {
+     "a": "chicken",
+     "near": [
+      "pet",
+      "bird",
+      "egg"
+     ]
+    },
+    {
+     "a": "owl"
+    },
+    {
+     "a": "parrot"
+    }
+   ]
+  },
+  {
+   "id": "n32",
+   "name": "Spiders and bugs",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "spiders"
+    },
+    {
+     "a": "spider"
+    },
+    {
+     "a": "bugs"
+    },
+    {
+     "a": "cockroach"
+    },
+    {
+     "a": "insects"
+    },
+    {
+     "a": "centipede"
+    }
+   ]
+  },
+  {
+   "id": "n33",
+   "name": "The weather / rain / sun",
+   "category": "everyday",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "the weather"
+    },
+    {
+     "a": "raining"
+    },
+    {
+     "a": "sunny"
+    },
+    {
+     "a": "snowing"
+    },
+    {
+     "a": "the sun"
+    },
+    {
+     "a": "rain"
+    },
+    {
+     "a": "snow"
+    }
+   ]
+  },
+  {
+   "id": "n34",
+   "name": "Sleep / tired",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "tired"
+    },
+    {
+     "a": "sleepy"
+    },
+    {
+     "a": "cant sleep"
+    },
+    {
+     "a": "exhausted"
+    },
+    {
+     "a": "insomnia"
+    }
+   ]
+  },
+  {
+   "id": "n35",
+   "name": "Music in general",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "music"
+    },
+    {
+     "a": "songs"
+    },
+    {
+     "a": "listening to"
+    }
+   ]
+  },
+  {
+   "id": "n36",
+   "name": "Sports: football, basketball, soccer",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "sports"
+    },
+    {
+     "a": "football"
+    },
+    {
+     "a": "basketball"
+    },
+    {
+     "a": "soccer"
+    },
+    {
+     "a": "baseball"
+    },
+    {
+     "a": "nfl"
+    },
+    {
+     "a": "nba"
+    },
+    {
+     "a": "hockey"
+    }
+   ]
+  },
+  {
+   "id": "n37",
+   "name": "The Seattle Seahawks / Kraken / Mariners",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "seahawks"
+    },
+    {
+     "a": "kraken",
+     "near": [
+      "seattle",
+      "hockey",
+      "game",
+      "team"
+     ]
+    },
+    {
+     "a": "mariners"
+    }
+   ]
+  },
+  {
+   "id": "n38",
+   "name": "Holidays",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "holidays"
+    },
+    {
+     "a": "holiday"
+    },
+    {
+     "a": "thanksgiving"
+    },
+    {
+     "a": "easter"
+    },
+    {
+     "a": "new years"
+    }
+   ]
+  },
+  {
+   "id": "n39",
+   "name": "TikTok / Instagram / social media",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "tiktok"
+    },
+    {
+     "a": "tik tok"
+    },
+    {
+     "a": "instagram"
+    },
+    {
+     "a": "insta"
+    },
+    {
+     "a": "social media"
+    },
+    {
+     "a": "snapchat"
+    },
+    {
+     "a": "twitter"
+    },
+    {
+     "a": "facebook"
+    },
+    {
+     "a": "reels"
+    }
+   ]
+  },
+  {
+   "id": "n40",
+   "name": "Discord",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "discord"
+    }
+   ]
+  },
+  {
+   "id": "n41",
+   "name": "Phones / Apple / Samsung",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "iphone"
+    },
+    {
+     "a": "apple",
+     "near": [
+      "phone",
+      "iphone",
+      "store",
+      "watch"
+     ]
+    },
+    {
+     "a": "samsung"
+    },
+    {
+     "a": "android phone"
+    },
+    {
+     "a": "new phone"
+    }
+   ]
+  },
+  {
+   "id": "n42",
+   "name": "Money",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "money"
+    },
+    {
+     "a": "rich"
+    },
+    {
+     "a": "broke"
+    },
+    {
+     "a": "cash"
+    }
+   ]
+  },
+  {
+   "id": "n43",
+   "name": "Cars",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "my car"
+    },
+    {
+     "a": "cars"
+    },
+    {
+     "a": "a car"
+    },
+    {
+     "a": "driving"
+    },
+    {
+     "a": "lamborghini"
+    },
+    {
+     "a": "ferrari"
+    }
+   ]
+  },
+  {
+   "id": "n44",
+   "name": "Space / aliens",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "space",
+     "near": [
+      "aliens",
+      "stars",
+      "planets",
+      "moon",
+      "outer"
+     ]
+    },
+    {
+     "a": "aliens"
+    },
+    {
+     "a": "alien"
+    },
+    {
+     "a": "ufo"
+    },
+    {
+     "a": "outer space"
+    }
+   ]
+  },
+  {
+   "id": "n45",
+   "name": "Ghosts",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "ghosts"
+    },
+    {
+     "a": "ghost"
+    },
+    {
+     "a": "haunted"
+    }
+   ]
+  },
+  {
+   "id": "n46",
+   "name": "God / heaven / church",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "god"
+    },
+    {
+     "a": "heaven"
+    },
+    {
+     "a": "church"
+    },
+    {
+     "a": "jesus"
+    },
+    {
+     "a": "pray"
+    },
+    {
+     "a": "praying"
+    },
+    {
+     "a": "bible"
+    }
+   ]
+  },
+  {
+   "id": "n47",
+   "name": "The ocean / beach",
+   "category": "everyday",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "the ocean"
+    },
+    {
+     "a": "ocean"
+    },
+    {
+     "a": "beach"
+    },
+    {
+     "a": "the sea"
+    }
+   ]
+  },
+  {
+   "id": "n48",
+   "name": "Love / dating / crushes",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "my crush"
+    },
+    {
+     "a": "a crush"
+    },
+    {
+     "a": "dating"
+    },
+    {
+     "a": "girlfriend"
+    },
+    {
+     "a": "boyfriend"
+    },
+    {
+     "a": "my gf"
+    },
+    {
+     "a": "my bf"
+    },
+    {
+     "a": "crush on"
+    }
+   ]
+  },
+  {
+   "id": "n49",
+   "name": "Clowns",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "clown"
+    },
+    {
+     "a": "clowns"
+    }
+   ]
+  },
+  {
+   "id": "n50",
+   "name": "Dolls",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "dolls"
+    },
+    {
+     "a": "doll"
+    },
+    {
+     "a": "porcelain doll"
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "name": "Minecraft YouTubers and Minecraft content in general",
+   "category": "creator",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "dream smp"
+    },
+    {
+     "a": "technoblade"
+    },
+    {
+     "a": "dantdm"
+    },
+    {
+     "a": "stampy"
+    },
+    {
+     "a": "minecraft youtubers"
+    },
+    {
+     "a": "minecraft videos"
+    },
+    {
+     "a": "minecraft youtuber"
+    },
+    {
+     "a": "dream",
+     "near": [
+      "youtuber",
+      "minecraft",
+      "manhunt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "Herobrine",
+   "category": "game",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "herobrine"
+    },
+    {
+     "a": "hero brine"
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "name": "Mods and modpacks",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "mods"
+    },
+    {
+     "a": "modpack"
+    },
+    {
+     "a": "modpacks"
+    },
+    {
+     "a": "modded"
+    },
+    {
+     "a": "curseforge"
+    },
+    {
+     "a": "modrinth"
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "name": "Minecraft updates",
+   "category": "game",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "minecraft update"
+    },
+    {
+     "a": "minecraft updates"
+    },
+    {
+     "a": "new update"
+    },
+    {
+     "a": "minecraft live"
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "name": "The Backrooms lore: entities, levels, wikis",
+   "category": "game",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "backrooms lore"
+    },
+    {
+     "a": "backrooms wiki"
+    },
+    {
+     "a": "backrooms entities"
+    },
+    {
+     "a": "backrooms levels"
+    },
+    {
+     "a": "the wiki"
+    },
+    {
+     "a": "wikidot"
+    },
+    {
+     "a": "level fun"
+    }
+   ]
+  },
+  {
+   "id": "r6",
+   "name": "Smilers / other famous backrooms entities",
+   "category": "game",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "smilers"
+    },
+    {
+     "a": "smiler"
+    },
+    {
+     "a": "skin stealer"
+    },
+    {
+     "a": "skin stealers"
+    },
+    {
+     "a": "partygoers"
+    },
+    {
+     "a": "partygoer"
+    },
+    {
+     "a": "hounds",
+     "near": [
+      "backrooms",
+      "entity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r7",
+   "name": "SCP Foundation",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "scp"
+    },
+    {
+     "a": "scp foundation"
+    },
+    {
+     "a": "scp 173"
+    },
+    {
+     "a": "scp 096"
+    },
+    {
+     "a": "shy guy"
+    },
+    {
+     "a": "scps"
+    }
+   ]
+  },
+  {
+   "id": "r8",
+   "name": "Creepypasta: Slenderman, Jeff the Killer, Ben Drowned",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "creepypasta"
+    },
+    {
+     "a": "creepypastas"
+    },
+    {
+     "a": "slenderman"
+    },
+    {
+     "a": "slender man"
+    },
+    {
+     "a": "jeff the killer"
+    },
+    {
+     "a": "ben drowned"
+    },
+    {
+     "a": "sonic exe"
+    }
+   ]
+  },
+  {
+   "id": "r9",
+   "name": "Momo herself, the internet legend",
+   "category": "everyday",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "momo challenge"
+    },
+    {
+     "a": "the momo challenge"
+    },
+    {
+     "a": "internet legend"
+    },
+    {
+     "a": "momo legend"
+    },
+    {
+     "a": "mother bird"
+    },
+    {
+     "a": "the real momo"
+    }
+   ]
+  },
+  {
+   "id": "r10",
+   "name": "AI / chatbots",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "chatgpt"
+    },
+    {
+     "a": "chat gpt"
+    },
+    {
+     "a": "chatbot"
+    },
+    {
+     "a": "chatbots"
+    },
+    {
+     "a": "are you ai"
+    },
+    {
+     "a": "are you an ai"
+    },
+    {
+     "a": "an ai"
+    },
+    {
+     "a": "artificial intelligence"
+    },
+    {
+     "a": "a bot"
+    }
+   ]
+  },
+  {
+   "id": "r11",
+   "name": "Hackers / the dark web",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "hacker"
+    },
+    {
+     "a": "hackers"
+    },
+    {
+     "a": "dark web"
+    },
+    {
+     "a": "hacking"
+    },
+    {
+     "a": "hacked"
+    }
+   ]
+  },
+  {
+   "id": "r12",
+   "name": "Weed / getting high (for adult-humour mode; follows swearing switch)",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "weed"
+    },
+    {
+     "a": "high",
+     "near": [
+      "get",
+      "getting",
+      "so",
+      "am",
+      "im",
+      "smoke"
+     ]
+    },
+    {
+     "a": "smoke weed"
+    },
+    {
+     "a": "stoned"
+    },
+    {
+     "a": "a blunt"
+    },
+    {
+     "a": "a joint"
+    },
+    {
+     "a": "edibles"
+    },
+    {
+     "a": "geek bar"
+    },
+    {
+     "a": "vape"
+    }
+   ]
+  },
+  {
+   "id": "r13",
+   "name": "Alcohol",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "alcohol"
+    },
+    {
+     "a": "beer"
+    },
+    {
+     "a": "drunk"
+    },
+    {
+     "a": "wine"
+    },
+    {
+     "a": "vodka"
+    },
+    {
+     "a": "wasted"
+    }
+   ]
+  },
+  {
+   "id": "r14",
+   "name": "Bitcoin / crypto",
+   "category": "everyday",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "bitcoin"
+    },
+    {
+     "a": "crypto"
+    },
+    {
+     "a": "ethereum"
+    },
+    {
+     "a": "dogecoin"
+    },
+    {
+     "a": "nft"
+    },
+    {
+     "a": "nfts"
+    }
+   ]
+  },
+  {
+   "id": "r15",
+   "name": "Elon Musk / tech billionaires",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "elon musk"
+    },
+    {
+     "a": "elon"
+    },
+    {
+     "a": "jeff bezos"
+    },
+    {
+     "a": "zuckerberg"
+    },
+    {
+     "a": "billionaire"
+    },
+    {
+     "a": "billionaires"
+    }
+   ]
+  },
+  {
+   "id": "r16",
+   "name": "Presidents and politics (always meh; never takes a side)",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "president"
+    },
+    {
+     "a": "politics"
+    },
+    {
+     "a": "trump"
+    },
+    {
+     "a": "biden"
+    },
+    {
+     "a": "election"
+    },
+    {
+     "a": "democrat"
+    },
+    {
+     "a": "republican"
+    },
+    {
+     "a": "vote",
+     "near": [
+      "president",
+      "for",
+      "election",
+      "who"
+     ]
+    },
+    {
+     "a": "congress"
+    }
+   ]
+  },
+  {
+   "id": "r17",
+   "name": "Countries and cities",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "paris"
+    },
+    {
+     "a": "london"
+    },
+    {
+     "a": "new york"
+    },
+    {
+     "a": "tokyo"
+    },
+    {
+     "a": "japan"
+    },
+    {
+     "a": "canada"
+    },
+    {
+     "a": "mexico"
+    },
+    {
+     "a": "california"
+    },
+    {
+     "a": "texas"
+    },
+    {
+     "a": "los angeles"
+    },
+    {
+     "a": "australia"
+    },
+    {
+     "a": "germany"
+    },
+    {
+     "a": "france"
+    }
+   ]
+  },
+  {
+   "id": "r18",
+   "name": "Seattle (named players)",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "seattle"
+    },
+    {
+     "a": "space needle"
+    },
+    {
+     "a": "pike place"
+    }
+   ]
+  },
+  {
+   "id": "r19",
+   "name": "Fast food chains",
+   "category": "food",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "taco bell"
+    },
+    {
+     "a": "kfc"
+    },
+    {
+     "a": "wendys"
+    },
+    {
+     "a": "burger king"
+    },
+    {
+     "a": "chick fil a"
+    },
+    {
+     "a": "popeyes"
+    },
+    {
+     "a": "dominos"
+    },
+    {
+     "a": "subway",
+     "near": [
+      "sandwich",
+      "food",
+      "eat",
+      "lunch"
+     ]
+    },
+    {
+     "a": "fast food"
+    },
+    {
+     "a": "in n out"
+    },
+    {
+     "a": "dicks",
+     "near": [
+      "burgers",
+      "seattle",
+      "drive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r20",
+   "name": "Drinks: soda, Prime, Monster",
+   "category": "food",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "soda"
+    },
+    {
+     "a": "coke",
+     "near": [
+      "drink",
+      "soda",
+      "zero",
+      "diet",
+      "can"
+     ]
+    },
+    {
+     "a": "pepsi"
+    },
+    {
+     "a": "sprite"
+    },
+    {
+     "a": "prime",
+     "near": [
+      "drink",
+      "hydration",
+      "logan",
+      "ksi"
+     ]
+    },
+    {
+     "a": "monster energy"
+    },
+    {
+     "a": "dr pepper"
+    },
+    {
+     "a": "mountain dew"
+    }
+   ]
+  },
+  {
+   "id": "r21",
+   "name": "Ice cream",
+   "category": "food",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "ice cream"
+    },
+    {
+     "a": "icecream"
+    },
+    {
+     "a": "gelato"
+    },
+    {
+     "a": "milkshake"
+    }
+   ]
+  },
+  {
+   "id": "r22",
+   "name": "Pets: hamsters, fish, snakes",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "hamster"
+    },
+    {
+     "a": "hamsters"
+    },
+    {
+     "a": "goldfish"
+    },
+    {
+     "a": "my fish"
+    },
+    {
+     "a": "snake"
+    },
+    {
+     "a": "snakes"
+    },
+    {
+     "a": "guinea pig"
+    }
+   ]
+  },
+  {
+   "id": "r23",
+   "name": "Horror authors and stories: Stephen King",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "stephen king"
+    },
+    {
+     "a": "stephenking"
+    },
+    {
+     "a": "lovecraft"
+    },
+    {
+     "a": "edgar allan poe"
+    },
+    {
+     "a": "junji ito"
+    }
+   ]
+  },
+  {
+   "id": "r24",
+   "name": "Books",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "books"
+    },
+    {
+     "a": "reading a book"
+    },
+    {
+     "a": "a book"
+    },
+    {
+     "a": "novel"
+    },
+    {
+     "a": "my book"
+    }
+   ]
+  },
+  {
+   "id": "r25",
+   "name": "Art and drawing",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "drawing"
+    },
+    {
+     "a": "painting"
+    },
+    {
+     "a": "i draw"
+    },
+    {
+     "a": "artist",
+     "near": [
+      "im",
+      "i",
+      "an"
+     ]
+    },
+    {
+     "a": "sketch"
+    }
+   ]
+  },
+  {
+   "id": "r26",
+   "name": "Fashion and clothes",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "fashion"
+    },
+    {
+     "a": "clothes"
+    },
+    {
+     "a": "outfit"
+    },
+    {
+     "a": "my shoes"
+    },
+    {
+     "a": "sneakers"
+    },
+    {
+     "a": "jordans"
+    },
+    {
+     "a": "hoodie"
+    }
+   ]
+  },
+  {
+   "id": "r27",
+   "name": "Makeup and hair",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "makeup"
+    },
+    {
+     "a": "my hair"
+    },
+    {
+     "a": "haircut"
+    },
+    {
+     "a": "lipstick"
+    },
+    {
+     "a": "eyeliner"
+    },
+    {
+     "a": "dyed my hair"
+    }
+   ]
+  },
+  {
+   "id": "r28",
+   "name": "Gym and exercise",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "gym"
+    },
+    {
+     "a": "workout"
+    },
+    {
+     "a": "working out"
+    },
+    {
+     "a": "exercise"
+    },
+    {
+     "a": "push ups"
+    },
+    {
+     "a": "lifting"
+    }
+   ]
+  },
+  {
+   "id": "r29",
+   "name": "Video calls / FaceTime",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "facetime"
+    },
+    {
+     "a": "face time"
+    },
+    {
+     "a": "video call"
+    },
+    {
+     "a": "zoom call"
+    }
+   ]
+  },
+  {
+   "id": "r30",
+   "name": "Dreams and nightmares",
+   "category": "everyday",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "dream"
+    },
+    {
+     "a": "dreams"
+    },
+    {
+     "a": "nightmare"
+    },
+    {
+     "a": "nightmares"
+    },
+    {
+     "a": "dreamt"
+    },
+    {
+     "a": "dreamed"
+    }
+   ]
+  },
+  {
+   "id": "r31",
+   "name": "Being sick / the doctor",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "sick"
+    },
+    {
+     "a": "doctor"
+    },
+    {
+     "a": "hospital"
+    },
+    {
+     "a": "headache"
+    },
+    {
+     "a": "fever"
+    },
+    {
+     "a": "a cold"
+    },
+    {
+     "a": "throwing up"
+    }
+   ]
+  },
+  {
+   "id": "r32",
+   "name": "Birthdays",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "birthday"
+    },
+    {
+     "a": "my bday"
+    },
+    {
+     "a": "bday"
+    }
+   ]
+  },
+  {
+   "id": "r33",
+   "name": "Halloween costumes",
+   "category": "everyday",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "costume"
+    },
+    {
+     "a": "costumes"
+    },
+    {
+     "a": "trick or treat"
+    },
+    {
+     "a": "for halloween"
+    },
+    {
+     "a": "halloween"
+    }
+   ]
+  },
+  {
+   "id": "r34",
+   "name": "Christmas / Santa",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "christmas"
+    },
+    {
+     "a": "santa"
+    },
+    {
+     "a": "xmas"
+    },
+    {
+     "a": "santa claus"
+    },
+    {
+     "a": "presents",
+     "near": [
+      "christmas",
+      "santa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r35",
+   "name": "Love songs / breakups",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "breakup"
+    },
+    {
+     "a": "broke up"
+    },
+    {
+     "a": "love song"
+    },
+    {
+     "a": "love songs"
+    },
+    {
+     "a": "heartbroken"
+    },
+    {
+     "a": "my ex"
+    }
+   ]
+  },
+  {
+   "id": "r36",
+   "name": "Sleepovers",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "sleepover"
+    },
+    {
+     "a": "sleep over"
+    },
+    {
+     "a": "sleepovers"
+    }
+   ]
+  },
+  {
+   "id": "r37",
+   "name": "Board games / cards",
+   "category": "game",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "board games"
+    },
+    {
+     "a": "board game"
+    },
+    {
+     "a": "monopoly"
+    },
+    {
+     "a": "uno"
+    },
+    {
+     "a": "card games"
+    },
+    {
+     "a": "poker"
+    }
+   ]
+  },
+  {
+   "id": "r38",
+   "name": "Lego",
+   "category": "everyday",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "lego"
+    },
+    {
+     "a": "legos"
+    }
+   ]
+  },
+  {
+   "id": "r39",
+   "name": "Theme parks / rollercoasters",
+   "category": "everyday",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "theme park"
+    },
+    {
+     "a": "theme parks"
+    },
+    {
+     "a": "rollercoaster"
+    },
+    {
+     "a": "roller coaster"
+    },
+    {
+     "a": "rollercoasters"
+    },
+    {
+     "a": "six flags"
+    },
+    {
+     "a": "disneyland"
+    }
+   ]
+  },
+  {
+   "id": "r40",
+   "name": "Haunted houses",
+   "category": "everyday",
+   "opinion": "love",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "haunted house"
+    },
+    {
+     "a": "haunted houses"
+    }
+   ]
+  },
+  {
+   "id": "r41",
+   "name": "The player's own name or username",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "my name"
+    },
+    {
+     "a": "my username"
+    },
+    {
+     "a": "my real name"
+    }
+   ]
+  },
+  {
+   "id": "r42",
+   "name": "Her own name",
+   "category": "everyday",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "your name"
+    },
+    {
+     "a": "name momo"
+    },
+    {
+     "a": "called momo"
+    }
+   ]
+  },
+  {
+   "id": "z1",
+   "name": "Lana Del Rey",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "lana del rey"
+    },
+    {
+     "a": "lana"
+    },
+    {
+     "a": "lana del ray"
+    }
+   ]
+  },
+  {
+   "id": "z2",
+   "name": "Radiohead",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "radiohead"
+    },
+    {
+     "a": "thom yorke"
+    }
+   ]
+  },
+  {
+   "id": "z3",
+   "name": "Nirvana / grunge",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "kurt cobain"
+    },
+    {
+     "a": "grunge"
+    },
+    {
+     "a": "nirvana",
+     "near": [
+      "band",
+      "song",
+      "music",
+      "kurt",
+      "listen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z4",
+   "name": "Linkin Park",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "linkin park"
+    },
+    {
+     "a": "linkinpark"
+    },
+    {
+     "a": "lincoln park"
+    }
+   ]
+  },
+  {
+   "id": "z5",
+   "name": "Gorillaz",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "gorillaz"
+    },
+    {
+     "a": "feel good inc"
+    }
+   ]
+  },
+  {
+   "id": "z6",
+   "name": "Daft Punk",
+   "category": "music",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "daft punk"
+    },
+    {
+     "a": "daftpunk"
+    }
+   ]
+  },
+  {
+   "id": "z7",
+   "name": "Mac DeMarco / indie",
+   "category": "music",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "mac demarco"
+    },
+    {
+     "a": "indie music"
+    },
+    {
+     "a": "indie",
+     "near": [
+      "music",
+      "song",
+      "songs",
+      "band"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z8",
+   "name": "Bad Bunny",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "bad bunny"
+    },
+    {
+     "a": "badbunny"
+    }
+   ]
+  },
+  {
+   "id": "z9",
+   "name": "Beyoncé / Rihanna",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "beyonce"
+    },
+    {
+     "a": "rihanna"
+    },
+    {
+     "a": "riri"
+    }
+   ]
+  },
+  {
+   "id": "z10",
+   "name": "Lil Nas X",
+   "category": "music",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "lil nas x"
+    },
+    {
+     "a": "old town road"
+    },
+    {
+     "a": "lil nas"
+    }
+   ]
+  },
+  {
+   "id": "z11",
+   "name": "Cartoon network / Nickelodeon",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "cartoon network"
+    },
+    {
+     "a": "nickelodeon"
+    }
+   ]
+  },
+  {
+   "id": "z12",
+   "name": "Bluey / kids' shows",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "bluey"
+    },
+    {
+     "a": "kids shows"
+    },
+    {
+     "a": "paw patrol"
+    },
+    {
+     "a": "cocomelon"
+    }
+   ]
+  },
+  {
+   "id": "z13",
+   "name": "Peppa Pig",
+   "category": "show",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "peppa pig"
+    },
+    {
+     "a": "peppa"
+    }
+   ]
+  },
+  {
+   "id": "z14",
+   "name": "Barbie",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "barbie"
+    }
+   ]
+  },
+  {
+   "id": "z15",
+   "name": "Wednesday Addams",
+   "category": "show",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "wednesday addams"
+    },
+    {
+     "a": "addams family"
+    },
+    {
+     "a": "wednesday",
+     "near": [
+      "show",
+      "netflix",
+      "addams",
+      "series"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z16",
+   "name": "Tim Burton films",
+   "category": "show",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "tim burton"
+    },
+    {
+     "a": "beetlejuice"
+    },
+    {
+     "a": "nightmare before christmas"
+    },
+    {
+     "a": "corpse bride"
+    },
+    {
+     "a": "jack skellington"
+    },
+    {
+     "a": "edward scissorhands"
+    }
+   ]
+  },
+  {
+   "id": "z17",
+   "name": "Harry Potter",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "harry potter"
+    },
+    {
+     "a": "hogwarts"
+    },
+    {
+     "a": "voldemort"
+    },
+    {
+     "a": "harrypotter"
+    }
+   ]
+  },
+  {
+   "id": "z18",
+   "name": "Lord of the Rings",
+   "category": "show",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "lord of the rings"
+    },
+    {
+     "a": "lotr"
+    },
+    {
+     "a": "gandalf"
+    },
+    {
+     "a": "gollum"
+    },
+    {
+     "a": "frodo"
+    }
+   ]
+  },
+  {
+   "id": "z19",
+   "name": "Godzilla / King Kong",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "godzilla"
+    },
+    {
+     "a": "king kong"
+    }
+   ]
+  },
+  {
+   "id": "z20",
+   "name": "Jaws / sharks",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "jaws",
+     "near": [
+      "movie",
+      "shark",
+      "film"
+     ]
+    },
+    {
+     "a": "sharks"
+    },
+    {
+     "a": "shark"
+    }
+   ]
+  },
+  {
+   "id": "z21",
+   "name": "Pizza Tower / Cuphead / indie games",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "pizza tower"
+    },
+    {
+     "a": "cuphead"
+    },
+    {
+     "a": "indie games"
+    },
+    {
+     "a": "indie game"
+    }
+   ]
+  },
+  {
+   "id": "z22",
+   "name": "Hollow Knight / Celeste",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "hollow knight"
+    },
+    {
+     "a": "celeste"
+    },
+    {
+     "a": "silksong"
+    }
+   ]
+  },
+  {
+   "id": "z23",
+   "name": "Doors (Roblox)",
+   "category": "game",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "doors roblox"
+    },
+    {
+     "a": "roblox doors"
+    },
+    {
+     "a": "doors",
+     "near": [
+      "roblox",
+      "game",
+      "rush",
+      "ambush",
+      "figure",
+      "seek"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z24",
+   "name": "Piggy / Rainbow Friends",
+   "category": "game",
+   "opinion": "meh",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "rainbow friends"
+    },
+    {
+     "a": "piggy",
+     "near": [
+      "roblox",
+      "game"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z25",
+   "name": "Bendy and the Ink Machine",
+   "category": "game",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "bendy"
+    },
+    {
+     "a": "bendy and the ink machine"
+    },
+    {
+     "a": "ink machine"
+    }
+   ]
+  },
+  {
+   "id": "z26",
+   "name": "Amanda the Adventurer / analog horror",
+   "category": "game",
+   "opinion": "love",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "amanda the adventurer"
+    },
+    {
+     "a": "analog horror"
+    },
+    {
+     "a": "amanda",
+     "near": [
+      "adventurer",
+      "game",
+      "horror"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z27",
+   "name": "The Mandela Catalogue",
+   "category": "show",
+   "opinion": "like",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "mandela catalogue"
+    },
+    {
+     "a": "mandela catalog"
+    },
+    {
+     "a": "mandela catalouge"
+    },
+    {
+     "a": "alternates"
+    }
+   ]
+  },
+  {
+   "id": "z28",
+   "name": "Gacha games",
+   "category": "game",
+   "opinion": "dislike",
+   "pop": true,
+   "aliases": [
+    {
+     "a": "gacha games"
+    },
+    {
+     "a": "genshin"
+    },
+    {
+     "a": "genshin impact"
+    },
+    {
+     "a": "gacha"
+    },
+    {
+     "a": "gacha life"
+    },
+    {
+     "a": "honkai"
+    }
+   ]
+  },
+  {
+   "id": "z29",
+   "name": "Chess",
+   "category": "game",
+   "opinion": "meh",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "chess"
+    },
+    {
+     "a": "checkmate"
+    }
+   ]
+  },
+  {
+   "id": "z30",
+   "name": "Cats vs dogs",
+   "category": "show",
+   "opinion": "like",
+   "pop": false,
+   "aliases": [
+    {
+     "a": "cats or dogs"
+    },
+    {
+     "a": "dogs or cats"
+    },
+    {
+     "a": "cats vs dogs"
+    },
+    {
+     "a": "dog person"
+    },
+    {
+     "a": "cat person"
+    }
+   ]
+  }
+ ]
+}

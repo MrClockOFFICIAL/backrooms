@@ -32,11 +32,9 @@ public class OneWayDoorBlock extends DoorBlock {
         if (!(level instanceof ServerLevel L) || !(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         BlockPos low = state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
         L.playSound(null, low, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 0.9f);
-        if (Studio.level(L.getServer()) == null) {
-            p.sendOverlayMessage(Component.literal("It won't open."));
-            return InteractionResult.SUCCESS;
-        }
-        Studio.enterFromBelow(p);
+        net.minecraft.core.Direction inward = state.getValue(FACING).getOpposite();          // the door faces the room; the stair is behind it
+        p.teleportTo(L, low.getX() + 0.5 + inward.getStepX() * 1.2, low.getY() + 0.5, low.getZ() + 0.5 + inward.getStepZ() * 1.2, java.util.Set.of(), inward.toYRot(), 0, false);
+        p.sendOverlayMessage(Component.literal("The door shuts behind you. Stairs, going up."));
         // it shuts behind you, and is a wall again
         BlockState wall = BackroomsMod.BASEMENT_WALL.defaultBlockState();
         L.setBlock(low, wall, 3);

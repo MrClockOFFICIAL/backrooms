@@ -1,0 +1,68 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "backrooms:block/studio_wall",
+  "c": "backrooms:block/studio_cap_wood",
+  "particle": "backrooms:block/studio_wall"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    5
+   ],
+   "to": [
+    11,
+    6.5,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a"
+    },
+    "south": {
+     "texture": "#a"
+    },
+    "east": {
+     "texture": "#a"
+    },
+    "west": {
+     "texture": "#a"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    6.5,
+    4.5
+   ],
+   "to": [
+    11.5,
+    8,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    },
+    "down": {
+     "texture": "#c"
+    }
+   }
+  }
+ ]
+}

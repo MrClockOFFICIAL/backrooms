@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/po/depth_m",
+  "t1": "backrooms:block/po/white",
+  "particle": "backrooms:block/po/depth_m"
+ },
+ "elements": [
+  {
+   "from": [
+    3.0,
+    5.5,
+    7.75
+   ],
+   "to": [
+    13.0,
+    10.5,
+    8.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.5,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.5,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

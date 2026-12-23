@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/p_tower",
+  "t1": "backrooms:block/st/paper",
+  "particle": "backrooms:block/st/p_tower"
+ },
+ "elements": [
+  {
+   "from": [
+    0.8,
+    0.7,
+    15.75
+   ],
+   "to": [
+    15.2,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      8.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14.4,
+      15.3
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.5,
+      15.3
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.5,
+      15.3
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14.4,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14.4,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

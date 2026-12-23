@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/keysboard",
+  "t1": "backrooms:block/st/wood",
+  "particle": "backrooms:block/st/keysboard"
+ },
+ "elements": [
+  {
+   "from": [
+    2.0,
+    3.5,
+    7.6
+   ],
+   "to": [
+    14.0,
+    12.5,
+    8.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      12,
+      9
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.8,
+      9
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.8,
+      9
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      12,
+      0.8
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      12,
+      0.8
+     ]
+    }
+   }
+  }
+ ]
+}

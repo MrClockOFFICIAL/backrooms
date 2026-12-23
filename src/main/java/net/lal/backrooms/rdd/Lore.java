@@ -209,6 +209,14 @@ public final class Lore {
         return ENTRIES.size();
     }
 
+    /** One part of a story, whichever. */
+    public static ItemStack of(String series, RandomSource r) {
+        List<Integer> parts = SERIES.get(series);
+        if (parts == null) return null;
+        found++;
+        return Rdd.document(parts.get(r.nextInt(parts.size())));
+    }
+
     /** Always a paper about this place (for something that holds exactly one: a sheet lying on the ground). */
     public static void pick(String place, RandomSource r, List<ItemStack> out) {
         List<Integer> pool = BY_PLACE.get(place);

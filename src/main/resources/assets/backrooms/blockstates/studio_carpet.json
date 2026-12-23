@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/studio_carpet"
+   },
+   {
+    "model": "backrooms:block/studio_carpet_2"
+   },
+   {
+    "model": "backrooms:block/studio_carpet_3"
+   },
+   {
+    "model": "backrooms:block/studio_carpet_4"
+   }
+  ]
+ }
+}

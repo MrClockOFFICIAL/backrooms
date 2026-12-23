@@ -28,13 +28,13 @@ public class LayerExtrasClientTest implements FabricClientGameTest {
             server.runCommand("execute as @p at @p run backrooms go basement");
             ctx.waitTicks(60);
             String b = server.computeOnServer(s -> {
-                ServerLevel L = s.getLevel(Layers.BASEMENT);
+                ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
                 int pipes = 0, signs = 0;
                 java.util.Set<String> nums = new java.util.TreeSet<>();
                 for (int x = 0; x < 200; x++) for (int z = 0; z < 200; z++) {
-                    if (L.getBlockState(new BlockPos(x, Layers.FLOOR_Y + 3, z)).is(BackroomsMod.YELLOW_PIPE)) pipes++;
-                    var st = L.getBlockState(new BlockPos(x, Layers.FLOOR_Y + 2, z));
-                    if (st.is(Blocks.OAK_WALL_SIGN) && L.getBlockEntity(new BlockPos(x, Layers.FLOOR_Y + 2, z)) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sb) {
+                    if (L.getBlockState(new BlockPos(x, net.lal.backrooms.Strata.BASEMENT_FLOOR + 3, z)).is(BackroomsMod.YELLOW_PIPE)) pipes++;
+                    var st = L.getBlockState(new BlockPos(x, net.lal.backrooms.Strata.BASEMENT_FLOOR + 2, z));
+                    if (st.is(Blocks.OAK_WALL_SIGN) && L.getBlockEntity(new BlockPos(x, net.lal.backrooms.Strata.BASEMENT_FLOOR + 2, z)) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sb) {
                         signs++;
                         nums.add(sb.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT).getMessages(false).get(1).getString());
                     }
@@ -49,25 +49,25 @@ public class LayerExtrasClientTest implements FabricClientGameTest {
             server.runCommand("execute as @p at @p run backrooms go water_damage");
             ctx.waitTicks(60);
             int beds = server.computeOnServer(s -> {
-                ServerLevel L = s.getLevel(Layers.WATER);
+                ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
                 int n = 0;
                 for (int x = 0; x < 200; x++) for (int z = 0; z < 200; z++)
-                    if (L.getBlockState(new BlockPos(x, Layers.FLOOR_Y + 1, z)).is(Blocks.STRAW_BED)) n++;
+                    if (L.getBlockState(new BlockPos(x, net.lal.backrooms.Strata.WATER_FLOOR + 1, z)).is(Blocks.STRAW_BED)) n++;
                 return n;
             });
             System.out.println("[extras] water damage bed blocks: " + beds);
             if (beds == 0) throw new AssertionError("no sodden bedroom with bedrooms = 1");
             // wade: a 3-deep pool around the player
             server.computeOnServer(s -> {
-                ServerLevel L = s.getLevel(Layers.WATER);
+                ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
                 var p = s.getPlayerList().getPlayers().get(0);
-                BlockPos at = new BlockPos(5000, 100, 5000);
+                BlockPos at = new BlockPos(100, net.lal.backrooms.Strata.WATER_FLOOR + 1, 100);
                 for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
                     L.setBlock(at.offset(dx, -1, dz), Blocks.STONE.defaultBlockState(), 3);
                     for (int dy = 0; dy < 3; dy++) L.setBlock(at.offset(dx, dy, dz), Blocks.WATER.defaultBlockState(), 3);
                     for (int dy = 3; dy < 6; dy++) L.setBlock(at.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 3);
                 }
-                p.teleportTo(L, 5000.5, 100, 5000.5, java.util.Set.of(), 0f, 0f, true);
+                p.teleportTo(L, 100.5, net.lal.backrooms.Strata.WATER_FLOOR + 1, 100.5, java.util.Set.of(), 0f, 0f, true);
                 return null;
             });
             ctx.waitTicks(470);

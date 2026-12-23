@@ -142,7 +142,8 @@ public class LodgerEntity extends Mob {
 
     public static boolean isTile(BlockState s) {
         return s.is(BackroomsMod.LEVEL0_CEILING_TILE) || s.is(BackroomsMod.LEVEL0_LIGHT) || s.is(BackroomsMod.LEVEL0_FLICKERING_LIGHT)
-                || s.is(net.lal.backrooms.studio.StudioBlocks.CEILING);
+                || s.is(net.lal.backrooms.studio.StudioBlocks.CEILING)
+                || s.is(net.lal.backrooms.studio.StudioBlocks.TILE_WHITE) || s.is(net.lal.backrooms.studio.StudioBlocks.TILE_MISSING);
     }
 
     public static boolean isLit(BlockState s) {

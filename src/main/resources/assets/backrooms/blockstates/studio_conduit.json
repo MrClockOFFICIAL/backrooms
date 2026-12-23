@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=north,run=vertical": {
+   "model": "backrooms:block/studio_conduit_vertical"
+  },
+  "facing=north,run=horizontal": {
+   "model": "backrooms:block/studio_conduit_horizontal"
+  },
+  "facing=north,run=up_left": {
+   "model": "backrooms:block/studio_conduit_up_left"
+  },
+  "facing=north,run=up_right": {
+   "model": "backrooms:block/studio_conduit_up_right"
+  },
+  "facing=north,run=down_left": {
+   "model": "backrooms:block/studio_conduit_down_left"
+  },
+  "facing=north,run=down_right": {
+   "model": "backrooms:block/studio_conduit_down_right"
+  },
+  "facing=east,run=vertical": {
+   "model": "backrooms:block/studio_conduit_vertical",
+   "y": 90
+  },
+  "facing=east,run=horizontal": {
+   "model": "backrooms:block/studio_conduit_horizontal",
+   "y": 90
+  },
+  "facing=east,run=up_left": {
+   "model": "backrooms:block/studio_conduit_up_left",
+   "y": 90
+  },
+  "facing=east,run=up_right": {
+   "model": "backrooms:block/studio_conduit_up_right",
+   "y": 90
+  },
+  "facing=east,run=down_left": {
+   "model": "backrooms:block/studio_conduit_down_left",
+   "y": 90
+  },
+  "facing=east,run=down_right": {
+   "model": "backrooms:block/studio_conduit_down_right",
+   "y": 90
+  },
+  "facing=south,run=vertical": {
+   "model": "backrooms:block/studio_conduit_vertical",
+   "y": 180
+  },
+  "facing=south,run=horizontal": {
+   "model": "backrooms:block/studio_conduit_horizontal",
+   "y": 180
+  },
+  "facing=south,run=up_left": {
+   "model": "backrooms:block/studio_conduit_up_left",
+   "y": 180
+  },
+  "facing=south,run=up_right": {
+   "model": "backrooms:block/studio_conduit_up_right",
+   "y": 180
+  },
+  "facing=south,run=down_left": {
+   "model": "backrooms:block/studio_conduit_down_left",
+   "y": 180
+  },
+  "facing=south,run=down_right": {
+   "model": "backrooms:block/studio_conduit_down_right",
+   "y": 180
+  },
+  "facing=west,run=vertical": {
+   "model": "backrooms:block/studio_conduit_vertical",
+   "y": 270
+  },
+  "facing=west,run=horizontal": {
+   "model": "backrooms:block/studio_conduit_horizontal",
+   "y": 270
+  },
+  "facing=west,run=up_left": {
+   "model": "backrooms:block/studio_conduit_up_left",
+   "y": 270
+  },
+  "facing=west,run=up_right": {
+   "model": "backrooms:block/studio_conduit_up_right",
+   "y": 270
+  },
+  "facing=west,run=down_left": {
+   "model": "backrooms:block/studio_conduit_down_left",
+   "y": 270
+  },
+  "facing=west,run=down_right": {
+   "model": "backrooms:block/studio_conduit_down_right",
+   "y": 270
+  }
+ }
+}

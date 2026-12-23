@@ -1,0 +1,149 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/black",
+  "t1": "backrooms:block/st/onair_lit",
+  "t2": "backrooms:block/st/red",
+  "particle": "backrooms:block/st/black"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    4,
+    13.6
+   ],
+   "to": [
+    14,
+    9,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      12,
+      5
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      12,
+      5
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2.4,
+      5
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2.4,
+      5
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      12,
+      2.4
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      12,
+      2.4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.2,
+    4.2,
+    13.5
+   ],
+   "to": [
+    13.8,
+    8.8,
+    13.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t1",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      11.6,
+      4.6
+     ]
+    },
+    "east": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      0.5,
+      4.6
+     ]
+    },
+    "west": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      0.5,
+      4.6
+     ]
+    },
+    "up": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      11.6,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      11.6,
+      0.5
+     ]
+    }
+   },
+   "light_emission": 15,
+   "shade_direction_override": "up"
+  }
+ ]
+}

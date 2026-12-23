@@ -80,7 +80,7 @@ public final class CampBlocks {
         return s;
     }
 
-    static Map<Direction, VoxelShape> turned(double[]... boxes) {
+    public static Map<Direction, VoxelShape> turned(double[]... boxes) {
         Map<Direction, VoxelShape> m = new EnumMap<>(Direction.class);
         for (Direction d : Direction.Plane.HORIZONTAL) m.put(d, turn(d, boxes));
         return m;

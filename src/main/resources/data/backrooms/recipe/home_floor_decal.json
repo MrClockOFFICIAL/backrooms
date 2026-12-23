@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "Y"
+ ],
+ "key": {
+  "Y": "minecraft:yellow_dye"
+ },
+ "result": {
+  "id": "backrooms:home_floor_decal",
+  "count": 2
+ }
+}

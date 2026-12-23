@@ -65,6 +65,8 @@ The Collective is a **secret level**. It lives below the "SPOILERS PAST THIS POI
 
 **Level 0 update secrets [ANSWER 11 Dec]:** the Exit, the Abandoned Studio (with the Hollow Suburb and the Red Street) and the Lodger are secret too. Above the README's spoiler line the public wordings are only: "a way out that very few will find" (Exit), "somewhere under Level 0" (Studio, Red Street) and "something in the ceilings" (Lodger). Never in `/backroomshelp` or the Showroom catalogue.
 
+**The Studio itself is no longer secret [ANSWER 22 Dec]:** the README may name it openly (the Still Lifes section does). The Exit, the Hollow Suburb, the Red Street and the Lodger stay secret.
+
 ## 7. Style
 
 * Player-facing names: **The Parking Lot** (not "Level 1"), **Motion** (not "Level 94" / "Dreamed Hills"), **Fisher Mill**, **The Fisher Mill Lifeform**. Internal ids `level1` and `level94` stay.

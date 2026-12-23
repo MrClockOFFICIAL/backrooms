@@ -478,6 +478,8 @@ public class RddController extends BlockEntity {
         portal = p.id();
         outward = p.toDim().equals("minecraft:overworld");
         go(OPEN);
+        net.lal.backrooms.momo.phone.PhoneRules.rddOpened(s.getServer());          // from now on she can be texted in the overworld too (never resets)
+        for (net.minecraft.server.level.ServerPlayer near : s.getServer().getPlayerList().getPlayers()) if (near.level() == s && near.blockPosition().closerThan(worldPosition, 48)) net.lal.backrooms.momo.mind.Bonds.event(near, "opened_rdd");
         stageLength = ticks;
         status = "open";
         addLog(Component.translatable("rdd.backrooms.log.opened", p.toDim().endsWith("level0") ? "Level 0" : "Overworld",

@@ -1,7 +1,117 @@
 {
- "variants": {
-  "": {
-   "model": "backrooms:block/studio_desk"
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "left": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk_left"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk_right"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk_left",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk_right",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk_left",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk_right",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk_left",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/studio_desk_right",
+    "y": 270
+   }
   }
- }
+ ]
 }

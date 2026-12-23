@@ -271,6 +271,10 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
             oldPull = old[2];
             for (int q = 0; q < cur.length; q++) cur[q] = Mth.lerp(blendK, old[q], cur[q]);
         }
+        // hanging, the whole body is pressed 2 pixels up into the tile, so hands and feet meet the ceiling instead of hovering under it
+        float hang = onFloor ? 0f : 1f;
+        if (blending) hang = Mth.lerp(blendK, (s.prevMode == 3 || s.prevMode == 4) ? 0f : 1f, hang);
+        root().y += 2f * hang;
         float hipsY = cur[0], pitch = cur[1], pull = cur[2], jawOpen = cur[3], headLook = cur[4], tilt = cur[5];
         if (s.flinch) { hipsY += 1.5f; pull = Math.max(pull, 0.7f); }
         body.y = hipsY + 0.5f * breath;
@@ -379,8 +383,8 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
      */
     public float[] measureTips() {
         for (int i = 0; i < 2; i++) {
-            Matrix4f top = local(body);
-            Matrix4f armM = new Matrix4f(local(body)).mul(local(abdomen)).mul(local(chest)).mul(local(arm[i])).mul(local(fore[i])).mul(local(hand[i]));
+            Matrix4f top = new Matrix4f().translation(0, root().y, 0).mul(local(body));
+            Matrix4f armM = new Matrix4f(new Matrix4f().translation(0, root().y, 0).mul(local(body))).mul(local(abdomen)).mul(local(chest)).mul(local(arm[i])).mul(local(fore[i])).mul(local(hand[i]));
             float low = -1e9f;
             for (int k = 0; k < 4; k++) {
                 Matrix4f m = new Matrix4f(armM).mul(local(finger[i][k][0])).mul(local(finger[i][k][1])).mul(local(finger[i][k][2]));
@@ -400,7 +404,7 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
 
     /** For tests: the lowest point of the body itself (the belly and ribs), model pixels, to check that it clears the ceiling. */
     public float bellyY() {
-        Matrix4f cm = new Matrix4f(local(body)).mul(local(abdomen)).mul(local(chest));
+        Matrix4f cm = new Matrix4f(new Matrix4f().translation(0, root().y, 0).mul(local(body))).mul(local(abdomen)).mul(local(chest));
         float low = -1e9f;
         for (float dz : new float[]{-2.6f, 2.6f}) for (float dy : new float[]{-8f, 0f}) low = Math.max(low, cm.transformPosition(new Vector3f(0, dy, dz)).y);
         return low;

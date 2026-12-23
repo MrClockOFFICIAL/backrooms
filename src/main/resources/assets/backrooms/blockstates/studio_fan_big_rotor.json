@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/studio_fan_big_rotor"
+  },
+  "facing=east": {
+   "model": "backrooms:block/studio_fan_big_rotor",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/studio_fan_big_rotor",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/studio_fan_big_rotor",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "all": "backrooms:block/pt_tile",
+  "particle": "backrooms:block/pt_tile"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    0,
+    0
+   ],
+   "to": [
+    10,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#all",
+     "cullface": "north",
+     "uv": [
+      6,
+      0.0,
+      10,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#all",
+     "cullface": "south",
+     "uv": [
+      6,
+      0.0,
+      10,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#all",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#all",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#all",
+     "cullface": "up",
+     "uv": [
+      6,
+      0.0,
+      10,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "#all",
+     "cullface": "down",
+     "uv": [
+      6,
+      0.0,
+      10,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

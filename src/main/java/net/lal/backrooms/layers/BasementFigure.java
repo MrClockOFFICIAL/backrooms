@@ -2,11 +2,17 @@ package net.lal.backrooms.layers;
 
 import net.lal.backrooms.collective.CollectiveEntities;
 import net.lal.backrooms.collective.WallflowerEntity;
+import net.lal.backrooms.Strata;
 import net.minecraft.core.BlockPos;
+import net.lal.backrooms.Strata;
 import net.minecraft.server.level.ServerLevel;
+import net.lal.backrooms.Strata;
 import net.minecraft.server.level.ServerPlayer;
+import net.lal.backrooms.Strata;
 import net.minecraft.world.entity.Entity;
+import net.lal.backrooms.Strata;
 import net.minecraft.world.level.block.state.BlockState;
+import net.lal.backrooms.Strata;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -49,12 +55,12 @@ public final class BasementFigure {
         BlockPos.MutableBlockPos c = new BlockPos.MutableBlockPos();
         int far = 0;
         for (int d = 2; d <= 40; d++) {
-            c.set(p.getX() + dir.x * d, Layers.FLOOR_Y + 1, p.getZ() + dir.z * d);
+            c.set(p.getX() + dir.x * d, Strata.floorOf(Strata.at(p.getY())) + 1, p.getZ() + dir.z * d);
             if (!L.getBlockState(c).isAir() || !L.getBlockState(c.above()).isAir() || !L.getBlockState(c.above(2)).isAir() || !L.getBlockState(c.below()).isSolid()) break;
             far = d;
         }
         if (far < 26) return;
-        c.set(p.getX() + dir.x * far, Layers.FLOOR_Y + 1, p.getZ() + dir.z * far);
+        c.set(p.getX() + dir.x * far, Strata.floorOf(Strata.at(p.getY())) + 1, p.getZ() + dir.z * far);
         WallflowerEntity f = CollectiveEntities.WALLFLOWER.create(L, net.minecraft.world.entity.EntitySpawnReason.EVENT);
         if (f == null) return;
         f.setNoAi(true);
@@ -73,7 +79,7 @@ public final class BasementFigure {
         if (p.getRandom().nextInt(3) != 0) return;
         BlockPos at = p.blockPosition();
         for (int tries = 0; tries < 40; tries++) {
-            BlockPos q = at.offset(p.getRandom().nextInt(25) - 12, 0, p.getRandom().nextInt(25) - 12).atY(Layers.FLOOR_Y + Layers.H);
+            BlockPos q = at.offset(p.getRandom().nextInt(25) - 12, 0, p.getRandom().nextInt(25) - 12).atY(Strata.floorOf(Strata.at(p.getY())) + Layers.H);
             BlockState s = L.getBlockState(q);
             if (s.is(net.lal.backrooms.BackroomsMod.PULL_CHAIN_LAMP) && !s.getValue(net.lal.backrooms.PullChainBlock.LIT)) {
                 L.setBlock(q, s.setValue(net.lal.backrooms.PullChainBlock.LIT, true), 3);

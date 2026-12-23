@@ -42,6 +42,9 @@
   "facing=north,paper=13": {
    "model": "backrooms:block/fisher_mill_crawl_hole"
   },
+  "facing=north,paper=14": {
+   "model": "backrooms:block/fisher_mill_crawl_hole"
+  },
   "facing=east,paper=0": {
    "model": "backrooms:block/fisher_mill_crawl_hole",
    "y": 90
@@ -95,6 +98,10 @@
    "y": 90
   },
   "facing=east,paper=13": {
+   "model": "backrooms:block/fisher_mill_crawl_hole",
+   "y": 90
+  },
+  "facing=east,paper=14": {
    "model": "backrooms:block/fisher_mill_crawl_hole",
    "y": 90
   },
@@ -154,6 +161,10 @@
    "model": "backrooms:block/fisher_mill_crawl_hole",
    "y": 180
   },
+  "facing=south,paper=14": {
+   "model": "backrooms:block/fisher_mill_crawl_hole",
+   "y": 180
+  },
   "facing=west,paper=0": {
    "model": "backrooms:block/fisher_mill_crawl_hole",
    "y": 270
@@ -207,6 +218,10 @@
    "y": 270
   },
   "facing=west,paper=13": {
+   "model": "backrooms:block/fisher_mill_crawl_hole",
+   "y": 270
+  },
+  "facing=west,paper=14": {
    "model": "backrooms:block/fisher_mill_crawl_hole",
    "y": 270
   }

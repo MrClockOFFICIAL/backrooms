@@ -31,11 +31,10 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
- * The poolrooms dimension: the real poolrooms, of which the pools under Level 0 are only the top. Endless,
- * five levels deep (three white, two blue), built around you a cell of a level at a time
- * ({@link PoolBuilder}). The way in is the deep drain at the bottom of the old pools under Level 0 (or
- * {@code /backrooms go deep_pools}); the way out, a ladder up to a manhole in some of the top level's
- * shaft rooms. Between the levels: spiral stairs, ladders, waterfalls, slides and drains.
+ * The poolrooms dimension: the real poolrooms, of which the pools under Level 0 are only the top. Endless: one great main floor (the deck), with partial floors over and under
+ * it here and there, built around you a cell at a time ({@link PoolBuilder}, {@link DeckLayout}, {@link DeckFloors}). The way in is the deep drain at the bottom of the old
+ * pools under Level 0 (or {@code /backrooms go deep_pools}); the way out, a ladder up to a manhole, one in every 8 x 8 regions. Between the floors: stairs, ladders,
+ * waterfalls, slides and deep basins. Ground built before the redesign keeps its old five levels.
  */
 public final class Poolrooms {
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "poolrooms"));
@@ -53,6 +52,8 @@ public final class Poolrooms {
     public static void init() {
         PayloadTypeRegistry.clientboundPlay().register(PoolPayload.TYPE, PoolPayload.CODEC);
         PoolBlocks.init();
+        PoolStyle.init();
+        PoolProps.init();
         PoolItems.init();
         PoolSounds.init();
     }
@@ -66,9 +67,28 @@ public final class Poolrooms {
         return building;
     }
 
-    /** Builds a cell of a level now, if it isn't yet. */
+    /**
+     * Whether this cell (all its heights) is on the new main floor: yes if it was started that way; no if anything of it was built the old way (old worlds keep what
+     * they have); otherwise decided now, by the config ({@code layout}), and kept.
+     */
+    /** Which kind of zone a region of the main floor is (0 pool hall, 1 flooded hall, 2 court); for tests. */
+    public static int zoneOf(ServerLevel L, int rx, int rz) {
+        return DeckLayout.zone(builder(L), rx, rz);
+    }
+
+    public static boolean isDeck(ServerLevel L, int i, int j) {
+        Data d = Data.get(L);
+        if (d.isDeck(i, j)) return true;
+        if (d.isOld(i, j) || !PoolConfig.newLayout()) return false;
+        d.addDeck(i, j, PoolConfig.mazeLayout());
+        builder(L).forgetVersion(i, j);
+        return true;
+    }
+
+    /** Builds a cell of a level now, if it isn't yet (a cell of the new main floor is one piece: its level is ignored). */
     public static void ensure(ServerLevel L, int i, int j, int lv) {
         Data d = Data.get(L);
+        if (isDeck(L, i, j)) lv = PoolBuilder.MAIN;
         if (d.has(i, j, lv)) return;
         builder(L).build(i, j, lv);
         d.add(i, j, lv);
@@ -88,14 +108,21 @@ public final class Poolrooms {
         double bd = Double.MAX_VALUE;
         for (ServerPlayer p : L.players()) {
             int pl = PoolBuilder.levelOf(p.getY()), ci = PoolBuilder.cellOf(p.getX()), cj = PoolBuilder.cellOf(p.getZ());
-            for (int lv = Math.max(0, pl - 1); lv <= Math.min(PoolBuilder.LEVELS - 1, pl + 1); lv++)
-                for (int i = ci - BUILD_RADIUS; i <= ci + BUILD_RADIUS; i++)
-                    for (int j = cj - BUILD_RADIUS; j <= cj + BUILD_RADIUS; j++) {
+            for (int i = ci - BUILD_RADIUS; i <= ci + BUILD_RADIUS; i++)
+                for (int j = cj - BUILD_RADIUS; j <= cj + BUILD_RADIUS; j++) {
+                    double dx = (i + 0.5) * PoolBuilder.CELL - p.getX(), dz = (j + 0.5) * PoolBuilder.CELL - p.getZ();
+                    if (isDeck(L, i, j)) {                                       // the new main floor: one piece a cell
+                        if (d.has(i, j, PoolBuilder.MAIN)) continue;
+                        double cost = dx * dx + dz * dz;
+                        if (cost < bd) { bd = cost; best = new int[]{i, j, PoolBuilder.MAIN}; }
+                        continue;
+                    }
+                    for (int lv = Math.max(0, pl - 1); lv <= Math.min(PoolBuilder.LEVELS - 1, pl + 1); lv++) {
                         if (d.has(i, j, lv)) continue;
-                        double dx = (i + 0.5) * PoolBuilder.CELL - p.getX(), dz = (j + 0.5) * PoolBuilder.CELL - p.getZ();
                         double cost = dx * dx + dz * dz + Math.abs(lv - pl) * 6000;
                         if (cost < bd) { bd = cost; best = new int[]{i, j, lv}; }
                     }
+                }
         }
         return best;
     }
@@ -110,7 +137,7 @@ public final class Poolrooms {
             for (int dx = -r; dx <= r; dx++)
                 for (int dz = -r; dz <= r; dz++) {
                     if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
-                    PoolBuilder.Col c = b.column(lv, x + dx, z + dz);
+                    PoolBuilder.Col c = b.column(isDeck(L, PoolBuilder.cellOf(x + dx), PoolBuilder.cellOf(z + dz)) ? PoolBuilder.MAIN : lv, x + dx, z + dz);
                     if (c.kind != PoolBuilder.Col.OPEN || c.ceil - c.floor < 4) continue;
                     if (wet && c.water != Integer.MIN_VALUE && c.water - c.floor >= 2) return new BlockPos(x + dx, c.water, z + dz);
                     if ((c.water == Integer.MIN_VALUE || c.water - c.floor <= 1) && dry == null) {
@@ -123,7 +150,7 @@ public final class Poolrooms {
 
     /** Where you come in: the bright pool halls on the top level. */
     public static BlockPos arrival(ServerLevel L) {
-        return spot(L, 0, 20, 20, false);
+        return spot(L, 0, 20, 20, isDeck(L, PoolBuilder.cellOf(20), PoolBuilder.cellOf(20)));      // on the new main floor you come up in a pool (the way in is the doorway at the bottom of an old one)
     }
 
     /** From the deep drain at the bottom of the old pools under Level 0. */
@@ -151,6 +178,10 @@ public final class Poolrooms {
     /** A drain or a slide: down to the level below, into its water if it has any near. */
     public static void down(ServerLevel L, ServerPlayer p, BlockPos from, String how) {
         if (L.dimension() != KEY || !cooled(p)) return;
+        if (isDeck(L, PoolBuilder.cellOf(from.getX()), PoolBuilder.cellOf(from.getZ()))) {      // (the new main floor has no levels under it, and its own ways down)
+            p.sendOverlayMessage(Component.literal("It doesn't go any further down."));
+            return;
+        }
         int lv = PoolBuilder.levelOf(from.getY() + 1);
         if (lv + 1 >= PoolBuilder.LEVELS) {
             p.sendOverlayMessage(Component.literal("It doesn't go any further down."));
@@ -164,6 +195,18 @@ public final class Poolrooms {
         L.playSound(null, at, net.minecraft.sounds.SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS, 1.0f, 1.0f);
         p.sendOverlayMessage(Component.literal((how.equals("slide") ? "Down the slide, round and round in the dark, and out with a splash into "
                 : "The drain sucks you down a long pipe, and spits you out into ") + PoolBuilder.AREA_TITLES[builder(L).area(lv + 1, at.getX(), at.getZ())] + "."));
+    }
+
+    /** Where in the poolrooms a player is, in words ({@code /backrooms where}). */
+    public static String areaOf(ServerLevel L, ServerPlayer p) {
+        PoolBuilder b = builder(L);
+        if (!isDeck(L, PoolBuilder.cellOf(p.getX()), PoolBuilder.cellOf(p.getZ())))
+            return PoolBuilder.AREA_TITLES[b.area(PoolBuilder.levelOf(p.getY()), p.getBlockX(), p.getBlockZ())];
+        int under = b.under(p.getBlockX(), p.getY(), p.getBlockZ());
+        String own = under == 0 ? b.placeName(p.getBlockX(), p.getBlockZ()) : null;
+        if (own != null) return own;
+        return under < 0 ? "a deep basin" : under > 0 ? DeckFloors.LOWER_TITLES[under]
+                : DeckLayout.ZONE_TITLES[DeckLayout.zone(b, Math.floorDiv(p.getBlockX(), PoolBuilder.REGION), Math.floorDiv(p.getBlockZ(), PoolBuilder.REGION))];
     }
 
     private static boolean cooled(ServerPlayer p) {
@@ -215,8 +258,12 @@ public final class Poolrooms {
             }
             if (now % 20 == 0)
                 for (ServerPlayer p : L.players()) {
-                    int lv = PoolBuilder.levelOf(p.getY());
-                    ServerPlayNetworking.send(p, new PoolPayload(b.area(lv, p.getBlockX(), p.getBlockZ()), lv));
+                    boolean deck = isDeck(L, PoolBuilder.cellOf(p.getX()), PoolBuilder.cellOf(p.getZ()));
+                    int lv = deck ? PoolBuilder.MAIN : PoolBuilder.levelOf(p.getY());
+                    int under = deck ? b.under(p.getBlockX(), p.getY(), p.getBlockZ()) : 0;
+                    ServerPlayNetworking.send(p, new PoolPayload(under != 0 ? DeckFloors.area(under) : deck && b.ambience(p.getBlockX(), p.getBlockY(), p.getBlockZ()) >= 0 ? b.ambience(p.getBlockX(), p.getBlockY(), p.getBlockZ()) : b.area(lv, p.getBlockX(), p.getBlockZ()), deck ? 0 : lv,
+                            deck && DeckFloors.inBasin(b, p.getBlockX(), p.getY(), p.getBlockZ()) ? 4 : under >= DeckFloors.UNDERCROFT ? 3 : under > 0 ? 2
+                                    : deck && b.tint(p.getBlockX(), p.getBlockY(), p.getBlockZ()) != 0 ? b.tint(p.getBlockX(), p.getBlockY(), p.getBlockZ()) : deck && zoneOf(L, Math.floorDiv(p.getBlockX(), 128), Math.floorDiv(p.getBlockZ(), 128)) == DeckLayout.MINT ? 1 : 0));
                 }
         }
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
@@ -239,6 +286,20 @@ public final class Poolrooms {
         Data d = Data.get(L);
         d.entries.add("aid|" + p.asLong());
         d.setDirty();
+    }
+
+    /** Whether something that gives what it holds only once (a bag, a shelf, a logbook) has been gone through. */
+    static boolean used(ServerLevel L, BlockPos p) {
+        return firstAidUsed(L, p);
+    }
+
+    static void use(ServerLevel L, BlockPos p) {
+        useFirstAid(L, p);
+    }
+
+    /** For tests. */
+    public static void forgetUsed(ServerLevel L, BlockPos p) {
+        USED_ELSEWHERE.remove(p.asLong());
     }
 
     public static void clear() {
@@ -272,6 +333,69 @@ public final class Poolrooms {
                 for (String e : entries) if (e.startsWith("u|")) units.add(e);
             }
             return units;
+        }
+
+        private Set<String> decks;
+
+        private Set<String> decks() {
+            if (decks == null) {
+                decks = new HashSet<>();
+                for (String e : entries) if (e.startsWith("v2|") || e.startsWith("v3|")) decks.add(e);
+            }
+            return decks;
+        }
+
+        /** Whether this cell column was started on the new main floor. */
+        public boolean isDeck(int i, int j) {
+            return decks().contains("v2|" + i + "|" + j) || decks().contains("v3|" + i + "|" + j);
+        }
+
+        /** How a cell was built, or would be now: 1 the old five levels, 2 the open main floor, 3 the maze. */
+        int version(int i, int j) {
+            if (decks().contains("v3|" + i + "|" + j)) return 3;
+            if (decks().contains("v2|" + i + "|" + j)) return 2;
+            return isOld(i, j) || !PoolConfig.newLayout() ? 1 : PoolConfig.mazeLayout() ? 3 : 2;
+        }
+
+        private Map<String, String> notes;
+
+        private Map<String, String> notes() {
+            if (notes == null) {
+                notes = new HashMap<>();
+                for (String e : entries) if (e.startsWith("m|") || e.startsWith("o|")) note(e);
+            }
+            return notes;
+        }
+
+        private void note(String e) {
+            int k = e.lastIndexOf('|') + 1;
+            notes.put(e.substring(0, k), e.substring(k));
+        }
+
+        /** What was written down under a key ("m|x|z|": a region of the maze; "o|x|z|": whether it is an open one), or null. */
+        String find(String key) {
+            return notes().get(key);
+        }
+
+        void write(String e) {
+            notes();
+            note(e);
+            entries.add(e);
+            setDirty();
+        }
+
+        void addDeck(int i, int j, boolean maze) {
+            String v = maze ? "v3|" : "v2|";
+            if (decks().add(v + i + "|" + j)) {
+                entries.add(v + i + "|" + j);
+                setDirty();
+            }
+        }
+
+        /** Whether any of the old five levels of this cell column was built. */
+        public boolean isOld(int i, int j) {
+            for (int lv = 0; lv < PoolBuilder.LEVELS; lv++) if (has(i, j, lv)) return true;
+            return false;
         }
 
         public boolean has(int i, int j, int lv) {

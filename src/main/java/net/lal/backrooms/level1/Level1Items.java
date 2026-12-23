@@ -204,6 +204,7 @@ public final class Level1Items {
                 p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 240, 0));
                 p.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 0));
                 p.addEffect(new MobEffectInstance(HYDROLITIS, 1200, 0));
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp) net.lal.backrooms.momo.mind.Bonds.event(sp, "drank_puddle");
                 p.sendOverlayMessage(Component.literal("Warm, gritty, tastes of rust and something worse. Your stomach turns. Hydrolitis."));
             }
             return super.finishUsingItem(stack, level, entity);

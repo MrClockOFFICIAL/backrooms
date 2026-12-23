@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_towel_wet"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_towel_wet",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_towel_wet",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_towel_wet",
+   "y": 270
+  }
+ }
+}

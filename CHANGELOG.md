@@ -1,5 +1,135 @@
 # Changelog
 
+## Unreleased (21 Dec): poolrooms vaults (first pass) and Momo's phone (needs the Mobile Networks mod; optional)
+
+### Added (23 Dec): more of the Studio, and a song (Beta 1.2)
+- **Fourteen new kinds of room in the Studio**, on new ground only: drum rooms, piano rooms, echo chambers, tape archives, equipment stores and repair workshops; orchestra halls, television sets and small theatres (rare); and five strange rooms, one of them in about one 128 x 128 region in 20: a room full of air conditioners, a control room that looks into a copy of itself, a room of clocks, a great empty room with one microphone, and rows of chairs before a television.
+- **82 new objects**, among them 20 posters and about 30 other things for walls (record sleeves, photographs, signs, guitars, diffusers, patch bays, neon notes, rugs, fans, air conditioners), in rooms and in corridors. One poster is much rarer than the rest (`oval_poster`, 1 in 300).
+- Tape shelves in the archives can be searched.
+- ***Do You Like Air Conditioning*:** about once in five hours of somebody being in the Studio, every loudspeaker plays it, once (2:46). While it plays, twelve Still Lifes come out of the rooms around you, open doors and hunt you. When it ends they stand still, and are gone once nobody looks. `song_hours`, `song_still_lifes`, `song_speed` and `song_damage` in `config/backrooms_studio.json`; `/backrooms studio_song` (operators) starts and stops it. Not on Peaceful, and nobody in Creative is hunted.
+- `/backrooms locate studio` and `go studio` know `orchestra_hall`, `television_set`, `theatre` and `strange_room`.
+- `config/backrooms_studio.json`: `working_rooms`, `big_halls`, `strange_rooms`.
+- For development: `-PprivatePosters=<folder>` puts your own `own.png` (128 x 192) on the rarest poster in a private build.
+
+### Fixed (23 Dec): your own tapes in the creative inventory (Beta 1.2)
+- **Music in `config/backrooms_studio_tapes/` now shows in the Backrooms creative tab**, one cassette for each file. It could be found in the Studio, but was never in the tab. After `/backrooms tapes reload` the tab is up to date. (In your own worlds; a server's tapes are not listed.)
+
+### Fixed (23 Dec): Studio doors (Beta 1.2)
+- **The Studio's white doors had their knob on the hinge side.** It is now on the other edge, as on any door.
+- The red fire door's writing was backwards on one side.
+- For development: `-PprivateTapes=<folder>` builds a private jar with your own music in it for the Studio's cassettes. Ordinary builds have none.
+- New test `DoorsClientTest` (which side the knob is on, and pictures of every swinging door from both sides).
+
+### Changed (22 Dec): Level 0's upper floors go on for ever (Beta 1.2)
+- **Upper floors no longer stop at the edge of the section you climbed up in.** They are built as you walk, like the main floor, with doorways from each stretch to the next. Upper floors in worlds you already have open up as well.
+- **Staircases down on the upper floors:** about 1 new stretch in 4 has one, and about 1 in 7 has one up (`upperStairsDown` 0.25 and `upperStairsUp` 0.15 in `config/backrooms_level0.json`). Still six floors at most.
+- A crawlspace that runs through an upper floor is walled round and left whole. Before, a third or higher floor could be built straight through one.
+- New test `Level0UpperClientTest`.
+
+### Added (22 Dec): Still Lifes (Beta 1.2)
+- **Still Lifes:** people made from Minecraft skins, in Level 0 (1 section in 150) and the Abandoned Studio (1 room in 40; tape rooms 1 in 80, carpet rooms 1 in 100). Clothes stay exactly as drawn; skin becomes smooth putty and the body is wrong in two to four ways, different for every one.
+- Four kinds that behave differently: some never move while watched, some follow at a distance and never attack, some copy, and a few run at you (three hits kill without armour). Hitting one leaves a scar that stays. They freeze where they stand when beaten, and are gone once nobody looks.
+- They have no voice and no breath: only cloth, shoes, zips and wet clay (9 sounds, 5 takes each). Being near one makes the level's sound duller.
+- 25 skins come with the mod: 21 invented people made by `tools/make_still_life_skins.py`, and four by the author.
+- **Your own skins:** `config/backrooms_still_life_skins/`; players get them from the server. Never part of the mod.
+- **Still Life's Clothes:** what one wore, wearable on the chest slot. Looks only, no armour.
+- Impostors: with other players online, about 1 in 20 is made from one of them (alone, 1 in 100 from you). `impostors` turns it off.
+- `/stilllife spawn|preview|sheet|list|reload` (operators), a spawn egg, `config/backrooms_still_life.json`.
+- Momo's phone: when she texts as a friend and a Still Life with that friend's face is near you, she says so.
+
+### Added (22 Dec): the poolrooms are a maze (Beta 1.2)
+- New ground in the poolrooms is a maze of tiled rooms and three-wide passages: offset doorways, short views, dead ends, loops and junctions that all look alike. The big open halls are rare. Pools already explored keep their layout, and the two join by doorways.
+- Tight places: low passages, flooded culverts you have to swim, underwater passages with air pockets, catwalks behind the walls, stairs up and over, a drop you can't climb back up, doors that open from one side, closets, shower rooms, locker rooms, cubicles, stairwells and pump rooms.
+- 20 one-of-a-kind areas, about one region in 12.
+- 105 objects, on the walls, on the floors and in the water, in little scenes. Bags, shelves and bins can be searched once; radios, taps, showers, sinks, telephones and dropped phones work.
+- Sound: 16 new room loops, a pump or water somewhere behind the walls, and sounds for the objects.
+- `config/backrooms_poolrooms.json` has `maze` and `objects` sections. A change only affects ground nobody has been near yet.
+- `/backrooms where` names the one-of-a-kind areas.
+
+### Fixed (22 Dec): the world stopped loading while flying
+- Flying over new overworld ground could freeze the game's server for good: no more ground loaded and commands such as `/backrooms go` did nothing. It happened when a new chunk with a mineshaft in it was given a flickering wall while the chunk was still being finished. The wall is now put in once the chunk is ready.
+
+### Added (22 Dec): Momo remembers you (Beta 1.2)
+- Momo keeps a hidden opinion of every player: affection, fear, respect and interest, plus grudges for big wrongs. It decides what she is to you (seven kinds) and changes slowly; the scores drift back over about 20 Minecraft days, a grudge only fades by a point a day or by making up for it. She has a favourite, and gets jealous. It changes how she acts in the world and what she writes. Works with or without the phone mod. `/momo relation <player>`, `/momo relation <player> set <score> <value>`; `relationship` in `config/backrooms-momo.json`.
+- She leaves things in people's way: Almond Water, crackers, a battery, chlorine tablets, a note, a wall drawing, a photo, a tooth, a lock of hair. Some are traps, and nothing shows which. At most one per player every 30 to 60 minutes. Food, Almond Water or a flower left near her or in her den is taken when nobody looks. `/momo gift <player> [type] [real|trap|bait|poison|edge|empty]`.
+- She can't stand phonk: play some near her and she walks straight at it and breaks the panel, or knocks a boombox or Walkman quiet.
+- Phone: line bank 2 (over 2,500 new lines), opinions about about 200 subjects (only after the player brings one up), reading kindness, cruelty and apologies in texts.
+- Phone: calls (always missed) and written-down voicemail, silences of 2 to 5 Minecraft days that end in a flood of messages, "momo is typing..." with nothing sent, and messages that come through broken. `/momo text <player> call|call_silent|flood|typing|silence <days>`.
+- Phone: her messages buzz out loud where the player stands, and she hears it from 24 blocks. Sneak and use the phone for silent mode, saved for each player; a held phone still shakes.
+
+### Changed (22 Dec): the Abandoned Studio, rebuilt (Beta 1.2)
+- **A maze.** New ground is planned 128 blocks at a time: rooms of ten or so kinds joined straight to each other or by corridors, about a quarter of the branches dead ends, some links that make rings, sightlines of 24 blocks at most outside the long halls. Everything can be reached on foot. Studio cells already built are kept, with a wall and doors where new ground meets them. Building a cell takes about half the time it did.
+- **Rooms:** carpet rooms, bright speaker rooms, long halls, antenna halls, very rare tape rooms (a ring of speakers), stair halls, junctions, closets, control rooms, vocal booths, green rooms and equipment cages. Stages, sunken wells and galleries are kept.
+- **Look:** walls, floors, ceilings and lights redrawn, with several versions of each so that they don't repeat; carpet, partitions, coloured windows, a lit niche, vents, conduit; white air instead of Level 0's yellow.
+- **Objects:** nearly 70, among them full 3D speakers, amps, a mixing desk, racks, aerials, chairs, cases, placards, whiteboards and wall fittings, and cables that join up between speakers. Mirrors, control room windows, ON AIR lights, locked doors.
+
+### Added (22 Dec): the Abandoned Studio (Beta 1.2)
+- Light switches work: a room's lamps go off or on together, with all of its switches. In a carpet room one flick in 25 does something else.
+- Cassettes turn up on desks, on control room and booth floors, and in cabinets, cases, boxes and racks.
+- Your own music: `config/backrooms_studio_tapes/` (mp3, ogg, wav), read for title, artist and length; `/backrooms tapes reload` and `/backrooms tapes list` (operators). Never part of the mod.
+- An old-tape look in the tape rooms, which fades in and out (`vhs_effect` in `config/backrooms_studio.json` turns it off).
+- Two very rare sightings, and one in the mirrors. They do no harm. Each has an off switch or a rate in the config.
+- Each kind of room has its own sound: 7 loops and 6 kinds of one-shots, made by `tools/acoustics/make_studio_rooms.py`.
+- `config/backrooms_studio.json`.
+
+### Fixed (22 Dec)
+- A Momo who was hunting you and followed you through a clock crack vanished again almost at once; now she keeps hunting you on the other side.
+- Notes to the author in her line bank, in brackets, could be sent as texts ("a message that is only a single dot"). They are not any more.
+
+### Added
+- Deep poolrooms: sculpted terraces (a big hall with a winding basin and stepped terraces), first pass.
+- Deep poolrooms: the stair bevels at the springing of vaults and ring tunnels are now round arch corner blocks.
+- Deep poolrooms, stage 5: partial floors under the deck (plant rooms, service tunnels, flooded undercroft, the dark deep) and over it (walkways, round terraces), joined by spiral stairs, ladders, waterfalls and slides; deep basins; the glass floor; one manhole out in every 8 x 8 regions; a rare stain. It gets darker the deeper you go. New blocks: faded tile, pool glass, pipe, slide. `/backrooms go|locate poolrooms` knows the new places.
+- Fixed (22 Dec): a stalking Momo could slip away to a hiding place although she had just seen an animal; she now kills it first.
+- Fixed: the mint rooms' fog tint never reached the player; open water in the split-level channels and stepped basins; dead-end doorways in the long lane and mint regions.
+- Deep poolrooms, stage 4 finished: light corridors with windows in the walls, narrow pool corridors, split-level channels, the dark deep, the infinity view; and as lore areas tiled corridors, stepped basins, pillar forests, lap halls and the competition hall, the drained pool, the long lane, the children's pool, the wave pool, bathhouses and hot tub rooms. New weights in `config/backrooms_poolrooms.json`.
+- Deep poolrooms, thin slabs (22 Dec): the vaults' ribs are thin upright slabs of coping (`pt_rib_x`, `pt_rib_z`), one unbroken arch down into the water, instead of a whole block thick; the terraces' steps are tile stairs with thin coping treads and a small lip (`pt_lipped_stairs`). The curved and thin tile pieces can now hold water.
+- Changed (22 Dec): the dark area no longer appears on the poolrooms' main floor; its share goes to the pool halls. The dark deep below stays, and so does anything already built.
+- Deep poolrooms: two thin vertical panel blocks (`pt_panel_x`, `pt_panel_z`) and an arcade of arched alcoves along the terrace halls' walls.
+- Deep poolrooms: mint rooms (a very rare long corridor of pool rooms with mint-tinted fog), first pass; the pool payload now carries a fog tint.
+- Deep poolrooms: vaults and arcades (barrel-vault halls in pairs with arched openings, shin-deep water), first pass.
+- Momo can text players through Mobile Networks (contact `momo`, her picture, her number in her first text). Written line bank of 2,209 lines (short, odd and sharp), replies to what the player writes (places, lies, keywords, echoes), first texts after encounters or very rarely out of nowhere, texts when hurt, near death, after dying and late at night, quotes from the player's own chats with friends (private, per-player off switch `/momo phone privacy on`), rare texts as a friend. `/momo text <player> [situation] [kind]` and `/momo phone ...`. Config `phone` section in `config/backrooms-momo.json`.
+- Without the phone mod nothing changes.
+
+## Unreleased (20 Dec, later)
+
+### Changed
+- The Studio, the Basement and Water Damage are no longer separate dimensions: they are built under Level 0 in the same dimension (now 1,024 blocks tall), one below the other. You walk down real spiral stairwells (about 200 steps) or fall through pits (deep pit to the Studio, rotten patch to Water Damage) with no teleport.
+- The Studio's stage-door stair now leads on foot up to Level 0. The one-way iron door only moves you onto the stair behind it.
+
+- Stairwells down from Level 0 are far more common (about three sections in four, was 1 in 25) and are added to sections built earlier as you walk near them.
+- `/backrooms locate level0` finds the new rooms (deep frames, auditorium, attic, mannequins, store, window wall) and atriums; locate also finds the stairwells and rotten patches down to the Basement and Water Damage.
+- Momo now spawns in the Basement and Water Damage (she could not before), at about the Fisher Mill's rate.
+
+- New intercom song in Level 0: *Warm Nights* (also found on old tapes).
+- The way into the Deep Poolrooms is now a glowing doorway in a tiled frame at the bottom of the deepest old pool; walk into it. (Pools already built keep their deep drain.)
+
+### Removed
+- The `studio`, `basement` and `water_damage` dimensions and dimension types. Old Basement/Water/Studio builds in existing worlds are not carried over (the author chose this); they rebuild under Level 0.
+- The long "skip the Studio" Basement stair and the Studio's Basement door (replaced by stairwells).
+
+## Unreleased (20 Dec)
+
+### Added
+- Six new Level 0 areas from reference photos (V3 only): deep-frame damask halls, an auditorium, an attic hall with a sloped ceiling, a mannequin room, an abandoned store and a window wall with a ladder to a bare hole.
+- Attic hall: a pressed-tin ceiling, skylights (glowing daylight panes) and green painted columns (new green paint wallpaper, with its baseboard, crown, door frame and arches).
+- Abandoned store: its own purple-grey carpet (with slab).
+- New props: mannequins (standing, seated, fallen), chandelier, monitor rack, folding chair, floor decal.
+
+### Fixed
+- The crawlspace ladder shaft was open on the side you step off to; it is now walled up to the tunnel floor.
+
+## Unreleased (19 Dec)
+
+### Added / Changed (19 Dec; spoilers: the Lodger is secret)
+- Bacteria: its claws no longer go into the floor (they were about 0.6 block deep when walking and more when crawling): the body is 8 pixels lower and a leg that would still reach below the floor is drawn shorter. New test `GroundContactClientTest`.
+- Lodger: on the ceiling the whole body is pressed 2 pixels up into the tile, so hands and feet meet it instead of hovering under it (the entity itself already sat exactly on the ceiling: gap 0.000).
+- Level 0 floors: about half of the new sections (was 1 in 20) have an upper floor, and an upper floor has a 40% chance of another above it (up to six floors); every way into Level 0 now arrives on the lowest floor whatever the overworld height (`Level0Dimension.arrivalFloor` returns 0).
+- Upper floors are planned the new way (finishes, ramps), each with its own random finish weights (mostly yellow), fewer lights the higher you go (18% more lights out per floor, up to 70%) and half as many odd and furnished rooms. About 1 large open room in 6 upstairs is a raised gallery (1 or 2 blocks) up a long ramp.
+- The staircase between floors now has flat landings: four flights of four steps and three landings two deep (22 columns instead of 16); a lit ceiling panel over the stretch no longer rules it out.
+- Split levels: only about 1 section in 50 has any (`splitSections` 0.02); inside one, 30% of zones are split (`splitShare`), always 1 or 2 blocks up or 1 or 2 down (the 3-block sunken step is gone, `sunk3` 0); the ramps are twice as long (a half block every two columns). Config version 6 migrates older files.
+- Atriums on upper floors (about 1 upper floor in 10, `V3_ATRIUM_CHANCE`): an 8 x 8 void cut through the floor down to the floor below, walled in wallpaper with a few lights in the walls, a pool three deep at the bottom (a drop into it is safe), a ladder up the north wall, and a balcony three wide round the rim with iron-bar railings (a gap at the ladder). New test `AtriumClientTest` (pool depth, ladder, railings, and a survival drop from the balcony: in the pool, health intact). Landing every 2 blocks was asked; every 4 was built.
+
 ## Unreleased (16 Dec)
 
 ### Added / Changed (16 Dec, rebuilt after the sandbox was replaced; spoilers)
@@ -60,7 +190,7 @@ Before the README table is next edited, ask the author whether to reword that ro
 
 > **14 Dec, the Bacteria reworked [local, pushed to `momo-1.0.1` only up to the stage 2 commit; ANSWER 14 Dec "Everything in one go"]:** *Added:* a server-side mind with seven states and suspicion, hearing of noise events (walls, floors, wading), noticing that is slower in the dark and far off, behaviours (corner watch, observing, pauses, false retreat, mimicry), crawling through 2-high gaps at about 40% speed, black mould that fades, nests where players died (spawns may come out of them), a new model, texture and animations from the reference photos, a voice model with 138 takes over 21 cues, six papers, `/bacteria debug`, `/bacteria nest`, tests (`BacteriaBrainClientTest`, `BacteriaLookClientTest`, `BacteriaSoundsClientTest`, `BacteriaNestClientTest`). *Changed:* one kind only; spawning at 40+ blocks out of sight; config rewritten (v6); README Bacteria section; *Low Doorways* paper. *Removed:* Skitterer, Hulk, Shade and Blight, `BacteriaVariant`, their models, textures, sounds, `variantWeights`, `/bacteria spawn [kind]`. Not heard by ear; other suites not rerun.
 
-**the Level 0 update "The Level 0 Update" (11 Dec 2026; built locally in stages, NOT pushed; the name is a [DEFAULT] placeholder: the author picks it at README time, three suggestions were due first).**
+**Beta 1.2 "The update that probably comes before the fisher mill update" (named by the author 22 Dec; first part built 11 Dec 2026).**
 
 > **14 Dec, tolerance bar [ANSWER 14 Dec: "Yeah add a tolerance bar"]:** `nirvana/Tolerance.java` (saved, synced 0-100%) and `client/ToleranceHud.java`: a TOLERANCE bar with an up/down arrow, shown only while weed, a joint, a pipe, the bong or a brownie is in the hotbar. **[DEFAULT mechanic, author gave none after the High was removed]:** each hit adds 7% (pipe 1.5x, bong 2.2x), it wears off at 5% a minute, and each hit's Peace is shortened by half the tolerance you had (a joint's 9 s: 100% less 50% at full). `ToleranceClientTest` and `NirvanaClientTest` pass.
 
@@ -809,3 +939,21 @@ The first build, as *Backrooms Wallpaper*.
 - `ClockAudio` and `tools/make_town_audio.py`: an hour chime from the town hall, a far bell, and a crowd murmur where three or more residents stand together (three new ogg files, deterministic). Not heard by ear.
 - Tunnel crews: maintenance workers (hard hats) and security guards appear near a player below ground; guards that see you make you wanted; crouch in a tunnel hiding room (not seen within 4 blocks) for 3 seconds and they lose you.
 - `Secret`: under every base a bunker behind a locked iron door (opens with the Base Locker Key) with a locked hatch and ladder to the barracks; in every Estate a garden shed with a carpet over a hatch and a ladder down to a passage into the utility tunnel. Gametest checks the blocks exist; `ClockExtrasClientTest`.
+
+### Unreleased (20 Dec, poolrooms stage 2)
+* Changed: the Deep Poolrooms dimension is taller (`min_y -64`, height 384); new ground is built as one main floor (halls, flooded halls, courts with sunk pools and stair-stepped levels). Old cells are left unchanged with a shut seam.
+* Added: `config/backrooms_poolrooms.json`; test `PoolDeckClientTest`.
+
+### Unreleased (21 Dec, poolrooms stage 3)
+* Added: the Deep Poolrooms' new tile family (`pt_*`: main tile with stained and cracked variants, large tile, pool floor, coping, four accent palettes, stairs and slabs), round columns, curved walls, curved coping and slab edges, true slopes, fake skylights (square, slit, strip, round, arch), light patches, a light beam, a rippling caustic tile, arch pieces in the new tile; script `tools/make_pools3.py`; test `PoolLookClientTest`.
+* Changed: Poolrooms dimension light, fog and water colours (brighter, neutral light, mint water).
+
+### Unreleased (21 Dec, poolrooms stage 4: classic pool halls)
+* Changed: the Deep Poolrooms' pool halls are rebuilt in the new tile with coping, flush round and strip skylights, pools of three shapes (rectangle, round, cut corners) and varied pillar spacing, ceiling height and pool depth.
+* Fixed: building a poolrooms column no longer overwrites the next column's floor or ceiling blocks when it skins walls.
+
+### Unreleased (21 Dec, poolrooms stage 4: round-pillar floods)
+- **Added:** flooded halls of round columns (fat, 2x2 towers, slender) with skylights, and a river variant (winding pool with coping between columns); solid post columns in the builder.
+
+### Unreleased (21 Dec, poolrooms stage 4: ring tunnels, rough)
+- **Added:** a fourth zone kind on the new main floor: round tiled tubes with ring frames, water channel and ledges, hanging lamps and cross passages (stepped circle, not yet true rings). `PoolConfig.tunnel`.

@@ -24,7 +24,7 @@ public class StalkingBehavior implements MomoBehavior {
         RandomSource r = momo.getRandom();
         momo.setFrozen(false);
         momo.stateDuration = 900 + r.nextInt(1500);
-        momo.willHunt = EncounterProgression.stalkEscalates(momo.record(), r);
+        momo.willHunt = net.lal.backrooms.momo.mind.Bonds.tempered(EncounterProgression.stalkEscalates(momo.record(), r), EncounterProgression.mayHunt(momo.record()), target, r);
         momo.huntAt = 200 + r.nextInt(Math.max(1, momo.stateDuration - 200));
         momo.lurkTarget = null;
         momo.lurkWait = 0;
@@ -50,7 +50,7 @@ public class StalkingBehavior implements MomoBehavior {
             momo.getLookControl().setLookAt(target, 30, 30);
             if (momo.memory.observedTicks > momo.visibleLimit) {
                 // stared down: the deception engine decides (she won't always just vanish)
-                boolean mayHunt = EncounterProgression.huntWhenStaredDown(momo.record(), r);
+                boolean mayHunt = net.lal.backrooms.momo.mind.Bonds.tempered(EncounterProgression.huntWhenStaredDown(momo.record(), r), EncounterProgression.mayHunt(momo.record()), target, r);
                 momo.personality().nudge(r, net.lal.backrooms.momo.mind.Personality.Disposition.DECEPTIVE, net.lal.backrooms.momo.mind.Personality.Disposition.DETACHED);
                 var c = net.lal.backrooms.momo.mind.Deception.decide(net.lal.backrooms.momo.mind.Deception.Moment.STARED_DOWN, momo, target, mayHunt);
                 switch (c) {
@@ -76,6 +76,7 @@ public class StalkingBehavior implements MomoBehavior {
             return MomoState.VANISHING;
         }
 
+        if (momo.tickCount < momo.preyUntil) return MomoState.STALKING;   // she has seen an animal: that first, then back to her hiding places
         if (t % 10 != 0) return MomoState.STALKING;   // the rest is decided twice a second
 
         Vec3 anchor = momo.memory.lastKnownPlayerPos != null ? momo.memory.lastKnownPlayerPos : target.position();

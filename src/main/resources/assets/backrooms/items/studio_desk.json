@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "backrooms:block/studio_desk"
+  "model": "backrooms:block/studio_desk_item"
  }
 }

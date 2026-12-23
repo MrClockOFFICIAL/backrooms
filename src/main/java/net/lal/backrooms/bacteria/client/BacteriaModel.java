@@ -29,8 +29,8 @@ public class BacteriaModel extends EntityModel<BacteriaRenderState> {
     public static final ModelLayerLocation LAYER =
             new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "bacteria"), "main");
 
-    /** The knot is here; the feet are at 24. */
-    private static final float TOP = -12;
+    /** The knot is here; the feet are at 24 (the claws of a resting leg land on that line). */
+    private static final float TOP = -4;
     private static final int LEGS = 4, SEGS = 8, FINGERS = 4;
     /** Segment lengths of a leg: thigh, three shins, ankle. */
     private static final float[] LEN = {6.5f, 5.5f, 5.5f, 5f, 5f, 4.5f, 3.5f, 2f};
@@ -268,6 +268,16 @@ public class BacteriaModel extends EntityModel<BacteriaRenderState> {
             for (ModelPart g : growths) g.xRot += Mth.sin(t * 2.1f) * 0.06f * s.howl;
             knot.y += -0.6f * s.howl;
         }
+        // ---- the legs never go into the ground: the knot has moved (bob, crawl, howl) since they were posed, so a leg that now
+        // reaches below the floor line is drawn shorter, just enough to stand on it
+        for (int i = 0; i < LEGS; i++) {
+            float y0 = shoulder[i].y, reach = clawY(i);
+            if (reach > 24f && reach > y0) {
+                float f = Math.max(0.3f, (24f - y0) / (reach - y0));
+                shoulder[i].xScale = f; shoulder[i].yScale = f; shoulder[i].zScale = f;
+            }
+        }
+
         for (ModelPart h : hoops) h.yRot += Mth.sin(t * 0.04f) * 0.05f;
 
         // ---- strands trail from the head and twitch
@@ -296,5 +306,28 @@ public class BacteriaModel extends EntityModel<BacteriaRenderState> {
             hang[1].xRot = -0.7f * a;
             head.xRot += 0.4f * a;
         }
+    }
+
+    private static org.joml.Matrix4f local(ModelPart p) {
+        return new org.joml.Matrix4f().translation(p.x, p.y, p.z).rotateZYX(p.zRot, p.yRot, p.xRot).scale(p.xScale, p.yScale, p.zScale);
+    }
+
+    /** The lowest claw tip of one leg (model pixels, the ground is 24), with the leg at its current pose. */
+    private float clawY(int i) {
+        float low = -1e9f;
+        org.joml.Matrix4f m = local(shoulder[i]);
+        for (int k = 0; k < SEGS; k++) m = new org.joml.Matrix4f(m).mul(local(seg[i][k]));
+        for (int f = 0; f < FINGERS; f++) {
+            org.joml.Matrix4f fm = new org.joml.Matrix4f(m).mul(local(finger[i][f * 2])).mul(local(finger[i][f * 2 + 1]));
+            low = Math.max(low, fm.transformPosition(new org.joml.Vector3f(0, 4f, 0)).y);
+        }
+        return low;
+    }
+
+    /** For tests: after {@link #setupAnim}, the lowest claw tip of any leg, in model pixels; the ground plane is 24. */
+    public float lowestClawY() {
+        float low = -1e9f;
+        for (int i = 0; i < LEGS; i++) low = Math.max(low, clawY(i));
+        return low;
     }
 }

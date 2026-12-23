@@ -1,0 +1,69 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "side": "backrooms:block/pt_tile",
+  "frame": "backrooms:block/pt_sky_slit_frame",
+  "glow": "backrooms:block/pt_sky_glow",
+  "particle": "backrooms:block/pt_tile"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#frame",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#side",
+     "cullface": "up"
+    },
+    "north": {
+     "texture": "#side",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#side",
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#side",
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#side",
+     "cullface": "west"
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    3,
+    0.5
+   ],
+   "to": [
+    15.5,
+    3.2,
+    15.5
+   ],
+   "shade": false,
+   "faces": {
+    "down": {
+     "texture": "#glow",
+     "light_emission": 15
+    }
+   }
+  }
+ ]
+}

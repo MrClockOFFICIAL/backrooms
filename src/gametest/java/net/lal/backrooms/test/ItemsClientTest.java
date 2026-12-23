@@ -170,6 +170,7 @@ public class ItemsClientTest implements FabricClientGameTest {
                 for (var b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
                     var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b);
                     if (!id.getNamespace().equals(BackroomsMod.MOD_ID) || b.asItem() == net.minecraft.world.item.Items.AIR) continue;
+                    if (net.lal.backrooms.studio.StudioProps.hidden(b)) continue;                      // (the turning halves of fans and signs, drawn by the renderer: left out of the tab on purpose)
                     blocks++;
                     if (!in.contains(b.asItem())) missing.add(id.getPath());
                 }

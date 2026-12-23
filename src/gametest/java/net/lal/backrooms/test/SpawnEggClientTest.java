@@ -28,7 +28,7 @@ public class SpawnEggClientTest implements FabricClientGameTest {
                 return n + (bad.length() == 0 ? " ok" : " " + bad);
             });
             System.out.println("[spawn-eggs] " + r);
-            if (!r.startsWith("16 ok")) throw new AssertionError(r);
+            if (!r.startsWith("17 ok")) throw new AssertionError(r);
         }
     }
 }

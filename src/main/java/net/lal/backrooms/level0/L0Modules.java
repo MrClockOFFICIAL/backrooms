@@ -1,5 +1,6 @@
 package net.lal.backrooms.level0;
 
+import static net.lal.backrooms.BackroomsGenerator.K_AIR;
 import static net.lal.backrooms.BackroomsGenerator.K_BLOCK;
 import static net.lal.backrooms.BackroomsGenerator.K_BOX;
 import static net.lal.backrooms.BackroomsGenerator.K_CAP;
@@ -57,6 +58,10 @@ public final class L0Modules {
     static int finish(Ctx c, Zone z) {
         L0Config f = L0Config.get();
         double[] w = {f.finClassic, f.finPale, f.finArcade, f.finManor, f.finWaiting, f.finRed};
+        if (c.k > 0) {                                  // [ANSWER 19 Dec] upper floors: mostly yellow, but each floor has its own random design
+            if (c.floorMood == null) { c.floorMood = new double[6]; double rest = 0.15 + 0.2 * c.r.nextDouble(); c.floorMood[0] = 1 - rest; double t = 0; for (int i = 1; i < 6; i++) t += (c.floorMood[i] = c.r.nextDouble() * c.r.nextDouble()); for (int i = 1; i < 6; i++) c.floorMood[i] *= rest / Math.max(t, 1e-6); }
+            w = c.floorMood.clone();
+        }
         double[] bias;
         if (z.rise < 0) bias = new double[]{1.0, 0.5, 0.2, 0.2, 0.2, 0};            // sunken: leans damp (worn classic below)
         else if (z.rise == 0) bias = new double[]{1.2, 1, 1, 0.8, 0.8, 0.5};        // the main floor: mostly classic
@@ -308,13 +313,19 @@ public final class L0Modules {
     private static void unusual(Ctx c, Zone z) {
         L0Config cfg = L0Config.get();
         boolean v3 = c.L.v3;
-        int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet,
+        int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 && !c.L.noPits ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet,
                 v3 ? cfg.pitGrid : 0, v3 && Math.max(z.w(), z.d()) >= 50 ? cfg.longHall : 0,
                 v3 ? cfg.thresholds : 0, v3 ? cfg.deadLights : 0, v3 ? cfg.breakRoom : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.loneChair : 0,
                 v3 ? cfg.livingCorner : 0, v3 ? cfg.lowRooms : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.exhibit : 0, v3 && Math.min(z.w(), z.d()) >= 30 ? cfg.leaning : 0,
                 v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.chamfered : 0,
                 v3 && z.w() >= 24 && z.d() >= 16 ? cfg.overhang : 0,
-                v3 && z.w() >= 40 && z.d() >= 14 ? cfg.showroom : 0});
+                v3 && z.w() >= 40 && z.d() >= 14 ? cfg.showroom : 0,
+                v3 && Math.min(z.w(), z.d()) >= 14 && Math.max(z.w(), z.d()) >= 24 ? cfg.deepFrames : 0,
+                v3 && z.w() >= 26 && z.d() >= 18 || v3 && z.w() >= 18 && z.d() >= 26 ? cfg.auditorium : 0,
+                v3 && Math.min(z.w(), z.d()) >= 16 && Math.max(z.w(), z.d()) >= 26 ? cfg.attic : 0,
+                v3 && Math.min(z.w(), z.d()) >= 18 && Math.max(z.w(), z.d()) >= 22 ? cfg.mannequins : 0,
+                v3 && Math.min(z.w(), z.d()) >= 24 && Math.max(z.w(), z.d()) >= 30 ? cfg.store : 0,
+                v3 && Math.min(z.w(), z.d()) >= 22 && Math.max(z.w(), z.d()) >= 30 ? cfg.windowWall : 0});
         if (forceUnusual == 6 && v3 || forceUnusual == 7 && v3 && Math.max(z.w(), z.d()) >= 50 || forceUnusual >= 8 && v3) pick = forceUnusual;
         switch (pick) {
             case 6 -> { pitGrid(c, z); return; }
@@ -330,6 +341,12 @@ public final class L0Modules {
             case 16 -> { chamfered(c, z); return; }
             case 17 -> { overhang(c, z); return; }
             case 18 -> { showroom(c, z); return; }
+            case 19 -> { deepFrames(c, z); return; }
+            case 20 -> { auditorium(c, z); return; }
+            case 21 -> { attic(c, z); return; }
+            case 22 -> { mannequins(c, z); return; }
+            case 23 -> { store(c, z); return; }
+            case 24 -> { windowWall(c, z); return; }
             default -> { }
         }
         switch (pick) {
@@ -340,6 +357,262 @@ public final class L0Modules {
             case 4 -> laboratory(c, z);
             default -> garage(c, z);
         }
+    }
+
+
+    // ------------------------------------------------------------------ the new areas of 20 Dec (V3 only; each a variant of an unusual zone) [DEFAULT: every look, size and rarity here is mine, from the author's reference photos]
+
+    /** Open inside, walls round the edge, this high. */
+    private static void hall(Ctx c, Zone z, int h) {
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) {
+            if (!c.mine(z, x, q)) continue;
+            if (x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) c.wall(x, q, h); else c.open(x, q, h);
+        }
+    }
+
+    private static void put(Ctx c, int x, int dy, int q, int idx, net.minecraft.core.Direction f) {
+        if (c.in(x, q)) c.L.extras.add(new int[]{x, dy, q, net.lal.backrooms.BackroomsGenerator.K_HOME, f.ordinal(), idx, 0});
+    }
+
+    /** Deep Frames (ref 5): damask halls cut by walls three blocks thick, each with a doorway through it like a short tunnel and a light in its lintel; one pillar wears a different paper. */
+    private static void deepFrames(Ctx c, Zone z) {
+        z.variant = "deep_frames";
+        int h = Math.max(5, c.h(z, 5));
+        z.height = h;
+        z.paper = 5;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = 5;
+        hall(c, z, h);
+        boolean alongX = z.w() >= z.d();
+        int len = alongX ? z.w() : z.d(), lo = alongX ? z.z0 : z.x0, hi = alongX ? z.z1 : z.x1;
+        for (int s = 7; s < len - 5; s += 9) {
+            int a0 = lo + 3 + c.r.nextInt(Math.max(1, hi - lo - 8));
+            int w2 = c.r.nextInt(3) == 0 ? 6 : 3;                                                   // now and then a wider opening
+            for (int t = 0; t < 3; t++) for (int a = lo + 1; a < hi; a++) {
+                int x = alongX ? z.x0 + s + t : a, q = alongX ? a : z.z0 + s + t;
+                if (!c.mine(z, x, q)) continue;
+                c.wall(x, q, h);
+                if (a >= a0 && a < a0 + w2) {
+                    c.open(x, q, h);
+                    c.door(x, q, h - 1);                                                            // the lintel, a block thick
+                    c.L.paper[x][q] = 5;
+                    if (a == a0 + w2 / 2 && t == 1) c.light(x, q, 1);                               // the light set into it
+                }
+            }
+        }
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 8, 8, true);
+        int px = z.x0 + 3 + c.r.nextInt(Math.max(1, z.w() - 6)), pq = z.z0 + 3 + c.r.nextInt(Math.max(1, z.d() - 6));
+        if (c.mine(z, px, pq) && c.L.airTop[px][pq] >= h) { c.wall(px, pq, h); c.L.paper[px][pq] = 10; }    // the lattice pillar
+    }
+
+    /** The Auditorium (ref 9): a long hall of dark wooden chairs in rows facing a low stage with steps at the front; dim, with the stage lit. */
+    private static void auditorium(Ctx c, Zone z) {
+        z.variant = "auditorium";
+        int h = Math.max(5, c.h(z, 6));
+        boolean alongX = z.w() >= z.d();
+        int len = alongX ? z.w() : z.d(), lo = alongX ? z.z0 : z.x0, hi = alongX ? z.z1 : z.x1;
+        int sMax = Math.min(len - 1, 46), aMax = Math.min(hi - 1, lo + 36);                  // the room itself is at most 46 x 36 [DEFAULT]; the rest of a big zone is an ordinary hall
+        if (len > 50 || hi - lo > 40) open(c, z);
+        h = Math.max(h, z.height);
+        z.height = h;
+        for (int s = 0; s <= sMax; s++) for (int a = lo; a <= aMax + 1; a++) {
+            int x = alongX ? z.x0 + s : a, q = alongX ? a : z.z0 + s;
+            if (!c.mine(z, x, q)) continue;
+            boolean ring = s == 0 || s == sMax || a == lo || a == aMax + 1;
+            if (ring) c.wall(x, q, h); else c.open(x, q, h);
+        }
+        int mid = (lo + aMax + 1) / 2;
+        net.minecraft.core.Direction toStage = alongX ? net.minecraft.core.Direction.WEST : net.minecraft.core.Direction.NORTH;
+        for (int d = -1; d <= 0; d++) {                                                         // the way in: two doors in the far end
+            int x = alongX ? z.x0 + sMax : mid + d, q = alongX ? mid + d : z.z0 + sMax;
+            if (c.mine(z, x, q) && (alongX ? x < z.x1 : q < z.z1)) { c.open(x, q, h); c.door(x, q, 4); }
+        }
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, alongX ? z.x0 + sMax - 1 : aMax, alongX ? aMax : z.z0 + sMax - 1, 6, 6, true);
+        for (int s = 1; s <= 6 && s < sMax; s++) for (int a = lo + 1; a <= aMax; a++) {         // the stage: one block high, across the near end
+            int x = alongX ? z.x0 + s : a, q = alongX ? a : z.z0 + s;
+            if (!c.mine(z, x, q) || c.L.airTop[x][q] < h) continue;
+            if (s == 6) {
+                if (Math.abs(a - mid) <= 2) c.L.extras.add(new int[]{x, 1, q, K_STAIRS, (alongX ? Direction.WEST : Direction.NORTH).ordinal()});   // the steps down, climbing toward the stage
+                continue;
+            }
+            c.L.extras.add(new int[]{x, 1, q, K_CARPET, 0});
+            if (s >= 2 && s <= 4 && (a - lo) % 6 == 3) c.light(x, q, 1);                           // the stage is lit
+        }
+        for (int s = 10; s < sMax - 2; s += 2) for (int a = lo + 3; a < aMax - 1; a++) {         // rows of chairs with an aisle down the middle
+            if (Math.abs(a - mid) <= 1) continue;
+            int x = alongX ? z.x0 + s : a, q = alongX ? a : z.z0 + s;
+            if (c.mine(z, x, q) && c.L.airTop[x][q] >= h && c.r.nextInt(30) != 0) put(c, x, 1, q, HomeBlocks.I_BENTWOOD, toStage);
+        }
+        for (int s = 8; s < sMax - 1; s += 6) {                                                     // pillars down the one side
+            int x = alongX ? z.x0 + s : lo + 2, q = alongX ? lo + 2 : z.z0 + s;
+            if (c.mine(z, x, q)) c.wall(x, q, h);
+        }
+    }
+
+    /** The Attic Hall (ref 16): a long room whose ceiling slopes down to one side in steps, with a lit skylight row on the slope, green columns, a wooden half-wall and a chandelier. */
+    private static void attic(Ctx c, Zone z) {
+        z.variant = "attic";
+        int top = 6, low = 3;
+        z.height = top;
+        boolean alongX = z.w() >= z.d();
+        int lo = alongX ? z.z0 : z.x0, hi = alongX ? z.z1 : z.x1, span = Math.max(1, hi - lo - 2);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) {
+            if (!c.mine(z, x, q)) continue;
+            c.L.paper[x][q] = 0;
+            if (x == z.x0 || x == z.x1 || q == z.z0 || q == z.z1) { c.wall(x, q, top); continue; }
+            int a = (alongX ? q : x) - lo - 1;
+            int hh = top - (int) Math.round((top - low) * Math.max(0, a - span / 3) / (double) Math.max(1, span - span / 3));       // flat over the first third, then down
+            c.open(x, q, Math.max(low, hh));
+        }
+        int len = alongX ? z.w() : z.d();
+        for (int s = 4; s < len - 3; s += 5) {
+            int a = lo + 1 + span / 2 + span / 4;                                                      // a skylight on the slope (a 2 x 2 pane)
+            for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) {
+                int x = alongX ? z.x0 + s + i : a + j, q = alongX ? a + j : z.z0 + s + i;
+                if (c.mine(z, x, q) && c.L.airTop[x][q] > 0 && c.L.light[x][q] == 0) c.L.ceilStyle[x][q] = 2;
+            }
+            int a2 = lo + 1 + span / 4;                                                                // a lamp on the flat part
+            int x2 = alongX ? z.x0 + s : a2, q2 = alongX ? a2 : z.z0 + s;
+            if (c.mine(z, x2, q2) && c.L.airTop[x2][q2] > 0 && s % 10 == 4) c.light(x2, q2, 1);
+        }
+        for (int s = 6; s < len - 3; s += 8) {                                                          // the green columns, down the middle of the flat part
+            int a = lo + 1 + span / 3;
+            int x = alongX ? z.x0 + s : a, q = alongX ? a : z.z0 + s;
+            if (c.mine(z, x, q) && c.L.airTop[x][q] >= top - 1) { c.wall(x, q, top); c.L.paper[x][q] = 14; }
+        }
+        int railA = lo + 1 + span / 2 + 1;                                                              // the half-wall where the slope starts to bite, with gaps
+        for (int s = 2; s < len - 1; s++) {
+            if (s % 11 > 8) continue;
+            int x = alongX ? z.x0 + s : railA, q = alongX ? railA : z.z0 + s;
+            if (c.mine(z, x, q) && c.L.airTop[x][q] >= 3) put(c, x, 1, q, HomeBlocks.I_CABINET, alongX ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.EAST);
+        }
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++)                    // the pressed-tin ceiling, over the whole room (the skylights stay glass)
+            if (c.mine(z, x, q) && c.L.airTop[x][q] > 0 && c.L.ceilStyle[x][q] == 0) c.L.ceilStyle[x][q] = 1;
+        int cs = len / 2, ca = lo + 1 + span / 4;                                                       // the chandelier, hung from the high ceiling
+        int cx = alongX ? z.x0 + cs : ca, cq = alongX ? ca : z.z0 + cs;
+        if (c.mine(z, cx, cq) && c.L.airTop[cx][cq] >= top) c.L.extras.add(new int[]{cx, top, cq, net.lal.backrooms.BackroomsGenerator.K_HOME, 2, HomeBlocks.I_CHANDELIER, 0});
+    }
+
+    /** The Mannequin Room (ref 11): a pillared, water-stained basement hall with pale mannequins sitting, lying and standing, one tile gone from the ceiling, dim. */
+    private static void mannequins(Ctx c, Zone z) {
+        z.variant = "mannequins";
+        int h = 4;
+        z.height = h;
+        z.paper = 9;
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = 9;
+        hall(c, z, h);
+        columns(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 7, 2, h);
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 7, 6, true);
+        int n = Math.max(6, z.w() * z.d() / 45);
+        net.minecraft.core.Direction[] dirs = net.minecraft.core.Direction.Plane.HORIZONTAL.stream().toArray(net.minecraft.core.Direction[]::new);
+        for (int i = 0, tries = 0; i < n && tries < n * 6; tries++) {
+            int x = z.x0 + 2 + c.r.nextInt(Math.max(1, z.w() - 3)), q = z.z0 + 2 + c.r.nextInt(Math.max(1, z.d() - 3));
+            if (!c.mine(z, x, q) || c.L.airTop[x][q] < 3) continue;
+            int pose = c.r.nextInt(5), idx = pose == 0 ? HomeBlocks.I_MANNEQUIN_SIT : pose == 1 ? HomeBlocks.I_MANNEQUIN_LIE : HomeBlocks.I_MANNEQUIN;
+            put(c, x, 1, q, idx, dirs[c.r.nextInt(4)]);
+            i++;
+        }
+        for (int t = 0; t < 40; t++) {                                                                  // one tile gone, somewhere
+            int x = z.x0 + 3 + c.r.nextInt(Math.max(1, z.w() - 5)), q = z.z0 + 3 + c.r.nextInt(Math.max(1, z.d() - 5));
+            if (c.mine(z, x, q) && c.L.airTop[x][q] >= h && c.L.light[x][q] == 0) { c.light(x, q, 3); break; }
+        }
+    }
+
+    /** The Abandoned Store (ref 12): a wide bright hall of pale carpet with partition rooms in it, a counter, clothing racks and a yellow flower decal on the floor. */
+    private static void store(Ctx c, Zone z) {
+        z.variant = "store";
+        int h = 4;
+        z.height = h;
+        hall(c, z, h);
+        for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.L.floorMat[x][q] = 8;
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 5, 5, false);
+        for (int k = 0; k < 2; k++) {                                                                   // a partition room, with a door, in the middle of the floor
+            int rw = 9 + c.r.nextInt(4), rd = 7 + c.r.nextInt(3);
+            int rx = z.x0 + 5 + c.r.nextInt(Math.max(1, z.w() - rw - 10)), rq = z.z0 + 5 + c.r.nextInt(Math.max(1, z.d() - rd - 10));
+            for (int x = rx; x <= rx + rw; x++) for (int q = rq; q <= rq + rd; q++) {
+                if (!c.mine(z, x, q)) continue;
+                boolean edge = x == rx || x == rx + rw || q == rq || q == rq + rd;
+                if (edge) c.wall(x, q, h); else c.L.light[x][q] = 0;
+            }
+            int dx = rx + 2 + c.r.nextInt(rw - 3), side = c.r.nextInt(2);
+            for (int t = 0; t < 2; t++) {
+                int xx = dx + t, qq = side == 0 ? rq : rq + rd;
+                if (c.mine(z, xx, qq)) { c.open(xx, qq, h); c.door(xx, qq, 3); }
+            }
+        }
+        for (int x = z.x0 + 3, n = 0; x < z.x1 - 3 && n < 5; x++, n++) put(c, x, 1, z.z0 + 1, HomeBlocks.I_CABINET, net.minecraft.core.Direction.SOUTH);      // the counter, along the north wall
+        for (int s = 0; s < 6; s++) {                                                                    // clothing racks and the odd box
+            int x = z.x0 + 3 + c.r.nextInt(Math.max(1, z.w() - 6)), q = z.z0 + 3 + c.r.nextInt(Math.max(1, z.d() - 6));
+            if (c.mine(z, x, q) && c.L.airTop[x][q] >= h && !c.blocked[x][q]) {
+                int f = c.r.nextInt(4) + 2;
+                c.L.extras.add(new int[]{x, 1, q, K_SHELVING, f, 0, c.r.nextInt(3)});
+                c.L.extras.add(new int[]{x, 2, q, K_SHELVING, f, 1, c.r.nextInt(3)});
+            }
+        }
+        for (int t = 0; t < 30; t++) {                                                                   // the yellow flower
+            int x = z.x0 + 3 + c.r.nextInt(Math.max(1, z.w() - 6)), q = z.z0 + 3 + c.r.nextInt(Math.max(1, z.d() - 6));
+            if (c.mine(z, x, q) && c.L.airTop[x][q] >= h && c.L.floorMat[x][q] == 8) { put(c, x, 1, q, HomeBlocks.I_DECAL, net.minecraft.core.Direction.NORTH); break; }
+        }
+    }
+
+    /**
+     * The Window Wall (refs 13, 14, 15): a big hall with one huge wall cut by windows at all heights into lit rooms behind it; a ladder up the wall to a bare hole;
+     * a lone folding chair in the middle of the floor; one back room is a security room (monitor rack, wall TVs, a chair).
+     */
+    private static void windowWall(Ctx c, Zone z) {
+        z.variant = "window_wall";
+        int h = 6;
+        z.height = h;
+        boolean alongX = z.w() >= z.d();
+        int len = alongX ? z.w() : z.d(), lo = alongX ? z.z0 : z.x0, hi = alongX ? z.z1 : z.x1;
+        int wallA = hi - 9;                                                                              // the wall band: wallA .. wallA + 1; the back rooms behind it
+        hall(c, z, h);
+        lightGrid(c, z, z.x0 + 1, z.z0 + 1, z.x1 - 1, z.z1 - 1, 6, 6, false);
+        net.minecraft.core.Direction away = alongX ? net.minecraft.core.Direction.NORTH : net.minecraft.core.Direction.WEST;      // from the wall into the hall
+        for (int s = 1; s < len; s++) for (int t = 0; t < 2; t++) {
+            int a = wallA + t, x = alongX ? z.x0 + s : a, q = alongX ? a : z.z0 + s;
+            if (c.mine(z, x, q)) c.wall(x, q, h);
+        }
+        for (int s = 1; s < len; s++) for (int a = wallA + 2; a < hi; a++) {                                // the back rooms: cells of 7 along the wall, divided by walls
+            int x = alongX ? z.x0 + s : a, q = alongX ? a : z.z0 + s;
+            if (c.mine(z, x, q) && s % 7 == 0) c.wall(x, q, h);
+        }
+        int rooms = 0;
+        for (int s0 = 1; s0 + 6 < len; s0 += 7, rooms++) {
+            int dm = s0 + 3, dm0 = alongX ? z.x0 + dm : hi - 1, dq = alongX ? hi - 1 : z.z0 + dm;
+            int[] lit = {alongX ? z.x0 + s0 + 3 : wallA + 5, alongX ? wallA + 5 : z.z0 + s0 + 3};
+            if (c.mine(z, lit[0], lit[1])) c.light(lit[0], lit[1], 1);
+            // a window or two: holes through the wall band, at their own heights
+            int nWin = 1 + c.r.nextInt(2);
+            for (int k = 0; k < nWin; k++) {
+                int ws = s0 + 1 + c.r.nextInt(4), ww = 1 + c.r.nextInt(3), y0 = 1 + c.r.nextInt(3), wh = 1 + c.r.nextInt(2);
+                for (int i = 0; i < ww && ws + i < s0 + 6; i++) for (int t = 0; t < 2; t++) for (int y = y0; y < y0 + wh; y++) {
+                    int a = wallA + t, x = alongX ? z.x0 + ws + i : a, q = alongX ? a : z.z0 + ws + i;
+                    if (c.mine(z, x, q)) c.L.extras.add(new int[]{x, y, q, K_AIR, 0});
+                }
+            }
+            if (rooms == 0) {                                                                            // the security room: a door at the far end, a rack, TVs, a chair
+                int ex = alongX ? z.x0 + s0 + 6 : hi - 2, eq = alongX ? hi - 2 : z.z0 + s0 + 6;
+                for (int t = 0; t < 2; t++) {
+                    int dxx = alongX ? ex : hi - 2 - t * 0, dqq = alongX ? hi - 2 - t * 0 : eq;
+                    if (c.mine(z, dxx, dqq)) { c.open(dxx, dqq, h); c.door(dxx, dqq, 3); }
+                }
+                int rx = alongX ? z.x0 + s0 + 1 : hi - 1, rq = alongX ? hi - 1 : z.z0 + s0 + 1;
+                put(c, rx, 1, rq, HomeBlocks.I_RACK, alongX ? net.minecraft.core.Direction.NORTH : net.minecraft.core.Direction.WEST);
+                put(c, alongX ? rx + 2 : rx - 2, 1, alongX ? rq : rq + 2, HomeBlocks.I_FOLDING, alongX ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.EAST);
+                put(c, alongX ? rx + 4 : rx, 2, alongX ? rq : rq + 4, HomeBlocks.I_WALL_TV, alongX ? net.minecraft.core.Direction.NORTH : net.minecraft.core.Direction.WEST);
+            }
+        }
+        // every back room needs a way in or the walk-reachability pass would count it as a hole in the plan: the windows with a low sill are the way (a one-block sill is a hop)
+        int ls = Math.max(5, len / 3 + c.r.nextInt(Math.max(1, len / 3)));                              // the ladder up the wall to the bare hole
+        int hx = alongX ? z.x0 + ls : wallA - 1, hq = alongX ? wallA - 1 : z.z0 + ls;
+        if (c.mine(z, hx, hq) && c.L.airTop[hx][hq] >= h) {
+            for (int y = 1; y <= 4; y++) c.L.extras.add(new int[]{hx, y, hq, K_BLOCK, away.ordinal(), B_LADDER, 0});
+            int ax = alongX ? hx : wallA, aq = alongX ? wallA : hq;
+            for (int t = 0; t < 2; t++) c.L.extras.add(new int[]{alongX ? ax : wallA + t, 4, alongX ? wallA + t : aq, K_AIR, 0});
+        }
+        int cx = z.x0 + z.w() / 2 + c.r.nextInt(5) - 2, cq = z.z0 + (wallA - z.z0) / 2;
+        if (!alongX) { cx = z.x0 + (wallA - z.x0) / 2; cq = z.z0 + z.d() / 2 + c.r.nextInt(5) - 2; }
+        put(c, cx, 1, cq, HomeBlocks.I_FOLDING, alongX ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.EAST);
     }
 
     // ------------------------------------------------------------------ the Level 0 update unique areas (V3 only; each is a variant of an unusual zone)
@@ -1007,5 +1280,5 @@ public final class L0Modules {
     }
 
     /** Blocks the modules put in by index (K_BLOCK extras): a stop sign, a garage door, a picket fence, the lab terminal. */
-    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5, B_LEAN = 6;
+    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5, B_LEAN = 6, B_LADDER = 7;
 }

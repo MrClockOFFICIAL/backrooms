@@ -1,0 +1,102 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/ac_tower",
+  "t1": "backrooms:block/st/acbody",
+  "t2": "backrooms:block/st/acdark",
+  "particle": "backrooms:block/st/ac_tower"
+ },
+ "elements": [
+  {
+   "from": [
+    2.4,
+    0,
+    4
+   ],
+   "to": [
+    13.6,
+    14,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      7.4667
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      11.2,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      11.2,
+      10
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      11.2,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.8,
+    0.6,
+    3.9
+   ],
+   "to": [
+    11.2,
+    3.2,
+    4
+   ],
+   "faces": {
+    "up": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      6.4,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

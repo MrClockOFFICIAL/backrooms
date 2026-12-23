@@ -62,8 +62,7 @@ public final class Level0Dimension {
      * (-64 to 320) split into twelve bands, so deep in a cave is the bottom floor and up a mountain the top.
      */
     public static int arrivalFloor(double overworldY) {
-        int floors = net.lal.backrooms.level0.L0Config.FLOORS;
-        return Math.max(0, Math.min(floors - 1, (int) Math.floor((overworldY + 64) / (384.0 / floors))));
+        return 0;                                       // [ANSWER 19 Dec] always the lowest floor, whatever the height
     }
 
     /** Somewhere to stand in a built section: on its floor (any of its floors), with headroom. */
@@ -116,6 +115,7 @@ public final class Level0Dimension {
         if (L0 == null || L0.players().isEmpty()) return;
         net.lal.backrooms.level0.WaterDamage.events(L0);
         net.lal.backrooms.lodger.Lodger.events(L0);
+        net.lal.backrooms.stilllife.StillLifeDirector.events(L0);
         net.lal.backrooms.baylin.BaylinDirector.level0(L0);
         long now = L0.getGameTime();
         if (now - lastAny < GAP) return;
@@ -127,7 +127,8 @@ public final class Level0Dimension {
             if (f == null) continue;
             int lx = p.getBlockX() - tx * BackroomsGenerator.TILE, lz = p.getBlockZ() - tz * BackroomsGenerator.TILE;
             if (tiles.isV3(tx, tz)) {                                           // the Level 0 update: the main floor, and the next section on it
-                if (p.getY() < f - 2 || p.getY() > f + 30) continue;
+                int k = UpperFloors.indexAt(tiles, tx, tz, f, p.getY());
+                if (p.getY() < f - 2 || k == 0 && p.getY() > f + 30) continue;
                 if (!tiles.hasFloor(tx, tz, f)) {
                     if (!chunksReady(L0, tx, tz)) return;
                     BackroomsGenerator.generateFloor(L0, tx, tz, 0, f, null, L0.getRandom());
@@ -138,6 +139,14 @@ public final class Level0Dimension {
                 for (int[] sd : sides3) {
                     if (sd[2] == 0) continue;
                     int nx = tx + sd[0], nz = tz + sd[1];
+                    if (k > 0) {                                                 // upstairs: the same floor goes on next door [ANSWER 22 Dec]
+                        if (!UpperFloors.missing(tiles, nx, nz, f, k)) continue;
+                        if (!chunksReady(L0, nx, nz)) return;
+                        if (!UpperFloors.step(L0, nx, nz, f, k, L0.getRandom())) continue;
+                        lastAny = now;
+                        lastBuilt.put(p.getUUID(), now);
+                        return;
+                    }
                     Integer nb = tiles.floorY(nx, nz);
                     if (nb != null && (!tiles.isNew(nx, nz) || tiles.hasFloor(nx, nz, f))) continue;
                     if (!chunksReady(L0, nx, nz)) return;

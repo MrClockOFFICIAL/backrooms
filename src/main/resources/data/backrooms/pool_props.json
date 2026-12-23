@@ -1,0 +1,2415 @@
+[
+ {
+  "name": "po_clock_1",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    2,
+    14.7,
+    14,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_clock_2",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    2,
+    14.7,
+    14,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_clock_3",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    2,
+    14.7,
+    14,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_clock_4",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    2,
+    14.7,
+    14,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_clock_5",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    2,
+    14.7,
+    14,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_clock_6",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    2,
+    14.7,
+    14,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_thermometer",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6,
+    1.2,
+    14.6,
+    10,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_telephone",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    2,
+    10,
+    13,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_life_ring",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.2,
+    0.8,
+    13,
+    14.8,
+    14.4,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_rescue_hook",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.0,
+    7.8,
+    13.4,
+    16,
+    10.2,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    3.6,
+    13.4,
+    15.4,
+    10.2,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_extinguisher",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.2,
+    2.0,
+    10.7,
+    10.6,
+    13.1,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_emergency_stop",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    4,
+    12.376,
+    12,
+    12,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_vent",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    14.3,
+    15,
+    15,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_pipes",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    9.992,
+    13.4,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_pipe_wall",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    3.8,
+    7.4,
+    16,
+    12.2,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_soap",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.4,
+    3.2,
+    12.2,
+    10.6,
+    13,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_paper_towels",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    1.6,
+    11.4,
+    13,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_mirror",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    15.0,
+    15,
+    16,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "po_hooks",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    11.4,
+    13.4,
+    15,
+    13.8,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_hooks_towel",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0.6,
+    12.6,
+    15,
+    13.8,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_hooks_bag",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1.4,
+    10.8,
+    15,
+    13.8,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_lamp",
+  "group": "wall",
+  "solid": false,
+  "light": 11,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    4,
+    11.6,
+    12,
+    12,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_underwater_light",
+  "group": "wall",
+  "solid": false,
+  "light": 13,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4.3,
+    6.467,
+    14.192,
+    11.7,
+    13,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_skimmer_opening",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    4,
+    14.4,
+    14,
+    12.4,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_depth_m",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    5.5,
+    15.0,
+    13,
+    10.5,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "po_depth_ft",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    5.5,
+    15.0,
+    13,
+    10.5,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "po_rules",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    15.0,
+    15,
+    16,
+    16.0
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    15.0,
+    15,
+    3,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "po_sign_dive",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    3,
+    15.0,
+    14,
+    13,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "po_sign_run",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    3,
+    15.0,
+    14,
+    13,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "po_sign_shower",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    3,
+    15.0,
+    14,
+    13,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "po_sign_deep",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    3,
+    15.0,
+    14,
+    13,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "po_sign_staff",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    3,
+    15.0,
+    14,
+    13,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "po_noticeboard",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    14.4,
+    16,
+    15,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1,
+    14.4,
+    15,
+    15,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_shower",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5,
+    12,
+    13.4,
+    11,
+    16,
+    16
+   ],
+   [
+    0,
+    1,
+    0,
+    6,
+    0,
+    7.6,
+    10,
+    14,
+    15.4
+   ]
+  ]
+ },
+ {
+  "name": "po_grab_rail",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.6,
+    7.2,
+    12.71,
+    14.4,
+    8.8,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_photo",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    2.4,
+    14.85,
+    15,
+    13.6,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_tap",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.8,
+    6.4,
+    9.6,
+    10.2,
+    12.2,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_sink",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    5,
+    14,
+    13.4,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_whistle_hook",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6.2,
+    3.6,
+    14,
+    11,
+    13,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_noodles",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    3.42,
+    16,
+    5.3,
+    8.98
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3.42,
+    15.0,
+    5.3,
+    8.98
+   ]
+  ]
+ },
+ {
+  "name": "po_noodle_rack",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    5,
+    15,
+    16,
+    14
+   ],
+   [
+    0,
+    1,
+    0,
+    2.6,
+    0,
+    7.22,
+    13.2,
+    15.0,
+    11.78
+   ]
+  ]
+ },
+ {
+  "name": "po_kickboards",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2.6,
+    0,
+    1.0,
+    13,
+    4.2,
+    15.2
+   ]
+  ]
+ },
+ {
+  "name": "po_kickboard_rack",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    4.6,
+    15,
+    15,
+    15
+   ]
+  ]
+ },
+ {
+  "name": "po_flip_flops",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    0,
+    4.2,
+    11.4,
+    1.6,
+    11.6
+   ]
+  ]
+ },
+ {
+  "name": "po_shoes",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    0,
+    4.4,
+    11.6,
+    3.6,
+    11.8
+   ]
+  ]
+ },
+ {
+  "name": "po_towel_heap",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.4,
+    0,
+    4,
+    13,
+    3.9,
+    12.6
+   ]
+  ]
+ },
+ {
+  "name": "po_towel_wet",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    15,
+    2,
+    14.4
+   ]
+  ]
+ },
+ {
+  "name": "po_towel_folded",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    4,
+    13,
+    3.3,
+    12
+   ]
+  ]
+ },
+ {
+  "name": "po_bottle",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6.65,
+    0,
+    6.65,
+    9.35,
+    6.4,
+    9.35
+   ]
+  ]
+ },
+ {
+  "name": "po_can",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6.8,
+    0,
+    7.2,
+    9.2,
+    4,
+    8.8
+   ]
+  ]
+ },
+ {
+  "name": "po_backpack",
+  "group": "search",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3.6,
+    0,
+    4,
+    12.4,
+    13.6,
+    13.2
+   ]
+  ]
+ },
+ {
+  "name": "po_swim_bag",
+  "group": "search",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.6,
+    0,
+    5.4,
+    14.4,
+    11.4,
+    9.74
+   ]
+  ]
+ },
+ {
+  "name": "po_goggles",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    6.4,
+    13,
+    1.8,
+    12.6
+   ]
+  ]
+ },
+ {
+  "name": "po_duck",
+  "group": "float",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.349,
+    0,
+    0,
+    10.651,
+    9.4,
+    15.6
+   ]
+  ]
+ },
+ {
+  "name": "po_toys",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2.4,
+    0,
+    3,
+    13.4,
+    5,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "po_wet_floor_sign",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    0,
+    4.6,
+    12,
+    14.6,
+    11.4
+   ]
+  ]
+ },
+ {
+  "name": "po_cone",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    3,
+    13,
+    14.0,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "po_mop_bucket",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    4,
+    13,
+    16,
+    12
+   ],
+   [
+    0,
+    1,
+    0,
+    4.95,
+    0,
+    7.35,
+    5.95,
+    14,
+    8.35
+   ]
+  ]
+ },
+ {
+  "name": "po_cleaning_cart",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    16,
+    16,
+    13
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    13,
+    16,
+    13
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    3,
+    16,
+    11,
+    13
+   ],
+   [
+    1,
+    1,
+    0,
+    3.6,
+    0,
+    3.2,
+    12.4,
+    7,
+    12.8
+   ]
+  ]
+ },
+ {
+  "name": "po_pool_robot",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1.944,
+    15,
+    9.4,
+    13.4
+   ]
+  ]
+ },
+ {
+  "name": "po_hose_reel",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    3,
+    15.4,
+    13.4,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "po_chlorine_drum",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2.1,
+    0,
+    2.1,
+    13.9,
+    15.4,
+    10.444
+   ]
+  ]
+ },
+ {
+  "name": "po_chair",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2.2,
+    0,
+    3,
+    13.8,
+    15.4,
+    13.0
+   ]
+  ]
+ },
+ {
+  "name": "po_chairs_stacked",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    3,
+    13.0,
+    16,
+    13.0
+   ],
+   [
+    0,
+    1,
+    0,
+    3,
+    0,
+    3,
+    13,
+    8.4,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "po_lifeguard_tower",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    15.0,
+    16,
+    14.4
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    15.0,
+    16,
+    14.4
+   ],
+   [
+    0,
+    2,
+    0,
+    1,
+    0,
+    13,
+    15,
+    6,
+    14.2
+   ]
+  ]
+ },
+ {
+  "name": "po_tower_whistle",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    15.0,
+    16,
+    14.4
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    15.0,
+    16,
+    14.4
+   ],
+   [
+    0,
+    2,
+    0,
+    1,
+    0,
+    13,
+    15,
+    6,
+    14.2
+   ]
+  ]
+ },
+ {
+  "name": "po_starting_block",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    3,
+    14,
+    9.8,
+    15.4
+   ]
+  ]
+ },
+ {
+  "name": "po_lane_rope_reel",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    16,
+    16,
+    14
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    15,
+    16,
+    14
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    15.9,
+    4,
+    14
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    2,
+    15,
+    4,
+    14
+   ]
+  ]
+ },
+ {
+  "name": "po_cover_roller",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    16,
+    13.6,
+    13
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    15,
+    13.6,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "po_plant",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4.2,
+    0,
+    1,
+    11.8,
+    16,
+    11
+   ],
+   [
+    0,
+    1,
+    0,
+    6.7,
+    0,
+    1,
+    9.3,
+    4,
+    8.4
+   ]
+  ]
+ },
+ {
+  "name": "po_vending",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.5,
+    0,
+    0.8,
+    15.5,
+    16,
+    16
+   ],
+   [
+    0,
+    1,
+    0,
+    0.5,
+    0,
+    1,
+    15.5,
+    15,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_barrier",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    16,
+    16,
+    13
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    15,
+    16,
+    13
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    7.4,
+    16,
+    1,
+    8.6
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    7.4,
+    15,
+    1,
+    8.6
+   ]
+  ]
+ },
+ {
+  "name": "po_step_ladder",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    2.6,
+    14,
+    16,
+    13.6
+   ],
+   [
+    0,
+    1,
+    0,
+    2,
+    0,
+    6,
+    14,
+    11,
+    12.4
+   ]
+  ]
+ },
+ {
+  "name": "po_laundry_cart",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    16,
+    15.9,
+    14
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    15,
+    15.9,
+    14
+   ]
+  ]
+ },
+ {
+  "name": "po_radio",
+  "group": "radio",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2.4,
+    0,
+    6,
+    13.6,
+    14,
+    10.4
+   ]
+  ]
+ },
+ {
+  "name": "po_phone",
+  "group": "phone",
+  "solid": false,
+  "light": 2,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6.2,
+    0.0,
+    4.6,
+    10,
+    1.0,
+    11.6
+   ]
+  ]
+ },
+ {
+  "name": "po_bench",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    16,
+    8,
+    11.8
+   ]
+  ]
+ },
+ {
+  "name": "po_tile_bench",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    16,
+    8,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_tile_bench_towel",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    16,
+    11.3,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_shoe_row",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.6,
+    0,
+    5,
+    15.4,
+    3.6,
+    12.4
+   ]
+  ]
+ },
+ {
+  "name": "po_locker",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    16,
+    16,
+    16
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_locker_open",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    16,
+    16,
+    16
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_partition",
+  "group": "panel",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    7.2,
+    16,
+    16,
+    8.8
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    7.2,
+    16,
+    16,
+    8.8
+   ]
+  ]
+ },
+ {
+  "name": "po_counter",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1.6,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_shelf",
+  "group": "search",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    16,
+    16,
+    16
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    4,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_bin",
+  "group": "search",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    14,
+    11.6,
+    14
+   ]
+  ]
+ },
+ {
+  "name": "po_desk",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    16,
+    15,
+    15
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    16,
+    15,
+    15
+   ]
+  ]
+ },
+ {
+  "name": "po_logbook",
+  "group": "logbook",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    3,
+    13.4,
+    1.1,
+    11.6
+   ]
+  ]
+ },
+ {
+  "name": "po_cot",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    16,
+    10.8,
+    14
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    15,
+    9.6,
+    14
+   ]
+  ]
+ },
+ {
+  "name": "po_medicine_cabinet",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    5.2,
+    15,
+    16,
+    16
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    5.6,
+    15,
+    14.6,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_tile_boxes",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    16,
+    12,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_grout_bucket",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3.6,
+    0,
+    5.4,
+    12.4,
+    15,
+    10.6
+   ]
+  ]
+ },
+ {
+  "name": "po_tile_cutter",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    5,
+    15,
+    13,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "po_small_pump",
+  "group": "pump",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    16,
+    15.9,
+    14
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    15,
+    12,
+    14
+   ]
+  ]
+ },
+ {
+  "name": "po_filter_tank",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.8,
+    0,
+    0,
+    15.2,
+    16,
+    13
+   ],
+   [
+    0,
+    1,
+    0,
+    0.8,
+    0,
+    0.4,
+    15.2,
+    16,
+    10.982
+   ]
+  ]
+ },
+ {
+  "name": "po_grating",
+  "group": "grating",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    14.6,
+    0,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_lane_rope",
+  "group": "rope",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    6.5,
+    7.379,
+    16,
+    9.5,
+    8.621
+   ]
+  ]
+ },
+ {
+  "name": "po_hatch",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    11.6,
+    16,
+    16,
+    16
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    11.6,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "po_grille",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    13,
+    16,
+    16,
+    15
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    13,
+    16,
+    16,
+    15
+   ]
+  ]
+ },
+ {
+  "name": "po_noodle_adrift",
+  "group": "float",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    7.42,
+    16,
+    2.8,
+    8.58
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    7.42,
+    14.0,
+    2.8,
+    8.58
+   ]
+  ]
+ },
+ {
+  "name": "po_ring_adrift",
+  "group": "float",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4.935,
+    0,
+    0.6,
+    11.065,
+    3.0,
+    3.8
+   ]
+  ]
+ },
+ {
+  "name": "po_goggles_sunk",
+  "group": "sunk",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    6.4,
+    13,
+    1.8,
+    12.6
+   ]
+  ]
+ },
+ {
+  "name": "po_coin",
+  "group": "sunk",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    7,
+    0.0,
+    7,
+    9,
+    1.0,
+    9
+   ]
+  ]
+ },
+ {
+  "name": "po_key",
+  "group": "sunk",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5,
+    0.0,
+    6.8,
+    11.4,
+    1.0,
+    9.6
+   ]
+  ]
+ },
+ {
+  "name": "po_drain_cover",
+  "group": "sunk",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    14,
+    1,
+    14
+   ]
+  ]
+ }
+]

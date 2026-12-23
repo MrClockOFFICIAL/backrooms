@@ -26,5 +26,9 @@ public enum Tactic {
     /** Mid-hunt: turns round and walks away. */
     TURN_AROUND,
     /** Goes to where she thinks you've gone (from how you got away before). */
-    INVESTIGATE
+    INVESTIGATE,
+    /** She can't find someone hiding near: she writes to them, so that their phone rings out. Never chosen by weight; see {@link Tactics#ringOut}. */
+    RING_OUT,
+    /** Walks straight at a player playing phonk, and stops it. Never chosen by weight; see {@link PhonkRage}. */
+    SILENCE_IT
 }

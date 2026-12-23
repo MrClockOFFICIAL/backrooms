@@ -57,6 +57,7 @@ public final class Deception {
             case STAND_STILL -> m == Moment.HUNTING ? 0.6 : 0;
             case TURN_AROUND -> m == Moment.HUNTING ? 0.5 : 0;
             case INVESTIGATE -> m == Moment.LOST ? 1.2 : 0;
+            case RING_OUT, SILENCE_IT -> 0;
         };
     }
 
@@ -70,6 +71,7 @@ public final class Deception {
         long now = momo.level().getGameTime();
         BehavioralMemory mem = BehavioralMemory.get(momo.level().getServer());
         Personality pers = momo.personality();
+        Bonds.Type bond = Bonds.type(target);
         Map<Tactic, Double> scores = new EnumMap<>(Tactic.class);
         double sum = 0;
         for (Tactic t : Tactic.values()) {
@@ -77,7 +79,7 @@ public final class Deception {
             if (b <= 0) continue;
             double surprise = 1 / (1 + 0.7 * mem.expectation(target.getUUID(), key(m, t), now));
             double repeat = Math.pow(0.35, mem.recentCount(target.getUUID(), key(m, t), 4));
-            double s = b * pers.affinity(t) * surprise * repeat;
+            double s = b * pers.affinity(t) * surprise * repeat * Bonds.tactic(bond, t);
             scores.put(t, s);
             sum += s;
         }

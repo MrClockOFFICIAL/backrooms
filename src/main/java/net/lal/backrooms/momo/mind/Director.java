@@ -589,6 +589,18 @@ public final class Director {
 
     // ---------------------------------------------------------------- hooks from her encounters
 
+    /**
+     * The phone: a text from the player tells her roughly where they are. Positive ticks bring her next event nearer (and fix her attention on them);
+     * negative ticks push it back (a lie she believed sent her the wrong way). Only moves the pace of her ordinary events; it never adds new ones.
+     */
+    public static void textedPressure(ServerPlayer p, long ticks) {
+        if (zone(p) == 0) return;
+        Pace pace = PACE.computeIfAbsent(p.getUUID(), k -> new Pace());
+        if (pace.nextAt < 0) pace.nextAt = interval(zone(p), p.getRandom());
+        pace.zoneTicks = Math.max(-pace.nextAt, Math.min(pace.nextAt, pace.zoneTicks + ticks));
+        if (ticks > 0 && focus == null) noteEncounterStart(p);
+    }
+
     /** An encounter began: she's fixed on this player for a while (selective attention). */
     public static void noteEncounterStart(ServerPlayer p) {
         focus = p.getUUID();
@@ -599,6 +611,8 @@ public final class Director {
     public static void noteEncounterEnd(MomoEntity m, ServerPlayer p, String outcome) {
         boolean unfinished = (outcome.startsWith("walked_off") || outcome.startsWith("held") || outcome.startsWith("turned_away")
                 || outcome.startsWith("hunt_turned") || outcome.startsWith("hunt_stood") || outcome.equals("hunt_interrupted")) && m.getRandom().nextFloat() < 0.6f;
+        BondEvents.ended(p, outcome);
+        net.lal.backrooms.momo.phone.PhoneTriggers.afterEncounter(p, outcome);
         BehavioralMemory.get(p.level().getServer()).noteEncounter(p.getUUID(), m.level().dimension().identifier().toString(), m.blockPosition(),
                 m.level().getGameTime(), outcome, unfinished);
     }
@@ -614,6 +628,7 @@ public final class Director {
         else if (near == 1) f *= 0.7;
         if (focus != null && !focus.equals(p.getUUID())) f *= 0.5;
         if (focus != null && focus.equals(p.getUUID())) f *= 1.3;
+        f *= Bonds.attention(Bonds.type(p), near > 0);
         return f;
     }
 

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "backrooms:block/pt_coping",
+  "side": "backrooms:block/pt_coping",
+  "top": "backrooms:block/pt_coping"
+ }
+}

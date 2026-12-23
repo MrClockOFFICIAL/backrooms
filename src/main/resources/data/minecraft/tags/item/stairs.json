@@ -4,6 +4,17 @@
   "backrooms:level0_carpet_stairs",
   "backrooms:pool_tile_stairs",
   "backrooms:dark_pool_tile_stairs",
-  "backrooms:dream_wood_stairs"
+  "backrooms:dream_wood_stairs",
+  "backrooms:pt_tile_stairs",
+  "backrooms:pt_tile_stained_stairs",
+  "backrooms:pt_tile_cracked_stairs",
+  "backrooms:pt_tile_large_stairs",
+  "backrooms:pt_pool_floor_stairs",
+  "backrooms:pt_coping_stairs",
+  "backrooms:pt_acc_cream_stairs",
+  "backrooms:pt_acc_mint_stairs",
+  "backrooms:pt_acc_grey_stairs",
+  "backrooms:pt_acc_green_stairs",
+  "backrooms:pt_lipped_stairs"
  ]
 }

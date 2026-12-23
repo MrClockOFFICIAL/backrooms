@@ -15,6 +15,17 @@
   "backrooms:dream_wood_slab",
   "backrooms:level0_floor_wood_slab",
   "backrooms:level0_carpet_mustard_slab",
-  "backrooms:level0_carpet_pale_slab"
+  "backrooms:level0_carpet_pale_slab",
+  "backrooms:level0_carpet_store_slab",
+  "backrooms:pt_tile_slab",
+  "backrooms:pt_tile_stained_slab",
+  "backrooms:pt_tile_cracked_slab",
+  "backrooms:pt_tile_large_slab",
+  "backrooms:pt_pool_floor_slab",
+  "backrooms:pt_coping_slab",
+  "backrooms:pt_acc_cream_slab",
+  "backrooms:pt_acc_mint_slab",
+  "backrooms:pt_acc_grey_slab",
+  "backrooms:pt_acc_green_slab"
  ]
 }

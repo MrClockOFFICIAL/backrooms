@@ -64,6 +64,7 @@ public final class RadioClient {
         float near = 0;
         for (MomoEntity m : mc.level.getEntitiesOfClass(MomoEntity.class, mc.player.getBoundingBox().inflate(32)))
             near = Math.max(near, 1 - (float) (m.distanceTo(mc.player) / 32));
+        if (near > 0 && (mc.player.getMainHandItem().is(net.lal.backrooms.momo.gift.GiftItems.HAIR) || mc.player.getOffhandItem().is(net.lal.backrooms.momo.gift.GiftItems.HAIR))) near = Math.min(1, near * 1.25f + 0.05f);      // some of her, in your hand
         float goal = Math.max(near, PerceptionClient.staticNow() ? 0.9f : 0);
         intensity += (goal - intensity) * 0.1f;
         // near her, under the static, now and then her breathing comes through; once in a while one of her copies

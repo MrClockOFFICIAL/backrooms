@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/studio_record_platinum"
+  },
+  "facing=east": {
+   "model": "backrooms:block/studio_record_platinum",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/studio_record_platinum",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/studio_record_platinum",
+   "y": 270
+  }
+ }
+}

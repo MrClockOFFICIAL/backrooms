@@ -9,11 +9,11 @@
       "layers": [
         {
           "block": "backrooms:dark_pool_tile",
-          "height": 96
+          "height": 160
         },
         {
           "block": "backrooms:pool_tile",
-          "height": 96
+          "height": 224
         }
       ],
       "structure_overrides": []

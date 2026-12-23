@@ -1,0 +1,16 @@
+{
+ "_": "How Momo reads the feeling of a text. Lowercase, no punctuation; whole words or phrases; a word of six letters or more may be one letter off. Add to any list.",
+ "kind": ["please", "thank you", "thanks", "thx", "tysm", "ty", "sorry", "love you", "i love u", "love u", "ily", "like you", "like u", "pretty", "cute", "beautiful", "friend", "friends", "bestie", "miss you", "miss u", "missed you", "goodnight", "good night", "gn", "good morning", "gm", "how are you", "how r u", "hru", "are you ok", "are u ok", "r u ok", "you ok", "nice", "sweet", "good girl", "i trust you", "proud of you", "hope youre ok", "be safe", "take care", "youre cool", "ur cool", "youre funny", "hug", "hugs", "sleep well", "sweet dreams"],
+ "kind_symbols": ["❤", "♥", "💛", "💖", "💕", "🥰", "😊", "🙂", ":)", "<3", "(:", ":]", "🫶"],
+ "cruel": ["ugly", "hate", "die", "kill you", "kill u", "kys", "stupid", "dumb", "idiot", "shut up", "stfu", "go away", "freak", "disgusting", "gross", "creep", "worthless", "nobody likes", "loser", "monster", "trash", "pathetic", "annoying", "screw you", "gtfo", "you stink", "you suck", "u suck"],
+ "always_at_her": ["fuck you", "fuck u", "fuck off", "fk you", "fuk you", "bitch", "stfu", "shut up", "go away", "kys", "screw you", "asshole", "cunt", "gtfo", "stupid bitch"],
+ "swears": ["fuck", "fucking", "fucked", "shit", "shitty", "bullshit", "bitch", "bastard", "asshole", "cunt", "damn", "motherfucker", "fk", "fuk"],
+ "about_her": ["you", "u", "ur", "your", "youre", "you're", "ya", "momo"],
+ "about_other": ["this place", "the place", "place", "here", "this level", "level", "this room", "game", "bacteria", "lodger", "smiler", "smilers", "school", "it here", "these stairs", "these halls", "myself", "my life"],
+ "fearful": ["help", "please stop", "leave me alone", "im scared", "i m scared", "scared", "terrified", "dont", "don't", "no no", "wait", "let me go", "stop it", "oh no", "please no", "dont hurt me", "go away please"],
+ "bold": ["come get me", "come and get me", "im not scared", "i m not scared", "not scared", "not afraid", "try it", "try me", "fight me", "bring it", "catch me", "you cant catch me", "come here", "come at me", "1v1", "ill find you", "do it then"],
+ "sorry": ["sorry", "im sorry", "my bad", "i apologise", "i apologize", "forgive me", "i didnt mean", "sry", "srry"],
+ "goodnight": ["goodnight", "good night", "gn", "sleep well", "sweet dreams"],
+ "liked_it": ["yes", "yeah", "yea", "yep", "loved it", "i liked it", "liked it", "love it", "it was nice", "it was good", "thank you", "thanks", "ty"],
+ "disliked_it": ["no", "nope", "nah", "hated it", "didnt like it", "it was bad", "gross", "you tricked me", "you poisoned me", "it was a trap", "not funny"]
+}

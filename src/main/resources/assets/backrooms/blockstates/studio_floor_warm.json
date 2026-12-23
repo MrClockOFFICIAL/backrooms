@@ -1,0 +1,24 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/studio_floor_warm"
+   },
+   {
+    "model": "backrooms:block/studio_floor_warm_2"
+   },
+   {
+    "model": "backrooms:block/studio_floor_warm_3"
+   },
+   {
+    "model": "backrooms:block/studio_floor_warm_4"
+   },
+   {
+    "model": "backrooms:block/studio_floor_warm_5"
+   },
+   {
+    "model": "backrooms:block/studio_floor_warm_6"
+   }
+  ]
+ }
+}

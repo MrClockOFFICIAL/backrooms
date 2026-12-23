@@ -41,6 +41,7 @@ public final class Papers {
         List<Integer> v = new ArrayList<>(read(p));
         v.add(doc);
         p.setAttached(READ, List.copyOf(v));
+        net.lal.backrooms.momo.mind.Bonds.event(p, "read_paper");
         String series = Lore.seriesOf(doc);
         if (series != null) {
             List<Integer> parts = Lore.SERIES.get(series);

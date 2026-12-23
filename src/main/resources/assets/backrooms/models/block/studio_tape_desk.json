@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/black",
+  "t1": "backrooms:block/st/tape_top",
+  "particle": "backrooms:block/st/black"
+ },
+ "elements": [
+  {
+   "from": [
+    5.8,
+    0,
+    12.7
+   ],
+   "to": [
+    10.2,
+    0.75,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      4.4,
+      0.75
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      4.4,
+      0.75
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2.7,
+      0.75
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2.7,
+      0.75
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      4.4,
+      2.7
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_sign_shower"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_sign_shower",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_sign_shower",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_sign_shower",
+   "y": 270
+  }
+ }
+}

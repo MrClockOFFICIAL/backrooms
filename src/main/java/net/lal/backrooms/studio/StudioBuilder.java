@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  * Suburb or the Red Street. The Suburb and the Street are single pieces built far out ({@link Studio#SUBURB_X}, {@link Studio#STREET_X}).
  */
 public final class StudioBuilder {
-    public static final int CELL = 32, FY = 20;
+    public static final int CELL = 32, FY = net.lal.backrooms.Strata.STUDIO_FLOOR;
     private static final int FLAGS = Block.UPDATE_CLIENTS;
     private final ServerLevel level;
     private final long seed;
@@ -65,6 +65,13 @@ public final class StudioBuilder {
         return south(i, j);
     }
 
+    /** What the plan of old put at a cell's north side when no corridor went there: 0 a stage door, 1 the Suburb's, 2 the Street's, -1 nothing. The maze has as many, elsewhere. */
+    int stubKind(int i, int j) {
+        if (south(i, j - 1)) return -1;
+        double s = roll(i, j, 3);
+        return forceStub >= 0 ? forceStub : s < 0.0066 ? 2 : s < 0.0266 ? 1 : s < 0.19 ? 0 : -1;
+    }
+
     boolean south(int i, int j) {
         return roll(i, j, 7) < 0.5 || Math.floorMod(i, 4) == 0;
     }
@@ -93,6 +100,7 @@ public final class StudioBuilder {
 
     // ------------------------------------------------------------------ a cell
 
+    /** A cell the way the Studio was before the redesign of 22 December. Only tests build these now; the cells older worlds have stay as they are. */
     public void build(int i, int j) {
         int x0 = i * CELL, z0 = j * CELL;
         int[] R = room(i, j);
@@ -116,7 +124,7 @@ public final class StudioBuilder {
         int stub = -1;
         if (!N) {                                                                  // a dead end, maybe, with a door
             double s = roll(i, j, 3);
-            stub = forceStub >= 0 ? forceStub : s < 0.0066 ? 2 : s < 0.0266 ? 1 : s < 0.19 ? 0 : s < 0.23 ? 4 : -1;
+            stub = forceStub >= 0 ? forceStub : s < 0.0066 ? 2 : s < 0.0266 ? 1 : s < 0.19 ? 0 : -1;       // (the Basement is reached by a real stairwell now, not a door)
             if (stub >= 0) stub(x0, z0, rz0, i, j, stub);
         }
         // lights
@@ -136,6 +144,7 @@ public final class StudioBuilder {
             }
         cells++;
         rooms++;
+        StudioLinks.afterCell(level, i, j);
     }
 
 
@@ -372,8 +381,9 @@ public final class StudioBuilder {
         }
     }
 
-    /** Somewhere to wake up in a cell's room: floor, two air above. */
+    /** Somewhere to wake up in a cell's room (in the nearest bright speaker room, in the maze): floor, two air above. */
     public BlockPos arrival(int i, int j) {
+        if (!Studio.Data.get(level).old(i, j)) return StudioRegions.arrival(level, i, j);
         int[] R = room(i, j);
         int cx = R[0] + R[2] / 2, cz = R[1] + R[3] / 2;
         for (int rad = 0; rad < 8; rad++)
@@ -401,8 +411,8 @@ public final class StudioBuilder {
     }
 
     /**
-     * The way up from a stage door: a long, plain concrete stair (48 steps, three wide, Fisher Mill concrete stairs and walls, an industrial lamp every six) ending in a landing under a hatch.
-     * Walking onto the landing's far end is the way out ({@link Studio#tick}).
+     * The way up from a stage door: a long, plain concrete stair (48 steps, three wide, Fisher Mill concrete stairs and walls, an industrial lamp every six) ending in a landing
+     * where a spiral stairwell (a real one, see {@link net.lal.backrooms.layers.Shaft}) goes on up, a step at a time, into a floor of Level 0.
      */
     public BlockPos stair() {
         Studio.Data data = Studio.Data.get(level);
@@ -422,11 +432,21 @@ public final class StudioBuilder {
                 else box(ox + i, y, -2, ox + i, y, 2, wall);
                 if (i % 6 == 1 && i < n) put(ox + i, y + 3, 0, net.lal.backrooms.BackroomsMod.INDUSTRIAL_LAMP.defaultBlockState().setValue(net.lal.backrooms.fisher_mill.IndustrialLampBlock.LIT, true));
             }
-            box(ox + n + 3, FY + n + 1, -1, ox + n + 3, FY + n + 3, 1, Blocks.AIR);
-            put(ox + n + 3, FY + n + 4, 0, Blocks.IRON_TRAPDOOR.defaultBlockState().setValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN, false));
-            put(ox + n + 2, FY + n + 3, 0, net.lal.backrooms.BackroomsMod.INDUSTRIAL_LAMP.defaultBlockState().setValue(net.lal.backrooms.fisher_mill.IndustrialLampBlock.LIT, true));
+            stairTower(ox + n + 4, 0, FY + n);                                            // and on up: a spiral stairwell the rest of the way to Level 0
         }
         return new BlockPos(ox, FY + 1, 0);
+    }
+
+    /** The stairwell from the stair's landing (floor block at fBot) up to the floor of the Level 0 section over it, which is built first if it is not there. */
+    private void stairTower(int cx, int cz, int fBot) {
+        int tx = Math.floorDiv(cx, net.lal.backrooms.BackroomsGenerator.TILE), tz = Math.floorDiv(cz, net.lal.backrooms.BackroomsGenerator.TILE);
+        net.lal.backrooms.BackroomsTiles tiles = net.lal.backrooms.BackroomsTiles.get(level);
+        if (!tiles.has(tx, tz)) net.lal.backrooms.BackroomsGenerator.generate(level, new BlockPos(cx, 65, cz), level.getRandom(), false);
+        Integer f = tiles.floorY(tx, tz);
+        int fTop = f == null ? 64 : f;
+        net.lal.backrooms.layers.Shaft.place(level, cx, cz, fBot, fTop, fBot, fTop + 4);
+        BlockPos hd = net.lal.backrooms.layers.Shaft.headDoor(cx, cz, fBot, fTop);
+        net.lal.backrooms.layers.Shaft.open(level, hd, net.lal.backrooms.layers.Shaft.topOut(fBot, fTop), fTop, 3, net.lal.backrooms.BackroomsMod.LEVEL0_CARPET.defaultBlockState(), 40);
     }
 
     private void box(int x1, int y1, int z1, int x2, int y2, int z2, Block b) {

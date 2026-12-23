@@ -55,7 +55,7 @@ public final class Personality {
     }
 
     /** The disposition she arrives in: from what she knows of this player (habits seen, how used to her they are). */
-    public static Disposition opening(BehavioralMemory mem, java.util.UUID player, long now, int encounters, RandomSource r) {
+    public static Disposition opening(BehavioralMemory mem, java.util.UUID player, long now, int encounters, RandomSource r, Bonds.Type bond) {
         Map<Disposition, Double> w = new EnumMap<>(Disposition.class);
         for (Disposition d : Disposition.values()) w.put(d, 1.0);
         if (encounters < 3) { w.merge(Disposition.WATCHFUL, 2.0, Double::sum); w.merge(Disposition.CURIOUS, 1.0, Double::sum); }
@@ -64,6 +64,7 @@ public final class Personality {
         for (Tactic t : Tactic.values()) used += mem.expectation(player, "approached:" + t.name(), now);
         if (used > 4) { w.merge(Disposition.DECEPTIVE, 1.5, Double::sum); w.merge(Disposition.DETACHED, 1.0, Double::sum); }
         if (encounters > 8) w.merge(Disposition.AGGRESSIVE, 0.6, Double::sum);
+        Bonds.moods(bond).forEach((d, v) -> w.merge(d, v, Double::sum));
         double sum = 0;
         for (double v : w.values()) sum += v;
         double x = r.nextDouble() * sum;

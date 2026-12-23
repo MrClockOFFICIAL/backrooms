@@ -1,7 +1,27 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/studio_wall"
-  }
+  "": [
+   {
+    "model": "backrooms:block/studio_wall"
+   },
+   {
+    "model": "backrooms:block/studio_wall_2"
+   },
+   {
+    "model": "backrooms:block/studio_wall_3"
+   },
+   {
+    "model": "backrooms:block/studio_wall_4"
+   },
+   {
+    "model": "backrooms:block/studio_wall_5"
+   },
+   {
+    "model": "backrooms:block/studio_wall_6"
+   },
+   {
+    "model": "backrooms:block/studio_wall_7"
+   }
+  ]
  }
 }

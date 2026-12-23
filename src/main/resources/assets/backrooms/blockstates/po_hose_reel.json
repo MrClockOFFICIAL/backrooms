@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_hose_reel"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_hose_reel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_hose_reel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_hose_reel",
+   "y": 270
+  }
+ }
+}

@@ -6,11 +6,17 @@ import java.util.UUID;
 
 import net.lal.backrooms.LevelSounds;
 import net.lal.backrooms.level1.Level1Items;
+import net.lal.backrooms.Strata;
 import net.minecraft.core.BlockPos;
+import net.lal.backrooms.Strata;
 import net.minecraft.core.particles.ParticleTypes;
+import net.lal.backrooms.Strata;
 import net.minecraft.server.level.ServerLevel;
+import net.lal.backrooms.Strata;
 import net.minecraft.server.level.ServerPlayer;
+import net.lal.backrooms.Strata;
 import net.minecraft.sounds.SoundSource;
+import net.lal.backrooms.Strata;
 import net.minecraft.world.effect.MobEffectInstance;
 
 /** Water Damage's per-player extras: ceiling drips (a sound and a falling drop, a few to a room) and Hydrolitis from wading [ANSWER 16 Dec: same as Level 1: deep water for a while]. */
@@ -39,7 +45,7 @@ final class LayerExtras {
         var r = L.getRandom();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int tries = 0; tries < 6; tries++) {
-            int x = p.getBlockX() + r.nextInt(19) - 9, z = p.getBlockZ() + r.nextInt(19) - 9, y0 = Layers.FLOOR_Y + 1;
+            int x = p.getBlockX() + r.nextInt(19) - 9, z = p.getBlockZ() + r.nextInt(19) - 9, y0 = Strata.floorOf(Strata.at(p.getY())) + 1;
             if (!L.getBlockState(m.set(x, y0, z)).isAir()) continue;
             int y = y0;
             while (y < y0 + 8 && L.getBlockState(m.set(x, y + 1, z)).isAir()) y++;

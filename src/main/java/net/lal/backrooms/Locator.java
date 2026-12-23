@@ -89,7 +89,9 @@ public final class Locator {
     // ---- /backrooms locate|go [level] [thing] ----
 
     /** A level: the word for it, its dimension, whether it's a secret (typed only), and its word for {@code /backrooms go}. */
-    public record Lvl(String word, ResourceKey<Level> dim, boolean secret, String go) {}
+    public record Lvl(String word, ResourceKey<Level> dim, boolean secret, String go, int layer) {
+        public Lvl(String word, ResourceKey<Level> dim, boolean secret, String go) { this(word, dim, secret, go, -1); }
+    }
 
     public static final List<Lvl> LEVELS = List.of(
             new Lvl("level0", BackroomsDims.LEVEL0, false, "level0"),
@@ -99,9 +101,9 @@ public final class Locator {
             new Lvl("potholes", net.lal.backrooms.potholes.PotholesData.DIMENSION, false, "potholes"),
             new Lvl("poolrooms", net.lal.backrooms.pools.Poolrooms.KEY, false, "poolrooms"),
             new Lvl("dreamworld", net.lal.backrooms.dreamworld.Dreamworld.KEY, false, "dreamworld"),
-            new Lvl("studio", net.lal.backrooms.studio.Studio.KEY, true, "studio"),
-            new Lvl("basement", net.lal.backrooms.layers.Layers.BASEMENT, false, "basement"),
-            new Lvl("water_damage", net.lal.backrooms.layers.Layers.WATER, false, "water_damage"),
+            new Lvl("studio", BackroomsDims.LEVEL0, true, "studio", Strata.STUDIO),
+            new Lvl("basement", BackroomsDims.LEVEL0, false, "basement", Strata.BASEMENT),
+            new Lvl("water_damage", BackroomsDims.LEVEL0, false, "water_damage", Strata.WATER),
             new Lvl("collective", net.lal.backrooms.collective.Collective.KEY, true, "collective"),
             new Lvl("clock", net.lal.backrooms.clock.ClockDimension.KEY, true, "clock"),
             new Lvl("lattice", Lattice.KEY, true, "oosna"));
@@ -109,9 +111,10 @@ public final class Locator {
     /** Level 0's rooms (every module variant, plus the furnished rooms), as {@code /backrooms locate level0 <room>} words. */
     public static final List<String> L0_ROOMS = List.of("break_room", "chamfered_passages", "colonnade", "dead_lights", "exhibit_corridor", "furniture_pile",
             "garage_street", "laboratory", "leaning_pillars", "living_corner", "lone_chair", "long_hall", "low_rooms", "overhang", "pit_grid", "showroom",
-            "storage", "sunken_holes", "thresholds", "furnished");
+            "storage", "sunken_holes", "thresholds", "furnished", "deep_frames", "auditorium", "attic", "mannequins", "store", "window_wall", "atrium");
     public static final List<String> L0_WAYS = List.of("crawl_ladder", "upper_stair", "crawl_hole", "generator");
     public static final List<String> L0_SECRET = List.of("studio_stair", "deep_pit", "exit", "fake_exit", "lodger");
+    public static final List<String> LAYER_STAIRS = List.of("basement_stair", "water_stair");
 
     public static Lvl level(String word) {
         for (Lvl l : LEVELS) if (l.word().equals(word)) return l;
@@ -125,8 +128,9 @@ public final class Locator {
         switch (level) {
             case "level0" -> { out.addAll(List.of("rooms", "stairs")); out.addAll(L0_WAYS); out.addAll(L0_ROOMS); if (withSecret) out.addAll(L0_SECRET); }
             case "fisher_mill" -> out.add("momo_den");
+            case "poolrooms" -> { out.addAll(net.lal.backrooms.pools.DeckFloors.THINGS); if (withSecret) out.add("glass_floor"); }
             case "dreamworld" -> { out.addAll(List.of(net.lal.backrooms.dreamworld.DreamLayout.IDS)); out.add("hole"); }
-            case "studio" -> out.addAll(List.of("hollow_suburb", "red_street"));
+            case "studio" -> out.addAll(List.of("hollow_suburb", "red_street", "orchestra_hall", "television_set", "theatre", "strange_room"));
             case "lattice" -> out.addAll(List.of("den", "entrance"));
             default -> { }
         }
@@ -163,7 +167,11 @@ public final class Locator {
                 for (var e : L0.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.lal.backrooms.lodger.LodgerEntity.class), x -> true))
                     out.add(new Place(BackroomsDims.LEVEL0, e.blockPosition(), "the Lodger (somewhere in the ceilings)", true));
         } else if (thing.equals("way_in") || thing.equals("crawl_hole") || thing.equals("generator")) {
-            if (level.equals("studio")) {
+            if (level.equals("basement") || level.equals("water_damage")) {
+                for (Landmarks.At a : Landmarks.get(server).all(level.equals("basement") ? "l0:basement_stair" : "l0:water_stair"))
+                    out.add(new Place(BackroomsDims.LEVEL0, a.pos(), level.equals("basement") ? "a staircase down to the Basement" : "a staircase down to Water Damage", true));
+                if (level.equals("water_damage")) for (Landmarks.At a : Landmarks.get(server).all("l0:rotten_patch")) out.add(new Place(BackroomsDims.LEVEL0, a.pos(), "a rotten patch that drops into Water Damage", true));
+            } else if (level.equals("studio")) {
                 for (Landmarks.At a : Landmarks.get(server).all("l0:studio_stair")) out.add(new Place(BackroomsDims.LEVEL0, a.pos(), "a staircase down to the Studio", true));
                 for (Landmarks.At a : Landmarks.get(server).all("l0:deep_pit")) out.add(new Place(BackroomsDims.LEVEL0, a.pos(), "a bottomless pit into the Studio", true));
             } else if (level.equals("level0") && thing.equals("crawl_hole")) {
@@ -175,10 +183,17 @@ public final class Locator {
                 ServerLevel there = server.getLevel(lv.dim());                      // collective, clock, dreamworld, lattice: the level itself
                 if (there != null) out.add(new Place(lv.dim(), there.getRespawnData().pos(), BackroomsDims.name(lv.dim()), true, lv.go()));
             }
+        } else if (level.equals("poolrooms")) {                                     // worked out from the seed, built or not
+            ServerLevel P = server.getLevel(lv.dim());
+            if (P != null)
+                for (BlockPos q : net.lal.backrooms.pools.DeckFloors.find(net.lal.backrooms.pools.Poolrooms.builder(P), thing, dim == lv.dim() ? from.getX() : 0, dim == lv.dim() ? from.getZ() : 0))
+                    out.add(new Place(lv.dim(), q, thing.replace('_', ' '), true, dim == lv.dim() ? null : "poolrooms " + thing));
         } else if (level.equals("fisher_mill") && thing.equals("momo_den")) out.addAll(find(server, "momo_den", dim, from));
         else if (level.equals("studio") && (thing.equals("hollow_suburb") || thing.equals("red_street")))
-            out.add(new Place(lv.dim(), new BlockPos(thing.equals("red_street") ? net.lal.backrooms.studio.Studio.STREET_X : net.lal.backrooms.studio.Studio.SUBURB_X, 40, 0),
+            out.add(new Place(lv.dim(), new BlockPos(thing.equals("red_street") ? net.lal.backrooms.studio.Studio.STREET_X : net.lal.backrooms.studio.Studio.SUBURB_X, Strata.STUDIO_FLOOR + 1, 0),
                     thing.replace('_', ' '), true, thing));
+        else if (level.equals("studio") && server.getLevel(lv.dim()) != null)
+            for (BlockPos q : net.lal.backrooms.studio.StudioRegions.find(server.getLevel(lv.dim()), thing, from)) out.add(new Place(lv.dim(), q, thing.replace('_', ' '), true));
         else if (level.equals("dreamworld") && thing.equals("hole")) {
             var dc = net.lal.backrooms.dreamworld.DreamConfig.get();
             out.add(new Place(lv.dim(), new BlockPos(dc.pitX, net.lal.backrooms.dreamworld.DreamLayout.natural(dc.pitX, dc.pitZ), dc.pitZ), "the hole back to Motion", true, "dream_hole"));

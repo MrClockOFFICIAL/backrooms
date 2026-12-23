@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_thermometer"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_thermometer",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_thermometer",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_thermometer",
+   "y": 270
+  }
+ }
+}

@@ -74,7 +74,7 @@ public final class ExitDoors {
     public static void open(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer p) {
         BlockPos low = pos.below(state.getValue(ExitDoor.PART));
         Direction out = state.getValue(ExitDoor.FACING);
-        if (level.dimension() == net.lal.backrooms.studio.Studio.KEY) {                       // the studio's own doors
+        if (net.lal.backrooms.studio.Studio.in(level, pos.getY())) {                       // the studio's own doors
             int k = net.lal.backrooms.studio.Studio.Data.get(level).door(low);
             if (k > 0) {
                 if (k < 3 || k == 4) {

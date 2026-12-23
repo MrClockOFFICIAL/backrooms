@@ -143,7 +143,25 @@ public final class Noclip {
         if (!mineshaft) return;
         var pos = chunk.getPos();
         if (Math.floorMod(net.lal.backrooms.collective.CollectiveBuilder.hash(level.getSeed(), pos.x(), pos.z(), 811), MINESHAFT_RARITY) != 0) return;
-        placeInMineshaft(level, chunk);
+        // not here: this runs while the chunk is still being finished, and setBlock would ask for the very chunk being finished and wait for it for ever
+        WAITING.add(new Waiting(pos.x(), pos.z(), level.getServer().getTickCount()));
+    }
+
+    private record Waiting(int cx, int cz, int since) {}
+    /** Overworld chunks that get a flickering wall as soon as they're finished. Only touched on the server thread. */
+    private static final java.util.ArrayDeque<Waiting> WAITING = new java.util.ArrayDeque<>();
+    /** How long a chunk may take to finish before it goes without its wall. */
+    private static final int WAIT_TICKS = 600;
+
+    static void tick(net.minecraft.server.MinecraftServer server) {
+        if (WAITING.isEmpty()) return;
+        ServerLevel level = server.overworld();
+        for (int n = WAITING.size(); n > 0; n--) {
+            Waiting w = WAITING.poll();
+            var chunk = level.getChunkSource().getChunkNow(w.cx, w.cz);                    // never loads or waits
+            if (chunk != null) placeInMineshaft(level, chunk);
+            else if (server.getTickCount() - w.since < WAIT_TICKS) WAITING.add(w);
+        }
     }
 
     /** A corridor wall in this chunk beside a mineshaft's supports (oak fence), with floor and headroom in front: two blocks of it flicker. */
@@ -210,10 +228,12 @@ public final class Noclip {
 
     public static void clear() {
         INSIDE.clear();
+        WAITING.clear();
     }
 
     public static void init() {
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents.CHUNK_GENERATE.register(Noclip::onChunkGenerate);
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(Noclip::tick);
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register(Noclip::allowDamage);
     }
 }

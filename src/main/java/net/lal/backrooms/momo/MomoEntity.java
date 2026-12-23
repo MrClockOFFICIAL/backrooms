@@ -44,6 +44,8 @@ public class MomoEntity extends AbstractMomo {
     public double bestHuntDistance;
     /** Ticks until her next blow at prey or at Oosna (MomoRivalry). */
     public int rivalCooldown;
+    /** Until this age she is after an animal (or Oosna) she can get to: stalking does not send her off to a hiding place meanwhile. */
+    public int preyUntil;
     public boolean willHunt, resumeHunt;
     /** Trailing: she follows this far behind (blocks), never closer, for a minute or two; 0 = the usual stalking. */
     public double trailDistance;
@@ -55,6 +57,10 @@ public class MomoEntity extends AbstractMomo {
         stateDuration = 1200 + getRandom().nextInt(1200);
     }
     public BlockPos lurkTarget;
+    /** How long her target has been hiding close by (see Tactics.ringOut). */
+    public int hiddenTicks;
+    /** What she is on her way to silence (see PhonkRage). */
+    public net.lal.backrooms.cassette.Broadcasts.Near silencing;
     public String outcome = "vanished";
     public int ambientTimer = 40, footstepTimer = 120, lightTimer = 30, screamTimer = 40, stalkSoundTimer = 60, moodSoundTimer = 60;
     public List<BlockPos> lightCache = List.of();
@@ -92,7 +98,8 @@ public class MomoEntity extends AbstractMomo {
         encounterIndex = EncounterTracker.get((ServerLevel) level()).get(targetId).encounters();
         memory.rememberPlayer(target.position(), level().getGameTime());
         personality = new net.lal.backrooms.momo.mind.Personality(net.lal.backrooms.momo.mind.Personality.opening(
-                net.lal.backrooms.momo.mind.BehavioralMemory.get(((ServerLevel) level()).getServer()), targetId, level().getGameTime(), encounterIndex, getRandom()));
+                net.lal.backrooms.momo.mind.BehavioralMemory.get(((ServerLevel) level()).getServer()), targetId, level().getGameTime(), encounterIndex, getRandom(),
+                net.lal.backrooms.momo.mind.Bonds.type(target)));
         net.lal.backrooms.momo.mind.Director.noteEncounterStart(target);
         brain.switchTo(opening);
     }

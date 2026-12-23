@@ -137,7 +137,7 @@ public final class Cassettes {
 
     /** The PA's songs, as found on old tapes. */
     static final String[] SONG_TITLES = {"All That Follows Is True", "Furnished Dead End", "Old Home Not Yet Built", "Still Life", "Sealed Away",
-            "Furniture Lament", "Pipes", "Childishly Fresh Eyes", "Heavenly Windows", "Into Each Other's Eyes"};
+            "Furniture Lament", "Pipes", "Childishly Fresh Eyes", "Heavenly Windows", "Into Each Other's Eyes", "Warm Nights"};
 
     /** Songs only ever found on tapes (never on the PA): the file (sounds/music/), title, artist, seconds. Already a little worn (distorted, faint static). */
     static final String[][] TAPE_ONLY = {{"tape_christian_dior_denim_flow", "Christian Dior Denim Flow",

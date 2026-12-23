@@ -9,7 +9,11 @@
     "PerceptionParticleMixin",
     "PerceptionSoundMixin",
     "CameraMixin",
-    "SoundEngineMixin"
+    "SoundEngineMixin",
+    "PoolFogMixin",
+    "PoolLightMixin",
+    "TapeLookMixin",
+    "CreativeTabsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

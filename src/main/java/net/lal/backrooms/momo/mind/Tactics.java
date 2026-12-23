@@ -49,6 +49,7 @@ public final class Tactics {
                 Vec3 back = momo.position().add(momo.position().subtract(target.position()).normalize().scale(10));
                 momo.tacticPos = back; }
             case INVESTIGATE -> { momo.tacticLength = 400; momo.setFrozen(false); }
+            case SILENCE_IT -> { momo.tacticLength = 600; momo.setFrozen(false); }
             default -> momo.tactic = null;
         }
     }
@@ -106,6 +107,20 @@ public final class Tactics {
                     return momo.getRandom().nextFloat() < 0.5f ? end(momo, "hunt_stood_still", MomoState.VANISHING) : null;
                 }
             }
+            case SILENCE_IT -> {
+                var b = momo.silencing;
+                if (b == null || tt >= momo.tacticLength) return end(momo, "phonk", MomoState.VANISHING);
+                Vec3 at = b.panel() != null ? b.at() : target.position();
+                momo.getLookControl().setLookAt(b.panel() != null ? at : target.getEyePosition());
+                if (tt % 10 == 1) momo.getNavigation().moveTo(at.x, at.y, at.z, 0.7);
+                double r = b.panel() != null ? 3.2 : 2.6;
+                if (momo.position().distanceTo(at) < r || momo.getEyePosition().distanceTo(at) < r) {
+                    PhonkRage.breakIt((ServerLevel) momo.level(), momo, b);
+                    momo.silencing = null;
+                    return end(momo, "phonk", MomoState.VANISHING);
+                }
+                if (net.lal.backrooms.cassette.Broadcasts.near(target, 32) == null && tt > 40) return end(momo, "phonk", MomoState.VANISHING);      // they turned it off
+            }
             case INVESTIGATE -> {
                 if (momo.tacticPos == null) return end(momo, "hunt_lost", MomoState.VANISHING);
                 if (tt % 20 == 1) momo.getNavigation().moveTo(momo.tacticPos.x, momo.tacticPos.y, momo.tacticPos.z, 0.9);
@@ -121,6 +136,26 @@ public final class Tactics {
             default -> momo.tactic = null;
         }
         return momo.tactic == null ? null : momo.brainState();
+    }
+
+    /** How long (ticks) someone has kept still or low, out of her sight, before she thinks of it; and test hooks. */
+    static final int HIDDEN_FOR = 100;
+    public static int rungOut;
+
+    /** Once a second from her brain: someone she's after is hiding close by. In a sly, searching or angry mood she sometimes makes their phone give them away. */
+    public static void ringOut(MomoEntity momo, ServerPlayer p) {
+        var cfg = net.lal.backrooms.momo.config.MomoConfig.get().phone;
+        boolean hidden = momo.brainState() != MomoState.OBSERVING && !momo.hasLineOfSight(p) && momo.distanceTo(p) <= cfg.buzzHearing
+                && (p.isCrouching() || p.getKnownMovement().horizontalDistanceSqr() < 1e-4);
+        momo.hiddenTicks = hidden ? momo.hiddenTicks + 20 : 0;
+        if (momo.hiddenTicks != HIDDEN_FOR) return;                                           // once each time they hide
+        Personality.Disposition d = momo.personality().now;
+        if (d != Personality.Disposition.DECEPTIVE && d != Personality.Disposition.INVESTIGATIVE && d != Personality.Disposition.AGGRESSIVE) return;
+        if (!cfg.buzz || momo.getRandom().nextDouble() >= cfg.buzzTacticChance) return;
+        if (net.lal.backrooms.momo.phone.PhoneSupport.ringOut(p)) {
+            rungOut++;
+            BehavioralMemory.get(((ServerLevel) momo.level()).getServer()).did(p.getUUID(), "hiding:" + Tactic.RING_OUT.name());
+        }
     }
 
     static MomoState end(MomoEntity momo, String outcome, MomoState next) {

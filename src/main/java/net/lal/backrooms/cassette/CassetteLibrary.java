@@ -92,9 +92,20 @@ public final class CassetteLibrary {
         return null;
     }
 
-    public static Entry byHash(String hash) {
+    public static synchronized Entry byHash(String hash) {
         list();
         return BY_HASH.get(hash);
+    }
+
+    /** Another folder's file (the Studio's own tapes), looked at the same way: what it really is, its hash and how long it runs. */
+    public static Entry entry(Path p, String name, String ext, long size) {
+        String real = sniff(p, ext);
+        return new Entry(name, real, size, hash(p), seconds(p, real), p);
+    }
+
+    /** A file from somewhere else that players may ask for by its hash. */
+    public static synchronized void know(Entry e) {
+        BY_HASH.put(e.hash, e);
     }
 
     public static byte[] read(Entry e) throws IOException {

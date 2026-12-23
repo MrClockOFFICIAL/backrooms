@@ -32,7 +32,19 @@ public final class SanityItems {
                     .sound(SoundEvents.GENERIC_DRINK).hasConsumeParticles(false)
                     .onConsume(net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffect.INSTANCE).build()), AlmondMilk::new);
     /** A sleeve of plain crackers, still crisp somehow. */
-    public static final Item CRACKERS = register("crackers", new Item.Properties().food(new FoodProperties(4, 0.4f, false)), Item::new);
+    public static final Item CRACKERS = register("crackers", new Item.Properties().food(new FoodProperties(4, 0.4f, false)), Crackers::new);
+
+    public static class Crackers extends Item {
+        public Crackers(Item.Properties props) {
+            super(props);
+        }
+
+        @Override
+        public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+            if (entity instanceof net.minecraft.server.level.ServerPlayer p) net.lal.backrooms.momo.gift.Gifts.spiked(stack, p);
+            return super.finishUsingItem(stack, level, entity);
+        }
+    }
 
     public static class AlmondWater extends Item {
         public AlmondWater(Item.Properties props) {
@@ -41,6 +53,10 @@ public final class SanityItems {
 
         @Override
         public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+            if (entity instanceof net.minecraft.server.level.ServerPlayer sp && net.lal.backrooms.momo.gift.Gifts.spiked(stack, sp)) {
+                sp.sendOverlayMessage(Component.literal("Sweet, a little milky. And something under it."));
+                return super.finishUsingItem(stack, level, entity);
+            }
             if (!level.isClientSide() && entity instanceof Player p) {
                 Sanity.add(p, Sanity.ALMOND_WATER);
                 net.lal.backrooms.level1.Thirst.add(p, net.lal.backrooms.level1.Thirst.ALMOND_WATER);

@@ -1,0 +1,163 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/chrome",
+  "particle": "backrooms:block/st/chrome"
+ },
+ "elements": [
+  {
+   "from": [
+    0.15,
+    11.0471,
+    2.2
+   ],
+   "to": [
+    0.65,
+    11.5471,
+    13.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      11.6,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      11.6,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      11.6
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      11.6
+     ]
+    }
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 6,
+    "origin": [
+     0.4,
+     11.2971,
+     8
+    ]
+   }
+  },
+  {
+   "from": [
+    5.75,
+    10.5785,
+    3.0
+   ],
+   "to": [
+    6.25,
+    11.0785,
+    13.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      10.0
+     ]
+    }
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 6,
+    "origin": [
+     6.0,
+     10.8285,
+     8
+    ]
+   }
+  }
+ ]
+}

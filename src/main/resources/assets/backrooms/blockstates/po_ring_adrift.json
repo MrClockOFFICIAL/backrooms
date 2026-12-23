@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_ring_adrift"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_ring_adrift",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_ring_adrift",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_ring_adrift",
+   "y": 270
+  }
+ }
+}

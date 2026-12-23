@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_goggles_sunk"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_goggles_sunk",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_goggles_sunk",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_goggles_sunk",
+   "y": 270
+  }
+ }
+}

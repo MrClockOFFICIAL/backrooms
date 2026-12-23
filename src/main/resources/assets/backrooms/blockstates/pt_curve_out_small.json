@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/pt_curve_out_small"
+  },
+  "facing=east": {
+   "model": "backrooms:block/pt_curve_out_small",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/pt_curve_out_small",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/pt_curve_out_small",
+   "y": 270
+  }
+ }
+}
