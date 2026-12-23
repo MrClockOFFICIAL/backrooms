@@ -80,6 +80,8 @@ public final class Poolrooms {
         Data d = Data.get(L);
         if (d.isDeck(i, j)) return true;
         if (d.isOld(i, j) || !PoolConfig.newLayout()) return false;
+        if (PoolConfig.mazeLayout())                                                        // (before it counts as built)
+            for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) builder(L).note(Math.floorDiv(i, 2) + x, Math.floorDiv(j, 2) + z);
         d.addDeck(i, j, PoolConfig.mazeLayout());
         builder(L).forgetVersion(i, j);
         return true;
@@ -206,7 +208,7 @@ public final class Poolrooms {
         String own = under == 0 ? b.placeName(p.getBlockX(), p.getBlockZ()) : null;
         if (own != null) return own;
         return under < 0 ? "a deep basin" : under > 0 ? DeckFloors.LOWER_TITLES[under]
-                : DeckLayout.ZONE_TITLES[DeckLayout.zone(b, Math.floorDiv(p.getBlockX(), PoolBuilder.REGION), Math.floorDiv(p.getBlockZ(), PoolBuilder.REGION))];
+                : DeckLayout.title(DeckLayout.zone(b, Math.floorDiv(p.getBlockX(), PoolBuilder.REGION), Math.floorDiv(p.getBlockZ(), PoolBuilder.REGION)));
     }
 
     private static boolean cooled(ServerPlayer p) {
@@ -249,7 +251,7 @@ public final class Poolrooms {
             if (!pauseBuilding) {
                 if (!b.busy()) {
                     int[] c = next(L, d);
-                    if (c != null) b.start(c[0], c[1], c[2]);
+                    if (c != null && net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.cell(c[0], c[1], PoolBuilder.CELL))) b.start(c[0], c[1], c[2]);
                 }
                 if (b.busy()) {
                     int[] c = b.current();
@@ -382,6 +384,10 @@ public final class Poolrooms {
             note(e);
             entries.add(e);
             setDirty();
+        }
+
+        boolean isMaze(int i, int j) {
+            return decks().contains("v3|" + i + "|" + j);
         }
 
         void addDeck(int i, int j, boolean maze) {

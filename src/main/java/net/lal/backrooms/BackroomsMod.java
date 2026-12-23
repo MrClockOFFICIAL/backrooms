@@ -454,10 +454,11 @@ public final class BackroomsMod implements ModInitializer {
         mats.add(POOL_TILE);
         mats.add(DARK_POOL_TILE);
         mats.add(net.lal.backrooms.pools.PoolStyle.TILE);
+        mats.add(net.lal.backrooms.pools.PoolStyle.CREAM);
         ARCH_MATERIALS = List.copyOf(mats);
         for (Block m : ARCH_MATERIALS) {
             Block[] set = new Block[ArchBlock.Shape.values().length];
-            boolean pool = m == POOL_TILE || m == DARK_POOL_TILE || m == net.lal.backrooms.pools.PoolStyle.TILE;
+            boolean pool = m == POOL_TILE || m == DARK_POOL_TILE || m == net.lal.backrooms.pools.PoolStyle.TILE || m == net.lal.backrooms.pools.PoolStyle.CREAM;
             for (ArchBlock.Shape sh : ArchBlock.Shape.values())
                 set[sh.ordinal()] = register(BuiltInRegistries.BLOCK.getKey(m).getPath() + "_" + sh.suffix(), p -> new ArchBlock(p, sh),
                         indestructible(pool ? MapColor.QUARTZ : MapColor.SAND, pool ? BlockSoundSets.STONE : BlockSoundSets.WOOL).noOcclusion());
@@ -546,6 +547,7 @@ public final class BackroomsMod implements ModInitializer {
         net.lal.backrooms.sanity.Sanity.init();
         net.lal.backrooms.potholes.ObeliskItems.init();
         BackroomsDims.init();
+        ServerTickEvents.END_SERVER_TICK.register(Ahead::tick);
         ServerTickEvents.END_SERVER_TICK.register(Level0Dimension::tick);
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(net.lal.backrooms.momo.phone.PhoneBridge::server);
         net.lal.backrooms.momo.phone.PhoneSupport.init();
@@ -616,6 +618,7 @@ public final class BackroomsMod implements ModInitializer {
             net.lal.backrooms.momo.sound.MomoSoundDebug.clear();
             net.lal.backrooms.sanity.Sanity.clear();
             net.lal.backrooms.potholes.PotholesBuilder.clear();
+            Ahead.clear();
             Level0Dimension.clear();
             Locator.clear();
             net.lal.backrooms.level94.Level94.clear();

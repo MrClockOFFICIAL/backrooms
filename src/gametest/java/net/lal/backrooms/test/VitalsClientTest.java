@@ -52,6 +52,7 @@ public class VitalsClientTest implements FabricClientGameTest {
             check(!ctx.computeOnClient(c -> VitalsHud.visible()), "the bars show in the Overworld");
             // Level 0: bars, thirst falling
             server.runCommand("execute as @p at @p run backrooms go level0");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(80);
             check(ctx.computeOnClient(c -> VitalsHud.visible()), "no bars in Level 0");
             Thirst.paused = false;
@@ -102,6 +103,7 @@ public class VitalsClientTest implements FabricClientGameTest {
             // and the Dreamworld has them too
             server.runCommand("gamemode survival @p");
             server.runCommand("execute as @p at @p run backrooms go dreamworld");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(80);
             check(ctx.computeOnClient(c -> VitalsHud.visible()), "no bars in the Dreamworld");
         }

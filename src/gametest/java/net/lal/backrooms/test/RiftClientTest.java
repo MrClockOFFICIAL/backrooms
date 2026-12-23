@@ -310,6 +310,7 @@ public class RiftClientTest implements FabricClientGameTest {
                 check(Rifts.Links.get(s).count() == 0, "the rifts' links are still there");
             });
             server.runCommand("execute as @p run backrooms go level0");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(40);
             check(server.computeOnServer(s -> player(s).level().dimension() == BackroomsDims.LEVEL0), "couldn't go back in after the reset");
             check(server.computeOnServer(s -> BackroomsTiles.get(s.getLevel(BackroomsDims.LEVEL0)).count() >= 1), "Level 0 wasn't rebuilt");

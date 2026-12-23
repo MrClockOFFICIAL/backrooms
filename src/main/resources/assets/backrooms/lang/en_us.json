@@ -2188,5 +2188,11 @@
  "block.backrooms.studio_rug": "Patterned Rug",
  "block.backrooms.studio_microphone_hanging": "Hanging Microphone",
  "subtitles.backrooms.studio.air_conditioning": "Music, from the loudspeakers",
- "block.backrooms.studio_poster_oval": "Poster: Nobody"
+ "block.backrooms.studio_poster_oval": "Poster: Nobody",
+ "block.backrooms.pt_acc_cream_arch": "Cream Pool Tile Round Arch",
+ "block.backrooms.pt_acc_cream_arch_corner": "Cream Pool Tile Arch Corner",
+ "block.backrooms.pt_acc_cream_arch_base": "Cream Pool Tile Large Arch Base",
+ "block.backrooms.pt_acc_cream_arch_haunch": "Cream Pool Tile Large Arch Haunch",
+ "block.backrooms.pt_acc_cream_arch_top": "Cream Pool Tile Large Arch Top",
+ "block.backrooms.pt_acc_cream_arch_chamfer": "Cream Pool Tile Chamfer"
 }

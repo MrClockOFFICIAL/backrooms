@@ -324,6 +324,7 @@ public class StudioMazeClientTest implements FabricClientGameTest {
         System.out.println("[studio-maze] photographed " + done);
         for (String thing : new String[]{"strange_room", "orchestra_hall", "television_set", "theatre"}) {
             server.runCommand("execute as @p at @s run backrooms go studio " + thing);
+            Trip.arrive(ctx, server);
             ctx.waitTicks(20);
             String in = server.computeOnServer(s -> {
                 var p = s.getPlayerList().getPlayers().getFirst();

@@ -427,6 +427,7 @@ public class Level94ClientTest implements FabricClientGameTest {
             server.runCommand("execute in minecraft:overworld run tp @p 0.5 -60 0.5");
             ctx.waitTicks(5);
             server.runCommand("execute as @p at @p run backrooms go motion");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(5);
             check(server.computeOnServer(s -> player(s).level().dimension()) == Level94.KEY, "/backrooms go motion didn't go there");
             server.runCommand("execute in minecraft:overworld run tp @p 4.5 -60 0.5 180 0");

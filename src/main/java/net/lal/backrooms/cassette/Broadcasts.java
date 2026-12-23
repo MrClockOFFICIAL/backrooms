@@ -1,7 +1,6 @@
 package net.lal.backrooms.cassette;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -52,7 +51,7 @@ public final class Broadcasts {
 
     private static final Map<String, Playback> PLAYING = new HashMap<>();
     /** What each player has been told to hear. */
-    private static final Map<UUID, Set<String>> HEARING = new HashMap<>();
+    private static final Map<UUID, Map<String, Playback>> HEARING = new HashMap<>();
 
     static long now(MinecraftServer s) {
         return s.overworld().getGameTime();
@@ -194,14 +193,15 @@ public final class Broadcasts {
                 float v = net.lal.backrooms.studio.Studio.in(p.level(), p.getY()) ? deskVolume(pa, p) : Intercoms.volumeAt(Intercoms.Data.get((ServerLevel) p.level()), p.blockPosition());
                 want.put(pa.key, new float[]{TapeNet.PA, 0, v});
             }
-            Set<String> had = HEARING.computeIfAbsent(p.getUUID(), k -> new HashSet<>());
+            Map<String, Playback> had = HEARING.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
             for (var e : want.entrySet()) {
                 Playback b = PLAYING.get(e.getKey());
                 float[] m = e.getValue();
-                if (had.add(e.getKey())) ServerPlayNetworking.send(p, new TapeNet.Play(b.key, b.tape, b.elapsed(now), (int) m[0], (int) m[1], m[2]));
+                if (had.put(e.getKey(), b) != b)                      // (another tape in the same machine, however quickly it was changed, is a new thing to hear)
+                    ServerPlayNetworking.send(p, new TapeNet.Play(b.key, b.tape, b.elapsed(now), (int) m[0], (int) m[1], m[2]));
                 else ServerPlayNetworking.send(p, new TapeNet.Volume(b.key, m[2]));
             }
-            for (String k : Set.copyOf(had))
+            for (String k : Set.copyOf(had.keySet()))
                 if (!want.containsKey(k)) {
                     had.remove(k);
                     ServerPlayNetworking.send(p, new TapeNet.Volume(k, 0));

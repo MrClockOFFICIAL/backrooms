@@ -210,7 +210,7 @@ public final class Studio {
             Data d = Data.get(L);
             for (int i = ci - BUILD_RADIUS; i <= ci + BUILD_RADIUS && built < 3; i++)
                 for (int j = cj - BUILD_RADIUS; j <= cj + BUILD_RADIUS && built < 3; j++)
-                    if (!d.has(i, j)) {
+                    if (!d.has(i, j) && (i == ci && j == cj || net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.cell(i, j, StudioBuilder.CELL)))) {
                         ensure(L, i, j);
                         built++;
                     }

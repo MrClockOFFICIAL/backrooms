@@ -166,20 +166,12 @@ public final class BackroomsCommands {
             go.then(node);
         }
         go.then(Commands.literal("dream_hole").executes(c -> {
-            if (!net.lal.backrooms.dreamworld.Dreamworld.sendToHole(c.getSource().getPlayerOrException())) {
-                c.getSource().sendFailure(Component.literal("This world has no Dreamworld."));
-                return 0;
-            }
-            return 1;
+            return goWord(c, "dream_hole");
         }));
         for (int i = 0; i < net.lal.backrooms.dreamworld.DreamLayout.AREAS; i++) {
             final int area = i;
             go.then(Commands.literal("dream_" + net.lal.backrooms.dreamworld.DreamLayout.IDS[i]).executes(c -> {
-                if (!net.lal.backrooms.dreamworld.Dreamworld.sendToArea(c.getSource().getPlayerOrException(), area)) {
-                    c.getSource().sendFailure(Component.literal("This world has no Dreamworld."));
-                    return 0;
-                }
-                return 1;
+                return goWord(c, "dream_" + net.lal.backrooms.dreamworld.DreamLayout.IDS[area]);
             }));
         }
         // Secret places are typed, never suggested: one word argument with no suggestions handles them.
@@ -376,10 +368,35 @@ public final class BackroomsCommands {
             c.getSource().sendFailure(Component.literal("This world has no Level 0 dimension."));
             return 0;
         }
-        BlockPos at = Level0Dimension.randomSpot(L0, p.getRandom(), 25);
-        BackroomsDims.send(p, L0, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getRandom().nextFloat() * 360);
-        c.getSource().sendSuccess(() -> Component.literal("You noclipped out of reality..."), false);
+        int tx = p.getRandom().nextInt(51) - 25, tz = p.getRandom().nextInt(51) - 25;
+        if (!Ahead.when(p, L0, Ahead.Area.tile(tx, tz), () -> {
+            BlockPos at = Level0Dimension.spotIn(L0, tx, tz, p.getRandom());
+            BackroomsDims.send(p, L0, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getRandom().nextFloat() * 360);
+            c.getSource().sendSuccess(() -> Component.literal("You noclipped out of reality..."), false);
+        })) p.sendOverlayMessage(Component.literal("The ground feels thin..."));
         return 1;
+    }
+
+    /** What a command does when it gets there (it can fail like any command). */
+    private interface Go {
+        int run() throws CommandSyntaxException;
+    }
+
+    /** Goes at once if the ground there is loaded; else says so, and goes as soon as it is (see {@link Ahead}). Returns the command's result (1 if it's on its way). */
+    private static int whenLoaded(CommandContext<CommandSourceStack> c, ServerPlayer p, ServerLevel to, Ahead.Area area, Go go) throws CommandSyntaxException {
+        if (to == null || area == null) return go.run();
+        int[] out = {1};
+        CommandSyntaxException[] failed = {null};
+        boolean now = Ahead.when(p, to, area, () -> {
+            try {
+                out[0] = go.run();
+            } catch (CommandSyntaxException e) {
+                failed[0] = e;
+            }
+        });
+        if (failed[0] != null) throw failed[0];
+        if (!now) c.getSource().sendSuccess(() -> Component.literal("On the way..."), false);
+        return out[0];
     }
 
     private static int setSanity(CommandContext<CommandSourceStack> c, List<ServerPlayer> players) {
@@ -588,8 +605,7 @@ public final class BackroomsCommands {
         String kind = level.equals("level0") ? Locator.l0Kind(thing) : null;
         if (found.isEmpty() && kind != null) {
             if (p.level().dimension() != BackroomsDims.LEVEL0) {
-                int r = go(c, "level0");
-                if (r == 0) return 0;
+                return go(c, "level0", () -> goThing(c, level, thing));                 // from inside it, once there
             }
             if (Locator.startSeek(p, kind, true)) {
                 c.getSource().sendSuccess(() -> Component.literal("None built yet. Building Level 0 outward; you'll be taken there when one turns up.").withStyle(ChatFormatting.GOLD), false);
@@ -607,15 +623,40 @@ public final class BackroomsCommands {
             c.getSource().sendFailure(Component.literal("This world has no " + BackroomsDims.name(f.dim()) + "."));
             return 0;
         }
+        Ahead.Area area = level.equals("studio") ? Ahead.Area.around(f.pos().getX(), f.pos().getZ(), 64)
+                : to.dimension() == net.lal.backrooms.pools.Poolrooms.KEY ? Ahead.Area.cell(net.lal.backrooms.pools.PoolBuilder.cellOf(f.pos().getX()), net.lal.backrooms.pools.PoolBuilder.cellOf(f.pos().getZ()), net.lal.backrooms.pools.PoolBuilder.CELL)
+                : Ahead.Area.around(f.pos().getX(), f.pos().getZ(), 32);
+        return whenLoaded(c, p, to, area, () -> {
         if (to.dimension() == net.lal.backrooms.pools.Poolrooms.KEY) net.lal.backrooms.pools.Poolrooms.ensure(to, net.lal.backrooms.pools.PoolBuilder.cellOf(f.pos().getX()), net.lal.backrooms.pools.PoolBuilder.cellOf(f.pos().getZ()), 0);
         if (level.equals("studio")) net.lal.backrooms.studio.Studio.ensureAround(to, f.pos().getX(), f.pos().getZ(), 1);
         BackroomsDims.noteEntry(p);
         BackroomsDims.send(p, to, f.pos().getX() + 0.5, f.pos().getY(), f.pos().getZ() + 0.5, p.getYRot());
         return 1;
+        });
     }
 
     /** A {@code go} word typed through a code path ("dream_village_hills", "hollow_suburb", ...). */
     private static int goWord(CommandContext<CommandSourceStack> c, String word) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel D = net.lal.backrooms.dreamworld.Dreamworld.level(c.getSource().getServer());
+        if (word.equals("dream_hole")) {
+            var cfg = net.lal.backrooms.dreamworld.DreamConfig.get();
+            return whenLoaded(c, p, D, Ahead.Area.around(cfg.pitX + cfg.pitRadius + 2, cfg.pitZ, 80), () -> sendToWord(c, word));
+        }
+        if (word.startsWith("dream_")) {
+            int area = net.lal.backrooms.dreamworld.DreamLayout.byName(word.substring(6));
+            return whenLoaded(c, p, D, area < 0 ? null : dreamArea(area), () -> sendToWord(c, word));
+        }
+        return go(c, word);
+    }
+
+    /** The ground built round the way into an area of the Dreamworld. */
+    private static Ahead.Area dreamArea(int area) {
+        var a = net.lal.backrooms.dreamworld.DreamLayout.arrival(area);
+        return Ahead.Area.around(a.x(), a.z(), 80);
+    }
+
+    private static int sendToWord(CommandContext<CommandSourceStack> c, String word) throws CommandSyntaxException {
         if (word.equals("dream_hole")) {
             if (!net.lal.backrooms.dreamworld.Dreamworld.sendToHole(c.getSource().getPlayerOrException())) {
                 c.getSource().sendFailure(Component.literal("This world has no Dreamworld."));
@@ -631,7 +672,7 @@ public final class BackroomsCommands {
             }
             return 1;
         }
-        return go(c, word);
+        return 0;
     }
 
     /** Operators: the outlet you're looking at (or the nearest, within 8 blocks) turns loose: something's behind it now. */
@@ -676,13 +717,83 @@ public final class BackroomsCommands {
             return 0;
         }
         BlockPos at = net.lal.backrooms.lattice.OosnaDen.doorSpot(L.getSeed());
-        net.lal.backrooms.lattice.Lattice.ensureAround(L, at.getX(), at.getZ(), 3);
-        BackroomsDims.noteEntry(p);
-        BackroomsDims.send(p, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 90);
-        return 1;
+        return whenLoaded(c, p, L, Ahead.Area.around(at.getX(), at.getZ(), 56), () -> {
+            net.lal.backrooms.lattice.Lattice.ensureAround(L, at.getX(), at.getZ(), 3);
+            BackroomsDims.noteEntry(p);
+            BackroomsDims.send(p, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 90);
+            return 1;
+        });
     }
 
     private static int go(CommandContext<CommandSourceStack> c, String where) throws CommandSyntaxException {
+        return go(c, where, null);
+    }
+
+    /** To a level, once the ground there is loaded ({@link Ahead}); then {@code after}, if given. */
+    private static int go(CommandContext<CommandSourceStack> c, String where, Go after) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        var server = c.getSource().getServer();
+        ServerLevel L0 = Level0Dimension.level(server);
+        if (L0 == null) return goNow(c, where, 0, 0);                                    // (says so)
+        RandomSource r = p.getRandom();
+        int x = 0, z = 0;                                                               // a section, or a spot
+        ServerLevel to = L0;
+        Ahead.Area area = null;
+        switch (where) {
+            case "level0" -> area = Ahead.Area.tile(x = r.nextInt(51) - 25, z = r.nextInt(51) - 25);
+            case "poolrooms" -> {
+                for (int t = 0; t < 30; t++) {
+                    x = r.nextInt(81) - 40;
+                    z = r.nextInt(81) - 40;
+                    if (!BackroomsTiles.get(L0).has(x, z)) break;
+                }
+                area = Ahead.Area.tile(x, z);
+            }
+            case "fisher_mill", "mill" -> {
+                x = r.nextInt(81) - 40;
+                z = r.nextInt(81) - 40;
+                if (FisherMillPortal.Links.get(server).count() == 0) area = Ahead.Area.tile(x, z);
+            }
+            case "deep_pools" -> {
+                to = net.lal.backrooms.pools.Poolrooms.level(server);
+                area = new Ahead.Area(-net.lal.backrooms.pools.PoolBuilder.CELL, -net.lal.backrooms.pools.PoolBuilder.CELL, net.lal.backrooms.pools.PoolBuilder.CELL - 1, net.lal.backrooms.pools.PoolBuilder.CELL - 1);
+            }
+            case "basement", "water_damage" -> area = Ahead.Area.tile(0, 0);
+            case "studio" -> area = Ahead.Area.around(16, 16, 80);
+            case "hollow_suburb" -> area = new Ahead.Area(net.lal.backrooms.studio.Studio.SUBURB_X, 0, net.lal.backrooms.studio.Studio.SUBURB_X + 96, 44);
+            case "red_street" -> area = new Ahead.Area(net.lal.backrooms.studio.Studio.STREET_X - 16, -48, net.lal.backrooms.studio.Studio.STREET_X + 120, 48);
+            case "parking_lot" -> {
+                to = net.lal.backrooms.level1.Level1.level(server);
+                area = new Ahead.Area(-net.lal.backrooms.level1.Level1Builder.CELL, -net.lal.backrooms.level1.Level1Builder.CELL, 2 * net.lal.backrooms.level1.Level1Builder.CELL - 1, 2 * net.lal.backrooms.level1.Level1Builder.CELL - 1);
+            }
+            case "motion" -> {
+                to = net.lal.backrooms.level94.Level94.level(server);
+                area = new Ahead.Area(-net.lal.backrooms.level94.Level94Town.CELL, -net.lal.backrooms.level94.Level94Town.CELL, net.lal.backrooms.level94.Level94Town.CELL - 1, net.lal.backrooms.level94.Level94Town.CELL - 1);
+            }
+            case "dreamworld" -> {
+                to = net.lal.backrooms.dreamworld.Dreamworld.level(server);
+                area = dreamArea(net.lal.backrooms.dreamworld.DreamLayout.HILLS);
+            }
+            case "lattice" -> {
+                to = net.lal.backrooms.lattice.Lattice.level(server);
+                area = Ahead.Area.around(24.5, 6.5, 40);
+            }
+            case "collective" -> {
+                to = net.lal.backrooms.collective.Collective.level(server);
+                x = r.nextInt(4000) - 2000;
+                z = r.nextInt(4000) - 2000;
+                area = Ahead.Area.around(x, z, 64);
+            }
+            default -> {}
+        }
+        int fx = x, fz = z;
+        return whenLoaded(c, p, to, area, () -> {
+            int n = goNow(c, where, fx, fz);
+            return n == 0 || after == null ? n : after.run();
+        });
+    }
+
+    private static int goNow(CommandContext<CommandSourceStack> c, String where, int x, int z) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         var server = c.getSource().getServer();
         ServerLevel L0 = Level0Dimension.level(server);
@@ -693,13 +804,13 @@ public final class BackroomsCommands {
         }
         switch (where) {
             case "level0" -> {
-                BlockPos at = Level0Dimension.randomSpot(L0, r, 25);
+                BlockPos at = Level0Dimension.spotIn(L0, x, z, r);
                 BackroomsDims.send(p, L0, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0);
             }
             case "poolrooms" -> {
                 // a fresh section, a little way out, with the poolrooms opened up under it
                 for (int t = 0; t < 30; t++) {
-                    int tx = r.nextInt(81) - 40, tz = r.nextInt(81) - 40;
+                    int tx = t == 0 ? x : r.nextInt(81) - 40, tz = t == 0 ? z : r.nextInt(81) - 40;
                     if (BackroomsTiles.get(L0).has(tx, tz)) continue;
                     BlockPos at = new BlockPos(tx * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2, 65, tz * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2);
                     BackroomsGenerator.Layout L = BackroomsGenerator.generate(L0, at, r, false);
@@ -716,7 +827,7 @@ public final class BackroomsCommands {
                 FisherMillPortal.Links links = FisherMillPortal.Links.get(server);
                 if (links.count() == 0) {
                     // a crawl hole into a new mill, in a new section of Level 0
-                    BlockPos at = new BlockPos((r.nextInt(81) - 40) * BackroomsGenerator.TILE + 100, 65, (r.nextInt(81) - 40) * BackroomsGenerator.TILE + 100);
+                    BlockPos at = new BlockPos(x * BackroomsGenerator.TILE + 100, 65, z * BackroomsGenerator.TILE + 100);
                     FullGeneratorBlock.generate(L0, at, FullGeneratorBlock.Kind.FISHER_MILL, null);
                 }
                 if (links.count() == 0) {
@@ -772,7 +883,7 @@ public final class BackroomsCommands {
                 }
             }
             case "collective" -> {
-                if (!net.lal.backrooms.collective.Collective.enter(p)) {
+                if (!net.lal.backrooms.collective.Collective.enter(p, x, z)) {
                     c.getSource().sendFailure(Component.literal("This world has no Collective."));
                     return 0;
                 }

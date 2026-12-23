@@ -731,6 +731,12 @@
   "backrooms:studio_old_tv_on",
   "backrooms:studio_rug",
   "backrooms:studio_microphone_hanging",
-  "backrooms:studio_poster_oval"
+  "backrooms:studio_poster_oval",
+  "backrooms:pt_acc_cream_arch",
+  "backrooms:pt_acc_cream_arch_corner",
+  "backrooms:pt_acc_cream_arch_base",
+  "backrooms:pt_acc_cream_arch_haunch",
+  "backrooms:pt_acc_cream_arch_top",
+  "backrooms:pt_acc_cream_arch_chamfer"
  ]
 }

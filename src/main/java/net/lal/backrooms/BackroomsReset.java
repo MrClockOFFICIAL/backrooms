@@ -64,6 +64,7 @@ public final class BackroomsReset {
             if (BackroomsDims.isBackrooms(L) || L == server.overworld())
                 for (var t : types()) fresh(L, t);
         // what each part keeps in memory
+        Ahead.clear();
         Level0Dimension.clear();
         net.lal.backrooms.level94.Level94.clear();
         net.lal.backrooms.lattice.Lattice.clear();
@@ -96,6 +97,7 @@ public final class BackroomsReset {
                 out++;
             }
         fresh(L0, BackroomsTiles.TYPE);
+        Ahead.clear();
         Level0Dimension.clear();
         pending = new ArrayList<>(List.of(L0));
         waited = 0;

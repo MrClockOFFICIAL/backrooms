@@ -277,6 +277,11 @@ public abstract class MazeGrid<S extends MazeGrid.Room> {
         return out;
     }
 
+    /** Whether a room gets one way too many before it gets one in a place it can't be walked into. (Not in plans from before 23 Dec: they must come out as they were.) */
+    protected boolean careful() {
+        return false;
+    }
+
     protected void join() {
         for (int i = 0; i < comp.length; i++) comp[i] = i;
         for (int a = 0; a < N; a++) for (int b = 0; b < N; b++) for (int side = 1; side < 4; side += 2) {
@@ -285,14 +290,14 @@ public abstract class MazeGrid<S extends MazeGrid.Room> {
         }
         firstLinks();
         List<int[]> walls = walls();
-        for (int pass = 0; pass < 3; pass++)                                               // rooms first look for a passage; caps give way only if something would be cut off
+        for (int pass = 0; pass < (careful() ? 4 : 3); pass++)                                               // rooms first look for a passage; caps give way only if something would be cut off
             for (int[] w : walls) {
                 int p = w[0] + DX[w[2]], q = w[1] + DZ[w[2]];
                 S s = space(w[0], w[1]), t = space(p, q);
                 if (get(w[0], w[1], w[2]) != WALL || root(w[0], w[1]) == root(p, q)) continue;
                 if (pass == 0 && s != null && t != null && r.nextInt(5) > 0) continue;
                 if (pass < 2 && ((s != null && s.degree >= s.cap) || (t != null && t.degree >= t.cap))) continue;
-                if (pass < 2 && (blocked(s, w[0], w[1], w[2]) || blocked(t, p, q, w[2] ^ 1))) continue;
+                if (pass < (careful() ? 3 : 2) && (blocked(s, w[0], w[1], w[2]) || blocked(t, p, q, w[2] ^ 1))) continue;
                 link(w[0], w[1], w[2], opening(s, t));
             }
     }

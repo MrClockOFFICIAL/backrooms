@@ -159,10 +159,12 @@ public final class StudioRegions {
         var done = new ArrayList<net.minecraft.world.level.chunk.ChunkAccess>();
         for (int a = 0; a < 2; a++) for (int b = 0; b < 2; b++) {
             var ch = L.getChunk(i * 2 + a, j * 2 + b);
-            ch.fillBiomes((x, y, z) -> {
+            net.minecraft.world.level.biome.BiomeResolver air = (x, y, z) -> {
                 if (y < lo || y >= hi) return ch.getBiome(x, y, z);
                 return R.darkAt(lx + Math.floorMod(x, CELL), lz + Math.floorMod(z, CELL)) ? dim.get() : bright.get();
-            });
+            };
+            for (int sy = lo >> 4; sy <= (hi - 1) >> 4; sy++)                                        // the Studio's own sections, not all 64 (what ChunkAccess.fillBiomes does)
+                ch.getSection(ch.getSectionIndexFromSectionY(sy)).fillBiome(air, ch.getPos().getMinBlockX(), sy << 4, ch.getPos().getMinBlockZ());
             ch.markUnsaved();
             done.add(ch);
         }

@@ -61,6 +61,7 @@ public class FlyFarClientTest implements FabricClientGameTest {
             ctx.waitTicks(100);
             check(server.computeOnServer(s -> { ServerPlayer p = s.getPlayerList().getPlayers().getFirst(); return p.level().hasChunkAt(p.blockPosition()); }), "no ground under the player after the flight");
             server.runCommand("execute as @p run backrooms go level0");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(100);
             check(server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().level().dimension() != Level.OVERWORLD), "/backrooms go did nothing after the flight");
             System.out.println("[fly] OK: /backrooms go works after the flight");

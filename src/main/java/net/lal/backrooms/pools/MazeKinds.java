@@ -306,7 +306,7 @@ final class MazeKinds {
                 r.floor = D - 1 - h;
                 r.fm = h >= 4 ? dark() : null;
                 if (h >= 4) r.water = D - 5;
-                r.ceil = h >= 7 ? D - 6 : D + 4;
+                r.ceil = h >= 8 ? D - 6 : D + 4;                                             // (one step lower than the way in, or there is no way in)
                 if (v == W / 2 && (u == 3 || u == L - 4)) lamp(r, 1);
                 if (v == W / 2 && h == 8 && u % 4 == 1) r.fm = PoolBlocks.BLUE_GLOW.defaultBlockState();
             }

@@ -60,6 +60,8 @@ public final class StudioLinks {
         if (L.dimension() != net.lal.backrooms.BackroomsDims.LEVEL0 || !hasLevel0Stair(L.getSeed(), tx, tz)) return;
         Studio.Data d = Studio.Data.get(L);
         if (d.hasKey("ls1|" + tx + "|" + tz)) return;
+        if (!BackroomsTiles.get(L).has(tx, tz)) return;
+        if (!net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.tile(tx, tz))) return;           // next time, once its ground is loaded
         tryLevel0(L, tx, tz);
         if (!d.hasKey("ls0|" + tx + "|" + tz)) return;
         int[] c = Shaft.cellCenter(L.getSeed(), tx, tz, Shaft.SALT_LS);

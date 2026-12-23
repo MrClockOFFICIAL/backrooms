@@ -16,7 +16,7 @@ import net.lal.backrooms.BackroomsMod;
  * A missing, old (older {@code version}) or broken file falls back to these defaults and is written again with the new fields.
  */
 public final class PoolConfig {
-    public static final int VERSION = 2;
+    public static final int VERSION = 4;
     public int version = VERSION;
 
     /** "v3" builds new ground as a maze; "v2" as the open main floor it was before; "v1" as the old five levels. Ground already built always stays as it is. */
@@ -31,7 +31,10 @@ public final class PoolConfig {
         public double deadEnds = 0.25, loops = 0.15;
         public int sightline = 28;
         /** Of a maze's rooms: how many are of the region's own family, how many are small, how many are lookalike junctions, how many are big halls. */
-        public double ownFamily = 0.65, smallRooms = 0.45, junctions = 0.09, bigHalls = 0.01;
+        public double ownFamily = 0.65, smallRooms = 0.22, junctions = 0.09, bigHalls = 0.06;
+        /** How much of the ground may be passages (0 to 1): pool rooms are fitted in until it is no more [BRIEF 23 Dec "less halls, more pools"; ANSWER 23 Dec: about 30%, it was 62%]. 1: as it was.
+         *  And how many stretches of passage have water in them (it was 0.45) [ANSWER 23 Dec; the number is a DEFAULT]. */
+        public double hallways = 0.30, wetHallways = 0.70;
         /** How often a straight stretch of passage that is long enough is a low one, a flooded crawl culvert, an underwater passage, a catwalk over a channel, a stair up and over, or one-way. */
         public double lowPassages = 0.25, culverts = 0.15, underwaterPassages = 0.35, catwalks = 0.15, stairs = 0.15, oneWays = 0.10;
         /** One region of this many has a one-of-a-kind area (0: none), and how often it is each of them (weights). */
@@ -58,8 +61,10 @@ public final class PoolConfig {
             Double w = unique.get(k.name().toLowerCase(java.util.Locale.ROOT));
             return w == null ? 1 : Math.max(0, w);
         }
-        /** How often a region of an ordinary family is one big open space instead of a maze (the lap hall, the drained pool and the like always are, unless two would touch). */
-        public double openHalls = 0.04;
+        /** How often a region of an ordinary family could be one great pool hall instead of a maze; no two of them touch, so about one in nine is (it was 0.04: one in 13) (the lap hall, the drained pool and the like always are, unless two would touch). */
+        public double openHalls = 0.60;
+        /** How many great pool halls, 40 to 60 blocks wide, are in each region of the maze. With the open regions, about a quarter of the ground is large pools [ANSWER 23 Dec]. */
+        public double greatHalls = 1.0;
 
         PoolMaze.Params params() {
             PoolMaze.Params p = new PoolMaze.Params();
@@ -69,6 +74,9 @@ public final class PoolConfig {
             p.loops = Math.clamp(loops, 0.0, 0.5);
             p.own = Math.clamp(ownFamily, 0.0, 1.0);
             p.small = Math.clamp(smallRooms, 0.0, 0.9);
+            p.great = Math.clamp(greatHalls, 0.0, 3.0);
+            p.halls = Math.clamp(hallways, 0.0, 1.0);
+            p.wet = Math.clamp(wetHallways, 0.0, 0.85);
             p.junction = Math.clamp(junctions, 0.0, 0.5);
             p.hall = Math.clamp(bigHalls, 0.0, 0.5);
             p.low = Math.clamp(lowPassages, 0.0, 1.0);

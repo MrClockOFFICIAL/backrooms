@@ -122,7 +122,7 @@ public final class Collective {
         CollectiveBuilder b = builder(L);
         if (!b.busy()) {
             int[] next = nextCell(L, d);
-            if (next != null) b.start(next[0], next[1]);
+            if (next != null && net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.cell(next[0], next[1], CollectiveBuilder.CELL))) b.start(next[0], next[1]);
         }
         if (b.busy()) {
             int[] c = b.current();
@@ -213,7 +213,14 @@ public final class Collective {
     public static boolean enter(ServerPlayer p) {
         ServerLevel L = level(p.level().getServer());
         if (L == null) return false;
-        BlockPos at = spotNear(L, p.getRandom().nextInt(4000) - 2000, p.getRandom().nextInt(4000) - 2000);
+        return enter(p, p.getRandom().nextInt(4000) - 2000, p.getRandom().nextInt(4000) - 2000);
+    }
+
+    /** The same, near a place. */
+    public static boolean enter(ServerPlayer p, int x, int z) {
+        ServerLevel L = level(p.level().getServer());
+        if (L == null) return false;
+        BlockPos at = spotNear(L, x, z);
         BackroomsDims.send(p, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0);
         return true;
     }

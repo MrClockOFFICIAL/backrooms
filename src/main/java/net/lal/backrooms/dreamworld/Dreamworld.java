@@ -194,7 +194,7 @@ public final class Dreamworld {
         if (!pauseBuilding) {
             Data d = Data.get(L);
             int[] next = nextCell(L, d);
-            if (next != null) {
+            if (next != null && net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.cell(next[0], next[1], DreamCanvas.CELL))) {
                 builder(L).build(next[0], next[1]);
                 d.add(next[0], next[1]);
             }

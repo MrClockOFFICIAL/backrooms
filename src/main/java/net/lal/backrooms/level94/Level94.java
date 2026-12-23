@@ -221,7 +221,7 @@ public final class Level94 {
             Level94Town t = builder(L);
             if (!t.busy()) {
                 int[] c = nextCell(L, d);
-                if (c != null) t.startCell(c[0], c[1]);
+                if (c != null && net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.cell(c[0], c[1], Level94Town.CELL))) t.startCell(c[0], c[1]);
             }
             if (t.busy()) {
                 int[] c = t.current();

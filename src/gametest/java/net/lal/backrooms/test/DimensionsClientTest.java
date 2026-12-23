@@ -124,6 +124,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
                 check(p.getAttached(BackroomsDims.RETURN_POINT) == null, "return point not cleared");
             });
             server.runCommand("execute as @p at @p run backrooms");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(5);
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
@@ -136,6 +137,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
             shot(ctx, "dimension_noclip");
             for (String where : new String[]{"poolrooms", "potholes", "fisher_mill", "level0"}) {
                 server.runCommand("execute as @p at @p run backrooms go " + where);
+                Trip.arrive(ctx, server);
                 ctx.waitTicks(5);
                 ResourceKey<Level> want = where.equals("fisher_mill") ? BackroomsDims.FISHER_MILL : where.equals("potholes") ? PotholesData.DIMENSION : BackroomsDims.LEVEL0;
                 server.runOnServer(s -> {
