@@ -306,7 +306,7 @@ public final class Level1 {
             Level1Builder b = builder(L);
             if (!b.busy()) {
                 int[] c = nextCell(L, d);
-                if (c != null) b.startCell(c[0], c[1]);
+                if (c != null && net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.cell(c[0], c[1], Level1Builder.CELL))) b.startCell(c[0], c[1]);
             }
             if (b.busy()) {
                 int[] c = b.current();

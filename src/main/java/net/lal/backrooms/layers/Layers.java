@@ -364,6 +364,8 @@ public final class Layers {
                 int lx = p.getBlockX() - tx * TILE, lz = p.getBlockZ() - tz * TILE;
                 boolean near = (i == 0 && j == 0) || (i < 0 ? lx < EDGE : i > 0 ? lx > TILE - EDGE : true) && (j < 0 ? lz < EDGE : j > 0 ? lz > TILE - EDGE : true);
                 if (!near) continue;
+                // its ground first, in the background; but never leave anyone who is already down there with nothing under them
+                if (!net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.tile(x, z)) && !(i == 0 && j == 0 && net.lal.backrooms.Strata.at(p.getY()) == layer)) continue;
                 ensureTile(L, layer, x, z);
                 return;
             }

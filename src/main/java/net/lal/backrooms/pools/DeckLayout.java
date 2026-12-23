@@ -21,7 +21,8 @@ final class DeckLayout {
     static final int D = PoolBuilder.WALK[PoolBuilder.MAIN];
     static final int HALL = 0, FLOOD = 1, COURT = 2, TUNNEL = 3, VAULT = 4, TERRACE = 5, MINT = 6,
             LIGHT = 7, NARROW = 8, CHANNELS = 9, DARK = 10, INFINITY = 11,
-            CORRIDOR = 12, BASINS = 13, FOREST = 14, LAP = 15, DRAINED = 16, LANE = 17, CHILDREN = 18, WAVE = 19, BATH = 20;
+            CORRIDOR = 12, BASINS = 13, FOREST = 14, LAP = 15, DRAINED = 16, LANE = 17, CHILDREN = 18, WAVE = 19, BATH = 20,
+            GREAT = 21;                                                                     // and the styles of GreatHalls after it: never rolled by weight
     static final int R = PoolBuilder.REGION, EDGE = 2;
     static final String[] ZONE_TITLES = {"the pool halls", "the flooded halls", "the sunken courts", "the ring tunnels", "the vaults", "the terraces", "the mint rooms", "the light corridors",
             "the narrow pool corridors", "the split channels", "the dim halls", "the infinity view", "the tiled corridors", "the stepped basins", "the pillar forest", "a lap hall",
@@ -47,7 +48,17 @@ final class DeckLayout {
         int zone = -1;
     }
 
+    /** What a region is: a great pool hall (GREAT and its style), or what its weights rolled. */
     static int zone(PoolBuilder b, int rx, int rz) {
+        int g = b.great(rx, rz);
+        return g >= 0 ? GREAT + g : rolled(b, rx, rz);
+    }
+
+    static String title(int zone) {
+        return zone >= GREAT ? GreatHalls.TITLES[zone - GREAT] : ZONE_TITLES[zone];
+    }
+
+    static int rolled(PoolBuilder b, int rx, int rz) {
         double[] w = PoolConfig.get().weights();
         double sum = 0;
         for (double v : w) sum += v;
@@ -60,8 +71,11 @@ final class DeckLayout {
         return w.length - 1;
     }
 
+    private static final int[] GREAT_AREA = {PoolBuilder.BRIGHT, PoolBuilder.PILLARS, PoolBuilder.DEEP, PoolBuilder.TUNNELS};
+
     static int area(PoolBuilder b, int x, int z) {
-        return switch (zone(b, Math.floorDiv(x, R), Math.floorDiv(z, R))) {
+        int zone = zone(b, Math.floorDiv(x, R), Math.floorDiv(z, R));
+        return zone >= GREAT ? GREAT_AREA[zone - GREAT] : switch (zone) {
             case FLOOD -> PoolBuilder.PILLARS;
             case COURT, TERRACE -> PoolBuilder.TERRACES;
             case MINT, BATH -> PoolBuilder.BRIGHT;
@@ -128,6 +142,10 @@ final class DeckLayout {
 
     /** The zone's own column here, before any way between floors. */
     static void natural(PoolBuilder b, int zone, int x, int z, Raw r) {
+        if (zone >= GREAT) {
+            GreatHalls.build(zone - GREAT, b, x, z, r);
+            return;
+        }
         switch (zone) {
             case FLOOD -> flood(b, x, z, r);
             case COURT -> court(b, x, z, r);
@@ -531,7 +549,7 @@ final class DeckLayout {
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 Raw n = raw(b, x + d.getStepX(), z + d.getStepZ());
                 if (n.solid || n.ceil != r.ceil - 1 || r.ceil - r.floor < 6) continue;
-                c.bevel = BackroomsMod.arch(PoolStyle.TILE, net.lal.backrooms.ArchBlock.Shape.CORNER).defaultBlockState()   // a round arch corner: solid up by the lower ceiling, its curve opening away from it
+                c.bevel = BackroomsMod.arch(zone >= GREAT ? GreatHalls.tile(zone - GREAT) : PoolStyle.TILE, net.lal.backrooms.ArchBlock.Shape.CORNER).defaultBlockState()   // a round arch corner: solid up by the lower ceiling, its curve opening away from it
                         .setValue(net.lal.backrooms.ArchBlock.FACING, d.getOpposite());
                 break;
             }
@@ -543,7 +561,7 @@ final class DeckLayout {
             if (n.solid || r.noFloor || n.noFloor || n.floor != r.floor + 1 || n.ceil - n.floor < 3 || r.ceil - r.floor < 4) continue;
             boolean wet = r.water != Integer.MIN_VALUE && r.floor + 1 <= r.water;
             if (zone == TERRACE && !r.built) break;                                    // (its own steps: below)
-            c.step = PoolStyle.stairs(PoolStyle.TILE).defaultBlockState().setValue(StairBlock.FACING, d).setValue(BlockStateProperties.WATERLOGGED, wet);
+            c.step = (zone >= GREAT ? GreatHalls.stairs(zone - GREAT) : PoolStyle.stairs(PoolStyle.TILE)).defaultBlockState().setValue(StairBlock.FACING, d).setValue(BlockStateProperties.WATERLOGGED, wet);
             break;
         }
         if (zone == TERRACE && !r.built) c.step = terraceStep(b, r, x, z);

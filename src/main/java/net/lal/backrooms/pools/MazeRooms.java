@@ -209,18 +209,19 @@ final class MazeRooms {
         int px = Math.floorDiv(x + 7, 24), pz = Math.floorDiv(z + 13, 24);
         double u = b.unit(px, pz, 622);
         boolean alongX = maze.get(a, c, 0) != PoolMaze.WALL && maze.get(a, c, 1) != PoolMaze.WALL, alongZ = maze.get(a, c, 2) != PoolMaze.WALL && maze.get(a, c, 3) != PoolMaze.WALL;
-        if (u < 0.30) {                                                                      // a gutter down one side of a straight stretch
+        double shin = maze.params.wet, gutter = maze.params.halls >= 1 ? 0.30 : shin * 2 / 3;
+        if (u < gutter) {                                                                      // a gutter down one side of a straight stretch
             if (alongX != alongZ && (alongX ? mz : mx) == 3 && screen[a][c] == 0) {
                 r.floor = D - 2;
                 r.water = D - 1;
                 r.fm = PoolStyle.POOL_FLOOR.defaultBlockState();
                 r.built = true;
             }
-        } else if (u < 0.45) {                                                               // shin-deep from wall to wall
+        } else if (u < shin) {                                                               // shin-deep from wall to wall
             r.floor = D - 2;
             r.water = D - 1;
             r.fm = PoolStyle.POOL_FLOOR.defaultBlockState();
-        } else if (u < 0.60 && !gate(a, c) && inner(x + 7) && inner(z + 13) && plain(lx, lz)) {                                                // a step up, and a step down again farther on
+        } else if (u < shin + 0.15 && !gate(a, c) && inner(x + 7) && inner(z + 13) && plain(lx, lz)) {                                                // a step up, and a step down again farther on
             r.floor = D;
             r.ceil = D + 4;
         }
@@ -345,6 +346,7 @@ final class MazeRooms {
             case BASINS -> DeckLayout.BASINS;
             case BATH -> DeckLayout.BATH;
             case HALL -> new int[]{DeckLayout.HALL, DeckLayout.FLOOD, DeckLayout.FOREST, DeckLayout.TERRACE}[(int) Math.floorMod(s.salt >> 8, 4)];
+            case GREAT -> DeckLayout.GREAT + GreatHalls.style(Math.floorMod(s.salt >> 8, 1000) / 1000.0);
             default -> -1;
         };
         if (zone < 0) return null;
@@ -382,6 +384,10 @@ final class MazeRooms {
                 case DeckLayout.TERRACE -> {
                     cx = 44 + (int) Math.floorMod(s.salt >> 4, 40);
                     cz = 44 + (int) Math.floorMod(s.salt >> 12, 40);
+                }
+                case DeckLayout.GREAT + GreatHalls.ARCHES -> {                             // two bays across, or three, with the arcades even on both sides
+                    cx = Math.floorDiv(rx * R + 64, 20) * 20 + (w < 50 ? 1 : 11) - rx * R;
+                    cz = Math.floorDiv(rz * R + 64, 20) * 20 + (d < 50 ? 1 : 11) - rz * R;
                 }
                 default -> {}
             }

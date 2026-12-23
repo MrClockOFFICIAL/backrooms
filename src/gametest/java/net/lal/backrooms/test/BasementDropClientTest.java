@@ -24,6 +24,7 @@ public class BasementDropClientTest implements FabricClientGameTest {
             var server = sp.getServer();
             server.runCommand("gamemode survival @p");
             server.runCommand("execute as @p at @p run backrooms go basement");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(40);
             int fb = net.lal.backrooms.Strata.BASEMENT_FLOOR, fw = net.lal.backrooms.Strata.WATER_FLOOR;
             BlockPos patch = server.computeOnServer(s -> {

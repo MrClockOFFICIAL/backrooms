@@ -187,7 +187,9 @@ houses that move on the Red Street, soaked boxes in Water Damage, and fog of its
 
 **Next jar**
 - The way in is a glowing doorway instead of a drain.
-- The main floor is a maze: tiled rooms and narrow passages, dead ends, loops, crossings that all look alike, and big open halls only now and then. Low passages, flooded culverts, underwater passages with air pockets, catwalks behind the walls, a drop you can't climb back up, doors that open from one side, closets, shower rooms, locker rooms, cubicles, stairwells and pump rooms.
+- The main floor is a maze, mostly of pools: pool rooms big and small, many of them opening straight into each other, short passages between (most with water in them), dead ends, loops, crossings that all look alike.
+- About a quarter of it is **great pool halls**: some fill a whole area, others are 40 to 60 blocks wide inside the maze. Most are open pillar halls; the rest look like the older poolrooms, with round pillars in shallow water, dark blue halls over deep pools, or cream arcades of round arches. Most are very tall, a few low and dim.
+- Low passages, flooded culverts, underwater passages with air pockets, catwalks behind the walls, a drop you can't climb back up, doors that open from one side, closets, shower rooms, locker rooms, cubicles, stairwells and pump rooms.
 - Rare areas you may never find.
 - Things people left behind, on the walls, on the floor and in the water. Some can be used: bags, shelves, radios, taps, telephones.
 - New sound for the tight places, and water or a pump somewhere behind the walls.
@@ -197,7 +199,7 @@ houses that move on the Red Street, soaked boxes in Water Damage, and fog of its
 - Between them: spiral stairs, pool ladders, waterfalls you can swim and slides. One manhole out in every 64 regions.
 - A new family of tiles (stained and cracked variants, large tile, coping, four accent colours, stairs, slabs and thin panels), thin arch ribs in the vaults and thin slab treads on the terrace steps, round columns, curved walls and pool edges, true slopes, fake skylights, patches and beams of light, rippling light from the water, pool glass, pipes and slides.
 - Brighter light, mint water, and a green haze in the mint rooms.
-- `config/backrooms_poolrooms.json`. Pools you have already explored keep their old layout.
+- `config/backrooms_poolrooms.json` (`hallways` is how much of the ground is passages: 0.30; `greatHalls` is how many great halls each maze has). Pools you have already explored keep their old layout.
 
 **Planned**
 - Grates over the undercroft, full round rings, bell-shaped arches, curving light corridors, a curtain of water in the dark deep, water spilling between channels, and a setting to turn the rippling light off.
@@ -630,7 +632,7 @@ The pools under Level 0 were only ever the top of it. At the bottom of their dee
 doorways off to one side and corners everywhere, so you never see far. There are dead ends, loops, and crossings that look exactly
 like the last one. Some ways are tight: low ceilings to crouch under, flooded culverts and underwater passages to swim (most have a pocket
 of air), catwalks behind the walls, a ledge you can drop off but not climb back up, and doors that only open from one side. Off the passages are closets, shower
-rooms, locker rooms, changing cubicles, stairwells and pump rooms. Now and then it opens out into a big hall.
+rooms, locker rooms, changing cubicles, stairwells and pump rooms. About a quarter of it opens out into great pool halls, most of them very tall.
 
 **What's been left there.** Towels, bags, shoes, clocks, signs, cleaning carts, toys, things at the bottom of the pools. Bags, shelves and
 bins can be searched once. Radios, taps, showers and telephones work.

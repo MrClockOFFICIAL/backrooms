@@ -21,6 +21,7 @@ public class Level0ResetClientTest implements FabricClientGameTest {
             var server = sp.getServer();
             server.runCommand("gamemode survival @p");
             server.runCommand("execute as @p at @s run backrooms go level0");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(80);
             boolean in = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).level() == Level0Dimension.level(s));
             if (!in) throw new AssertionError("could not get into Level 0 for the test");

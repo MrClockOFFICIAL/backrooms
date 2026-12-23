@@ -18,7 +18,7 @@ public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
     public enum Kind {
         START(3, 'S'), WELL(3, 'W'), LADDER(2, 'L'), FALL(2, 'F'), BASIN(3, 'O'), EXIT(1, 'E'),
         POOL(3, 'p'), FLOOD(3, 'f'), COURT(3, 'c'), TUNNEL(3, 't'), VAULT(3, 'v'), TERRACE(3, 'r'), MINT(3, 'm'), FOREST(3, 'o'), BASINS(3, 'b'), BATH(3, 'd'),
-        HALL(3, 'H'), JUNCTION(6, 'J'), PLUNGE(2, 'g'), CLOSET(1, 'k'), VESTIBULE(2, 'e'),
+        HALL(3, 'H'), GREAT(4, 'G'), JUNCTION(6, 'J'), PLUNGE(2, 'g'), CLOSET(1, 'k'), VESTIBULE(2, 'e'),
         SHOWERS(3, 's'), LOCKERS(3, 'l'), CUBICLES(3, 'u'), STAIRWELL(2, 'z'), PUMPS(2, 'q'),
         // the one-of-a-kind areas, each with its size in nodes (a node is four blocks)
         LOCKER_LABYRINTH("the Locker Labyrinth", 8, 7), SHOWER_HALL("the Shower Hall", 8, 3), PUMP_HEART("the Pump Heart", 5, 5), CISTERN("the Cistern", 8, 8),
@@ -64,7 +64,7 @@ public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
 
         /** A room of one of the photo families. */
         public boolean family() {
-            return ordinal() >= POOL.ordinal() && ordinal() <= HALL.ordinal();
+            return ordinal() >= POOL.ordinal() && ordinal() <= GREAT.ordinal();
         }
 
         public boolean small() {
@@ -78,16 +78,23 @@ public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
     /** What shapes a plan. Saved with a region when its first cell is built, so a changed config never splits one. */
     public static final class Params extends Shape {
         /** How many of the rooms are of the region's own family, and how many are small or lookalike junctions (shares); how often a room is a big hall. */
-        public double own = 0.65, small = 0.45, junction = 0.09, hall = 0.01;
+        public double own = 0.65, small = 0.22, junction = 0.09, hall = 0.06;
         /** How often a straight stretch of passage that could be something else is: low, a crawl culvert, an underwater way, a catwalk, up and over a stair, one-way. */
         public double low = 0.25, culvert = 0.15, swim = 0.35, catwalk = 0.15, stairs = 0.15, oneWay = 0.10;
+
+        /** How much of the ground may be left to passages: more pool rooms are fitted in until it is no more [BRIEF 23 Dec: "less halls, more pools"; ANSWER 23 Dec: about 30%]. 1: none are (plans from before that). */
+        public double halls = 0.30;
+        /** How many stretches of passage have water: a gutter down one side (two in three of them) or shin-deep from wall to wall [ANSWER 23 Dec: "Water in the halls too"]. */
+        public double wet = 0.70;
+        /** How many great pool halls, 40 to 60 blocks wide, a region has [ANSWER 23 Dec]: a whole number and a chance of one more. 0 in plans from before them. */
+        public double great = 1.0;
 
         {
             sight = 28;
         }
 
         public String save() {
-            return maxExits + "," + sight + "," + deadEnds + "," + loops + "," + own + "," + small + "," + junction + "," + hall + "," + low + "," + culvert + "," + swim + "," + catwalk + "," + stairs + "," + oneWay;
+            return maxExits + "," + sight + "," + deadEnds + "," + loops + "," + own + "," + small + "," + junction + "," + hall + "," + low + "," + culvert + "," + swim + "," + catwalk + "," + stairs + "," + oneWay + "," + halls + "," + wet + "," + great;
         }
 
         public static Params load(String s) {
@@ -107,6 +114,9 @@ public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
             p.catwalk = Double.parseDouble(q[11]);
             p.stairs = Double.parseDouble(q[12]);
             p.oneWay = Double.parseDouble(q[13]);
+            p.halls = q.length > 14 ? Double.parseDouble(q[14]) : 1;
+            p.wet = q.length > 15 ? Double.parseDouble(q[15]) : 0.45;
+            p.great = q.length > 16 ? Double.parseDouble(q[16]) : 0;
             return p;
         }
     }
@@ -167,7 +177,9 @@ public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
             if (free(f.a, f.b, f.w, f.d)) add(f.kind, f.a, f.b, f.w, f.d);
         }
         if (unique != null) unique(unique);
+        if (params.great > 0) great();
         rooms(family);
+        if (params.halls < 1) pools();
         passages();
         join();
         junctions();
@@ -218,7 +230,7 @@ public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
 
     private Space add(Kind k, int a, int b, int w, int d) {
         Space s = new Space(spaces.size(), k, a, b, w, d, r.nextLong());
-        s.cap = k == Kind.JUNCTION ? 4 + r.nextInt(3) : k == Kind.HALL || k.unique() ? 2 + r.nextInt(2) : k == Kind.STAIRWELL ? 2 : k.fixed() ? k.exits : 1 + r.nextInt(Math.min(k.exits, params.maxExits));
+        s.cap = k == Kind.JUNCTION ? 4 + r.nextInt(3) : k == Kind.GREAT ? 4 + r.nextInt(3) : k == Kind.HALL || k.unique() ? 2 + r.nextInt(2) : k == Kind.STAIRWELL ? 2 : k.fixed() ? k.exits : 1 + r.nextInt(Math.min(k.exits, params.maxExits));
         spaces.add(s);
         fill(a, b, w, d, s.id);
         return s;
@@ -239,6 +251,18 @@ public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
             add(k, a, b, x, z);
             return;
         }
+    }
+
+    /** The great pool halls: next, while there is room for them. */
+    private void great() {
+        int n = (int) params.great + (r.nextDouble() < params.great - (int) params.great ? 1 : 0);
+        for (int k = 0; k < n; k++)
+            for (int t = 0; t < 400; t++) {
+                int x = 10 + r.nextInt(6), z = 10 + r.nextInt(6), a = r.nextInt(N - x + 1), b = r.nextInt(N - z + 1);       // 39 to 59 blocks
+                if (!free(a, b, x, z)) continue;
+                add(Kind.GREAT, a, b, x, z);
+                break;
+            }
     }
 
     private void rooms(Kind family) {
@@ -279,6 +303,43 @@ public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
             }
     }
 
+    /** What fills the ground that would be passages: rooms with water in them, the bigger ones where they fit. */
+    private static final Kind[] WET = {Kind.POOL, Kind.POOL, Kind.POOL, Kind.FLOOD, Kind.BASINS, Kind.BATH};
+
+    /** Fits in more pool rooms, wherever there is room, until the passages have no more than their share; the narrow gaps get small deep pools. */
+    private void pools() {
+        int left = 0;
+        for (int a = 0; a < N; a++) for (int b = 0; b < N; b++) if (owner[a][b] == SOLID || owner[a][b] == HALL) left++;
+        int most = (int) Math.round(params.halls * N * N);
+        for (int t = 0; t < 4000 && left > most; t++) {
+            Kind k = t < 3000 ? WET[r.nextInt(WET.length)] : Kind.PLUNGE;
+            int x, z;
+            switch (k) {
+                case POOL -> { x = 4 + r.nextInt(2); z = 4 + r.nextInt(2); }
+                case FLOOD -> { x = 4 + r.nextInt(2); z = 3 + r.nextInt(3); }
+                case BASINS -> { x = 5 + r.nextInt(2); z = 5; }
+                case BATH -> { x = 6; z = 6; }
+                default -> { x = 2; z = 2; }
+            }
+            int a = r.nextInt(N - x + 1), b = r.nextInt(N - z + 1);
+            if (!free(a, b, x, z) || crowds(a, b, x, z)) continue;
+            add(k, a, b, x, z);
+            left -= x * z;
+        }
+    }
+
+    /** Whether a room here would stand right against one that can only be walked into in some places (a stairwell's ends, a landing): those keep a passage round them. */
+    private boolean crowds(int a, int b, int w, int d) {
+        for (Space s : spaces)
+            if ((s.kind == Kind.STAIRWELL || s.kind.unique()) && a <= s.a + s.w && s.a <= a + w && b <= s.b + s.d && s.b <= b + d) return true;
+        return false;
+    }
+
+    @Override
+    protected boolean careful() {
+        return params.halls < 1;
+    }
+
     private static int rank(Kind k) {
         return k == Kind.HALL ? 0 : k == Kind.BATH ? 1 : k == Kind.COURT || k == Kind.TERRACE || k == Kind.BASINS ? 2 : k.family() || k == Kind.CUBICLES || k == Kind.LOCKERS ? 3 : k == Kind.JUNCTION || k == Kind.SHOWERS || k == Kind.STAIRWELL || k == Kind.PUMPS ? 4 : 5;
     }
@@ -289,14 +350,14 @@ public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
         if (s != null && t != null) return DOORWAY;
         Space q = s != null ? s : t;
         if (q == null) return OPEN;
-        if (q.kind == Kind.JUNCTION || q.kind == Kind.HALL || q.kind == Kind.VESTIBULE || q.kind.unique()) return DOOR;
+        if (q.kind == Kind.JUNCTION || q.kind == Kind.HALL || q.kind == Kind.GREAT || q.kind == Kind.VESTIBULE || q.kind.unique()) return DOOR;
         return r.nextInt(100) < 60 ? DOOR : DOORWAY;
     }
 
     /** Not in the corners of a family's room: a vault or a tube is solid there. */
     @Override
     protected boolean blocked(Space s, int a, int b, int side) {
-        if (s != null && !s.kind.family()) return !mayEnter(s, a, b, side);
+        if (s != null && !s.kind.family()) return !mayEnter(s, a, b, side) || careful() && s.kind == Kind.OVERFLOW && (s.alongX ? b - s.b : a - s.a) > 0;      // (the weir is in the way of its second row)
         if (s == null) return false;
         int k = side < 2 ? b - s.b : a - s.a, len = side < 2 ? s.d : s.w;
         return k == 0 || k == len - 1;
@@ -318,7 +379,7 @@ public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
 
     @Override
     protected boolean mayBeLong(Space s) {
-        return s.kind == Kind.HALL || s.kind == Kind.ENDLESS_BENCH;
+        return s.kind == Kind.HALL || s.kind == Kind.GREAT || s.kind == Kind.ENDLESS_BENCH;
     }
 
     /** The lookalike junctions: never fewer than four ways out, all the same. */

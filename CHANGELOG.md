@@ -2,6 +2,30 @@
 
 ## Unreleased (21 Dec): poolrooms vaults (first pass) and Momo's phone (needs the Mobile Networks mod; optional)
 
+### Fixed (23 Dec): the game froze on the way into the backrooms (Beta 1.2)
+- **`/backrooms` and every `/backrooms go ...` no longer stop the game.** The ground there is loaded in the background first and you go on playing until it is ready (half a second to four seconds in tests); before, the whole game stood still while it loaded, one chunk after another (1.3 to 9.5 seconds in tests, more with a high render distance).
+- The same for flickering walls and slipping through sand, and for ground built ahead of you as you walk, in every level.
+- **The backrooms levels load only as far as their fog lets you see** (13 chunks in Level 0, 29 in the Dreamworld), whatever your render distance. At 32 the game was making over four thousand chunks round you in Level 0, each 1,024 blocks tall.
+- Studio ground is built with about a sixth of the work for its air colour.
+- New test `SpeedClientTest`: fails if a command holds the game for more than a second.
+
+### Fixed (23 Dec): changing a tape quickly (Beta 1.2)
+- Changing the tape in a Walkman, an intercom panel or a Studio desk within half a second left the old one playing for everybody. The new one is heard now.
+
+### Added (23 Dec): great pool halls (Beta 1.2)
+- **About a quarter of the poolrooms' new ground is large pool halls.** Some fill a whole 128 x 128 area, others are halls 39 to 59 blocks wide inside the maze.
+- Most are open pillar halls. The rest are in the style of the older poolrooms: round pillars in shallow water, dark blue halls with walkways over deep pools, and cream arcades of round arches.
+- Four in five have high ceilings; the rest are low and dim.
+- Cream pool tile comes in the round-arch blocks.
+- `config/backrooms_poolrooms.json`: `greatHalls` (new), `openHalls` 0.60 (was 0.04). The file's version is 4, so an older file is written again with the new numbers. Poolrooms anybody has already been near stay as they are.
+
+### Changed (23 Dec): fewer halls, more pools in the poolrooms (Beta 1.2)
+- **Halls take up about 30% of new ground, not 62%.** More pool halls, flooded rooms, stepped basins and domed baths, about six times as many big halls, and small deep pools in the gaps.
+- More of the halls that are left have water in them. Dry side rooms are about half as common.
+- `config/backrooms_poolrooms.json`: `hallways`, `wetHallways`. The file's version is 3, so an older file is written again with the new numbers. Poolrooms anybody has already been near stay as they are.
+- Two of the one-of-a-kind areas could not be got through: the flooded stair was sealed at both ends under the water, and the overflow channel could get a doorway behind its weir. (New ground only.)
+- A room that can only be entered in some places (a stairwell's ends) is no longer given a doorway into a wall when there is another way.
+
 ### Added (23 Dec): more of the Studio, and a song (Beta 1.2)
 - **Fourteen new kinds of room in the Studio**, on new ground only: drum rooms, piano rooms, echo chambers, tape archives, equipment stores and repair workshops; orchestra halls, television sets and small theatres (rare); and five strange rooms, one of them in about one 128 x 128 region in 20: a room full of air conditioners, a control room that looks into a copy of itself, a room of clocks, a great empty room with one microphone, and rows of chairs before a television.
 - **82 new objects**, among them 20 posters and about 30 other things for walls (record sleeves, photographs, signs, guitars, diffusers, patch bays, neon notes, rugs, fans, air conditioners), in rooms and in corridors. One poster is much rarer than the rest (`oval_poster`, 1 in 300).

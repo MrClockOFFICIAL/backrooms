@@ -33,6 +33,7 @@ public class LayersClientTest implements FabricClientGameTest {
 
             for (String where : new String[]{"basement", "water_damage"}) {
                 server.runCommand("execute as @p at @p run backrooms go " + where);
+                Trip.arrive(ctx, server);
                 ctx.waitTicks(40);
                 String res = server.computeOnServer(s -> {
                     ServerPlayer p = s.getPlayerList().getPlayers().get(0);

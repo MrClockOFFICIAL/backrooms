@@ -22,6 +22,7 @@ public class BasementFurnishClientTest implements FabricClientGameTest {
             sp.getConnection().waitForChunksRender();
             var server = sp.getServer();
             server.runCommand("execute as @p at @p run backrooms go basement");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(40);
             int[] n = server.computeOnServer(s -> {
                 ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);

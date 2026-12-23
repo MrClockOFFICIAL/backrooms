@@ -28,6 +28,7 @@ public class BasementLampClientTest implements FabricClientGameTest {
             server.runCommand("gamemode creative @p");
             ctx.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
             server.runCommand("execute as @p at @p run backrooms go basement");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(40);
             int[] found = server.computeOnServer(s -> {
                 ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);

@@ -245,6 +245,7 @@ public final class Camps {
     }
 
     public static boolean nearFire(ServerLevel level, BlockPos at) {
+        if (!net.lal.backrooms.Ahead.loaded(level, net.lal.backrooms.Ahead.Area.around(at.getX(), at.getZ(), 4))) return false;      // (just arrived: never wait for the ground here)
         for (BlockPos p : BlockPos.betweenClosed(at.offset(-4, -2, -4), at.offset(4, 2, 4))) {
             BlockState s = level.getBlockState(p);
             if (s.is(CampGear.CAN_STOVE) || s.is(CampGear.JAR_CANDLE)) return true;

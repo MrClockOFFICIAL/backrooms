@@ -39,8 +39,8 @@ public class PoolDeckClientTest implements FabricClientGameTest {
         // ---- the config: missing, old and broken all fall back
         check(PoolConfig.fromJson("{ not json") == null, "broken json was accepted");
         check(PoolConfig.fromJson("{\"version\":1,\"layout\":\"v2\"}") == null, "an old version was accepted");
-        check(PoolConfig.fromJson("{\"version\":2,\"layout\":\"v2\",\"hall\":0,\"flood\":0,\"court\":0,\"tunnel\":0,\"vault\":0,\"terrace\":0,\"mint\":0,\"light\":0,\"narrow\":0,\"channels\":0,\"dark\":0,\"infinity\":0,\"corridor\":0,\"basins\":0,\"forest\":0,\"lap\":0,\"drained\":0,\"lane\":0,\"children\":0,\"wave\":0,\"bath\":0}") == null, "all-zero weights were accepted");
-        check(PoolConfig.fromJson("{\"version\":2,\"layout\":\"v2\"}") != null, "a good config was refused");
+        check(PoolConfig.fromJson("{\"version\":4,\"layout\":\"v2\",\"hall\":0,\"flood\":0,\"court\":0,\"tunnel\":0,\"vault\":0,\"terrace\":0,\"mint\":0,\"light\":0,\"narrow\":0,\"channels\":0,\"dark\":0,\"infinity\":0,\"corridor\":0,\"basins\":0,\"forest\":0,\"lap\":0,\"drained\":0,\"lane\":0,\"children\":0,\"wave\":0,\"bath\":0}") == null, "all-zero weights were accepted");
+        check(PoolConfig.fromJson("{\"version\":4,\"layout\":\"v2\"}") != null, "a good config was refused");
         check(PoolConfig.fromJson("") == null, "an empty file was accepted");
         PoolConfig.get().layout = "v2";
 

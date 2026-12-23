@@ -105,6 +105,7 @@
       "net.lal.backrooms.test.PoolFamilyClientTest",
       "net.lal.backrooms.test.PoolThinClientTest",
       "net.lal.backrooms.test.FlyFarClientTest",
+      "net.lal.backrooms.test.SpeedClientTest",
       "net.lal.backrooms.test.PhoneScreenClientTest",
       "net.lal.backrooms.test.PoolStepsClientTest",
       "net.lal.backrooms.test.RddClientTest",
@@ -140,6 +141,7 @@
       "net.lal.backrooms.test.PhoneChatsClientTest",
       "net.lal.backrooms.test.PhoneOrderingClientTest",
       "net.lal.backrooms.test.PoolFloorsClientTest",
+      "net.lal.backrooms.test.PoolGreatClientTest",
       "net.lal.backrooms.test.PoolFloorsPhotoClientTest"
     ]
   },

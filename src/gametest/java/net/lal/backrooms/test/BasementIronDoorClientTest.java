@@ -27,6 +27,7 @@ public class BasementIronDoorClientTest implements FabricClientGameTest {
             var server = sp.getServer();
             server.runCommand("gamemode creative @p");
             server.runCommand("execute as @p at @p run backrooms go basement");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(40);
             BlockPos door = server.computeOnServer(s -> {
                 ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);

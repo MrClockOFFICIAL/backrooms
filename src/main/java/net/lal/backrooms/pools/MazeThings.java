@@ -639,8 +639,8 @@ public final class MazeThings {
     private void strew(Space s) {
         if (s.kind.unique()) return;
         int w = s.wide(), d = s.deep(), bx = m.x0 + s.a * 4 + 1, bz = m.z0 + s.b * 4 + 1;
-        boolean big = s.kind == Kind.HALL, tiny = s.kind.small() || s.kind == Kind.JUNCTION;
-        double k = big ? m.density[2] : m.density[0];
+        boolean big = s.kind == Kind.HALL || s.kind == Kind.GREAT, tiny = s.kind.small() || s.kind == Kind.JUNCTION;
+        double k = (big ? m.density[2] : m.density[0]) * (s.kind == Kind.GREAT ? 2.5 : 1);
         if (s.kind == Kind.JUNCTION) k *= 0.25;                                               // (they are all alike: what little there is, is a mark to go by)
         List<int[]> edge = new ArrayList<>(), all = new ArrayList<>();
         for (int x = bx; x < bx + w; x++) for (int z = bz; z < bz + d; z++) if (col(x, z).kind == Col.OPEN) {

@@ -95,8 +95,12 @@ public final class Level0Dimension {
      * middle (built for you if it isn't yet), and a random open spot in it.
      */
     public static BlockPos randomSpot(ServerLevel L0, RandomSource r, int spread) {
+        return spotIn(L0, r.nextInt(2 * spread + 1) - spread, r.nextInt(2 * spread + 1) - spread, r);
+    }
+
+    /** A random open spot in a section (built if it isn't yet). */
+    public static BlockPos spotIn(ServerLevel L0, int tx, int tz, RandomSource r) {
         BackroomsTiles tiles = BackroomsTiles.get(L0);
-        int tx = r.nextInt(2 * spread + 1) - spread, tz = r.nextInt(2 * spread + 1) - spread;
         if (!tiles.has(tx, tz)) {
             // line it up with a neighbour if there is one, else a floor at the usual height
             BlockPos at = new BlockPos(tx * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2, 65, tz * BackroomsGenerator.TILE + BackroomsGenerator.TILE / 2);
@@ -200,28 +204,10 @@ public final class Level0Dimension {
      * which froze the game for a second or more.
      */
     static boolean chunksReady(ServerLevel L, int tx, int tz) {
-        int x0 = tx * BackroomsGenerator.TILE, z0 = tz * BackroomsGenerator.TILE, x1 = x0 + BackroomsGenerator.SIZE, z1 = z0 + BackroomsGenerator.SIZE;
-        boolean ready = true;
-        for (int cx = x0 >> 4; cx <= x1 >> 4 && ready; cx++)
-            for (int cz = z0 >> 4; cz <= z1 >> 4 && ready; cz++)
-                if (L.getChunkSource().getChunkNow(cx, cz) == null) ready = false;
-        if (ready) return true;
-        long key = ((long) tx << 32) ^ (tz & 0xffffffffL);
-        Long asked = ASKED.get(key);
-        long now = L.getGameTime();
-        if (asked == null || now - asked > 200) {
-            ASKED.put(key, now);
-            int r = (BackroomsGenerator.SIZE >> 4) / 2 + 1;
-            L.getChunkSource().addTicketAndLoadWithRadius(net.minecraft.server.level.TicketType.PORTAL,
-                    new net.minecraft.world.level.ChunkPos((x0 + BackroomsGenerator.SIZE / 2) >> 4, (z0 + BackroomsGenerator.SIZE / 2) >> 4), r);
-        }
-        return false;
+        return Ahead.ready(L, Ahead.Area.tile(tx, tz));
     }
 
-    static final java.util.Map<Long, Long> ASKED = new java.util.HashMap<>();
-
     public static void clear() {
-        ASKED.clear();
         lastBuilt.clear();
         lastAny = 0;
     }

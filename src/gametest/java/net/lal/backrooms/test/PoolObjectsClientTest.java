@@ -210,7 +210,7 @@ public class PoolObjectsClientTest implements FabricClientGameTest {
                         double rise = near.y - p.getY();
                         p.setXRot(!p.isInWater() ? 0 : rise < -0.7 ? 75 : rise > 0.7 ? -60 : (float) Math.clamp(-Math.toDegrees(Math.atan2(d.y, Math.max(0.6, Math.hypot(d.x, d.z)))), -40, 40));
                         // up a step, up in the water, or out of it: only where the way goes up (a swimmer who jumps at every wall never gets under one)
-                        return rise > 0.55 || p.isInWater() && rise > 0.1 && p.horizontalCollision;
+                        return rise > 0.55 || p.horizontalCollision && (p.isInWater() ? rise > 0.1 : !low);           // (on land: hop up against the side of a stair, as anyone would)
                     });
                     at = st[0];
                     // up against the lip of an underwater way in, and not swimming: back off for a run at it

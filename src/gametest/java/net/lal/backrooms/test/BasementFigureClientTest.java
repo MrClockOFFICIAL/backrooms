@@ -25,6 +25,7 @@ public class BasementFigureClientTest implements FabricClientGameTest {
             var server = sp.getServer();
             server.runCommand("gamemode creative @p");
             server.runCommand("execute as @p at @p run backrooms go basement");
+            Trip.arrive(ctx, server);
             ctx.waitTicks(40);
             // carve a hall 45 long to the east of the player, facing it
             int before = BasementFigure.placed;

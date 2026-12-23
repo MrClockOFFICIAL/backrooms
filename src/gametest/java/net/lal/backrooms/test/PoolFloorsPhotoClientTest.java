@@ -137,6 +137,7 @@ public class PoolFloorsPhotoClientTest implements FabricClientGameTest {
             // the commands: go to each thing, and say where that is
             for (String t : DeckFloors.THINGS) {
                 server.runCommand("execute as @p at @s run backrooms go poolrooms " + t);
+                Trip.arrive(ctx, server);
                 ctx.waitTicks(5);
                 server.runCommand("execute as @p at @s run backrooms locate poolrooms " + t);
                 String r = server.computeOnServer(s -> {

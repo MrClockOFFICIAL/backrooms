@@ -95,6 +95,8 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 - [ ] ❓ Was the Fisher Mill Lifeform made faster ("faster later")? Code speed is 0.30 against Momo's 0.32.
 
 ## 3. Housekeeping
+- [ ] Freezes left (23 Dec): waking in Level 0 after dying in the backrooms, rifts, RDD doorways and doors between levels still build at once; move them to `Ahead.when` too. Building a section itself still takes a fraction of a second in one tick.
+- [ ] The author's "fat minute" for a new world was never reproduced: needs their `latest.log`, render distance and mod list if it is still slow.
 
 - [ ] **README stale lines** (list in `HANDOFF.md` §12, Appendix B): atrium weight, stockroom rate, Momo config table, Momo's opening description, the mill's "1.35x", painting rate, perception intervals, "ten encounters", the intro's Collective hint, the 1.0.02 row's date, and the 1.0.02 row naming the Collective (spoiler leak). Fix with the author's say-so.
 - [ ] Git tags: the user pushes `alpha-*` and `beta-1.0` from their machine; GitHub's tags may still point at old commits. Add a `beta-1.0.01` and `beta-1.0.02` tag locally if wanted.
@@ -163,6 +165,8 @@ decision are in **`docs/plans/days-before-fisher-mill-update.md`**: read it, do 
 - [x] Stage 5: floors under and over the deck, ways between, manhole, glass floor, stain (first pass; see HANDOFF 22 Dec)
 - [ ] Stage 5 leftovers: grates over the undercroft, a test that old cells are never written into (the main-floor `dark` area is gone, 22 Dec)
 - [x] Thin slabs on terrace steps and vault ribs (22 Dec, `PoolThinClientTest`). [ ] Still wanted: thin window and partition frames [ANSWER 21 Dec].
+- [x] Fewer halls, more pools (23 Dec, `PoolMaze.pools`)
+- [x] Great pool halls, about a quarter of the ground (23 Dec, `GreatHalls`)
 - [ ] Next: stage 6, fittings and items [ANSWER 22 Dec]; ask the design questions first.
 - [ ] Stages 6-8 (fittings, sound, README/screenshots)
 

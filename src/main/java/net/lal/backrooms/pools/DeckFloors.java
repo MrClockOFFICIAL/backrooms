@@ -66,11 +66,12 @@ public final class DeckFloors {
 
     /** Zones whose floor is one level hall or a grid of corridors, with room for a stairwell where the corridors cross. */
     private static boolean lowerZone(int z) {
-        return z != INFINITY && z != LAP && z != DRAINED && z != CHILDREN && z != WAVE;
+        return z < DeckLayout.GREAT && z != INFINITY && z != LAP && z != DRAINED && z != CHILDREN && z != WAVE;
     }
 
     /** Zones tall enough by the walls for a walkway five blocks up. */
     private static boolean upperZone(PoolBuilder b, int zone, int rx, int rz) {
+        if (zone >= DeckLayout.GREAT) return GreatHalls.height(b, rx, rz) >= 10;
         return switch (zone) {
             case HALL -> 4 + (int) (b.unit(rx, rz, 341) * 9) >= 10;
             case COURT, CHANNELS, FOREST, LAP, DRAINED, CHILDREN, WAVE -> true;
@@ -94,7 +95,7 @@ public final class DeckFloors {
             for (int x = gx * n; x < gx * n + n; x++)
                 for (int z = gz * n; z < gz * n + n; z++) {
                     double u = b.unit(x, z, 500);
-                    if (!(upperZone(b, zone(b, x, z), x, z) && clean(b, x, z))) u += 1;
+                    if (!(upperZone(b, DeckLayout.rolled(b, x, z), x, z) && clean(b, x, z))) u += 1;
                     if (x == 0 && z == 0) u += 2;                                       // not where you come in, unless it is the only one
                     if (u < bu) {
                         bu = u;

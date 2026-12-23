@@ -260,7 +260,7 @@ public class PoolMazeClientTest implements FabricClientGameTest {
         while (n < 3000) {
             int x = r.nextInt(128), z = r.nextInt(128), o = m.owner[x >> 2][z >> 2];
             Col c = b.column(PoolBuilder.MAIN, rx * 128 + x, rz * 128 + z);
-            if (c.kind != Col.OPEN || o >= 0 && m.spaces.get(o).kind == Kind.HALL) continue;
+            if (c.kind != Col.OPEN || o >= 0 && (m.spaces.get(o).kind == Kind.HALL || m.spaces.get(o).kind == Kind.GREAT)) continue;
             double a = r.nextInt(3) == 0 ? r.nextInt(4) * Math.PI / 2 : r.nextDouble() * Math.PI * 2;
             Vec3 eye = new Vec3(rx * 128 + x + 0.5, D + 1.62, rz * 128 + z + 0.5), to = eye.add(Math.cos(a) * 100, 0, Math.sin(a) * 100);
             var hit = L.clip(new ClipContext(eye, to, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, p));
@@ -297,7 +297,7 @@ public class PoolMazeClientTest implements FabricClientGameTest {
             }
             check(doors >= 2 && doors <= 9, "an open region with " + doors + " columns of doorway at " + x + " " + z);
         }
-        check(open > n / 40 && open < n / 5, open + " of " + n + " regions are open");
+        check(open > n / 14 && open < n / 6, open + " of " + n + " regions are open");
         return open + " of " + n + " regions are one open space, none touching, each with two or three ways in; the nearest at " + Arrays.toString(near);
     }
 

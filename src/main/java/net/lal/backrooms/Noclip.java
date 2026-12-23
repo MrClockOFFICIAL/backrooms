@@ -102,13 +102,20 @@ public final class Noclip {
         p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0, false, false));
         p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
         if (L.dimension() == net.minecraft.world.level.Level.OVERWORLD) {               // a flickering wall out in the world: into Level 0
-            if (intoLevel0(p, pos)) p.sendSystemMessage(Component.literal("You press into the flickering wall, and through it. Carpet, damp and soft. A hum.").withStyle(net.minecraft.ChatFormatting.GRAY));
+            if (Level0Dimension.level(p.level().getServer()) instanceof net.minecraft.server.level.ServerLevel L0) Ahead.when(p, L0, landing(pos), () -> {
+                if (intoLevel0(p, pos)) p.sendSystemMessage(Component.literal("You press into the flickering wall, and through it. Carpet, damp and soft. A hum.").withStyle(net.minecraft.ChatFormatting.GRAY));
+            });
             return;
         }
         if (net.lal.backrooms.level1.Level1.enter(p)) {
             noclipped++;
             p.sendSystemMessage(Component.literal("You press into the flickering wall, and through it, and out of Level 0 altogether.").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
+    }
+
+    /** The section of Level 0 you land in from a place out in the world. */
+    static Ahead.Area landing(BlockPos from) {
+        return Ahead.Area.tile(Math.floorDiv(Math.floorDiv(from.getX(), Rifts.SCALE), BackroomsGenerator.TILE), Math.floorDiv(Math.floorDiv(from.getZ(), Rifts.SCALE), BackroomsGenerator.TILE));
     }
 
     /** Through the world's skin into Level 0: at the matching place (x and z divided by 12), on the floor for how deep you were. */

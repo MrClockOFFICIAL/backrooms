@@ -143,7 +143,7 @@ public final class PoolBuilder {
     /** The window a maze's room is looking through while its columns are worked out, or null. */
     MazeRooms.Window window;
     private final java.util.Map<Long, Integer> versions = new java.util.HashMap<>();
-    private final java.util.Map<Long, Boolean> opens = new java.util.HashMap<>();
+    private final java.util.Map<Long, Integer> opens = new java.util.HashMap<>();
     private final java.util.Map<Long, MazeRooms> mazes = new java.util.HashMap<>();
     private String versionsFor = "";
 
@@ -169,18 +169,68 @@ public final class PoolBuilder {
         versions.remove(key(i, j));
     }
 
-    /** Whether a region is one big open space among the mazes. Written down for it and those round it as soon as one of them is planned, so a changed config never shuts a door. */
-    boolean open(int rx, int rz) {
+    /**
+     * Whether a region is one big open space among the mazes: -1 it isn't, {@link GreatHalls#STYLES} it is one the way its zone always was, else a great pool hall and its style. Written down for
+     * it and those round it as soon as one of them is planned, so a changed config never shuts a door (as 0, 1, or "g" and the style).
+     */
+    private int openAs(int rx, int rz) {
         return opens.computeIfAbsent(key(rx, rz), k -> {
             String s = Poolrooms.Data.get(level).find("o|" + rx + "|" + rz + "|");
-            return s != null ? s.equals("1") : PoolMaze.open(seed, rx, rz, this::couldOpen);
+            if (s != null) return s.equals("0") ? -1 : s.equals("1") ? GreatHalls.STYLES : s.charAt(1) - '0';
+            // built, and nothing written down: a maze always is, so it was open, from before the great halls
+            Poolrooms.Data d = Poolrooms.Data.get(level);
+            if (wasOpen(d, rx, rz)) return GreatHalls.STYLES;
+            if (!PoolMaze.open(seed, rx, rz, this::couldOpen)) return -1;
+            for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) if ((i | j) != 0 && wasOpen(d, rx + i, rz + j)) return -1;      // (one from before, chosen by an older config)
+            return ordinary(DeckLayout.rolled(this, rx, rz)) ? GreatHalls.style(unit(rx, rz, 712)) : GreatHalls.STYLES;
         });
+    }
+
+    /** Whether a region was settled as open before now: written down so, or built and nothing written down. */
+    private static boolean wasOpen(Poolrooms.Data d, int rx, int rz) {
+        String s = d.find("o|" + rx + "|" + rz + "|");
+        if (s != null) return !s.equals("0");
+        for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) if (d.isMaze(rx * 2 + i, rz * 2 + j)) return true;
+        return false;
+    }
+
+    boolean open(int rx, int rz) {
+        return openAs(rx, rz) >= 0;
+    }
+
+    /** The style of a region that is a great pool hall, or -1. */
+    int great(int rx, int rz) {
+        int o = openAs(rx, rz);
+        return o < GreatHalls.STYLES ? o : -1;
+    }
+
+    /** For tests: the style and height of a region's great pool hall, or null. */
+    public int[] greatAt(int rx, int rz) {
+        int g = great(rx, rz);
+        return g < 0 ? null : new int[]{g, GreatHalls.height(this, rx, rz)};
+    }
+
+    /** Written down as soon as anything of the region or of a maze beside it is built. */
+    void note(int rx, int rz) {
+        Poolrooms.Data d = Poolrooms.Data.get(level);
+        String k = "o|" + rx + "|" + rz + "|";
+        if (d.find(k) != null) return;
+        int o = openAs(rx, rz);
+        d.write(k + (o < 0 ? "0" : o == GreatHalls.STYLES ? "1" : "g" + o));
+    }
+
+    /** A zone that is a maze, or a great pool hall if it is open. */
+    private static boolean ordinary(int zone) {
+        return switch (zone) {
+            case DeckLayout.HALL, DeckLayout.FLOOD, DeckLayout.COURT, DeckLayout.TUNNEL, DeckLayout.VAULT, DeckLayout.TERRACE, DeckLayout.FOREST, DeckLayout.BASINS -> true;
+            default -> false;
+        };
     }
 
     private boolean couldOpen(int rx, int rz) {
         if (rx == 0 && rz == 0) return false;                                              // where you come in
         double u = PoolMaze.roll(seed, rx, rz, 0x0BE5L);
-        boolean could = switch (DeckLayout.zone(this, rx, rz)) {
+        boolean could = switch (DeckLayout.rolled(this, rx, rz)) {
             case DeckLayout.LAP, DeckLayout.DRAINED, DeckLayout.LANE, DeckLayout.CHILDREN, DeckLayout.WAVE, DeckLayout.INFINITY -> true;      // (they are nothing without their size)
             case DeckLayout.CHANNELS -> u < 0.35;
             case DeckLayout.LIGHT, DeckLayout.NARROW, DeckLayout.CORRIDOR, DeckLayout.BATH, DeckLayout.MINT -> false;
@@ -210,11 +260,7 @@ public final class PoolBuilder {
         MazeRooms m = mazes.get(key(rx, rz));
         if (m == null) {
             if (mazes.size() > 48) mazes.clear();
-            Poolrooms.Data d = Poolrooms.Data.get(level);
-            for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
-                String k = "o|" + (rx + i) + "|" + (rz + j) + "|";
-                if (d.find(k) == null) d.write(k + (open(rx + i, rz + j) ? "1" : "0"));
-            }
+            for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) note(rx + i, rz + j);
             mazes.put(key(rx, rz), m = MazeRooms.make(this, rx, rz));
         }
         return m;
@@ -269,7 +315,7 @@ public final class PoolBuilder {
     }
 
     /** What a place in the maze is called, if it has a name of its own. */
-    String placeName(int x, int z) {
+    public String placeName(int x, int z) {
         PoolMaze.Space s = spaceAt(x, z);
         if (s == null) return null;
         return s.kind.unique() ? s.kind.title : switch (s.kind) {
@@ -281,6 +327,7 @@ public final class PoolBuilder {
             case PLUNGE -> "a plunge closet";
             case VESTIBULE -> "a vestibule";
             case JUNCTION -> "a crossing";
+            case GREAT -> DeckLayout.title(maze(Math.floorDiv(x, REGION), Math.floorDiv(z, REGION)).windows[s.id].zone());
             default -> null;
         };
     }
