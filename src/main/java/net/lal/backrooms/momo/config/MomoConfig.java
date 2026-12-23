@@ -39,6 +39,181 @@ public final class MomoConfig {
      */
     public String sounds = "match";
 
+    /** Her phone (Mobile Networks): texts, only used when that mod is installed. Old files without this section get these defaults and are rewritten with it. */
+    public Phone phone = new Phone();
+
+    public static final class Phone {
+        /** The master switch for everything phone-related. */
+        public boolean enabled = true;
+        /** The chance, per check (about once a minute in the backrooms), that she texts first with nothing having just happened; very low on purpose. */
+        public double firstTextChanceBackrooms = 0.0002;
+        /** The same in the overworld once an RDD has opened in the world (and she has texted that player before). */
+        public double firstTextChanceOverworld = 0.00002;
+        /** How her texts are written: short / odd / sharp weights (the brief's about 40 / 35 / 25). */
+        public int mixShort = 40, mixOdd = 35, mixSharp = 25;
+        /** Content switches (all on by default, per the brief). She only swears after the player swears at her. */
+        /** Multiplier on every reply delay (0 makes her answer at once). */
+        public double replyDelayScale = 1.0;
+        /** In the overworld she answers this share of texts (slower and sparser than in the backrooms). */
+        public double overworldReplyChance = 0.6, overworldDelayFactor = 3.0;
+        /** How much each text draws her (ticks of her pace brought nearer; several in a short time add up), and how many lies until she stops believing. */
+        public int textCostTicks = 600;
+        public int liesUntilDisbelief = 2;
+        /** She brings up the player's own chats with friends (read_chats), about this share of her messages, from the last read_chats_days days. */
+        public boolean readChats = true;
+        public double readChatsChance = 1.0 / 30;
+        public int readChatsDays = 3;
+        /** Special messages. */
+        public boolean lateNight = true, friendImpersonation = true;
+        /** Nothing can be ordered in the backrooms (Manny, trapeatzbeatz, DoorDash, shops). */
+        public boolean blockOrdering = true;
+        public double friendImpersonationChance = 0.0003;
+        public boolean swearing = true;
+        public boolean gore = true;
+        @com.google.gson.annotations.SerializedName("fourth_wall") public FourthWall fourthWall = new FourthWall();
+        public boolean namedPlayers = true;
+
+        // ---- calls and voicemail
+        public boolean calls = true;
+        /** Of the messages she starts on her own, this share is a call instead; of those, this share leaves a voicemail transcript. */
+        @com.google.gson.annotations.SerializedName("call_chance") public double callChance = 1.0 / 12;
+        @com.google.gson.annotations.SerializedName("voicemail_chance") public double voicemailChance = 0.5;
+        // ---- long silences, and the flood that ends one
+        public boolean floods = true;
+        @com.google.gson.annotations.SerializedName("silence_chance") public double silenceChance = 0.08;
+        @com.google.gson.annotations.SerializedName("silence_days_min") public double silenceDaysMin = 2;
+        @com.google.gson.annotations.SerializedName("silence_days_max") public double silenceDaysMax = 5;
+        @com.google.gson.annotations.SerializedName("flood_min") public int floodMin = 10;
+        @com.google.gson.annotations.SerializedName("flood_max") public int floodMax = 25;
+        @com.google.gson.annotations.SerializedName("flood_max_per_hour") public int floodMaxPerHour = 1;
+        // ---- her messages make a noise
+        public boolean buzz = true;
+        @com.google.gson.annotations.SerializedName("buzz_volume") public double buzzVolume = 1.2;
+        @com.google.gson.annotations.SerializedName("buzz_hearing") public double buzzHearing = 24;
+        @com.google.gson.annotations.SerializedName("buzz_tactic_chance") public double buzzTacticChance = 0.2;
+        // ---- typing, and nothing sent
+        @com.google.gson.annotations.SerializedName("typing_tease") public boolean typingTease = true;
+        @com.google.gson.annotations.SerializedName("typing_tease_chance") public double typingTeaseChance = 1.0 / 6;
+        @com.google.gson.annotations.SerializedName("typing_min_seconds") public int typingMinSeconds = 30;
+        @com.google.gson.annotations.SerializedName("typing_max_seconds") public int typingMaxSeconds = 240;
+        @com.google.gson.annotations.SerializedName("typing_then_send_chance") public double typingThenSendChance = 0.25;
+        // ---- messages that come through broken: sanity below these, or her nearer than these (blocks), for mild / medium / heavy
+        public boolean corruption = true;
+        @com.google.gson.annotations.SerializedName("corruption_name") public boolean corruptionName = true;
+        @com.google.gson.annotations.SerializedName("corruption_sanity") public double[] corruptionSanity = {60, 40, 20};
+        @com.google.gson.annotations.SerializedName("corruption_name_sanity") public double corruptionNameSanity = 12;
+        @com.google.gson.annotations.SerializedName("corruption_near") public double[] corruptionNear = {16, 5};
+        /** How often she writes about something that has just happened (within her usual cooldowns). */
+        @com.google.gson.annotations.SerializedName("event_text_chance") public double eventTextChance = 0.12;
+        /** Single subjects that can be turned off. */
+        public Topics topics = new Topics();
+        public static final class Topics {
+            @com.google.gson.annotations.SerializedName("pooh_shiesty") public boolean poohShiesty = true;
+        }
+        public static final class FourthWall {
+            public boolean username = true, realtime = true, game = true;
+        }
+    }
+
+    /** How she sees each player (see Bonds): works with or without the phone mod. Every number is a default to tune. */
+    public Relationship relationship = new Relationship();
+
+    public static final class Relationship {
+        public boolean enabled = true;
+        /** Multiplies every change below. */
+        public double changeScale = 1;
+        /** The scores halve toward 0 in this many Minecraft days (0: they never drift). */
+        public double driftHalfLifeDays = 20;
+        /** How long (ticks) the scores must fit a new type before it takes: no single text or deed flips her. */
+        public int typeHoldTicks = 6000;
+        /** The type thresholds. */
+        public double friendAffection = 35, fearHigh = 30, preyAffection = 20, rivalRespect = 35, enemyAffection = 45, enemyRespect = 30, obsessionInterest = 65, obsessionAffection = 55;
+        /** While a grudge stands affection can't rise above this; a grudge fades by this much a Minecraft day, and by this much for an apology. */
+        public double grudgeAffectionCap = 10, grudgeFadePerDay = 1, grudgeApology = 8;
+        public boolean jealousy = true;
+        /** Her opinions about things players mention: on or off, how often she reacts, and how long a subject stays open once they have brought it up. */
+        public boolean mentions = true;
+        @com.google.gson.annotations.SerializedName("mention_reaction_chance") public double mentionReactionChance = 0.7;
+        @com.google.gson.annotations.SerializedName("topic_open_minutes") public double topicOpenMinutes = 10;
+        @com.google.gson.annotations.SerializedName("topic_open_messages") public int topicOpenMessages = 6;
+        /** What she leaves in the world for players: on or off, how far apart (minutes of play), and how often a gift is a real one, for each type. */
+        public boolean gifts = true;
+        @com.google.gson.annotations.SerializedName("gift_minutes_min") public double giftMinutesMin = 30;
+        @com.google.gson.annotations.SerializedName("gift_minutes_max") public double giftMinutesMax = 60;
+        @com.google.gson.annotations.SerializedName("gift_real") public java.util.Map<String, Double> giftReal = defaultGiftReal();
+        /** Which kinds of trap she may use, and whether any of them may be poison. */
+        @com.google.gson.annotations.SerializedName("gift_traps") public java.util.List<String> giftTraps = new java.util.ArrayList<>(java.util.List.of("bait", "poison", "edge", "empty"));
+        @com.google.gson.annotations.SerializedName("gift_poison") public boolean giftPoison = true;
+
+        static java.util.Map<String, Double> defaultGiftReal() {
+            return new java.util.LinkedHashMap<>(java.util.Map.of("friend", 0.85, "pet", 0.7, "rival", 0.5, "stranger", 0.5, "obsession", 0.5, "obsession_low", 0.2, "prey", 0.2, "enemy", 0.05));
+        }
+
+        /** What each thing a player does is worth: affection, fear, respect, interest, grudge. */
+        public java.util.Map<String, double[]> changes = defaultChanges();
+
+        static java.util.Map<String, double[]> defaultChanges() {
+            java.util.Map<String, double[]> m = new java.util.LinkedHashMap<>();
+            m.put("escaped", new double[]{0, 1, 3, 1});
+            m.put("same_way_again", new double[]{0, 0, -2, 0});
+            m.put("caught", new double[]{0, 3, -4, 0});
+            m.put("died", new double[]{0, 0, -1, 0});
+            m.put("hurt_her", new double[]{-8, -4, 2, 1});
+            m.put("den_robbed", new double[]{-30, 0, 0, 5, 40});
+            m.put("momoling_hurt", new double[]{-6, 0, 0, 0, 4});
+            m.put("momoling_killed", new double[]{-15, 0, 0, 2, 20});
+            m.put("picture_struck", new double[]{-10, 0, 0, 1, 12});
+            m.put("played_too_hood", new double[]{8, 0, 0, 3});
+            m.put("spared_momolings", new double[]{4, 0, 0, 1});
+            m.put("walked_up_to_her", new double[]{1, -4, 1, 3});
+            m.put("stood_ground", new double[]{0, -3, 1, 1});
+            m.put("near_her", new double[]{0, 0, 0, 1});
+            m.put("ran", new double[]{0, 2, 0, 0});
+            m.put("hid", new double[]{0, 2, 0, 0});
+            m.put("found_place", new double[]{0, 0, 3, 1});
+            m.put("read_paper", new double[]{0, 0, 1, 0.5});
+            m.put("survived", new double[]{0, 0, 2, 0});
+            m.put("keeps_playing", new double[]{0, 0, 0, 1});
+            m.put("stayed_away", new double[]{0, 0, 0, -6});
+            m.put("left_her", new double[]{-6, 0, 0, -2});
+            // texts (only with the phone mod)
+            m.put("texted", new double[]{0, 0, 0, 0.5});
+            m.put("quick_reply", new double[]{0, 0, 0, 0.5});
+            m.put("kind_text", new double[]{2, 0, 0, 0.5});
+            m.put("kind_only_when_close", new double[]{0.6, 1, 0, 0});
+            m.put("cruel_text", new double[]{-3, 0, 0, 0});
+            m.put("swore_at_her", new double[]{-4, 0, 0, 0});
+            m.put("stream_of_insults", new double[]{-6, 0, 0, 0, 15});
+            m.put("fearful_text", new double[]{0, 2, 0, 0});
+            m.put("bold_text", new double[]{0, -3, 1, 1});
+            m.put("calm_when_close", new double[]{0, -1, 0, 0});
+            m.put("answered_her", new double[]{2, 0, 0, 2});
+            m.put("lied_well", new double[]{0, 0, 2, 0});
+            m.put("lied_badly", new double[]{-1, 0, -2, 0});
+            m.put("saw_through_her", new double[]{0, 0, 2, 0});
+            m.put("ignored_her", new double[]{0, 1, 0, -1});
+            m.put("silent_for_days", new double[]{0, 0, 0, -3});
+            m.put("phonk_mentioned", new double[]{-1, 0, 0, 0});
+            m.put("likes_phonk", new double[]{-5, 0, 0, 0});
+            m.put("played_phonk", new double[]{-6, 0, 0, 1});
+            // gifts
+            m.put("gave_her_something", new double[]{7, 0, 0, 2});
+            m.put("liked_her_gift", new double[]{4, 0, 0, 1});
+            m.put("disliked_her_gift", new double[]{-3, 0, 0, 0});
+            m.put("fell_for_it", new double[]{0, 1, -1, 1});
+            m.put("friend_of_favourite", new double[]{-3, 0, 0, 4});
+            return m;
+        }
+
+        void fill() {
+            if (changes == null) changes = defaultChanges();
+            if (giftReal == null) giftReal = defaultGiftReal();
+            defaultGiftReal().forEach(giftReal::putIfAbsent);
+            if (giftTraps == null) giftTraps = new java.util.ArrayList<>(java.util.List.of("bait", "poison", "edge", "empty"));
+            defaultChanges().forEach(changes::putIfAbsent);
+        }
+    }
+
     public int spawnCheckIntervalTicks = 600;
     /** Chance per roll that something happens (a real encounter or a false sighting). */
     public double spawnChance = 0.4;
@@ -192,6 +367,13 @@ public final class MomoConfig {
             loaded = new MomoConfig();
             loaded.configVersion = CURRENT_VERSION;
         }
+        if (loaded.relationship == null) loaded.relationship = new Relationship();
+        loaded.relationship.fill();
+        if (loaded.phone == null) loaded.phone = new Phone();
+        if (loaded.phone.topics == null) loaded.phone.topics = new Phone.Topics();
+        if (loaded.phone.corruptionSanity == null || loaded.phone.corruptionSanity.length < 3) loaded.phone.corruptionSanity = new Phone().corruptionSanity;
+        if (loaded.phone.corruptionNear == null || loaded.phone.corruptionNear.length < 2) loaded.phone.corruptionNear = new Phone().corruptionNear;
+        if (loaded.phone.fourthWall == null) loaded.phone.fourthWall = new Phone.FourthWall();
         if (loaded.stages == null || loaded.stages.isEmpty()) loaded.stages = defaultStages();
         instance = loaded;
         try {

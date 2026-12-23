@@ -100,10 +100,35 @@ public final class Broadcasts {
 
     /** Is a tape playing on this desk? */
     public static boolean deskPlayingNear(net.minecraft.server.level.ServerLevel L, BlockPos at, double r) {
-        if (L.dimension() != net.lal.backrooms.studio.Studio.KEY) return false;
+        if (!net.lal.backrooms.studio.Studio.in(L, at.getY())) return false;
         for (Playback b : PLAYING.values())
             if (b.panel != null && b.panel.distSqr(at) < r * r) return true;
         return false;
+    }
+
+    /** Something playing out loud near a player: what it is, where, how far it carries, and what plays it (a panel or desk, or someone's boombox or Walkman). */
+    public record Near(String key, String title, String artist, net.minecraft.world.phys.Vec3 at, double range, BlockPos panel, UUID holder) {}
+
+    /** The nearest tape playing within {@code r} blocks of a player, or null. */
+    public static Near near(ServerPlayer p, double r) {
+        Near best = null;
+        double bd = r * r;
+        for (Playback b : PLAYING.values()) {
+            net.minecraft.world.phys.Vec3 at;
+            if (b.panel != null) {
+                if (p.level().dimension() != net.lal.backrooms.BackroomsDims.LEVEL0) continue;
+                at = net.minecraft.world.phys.Vec3.atCenterOf(b.panel);
+            } else {
+                ServerPlayer h = p.level().getServer().getPlayerList().getPlayer(b.holder);
+                if (h == null || h.level() != p.level()) continue;
+                at = h.position().add(0, 1, 0);
+            }
+            double d = at.distanceToSqr(p.position());
+            if (d > bd) continue;
+            bd = d;
+            best = new Near(b.key + "#" + b.started, b.tape.title(), b.tape.artist(), at, b.holder != null && !b.loud ? 8 : BOOMBOX_RANGE, b.panel, b.holder);
+        }
+        return best;
     }
 
     public static void stopPanel(BlockPos panel) {
@@ -116,7 +141,7 @@ public final class Broadcasts {
 
     /** The panel tape taking over the PA where this player is, if any. */
     static Playback paTape(ServerPlayer p) {
-        boolean studio = p.level().dimension() == net.lal.backrooms.studio.Studio.KEY;
+        boolean studio = net.lal.backrooms.studio.Studio.in(p.level(), p.getY());
         if (p.level().dimension() != net.lal.backrooms.BackroomsDims.LEVEL0 && !studio) return null;
         Playback best = null;
         double bd = (studio ? DESK_RANGE : PA_RANGE) * (studio ? DESK_RANGE : PA_RANGE);
@@ -166,7 +191,7 @@ public final class Broadcasts {
             }
             Playback pa = paTape(p);
             if (pa != null) {
-                float v = p.level().dimension() == net.lal.backrooms.studio.Studio.KEY ? deskVolume(pa, p) : Intercoms.volumeAt(Intercoms.Data.get((ServerLevel) p.level()), p.blockPosition());
+                float v = net.lal.backrooms.studio.Studio.in(p.level(), p.getY()) ? deskVolume(pa, p) : Intercoms.volumeAt(Intercoms.Data.get((ServerLevel) p.level()), p.blockPosition());
                 want.put(pa.key, new float[]{TapeNet.PA, 0, v});
             }
             Set<String> had = HEARING.computeIfAbsent(p.getUUID(), k -> new HashSet<>());

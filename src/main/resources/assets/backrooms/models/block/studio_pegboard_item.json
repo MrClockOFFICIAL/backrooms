@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/pegs",
+  "t1": "backrooms:block/st/wood",
+  "particle": "backrooms:block/st/pegs"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    4.0,
+    7.8
+   ],
+   "to": [
+    16.0,
+    12.0,
+    8.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.8,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.8,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ]
+    }
+   }
+  }
+ ]
+}

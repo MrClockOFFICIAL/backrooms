@@ -51,7 +51,7 @@ public final class MomoRivalry {
         double d = momo.distanceTo(prey);
         if (!chasingPlayer || prey == oosna) {                               // (a hunt of a player is not interrupted for an animal, but is for him)
             momo.getLookControl().setLookAt(prey, 40f, 40f);
-            if (d > REACH * 0.8) momo.getNavigation().moveTo(prey, 1.25);
+            if (d <= REACH || momo.getNavigation().moveTo(prey, 1.25)) momo.preyUntil = momo.tickCount + 8;
         }
         if (d <= REACH + (prey == oosna ? 3.5 : 0) && momo.rivalCooldown <= 0) {                       // (through the bars she reaches a little further)
             momo.broadcastAttack();

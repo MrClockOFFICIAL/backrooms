@@ -38,6 +38,9 @@ public class MomoStateManager {
         return state;
     }
 
+    /** Whether the state's own start has run: it needs her target, who may not be in this dimension yet. */
+    private boolean entered;
+
     public int ticksInState() {
         return ticksInState;
     }
@@ -53,7 +56,8 @@ public class MomoStateManager {
         ticksInState = 0;
         started = true;
         momo.syncState(next);
-        if (target != null || next == MomoState.VANISHING) behaviors.get(next).start(momo, target);
+        entered = target != null || next == MomoState.VANISHING;
+        if (entered) behaviors.get(next).start(momo, target);
     }
 
     public void tick() {
@@ -78,8 +82,14 @@ public class MomoStateManager {
             }
             if (lost) return;
         }
+        if (!entered) {                   // she got here before her target did (through a clock crack): the state starts properly now they are here
+            entered = true;
+            behaviors.get(state).start(momo, target);
+        }
 
         if (ticksInState % 4 == 0 && target != null) updateObservation(level, target);
+
+        if (ticksInState % 20 == 0 && target != null && state != MomoState.VANISHING) net.lal.backrooms.momo.mind.Tactics.ringOut(momo, target);
 
         MomoState next = behaviors.get(state).tick(momo, target);
         if (next != state && !momo.isRemoved()) switchTo(next);

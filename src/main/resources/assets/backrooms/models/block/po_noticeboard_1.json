@@ -1,0 +1,156 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/po/notices",
+  "t1": "backrooms:block/po/wood",
+  "t2": "backrooms:block/po/paper",
+  "particle": "backrooms:block/po/notices"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    1,
+    15
+   ],
+   "to": [
+    15,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      15,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      1,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      1,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      15,
+      1
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      15,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    3.4,
+    14.4
+   ],
+   "to": [
+    12,
+    3.9,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      4,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      4,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      0.6,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      0.6,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      4,
+      0.6
+     ]
+    },
+    "down": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      4,
+      0.6
+     ]
+    }
+   },
+   "rotation": {
+    "axis": "x",
+    "angle": 30,
+    "origin": [
+     10,
+     3.6,
+     15
+    ]
+   }
+  }
+ ]
+}

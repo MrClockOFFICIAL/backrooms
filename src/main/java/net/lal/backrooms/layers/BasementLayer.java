@@ -13,38 +13,46 @@ import net.minecraft.util.RandomSource;
 final class BasementLayer {
     private BasementLayer() {}
 
-    /** One section in this many has its way up lead straight to Level 0 [DEFAULT]. */
-    static float toLevel0() { return (float) BasementConfig.get().toLevel0; }
-
     static void build(ServerLevel L, Layers.Data d, int tx, int tz) {
         RandomSource r = RandomSource.create(Layers.mix(L.getSeed(), tx, tz, 0xBA5E3EL));
-        Layout P = Layers.plan(L, tx, tz, 0xBA5E3E00L, r);
+        Layout P = Layers.plan(L, Layers.BASEMENT, tx, tz, 0xBA5E3E00L, r);
         int[] mid = Layers.middle(P);
         boolean[][] reach = Level0Basement.reach(P, mid[0], mid[1]);
-        fit(L, P, r, reach);
+        int[] patch = fit(L, P, r, reach);
         int ox = P.origin.getX(), oz = P.origin.getZ();
         d.add("o|" + tx + "|" + tz + "|" + (ox + mid[0]) + "|" + (oz + mid[1]));
+        int fy = net.lal.backrooms.Strata.BASEMENT_FLOOR;
         java.util.List<Layers.Flight> mine = new java.util.ArrayList<>();
-        Layers.Flight dn = Layers.findFlight(P, r, true, Layers.FLOOR_Y, mine, ox, oz, false);
-        if (dn != null) { Layers.buildFlight(L, dn); mine.add(dn); d.add(dn.key()); }
-        boolean skip = r.nextFloat() < toLevel0();
-        Layers.Flight up = skip ? Layers.findFlight(P, r, false, Layers.FLOOR_Y, mine, ox, oz, true, BasementConfig.get().skipSteps) : null;       // a very long stair that skips the Studio
-        if (up == null) up = Layers.findFlight(P, r, false, Layers.FLOOR_Y, mine, ox, oz, skip);
-        if (up != null) { Layers.buildFlight(L, up); mine.add(up); d.add(up.key()); }
+        // two stairwells down to Water Damage (their upper halves are here, their lower halves in the Water section under this one)
+        for (int k = 0; k < 2; k++) {
+            int[] c = Shaft.position(L.getSeed(), tx, tz, Shaft.SALT_BW + k);
+            net.lal.backrooms.Landmarks.add(L, "l0:water_stair", new net.minecraft.core.BlockPos(c[0], fy + 1, c[1]));
+            Shaft.place(L, c[0], c[1], net.lal.backrooms.Strata.WATER_FLOOR, fy, net.lal.backrooms.Strata.WATER_TOP, fy + 4);
+            net.minecraft.core.BlockPos hd = Shaft.headDoor(c[0], c[1], net.lal.backrooms.Strata.WATER_FLOOR, fy);
+            Shaft.open(L, hd, Shaft.topOut(net.lal.backrooms.Strata.WATER_FLOOR, fy), fy, Layers.H - 1, net.lal.backrooms.BackroomsMod.BASEMENT_FLOOR.defaultBlockState(), 60);
+        }
+        // the one stairwell up, to the Abandoned Studio (the Studio builds its upper half); now and then its foot is the one-way iron door
+        int[] c = Shaft.cellCenter(L.getSeed(), tx, tz, Shaft.SALT_SB);
+        Shaft.place(L, c[0], c[1], fy, net.lal.backrooms.Strata.STUDIO_FLOOR, fy, net.lal.backrooms.Strata.BASEMENT_TOP - 1);
+        net.minecraft.core.BlockPos fd = Shaft.footDoor(c[0], c[1], fy);
+        Shaft.open(L, fd, Shaft.bottomOut(), fy, Layers.H - 1, net.lal.backrooms.BackroomsMod.BASEMENT_FLOOR.defaultBlockState(), 60);
+        if (r.nextFloat() < BasementConfig.get().ironDoor) ironDoorAt(L, fd);
         if (r.nextFloat() < BasementConfig.get().fakeStairs) {                                  // and now and then a stair that goes nowhere: a few steps, then a wall
-            Layers.Flight f = Layers.findFlight(P, r, r.nextBoolean(), Layers.FLOOR_Y, mine, ox, oz, false);
+            Layers.Flight f = Layers.findFlight(P, r, r.nextBoolean(), fy, mine, ox, oz, false);
             if (f != null) Layers.buildFlight(L, new Layers.Flight(f.x(), f.z(), f.dir(), f.down(), f.floorY(), 3 + r.nextInt(3), false));   // never registered: there is no trigger
         }
+        if (patch != null) rottenChute(L, d, patch[0], patch[1]);
     }
 
-    static void fit(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
+    /** Fits a plan out as the Basement; returns where its rotten patch is (centre x, z), if it has one. */
+    static int[] fit(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
         Level0Basement.place(L, P, r, reach);
         districts(L, P);
-        rottenPatch(L, P, r, reach);
+        int[] patch = rottenPatch(L, P, r, reach);
         furnish(L, P, r, reach);
-        ironDoor(L, P, r, reach);
         passages(L, P, r, reach);
         pierNumbers(L, P);
+        return patch;
     }
 
     /**
@@ -53,7 +61,7 @@ final class BasementLayer {
      */
     static void passages(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
         BasementConfig cfg = BasementConfig.get();
-        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = Layers.FLOOR_Y + 1;
+        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = net.lal.backrooms.Strata.BASEMENT_FLOOR + 1;
         net.minecraft.core.BlockPos.MutableBlockPos m = new net.minecraft.core.BlockPos.MutableBlockPos();
         for (int made = 0, tries = 0; made < cfg.passages && tries < 4000; tries++) {
             int x = 3 + r.nextInt(S - 6), z = 3 + r.nextInt(S - 6);
@@ -87,7 +95,7 @@ final class BasementLayer {
      * except that now and then a pier has none, repeats its neighbour's number, or is out of order. Never explained.
      */
     static void pierNumbers(ServerLevel L, Layout P) {
-        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = Layers.FLOOR_Y + 2;
+        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = net.lal.backrooms.Strata.BASEMENT_FLOOR + 2;
         for (int x = 0; x < S; x++)
             for (int z = 0; z < S; z++) {
                 int wx = ox + x, wz = oz + z;
@@ -115,8 +123,8 @@ final class BasementLayer {
     /** One section in this many has a 3x3 patch of rotten floor somewhere in the open; it gives way and drops you into Water Damage [DEFAULT]. */
     static float patchChance() { return (float) BasementConfig.get().rottenPatch; }
 
-    private static void rottenPatch(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
-        if (r.nextFloat() >= patchChance()) return;
+    private static int[] rottenPatch(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
+        if (r.nextFloat() >= patchChance()) return null;
         int S = net.lal.backrooms.BackroomsGenerator.SIZE;
         for (int tries = 0; tries < 60; tries++) {
             int x = 6 + r.nextInt(S - 12), z = 6 + r.nextInt(S - 12);
@@ -124,10 +132,25 @@ final class BasementLayer {
             for (int dx = -1; dx <= 1 && ok; dx++) for (int dz = -1; dz <= 1; dz++) if (!reach[x + dx][z + dz] || P.airTop[x + dx][z + dz] < Layers.H) { ok = false; break; }
             if (!ok) continue;
             for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++)
-                L.setBlock(new net.minecraft.core.BlockPos(P.origin.getX() + x + dx, Layers.FLOOR_Y, P.origin.getZ() + z + dz),
+                L.setBlock(new net.minecraft.core.BlockPos(P.origin.getX() + x + dx, net.lal.backrooms.Strata.BASEMENT_FLOOR, P.origin.getZ() + z + dz),
                         net.lal.backrooms.level0.WaterBlocks.FLOOR_ROTTEN.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
-            return;
+            return new int[]{P.origin.getX() + x, P.origin.getZ() + z};
         }
+        return null;
+    }
+
+    /**
+     * The rotten patch is a real fall now: a 3 x 3 chute from under the patch down to Water Damage, with a landing built for it (the Water section under this
+     * one is built first if it is not yet). The fall does not hurt: the chute is registered and {@link net.lal.backrooms.Strata#tick} wipes the fall in it.
+     */
+    private static void rottenChute(ServerLevel L, Layers.Data d, int wx, int wz) {
+        int tx = Math.floorDiv(wx, Layers.TILE), tz = Math.floorDiv(wz, Layers.TILE);
+        Layers.ensureTile(L, Layers.WATER, tx, tz);
+        net.lal.backrooms.Landmarks.add(L, "l0:rotten_patch", new net.minecraft.core.BlockPos(wx, net.lal.backrooms.Strata.BASEMENT_FLOOR + 1, wz));
+        int fy = net.lal.backrooms.Strata.BASEMENT_FLOOR, fw = net.lal.backrooms.Strata.WATER_FLOOR;
+        Shaft.chute(L, wx, wz, 1, fw, fy, fw + 1, fy - 1, Layers.H + 1);
+        net.lal.backrooms.Strata.Chutes.get(L).add(wx, wz, 1);
+        Shaft.connect(L, wx + 2, wz, fw, Layers.H - 1, net.minecraft.core.Direction.EAST, net.lal.backrooms.level0.WaterBlocks.FLOOR_WET.defaultBlockState(), 60);
     }
 
     /**
@@ -138,7 +161,7 @@ final class BasementLayer {
         BasementConfig cfg = BasementConfig.get();
         int S = net.lal.backrooms.BackroomsGenerator.SIZE;
         int[] want = {cfg.workshops, cfg.closets};
-        int ox = P.origin.getX(), oz = P.origin.getZ(), y = Layers.FLOOR_Y + 1;
+        int ox = P.origin.getX(), oz = P.origin.getZ(), y = net.lal.backrooms.Strata.BASEMENT_FLOOR + 1;
         for (int kind = 0; kind < 2; kind++)
             for (int made = 0, tries = 0; made < want[kind] && tries < 200; tries++) {
                 int x = 4 + r.nextInt(S - 8), z = 4 + r.nextInt(S - 8);
@@ -174,22 +197,11 @@ final class BasementLayer {
             }
     }
 
-    /** A one-way iron door set into a wall, facing the open floor in front of it. */
-    static void ironDoor(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
-        if (r.nextFloat() >= BasementConfig.get().ironDoor) return;
-        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = Layers.FLOOR_Y + 1;
-        for (int tries = 0; tries < 300; tries++) {
-            int x = 4 + r.nextInt(S - 8), z = 4 + r.nextInt(S - 8);
-            net.minecraft.core.Direction out = net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(r);
-            if (!reach[x][z] || P.airTop[x][z] < Layers.H) continue;
-            net.minecraft.core.BlockPos in = new net.minecraft.core.BlockPos(ox + x, y, oz + z), wall = in.relative(out.getOpposite());
-            if (!L.getBlockState(in).isAir() || !L.getBlockState(in.above()).isAir() || !L.getBlockState(in.below()).isSolid()) continue;
-            if (!L.getBlockState(wall).isSolid() || !L.getBlockState(wall.above()).isSolid()) continue;
-            var door = net.lal.backrooms.BackroomsMod.BASEMENT_IRON_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, out);
-            L.setBlock(wall, door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER), 3);
-            L.setBlock(wall.above(), door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 3);
-            return;
-        }
+    /** The foot of the stairwell up is a one-way iron door (it closes and is a wall again behind whoever goes through). */
+    static void ironDoorAt(ServerLevel L, net.minecraft.core.BlockPos at) {
+        var door = net.lal.backrooms.BackroomsMod.BASEMENT_IRON_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, net.minecraft.core.Direction.WEST);
+        L.setBlock(at, door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER), 3);
+        L.setBlock(at.above(), door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 3);
     }
 
     /** The kinds of place the Basement is made of, by 24-block district: 0 plain concrete, 1 panelled rooms, 2 the Vaults (brick, with piers), 3 unfinished (bare poured concrete). */
@@ -209,14 +221,14 @@ final class BasementLayer {
         for (int x = 0; x < S; x++)
             for (int z = 0; z < S; z++) {
                 int wx = P.origin.getX() + x, wz = P.origin.getZ() + z, k = kind(L.getSeed(), wx, wz);
-                c.set(wx, Layers.FLOOR_Y + Layers.H, wz);
+                c.set(wx, net.lal.backrooms.Strata.BASEMENT_FLOOR + Layers.H, wz);
                 if (L.getBlockState(c).isAir() && ((Layers.mix(L.getSeed(), wx, wz, 0x1A3BL) >>> 9) & 0xFFFF) < (int) (65536 * BasementConfig.get().lampChance))
                     L.setBlock(c, net.lal.backrooms.BackroomsMod.PULL_CHAIN_LAMP.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
                 if (k == 0) continue;
                 net.minecraft.world.level.block.state.BlockState to = k == 1 ? net.lal.backrooms.BackroomsMod.BASEMENT_PANELLING.defaultBlockState()
                         : k == 2 ? ((wx % 8 == 0 && wz % 8 == 0) ? net.lal.backrooms.BackroomsMod.BASEMENT_PIER.defaultBlockState() : net.lal.backrooms.BackroomsMod.BASEMENT_VAULT_BRICK.defaultBlockState())
                         : net.lal.backrooms.BackroomsMod.BASEMENT_PIER.defaultBlockState();
-                for (int y = Layers.FLOOR_Y + 1; y <= Layers.FLOOR_Y + Layers.H; y++) {
+                for (int y = net.lal.backrooms.Strata.BASEMENT_FLOOR + 1; y <= net.lal.backrooms.Strata.BASEMENT_FLOOR + Layers.H; y++) {
                     c.set(wx, y, wz);
                     net.minecraft.world.level.block.state.BlockState b = L.getBlockState(c);
                     if (b.is(plain.getBlock()) || b.is(stained.getBlock())) L.setBlock(c, to, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);

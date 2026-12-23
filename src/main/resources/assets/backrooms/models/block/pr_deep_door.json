@@ -1,0 +1,78 @@
+{
+ "textures": {
+  "t": "backrooms:block/pools",
+  "particle": "backrooms:block/pools"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    6
+   ],
+   "to": [
+    16,
+    16,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.0,
+      6.0,
+      10.0,
+      8.0
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      8.0,
+      6.0,
+      10.0,
+      8.0
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      8.0,
+      6.0,
+      10.0,
+      8.0
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      8.0,
+      6.0,
+      10.0,
+      8.0
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      8.0,
+      6.0,
+      10.0,
+      8.0
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      8.0,
+      6.0,
+      10.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade": false,
+   "light_emission": 14
+  }
+ ]
+}

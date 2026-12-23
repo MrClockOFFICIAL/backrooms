@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " W ",
+  "WWW",
+  " W "
+ ],
+ "key": {
+  "W": "minecraft:white_wool"
+ },
+ "result": {
+  "id": "backrooms:home_mannequin",
+  "count": 1
+ }
+}

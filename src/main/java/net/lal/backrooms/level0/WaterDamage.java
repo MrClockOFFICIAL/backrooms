@@ -278,7 +278,7 @@ public final class WaterDamage {
         long now = L.getGameTime();
         if (now % 40 != 0) return;
         for (net.minecraft.server.level.ServerPlayer p : L.players()) {
-            if (p.isSpectator()) continue;
+            if (p.isSpectator() || net.lal.backrooms.Strata.at(p.getY()) != net.lal.backrooms.Strata.LEVEL0) continue;      // Level 0's own business: not the layers under it
             Long next = NEXT_ARROW.get(p.getUUID());
             if (next == null) { NEXT_ARROW.put(p.getUUID(), now + 3600 + p.getRandom().nextInt(4800)); continue; }
             if (now < next) continue;

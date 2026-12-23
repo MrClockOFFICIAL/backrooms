@@ -109,6 +109,7 @@ public class HuntingBehavior implements MomoBehavior {
             var mem = net.lal.backrooms.momo.mind.BehavioralMemory.get(lv.getServer());
             String kind = net.lal.backrooms.momo.mind.Tactics.escapeKind(lv, target, momo);
             String habit = mem.habit(target.getUUID(), lv.getGameTime());
+            if (kind.equals(habit)) net.lal.backrooms.momo.mind.Bonds.event(target, "same_way_again", 1, 200);
             mem.escaped(target.getUUID(), kind, lv.getGameTime());
             momo.personality().nudge(r, net.lal.backrooms.momo.mind.Personality.Disposition.INVESTIGATIVE);
             // losing you: she stops, breathes, sniffs, and moves on

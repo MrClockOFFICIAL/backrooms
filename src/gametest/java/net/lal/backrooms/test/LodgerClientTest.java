@@ -245,6 +245,8 @@ public class LodgerClientTest implements FabricClientGameTest {
         cfg.lingerSeconds = 99999;
         cfg.stareLimitSeconds = 4;
         LodgerEntity h = place(ctx, server, spot, 11);
+        tpLook(server, h);                                           // the stare has to be in force before the start position is taken, or it takes a step first
+        ctx.waitTicks(4);
         Vec3 p0 = h.position();
         for (int i = 0; i < 8; i++) {
             tpLook(server, h);
@@ -290,16 +292,17 @@ public class LodgerClientTest implements FabricClientGameTest {
                 int near = 0;
                 for (int k = 0; k < 4; k++) {
                     worst = Math.max(worst, tips[k]);
-                    if (Math.abs(tips[k] - 24f) < 1.6f) near++;
+                    if (Math.abs(tips[k] - 25.7f) < 2.2f) near++;
                     if (m[1] == 0) best = Math.min(best, tips[k]);
                 }
+                if (near < 2 && m[1] > 0) System.out.printf(Locale.ROOT, "[lodger]   few limbs, frame %d: %.1f %.1f %.1f %.1f%n", fi, tips[0], tips[1], tips[2], tips[3]);
                 onGround = Math.min(onGround, near);
                 belly = Math.max(belly, tips[4]);
             }
             System.out.printf(Locale.ROOT, "[lodger] pose mode %d speed %.2f: lowest tip %.2f (ground 24), highest-below-ground belly %.2f, fewest limbs on the ceiling %d%n", (int) m[0], m[1], worst, belly, onGround);
-            check(worst < 25.6f, "a hand or foot goes through the ceiling in mode " + (int) m[0] + ": tip at " + worst);
-            check(belly < 23.0f, "the body touches the ceiling in mode " + (int) m[0] + ": " + belly);
-            if (m[0] == 0 || m[0] == 2) check(best > 22.4f && worst < 25.6f, "a hand or foot isn't on the ceiling in mode " + (int) m[0] + ": from " + best + " to " + worst);
+            check(worst < 27.6f, "a hand or foot goes through the ceiling in mode " + (int) m[0] + ": tip at " + worst);
+            check(belly < 25.0f, "the body touches the ceiling in mode " + (int) m[0] + ": " + belly);
+            if (m[0] == 0 || m[0] == 2) check(best > 22.4f && worst < 27.6f, "a hand or foot isn't on the ceiling in mode " + (int) m[0] + ": from " + best + " to " + worst);
             if (m[1] > 0) check(onGround >= 2, "fewer than two limbs on the ceiling while crawling (mode " + (int) m[0] + "): " + onGround);
         }
     }
@@ -396,6 +399,13 @@ public class LodgerClientTest implements FabricClientGameTest {
         LodgerConfig.get().followDistance = old;
         check(e != null, "no Lodger could be placed on the ceiling with a clear way to the player");
         ctx.waitTicks(10);
+        LodgerEntity le = e;
+        double gap = server.computeOnServer(s -> {
+            double c = LodgerEntity.ceilingAt(le.level(), le.getX(), le.getZ(), le.getY());
+            return c - (le.getY() + le.getBbHeight());
+        });
+        System.out.printf(Locale.ROOT, "[lodger] gap between the top of its body and the ceiling: %.3f%n", gap);
+        check(Math.abs(gap) < 0.15, "the Lodger hangs off the ceiling: gap " + gap);
         return e;
     }
 

@@ -33,7 +33,6 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * Out: a stage door marked EXIT. Rarely a back corridor ends in a plain door onto the Hollow Suburb or the Red Street.
  */
 public final class Studio {
-    public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "studio"));
     /** Where a player went into a special place from, "x|y|z" in the studio. */
     public static final AttachmentType<String> CAME_FROM = AttachmentRegistry.create(
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "studio_came_from"), b -> b.persistent(Codec.STRING));
@@ -44,6 +43,8 @@ public final class Studio {
     public static final int BUILD_RADIUS = 2;
     /** Test hook: no building around players on the tick. */
     public static volatile boolean paused;
+    /** Test hook: cells come out as they did before the redesign (to have an older world to join on to). */
+    public static volatile boolean oldStyle;
 
     private static StudioBuilder builder;
     private static final Map<UUID, Long> MOVED = new HashMap<>();
@@ -52,10 +53,19 @@ public final class Studio {
 
     public static void init() {
         StudioBlocks.init();
+        StudioFigure.init();
+        StudioNet.init();
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTING.register(s -> StudioTapes.reload());
     }
 
+    /** The Studio is a band of the Level 0 dimension now (see {@link net.lal.backrooms.Strata}). */
     public static ServerLevel level(MinecraftServer s) {
-        return s.getLevel(KEY);
+        return Level0Dimension.level(s);
+    }
+
+    /** Whether a place in Level 0's dimension is in the Studio's band. */
+    public static boolean in(net.minecraft.world.level.Level l, double y) {
+        return net.lal.backrooms.Strata.of(l, y) == net.lal.backrooms.Strata.STUDIO;
     }
 
     public static StudioBuilder builder(ServerLevel L) {
@@ -65,13 +75,21 @@ public final class Studio {
 
     public static void clear() {
         builder = null;
+        StudioRegions.clear();
+        StudioLights.clear();
+        StudioVisitors.clear();
+        StudioSong.clear();
         MOVED.clear();
     }
 
     public static void ensure(ServerLevel L, int i, int j) {
         Data d = Data.get(L);
         if (d.has(i, j)) return;
-        builder(L).build(i, j);
+        if (oldStyle) builder(L).build(i, j);
+        else {
+            StudioRegions.build(L, i, j);
+            d.addKey("n|" + i + "|" + j);
+        }
         d.add(i, j);
     }
 
@@ -102,11 +120,6 @@ public final class Studio {
         return true;
     }
 
-    /** Up from the Basement: onto a studio floor among the cables (the same wake as {@link #enter}, with the stair behind you). */
-    public static void enterFromBelow(ServerPlayer p) {
-        if (enter(p)) p.sendOverlayMessage(Component.literal("The stairs end at a door. Past it, a wooden floor, among the cables."));
-    }
-
     /** The bottomless pit: dark, then you wake. */
     public static void fall(ServerPlayer p) {
         if (!cooled(p)) return;
@@ -118,24 +131,13 @@ public final class Studio {
 
     // ------------------------------------------------------------------ out and about
 
-    /** A stage door: onto a long concrete stair that climbs to a hatch (see {@link #emerge}). */
+    /** A stage door: onto a long concrete stair that climbs to a landing and a spiral stairwell on up into Level 0 (see {@link StudioBuilder#stair}). */
     public static void leave(ServerPlayer p) {
         ServerLevel L = level(p.level().getServer());
-        if (L == null) { emerge(p); return; }
+        if (L == null) return;
         BlockPos at = builder(L).stair();
         p.removeAttached(CAME_FROM);
         p.teleportTo(L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), -90, 0, false);
-    }
-
-    /** The top of the stair: through the hatch, up into a floor in Level 0, with its hum. */
-    public static void emerge(ServerPlayer p) {
-        MinecraftServer server = p.level().getServer();
-        ServerLevel to = Level0Dimension.level(server);
-        if (to == null) to = server.overworld();
-        BlockPos at = to.dimension() == BackroomsDims.LEVEL0 ? Level0Dimension.randomSpot(to, p.getRandom(), 25) : to.getRespawnData().pos();
-        p.removeAttached(CAME_FROM);
-        BackroomsDims.send(p, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot());
-        p.sendOverlayMessage(Component.literal("The hatch opens onto a floor. Level 0, with its hum."));
     }
 
     /** A plain door in a back corridor (kind 1 the Hollow Suburb, 2 the Red Street), or the way back out of either (kind 3). */
@@ -154,10 +156,6 @@ public final class Studio {
             }
             p.removeAttached(CAME_FROM);
             p.teleportTo(L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, Set.of(), p.getYRot() + 180, 0, false);
-            return;
-        }
-        if (kind == 4) {
-            net.lal.backrooms.layers.Layers.enter(p, net.lal.backrooms.layers.Layers.BASEMENT);
             return;
         }
         p.setAttached(CAME_FROM, door.getX() + "|" + door.getY() + "|" + door.getZ());
@@ -179,7 +177,7 @@ public final class Studio {
     private static void feedback(ServerLevel L) {
         if (L.getGameTime() % 20 != 0) return;
         for (ServerPlayer p : L.players()) {
-            if (p.isCreative() || p.isSpectator() || p.getX() > 300_000) continue;
+            if (p.isCreative() || p.isSpectator() || p.getX() > 300_000 || !in(L, p.getY())) continue;
             // a tape through the desk: now and then a speaker squeals
             boolean tape = net.lal.backrooms.cassette.Broadcasts.deskPlayingNear(L, p.blockPosition(), 30);
             if (!(p.isSprinting() && p.getRandom().nextInt(10) == 0) && !(tape && p.getRandom().nextInt(20) == 0)) continue;
@@ -187,7 +185,7 @@ public final class Studio {
             double bd = 144;
             BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
             for (int dx = -12; dx <= 12; dx++) for (int dz = -12; dz <= 12; dz++) for (int dy = -3; dy <= 6; dy++) {
-                if (!L.getBlockState(m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz)).is(StudioBlocks.SPEAKER)) continue;
+                if (!StudioProps.isSpeaker(L.getBlockState(m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz)))) continue;
                 double d = dx * dx + dz * dz + dy * dy;
                 if (d < bd) { bd = d; best = m.immutable(); }
             }
@@ -200,13 +198,14 @@ public final class Studio {
     public static void tick(MinecraftServer server) {
         ServerLevel L = level(server);
         if (L == null || L.players().isEmpty()) return;
-        for (ServerPlayer p : new java.util.ArrayList<>(L.players()))
-            if (p.getX() >= STAIR_X + STAIR_LEN + 2 && p.getX() < STAIR_X + STAIR_LEN + 40 && Math.abs(p.getZ()) < 6 && cooled(p)) emerge(p);
         feedback(L);
+        StudioLights.tick(L);
+        StudioSong.tick(L);
+        StudioVisitors.tick(L);
         if (paused) return;
         int built = 0;
         for (ServerPlayer p : L.players()) {
-            if (Math.abs(p.getX()) > 100_000) continue;                         // in the Suburb or the Street, not the cells
+            if (!in(L, p.getY()) || Math.abs(p.getX()) > 100_000) continue;     // not down here, or in the Suburb or the Street rather than the cells
             int ci = Math.floorDiv(p.getBlockX(), StudioBuilder.CELL), cj = Math.floorDiv(p.getBlockZ(), StudioBuilder.CELL);
             Data d = Data.get(L);
             for (int i = ci - BUILD_RADIUS; i <= ci + BUILD_RADIUS && built < 3; i++)
@@ -225,6 +224,7 @@ public final class Studio {
         public static final SavedDataType<Data> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "studio_dim"), Data::new, CODEC, null);
         final List<String> entries;
         private Set<String> set;
+        private Map<String, String> values;
 
         public Data() {
             this(new ArrayList<>());
@@ -245,6 +245,26 @@ public final class Studio {
 
         public boolean has(int i, int j) {
             return set().contains("c|" + i + "|" + j);
+        }
+
+        /** Whether a cell stands from before the redesign. */
+        public boolean old(int i, int j) {
+            return has(i, j) && !set().contains("n|" + i + "|" + j);
+        }
+
+        /** What was written down under a key (keys of the form name|value, one of each name). */
+        String find(String name) {
+            if (values == null) {
+                values = new HashMap<>();
+                for (String e : entries) if (e.startsWith("p|")) values.put(e.substring(0, e.indexOf('=')), e.substring(e.indexOf('=') + 1));
+            }
+            return values.get(name);
+        }
+
+        void write(String name, String value) {
+            find(name);
+            values.put(name, value);
+            addKey(name + "=" + value);
         }
 
         void add(int i, int j) {

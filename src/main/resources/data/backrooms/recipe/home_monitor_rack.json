@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "III",
+  "GRG",
+  "III"
+ ],
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "G": "minecraft:black_stained_glass_pane",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "backrooms:home_monitor_rack",
+  "count": 1
+ }
+}

@@ -32,6 +32,7 @@ public final class MomoDen {
     private MomoDen() {}
 
     public static void disturbed(ServerLevel level, ServerPlayer player, BlockPos chest) {
+        net.lal.backrooms.momo.mind.Bonds.event(player, "den_robbed", 1, 1200);
         for (MomolingEntity m : level.getEntitiesOfClass(MomolingEntity.class, new AABB(chest).inflate(40)))
             m.anger(player);                                                          // her young: at once
         provoke(level, player, chest);
@@ -62,6 +63,7 @@ public final class MomoDen {
     /** Someone struck one of her pictures: it cries out, and she will come. */
     public static void struck(ServerLevel level, BlockPos picture, ServerPlayer player) {
         net.lal.backrooms.momo.sound.Crying.atPicture(level, picture, player);
+        net.lal.backrooms.momo.mind.Bonds.event(player, "picture_struck", 1, 200);
         provoke(level, player, picture);
     }
 

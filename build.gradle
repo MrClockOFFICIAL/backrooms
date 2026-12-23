@@ -23,11 +23,24 @@ dependencies {
     // MP3 decoding for cassettes burned from .mp3 files (shipped inside the mod jar)
     implementation "javazoom:jlayer:1.0.1"
     include "javazoom:jlayer:1.0.1"
+    // Optional: a local copy of Mobile Networks (git-ignored, never shipped) for testing Momo's phone. Run with -PwithPhone
+    if (project.hasProperty('withPhone') && file('libs/local/mobilenetworks-test.jar').exists())
+        runtimeOnly files('libs/local/mobilenetworks-test.jar')
 }
 
 processResources {
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") { expand "version": project.version }
+    // A private build with music of your own in it, never for sharing: -PprivateTapes=/folder/with/music (see StudioTapes.unpack)
+    inputs.property "privateTapes", project.findProperty('privateTapes') ?: ''
+    if (project.hasProperty('privateTapes')) from(project.property('privateTapes')) { include '*.mp3', '*.ogg', '*.wav'; into 'backrooms_private_tapes' }
+    // The same for the picture on the rarest poster (own.png, 128 x 192), instead of the one everybody gets: -PprivatePosters=/folder/with/it
+    inputs.property "privatePosters", project.findProperty('privatePosters') ?: ''
+    if (project.hasProperty('privatePosters')) {
+        def own = file(project.property('privatePosters') + '/own.png')
+        inputs.file own
+        doLast { java.nio.file.Files.copy(own.toPath(), new File(destinationDir, 'assets/backrooms/textures/block/st/p_oval.png').toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING) }
+    }
 }
 
 java {

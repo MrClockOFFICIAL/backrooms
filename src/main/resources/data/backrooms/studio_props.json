@@ -1,0 +1,4191 @@
+[
+ {
+  "name": "studio_speaker_pole",
+  "group": "speaker",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.45,
+    0,
+    2.45,
+    14.55,
+    16,
+    13.55
+   ],
+   [
+    0,
+    1,
+    0,
+    1.85,
+    0,
+    2.45,
+    14.15,
+    16,
+    13.55
+   ],
+   [
+    0,
+    2,
+    0,
+    1.45,
+    0,
+    2.45,
+    14.55,
+    9.581,
+    13.55
+   ]
+  ]
+ },
+ {
+  "name": "studio_speaker_stack",
+  "group": "speaker",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.45,
+    0,
+    2.45,
+    14.55,
+    16,
+    13.55
+   ],
+   [
+    0,
+    1,
+    0,
+    1.45,
+    0,
+    2.45,
+    14.55,
+    16,
+    13.55
+   ],
+   [
+    0,
+    2,
+    0,
+    1.85,
+    0,
+    2.45,
+    14.15,
+    2.95,
+    13.55
+   ]
+  ]
+ },
+ {
+  "name": "studio_speaker_low",
+  "group": "speaker",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.45,
+    0,
+    2.45,
+    14.55,
+    14.95,
+    13.55
+   ]
+  ]
+ },
+ {
+  "name": "studio_speaker_stand",
+  "group": "speaker",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6.8,
+    2.5,
+    6.8,
+    10.2,
+    16,
+    14.6
+   ],
+   [
+    0,
+    1,
+    0,
+    1.45,
+    0,
+    2.45,
+    14.55,
+    16,
+    13.55
+   ],
+   [
+    0,
+    2,
+    0,
+    1.85,
+    0,
+    2.45,
+    14.15,
+    4.15,
+    13.55
+   ]
+  ]
+ },
+ {
+  "name": "studio_speaker_column",
+  "group": "speaker",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4.1,
+    0.1,
+    1.25,
+    11.9,
+    16,
+    14.75
+   ],
+   [
+    0,
+    1,
+    0,
+    4.1,
+    0,
+    1.25,
+    11.9,
+    14.22,
+    14.75
+   ]
+  ]
+ },
+ {
+  "name": "studio_speaker_monitor",
+  "group": "speaker",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1.6,
+    15,
+    13.1,
+    14.2
+   ]
+  ]
+ },
+ {
+  "name": "studio_speaker_open",
+  "group": "speaker",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.45,
+    0,
+    0.2,
+    14.55,
+    14.95,
+    13.55
+   ]
+  ]
+ },
+ {
+  "name": "studio_amp",
+  "group": "speaker",
+  "solid": true,
+  "light": 3,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.45,
+    0,
+    3.18,
+    15.55,
+    14.9,
+    13.15
+   ]
+  ]
+ },
+ {
+  "name": "studio_mixer",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0.2,
+    0.5,
+    15,
+    16,
+    15.5
+   ],
+   [
+    0,
+    1,
+    0,
+    0.5,
+    0,
+    2.4,
+    15.5,
+    2.1,
+    14.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_whiteboard_blank",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2.5,
+    16,
+    16,
+    12
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2.5,
+    15,
+    16,
+    12
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    6,
+    16,
+    15,
+    7.6
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    6,
+    15,
+    15,
+    7.6
+   ]
+  ]
+ },
+ {
+  "name": "studio_whiteboard_list",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2.5,
+    16,
+    16,
+    12
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2.5,
+    15,
+    16,
+    12
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    6,
+    16,
+    15,
+    7.6
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    6,
+    15,
+    15,
+    7.6
+   ]
+  ]
+ },
+ {
+  "name": "studio_whiteboard_numbers",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2.5,
+    16,
+    16,
+    12
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2.5,
+    15,
+    16,
+    12
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    6,
+    16,
+    15,
+    7.6
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    6,
+    15,
+    15,
+    7.6
+   ]
+  ]
+ },
+ {
+  "name": "studio_whiteboard_word",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2.5,
+    16,
+    16,
+    12
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2.5,
+    15,
+    16,
+    12
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    6,
+    16,
+    15,
+    7.6
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    6,
+    15,
+    15,
+    7.6
+   ]
+  ]
+ },
+ {
+  "name": "studio_chair",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    3,
+    13,
+    16,
+    13.2
+   ]
+  ]
+ },
+ {
+  "name": "studio_chair_leaning",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3.0,
+    0,
+    9.7,
+    14,
+    15.6,
+    12.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_chairs_stacked",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0.4,
+    2.0,
+    14,
+    9.0,
+    13.7
+   ]
+  ]
+ },
+ {
+  "name": "studio_sofa",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    16,
+    15.6,
+    15
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    16,
+    15.6,
+    15
+   ]
+  ]
+ },
+ {
+  "name": "studio_clothes_rail",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    16,
+    16,
+    13
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    15,
+    16,
+    13
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    4,
+    16,
+    12,
+    12
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    4,
+    15,
+    12,
+    12
+   ]
+  ]
+ },
+ {
+  "name": "studio_rack",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.4,
+    0,
+    3,
+    16,
+    16,
+    15.1
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    15.6,
+    16,
+    15.1
+   ],
+   [
+    0,
+    1,
+    0,
+    0.4,
+    0,
+    3,
+    16,
+    16,
+    15.1
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    3,
+    15.6,
+    16,
+    15.1
+   ],
+   [
+    0,
+    2,
+    0,
+    0.4,
+    0,
+    3,
+    16,
+    15,
+    15.1
+   ],
+   [
+    1,
+    2,
+    0,
+    0,
+    0,
+    3,
+    15.6,
+    16,
+    15.1
+   ]
+  ]
+ },
+ {
+  "name": "studio_rack_full",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.4,
+    0,
+    3,
+    16,
+    16,
+    15.1
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    15.6,
+    16,
+    15.1
+   ],
+   [
+    0,
+    1,
+    0,
+    0.4,
+    0,
+    3,
+    16,
+    16,
+    15.1
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    3,
+    15.6,
+    16,
+    15.1
+   ],
+   [
+    0,
+    2,
+    0,
+    0.4,
+    0,
+    3,
+    16,
+    15,
+    15.1
+   ],
+   [
+    1,
+    2,
+    0,
+    0,
+    0,
+    3,
+    15.6,
+    16,
+    15.1
+   ]
+  ]
+ },
+ {
+  "name": "studio_flight_case",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    15,
+    11,
+    14
+   ]
+  ]
+ },
+ {
+  "name": "studio_flight_cases",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.5,
+    0,
+    2,
+    15.5,
+    16,
+    14
+   ],
+   [
+    0,
+    1,
+    0,
+    1.5,
+    0,
+    3,
+    14,
+    3,
+    13.5
+   ]
+  ]
+ },
+ {
+  "name": "studio_box",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    3,
+    13.5,
+    9,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "studio_antenna",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5,
+    0,
+    5,
+    11,
+    16,
+    11
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    16,
+    16,
+    16
+   ],
+   [
+    1,
+    1,
+    0,
+    0.15,
+    10.563,
+    2.2,
+    6.25,
+    11.563,
+    13.8
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    16,
+    14,
+    16
+   ],
+   [
+    1,
+    2,
+    0,
+    1.95,
+    11.17,
+    2.2,
+    9.25,
+    12.616,
+    13.8
+   ]
+  ]
+ },
+ {
+  "name": "studio_antenna_bent",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5,
+    0,
+    5,
+    11,
+    16,
+    11
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    16,
+    16,
+    16
+   ],
+   [
+    1,
+    1,
+    0,
+    0.15,
+    13.668,
+    2.2,
+    6.25,
+    15.447,
+    13.8
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    16,
+    14.071,
+    16
+   ],
+   [
+    1,
+    2,
+    0,
+    1.95,
+    3.382,
+    2.2,
+    9.25,
+    6.429,
+    13.8
+   ],
+   [
+    0,
+    3,
+    0,
+    0.0,
+    0.0,
+    0,
+    1.0,
+    1.0,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_mic",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5,
+    0,
+    5,
+    11,
+    16,
+    11
+   ],
+   [
+    0,
+    1,
+    0,
+    5.6,
+    0,
+    1.6,
+    10.4,
+    9.8,
+    10
+   ]
+  ]
+ },
+ {
+  "name": "studio_bottle",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    7,
+    0,
+    7,
+    9,
+    5.6,
+    9
+   ]
+  ]
+ },
+ {
+  "name": "studio_tape_desk",
+  "group": "desk",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.8,
+    0.0,
+    12.7,
+    10.2,
+    1.0,
+    15.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_paper",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4.6,
+    0.0,
+    3.6,
+    11.2,
+    1.0,
+    12.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_tape",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.4,
+    0.0,
+    6.2,
+    10.6,
+    1.0,
+    9.6
+   ]
+  ]
+ },
+ {
+  "name": "studio_outlet",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6,
+    3,
+    15.0,
+    10,
+    9,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_outlet_single",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6,
+    4,
+    15.0,
+    10,
+    8,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_outlet_plug",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6,
+    0.05,
+    0,
+    10,
+    9,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_thermostat",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5,
+    6,
+    15.0,
+    11,
+    10,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_phone_jack",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6.5,
+    4,
+    15.0,
+    9.5,
+    7,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_xlr",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5,
+    4,
+    15.0,
+    11,
+    10,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_fire_alarm",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.5,
+    5,
+    14.6,
+    10.5,
+    11,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_intercom",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.5,
+    4,
+    14.8,
+    10.5,
+    12,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_on_air",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    4,
+    13.6,
+    14,
+    9,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_on_air_lit",
+  "group": "wall",
+  "solid": false,
+  "light": 7,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    4,
+    13.5,
+    14,
+    9,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_sun",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    14.85,
+    15,
+    15,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_gig",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    14.85,
+    14,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_patience",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0.5,
+    14.85,
+    14,
+    15.5,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_blank",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    1,
+    14.85,
+    13,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_record_gold",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    2,
+    14.85,
+    14,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_record_platinum",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    2,
+    14.85,
+    14,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_corkboard",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    15.0,
+    16,
+    15,
+    16.0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1,
+    15.0,
+    15,
+    15,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_door_plate_1",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4.5,
+    6,
+    15.0,
+    11.5,
+    9.5,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_door_plate_2",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4.5,
+    6,
+    15.0,
+    11.5,
+    9.5,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_door_plate_3",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4.5,
+    6,
+    15.0,
+    11.5,
+    9.5,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_door_plate_4",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4.5,
+    6,
+    15.0,
+    11.5,
+    9.5,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_exit_sign",
+  "group": "wall",
+  "solid": false,
+  "light": 4,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    5,
+    14.3,
+    14,
+    11,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_junction_box",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5,
+    5,
+    13.4,
+    11,
+    11,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_extinguisher",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.2,
+    2,
+    11.5,
+    10.6,
+    13.2,
+    15.6
+   ]
+  ]
+ },
+ {
+  "name": "studio_breaker_box",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2.5,
+    1,
+    13.8,
+    13.5,
+    15,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_clock",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    3,
+    15.0,
+    13,
+    13,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_foam",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    14.6,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_tv",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    13.6,
+    16,
+    15.8,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1,
+    13.6,
+    15,
+    15.8,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_headphones",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    3,
+    12.6,
+    12,
+    11.8,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_cable_coil",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3.4,
+    1.676,
+    13,
+    12.4,
+    10.4,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_smoke_detector",
+  "group": "ceiling",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5,
+    13.9,
+    5,
+    11,
+    16,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "studio_mirror_bulbs",
+  "group": "wall",
+  "solid": false,
+  "light": 9,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    13.2,
+    16,
+    16,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    13.2,
+    15,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_cage_gate",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6.4,
+    16,
+    16,
+    8.6
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    6.4,
+    16,
+    16,
+    8.6
+   ]
+  ]
+ },
+ {
+  "name": "studio_fan_big_rotor",
+  "group": "hidden",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6.6,
+    6.2,
+    0,
+    9.4,
+    9,
+    9.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_fan_rotor",
+  "group": "hidden",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.6,
+    5.8,
+    0,
+    10.4,
+    9.2,
+    10.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_placard_board",
+  "group": "hidden",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    2,
+    7.5,
+    14,
+    14,
+    8.5
+   ]
+  ]
+ },
+ {
+  "name": "studio_fan_big",
+  "group": "turning",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6,
+    1,
+    6,
+    10,
+    16,
+    10
+   ]
+  ]
+ },
+ {
+  "name": "studio_fan",
+  "group": "turning",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    5.6,
+    9,
+    5.6,
+    10.4,
+    16,
+    10.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_placard",
+  "group": "turning",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    7.5,
+    8,
+    7.5,
+    8.5,
+    16,
+    8.5
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_air",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.86,
+    0.7,
+    15.0,
+    14.14,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_dates",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.86,
+    0.7,
+    15.0,
+    14.14,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_jazz",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.76,
+    0.3,
+    14.85,
+    14.24,
+    15.7,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_opera",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.76,
+    0.3,
+    14.85,
+    14.24,
+    15.7,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_moon",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.76,
+    0.3,
+    14.85,
+    14.24,
+    15.7,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_stairs",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.76,
+    0.3,
+    14.85,
+    14.24,
+    15.7,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_loud",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.86,
+    0.7,
+    15.0,
+    14.14,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_lift",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.86,
+    0.7,
+    15.0,
+    14.14,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_testcard",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.76,
+    0.3,
+    14.85,
+    14.24,
+    15.7,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_heard",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.86,
+    0.7,
+    15.0,
+    14.14,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_torn",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2.16,
+    0.7,
+    15.0,
+    13.84,
+    15.3,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_hands",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.76,
+    0.3,
+    14.85,
+    14.24,
+    15.7,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_sale",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.86,
+    0.7,
+    15.0,
+    14.14,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_eye",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.76,
+    0.3,
+    14.85,
+    14.24,
+    15.7,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_howto",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.86,
+    0.7,
+    15.0,
+    14.14,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_big",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.8,
+    0.7,
+    15.0,
+    15.2,
+    16,
+    16.0
+   ],
+   [
+    0,
+    1,
+    0,
+    0.5,
+    0,
+    15.0,
+    15.5,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_tower",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.8,
+    0.7,
+    15.0,
+    15.2,
+    16,
+    16.0
+   ],
+   [
+    0,
+    1,
+    0,
+    0.5,
+    0,
+    15.0,
+    15.5,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_wide",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.3,
+    0.4,
+    14.85,
+    16,
+    15.6,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0.4,
+    14.85,
+    15.7,
+    15.6,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_sea",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.3,
+    0.4,
+    14.85,
+    16,
+    15.6,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0.4,
+    14.85,
+    15.7,
+    15.6,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_poster_oval",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.7,
+    5.05,
+    15.0,
+    15.3,
+    16,
+    16.0
+   ],
+   [
+    0,
+    1,
+    0,
+    0.4,
+    0,
+    15.0,
+    15.6,
+    11.25,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_album_wall",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    15.0,
+    16,
+    15.6,
+    16.0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1,
+    15.0,
+    15,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_album_one",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2.4,
+    2.4,
+    14.85,
+    13.6,
+    13.6,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_photo_band",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.5,
+    3,
+    14.85,
+    14.5,
+    12.6,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_photo_one",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3.6,
+    2.4,
+    14.85,
+    12.4,
+    13.2,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_calendar",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    2,
+    15.0,
+    12,
+    13,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_lyrics",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    15.0,
+    16,
+    15.6,
+    16.0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1,
+    15.0,
+    15,
+    15.6,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_diffuser",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    12.5,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_patch_bay",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    14.6,
+    16,
+    15,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1,
+    14.6,
+    15,
+    15,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_sign_quiet",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    5,
+    15.0,
+    13,
+    10.5,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_sign_studio_a",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    5.5,
+    15.0,
+    15,
+    10,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_sign_studio_b",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    5.5,
+    15.0,
+    15,
+    10,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_sign_studio_c",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    5.5,
+    15.0,
+    15,
+    10,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_sign_smoke",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4.5,
+    4.5,
+    15.0,
+    11.5,
+    11.5,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_wall_phone",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3.6,
+    0,
+    12.4,
+    12.4,
+    12.8,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_key_rack",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    4,
+    15.0,
+    14,
+    13,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_dartboard",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.7,
+    0.1,
+    11.6,
+    14,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_light_box",
+  "group": "wall",
+  "solid": false,
+  "light": 7,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    3,
+    13.3,
+    16,
+    14,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    3,
+    13.3,
+    15,
+    14,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_wave_picture",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    3,
+    14.85,
+    16,
+    13.6,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    3,
+    14.85,
+    15,
+    13.6,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_tapestry",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    2,
+    15.0,
+    16,
+    16,
+    16.0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    2,
+    15.0,
+    16,
+    16,
+    16.0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    14.6,
+    16,
+    16,
+    16
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    14.6,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_guitar",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    1,
+    12.4,
+    12,
+    16,
+    15.4
+   ],
+   [
+    0,
+    1,
+    0,
+    5.6,
+    0,
+    12.4,
+    10.4,
+    12,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_neon_note",
+  "group": "wall",
+  "solid": false,
+  "light": 6,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    1.6,
+    14.4,
+    12.6,
+    13,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_neon_note_off",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    1.6,
+    14.4,
+    12.6,
+    13,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_shelf_trophies",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0.6,
+    9.6,
+    16,
+    13,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0.6,
+    9.6,
+    16,
+    15,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_wall_fan",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.4,
+    3,
+    10.7,
+    14.6,
+    13,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_ac_split",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    5,
+    11.4,
+    16,
+    14.6,
+    16
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    5,
+    11.4,
+    15,
+    14.6,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_ac_window",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.4,
+    0.6,
+    9,
+    14.6,
+    12.6,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_ac_tower",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    3.6,
+    14,
+    16,
+    14.4
+   ],
+   [
+    0,
+    1,
+    0,
+    2.4,
+    0,
+    3.9,
+    13.6,
+    14,
+    14
+   ]
+  ]
+ },
+ {
+  "name": "studio_ac_outdoor",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.6,
+    0,
+    3,
+    15.4,
+    14.6,
+    13.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_drum_kit",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1.6,
+    0,
+    5.7,
+    9,
+    16,
+    15.9
+   ],
+   [
+    0,
+    0,
+    1,
+    3.5,
+    0,
+    4.136,
+    16,
+    14.518,
+    11.5
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    5.592,
+    13.6,
+    16,
+    15
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0.4,
+    15.3,
+    15.518,
+    12.574
+   ],
+   [
+    0,
+    1,
+    0,
+    0.4,
+    0,
+    3.929,
+    15.9,
+    11.8,
+    16
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    4.846,
+    15.8,
+    13.8,
+    13.781
+   ]
+  ]
+ },
+ {
+  "name": "studio_grand_piano",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    16,
+    16,
+    16
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    11,
+    0,
+    16,
+    16,
+    16
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    16,
+    16,
+    12
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    15,
+    16,
+    16
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    11,
+    0,
+    15,
+    16,
+    16
+   ],
+   [
+    1,
+    0,
+    2,
+    0,
+    11,
+    0,
+    6,
+    16,
+    6
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    7,
+    16,
+    7.4,
+    16
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    16,
+    2.05,
+    16
+   ],
+   [
+    0,
+    1,
+    2,
+    1,
+    0,
+    0,
+    16,
+    2.05,
+    12
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    7,
+    15,
+    7.4,
+    16
+   ],
+   [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    15,
+    13.4,
+    16
+   ],
+   [
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    6,
+    2.05,
+    6
+   ]
+  ]
+ },
+ {
+  "name": "studio_piano_bench",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    9,
+    0,
+    4,
+    16,
+    10,
+    12
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    4,
+    7,
+    10,
+    12
+   ]
+  ]
+ },
+ {
+  "name": "studio_music_stand",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    0,
+    4,
+    12,
+    16,
+    12
+   ],
+   [
+    0,
+    1,
+    0,
+    2,
+    0,
+    7,
+    14,
+    8,
+    8.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_music_stand_empty",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    0,
+    4,
+    12,
+    16,
+    12
+   ],
+   [
+    0,
+    1,
+    0,
+    2,
+    0,
+    7,
+    14,
+    8,
+    8.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_timpani",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    5.225,
+    15,
+    13.618,
+    10.775
+   ]
+  ]
+ },
+ {
+  "name": "studio_cello_case",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0.4,
+    8.8,
+    13,
+    16,
+    15.4
+   ],
+   [
+    0,
+    1,
+    0,
+    4,
+    0,
+    10,
+    12,
+    12,
+    15.2
+   ]
+  ]
+ },
+ {
+  "name": "studio_bass_drum",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.4,
+    0,
+    3.776,
+    15.6,
+    15.148,
+    12
+   ]
+  ]
+ },
+ {
+  "name": "studio_gobo",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.6,
+    0,
+    3,
+    16,
+    16,
+    13
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    15.4,
+    16,
+    13
+   ],
+   [
+    0,
+    1,
+    0,
+    0.6,
+    0,
+    5.6,
+    16,
+    14,
+    10.4
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0,
+    5.6,
+    15.4,
+    14,
+    10.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_tape_shelf_1",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    16,
+    16,
+    12
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    4,
+    16,
+    16,
+    12
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    4,
+    16,
+    14,
+    12
+   ]
+  ]
+ },
+ {
+  "name": "studio_tape_shelf_2",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    16,
+    16,
+    12
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    4,
+    16,
+    16,
+    12
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    4,
+    16,
+    14,
+    12
+   ]
+  ]
+ },
+ {
+  "name": "studio_tape_shelf_empty",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    16,
+    16,
+    12
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    4,
+    16,
+    16,
+    12
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    4,
+    16,
+    14,
+    12
+   ]
+  ]
+ },
+ {
+  "name": "studio_tape_machine",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2.8,
+    15,
+    16,
+    14.6
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    3.8,
+    15,
+    12,
+    14
+   ]
+  ]
+ },
+ {
+  "name": "studio_workbench",
+  "group": "wall0",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    16,
+    16,
+    15
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    16,
+    16,
+    15
+   ],
+   [
+    0,
+    1,
+    0,
+    3,
+    0,
+    8.6,
+    12,
+    2.6,
+    14.6
+   ],
+   [
+    1,
+    1,
+    0,
+    4.6,
+    0,
+    9.6,
+    13.8,
+    8,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "studio_pegboard",
+  "group": "wall",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    15.0,
+    16,
+    16,
+    16.0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    15.0,
+    16,
+    16,
+    16.0
+   ]
+  ]
+ },
+ {
+  "name": "studio_podium",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    16,
+    4.4,
+    16
+   ]
+  ]
+ },
+ {
+  "name": "studio_theatre_seat",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2.6,
+    16,
+    16,
+    14
+   ],
+   [
+    0,
+    1,
+    0,
+    1.2,
+    0,
+    11.6,
+    14.8,
+    5,
+    14.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_theatre_seat_up",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3.6,
+    16,
+    16,
+    14
+   ],
+   [
+    0,
+    1,
+    0,
+    1.2,
+    0,
+    11.6,
+    14.8,
+    5,
+    14.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_curtain",
+  "group": "hang",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6.0,
+    16,
+    16,
+    11.2
+   ]
+  ]
+ },
+ {
+  "name": "studio_curtain_hem",
+  "group": "hang",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    16,
+    16,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "studio_tv_camera",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2.4,
+    0,
+    6.68,
+    13.6,
+    16,
+    11.32
+   ],
+   [
+    0,
+    1,
+    0,
+    3,
+    0,
+    0.7,
+    12,
+    13.6,
+    15.8
+   ]
+  ]
+ },
+ {
+  "name": "studio_tv_camera_on",
+  "group": "floor",
+  "solid": true,
+  "light": 2,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    2.4,
+    0,
+    6.68,
+    13.6,
+    16,
+    11.32
+   ],
+   [
+    0,
+    1,
+    0,
+    3,
+    0,
+    0.7,
+    12,
+    13.6,
+    15.8
+   ]
+  ]
+ },
+ {
+  "name": "studio_studio_light",
+  "group": "floor",
+  "solid": false,
+  "light": 13,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    3,
+    13,
+    16,
+    13
+   ],
+   [
+    0,
+    1,
+    0,
+    2.6,
+    0,
+    1.6,
+    13.4,
+    15.6,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "studio_studio_light_off",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    3,
+    13,
+    16,
+    13
+   ],
+   [
+    0,
+    1,
+    0,
+    2.6,
+    0,
+    1.6,
+    13.4,
+    15.6,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "studio_ceiling_light",
+  "group": "ceiling",
+  "solid": false,
+  "light": 11,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    3,
+    2,
+    1.8,
+    13,
+    16,
+    12
+   ]
+  ]
+ },
+ {
+  "name": "studio_set_paper",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    16,
+    16,
+    15.6
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    8,
+    16,
+    16,
+    10
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    8,
+    16,
+    16,
+    10
+   ]
+  ]
+ },
+ {
+  "name": "studio_set_window",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    16,
+    16,
+    15.6
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    8,
+    16,
+    16,
+    10
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    8,
+    16,
+    16,
+    10
+   ]
+  ]
+ },
+ {
+  "name": "studio_floor_lamp",
+  "group": "floor",
+  "solid": false,
+  "light": 11,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    4,
+    0,
+    6.343,
+    12,
+    16,
+    9.657
+   ],
+   [
+    0,
+    1,
+    0,
+    3.4,
+    0,
+    6.095,
+    12.6,
+    12.018,
+    9.905
+   ]
+  ]
+ },
+ {
+  "name": "studio_armchair",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    0.4,
+    0,
+    2,
+    15.6,
+    16,
+    15.4
+   ],
+   [
+    0,
+    1,
+    0,
+    1.4,
+    0,
+    11,
+    14.6,
+    1.6,
+    15.4
+   ]
+  ]
+ },
+ {
+  "name": "studio_coffee_table",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    3,
+    16,
+    7.5,
+    13
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    15,
+    9.4,
+    13
+   ]
+  ]
+ },
+ {
+  "name": "studio_old_tv",
+  "group": "floor",
+  "solid": true,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1.8,
+    15,
+    16,
+    14
+   ],
+   [
+    0,
+    1,
+    0,
+    7.5,
+    0,
+    6.7,
+    8.5,
+    8,
+    7.7
+   ]
+  ]
+ },
+ {
+  "name": "studio_old_tv_on",
+  "group": "floor",
+  "solid": true,
+  "light": 7,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1.8,
+    15,
+    16,
+    14
+   ],
+   [
+    0,
+    1,
+    0,
+    7.5,
+    0,
+    6.7,
+    8.5,
+    8,
+    7.7
+   ]
+  ]
+ },
+ {
+  "name": "studio_rug",
+  "group": "floor",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    1,
+    0.0,
+    1,
+    16,
+    1.0,
+    16
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    0.0,
+    0,
+    16,
+    1.0,
+    16
+   ],
+   [
+    0,
+    0,
+    2,
+    1,
+    0.0,
+    0,
+    16,
+    1.0,
+    15
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0.0,
+    1,
+    15,
+    1.0,
+    16
+   ],
+   [
+    1,
+    0,
+    1,
+    0,
+    0.0,
+    0,
+    15,
+    1.0,
+    16
+   ],
+   [
+    1,
+    0,
+    2,
+    0,
+    0.0,
+    0,
+    15,
+    1.0,
+    15
+   ]
+  ]
+ },
+ {
+  "name": "studio_microphone_hanging",
+  "group": "ceiling",
+  "solid": false,
+  "light": 0,
+  "parts": [
+   [
+    0,
+    0,
+    0,
+    6.6,
+    0.4,
+    6.6,
+    9.4,
+    16,
+    9.4
+   ]
+  ]
+ }
+]

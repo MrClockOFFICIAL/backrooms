@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/breaker",
+  "t1": "backrooms:block/st/steel",
+  "particle": "backrooms:block/st/breaker"
+ },
+ "elements": [
+  {
+   "from": [
+    2.5,
+    1.0,
+    6.9
+   ],
+   "to": [
+    13.5,
+    15.0,
+    9.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      11.0,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      2.2,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      2.2,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      11.0,
+      2.2
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      11.0,
+      2.2
+     ]
+    }
+   }
+  }
+ ]
+}

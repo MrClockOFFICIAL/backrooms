@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/pt_tile_stained_slab"
+  },
+  "type=double": {
+   "model": "backrooms:block/pt_tile_stained"
+  },
+  "type=top": {
+   "model": "backrooms:block/pt_tile_stained_slab_top"
+  }
+ }
+}

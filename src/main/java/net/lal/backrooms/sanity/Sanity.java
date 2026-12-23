@@ -79,7 +79,7 @@ public final class Sanity {
     public static Place place(net.minecraft.world.level.Level level, Player p) {
         BlockPos at = p.blockPosition();
         if (level.dimension() == net.lal.backrooms.collective.Collective.KEY) return Place.COLLECTIVE;
-        if (level.dimension() == net.lal.backrooms.studio.Studio.KEY) return at.getX() > net.lal.backrooms.studio.Studio.STREET_X - 100 ? Place.RED_STREET : Place.STUDIO;       // slowly in the studios, fast on the Red Street
+        if (net.lal.backrooms.studio.Studio.in(level, at.getY())) return at.getX() > net.lal.backrooms.studio.Studio.STREET_X - 100 ? Place.RED_STREET : Place.STUDIO;       // slowly in the studios, fast on the Red Street
         if (waterDamageStage(level, at) > 0) return Place.WATER_DAMAGE;
         for (int dy = 0; dy <= 3; dy++) {
             BlockState s = level.getBlockState(at.below(dy));

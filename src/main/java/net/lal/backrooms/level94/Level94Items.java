@@ -68,6 +68,7 @@ public final class Level94Items {
                 server.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_FLUTE.value(), SoundSource.PLAYERS, 2.0f, 2.0f);
                 server.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.PLAYERS, 1.0f, 1.8f);
                 player.sendOverlayMessage(Component.literal(them.isEmpty() ? "A shrill blast, into the quiet." : "A shrill blast: " + them.size() + (them.size() == 1 ? " of them stops" : " of them stop") + " dead, stuck on a frame."));
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.lal.backrooms.momo.mind.Bonds.event(sp, "blew_whistle");
                 player.getCooldowns().addCooldown(player.getItemInHand(hand), 600);
             }
             return InteractionResult.SUCCESS;

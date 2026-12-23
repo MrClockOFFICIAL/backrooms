@@ -118,6 +118,7 @@ public final class PoolItems {
                     n++;
                 }
                 player.sendOverlayMessage(Component.literal(n > 0 ? "The blast echoes round the tile, on and on. Whatever was after you has lost you." : "The blast echoes round the tile, on and on."));
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.lal.backrooms.momo.mind.Bonds.event(sp, "blew_whistle");
                 player.getCooldowns().addCooldown(player.getItemInHand(hand), 600);
             }
             return InteractionResult.SUCCESS;

@@ -1,0 +1,24 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "net.lal.backrooms.mixin.phone",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "net.lal.backrooms.mixin.phone.PhoneMixinPlugin",
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "mixins": [
+    "MessagesNetworkMixin",
+    "MessageQuotaMixin",
+    "MessageRepositoryMixin",
+    "MannyOrderingMixin",
+    "FoodPlugOrderingMixin",
+    "DoorDashOrderingMixin",
+    "ShopOrderingMixin",
+    "CallEngineMixin"
+  ],
+  "client": [
+    "MessagesScreenMixin",
+    "CallClientMixin"
+  ]
+}

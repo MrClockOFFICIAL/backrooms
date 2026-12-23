@@ -43,6 +43,7 @@ public class PoolDimClientTest implements FabricClientGameTest {
         net.lal.backrooms.client.MomoJumpscare.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
+        net.lal.backrooms.pools.PoolConfig.get().layout = "v1";     // this test is about the old twelve areas
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
@@ -63,16 +64,17 @@ public class PoolDimClientTest implements FabricClientGameTest {
                 return null;
             });
             check(drain != null, "no deep drain in the old pools");
-            check(server.computeOnServer(s -> s.getLevel(BackroomsDims.LEVEL0).getBlockState(drain).is(PoolBlocks.DEEP_DRAIN)), "the deep drain isn't there");
+            check(server.computeOnServer(s -> s.getLevel(BackroomsDims.LEVEL0).getBlockState(drain.above()).is(PoolBlocks.DEEP_DOOR)
+                    && s.getLevel(BackroomsDims.LEVEL0).getBlockState(drain.above(2)).is(PoolBlocks.DEEP_DOOR)), "the deep doorway isn't there");
             tpLook(server, "backrooms:level0", Vec3.atBottomCenterOf(drain.above()).add(0, 0.2, -2.5), Vec3.atCenterOf(drain));
-            shot(ctx, sp, "pr_deep_drain");
-            server.runOnServer(s -> {                                             // stand on it, in the water: down you go
+            shot(ctx, sp, "pr_deep_door");
+            server.runOnServer(s -> {                                             // step into the glowing doorway: you are in the Deep Poolrooms
                 ServerPlayer p = player(s);
                 if (p.level().dimension() == Poolrooms.KEY) return;
                 p.teleportTo(s.getLevel(BackroomsDims.LEVEL0), drain.getX() + 0.5, drain.getY() + 1, drain.getZ() + 0.5, java.util.Set.of(), 0, 0, false);
             });
             ctx.waitTicks(60);
-            check(server.computeOnServer(s -> player(s).level().dimension() == Poolrooms.KEY), "the deep drain didn't lead to the poolrooms");
+            check(server.computeOnServer(s -> player(s).level().dimension() == Poolrooms.KEY), "the deep doorway didn't lead to the poolrooms");
             ctx.waitTicks(40);
             sp.getConnection().waitForChunksRender();
             shot(ctx, sp, "pr_arrival");

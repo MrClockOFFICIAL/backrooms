@@ -1,0 +1,101 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/clock",
+  "t1": "backrooms:block/st/black",
+  "particle": "backrooms:block/st/clock"
+ },
+ "elements": [
+  {
+   "from": [
+    3.0,
+    3.0,
+    7.55
+   ],
+   "to": [
+    13.0,
+    13.0,
+    7.65
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.4,
+    4.4,
+    7.65
+   ],
+   "to": [
+    11.6,
+    11.6,
+    8.45
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      7.2,
+      7.2
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      7.2,
+      7.2
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.8,
+      7.2
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.8,
+      7.2
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      7.2,
+      0.8
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      7.2,
+      0.8
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1038,8 +1038,16 @@ public final class PoolroomsGenerator {
                 if (d > bd || d == bd && bx >= 0 && Math.abs(x - c) + Math.abs(z - c) < Math.abs(bx - c) + Math.abs(bz - c)) { bd = d; bx = x; bz = z; }
             }
         if (bx >= 0) {
-            P.deepDrain = new BlockPos(P.x0 + bx, P.floorTop[bx][bz], P.z0 + bz);
-            level.setBlock(P.deepDrain, net.lal.backrooms.pools.PoolBlocks.DEEP_DRAIN.defaultBlockState(), flags);
+            // a doorway of soft light in a tiled frame, standing on the pool floor (two blocks high, one wide), facing along the pool
+            int fy = P.floorTop[bx][bz];
+            P.deepDrain = new BlockPos(P.x0 + bx, fy, P.z0 + bz);
+            for (int dx = -1; dx <= 1; dx += 2) {                                          // the two posts: down to the floor under them, up past the top of the door
+                int px = bx + dx, low = Math.max(fy - 8, Math.min(fy, P.floorTop[px][bz]));
+                for (int y = low; y <= fy + 3; y++) level.setBlock(new BlockPos(P.x0 + px, y, P.z0 + bz), BackroomsMod.POOL_TILE.defaultBlockState(), flags);
+            }
+            level.setBlock(P.deepDrain.above(3), BackroomsMod.POOL_TILE.defaultBlockState(), flags);
+            for (int y = 1; y <= 2; y++)
+                level.setBlock(P.deepDrain.above(y), net.lal.backrooms.pools.PoolBlocks.DEEP_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.NORTH), flags);
         }
         resendLight(level, P);
     }

@@ -23,6 +23,10 @@ public final class LevelSounds {
             STUDIO_KICK = register("ambient.backrooms.studio.kick"), STUDIO_HUM = register("ambient.backrooms.studio.hum"), STUDIO_TONE = register("ambient.backrooms.studio.tone"),
             STUDIO_CLICK = register("ambient.backrooms.studio.click"), STUDIO_SONG = register("ambient.backrooms.studio.song"),
             STUDIO_COUNT = register("ambient.backrooms.studio.count"), STUDIO_FEEDBACK = register("ambient.backrooms.studio.feedback"),
+            STUDIO_CARPET = register("ambient.backrooms.studio.carpet"), STUDIO_LONG = register("ambient.backrooms.studio.long"), STUDIO_ANTENNA = register("ambient.backrooms.studio.antenna"),
+            STUDIO_HISS = register("ambient.backrooms.studio.hiss"), STUDIO_BOOTH = register("ambient.backrooms.studio.booth"), STUDIO_GLASS = register("ambient.backrooms.studio.glass"),
+            STUDIO_PANELS = register("ambient.backrooms.studio.panels"), STUDIO_COLD = register("ambient.backrooms.studio.cold"), STUDIO_AIRCON = register("music.backrooms.studio.air_conditioning"), STUDIO_STEP = register("ambient.backrooms.studio.step"), STUDIO_STEP_LATE = register("ambient.backrooms.studio.step_late"),
+            STUDIO_STRING = register("ambient.backrooms.studio.string"), STUDIO_THUMP = register("ambient.backrooms.studio.thump"), STUDIO_SWITCH = register("block.backrooms.studio_switch"),
             WATER_DRIP = register("ambient.backrooms.water.drip"), WATER_GROAN = register("ambient.backrooms.water.groan"),
             WATER_TRICKLE = register("ambient.backrooms.water.trickle"), WATER_FALL = register("ambient.backrooms.water.fall"), WATER_INTERCOM = register("ambient.backrooms.water.intercom"),
             EXIT_WIND = register("ambient.backrooms.exit.wind"), CEILING_SHIFT = register("ambient.backrooms.level0.ceiling");

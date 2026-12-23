@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_lane_rope"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_lane_rope",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_lane_rope",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_lane_rope",
+   "y": 270
+  }
+ }
+}

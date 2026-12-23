@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
- * Builds the poolrooms dimension: endless, five levels deep, a 64-block cell of one level at a time,
+ * Builds the poolrooms dimension: endless, one main floor with partial floors over and under it (old ground: five levels), a 64-block cell of one level at a time,
  * around wherever anyone is. Three white levels at the top, two blue levels far below.
  *
  * <p>Everything is worked out per column, from the coordinates alone ({@link #column}): which area this
@@ -39,8 +39,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  */
 public final class PoolBuilder {
     public static final int CELL = 64, REGION = 128, LEVELS = 5;
+    /** The new main floor (the Deep Poolrooms' redesign): one level of its own, at the old top level's walking height so an old cell and a new one meet at the same height. */
+    public static final int MAIN = 5;
+    /** The partial floors under the new main floor: a second layer of columns, carved after it ({@link DeckFloors}). It has no unit of its own: it is part of the main floor's cell. */
+    public static final int LOWER = 6;
     /** Each level's walkway (feet) height: three white levels, then two blue ones. */
-    public static final int[] WALK = {160, 136, 112, 80, 52};
+    public static final int[] WALK = {160, 136, 112, 80, 52, 160, 139};
     /** The areas. */
     public static final int BRIGHT = 0, TUNNELS = 1, PILLARS = 2, TERRACES = 3, SHAFTS = 4, WATERPARK = 5, ATRIUM = 6, WINDOWS = 7,
             DEEP = 8, DROWNED = 9, GROTTO = 10, CATHEDRAL = 11;
@@ -57,6 +61,11 @@ public final class PoolBuilder {
     private int ci, cj, cl;
     /** What's been built, for tests. */
     public int unitsBuilt, stairs, ladders, waterfalls, drains, slides, fittings, exits, baskets;
+    /** The stains put down (for tests). */
+    public final List<BlockPos> stains = new ArrayList<>();
+    /** The main floor's plans, a region each, and which region of each square of regions has the manhole. */
+    final java.util.Map<Long, DeckFloors.Plan> plans = new java.util.HashMap<>();
+    final java.util.Map<Long, int[]> manholes = new java.util.HashMap<>();
     public final int[] areaUnits = new int[AREA_NAMES.length];
     public final List<BlockPos> stairSpots = new ArrayList<>(), ladderSpots = new ArrayList<>(), waterfallSpots = new ArrayList<>(), drainSpots = new ArrayList<>(),
             slideSpots = new ArrayList<>(), exitSpots = new ArrayList<>(), fittingSpots = new ArrayList<>(), basketSpots = new ArrayList<>();
@@ -71,15 +80,15 @@ public final class PoolBuilder {
     }
 
     public static boolean blue(int L) {
-        return L >= 3;
+        return L >= 3 && L < LEVELS;
     }
 
     public static int bandBottom(int L) {
-        return WALK[L] - (blue(L) ? 10 : 7);
+        return L >= MAIN ? WALK[MAIN] - 100 : WALK[L] - (blue(L) ? 10 : 7);
     }
 
     public static int bandTop(int L) {
-        return WALK[L] + (blue(L) ? 19 : 16);
+        return L == LOWER ? WALK[MAIN] - 2 : L == MAIN ? WALK[MAIN] + 45 : WALK[L] + (blue(L) ? 19 : 16);
     }
 
     /** Which level a height is in (the nearest). */
@@ -119,6 +128,179 @@ public final class PoolBuilder {
         return (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz;
     }
 
+    private final java.util.Map<Long, Integer> seals = new java.util.HashMap<>();
+
+    /** Which sides of this cell meet a cell that was built the old way (1 west, 2 east, 4 north, 8 south): the new floor shuts those sides with a wall and one doorway. */
+    int sealMask(int i, int j) {
+        return seals.computeIfAbsent(((long) i << 32) ^ (j & 0xFFFFFFFFL), k -> {
+            Poolrooms.Data d = Poolrooms.Data.get(level);
+            return (d.isOld(i - 1, j) ? 1 : 0) | (d.isOld(i + 1, j) ? 2 : 0) | (d.isOld(i, j - 1) ? 4 : 0) | (d.isOld(i, j + 1) ? 8 : 0);
+        });
+    }
+
+    // ------------------------------------------------------------------ which floor plan
+
+    /** The window a maze's room is looking through while its columns are worked out, or null. */
+    MazeRooms.Window window;
+    private final java.util.Map<Long, Integer> versions = new java.util.HashMap<>();
+    private final java.util.Map<Long, Boolean> opens = new java.util.HashMap<>();
+    private final java.util.Map<Long, MazeRooms> mazes = new java.util.HashMap<>();
+    private String versionsFor = "";
+
+    long seed() {
+        return seed;
+    }
+
+    private static long key(int i, int j) {
+        return ((long) i << 32) ^ (j & 0xFFFFFFFFL);
+    }
+
+    /** How a cell was built, or will be: 1 the old five levels, 2 the open main floor, 3 the maze (with its open regions). */
+    int version(int i, int j) {
+        String now = PoolConfig.get().layout;
+        if (!now.equals(versionsFor)) {
+            versions.clear();
+            versionsFor = now;
+        }
+        return versions.computeIfAbsent(key(i, j), k -> Poolrooms.Data.get(level).version(i, j));
+    }
+
+    void forgetVersion(int i, int j) {
+        versions.remove(key(i, j));
+    }
+
+    /** Whether a region is one big open space among the mazes. Written down for it and those round it as soon as one of them is planned, so a changed config never shuts a door. */
+    boolean open(int rx, int rz) {
+        return opens.computeIfAbsent(key(rx, rz), k -> {
+            String s = Poolrooms.Data.get(level).find("o|" + rx + "|" + rz + "|");
+            return s != null ? s.equals("1") : PoolMaze.open(seed, rx, rz, this::couldOpen);
+        });
+    }
+
+    private boolean couldOpen(int rx, int rz) {
+        if (rx == 0 && rz == 0) return false;                                              // where you come in
+        double u = PoolMaze.roll(seed, rx, rz, 0x0BE5L);
+        boolean could = switch (DeckLayout.zone(this, rx, rz)) {
+            case DeckLayout.LAP, DeckLayout.DRAINED, DeckLayout.LANE, DeckLayout.CHILDREN, DeckLayout.WAVE, DeckLayout.INFINITY -> true;      // (they are nothing without their size)
+            case DeckLayout.CHANNELS -> u < 0.35;
+            case DeckLayout.LIGHT, DeckLayout.NARROW, DeckLayout.CORRIDOR, DeckLayout.BATH, DeckLayout.MINT -> false;
+            default -> u < PoolConfig.get().maze.openHalls;
+        };
+        if (!could) return false;
+        for (int i = rx * 2 - 2; i < rx * 2 + 4; i++) for (int j = rz * 2 - 2; j < rz * 2 + 4; j++) if (version(i, j) < 3) return false;
+        return true;
+    }
+
+    /** Whether any of a region is maze. */
+    boolean mazeRegion(int rx, int rz) {
+        if (version(rx * 2, rz * 2) < 3 && version(rx * 2 + 1, rz * 2) < 3 && version(rx * 2, rz * 2 + 1) < 3 && version(rx * 2 + 1, rz * 2 + 1) < 3) return false;
+        return !open(rx, rz);
+    }
+
+    boolean inMaze(int x, int z) {
+        return version(cellOf(x), cellOf(z)) >= 3 && !open(Math.floorDiv(x, REGION), Math.floorDiv(z, REGION));
+    }
+
+    /** Whether a column is on a wall line of the maze: not a pillar or the like inside a room. */
+    private boolean mazeWall(int x, int z) {
+        return inMaze(x, z) && maze(Math.floorDiv(x, REGION), Math.floorDiv(z, REGION)).wallLine(x, z);
+    }
+
+    MazeRooms maze(int rx, int rz) {
+        MazeRooms m = mazes.get(key(rx, rz));
+        if (m == null) {
+            if (mazes.size() > 48) mazes.clear();
+            Poolrooms.Data d = Poolrooms.Data.get(level);
+            for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+                String k = "o|" + (rx + i) + "|" + (rz + j) + "|";
+                if (d.find(k) == null) d.write(k + (open(rx + i, rz + j) ? "1" : "0"));
+            }
+            mazes.put(key(rx, rz), m = MazeRooms.make(this, rx, rz));
+        }
+        return m;
+    }
+
+    /** The room of the maze a column is in, or null: a passage, or not the maze. */
+    PoolMaze.Space spaceAt(int x, int z) {
+        return inMaze(x, z) ? maze(Math.floorDiv(x, REGION), Math.floorDiv(z, REGION)).space(x, z) : null;
+    }
+
+    /** Which lower floor someone is on ({@link DeckFloors#under}), or 0: down in the diving bell's pool is still the main floor's. */
+    int under(int x, double y, int z) {
+        PoolMaze.Space s = y > WALK[MAIN] - 16 ? spaceAt(x, z) : null;
+        return s != null && s.kind == PoolMaze.Kind.DIVING_BELL ? 0 : DeckFloors.under(this, x, y, z);
+    }
+
+    /** Which loop a place in the maze has ({@link PoolSounds#SPACES}), or -1: its family's own, or not the maze. */
+    int ambience(int x, int y, int z) {
+        if (!inMaze(x, z)) return -1;
+        MazeRooms m = maze(Math.floorDiv(x, REGION), Math.floorDiv(z, REGION));
+        PoolMaze.Space s = m.space(x, z);
+        if (s == null) {
+            int k = m.maze.run[(x - m.x0) >> 2][(z - m.z0) >> 2];
+            PoolMaze.Way w = k > 0 ? m.maze.runs.get(k - 1).way() : null;
+            return PoolSounds.space(w == PoolMaze.Way.CULVERT || w == PoolMaze.Way.SWIM ? "culvert" : w == PoolMaze.Way.CATWALK ? "pumps" : "tight");
+        }
+        String n = switch (s.kind) {
+            case SHOWERS, SHOWER_HALL -> "showers";
+            case PUMPS -> "pumps";
+            case PUMP_HEART -> "pump_heart";
+            case CISTERN -> y < WALK[MAIN] - 1 ? "cistern" : "tight";
+            case MIRROR_POOL -> y < WALK[MAIN] - 1 ? "mirror" : "tight";
+            case TUBE_MAZE -> y < WALK[MAIN] - 1 ? "tubes" : "tight";
+            case OVERFLOW -> "overflow";
+            case STEAM -> "steam";
+            case QUIET_ROOM -> "quiet";
+            case DRAIN_CHAPEL -> "chapel";
+            case VIEWING_GALLERY, DIVING_BELL -> "gallery";
+            case TILE_STORE, LOST_PROPERTY, GUARD_OFFICE -> "dry";
+            case NURSERY -> "nursery";
+            case LOCKERS, CUBICLES, LOCKER_LABYRINTH, CLOCK_ROOM, ROPE_ROOM, ENDLESS_BENCH, CLOSET, VESTIBULE -> "hush";
+            case STAIRWELL, PLUNGE, FLOODED_STAIR, JUNCTION -> "tight";
+            default -> null;
+        };
+        return n == null ? -1 : PoolSounds.space(n);
+    }
+
+    /** The fog of a place in the maze: 2 dark (the areas below the main floor), 5 steam, or 0. */
+    int tint(int x, int y, int z) {
+        PoolMaze.Space s = spaceAt(x, z);
+        return s == null ? 0 : s.kind == PoolMaze.Kind.STEAM ? 5 : s.kind.below() && y < WALK[MAIN] - 4 ? 2 : 0;
+    }
+
+    /** What a place in the maze is called, if it has a name of its own. */
+    String placeName(int x, int z) {
+        PoolMaze.Space s = spaceAt(x, z);
+        if (s == null) return null;
+        return s.kind.unique() ? s.kind.title : switch (s.kind) {
+            case SHOWERS -> "the showers";
+            case LOCKERS -> "the locker rows";
+            case CUBICLES -> "the changing cubicles";
+            case STAIRWELL -> "a stairwell";
+            case PUMPS -> "a pump room";
+            case PLUNGE -> "a plunge closet";
+            case VESTIBULE -> "a vestibule";
+            case JUNCTION -> "a crossing";
+            default -> null;
+        };
+    }
+
+    /** For tests: what is in a region of the maze. */
+    public MazeThings thingsOf(int rx, int rz) {
+        return maze(rx, rz).things();
+    }
+
+    /** For tests: the plan of a region of the maze, or null if it is not one. */
+    public PoolMaze mazeOf(int rx, int rz) {
+        return mazeRegion(rx, rz) ? maze(rx, rz).maze : null;
+    }
+
+    /** Whether the second column is in a cell built with an older floor plan than the first's: never written into. */
+    private boolean older(int x, int z, int nx, int nz) {
+        int i = cellOf(nx), j = cellOf(nz);
+        return (i != cellOf(x) || j != cellOf(z)) && version(i, j) < version(cellOf(x), cellOf(z));
+    }
+
     // ------------------------------------------------------------------ which area
 
     private int rawArea(int L, int rx, int rz) {
@@ -132,6 +314,7 @@ public final class PoolBuilder {
 
     /** The area at a spot on a level (the level above an atrium is the atrium too: its upper half). */
     public int area(int L, int x, int z) {
+        if (L == MAIN) return DeckLayout.area(this, x, z);
         int rx = Math.floorDiv(x, REGION), rz = Math.floorDiv(z, REGION);
         if (L < 2 && rawArea(L + 1, rx, rz) == ATRIUM) return ATRIUM;
         return rawArea(L, rx, rz);
@@ -149,7 +332,29 @@ public final class PoolBuilder {
         public static final int SOLID = 0, OPEN = 1, SKIP = 2;
         public int kind = OPEN, floor, ceil, water = Integer.MIN_VALUE, fallLo, fallHi = Integer.MIN_VALUE;
         public BlockState fm, cm, wm;
+        /** A window set into a solid wall column (facing the open space beside it) from winLo to winHi blocks over that space's floor, or null. */
+        public BlockState win;
+        public int winLo, winHi;
         public boolean noFloor, noCeil;
+        /** A second floor hung in this column: its top block's y (or {@link #NO_MID}), how many blocks thick, and of what. */
+        public static final int NO_MID = Integer.MIN_VALUE;
+        public int mid = NO_MID, thick = 1;
+        public BlockState midm;
+        /** Below this height the walls are dark tile (a deep basin). */
+        public int dark = Integer.MIN_VALUE;
+        /** Part of a stairwell, a basin, a walkway's stair...: its drops are meant. */
+        public boolean built;
+        /** A stair block set on the floor (one half-step up toward a floor a block higher next to it), or null. */
+        public BlockState step;
+        /** An upside-down stair set just under the ceiling (a half-step where the ceiling drops by a block next to it), or null: it rounds a tube's vault. */
+        public BlockState bevel;
+        /** An unseen glow block this many blocks under the ceiling (0: none), so a skylight reaches the floor. */
+        public int glowDrop;
+        /** A shaped block (a round column's piece) that fills this solid column from the floor to the ceiling of the open space round it, or null. */
+        public BlockState post;
+        /** A thin slab standing in this open column from finLo up to the ceiling (a vault's rib), or null. */
+        public BlockState fin;
+        public int finLo;
         /** A tunnel's vaulted ceiling: how many columns out from the middle (-1: none), which radius, toward the middle, the springline. */
         public int vaultD = -1, vaultR, vaultBase;
         public Direction vaultFace;
@@ -187,6 +392,8 @@ public final class PoolBuilder {
     }
 
     public Col column(int L, int x, int z) {
+        if (L == MAIN) return DeckLayout.column(this, x, z);
+        if (L == LOWER) return DeckLayout.steps(this, DeckFloors.lower(this, x, z), x, z);
         int W = WALK[L];
         Col t = transition(L, x, z);
         if (t != null) return t;
@@ -554,11 +761,27 @@ public final class PoolBuilder {
         cj = j;
         cl = L;
         busy = true;
+        if (L == MAIN)                                                       // a world made before the dimension was made taller has no tile above y 192 in its old chunks
+            for (int sx = 0; sx < CELL; sx += 16)
+                for (int sz = 0; sz < CELL; sz += 16) {
+                    final int x0 = i * CELL + sx, z0 = j * CELL + sz;
+                    work.add(() -> solidify(x0, z0, bandBottom(MAIN), bandTop(MAIN)));
+                }
         for (int sx = 0; sx < CELL; sx += 16)
             for (int sz = 0; sz < CELL; sz += 16) {
                 final int x0 = i * CELL + sx, z0 = j * CELL + sz;
                 work.add(() -> carve(L, x0, z0, 16));
             }
+        if (L == MAIN) {                                                     // the floor under it, if this region has one, then the ways between them (fittings come in stage 6)
+            if (DeckFloors.planAt(this, i * CELL, j * CELL).lower != DeckFloors.NONE)
+                for (int sx = 0; sx < CELL; sx += 16)
+                    for (int sz = 0; sz < CELL; sz += 16) {
+                        final int x0 = i * CELL + sx, z0 = j * CELL + sz;
+                        work.add(() -> carve(LOWER, x0, z0, 16));
+                    }
+            work.add(() -> DeckFloors.things(this, i, j));
+            return;
+        }
         work.add(() -> features(i, j, L));
         work.add(() -> fittings(i, j, L));
     }
@@ -576,9 +799,29 @@ public final class PoolBuilder {
         return false;
     }
 
+    /**
+     * The 16 x 16 chunk column at (x0, z0), between y lo and hi: if it was made before the dimension grew (nothing but air above the old top at y 192, or below y 0), fills the
+     * missing part with tile, as the flat generator does in new chunks (dark tile below y 96, white above).
+     */
+    private void solidify(int x0, int z0, int lo, int hi) {
+        BlockState dark = BackroomsMod.DARK_POOL_TILE.defaultBlockState(), white = BackroomsMod.POOL_TILE.defaultBlockState();
+        int[][] spans = {{Math.max(lo, 192), hi}, {lo, Math.min(hi, -1)}};
+        for (int[] s : spans) {
+            if (s[0] > s[1]) continue;
+            if (!level.getBlockState(new BlockPos(x0 + 8, s[1], z0 + 8)).isAir()) continue;          // already tile: a chunk made after the change
+            for (int x = x0; x < x0 + 16; x++)
+                for (int z = z0; z < z0 + 16; z++)
+                    for (int y = s[0]; y <= s[1]; y++) set(x, y, z, y < 96 ? dark : white);
+        }
+    }
+
     public void build(int i, int j, int L) {
         start(i, j, L);
         run(Long.MAX_VALUE / 4);
+    }
+
+    void put(int x, int y, int z, BlockState s) {
+        set(x, y, z, s);
     }
 
     private void set(int x, int y, int z, BlockState s) {
@@ -616,11 +859,30 @@ public final class PoolBuilder {
             for (int z = z0; z < z0 + n; z++) {
                 Col c = column(L, x, z);
                 if (c.kind != Col.OPEN) {
-                    if (c.kind == Col.SOLID && c.wm != null) {                    // a wall: skinned where it faces something open
+                    if (c.kind == Col.SOLID && c.post != null) {
+                        int y0 = Integer.MAX_VALUE, y1 = Integer.MIN_VALUE;
                         for (Direction d : Direction.Plane.HORIZONTAL) {
                             Col nb = column(L, x + d.getStepX(), z + d.getStepZ());
+                            if (nb.kind == Col.OPEN) {
+                                y0 = Math.min(y0, nb.floor + 1);
+                                y1 = Math.max(y1, nb.ceil - 1);
+                            }
+                        }
+                        for (int y = Math.max(lo, y0); y <= Math.min(hi, y1); y++) set(x, y, z, c.post);
+                        continue;
+                    }
+                    if (c.kind == Col.SOLID && c.wm != null) {                    // a wall: skinned where it faces something open
+                        boolean mazeWall = L == MAIN && mazeWall(x, z);           // (between two places of the maze: a room's own material wins over a passage's)
+                        BlockState plain = PoolStyle.TILE.defaultBlockState();
+                        for (int pass = 0; pass < (mazeWall ? 3 : 1); pass++) for (Direction d : Direction.Plane.HORIZONTAL) {
+                            int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                            Col nb = column(L, nx, nz);
                             if (nb.kind != Col.OPEN) continue;
-                            for (int y = Math.max(lo, nb.floor + 1); y < Math.min(hi + 1, nb.ceil); y++) set(x, y, z, c.wm);
+                            int rank = !mazeWall || spaceAt(nx, nz) == null ? 0 : nb.wm == null || nb.wm == plain ? 1 : 2;      // (a passage's, a plain room's, a special room's)
+                            if (rank != pass) continue;
+                            BlockState skin = mazeWall && nb.wm != null && (rank == 2 || c.wm == plain) ? nb.wm : c.wm;
+                            for (int y = Math.max(lo, nb.floor + 1); y < Math.min(hi + 1, nb.ceil); y++)
+                                set(x, y, z, c.win != null && y >= nb.floor + c.winLo && y <= nb.floor + c.winHi ? c.win.setValue(PoolStyle.FACE, d) : skin);
                         }
                     }
                     continue;
@@ -629,8 +891,14 @@ public final class PoolBuilder {
                     BlockState s = y <= c.water ? water : y >= c.fallLo && y < c.fallHi ? falling : air;
                     set(x, y, z, s);
                 }
+                if (c.step != null) set(x, c.floor + 1, z, c.step);
+                if (c.bevel != null && c.ceil - 1 > c.floor + 3) set(x, c.ceil - 1, z, c.bevel);
+                if (c.glowDrop > 0 && c.ceil - c.glowDrop > c.floor + 1 && c.ceil - c.glowDrop > c.water) set(x, c.ceil - c.glowDrop, z, BackroomsMod.POOL_GLOW.defaultBlockState());
                 if (!c.noFloor && c.fm != null) set(x, c.floor, z, c.fm);
+                if (c.mid != Col.NO_MID) for (int k = 0; k < c.thick; k++) set(x, c.mid - k, z, c.midm);
                 if (!c.noCeil && c.cm != null) set(x, c.ceil, z, c.cm);
+                if (c.fin != null)
+                    for (int y = Math.max(c.floor + 1, c.finLo); y < c.ceil; y++) set(x, y, z, c.fin.setValue(BlockStateProperties.WATERLOGGED, y <= c.water));
                 if (c.vaultD >= 0)                                                 // the vault: tile above the curve, smooth pieces along it
                     for (int dy = 0; dy < 4; dy++) {
                         int k = VaultBlock.classify(c.vaultR, c.vaultD, dy);
@@ -647,8 +915,10 @@ public final class PoolBuilder {
                 for (Direction d : Direction.Plane.HORIZONTAL) {
                     Col nb = column(L, x + d.getStepX(), z + d.getStepZ());
                     if (nb.kind == Col.SKIP) continue;
+                    if (L == MAIN && nb.kind == Col.SOLID && mazeWall(x + d.getStepX(), z + d.getStepZ())) continue;      // (it skins itself)
+                    if (L >= MAIN && older(x, z, x + d.getStepX(), z + d.getStepZ())) continue;   // (never write into a cell made the old way)
                     for (int y = Math.max(c.floor, lo); y <= Math.min(c.ceil, hi); y++)
-                        if (!nb.open(y)) set(x + d.getStepX(), y, z + d.getStepZ(), y <= c.water ? c.fm : c.wm);
+                        if (!(nb.kind == Col.SOLID && nb.post != null) && !(nb.kind == Col.SOLID && nb.win != null && y > c.floor + nb.winLo - 1 && y <= c.floor + nb.winHi) && !nb.open(y) && !(nb.kind == Col.OPEN && (y == nb.floor || y == nb.ceil))) set(x + d.getStepX(), y, z + d.getStepZ(), y < c.dark ? BackroomsMod.DARK_POOL_TILE.defaultBlockState() : c.dark != Integer.MIN_VALUE ? c.wm : y <= c.water ? c.fm : c.wm);   // (never the neighbour's own floor and ceiling blocks)
                 }
             }
     }
@@ -744,6 +1014,15 @@ public final class PoolBuilder {
      * A spiral stair up round the stairwell's core: a turn every 16 steps, two wide, the steps' stair
      * blocks facing round the way you climb, solid underneath.
      */
+    void spiral(int sx, int sz, int lowW, int highW) {
+        spiral(sx, sz, lowW, highW, MAIN);
+    }
+
+    /** Which of a turn's 16 steps the column (lx, lz) of a stairwell's 7 x 7 is. */
+    static int spiralStep(int lx, int lz) {
+        return (int) Math.floor((Math.atan2(lz + 0.5 - 3.5, lx + 0.5 - 3.5) + Math.PI) / (2 * Math.PI) * 16);
+    }
+
     private void spiral(int sx, int sz, int lowW, int highW, int L) {
         int rise = highW - lowW;
         double cx = sx + 3.5, cz = sz + 3.5;

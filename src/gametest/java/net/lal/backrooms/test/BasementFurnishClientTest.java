@@ -24,10 +24,10 @@ public class BasementFurnishClientTest implements FabricClientGameTest {
             server.runCommand("execute as @p at @p run backrooms go basement");
             ctx.waitTicks(40);
             int[] n = server.computeOnServer(s -> {
-                ServerLevel L = s.getLevel(Layers.BASEMENT);
+                ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
                 int[] c = new int[4];
                 for (int x = 0; x < 200; x++) for (int z = 0; z < 200; z++) {
-                    var b = L.getBlockState(new BlockPos(x, Layers.FLOOR_Y + 1, z));
+                    var b = L.getBlockState(new BlockPos(x, net.lal.backrooms.Strata.BASEMENT_FLOOR + 1, z));
                     if (b.is(Blocks.ANVIL)) c[0]++;
                     else if (b.is(Blocks.GRINDSTONE)) c[1]++;
                     else if (b.is(Blocks.BARREL)) c[2]++;

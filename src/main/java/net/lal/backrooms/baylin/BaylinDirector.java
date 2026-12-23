@@ -30,7 +30,7 @@ public final class BaylinDirector {
 
     public static void level0(ServerLevel L) {
         if (L.getGameTime() % EVERY != 0) return;
-        for (ServerPlayer p : L.players()) if (!p.isSpectator()) step(L, p);
+        for (ServerPlayer p : L.players()) if (!p.isSpectator() && net.lal.backrooms.Strata.at(p.getY()) == net.lal.backrooms.Strata.LEVEL0) step(L, p);
     }
 
     /** One 10-second step of a player's Level 0 timer; true if he came. */

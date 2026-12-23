@@ -1,0 +1,79 @@
+{
+ "variants": {
+  "facing=north,pose=0": {
+   "model": "backrooms:block/momo_gift_chlorine"
+  },
+  "facing=east,pose=0": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 90
+  },
+  "facing=south,pose=0": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 180
+  },
+  "facing=west,pose=0": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 270
+  },
+  "facing=north,pose=1": {
+   "model": "backrooms:block/momo_gift_chlorine"
+  },
+  "facing=east,pose=1": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 90
+  },
+  "facing=south,pose=1": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 180
+  },
+  "facing=west,pose=1": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 270
+  },
+  "facing=north,pose=2": {
+   "model": "backrooms:block/momo_gift_chlorine"
+  },
+  "facing=east,pose=2": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 90
+  },
+  "facing=south,pose=2": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 180
+  },
+  "facing=west,pose=2": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 270
+  },
+  "facing=north,pose=3": {
+   "model": "backrooms:block/momo_gift_chlorine"
+  },
+  "facing=east,pose=3": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 90
+  },
+  "facing=south,pose=3": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 180
+  },
+  "facing=west,pose=3": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 270
+  },
+  "facing=north,pose=4": {
+   "model": "backrooms:block/momo_gift_chlorine"
+  },
+  "facing=east,pose=4": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 90
+  },
+  "facing=south,pose=4": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 180
+  },
+  "facing=west,pose=4": {
+   "model": "backrooms:block/momo_gift_chlorine",
+   "y": 270
+  }
+ }
+}

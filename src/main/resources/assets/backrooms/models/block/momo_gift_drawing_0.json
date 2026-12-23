@@ -1,0 +1,33 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "g": "backrooms:block/momo_drawing_0",
+  "particle": "backrooms:block/momo_drawing_0"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    1,
+    15.94
+   ],
+   "to": [
+    15,
+    15,
+    15.95
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g"
+    }
+   }
+  }
+ ]
+}

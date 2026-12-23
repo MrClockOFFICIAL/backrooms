@@ -24,6 +24,11 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
         super(ctx, new WallflowerModel(ctx.bakeLayer(WallflowerModel.LAYER)), 0.3f);
     }
 
+    /** For the motion test. */
+    public WallflowerModel model() {
+        return model;
+    }
+
     @Override
     public WallflowerRenderState createRenderState() {
         return new WallflowerRenderState();
@@ -33,6 +38,7 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
     public void extractRenderState(WallflowerEntity e, WallflowerRenderState s, float partialTick) {
         super.extractRenderState(e, s, partialTick);
         s.form = e.form();
+        s.seed = (e.getUUID().hashCode() & 0xFFFF) / 65536f;
         var b = e.block();
         s.hasBlock = !b.isAir() && e.level() instanceof ClientLevel;
         if (s.hasBlock) {
@@ -63,10 +69,10 @@ public class WallflowerRenderer extends MobRenderer<WallflowerEntity, Wallflower
             ps.translate(-0.5, 0.7, -0.5);
             out.submitMovingBlock(ps, s.block, s.outlineColor);
         } else {                                                             // unfolded on its back
-            float sway = Mth.sin(s.ageInTicks * 0.2f) * 4f;
-            float k = Math.min(1f, s.walkAnimationSpeed * 2f);
+            float sway = WallflowerModel.flapSway(s);
+            float k = WallflowerModel.ease(Math.min(1f, s.walkAnimationSpeed * 2f));
             ps.translate(0, 1.125, 0);                                           // the hips, where the model's body turns
-            ps.rotateDegrees(Axis.XP, -(0.32f + 0.12f * k) * Mth.RAD_TO_DEG);    // the stoop, as the model leans (top forward is -z here)
+            ps.rotateDegrees(Axis.XP, -WallflowerModel.stoop(s, k) * Mth.RAD_TO_DEG);    // the stoop, as the model leans (top forward is -z here)
             ps.translate(0, 0.375, 0);                                           // up the spine to the chest
             ps.rotateDegrees(Axis.XP, -0.28f * Mth.RAD_TO_DEG);                  // the chest leans on further
             slab(ps, out, s, -0.45f, -0.3f, 0.3f, 0f, 0.9f);                    // the back panel, flat against the back and leaning with it

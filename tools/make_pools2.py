@@ -211,6 +211,23 @@ def panel(d, s):
 
 pump = drawn("pump", panel)
 towel = {k: c("towel_" + k, col, 14) for k, col in (("red", (210, 70, 60)), ("blue", (70, 130, 210)), ("yellow", (236, 200, 80)))}
+
+
+def doorway(f, rng, p):
+    """The deep doorway: a soft pale-mint glow, brighter toward the middle and the floor, with faint slow streaks like light on water."""
+    y, x = np.mgrid[0:p, 0:p] / (p - 1)
+    core = np.exp(-((x - 0.5) / 0.42) ** 2)
+    streak = 0.5 + 0.5 * np.sin(x * 23 + np.sin(y * 7) * 2.2) * np.exp(-((x - 0.5) / 0.6) ** 2)
+    v = 0.74 + 0.2 * core + 0.06 * streak + 0.06 * y
+    a = np.zeros((p, p, 4))
+    a[..., 0] = 205 * v + 30
+    a[..., 1] = 238 * v + 12
+    a[..., 2] = 226 * v + 14
+    a[..., 3] = 255
+    return a
+
+
+doorway_cell = S.cell("deepdoor", doorway)
 S.save()
 
 
@@ -250,6 +267,7 @@ plain("pr_rock_fountain", "Rock Fountain", [box((1, 0, 2), (15, 7, 14), stone), 
 plain("pr_jet", "Hot Tub Jet", [box((0, 0, 0), (16, 16, 16), {"up": grate, "down": tile, "north": tile, "south": tile, "east": tile, "west": tile})])
 plain("pr_drain", "Pool Drain", [box((0, 0, 0), (16, 16, 16), {"up": grate, "down": tile, "north": tile, "south": tile, "east": tile, "west": tile})])
 plain("pr_deep_drain", "Deep Drain", [box((0, 0, 0), (16, 16, 16), {"up": deep, "down": black, "north": black, "south": black, "east": black, "west": black})])
+facing("pr_deep_door", "Deep Doorway", [box((0, 0, 6), (16, 16, 10), doorway_cell, shade=False, light=14)])
 plain("pr_manhole", "Manhole", [box((0, 0, 0), (16, 16, 16), {"up": grate, "down": black, "north": grey, "south": grey, "east": grey, "west": grey})])
 plain("pr_slide_mouth", "Slide Entrance", [box((0, 0, 0), (16, 2, 16), yellow), box((0, 2, 0), (2, 10, 16), yellow), box((14, 2, 0), (16, 10, 16), yellow),
                                            box((2, 2, 2), (14, 2.2, 14), water)])

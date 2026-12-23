@@ -58,9 +58,15 @@ public class MotionRoboMenClientTest implements FabricClientGameTest {
             System.out.println("[robomen] warning raised: " + warned);
             if (!warned) throw new AssertionError("a Robo-Man should raise its hand and warn");
             ctx.takeScreenshot(TestScreenshotOptions.of("robomen_warning").withSize(1600, 900).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
-            ctx.waitTicks(55);
-            float hp = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).getHealth());
-            System.out.println("[robomen] player health after the warning: " + hp);
+            // the rest of the warning (50 ticks in all), then up to a second before it decides, the walk over and the swing
+            float hp = 20f;
+            int hitAfter = 0;
+            for (; hitAfter < 120 && hp >= 20f; hitAfter++) {
+                ctx.waitTick();
+                hp = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).getHealth());
+            }
+            System.out.println("[robomen] player health after the warning: " + hp + ", " + (30 + hitAfter) + " ticks after walking up");
+            if (30 + hitAfter < 50) throw new AssertionError("it hit before the warning was over");
             if (hp >= 20f) throw new AssertionError("a Robo-Man should hit someone who stays after the warning");
             // night: the gate opens, the guards stand down
             server.runCommand("gamemode creative @p");

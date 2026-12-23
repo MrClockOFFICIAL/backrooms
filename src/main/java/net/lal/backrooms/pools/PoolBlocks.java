@@ -70,6 +70,27 @@ public final class PoolBlocks {
         }
     }
 
+    /**
+     * The deep doorway: a thin pane of soft light standing in a tiled frame at the bottom of the deepest old pool. Walk into it and you are in the Deep Poolrooms
+     * (no teleport block to click, no drain to find). Walking through is all it takes; it has no collision.
+     */
+    public static class DeepDoor extends DecorBlock.Ghost {
+        public DeepDoor(BlockBehaviour.Properties p) {
+            super(p, 0, 0, 6, 16, 16, 10);
+        }
+
+        @Override
+        protected void entityInside(BlockState state, Level level, BlockPos pos, Entity e, InsideBlockEffectApplier a, boolean b) {
+            if (level instanceof ServerLevel server && e instanceof ServerPlayer p && !p.isSpectator()) Poolrooms.enterFromDrain(server, p, pos);
+        }
+
+        @Override
+        public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource r) {
+            if (r.nextInt(4) == 0)
+                level.addParticle(ParticleTypes.END_ROD, pos.getX() + r.nextDouble(), pos.getY() + r.nextDouble(), pos.getZ() + r.nextDouble(), 0, 0.01, 0);
+        }
+    }
+
     /** The mouth of a water slide: sit in it and away you go, down to the level below. */
     public static class SlideMouth extends Block {
         private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
@@ -107,6 +128,21 @@ public final class PoolBlocks {
         }
     }
 
+    /** What a lost-property basket, a bag or a backpack holds. */
+    static List<net.minecraft.world.item.ItemStack> lost(RandomSource r) {
+        List<net.minecraft.world.item.ItemStack> got = new java.util.ArrayList<>();
+        if (r.nextInt(10) < 4) got.add(new net.minecraft.world.item.ItemStack(PoolItems.GOGGLES));
+        if (r.nextInt(10) < 3) got.add(new net.minecraft.world.item.ItemStack(PoolItems.RING));
+        if (r.nextInt(10) < 3) got.add(new net.minecraft.world.item.ItemStack(PoolItems.NOODLE));
+        if (r.nextInt(10) < 3) got.add(new net.minecraft.world.item.ItemStack(PoolItems.WHISTLE));
+        if (r.nextInt(10) < 6) got.add(new net.minecraft.world.item.ItemStack(PoolItems.CHLORINE_TABLETS, 1 + r.nextInt(3)));
+        if (r.nextInt(10) < 4) got.add(new net.minecraft.world.item.ItemStack(net.lal.backrooms.sanity.SanityItems.ALMOND_WATER));
+        if (got.isEmpty()) got.add(new net.minecraft.world.item.ItemStack(PoolItems.CHLORINE_TABLETS));
+        net.lal.backrooms.cassette.Cassettes.maybe(r, got);
+        net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.POOLS, r, got);
+        return got;
+    }
+
     /** A lost-property basket: rummage through it once; swim things, mostly. */
     public static class LostProperty extends Block {
         public static final net.minecraft.world.level.block.state.properties.BooleanProperty OPENED =
@@ -137,16 +173,7 @@ public final class PoolBlocks {
             }
             L.setBlock(pos, state.setValue(OPENED, true), Block.UPDATE_CLIENTS);
             RandomSource r = L.getRandom();
-            List<net.minecraft.world.item.ItemStack> got = new java.util.ArrayList<>();
-            if (r.nextInt(10) < 4) got.add(new net.minecraft.world.item.ItemStack(PoolItems.GOGGLES));
-            if (r.nextInt(10) < 3) got.add(new net.minecraft.world.item.ItemStack(PoolItems.RING));
-            if (r.nextInt(10) < 3) got.add(new net.minecraft.world.item.ItemStack(PoolItems.NOODLE));
-            if (r.nextInt(10) < 3) got.add(new net.minecraft.world.item.ItemStack(PoolItems.WHISTLE));
-            if (r.nextInt(10) < 6) got.add(new net.minecraft.world.item.ItemStack(PoolItems.CHLORINE_TABLETS, 1 + r.nextInt(3)));
-            if (r.nextInt(10) < 4) got.add(new net.minecraft.world.item.ItemStack(net.lal.backrooms.sanity.SanityItems.ALMOND_WATER));
-            if (got.isEmpty()) got.add(new net.minecraft.world.item.ItemStack(PoolItems.CHLORINE_TABLETS));
-            net.lal.backrooms.cassette.Cassettes.maybe(r, got);
-            net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.POOLS, r, got);
+            List<net.minecraft.world.item.ItemStack> got = lost(r);
             for (var st : got) if (!player.getInventory().add(st)) player.spawnAtLocation(L, st);
             L.playSound(null, pos, net.lal.backrooms.Snd.WOOL_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
             player.sendOverlayMessage(Component.literal("You rummage through damp towels. Someone left things behind."));
@@ -272,6 +299,8 @@ public final class PoolBlocks {
     // the ways about
     public static final Block DRAIN = register("pr_drain", p -> new Drain(p, false), indestructible(MapColor.METAL, BlockSoundSets.METAL));
     public static final Block DEEP_DRAIN = register("pr_deep_drain", p -> new Drain(p, true), indestructible(MapColor.COLOR_BLACK, BlockSoundSets.METAL));
+    public static final Block DEEP_DOOR = register("pr_deep_door", DeepDoor::new,
+            indestructible(MapColor.SNOW, BlockSoundSets.STONE).noOcclusion().noCollision().lightLevel(s -> 14).emissiveRendering(s -> true));
     public static final Block MANHOLE = register("pr_manhole", Manhole::new, indestructible(MapColor.METAL, BlockSoundSets.METAL));
     /** A piece of a tunnel's smooth vaulted ceiling (see VaultBlock). */
     public static final Block VAULT = register("pr_vault", VaultBlock::new, indestructible(MapColor.SNOW, BlockSoundSets.STONE).noOcclusion());
@@ -311,7 +340,7 @@ public final class PoolBlocks {
 
     public static final List<Block> FITTINGS = List.of(RAIL, LIFEBUOY, DEPTH_LOW, DEPTH_HIGH, SHOWER, DRINKING_FOUNTAIN, HAND_DRYER, FIRST_AID, SPEAKER, CLOCK, SKIMMER, TOWELS, PUMP_PANEL);
     public static final List<Block> ALL = List.of(TILE_CREAM, TILE_MINT, CHECKER, TILE_GLOW, BLUE_GLOW, TILE_BLUE, GROTTO, BALCONY, SLIDES.get(0), SLIDES.get(1), SLIDES.get(2),
-            SLIDES.get(3), DRAIN, DEEP_DRAIN, MANHOLE, SLIDE_MOUTH, LADDER, JET, MUSHROOM, ROCK_FOUNTAIN, BALL_RED, BALL_BLUE, DECK_CHAIR, LIFEGUARD_CHAIR, LOST_PROPERTY, RAIL, LIFEBUOY,
+            SLIDES.get(3), DRAIN, DEEP_DRAIN, DEEP_DOOR, MANHOLE, SLIDE_MOUTH, LADDER, JET, MUSHROOM, ROCK_FOUNTAIN, BALL_RED, BALL_BLUE, DECK_CHAIR, LIFEGUARD_CHAIR, LOST_PROPERTY, RAIL, LIFEBUOY,
             DEPTH_LOW, DEPTH_HIGH, SHOWER, DRINKING_FOUNTAIN, HAND_DRYER, FIRST_AID, SPEAKER, CLOCK, SKIMMER, TOWELS, PUMP_PANEL);
 
     public static void init() {}

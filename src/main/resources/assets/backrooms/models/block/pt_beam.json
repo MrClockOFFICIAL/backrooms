@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "all": "backrooms:block/pt_beam",
+  "particle": "backrooms:block/pt_beam"
+ },
+ "elements": [
+  {
+   "from": [
+    0.5,
+    0,
+    0.5
+   ],
+   "to": [
+    15.5,
+    16,
+    15.5
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#all",
+     "light_emission": 6
+    },
+    "south": {
+     "texture": "#all",
+     "light_emission": 6
+    },
+    "east": {
+     "texture": "#all",
+     "light_emission": 6
+    },
+    "west": {
+     "texture": "#all",
+     "light_emission": 6
+    }
+   }
+  }
+ ]
+}

@@ -27,7 +27,8 @@ public class ObservationBehavior implements MomoBehavior {
         momo.getLookControl().setLookAt(target, 6, 6);   // turns her head slowly toward you
         if (momo.distanceTo(target) < MomoConfig.get().vanishWhenApproachedWithin) {
             // walked up to: what now is the deception engine's to decide (not always to vanish, as players come to expect)
-            boolean mayHunt = net.lal.backrooms.momo.encounter.EncounterProgression.huntWhenApproached(momo.record(), momo.getRandom());
+            boolean mayHunt = net.lal.backrooms.momo.mind.Bonds.tempered(EncounterProgression.huntWhenApproached(momo.record(), momo.getRandom()),
+                    EncounterProgression.mayHunt(momo.record()), target, momo.getRandom());
             momo.personality().nudge(momo.getRandom(), net.lal.backrooms.momo.mind.Personality.Disposition.CURIOUS, net.lal.backrooms.momo.mind.Personality.Disposition.PATIENT);
             var t = net.lal.backrooms.momo.mind.Deception.decide(net.lal.backrooms.momo.mind.Deception.Moment.APPROACHED, momo, target, mayHunt);
             switch (t) {

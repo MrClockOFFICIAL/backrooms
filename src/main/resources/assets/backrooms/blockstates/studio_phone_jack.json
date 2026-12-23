@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/studio_phone_jack"
+  },
+  "facing=east": {
+   "model": "backrooms:block/studio_phone_jack",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/studio_phone_jack",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/studio_phone_jack",
+   "y": 270
+  }
+ }
+}

@@ -42,6 +42,9 @@
   "facing=north,paper=13": {
    "model": "backrooms:block/outlet_hole_13"
   },
+  "facing=north,paper=14": {
+   "model": "backrooms:block/outlet_hole_14"
+  },
   "facing=east,paper=0": {
    "model": "backrooms:block/outlet_hole",
    "y": 90
@@ -96,6 +99,10 @@
   },
   "facing=east,paper=13": {
    "model": "backrooms:block/outlet_hole_13",
+   "y": 90
+  },
+  "facing=east,paper=14": {
+   "model": "backrooms:block/outlet_hole_14",
    "y": 90
   },
   "facing=south,paper=0": {
@@ -154,6 +161,10 @@
    "model": "backrooms:block/outlet_hole_13",
    "y": 180
   },
+  "facing=south,paper=14": {
+   "model": "backrooms:block/outlet_hole_14",
+   "y": 180
+  },
   "facing=west,paper=0": {
    "model": "backrooms:block/outlet_hole",
    "y": 270
@@ -208,6 +219,10 @@
   },
   "facing=west,paper=13": {
    "model": "backrooms:block/outlet_hole_13",
+   "y": 270
+  },
+  "facing=west,paper=14": {
+   "model": "backrooms:block/outlet_hole_14",
    "y": 270
   }
  }

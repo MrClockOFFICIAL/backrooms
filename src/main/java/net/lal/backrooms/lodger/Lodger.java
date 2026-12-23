@@ -23,7 +23,7 @@ public final class Lodger {
         long now = L.getGameTime();
         if (now % 40 != 0) return;
         for (ServerPlayer p : L.players()) {
-            if (p.isSpectator() || p.isCreative()) continue;
+            if (p.isSpectator() || p.isCreative() || net.lal.backrooms.Strata.at(p.getY()) != net.lal.backrooms.Strata.LEVEL0) continue;      // in Level 0's ceilings, not the layers under it
             Long next = NEXT.get(p.getUUID());
             if (next == null) { NEXT.put(p.getUUID(), now + minutes(p, cfg.firstMinMinutes, cfg.firstMaxMinutes)); continue; }
             if (now < next) continue;

@@ -14,6 +14,8 @@ public class BackroomsClient implements ClientModInitializer {
         ToleranceHud.register();
         net.lal.backrooms.vitals.client.VitalsHud.init();
         net.lal.backrooms.level94.client.Level94Client.init();
+        net.lal.backrooms.studio.client.StudioClient.init();
+        net.lal.backrooms.stilllife.client.StillLifeClient.init();
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(net.lal.backrooms.collective.client.WallflowerModel.LAYER, net.lal.backrooms.collective.client.WallflowerModel::createLayer);
         net.lal.backrooms.client.Renderers.entity(net.lal.backrooms.collective.CollectiveEntities.WALLFLOWER, net.lal.backrooms.collective.client.WallflowerRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(net.lal.backrooms.lodger.client.LodgerModel.LAYER, net.lal.backrooms.lodger.client.LodgerModel::createLayer);
@@ -34,6 +36,8 @@ public class BackroomsClient implements ClientModInitializer {
         net.lal.backrooms.cassette.client.TapeClient.init();
         net.lal.backrooms.momo.mind.client.PerceptionClient.init();
         net.lal.backrooms.momo.mind.client.MomoDebugHud.init();
+        net.lal.backrooms.momo.gift.client.GiftScreens.init();
+        if (net.lal.backrooms.momo.phone.PhoneSupport.installed()) net.lal.backrooms.momo.phone.client.PhoneFxClient.init();
         net.lal.backrooms.rdd.client.RadioClient.init();
         StormClient.init();
         ClientTickEvents.END_CLIENT_TICK.register(StormClient::tick);

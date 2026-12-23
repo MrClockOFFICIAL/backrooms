@@ -70,7 +70,7 @@ public class SupplyBoxBlock extends HorizontalDirectionalBlock {
         server.playSound(null, pos, SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.BLOCKS, 0.8f, 0.8f);
         server.playSound(null, pos, net.lal.backrooms.Snd.WOOL_BREAK, SoundSource.BLOCKS, 0.6f, 1.3f);
         Vec3 out = Vec3.atCenterOf(pos).add(0, 0.5, 0);
-        List<ItemStack> loot = roll(server.getRandom(), net.lal.backrooms.layers.Layers.BASEMENT.equals(server.dimension()));
+        List<ItemStack> loot = roll(server.getRandom(), net.lal.backrooms.Strata.of(server, pos.getY()) == net.lal.backrooms.Strata.BASEMENT);
         for (ItemStack stack : loot) {
             ItemEntity e = new ItemEntity(server, out.x, out.y, out.z, stack);
             e.setDefaultPickUpDelay();

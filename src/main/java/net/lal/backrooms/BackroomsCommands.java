@@ -114,6 +114,13 @@ public final class BackroomsCommands {
             return 1;
         }));
         root.then(Commands.literal("where").executes(BackroomsCommands::where));
+        root.then(Commands.literal("tapes").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))   // your own music
+                .then(Commands.literal("list").executes(c -> tapes(c.getSource(), net.lal.backrooms.studio.StudioTapes.found(), false)))
+                .then(Commands.literal("reload").executes(c -> {
+                    var from = c.getSource();
+                    net.lal.backrooms.studio.StudioTapes.reload().thenAcceptAsync(f -> tapes(from, f, true), from.getServer());
+                    return 1;
+                })));
         root.then(Commands.literal("papers").executes(c -> {                         // the papers you've read, and the stories
             var who = c.getSource().getPlayerOrException();
             c.getSource().sendSuccess(() -> net.lal.backrooms.rdd.Papers.summary(who), false);
@@ -198,6 +205,21 @@ public final class BackroomsCommands {
             c.getSource().sendSuccess(() -> Component.literal("A dust storm is coming. (Again to stop it.)"), true);
             return 1;
         }));
+        root.then(Commands.literal("studio_song").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
+            ServerLevel st = net.lal.backrooms.studio.Studio.level(c.getSource().getServer());
+            if (st == null || net.lal.backrooms.studio.StudioSong.here(st).isEmpty()) {
+                c.getSource().sendFailure(Component.literal("Nobody's in the Studio to play it to."));
+                return 0;
+            }
+            if (net.lal.backrooms.studio.StudioSong.playing()) {
+                net.lal.backrooms.studio.StudioSong.stop(st);
+                c.getSource().sendSuccess(() -> Component.literal("The song stops."), true);
+                return 1;
+            }
+            net.lal.backrooms.studio.StudioSong.start(st);
+            c.getSource().sendSuccess(() -> Component.literal("Do You Like Air Conditioning, on every speaker in the Studio. (Again to stop it. Nothing hunts you in Creative or on Peaceful.)"), true);
+            return 1;
+        }));
         root.then(Commands.literal("loosen").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(BackroomsCommands::loosen));
         root.then(Commands.literal("generators").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> give(c, "every generator",
                 stack(BackroomsMod.BACKROOMS_GENERATOR), stack(BackroomsMod.FULL_BACKROOMS_GENERATOR), stack(BackroomsMod.POOLROOMS_GENERATOR),
@@ -217,6 +239,52 @@ public final class BackroomsCommands {
                     int n = BackroomsReset.start(c.getSource().getServer());
                     c.getSource().sendSuccess(() -> Component.literal("Resetting the backrooms" + (n > 0 ? " (" + n + (n == 1 ? " player" : " players") + " sent out)" : "")
                             + ". They're closed until it's done.").withStyle(ChatFormatting.GOLD), true);
+                    return 1;
+                })));
+        root.then(Commands.literal("audio").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+                .then(Commands.literal("test").then(Commands.argument("place", StringArgument.word())
+                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String k : AudioTest.PLACES.keySet()) b.suggest(k); return b.buildFuture(); }).toBrigadier())
+                        .executes(c -> {
+                            String place = StringArgument.getString(c, "place");
+                            if (!AudioTest.PLACES.containsKey(place)) {
+                                c.getSource().sendFailure(Component.literal("No such place: " + place + ". Try " + String.join(", ", AudioTest.PLACES.keySet()) + "."));
+                                return 0;
+                            }
+                            int n = AudioTest.start(c.getSource().getPlayerOrException(), place);
+                            if (n == 0) {
+                                c.getSource().sendFailure(Component.literal(place + " has no sounds registered."));
+                                return 0;
+                            }
+                            c.getSource().sendSuccess(() -> Component.literal("Playing " + n + " sounds of " + place + ", each cut after 8 seconds. /backrooms audio stop to end it.").withStyle(ChatFormatting.GOLD), false);
+                            return n;
+                        })))
+                .then(Commands.literal("stop").executes(c -> {
+                    boolean was = AudioTest.stop(c.getSource().getPlayerOrException());
+                    c.getSource().sendSuccess(() -> Component.literal(was ? "Audio test stopped." : "No audio test is running."), false);
+                    return was ? 1 : 0;
+                })));
+        root.then(Commands.literal("level0").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+                .then(Commands.literal("reset")
+                        .executes(c -> {
+                            c.getSource().sendSuccess(() -> Component.literal("This wipes only Level 0: everything built in it and left there. Other levels are untouched. Anyone inside is sent out. To go ahead: /backrooms level0 reset confirm").withStyle(ChatFormatting.RED), false);
+                            return 0;
+                        })
+                        .then(Commands.literal("confirm").executes(c -> {
+                            if (BackroomsReset.busy) {
+                                c.getSource().sendFailure(Component.literal("A reset's already under way."));
+                                return 0;
+                            }
+                            int n = BackroomsReset.startLevel0(c.getSource().getServer());
+                            if (n < 0) {
+                                c.getSource().sendFailure(Component.literal("This world has no Level 0."));
+                                return 0;
+                            }
+                            c.getSource().sendSuccess(() -> Component.literal("Making Level 0 over" + (n > 0 ? " (" + n + (n == 1 ? " player" : " players") + " sent out)" : "") + ". The backrooms are closed until it's done.").withStyle(ChatFormatting.GOLD), true);
+                            return 1;
+                        })))
+                .then(Commands.literal("defaults").executes(c -> {
+                    net.lal.backrooms.level0.L0Config.resetToDefaults();
+                    c.getSource().sendSuccess(() -> Component.literal("Level 0's weights are back to the defaults (config/backrooms_level0.json). Areas already built stay as they are; /backrooms level0 reset confirm rebuilds them.").withStyle(ChatFormatting.GOLD), true);
                     return 1;
                 })));
         d.register(root);
@@ -254,7 +322,7 @@ public final class BackroomsCommands {
             case "levels" -> List.of(
                     "Level 0 (its own dimension, with the poolrooms): endless yellow rooms in ten themes. It's built ahead of you as you walk. Look out for stockrooms (supplies), pitfalls, staircases to other floors, and the rare basement.",
                     "The Poolrooms: under a hole in Level 0's floor, down a spiral stair. White tile, water, and a dark level below. The Bacteria live here.",
-                    "The deep poolrooms (their own dimension): down the deep drain at the bottom of the deepest pool there (or /backrooms go deep_pools). Endless, five levels deep: twelve kinds of area, from bright pool halls and arched tunnels to a dark waterpark, a giant atrium and the blue cathedral. Stairs, ladders, waterfalls, slides and drains between the levels; a manhole up a ladder is the way out.",
+                    "The deep poolrooms (their own dimension): through the glowing doorway at the bottom of the deepest pool there (or /backrooms go deep_pools). Endless: one great floor of pool halls, tunnels, vaults, terraces and corridors, with walkways above some of it and other floors below, darker the deeper you go. Stairs, ladders, slides and waterfalls you can swim join them. Somewhere, a ladder up to a manhole is the way out.",
                     "The Parking Lot (Level 1, its own dimension): down a concrete stairwell found now and then in Level 0, through the steel door at the bottom (or /backrooms go parking_lot). An endless parking garage, four floors deep: pillars, buzzing tubes, puddles, dead cars. Hot, and hotter in the heat spikes; the puddles steam into fog; the power goes out now and then. You get thirsty there. Stairwell doors lead back up.",
                     "The Fisher Mill (its own dimension): through a crawl hole low in a Level 0 wall. Ten floors of old machinery, two basements (muddy, and flooded), and Momo's den.",
                     "Motion (its own dimension): through an odd mint-green door, found now and then on a wall in Level 0 (or /backrooms go motion). Endless round, mown hills with little houses on top and roads winding between them, all hand-made like a toy; a fountain of Almond Water, milk vans of Almond Milk, water towers, and a castle on a cone of mirror. Safe by day, when the siren poles and water towers play their happy tune. At night the music stops, and the Animations come out.",
@@ -340,7 +408,7 @@ public final class BackroomsCommands {
             case DEN -> "Momo's den";
             case POTHOLES -> "the Potholes";
             case WATER_DAMAGE -> "Level 0.11, Water Damage";
-            default -> BackroomsDims.isBackrooms(lv) ? "somewhere in " + BackroomsDims.name(lv.dimension()) + " (between places)" : BackroomsDims.name(lv.dimension());
+            default -> lv.dimension() == net.lal.backrooms.pools.Poolrooms.KEY ? "the Deep Poolrooms: " + net.lal.backrooms.pools.Poolrooms.areaOf(lv, p) : BackroomsDims.isBackrooms(lv) ? "somewhere in " + BackroomsDims.name(lv.dimension()) + " (between places)" : BackroomsDims.name(lv.dimension());
         };
         StringBuilder sb = new StringBuilder("You're in " + level + ".");
         if (!op(c.getSource())) {}
@@ -533,12 +601,14 @@ public final class BackroomsCommands {
             return 0;
         }
         Locator.Place f = found.get(0);
-        if (f.go() != null) return f.go().equals("oosna") ? goOosna(c) : l.secret() && !f.go().equals("studio") ? goSecret(c, f.go()) : goWord(c, f.go());
+        if (f.go() != null && f.dim() != net.lal.backrooms.pools.Poolrooms.KEY) return f.go().equals("oosna") ? goOosna(c) : l.secret() && !f.go().equals("studio") ? goSecret(c, f.go()) : goWord(c, f.go());
         ServerLevel to = server.getLevel(f.dim());
         if (to == null) {
             c.getSource().sendFailure(Component.literal("This world has no " + BackroomsDims.name(f.dim()) + "."));
             return 0;
         }
+        if (to.dimension() == net.lal.backrooms.pools.Poolrooms.KEY) net.lal.backrooms.pools.Poolrooms.ensure(to, net.lal.backrooms.pools.PoolBuilder.cellOf(f.pos().getX()), net.lal.backrooms.pools.PoolBuilder.cellOf(f.pos().getZ()), 0);
+        if (level.equals("studio")) net.lal.backrooms.studio.Studio.ensureAround(to, f.pos().getX(), f.pos().getZ(), 1);
         BackroomsDims.noteEntry(p);
         BackroomsDims.send(p, to, f.pos().getX() + 0.5, f.pos().getY(), f.pos().getZ() + 0.5, p.getYRot());
         return 1;
@@ -729,5 +799,21 @@ public final class BackroomsCommands {
         }
         c.getSource().sendSuccess(() -> Component.literal("Off to " + where + "."), false);
         return 1;
+    }
+
+    /** The player's own tapes: what is in their folder, and what can't be used and why. */
+    private static int tapes(net.minecraft.commands.CommandSourceStack from, net.lal.backrooms.studio.StudioTapes.Found f, boolean fresh) {
+        StringBuilder b = new StringBuilder(fresh ? "Looked again. " : "");
+        b.append(f.tapes().isEmpty() ? "No tapes of your own. Put .mp3, .ogg or .wav files in config/backrooms_studio_tapes, then use /backrooms tapes reload."
+                : f.tapes().size() + (f.tapes().size() == 1 ? " tape of your own:" : " tapes of your own:"));
+        int n = 0;
+        for (var t : f.tapes()) {
+            if (++n > 30) { b.append("\n  and ").append(f.tapes().size() - 30).append(" more"); break; }
+            int s = t.file().seconds();
+            b.append("\n  ").append(t.artist().isEmpty() ? "" : t.artist() + " - ").append(t.title()).append(String.format(java.util.Locale.ROOT, " (%d:%02d)", s / 60, s % 60));
+        }
+        for (String k : f.skipped()) b.append("\n  Not used: ").append(k);
+        from.sendSuccess(() -> Component.literal(b.toString()), false);
+        return f.tapes().size();
     }
 }

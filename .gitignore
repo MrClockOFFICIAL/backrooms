@@ -5,3 +5,11 @@ out/
 *.iml
 .idea/
 __pycache__/
+libs/local/
+
+# the author's own music for the Studio: never committed, never in the jar
+config/backrooms_studio_tapes/
+**/backrooms_studio_tapes/
+**/backrooms_studio_posters/
+config/backrooms_still_life_skins/
+**/backrooms_still_life_skins/

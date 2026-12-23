@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/lyrics",
+  "particle": "backrooms:block/st/lyrics"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    4.1067,
+    7.9973
+   ],
+   "to": [
+    16.0,
+    11.8933,
+    8.0027
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

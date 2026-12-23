@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "bottom": "backrooms:block/pt_acc_cream",
+  "side": "backrooms:block/pt_acc_cream",
+  "top": "backrooms:block/pt_acc_cream"
+ }
+}

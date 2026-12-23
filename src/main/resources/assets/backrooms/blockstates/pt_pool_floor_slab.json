@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/pt_pool_floor_slab"
+  },
+  "type=double": {
+   "model": "backrooms:block/pt_pool_floor"
+  },
+  "type=top": {
+   "model": "backrooms:block/pt_pool_floor_slab_top"
+  }
+ }
+}

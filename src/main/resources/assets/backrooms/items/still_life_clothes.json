@@ -1,0 +1,16 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "backrooms:item/still_life_clothes",
+  "tints": [
+   {
+    "type": "backrooms:still_life_cloth",
+    "part": 1
+   },
+   {
+    "type": "backrooms:still_life_cloth",
+    "part": 0
+   }
+  ]
+ }
+}

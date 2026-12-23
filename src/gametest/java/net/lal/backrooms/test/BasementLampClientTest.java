@@ -30,11 +30,11 @@ public class BasementLampClientTest implements FabricClientGameTest {
             server.runCommand("execute as @p at @p run backrooms go basement");
             ctx.waitTicks(40);
             int[] found = server.computeOnServer(s -> {
-                ServerLevel L = s.getLevel(Layers.BASEMENT);
+                ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
                 int n = 0, lit = 0, bx = 0, by = 0, bz = 0;
                 BlockPos.MutableBlockPos c = new BlockPos.MutableBlockPos();
                 for (int x = 0; x < 200; x++) for (int z = 0; z < 200; z++) {
-                    c.set(x, Layers.FLOOR_Y + Layers.H, z);
+                    c.set(x, net.lal.backrooms.Strata.BASEMENT_FLOOR + Layers.H, z);
                     var b = L.getBlockState(c);
                     if (b.is(BackroomsMod.PULL_CHAIN_LAMP)) {
                         boolean roomy = L.getBlockState(c.immutable().offset(3, -3, 0)).isAir() && L.getBlockState(c.immutable().offset(3, -2, 0)).isAir() && L.getBlockState(c.immutable().offset(-1, -3, 0)).isAir() && x > 20 && z > 20;
@@ -49,14 +49,14 @@ public class BasementLampClientTest implements FabricClientGameTest {
                 return new int[]{n, lit, bx, by, bz};
             });
             String holes = server.computeOnServer(s -> {
-                ServerLevel L = s.getLevel(Layers.BASEMENT);
+                ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
                 int n = 0; String first = "";
                 BlockPos.MutableBlockPos c = new BlockPos.MutableBlockPos();
                 for (int x = 0; x < 200; x++) for (int z = 0; z < 200; z++) {
-                    c.set(x, Layers.FLOOR_Y + 1, z);
+                    c.set(x, net.lal.backrooms.Strata.BASEMENT_FLOOR + 1, z);
                     if (!L.getBlockState(c).isAir()) continue;
                     boolean sealed = false;
-                    for (int y = Layers.FLOOR_Y + 1; y < Layers.FLOOR_Y + 12 && !sealed; y++) { c.setY(y); sealed = !L.getBlockState(c).isAir(); }
+                    for (int y = net.lal.backrooms.Strata.BASEMENT_FLOOR + 1; y < net.lal.backrooms.Strata.BASEMENT_FLOOR + 12 && !sealed; y++) { c.setY(y); sealed = !L.getBlockState(c).isAir(); }
                     if (!sealed) { if (n++ == 0) first = x + "," + z; }
                 }
                 return n + " first " + first;
@@ -65,7 +65,7 @@ public class BasementLampClientTest implements FabricClientGameTest {
             System.out.println("[lamp] lamps=" + found[0] + " lit at start=" + found[1] + " first=" + found[2] + "," + found[4]);
             if (found[0] == 0) throw new AssertionError("no pull-chain lamps in the first Basement section");
             if (found[1] != 0) throw new AssertionError("a lamp starts lit");
-                        server.runCommand(String.format("execute in backrooms:basement run tp @p %d %d %d facing %d %d %d", found[2] + 3, found[3] - 3, found[4], found[2], found[3] - 1, found[4]));
+                        server.runCommand(String.format("tp @p %d %d %d facing %d %d %d", found[2] + 3, found[3] - 3, found[4], found[2], found[3] - 1, found[4]));
             ctx.waitTicks(40);
             System.out.println("[lamp] player: " + server.computeOnServer(s -> { var p = s.getPlayerList().getPlayers().get(0); return p.level().dimension().identifier() + " " + p.blockPosition(); }));
             try { sp.getConnection().waitForChunksRender(); } catch (AssertionError e) { ctx.waitTicks(100); }

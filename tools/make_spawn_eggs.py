@@ -20,6 +20,7 @@ EGGS = {  # id: (display name, base colour, spot colour)
     "slime_walker": ("Fisher Mill Lifeform", (130, 140, 70), (25, 28, 22)),
     "lodger": ("Lodger", (205, 200, 190), (50, 46, 44)),
     "oosna": ("Oosna", (40, 38, 52), (150, 90, 210)),
+    "still_life": ("Still Life", (206, 170, 142), (58, 60, 72)),
 }
 rng = np.random.default_rng(4040)
 lang = json.load(open(R + "lang/en_us.json"))

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "backrooms:block/pt_wedge_ceiling"
+  },
+  "facing=south": {
+   "model": "backrooms:block/pt_wedge_ceiling",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "backrooms:block/pt_wedge_ceiling",
+   "y": 180
+  },
+  "facing=north": {
+   "model": "backrooms:block/pt_wedge_ceiling",
+   "y": 270
+  }
+ }
+}

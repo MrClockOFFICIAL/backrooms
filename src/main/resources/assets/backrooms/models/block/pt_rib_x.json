@@ -1,0 +1,81 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "all": "backrooms:block/pt_coping",
+  "particle": "backrooms:block/pt_coping"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    6
+   ],
+   "to": [
+    16,
+    16,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#all",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#all",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#all",
+     "cullface": "west",
+     "uv": [
+      6,
+      0.0,
+      10,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#all",
+     "cullface": "east",
+     "uv": [
+      6,
+      0.0,
+      10,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#all",
+     "cullface": "up",
+     "uv": [
+      0.0,
+      6,
+      16.0,
+      10
+     ]
+    },
+    "down": {
+     "texture": "#all",
+     "cullface": "down",
+     "uv": [
+      0.0,
+      6,
+      16.0,
+      10
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/po/black",
+  "t1": "backrooms:block/po/phone",
+  "particle": "backrooms:block/po/black"
+ },
+ "elements": [
+  {
+   "from": [
+    6.1,
+    7.65,
+    4.5
+   ],
+   "to": [
+    9.9,
+    8.35,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      3.8,
+      0.7
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      3.8,
+      0.7
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      7.0,
+      0.7
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      7.0,
+      0.7
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      3.8,
+      7.0
+     ]
+    }
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 24,
+    "origin": [
+     7.9,
+     7.65,
+     7.9
+    ]
+   }
+  }
+ ]
+}

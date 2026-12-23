@@ -1,0 +1,73 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "bottom": "backrooms:block/st/door_fire_bottom",
+  "top": "backrooms:block/st/door_fire_top",
+  "particle": "#top"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    3,
+    16,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#top",
+     "cullface": "west"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#top"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#top",
+     "cullface": "north"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#top",
+     "cullface": "south"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#top",
+     "cullface": "up"
+    }
+   }
+  }
+ ]
+}

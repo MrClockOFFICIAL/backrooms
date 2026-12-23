@@ -124,6 +124,20 @@ public final class HomeBlocks {
     public static final Block OCTAGONAL_TABLE = register("home_octagonal_table", p -> new DecorBlock(p, 0, 0, 0, 16, 14, 16), wood());
     public static final Block CABINET_DESK = register("home_cabinet_desk", p -> new DecorBlock(p, 0, 0, 1, 16, 16, 16), wood());
     public static final Block WARDROBE = register("home_wardrobe", p -> new DecorBlock(p, 0, 0, 2, 16, 16, 16), wood());
+    /** The new areas' pieces (20 Dec, tools/make_level0_home.py): mannequins in three poses, a chandelier, a rack of monitors, a folding chair, a yellow floor decal. */
+    private static BlockBehaviour.Properties plaster() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(BlockSoundSets.STONE).strength(0.8F).noOcclusion();
+    }
+
+    public static final Block MANNEQUIN = register("home_mannequin", p -> new DecorBlock(p, 4, 0, 5, 12, 29, 11), plaster());
+    public static final Block MANNEQUIN_SEATED = register("home_mannequin_seated", p -> new DecorBlock(p, 3, 0, 1, 13, 20, 12), plaster());
+    public static final Block MANNEQUIN_LYING = register("home_mannequin_lying", p -> new DecorBlock(p, 3, 0, 0, 14, 4, 16), plaster());
+    public static final Block CHANDELIER = register("home_chandelier", p -> new DecorBlock.Ghost(p, 3, 6, 3, 13, 16, 13), BlockBehaviour.Properties.of()
+            .mapColor(MapColor.GOLD).sound(BlockSoundSets.METAL).strength(1.0F).noOcclusion().lightLevel(s -> 11));
+    public static final Block MONITOR_RACK = register("home_monitor_rack", p -> new DecorBlock(p, 0, 0, 4, 16, 16, 15), metal());
+    public static final Block FOLDING_CHAIR = register("home_folding_chair", p -> new DecorBlock(p, 3, 0, 3, 13, 17, 13), metal());
+    public static final Block FLOOR_DECAL = register("home_floor_decal", p -> new DecorBlock.Ghost(p, 3, 0, 3, 13, 1, 13), BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_YELLOW).sound(BlockSoundSets.WOOL).strength(0.2F).noOcclusion());
     /** The crawlspaces' ladder (tools/make_level0_ladder.py): a LadderBlock (climbable by tag) in galvanised steel. */
     public static final Block METAL_LADDER = register("level0_metal_ladder", net.minecraft.world.level.block.LadderBlock::new, BlockBehaviour.Properties.of()
             .mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).strength(1.0F).noOcclusion());
@@ -152,20 +166,23 @@ public final class HomeBlocks {
     public static final int I_PIANO = 0, I_STOOL = 1, I_TABLE = 2, I_CHAIR = 3, I_SOFA = 4, I_ARMCHAIR = 5, I_NAVY = 6, I_COFFEE = 7, I_BOOKSHELF = 8,
             I_WASHER = 9, I_BASKET = 10, I_BARREL = 11, I_BENCH = 12, I_SAFE = 13, I_TYRE = 14, I_WHEEL = 15, I_PLANKS = 16, I_RUG = 17, I_FIREPLACE = 18,
             I_PAINTING = 19, I_EASEL = 20, I_FRAME_CARVED = 21, I_FRAME_PATCH = 22, I_FRAME_MINT = 23, I_WINDOW = 24,
-            I_RADIATOR = 25, I_COOLER = 26, I_WAIT_CHAIR = 27, I_BENTWOOD = 28, I_OCTAGON = 29, I_CABINET = 30, I_WARDROBE = 31, I_WALL_TV = 32;
+            I_RADIATOR = 25, I_COOLER = 26, I_WAIT_CHAIR = 27, I_BENTWOOD = 28, I_OCTAGON = 29, I_CABINET = 30, I_WARDROBE = 31, I_WALL_TV = 32,
+            I_MANNEQUIN = 33, I_MANNEQUIN_SIT = 34, I_MANNEQUIN_LIE = 35, I_CHANDELIER = 36, I_RACK = 37, I_FOLDING = 38, I_DECAL = 39;
 
     public static final List<Block> BY_INDEX = List.of(PIANO, PIANO_STOOL, DINING_TABLE, DINING_CHAIR, RED_SOFA, RED_ARMCHAIR, NAVY_CHAIR, COFFEE_TABLE, BOOKSHELF,
             WASHING_MACHINE, WICKER_BASKET, BARREL, BENCH, SAFE, TYRE, WAGON_WHEEL, PLANKS, RUG, FIREPLACE, PAINTING, EASEL, FRAME_CARVED, FRAME_PATCHWORK,
-            FRAME_MINT, LEADED_WINDOW, RADIATOR, WATER_COOLER, WAITING_CHAIR, BENTWOOD_CHAIR, OCTAGONAL_TABLE, CABINET_DESK, WARDROBE, WALL_TV);
+            FRAME_MINT, LEADED_WINDOW, RADIATOR, WATER_COOLER, WAITING_CHAIR, BENTWOOD_CHAIR, OCTAGONAL_TABLE, CABINET_DESK, WARDROBE, WALL_TV,
+            MANNEQUIN, MANNEQUIN_SEATED, MANNEQUIN_LYING, CHANDELIER, MONITOR_RACK, FOLDING_CHAIR, FLOOR_DECAL);
 
     /** Every block of the set (for the creative tab). */
     public static final List<Block> ALL = List.of(PIANO, PIANO_STOOL, DINING_TABLE, DINING_CHAIR, RED_SOFA, RED_ARMCHAIR, NAVY_CHAIR, COFFEE_TABLE, BOOKSHELF,
             WASHING_MACHINE, WICKER_BASKET, BARREL, BENCH, SAFE, TYRE, WAGON_WHEEL, PLANKS, RUG, FIREPLACE, PAINTING, EASEL, FRAME_CARVED, FRAME_PATCHWORK,
-            FRAME_MINT, LEADED_WINDOW, RED_CARPET, RADIATOR, WATER_COOLER, WAITING_CHAIR, BENTWOOD_CHAIR, OCTAGONAL_TABLE, CABINET_DESK, WARDROBE, WALL_TV, METAL_LADDER);
+            FRAME_MINT, LEADED_WINDOW, RED_CARPET, RADIATOR, WATER_COOLER, WAITING_CHAIR, BENTWOOD_CHAIR, OCTAGONAL_TABLE, CABINET_DESK, WARDROBE, WALL_TV, MANNEQUIN, MANNEQUIN_SEATED, MANNEQUIN_LYING, CHANDELIER, MONITOR_RACK, FOLDING_CHAIR, FLOOR_DECAL, METAL_LADDER);
 
     /** Whether the piece at this index is in the way of walking (the planner keeps a way through, so it needs to know). */
     public static boolean blocksWalking(int index) {
-        return index != I_RUG && index != I_PAINTING && index != I_FRAME_CARVED && index != I_FRAME_PATCH && index != I_FRAME_MINT && index != I_WALL_TV;
+        return index != I_RUG && index != I_PAINTING && index != I_FRAME_CARVED && index != I_FRAME_PATCH && index != I_FRAME_MINT && index != I_WALL_TV
+                && index != I_DECAL && index != I_CHANDELIER && index != I_MANNEQUIN_LIE;
     }
 
     /** The state of a K_HOME extra {x, dy, z, K_HOME, facing, index, variant}. */

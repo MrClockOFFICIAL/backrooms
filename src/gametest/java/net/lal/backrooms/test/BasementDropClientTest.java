@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
-/** A rotten patch in the Basement's floor gives way when stood on, and you fall into Water Damage. */
+/** A rotten patch in the Basement's floor gives way when stood on, and you really fall (about 200 blocks, unhurt) onto the floor of Water Damage. */
 public class BasementDropClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
@@ -18,41 +18,37 @@ public class BasementDropClientTest implements FabricClientGameTest {
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
+        net.lal.backrooms.layers.BasementConfig.get().rottenPatch = 1;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             var server = sp.getServer();
             server.runCommand("gamemode survival @p");
             server.runCommand("execute as @p at @p run backrooms go basement");
             ctx.waitTicks(40);
-            int patches = server.computeOnServer(s -> {
-                ServerLevel L = s.getLevel(Layers.BASEMENT);
-                int n = 0;
+            int fb = net.lal.backrooms.Strata.BASEMENT_FLOOR, fw = net.lal.backrooms.Strata.WATER_FLOOR;
+            BlockPos patch = server.computeOnServer(s -> {
+                ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
                 for (int x = 0; x < 200; x++) for (int z = 0; z < 200; z++)
-                    if (L.getBlockState(new BlockPos(x, Layers.FLOOR_Y, z)).is(WaterBlocks.FLOOR_ROTTEN)) n++;
-                return n;
+                    if (L.getBlockState(new BlockPos(x, fb, z)).is(WaterBlocks.FLOOR_ROTTEN)) return new BlockPos(x, fb, z);
+                return null;
             });
-            System.out.println("[drop] rotten blocks in the first Basement section: " + patches + " (0 or a multiple of 9)");
-            // force one under the player, whatever the dice said
+            System.out.println("[drop] a rotten patch at " + patch);
+            if (patch == null) throw new AssertionError("no rotten patch in the first Basement section with rottenPatch = 1");
             server.runOnServer(s -> {
-                ServerLevel L = s.getLevel(Layers.BASEMENT);
                 ServerPlayer p = s.getPlayerList().getPlayers().get(0);
-                BlockPos at = p.blockPosition().below();
-                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
-                    BlockPos q = at.offset(dx, 0, dz);
-                    if (L.getBlockState(q).is(net.minecraft.world.level.block.Blocks.AIR)) continue;
-                    L.setBlock(q, WaterBlocks.FLOOR_ROTTEN.defaultBlockState(), 3);
-                }
+                p.teleportTo(s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0), patch.getX() + 0.5, fb + 1, patch.getZ() + 0.5, java.util.Set.of(), 0, 0, false);
                 p.setShiftKeyDown(false);
             });
-            String dim = "";
-            for (int i = 0; i < 12 && !dim.equals("backrooms:water_damage"); i++) {
-                server.runCommand("execute as @p at @p run tp @p ~0.3 ~ ~");
+            String where = "";
+            float health = 0;
+            for (int i = 0; i < 40; i++) {
                 ctx.waitTicks(20);
-                dim = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).level().dimension().identifier().toString());
+                where = server.computeOnServer(s -> { var p = s.getPlayerList().getPlayers().get(0); return p.level().dimension().identifier() + " " + p.blockPosition() + " hp " + p.getHealth(); });
+                if (server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).getY() < fw + 4 && s.getPlayerList().getPlayers().get(0).onGround())) break;
             }
-            String where = server.computeOnServer(s -> { var p = s.getPlayerList().getPlayers().get(0); return p.level().dimension().identifier() + " " + p.blockPosition(); });
             System.out.println("[drop] after standing on rotten floor: " + where);
-            if (!dim.equals("backrooms:water_damage")) throw new AssertionError("did not fall into Water Damage: " + where);
+            boolean landed = server.computeOnServer(s -> { var p = s.getPlayerList().getPlayers().get(0); return p.getY() < fw + 4 && p.getY() > fw && p.isAlive() && p.getHealth() >= 19.9f; });
+            if (!landed) throw new AssertionError("did not fall, whole, to the floor of Water Damage: " + where);
         }
     }
 }

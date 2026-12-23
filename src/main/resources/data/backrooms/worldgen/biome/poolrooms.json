@@ -16,13 +16,16 @@
       },
       "modifier": "overlay"
     },
-    "minecraft:visual/fog_color": "#4f7a7c",
-    "minecraft:visual/sky_color": "#000000"
+    "minecraft:visual/fog_color": "#a9c4bc",
+    "minecraft:visual/sky_color": "#000000",
+    "minecraft:visual/water_fog_color": "#2f8f86",
+    "minecraft:visual/water_fog_start_distance": -4.0,
+    "minecraft:visual/water_fog_end_distance": 34.0
   },
   "carvers": [],
   "downfall": 0.0,
   "effects": {
-    "water_color": "#3f6e8a"
+    "water_color": "#62c3ae"
   },
   "features": [],
   "has_precipitation": false,

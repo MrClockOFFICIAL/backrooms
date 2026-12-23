@@ -60,7 +60,12 @@ public final class MomoDance {
     public static void started(MinecraftServer server, BlockPos panel, Cassettes.Tape t, long startedAt) {
         if (!isSong(t)) return;
         ServerLevel L = server.getLevel(BackroomsDims.LEVEL0);
-        if (L == null || !roll(L.getRandom())) return;
+        if (L == null) return;
+        // whoever put it on: she likes that, whether or not she comes to listen
+        ServerPlayer dj = null;
+        for (ServerPlayer q : L.players()) if (!q.isSpectator() && q.distanceToSqr(Vec3.atCenterOf(panel)) < 8 * 8 && (dj == null || q.distanceToSqr(Vec3.atCenterOf(panel)) < dj.distanceToSqr(Vec3.atCenterOf(panel)))) dj = q;
+        if (dj != null) net.lal.backrooms.momo.mind.Bonds.event(dj, "played_too_hood", 1, 6000);
+        if (!roll(L.getRandom())) return;
         ServerPlayer p = null;
         double best = 100 * 100;
         for (ServerPlayer q : L.players()) {

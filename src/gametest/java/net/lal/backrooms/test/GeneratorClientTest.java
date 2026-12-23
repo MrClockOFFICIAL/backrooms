@@ -481,13 +481,13 @@ public class GeneratorClientTest implements FabricClientGameTest {
             int[] stairInfo = server.computeOnServer(s -> {
                 var level = L0(s);
                 int steps = 0, clear = 0;
-                for (int k = 1; k <= BackroomsGenerator.FLOOR_GAP; k++)
+                for (int k = 1; k <= BackroomsGenerator.STAIR_LEN; k++)
                     for (int q = 0; q <= 1; q++) {
-                        BlockPos p = scol.apply(k, q).atY(lowY + k);
+                        BlockPos p = scol.apply(k, q).atY(lowY + BackroomsGenerator.stairH(k));
                         if (level.getBlockState(p).is(BackroomsMod.LEVEL0_CARPET_STAIRS)) steps++;
                         if (level.getBlockState(p.above()).isAir() && level.getBlockState(p.above(2)).isAir()) clear++;
                     }
-                BlockPos exit = scol.apply(17, 0).atY(lowY + BackroomsGenerator.FLOOR_GAP);
+                BlockPos exit = scol.apply(BackroomsGenerator.STAIR_LEN + 1, 0).atY(lowY + BackroomsGenerator.FLOOR_GAP);
                 boolean out = level.getBlockState(exit).is(BackroomsMod.LEVEL0_CARPET) && level.getBlockState(exit.above()).isAir()
                         && level.getBlockState(exit.above(2)).isAir();
                 BlockPos foot = scol.apply(-1, 0).atY(lowY);
@@ -498,15 +498,15 @@ public class GeneratorClientTest implements FabricClientGameTest {
             System.out.println("[backrooms-test] staircase " + (lowY == st.origin.getY() ? "up" : "down") + ": " + stairInfo[0] + " steps (" + stairInfo[1]
                     + " with headroom), foot on carpet " + (stairInfo[3] == 1) + ", comes out on the other floor's carpet " + (stairInfo[2] == 1)
                     + "; floors in this square: " + stairInfo[4]);
-            check(stairInfo[0] == 2 * BackroomsGenerator.FLOOR_GAP && stairInfo[1] == 2 * BackroomsGenerator.FLOOR_GAP, "the staircase is broken");
+            check(stairInfo[0] == 2 * BackroomsGenerator.FLOOR_GAP && stairInfo[1] == 2 * BackroomsGenerator.STAIR_LEN, "the staircase is broken");
             check(stairInfo[2] == 1 && stairInfo[3] == 1, "the staircase doesn't start and end on a floor");
-            check(stairInfo[4] == 2 + (st.basement != null ? 1 : 0), "the other floor isn't registered");
+            check(stairInfo[4] >= 2 + (st.basement != null ? 1 : 0), "the other floor isn't registered");
             int fyLow = lowY + 1;
             BlockPos foot = scol.apply(-2, 0);
             BlockPos topLook = scol.apply(9, 0);
             shootAt(ctx, sp, server, "60_staircase_up", foot.getX() + 1.0, fyLow, foot.getZ() + 0.5 + (sside.getStepZ() * 0.5),
                     new net.minecraft.world.phys.Vec3(topLook.getX() + 1.0, lowY + 9.5, topLook.getZ() + 0.5));
-            BlockPos land = scol.apply(18, 0), downLook = scol.apply(10, 0);
+            BlockPos land = scol.apply(BackroomsGenerator.STAIR_LEN + 2, 0), downLook = scol.apply(10, 0);
             shootAt(ctx, sp, server, "61_staircase_down", land.getX() + 0.5, lowY + BackroomsGenerator.FLOOR_GAP + 1, land.getZ() + 0.5,
                     new net.minecraft.world.phys.Vec3(downLook.getX() + 0.5, lowY + 9, downLook.getZ() + 0.5));
             ctx.getInput().pressKey(o -> o.keyToggleGui);

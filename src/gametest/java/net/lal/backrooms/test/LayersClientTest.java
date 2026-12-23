@@ -13,7 +13,7 @@ import net.lal.backrooms.layers.Layers;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
-/** The layers under Level 0: the Basement and Water Damage build, you can stand in them, and their stairs lead to each other. */
+/** The layers under Level 0: the Basement and Water Damage build, you can stand in them, and they are joined by real stairs (a walk, no teleport). */
 public class LayersClientTest implements FabricClientGameTest {
     private int shot = 1000;
 
@@ -36,50 +36,43 @@ public class LayersClientTest implements FabricClientGameTest {
                 ctx.waitTicks(40);
                 String res = server.computeOnServer(s -> {
                     ServerPlayer p = s.getPlayerList().getPlayers().get(0);
-                    boolean here = p.level().dimension() == (where.equals("basement") ? Layers.BASEMENT : Layers.WATER);
                     ServerLevel L = (ServerLevel) p.level();
+                    int layer = net.lal.backrooms.Strata.at(p.getY());
                     boolean solid = !L.getBlockState(p.blockPosition().below()).isAir();
-                    return here + "|" + solid + "|" + L.getBlockState(p.blockPosition()).isAir() + "|" + Layers.Data.get(L).tiles() + "|" + Layers.Data.get(L).flights().size();
+                    return (L.dimension() == net.lal.backrooms.BackroomsDims.LEVEL0) + "|" + (layer == (where.equals("basement") ? net.lal.backrooms.Strata.BASEMENT : net.lal.backrooms.Strata.WATER))
+                            + "|" + solid + "|" + L.getBlockState(p.blockPosition()).isAir() + "|" + Layers.Data.get(L, layer).tiles();
                 });
                 System.out.println("[layers] " + where + ": " + res);
-                check(res.startsWith("true|true|true|"), where + ": " + res);
+                check(res.startsWith("true|true|true|true|"), where + ": " + res);
                 snap(ctx, sp, where);
             }
 
             // the basement has no water at all
             int water = server.computeOnServer(s -> {
-                ServerLevel L = s.getLevel(Layers.BASEMENT);
+                ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
                 int n = 0;
-                for (int x = 0; x < 200; x++) for (int z = 0; z < 200; z++) for (int y = 60; y < 75; y++)
+                for (int x = 0; x < 200; x++) for (int z = 0; z < 200; z++) for (int y = net.lal.backrooms.Strata.BASEMENT_FLOOR - 4; y < net.lal.backrooms.Strata.BASEMENT_FLOOR + 11; y++)
                     if (!L.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).getFluidState().isEmpty()) n++;
                 return n;
             });
             System.out.println("[layers] water blocks in the first basement section: " + water);
             check(water == 0, "the Basement has water in it: " + water);
 
-            // stairs: down from the Basement, up from Water Damage
-            server.runCommand("execute as @p at @p run backrooms go basement");
-            ctx.waitTicks(20);
-            for (boolean down : new boolean[]{true, false}) {
-                ResultFlight rf = server.computeOnServer(s -> {
-                    ServerLevel L = s.getLevel(down ? Layers.BASEMENT : Layers.WATER);
-                    for (Layers.Flight f : Layers.Data.get(L).flights())
-                        if (f.down() == down && !f.toLevel0()) return new ResultFlight(f.x() + 0.5 + f.dir().getStepX() * (f.steps() + 0.2), f.floorY() - (down ? f.steps() - 1 : -f.steps()), f.z() + 0.5 + f.dir().getStepZ() * (f.steps() + 0.2), true);
-                    return new ResultFlight(0, 0, 0, false);
-                });
-                check(rf.ok, (down ? "basement has no down flight" : "water damage has no up flight"));
-                String dim = down ? "backrooms:basement" : "backrooms:water_damage";
-                server.runCommand(String.format(Locale.ROOT, "execute in %s run tp @p %.2f %.2f %.2f", dim, rf.x, rf.y + 1, rf.z));
-                ctx.waitTicks(30);
-                String where = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).level().dimension().identifier().toString());
-                System.out.println("[layers] end of the " + (down ? "down" : "up") + " flight -> " + where);
-                check(where.equals(down ? "backrooms:water_damage" : "backrooms:basement"), "the flight led to " + where);
-                snap(ctx, sp, down ? "after_down" : "after_up");
-            }
+            // the real way: from the open middle of Water Damage, on foot (floor and steps, nothing else), to the open middle of the Basement, and on up to the Studio's floor
+            int[] steps = server.computeOnServer(s -> {
+                ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
+                int fw = net.lal.backrooms.Strata.WATER_FLOOR, fb = net.lal.backrooms.Strata.BASEMENT_FLOOR;
+                int[] ws = Layers.Data.get(L, Layers.WATER).spot(0, 0), bs = Layers.Data.get(L, Layers.BASEMENT).spot(0, 0);
+                if (ws == null || bs == null) return new int[]{-9, -9};
+                var from = new net.minecraft.core.BlockPos(ws[0], fw + 1, ws[1]);
+                var to = new net.minecraft.core.BlockPos(bs[0], fb + 1, bs[1]);
+                return new int[]{StrataWalk.walk(L, from, to, -10, -10, 220, 220, fw, fb + 3), StrataWalk.walk(L, to, from, -10, -10, 220, 220, fw, fb + 3)};
+            });
+            System.out.println("[layers] on foot, Water to Basement: " + steps[0] + " steps; Basement to Water: " + steps[1]);
+            check(steps[0] > 150 && steps[1] > 150, "no walk between Water Damage and the Basement: " + steps[0] + " / " + steps[1]);
+            check(steps[0] < 3000, "the walk was too long: " + steps[0]);
         }
     }
-
-    record ResultFlight(double x, double y, double z, boolean ok) {}
 
     private static void check(boolean ok, String msg) {
         if (!ok) throw new AssertionError(msg);

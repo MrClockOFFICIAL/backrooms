@@ -25,6 +25,7 @@ public final class RddClient {
                 } else if (mc.gui.screen() instanceof DesktopScreen m && m.pos() == data.getLongOr("pos", 0)) m.update(data);
             }
         };
+        net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.studio.StudioProps.TURNER, net.lal.backrooms.studio.client.TurnerRenderer::new);
         net.lal.backrooms.client.Renderers.blockEntity(Rdd.CONTROLLER, RddRingRenderer::new);
         net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.rdd.RddInstall.TOWER_ENTITY, TowerRenderer::new);
         net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.rdd.Cameras.CAMERA_ENTITY, CameraRenderer::new);

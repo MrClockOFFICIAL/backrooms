@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/pt_coping_in"
+  },
+  "facing=east": {
+   "model": "backrooms:block/pt_coping_in",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/pt_coping_in",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/pt_coping_in",
+   "y": 270
+  }
+ }
+}

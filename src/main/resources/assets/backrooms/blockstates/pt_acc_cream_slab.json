@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/pt_acc_cream_slab"
+  },
+  "type=double": {
+   "model": "backrooms:block/pt_acc_cream"
+  },
+  "type=top": {
+   "model": "backrooms:block/pt_acc_cream_slab_top"
+  }
+ }
+}

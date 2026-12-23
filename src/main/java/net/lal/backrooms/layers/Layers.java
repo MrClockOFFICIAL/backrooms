@@ -43,10 +43,9 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * <p>[DEFAULT] (the author said "go ahead" to a plan that proposed this): each layer is its own dimension at the same x,z, not a band of Level 0's.
  */
 public final class Layers {
-    public static final ResourceKey<Level> BASEMENT = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "basement"));
-    public static final ResourceKey<Level> WATER = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "water_damage"));
-    /** The floor of every section, and the headroom of a room. */
-    public static final int FLOOR_Y = 64, H = 4, TILE = BackroomsGenerator.TILE;
+    public static final int BASEMENT = net.lal.backrooms.Strata.BASEMENT, WATER = net.lal.backrooms.Strata.WATER;
+    /** The headroom of a room (the floor of each layer is {@link net.lal.backrooms.Strata#floorOf}). */
+    public static final int H = 4, TILE = BackroomsGenerator.TILE;
     /** The length of a flight's steps. */
     public static final int STEPS = 10;
     /** How many sections are built around a player at once (1 = only the one they stand in, and the next when they near its edge). */
@@ -55,16 +54,20 @@ public final class Layers {
 
     private Layers() {}
 
-    public static ServerLevel level(MinecraftServer s, ResourceKey<Level> k) {
-        return s.getLevel(k);
+    /** The layers all live in the Level 0 dimension now. */
+    public static ServerLevel level(MinecraftServer s) {
+        return Level0Dimension.level(s);
     }
 
-    public static boolean isLayer(ResourceKey<Level> k) {
-        return k == BASEMENT || k == WATER;
+    public static boolean isLayer(int layer) {
+        return layer == BASEMENT || layer == WATER;
+    }
+
+    public static int floorOf(int layer) {
+        return net.lal.backrooms.Strata.floorOf(layer);
     }
 
     public static void clear() {
-        MOVED.clear();
     }
 
     // ------------------------------------------------------------------ flights
@@ -159,7 +162,9 @@ public final class Layers {
 
     public static class Data extends SavedData {
         private static final Codec<Data> CODEC = Codec.STRING.listOf().xmap(Data::new, d -> d.entries);
-        public static final SavedDataType<Data> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "layer_dim"), Data::new, CODEC, null);
+        /** One store per layer: they share one dimension now, so each keeps its own list. */
+        private static final SavedDataType<Data> TYPE_BASEMENT = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "layer_basement"), Data::new, CODEC, null);
+        private static final SavedDataType<Data> TYPE_WATER = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "layer_water"), Data::new, CODEC, null);
         final List<String> entries;
         private Set<String> set;
         private List<Flight> flights;
@@ -172,8 +177,8 @@ public final class Layers {
             entries = new ArrayList<>(e);
         }
 
-        public static Data get(ServerLevel L) {
-            return L.getDataStorage().computeIfAbsent(TYPE);
+        public static Data get(ServerLevel L, int layer) {
+            return L.getDataStorage().computeIfAbsent(layer == WATER ? TYPE_WATER : TYPE_BASEMENT);
         }
 
         private Set<String> set() {
@@ -229,7 +234,7 @@ public final class Layers {
     }
 
     /** A section's plan, flattened to a single floor of headroom {@link #H} (3 where it was low), edges as planned so neighbours join. */
-    static Layout plan(ServerLevel L, int tx, int tz, long salt, RandomSource r) {
+    static Layout plan(ServerLevel L, int layer, int tx, int tz, long salt, RandomSource r) {
         int S = BackroomsGenerator.SIZE;
         Layout P = BackroomsGenerator.plan(r, false, -1, -1, tx * TILE, tz * TILE, L.getSeed() ^ salt);
         for (int x = 0; x < S; x++)
@@ -241,7 +246,7 @@ public final class Layers {
             }
         P.extras.clear();
         P.arches.clear();
-        P.origin = new BlockPos(tx * TILE, FLOOR_Y, tz * TILE);
+        P.origin = new BlockPos(tx * TILE, floorOf(layer), tz * TILE);
         P.tileX = tx;
         P.tileZ = tz;
         return P;
@@ -281,157 +286,87 @@ public final class Layers {
     }
 
     /** Builds a section of a layer if it is not built. */
-    public static void ensureTile(ServerLevel L, int tx, int tz) {
-        Data d = Data.get(L);
+    public static void ensureTile(ServerLevel L, int layer, int tx, int tz) {
+        Data d = Data.get(L, layer);
         if (d.hasTile(tx, tz)) return;
-        if (L.dimension() == WATER) WaterLayer.build(L, d, tx, tz);
+        d.add("t|" + tx + "|" + tz);                                  // first, so a layer that reaches back into this one finds it "built"
+        if (layer == WATER) WaterLayer.build(L, d, tx, tz);
         else BasementLayer.build(L, d, tx, tz);
-        d.add("t|" + tx + "|" + tz);
     }
 
-    public static void ensureAround(ServerLevel L, double x, double z, int r) {
+    public static void ensureAround(ServerLevel L, int layer, double x, double z, int r) {
         int tx = Math.floorDiv((int) Math.floor(x), TILE), tz = Math.floorDiv((int) Math.floor(z), TILE);
-        for (int i = tx - r; i <= tx + r; i++) for (int j = tz - r; j <= tz + r; j++) ensureTile(L, i, j);
+        for (int i = tx - r; i <= tx + r; i++) for (int j = tz - r; j <= tz + r; j++) ensureTile(L, layer, i, j);
     }
 
     // ------------------------------------------------------------------ in and out
 
-    /** Wakes you on the floor of a layer: at the foot of one of its stairs up if one has been built, else in the open middle of its first section. */
-    public static boolean enter(ServerPlayer p, ResourceKey<Level> key) {
-        ServerLevel L = level(p.level().getServer(), key);
+    /**
+     * Puts you on the floor of a layer ({@code /backrooms go}): in the open middle of its first section. Nothing about the way there is real: it is a command;
+     * the real ways are the stairwells and the chutes.
+     */
+    public static boolean enter(ServerPlayer p, int layer) {
+        ServerLevel L = level(p.level().getServer());
         if (L == null) return false;
-        ensureTile(L, 0, 0);
-        Data d = Data.get(L);
-        double[] at = null;
-        for (Flight f : d.flights()) if (!f.down() && Math.abs(f.x() - TILE / 2) < TILE) { at = f.arrival(); break; }
-        if (at == null) {
-            int[] s = d.spot(0, 0);
-            at = s == null ? new double[]{TILE / 2.0, FLOOR_Y + 1, TILE / 2.0, 0} : new double[]{s[0] + 0.5, FLOOR_Y + 1, s[1] + 0.5, 0};
-        }
+        ensureTile(L, layer, 0, 0);
+        int[] s = Data.get(L, layer).spot(0, 0);
+        int fy = floorOf(layer);
+        double[] at = s == null ? new double[]{TILE / 2.0, fy + 1, TILE / 2.0, 0} : new double[]{s[0] + 0.5, fy + 1, s[1] + 0.5, 0};
         p.fallDistance = 0;
         BackroomsDims.send(p, L, at[0], at[1], at[2], (float) at[3]);
         p.fallDistance = 0;
         return true;
     }
 
-    private static final java.util.Map<java.util.UUID, Long> MOVED = new java.util.HashMap<>();
-
-    private static boolean cooled(ServerPlayer p) {
-        long now = p.level().getGameTime();
-        Long last = MOVED.get(p.getUUID());
-        if (last != null && now - last < 40 && now >= last) return false;
-        MOVED.put(p.getUUID(), now);
-        return true;
-    }
-
-    /**
-     * Takes a player who has reached the end of a flight to the layer it joins: the flight (opposite kind) in the neighbouring layer nearest their
-     * x,z. The layer below a D flight, the layer above a U flight: Basement's up is the Abandoned Studio; Water Damage's up is the Basement.
-     */
-    public static void use(ServerLevel from, ServerPlayer p, Flight f) {
-        if (!cooled(p)) return;
-        MinecraftServer server = from.getServer();
-        if (f.toLevel0()) {
-            net.lal.backrooms.studio.Studio.emerge(p);
-            return;
-        }
-        ResourceKey<Level> to;
-        if (f.down()) to = from.dimension() == BASEMENT ? WATER : null;
-        else to = from.dimension() == WATER ? BASEMENT : net.lal.backrooms.studio.Studio.KEY;
-        if (to == null) return;
-        if (to == net.lal.backrooms.studio.Studio.KEY) {
-            net.lal.backrooms.studio.Studio.enterFromBelow(p);
-            return;
-        }
-        ServerLevel T = server.getLevel(to);
-        if (T == null) return;
-        int tx = Math.floorDiv(f.x(), TILE), tz = Math.floorDiv(f.z(), TILE);
-        Flight best = null;
-        for (int r = 0; r <= 2 && best == null; r++) {
-            ensureAround(T, f.x(), f.z(), r);
-            double bd = Double.MAX_VALUE;
-            for (Flight g : Data.get(T).flights()) {
-                if (g.down() == f.down() || g.toLevel0()) continue;
-                double d = (g.x() - f.x()) * (double) (g.x() - f.x()) + (g.z() - f.z()) * (double) (g.z() - f.z());
-                if (d < bd) { bd = d; best = g; }
-            }
-        }
-        if (best == null) {
-            enter(p, to);
-            return;
-        }
-        double[] at = best.arrival();
-        p.fallDistance = 0;
-        p.teleportTo(T, at[0], at[1], at[2], Set.of(), (float) at[3], 0, false);
-        p.fallDistance = 0;
-        p.sendOverlayMessage(Component.literal(f.down() ? "The stairs go on, down." : "The stairs go on, up."));
-    }
-
     // ------------------------------------------------------------------ tick
 
+    /** How far from the edge of a layer's band you must be to have the next layer's section built under (or over) you. */
+    static final int PREBUILD = 70;
+
     public static void tick(MinecraftServer server) {
-        for (ResourceKey<Level> k : List.of(BASEMENT, WATER)) {
-            ServerLevel L = server.getLevel(k);
-            if (L == null || L.players().isEmpty()) continue;
-            Data d = Data.get(L);
-            for (ServerPlayer p : new ArrayList<>(L.players())) {
-                if (p.isSpectator()) continue;
-                int tx = Math.floorDiv(p.getBlockX(), TILE), tz = Math.floorDiv(p.getBlockZ(), TILE);
-                if (!paused) {
-                    boolean built = false;
-                    for (int i = -1; i <= 1 && !built; i++)
-                        for (int j = -1; j <= 1 && !built; j++) {
-                            int x = tx + i, z = tz + j;
-                            if (d.hasTile(x, z)) continue;
-                            // the one they stand in, and a neighbour once they are near its edge
-                            int lx = p.getBlockX() - tx * TILE, lz = p.getBlockZ() - tz * TILE;
-                            boolean near = (i == 0 && j == 0) || (i < 0 ? lx < EDGE : i > 0 ? lx > TILE - EDGE : true) && (j < 0 ? lz < EDGE : j > 0 ? lz > TILE - EDGE : true);
-                            if (!near) continue;
-                            ensureTile(L, x, z);
-                            built = true;
-                        }
+        ServerLevel L = level(server);
+        if (L == null || L.players().isEmpty()) return;
+        for (ServerPlayer p : new ArrayList<>(L.players())) {
+            if (p.isSpectator()) continue;
+            int layer = net.lal.backrooms.Strata.at(p.getY());
+            if (layer == net.lal.backrooms.Strata.LEVEL0 || layer == net.lal.backrooms.Strata.STUDIO) {
+                // above the layers: a stairwell or chute down that is about to arrive in the Basement has it built
+                if (!paused && layer == net.lal.backrooms.Strata.STUDIO && p.getY() < net.lal.backrooms.Strata.BASEMENT_TOP + PREBUILD) buildHere(L, BASEMENT, p, p.tickCount);
+                if (!paused && layer == net.lal.backrooms.Strata.LEVEL0 && p.tickCount % 40 == 0) {          // every section round you has its stairwell down, even if it was built earlier
+                    int ptx = Math.floorDiv(p.getBlockX(), TILE), ptz = Math.floorDiv(p.getBlockZ(), TILE);
+                    for (int ddx = -1; ddx <= 1; ddx++) for (int ddz = -1; ddz <= 1; ddz++) net.lal.backrooms.studio.StudioLinks.ensureStair(L, ptx + ddx, ptz + ddz);
                 }
-                if (k == BASEMENT && p.tickCount % 20 == 0) BasementFigure.tick(L, p, false);
-                if (k == WATER) LayerExtras.tickWater(L, p);
-                if (k == BASEMENT && p.getY() < FLOOR_Y - 1.5 && p.getY() > FLOOR_Y - 40) {      // fell through a rotten patch
-                    fallInto(p, WATER);
-                    continue;
-                }
-                for (Flight f : d.flights()) {
-                    if (Math.abs(f.x() - p.getX()) > f.steps() + 6 || Math.abs(f.z() - p.getZ()) > f.steps() + 6) continue;
-                    if (f.triggered(p)) {
-                        use(L, p, f);
-                        break;
-                    }
-                }
+                if (!paused && layer == net.lal.backrooms.Strata.LEVEL0 && p.getY() < net.lal.backrooms.Strata.STUDIO_TOP + PREBUILD && p.getY() > net.lal.backrooms.Strata.STUDIO_TOP - 10 && p.tickCount % 10 == 0)
+                    net.lal.backrooms.studio.Studio.ensureAround(L, p.getBlockX(), p.getBlockZ(), 1);       // going down a stairwell or a chute: the Studio is built before you reach it
+                continue;
             }
+            int tx = Math.floorDiv(p.getBlockX(), TILE), tz = Math.floorDiv(p.getBlockZ(), TILE);
+            Data d = Data.get(L, layer);
+            if (!paused) {
+                buildHere(L, layer, p, p.tickCount);
+                if (layer == BASEMENT && p.getY() > net.lal.backrooms.Strata.BASEMENT_TOP - PREBUILD) net.lal.backrooms.studio.Studio.ensureAround(L, p.getBlockX(), p.getBlockZ(), 1);
+                if (layer == BASEMENT && p.getY() < net.lal.backrooms.Strata.WATER_TOP + PREBUILD) buildHere(L, WATER, p, p.tickCount);
+                if (layer == WATER && p.getY() > net.lal.backrooms.Strata.WATER_TOP - PREBUILD) buildHere(L, BASEMENT, p, p.tickCount);
+            }
+            if (layer == BASEMENT && p.tickCount % 20 == 0) BasementFigure.tick(L, p, false);
+            if (layer == WATER) LayerExtras.tickWater(L, p);
         }
     }
 
-    /** Drops you into the layer below at the same x,z: onto the nearest open floor cell there (within 14 blocks), else the middle of its first section. */
-    static void fallInto(ServerPlayer p, ResourceKey<Level> key) {
-        ServerLevel T = level(p.level().getServer(), key);
-        if (T == null) return;
-        ensureAround(T, p.getX(), p.getZ(), 0);
-        int px = p.getBlockX(), pz = p.getBlockZ();
-        net.minecraft.core.BlockPos.MutableBlockPos c = new net.minecraft.core.BlockPos.MutableBlockPos();
-        for (int r = 0; r <= 14; r++)
-            for (int dx = -r; dx <= r; dx++)
-                for (int dz = -r; dz <= r; dz++) {
-                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
-                    c.set(px + dx, FLOOR_Y + 1, pz + dz);
-                    if (!T.getBlockState(c).isAir() || !T.getBlockState(c.above()).isAir() || T.getBlockState(c.below()).isAir()) continue;
-                    p.fallDistance = 0;
-                    p.teleportTo(T, c.getX() + 0.5, FLOOR_Y + 1, c.getZ() + 0.5, Set.of(), p.getYRot(), 0, false);
-                    p.fallDistance = 0;
-                    p.sendOverlayMessage(Component.literal("The floor gives way. Down you go."));
-                    return;
-                }
-        enter(p, key);
-    }
-
-    public static ServerLevel levelOf(MinecraftServer s, ResourceKey<Level> k) {
-        return s.getLevel(k);
+    /** Builds the sections of a layer a player is in or about to reach: the one they stand over, and a neighbour once they are near its edge. */
+    static void buildHere(ServerLevel L, int layer, ServerPlayer p, int tick) {
+        Data d = Data.get(L, layer);
+        int tx = Math.floorDiv(p.getBlockX(), TILE), tz = Math.floorDiv(p.getBlockZ(), TILE);
+        for (int i = -1; i <= 1; i++)
+            for (int j = -1; j <= 1; j++) {
+                int x = tx + i, z = tz + j;
+                if (d.hasTile(x, z)) continue;
+                int lx = p.getBlockX() - tx * TILE, lz = p.getBlockZ() - tz * TILE;
+                boolean near = (i == 0 && j == 0) || (i < 0 ? lx < EDGE : i > 0 ? lx > TILE - EDGE : true) && (j < 0 ? lz < EDGE : j > 0 ? lz > TILE - EDGE : true);
+                if (!near) continue;
+                ensureTile(L, layer, x, z);
+                return;
+            }
     }
 
     /** Where to wake in Level 0 after a long way up. */

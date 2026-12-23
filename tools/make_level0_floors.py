@@ -17,7 +17,7 @@ from make_texture import periodic_noise
 R = "src/main/resources/assets/backrooms/"
 T = R + "textures/block/"
 N = 512
-NAMES = {"level0_floor_wood": "Wood Plank Floor", "level0_carpet_mustard": "Mustard Carpet", "level0_carpet_pale": "Pale Carpet"}
+NAMES = {"level0_floor_wood": "Wood Plank Floor", "level0_carpet_mustard": "Mustard Carpet", "level0_carpet_pale": "Pale Carpet", "level0_carpet_store": "Store Carpet"}
 
 
 def carpet(base, warm, stain, seed, name):
@@ -70,4 +70,5 @@ if __name__ == "__main__":
     wood()
     carpet((196, 170, 70), (206, 160, 60), (150, 120, 50), 2071, "level0_carpet_mustard")
     carpet((206, 198, 176), (212, 200, 170), (168, 158, 134), 2072, "level0_carpet_pale")
+    carpet((104, 98, 116), (110, 100, 118), (76, 72, 88), 2073, "level0_carpet_store")      # 20 Dec: the abandoned store's purple-grey commercial carpet
     derived()

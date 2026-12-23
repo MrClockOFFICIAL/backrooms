@@ -1,0 +1,29 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "backrooms:block/pt_sky_arch"
+  },
+  "facing=up": {
+   "model": "backrooms:block/pt_sky_arch",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "backrooms:block/pt_sky_arch",
+   "x": 270
+  },
+  "facing=south": {
+   "model": "backrooms:block/pt_sky_arch",
+   "x": 90
+  },
+  "facing=west": {
+   "model": "backrooms:block/pt_sky_arch",
+   "x": 90,
+   "y": 90
+  },
+  "facing=east": {
+   "model": "backrooms:block/pt_sky_arch",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

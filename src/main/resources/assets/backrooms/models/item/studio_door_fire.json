@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "backrooms:block/st/door_fire_top"
+ }
+}

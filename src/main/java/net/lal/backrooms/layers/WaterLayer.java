@@ -16,21 +16,30 @@ final class WaterLayer {
 
     static void build(ServerLevel L, Layers.Data d, int tx, int tz) {
         RandomSource r = RandomSource.create(Layers.mix(L.getSeed(), tx, tz, 0xA7E5D4L));
-        Layout P = Layers.plan(L, tx, tz, 0x5eedba5eL, r);
+        Layout P = Layers.plan(L, Layers.WATER, tx, tz, 0x5eedba5eL, r);
         int[] mid = Layers.middle(P);
         boolean[][] reach = Level0Basement.reach(P, mid[0], mid[1]);
         WaterDamage.place(L, P, r, reach, mid[0], mid[1]);
         int ox = P.origin.getX(), oz = P.origin.getZ();
         d.add("o|" + tx + "|" + tz + "|" + (ox + mid[0]) + "|" + (oz + mid[1]));
         bedrooms(L, P, r, reach);
-        java.util.List<Layers.Flight> mine = new java.util.ArrayList<>();
-        for (int n = 0; n < 2; n++) {                                   // two ways up per section
-            Layers.Flight f = Layers.findFlight(P, r, false, Layers.FLOOR_Y, mine, ox, oz, false);
-            if (f == null) break;
-            Layers.buildFlight(L, f);
-            wetSteps(L, f);
-            mine.add(f);
-            d.add(f.key());
+        int fw = net.lal.backrooms.Strata.WATER_FLOOR, fb = net.lal.backrooms.Strata.BASEMENT_FLOOR;
+        for (int k = 0; k < 2; k++) {                                   // the lower halves of the two stairwells up (the Basement section over this one builds the upper halves)
+            int[] c = Shaft.position(L.getSeed(), tx, tz, Shaft.SALT_BW + k);
+            Shaft.place(L, c[0], c[1], fw, fb, fw, net.lal.backrooms.Strata.WATER_TOP - 1);
+            net.minecraft.core.BlockPos fd = Shaft.footDoor(c[0], c[1], fw);
+            Shaft.open(L, fd, Shaft.bottomOut(), fw, Layers.H - 1, net.lal.backrooms.level0.WaterBlocks.FLOOR_WET.defaultBlockState(), 60);
+            wetFoot(L, c[0], c[1], fw);
+        }
+    }
+
+    /** The lowest steps of the way up are slick: a film of water on the first stretch of floor outside the foot, and an arrow on the wall [ANSWER 16 Dec: wet lowest steps]. */
+    static void wetFoot(ServerLevel L, int cx, int cz, int fw) {
+        net.minecraft.core.BlockPos fd = Shaft.footDoor(cx, cz, fw);
+        for (int k = 0; k <= 2; k++) {
+            net.minecraft.core.BlockPos at = fd.west(k);
+            if (L.getBlockState(at).isAir() && L.getBlockState(at.below()).isSolid())
+                L.setBlock(at, net.lal.backrooms.level0.WaterBlocks.FILM.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
         }
     }
 
@@ -59,7 +68,7 @@ final class WaterLayer {
      */
     static void bedrooms(ServerLevel L, Layout P, RandomSource r, boolean[][] reach) {
         if (r.nextFloat() >= BasementConfig.get().bedrooms) return;
-        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = Layers.FLOOR_Y + 1;
+        int S = net.lal.backrooms.BackroomsGenerator.SIZE, ox = P.origin.getX(), oz = P.origin.getZ(), y = net.lal.backrooms.Strata.WATER_FLOOR + 1;
         for (int tries = 0; tries < 300; tries++) {
             int x = 4 + r.nextInt(S - 10), z = 4 + r.nextInt(S - 10);
             boolean ok = true;

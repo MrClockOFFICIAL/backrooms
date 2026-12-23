@@ -11,4 +11,7 @@ public class LodgerRenderState extends LivingEntityRenderState {
     public float crawl, speed;
     /** True for a few ticks after being hurt. */
     public boolean flinch;
+    /** The state it was in before this one (-1 none), so the model can melt between poses; and 0..1 from its id, which gives each its own gait, breath and tilt. */
+    public int prevMode = -1;
+    public float seed;
 }

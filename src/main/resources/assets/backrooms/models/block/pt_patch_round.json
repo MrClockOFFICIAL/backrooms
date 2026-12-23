@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "all": "backrooms:block/pt_patch_round",
+  "particle": "backrooms:block/pt_patch_round"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    16,
+    0.04,
+    16
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "texture": "#all",
+     "light_emission": 12
+    },
+    "down": {
+     "texture": "#all",
+     "light_emission": 12
+    }
+   }
+  }
+ ]
+}

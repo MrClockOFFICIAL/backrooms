@@ -35,6 +35,7 @@ public final class SpawnEggs {
         add("slime_blob", net.lal.backrooms.momo.MomoEntities.SLIME_BLOB);
         add("slime_walker", net.lal.backrooms.momo.MomoEntities.SLIME_WALKER);
         add("lodger", net.lal.backrooms.lodger.LodgerEntities.LODGER);
+        add("still_life", net.lal.backrooms.stilllife.StillLives.TYPE);
         add("oosna", net.lal.backrooms.lattice.Oosna.TYPE);
         ALL.addAll(List.of(net.lal.backrooms.momo.MomoEntities.MOMO_SPAWN_EGG, net.lal.backrooms.bacteria.BacteriaEntities.BACTERIA_SPAWN_EGG,
                 net.lal.backrooms.level94.Level94Entities.ANIMATION_SPAWN_EGG, net.lal.backrooms.level1.Level1Entities.WORKER_SPAWN_EGG,

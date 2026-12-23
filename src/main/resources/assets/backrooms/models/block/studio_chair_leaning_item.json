@@ -1,0 +1,164 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/dark",
+  "t1": "backrooms:block/st/steel",
+  "particle": "backrooms:block/st/dark"
+ },
+ "elements": [
+  {
+   "from": [
+    2.5,
+    0.2,
+    8.35
+   ],
+   "to": [
+    12.5,
+    15.8,
+    9.35
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10.0,
+      15.6
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10.0,
+      15.6
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.0,
+      15.6
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.0,
+      15.6
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10.0,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "axis": "x",
+    "angle": 14,
+    "origin": [
+     7.5,
+     0.2,
+     8.35
+    ]
+   }
+  },
+  {
+   "from": [
+    3.5,
+    0.2,
+    6.65
+   ],
+   "to": [
+    13.5,
+    15.8,
+    7.65
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10.0,
+      15.6
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10.0,
+      15.6
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      1.0,
+      15.6
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      1.0,
+      15.6
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10.0,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "axis": "x",
+    "angle": 14,
+    "origin": [
+     7.5,
+     0.2,
+     6.65
+    ]
+   }
+  }
+ ]
+}

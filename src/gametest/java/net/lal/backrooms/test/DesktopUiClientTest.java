@@ -320,9 +320,20 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         }
         moveTo(ctx, r[0] + r[2] / 2.0, r[1] + r[3] / 2.0);
         ctx.waitTick();
-        ctx.getInput().pressMouse(0);
-        ctx.getInput().pressMouse(0);
-        ctx.waitTick();
+        String app = key.substring(key.indexOf(':') + 1);
+        // two clicks count as one double-click within 450 ms. A big window drawn without a graphics card can take longer than that over a single
+        // frame, and then it was never a double-click: only those are tried again. One that was quick enough and opened nothing is a failure.
+        for (int go = 1; go <= 8; go++) {
+            long from = System.nanoTime();
+            ctx.getInput().pressMouse(0);
+            ctx.getInput().pressMouse(0);
+            long took = (System.nanoTime() - from) / 1_000_000;
+            ctx.waitTick();
+            boolean open = has(ctx, app);
+            System.out.println("[ui] double-click " + key + ", try " + go + ": " + took + " ms, " + (open ? "opened" : "not opened"));
+            if (open || took < 450) return;
+            ctx.waitTicks(12);
+        }
     }
 
     /** Press on the slider's knob end, drag to a fraction of its track (past 0..1 goes beyond the ends), let go. */

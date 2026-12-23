@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/p_torn",
+  "particle": "backrooms:block/st/p_torn"
+ },
+ "elements": [
+  {
+   "from": [
+    2.16,
+    0.7,
+    7.995
+   ],
+   "to": [
+    13.84,
+    15.3,
+    8.005
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

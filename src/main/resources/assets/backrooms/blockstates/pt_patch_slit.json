@@ -1,0 +1,29 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "backrooms:block/pt_patch_slit"
+  },
+  "facing=down": {
+   "model": "backrooms:block/pt_patch_slit",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "backrooms:block/pt_patch_slit",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/pt_patch_slit",
+   "x": 270
+  },
+  "facing=east": {
+   "model": "backrooms:block/pt_patch_slit",
+   "x": 90,
+   "y": 90
+  },
+  "facing=west": {
+   "model": "backrooms:block/pt_patch_slit",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

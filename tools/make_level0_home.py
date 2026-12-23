@@ -342,6 +342,25 @@ cf = S.cell("cooler_front", cooler_front)
 dsf = S.cell("desk_front", desk_front)
 wdf = S.cell("wardrobe_front", wardrobe_front)
 rdf = S.cell("radiator_front", radiator_front)
+
+
+# --- the Level 0 update, new areas (20 Dec): mannequins, a chandelier, a monitor rack, a folding chair, a floor decal. [DEFAULT] looks from the reference photos.
+def rack_front(f, rng, p):
+    y, x = grid(p)
+    a = fill((28, 28, 32), p)
+    a[..., :3] += grain(rng, 5, p)
+    for yy, xx, col in ((0.08, 0.08, (150, 220, 160)), (0.08, 0.55, (230, 235, 240)), (0.4, 0.08, (160, 190, 230)), (0.4, 0.55, (150, 220, 160))):
+        a[(y > p * yy) & (y < p * (yy + 0.26)) & (x > p * xx) & (x < p * (xx + 0.37)), :3] = col                      # a small screen
+    a[(y > p * 0.74) & (y < p * 0.8) & (x > p * 0.1) & (x < p * 0.9), :3] = (70, 70, 74)                                # a VCR slot
+    a[(y > p * 0.86) & (y < p * 0.9) & (x > p * 0.7) & (x < p * 0.76), :3] = (210, 60, 50)                              # its red light
+    return shade_edges(a, 0.2, p)
+
+
+manikin = c("manikin", (214, 200, 176), 10, 0.15)
+manikin_dark = c("manikin_dark", (176, 162, 138), 10, 0.15)
+fold_wood = c("fold_wood", (170, 112, 56), 12, 0.2)
+decal_yellow = c("decal_yellow", (226, 196, 52), 8, 0.1)
+rkf = S.cell("rack_front", rack_front)
 S.save()
 
 # the red carpet (a block of its own) and the leaded window
@@ -627,6 +646,51 @@ def wardrobe():
 def wall_tv():
     return [b((1, 3, 13), (15, 13, 16), faces(tvs, rubber, rubber)), b((1.5, 3.5, 12.5), (14.5, 12.5, 13), steel)]
 
+def mannequin_stand():
+    m, d = manikin, manikin_dark
+    return [b((5.5, 0, 6.5), (7.7, 13, 9.5), d), b((8.3, 0, 6.5), (10.5, 13, 9.5), d), b((5, 13, 6.5), (11, 21, 9.5), m),
+            b((4, 20, 6.8), (12, 23, 9.2), m), b((2.6, 10, 7), (4.2, 22, 9), d), b((11.8, 10, 7), (13.4, 22, 9), d),
+            b((7.2, 23, 7.4), (8.8, 25, 8.8), d), b((6.6, 25, 6.6), (9.4, 30, 9.4), m)]
+
+
+def mannequin_sit():
+    m, d = manikin, manikin_dark
+    return [b((5.5, 0, 1), (7.7, 2.4, 9), d), b((8.3, 0, 1), (10.5, 2.4, 9), d), b((5, 0, 8), (11, 3, 11.5), m), b((5, 3, 9), (11, 13, 11.5), m),
+            b((4, 11, 9), (12, 14, 11.3), m), b((2.8, 0, 6), (4.4, 2, 11), d), b((11.6, 3, 4), (13.2, 5, 11.4), d),
+            b((7.2, 14, 9.6), (8.8, 16, 10.8), d), b((6.6, 16, 8.8), (9.4, 21, 11.6), m)]
+
+
+def mannequin_lie():
+    m, d = manikin, manikin_dark
+    return [b((5.5, 0, 0), (7.7, 2.4, 7), d), b((8.3, 0, 0), (10.5, 2.4, 7), d), b((5, 0, 7), (11, 3.5, 13), m), b((2.6, 0, 6), (4.2, 2, 13), d),
+            b((11.8, 0, 6), (13.4, 2, 12), d), b((7.2, 0, 13), (8.8, 2, 14), d), b((6.6, 0, 13.4), (9.4, 4.6, 16), m)]
+
+
+def chandelier():
+    br = brass
+    els = [b((7.8, 12, 7.8), (8.2, 16, 8.2), br), b((6, 10, 6), (10, 12, 10), br), b((3.5, 9, 7.6), (12.5, 10.2, 8.4), br), b((7.6, 9, 3.5), (8.4, 10.2, 12.5), br)]
+    for x0, z0 in ((3, 7.3), (12, 7.3), (7.3, 3), (7.3, 12)):
+        els.append(b((x0, 6.6, z0), (x0 + 1.4, 9, z0 + 1.4), cream, light=15))
+    return els
+
+
+def monitor_rack():
+    sides = {"north": rkf, "south": rubber, "east": steel, "west": steel, "up": steel, "down": rubber}
+    return [b((1, 0, 5), (15, 16, 14), sides), b((0.5, 0, 4.5), (1.5, 16, 14.5), steel), b((14.5, 0, 4.5), (15.5, 16, 14.5), steel)]
+
+
+def folding_chair():
+    els = [b((3, 8, 3), (13, 9, 13), fold_wood)]
+    for x0, z0 in ((3, 3), (11.6, 3), (3, 11.6), (11.6, 11.6)):
+        els.append(b((x0, 0, z0), (x0 + 1.4, 8, z0 + 1.4), steel))
+    els += [b((3, 9, 11.6), (13, 17, 12.6), fold_wood), b((3, 10, 11.4), (13, 11, 11.6), steel)]
+    return els
+
+
+def floor_decal():
+    return [b((7, 0, 3), (9, 0.3, 13), decal_yellow), b((3, 0, 7), (13, 0.3, 9), decal_yellow), b((5, 0, 5), (11, 0.3, 11), decal_yellow)]
+
+
 # --------------------------------------------------------------------------- blocks: name -> (title, models-by-variant or one model, shape, extra)
 lang = json.load(open(R + "lang/en_us.json"))
 PIECES = [
@@ -658,6 +722,13 @@ PIECES = [
     ("home_cabinet_desk", "Cabinet Desk", cabinet_desk, None),
     ("home_wardrobe", "Wardrobe", wardrobe, None),
     ("home_wall_tv", "Wall TV", wall_tv, None),
+    ("home_mannequin", "Mannequin", mannequin_stand, None),
+    ("home_mannequin_seated", "Seated Mannequin", mannequin_sit, None),
+    ("home_mannequin_lying", "Fallen Mannequin", mannequin_lie, None),
+    ("home_chandelier", "Chandelier", chandelier, None),
+    ("home_monitor_rack", "Monitor Rack", monitor_rack, None),
+    ("home_folding_chair", "Folding Chair", folding_chair, None),
+    ("home_floor_decal", "Floor Decal", floor_decal, None),
 ]
 ART_PIECES = [("home_painting", "Framed Painting", painting), ("home_easel", "Easel", easel)]
 FRAMES = [("home_frame_carved", "Carved Doorway", "carved"), ("home_frame_patchwork", "Patchwork Door Frame", "patch"),
@@ -739,6 +810,13 @@ shaped("home_octagonal_table", ["###", "# #", " # "], {"#": P}, 2)
 shaped("home_cabinet_desk", ["###", "D D", "D D"], {"#": P, "D": "minecraft:barrel"})
 shaped("home_wardrobe", ["###", "# #", "###"], {"#": "minecraft:dark_oak_planks"})
 shaped("home_wall_tv", ["III", "IGI", "III"], {"I": I, "G": "minecraft:black_stained_glass_pane"})
+shaped("home_mannequin", [" W ", "WWW", " W "], {"W": "minecraft:white_wool"})
+shaped("home_mannequin_seated", ["WW", "WW"], {"W": "minecraft:white_wool"})
+shaped("home_mannequin_lying", ["WWW"], {"W": "minecraft:white_wool"})
+shaped("home_chandelier", ["I", "T", "G"], {"I": "minecraft:iron_nugget", "T": "minecraft:gold_ingot", "G": "minecraft:glowstone_dust"})
+shaped("home_monitor_rack", ["III", "GRG", "III"], {"I": I, "G": "minecraft:black_stained_glass_pane", "R": "minecraft:redstone"})
+shaped("home_folding_chair", ["#  ", "###", "I I"], {"#": P, "I": I})
+shaped("home_floor_decal", ["Y"], {"Y": "minecraft:yellow_dye"}, 2)
 shaped("home_painting", ["SSS", "SPS", "SSS"], {"S": K, "P": PA_}, 2)
 shaped("home_easel", ["SPS", " S ", "S S"], {"S": K, "P": PA_})
 shaped("home_frame_carved", ["#C#", "# #", "# #"], {"#": "minecraft:smooth_sandstone", "C": "minecraft:chiseled_sandstone"})

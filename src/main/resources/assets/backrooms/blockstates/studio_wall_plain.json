@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/studio_wall_plain"
+   },
+   {
+    "model": "backrooms:block/studio_wall_plain_2"
+   },
+   {
+    "model": "backrooms:block/studio_wall_plain_3"
+   }
+  ]
+ }
+}

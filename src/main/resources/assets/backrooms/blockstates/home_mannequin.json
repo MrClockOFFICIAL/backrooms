@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/home_mannequin"
+  },
+  "facing=east": {
+   "model": "backrooms:block/home_mannequin",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/home_mannequin",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/home_mannequin",
+   "y": 270
+  }
+ }
+}

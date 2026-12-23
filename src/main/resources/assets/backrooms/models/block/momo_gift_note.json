@@ -1,0 +1,76 @@
+{
+ "textures": {
+  "g": "backrooms:block/momo_gifts",
+  "particle": "backrooms:block/momo_gifts"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    4
+   ],
+   "to": [
+    11,
+    0.12,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      7.0,
+      0.125
+     ],
+     "texture": "#g"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      0.0,
+      7.0,
+      0.125
+     ],
+     "texture": "#g"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      0.125
+     ],
+     "texture": "#g"
+    },
+    "west": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      0.125
+     ],
+     "texture": "#g"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#g"
+    },
+    "down": {
+     "uv": [
+      4.0,
+      0.0,
+      7.0,
+      4.0
+     ],
+     "texture": "#g"
+    }
+   }
+  }
+ ]
+}

@@ -10,4 +10,6 @@ public class WallflowerRenderState extends LivingEntityRenderState {
     public boolean hasBlock;
     /** The figure takes the colour of the block it copies (ARGB). */
     public int tint = 0xFFFFFFFF;
+    /** 0..1 from the creature's id: its own cadence, lean and drift. */
+    public float seed;
 }

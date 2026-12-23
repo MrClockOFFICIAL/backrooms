@@ -70,11 +70,21 @@ def gilt():
     mw.save("level0_wallpaper_gilt", _damask((222, 208, 160), (176, 144, 62), (150, 118, 44), 1, 128))
 
 
+def green():
+    """A flat deep-green painted wall (20 Dec: the attic hall's columns): a slightly mottled satin paint with a few brush streaks."""
+    img = mw.paper((66, 106, 74), mottle=0.02, grain=0.01)
+    x, y = mw.grid()
+    for _ in range(36):                                                    # faint vertical roller streaks
+        cx, w = rng.uniform(0, N), rng.uniform(2, 7)
+        img = mw.blend(img, mw.down((np.abs(mw.wrapped(x - cx)) < w).astype(float)), (58, 96, 66), 0.18)
+    mw.save("level0_wallpaper_green", img)
+
+
 def silver():
     mw.save("level0_wallpaper_silver", _damask((200, 202, 200), (150, 154, 156), (126, 130, 134), 2, 128))
 
 
 if __name__ == "__main__":
-    diamond(); leaf(); gilt(); silver()
-    w2.NEW = {"diamond": "Diamond", "leaf": "Leaf", "gilt": "Gilt Damask", "silver": "Silver Damask"}
+    diamond(); leaf(); gilt(); silver(); green()
+    w2.NEW = {"diamond": "Diamond", "leaf": "Leaf", "gilt": "Gilt Damask", "silver": "Silver Damask", "green": "Green Paint"}
     w2.derived()

@@ -1,0 +1,21 @@
+package net.lal.backrooms.mixin;
+
+import net.lal.backrooms.pools.client.PoolClient;
+import net.lal.backrooms.studio.client.StudioClient;
+import net.minecraft.client.renderer.LightmapRenderStateExtractor;
+import net.minecraft.client.renderer.state.LightmapRenderState;
+import org.joml.Vector3f;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** Light that is everywhere in a place, taken away. The Studio's rooms, with their lights switched off; and the poolrooms' floors under the deck: the light that is everywhere in the dimension fades with depth, so only the lamps are left. */
+@Mixin(LightmapRenderStateExtractor.class)
+public abstract class PoolLightMixin {
+    @Inject(method = "extract", at = @At("RETURN"), require = 0)
+    private void backrooms$deep(LightmapRenderState state, float partial, CallbackInfo ci) {
+        float k = Math.max(PoolClient.dark(), StudioClient.dark());
+        if (k > 0.01f && state.ambientColor != null) state.ambientColor = new Vector3f(state.ambientColor).mul(1 - k);
+    }
+}
