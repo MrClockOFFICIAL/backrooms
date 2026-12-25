@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lf_awning"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lf_awning",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lf_awning",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lf_awning",
+   "y": 270
+  }
+ }
+}

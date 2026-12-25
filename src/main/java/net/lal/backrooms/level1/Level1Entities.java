@@ -34,7 +34,7 @@ public final class Level1Entities {
 
     private static Item egg(String name, EntityType<?> type) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id(name));
-        return Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawns(type)));
+        return Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(type)));
     }
 
     private static SoundEvent sound(String path) {

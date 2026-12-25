@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "backrooms:block/of/garage_floor_2"
+ }
+}

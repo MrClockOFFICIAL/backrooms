@@ -77,6 +77,8 @@ public final class Vitals {
         if (dim == net.lal.backrooms.collective.Collective.KEY) return k.collective;
         if (dim == net.lal.backrooms.dreamworld.Dreamworld.KEY) return k.dreamworld;
         if (dim == net.lal.backrooms.lattice.Lattice.KEY) return k.lattice;
+        if (dim == net.lal.backrooms.longstair.LongStair.KEY) return k.level64bit;
+        if (dim == net.lal.backrooms.pipes.PipeDreams.KEY) return k.pipeDreams;
         return 0;
     }
 
@@ -93,6 +95,7 @@ public final class Vitals {
                 continue;
             }
             VitalsConfig k = VitalsConfig.get();
+            float had = st[0];
             boolean spent = false;
             if (p.isSprinting() || testSprint) { st[0] -= k.sprintCost / 20; spent = true; }
             boolean ground = p.onGround();
@@ -103,6 +106,7 @@ public final class Vitals {
                 float thirst = net.lal.backrooms.level1.Thirst.get(p);
                 st[0] += (float) (k.recovery / 20 * (thirst < k.thirstySlowBelow ? 0.5 : 1));
             }
+            if (st[0] < had) st[0] = had - (had - st[0]) * (float) (1 - .85 * net.lal.backrooms.longstair.Perils.mist(p));       // (the endless staircase's mist: climbing is no effort in it)
             st[0] = Math.clamp(st[0], 0, MAX);
             st[1] = stillExhausted(st[1] == 1, st[0]) ? 1 : 0;
             if (st[1] == 1) {

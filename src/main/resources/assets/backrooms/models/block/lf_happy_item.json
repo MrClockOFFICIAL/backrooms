@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lf/happy",
+  "particle": "backrooms:block/lf/happy"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    6.3333,
+    7.9833
+   ],
+   "to": [
+    16.0,
+    9.6667,
+    8.0167
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

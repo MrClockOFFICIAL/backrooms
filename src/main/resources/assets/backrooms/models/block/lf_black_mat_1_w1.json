@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "backrooms:block/lf/black_mat_1_w1"
+ }
+}

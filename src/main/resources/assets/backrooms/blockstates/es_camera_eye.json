@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/es_camera_eye"
+  },
+  "facing=east": {
+   "model": "backrooms:block/es_camera_eye",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/es_camera_eye",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/es_camera_eye",
+   "y": 270
+  }
+ }
+}

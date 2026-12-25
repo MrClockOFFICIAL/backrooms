@@ -1,0 +1,314 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:block_state",
+  "block_state_property": "glyph",
+  "cases": [
+   {
+    "when": "0",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_0_0"
+    }
+   },
+   {
+    "when": "1",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_1_0"
+    }
+   },
+   {
+    "when": "2",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_2_0"
+    }
+   },
+   {
+    "when": "3",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_3_0"
+    }
+   },
+   {
+    "when": "4",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_4_0"
+    }
+   },
+   {
+    "when": "5",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_5_0"
+    }
+   },
+   {
+    "when": "6",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_6_0"
+    }
+   },
+   {
+    "when": "7",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_7_0"
+    }
+   },
+   {
+    "when": "8",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_8_0"
+    }
+   },
+   {
+    "when": "9",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_9_0"
+    }
+   },
+   {
+    "when": "10",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_10_0"
+    }
+   },
+   {
+    "when": "11",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_11_0"
+    }
+   },
+   {
+    "when": "12",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_12_0"
+    }
+   },
+   {
+    "when": "13",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_13_0"
+    }
+   },
+   {
+    "when": "14",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_14_0"
+    }
+   },
+   {
+    "when": "15",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_15_0"
+    }
+   },
+   {
+    "when": "16",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_16_0"
+    }
+   },
+   {
+    "when": "17",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_17_0"
+    }
+   },
+   {
+    "when": "18",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_18_0"
+    }
+   },
+   {
+    "when": "19",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_19_0"
+    }
+   },
+   {
+    "when": "20",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_20_0"
+    }
+   },
+   {
+    "when": "21",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_21_0"
+    }
+   },
+   {
+    "when": "22",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_22_0"
+    }
+   },
+   {
+    "when": "23",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_23_0"
+    }
+   },
+   {
+    "when": "24",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_24_0"
+    }
+   },
+   {
+    "when": "25",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_25_0"
+    }
+   },
+   {
+    "when": "26",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_26_0"
+    }
+   },
+   {
+    "when": "27",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_27_0"
+    }
+   },
+   {
+    "when": "28",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_28_0"
+    }
+   },
+   {
+    "when": "29",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_29_0"
+    }
+   },
+   {
+    "when": "30",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_30_0"
+    }
+   },
+   {
+    "when": "31",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_31_0"
+    }
+   },
+   {
+    "when": "32",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_32_0"
+    }
+   },
+   {
+    "when": "33",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_33_0"
+    }
+   },
+   {
+    "when": "34",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_34_0"
+    }
+   },
+   {
+    "when": "35",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_35_0"
+    }
+   },
+   {
+    "when": "36",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_36_0"
+    }
+   },
+   {
+    "when": "37",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_37_0"
+    }
+   },
+   {
+    "when": "38",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_38_0"
+    }
+   },
+   {
+    "when": "39",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_39_0"
+    }
+   },
+   {
+    "when": "40",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_40_0"
+    }
+   },
+   {
+    "when": "41",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_41_0"
+    }
+   },
+   {
+    "when": "42",
+    "model": {
+     "type": "minecraft:model",
+     "model": "backrooms:block/es_letter_42_0"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "backrooms:block/es_letter_0_0"
+  }
+ }
+}

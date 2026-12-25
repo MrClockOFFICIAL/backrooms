@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lf/crack",
+  "particle": "backrooms:block/lf/crack"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    15.8,
+    0
+   ],
+   "to": [
+    16,
+    15.9,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

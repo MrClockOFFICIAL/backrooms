@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/mirror",
+  "t1": "backrooms:block/of/steel",
+  "particle": "backrooms:block/of/mirror"
+ },
+ "elements": [
+  {
+   "from": [
+    1.0,
+    1.0,
+    7.7
+   ],
+   "to": [
+    15.0,
+    15.0,
+    8.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.6,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.6,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      0.6
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      0.6
+     ]
+    }
+   }
+  }
+ ]
+}

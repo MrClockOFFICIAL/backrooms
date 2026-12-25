@@ -1,0 +1,145 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/es/wood_dark",
+  "particle": "backrooms:block/es/wood_dark"
+ },
+ "elements": [
+  {
+   "from": [
+    12,
+    2.5,
+    0
+   ],
+   "to": [
+    14,
+    3.9,
+    0.5854
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.585,
+      1.4
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.585,
+      1.4
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2,
+      0.585
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2,
+      0.585
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    2.5,
+    0
+   ],
+   "to": [
+    16,
+    3.9,
+    1.3695
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.369,
+      1.4
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.369,
+      1.4
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2,
+      1.369
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2,
+      1.369
+     ]
+    }
+   }
+  }
+ ]
+}

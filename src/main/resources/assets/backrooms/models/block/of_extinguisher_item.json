@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/cab_ext",
+  "t1": "backrooms:block/of/light",
+  "particle": "backrooms:block/of/cab_ext"
+ },
+ "elements": [
+  {
+   "from": [
+    3.0,
+    0.5,
+    6.5
+   ],
+   "to": [
+    13.0,
+    15.5,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10,
+      15
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      3,
+      15
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      3,
+      15
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10,
+      3
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10,
+      3
+     ]
+    }
+   }
+  }
+ ]
+}

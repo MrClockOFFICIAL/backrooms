@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "south": "backrooms:block/lh/wall_warm_base",
+  "east": "backrooms:block/lh/wall_warm_base",
+  "west": "backrooms:block/lh/wall_warm_base",
+  "particle": "backrooms:block/lh/wall_warm_base",
+  "north": "backrooms:block/lh/wall_warm_base",
+  "up": "backrooms:block/lh/cap",
+  "down": "backrooms:block/lh/cap"
+ }
+}

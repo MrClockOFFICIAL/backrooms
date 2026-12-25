@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/es_sign_stand"
+  },
+  "facing=east": {
+   "model": "backrooms:block/es_sign_stand",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/es_sign_stand",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/es_sign_stand",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/pallet",
+  "t1": "backrooms:block/of/paper",
+  "t2": "backrooms:block/of/print_c",
+  "particle": "backrooms:block/of/pallet"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    3,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      16,
+      3
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      16,
+      3
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      14,
+      3
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      14,
+      3
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      16,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      16,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.6,
+    3,
+    1.6
+   ],
+   "to": [
+    15.4,
+    12,
+    14.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14.8,
+      9
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14.8,
+      9
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      12.8,
+      9
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      12.8,
+      9
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14.8,
+      12.8
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14.8,
+      12.8
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.4,
+    12,
+    2.2
+   ],
+   "to": [
+    14.6,
+    12.1,
+    13.8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#t2",
+     "uv": [
+      0,
+      0,
+      13.2,
+      11.6
+     ]
+    }
+   }
+  }
+ ]
+}

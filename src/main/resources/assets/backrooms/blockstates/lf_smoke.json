@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "low=false,thin=false": {
+   "model": "backrooms:block/lf_smoke_00"
+  },
+  "low=false,thin=true": {
+   "model": "backrooms:block/lf_smoke_01"
+  },
+  "low=true,thin=false": {
+   "model": "backrooms:block/lf_smoke_10"
+  },
+  "low=true,thin=true": {
+   "model": "backrooms:block/lf_smoke_11"
+  }
+ }
+}

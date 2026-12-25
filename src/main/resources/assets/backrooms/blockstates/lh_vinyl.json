@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/lh_vinyl"
+   },
+   {
+    "model": "backrooms:block/lh_vinyl_1"
+   },
+   {
+    "model": "backrooms:block/lh_vinyl_2"
+   }
+  ]
+ }
+}

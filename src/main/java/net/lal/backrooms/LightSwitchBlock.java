@@ -52,8 +52,9 @@ public class LightSwitchBlock extends WallFixtureBlock {
 
     /** Turns the ceiling lights around {@code pos} on or off; returns how many changed. */
     public static int switchRoom(ServerLevel level, BlockPos pos, boolean on) {
+        if (net.lal.backrooms.home.Home.in(level)) return net.lal.backrooms.home.HomeThings.switched(level, pos, on);     // (a room's switch works that room)
         int n = 0;
-        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-RADIUS, 0, -RADIUS), pos.offset(RADIUS, 13, RADIUS)))
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-RADIUS, 0, -RADIUS), pos.offset(RADIUS, net.lal.backrooms.offices.Offices.in(level, pos.getY()) ? 4 : 13, RADIUS)))
             if (LightPanelBlock.setSwitched(level, p.immutable(), on)) n++;
         return n;
     }

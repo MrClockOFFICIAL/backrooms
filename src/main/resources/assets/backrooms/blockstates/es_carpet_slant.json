@@ -1,0 +1,40 @@
+{
+ "variants": {
+  "facing=north,kind=0": {
+   "model": "backrooms:block/es_carpet_slant_0"
+  },
+  "facing=east,kind=0": {
+   "model": "backrooms:block/es_carpet_slant_0",
+   "y": 90,
+   "uvlock": false
+  },
+  "facing=south,kind=0": {
+   "model": "backrooms:block/es_carpet_slant_0",
+   "y": 180,
+   "uvlock": false
+  },
+  "facing=west,kind=0": {
+   "model": "backrooms:block/es_carpet_slant_0",
+   "y": 270,
+   "uvlock": false
+  },
+  "facing=north,kind=1": {
+   "model": "backrooms:block/es_carpet_slant_1"
+  },
+  "facing=east,kind=1": {
+   "model": "backrooms:block/es_carpet_slant_1",
+   "y": 90,
+   "uvlock": false
+  },
+  "facing=south,kind=1": {
+   "model": "backrooms:block/es_carpet_slant_1",
+   "y": 180,
+   "uvlock": false
+  },
+  "facing=west,kind=1": {
+   "model": "backrooms:block/es_carpet_slant_1",
+   "y": 270,
+   "uvlock": false
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "carton": "backrooms:block/pipes/carton",
+  "particle": "backrooms:block/pipes/carton"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    12,
+    15
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      14,
+      12
+     ],
+     "texture": "#carton"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      14,
+      14
+     ],
+     "texture": "#carton"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      14,
+      12
+     ],
+     "texture": "#carton"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      14,
+      12
+     ],
+     "texture": "#carton"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      14,
+      14
+     ],
+     "texture": "#carton"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      14,
+      12
+     ],
+     "texture": "#carton"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    12,
+    3
+   ],
+   "to": [
+    12,
+    19,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      9,
+      7
+     ],
+     "texture": "#carton"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      9,
+      10
+     ],
+     "texture": "#carton"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      10,
+      7
+     ],
+     "texture": "#carton"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      10,
+      7
+     ],
+     "texture": "#carton"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      9,
+      10
+     ],
+     "texture": "#carton"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      9,
+      7
+     ],
+     "texture": "#carton"
+    }
+   }
+  }
+ ]
+}

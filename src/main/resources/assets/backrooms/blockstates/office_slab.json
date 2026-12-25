@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/office_slab"
+   },
+   {
+    "model": "backrooms:block/office_slab_2"
+   },
+   {
+    "model": "backrooms:block/office_slab_3"
+   }
+  ]
+ }
+}

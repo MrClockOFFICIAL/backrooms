@@ -1,0 +1,27 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "backrooms:block/lf/wall_tile_3_w1",
+  "particle": "backrooms:block/lf/wall_tile_3_w1"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "cullface": "north"
+    }
+   }
+  }
+ ]
+}

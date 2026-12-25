@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/pf_sky",
+    "weight": 26
+   },
+   {
+    "model": "backrooms:block/pf_sky_0"
+   },
+   {
+    "model": "backrooms:block/pf_sky_1"
+   },
+   {
+    "model": "backrooms:block/pf_sky_2"
+   }
+  ]
+ }
+}

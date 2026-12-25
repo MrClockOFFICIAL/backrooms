@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/cloth",
+  "particle": "backrooms:block/of/cloth"
+ },
+ "elements": [
+  {
+   "from": [
+    3.2,
+    0,
+    12.6
+   ],
+   "to": [
+    12.8,
+    5.4,
+    14.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      9.6,
+      5.4
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      9.6,
+      5.4
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.8,
+      5.4
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.8,
+      5.4
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      9.6,
+      1.8
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      9.6,
+      1.8
+     ]
+    }
+   }
+  }
+ ]
+}

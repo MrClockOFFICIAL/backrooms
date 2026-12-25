@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/st/shoeblack",
+  "particle": "backrooms:block/st/shoeblack"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    12
+   ],
+   "to": [
+    13,
+    9,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10,
+      9
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10,
+      9
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2,
+      9
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      2,
+      9
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10,
+      2
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10,
+      2
+     ]
+    }
+   }
+  }
+ ]
+}

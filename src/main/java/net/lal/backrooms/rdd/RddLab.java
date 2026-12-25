@@ -9,7 +9,7 @@ import net.lal.backrooms.level94.DecorBlock;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -24,7 +24,7 @@ public final class RddLab {
     public static final List<Block> ALL = new ArrayList<>();
 
     static BlockBehaviour.Properties metal() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).strength(3.5f, 6f).requiresCorrectToolForDrops();
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).strength(3.5f, 6f).requiresCorrectToolForDrops();
     }
 
     static Block reg(String id, Function<BlockBehaviour.Properties, Block> make, BlockBehaviour.Properties p) {
@@ -65,7 +65,7 @@ public final class RddLab {
     public static final Block PANEL = reg("lab_metal_panel", Block::new, metal());
     public static final Block PANEL_VENTED = reg("lab_metal_panel_vented", Block::new, metal());
     public static final Block PANEL_RIVETED = reg("lab_metal_panel_riveted", Block::new, metal());
-    public static final Block GLASS = reg("lab_reinforced_glass", p -> new net.minecraft.world.level.block.TransparentBlock(p) {}, metal().noOcclusion().sound(BlockSoundSets.GLASS));
+    public static final Block GLASS = reg("lab_reinforced_glass", p -> new net.minecraft.world.level.block.TransparentBlock(p) {}, metal().noOcclusion().sound(SoundType.GLASS));
     public static final Block CONTAINMENT_HOUSING = reg("lab_containment_housing", Block::new, metal().lightLevel(s -> 4));
     public static final Block HAZARD_PLATING = reg("lab_hazard_plating", Block::new, metal());
 

@@ -324,6 +324,66 @@ def props():
     floor("drain_cover", "Drain Cover", [el(2, 0, 2, 14, 1, 14, "steel", up="drain")], solid=False, group="sunk")
 
 
+def over(els):
+    """Boxes that reach out past their own block stay part of it, instead of making more parts."""
+    return [e if e["rot"] or (min(e["a"][0], e["a"][2]) >= 0 and max(e["b"][0], e["b"][2]) <= 16 and e["a"][1] >= 0) else dict(e, rot=("y", 0, [8, 0, 8])) for e in els]
+
+
+def floors():
+    """What came with the six floors [23 Dec]."""
+    draw("menu", (34, 44, 42), lambda d, W, H: [d.rectangle((0, 0, W, H), outline=(150, 108, 66), width=W // 30), d.text((W * .30, H * .07), "MENU", font=font(H * .15), fill=(240, 236, 214)),
+         [d.text((W * (.07 if k < 4 else .54), H * (.30 + .155 * (k % 4))), t, font=font(H * .088), fill=(232, 226, 206) if k % 3 else (170, 206, 200)) for k, t in enumerate(
+             ("Warm Blue  2.10", "Lane Four  1.75", "Second Rinse  3", "Still Water  0", "Half Lap  2.40", "Tile Cream  1.90", "The Usual  --", "Echo  4.05"))]], (128, 64), g=5)
+    draw("score", (20, 24, 26), lambda d, W, H: [d.rectangle((0, 0, W, H), outline=(90, 96, 100), width=W // 60), [d.rectangle((W * .05, H * (.1 + .155 * k), W * .95, H * (.2 + .155 * k)), fill=(34, 40, 42)) for k in range(6)],
+         [d.text((W * .07, H * (.095 + .155 * k)), str(k + 1), font=font(H * .10), fill=(104, 112, 112)) for k in range(6)]], (144, 96), g=4)
+    draw("score_polo", (20, 24, 26), lambda d, W, H: [d.rectangle((0, 0, W, H), outline=(90, 96, 100), width=W // 60), d.text((W * .08, H * .08), "HOME", font=font(H * .13), fill=(210, 212, 204)), d.text((W * .66, H * .08), "AWAY", font=font(H * .13), fill=(210, 212, 204)),
+         d.text((W * .10, H * .26), "07", font=font(H * .34), fill=(236, 74, 48)), d.text((W * .68, H * .26), "07", font=font(H * .34), fill=(236, 74, 48)), d.text((W * .36, H * .66), "3:14", font=font(H * .24), fill=(240, 180, 62)), d.text((W * .43, H * .10), "Q3", font=font(H * .14), fill=(240, 180, 62))], (144, 96), g=4)
+    for k, t in enumerate(("114", "114", "411", "141")):
+        draw(f"hoteldoor{k}", (92, 58, 40), lambda d, W, H, t=t: [d.rectangle((W * .03, H * .01, W * .97, H * .99), outline=(62, 38, 26), width=W // 22), [d.rectangle((W * .16, H * a, W * .84, H * b), outline=(70, 44, 30), width=W // 30) for a, b in ((.08, .16), (.28, .5), (.56, .92))],
+             d.text((W * .34, H * .19), t, font=font(H * .075), fill=(214, 182, 104))], (32, 64), g=7)
+    floor("globe", "Hanging Globe Light", [dict(e, face={}) for e in cyl(8, 8, 5, 1, 11, "lamp")] + cyl(8, 8, 2, 11, 12.4, "brass") + [el(7.6, 12.4, 7.6, 8.4, 16, 8.4, "black")], solid=False, light=14, group="hang")
+    floor("cable", "Lamp Cable", [el(7.6, 0, 7.6, 8.4, 16, 8.4, "black")], solid=False, group="hang")
+    floor("rope_climb", "Climbing Rope", cyl(8, 8, 1.1, 0, 16, "canvas2"), solid=False, group="hang")
+    floor("rope_knot", "End of a Climbing Rope", cyl(8, 8, 1.1, 5, 16, "canvas2") + cyl(8, 8, 2.4, 1.4, 5.4, "canvas2"), solid=False, group="hang")
+    floor("chandelier", "Chandelier", over([el(7.5, 8, 7.5, 8.5, 32, 8.5, "brass")] + torus(8, 8, 14, 6, 1.6, "brass", t=1.6) + [e for i in range(8) for e in [el(7.2, 7.6, -5.4, 8.8, 11, -3.8, "lamp", rot=("y", 45 * i, [8, 7.6, 8])), el(7.6, 6.4, -4, 8.4, 7.2, 8, "brass", rot=("y", 45 * i, [8, 7.6, 8]))]] + cyl(8, 8, 2.4, 4, 8, "brass")), solid=False, light=13, group="hang")
+    floor("rail_low", "Low Rail", [el(7, 0, 7, 9, 9, 9, "steel"), el(0, 7.6, 7.3, 16, 9, 8.7, "steel"), el(7.3, 7.6, 0, 8.7, 9, 16, "steel")])
+    floor("rail_hand", "Pool Handrail", [el(7.2, 0, 1.4, 8.8, 14, 3, "chrome"), el(7.2, 0, 13, 8.8, 14, 14.6, "chrome"), el(7.2, 13, 0, 8.8, 14.6, 16, "chrome"), el(7.4, 7, 1.6, 8.6, 8, 14.4, "chrome")])
+    leaf = lambda y, L, a, tilt, m="leaf": el(6.4, y, 8 - L, 9.6, y + .5, 8, m, rot=("y", a, [8, y, 8]))
+    floor("palm", "Plastic Palm", cyl(8, 8, 6, 0, 9, "white") + [el(4.6, 8, 4.6, 11.4, 9.2, 11.4, "soil")] + cyl(8, 8, 1.7, 9, 42, "card") + [leaf(42 + .7 * (k % 4), 14 + 2 * (k % 3), 45 * k, 0) for k in range(8)] + [leaf(45 + .5 * (k % 2), 8, 22.5 + 45 * k, 0) for k in range(8)])
+    floor("fern", "Plastic Fern", cyl(8, 8, 4.4, 0, 6, "cream") + [el(4.8, 5.4, 4.8, 11.2, 6.4, 11.2, "soil")] + [el(7, 6.4 + 1.3 * (k % 4), 0, 9, 6.9 + 1.3 * (k % 4), 8, "leaf", rot=("y", 30 * k, [8, 6.4, 8])) for k in range(12)] + [el(7.7, 6, 7.7, 8.3, 14, 8.3, "leaf")])
+    floor("umbrella", "Pool Umbrella", over(cyl(8, 8, 3.6, 0, 2, "white") + [el(7.4, 2, 7.4, 8.6, 38, 8.6, "white")] + [e for j, (r, y) in enumerate(((15, 32), (11, 34), (6.4, 36))) for e in cyl(8, 8, r, y, y + 2, "orange" if j % 2 else "white")]), solid=False)
+    floor("cafe_table", "Cafe Table", cyl(8, 8, 4, 0, 1, "black") + [el(7.2, 1, 7.2, 8.8, 13, 8.8, "black")] + cyl(8, 8, 7.4, 13, 14.2, "white") + cyl(5.6, 6, 1.3, 14.2, 16, "cream"))
+    floor("cafe_chair", "Cafe Chair", [el(x, 0, z, x + .8, 8, z + .8, "black") for x in (3, 12.2) for z in (3, 12.2)] + [el(3, 8, 3, 13, 9, 13, "wood"), el(3, 9, 12.2, 3.8, 18, 13, "black"), el(12.2, 9, 12.2, 13, 18, 13, "black"), el(3, 14, 12.3, 13, 17.4, 12.9, "wood")])
+    floor("round_table", "Round Table", over(cyl(8, 8, 5, 0, 1.4, "wood") + cyl(8, 8, 1.4, 1.4, 12.4, "wood") + cyl(8, 8, 13, 12.4, 14, "sheet") + cyl(8, 8, 1.6, 14, 15, "brass") + [el(7.5, 15, 7.5, 8.5, 19, 8.5, "white")]))
+    floor("coffee_machine", "Coffee Machine", [el(1, 0, 4, 15, 2, 15, "dark"), el(1, 2, 10, 15, 13, 15, "chrome"), el(1, 9, 5, 15, 13, 10, "chrome"), el(1.4, 13, 5.4, 14.6, 14, 14.6, "dark"), *[el(x, 7.4, 6.4, x + 2, 9, 8.4, "black") for x in (4, 10)], *[el(x, 7.6, 2.6, x + .8, 8.4, 6.4, "black") for x in (4.6, 10.6)], *cyl(5, 7.6, 1.2, 2, 4.4, "white"), el(11, 2, 6.4, 13, 4.4, 8.6, "white")])
+    floor("till", "Old Till", [el(2, 0, 3, 14, 5, 14, "cream"), el(2.6, 5, 7, 13.4, 10, 13, "cream"), el(4, 10, 9, 12, 13, 11, "dark"), *[el(3.4 + 2.2 * i, 5, 3.6 + 1.7 * j, 4.8 + 2.2 * i, 5.8, 4.7 + 1.7 * j, "red" if (i, j) == (3, 1) else "white") for i in range(4) for j in range(2)], el(3, 1, 2.6, 13, 4, 3, "grey")])
+    wall("menu_board", "Menu Board", [el(0, 0, 15, 32, 16, 16, "wood", north="menu")])
+    wall("scoreboard", "Dead Scoreboard", [el(0, 0, 14, 48, 32, 16, "dark", north="score")])
+    wall("scoreboard_polo", "Stopped Scoreboard", [el(0, 0, 14, 48, 32, 16, "dark", north="score_polo")], light=6)
+    wall("hoop", "Basketball Hoop", over([el(-7, 2, 15, 23, 22, 16, "white"), el(3, 6, 14.7, 13, 13, 15, "red"), el(4, 7, 14.5, 12, 12, 15, "white"), el(7, 4.6, 13, 9, 6.4, 15, "red"), el(3.4, 5, 5, 4.4, 6, 14, "red"), el(11.6, 5, 5, 12.6, 6, 14, "red"), el(3.4, 5, 4.4, 12.6, 6, 5.4, "red"), el(3.4, 5, 12.4, 12.6, 6, 13.4, "red"), *[el(4.4 + 2.2 * k, -1, z, 5 + 2.2 * k, 5, z + .3, "sheet") for k in range(4) for z in (5.4, 12.2)]]))
+    for k in range(4):
+        floor(f"hotel_door_{k + 1}", f"Hotel Door {('114', '114', '411', '141')[k]}", [el(0, 0, 13, 1.4, 32, 16, "wood"), el(14.6, 0, 13, 16, 32, 16, "wood"), el(1.4, 30.6, 13, 14.6, 32, 16, "wood"), el(1.4, 0, 14, 14.6, 30.6, 15.6, "wood", north=f"hoteldoor{k}"), el(12, 14, 12.6, 13.4, 15.4, 14, "brass")], group="wall0")
+    floor("goggle_rack", "Rack of Goggles", [el(0, 0, 12, 16, 1.4, 16, "steel"), el(0, 0, 14.6, 1, 31, 16, "steel"), el(15, 0, 14.6, 16, 31, 16, "steel"), *[el(1, y, 14.8, 15, y + .8, 15.6, "steel") for y in (6, 14, 22, 30)], *[el(1.6 + 3.4 * k, y - 4, 12.6, 4.2 + 3.4 * k, y - 2.4, 14.4, "sheet") for k in range(4) for y in (14, 22, 30)], *[el(2.6 + 3.4 * k, y - 2.4, 13.6, 3.2 + 3.4 * k, y + .8, 14.8, "grey") for k in range(4) for y in (14, 22, 30)]], group="wall0")
+    floor("cap_rack", "Rack of Swim Caps and Flip-Flops", [el(0, 0, 6, 16, 1.4, 16, "steel"), *[el(0, y, 6, 16, y + 1, 16, "steel") for y in (10, 20, 30)], el(0, 0, 15, 16, 31, 16, "steel"), *[e for k in range(3) for y in (11, 21) for e in cyl(3 + 5 * k, 10.6, 2, y, y + 3.4, "sheet")], *[el(1 + 5 * k, 1.4, 8, 3 + 5 * k, 2.2, 14, "sheet") for k in range(3)], *[el(3.3 + 5 * k, 1.4, 8, 5.3 + 5 * k, 2.2, 14, "grey") for k in range(3)]], group="wall0")
+    floor("cream_stand", "Stand of Sun Cream", cyl(8, 8, 5, 0, 1.2, "white") + [el(7.4, 1.2, 7.4, 8.6, 30, 8.6, "white")] + [e for y in (6, 14, 22) for e in cyl(8, 8, 6.4, y, y + .8, "white") + [el(7, y + .8, 2.6, 9, y + 5.4, 4, "sheet", rot=("y", 45 * i, [8, y, 8])) for i in range(8)]])
+    floor("spotlight", "Spotlight on a Stand", [el(7.4, 0, 1, 8.6, 1, 15, "black"), el(1, 0, 7.4, 15, 1, 8.6, "black"), el(7.4, 1, 7.4, 8.6, 21, 8.6, "black"), el(3.4, 20, 7, 4.4, 28, 9, "black"), el(11.6, 20, 7, 12.6, 28, 9, "black"), el(3.4, 20, 7, 12.6, 21, 9, "black"), el(4.6, 21.6, 3, 11.4, 28.4, 12, "dark"), el(5, 22, 2.6, 11, 28, 3, "lamp")], light=12)
+    floor("polo_goal", "Floating Goal", [el(0, 0, 2, 48, 1.6, 4, "white"), el(0, 0, 2, 1.8, 15.6, 4, "white"), el(46.2, 0, 2, 48, 15.6, 4, "white"), el(0, 14, 2, 48, 15.6, 4, "white"), el(0, 0, 4, 1.6, 1.4, 15, "foam_b"), el(46.4, 0, 4, 48, 1.4, 15, "foam_b"), el(1.6, 0, 13.6, 46.4, 1.4, 15, "foam_b"), *[el(3.4 + 3.2 * k, 1.4, 14, 3.7 + 3.2 * k, 14, 14.3, "sheet") for k in range(14)], *[el(1.8, 3 + 2.8 * k, 14, 46.2, 3.3 + 2.8 * k, 14.3, "sheet") for k in range(4)]], solid=False, group="float")
+    floor("polo_ball", "Water Polo Ball", cyl(8, 8, 3, 0, 5, "foam_y") + cyl(8, 8, 2, -.0, 5.6, "yellow"), solid=False, group="float")
+    floor("physio_ball", "Physio Ball", cyl(8, 8, 5, 0, 13, "blue", n=8) + cyl(8, 8, 6.6, 2.4, 10.6, "blue"), solid=True)
+    floor("hoist_chair", "Pool Hoist", move([el(4, 0, 6, 12, 1.4, 16, "white"), *cyl(8, 12, 2, 1.4, 26, "white"), el(7.2, 24, -14, 8.8, 26, 12, "white"), el(7.6, 12, -12, 8.4, 24, -11.2, "chrome"), el(3, 6, -15, 13, 7.4, -5, "blue"), el(3, 7.4, -6.4, 13, 17, -5, "blue"), el(3, 11, -15, 4, 12, -6, "chrome"), el(12, 11, -15, 13, 12, -6, "chrome"), el(4, 1, -16, 12, 2, -13, "white")], dz=16))
+    floor("stove", "Sauna Stove", [el(2, 0, 4, 14, 1.4, 16, "black"), el(2, 1.4, 4, 14, 12, 16, "dark"), el(4, 3, 3.6, 12, 8, 4, "black"), *[el(2.6 + 2.8 * i, 12, 4.8 + 2.8 * j, 5 + 2.8 * i, 13.6 + .6 * ((i + j) % 3), 7.2 + 2.8 * j, "concrete") for i in range(4) for j in range(4)], *[el(a, 11, b, c, 15, d, "wood") for a, b, c, d in ((1, 3, 1.8, 16), (14.2, 3, 15, 16), (1.8, 3, 14.2, 3.8))]], light=4)
+    floor("ladle_bucket", "Bucket and Ladle", cyl(8, 8, 4, 0, 7, "wood") + [el(5.2, 5.6, 5.2, 10.8, 6, 10.8, "water"), el(9, 5, 7.6, 9.8, 16, 8.4, "wood", rot=("z", -22, [9.4, 5, 8]))])
+    floor("sauna_bench", "Sauna Bench", [*[el(0, 7 + 0, 2 + 3.6 * k, 16, 8, 5 + 3.6 * k, "wood") for k in range(4)], el(1, 0, 3, 2.4, 7, 15, "wood"), el(13.6, 0, 3, 15, 7, 15, "wood")])
+    for k, n in ((1, 5), (2, 3), (3, 2)):
+        r = 7.4 / n
+        pipes = [e for i in range(n) for e in cyl(16 / n * (i + .5), 11, r, 0, 16, "brass" if k != 2 else "chrome")]
+        floor(f"organ_{k}", f"Organ Pipes {k}", pipes)
+        floor(f"organ_{k}_top", f"Ends of Organ Pipes {k}", [e for i in range(n) for e in cyl(16 / n * (i + .5), 11, r, 0, 4 + (i * 5 % 11), "brass" if k != 2 else "chrome")])
+        floor(f"organ_{k}_mouth", f"Mouths of Organ Pipes {k}", pipes + [el(16 / n * (i + .5) - r * .5, 6, 10.8 - r, 16 / n * (i + .5) + r * .5, 9, 11 - r * .8, "black") for i in range(n)])
+    floor("judge_cards", "Judges' Cards", [el(3, 0, 6, 13, 1, 11, "wood"), el(3.6, 1, 8, 8, 8, 8.4, "paper"), el(8.6, 1, 8, 12.8, 8, 8.4, "paper")], solid=False)
+    floor("price_tag", "Faded Price Card", [el(4, 0, 7, 12, 7, 7.6, "paper", rot=("x", -14, [8, 0, 7]))], solid=False)
+
+
 def cubes():
     lang = {"bare": "Bare Concrete", "casing": "Pump Casing", "pad": "Padded Wall", "animal_fish": "Faded Fish Tile", "animal_duck": "Faded Duck Tile", "animal_whale": "Faded Whale Tile", "animal_turtle": "Faded Turtle Tile"}
     for n, t in lang.items():
@@ -357,6 +417,7 @@ def cubes():
 def main():
     textures()
     props()
+    floors()
     cubes()
     w("src/main/resources/data/backrooms/pool_props.json", S.PROPS)
     lang = json.load(open(R + "lang/en_us.json"))

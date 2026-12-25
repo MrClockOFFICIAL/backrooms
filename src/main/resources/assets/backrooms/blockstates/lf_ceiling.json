@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "wear=0": [
+   {
+    "model": "backrooms:block/lf_ceiling"
+   },
+   {
+    "model": "backrooms:block/lf_ceiling_1"
+   }
+  ],
+  "wear=1": [
+   {
+    "model": "backrooms:block/lf_ceiling_w1"
+   },
+   {
+    "model": "backrooms:block/lf_ceiling_1_w1"
+   }
+  ],
+  "wear=2": [
+   {
+    "model": "backrooms:block/lf_ceiling_w2"
+   },
+   {
+    "model": "backrooms:block/lf_ceiling_1_w2"
+   }
+  ]
+ }
+}

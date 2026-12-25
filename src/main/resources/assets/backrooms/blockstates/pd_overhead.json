@@ -1,0 +1,276 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "along_x": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_x_1"
+   }
+  },
+  {
+   "when": {
+    "along_x": "1",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_x_1"
+   }
+  },
+  {
+   "when": {
+    "along_z": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_z_1"
+   }
+  },
+  {
+   "when": {
+    "along_z": "1",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_z_1"
+   }
+  },
+  {
+   "when": {
+    "along_x": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_x_2"
+   }
+  },
+  {
+   "when": {
+    "along_x": "2",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_x_2"
+   }
+  },
+  {
+   "when": {
+    "along_z": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_z_2"
+   }
+  },
+  {
+   "when": {
+    "along_z": "2",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_z_2"
+   }
+  },
+  {
+   "when": {
+    "along_x": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_x_3"
+   }
+  },
+  {
+   "when": {
+    "along_x": "3",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_x_3"
+   }
+  },
+  {
+   "when": {
+    "along_z": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_z_3"
+   }
+  },
+  {
+   "when": {
+    "along_z": "3",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_z_3"
+   }
+  },
+  {
+   "when": {
+    "along_x": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_x_4"
+   }
+  },
+  {
+   "when": {
+    "along_x": "4",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_x_4"
+   }
+  },
+  {
+   "when": {
+    "along_z": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_z_4"
+   }
+  },
+  {
+   "when": {
+    "along_z": "4",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_z_4"
+   }
+  },
+  {
+   "when": {
+    "along_x": "5"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_x_5"
+   }
+  },
+  {
+   "when": {
+    "along_x": "5",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_x_5"
+   }
+  },
+  {
+   "when": {
+    "along_z": "5"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_z_5"
+   }
+  },
+  {
+   "when": {
+    "along_z": "5",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_z_5"
+   }
+  },
+  {
+   "when": {
+    "along_x": "6"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_x_6"
+   }
+  },
+  {
+   "when": {
+    "along_x": "6",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_x_6"
+   }
+  },
+  {
+   "when": {
+    "along_z": "6"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_z_6"
+   }
+  },
+  {
+   "when": {
+    "along_z": "6",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_z_6"
+   }
+  },
+  {
+   "when": {
+    "along_x": "7"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_x_7"
+   }
+  },
+  {
+   "when": {
+    "along_x": "7",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_x_7"
+   }
+  },
+  {
+   "when": {
+    "along_z": "7"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_z_7"
+   }
+  },
+  {
+   "when": {
+    "along_z": "7",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_z_7"
+   }
+  },
+  {
+   "when": {
+    "along_x": "8"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_x_8"
+   }
+  },
+  {
+   "when": {
+    "along_x": "8",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_x_8"
+   }
+  },
+  {
+   "when": {
+    "along_z": "8"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/over_z_8"
+   }
+  },
+  {
+   "when": {
+    "along_z": "8",
+    "hung": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/pipes/hang_z_8"
+   }
+  }
+ ]
+}

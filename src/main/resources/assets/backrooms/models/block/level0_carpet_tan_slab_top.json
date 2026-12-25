@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "backrooms:block/level0_carpet_tan",
+    "side": "backrooms:block/level0_carpet_tan",
+    "top": "backrooms:block/level0_carpet_tan"
+  }
+}

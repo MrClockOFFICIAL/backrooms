@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lf/cloud",
+  "particle": "backrooms:block/lf/cloud"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    4.5,
+    7.975
+   ],
+   "to": [
+    16.0,
+    11.5,
+    8.025
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

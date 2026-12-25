@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lf/sheet_music",
+  "particle": "backrooms:block/lf/sheet_music"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2,
+    15.6
+   ],
+   "to": [
+    16,
+    14,
+    15.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

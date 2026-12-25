@@ -108,7 +108,7 @@ public final class ExitDoors {
 
     /** A tiny dead end high above Level 0, one per door: 3x3, two high, another EXIT sign on its back wall; its only door is the one behind you. */
     private static void closet(ServerLevel level, BlockPos door, Direction out, ServerPlayer p) {
-        int y = level.getMaxY() - 14;
+        int y = net.lal.backrooms.Strata.roof(level) - 14;
         int cx = door.getX(), cz = door.getZ();
         BlockState wall = BackroomsMod.LEVEL0_WALLPAPER.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
         for (int dx = -2; dx <= 2; dx++)

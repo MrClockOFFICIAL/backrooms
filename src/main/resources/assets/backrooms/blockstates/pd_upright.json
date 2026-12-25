@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "look=0": {
+   "model": "backrooms:block/pipes/upright_0"
+  },
+  "look=1": {
+   "model": "backrooms:block/pipes/upright_1"
+  },
+  "look=2": {
+   "model": "backrooms:block/pipes/upright_2"
+  }
+ }
+}

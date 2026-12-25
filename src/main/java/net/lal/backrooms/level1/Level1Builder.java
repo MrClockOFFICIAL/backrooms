@@ -153,7 +153,7 @@ public final class Level1Builder {
     public boolean ouroboros(int x, int z) {
         int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
         if (Math.floorDiv(i, 3) == 0 && Math.floorDiv(j, 3) == 0) return false;
-        if (gild(x, z) || gothic(x, z)) return false;
+        if (gild(x, z) || gothic(x, z) || pipes(Math.floorDiv(i, 3), Math.floorDiv(j, 3))) return false;
         return unit(i, j, 16) < 0.045 && !fabledCell(i, j);
     }
 
@@ -165,7 +165,39 @@ public final class Level1Builder {
     public boolean fabled(int x, int z) {
         int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
         if (Math.floorDiv(i, 3) == 0 && Math.floorDiv(j, 3) == 0) return false;
-        return fabledCell(i, j) && !gild(x, z) && !gothic(x, z);
+        return fabledCell(i, j) && !gild(x, z) && !gothic(x, z) && !pipes(Math.floorDiv(i, 3), Math.floorDiv(j, 3));
+    }
+
+    private final java.util.Map<Long, Boolean> pipeRegions = new java.util.HashMap<>();
+
+    /**
+     * The Pipe Area: one region in twelve (never the first one, nor a Gild or Gothic one), where the pipes thicken and lead into Pipe Dreams. In a world
+     * where some of the region was built before there was such a thing, it stays as it is.
+     */
+    public boolean pipes(int ri, int rj) {
+        if (ri == 0 && rj == 0) return false;
+        return pipeRegions.computeIfAbsent(((long) ri << 32) | (rj & 0xffffffffL), k -> {
+            int one = net.lal.backrooms.pipes.PipeConfig.get().pipeArea, x = ri * 3 * CELL, z = rj * 3 * CELL;
+            if (one == 0 || gild(x, z) || gothic(x, z)) return false;
+            Level1.Data d = Level1.Data.get(level);
+            if (d.hasPipes(ri, rj)) return true;
+            if (unit(ri, rj, 18) >= 1 / (one * .516) || net.lal.backrooms.pipes.PipeArea.spot(level.getSeed(), ri, rj) == null) return false;       // (.516: what the Gild and Gothic ones leave, and those with no fitting bend)
+            for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) if (d.hasCell(ri * 3 + i, rj * 3 + j)) return false;
+            return true;
+        });
+    }
+
+    /** How near the middle of a Pipe Area a place is, 0 (not in one, or at its edge) to 1. */
+    private double pipey(int x, int z) {
+        int R = CELL * 3, ri = Math.floorDiv(x, R), rj = Math.floorDiv(z, R);
+        if (!pipes(ri, rj)) return 0;
+        return Math.clamp(1 - Math.max(Math.abs(x - ri * R - R / 2), Math.abs(z - rj * R - R / 2)) / (R / 2.), 0, 1);
+    }
+
+    /** The piece of tunnel in this cell (the middle one of a Pipe Area), or null. */
+    private net.lal.backrooms.pipes.PipeArea.Spot tunnel(int i, int j) {
+        int ri = Math.floorDiv(i, 3), rj = Math.floorDiv(j, 3);
+        return i - ri * 3 == 1 && j - rj * 3 == 1 && pipes(ri, rj) ? net.lal.backrooms.pipes.PipeArea.spot(level.getSeed(), ri, rj) : null;
     }
 
     private boolean fabledCell(int i, int j) {
@@ -293,7 +325,7 @@ public final class Level1Builder {
 
     /** The stairwell's corner in a cell: its west wall's x, and its first step's z. */
     public int[] stairwell(int i, int j) {
-        int k = (int) Math.floorMod(hash(i, j, 1), 5);                       // which gap between pillar columns
+        int k = tunnel(i, j) != null ? 0 : (int) Math.floorMod(hash(i, j, 1), 5);   // which gap between pillar columns
         int x = i * CELL + 8 * k + 1;
         int z = j * CELL + 6 + (int) Math.floorMod(hash(i, j, 2), CELL - 18);
         return new int[]{x, z};
@@ -301,7 +333,7 @@ public final class Level1Builder {
 
     /** A ramp, in about a third of cells: its west end's x, its aisle's north edge z, and the floor it climbs from. Null for none. */
     public int[] ramp(int i, int j) {
-        if (unit(i, j, 3) > 0.35) return null;
+        if (unit(i, j, 3) > 0.35 || tunnel(i, j) != null) return null;
         int z = j * CELL;
         int aisle = z + Math.floorMod(9 - z, ROW);                            // the first aisle (ROW 9..12) in the cell
         if (aisle + 4 > (j + 1) * CELL) aisle -= ROW;
@@ -318,6 +350,9 @@ public final class Level1Builder {
     }
 
     private void plan(int i, int j) {
+        if (pipes(Math.floorDiv(i, 3), Math.floorDiv(j, 3))) Level1.Data.get(level).addPipes(Math.floorDiv(i, 3), Math.floorDiv(j, 3));
+        var t = tunnel(i, j);
+        if (t != null) reserved.add(new int[]{t.mouth() - 10 + t.dx(), t.z0() - 2 + t.dz(), t.x1() + 2 + t.dx(), t.z1() + 2 + t.dz(), t.floor()});
         int[] sw = stairwell(i, j);
         reserved.add(new int[]{sw[0] - 2, sw[1] - 3, sw[0] + 9, sw[1] + 9, -1});
         int[] r = ramp(i, j);
@@ -367,11 +402,12 @@ public final class Level1Builder {
             fabledFloor(x0, z0, f);
             return;
         }
-        int style = pillarStyle(x0, z0), over = overhead(x0, z0);
+        int style = pillarStyle(x0, z0), over = overhead(x0, z0) | (pipes(Math.floorDiv(i, 3), Math.floorDiv(j, 3)) ? 7 : 0);
         BlockState line = Level1Blocks.FLOOR_LINE.defaultBlockState();
         for (int x = x0; x < x0 + CELL; x++)
             for (int z = z0; z < z0 + CELL; z++) {
                 int mx = Math.floorMod(x, 8), mz = Math.floorMod(z, ROW);
+                double thick = pipey(x, z);
                 if (isPillar(x, z)) {
                     for (int dy = 0; dy <= 4; dy++) {
                         Block b = Level1Blocks.PILLAR;
@@ -395,6 +431,8 @@ public final class Level1Builder {
                     set(x, top, z, Level1Blocks.SPRINKLER_PIPE.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.X));
                 else if ((over & 4) != 0 && mx == 6 && mz > 1)
                     set(x, top, z, Level1Blocks.CABLE_TRAY.defaultBlockState().setValue(Level1Blocks.Overhead.AXIS, Direction.Axis.Z));
+                else if (thick > 0 && unit(Math.floorDiv(x, 24), z * 5 + f, 19) < thick * .75) set(x, top, z, net.lal.backrooms.pipes.Dress.runOver(z, Math.floorMod(x, 4) == 2));
+                if (thick > .35 && mz != 4 && mz != 10 && mz != 16 && unit(Math.floorDiv(x, 48), z * 5 + f, 20) < (thick - .35) * .6) set(x, top - 1, z, net.lal.backrooms.pipes.Dress.runOver(z + 3, Math.floorMod(x, 4) == 0));
             }
     }
 
@@ -405,6 +443,8 @@ public final class Level1Builder {
         stairwell(sw[0], sw[1], hasStairDoor(i, j));
         int[] r = ramp(i, j);
         if (r != null) ramp(r[0], r[1], r[2]);
+        var t = tunnel(i, j);
+        if (t != null) net.lal.backrooms.pipes.PipeArea.tunnel(t, this::set, (x, z) -> x < sw[0] + 9 && z >= sw[1] - 1 && z <= sw[1] + 8 ? 1 : 0);
     }
 
     private BlockState wall(int x, int y, int z) {

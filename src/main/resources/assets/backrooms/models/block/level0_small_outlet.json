@@ -1,0 +1,68 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "p": "backrooms:block/level0_small_outlet",
+    "particle": "backrooms:block/level0_small_outlet"
+  },
+  "elements": [
+    {
+      "from": [
+        6.2,
+        3.2,
+        20.6
+      ],
+      "to": [
+        9.8,
+        8.8,
+        21
+      ],
+      "faces": {
+        "east": {
+          "texture": "#p",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#p",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#p",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#p",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#p",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

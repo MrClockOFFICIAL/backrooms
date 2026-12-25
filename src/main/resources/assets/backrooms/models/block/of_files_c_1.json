@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/files_c",
+  "t1": "backrooms:block/of/beige",
+  "particle": "backrooms:block/of/files_c"
+ },
+ "elements": [
+  {
+   "from": [
+    0.4,
+    0,
+    1
+   ],
+   "to": [
+    15.6,
+    14,
+    15.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      7.4667
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      15.2,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14.8,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14.8,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      15.2,
+      14.8
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      15.2,
+      14.8
+     ]
+    }
+   }
+  }
+ ]
+}

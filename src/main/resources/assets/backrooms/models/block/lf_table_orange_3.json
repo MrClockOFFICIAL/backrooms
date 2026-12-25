@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lf/blue",
+  "particle": "backrooms:block/lf/blue"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.0,
+    7.6
+   ],
+   "to": [
+    0.4,
+    1.2,
+    8.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      1.2
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      1.2
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.8,
+      1.2
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.8,
+      1.2
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.8
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.8
+     ]
+    }
+   }
+  }
+ ]
+}

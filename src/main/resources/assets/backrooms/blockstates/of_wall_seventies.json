@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/of_wall_seventies"
+   },
+   {
+    "model": "backrooms:block/of_wall_seventies_2"
+   }
+  ]
+ }
+}

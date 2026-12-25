@@ -1,0 +1,47 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "backrooms:block/lh_rail_red_post"
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_rail_red_arm"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_rail_red_arm",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_rail_red_arm",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_rail_red_arm",
+    "y": 270,
+    "uvlock": false
+   }
+  }
+ ]
+}

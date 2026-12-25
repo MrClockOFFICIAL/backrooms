@@ -233,7 +233,7 @@ public class WorkerEntity extends PathfinderMob {
             held = s;                                                            // out it comes
             L.setBlock(job, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             L.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, s), job.getX() + 0.5, job.getY() + 0.5, job.getZ() + 0.5, 20, 0.3, 0.3, 0.3, 0.05);
-            L.playSound(null, job, s.getSounds(L).breakSound().map(net.minecraft.core.Holder::value).orElse(net.lal.backrooms.Snd.STONE_STEP), SoundSource.BLOCKS, 1.0f, 0.8f);
+            L.playSound(null, job, s.getSoundType().getBreakSound(), SoundSource.BLOCKS, 1.0f, 0.8f);
             setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(s.getBlock().asItem()));
             blocksPulled++;
         } else {
@@ -283,7 +283,7 @@ public class WorkerEntity extends PathfinderMob {
         if (held != null && job != null) {
             if (L.isLoaded(job) && L.getBlockState(job).isAir()) {
                 L.setBlock(job, held, Block.UPDATE_ALL);
-                L.playSound(null, job, held.getSounds(L).placeSound().map(net.minecraft.core.Holder::value).orElse(net.lal.backrooms.Snd.STONE_STEP), SoundSource.BLOCKS, 1.0f, 0.8f);
+                L.playSound(null, job, held.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0f, 0.8f);
                 repairsDone++;
             }
             held = null;

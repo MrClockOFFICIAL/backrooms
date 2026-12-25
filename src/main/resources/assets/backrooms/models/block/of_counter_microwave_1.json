@@ -1,0 +1,216 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/white",
+  "t1": "backrooms:block/of/black",
+  "t2": "backrooms:block/of/dial",
+  "t3": "backrooms:block/of/beige",
+  "particle": "backrooms:block/of/white"
+ },
+ "elements": [
+  {
+   "from": [
+    1.4,
+    0,
+    5
+   ],
+   "to": [
+    14.6,
+    6.4,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      13.2,
+      6.4
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      13.2,
+      6.4
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10,
+      6.4
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      10,
+      6.4
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      13.2,
+      10
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      13.2,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    4.8
+   ],
+   "to": [
+    10.6,
+    5.6,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      8.6,
+      5.6
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      8.6,
+      5.6
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.5,
+      5.6
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.5,
+      5.6
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      8.6,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      8.6,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.4,
+    0,
+    4.8
+   ],
+   "to": [
+    13.8,
+    3.6,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t2",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      14.4
+     ]
+    },
+    "south": {
+     "texture": "#t3",
+     "uv": [
+      0,
+      0,
+      2.4,
+      3.6
+     ]
+    },
+    "east": {
+     "texture": "#t3",
+     "uv": [
+      0,
+      0,
+      0.5,
+      3.6
+     ]
+    },
+    "west": {
+     "texture": "#t3",
+     "uv": [
+      0,
+      0,
+      0.5,
+      3.6
+     ]
+    },
+    "up": {
+     "texture": "#t3",
+     "uv": [
+      0,
+      0,
+      2.4,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#t3",
+     "uv": [
+      0,
+      0,
+      2.4,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -13,9 +13,9 @@ public final class StudioNet {
     private StudioNet() {}
 
     /** Not a {@link StudioMaze.Kind}: in a corridor, and nowhere the new layout knows. */
-    public static final int HALL = 100, NONE = 101;
-    /** The room's lights are off; its speakers have gone quiet. */
-    public static final int DARK = 1, HUSH = 2;
+    public static final int HALL = 100, NONE = 101, RIGGING = 102;
+    /** The room's lights are off; its speakers have gone quiet. {@code DEEP}: on the bottom level. */
+    public static final int DARK = 1, HUSH = 2, DEEP = 4;
 
     /** The kind of room, how it is, and how many times the picture has torn (a count, so that one more is one tear). */
     public record Here(int kind, int flags, int tears) implements CustomPacketPayload {

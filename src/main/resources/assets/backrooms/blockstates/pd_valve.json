@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,open=true": {
+   "model": "backrooms:block/pipes/valve_1"
+  },
+  "facing=east,open=true": {
+   "model": "backrooms:block/pipes/valve_1",
+   "y": 90
+  },
+  "facing=south,open=true": {
+   "model": "backrooms:block/pipes/valve_1",
+   "y": 180
+  },
+  "facing=west,open=true": {
+   "model": "backrooms:block/pipes/valve_1",
+   "y": 270
+  },
+  "facing=north,open=false": {
+   "model": "backrooms:block/pipes/valve_0"
+  },
+  "facing=east,open=false": {
+   "model": "backrooms:block/pipes/valve_0",
+   "y": 90
+  },
+  "facing=south,open=false": {
+   "model": "backrooms:block/pipes/valve_0",
+   "y": 180
+  },
+  "facing=west,open=false": {
+   "model": "backrooms:block/pipes/valve_0",
+   "y": 270
+  }
+ }
+}

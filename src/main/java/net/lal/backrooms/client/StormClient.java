@@ -11,7 +11,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
@@ -43,7 +43,7 @@ public final class StormClient {
             last = payload;
             lastAt = System.currentTimeMillis();
         });
-        HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "dust_storm"), g -> StormClient.overlay(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
+        HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "dust_storm"), (g, hudDelta) -> StormClient.overlay(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
         net.lal.backrooms.client.Renderers.entity(net.lal.backrooms.potholes.DustStorm.WALL, DustWallRenderer::new);
     }
 
@@ -106,6 +106,6 @@ public final class StormClient {
         int u = (int) ((frame * 37) % 256), v = (int) ((frame * 11) % 256);
         for (int x = -u; x < W; x += 256)
             for (int y = -v; y < H; y += 256)
-                g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, GRAIN, x, y, 0, 0, 256, 256, 256, 256, 256, 256, ((int) (t * 140)) << 24 | 0xC8A070);
+                g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, GRAIN, x, y, 0, 0, 256, 256, 256, 256, 256, 256, ((int) (t * 140)) << 24 | 0xC8A070);
     }
 }

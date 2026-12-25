@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/lh_asphalt"
+   },
+   {
+    "model": "backrooms:block/lh_asphalt_1"
+   },
+   {
+    "model": "backrooms:block/lh_asphalt_2"
+   },
+   {
+    "model": "backrooms:block/lh_asphalt_3"
+   }
+  ]
+ }
+}

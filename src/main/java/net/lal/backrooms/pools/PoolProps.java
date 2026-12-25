@@ -41,7 +41,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -80,7 +80,7 @@ public final class PoolProps {
                 StudioProps.Spec s = new StudioProps.Spec(o.get("name").getAsString(), o.get("group").getAsString(), o.get("solid").getAsBoolean(), o.get("light").getAsInt(), List.copyOf(parts));
                 String n = s.name().substring(3);
                 boolean soft = n.contains("towel") || n.contains("noodle") || n.contains("bag") || n.contains("backpack") || n.contains("duck") || n.contains("ring") || n.contains("board");
-                var props = indestructible(MapColor.SNOW, soft ? BlockSoundSets.WOOL : n.contains("tile") || n.contains("counter") ? BlockSoundSets.STONE : n.contains("bench") || n.contains("desk") ? BlockSoundSets.WOOD : BlockSoundSets.METAL)
+                var props = indestructible(MapColor.SNOW, soft ? SoundType.WOOL : n.contains("tile") || n.contains("counter") ? SoundType.STONE : n.contains("bench") || n.contains("desk") ? SoundType.WOOD : SoundType.METAL)
                         .noOcclusion().lightLevel(st -> s.light());
                 if (!s.solid()) props = props.noCollision();
                 Block b = register(s.name(), p -> s.parts().size() > 1 ? new Big(p, s) : new Prop(p, s), props);
@@ -92,16 +92,16 @@ public final class PoolProps {
         }
     }
 
-    public static final Block BARE = register("po_bare", Block::new, indestructible(MapColor.STONE, BlockSoundSets.STONE)), PAD = register("po_pad", Block::new, indestructible(MapColor.SAND, BlockSoundSets.WOOL)),
-            CASING = register("po_casing", Block::new, indestructible(MapColor.COLOR_CYAN, BlockSoundSets.METAL));
+    public static final Block BARE = register("po_bare", Block::new, indestructible(MapColor.STONE, SoundType.STONE)), PAD = register("po_pad", Block::new, indestructible(MapColor.SAND, SoundType.WOOL)),
+            CASING = register("po_casing", Block::new, indestructible(MapColor.COLOR_CYAN, SoundType.METAL));
     public static final List<Block> ANIMALS = List.of(animal("fish"), animal("duck"), animal("whale"), animal("turtle"));
-    public static final Block DOOR = register("po_door", p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p) {}, indestructible(MapColor.SNOW, BlockSoundSets.WOOD).noOcclusion());
-    public static final Block DOOR_ONEWAY = register("po_door_oneway", OneWay::new, indestructible(MapColor.SNOW, BlockSoundSets.WOOD).noOcclusion());
+    public static final Block DOOR = register("po_door", p -> new DoorBlock(BlockSetType.OAK, p) {}, indestructible(MapColor.SNOW, SoundType.WOOD).noOcclusion());
+    public static final Block DOOR_ONEWAY = register("po_door_oneway", OneWay::new, indestructible(MapColor.SNOW, SoundType.WOOD).noOcclusion());
     /** Whole blocks and doors, for the creative tab. */
     public static final List<Block> CUBES = List.of(BARE, PAD, CASING, ANIMALS.get(0), ANIMALS.get(1), ANIMALS.get(2), ANIMALS.get(3), DOOR, DOOR_ONEWAY);
 
     private static Block animal(String n) {
-        return register("po_animal_" + n, Block::new, indestructible(MapColor.SNOW, BlockSoundSets.STONE));
+        return register("po_animal_" + n, Block::new, indestructible(MapColor.SNOW, SoundType.STONE));
     }
 
     public static void init() {}
@@ -172,7 +172,7 @@ public final class PoolProps {
 
         @Override
         protected FluidState getFluidState(BlockState s) {
-            return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(s);
+            return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
         }
 
         @Override
@@ -356,7 +356,7 @@ public final class PoolProps {
     /** A door that opens from one side only (the side it faces away from), and shuts behind you. */
     public static class OneWay extends DoorBlock {
         public OneWay(BlockBehaviour.Properties p) {
-            super(BlockSetType.DEFAULT_WOOD, p);
+            super(BlockSetType.OAK, p);
         }
 
         @Override

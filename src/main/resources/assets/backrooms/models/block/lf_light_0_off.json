@@ -1,0 +1,72 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "backrooms:block/lf/ceiling_tile",
+  "g": "backrooms:block/lf/glass_0_off",
+  "r": "backrooms:block/lf/white",
+  "particle": "backrooms:block/lf/ceiling_tile"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#c",
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#c",
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#c",
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#c",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#c",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    0.8,
+    -0.2,
+    0.8
+   ],
+   "to": [
+    15.2,
+    0,
+    15.2
+   ],
+   "faces": {
+    "down": {
+     "texture": "#g",
+     "uv": [
+      0.8,
+      0.8,
+      15.2,
+      15.2
+     ]
+    }
+   }
+  }
+ ]
+}

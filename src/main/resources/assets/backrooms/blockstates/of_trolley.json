@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/of_trolley"
+  },
+  "facing=east": {
+   "model": "backrooms:block/of_trolley",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/of_trolley",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/of_trolley",
+   "y": 270
+  }
+ }
+}

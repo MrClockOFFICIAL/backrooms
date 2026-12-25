@@ -1,0 +1,146 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/card",
+  "t1": "backrooms:block/of/tape",
+  "particle": "backrooms:block/of/card"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    4.6
+   ],
+   "to": [
+    13,
+    3.3,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      8,
+      3.3
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      8,
+      3.3
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      6.4,
+      3.3
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      6.4,
+      3.3
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      8,
+      6.4
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      8,
+      6.4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8.2,
+    0,
+    4.54
+   ],
+   "to": [
+    9.8,
+    3.36,
+    11.06
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      1.6,
+      3.36
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      1.6,
+      3.36
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      6.52,
+      3.36
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      6.52,
+      3.36
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      1.6,
+      6.52
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      1.6,
+      6.52
+     ]
+    }
+   }
+  }
+ ]
+}

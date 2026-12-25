@@ -1,0 +1,22 @@
+{
+  "type": "backrooms:liminal_home",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "backrooms:liminal_home",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:smooth_quartz",
+          "height": 79
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

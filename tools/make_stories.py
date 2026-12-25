@@ -22,10 +22,22 @@ from stories_clock_b import CLOCK_B
 from stories_clock_c import CLOCK_C
 from stories_clock_d import CLOCK_D
 from stories_studio import STUDIO
+from stories_offices import OFFICES
+from stories_home import HOME
 from stories_water import WATER
 from stories_weed import WEED
 from stories_bacteria import BACTERIA
 from stories_basement import BASEMENT
+from stories_new_studio import NEW_STUDIO
+from stories_new_pools import NEW_POOLS
+from stories_new_offices import NEW_OFFICES
+from stories_new_home import NEW_HOME
+from stories_new_basement import NEW_BASEMENT
+from stories_new_water import NEW_WATER
+from stories_fun import FUN
+from stories_shop import SHOP
+from stories_stair import STAIR
+from stories_pipes import PIPES
 
 COLS, ROWS = 33, 12
 
@@ -58,7 +70,7 @@ def java(s):
 
 
 entries = []
-for group in (SERIAL, HISTORY, MOMO, LEVELS, MORE_A, MORE_B, MORE_C, MORE_D, LATTICE, CLOCK, CLOCK_B, CLOCK_C, CLOCK_D, STUDIO, WATER, WEED, BACTERIA, BASEMENT):
+for group in (SERIAL, HISTORY, MOMO, LEVELS, MORE_A, MORE_B, MORE_C, MORE_D, LATTICE, CLOCK, CLOCK_B, CLOCK_C, CLOCK_D, STUDIO, OFFICES, HOME, WATER, WEED, BACTERIA, BASEMENT, NEW_STUDIO, NEW_POOLS, NEW_OFFICES, NEW_HOME, NEW_BASEMENT, NEW_WATER, FUN, SHOP + STAIR, PIPES):
     for series, place, title, text in group:
         pages = []
         for p in text.strip().split("\n---\n"):

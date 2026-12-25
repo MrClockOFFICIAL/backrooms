@@ -1,0 +1,163 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/steel",
+  "particle": "backrooms:block/of/steel"
+ },
+ "elements": [
+  {
+   "from": [
+    2.6,
+    5,
+    -4
+   ],
+   "to": [
+    3.6,
+    6,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.0,
+      1
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.0,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      15,
+      1
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      15,
+      1
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.0,
+      15
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.0,
+      15
+     ]
+    }
+   },
+   "rotation": {
+    "axis": "x",
+    "angle": -35,
+    "origin": [
+     3,
+     5,
+     -4
+    ]
+   }
+  },
+  {
+   "from": [
+    12.4,
+    5,
+    -4
+   ],
+   "to": [
+    13.4,
+    6,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.0,
+      1
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.0,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      15,
+      1
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      15,
+      1
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.0,
+      15
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      1.0,
+      15
+     ]
+    }
+   },
+   "rotation": {
+    "axis": "x",
+    "angle": -35,
+    "origin": [
+     13,
+     5,
+     -4
+    ]
+   }
+  }
+ ]
+}

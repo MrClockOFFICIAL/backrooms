@@ -143,11 +143,12 @@ public class LodgerEntity extends Mob {
     public static boolean isTile(BlockState s) {
         return s.is(BackroomsMod.LEVEL0_CEILING_TILE) || s.is(BackroomsMod.LEVEL0_LIGHT) || s.is(BackroomsMod.LEVEL0_FLICKERING_LIGHT)
                 || s.is(net.lal.backrooms.studio.StudioBlocks.CEILING)
+                || s.is(net.lal.backrooms.offices.OfficeBlocks.CEILING) || s.is(net.lal.backrooms.offices.OfficeBlocks.CEILING_STAINED) || s.is(net.lal.backrooms.offices.OfficeBlocks.TROFFER) || s.is(net.lal.backrooms.offices.OfficeBlocks.TROFFER_FLICKER)
                 || s.is(net.lal.backrooms.studio.StudioBlocks.TILE_WHITE) || s.is(net.lal.backrooms.studio.StudioBlocks.TILE_MISSING);
     }
 
     public static boolean isLit(BlockState s) {
-        return (s.is(BackroomsMod.LEVEL0_LIGHT) || s.is(BackroomsMod.LEVEL0_FLICKERING_LIGHT)) && s.getValue(LightPanelBlock.LIT);
+        return (s.is(BackroomsMod.LEVEL0_LIGHT) || s.is(BackroomsMod.LEVEL0_FLICKERING_LIGHT) || s.is(net.lal.backrooms.offices.OfficeBlocks.TROFFER) || s.is(net.lal.backrooms.offices.OfficeBlocks.TROFFER_FLICKER)) && s.getValue(LightPanelBlock.LIT);
     }
 
     /** The y of the lowest solid block above {@code fromY} in this column, within a few blocks; NaN if none. */

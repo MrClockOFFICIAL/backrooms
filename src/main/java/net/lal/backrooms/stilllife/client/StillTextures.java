@@ -15,8 +15,7 @@ import net.lal.backrooms.stilllife.StillSkin;
 import net.lal.backrooms.stilllife.StillSkins;
 import net.lal.backrooms.stilllife.StillTraits;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.ExternalTextureProvider;
-import net.minecraft.client.renderer.texture.TextureResources;
+import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerModelType;
@@ -30,7 +29,6 @@ public final class StillTextures {
 
     private static final class Made {
         Identifier id;
-        TextureResources tex;
         long used;
     }
 
@@ -172,17 +170,14 @@ public final class StillTextures {
     private static Made upload(int[] px, int w, int h) {
         Made m = new Made();
         m.id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "still_life/" + next++);
-        try (NativeImage img = new NativeImage(w, h, false)) {
-            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) img.setPixel(x, y, px[y * w + x]);
-            m.tex = TextureResources.from2dImage(m.id::toString, img);
-        }
-        Minecraft.getInstance().getTextureManager().registerProvider(m.id, new ExternalTextureProvider(m.tex));
+        NativeImage img = new NativeImage(w, h, false);                                      // (the texture closes it)
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) img.setPixel(x, y, px[y * w + x]);
+        Minecraft.getInstance().getTextureManager().register(m.id, new DynamicTexture(m.id::toString, img));
         return m;
     }
 
     private static void drop(Made m) {
         Minecraft.getInstance().getTextureManager().release(m.id);
-        m.tex.close();
     }
 
     public static void tick() {

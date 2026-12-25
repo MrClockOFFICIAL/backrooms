@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The Bacteria's texture (128x128) and spawn egg.
+"""The Bacteria's texture (128 x 128 units, eight pixels to each) and spawn egg.
 
-The model (BacteriaModel) samples four 64x64 regions of the sheet:
-    (0,0)    head skin: glossy wet black with a green-brown tint, lumpy mottling, long wet highlights
-    (64,0)   braided limbs: twisted strands (also the hoops and the knot), a little glossier on the ridges
-    (0,64)   the insides of the hollow growths: nearly black, ridged, a faint green-brown wet sheen
-    (64,64)  claws and joints: dark horn
-It is kept dark on purpose (it 'eats light'): the brightest pixels are only the wet highlights.
+The model (BacteriaModel) samples four quarters of the sheet:
+    (0,0)    the head: dark olive-brown rock, with a few pale worn patches where the author's picture has them
+             (the front's middle is at (20, 14), ten of the picture's pixels to about one unit)
+    (64,0)   bare wire: dark, scuffed to a pale grey-brown along the strands
+    (0,64)   the neck's rust
+    (64,64)  black wire: the forearms, claws and legs
 
     python3 tools/make_bacteria_texture.py
 """
@@ -17,65 +17,54 @@ from make_texture import periodic_noise
 
 T = "src/main/resources/assets/backrooms/textures/"
 rng = np.random.default_rng(73)
-N = 64
+Q, S = 64 * 8, 8
 
 
-def noise(scale, seed_shift=0):
-    return periodic_noise(rng, (N, N), scale)
+def n(scale):
+    return periodic_noise(rng, (Q, Q), scale)
 
 
-def tint(tone, g=1.0, b=0.82, r=0.92):
-    """Greyscale tone to a black with a green-brown cast."""
-    return np.stack([tone * r, tone * g, tone * b], -1)
+def mix(img, m, c):
+    m = np.clip(m, 0, 1)[..., None]
+    return img * (1 - m) + np.array(c, float) * m
 
 
 def head():
-    lump = noise(5) * 6 + noise(2) * 5
-    mottle = np.clip(noise(3), 0, None) * 12                       # brown-green patches
-    base = 9 + lump + mottle
-    # long, wet highlights running down the lumps
-    streak = np.clip(np.repeat(noise(0.9)[::4], 4, axis=0), 0, None) * 12
-    spec = np.clip(periodic_noise(rng, (N, N), 4) - 1.0, 0, None) ** 1.3 * 90
-    tone = base + streak + spec
-    img = tint(tone, g=1.04, b=0.78, r=0.97)
-    img[..., 0] += np.clip(noise(3), 0, None) * 4               # a brown note in the patches
-    return img
+    img = np.ones((Q, Q, 3)) * (58, 52, 40)
+    img = mix(img, 0.5 + n(26) * 0.35, (40, 35, 27))
+    img = mix(img, n(14) * 0.4 - 0.1, (84, 78, 62))
+    img = mix(img, n(40) * 0.5 - 0.35, (46, 48, 22))
+    yy, xx = np.mgrid[0:Q, 0:Q] / S
+    px, py = 146 + (xx - 20) / 0.102, 40 + (yy - 14) / 0.102                       # where this is in the picture
+    for x, y, rx, ry, c, k in ((128, 55, 13, 4.5, (150, 140, 118), 0.9), (117, 53, 9, 4, (100, 92, 74), 0.7), (115, 85, 5, 7, (104, 97, 78), 0.7),
+                               (165, 97, 13, 5, (168, 156, 122), 0.95), (176, 90, 8, 6, (110, 102, 80), 0.7), (150, 70, 26, 14, (72, 66, 50), 0.5),
+                               (168, 78, 14, 12, (28, 26, 18), 0.7), (132, 112, 9, 4, (110, 84, 48), 0.7), (152, 104, 22, 5, (26, 23, 18), 0.7)):
+        d = np.hypot((px - x) / rx, (py - y) / ry) + n(5) * 0.16
+        img = mix(img, (1.25 - d) * 1.6 * k, c)
+    return img + (n(3) * 4 + rng.standard_normal((Q, Q)) * 2)[..., None]
 
 
-def limbs():
-    y, x = np.mgrid[0:N, 0:N]
-    twist = np.sin((x * 0.9 + y * 0.55) * 0.9) * 0.5 + 0.5       # diagonal rope
-    twist2 = np.sin((x * 0.9 - y * 0.55) * 0.9) * 0.5 + 0.5
-    rope = twist * 0.65 + twist2 * 0.35
-    tone = 8 + rope * 15 + noise(4) * 3 + np.clip(noise(6), 0, None) * 8
-    spec = np.clip(rope - 0.82, 0, None) * 160 * (0.5 + np.clip(noise(2), 0, 1))
-    return tint(tone + spec, g=1.03, b=0.8, r=0.95)
+def wire(dark, pale, amount):
+    yy, xx = np.mgrid[0:Q, 0:Q] / S
+    rope = np.sin((xx * 1.0 + yy * 0.7 + n(30) * 0.4) * 2 * np.pi) * 0.5 + 0.5      # strands wound round it
+    img = np.ones((Q, Q, 3)) * dark
+    img = img * (0.62 + 0.55 * rope[..., None])
+    img = mix(img, (n(18) * 0.6 - amount) * (0.5 + 0.5 * rope), pale)
+    return img + (n(3) * 3 + rng.standard_normal((Q, Q)) * 1.5)[..., None]
 
 
-def hollows():
-    y, x = np.mgrid[0:N, 0:N]
-    ridge = np.sin(y * 0.8 + noise(3) * 2) * 0.5 + 0.5
-    tone = 4 + ridge * 6 + np.clip(noise(5), 0, None) * 6
-    img = tint(tone, g=1.1, b=0.7, r=0.9)
-    # the lid's underside (30..64, 20..64) is a wet membrane: a touch lighter, green-brown
-    img[20:, 30:] = tint(10 + np.clip(noise(4), 0, None)[20:, 30:] * 10 + ridge[20:, 30:] * 4, g=1.12, b=0.7, r=1.0)
-    return img
+def rust():
+    img = wire((66, 44, 34), (110, 74, 56), 0.2)
+    return mix(img, n(22) * 0.6 - 0.1, (38, 30, 25))
 
 
-def claws():
-    tone = 12 + noise(5) * 4 + np.clip(noise(3), 0, None) * 8
-    spec = np.clip(periodic_noise(rng, (N, N), 5) - 1.1, 0, None) * 110
-    return tint(tone + spec, g=0.95, b=0.72, r=1.05)
-
-
-sheet = np.zeros((128, 128, 3))   # (soft-capped below: nothing on it is bright)
-sheet[0:64, 0:64] = head()
-sheet[0:64, 64:128] = limbs()
-sheet[64:128, 0:64] = hollows()
-sheet[64:128, 64:128] = claws()
-sheet = 120 * np.tanh(sheet * 1.7 / 120)        # a little lift so the green-brown sheen reads, still capped dark
+sheet = np.zeros((2 * Q, 2 * Q, 3))
+sheet[:Q, :Q] = head()
+sheet[:Q, Q:] = wire((58, 49, 39), (142, 130, 110), 0.25)
+sheet[Q:, :Q] = rust()
+sheet[Q:, Q:] = wire((30, 27, 21), (70, 64, 50), 0.5)
 Image.fromarray(np.clip(sheet, 0, 255).astype(np.uint8), "RGB").save(T + "entity/bacteria.png", optimize=True)
-print("wrote", T + "entity/bacteria.png", "max channel", int(sheet.max()), "mean", round(float(sheet.mean()), 1))
+print("wrote", T + "entity/bacteria.png", "mean", round(float(sheet.mean()), 1))
 
 # ------------------------------------------------------------------ spawn egg: black, with tangled pale strands
 m = 32

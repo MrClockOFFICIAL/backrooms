@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/studio_tray_gravel"
+  },
+  "facing=east": {
+   "model": "backrooms:block/studio_tray_gravel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/studio_tray_gravel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/studio_tray_gravel",
+   "y": 270
+  }
+ }
+}

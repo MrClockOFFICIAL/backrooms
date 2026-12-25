@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_ladle_bucket"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_ladle_bucket",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_ladle_bucket",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_ladle_bucket",
+   "y": 270
+  }
+ }
+}

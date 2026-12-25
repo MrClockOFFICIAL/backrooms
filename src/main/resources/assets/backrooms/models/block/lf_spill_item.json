@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lf/spill",
+  "particle": "backrooms:block/lf/spill"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    7.95,
+    0.0
+   ],
+   "to": [
+    16.0,
+    8.05,
+    16.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

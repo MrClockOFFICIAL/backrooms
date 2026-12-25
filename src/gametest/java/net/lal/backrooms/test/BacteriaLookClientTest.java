@@ -49,6 +49,14 @@ public class BacteriaLookClientTest implements FabricClientGameTest {
             snap(ctx, "bacteria_lit_corridor");
             look(ctx, server, x + 2.5, y, z + 12.5, new Vec3(x + 2.5, y + 2.0, z + 17.5));
             snap(ctx, "bacteria_closeup");
+            ctx.runOnClient(mc -> mc.options.fov().set(40));                          // as in the author's picture: straight on, all of it
+            look(ctx, server, x + 2.5, y, z + 12.0, new Vec3(x + 2.8, y + 1.5, z + 17.5));
+            snap(ctx, "bacteria_front");
+            server.runOnServer(s -> { b.setYRot(140); b.setYBodyRot(140); b.setYHeadRot(140); });
+            ctx.waitTicks(20);
+            snap(ctx, "bacteria_three_quarter");
+            server.runOnServer(s -> { b.setYRot(180); b.setYBodyRot(180); b.setYHeadRot(180); });
+            ctx.runOnClient(mc -> mc.options.fov().set(70));
             look(ctx, server, x + 2.2, y, z + 14.8, new Vec3(x + 2.5, y + 2.5, z + 17.5));
             snap(ctx, "bacteria_head_closeup");
             look(ctx, server, x + 2.5, y, z + 3.5, new Vec3(x + 2.5, y + 1.6, z + 17.5));
@@ -88,6 +96,10 @@ public class BacteriaLookClientTest implements FabricClientGameTest {
             ctx.waitTicks(40);
             look(ctx, server, x + 102.5, y, z + 16.5, new Vec3(x + 102.5, y + 1.0, z + 21.5));
             snap(ctx, "bacteria_crawling");
+            server.runOnServer(s -> { c.setYRot(130); c.setYBodyRot(130); c.setYHeadRot(130); });                // the same, coming at you
+            ctx.waitTicks(20);
+            look(ctx, server, x + 102.5, y, z + 18.3, new Vec3(x + 102.5, y + 0.8, z + 21.5));
+            snap(ctx, "bacteria_crawling_front");
             server.runOnServer(s -> { c.setCrawlingForTest(false); c.discard(); });
 
             // running

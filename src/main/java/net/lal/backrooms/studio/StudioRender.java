@@ -31,6 +31,9 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  */
 public final class StudioRender {
     public static final int S = StudioMaze.REGION, LOW = -2, HIGH = 13, H = HIGH - LOW + 1;
+    /** The Rigging: the floor over the rooms, what the catwalks are at, and the roof. */
+    public static final int LOFT_FLOOR = HIGH, WALK = 17, LOFT = 25;
+    public static final BlockState LADDER = net.lal.backrooms.level0.HomeBlocks.METAL_LADDER.defaultBlockState();
     private static final int NONE = -1, HALL = -2, OPENING = -4;
 
     /** An object that was put somewhere: its first block. {@code room}: the room's id, or -1 in a corridor. */
@@ -84,11 +87,34 @@ public final class StudioRender {
     private final StudioConfig cfg;
     private final Random r;
 
+    /** The space over a stretch of rooms: its walls (x0..x1, z0..z1), its catwalks, the rooms whose ceilings are open under it, and where its two ladders are (null: none). */
+    public static final class Rig {
+        public int x0, z0, x1, z1;
+        public final List<int[]> walk = new ArrayList<>();
+        public final List<Room> under = new ArrayList<>();
+        public BlockPos up, on;
+
+        public boolean in(int x, int z) {
+            return x > x0 && x < x1 && z > z0 && z < z1;
+        }
+
+        /** On the catwalk, over a room. */
+        public BlockPos stand() {
+            int[] c = walk.get(walk.size() / 2);
+            return new BlockPos(c[0], WALK + 1, c[1]);
+        }
+    }
+
+    public Rig rig;
+    private BlockState[] loft;
+    public final int level;
+
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
     public StudioRender(StudioMaze maze, StudioConfig cfg) {
         this.maze = maze;
         this.cfg = cfg;
+        level = maze.params.level;
         r = new Random(StudioMaze.mix(maze.seed, maze.rx, maze.rz, 0xB10CL));
         Arrays.fill(b, StudioBlocks.WALL.defaultBlockState());
         Arrays.fill(kind, NONE);
@@ -104,6 +130,9 @@ public final class StudioRender {
         for (Room q : rooms) if (q.s.kind == Kind.CONTROL) control(q);           // (their windows have to be in the walls before the rooms beyond are furnished)
         for (Room q : rooms) furnish(q);
         hallDecor();
+        if (level == StudioLevels.TOP) kept();
+        if (level == StudioLevels.BOTTOM) broken();
+        if (maze.params.rig) rigging();
         joinUp();
     }
 
@@ -117,12 +146,29 @@ public final class StudioRender {
         return x >= 0 && z >= 0 && x < S && z < S;
     }
 
+    public interface Out {
+        void set(int x, int y, int z, BlockState s);
+    }
+
+    /** What there is over the rooms in part of the region: nothing, where the Rigging isn't. */
+    void loft(int x0, int z0, int x1, int z1, Out out) {
+        if (loft != null) for (int x = x0; x < x1; x++) for (int z = z0; z < z1; z++) for (int y = HIGH + 1; y <= LOFT; y++) {
+            BlockState s = loft[at(x, z) * (LOFT - HIGH) + y - HIGH - 1];
+            if (s != null) out.set(x, y, z, s);
+        }
+    }
+
     public BlockState get(int x, int y, int z) {
+        if (loft != null && in(x, z) && y > HIGH && y <= LOFT) {
+            BlockState s = loft[at(x, z) * (LOFT - HIGH) + y - HIGH - 1];
+            return s == null ? StudioBlocks.WALL.defaultBlockState() : s;
+        }
         return in(x, z) && y >= LOW && y <= HIGH ? b[at(x, z) * H + y - LOW] : StudioBlocks.WALL.defaultBlockState();
     }
 
     private void set(int x, int y, int z, BlockState s) {
         if (in(x, z) && y >= LOW && y <= HIGH) b[at(x, z) * H + y - LOW] = s;
+        else if (loft != null && in(x, z) && y > HIGH && y <= LOFT) loft[at(x, z) * (LOFT - HIGH) + y - HIGH - 1] = s;
     }
 
     private void set(int x, int y, int z, Block s) {
@@ -171,7 +217,9 @@ public final class StudioRender {
                 case LONG, VHS -> 7;
                 case ANTENNA -> 8;
                 case CARPET -> 4;
-                case DRUM, STORE, AIRCON, CHAIRS -> 5;
+                case DRUM, STORE, AIRCON, CHAIRS, FOLEY, MASTER, DUPE, LAMPS -> 5;
+                case DOCK -> 8;
+                case LOT -> 12;
                 case PIANO -> 6;
                 case ECHO -> 7;
                 case SET, THEATRE, LONE -> 9;
@@ -201,7 +249,7 @@ public final class StudioRender {
             boolean back = maze.back[a][c], dark = maze.dark[a][c];
             int h = back ? 3 : 4;
             for (int i = back ? 2 : 1; i <= 3; i++) for (int j = back ? 2 : 1; j <= 3; j++) column(a * 4 + i, c * 4 + j, 0, h, StudioBlocks.FLOOR, tile, HALL);
-            if (!dark && (a + c) % 2 == 0) set(a * 4 + 2, h + 1, c * 4 + 2, back ? StudioBlocks.LIGHT_DIM : StudioBlocks.LIGHT);
+            if ((!dark || level == StudioLevels.TOP) && (a + c) % 2 == 0) set(a * 4 + 2, h + 1, c * 4 + 2, back ? StudioBlocks.LIGHT_DIM : StudioBlocks.LIGHT);
             if (back) for (int side = 0; side <= 2; side += 2) if (maze.get(a, c, side) != StudioMaze.WALL)              // the narrow part goes on as far as the wall
                 for (int j = 2; j <= 3; j++) column(a * 4 + (side == 0 ? 1 : j), c * 4 + (side == 0 ? j : 1), 0, h, StudioBlocks.FLOOR, tile, HALL);
         }
@@ -209,9 +257,11 @@ public final class StudioRender {
 
     private void shell(Room q) {
         Block floor = switch (q.s.kind) {
-            case CARPET, BOOTH, CONTROL, COPY, CLOCKS, CHAIRS -> StudioBlocks.CARPET;
-            case VHS, ECHO, AIRCON, LONE -> StudioBlocks.FLOOR_PALE;
-            case LONG, ANTENNA, PIANO, ORCHESTRA, THEATRE -> StudioBlocks.FLOOR_WARM;
+            case CARPET, BOOTH, CONTROL, COPY, CLOCKS, CHAIRS, MASTER, RADIO -> StudioBlocks.CARPET;
+            case VHS, ECHO, AIRCON, LONE, DUPE -> StudioBlocks.FLOOR_PALE;
+            case LONG, ANTENNA, PIANO, ORCHESTRA, THEATRE, FOLEY -> StudioBlocks.FLOOR_WARM;
+            case DOCK -> Blocks.CONCRETE.gray();
+            case LOT -> Blocks.CONCRETE.black();
             default -> StudioBlocks.FLOOR;
         };
         BlockState ceil = (q.s.kind == Kind.CARPET ? StudioBlocks.TILE_WHITE : StudioBlocks.CEILING).defaultBlockState();
@@ -354,7 +404,7 @@ public final class StudioRender {
                 int n = q == null ? (maze.back[(x + dx) >> 2][(z + dz) >> 2] ? 3 : 0) : switch (q.s.kind) {
                     case SPEAKER, STAIR, JUNCTION, DRUM, PIANO -> 1;
                     case ORCHESTRA, THEATRE -> 7;                                              // (a hall's walls are its own, whatever is behind them)
-                    case SET, ECHO, LONE -> 6;
+                    case SET, ECHO, LONE, DOCK, LOT -> 6;
                     case LONG, ANTENNA -> 4;
                     case VHS -> 2;
                     default -> 5;
@@ -422,7 +472,7 @@ public final class StudioRender {
     }
 
     private static boolean floor(BlockState s) {
-        return s.is(StudioBlocks.FLOOR) || s.is(StudioBlocks.FLOOR_WARM) || s.is(StudioBlocks.FLOOR_PALE) || s.is(StudioBlocks.CARPET);
+        return s.is(Blocks.CONCRETE.gray()) || s.is(Blocks.CONCRETE.black()) || s.is(Blocks.SMOOTH_STONE) || s.is(StudioBlocks.FLOOR) || s.is(StudioBlocks.FLOOR_WARM) || s.is(StudioBlocks.FLOOR_PALE) || s.is(StudioBlocks.CARPET);
     }
 
     private int height(int x, int z, int from) {
@@ -551,10 +601,18 @@ public final class StudioRender {
             case CLOCKS -> clocks(q);
             case LONE -> lone(q);
             case CHAIRS -> chairs(q);
+            case FOLEY -> foley(q);
+            case MASTER -> mastering(q);
+            case DUPE -> duplication(q);
+            case RADIO -> radio(q);
+            case LAMPS -> lampStore(q);
+            case DOCK -> dock(q);
+            case LOT -> backlot(q);
+            case HATCH -> hatch(q);
         }
         doorside(q);
         if (q.s.kind == Kind.COPY) copy(q);
-        if (q.s.kind.strange() || q.s.kind == Kind.ECHO) return;
+        if (q.s.kind.strange() || q.s.kind == Kind.ECHO || q.s.kind == Kind.MASTER || q.s.kind == Kind.LOT || q.s.kind == Kind.DOCK) return;
         if (q.s.kind != Kind.JUNCTION && q.s.kind != Kind.BOOTH && !q.features.contains("empty")) decor(q);
     }
 
@@ -1683,5 +1741,426 @@ public final class StudioRender {
         int o = maze.owner[a][c];
         if (o >= 0) { Kind k = rooms.get(o).s.kind; return k == Kind.LONG || k == Kind.ANTENNA; }
         return maze.dark[a][c];
+    }
+
+    // ------------------------------------------------------------------------------------------------ [23 Dec] more rooms, and two more great halls
+
+    /** Trays to walk in, a row of odd shoes, and a door in a frame that leads nowhere. */
+    private void foley(Room q) {
+        panels(q, 4, StudioBlocks.LIGHT);
+        List<String> trays = new ArrayList<>(List.of("tray_gravel", "tray_gravel", "tray_sand", "tray_planks", "tray_leaves"));
+        Collections.shuffle(trays.subList(2, 5), r);
+        int n = 0;
+        for (String t : trays) if (about(q, t, 1, 30)) n++;
+        for (int[] c : edge(q)) {                                                                       // the shoes in one row
+            Direction f = Direction.from2DDataValue(c[2]), u = f.getClockWise();
+            int got = 0;
+            for (int k = 0; k < 4; k++) if (object("shoes_" + (1 + r.nextInt(3)), c[0] + u.getStepX() * k, q.base + 1, c[1] + u.getStepZ() * k, f, q.s.id)) got++; else break;
+            if (got < 2) continue;
+            q.features.add("shoes");
+            break;
+        }
+        if (about(q, "foley_door", 2, 60)) q.features.add("nowhere");
+        for (int k = 2; k > 0; k--) about(q, "mic", 1, 12);
+        along(q, "workbench", 1);
+        along(q, "cable_coil", 2);
+        if (chance(0.6)) along(q, "speaker_monitor", 1);
+        for (int k = 6; k > 0; k--) along(q, "foam", 2 + r.nextInt(3));
+        floorTape(q, tape());
+        if (n > 2) q.features.add("trays");
+    }
+
+    /** One chair in the exact centre, and two huge loudspeakers facing it. */
+    private void mastering(Room q) {
+        for (int k = -3; k <= 3; k += 6) { lamp(q, q.x0 + q.w / 2 + k, q.z0 + q.d / 2 - 3, StudioBlocks.LIGHT_DIM); lamp(q, q.x0 + q.w / 2 + k, q.z0 + q.d / 2 + 3, StudioBlocks.LIGHT_DIM); }
+        int cx = q.x0 + q.w / 2, cz = q.z0 + q.d / 2;
+        List<Direction> ways = new ArrayList<>(Direction.Plane.HORIZONTAL.stream().toList());
+        Collections.shuffle(ways, r);
+        for (int hard = 0; hard < 2 && !q.features.contains("monitors"); hard++) for (Direction f : ways) {
+            Side s = new Side(q, f);
+            int mid = s.len / 2, v = hard;
+            if (!s.clear(mid - 4, mid - 3, v, v) || !s.clear(mid + 3, mid + 4, v, v)) continue;
+            Direction u = f.getClockWise();                                                              // (an object's second block is to its left as it faces you)
+            int a = u == s.u ? mid - 4 : mid - 3, b = u == s.u ? mid + 3 : mid + 4;
+            if (!speaker(q, "monitor_huge", s.x(a, v), s.z(a, v), f)) continue;
+            if (!speaker(q, "monitor_huge", s.x(b, v), s.z(b, v), f)) continue;
+            q.features.add("monitors");
+            object("mastering_chair", cx, q.base + 1, cz, f.getOpposite(), q.s.id);
+            break;
+        }
+        if (get(cx, q.base + 1, cz).isAir()) object("mastering_chair", cx, q.base + 1, cz, ways.get(0), q.s.id);
+        for (int k = 30; k > 0; k--) along(q, r.nextInt(3) == 0 ? "diffuser" : "foam", 2 + r.nextInt(3));
+    }
+
+    /** Walls of cassette decks, all copying the same tape. */
+    private void duplication(Room q) {
+        panels(q, 4, StudioBlocks.LIGHT_DIM);
+        int n = 0;
+        for (int[] c : edge(q)) if (r.nextInt(12) != 0 && object(r.nextInt(5) == 0 ? "deck_wall_2" : "deck_wall_1", c[0], q.base + 1, c[1], Direction.from2DDataValue(c[2]), q.s.id)) n++;
+        boolean ax = q.w >= q.d;
+        for (int i = 3; i < (ax ? q.w : q.d) - 3; i++) for (int side = 0; side < 2; side++) {             // and a double row of them down the middle
+            int j = (ax ? q.d : q.w) / 2 + side;
+            Direction f = ax ? side == 0 ? Direction.NORTH : Direction.SOUTH : side == 0 ? Direction.WEST : Direction.EAST;
+            if (object("deck_wall_1", q.x0 + (ax ? i : j), q.base + 1, q.z0 + (ax ? j : i), f, q.s.id)) n++;
+        }
+        if (n > 12) q.features.add("decks");
+        about(q, "box", 1, 10);
+        about(q, "tape_machine", 1, 14);
+        for (int k = 2; k > 0; k--) floorTape(q, tape() * 2);
+    }
+
+    /** A table, a live microphone, and the sign that says so. */
+    private void radio(Room q) {
+        lamp(q, q.x0 + 2, q.z0 + 2, StudioBlocks.LIGHT_DIM);
+        lamp(q, q.x0 + q.w - 3, q.z0 + q.d - 3, StudioBlocks.LIGHT_DIM);
+        int cx = q.x0 + q.w / 2, cz = q.z0 + q.d / 2;
+        outer:
+        for (int t = 0; t < 9; t++) for (Direction f : q.w > q.d ? new Direction[]{Direction.NORTH, Direction.SOUTH} : new Direction[]{Direction.EAST, Direction.WEST})
+            if (object("radio_desk", cx + t % 3 - 1, q.base + 1, cz + t / 3 - 1, f, q.s.id)) {
+                q.features.add("live");
+                beside(q, "mastering_chair", cx + t % 3 - 1, cz + t / 3 - 1, 1, 2);
+                break outer;
+            }
+        for (int k = 0; k < 2; k++) if (along(q, "on_air", 3)) q.features.add("sign");
+        for (int k = 2; k > 0; k--) along(q, "speaker_monitor", 1);
+        along(q, "rack_full", 1);
+        for (int k = 12; k > 0; k--) along(q, "foam", 2 + r.nextInt(3));
+        floorTape(q, tape());
+    }
+
+    /** Racks of stage lamps, off, but for a few, which point at the door. */
+    private void lampStore(Room q) {
+        lamp(q, q.x0 + q.w / 2, q.z0 + q.d / 2, StudioBlocks.LIGHT_DIM);
+        Gap g = q.gaps.isEmpty() ? null : q.gaps.get(r.nextInt(q.gaps.size()));
+        int gx = g == null ? q.x0 : g.x, gz = g == null ? q.z0 : g.z, on = 0;
+        for (int k = 2 + r.nextInt(3), t = 0; k > 0 && t < 50; t++) {
+            int x = q.x0 + 1 + r.nextInt(q.w - 2), z = q.z0 + 1 + r.nextInt(q.d - 2);
+            double far = Math.hypot(x - gx, z - gz);
+            if (far < 4.5 || far > 11 || !object("stage_lamp_on", x, q.base + 1, z, towards(x, z, gx, gz), q.s.id)) continue;
+            k--;
+            on++;
+        }
+        for (int[] c : edge(q)) if (r.nextInt(4) != 0) object("lamp_rack", c[0], q.base + 1, c[1], Direction.from2DDataValue(c[2]), q.s.id);
+        for (int k = 5 + r.nextInt(4); k > 0; k--) about(q, r.nextInt(4) == 0 ? "studio_light_off" : "stage_lamp", 1, 10);
+        for (int k = 3; k > 0; k--) along(q, "cable_coil", 2);
+        if (on > 1) q.features.add("pointing");
+    }
+
+    /** The room a ladder from the Rigging under it comes up in. */
+    private void hatch(Room q) {
+        lamp(q, q.x0 + 2, q.z0 + 2, StudioBlocks.LIGHT);
+        lamp(q, q.x0 + 4, q.z0 + 4, StudioBlocks.LIGHT);
+        int cx = q.x0 + 3, cz = q.z0 + 3;
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) keep[at(cx + dx, cz + dz)] = true;
+        for (int y = LOW; y <= 0; y++) set(cx, y, cz, LADDER);
+        for (int y = LOW; y < 0; y++) for (int[] o : new int[][]{{0, -1}, {0, 1}, {-1, 0}, {1, 0}}) set(cx + o[0], y, cz + o[1], StudioBlocks.WALL_PLAIN);
+        solid[at(cx, cz)] = true;
+        for (int k = 3; k > 0; k--) along(q, pick("flight_case", "flight_cases", "cable_coil", "box"), 1);
+        q.features.add("hatch");
+    }
+
+    /** One of a Loading Dock's shutters: the middle of its bay, which way it faces, and what is behind (0 nothing: it won't move; 1 bricks; 2 somewhere else). */
+    public record Bay(int x, int z, Direction f, int what) {}
+
+    public final List<Bay> bays = new ArrayList<>();
+
+    /** Flight cases in rows between two walls of shutters. */
+    private void dock(Room q) {
+        panels(q, 6, StudioBlocks.LIGHT_DIM);
+        for (Direction f : Direction.Plane.HORIZONTAL) {
+            Side s = new Side(q, f);
+            if ((f.getAxis() == Direction.Axis.Z ? q.w : q.d) < 28) continue;                              // the two long walls
+            for (int i = 0; i < s.len; i++) if (s.clear(i, i, 0, 2)) for (int v = 0; v < 4; v++) wallUp(q, s.x(i, v), s.z(i, v));
+            for (int i = 2; i + 2 < s.len; i++) {
+                boolean ok = true;
+                for (int k = -2; k <= 2 && ok; k++) for (int v = 0; v < 4; v++) ok &= get(s.x(i + k, v), q.base + 1, s.z(i + k, v)).is(StudioBlocks.WALL_PLAIN);
+                if (!ok) continue;
+                int first = f.getClockWise() == s.u ? i - 1 : i + 1;                                     // (the first of its blocks is at one end)
+                for (int k = -1; k <= 1; k++) for (int v = 0; v < 4; v++) for (int y = 1; y <= 3; y++) set(s.x(i + k, v), q.base + y, s.z(i + k, v), AIR);
+                int roll = r.nextInt(Math.max(12, cfg.oddShutter)), what = cfg.oddShutter > 0 && r.nextInt(cfg.oddShutter) == 0 ? 2 : roll % 12 < 4 ? 1 : 0;
+                if (what == 1) for (int k = -1; k <= 1; k++) for (int y = 1; y <= 3; y++) for (int v = 0; v < 3; v++) set(s.x(i + k, v), q.base + y, s.z(i + k, v), Blocks.BRICKS);
+                for (int k = 0; k < 9; k++) {
+                    BlockPos o = StudioProps.offset(StudioProps.spec("shutter").parts().get(k), f);
+                    set(s.x(first, 3) + o.getX(), q.base + 1 + o.getY(), s.z(first, 3) + o.getZ(), StudioProps.state("shutter", f, k));
+                }
+                puts.add(new Put("shutter", s.x(first, 3), q.base + 1, s.z(first, 3), f, q.s.id));
+                bays.add(new Bay(s.x(i, 1), s.z(i, 1), f, what));
+                for (int k = -1; k <= 1; k++) keep[at(s.x(i + k, 4), s.z(i + k, 4))] = true;
+                object("bay_number_" + (1 + r.nextInt(4)), s.x(i, 4), q.base + 4, s.z(i, 4), f, q.s.id);
+                i += 4;
+            }
+        }
+        boolean ax = q.w > q.d;
+        for (int j = 7; j < (ax ? q.d : q.w) - 7; j += 3) for (int i = 2; i < (ax ? q.w : q.d) - 2; i++) {          // the rows, with ways through them
+            if (i % 9 > 6 || r.nextInt(6) == 0) continue;
+            object(pick("flight_cases", "flight_cases", "flight_case", "flight_tall"), q.x0 + (ax ? i : j), q.base + 1, q.z0 + (ax ? j : i), ax ? Direction.NORTH : Direction.EAST, q.s.id);
+        }
+        for (int k = 3; k > 0; k--) about(q, pick("box", "dolly", "chair"), 2, 12);
+        if (bays.size() > 5) q.features.add("shutters");
+    }
+
+    private void wallUp(Room q, int x, int z) {
+        for (int y = 1; y <= q.h; y++) set(x, q.base + y, z, y > 5 ? StudioBlocks.WALL : StudioBlocks.WALL_PLAIN);
+        solid[at(x, z)] = true;
+    }
+
+    /** A street indoors: house fronts down both sides, held up from behind, and a sky painted at both ends. */
+    private void backlot(Room q) {
+        boolean ax = q.w > q.d;
+        int len = ax ? q.w : q.d, across = ax ? q.d : q.w, mid = across / 2;
+        for (int i = 3; i < len; i += 6) for (int j = 3; j < across; j += 5) lamp(q, q.x0 + (ax ? i : j), q.z0 + (ax ? j : i), StudioBlocks.LIGHT);
+        for (int i = 0; i < len; i++) for (int j = 0; j < across; j++) {                                  // road, line, pavements, and the studio floor behind the fronts
+            int o = Math.abs(j - mid), x = q.x0 + (ax ? i : j), z = q.z0 + (ax ? j : i);
+            set(x, q.base, z, o <= 3 ? o == 0 && i % 4 < 2 ? Blocks.CONCRETE.white() : Blocks.CONCRETE.black() : o <= 6 ? Blocks.SMOOTH_STONE : StudioBlocks.FLOOR);
+        }
+        int fronts = 0;
+        for (int side = 0; side < 2; side++) {
+            Direction f = ax ? side == 0 ? Direction.SOUTH : Direction.NORTH : side == 0 ? Direction.EAST : Direction.WEST, u = f.getClockWise();
+            int j = side == 0 ? mid - 7 : mid + 7;
+            boolean up = (ax ? u.getStepX() : u.getStepZ()) > 0;
+            int last = -1;
+            for (int i = 2; i + 8 <= len - 2; ) {
+                int kind = r.nextInt(4);
+                if (kind == last) kind = (kind + 1) % 4;
+                boolean all = true;
+                List<Put> before = new ArrayList<>(puts);
+                for (int k = 0; k < 4; k++) {                                                             // a house is four pieces, each two wide and six high
+                    int at = up ? i + 2 * k : i + 7 - 2 * k, x = q.x0 + (ax ? at : j), z = q.z0 + (ax ? j : at);
+                    all &= object("house_" + "abcd".charAt(kind) + "_" + k, x, q.base + 1, z, f, q.s.id);
+                }
+                if (puts.size() > before.size()) { fronts++; last = kind; }
+                i += all && r.nextInt(3) != 0 ? 8 : 9;
+            }
+            for (int i = 5; i < len - 3; i += 11) object("street_lamp", q.x0 + (ax ? i : side == 0 ? mid - 4 : mid + 4), q.base + 1, q.z0 + (ax ? side == 0 ? mid - 4 : mid + 4 : i), f, q.s.id);
+            for (int n = 4; n > 0; n--) {
+                int i = 3 + r.nextInt(len - 6), o = side == 0 ? mid - 5 : mid + 5;
+                object(pick("fake_tree", "fake_tree", "letter_box", "dustbin"), q.x0 + (ax ? i : o), q.base + 1, q.z0 + (ax ? o : i), f, q.s.id);
+            }
+        }
+        for (int n = 3; n > 0; n--) about(q, pick("studio_light", "tv_camera", "flight_case"), 2, 20);
+        if (fronts > 5) q.features.add("street");
+        for (Direction f : ax ? new Direction[]{Direction.EAST, Direction.WEST} : new Direction[]{Direction.SOUTH, Direction.NORTH}) {
+            Side s = new Side(q, f);
+            for (int i = 0; i < s.len; i++) for (int y = 1; y <= q.h; y++)
+                if (wall(get(s.x(i, 0) - f.getStepX(), q.base + y, s.z(i, 0) - f.getStepZ()))) set(s.x(i, 0) - f.getStepX(), q.base + y, s.z(i, 0) - f.getStepZ(), face(StudioProps.get("sky_" + Math.min(5, (y - 1) / 2) + (y > 4 && r.nextInt(9) == 0 ? "c" : "")), f));
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------------ the levels' looks
+
+    /** The top level: every lamp works, no tile is missing, nothing lies about. */
+    private void kept() {
+        for (int x = 0; x < S; x++) for (int z = 0; z < S; z++) for (int y = 3; y <= HIGH; y++) {
+            BlockState s = get(x, y, z);
+            if (s.is(StudioBlocks.LIGHT_DIM) && room(x, z) != null && room(x, z).s.kind == Kind.MASTER) continue;
+            if (s.is(StudioBlocks.LIGHT_DIM) || s.is(StudioBlocks.LIGHT_OFF)) set(x, y, z, StudioBlocks.LIGHT);
+            else if (s.is(StudioBlocks.TILE_MISSING)) set(x, y, z, room(x, z) != null && room(x, z).s.kind == Kind.CARPET ? StudioBlocks.TILE_WHITE : StudioBlocks.CEILING);
+        }
+        for (Put p : new ArrayList<>(puts)) if (p.name.equals("paper") || p.name.equals("box")) { set(p.x, p.y, p.z, AIR); puts.remove(p); solid[at(p.x, p.z)] = false; }
+    }
+
+    /** The bottom one: most lamps dead (some rooms have none left), tiles down on the floor, cables hanging, doors off. */
+    private void broken() {
+        double d = Math.clamp(cfg.deadLamps, 0, 1), whole = d * 0.6, some = (d - whole) / Math.max(0.05, 1 - whole);
+        boolean[] dead = new boolean[rooms.size()];
+        for (int k = 0; k < dead.length; k++) dead[k] = chance(whole);
+        for (int x = 0; x < S; x++) for (int z = 0; z < S; z++) {
+            int k = kind[at(x, z)];
+            if (k == NONE || k == OPENING) continue;
+            for (int y = 3; y <= HIGH; y++) {
+                BlockState s = get(x, y, z);
+                boolean light = s.is(Blocks.LIGHT);
+                if (!light && !s.is(StudioBlocks.LIGHT) && !s.is(StudioBlocks.LIGHT_DIM)) continue;
+                if (k >= 0 ? dead[k] || !light && chance(some) : chance(d)) set(x, y, z, light ? AIR : StudioBlocks.LIGHT_OFF.defaultBlockState());
+            }
+        }
+        for (Room q : rooms) {
+            if (q.s.kind == Kind.COPY || q.s.kind == Kind.LOT) continue;                                   // (the pane has a room behind it that must match)
+            for (int n = 1 + q.area() / 40; n > 0; n--) {
+                int x = q.x0 + r.nextInt(q.w), z = q.z0 + r.nextInt(q.d), t = q.base + q.h + 1;
+                if (room(x, z) != q || !get(x, t, z).is(StudioBlocks.CEILING) && !get(x, t, z).is(StudioBlocks.TILE_WHITE)) continue;
+                set(x, t, z, StudioBlocks.TILE_MISSING);
+                object(pick("tile_fallen", "tile_fallen", "tiles_heap"), x, q.base + 1, z, Direction.from2DDataValue(r.nextInt(4)), q.s.id);
+                if (chance(0.35)) object("cable_hanging", q.x0 + r.nextInt(q.w), q.base + q.h, q.z0 + r.nextInt(q.d), Direction.from2DDataValue(r.nextInt(4)), q.s.id);
+            }
+            if (chance(0.4)) about(q, "chair_fallen", 0, 10);
+            if (chance(0.3)) about(q, "paper", 0, 10);
+        }
+        for (int a = 0; a < StudioMaze.N; a++) for (int c = 0; c < StudioMaze.N; c++) if (maze.owner[a][c] == StudioMaze.HALL) {
+            int x = a * 4 + 2 + r.nextInt(2), z = c * 4 + 2 + r.nextInt(2), t = maze.back[a][c] ? 4 : 5;
+            if (chance(0.10) && get(x, t, z).is(StudioBlocks.CEILING)) {
+                set(x, t, z, StudioBlocks.TILE_MISSING);
+                object("tile_fallen", x, 1, z, Direction.from2DDataValue(r.nextInt(4)), -1);
+            }
+            if (chance(0.06)) object("cable_hanging", x, t - 1, z, Direction.from2DDataValue(r.nextInt(4)), -1);
+        }
+        for (Room q : rooms) for (Gap g : q.gaps)                                                          // a door in four is gone
+            if (g.how == StudioMaze.DOOR && in(g.x, g.z) && get(g.x, 1, g.z).is(StudioProps.DOOR) && q.s.kind != Kind.MASTER && q.s.kind != Kind.COPY && chance(0.25)) for (int y = 1; y <= 2; y++) set(g.x, y, g.z, AIR);
+    }
+
+    // ------------------------------------------------------------------------------------------------ the Rigging
+
+    /** Whether the catwalk can be over this block: well inside the walls, and clear of a stairwell going up through. */
+    private boolean walkable(int x, int z) {
+        if (x < rig.x0 + 2 || z < rig.z0 + 2 || x > rig.x1 - 2 || z > rig.z1 - 2) return false;
+        for (Room q : rooms) if (q.s.kind == Kind.STAIR && Math.abs(x - q.x0 - q.w / 2) <= 4 && Math.abs(z - q.z0 - q.d / 2) <= 4) return false;
+        for (int[] p : maze.params.pipes) if (x >= p[0] * 4 - 1 && x <= (p[0] + p[2]) * 4 + 1 && z >= p[1] * 4 - 1 && z <= (p[1] + p[3]) * 4 + 1) return false;
+        return true;
+    }
+
+    private void rigging() {
+        int lc = maze.params.ladder, lx = lc < 0 ? -1 : lc / 4 * 32 + 16, lz = lc < 0 ? -1 : lc % 4 * 32 + 16, most = -1;
+        Rig best = null;
+        for (int t = 0; t < 120; t++) {
+            int w = 11 + r.nextInt(5), d = 9 + r.nextInt(4);
+            if (r.nextBoolean()) { int k = w; w = d; d = k; }
+            Rig g = new Rig();
+            g.x0 = r.nextInt(StudioMaze.N - w) * 4;
+            g.z0 = r.nextInt(StudioMaze.N - d) * 4;
+            g.x1 = g.x0 + w * 4;
+            g.z1 = g.z0 + d * 4;
+            if (lc >= 0 && (lx < g.x0 + 8 || lx > g.x1 - 8 || lz < g.z0 + 8 || lz > g.z1 - 8)) continue;
+            int n = 0;
+            for (Room q : rooms) if (opens(q)) {
+                int a = Math.min(q.x0 + q.w, g.x1) - Math.max(q.x0, g.x0 + 1), c = Math.min(q.z0 + q.d, g.z1) - Math.max(q.z0, g.z0 + 1);
+                if (a >= 5 && c >= 5) { g.under.add(q); n += 20 + Math.min(200, a * c); }                 // (all of a room, or enough of it to look down into)
+            }
+            for (Room q : rooms) if (q.s.kind == Kind.STAIR && q.x0 + q.w > g.x0 && q.x0 < g.x1 && q.z0 + q.d > g.z0 && q.z0 < g.z1) n -= 150;
+            if (!g.under.isEmpty() && n > most) { most = n; best = g; }
+        }
+        if (best == null) return;
+        rig = best;
+        loft = new BlockState[S * S * (LOFT - HIGH)];
+        for (int x = rig.x0; x <= rig.x1; x++) for (int z = rig.z0; z <= rig.z1; z++) for (int y = HIGH + 1; y <= LOFT; y++)
+            set(x, y, z, rig.in(x, z) && y < LOFT ? AIR : StudioBlocks.WALL.defaultBlockState());
+        for (int x = rig.x0 + 1; x < rig.x1; x++) for (int z = rig.z0 + 1; z < rig.z1; z++) if (get(x, LOFT_FLOOR, z).is(StudioBlocks.WALL)) set(x, LOFT_FLOOR, z, Blocks.CONCRETE.gray());
+        for (int x = rig.x0 + 6; x < rig.x1; x += 12) for (int z = rig.z0 + 6; z < rig.z1; z += 12) if (level != StudioLevels.BOTTOM || chance(0.3)) set(x, LOFT, z, StudioBlocks.LIGHT_DIM);
+        for (Room q : rig.under) well(q);
+        // where the walk goes: over the middles of the rooms, to its ladder up, and to the ladder it is reached by
+        List<int[]> stops = new ArrayList<>();
+        for (Room q : rig.under) stops.add(new int[]{Math.clamp(q.x0 + q.w / 2, rig.x0 + 3, rig.x1 - 4), Math.clamp(q.z0 + q.d / 2, rig.z0 + 3, rig.z1 - 4)});
+        int[] from = null;
+        List<Room> ways = new ArrayList<>(rig.under);
+        Collections.shuffle(ways, r);
+        for (Room q : ways) if ((from = climb(q)) != null) break;
+        if (from == null) { loft = null; rig = null; return; }                                            // (no wall in any of them for a ladder: cannot be got into, so it isn't there)
+        stops.sort(java.util.Comparator.comparingInt(c -> c[0] + c[1]));
+        if (stops.size() > 7) stops = new ArrayList<>(stops.subList(0, 7));
+        if (lc >= 0) stops.add(0, new int[]{lx + 1, lz - 1});
+        if (lc >= 0) {                                                                                     // (it is there first, so that the walk goes round it; it faces north, its back to a post)
+            for (int y = HIGH + 1; y < LOFT; y++) { set(lx, y, lz, LADDER); set(lx, y, lz + 1, StudioBlocks.WALL); }
+            set(lx, LOFT, lz, LADDER);
+            rig.on = new BlockPos(lx, WALK + 1, lz);
+        }
+        boolean[] on = new boolean[S * S];
+        List<int[]> did = new ArrayList<>(List.of(from));
+        lay(on, from[0], from[1]);
+        for (int[] c : stops) {
+            int[] near = did.get(0);
+            for (int[] o : did) if (Math.abs(o[0] - c[0]) + Math.abs(o[1] - c[1]) < Math.abs(near[0] - c[0]) + Math.abs(near[1] - c[1])) near = o;
+            if (walk(on, near, c)) did.add(c);
+        }
+        for (int x = rig.x0; x <= rig.x1; x++) for (int z = rig.z0; z <= rig.z1; z++) {
+            if (!on[at(x, z)] || !get(x, WALK, z).isAir()) continue;
+            set(x, WALK, z, StudioProps.state("catwalk", Direction.NORTH, 0));
+            rig.walk.add(new int[]{x, z});
+        }
+        for (int[] c : rig.walk) {
+            List<Direction> edge = new ArrayList<>();
+            for (Direction f : Direction.Plane.HORIZONTAL) {
+                int x = c[0] + f.getStepX(), z = c[1] + f.getStepZ();
+                if (!on[at(x, z)] && !get(x, WALK, z).is(LADDER.getBlock())) edge.add(f);
+            }
+            if (edge.isEmpty() || !get(c[0], WALK + 1, c[1]).isAir()) continue;
+            boolean corner = edge.size() > 1 && edge.get(0) != edge.get(1).getOpposite();
+            Direction f = edge.get(0);
+            if (corner && edge.size() > 1 && edge.get(1) == f.getCounterClockWise()) f = edge.get(1);          // (a corner has its second rail to the right of its first)
+            set(c[0], WALK + 1, c[1], StudioProps.state(corner ? "catwalk_corner" : "catwalk_rail", f, 0));
+            if ((c[0] * 3 + c[1] * 5) % 11 == 0 && corner | (c[0] + c[1]) % 2 == 0) for (int y = WALK + 2; y < LOFT; y++) set(c[0], y, c[1], StudioProps.state("catwalk_rod", f, 0));
+        }
+        for (Room q : rig.under) for (int n = 1 + r.nextInt(2); n > 0; n--) {                              // lamps slung under it, over the rooms
+            int[] c = rig.walk.get(r.nextInt(rig.walk.size()));
+            if (get(c[0], WALK - 1, c[1]).isAir()) set(c[0], WALK - 1, c[1], StudioProps.state("ceiling_light", Direction.from2DDataValue(r.nextInt(4)), 0));
+        }
+    }
+
+    private static boolean opens(Room q) {
+        return switch (q.s.kind) { case STAIR, HATCH, COPY, CLOSET, LONE, MASTER, CLOCKS, CHAIRS, AIRCON, JUNCTION -> false; default -> true; };
+    }
+
+    /** Takes a room's ceiling out, but for the lines its lamps and whatever hangs from it are on. */
+    private void well(Room q) {
+        int c = q.base + q.h + 1;
+        boolean[] line = new boolean[q.w], row = new boolean[q.d];
+        for (int x = 0; x < q.w; x++) for (int z = 0; z < q.d; z++) {
+            BlockState s = get(q.x0 + x, c, q.z0 + z), u = get(q.x0 + x, c - 1, q.z0 + z);
+            if (s.is(StudioBlocks.LIGHT) || s.is(StudioBlocks.LIGHT_DIM) || s.is(StudioBlocks.LIGHT_OFF) || !u.isAir() && !u.is(Blocks.LIGHT)) { line[x] = true; row[z] = true; }
+        }
+        int a = 0, b = 0;
+        for (boolean k : line) if (k) a++;
+        for (boolean k : row) if (k) b++;
+        boolean byX = a * q.d <= b * q.w;                                                                  // (whichever way leaves more of it open)
+        for (int x = 1; x < q.w - 1; x++) for (int z = 1; z < q.d - 1; z++) {
+            int px = q.x0 + x, pz = q.z0 + z;
+            if (!rig.in(px, pz) || room(px, pz) != q || (byX ? line[x] : row[z]) || !get(px, c - 1, pz).isAir() && !get(px, c - 1, pz).is(Blocks.LIGHT)) continue;
+            for (int y = c; y <= LOFT_FLOOR; y++) set(px, y, pz, AIR);
+        }
+        for (int x = 0; x < q.w; x++) for (int z = 0; z < q.d; z++) if ((byX ? line[x] : row[z]) || x == 0 || z == 0 || x == q.w - 1 || z == q.d - 1) continue;
+        else for (int y = c + 1; y <= LOFT_FLOOR; y++) if (rig.in(q.x0 + x, q.z0 + z)) set(q.x0 + x, y, q.z0 + z, AIR);
+        for (int x = 1; x < q.w - 1; x++) for (int z = 1; z < q.d - 1; z++) if (byX ? line[x] : row[z])      // over the beams it is as open as beside them
+            for (int y = c + 1; y <= LOFT_FLOOR; y++) if (rig.in(q.x0 + x, q.z0 + z) && room(q.x0 + x, q.z0 + z) == q) set(q.x0 + x, y, q.z0 + z, AIR);
+    }
+
+    /** A ladder up a room's wall and on to the walk. Where the walk begins, or null. */
+    private int[] climb(Room q) {
+        for (int[] c : edge(q)) {
+            Direction f = Direction.from2DDataValue(c[2]);
+            int x = c[0], z = c[1], bx = x - f.getStepX(), bz = z - f.getStepZ(), wx = x + f.getStepX(), wz = z + f.getStepZ();
+            if (!free(q, x, z) || !rig.in(bx, bz) || !walkable(wx, wz) || !walkable(wx + f.getStepX(), wz + f.getStepZ())) continue;
+            boolean ok = true;
+            for (int y = 1; y <= q.h; y++) ok &= get(x, q.base + y, z).isAir() && wall(get(bx, q.base + y, bz));
+            if (!ok) continue;
+            for (int y = q.base + 1; y <= WALK; y++) {
+                set(x, y, z, LADDER.setValue(net.minecraft.world.level.block.LadderBlock.FACING, f));
+                if (y > q.base + q.h) set(bx, y, bz, StudioBlocks.WALL);
+            }
+            keep[at(x, z)] = true;
+            rig.up = new BlockPos(x, q.base + 1, z);
+            return new int[]{wx, wz};
+        }
+        return null;
+    }
+
+    private void lay(boolean[] on, int x, int z) {
+        on[at(x, z)] = true;
+        for (int[] o : new int[][]{{1, 0}, {0, 1}, {1, 1}}) if (walkable(x + o[0], z + o[1]) && get(x + o[0], WALK, z + o[1]).isAir()) on[at(x + o[0], z + o[1])] = true;
+    }
+
+    /** The straightest way for the walk between two places, along what there already is of it where it can. */
+    private boolean walk(boolean[] on, int[] from, int[] to) {
+        if (!walkable(to[0], to[1])) return false;
+        int n = S * S * 4;
+        double[] cost = new double[n];
+        int[] back = new int[n];
+        Arrays.fill(cost, 1e9);
+        PriorityQueue<double[]> list = new PriorityQueue<>(java.util.Comparator.comparingDouble(k -> k[0]));
+        for (int d = 0; d < 4; d++) { int k = at(from[0], from[1]) * 4 + d; cost[k] = 0; back[k] = -1; list.add(new double[]{0, k}); }
+        int end = -1;
+        while (!list.isEmpty()) {
+            double[] c = list.poll();
+            int k = (int) c[1], cell = k >> 2, x = cell / S, z = cell % S;
+            if (c[0] > cost[k]) continue;
+            if (x == to[0] && z == to[1]) { end = k; break; }
+            for (int d = 0; d < 4; d++) {
+                int px = x + StudioMaze.DX[d], pz = z + StudioMaze.DZ[d];
+                if (!walkable(px, pz) || !get(px, WALK, pz).isAir()) continue;
+                double to2 = c[0] + (on[at(px, pz)] ? 0.3 : 1) + (d == (k & 3) ? 0 : 4);
+                int o = at(px, pz) * 4 + d;
+                if (to2 < cost[o]) { cost[o] = to2; back[o] = k; list.add(new double[]{to2, o}); }
+            }
+        }
+        if (end < 0) return false;
+        for (int k = end; k >= 0; k = back[k]) lay(on, (k >> 2) / S, (k >> 2) % S);
+        return true;
     }
 }

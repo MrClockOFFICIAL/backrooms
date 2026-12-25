@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/of_sign_janitor"
+  },
+  "facing=east": {
+   "model": "backrooms:block/of_sign_janitor",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/of_sign_janitor",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/of_sign_janitor",
+   "y": 270
+  }
+ }
+}

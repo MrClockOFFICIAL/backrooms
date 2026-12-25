@@ -16,7 +16,9 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
         STAIR(4, 0), CARPET(3, 0), SPEAKER(3, 1), LONG(4, 2), ANTENNA(4, 3), VHS(2, 4), JUNCTION(6, 5), CLOSET(1, 6), CONTROL(1, 7), BOOTH(1, 8), GREEN(2, 9), CAGE(1, 10),
         /** [23 Dec] The working rooms, the big halls, and the strange ones: at most one of those in a region, and in very few regions. */
         DRUM(2, 11), PIANO(2, 12), ECHO(2, 13), ARCHIVE(3, 14), STORE(2, 15), REPAIR(1, 16), ORCHESTRA(3, 17), SET(3, 18), THEATRE(3, 19),
-        AIRCON(1, 20), COPY(1, 21), CLOCKS(1, 22), LONE(1, 23), CHAIRS(1, 24);
+        AIRCON(1, 20), COPY(1, 21), CLOCKS(1, 22), LONE(1, 23), CHAIRS(1, 24),
+        /** [23 Dec, with the three levels] More working rooms, the two great halls, and where a ladder comes up from the Rigging under a level. */
+        FOLEY(2, 25), MASTER(1, 26), DUPE(2, 27), RADIO(1, 28), LAMPS(2, 29), DOCK(4, 30), LOT(4, 31), HATCH(2, 32);
 
         /** The most exits a room of this kind gets (the config can lower it). */
         public final int exits;
@@ -32,7 +34,7 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
         }
 
         public boolean working() {
-            return ordinal() >= DRUM.ordinal() && ordinal() <= REPAIR.ordinal();
+            return ordinal() >= DRUM.ordinal() && ordinal() <= REPAIR.ordinal() || ordinal() >= FOLEY.ordinal() && ordinal() <= LAMPS.ordinal();
         }
 
         public boolean hall() {
@@ -40,7 +42,7 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
         }
 
         public boolean strange() {
-            return ordinal() >= AIRCON.ordinal();
+            return ordinal() >= AIRCON.ordinal() && ordinal() <= CHAIRS.ordinal();
         }
     }
 
@@ -54,8 +56,16 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
         public double[] weights = {32, 25, 30, 4, 5, 1, 3, 16, 5};
         /** One region in this many has one of the strange rooms. 0: none do. */
         public int strangeEvery = 20;
-        /** 1: ground planned before 23 Dec, which comes out exactly as it did then. 2: since. */
-        public int gen = 2;
+        /** 1: ground planned before 23 Dec, which comes out exactly as it did then. 2: before the three levels, and as it did too. 3: since. */
+        public int gen = 3;
+        /** One region in this many has a Loading Dock, and one a Backlot. */
+        public int dockEvery = 4, lotEvery = 4;
+
+        /** What is not saved, as it is known without: the level, the cell where a ladder comes up through the floor (-1: none), whether the Rigging is over the rooms, the cell where
+         * its own ladder goes on up (-1), and stretches of nodes to leave solid. */
+        public int level = StudioLevels.MIDDLE, hatch = -1, ladder = -1;
+        public boolean rig;
+        public List<int[]> pipes = List.of();
 
         private static final int OLD_WEIGHTS = 7;
 
@@ -63,6 +73,7 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
             StringBuilder b = new StringBuilder(maxExits + "," + sight + "," + deadEnds + "," + loops + "," + decor);
             for (int k = 0; k < (gen < 2 ? OLD_WEIGHTS : weights.length); k++) b.append(',').append(weights[k]);
             if (gen >= 2) b.append(',').append(strangeEvery);
+            if (gen >= 3) b.append(',').append(dockEvery).append(',').append(lotEvery);
             return b.toString();
         }
 
@@ -77,7 +88,9 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
             p.gen = q.length > 5 + OLD_WEIGHTS ? 2 : 1;
             if (p.gen < 2) { p.weights = java.util.Arrays.copyOf(p.weights, OLD_WEIGHTS); p.strangeEvery = 0; }
             for (int k = 0; k < p.weights.length && k + 5 < q.length; k++) p.weights[k] = Double.parseDouble(q[k + 5]);
-            if (p.gen >= 2 && q.length > 5 + p.weights.length) p.strangeEvery = Integer.parseInt(q[5 + p.weights.length]);
+            int more = 5 + p.weights.length;
+            if (p.gen >= 2 && q.length > more) p.strangeEvery = Integer.parseInt(q[more]);
+            if (p.gen >= 2 && q.length > more + 2) { p.gen = 3; p.dockEvery = Integer.parseInt(q[more + 1]); p.lotEvery = Integer.parseInt(q[more + 2]); }
             return p;
         }
     }
@@ -107,10 +120,15 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
         super(seed, rx, rz, params, old, 0x3A2EL);
         this.params = params;
         this.special = special;
+        for (int[] p : params.pipes) fill(p[0], p[1], p[2], p[3], OLD);
         borders(old, mouths);
         for (int c : stairs) {
             int a = c / 4 * CELL_NODES + 2, b = c % 4 * CELL_NODES + 2;
             if (free(a, b, 4, 4)) add(Kind.STAIR, a, b, 4, 4);
+        }
+        if (params.hatch >= 0) {
+            int a = params.hatch / 4 * CELL_NODES + 3, b = params.hatch % 4 * CELL_NODES + 3;
+            if (free(a, b, 2, 2)) add(Kind.HATCH, a, b, 2, 2);
         }
         rooms();
         passages();
@@ -147,6 +165,7 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
     }
 
     private static final Kind[] WORKING = {Kind.DRUM, Kind.PIANO, Kind.ECHO, Kind.ARCHIVE, Kind.STORE, Kind.REPAIR}, HALLS = {Kind.ORCHESTRA, Kind.SET, Kind.THEATRE},
+            WORKING_TOO = {Kind.DRUM, Kind.PIANO, Kind.ECHO, Kind.ARCHIVE, Kind.STORE, Kind.REPAIR, Kind.FOLEY, Kind.MASTER, Kind.DUPE, Kind.RADIO, Kind.LAMPS},
             STRANGE = {Kind.AIRCON, Kind.COPY, Kind.CLOCKS, Kind.LONE, Kind.CHAIRS};
 
     /** The strange room a region has, or null, as nearly all of them have none. */
@@ -154,6 +173,28 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
         if (every <= 0) return null;
         long h = mix(seed, rx, rz, 0x57A6EL) >>> 1;
         return h % every == 0 ? STRANGE[(int) ((h / every) % STRANGE.length)] : null;
+    }
+
+    /** Whether a region has a Loading Dock, and whether it has a Backlot (both of them only if it is let have them, and there is room). */
+    public static boolean dock(long seed, int rx, int rz, int every) {
+        return every > 0 && Math.floorMod(mix(seed, rx, rz, 0xD0C4L) >>> 7, every) == 0;
+    }
+
+    public static boolean lot(long seed, int rx, int rz, int every) {
+        return every > 0 && Math.floorMod(mix(seed, rx, rz, 0xBAC1L) >>> 7, every) == 0;
+    }
+
+    /** A great hall, before anything else can take its place. */
+    private void great(Kind k, int longer, int shorter) {
+        for (int t = 0; t < 600; t++) {
+            boolean along = r.nextBoolean();
+            int x = along ? longer : shorter, z = along ? shorter : longer, a = r.nextInt(N - x + 1), b = r.nextInt(N - z + 1);
+            if (!free(a, b, x, z)) continue;
+            Space s = add(k, a, b, x, z);
+            s.alongX = along;
+            s.darkHigh = r.nextBoolean();
+            return;
+        }
     }
 
     /** The one strange room goes in before anything else can take its place. */
@@ -173,11 +214,16 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
     }
 
     private void rooms() {
+        if (params.gen >= 3) {
+            if (lot(seed, rx, rz, params.lotEvery)) great(Kind.LOT, 12, 7);                 // 47 by 27
+            if (dock(seed, rx, rz, params.dockEvery)) great(Kind.DOCK, 8, 6);               // 31 by 23
+        }
         if (params.gen >= 2) strange();
         double[] w = params.weights.clone();
+        if (params.gen >= 3) w[7] *= WORKING_TOO.length / (double) WORKING.length;          // (more kinds of them, each as common as they were)
         double sum = 0;
         for (int k = 0; k < w.length; k++) sum += w[k] *= lean(k);
-        int total = params.gen >= 2 ? 40 : 34;
+        int total = params.gen >= 3 ? 43 : params.gen >= 2 ? 40 : 34;
         List<Kind> want = new ArrayList<>();
         for (int n = 0; n < total && sum > 0; n++) {
             double q = r.nextDouble() * sum;
@@ -191,12 +237,12 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
                 case 4 -> Kind.ANTENNA;
                 case 5 -> Kind.VHS;
                 case 6 -> Kind.JUNCTION;
-                case 7 -> WORKING[r.nextInt(WORKING.length)];
+                case 7 -> params.gen >= 3 ? WORKING_TOO[r.nextInt(WORKING_TOO.length)] : WORKING[r.nextInt(WORKING.length)];
                 default -> HALLS[r.nextInt(HALLS.length)];
             });
         }
         // the big ones first, or there is no room left for them; the control rooms look into a bright room, so they come once those stand
-        int[] rank = {0, 5, 3, 0, 1, 2, 4, 7, 6, 7, 7, 7, 4, 4, 4, 3, 4, 4, 0, 1, 1, 0, 0, 0, 0, 0};
+        int[] rank = {0, 5, 3, 0, 1, 2, 4, 7, 6, 7, 7, 7, 4, 4, 4, 3, 4, 4, 0, 1, 1, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 0, 0, 0};
         want.sort((p, q) -> rank[p.ordinal()] - rank[q.ordinal()]);
         Space cluster = null;
         for (Kind k : want) {
@@ -213,6 +259,9 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
                     case GREEN, CONTROL -> { x = along ? 2 : 1; z = along ? 1 : 2; if (k == Kind.GREEN) { x = 2; z = along ? 2 : 1; } }
                     case CAGE -> { x = 2; z = 2; }
                     case DRUM, REPAIR, STORE -> { x = along ? 3 : 2; z = along ? 2 : 3; }                                                          // 11 by 7
+                    case FOLEY, MASTER, LAMPS -> { x = 3; z = 3; }                                                                                  // 11
+                    case DUPE -> { x = along ? 4 : 3; z = along ? 3 : 4; }                                                                         // 15 by 11
+                    case RADIO -> { x = along ? 3 : 2; z = along ? 2 : 3; }                                                                        // 11 by 7
                     case PIANO -> { x = 3; z = 3; }                                                                                                // 11
                     case ECHO -> { x = along ? 4 : 2; z = along ? 2 : 4; }                                                                         // 15 by 7
                     case ARCHIVE -> { x = 3 + r.nextInt(3); z = 3 + r.nextInt(3); }                                                                // 11 to 19
@@ -262,6 +311,8 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
         Space q = s != null ? s : t;
         if (q == null) return OPEN;
         if (q.kind == Kind.JUNCTION || q.kind.small() || q.kind == Kind.VHS || q.kind.working() || q.kind.strange()) return DOOR;
+        if (q.kind == Kind.HATCH) return DOOR;
+        if (q.kind == Kind.DOCK || q.kind == Kind.LOT) return r.nextInt(3) == 0 ? DOORWAY : DOOR;
         if (q.kind == Kind.STAIR || q.kind == Kind.LONG || q.kind == Kind.ANTENNA) return r.nextInt(3) == 0 ? DOORWAY : OPEN;
         return r.nextInt(100) < 65 ? DOOR : DOORWAY;
     }
@@ -332,6 +383,6 @@ public final class StudioMaze extends MazeGrid<StudioMaze.Space> {
 
     @Override
     protected char letter(Space s) {
-        return "TcsLAVJkmbgqdpearwOSHacklm".charAt(s.kind.ordinal());
+        return "TcsLAVJkmbgqdpearwOSHacklmfMDRPWBh".charAt(s.kind.ordinal());
     }
 }

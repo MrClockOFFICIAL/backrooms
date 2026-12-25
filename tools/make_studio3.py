@@ -493,7 +493,8 @@ def cabinet(kind, y, feet=False, x1=2, x2=14, z1=2.6, z2=13.4):
 TURN = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
 
 
-def prop(name, title, els, solid=True, light=0, group="", sit=None):
+def prop(name, title, els, solid=True, light=0, group="", sit=None, window=None):
+    """window: only the cells from (x0, y0, z0) up to, not including, (x1, y1, z1), as an object of their own: a piece of something too big for one."""
     name = PRE + name
     cells = set()
     for e in els:
@@ -508,8 +509,9 @@ def prop(name, title, els, solid=True, light=0, group="", sit=None):
             for y in range(lo[1], hi[1] + 1):
                 for z in range(lo[2], hi[2] + 1):
                     cells.add((x, y, z))
-    cells = sorted(cells, key=lambda c: (c[1], c[0], c[2]))
-    assert (0, 0, 0) == cells[0] and all(min(c) >= 0 for c in cells) and len(cells) <= 12, (name, cells)
+    cells = sorted((c for c in cells if window is None or all(window[i] <= c[i] < window[i + 3] for i in range(3))), key=lambda c: (c[1], c[0], c[2]))
+    org = window[:3] if window else (0, 0, 0)
+    assert tuple(org) == cells[0] and all(min(c) >= 0 for c in cells) and len(cells) <= 12, (name, cells)
     parts, variants = [], {}
     for k, c in enumerate(cells):
         tex, out, box = {}, [], None
@@ -540,7 +542,7 @@ def prop(name, title, els, solid=True, light=0, group="", sit=None):
             if box[1][i] - box[0][i] < 1:
                 m = min(15.5, max(.5, (box[0][i] + box[1][i]) / 2))
                 box[0][i], box[1][i] = m - .5, m + .5
-        parts.append(list(c) + [round(v, 3) for v in box[0] + box[1]])
+        parts.append([c[i] - org[i] for i in range(3)] + [round(v, 3) for v in box[0] + box[1]])
         for f, y in TURN:
             key = f"facing={f}" + (f",part={k}" if len(cells) > 1 else "")
             variants[key] = dict({"model": T(mn)}, **({"y": y} if y else {}))

@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=south,hue=0": {
+   "model": "backrooms:block/lf_slide_yellow"
+  },
+  "facing=west,hue=0": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 90
+  },
+  "facing=north,hue=0": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 180
+  },
+  "facing=east,hue=0": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 270
+  },
+  "facing=south,hue=1": {
+   "model": "backrooms:block/lf_slide_red"
+  },
+  "facing=west,hue=1": {
+   "model": "backrooms:block/lf_slide_red",
+   "y": 90
+  },
+  "facing=north,hue=1": {
+   "model": "backrooms:block/lf_slide_red",
+   "y": 180
+  },
+  "facing=east,hue=1": {
+   "model": "backrooms:block/lf_slide_red",
+   "y": 270
+  },
+  "facing=south,hue=2": {
+   "model": "backrooms:block/lf_slide_blue"
+  },
+  "facing=west,hue=2": {
+   "model": "backrooms:block/lf_slide_blue",
+   "y": 90
+  },
+  "facing=north,hue=2": {
+   "model": "backrooms:block/lf_slide_blue",
+   "y": 180
+  },
+  "facing=east,hue=2": {
+   "model": "backrooms:block/lf_slide_blue",
+   "y": 270
+  },
+  "facing=south,hue=3": {
+   "model": "backrooms:block/lf_slide_yellow"
+  },
+  "facing=west,hue=3": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 90
+  },
+  "facing=north,hue=3": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 180
+  },
+  "facing=east,hue=3": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 270
+  },
+  "facing=south,hue=4": {
+   "model": "backrooms:block/lf_slide_yellow"
+  },
+  "facing=west,hue=4": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 90
+  },
+  "facing=north,hue=4": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 180
+  },
+  "facing=east,hue=4": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 270
+  },
+  "facing=south,hue=5": {
+   "model": "backrooms:block/lf_slide_yellow"
+  },
+  "facing=west,hue=5": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 90
+  },
+  "facing=north,hue=5": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 180
+  },
+  "facing=east,hue=5": {
+   "model": "backrooms:block/lf_slide_yellow",
+   "y": 270
+  }
+ }
+}

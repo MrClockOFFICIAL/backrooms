@@ -25,7 +25,11 @@ public final class TabLayout {
     /** The sets, in the order they appear. The label is the header's name. */
     public enum Group {
         LEVEL0("level0", "Level 0 and the poolrooms"),
+        OFFICES("offices", "The Office Floors"),
+        HOME("liminal_home", "Liminal Home"),
+        FUN("level_fun", "Level Fun"),
         PARKING("parking_lot", "The Parking Lot"),
+        PIPES("pipe_dreams", "Pipe Dreams"),
         MILL("fisher_mill", "The Fisher Mill"),
         POTHOLES("potholes", "The Potholes"),
         MOTION("motion", "Motion"),
@@ -75,12 +79,15 @@ public final class TabLayout {
         tag.putInt("n", n);                                                   // the tab refuses two identical stacks, so each gap is numbered
         st.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
         st.set(DataComponents.CUSTOM_NAME, Component.literal(" "));
-        st.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, true, new java.util.LinkedHashSet<>()));
+        st.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, new java.util.LinkedHashSet<>()));
         return st;
     }
 
     /** The set an unlisted block belongs to, from its name. */
     public static Group byName(String path) {
+        if (path.startsWith("office_") || path.startsWith("of_")) return Group.OFFICES;
+        if (path.startsWith("lh_")) return Group.HOME;
+        if (path.startsWith("lf_")) return Group.FUN;
         if (path.startsWith("col_")) return Group.COLLECTIVE;
         if (path.startsWith("dream_")) return Group.DREAM;
         if (path.startsWith("lattice_")) return Group.LATTICE;

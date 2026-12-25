@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_organ_3"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_organ_3",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_organ_3",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_organ_3",
+   "y": 270
+  }
+ }
+}

@@ -58,7 +58,7 @@ public class StudioClientTest implements FabricClientGameTest {
             check(pit != null, "no pit grid with a bottomless hole in 14 forced sections");
             final Layout P = pit;
             BlockPos hole = new BlockPos(P.origin.getX() + P.deepPit[0], P.origin.getY(), P.origin.getZ() + P.deepPit[1]);
-            int fy = StudioBuilder.FY;
+            int fy = net.lal.backrooms.studio.StudioLevels.floor(net.lal.backrooms.studio.StudioLevels.TOP);             // (it lands on the top level)
             int openBelow = server.computeOnServer(s -> {                              // the hole goes all the way: air from under the pit down to the Studio's landing
                 ServerLevel L = s.getLevel(net.lal.backrooms.BackroomsDims.LEVEL0);
                 int n = 0;

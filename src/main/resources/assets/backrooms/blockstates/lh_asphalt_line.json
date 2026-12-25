@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lh_asphalt_line",
+   "y": 180
+  },
+  "facing=south": {
+   "model": "backrooms:block/lh_asphalt_line"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lh_asphalt_line",
+   "y": 270
+  },
+  "facing=west": {
+   "model": "backrooms:block/lh_asphalt_line",
+   "y": 90
+  }
+ }
+}

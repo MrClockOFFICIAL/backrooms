@@ -65,7 +65,7 @@ public final class FisherMillPortal {
     }
 
     /** Builds a new Fisher Mill for the crawl hole at {@code wall} and links the two; null if there's no room. */
-    static FisherMillGenerator.Mill build(ServerLevel level, BlockPos wall, Direction toward, RandomSource r) {
+    public static FisherMillGenerator.Mill build(ServerLevel level, BlockPos wall, Direction toward, RandomSource r) {
         ServerLevel mills = millLevel(level.getServer());
         FisherMillGenerator.Mill m;
         if (inPlace || mills == null || level == mills) {
@@ -83,10 +83,12 @@ public final class FisherMillPortal {
 
     /** Crawls through a hole linked across dimensions; false if this hole isn't one. */
     public static boolean crawl(ServerLevel level, ServerPlayer player, BlockPos hole) {
+        if (net.lal.backrooms.pipes.PipeDreams.in(level)) return net.lal.backrooms.pipes.PipeLife.crawl(level, player, hole);
         Links links = Links.get(level.getServer());
         MinecraftServer server = level.getServer();
         int i = links.outer(level.dimension(), hole);
         if (i < 0 && !inPlace && level.dimension() != BackroomsDims.FISHER_MILL && level.getBlockState(hole).is(BackroomsMod.CRAWL_HOLE)) {
+            if (net.lal.backrooms.fun.FunWays.crawled(level, player, hole)) return true;
             // a crawl hole Level 0 was built with: its mill is only built the first time someone crawls in
             if (build(level, hole, level.getBlockState(hole).getValue(CrawlHoleBlock.FACING), level.getRandom()) == null) return false;
             i = links.outer(level.dimension(), hole);
@@ -99,18 +101,24 @@ public final class FisherMillPortal {
             at = links.inner(i).relative(Direction.EAST);
             face = Direction.EAST;
         } else if (level.dimension() == BackroomsDims.FISHER_MILL && (i = links.byInner(hole)) >= 0) {   // back out
+            if (links.outerDim(i).equals(net.lal.backrooms.pipes.PipeDreams.KEY)) return false;                // (from Pipe Dreams it's one way)
             to = server.getLevel(links.outerDim(i));
             at = links.outerPos(i).relative(links.outerFacing(i));
             face = links.outerFacing(i);
         } else return false;
         if (to == null) return false;
+        through(level, player, hole, to, at, face);
+        return true;
+    }
+
+    /** Through a hole, to a spot in front of another one. */
+    public static void through(ServerLevel level, ServerPlayer player, BlockPos hole, ServerLevel to, BlockPos at, Direction face) {
         level.playSound(null, hole, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.7f);
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 2, false, false));
         BackroomsDims.send(player, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, face.toYRot());
         to.playSound(null, at, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.6f);
         player.sendOverlayMessage(Component.literal("You crawl through the hole in the wall..."));
-        return true;
     }
 
     /** The linked pairs of holes. */

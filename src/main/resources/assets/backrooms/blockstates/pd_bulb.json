@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "backrooms:block/pipes/bulb_1"
+  },
+  "lit=false": {
+   "model": "backrooms:block/pipes/bulb_0"
+  }
+ }
+}

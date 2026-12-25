@@ -1,0 +1,80 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lf/exit_l",
+  "t1": "backrooms:block/lf/green",
+  "particle": "backrooms:block/lf/exit_l"
+ },
+ "elements": [
+  {
+   "from": [
+    1.6,
+    4,
+    15
+   ],
+   "to": [
+    14.4,
+    11,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      12.8,
+      7
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      1,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      1,
+      7
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      12.8,
+      1
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      12.8,
+      1
+     ]
+    }
+   },
+   "light_emission": 13,
+   "shade_direction_override": "up"
+  }
+ ]
+}

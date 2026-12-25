@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "#minecraft:planks",
+  "#minecraft:planks",
+  "minecraft:black_dye"
+ ],
+ "result": {
+  "id": "backrooms:sign_letter",
+  "count": 8
+ }
+}

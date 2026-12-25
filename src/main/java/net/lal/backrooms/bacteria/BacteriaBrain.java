@@ -229,7 +229,7 @@ public final class BacteriaBrain extends Goal {
             return;
         }
         if (vol <= 0) return;
-        var step = state.getSounds(level()).stepSound().map(net.minecraft.core.Holder::value).orElse(net.lal.backrooms.Snd.STONE_STEP);
+        var step = state.getSoundType().getStepSound();
         e.playSound(step, vol, 0.6f + r.nextFloat() * 0.15f);
     }
 

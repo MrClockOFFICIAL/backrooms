@@ -76,8 +76,8 @@ public final class DeathJumpscareClient {
     public static void init() {
         ClientPlayNetworking.registerGlobalReceiver(JumpscarePayload.TYPE, (payload, ctx) -> start(payload));
         HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "death_jumpscare"),
-                g -> { if (Minecraft.getInstance().gui.screen() == null) draw(g); });
-        ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> ScreenEvents.afterExtract(screen).register((s, g) -> draw(g)));
+                (g, hudDelta) -> { if (Minecraft.getInstance().gui.screen() == null) draw(g); });
+        ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> ScreenEvents.afterExtract(screen).register((s, g, mouseX, mouseY, screenDelta) -> draw(g)));
     }
 
     /** Starts it (from the server's message, or a test). */
@@ -105,12 +105,12 @@ public final class DeathJumpscareClient {
         lastScream = scream;
         screamedAgain = 0;
         if (e instanceof net.lal.backrooms.fisher_mill.SlimeWalkerEntity) {            // it takes you: one low, wet sound, not a scream
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(scream), 0.6f, 0.8f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(scream, 0.6f, 0.8f));
         } else {
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(scream), 1.0f, 1.0f));
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(scream), 0.72f, 0.9f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(scream, 1.0f, 1.0f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(scream, 0.72f, 0.9f));
         }
-        mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(net.minecraft.sounds.SoundEvents.PLAYER_HURT), 0.6f, 0.8f));
+        mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.PLAYER_HURT, 0.6f, 0.8f));
     }
 
     private static SoundEvent scream(Entity e, int variant) {
@@ -158,7 +158,7 @@ public final class DeathJumpscareClient {
         scale *= 1 + 0.16f * lurch;
         if (frozenAt < 0 && since > 900 && screamedAgain == 0 && lastScream != null) {          // and screams again
             screamedAgain = 1;
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(lastScream), 0.85f, 1.0f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(lastScream, 0.85f, 1.0f));
         }
         float focus = height * 0.5f + (faceY - height * 0.5f) * lunge;       // from its middle to its face
         java.util.Random rnd = new java.util.Random(seed + ms / 33);

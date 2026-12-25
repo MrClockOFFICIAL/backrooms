@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/of_blind_half"
+  },
+  "facing=east": {
+   "model": "backrooms:block/of_blind_half",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/of_blind_half",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/of_blind_half",
+   "y": 270
+  }
+ }
+}

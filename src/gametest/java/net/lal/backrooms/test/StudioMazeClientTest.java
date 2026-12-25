@@ -101,6 +101,10 @@ public class StudioMazeClientTest implements FabricClientGameTest {
     private static StudioMaze.Params every(int n) {
         StudioMaze.Params p = new StudioMaze.Params();
         p.strangeEvery = 2;
+        p.level = n % 3;
+        if (n % 4 == 1) p.hatch = 10;
+        p.rig = n % 5 < 2;
+        if (p.rig && p.level < 2) p.ladder = 6;
         return p;
     }
 
@@ -146,7 +150,7 @@ public class StudioMazeClientTest implements FabricClientGameTest {
                     if (R.get(x, q.base + 1, z).is(StudioProps.CABLE)) cables++;
                 }
                 switch (q.s.kind) {
-                    case CARPET -> { carpets++; tiles += miss; note(miss >= 1 && miss <= 3, miss + " tiles missing in " + who); note(R.get(p.getX(), q.base, p.getZ()).is(StudioBlocks.CARPET), "no carpet in " + who); }
+                    case CARPET -> { if (n % 3 == 1) carpets++; if (n % 3 == 1) tiles += miss; note(n % 3 == 0 || every(n).rig || (n % 3 == 1 ? miss >= 1 && miss <= 3 : miss == 0), miss + " tiles missing in " + who); note(R.get(p.getX(), q.base, p.getZ()).is(StudioBlocks.CARPET), "no carpet in " + who); }
                     case ANTENNA -> note(q.features.contains("partition") && q.features.contains("red window") && q.features.contains("dim window"), "an antenna hall without its partitions or windows: " + who);
                     case VHS -> note(q.speakers.size() >= 5, "a ring of only " + q.speakers.size() + ": " + who);
                     case SPEAKER -> note(q.speakers.size() >= 2, "a speaker room with " + q.speakers.size() + ": " + who);
@@ -162,6 +166,13 @@ public class StudioMazeClientTest implements FabricClientGameTest {
                     case CLOCKS -> note(q.features.contains("clocks"), "hardly a clock in " + who);
                     case LONE -> note(q.features.contains("lone"), "no microphone in " + who);
                     case CHAIRS -> note(q.features.contains("chairs"), "hardly a chair in " + who);
+                    case FOLEY -> { note(q.features.contains("trays") && q.features.contains("nowhere"), "a foley room without its trays or its door: " + who); if (q.features.contains("shoes")) things.merge("+shoes", 1, Integer::sum); }
+                    case MASTER -> note(q.features.contains("monitors") && R.get(q.x0 + q.w / 2, q.base + 1, q.z0 + q.d / 2).is(StudioProps.get("mastering_chair")), "no chair in the middle, or nothing for it to face: " + who);
+                    case DUPE -> note(q.features.contains("decks"), "hardly a cassette deck in " + who);
+                    case RADIO -> note(q.features.contains("live") && q.features.contains("sign"), "no microphone, or no sign, in " + who);
+                    case DOCK -> note(q.features.contains("shutters"), "a dock with " + R.bays.size() + " shutters: " + who);
+                    case LOT -> note(q.features.contains("street"), "hardly a house on " + who);
+                    case HATCH -> note(R.get(q.x0 + 3, q.base, q.z0 + 3).equals(StudioRender.LADDER), "no hatch in " + who);
                     case COPY -> {
                         int same = 0, all = 0;
                         for (int i = 0; i < 7; i++) for (int j = 0; j < (q.s.alongX ? q.d : q.w); j++) for (int y = 0; y <= q.h; y++) {
@@ -180,7 +191,7 @@ public class StudioMazeClientTest implements FabricClientGameTest {
                         int len = ax ? q.w : q.d;
                         for (int i = 0; i < 14; i++) for (int j = 0; j < (ax ? q.d : q.w); j++) {
                             int along = q.s.darkHigh ? len - 1 - i : i;
-                            note(R.get(q.x0 + (ax ? along : j), q.base + q.h + 1, q.z0 + (ax ? j : along)).getLightEmission() == 0, "a light at the dark end of " + who);
+                            if (n % 3 != 2) note(R.get(q.x0 + (ax ? along : j), q.base + q.h + 1, q.z0 + (ax ? j : along)).getLightEmission() == 0, "a light at the dark end of " + who);
                         }
                         note(len >= 48 && len <= 96, "a long hall " + len + " long");
                     }
@@ -192,6 +203,28 @@ public class StudioMazeClientTest implements FabricClientGameTest {
             for (StudioRender.Special s : R.specials) {
                 special++;
                 note(seen[((s.x() + s.f().getStepX()) * S + s.z() + s.f().getStepZ()) * 16 + 3], "a door out that can't be reached at " + s + at);
+            }
+            if (every(n).rig) {                                                         // the Rigging: from its ladder, all of the walk
+                note(R.rig != null, "no Rigging" + at);
+                if (R.rig != null) {
+                    java.util.Set<Long> on = new java.util.HashSet<>(), got = new java.util.HashSet<>();
+                    for (int[] c : R.rig.walk) on.add(c[0] * 1000L + c[1]);
+                    java.util.ArrayDeque<Long> q2 = new java.util.ArrayDeque<>();
+                    for (Direction d : Direction.Plane.HORIZONTAL) { long c = (R.rig.up.getX() + d.getStepX()) * 1000L + R.rig.up.getZ() + d.getStepZ(); if (on.contains(c) && got.add(c)) q2.add(c); }
+                    while (!q2.isEmpty()) { long c = q2.poll(); for (long o : new long[]{c + 1, c - 1, c + 1000, c - 1000}) if (on.contains(o) && got.add(o)) q2.add(o); }
+                    note(got.size() == on.size() && on.size() > 60, "the walk is in pieces, " + got.size() + " of " + on.size() + at);
+                    BlockPos u = R.rig.up;
+                    for (int y = u.getY(); y <= StudioRender.WALK; y++) note(R.get(u.getX(), y, u.getZ()).is(StudioRender.LADDER.getBlock()), "a gap in the ladder at " + y + at);
+                    if (every(n).ladder >= 0) {
+                        note(R.rig.on != null, "no ladder on up" + at);
+                        boolean near = false;
+                        if (R.rig.on != null) for (Direction d : Direction.Plane.HORIZONTAL) near |= got.contains((R.rig.on.getX() + d.getStepX()) * 1000L + R.rig.on.getZ() + d.getStepZ());
+                        note(near, "the ladder on up can't be reached" + at);
+                    }
+                    int open = 0;
+                    for (StudioRender.Room q : R.rig.under) for (int x = q.x0; x < q.x0 + q.w; x++) for (int z = q.z0; z < q.z0 + q.d; z++) if (R.get(x, q.base + q.h + 1, z).isAir() && R.get(x, 13, z).isAir()) open++;
+                    note(open > 60, "only " + open + " blocks of ceiling open under it" + at);
+                }
             }
             for (StudioRender.Put p : R.puts) {
                 things.merge(p.name(), 1, Integer::sum);
@@ -245,7 +278,7 @@ public class StudioMazeClientTest implements FabricClientGameTest {
         // ground planned before the new rooms is made exactly as it was: the same settings saved, and nothing new in it
         String before = "3,40,0.22,0.12,1.0,32.0,25.0,30.0,4.0,5.0,1.0,3.0";
         StudioMaze.Params was = StudioMaze.Params.load(before);
-        check(was.gen == 1 && StudioMaze.Params.load(new StudioMaze.Params().save()).gen == 2, "old and new plans can't be told apart");
+        check(was.gen == 1 && StudioMaze.Params.load(new StudioMaze.Params().save()).gen == 3, "old and new plans can't be told apart");
         long h = 0;
         for (int n = 0; n < 6; n++) {
             StudioMaze m = new StudioMaze(9000L + n * 77, n % 7 - 3, n % 5 - 2, StudioMaze.Params.load(before), n % 2 == 0 ? new int[]{5} : new int[0], null, null, new int[]{2, 0, 0});
@@ -255,6 +288,16 @@ public class StudioMazeClientTest implements FabricClientGameTest {
         }
         check(h == 0xa2094b80b9964b04L, "ground planned before 23 Dec comes out differently: " + Long.toHexString(h));
         System.out.println("[studio-maze] old ground comes to " + Long.toHexString(h));
+        // and so is ground planned between then and the three levels
+        String between = "3,24,0.25,0.15,1.0,32.0,25.0,30.0,4.0,5.0,1.0,3.0,16.0,5.0,2";
+        long g = 0;
+        for (int n = 0; n < 12; n++) {
+            StudioMaze m = new StudioMaze(9000L + n * 77, n % 7 - 3, n % 5 - 2, StudioMaze.Params.load(between), n % 2 == 0 ? new int[]{5} : new int[0], null, null, new int[]{2, 0, 0});
+            StudioRender R = new StudioRender(m, cfg);
+            for (int x = 0; x < S; x++) for (int z = 0; z < S; z++) for (int y = -2; y < 14; y++) g = g * 31 + R.get(x, y, z).toString().hashCode();
+        }
+        System.out.println("[studio-maze] ground from 23 Dec comes to " + Long.toHexString(g));
+        check(g == 0x20cb46020e6a365aL, "ground planned before the three levels comes out otherwise: " + Long.toHexString(g));
         check(things.get("poster_sun") < things.get("poster_gig") * 2, "the smiling sun isn't rare");
         return "ok";
     }

@@ -14,7 +14,7 @@ public class GroundContactClientTest implements FabricClientGameTest {
         float[] out = ctx.computeOnClient(mc -> {
             var models = mc.getEntityModels();
             BacteriaModel b = new BacteriaModel(models.bakeLayer(BacteriaModel.LAYER));
-            float lowest = -1e9f;
+            float lowest = -1e9f, crawlTop = 0, standTop = 0;
             for (int crawl = 0; crawl <= 1; crawl++) for (int hunt = 0; hunt <= 1; hunt++) for (int w = 0; w < 40; w++) {
                 BacteriaRenderState s = new BacteriaRenderState();
                 s.ageInTicks = 50 + w;
@@ -25,7 +25,10 @@ public class GroundContactClientTest implements FabricClientGameTest {
                 b.setupAnim(s);
                 float y = b.lowestClawY();
                 lowest = Math.max(lowest, y);
+                if (crawl == 1) crawlTop = Math.max(crawlTop, b.top()); else standTop = Math.max(standTop, b.top());
             }
+            System.out.printf("[ground] bacteria is at most %.1f high on its feet and %.1f crawling (a gap of two blocks is 32)%n", standTop, crawlTop);
+            if (crawlTop > 31) throw new AssertionError("a crawling Bacteria is " + crawlTop + " high: through the ceiling of a 2-high gap");
             LodgerModel l = new LodgerModel(models.bakeLayer(LodgerModel.LAYER));
             float[] r = new float[2 + 7 * 5];
             r[0] = lowest;

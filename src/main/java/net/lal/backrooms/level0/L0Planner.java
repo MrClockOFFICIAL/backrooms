@@ -37,6 +37,10 @@ public final class L0Planner {
         public Kind kind;
         public int paper, height, fin;
         public String variant = "";
+        /** This one is {@link ThePhoto}. */
+        public boolean photo;
+        /** This one is {@link net.lal.backrooms.shop.EndShop The End Is Near}: solid here, built by its own class afterwards. */
+        public boolean shop;
         /** The ceiling height this zone was dealt (V3 only; 0 = the module's own choice). */
         public int want;
         /** V3: how many blocks higher (+) or lower (-) than the main floor this zone's floor is (0 = the main floor). */
@@ -150,7 +154,20 @@ public final class L0Planner {
                 c.owner[x][z] = -1;
             }
         // 1. zones
-        split(c, 0, 0, SIZE - 1, SIZE - 1, cfg, 0);
+        var shop = L.v3 && k == 0 && (spawnX <= 0 || net.lal.backrooms.shop.EndShop.force) ? net.lal.backrooms.shop.EndShop.of(seed, tx, tz) : null;
+        if (shop == null) split(c, 0, 0, SIZE - 1, SIZE - 1, cfg, 0);
+        else {                                                                      // The End Is Near: its ground is kept free, and Level 0 goes on all round it
+            L.shop = shop;
+            L.noPits = L.noCrawl = true;
+            int a = shop.x0(), b = shop.z0(), x1 = a + shop.w() - 1, z1 = b + shop.d() - 1;
+            split(c, 0, 0, SIZE - 1, b, cfg, 0);
+            split(c, 0, z1, SIZE - 1, SIZE - 1, cfg, 0);
+            split(c, 0, b, a, z1, cfg, 0);
+            split(c, x1, b, SIZE - 1, z1, cfg, 0);
+            Zone z = new Zone(c.zones.size(), a, b, x1, z1);
+            z.shop = true;
+            c.zones.add(z);
+        }
         // 2. their kinds: weighted, held back next to the same kind
         double[] target = {cfg.office, cfg.open, cfg.corridors, 0, cfg.unusual, cfg.furnished}, done = new double[6];
         if (k > 0) { target[4] *= 0.5; target[5] *= 0.5; }                           // [ANSWER 19 Dec] the upper floors are emptier: fewer oddities and furnished rooms
@@ -163,19 +180,25 @@ public final class L0Planner {
             if (dsum > 0 && tsum > 0)
                 for (int i = 0; i < 6; i++)
                     if (target[i] > 0) w[i] *= Math.max(0.25, Math.min(4, (target[i] / tsum) / (done[i] / dsum + 0.02)));
-            z.kind = Kind.values()[pick(r, w)];
+            z.kind = z.shop ? Kind.UNUSUAL : Kind.values()[pick(r, w)];
             KIND_COUNT[z.kind.ordinal()]++;
             done[z.kind.ordinal()] += (double) z.w() * z.d();
             dsum += (double) z.w() * z.d();
             for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.owner[x][q] = z.id;
         }
-        c.splitSection = c.r.nextDouble() < cfg.splitSections;
+        if (L.v3 && k == 0 && (spawnX <= 0 || ThePhoto.force) && ThePhoto.here(seed, tx, tz)) {               // The Photo: in the section's largest zone
+            Zone big = null;
+            for (Zone z : c.zones) if (ThePhoto.fits(z) && (big == null || (long) z.w() * z.d() > (long) big.w() * big.d())) big = z;
+            if (big != null) { big.kind = Kind.UNUSUAL; big.photo = true; }
+        }
+        c.splitSection = c.r.nextDouble() < cfg.splitSections && shop == null;
         if (L.v3) for (Zone z : c.zones) {
             z.want = dealCeiling(c, z, cfg);
             z.rise = dealRise(c, z, cfg);
             if (z.want > 0 && z.rise < 0) z.want -= z.rise;                    // a sunken room keeps the ceiling it would have had: it feels taller
         }
-        for (Zone z : c.zones) L0Modules.fill(c, z);
+        for (Zone z : c.zones) if (!z.shop) L0Modules.fill(c, z);
+        if (shop != null) keep(c, shop);
         // 3. the tall spaces and stairwells through this floor
         for (L0Tower.Tall t : tower.talls) if (t.covers(k)) {
             KIND_COUNT[Kind.ATRIUM.ordinal()]++;
@@ -203,6 +226,7 @@ public final class L0Planner {
             c.wall(i, 0, L.ceil[i][1]);
             c.wall(i, SIZE - 1, L.ceil[i][SIZE - 2]);
         }
+        if (L.photo != null) ThePhoto.thin(c);
         L.extras.removeIf(e -> e[1] >= 1 && e[3] == BackroomsGenerator.K_WALL && L.noFloor[e[0]][e[2]]);
         if (L.v3) heights(c, spawnX, spawnZ);
         if (k > 0) {                                                               // [ANSWER 19 Dec] darker going up: every floor loses more of its lights
@@ -212,6 +236,35 @@ public final class L0Planner {
         for (Zone z : c.zones) {
             L.zones.add(new int[]{z.x0, z.z0, z.x1, z.z1, z.kind.ordinal()});
             L.zoneVariants.add(z.variant);
+        }
+    }
+
+    /** The shop's ground: solid, nothing knocked through it, with its ways in through the wall round it and a clear bit of floor outside each. */
+    private static void keep(Ctx c, net.lal.backrooms.shop.EndShop.Shop s) {
+        Zone z = c.zones.get(c.zones.size() - 1);
+        z.variant = net.lal.backrooms.shop.EndShop.NAME;
+        c.L.extras.removeIf(e -> e[0] >= z.x0 && e[0] <= z.x1 && e[2] >= z.z0 && e[2] <= z.z1);
+        for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) {
+            c.L.ceil[x][q] = net.lal.backrooms.shop.EndShop.H;
+            c.L.airTop[x][q] = 0;
+            c.L.light[x][q] = 0;
+            c.fixed[x][q] = true;
+        }
+        for (int[] w : s.ways()) {
+            int wide = w[3], from = wide == 2 ? 0 : -1;
+            for (int k = -2; k < wide + 2; k++) for (int out = 0; out <= 4; out++) {
+                int along = from + k, u = w[2] == 0 ? w[0] + along : w[2] == 1 ? w[0] + out : -out, v = w[2] == 0 ? -out : w[1] + along;
+                int x = s.x(u, v), q = s.z(u, v);
+                if (out == 0) {
+                    if (k < 0 || k >= wide) continue;
+                    c.L.airTop[x][q] = wide == 2 ? 2 : 3;
+                    continue;
+                }
+                c.open(x, q, Math.max(3, Math.min(5, c.L.ceil[x][q])));
+                c.L.extras.removeIf(e -> e[0] == x && e[2] == q && e[1] >= 0);
+                c.L.floorMat[x][q] = 0;
+                if (out == 3 && k == 0) c.seeds.add(new int[]{x, q});
+            }
         }
     }
 

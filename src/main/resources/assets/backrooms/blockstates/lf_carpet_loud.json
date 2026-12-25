@@ -1,0 +1,46 @@
+{
+ "variants": {
+  "wear=0": [
+   {
+    "model": "backrooms:block/lf_carpet_loud"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_loud_1"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_loud_2"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_loud_3"
+   }
+  ],
+  "wear=1": [
+   {
+    "model": "backrooms:block/lf_carpet_loud_w1"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_loud_1_w1"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_loud_2_w1"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_loud_3_w1"
+   }
+  ],
+  "wear=2": [
+   {
+    "model": "backrooms:block/lf_carpet_loud_w2"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_loud_1_w2"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_loud_2_w2"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_loud_3_w2"
+   }
+  ]
+ }
+}

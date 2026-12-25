@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lf/bunting",
+  "particle": "backrooms:block/lf/bunting"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    6,
+    15.4
+   ],
+   "to": [
+    16,
+    14,
+    15.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ]
+    }
+   }
+  }
+ ]
+}

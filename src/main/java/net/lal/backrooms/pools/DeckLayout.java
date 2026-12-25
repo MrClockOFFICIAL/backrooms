@@ -60,6 +60,7 @@ final class DeckLayout {
 
     static int rolled(PoolBuilder b, int rx, int rz) {
         double[] w = PoolConfig.get().weights();
+        if (b.kind != null) for (int k = 0; k < w.length; k++) w[k] *= Floors.zone(b.kind, k);
         double sum = 0;
         for (double v : w) sum += v;
         double u = b.unit(rx, rz, 300) * sum;
@@ -93,6 +94,15 @@ final class DeckLayout {
 
     /** The floor height (the floor tile's y) of an open column: used for the stairs, so it must agree with {@link #raw}. */
     static Raw raw(PoolBuilder b, int x, int z) {
+        Raw r = anyRaw(b, x, z);
+        if (b.stack != null && !r.solid) {                                              // a floor of six: never out of its own band, so never near the next one's rooms or water
+            if (b.floor > 0) r.ceil = Math.min(r.ceil, D + Floors.HIGHEST);
+            if (b.kind != Floors.Kind.DEEP) r.floor = Math.max(r.floor, D + Floors.DEEPEST);
+        }
+        return r;
+    }
+
+    private static Raw anyRaw(PoolBuilder b, int x, int z) {
         if (b.inMaze(x, z)) return b.maze(Math.floorDiv(x, R), Math.floorDiv(z, R)).raw(x, z);
         Raw r = new Raw();
         int rx = Math.floorDiv(x, R), rz = Math.floorDiv(z, R), lx = Math.floorMod(x, R), lz = Math.floorMod(z, R);
@@ -129,6 +139,10 @@ final class DeckLayout {
             }
         }
         DeckFloors.Plan p = DeckFloors.plan(b, rx, rz);
+        if (b.stack != null && b.stack.at(b.floor, x, z) != null) {
+            MazeRooms.deck(r, D + 4);
+            return r;
+        }
         natural(b, p.zone, x, z, r);
         if (!DeckFloors.island(b, p, x, z, r)) DeckFloors.upper(b, p, x, z, r);
         return r;
@@ -505,6 +519,9 @@ final class DeckLayout {
         if (b.window != null) return b.window.edge(x, z);
         int lx = Math.floorMod(x, R), lz = Math.floorMod(z, R);
         int d = DeckFloors.edge(b, x, z, Math.min(Math.min(lx, R - 1 - lx), Math.min(lz, R - 1 - lz)));
+        if (b.stack != null)
+            for (Stack.Feature f : b.stack.of(Math.floorDiv(x, R), Math.floorDiv(z, R)))
+                if (f.on(b.floor)) d = Math.min(d, 1 + DeckFloors.out(x, z, f.x0, f.z0, f.x0 + f.wide - 1, f.z0 + f.deep - 1));
         int i = Math.floorDiv(x, PoolBuilder.CELL), j = Math.floorDiv(z, PoolBuilder.CELL), cx = Math.floorMod(x, PoolBuilder.CELL), cz = Math.floorMod(z, PoolBuilder.CELL);
         int seal = b.sealMask(i, j);
         if ((seal & 1) != 0) d = Math.min(d, cx);
@@ -531,7 +548,7 @@ final class DeckLayout {
         c.ceil = r.ceil;
         c.water = r.water;
         c.wm = r.wm != null ? r.wm : tile;
-        c.fm = r.fm != null ? r.fm : tile;
+        c.fm = r.fm != null ? r.fm : b.floorTile();
         c.glowDrop = r.glow;
         c.cm = r.cm != null ? r.cm : tile;
         c.mid = r.mid;

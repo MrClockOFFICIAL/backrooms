@@ -69,7 +69,8 @@ public final class Papers {
         }
         Map<String, int[]> places = new TreeMap<>();
         for (int i = 0; i < Lore.count(); i++) {
-            int[] c = places.computeIfAbsent(Lore.placeOf(Lore.FIRST + i), k -> new int[2]);
+            String at = Lore.placeOf(Lore.FIRST + i);
+            int[] c = places.computeIfAbsent(at.startsWith("shop_") ? "shop" : at, k -> new int[2]);
             c[1]++;
             if (v.contains(Lore.FIRST + i)) c[0]++;
         }
@@ -87,7 +88,9 @@ public final class Papers {
             case Lore.LEVEL1 -> "The Parking Lot";
             case Lore.POOLS -> "The Poolrooms";
             case Lore.MOTION -> "Motion";
-            case Lore.COLLECTIVE, Lore.DREAM -> "???";
+            case Lore.COLLECTIVE, Lore.DREAM, "shop" -> "???";
+            case Lore.FUN -> net.lal.backrooms.fun.Fun.NAME;
+            case Lore.PIPES -> net.lal.backrooms.pipes.PipeFind.NAME;
             case Lore.CAMP -> "Camps";
             default -> place;
         };

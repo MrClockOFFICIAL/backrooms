@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "high=false": {
+   "model": "backrooms:block/stair/loose_0"
+  },
+  "high=true": {
+   "model": "backrooms:block/stair/loose_1"
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/sign_janitor",
+  "t1": "backrooms:block/of/blue",
+  "particle": "backrooms:block/of/sign_janitor"
+ },
+ "elements": [
+  {
+   "from": [
+    2.6,
+    6.0,
+    7.7
+   ],
+   "to": [
+    13.4,
+    10.0,
+    8.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10.8,
+      4
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.6,
+      4
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.6,
+      4
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10.8,
+      0.6
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      10.8,
+      0.6
+     ]
+    }
+   }
+  }
+ ]
+}

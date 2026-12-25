@@ -19,7 +19,7 @@ public final class ToleranceHud {
     private ToleranceHud() {}
 
     public static void register() {
-        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "tolerance"), ToleranceHud::draw);
+        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "tolerance"), (g, hudDelta) -> ToleranceHud.draw(g));
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(ToleranceHud::tick);
     }
 

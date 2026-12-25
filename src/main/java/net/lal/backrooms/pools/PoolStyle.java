@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -50,7 +50,7 @@ public final class PoolStyle {
     public static final List<Block> ALL = new ArrayList<>();
 
     private static Block mat(String name, MapColor c) {
-        Block b = register(name, Block::new, indestructible(c, BlockSoundSets.STONE));
+        Block b = register(name, Block::new, indestructible(c, SoundType.STONE));
         MATERIALS.put(name, b);
         ALL.add(b);
         return b;
@@ -64,11 +64,11 @@ public final class PoolStyle {
     public static final Block RIPPLE = mat("pt_tile_ripple", MapColor.SNOW);
 
     /** A floor tile with a faint reddish patch in it. */
-    public static final Block FADED = register("pt_tile_faded", Block::new, indestructible(MapColor.SNOW, BlockSoundSets.STONE));
+    public static final Block FADED = register("pt_tile_faded", Block::new, indestructible(MapColor.SNOW, SoundType.STONE));
     /** Thick greenish glass, for a floor. */
-    public static final Block GLASS = register("pt_glass", p -> new net.minecraft.world.level.block.TransparentBlock(p) {}, indestructible(MapColor.COLOR_LIGHT_GREEN, BlockSoundSets.GLASS).noOcclusion());
+    public static final Block GLASS = register("pt_glass", p -> new net.minecraft.world.level.block.TransparentBlock(p) {}, indestructible(MapColor.COLOR_LIGHT_GREEN, SoundType.GLASS).noOcclusion());
     /** A painted steel pipe, along any axis. */
-    public static final Block PIPE = register("pt_pipe", Pipe::new, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
+    public static final Block PIPE = register("pt_pipe", Pipe::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
 
     public static class Pipe extends net.minecraft.world.level.block.RotatedPillarBlock {
         private static final VoxelShape X = Block.box(0, 4, 4, 16, 12, 12), Y = Block.box(4, 0, 4, 12, 16, 12), Z = Block.box(4, 4, 0, 12, 12, 16);
@@ -92,7 +92,7 @@ public final class PoolStyle {
     }
 
     /** Tile stairs whose treads are thin slabs of coping with a small lip over the riser: the terraces' steps. */
-    public static final Block LIPPED_STAIRS = register("pt_lipped_stairs", p -> new BackroomsMod.IndestructibleStairBlock(TILE.defaultBlockState(), p), indestructible(MapColor.SNOW, BlockSoundSets.STONE));
+    public static final Block LIPPED_STAIRS = register("pt_lipped_stairs", p -> new BackroomsMod.IndestructibleStairBlock(TILE.defaultBlockState(), p), indestructible(MapColor.SNOW, SoundType.STONE));
 
     private static final Map<Block, Block> STAIRS = new LinkedHashMap<>(), SLABS = new LinkedHashMap<>();
 
@@ -101,8 +101,8 @@ public final class PoolStyle {
             if (e.getValue() == RIPPLE) continue;
             Block m = e.getValue();
             MapColor c = m.defaultMapColor();
-            Block st = register(e.getKey() + "_stairs", p -> new BackroomsMod.IndestructibleStairBlock(m.defaultBlockState(), p), indestructible(c, BlockSoundSets.STONE));
-            Block sl = register(e.getKey() + "_slab", SlabBlock::new, indestructible(c, BlockSoundSets.STONE));
+            Block st = register(e.getKey() + "_stairs", p -> new BackroomsMod.IndestructibleStairBlock(m.defaultBlockState(), p), indestructible(c, SoundType.STONE));
+            Block sl = register(e.getKey() + "_slab", SlabBlock::new, indestructible(c, SoundType.STONE));
             STAIRS.put(m, st);
             SLABS.put(m, sl);
             ALL.add(st);
@@ -240,7 +240,7 @@ public final class PoolStyle {
 
         @Override
         protected FluidState getFluidState(BlockState s) {
-            return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(s);
+            return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
         }
     }
 
@@ -295,7 +295,7 @@ public final class PoolStyle {
         }
     }
 
-    public static final Block SLIDE = register("pt_slide", SlideBlock::new, indestructible(MapColor.COLOR_LIGHT_BLUE, BlockSoundSets.STONE).noOcclusion().friction(0.98f));
+    public static final Block SLIDE = register("pt_slide", SlideBlock::new, indestructible(MapColor.COLOR_LIGHT_BLUE, SoundType.STONE).noOcclusion().friction(0.98f));
 
     // ------------------------------------------------------------------------------------------------ light
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction> FACE = BlockStateProperties.FACING;
@@ -378,23 +378,23 @@ public final class PoolStyle {
     static {
         for (Plan pl : Plan.values()) {
             MapColor c = MapColor.SNOW;
-            Block b = register("pt_" + pl.id, p -> new PlanBlock(p, pl), indestructible(c, BlockSoundSets.STONE).noOcclusion());
+            Block b = register("pt_" + pl.id, p -> new PlanBlock(p, pl), indestructible(c, SoundType.STONE).noOcclusion());
             PLANS.put(pl, b);
             SHAPES.add(b);
         }
         double wedge = 16 * Math.tan(Math.toRadians(22.5));
         for (Object[] s : new Object[][]{{"ramp", 16.0, false}, {"ramp_ceiling", 16.0, true}, {"wedge", wedge, false}, {"wedge_ceiling", wedge, true}}) {
-            Block b = register("pt_" + s[0], p -> new SlopeBlock(p, (Double) s[1], (Boolean) s[2]), indestructible(MapColor.SNOW, BlockSoundSets.STONE).noOcclusion());
+            Block b = register("pt_" + s[0], p -> new SlopeBlock(p, (Double) s[1], (Boolean) s[2]), indestructible(MapColor.SNOW, SoundType.STONE).noOcclusion());
             SLOPES.put((String) s[0], b);
             SHAPES.add(b);
         }
         for (String k : new String[]{"square", "slit", "strip", "round", "arch"}) {
-            Block b = register("pt_sky_" + k, Sky::new, indestructible(MapColor.SNOW, BlockSoundSets.GLASS).lightLevel(s -> 15).emissiveRendering(s -> true));
+            Block b = register("pt_sky_" + k, Sky::new, indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15).emissiveRendering(s -> true));
             SKY.add(b);
         }
         for (String k : new String[]{"square", "slit", "round", "arch"})
-            PATCHES.add(register("pt_patch_" + k, Patch::new, indestructible(MapColor.SNOW, BlockSoundSets.GLASS).noOcclusion().noCollision()));
-        BEAM = register("pt_beam", Beam::new, indestructible(MapColor.SNOW, BlockSoundSets.GLASS).noOcclusion().noCollision());
+            PATCHES.add(register("pt_patch_" + k, Patch::new, indestructible(MapColor.SNOW, SoundType.GLASS).noOcclusion().noCollision()));
+        BEAM = register("pt_beam", Beam::new, indestructible(MapColor.SNOW, SoundType.GLASS).noOcclusion().noCollision());
         ALL.addAll(SHAPES);
         ALL.addAll(SKY);
         ALL.addAll(PATCHES);
@@ -404,5 +404,10 @@ public final class PoolStyle {
 
     public static Block plan(Plan p) {
         return PLANS.get(p);
+    }
+
+    /** Whether it is a whole block of tile, which a lamp may take the place of. */
+    static boolean fullTile(BlockState s) {
+        return s.is(TILE) || s.is(POOL_FLOOR) || s.is(LARGE) || s.is(STAINED) || s.is(CRACKED) || s.is(CREAM) || s.is(BackroomsMod.POOL_TILE) || s.is(BackroomsMod.DARK_POOL_TILE);
     }
 }

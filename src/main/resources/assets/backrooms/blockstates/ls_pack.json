@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=north,open=false,wear=0": {
+   "model": "backrooms:block/stair/pack_fresh"
+  },
+  "facing=east,open=false,wear=0": {
+   "model": "backrooms:block/stair/pack_fresh",
+   "y": 90
+  },
+  "facing=south,open=false,wear=0": {
+   "model": "backrooms:block/stair/pack_fresh",
+   "y": 180
+  },
+  "facing=west,open=false,wear=0": {
+   "model": "backrooms:block/stair/pack_fresh",
+   "y": 270
+  },
+  "facing=north,open=true,wear=0": {
+   "model": "backrooms:block/stair/pack_fresh_open"
+  },
+  "facing=east,open=true,wear=0": {
+   "model": "backrooms:block/stair/pack_fresh_open",
+   "y": 90
+  },
+  "facing=south,open=true,wear=0": {
+   "model": "backrooms:block/stair/pack_fresh_open",
+   "y": 180
+  },
+  "facing=west,open=true,wear=0": {
+   "model": "backrooms:block/stair/pack_fresh_open",
+   "y": 270
+  },
+  "facing=north,open=false,wear=1": {
+   "model": "backrooms:block/stair/pack_frosted"
+  },
+  "facing=east,open=false,wear=1": {
+   "model": "backrooms:block/stair/pack_frosted",
+   "y": 90
+  },
+  "facing=south,open=false,wear=1": {
+   "model": "backrooms:block/stair/pack_frosted",
+   "y": 180
+  },
+  "facing=west,open=false,wear=1": {
+   "model": "backrooms:block/stair/pack_frosted",
+   "y": 270
+  },
+  "facing=north,open=true,wear=1": {
+   "model": "backrooms:block/stair/pack_frosted_open"
+  },
+  "facing=east,open=true,wear=1": {
+   "model": "backrooms:block/stair/pack_frosted_open",
+   "y": 90
+  },
+  "facing=south,open=true,wear=1": {
+   "model": "backrooms:block/stair/pack_frosted_open",
+   "y": 180
+  },
+  "facing=west,open=true,wear=1": {
+   "model": "backrooms:block/stair/pack_frosted_open",
+   "y": 270
+  },
+  "facing=north,open=false,wear=2": {
+   "model": "backrooms:block/stair/pack_scorched"
+  },
+  "facing=east,open=false,wear=2": {
+   "model": "backrooms:block/stair/pack_scorched",
+   "y": 90
+  },
+  "facing=south,open=false,wear=2": {
+   "model": "backrooms:block/stair/pack_scorched",
+   "y": 180
+  },
+  "facing=west,open=false,wear=2": {
+   "model": "backrooms:block/stair/pack_scorched",
+   "y": 270
+  },
+  "facing=north,open=true,wear=2": {
+   "model": "backrooms:block/stair/pack_scorched_open"
+  },
+  "facing=east,open=true,wear=2": {
+   "model": "backrooms:block/stair/pack_scorched_open",
+   "y": 90
+  },
+  "facing=south,open=true,wear=2": {
+   "model": "backrooms:block/stair/pack_scorched_open",
+   "y": 180
+  },
+  "facing=west,open=true,wear=2": {
+   "model": "backrooms:block/stair/pack_scorched_open",
+   "y": 270
+  }
+ }
+}

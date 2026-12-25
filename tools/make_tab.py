@@ -6,7 +6,8 @@ from PIL import Image, ImageDraw, ImageFont
 R = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "assets", "backrooms") + os.sep
 
 GROUPS = [  # id, colour, initials
-    ("level0", (214, 190, 90), "0"), ("parking_lot", (120, 124, 130), "P"), ("fisher_mill", (170, 92, 66), "FM"), ("potholes", (70, 74, 96), "Po"),
+    ("level0", (214, 190, 90), "0"), ("offices", (150, 176, 196), "Of"), ("liminal_home", (226, 196, 140), "LH"), ("parking_lot", (120, 124, 130), "P"), ("fisher_mill", (170, 92, 66), "FM"), ("potholes", (70, 74, 96), "Po"),
+    ("level_fun", (238, 130, 60), "=)"),
     ("motion", (196, 150, 190), "M"), ("dreamworld", (130, 190, 120), "D"), ("collective", (90, 96, 100), "C"), ("lattice", (210, 210, 214), "L"),
     ("rdd", (60, 160, 120), "R"), ("cassettes", (170, 60, 60), "T"), ("camps", (130, 110, 70), "Ca"), ("survival", (90, 150, 210), "S"), ("other", (150, 150, 150), "?"),
 ]

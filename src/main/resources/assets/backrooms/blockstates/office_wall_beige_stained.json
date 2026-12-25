@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/office_wall_beige_stained"
+   },
+   {
+    "model": "backrooms:block/office_wall_beige_stained_2"
+   },
+   {
+    "model": "backrooms:block/office_wall_beige_stained_3"
+   }
+  ]
+ }
+}

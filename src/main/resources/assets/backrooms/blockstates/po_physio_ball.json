@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_physio_ball"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_physio_ball",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_physio_ball",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_physio_ball",
+   "y": 270
+  }
+ }
+}

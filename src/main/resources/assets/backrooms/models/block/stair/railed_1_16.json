@@ -1,0 +1,153 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "t0": "backrooms:block/stair/tread_0",
+  "t1": "backrooms:block/stair/tread_1",
+  "t2": "backrooms:block/stair/tread_2",
+  "side": "backrooms:block/stair/tread_side",
+  "outer": "backrooms:block/stair/tread_outer",
+  "inner": "backrooms:block/stair/tread_inner",
+  "particle": "backrooms:block/stair/tread_side",
+  "plaster": "backrooms:block/stair/plaster",
+  "rail": "backrooms:block/stair/rail"
+ },
+ "elements": [
+  {
+   "from": [
+    0.7748,
+    14.2667,
+    -1.5063
+   ],
+   "to": [
+    5.5748,
+    16,
+    3.1963
+   ],
+   "rotation": {
+    "axis": "y",
+    "angle": -27.9167,
+    "origin": [
+     3.1748,
+     0,
+     0.845
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      8.7,
+      0,
+      12.7,
+      1.7333
+     ],
+     "texture": "#plaster"
+    },
+    "west": {
+     "uv": [
+      8.7,
+      0,
+      12.7,
+      1.7333
+     ],
+     "texture": "#plaster"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      4,
+      1.7333
+     ],
+     "texture": "#plaster"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4,
+      1.7333
+     ],
+     "texture": "#plaster"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "texture": "#plaster"
+    }
+   }
+  },
+  {
+   "from": [
+    -1.1248,
+    15.6,
+    2.0168
+   ],
+   "to": [
+    3.6752,
+    16,
+    6.7194
+   ],
+   "rotation": {
+    "axis": "y",
+    "angle": -28.75,
+    "origin": [
+     1.2752,
+     0,
+     4.3681
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      0.6,
+      0,
+      4.6,
+      0.4
+     ],
+     "texture": "#plaster"
+    },
+    "west": {
+     "uv": [
+      0.6,
+      0,
+      4.6,
+      0.4
+     ],
+     "texture": "#plaster"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      4,
+      0.4
+     ],
+     "texture": "#plaster"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4,
+      0.4
+     ],
+     "texture": "#plaster"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "texture": "#plaster"
+    }
+   }
+  }
+ ]
+}

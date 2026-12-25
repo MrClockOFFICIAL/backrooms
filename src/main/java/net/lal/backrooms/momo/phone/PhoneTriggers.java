@@ -33,7 +33,7 @@ public final class PhoneTriggers {
         if (!PhoneSupport.active() || s.getTickCount() % 1200 != 600) return;
         MomoConfig.Phone cfg = MomoConfig.get().phone;
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
-            if (p.isSpectator() || !p.isAlive()) continue;
+            if (p.isSpectator() || !p.isAlive() || PhoneRules.silent(p)) continue;
             PhoneState.Player me = PhoneState.get(s).of(p.getUUID());
             boolean back = PhoneRules.inBackrooms(p);
             if (!back && !(me.revealed && PhoneRules.canText(s, p))) continue;
@@ -98,6 +98,7 @@ public final class PhoneTriggers {
 
     /** As above with the words chosen by whoever calls; they are only asked for once her cooldowns allow it. */
     static boolean sendFirst(ServerPlayer p, String key, long cooldown, java.util.function.Supplier<String> words) {
+        if (PhoneRules.silent(p)) return false;
         MinecraftServer s = p.level().getServer();
         BehavioralMemory mem = BehavioralMemory.get(s);
         long now = s.overworld().getGameTime();

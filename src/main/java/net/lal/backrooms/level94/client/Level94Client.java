@@ -9,7 +9,7 @@ import net.lal.backrooms.level94.Level94Entities;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -32,7 +32,7 @@ public final class Level94Client {
         net.lal.backrooms.client.Renderers.entity(Level94Entities.DEATHMOTH, DeathmothRenderer::new);
         ModelLayerRegistry.registerModelLayer(RoboManModel.LAYER, RoboManModel::createLayer);
         net.lal.backrooms.client.Renderers.entity(Level94Entities.ROBO_MAN, RoboManRenderer::new);
-        HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level94_film"), g -> Level94Client.film(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
+        HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level94_film"), (g, hudDelta) -> Level94Client.film(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
     }
 
     private static void film(GuiGraphicsExtractor g, DeltaTracker delta) {
@@ -44,9 +44,9 @@ public final class Level94Client {
         // the grain, tiled over the screen at an offset that changes every frame
         for (int x = -u; x < W; x += TEX)
             for (int y = -v; y < H; y += TEX)
-                g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, GRAIN, x, y, 0, 0, TEX, TEX, TEX, TEX, TEX, TEX, 0x4CFFFFFF);
+                g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, GRAIN, x, y, 0, 0, TEX, TEX, TEX, TEX, TEX, TEX, 0x4CFFFFFF);
         g.fill(0, 0, W, H, 0x14704010);                                         // a warm, sepia cast
-        g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, VIGNETTE, 0, 0, 0, 0, W, H, TEX, TEX, TEX, TEX, 0xFFFFFFFF);
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, VIGNETTE, 0, 0, 0, 0, W, H, TEX, TEX, TEX, TEX, 0xFFFFFFFF);
         // now and then the whole frame flickers a touch brighter, as an old projector does
         if ((frame * 2654435761L >>> 7) % 23 == 0) g.fill(0, 0, W, H, 0x10FFF0D0);
         // and a home-video camera's date stamp in the corner: the time of day, and a day in 1994

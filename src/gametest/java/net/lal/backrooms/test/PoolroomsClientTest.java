@@ -70,6 +70,18 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             check(server.computeOnServer(s -> PoolroomsGenerator.generate(s.overworld(), low.spawn, RandomSource.create())) == null,
                     "built poolrooms through the bottom of the world");
 
+            // no pool of the white level opens into a cavern of the dark one, whatever the layout
+            int leaky = 0, blocks = 0, kept = 0;
+            for (int k = 0; k < 300; k++) {
+                Plan p = PoolroomsGenerator.plan(RandomSource.create(1000 + k), 64, true);
+                int n = PoolroomsGenerator.leaks(p);
+                if (p.kept > 0) kept++;
+                if (n > 0) leaky++;
+                blocks += n;
+            }
+            System.out.println("[pool-test] pools open to the dark level: " + leaky + " of 300 layouts, " + blocks + " columns; " + kept + " layouts had a pool floor kept above a cavern");
+            check(leaky == 0, "pools leak into the dark level in " + leaky + " of 300 layouts");
+
             // off the backrooms floor it refuses
             Plan none = server.computeOnServer(s -> PoolroomsGenerator.generate(s.overworld(), new BlockPos(900, -60, 900), RandomSource.create()));
             check(none == null, "built poolrooms outside the backrooms");

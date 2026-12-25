@@ -1,0 +1,37 @@
+{
+ "variants": {
+  "wear=0": [
+   {
+    "model": "backrooms:block/lf_carpet_green"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_green_1"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_green_2"
+   }
+  ],
+  "wear=1": [
+   {
+    "model": "backrooms:block/lf_carpet_green_w1"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_green_1_w1"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_green_2_w1"
+   }
+  ],
+  "wear=2": [
+   {
+    "model": "backrooms:block/lf_carpet_green_w2"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_green_1_w2"
+   },
+   {
+    "model": "backrooms:block/lf_carpet_green_2_w2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_rope_knot"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_rope_knot",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_rope_knot",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_rope_knot",
+   "y": 270
+  }
+ }
+}

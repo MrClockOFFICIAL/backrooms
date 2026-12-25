@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "backrooms:block/stair/lift_lamp"
+  },
+  "lit=false": {
+   "model": "backrooms:block/stair/lift_lamp_off"
+  }
+ }
+}

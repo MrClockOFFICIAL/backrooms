@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/office_ceiling_stained"
+   },
+   {
+    "model": "backrooms:block/office_ceiling_stained_2"
+   },
+   {
+    "model": "backrooms:block/office_ceiling_stained_3"
+   },
+   {
+    "model": "backrooms:block/office_ceiling_stained_4"
+   }
+  ]
+ }
+}

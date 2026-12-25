@@ -20,10 +20,11 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * Somebody seen in the Studio. Not a creature: it has no mind, cannot be touched or hurt, makes no sound and is never saved. {@link StudioVisitors} puts it there and takes it
- * away. KIND 0 stands and reads a sheet of paper; 1 goes about on hands and knees.
+ * away. KIND 0 stands and reads a sheet of paper; 1 goes about on hands and knees; 2, black and skinny, stands
+ * in a room under the Rigging and looks up.
  */
 public final class StudioFigure extends Entity {
-    public static final int STILL = 0, CROUCHING = 1;
+    public static final int STILL = 0, CROUCHING = 1, LOOKING = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(StudioFigure.class, EntityDataSerializers.INT);
     private static final ResourceKey<EntityType<?>> KEY = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "studio_figure"));
     public static final EntityType<StudioFigure> TYPE = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,

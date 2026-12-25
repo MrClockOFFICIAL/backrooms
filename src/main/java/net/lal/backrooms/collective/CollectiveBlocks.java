@@ -22,7 +22,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -36,7 +36,7 @@ public final class CollectiveBlocks {
     private CollectiveBlocks() {}
 
     static BlockBehaviour.Properties stone() {
-        return indestructible(MapColor.STONE, BlockSoundSets.STONE);
+        return indestructible(MapColor.STONE, SoundType.STONE);
     }
 
     // concrete: raw board-marked, smooth, stained, cracked, damp, dark; and the floor
@@ -53,39 +53,39 @@ public final class CollectiveBlocks {
     // institutional: tiles, plaster, the yellow ward
     public static final Block TILE = register("col_tile", Block::new, stone());
     public static final Block CHECKER = register("col_checker_tile", Block::new, stone());
-    public static final Block PLASTER = register("col_plaster", Block::new, indestructible(MapColor.SAND, BlockSoundSets.STONE));
-    public static final Block PLASTER_DARK = register("col_plaster_dark", Block::new, indestructible(MapColor.COLOR_GRAY, BlockSoundSets.STONE));
-    public static final Block YELLOW_PLASTER = register("col_yellow_plaster", Block::new, indestructible(MapColor.COLOR_YELLOW, BlockSoundSets.STONE));
+    public static final Block PLASTER = register("col_plaster", Block::new, indestructible(MapColor.SAND, SoundType.STONE));
+    public static final Block PLASTER_DARK = register("col_plaster_dark", Block::new, indestructible(MapColor.COLOR_GRAY, SoundType.STONE));
+    public static final Block YELLOW_PLASTER = register("col_yellow_plaster", Block::new, indestructible(MapColor.COLOR_YELLOW, SoundType.STONE));
     public static final Block CEILING_TILE = register("col_ceiling_tile", Block::new, stone());
-    public static final Block WINDOW = register("col_window", Block::new, indestructible(MapColor.SNOW, BlockSoundSets.GLASS).lightLevel(s -> 15));
+    public static final Block WINDOW = register("col_window", Block::new, indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
     // lights: bulbs on a wire (some failing), fluorescent panels, emergency lamps, the slots of daylight in the halls
     public static final BooleanProperty LIT = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
     public static final BooleanProperty FAILING = BooleanProperty.create("failing");
-    public static final Block BULB = register("col_bulb", Bulb::new, indestructible(MapColor.SNOW, BlockSoundSets.GLASS).noOcclusion().noCollision()
+    public static final Block BULB = register("col_bulb", Bulb::new, indestructible(MapColor.SNOW, SoundType.GLASS).noOcclusion().noCollision()
             .lightLevel(s -> s.getValue(LIT) ? 12 : 0).randomTicks());
-    public static final Block FLUORESCENT = register("col_fluorescent", Fluorescent::new, indestructible(MapColor.SNOW, BlockSoundSets.GLASS).lightLevel(s -> s.getValue(LIT) ? 15 : 0).randomTicks());
-    public static final Block EMERGENCY_LIGHT = register("col_emergency_light", p -> new DecorBlock.Ghost(p, 4, 6, 13, 12, 10, 16), indestructible(MapColor.COLOR_RED, BlockSoundSets.METAL).noOcclusion().lightLevel(s -> 7));
-    public static final Block SKYLIGHT = register("col_skylight", Block::new, indestructible(MapColor.SNOW, BlockSoundSets.GLASS).lightLevel(s -> 15));
+    public static final Block FLUORESCENT = register("col_fluorescent", Fluorescent::new, indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> s.getValue(LIT) ? 15 : 0).randomTicks());
+    public static final Block EMERGENCY_LIGHT = register("col_emergency_light", p -> new DecorBlock.Ghost(p, 4, 6, 13, 12, 10, 16), indestructible(MapColor.COLOR_RED, SoundType.METAL).noOcclusion().lightLevel(s -> 7));
+    public static final Block SKYLIGHT = register("col_skylight", Block::new, indestructible(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
     public static final Block WIRE = register("col_wire", p -> new DecorBlock.Ghost(p, 7, 14, 0, 9, 16, 16), stone().noOcclusion().noCollision());
     // fittings
-    public static final Block STEEL_DOOR = register("col_steel_door", p -> new DecorBlock(p, 0, 0, 13, 16, 16, 16), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block STEEL_DOOR_TOP = register("col_steel_door_top", p -> new DecorBlock(p, 0, 0, 13, 16, 16, 16), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block DARK_DOOR = register("col_dark_door", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.COLOR_BLACK, BlockSoundSets.WOOD).noOcclusion());
-    public static final Block BARRIER = register("col_crowd_barrier", p -> new DecorBlock(p, 0, 0, 7, 16, 14, 9), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block PANEL = register("col_electrical_panel", p -> new DecorBlock(p, 3, 2, 13, 13, 14, 16), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block VENT = register("col_vent", p -> new DecorBlock.Ghost(p, 2, 2, 15, 14, 14, 16), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
+    public static final Block STEEL_DOOR = register("col_steel_door", p -> new DecorBlock(p, 0, 0, 13, 16, 16, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block STEEL_DOOR_TOP = register("col_steel_door_top", p -> new DecorBlock(p, 0, 0, 13, 16, 16, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block DARK_DOOR = register("col_dark_door", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.COLOR_BLACK, SoundType.WOOD).noOcclusion());
+    public static final Block BARRIER = register("col_crowd_barrier", p -> new DecorBlock(p, 0, 0, 7, 16, 14, 9), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block PANEL = register("col_electrical_panel", p -> new DecorBlock(p, 3, 2, 13, 13, 14, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block VENT = register("col_vent", p -> new DecorBlock.Ghost(p, 2, 2, 15, 14, 14, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     public static final Block DRAIN = register("col_drain", p -> new DecorBlock.Ghost(p, 3, 0, 3, 13, 0.5, 13), stone().noOcclusion());
-    public static final Block HATCH = register("col_hatch", p -> new DecorBlock(p, 1, 0, 1, 15, 1, 15), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block RAILING = register("col_railing", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block BENCH = register("col_bench", p -> new DecorBlock(p, 1, 0, 4, 15, 9, 12), indestructible(MapColor.WOOD, BlockSoundSets.WOOD).noOcclusion());
-    public static final Block RADIATOR = register("col_radiator", p -> new DecorBlock(p, 1, 2, 12, 15, 12, 16), indestructible(MapColor.SNOW, BlockSoundSets.METAL).noOcclusion());
-    public static final Block PLANT = register("col_potted_tree", p -> new DecorBlock.Ghost(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.PLANT, BlockSoundSets.GRASS).noOcclusion());
+    public static final Block HATCH = register("col_hatch", p -> new DecorBlock(p, 1, 0, 1, 15, 1, 15), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block RAILING = register("col_railing", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block BENCH = register("col_bench", p -> new DecorBlock(p, 1, 0, 4, 15, 9, 12), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
+    public static final Block RADIATOR = register("col_radiator", p -> new DecorBlock(p, 1, 2, 12, 15, 12, 16), indestructible(MapColor.SNOW, SoundType.METAL).noOcclusion());
+    public static final Block PLANT = register("col_potted_tree", p -> new DecorBlock.Ghost(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.PLANT, SoundType.GRASS).noOcclusion());
     /** The middle of the three-block Christmas tree (above {@link #PLANT}, below {@link #PLANT_TOP}). */
-    public static final Block PLANT_MID = register("col_potted_tree_mid", p -> new DecorBlock.Ghost(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.PLANT, BlockSoundSets.GRASS).noOcclusion());
+    public static final Block PLANT_MID = register("col_potted_tree_mid", p -> new DecorBlock.Ghost(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.PLANT, SoundType.GRASS).noOcclusion());
     /** The top of the three-block Christmas tree (placed above {@link #PLANT_MID}, or above {@link #PLANT} in an older world's two-block tree). */
-    public static final Block PLANT_TOP = register("col_potted_tree_top", p -> new DecorBlock.Ghost(p, 3, 0, 3, 13, 16, 13), indestructible(MapColor.PLANT, BlockSoundSets.GRASS).noOcclusion());
+    public static final Block PLANT_TOP = register("col_potted_tree_top", p -> new DecorBlock.Ghost(p, 3, 0, 3, 13, 16, 13), indestructible(MapColor.PLANT, SoundType.GRASS).noOcclusion());
     public static final Block DEBRIS = register("col_debris", p -> new DecorBlock.Ghost(p, 0, 0, 0, 16, 2, 16), stone().noOcclusion().replaceable());
-    public static final Block PUDDLE = register("col_puddle", p -> new DecorBlock.Ghost(p, 0, 0, 0, 16, 0.5, 16), indestructible(MapColor.WATER, BlockSoundSets.MUD).noOcclusion().replaceable());
+    public static final Block PUDDLE = register("col_puddle", p -> new DecorBlock.Ghost(p, 0, 0, 0, 16, 0.5, 16), indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().replaceable());
     /**
      * A mine's timber post: a square post thinner than the block. (It used to be a full opaque cube with this thin model, so the game
      * hid the faces of the floor and walls round it, and the sky showed through the gaps beside every post.)
@@ -105,10 +105,10 @@ public final class CollectiveBlocks {
         }
     }
 
-    public static final Block TIMBER_POST = register("col_timber_post", TimberPost::new, indestructible(MapColor.WOOD, BlockSoundSets.WOOD).noOcclusion());
+    public static final Block TIMBER_POST = register("col_timber_post", TimberPost::new, indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
     public static final Block CABLE_RUN = register("col_cable_run", p -> new DecorBlock.Ghost(p, 0, 12, 14, 16, 15, 16), stone().noOcclusion());
-    public static final Block COT = register("col_cot", p -> new DecorBlock(p, 0, 0, 2, 16, 7, 14), indestructible(MapColor.COLOR_GREEN, BlockSoundSets.WOOL).noOcclusion());
-    public static final Block MAP_BOARD = register("col_map_board", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.WOOD, BlockSoundSets.WOOD).noOcclusion());
+    public static final Block COT = register("col_cot", p -> new DecorBlock(p, 0, 0, 2, 16, 7, 14), indestructible(MapColor.COLOR_GREEN, SoundType.WOOL).noOcclusion());
+    public static final Block MAP_BOARD = register("col_map_board", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
 
     /** A sector's code, stencilled on the wall: CODE is the letter (0-7, A-H) times 8 plus the number (0-7). */
     public static final IntegerProperty CODE = IntegerProperty.create("code", 0, 63);
@@ -118,12 +118,12 @@ public final class CollectiveBlocks {
     public static final Block SURVEY_NOTE = register("col_survey_note", Note::new, stone().noOcclusion().noCollision());
     /** A framed photograph of her, on a tunnel wall below the Collective (PHOTO 5 is the rare one). Strike it and she cries out. */
     public static final IntegerProperty PHOTO = IntegerProperty.create("photo", 0, 5);
-    public static final Block MOMO_PHOTO = register("col_momo_photo", Photo::new, indestructible(MapColor.WOOD, BlockSoundSets.WOOD).noOcclusion().noCollision());
+    public static final Block MOMO_PHOTO = register("col_momo_photo", Photo::new, indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion().noCollision());
     /** The way in from the Potholes: a concrete stair going down into the dark. */
     public static final Block SHAFT = register("col_shaft", Shaft::new, stone().noOcclusion().lightLevel(s -> 2));
     /** The way out: the steel door at the top of a stairwell up to Level 0. */
-    public static final Block EXIT_DOOR = register("col_exit_door", Exit::new, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion().lightLevel(s -> 4));
-    public static final Block EXIT_DOOR_TOP = register("col_exit_door_top", Exit::new, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion().lightLevel(s -> 4));
+    public static final Block EXIT_DOOR = register("col_exit_door", Exit::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 4));
+    public static final Block EXIT_DOOR_TOP = register("col_exit_door_top", Exit::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 4));
     /** The endless stair: stepping on its top landing puts you back on the identical landing at its foot. */
     public static final Block LOOP = register("col_stair_loop", Loop::new, stone().noOcclusion().noCollision().replaceable());
 

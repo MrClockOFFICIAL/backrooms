@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,band=false": {
+   "model": "backrooms:block/pipes/wall_pipes_0"
+  },
+  "facing=east,band=false": {
+   "model": "backrooms:block/pipes/wall_pipes_0",
+   "y": 90
+  },
+  "facing=south,band=false": {
+   "model": "backrooms:block/pipes/wall_pipes_0",
+   "y": 180
+  },
+  "facing=west,band=false": {
+   "model": "backrooms:block/pipes/wall_pipes_0",
+   "y": 270
+  },
+  "facing=north,band=true": {
+   "model": "backrooms:block/pipes/wall_pipes_1"
+  },
+  "facing=east,band=true": {
+   "model": "backrooms:block/pipes/wall_pipes_1",
+   "y": 90
+  },
+  "facing=south,band=true": {
+   "model": "backrooms:block/pipes/wall_pipes_1",
+   "y": 180
+  },
+  "facing=west,band=true": {
+   "model": "backrooms:block/pipes/wall_pipes_1",
+   "y": 270
+  }
+ }
+}

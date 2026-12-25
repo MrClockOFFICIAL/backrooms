@@ -95,13 +95,18 @@ public final class Locator {
 
     public static final List<Lvl> LEVELS = List.of(
             new Lvl("level0", BackroomsDims.LEVEL0, false, "level0"),
+            new Lvl("offices", BackroomsDims.LEVEL0, false, "offices", Strata.OFFICES),
+            new Lvl("level_fun", net.lal.backrooms.fun.Fun.KEY, false, "level_fun"),
+            new Lvl("liminal_home", net.lal.backrooms.home.Home.KEY, false, "liminal_home"),
+            new Lvl("level_64bit", net.lal.backrooms.longstair.LongStair.KEY, false, "level_64bit"),
             new Lvl("parking_lot", net.lal.backrooms.level1.Level1.KEY, false, "parking_lot"),
+            new Lvl("pipe_dreams", net.lal.backrooms.pipes.PipeDreams.KEY, false, "pipe_dreams"),
             new Lvl("motion", net.lal.backrooms.level94.Level94.KEY, false, "motion"),
             new Lvl("fisher_mill", BackroomsDims.FISHER_MILL, false, "fisher_mill"),
             new Lvl("potholes", net.lal.backrooms.potholes.PotholesData.DIMENSION, false, "potholes"),
             new Lvl("poolrooms", net.lal.backrooms.pools.Poolrooms.KEY, false, "poolrooms"),
             new Lvl("dreamworld", net.lal.backrooms.dreamworld.Dreamworld.KEY, false, "dreamworld"),
-            new Lvl("studio", BackroomsDims.LEVEL0, true, "studio", Strata.STUDIO),
+            new Lvl("studio", BackroomsDims.LEVEL0, false, "studio", Strata.STUDIO),
             new Lvl("basement", BackroomsDims.LEVEL0, false, "basement", Strata.BASEMENT),
             new Lvl("water_damage", BackroomsDims.LEVEL0, false, "water_damage", Strata.WATER),
             new Lvl("collective", net.lal.backrooms.collective.Collective.KEY, true, "collective"),
@@ -111,7 +116,14 @@ public final class Locator {
     /** Level 0's rooms (every module variant, plus the furnished rooms), as {@code /backrooms locate level0 <room>} words. */
     public static final List<String> L0_ROOMS = List.of("break_room", "chamfered_passages", "colonnade", "dead_lights", "exhibit_corridor", "furniture_pile",
             "garage_street", "laboratory", "leaning_pillars", "living_corner", "lone_chair", "long_hall", "low_rooms", "overhang", "pit_grid", "showroom",
-            "storage", "sunken_holes", "thresholds", "furnished", "deep_frames", "auditorium", "attic", "mannequins", "store", "window_wall", "atrium");
+            "storage", "sunken_holes", "thresholds", "furnished", "deep_frames", "auditorium", "attic", "mannequins", "store", "window_wall", "atrium", "the_photo", "the_end_is_near");
+    /** Places whose sections the world's seed alone decides. */
+    private static boolean seeded(String kind) { return kind.equals("l0:the_photo") || kind.equals("l0:the_end_is_near"); }
+
+    private static boolean planned(String kind, long seed, int tx, int tz) {
+        return kind.equals("l0:the_photo") ? net.lal.backrooms.level0.ThePhoto.here(seed, tx, tz) : net.lal.backrooms.shop.EndShop.of(seed, tx, tz) != null;
+    }
+
     public static final List<String> L0_WAYS = List.of("crawl_ladder", "upper_stair", "crawl_hole", "generator");
     public static final List<String> L0_SECRET = List.of("studio_stair", "deep_pit", "exit", "fake_exit", "lodger");
     public static final List<String> LAYER_STAIRS = List.of("basement_stair", "water_stair");
@@ -121,16 +133,81 @@ public final class Locator {
         return null;
     }
 
+    /** The Parking Lot's sectors, in the order {@link net.lal.backrooms.level1.Level1#sector} numbers them. */
+    public static final List<String> SECTORS = List.of("aquila_sector", "gild_sector", "gothic_sector", "ouroboros_sector", "fabled_sector");
+
+    /**
+     * Somewhere to stand at a place, now it is built: the nearest column with a floor and two blocks of air that {@code name} calls the same as the place itself (dry if there is one,
+     * else in the water). The place itself if there is none.
+     */
+    public static BlockPos settle(ServerLevel L, BlockPos at, int r, int up, java.util.function.Function<BlockPos, String> name) {
+        String want = name.apply(at);
+        BlockPos wet = null;
+        for (int q = 0; q <= r; q++) for (int x = -q; x <= q; x++) for (int z = -q; z <= q; z++) {
+            if (Math.max(Math.abs(x), Math.abs(z)) != q) continue;
+            for (int k = 0; k <= up * 2; k++) {                                           // here, then one up, one down, two up...
+                BlockPos p = at.offset(x, k % 2 == 0 ? -k / 2 : k / 2 + 1, z);
+                var feet = L.getBlockState(p);
+                if (!feet.getCollisionShape(L, p).isEmpty() || !L.getBlockState(p.above()).getCollisionShape(L, p.above()).isEmpty() || feet.is(net.minecraft.world.level.block.Blocks.LAVA)) continue;
+                boolean water = !feet.getFluidState().isEmpty();
+                if (!water && !L.getBlockState(p.below()).isFaceSturdy(L, p.below(), net.minecraft.core.Direction.UP) || water && wet != null || !java.util.Objects.equals(want, name.apply(p))) continue;
+                if (!water) return p;
+                if (L.getBlockState(p.above()).getFluidState().isEmpty()) wet = p;
+            }
+        }
+        return wet != null ? wet : at;
+    }
+
+    /** The ground at a place of one of the levels that build as you go, built; and where to stand in it. */
+    public static BlockPos settle(ServerLevel L, String level, BlockPos at) {
+        switch (level) {
+            case "poolrooms" -> { return settle(L, at, 24, 6, p -> net.lal.backrooms.pools.Poolrooms.areaOf(L, p)); }
+            case "basement" -> {
+                net.lal.backrooms.layers.Layers.ensureAround(L, net.lal.backrooms.layers.Layers.BASEMENT, at.getX(), at.getZ(), 0);
+                return settle(L, at, 14, 2, p -> net.lal.backrooms.layers.LayerPlaces.basement(L, p));
+            }
+            case "water_damage" -> {
+                net.lal.backrooms.layers.Layers.ensureAround(L, net.lal.backrooms.layers.Layers.WATER, at.getX(), at.getZ(), 0);
+                return settle(L, at, 8, 2, p -> "");
+            }
+            case "parking_lot" -> {
+                net.lal.backrooms.level1.Level1.buildAround(L, at.getX(), at.getZ(), 1);
+                return settle(L, at, 12, 0, p -> "" + net.lal.backrooms.level1.Level1.sector(L, p.getX(), p.getZ()));
+            }
+            case "offices" -> { return Strata.at(at.getY()) != Strata.OFFICES ? at : settle(L, at, 10, 0, p -> net.lal.backrooms.offices.Offices.where(L, p)); }
+            case "pipe_dreams" -> { return at; }                                                               // (every one of its places is worked out to stand in)
+            case "level_fun" -> { return settle(L, at, 10, 0, p -> { var q = net.lal.backrooms.fun.Fun.room(L, p); return q == null ? "" : q.kind.name(); }); }
+            case "liminal_home" -> { return settle(L, at, 10, 2, p -> net.lal.backrooms.home.Home.where(L, p)); }
+            case "studio" -> {
+                return settle(L, at, 10, 0, p -> { var q = net.lal.backrooms.studio.StudioRegions.room(L, p); return q == null ? "" : q.s.kind.name(); });
+            }
+            default -> { return at; }
+        }
+    }
+
     /** The things in a level you can name after it (the secret ones only if asked for); "way_in" is always first. */
     public static List<String> things(String level, boolean withSecret) {
         List<String> out = new ArrayList<>();
         out.add("way_in");
         switch (level) {
             case "level0" -> { out.addAll(List.of("rooms", "stairs")); out.addAll(L0_WAYS); out.addAll(L0_ROOMS); if (withSecret) out.addAll(L0_SECRET); }
+            case "offices" -> out.addAll(net.lal.backrooms.offices.Offices.THINGS);
+            case "level_fun" -> { for (String t : net.lal.backrooms.fun.Fun.THINGS) if (withSecret || !t.contains("exit")) out.add(t); }
+            case "liminal_home" -> { for (String t : net.lal.backrooms.home.Home.THINGS) if (withSecret || !t.equals("front_door")) out.add(t); }
+            case "pipe_dreams" -> out.addAll(net.lal.backrooms.pipes.PipeFind.THINGS);
             case "fisher_mill" -> out.add("momo_den");
-            case "poolrooms" -> { out.addAll(net.lal.backrooms.pools.DeckFloors.THINGS); if (withSecret) out.add("glass_floor"); }
+            case "level_64bit" -> out.addAll(List.of("starting_room", "top", "predatory_door"));
+            case "poolrooms" -> { out.addAll(net.lal.backrooms.pools.PoolPlaces.suggested()); if (withSecret) out.add("glass_floor"); }
             case "dreamworld" -> { out.addAll(List.of(net.lal.backrooms.dreamworld.DreamLayout.IDS)); out.add("hole"); }
-            case "studio" -> out.addAll(List.of("hollow_suburb", "red_street", "orchestra_hall", "television_set", "theatre", "strange_room"));
+            case "studio" -> {
+                out.addAll(List.of("top_level", "middle_level", "bottom_level", "rigging"));
+                out.addAll(net.lal.backrooms.studio.StudioRegions.ROOMS.keySet());
+                out.add("strange_room");
+                if (withSecret) out.addAll(List.of("hollow_suburb", "red_street"));
+            }
+            case "basement" -> out.addAll(net.lal.backrooms.layers.LayerPlaces.BASEMENT);
+            case "water_damage" -> out.addAll(net.lal.backrooms.layers.LayerPlaces.WATER);
+            case "parking_lot" -> { out.addAll(SECTORS); out.add("pipe_area"); }
             case "lattice" -> out.addAll(List.of("den", "entrance"));
             default -> { }
         }
@@ -157,7 +234,31 @@ public final class Locator {
         List<Place> out = new ArrayList<>();
         if (lv == null) return out;
         String k = level.equals("level0") ? l0Kind(thing) : null;
-        if (k != null) {
+        if (level.equals("level_64bit")) {
+            ServerLevel S = server.getLevel(lv.dim());
+            if (thing.equals("way_in")) {
+                for (Landmarks.At a : Landmarks.get(server).all("l0:the_end_is_near")) if (a.dimension().equals(BackroomsDims.LEVEL0.identifier().toString())) out.add(new Place(BackroomsDims.LEVEL0, a.pos(), "a shelf that won't sit still, in The End Is Near", true));
+            } else if (S != null && thing.equals("starting_room")) out.add(new Place(lv.dim(), new BlockPos(27, 0, 0), "the foot of the stairs, in the Starting Room", true));
+            else if (S != null) {
+                net.lal.backrooms.longstair.Num n = thing.equals("top") ? net.lal.backrooms.longstair.Num.TOP : net.lal.backrooms.longstair.Deco.nearestDoor(S, dim == lv.dim() ? net.lal.backrooms.longstair.Columns.at(S, from.getX(), from.getY(), from.getZ()) : null, from.getY());
+                if (n != null) out.add(new Place(lv.dim(), from, (thing.equals("top") ? "the top, step " : "a door on the landing at step ") + n.text(), true, "level_64bit " + thing));
+            }
+        } else if (level.equals("pipe_dreams") || thing.equals("pipe_area")) {
+            ServerLevel P = server.getLevel(net.lal.backrooms.pipes.PipeDreams.KEY), G = server.getLevel(net.lal.backrooms.level1.Level1.KEY);
+            if (thing.equals("way_in") || thing.equals("pipe_area")) { if (G != null && P != null) for (BlockPos q : net.lal.backrooms.pipes.PipeFind.areas(G, dim == G.dimension() ? from : BlockPos.ZERO)) out.add(new Place(G.dimension(), q, "the Pipe Area, in the Parking Lot", true)); }
+            else if (P != null) for (BlockPos q : net.lal.backrooms.pipes.PipeFind.locate(P, thing, dim == P.dimension() ? from : net.lal.backrooms.pipes.PipeDreams.start(P))) out.add(new Place(P.dimension(), q, thing.replace('_', ' '), true));
+        } else if (level.equals("offices")) {
+            ServerLevel L0 = server.getLevel(BackroomsDims.LEVEL0);
+            if (L0 != null) for (BlockPos q : net.lal.backrooms.offices.Offices.locate(L0, thing, dim == lv.dim() ? from : from.atY(Strata.OFFICE_FLOOR))) out.add(new Place(lv.dim(), q, thing.equals("way_in") ? "a way up to the Office Floors" : thing.replace('_', ' '), true));
+        } else if (level.equals("level_fun")) {
+            ServerLevel F = server.getLevel(lv.dim()), H = server.getLevel(net.lal.backrooms.home.Home.KEY);
+            if (thing.equals("way_in")) { if (H != null) for (BlockPos q : net.lal.backrooms.home.Home.locate(H, "birthday", dim == H.dimension() ? from : new BlockPos(0, net.lal.backrooms.home.Home.y(net.lal.backrooms.home.HomePlan.GROUND) + 1, 0))) out.add(new Place(H.dimension(), q, "a painted door in Liminal Home", true, dim == H.dimension() ? null : "liminal_home birthday")); }
+            else if (F != null) for (BlockPos q : net.lal.backrooms.fun.Fun.locate(F, thing, dim == lv.dim() ? from : new BlockPos(32, net.lal.backrooms.fun.Fun.FLOOR + 1, 32))) out.add(new Place(lv.dim(), q, thing.replace('_', ' '), true, dim == lv.dim() ? null : "level_fun " + thing));
+        } else if (level.equals("liminal_home")) {
+            ServerLevel H = server.getLevel(lv.dim()), L0 = server.getLevel(BackroomsDims.LEVEL0);
+            if (thing.equals("way_in")) { if (L0 != null) for (BlockPos q : net.lal.backrooms.offices.Offices.locate(L0, "liminal_home_door", dim == L0.dimension() && Strata.at(from.getY()) == Strata.OFFICES ? from : from.atY(Strata.OFFICE_FLOOR))) out.add(new Place(BackroomsDims.LEVEL0, q, "a glowing door on the Office Floors", true)); }
+            else if (H != null) for (BlockPos q : net.lal.backrooms.home.Home.locate(H, thing, dim == lv.dim() ? from : new BlockPos(0, net.lal.backrooms.home.Home.y(net.lal.backrooms.home.HomePlan.GROUND) + 1, 0))) out.add(new Place(lv.dim(), q, thing.replace('_', ' '), true, dim == lv.dim() ? null : "liminal_home " + thing));
+        } else if (k != null) {
             for (String one : k.split(","))
                 for (Landmarks.At a : Landmarks.get(server).all(one))
                     if (a.dimension().equals(lv.dim().identifier().toString())) out.add(new Place(lv.dim(), a.pos(), one.substring(3).replace('_', ' '), true));
@@ -186,8 +287,15 @@ public final class Locator {
         } else if (level.equals("poolrooms")) {                                     // worked out from the seed, built or not
             ServerLevel P = server.getLevel(lv.dim());
             if (P != null)
-                for (BlockPos q : net.lal.backrooms.pools.DeckFloors.find(net.lal.backrooms.pools.Poolrooms.builder(P), thing, dim == lv.dim() ? from.getX() : 0, dim == lv.dim() ? from.getZ() : 0))
+                for (BlockPos q : net.lal.backrooms.pools.Poolrooms.find(P, thing, dim == lv.dim() ? from.getX() : 0, dim == lv.dim() ? from.getY() : 120, dim == lv.dim() ? from.getZ() : 0))
                     out.add(new Place(lv.dim(), q, thing.replace('_', ' '), true, dim == lv.dim() ? null : "poolrooms " + thing));
+        } else if (lv.layer() == Strata.BASEMENT || lv.layer() == Strata.WATER) {
+            ServerLevel L0 = server.getLevel(lv.dim());
+            if (L0 != null) for (BlockPos q : net.lal.backrooms.layers.LayerPlaces.find(L0, level.equals("basement") ? net.lal.backrooms.layers.Layers.BASEMENT : net.lal.backrooms.layers.Layers.WATER, thing, dim == lv.dim() ? from : BlockPos.ZERO))
+                out.add(new Place(lv.dim(), q, thing.replace('_', ' '), true));
+        } else if (level.equals("parking_lot")) {
+            ServerLevel P = server.getLevel(lv.dim());
+            if (P != null) for (BlockPos q : net.lal.backrooms.level1.Level1.findSector(P, SECTORS.indexOf(thing), dim == lv.dim() ? from : BlockPos.ZERO)) out.add(new Place(lv.dim(), q, "the " + thing.replace('_', ' '), true));
         } else if (level.equals("fisher_mill") && thing.equals("momo_den")) out.addAll(find(server, "momo_den", dim, from));
         else if (level.equals("studio") && (thing.equals("hollow_suburb") || thing.equals("red_street")))
             out.add(new Place(lv.dim(), new BlockPos(thing.equals("red_street") ? net.lal.backrooms.studio.Studio.STREET_X : net.lal.backrooms.studio.Studio.SUBURB_X, Strata.STUDIO_FLOOR + 1, 0),
@@ -270,7 +378,7 @@ public final class Locator {
                 for (Landmarks.At a : now.subList(s.before, now.size()))
                     if (best == null || a.pos().distSqr(p.blockPosition()) < best.distSqr(p.blockPosition())) best = a.pos();
                 String at = best.getX() + " " + best.getY() + " " + best.getZ();
-                String name = s.kind.equals("crawl_hole") ? "a crawl hole into the Fisher Mill" : s.kind.contains(",") ? "one" : s.kind.replace("l0:", "").replace('_', ' ');
+                String name = s.kind.equals("crawl_hole") ? "a crawl hole into the Fisher Mill" : s.kind.contains(",") ? "one" : s.kind.equals("l0:the_photo") ? "The Photo" : s.kind.equals("l0:the_end_is_near") ? "The End Is Near" : s.kind.replace("l0:", "").replace('_', ' ');
                 if (s.go) {
                     BackroomsDims.noteEntry(p);
                     BackroomsDims.send(p, L0, best.getX() + 0.5, best.getY(), best.getZ() + 0.5, p.getYRot());
@@ -281,7 +389,7 @@ public final class Locator {
                 it.remove();
                 continue;
             }
-            if (s.n >= MAX_TILES) {
+            if (s.n >= MAX_TILES * (seeded(s.kind) ? 100 : 1)) {
                 p.sendSystemMessage(Component.literal("Still none found after " + MAX_TILES + " sections. Run it again to keep going.").withStyle(ChatFormatting.GRAY));
                 it.remove();
                 continue;
@@ -289,7 +397,13 @@ public final class Locator {
             BackroomsTiles tiles = BackroomsTiles.get(L0);
             // the next section out that isn't built yet (one floor per step), skipping what's there
             boolean built = false;
-            while (s.n < MAX_TILES && !built) {
+            if (seeded(s.kind) && s.cur == null)            // The Photo's sections, and the shop's, are known from the seed: straight to the next one that isn't built
+                while (s.n < MAX_TILES * 100) {
+                    int[] t = spiral(s.n);
+                    if (planned(s.kind, L0.getSeed(), s.tx0 + t[0], s.tz0 + t[1]) && !tiles.has(s.tx0 + t[0], s.tz0 + t[1])) { s.cur = t; break; }
+                    s.n++;
+                }
+            while ((s.n < MAX_TILES || s.cur != null && seeded(s.kind)) && !built) {
                 if (s.cur == null) s.cur = spiral(s.n);
                 int tx = s.tx0 + s.cur[0], tz = s.tz0 + s.cur[1];
                 if (tiles.has(tx, tz) && !tiles.isNew(tx, tz)) { s.n++; s.cur = null; continue; }        // an old section: left as it was

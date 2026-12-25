@@ -16,11 +16,43 @@ import net.lal.backrooms.BackroomsMod;
  * A missing, old (older {@code version}) or broken file falls back to these defaults and is written again with the new fields.
  */
 public final class PoolConfig {
-    public static final int VERSION = 4;
+    public static final int VERSION = 5;
     public int version = VERSION;
 
-    /** "v3" builds new ground as a maze; "v2" as the open main floor it was before; "v1" as the old five levels. Ground already built always stays as it is. */
-    public String layout = "v3";
+    /** "v4" builds new ground as a stack of floors, each a maze; "v3" as one floor of maze; "v2" as the open main floor it was before; "v1" as the old five levels. Ground already built always stays as it is. */
+    public String layout = "v4";
+
+    /** The two fogs [ANSWER 24 Dec]: how many hours spent in the poolrooms there are between them (0: never), how long they last, how long the warning is, what the chlorine does every two
+     *  seconds (2: a heart), how much of that gets through a Dust Respirator, and whether it blurs your sight. */
+    public Fog fog = new Fog();
+
+    public static final class Fog {
+        public double hoursPerThick = 1, hoursPerChlorine = 4;
+        public int thickSeconds = 180, chlorineSeconds = 90, warningSeconds = 10;
+        public float damage = 2, respirator = 0.5f;
+        public boolean blur = true;
+    }
+
+    /** The stack of floors [23 Dec]. */
+    public FloorSet floors = new FloorSet();
+    /** No water drips through a ceiling in the poolrooms, but from the pipes that are meant to. False: the game's own drips. */
+    public boolean noDrips = true;
+
+    public static final class FloorSet {
+        /** How many floors there are, 4 to 8. A world keeps the number it started with. */
+        public int count = 6;
+        /** How likely an area of 128 by 128 is to have an atrium. */
+        public double atriums = 1 / 12.0;
+        /** How likely each floor of such an area is to have one of the big areas, and each of two small ones. */
+        public double big = 0.3, small = 0.24;
+        /** How likely each kind of thing is, by its name in small letters; what is not named here keeps its own chance ({@link Ways}). */
+        public java.util.Map<String, Double> rates = new java.util.TreeMap<>();
+
+        double rate(Ways w) {
+            Double v = rates.get(w.name().toLowerCase(java.util.Locale.ROOT));
+            return v == null ? w.rate : v;
+        }
+    }
 
     /** The maze [22 Dec]. The numbers are the brief's where it gives any, else [DEFAULT]. A region keeps the ones it was planned with. */
     public Maze maze = new Maze();
@@ -48,13 +80,17 @@ public final class PoolConfig {
         }
 
         /** Which one-of-a-kind area a region has, or null. The dark ones are under the main floor, so only where nothing else is ({@code deep}). */
-        PoolMaze.Kind unique(double u, double which, boolean deep) {
+        PoolMaze.Kind unique(double u, double which, boolean deep, Floors.Kind floor) {
             if (uniqueEvery <= 0 || u * uniqueEvery >= 1 || unique == null) return null;
             double sum = 0;
-            for (PoolMaze.Kind k : PoolMaze.Kind.values()) if (k.unique() && (deep || !k.below())) sum += weight(k);
+            for (PoolMaze.Kind k : PoolMaze.Kind.values()) if (fits(k, deep, floor)) sum += weight(k);
             which *= sum;
-            for (PoolMaze.Kind k : PoolMaze.Kind.values()) if (k.unique() && (deep || !k.below()) && (which -= weight(k)) < 0) return k;
+            for (PoolMaze.Kind k : PoolMaze.Kind.values()) if (fits(k, deep, floor) && (which -= weight(k)) < 0) return k;
             return null;
+        }
+
+        private static boolean fits(PoolMaze.Kind k, boolean deep, Floors.Kind floor) {
+            return k.unique() && (floor == null ? deep || !k.below() : Floors.home(k) == floor);
         }
 
         private double weight(PoolMaze.Kind k) {
@@ -130,6 +166,11 @@ public final class PoolConfig {
         return !"v1".equalsIgnoreCase(get().layout);
     }
 
+    /** Whether new ground is the stack of floors. */
+    public static boolean floorLayout() {
+        return mazeLayout() && !"v3".equalsIgnoreCase(get().layout);
+    }
+
     public static boolean mazeLayout() {
         return newLayout() && !"v2".equalsIgnoreCase(get().layout);
     }
@@ -158,7 +199,7 @@ public final class PoolConfig {
     static PoolConfig parse(Reader r) {
         Gson g = new Gson();
         PoolConfig c = g.fromJson(r, PoolConfig.class);
-        if (c == null || c.version < VERSION || c.layout == null || c.maze == null || c.objects == null) return null;
+        if (c == null || c.version < VERSION || c.layout == null || c.maze == null || c.objects == null || c.floors == null) return null;
         double sum = 0;
         for (double w : c.weights()) {
             if (!(w >= 0)) return null;

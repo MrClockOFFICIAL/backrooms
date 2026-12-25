@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lh_dryer"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lh_dryer",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lh_dryer",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lh_dryer",
+   "y": 270
+  }
+ }
+}

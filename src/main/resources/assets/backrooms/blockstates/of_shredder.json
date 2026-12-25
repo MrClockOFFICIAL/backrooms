@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/of_shredder"
+  },
+  "facing=east": {
+   "model": "backrooms:block/of_shredder",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/of_shredder",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/of_shredder",
+   "y": 270
+  }
+ }
+}

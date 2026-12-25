@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,step=0": {
+   "model": "backrooms:block/pipes/boards_0"
+  },
+  "facing=east,step=0": {
+   "model": "backrooms:block/pipes/boards_0",
+   "y": 90
+  },
+  "facing=south,step=0": {
+   "model": "backrooms:block/pipes/boards_0",
+   "y": 180
+  },
+  "facing=west,step=0": {
+   "model": "backrooms:block/pipes/boards_0",
+   "y": 270
+  },
+  "facing=north,step=1": {
+   "model": "backrooms:block/pipes/boards_1"
+  },
+  "facing=east,step=1": {
+   "model": "backrooms:block/pipes/boards_1",
+   "y": 90
+  },
+  "facing=south,step=1": {
+   "model": "backrooms:block/pipes/boards_1",
+   "y": 180
+  },
+  "facing=west,step=1": {
+   "model": "backrooms:block/pipes/boards_1",
+   "y": 270
+  },
+  "facing=north,step=2": {
+   "model": "backrooms:block/pipes/boards_2"
+  },
+  "facing=east,step=2": {
+   "model": "backrooms:block/pipes/boards_2",
+   "y": 90
+  },
+  "facing=south,step=2": {
+   "model": "backrooms:block/pipes/boards_2",
+   "y": 180
+  },
+  "facing=west,step=2": {
+   "model": "backrooms:block/pipes/boards_2",
+   "y": 270
+  },
+  "facing=north,step=3": {
+   "model": "backrooms:block/pipes/boards_3"
+  },
+  "facing=east,step=3": {
+   "model": "backrooms:block/pipes/boards_3",
+   "y": 90
+  },
+  "facing=south,step=3": {
+   "model": "backrooms:block/pipes/boards_3",
+   "y": 180
+  },
+  "facing=west,step=3": {
+   "model": "backrooms:block/pipes/boards_3",
+   "y": 270
+  }
+ }
+}

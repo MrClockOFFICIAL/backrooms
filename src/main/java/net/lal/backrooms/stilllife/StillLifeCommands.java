@@ -7,9 +7,9 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.IntegerArgument;
-import net.minecraft.commands.arguments.StringArgument;
-import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.lal.backrooms.ServerSuggestion;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,7 +26,7 @@ public final class StillLifeCommands {
         return l.stream().filter(n -> n.matches("[A-Za-z0-9_.+-]+")).toList();
     }
 
-    private static final com.mojang.brigadier.suggestion.SuggestionProvider<CommandSourceStack> SKINS = ((ServerOnlyCustomSuggestion) (srv, c, b) -> {
+    private static final com.mojang.brigadier.suggestion.SuggestionProvider<CommandSourceStack> SKINS = ((net.lal.backrooms.ServerSuggestion) (srv, c, b) -> {
         for (String n : skins(srv)) if (n.toLowerCase(java.util.Locale.ROOT).startsWith(b.getRemainingLowerCase())) b.suggest(n);
         return b.buildFuture();
     }).toBrigadier();
@@ -37,14 +37,14 @@ public final class StillLifeCommands {
             for (int k = 0; k < 4; k++) {
                 int kind = k;
                 spawn.then(Commands.literal(StillLifeEntity.KINDS[k]).executes(c -> spawn(c.getSource(), kind, null))
-                        .then(Commands.argument("skin or player", StringArgument.string()).suggests(SKINS)
-                                .executes(c -> spawn(c.getSource(), kind, StringArgument.getString(c, "skin or player")))));
+                        .then(Commands.argument("skin or player", StringArgumentType.string()).suggests(SKINS)
+                                .executes(c -> spawn(c.getSource(), kind, StringArgumentType.getString(c, "skin or player")))));
             }
-            d.register(Commands.literal("stilllife").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+            d.register(Commands.literal("stilllife").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
                     .then(spawn)
-                    .then(Commands.literal("preview").then(Commands.argument("skin", StringArgument.string()).suggests(SKINS)
-                            .executes(c -> preview(c.getSource(), StringArgument.getString(c, "skin")))))
-                    .then(Commands.literal("sheet").then(Commands.argument("count", IntegerArgument.integer(1, 100)).executes(c -> sheet(c.getSource(), IntegerArgument.getInteger(c, "count")))))
+                    .then(Commands.literal("preview").then(Commands.argument("skin", StringArgumentType.string()).suggests(SKINS)
+                            .executes(c -> preview(c.getSource(), StringArgumentType.getString(c, "skin")))))
+                    .then(Commands.literal("sheet").then(Commands.argument("count", IntegerArgumentType.integer(1, 100)).executes(c -> sheet(c.getSource(), IntegerArgumentType.getInteger(c, "count")))))
                     .then(Commands.literal("list").executes(c -> list(c.getSource())))
                     .then(Commands.literal("reload").executes(c -> reload(c.getSource()))));
         });

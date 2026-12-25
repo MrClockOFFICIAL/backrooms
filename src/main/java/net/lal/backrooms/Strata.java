@@ -9,12 +9,16 @@ import net.minecraft.world.level.Level;
  * and the y that divides it from the one above.
  */
 public final class Strata {
-    public static final int LEVEL0 = 0, STUDIO = 1, BASEMENT = 2, WATER = 3;
+    public static final int LEVEL0 = 0, STUDIO = 1, BASEMENT = 2, WATER = 3, OFFICES = 4;
     /** The y of each lower layer's floor block [DEFAULT]. */
     public static final int STUDIO_FLOOR = -200, BASEMENT_FLOOR = -400, WATER_FLOOR = -600;
     /** Where a layer starts, going down: a y below this is in the layer [DEFAULT]. */
     public static final int STUDIO_TOP = -140, BASEMENT_TOP = -300, WATER_TOP = -500;
-    public static final String[] NAMES = {"Level 0", "The Abandoned Studio", "The Basement", "Level 0.11 Water Damage"};
+    /** The highest y there was before the roof was raised for the Office Floors [ANSWER 23 Dec]: nothing of Level 0's was ever built over it, and nothing is now. */
+    public static final int OLD_ROOF = 319;
+    /** The Office Floors: the first floor's y, how far one is over the next [DEFAULT], how many [ANSWER 23 Dec: 6], and where their band starts. */
+    public static final int OFFICE_FLOOR = 336, OFFICE_PITCH = 7, OFFICE_COUNT = 6, OFFICES_FROM = OLD_ROOF + 1;
+    public static final String[] NAMES = {"Level 0", "The Abandoned Studio", "The Basement", "Level 0.11 Water Damage", "The Office Floors"};
 
     private Strata() {}
 
@@ -43,6 +47,9 @@ public final class Strata {
             return list;
         }
 
+        /** All of them: {x, z, half}. */
+        public java.util.List<int[]> all() { return list(); }
+
         public void add(int x, int z, int half) {
             entries.add(x + "|" + z + "|" + half);
             list().add(new int[]{x, z, half});
@@ -55,6 +62,13 @@ public final class Strata {
         }
     }
 
+    /** Falling down a chute never hurts, however far the game thinks it was: several movements in one tick can add up to more than {@link #tick} has had the chance to take off. */
+    public static void init() {
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, source, amount) ->
+                !(source.is(net.minecraft.tags.DamageTypeTags.IS_FALL) && e instanceof net.minecraft.server.level.ServerPlayer p && p.level() == Level0Dimension.level(p.level().getServer())
+                        && (Chutes.get(p.level()).contains(p.getX(), p.getZ()) || net.lal.backrooms.offices.Offices.underHole(p.level(), p.blockPosition(), p.fallDistance))));
+    }
+
     /** Every tick: a player falling in a chute is unhurt. */
     public static void tick(net.minecraft.server.MinecraftServer server) {
         net.minecraft.server.level.ServerLevel L = Level0Dimension.level(server);
@@ -64,12 +78,17 @@ public final class Strata {
     }
 
     public static int floorOf(int layer) {
-        return switch (layer) { case STUDIO -> STUDIO_FLOOR; case BASEMENT -> BASEMENT_FLOOR; case WATER -> WATER_FLOOR; default -> 64; };
+        return switch (layer) { case STUDIO -> STUDIO_FLOOR; case BASEMENT -> BASEMENT_FLOOR; case WATER -> WATER_FLOOR; case OFFICES -> OFFICE_FLOOR; default -> 64; };
     }
 
     /** The layer at height y (only meaningful in the Level 0 dimension). */
     public static int at(double y) {
-        return y >= STUDIO_TOP ? LEVEL0 : y >= BASEMENT_TOP ? STUDIO : y >= WATER_TOP ? BASEMENT : WATER;
+        return y >= OFFICES_FROM ? OFFICES : y >= STUDIO_TOP ? LEVEL0 : y >= BASEMENT_TOP ? STUDIO : y >= WATER_TOP ? BASEMENT : WATER;
+    }
+
+    /** The highest y Level 0's builders may use: as it always was, under the Office Floors. */
+    public static int roof(Level l) {
+        return isLevel0Dim(l) ? Math.min(OLD_ROOF, l.getMaxY()) : l.getMaxY();
     }
 
     public static boolean isLevel0Dim(Level l) {

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lh_thermostat"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lh_thermostat",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lh_thermostat",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lh_thermostat",
+   "y": 270
+  }
+ }
+}

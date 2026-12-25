@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "row=0": {
+   "model": "backrooms:block/lh_wall_half_0"
+  },
+  "row=1": {
+   "model": "backrooms:block/lh_wall_half_1"
+  }
+ }
+}

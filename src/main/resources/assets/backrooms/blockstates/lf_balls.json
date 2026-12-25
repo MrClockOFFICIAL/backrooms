@@ -1,0 +1,26 @@
+{
+ "variants": {
+  "deep=false": [
+   {
+    "model": "backrooms:block/lf_balls_0"
+   },
+   {
+    "model": "backrooms:block/lf_balls_1"
+   },
+   {
+    "model": "backrooms:block/lf_balls_2"
+   }
+  ],
+  "deep=true": [
+   {
+    "model": "backrooms:block/lf_balls_deep_0"
+   },
+   {
+    "model": "backrooms:block/lf_balls_deep_1"
+   },
+   {
+    "model": "backrooms:block/lf_balls_deep_2"
+   }
+  ]
+ }
+}

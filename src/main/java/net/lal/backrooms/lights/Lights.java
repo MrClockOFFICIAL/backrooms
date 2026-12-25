@@ -35,7 +35,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -116,7 +116,7 @@ public final class Lights {
     /** The old mill lantern, as a block: a rusty hurricane lamp. */
     public static final Block OLD_LANTERN = BackroomsMod.register("old_lantern",
             p -> new net.lal.backrooms.level94.DecorBlock(p, 4.5, 0, 4.5, 11.5, 13, 11.5),
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(BlockSoundSets.LANTERN).strength(0.6f).noOcclusion().lightLevel(s -> 15));
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.LANTERN).strength(0.6f).noOcclusion().lightLevel(s -> 15));
 
     public static class Flashlight extends Item {
         public Flashlight(Item.Properties props) {

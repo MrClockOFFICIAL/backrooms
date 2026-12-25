@@ -1,0 +1,56 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "all": "backrooms:block/office_troffer_louvred_off",
+  "c": "backrooms:block/office_ceiling",
+  "particle": "backrooms:block/office_troffer_louvred_off"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    0.01,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#all"
+    }
+   }
+  }
+ ]
+}

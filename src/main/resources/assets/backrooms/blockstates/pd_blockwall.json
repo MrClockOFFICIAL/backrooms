@@ -1,0 +1,100 @@
+{
+ "variants": {
+  "a=0,b=0,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_00"
+  },
+  "a=0,b=1,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_01"
+  },
+  "a=0,b=2,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_02"
+  },
+  "a=0,b=3,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_03"
+  },
+  "a=1,b=0,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_10"
+  },
+  "a=1,b=1,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_11"
+  },
+  "a=1,b=2,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_12"
+  },
+  "a=1,b=3,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_13"
+  },
+  "a=2,b=0,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_20"
+  },
+  "a=2,b=1,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_21"
+  },
+  "a=2,b=2,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_22"
+  },
+  "a=2,b=3,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_23"
+  },
+  "a=3,b=0,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_30"
+  },
+  "a=3,b=1,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_31"
+  },
+  "a=3,b=2,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_32"
+  },
+  "a=3,b=3,v=0": {
+   "model": "backrooms:block/pipes/blockwall_0_33"
+  },
+  "a=0,b=0,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_00"
+  },
+  "a=0,b=1,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_01"
+  },
+  "a=0,b=2,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_02"
+  },
+  "a=0,b=3,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_03"
+  },
+  "a=1,b=0,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_10"
+  },
+  "a=1,b=1,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_11"
+  },
+  "a=1,b=2,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_12"
+  },
+  "a=1,b=3,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_13"
+  },
+  "a=2,b=0,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_20"
+  },
+  "a=2,b=1,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_21"
+  },
+  "a=2,b=2,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_22"
+  },
+  "a=2,b=3,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_23"
+  },
+  "a=3,b=0,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_30"
+  },
+  "a=3,b=1,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_31"
+  },
+  "a=3,b=2,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_32"
+  },
+  "a=3,b=3,v=1": {
+   "model": "backrooms:block/pipes/blockwall_1_33"
+  }
+ }
+}

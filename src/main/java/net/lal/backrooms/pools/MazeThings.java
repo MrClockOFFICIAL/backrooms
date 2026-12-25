@@ -59,8 +59,8 @@ public final class MazeThings {
         r = new Random(b.hash(m.maze.rx, m.maze.rz, 660));
         doorways();
         for (Run q : m.maze.runs) stretch(q);
-        for (Space s : m.maze.spaces) furnish(new Frame(s));
-        for (Space s : m.maze.spaces) strew(s);
+        for (Space s : m.maze.spaces) if (s.kind != Kind.STACK) furnish(new Frame(s));
+        for (Space s : m.maze.spaces) if (s.kind != Kind.STACK) strew(s);
         passages();
     }
 
@@ -121,6 +121,14 @@ public final class MazeThings {
         if (inside(x, z)) keep[(x - m.x0) * R + z - m.z0] = true;
     }
 
+    /** Whether a column is on the line between two places of the maze, where the way on may be only a block wide. */
+    private boolean threshold(int x, int z) {
+        int u = x - m.x0, v = z - m.z0;
+        if (!inside(x, z)) return false;
+        int o = m.maze.owner[u / 4][v / 4];
+        return u % 4 == 0 && (o < 0 || u == 0 || m.maze.owner[u / 4 - 1][v / 4] != o) || v % 4 == 0 && (o < 0 || v == 0 || m.maze.owner[u / 4][v / 4 - 1] != o);
+    }
+
     private void doorways() {
         for (int k = 0; k < R * R; k++) keep[k] = m.way[k];
         for (int a = 0; a < N; a++)
@@ -158,7 +166,7 @@ public final class MazeThings {
             if (force) continue;
             if (back && !full(p.relative(f.getOpposite()))) return false;
             if (wall) continue;
-            if (s.solid() && kept(p.getX(), p.getZ())) return false;
+            if (s.solid() && (kept(p.getX(), p.getZ()) || threshold(p.getX(), p.getZ()))) return false;
             if (q.y() != 0) continue;
             if (afloat ? wet(p) || !wet(p.below()) : g.equals("sunk") != wet(p) || !full(p.below())) return false;
         }
@@ -331,8 +339,9 @@ public final class MazeThings {
             }
             case OVERFLOW -> {
                 for (int u = 4; u <= L - 5; u++) {                                                 // over the weir, down the side of the trench
-                    q.put(u, 4, 0, Blocks.WATER.defaultBlockState().setValue(BlockStateProperties.LEVEL, 1));
-                    for (int y = -1; y > -3; y--) q.put(u, 4, y, Blocks.WATER.defaultBlockState().setValue(BlockStateProperties.LEVEL, 8));
+                    boolean still = b.stack != null;                                               // (falling water that cannot run, on the six floors)
+                    q.put(u, 4, 0, still ? FloorBlocks.fall(FloorBlocks.Fall.Part.FILM) : Blocks.WATER.defaultBlockState().setValue(BlockStateProperties.LEVEL, 1));
+                    for (int y = -1; y > -3; y--) q.put(u, 4, y, still ? FloorBlocks.fall(FloorBlocks.Fall.Part.COLUMN) : Blocks.WATER.defaultBlockState().setValue(BlockStateProperties.LEVEL, 8));
                     if (u % 8 == 4) q.put(u, 6, 1, PoolStyle.SKY.get(3).defaultBlockState().setValue(PoolStyle.FACE, nv));
                 }
                 for (int u = 6; u < L - 5; u += 7) place("grille", q.at(u, 0, -2), pv);

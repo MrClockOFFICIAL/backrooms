@@ -1,0 +1,49 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "v": "backrooms:block/of/view_0_low",
+  "w": "backrooms:block/of/white",
+  "particle": "backrooms:block/of/view_0_low"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "light_emission": 9,
+   "faces": {
+    "east": {
+     "texture": "#w",
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#w",
+     "cullface": "west"
+    },
+    "south": {
+     "texture": "#w",
+     "cullface": "south"
+    },
+    "up": {
+     "texture": "#w",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#w",
+     "cullface": "down"
+    },
+    "north": {
+     "texture": "#v",
+     "cullface": "north"
+    }
+   }
+  }
+ ]
+}

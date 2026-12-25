@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lh_fruit_bowl"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lh_fruit_bowl",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lh_fruit_bowl",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lh_fruit_bowl",
+   "y": 270
+  }
+ }
+}

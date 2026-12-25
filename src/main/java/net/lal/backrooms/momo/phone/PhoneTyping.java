@@ -85,6 +85,7 @@ final class PhoneTyping {
             Tease t = TEASES.get(id);
             ServerPlayer p = s.getPlayerList().getPlayer(id);
             if (p == null) { TEASES.remove(id); continue; }
+            if (PhoneRules.silent(p)) { if (t.shown) PhoneFx.send(p, "typing", 0); TEASES.remove(id); continue; }
             boolean open = chatOpen(p);
             if (t.shown && open) { hide(p, t, now); continue; }
             if (t.looked && !open) {                                                               // they gave up and shut the chat

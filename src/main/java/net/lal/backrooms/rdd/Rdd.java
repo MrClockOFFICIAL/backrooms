@@ -34,7 +34,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -81,7 +81,7 @@ public final class Rdd {
 
     static BlockBehaviour.Properties metal(int tier) {
         MapColor[] c = {MapColor.COLOR_ORANGE, MapColor.COLOR_GRAY, MapColor.SNOW};
-        return BlockBehaviour.Properties.of().mapColor(c[tier - 1]).sound(tier == 1 ? BlockSoundSets.COPPER : BlockSoundSets.METAL).strength(3.5f + tier, 6f)
+        return BlockBehaviour.Properties.of().mapColor(c[tier - 1]).sound(tier == 1 ? SoundType.COPPER : SoundType.METAL).strength(3.5f + tier, 6f)
                 .requiresCorrectToolForDrops();
     }
 
@@ -125,12 +125,12 @@ public final class Rdd {
         for (int i = 0; i < 3; i++) {
             final int t = i + 1;
             DEBUG[i] = BackroomsMod.register("rdd_debug_" + t, p -> new RddDebugBlock(p, t),
-                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).sound(BlockSoundSets.METAL).strength(2f, 6f));
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).sound(SoundType.METAL).strength(2f, 6f));
         }
     }
 
     public static final Block RIFT = BackroomsMod.register("rdd_rift", RddBlocks.Rift::new,
-            BackroomsMod.indestructible(MapColor.COLOR_YELLOW, BlockSoundSets.AMETHYST_BLOCK).noCollision().noOcclusion().lightLevel(s -> 11).replaceable());
+            BackroomsMod.indestructible(MapColor.COLOR_YELLOW, SoundType.AMETHYST).noCollision().noOcclusion().lightLevel(s -> 11).replaceable());
 
     // ---------------------------------------------------------------- materials
 

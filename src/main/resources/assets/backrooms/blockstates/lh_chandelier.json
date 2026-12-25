@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lh_chandelier"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lh_chandelier",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lh_chandelier",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lh_chandelier",
+   "y": 270
+  }
+ }
+}

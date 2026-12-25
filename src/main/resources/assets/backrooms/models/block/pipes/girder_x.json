@@ -1,0 +1,214 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "girder": "backrooms:block/pipes/girder",
+  "particle": "backrooms:block/pipes/girder"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    0
+   ],
+   "to": [
+    14,
+    3,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      12,
+      3
+     ],
+     "texture": "#girder"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      12,
+      16
+     ],
+     "texture": "#girder"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      3
+     ],
+     "texture": "#girder"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      3
+     ],
+     "texture": "#girder"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      12,
+      16
+     ],
+     "texture": "#girder"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      12,
+      3
+     ],
+     "texture": "#girder"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    3,
+    0
+   ],
+   "to": [
+    9.5,
+    13,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      3.0,
+      10
+     ],
+     "texture": "#girder"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      3.0,
+      16
+     ],
+     "texture": "#girder"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      10
+     ],
+     "texture": "#girder"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      10
+     ],
+     "texture": "#girder"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      3.0,
+      16
+     ],
+     "texture": "#girder"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      3.0,
+      10
+     ],
+     "texture": "#girder"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    13,
+    0
+   ],
+   "to": [
+    14,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      12,
+      3
+     ],
+     "texture": "#girder"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      12,
+      16
+     ],
+     "texture": "#girder"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      3
+     ],
+     "texture": "#girder"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      3
+     ],
+     "texture": "#girder"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      12,
+      16
+     ],
+     "texture": "#girder"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      12,
+      3
+     ],
+     "texture": "#girder"
+    }
+   }
+  }
+ ]
+}

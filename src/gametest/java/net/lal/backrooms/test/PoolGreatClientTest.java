@@ -36,6 +36,7 @@ public class PoolGreatClientTest implements FabricClientGameTest {
         net.lal.backrooms.client.MomoJumpscare.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
+        net.lal.backrooms.pools.PoolConfig.get().layout = "v3";                         // this test is about the one floor of maze
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();

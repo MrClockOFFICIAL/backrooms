@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/of_fax"
+  },
+  "facing=east": {
+   "model": "backrooms:block/of_fax",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/of_fax",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/of_fax",
+   "y": 270
+  }
+ }
+}

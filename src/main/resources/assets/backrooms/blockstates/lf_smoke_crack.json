@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lf_smoke_crack"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lf_smoke_crack",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lf_smoke_crack",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lf_smoke_crack",
+   "y": 270
+  }
+ }
+}

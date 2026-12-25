@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/es/rug",
+  "particle": "backrooms:block/es/rug"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.06,
+    0
+   ],
+   "to": [
+    16,
+    0.5,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      5.3333,
+      0.0,
+      10.6667,
+      5.3333
+     ]
+    }
+   }
+  }
+ ]
+}

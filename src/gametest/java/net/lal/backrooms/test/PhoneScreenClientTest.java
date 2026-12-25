@@ -77,10 +77,13 @@ public class PhoneScreenClientTest implements FabricClientGameTest {
             });
             ctx.waitTicks(100);
             ctx.runOnClient(mc -> { try { call(Class.forName("com.nathan.mobilenetworks.client.GramClient"), "probe"); } catch (ClassNotFoundException e) { throw new RuntimeException(e); } });
-            ctx.waitTicks(40);                                                                     // (what the Gram and Maps apps do when they open: now the phone knows its signal)
-            boolean known = ctx.computeOnClient(mc -> { try { return field(Class.forName("com.nathan.mobilenetworks.client.GramClient"), "signalKnown").getBoolean(null); } catch (Exception e) { throw new RuntimeException(e); } });
+            boolean known = false, online = false;                                                          // (what the Gram and Maps apps do when they open: now the phone knows its signal; what it heard is only good for 3.5 seconds)
+            for (int t = 0; t < 60 && !online; t++) {
+                ctx.waitTicks(2);
+                known |= ctx.computeOnClient(mc -> { try { return field(Class.forName("com.nathan.mobilenetworks.client.GramClient"), "signalKnown").getBoolean(null); } catch (Exception e) { throw new RuntimeException(e); } });
+                online = ctx.computeOnClient(mc -> { try { return (Boolean) call(Class.forName("com.nathan.mobilenetworks.client.GramClient"), "online"); } catch (ClassNotFoundException e) { throw new RuntimeException(e); } });
+            }
             check(known, "the phone never heard about its signal: the test proves nothing");
-            boolean online = ctx.computeOnClient(mc -> { try { return (Boolean) call(Class.forName("com.nathan.mobilenetworks.client.GramClient"), "online"); } catch (ClassNotFoundException e) { throw new RuntimeException(e); } });
             System.out.println("[phoneui] the phone has signal in Level 0: " + online);
             check(online, "the phone has no signal in Level 0: Messages would hide the box to answer her in");   // (5.25.0 always has some)
             String name = server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().getGameProfile().name());
@@ -112,6 +115,7 @@ public class PhoneScreenClientTest implements FabricClientGameTest {
             System.out.println("[phoneui] messages in her chat: " + n);
             check(n >= 1, "her chat opens empty");
             check(ctx.computeOnClient(mc -> (Boolean) call(mc.gui.screen(), "canReply")), "no box to answer her in");
+            net.lal.backrooms.momo.config.MomoConfig.get().phone.replyDelayScale = .05;                    // (a patient or detached Momo takes two to ten minutes over it)
             ctx.runOnClient(mc -> {
                 Screen s = mc.gui.screen();
                 try { field(s.getClass(), "draft").set(s, "who are you"); } catch (Exception e) { throw new RuntimeException(e); }
@@ -123,11 +127,12 @@ public class PhoneScreenClientTest implements FabricClientGameTest {
             String err = ctx.computeOnClient(mc -> String.valueOf(get(mc.gui.screen(), "error")));
             System.out.println("[phoneui] after answering: " + after + " messages, error '" + err + "'");
             check(after > n, "the answer was not sent: '" + err + "'");
-            for (int t = 0; t < 60 && ctx.computeOnClient(mc -> ((List<?>) get(mc.gui.screen(), "messages")).size()) <= after; t++) ctx.waitTicks(40);
+            int mine = n + 1; // our answer is one message; hers may already be there, she can be quick
+            for (int t = 0; t < 60 && ctx.computeOnClient(mc -> ((List<?>) get(mc.gui.screen(), "messages")).size()) <= mine; t++) ctx.waitTicks(40);
             int last = ctx.computeOnClient(mc -> ((List<?>) get(mc.gui.screen(), "messages")).size());
             shot(ctx, "phone_6_her_answer");
-            System.out.println("[phoneui] at the end " + last + " messages; she wrote back: " + (last > after));
-            check(last > after, "she did not write back on the phone");
+            System.out.println("[phoneui] at the end " + last + " messages; she wrote back: " + (last > mine));
+            check(last > mine, "she did not write back on the phone");
         }
     }
 }

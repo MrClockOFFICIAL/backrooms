@@ -100,10 +100,12 @@ public final class StudioSong {
 
     /** By how far off the nearest loudspeaker is, and never so quiet that you'd miss it. */
     private static double loud(ServerLevel L, ServerPlayer p) {
+        StudioRender.Room in = StudioRegions.room(L, p.blockPosition());
+        if (in != null && in.s.kind == StudioMaze.Kind.MASTER) return 0;                               // (the one silent room there is)
         double best = 60;
         int rx = Math.floorDiv(p.getBlockX(), StudioRender.S), rz = Math.floorDiv(p.getBlockZ(), StudioRender.S);
         if (StudioRegions.old(L, p.blockPosition())) return 0.7;                               // (ground from before the redesign: there is always one near)
-        StudioRender R = StudioRegions.region(L, rx, rz);
+        StudioRender R = StudioRegions.region(L, StudioLevels.of(p.getY()), rx, rz);
         for (StudioRender.Room q : R.rooms) for (int[] s : q.speakers) best = Math.min(best, Math.hypot(rx * StudioRender.S + s[0] + 0.5 - p.getX(), rz * StudioRender.S + s[1] + 0.5 - p.getZ()));
         return Math.clamp(1 - best / 45, 0.35, 1);
     }
@@ -113,7 +115,7 @@ public final class StudioSong {
         for (int t = 0; t < 14; t++) {
             double a = r.nextDouble() * Math.PI * 2, d = 16 + r.nextDouble() * 34;
             int x = (int) Math.floor(p.getX() + Math.cos(a) * d), z = (int) Math.floor(p.getZ() + Math.sin(a) * d);
-            BlockPos b = new BlockPos(x, StudioBuilder.FY + 1, z);
+            BlockPos b = new BlockPos(x, StudioLevels.floor(StudioLevels.of(p.getY())) + 1, z);
             if (!L.isLoaded(b)) continue;
             StudioRender.Room q = StudioRegions.room(L, b);
             if (q != null && (q.s.kind == StudioMaze.Kind.COPY || q.s.kind == StudioMaze.Kind.CLOSET)) continue;

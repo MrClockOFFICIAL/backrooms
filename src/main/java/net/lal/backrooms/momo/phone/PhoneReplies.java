@@ -44,6 +44,7 @@ final class PhoneReplies {
             return switch (Strata.at(p.getY())) {
                 case Strata.STUDIO -> Set.of(ReplyLogic.Place.STUDIO, ReplyLogic.Place.DOWN);
                 case Strata.BASEMENT, Strata.WATER -> Set.of(ReplyLogic.Place.BASEMENT, ReplyLogic.Place.DOWN);
+                case Strata.OFFICES -> Set.of(ReplyLogic.Place.UP);
                 default -> Set.of(ReplyLogic.Place.LEVEL0);
             };
         }
@@ -183,6 +184,7 @@ final class PhoneReplies {
             if (pd.due > now) { QUEUE.add(pd); continue; }
             ServerPlayer p = s.getPlayerList().getPlayer(pd.player);
             if (p == null) continue;
+            if (PhoneRules.silent(p)) { QUEUE.add(pd); continue; }                                 // (it comes when they leave)
             if (!PhoneRules.canText(s, p)) continue;
             if (PhoneSeasons.quiet(p, PhoneState.get(s).of(pd.player), now)) continue;
             MomoPhone.send(p, pd.text);

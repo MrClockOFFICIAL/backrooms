@@ -79,23 +79,33 @@ public final class Studio {
         StudioLights.clear();
         StudioVisitors.clear();
         StudioSong.clear();
+        StudioNoise.clear();
+        StudioDock.clear();
         MOVED.clear();
     }
 
     public static void ensure(ServerLevel L, int i, int j) {
+        ensure(L, StudioLevels.MIDDLE, i, j);
+    }
+
+    public static void ensure(ServerLevel L, int level, int i, int j) {
         Data d = Data.get(L);
-        if (d.has(i, j)) return;
-        if (oldStyle) builder(L).build(i, j);
+        if (d.has(level, i, j)) return;
+        if (oldStyle && level == StudioLevels.MIDDLE) builder(L).build(i, j);
         else {
-            StudioRegions.build(L, i, j);
-            d.addKey("n|" + i + "|" + j);
+            StudioRegions.build(L, level, i, j);
+            if (level == StudioLevels.MIDDLE) d.addKey("n|" + i + "|" + j);
         }
-        d.add(i, j);
+        d.add(level, i, j);
     }
 
     public static void ensureAround(ServerLevel L, int x, int z, int r) {
+        ensureAround(L, StudioLevels.MIDDLE, x, z, r);
+    }
+
+    public static void ensureAround(ServerLevel L, int level, int x, int z, int r) {
         int ci = Math.floorDiv(x, StudioBuilder.CELL), cj = Math.floorDiv(z, StudioBuilder.CELL);
-        for (int i = ci - r; i <= ci + r; i++) for (int j = cj - r; j <= cj + r; j++) ensure(L, i, j);
+        for (int i = ci - r; i <= ci + r; i++) for (int j = cj - r; j <= cj + r; j++) ensure(L, level, i, j);
     }
 
     private static boolean cooled(ServerPlayer p) {
@@ -202,19 +212,29 @@ public final class Studio {
         StudioLights.tick(L);
         StudioSong.tick(L);
         StudioVisitors.tick(L);
+        StudioNoise.tick(L);
+        StudioDock.tick(L);
         if (paused) return;
         int built = 0;
         for (ServerPlayer p : L.players()) {
             if (!in(L, p.getY()) || Math.abs(p.getX()) > 100_000) continue;     // not down here, or in the Suburb or the Street rather than the cells
             int ci = Math.floorDiv(p.getBlockX(), StudioBuilder.CELL), cj = Math.floorDiv(p.getBlockZ(), StudioBuilder.CELL);
-            Data d = Data.get(L);
-            for (int i = ci - BUILD_RADIUS; i <= ci + BUILD_RADIUS && built < 3; i++)
-                for (int j = cj - BUILD_RADIUS; j <= cj + BUILD_RADIUS && built < 3; j++)
-                    if (!d.has(i, j) && (i == ci && j == cj || net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.cell(i, j, StudioBuilder.CELL)))) {
-                        ensure(L, i, j);
-                        built++;
-                    }
+            int level = StudioLevels.of(p.getY());
+            built = around(L, level, ci, cj, BUILD_RADIUS, built);
+            // half way up a stairwell or a ladder, the level it comes out on is built before you are there (going down, you are in the lower one's heights as soon as you leave)
+            if (level < StudioLevels.TOP && p.getY() > StudioLevels.floor(level) + 11 && StudioRegions.room(L, p.blockPosition()) == null) built = around(L, level + 1, ci, cj, 1, built);
         }
+    }
+
+    private static int around(ServerLevel L, int level, int ci, int cj, int r, int built) {
+        Data d = Data.get(L);
+        for (int i = ci - r; i <= ci + r && built < 3; i++)
+            for (int j = cj - r; j <= cj + r && built < 3; j++)
+                if (!d.has(level, i, j) && (i == ci && j == cj || net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.cell(i, j, StudioBuilder.CELL)))) {
+                    ensure(L, level, i, j);
+                    built++;
+                }
+        return built;
     }
 
     // ------------------------------------------------------------------ what's built
@@ -247,6 +267,15 @@ public final class Studio {
             return set().contains("c|" + i + "|" + j);
         }
 
+        /** The same for one of the levels (the middle one's cells are written down as they were when it was the only one). */
+        public boolean has(int level, int i, int j) {
+            return set().contains(cell(level, i, j));
+        }
+
+        private static String cell(int level, int i, int j) {
+            return "c|" + i + "|" + j + (level == StudioLevels.MIDDLE ? "" : "|" + level);
+        }
+
         /** Whether a cell stands from before the redesign. */
         public boolean old(int i, int j) {
             return has(i, j) && !set().contains("n|" + i + "|" + j);
@@ -267,8 +296,8 @@ public final class Studio {
             addKey(name + "=" + value);
         }
 
-        void add(int i, int j) {
-            addKey("c|" + i + "|" + j);
+        void add(int level, int i, int j) {
+            addKey(cell(level, i, j));
         }
 
         public boolean hasKey(String k) {

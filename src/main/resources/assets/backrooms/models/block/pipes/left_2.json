@@ -1,0 +1,350 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "glove": "backrooms:block/pipes/glove",
+  "particle": "backrooms:block/pipes/glove"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    4
+   ],
+   "to": [
+    7,
+    1.3,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      4,
+      1.3
+     ],
+     "texture": "#glove"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      4,
+      5
+     ],
+     "texture": "#glove"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      5,
+      1.3
+     ],
+     "texture": "#glove"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      5,
+      1.3
+     ],
+     "texture": "#glove"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      4,
+      5
+     ],
+     "texture": "#glove"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4,
+      1.3
+     ],
+     "texture": "#glove"
+    }
+   }
+  },
+  {
+   "from": [
+    3.1,
+    0.2,
+    9
+   ],
+   "to": [
+    6.9,
+    1,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      3.8,
+      0.8
+     ],
+     "texture": "#glove"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      3.8,
+      3
+     ],
+     "texture": "#glove"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      3,
+      0.8
+     ],
+     "texture": "#glove"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      3,
+      0.8
+     ],
+     "texture": "#glove"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      3.8,
+      3
+     ],
+     "texture": "#glove"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      3.8,
+      0.8
+     ],
+     "texture": "#glove"
+    }
+   }
+  },
+  {
+   "from": [
+    8.4,
+    0,
+    6
+   ],
+   "to": [
+    12.4,
+    1.2,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      4.0,
+      1.2
+     ],
+     "texture": "#glove"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      4.0,
+      5
+     ],
+     "texture": "#glove"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      5,
+      1.2
+     ],
+     "texture": "#glove"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      5,
+      1.2
+     ],
+     "texture": "#glove"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      4.0,
+      5
+     ],
+     "texture": "#glove"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4.0,
+      1.2
+     ],
+     "texture": "#glove"
+    }
+   }
+  },
+  {
+   "from": [
+    8.6,
+    0.2,
+    2.8
+   ],
+   "to": [
+    12.2,
+    1,
+    6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      3.6,
+      0.8
+     ],
+     "texture": "#glove"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      3.6,
+      3.2
+     ],
+     "texture": "#glove"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      3.2,
+      0.8
+     ],
+     "texture": "#glove"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      3.2,
+      0.8
+     ],
+     "texture": "#glove"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      3.6,
+      3.2
+     ],
+     "texture": "#glove"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      3.6,
+      0.8
+     ],
+     "texture": "#glove"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    0.2,
+    7
+   ],
+   "to": [
+    8,
+    1,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1,
+      0.8
+     ],
+     "texture": "#glove"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      1,
+      1.6
+     ],
+     "texture": "#glove"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      0.8
+     ],
+     "texture": "#glove"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      0.8
+     ],
+     "texture": "#glove"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1,
+      1.6
+     ],
+     "texture": "#glove"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1,
+      0.8
+     ],
+     "texture": "#glove"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "backrooms:block/lf/ceiling",
+  "g": "backrooms:block/lf/glass_1_off",
+  "r": "backrooms:block/lf/white",
+  "particle": "backrooms:block/lf/ceiling"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#c",
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#c",
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#c",
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#c",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#c",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    -1,
+    3
+   ],
+   "to": [
+    13,
+    0,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#r",
+     "uv": [
+      3,
+      0,
+      13,
+      1
+     ]
+    },
+    "south": {
+     "texture": "#r",
+     "uv": [
+      3,
+      0,
+      13,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#r",
+     "uv": [
+      3,
+      0,
+      13,
+      1
+     ]
+    },
+    "west": {
+     "texture": "#r",
+     "uv": [
+      3,
+      0,
+      13,
+      1
+     ]
+    },
+    "down": {
+     "texture": "#r",
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    -4,
+    4
+   ],
+   "to": [
+    12,
+    -1,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#g",
+     "uv": [
+      4,
+      0,
+      12,
+      3
+     ]
+    },
+    "south": {
+     "texture": "#g",
+     "uv": [
+      4,
+      0,
+      12,
+      3
+     ]
+    },
+    "east": {
+     "texture": "#g",
+     "uv": [
+      4,
+      0,
+      12,
+      3
+     ]
+    },
+    "west": {
+     "texture": "#g",
+     "uv": [
+      4,
+      0,
+      12,
+      3
+     ]
+    },
+    "down": {
+     "texture": "#g",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    }
+   }
+  }
+ ]
+}

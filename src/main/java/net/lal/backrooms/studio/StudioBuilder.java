@@ -144,7 +144,7 @@ public final class StudioBuilder {
             }
         cells++;
         rooms++;
-        StudioLinks.afterCell(level, i, j);
+        StudioLinks.afterCell(level, StudioLevels.MIDDLE, i, j);
     }
 
 
@@ -593,8 +593,8 @@ public final class StudioBuilder {
         for (int cx = (ox - 16) >> 4; cx <= (ox + 120) >> 4; cx++)
             for (int cz = (oz - 48) >> 4; cz <= (oz + 48) >> 4; cz++) {
                 net.minecraft.world.level.chunk.LevelChunk ch = level.getChunk(cx, cz);
-                if (ch.getBiome(0, 0, 0).is(biome.get())) continue;                  // already red
-                ch.fillBiomes((x, y, z) -> biome.get());
+                if (ch.getNoiseBiome(0, 0, 0).is(biome.get())) continue;                  // already red
+                ch.fillBiomesFromNoise((x, y, z) -> biome.get());
                 ch.markUnsaved();
                 done.add(ch);
             }

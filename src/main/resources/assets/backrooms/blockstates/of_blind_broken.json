@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/of_blind_broken"
+  },
+  "facing=east": {
+   "model": "backrooms:block/of_blind_broken",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/of_blind_broken",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/of_blind_broken",
+   "y": 270
+  }
+ }
+}

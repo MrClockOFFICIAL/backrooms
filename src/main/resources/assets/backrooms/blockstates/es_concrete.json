@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/es_concrete"
+   },
+   {
+    "model": "backrooms:block/es_concrete_1"
+   }
+  ]
+ }
+}

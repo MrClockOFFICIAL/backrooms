@@ -1,0 +1,276 @@
+{
+ "variants": {
+  "layers=1": [
+   {
+    "model": "backrooms:block/pipes/heap_1_0",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_1_0",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_1_0",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_1_0",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/pipes/heap_1_1",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_1_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_1_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_1_1",
+    "y": 270
+   }
+  ],
+  "layers=2": [
+   {
+    "model": "backrooms:block/pipes/heap_2_0",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_2_0",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_2_0",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_2_0",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/pipes/heap_2_1",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_2_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_2_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_2_1",
+    "y": 270
+   }
+  ],
+  "layers=3": [
+   {
+    "model": "backrooms:block/pipes/heap_3_0",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_3_0",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_3_0",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_3_0",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/pipes/heap_3_1",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_3_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_3_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_3_1",
+    "y": 270
+   }
+  ],
+  "layers=4": [
+   {
+    "model": "backrooms:block/pipes/heap_4_0",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_4_0",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_4_0",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_4_0",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/pipes/heap_4_1",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_4_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_4_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_4_1",
+    "y": 270
+   }
+  ],
+  "layers=5": [
+   {
+    "model": "backrooms:block/pipes/heap_5_0",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_5_0",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_5_0",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_5_0",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/pipes/heap_5_1",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_5_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_5_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_5_1",
+    "y": 270
+   }
+  ],
+  "layers=6": [
+   {
+    "model": "backrooms:block/pipes/heap_6_0",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_6_0",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_6_0",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_6_0",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/pipes/heap_6_1",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_6_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_6_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_6_1",
+    "y": 270
+   }
+  ],
+  "layers=7": [
+   {
+    "model": "backrooms:block/pipes/heap_7_0",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_7_0",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_7_0",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_7_0",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/pipes/heap_7_1",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_7_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_7_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_7_1",
+    "y": 270
+   }
+  ],
+  "layers=8": [
+   {
+    "model": "backrooms:block/pipes/heap_8_0",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_8_0",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_8_0",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_8_0",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/pipes/heap_8_1",
+    "y": 0
+   },
+   {
+    "model": "backrooms:block/pipes/heap_8_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/pipes/heap_8_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/pipes/heap_8_1",
+    "y": 270
+   }
+  ]
+ }
+}

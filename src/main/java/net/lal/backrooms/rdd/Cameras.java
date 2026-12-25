@@ -41,7 +41,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -240,7 +240,7 @@ public final class Cameras {
         }
 
         @Override
-        public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+        public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
             return saveCustomOnly(registries);
         }
     }
@@ -370,7 +370,7 @@ public final class Cameras {
         return b;
     }
 
-    public static final Camera CAMERA = block("security_camera", Camera::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(BlockSoundSets.METAL)
+    public static final Camera CAMERA = block("security_camera", Camera::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL)
             .strength(2f, 6f).noOcclusion());
 
     public static final BlockEntityType<CameraEntity> CAMERA_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,

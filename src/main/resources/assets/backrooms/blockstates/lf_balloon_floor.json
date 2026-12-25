@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lf_balloon_floor"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lf_balloon_floor",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lf_balloon_floor",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lf_balloon_floor",
+   "y": 270
+  }
+ }
+}

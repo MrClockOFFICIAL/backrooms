@@ -561,8 +561,9 @@ public class StudioThingsClientTest implements FabricClientGameTest {
                 else { BlockPos m = a.w(a.q.x0 + a.q.w / 2, a.q.base + 1, a.q.z0 + a.q.d / 2); put(s, m.getX() + 0.5, m.getY(), m.getZ() + 0.5, f.position().add(0, 0.5, 0)); }
             });
             boolean tore = false;
-            for (int t = 0; t < 40; t++) {
+            for (int t = 0; t < (way == 0 ? 400 : 40) && !(tore && t >= 40); t++) {
                 ctx.waitTick();
+                if (way == 0 && t % 5 == 4) server.runOnServer(s -> { if (!f.isRemoved()) put(s, me(s).getX(), me(s).getY(), me(s).getZ(), f.position().add(0, 0.5, 0)); });     // (a speaker may be in the way until they have crept past it)
                 if (way == 0 && t == 6) { ctx.runOnClient(mc -> mc.options.fov().set(40)); shot(ctx, "things_figure_black_near"); ctx.runOnClient(mc -> mc.options.fov().set(75)); }
                 if (!tore && ctx.computeOnClient(mc -> StudioClient.torn())) { ctx.waitTick(); tore = drawn(ctx, true); if (way == 0) shot(ctx, "things_vhs_tear"); }
             }

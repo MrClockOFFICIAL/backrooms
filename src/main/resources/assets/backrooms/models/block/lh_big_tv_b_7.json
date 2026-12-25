@@ -1,0 +1,80 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lh/screen_blue",
+  "t1": "backrooms:block/lh/black",
+  "particle": "backrooms:block/lh/screen_blue"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    5.2
+   ],
+   "to": [
+    14,
+    16,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      1.8824,
+      3.7333,
+      9.4118
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      2.8,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      2.8,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      2.8
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      2.8
+     ]
+    }
+   },
+   "light_emission": 12,
+   "shade_direction_override": "up"
+  }
+ ]
+}
