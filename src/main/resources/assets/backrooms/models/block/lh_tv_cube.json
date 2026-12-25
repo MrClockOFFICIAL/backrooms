@@ -1,0 +1,148 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lh/screen_snow",
+  "t1": "backrooms:block/lh/black",
+  "particle": "backrooms:block/lh/screen_snow"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      16,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      16,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    1.4,
+    1.8
+   ],
+   "to": [
+    15,
+    14.6,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      13.2
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.5,
+      13.2
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.5,
+      13.2
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      14,
+      0.5
+     ]
+    }
+   },
+   "light_emission": 13,
+   "shade_direction_override": "up"
+  }
+ ]
+}

@@ -12,7 +12,7 @@ import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -26,27 +26,27 @@ public final class WaterBlocks {
 
     public static final List<Block> ALL = new ArrayList<>();
 
-    private static Block solid(String name, MapColor color, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> sound) {
+    private static Block solid(String name, MapColor color, net.minecraft.world.level.block.SoundType sound) {
         Block b = register(name, Block::new, indestructible(color, sound));
         ALL.add(b);
         return b;
     }
 
-    public static final Block DAMP_LOW = solid("water_damp_low", MapColor.SAND, BlockSoundSets.WOOL);
-    public static final Block DAMP_HIGH = solid("water_damp_high", MapColor.SAND, BlockSoundSets.WOOL);
-    public static final Block PEELING = solid("water_peeling", MapColor.SAND, BlockSoundSets.WOOL);
-    public static final Block MOULD_DOTS = solid("water_mould_dots", MapColor.COLOR_GREEN, BlockSoundSets.WOOL);
-    public static final Block WAINSCOT = solid("water_wainscot", MapColor.WOOD, BlockSoundSets.WOOD);
-    public static final Block MOULD_PLASTER = solid("water_mould_plaster", MapColor.COLOR_LIGHT_GREEN, BlockSoundSets.STONE);
-    public static final Block CONCRETE_STAINED = solid("water_concrete_stained", MapColor.COLOR_YELLOW, BlockSoundSets.STONE);
-    public static final Block FLOOR_CONCRETE = solid("water_floor_concrete", MapColor.COLOR_YELLOW, BlockSoundSets.STONE);
-    public static final Block FLOOR_TERRACOTTA = solid("water_floor_terracotta", MapColor.TERRACOTTA_ORANGE, BlockSoundSets.STONE);
-    public static final Block FLOOR_MOSSY = solid("water_floor_mossy", MapColor.COLOR_GREEN, BlockSoundSets.MOSS);
+    public static final Block DAMP_LOW = solid("water_damp_low", MapColor.SAND, SoundType.WOOL);
+    public static final Block DAMP_HIGH = solid("water_damp_high", MapColor.SAND, SoundType.WOOL);
+    public static final Block PEELING = solid("water_peeling", MapColor.SAND, SoundType.WOOL);
+    public static final Block MOULD_DOTS = solid("water_mould_dots", MapColor.COLOR_GREEN, SoundType.WOOL);
+    public static final Block WAINSCOT = solid("water_wainscot", MapColor.WOOD, SoundType.WOOD);
+    public static final Block MOULD_PLASTER = solid("water_mould_plaster", MapColor.COLOR_LIGHT_GREEN, SoundType.STONE);
+    public static final Block CONCRETE_STAINED = solid("water_concrete_stained", MapColor.COLOR_YELLOW, SoundType.STONE);
+    public static final Block FLOOR_CONCRETE = solid("water_floor_concrete", MapColor.COLOR_YELLOW, SoundType.STONE);
+    public static final Block FLOOR_TERRACOTTA = solid("water_floor_terracotta", MapColor.TERRACOTTA_ORANGE, SoundType.STONE);
+    public static final Block FLOOR_MOSSY = solid("water_floor_mossy", MapColor.COLOR_GREEN, SoundType.MOSS);
     /**
      * A patch of rotten floor on the main level of Level 0, over a Water Damage room: it looks like dark, stained carpet, and
      * gives way a moment after something stands on it (dropping you into the room below).
      */
-    public static final Block FLOOR_ROTTEN = register("water_floor_rotten", RottenFloor::new, indestructible(MapColor.COLOR_BROWN, BlockSoundSets.MOSS));
+    public static final Block FLOOR_ROTTEN = register("water_floor_rotten", RottenFloor::new, indestructible(MapColor.COLOR_BROWN, SoundType.MOSS));
 
     public static class RottenFloor extends Block {
         public RottenFloor(BlockBehaviour.Properties props) {
@@ -72,10 +72,10 @@ public final class WaterBlocks {
         }
     }
 
-    public static final Block FLOOR_WET = solid("water_floor_wet", MapColor.COLOR_GRAY, BlockSoundSets.STONE);
-    public static final Block CEILING_STAINED = solid("water_ceiling_stained", MapColor.SAND, BlockSoundSets.STONE);
-    public static final Block CEILING_POPCORN = solid("water_ceiling_popcorn", MapColor.SAND, BlockSoundSets.STONE);
-    public static final Block CEILING_JOISTS = solid("water_ceiling_joists", MapColor.WOOD, BlockSoundSets.WOOD);
+    public static final Block FLOOR_WET = solid("water_floor_wet", MapColor.COLOR_GRAY, SoundType.STONE);
+    public static final Block CEILING_STAINED = solid("water_ceiling_stained", MapColor.SAND, SoundType.STONE);
+    public static final Block CEILING_POPCORN = solid("water_ceiling_popcorn", MapColor.SAND, SoundType.STONE);
+    public static final Block CEILING_JOISTS = solid("water_ceiling_joists", MapColor.WOOD, SoundType.WOOD);
 
     /** The ankle-deep film of standing water: no collision, slows you a little. It does not flow. */
     public static class Film extends Block {
@@ -110,11 +110,11 @@ public final class WaterBlocks {
         }
     }
 
-    public static final Block FILM = register("water_film", Film::new, indestructible(MapColor.WATER, BlockSoundSets.MUD).noOcclusion().noCollision());
+    public static final Block FILM = register("water_film", Film::new, indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().noCollision());
 
     /** The painted arrows (variant 0 bends right, 1 left, 2 and 3 are the same crossed out). */
     public static final Block ARROW = register("water_arrow", net.lal.backrooms.fisher_mill.WallDecalBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1, 3600000).sound(BlockSoundSets.STONE).noOcclusion().noCollision());
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1, 3600000).sound(SoundType.STONE).noOcclusion().noCollision());
 
     /** A loose sheet left on a floor down here: take it to read it (rdd/Lore place "water", tools/stories_water.py). Looks like the Clock Dimension's sheet. */
     public static final Block PAPER = register("water_paper", p -> new net.lal.backrooms.dreamworld.DreamPaper(p) {
@@ -122,7 +122,7 @@ public final class WaterBlocks {
         protected String place() {
             return net.lal.backrooms.rdd.Lore.WATER;
         }
-    }, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(BlockSoundSets.WOOL).noCollision().instabreak().noOcclusion()
+    }, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.WOOL).noCollision().instabreak().noOcclusion()
             .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
 
     static {

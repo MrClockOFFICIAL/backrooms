@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/light",
+  "t1": "backrooms:block/of/vent",
+  "particle": "backrooms:block/of/light"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    15.4,
+    1
+   ],
+   "to": [
+    15,
+    16,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      14,
+      0.6
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      14,
+      0.6
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      14,
+      0.6
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      14,
+      0.6
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      14,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -20,7 +20,7 @@ public final class BacteriaCommands {
                 .then(Commands.literal("off").executes(c -> debug(c.getSource(), false)));
         var nest = Commands.literal("nest").executes(c -> nest(c.getSource(), false))
                 .then(Commands.literal("clear").executes(c -> nest(c.getSource(), true)));
-        d.register(Commands.literal("bacteria").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+        d.register(Commands.literal("bacteria").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
                 .then(spawn).then(debug).then(nest));
     }
 

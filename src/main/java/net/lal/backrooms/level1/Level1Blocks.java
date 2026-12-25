@@ -28,7 +28,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -47,7 +47,7 @@ public final class Level1Blocks {
     private Level1Blocks() {}
 
     private static Block cube(String name, MapColor c) {
-        return register(name, Block::new, indestructible(c, BlockSoundSets.STONE));
+        return register(name, Block::new, indestructible(c, SoundType.STONE));
     }
 
     /** A full block with a direction along the ground (the painted parking lines). */
@@ -489,91 +489,91 @@ public final class Level1Blocks {
     public static final Block WALL_CRACKED = cube("l1_wall_cracked", MapColor.STONE);
     public static final Block WALL_CRACK2 = cube("l1_wall_crack2", MapColor.STONE);
     public static final Block CEILING = cube("l1_ceiling", MapColor.STONE);
-    public static final Block FLOOR_LINE = register("l1_floor_line", AxisCube::new, indestructible(MapColor.STONE, BlockSoundSets.STONE));
+    public static final Block FLOOR_LINE = register("l1_floor_line", AxisCube::new, indestructible(MapColor.STONE, SoundType.STONE));
     public static final Block CONCRETE_STAIRS = register("l1_concrete_stairs", p -> new BackroomsMod.IndestructibleStairBlock(CONCRETE.defaultBlockState(), p),
-            indestructible(MapColor.STONE, BlockSoundSets.STONE));
-    public static final Block CONCRETE_SLAB = register("l1_concrete_slab", SlabBlock::new, indestructible(MapColor.STONE, BlockSoundSets.STONE));
+            indestructible(MapColor.STONE, SoundType.STONE));
+    public static final Block CONCRETE_SLAB = register("l1_concrete_slab", SlabBlock::new, indestructible(MapColor.STONE, SoundType.STONE));
     public static final Block PILLAR = cube("l1_pillar", MapColor.STONE);
     public static final Block PILLAR_PAINTED = cube("l1_pillar_painted", MapColor.STONE);
     public static final List<Block> PILLAR_LETTERS = List.of(cube("l1_pillar_a", MapColor.STONE), cube("l1_pillar_b", MapColor.STONE),
             cube("l1_pillar_c", MapColor.STONE), cube("l1_pillar_d", MapColor.STONE));
-    public static final Block PUDDLE = register("l1_puddle", Puddle::new, indestructible(MapColor.WATER, BlockSoundSets.MUD).noOcclusion().replaceable());
-    public static final Block TUBE = register("l1_tube", Tube::new, indestructible(MapColor.SNOW, BlockSoundSets.GLASS).noOcclusion()
+    public static final Block PUDDLE = register("l1_puddle", Puddle::new, indestructible(MapColor.WATER, SoundType.MUD).noOcclusion().replaceable());
+    public static final Block TUBE = register("l1_tube", Tube::new, indestructible(MapColor.SNOW, SoundType.GLASS).noOcclusion()
             .lightLevel(s -> s.getValue(Tube.LIT) ? 15 : 0).emissiveRendering(s -> s.getValue(Tube.LIT)));
-    public static final Block DUCT = register("l1_duct", p -> new Overhead(p, 9, 3, 13), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block SPRINKLER_PIPE = register("l1_sprinkler_pipe", LeakyPipe::new, indestructible(MapColor.COLOR_RED, BlockSoundSets.METAL).noOcclusion());
-    public static final Block CABLE_TRAY = register("l1_cable_tray", p -> new Overhead(p, 13, 2, 14), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
+    public static final Block DUCT = register("l1_duct", p -> new Overhead(p, 9, 3, 13), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block SPRINKLER_PIPE = register("l1_sprinkler_pipe", LeakyPipe::new, indestructible(MapColor.COLOR_RED, SoundType.METAL).noOcclusion());
+    public static final Block CABLE_TRAY = register("l1_cable_tray", p -> new Overhead(p, 13, 2, 14), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     public static final Block EXIT_LEFT = sign("l1_exit_sign_left"), EXIT_RIGHT = sign("l1_exit_sign_right"),
             GLYPH_LEFT = sign("l1_glyph_sign_left"), GLYPH_RIGHT = sign("l1_glyph_sign_right");
-    public static final Block DOOR = register("l1_door", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.SNOW, BlockSoundSets.WOOD).noOcclusion());
-    public static final Block STAIR_DOOR = register("l1_stair_door", StairDoor::new, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block OUTLET = register("l1_outlet", Outlet::new, indestructible(MapColor.SNOW, BlockSoundSets.STONE).noOcclusion().noCollision());
-    public static final Block LOCKER = register("l1_locker", Locker::new, indestructible(MapColor.COLOR_GREEN, BlockSoundSets.METAL).noOcclusion());
+    public static final Block DOOR = register("l1_door", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.SNOW, SoundType.WOOD).noOcclusion());
+    public static final Block STAIR_DOOR = register("l1_stair_door", StairDoor::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block OUTLET = register("l1_outlet", Outlet::new, indestructible(MapColor.SNOW, SoundType.STONE).noOcclusion().noCollision());
+    public static final Block LOCKER = register("l1_locker", Locker::new, indestructible(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion());
     public static final Block GENERATOR = register("l1_generator", Generator::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).strength(1.5f).noOcclusion().lightLevel(s -> 7));
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).strength(1.5f).noOcclusion().lightLevel(s -> 7));
     public static final Block CAR_RED = car("red"), CAR_BLUE = car("blue"), CAR_WHITE = car("white"), CAR_BLACK = car("black");
     public static final List<Block> CARS = List.of(CAR_RED, CAR_BLUE, CAR_WHITE, CAR_BLACK);
 
     private static Block sign(String name) {
-        return register(name, p -> new DecorBlock.Ghost(p, 1, 3, 15, 15, 13, 16), indestructible(MapColor.COLOR_GREEN, BlockSoundSets.METAL).noOcclusion().lightLevel(s -> 6));
+        return register(name, p -> new DecorBlock.Ghost(p, 1, 3, 15, 15, 13, 16), indestructible(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion().lightLevel(s -> 6));
     }
 
     private static Block car(String colour) {
-        return register("l1_car_" + colour, Car::new, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
+        return register("l1_car_" + colour, Car::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     }
 
     // the Gild Sector
     public static final Block GILD_FLOOR = cube("l1_gild_floor", MapColor.SAND), GILD_FLOOR_PATCH = cube("l1_gild_floor_patch", MapColor.STONE);
-    public static final Block COLUMN = register("l1_column", Block::new, indestructible(MapColor.SAND, BlockSoundSets.STONE));
+    public static final Block COLUMN = register("l1_column", Block::new, indestructible(MapColor.SAND, SoundType.STONE));
     public static final List<Block> PARTITIONS = List.of(cube("l1_partition_white", MapColor.SNOW), cube("l1_partition_yellow", MapColor.COLOR_YELLOW),
             cube("l1_partition_mint", MapColor.COLOR_LIGHT_GREEN), cube("l1_partition_salmon", MapColor.COLOR_ORANGE), cube("l1_partition_sky", MapColor.COLOR_LIGHT_BLUE));
-    public static final Block BEAM = register("l1_beam", p -> new Overhead(p, 7, 3, 13), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block PANEL_LIGHT = register("l1_panel_light", p -> new Tube(p), indestructible(MapColor.SNOW, BlockSoundSets.GLASS).noOcclusion()
+    public static final Block BEAM = register("l1_beam", p -> new Overhead(p, 7, 3, 13), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block PANEL_LIGHT = register("l1_panel_light", p -> new Tube(p), indestructible(MapColor.SNOW, SoundType.GLASS).noOcclusion()
             .lightLevel(s -> s.getValue(Tube.LIT) ? 15 : 0).emissiveRendering(s -> s.getValue(Tube.LIT)));
     public static final List<Block> CRATES = List.of(crate("l1_crate"), crate("l1_crate_red"), crate("l1_crate_blue"), crate("l1_crate_yellow"), crate("l1_crate_green"));
 
     // the Ouroboros Sector
-    public static final Block INSULATION = register("l1_insulation", Block::new, indestructible(MapColor.WOOL, BlockSoundSets.WOOL));
+    public static final Block INSULATION = register("l1_insulation", Block::new, indestructible(MapColor.WOOL, SoundType.WOOL));
     public static final Block PATCHED_WALL = cube("l1_patched_wall", MapColor.SAND), PATCHED_WALL_2 = cube("l1_patched_wall_2", MapColor.SAND);
     public static final Block CINDER_BLOCK = cube("l1_cinder_block", MapColor.STONE);
     public static final Block CEILING_DARK = cube("l1_ceiling_dark", MapColor.COLOR_BLACK);
-    public static final Block INSULATED_DUCT = register("l1_insulated_duct", p -> new Overhead(p, 4, 1, 15), indestructible(MapColor.WOOL, BlockSoundSets.WOOL).noOcclusion());
-    public static final Block STRING_LIGHT = register("l1_string_light", p -> new Tube(p), indestructible(MapColor.SNOW, BlockSoundSets.GLASS).noOcclusion()
+    public static final Block INSULATED_DUCT = register("l1_insulated_duct", p -> new Overhead(p, 4, 1, 15), indestructible(MapColor.WOOL, SoundType.WOOL).noOcclusion());
+    public static final Block STRING_LIGHT = register("l1_string_light", p -> new Tube(p), indestructible(MapColor.SNOW, SoundType.GLASS).noOcclusion()
             .lightLevel(s -> s.getValue(Tube.LIT) ? 12 : 0).emissiveRendering(s -> s.getValue(Tube.LIT)));
-    public static final Block SCAFFOLD = register("l1_scaffold", Scaffold::new, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block DEBRIS = register("l1_debris", Debris::new, indestructible(MapColor.STONE, BlockSoundSets.GRAVEL).noOcclusion().replaceable());
-    public static final Block GRILLE = register("l1_grille", p -> new DecorBlock.Ghost(p, 0, 0, 10, 16, 15, 16), indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
+    public static final Block SCAFFOLD = register("l1_scaffold", Scaffold::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block DEBRIS = register("l1_debris", Debris::new, indestructible(MapColor.STONE, SoundType.GRAVEL).noOcclusion().replaceable());
+    public static final Block GRILLE = register("l1_grille", p -> new DecorBlock.Ghost(p, 0, 0, 10, 16, 15, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     public static final Block WORK_LIGHT = register("l1_work_light", p -> new DecorBlock(p, 4, 0, 4, 12, 16, 12),
-            indestructible(MapColor.COLOR_YELLOW, BlockSoundSets.METAL).noOcclusion().lightLevel(s -> 15));
-    public static final Block CUTTER = register("l1_cutter", p -> new Contraption(p, false), indestructible(MapColor.COLOR_YELLOW, BlockSoundSets.METAL).noOcclusion());
-    public static final Block WELDER = register("l1_welder", p -> new Contraption(p, true), indestructible(MapColor.COLOR_GREEN, BlockSoundSets.METAL).noOcclusion()
+            indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion().lightLevel(s -> 15));
+    public static final Block CUTTER = register("l1_cutter", p -> new Contraption(p, false), indestructible(MapColor.COLOR_YELLOW, SoundType.METAL).noOcclusion());
+    public static final Block WELDER = register("l1_welder", p -> new Contraption(p, true), indestructible(MapColor.COLOR_GREEN, SoundType.METAL).noOcclusion()
             .lightLevel(s -> s.getValue(Contraption.ON) ? 12 : 0));
 
     // the Fabled Sector
-    public static final Block FABLED_FLOOR = register("l1_fabled_floor", Block::new, indestructible(MapColor.WOOD, BlockSoundSets.WOOD));
-    public static final Block BEADBOARD = register("l1_beadboard", Block::new, indestructible(MapColor.WOOD, BlockSoundSets.WOOD));
+    public static final Block FABLED_FLOOR = register("l1_fabled_floor", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block BEADBOARD = register("l1_beadboard", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
     public static final Block OCHRE_WALL = cube("l1_ochre_wall", MapColor.COLOR_YELLOW);
-    public static final Block FABLED_WINDOW = register("l1_fabled_window", Block::new, indestructible(MapColor.SAND, BlockSoundSets.GLASS).noOcclusion());
-    public static final Block FABLED_POST = register("l1_fabled_post", Block::new, indestructible(MapColor.COLOR_RED, BlockSoundSets.WOOD));
-    public static final Block FABLED_CEILING = register("l1_fabled_ceiling", Block::new, indestructible(MapColor.WOOD, BlockSoundSets.WOOD));
-    public static final Block JOIST = register("l1_joist", p -> new Overhead(p, 9, 6, 10), indestructible(MapColor.WOOD, BlockSoundSets.WOOD).noOcclusion());
-    public static final Block CABLES = register("l1_cables", p -> new Overhead(p, 9, 2, 15), indestructible(MapColor.COLOR_RED, BlockSoundSets.WOOL).noOcclusion());
+    public static final Block FABLED_WINDOW = register("l1_fabled_window", Block::new, indestructible(MapColor.SAND, SoundType.GLASS).noOcclusion());
+    public static final Block FABLED_POST = register("l1_fabled_post", Block::new, indestructible(MapColor.COLOR_RED, SoundType.WOOD));
+    public static final Block FABLED_CEILING = register("l1_fabled_ceiling", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD));
+    public static final Block JOIST = register("l1_joist", p -> new Overhead(p, 9, 6, 10), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
+    public static final Block CABLES = register("l1_cables", p -> new Overhead(p, 9, 2, 15), indestructible(MapColor.COLOR_RED, SoundType.WOOL).noOcclusion());
     public static final List<Block> NEONS = List.of(neon("pink"), neon("cyan"), neon("violet"), neon("lime"));
-    public static final Block FABLED_DOOR = register("l1_fabled_door", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.WOOD, BlockSoundSets.WOOD).noOcclusion());
-    public static final Block CARDBOARD = register("l1_cardboard", p -> new DecorBlock(p, 2, 0, 3, 14, 10, 13), indestructible(MapColor.WOOD, BlockSoundSets.WOOL).noOcclusion());
+    public static final Block FABLED_DOOR = register("l1_fabled_door", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
+    public static final Block CARDBOARD = register("l1_cardboard", p -> new DecorBlock(p, 2, 0, 3, 14, 10, 13), indestructible(MapColor.WOOD, SoundType.WOOL).noOcclusion());
 
     private static Block neon(String colour) {
-        return register("l1_neon_" + colour, p -> new DecorBlock.Ghost(p, 0, 6, 14, 16, 10, 16), indestructible(MapColor.COLOR_PINK, BlockSoundSets.GLASS).noOcclusion()
+        return register("l1_neon_" + colour, p -> new DecorBlock.Ghost(p, 0, 6, 14, 16, 10, 16), indestructible(MapColor.COLOR_PINK, SoundType.GLASS).noOcclusion()
                 .lightLevel(st -> 12).emissiveRendering(st -> true));
     }
 
     // the Gothic Sector
     public static final Block GOTHIC_CONCRETE = cube("l1_gothic_concrete", MapColor.STONE);
-    public static final Block GOTHIC_COLUMN = register("l1_gothic_column", GothicColumn::new, indestructible(MapColor.STONE, BlockSoundSets.STONE).noOcclusion());
-    public static final Block GOTHIC_RIB = register("l1_gothic_rib", GothicRib::new, indestructible(MapColor.STONE, BlockSoundSets.STONE).noOcclusion());
+    public static final Block GOTHIC_COLUMN = register("l1_gothic_column", GothicColumn::new, indestructible(MapColor.STONE, SoundType.STONE).noOcclusion());
+    public static final Block GOTHIC_RIB = register("l1_gothic_rib", GothicRib::new, indestructible(MapColor.STONE, SoundType.STONE).noOcclusion());
 
     private static Block crate(String name) {
-        return register(name, Crate::new, indestructible(MapColor.WOOD, BlockSoundSets.WOOD).noOcclusion());
+        return register(name, Crate::new, indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
     }
 
     public static final List<Block> ALL = List.of(CONCRETE, WALL, WALL_CRACKED, WALL_CRACK2, CEILING, FLOOR_LINE, CONCRETE_STAIRS, CONCRETE_SLAB, PILLAR,

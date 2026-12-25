@@ -91,6 +91,7 @@ public final class L0Modules {
     }
 
     public static void fill(Ctx c, Zone z) {
+        if (z.photo) { ThePhoto.fill(c, z); return; }
         Random r = c.r;
         z.paper = c.L.v3 && z.kind != Kind.FURNISHED ? paperV3(c, z) : paper(r, z.kind);
         for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = z.paper;
@@ -1280,5 +1281,5 @@ public final class L0Modules {
     }
 
     /** Blocks the modules put in by index (K_BLOCK extras): a stop sign, a garage door, a picket fence, the lab terminal. */
-    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5, B_LEAN = 6, B_LADDER = 7;
+    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5, B_LEAN = 6, B_LADDER = 7, B_RAIL = 8, B_RAIL_CORNER = 9, B_OUTLET = 10, B_OLIVE = 11, B_THIN = 12;
 }

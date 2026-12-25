@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/of_carpet_orange"
+   },
+   {
+    "model": "backrooms:block/of_carpet_orange_2"
+   }
+  ]
+ }
+}

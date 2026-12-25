@@ -61,7 +61,7 @@ if __name__ == "__main__":
             json.dump(model(name), open(R + f"models/block/{name}.json", "w"), indent=2)
     for blk in ("level0_light", "level0_flickering_light"):
         v = {}
-        for style in range(4):
+        for style in range(6):
             for lit in ("true", "false"):
                 for off in ("false", "true"):
                     m = "level0_light" if style == 0 else f"level0_light_s{style}"

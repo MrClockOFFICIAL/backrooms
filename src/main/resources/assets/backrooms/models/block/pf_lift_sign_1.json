@@ -1,0 +1,68 @@
+{
+ "textures": {
+  "f": "backrooms:block/pf/lift_sign_1",
+  "s": "backrooms:block/pf/steel",
+  "particle": "backrooms:block/pf/steel"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    4,
+    15
+   ],
+   "to": [
+    13,
+    12,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "down": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "north": {
+     "texture": "#f",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "wear=0": [
+   {
+    "model": "backrooms:block/lf_black_mat"
+   },
+   {
+    "model": "backrooms:block/lf_black_mat_1"
+   }
+  ],
+  "wear=1": [
+   {
+    "model": "backrooms:block/lf_black_mat_w1"
+   },
+   {
+    "model": "backrooms:block/lf_black_mat_1_w1"
+   }
+  ],
+  "wear=2": [
+   {
+    "model": "backrooms:block/lf_black_mat_w2"
+   },
+   {
+    "model": "backrooms:block/lf_black_mat_1_w2"
+   }
+  ]
+ }
+}

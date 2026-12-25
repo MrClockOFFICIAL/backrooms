@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/of_carpet_roll"
+  },
+  "facing=east": {
+   "model": "backrooms:block/of_carpet_roll",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/of_carpet_roll",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/of_carpet_roll",
+   "y": 270
+  }
+ }
+}

@@ -2,7 +2,7 @@
 """Measures what the toolkit and the shipped Basement sounds actually do (it cannot say how they sound):
   1. each room's measured RT60 (Schroeder, from the impulse response) against its Sabine target, band-limited to 500 Hz - 2 kHz;
   2. air absorption: a 10 kHz tone loses more with distance than a 500 Hz one, and a wall keeps the lows over the highs;
-  3. every .ogg in sounds/basement: decodes, mono, not clipped, not silent, ends faded to silence, the loop's seam is smooth.
+  3. every .ogg in sounds/basement and of Liminal Home and Level Fun (sounds/home, sounds/fun, ambience/home_* and ambience/fun_*): decodes, mono, not clipped, not silent, ends faded to silence, the loop's seam is smooth.
 Also draws docs/audio/realism/*.png spectrograms. Exit code 1 on any failure.
 
     python3 tools/acoustics/check_realism.py   (from the repository root)
@@ -64,6 +64,9 @@ for name, r in [("concrete room 7x5x2.6", ac.Room(7, 5, 2.6, "concrete")), ("Vau
     check(abs(got - target) / target < 0.35, f"{name}: RT60 target {target:.2f} s, measured {got:.2f} s (within 35%)")
 check(ac.Room(7, 5, 2.6, "concrete").rt60()[3] > 1.5 * ac.Room(8, 6, 2.7, "plaster", floor="carpet").rt60()[3], "cluttered concrete rings at least 1.5x longer than a carpeted room")
 
+great, small = ac.Room(15, 15, 8, "plaster", floor="wood", ceiling="plaster"), ac.Room(6, 6, 2.6, "plaster", floor="carpet", ceiling="plaster")
+check(great.rt60()[3] > 1.5 * small.rt60()[3], f"a great room ({great.rt60()[3]:.2f} s) rings at least 1.5x longer than a carpeted room of the house ({small.rt60()[3]:.2f} s)")
+
 print("-- distance and walls")
 rng = np.random.default_rng(1)
 n = rng.standard_normal(ac.SR)
@@ -80,7 +83,22 @@ check(psd(w, 100, 200) > 30 * psd(w, 3000, 6000), "through a wall the lows beat 
 print("-- shipped files")
 files = sorted(glob.glob(SND + "/*.ogg"))
 check(len(files) >= 11, f"{len(files)} basement sounds present")
-for p in files:
+HOME = sorted(glob.glob(SND.replace("basement", "home") + "/*.ogg"))
+LOOPS = sorted(glob.glob(SND.replace("basement", "ambience") + "/home_*.ogg"))
+check(len(HOME) >= 90 and len(LOOPS) == 7, f"{len(HOME)} Liminal Home sounds and {len(LOOPS)} loops present")
+FUN, FUN_LOOPS = (sorted(glob.glob(SND.replace("basement", d))) for d in ("fun/*.ogg", "ambience/fun_*.ogg"))
+SHOP, SHOP_LOOPS = (sorted(glob.glob(SND.replace("basement", d))) for d in ("shop/*.ogg", "ambience/shop_*.ogg"))
+STAIR, STAIR_LOOPS = (sorted(glob.glob(SND.replace("basement", d))) for d in ("stair/*.ogg", "ambience/stair_*.ogg"))
+PIPES, PIPE_LOOPS = (sorted(glob.glob(SND.replace("basement", d))) for d in ("pipes/*.ogg", "ambience/pipes_*.ogg"))
+check(len(PIPES) >= 115 and len(PIPE_LOOPS) == 8, f"{len(PIPES)} sounds of Pipe Dreams and {len(PIPE_LOOPS)} loops present")
+check(len(STAIR) >= 150 and len(STAIR_LOOPS) == 9, f"{len(STAIR)} sounds of the endless staircase and {len(STAIR_LOOPS)} loops present")
+FUN += SHOP + STAIR + PIPES
+FUN_LOOPS += SHOP_LOOPS + STAIR_LOOPS + PIPE_LOOPS
+FUN, FUN_LOOPS = [f.replace("//", "/") for f in FUN], [f.replace("//", "/") for f in FUN_LOOPS]
+check(len(FUN) >= 170 and len(FUN_LOOPS) == 27, f"{len(FUN)} Level Fun, shop and staircase sounds and {len(FUN_LOOPS)} loops present")
+HOME += FUN
+LOOPS += FUN_LOOPS
+for p in files + HOME:
     nme = os.path.basename(p)
     x = decode(p)
     peak = float(np.max(np.abs(x)))
@@ -89,6 +107,12 @@ for p in files:
     if "loop" in nme:
         seam = abs(x[0] - x[-1])
         check(seam < 0.05, f"{nme}: loop seam step {seam:.3f}")
-    spectrogram(x, 22050, os.path.join(OUT, nme.replace(".ogg", ".png")), 6)
+    if p in files:
+        spectrogram(x, 22050, os.path.join(OUT, nme.replace(".ogg", ".png")), 6)
+for p in LOOPS:
+    nme, x = os.path.basename(p), decode(p)
+    peak, seam, step = float(np.max(np.abs(x))), abs(x[0] - x[-1]), float(np.max(np.abs(np.diff(x))))
+    check(len(x) > 22050 * 5 and 0.02 < peak <= 1.0, f"{nme}: {len(x) / 22050:.2f} s, peak {peak:.2f}")
+    check(seam <= max(step, 0.01), f"{nme}: loop seam step {seam:.3f}, no bigger than the steps inside it ({step:.3f})")
 print("spectrograms in", OUT)
 sys.exit(1 if fails else 0)

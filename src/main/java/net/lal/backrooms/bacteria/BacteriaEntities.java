@@ -28,7 +28,7 @@ public final class BacteriaEntities {
     public static final Item BACTERIA_SPAWN_EGG;
     static {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "bacteria_spawn_egg"));
-        BACTERIA_SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawns(BACTERIA)));
+        BACTERIA_SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(BACTERIA)));
     }
 
     public static void init() {

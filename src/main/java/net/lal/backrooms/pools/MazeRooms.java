@@ -283,6 +283,7 @@ final class MazeRooms {
         }
         boolean mid = ix == w / 2 && iz == d / 2;
         switch (s.kind) {
+            case STACK -> deck(r, D + 4);                                                    // (what is really there: Stack)
             case WELL, LADDER, FALL, BASIN, EXIT -> {
                 deck(r, D + 5);
                 if (mid || s.kind == Kind.WELL && ix == w / 2 && iz == 0) {
@@ -436,7 +437,7 @@ final class MazeRooms {
     // ------------------------------------------------------------------ the plan, from the world
 
     /** The fixed rooms round a region's ways between floors. */
-    static List<PoolMaze.Fixed> fixed(DeckFloors.Plan p, boolean start) {
+    static List<PoolMaze.Fixed> fixed(DeckFloors.Plan p, boolean start, PoolBuilder b) {
         List<PoolMaze.Fixed> out = new ArrayList<>();
         if (start) out.add(new PoolMaze.Fixed(Kind.START, 3, 3, 4, 4));
         int x = p.rx * R, z = p.rz * R;
@@ -445,6 +446,7 @@ final class MazeRooms {
         if (p.fall != null) out.add(new PoolMaze.Fixed(Kind.FALL, (p.fall[0] - x - 3) / 4, (p.fall[1] - z - 3) / 4, 2, 2));
         if (p.hole != null) out.add(new PoolMaze.Fixed(Kind.BASIN, (p.hole[0] - x - 11) / 4, (p.hole[1] - z - 11) / 4, 6, 6));
         if (p.manhole) out.add(new PoolMaze.Fixed(Kind.EXIT, 0, 19, 2, 2));
+        if (b.stack != null) for (Stack.Feature f : b.stack.of(p.rx, p.rz)) if (f.on(b.floor)) out.add(new PoolMaze.Fixed(Kind.STACK, f.a, f.b, f.w, f.d));
         return out;
     }
 
@@ -461,18 +463,20 @@ final class MazeRooms {
     /** Where the cells built before the maze can be walked into from this region: up to two places on each side of a cell that meets one, on their level, dry or shin-deep floor. */
     static List<int[]> mouths(PoolBuilder b, int rx, int rz) {
         List<int[]> out = new ArrayList<>();
+        if (b.kind != null && b.kind != Floors.Kind.MAIN) return out;                      // (ground from before is only beside the main floor)
+        PoolBuilder was = b.stack == null ? b : Poolrooms.builder(b.level());
         for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) {
             if (b.version(rx * 2 + i, rz * 2 + j) < 3) continue;
             for (int side = 0; side < 4; side++) {
-                int oi = rx * 2 + i + PoolMaze.DX[side], oj = rz * 2 + j + PoolMaze.DZ[side], v = b.version(oi, oj);
-                if (v >= 3) continue;
+                int oi = rx * 2 + i + PoolMaze.DX[side], oj = rz * 2 + j + PoolMaze.DZ[side], v = b.real(oi, oj);
+                if (b.version(oi, oj) >= 3) continue;
                 int wx = side == 0 ? (oi + 1) * 64 - 1 : oi * 64, wz = side == 2 ? (oj + 1) * 64 - 1 : oj * 64, last = -9;
                 for (int pass = 0; pass < 2 && last < 0; pass++)                              // three columns of good floor, or at least one
                     for (int n = 1, got = 0; n < 15 && got < 2; n++) {
                         int good = 0;
                         for (int t = 1; t <= 3; t++) {
                             int x = side < 2 ? wx : rx * R + i * 64 + n * 4 + t, z = side < 2 ? rz * R + j * 64 + n * 4 + t : wz;
-                            Raw c = v == 2 ? DeckLayout.raw(b, x, z) : old(b, x, z);          // (never column(): its stairs look at the ground next to it, which is this region)
+                            Raw c = v >= 2 ? DeckLayout.raw(was, x, z) : old(was, x, z);          // (never column(): its stairs look at the ground next to it, which is this region)
                             if (!c.solid && c.ceil - c.floor >= 4 && (c.floor == D - 1 && c.water == Integer.MIN_VALUE || c.floor == D - 2 && c.water <= D - 1)) good++;
                         }
                         if (good < (pass == 0 ? 3 : 1) || last >= 0 && n - last < 6) continue;
@@ -485,9 +489,16 @@ final class MazeRooms {
         return out;
     }
 
+    /** Whether a region of a floor could have this one-of-a-kind area: from its saved plan, or the same dice as {@link #make}, without planning it. */
+    static boolean mayHave(PoolBuilder b, int rx, int rz, Kind k) {
+        String was = Poolrooms.Data.get(b.level()).find("m|" + b.tag + rx + "|" + rz + "|");
+        if (was != null) { String[] q = was.split(";"); return q.length > 3 && q[3].equals(k.name()); }
+        return b.kind == null || k == PoolConfig.get().maze.unique(b.unit(rx, rz, 640), b.unit(rx, rz, 641), true, b.kind);
+    }
+
     static MazeRooms make(PoolBuilder b, int rx, int rz) {
         Poolrooms.Data d = Poolrooms.Data.get(b.level());
-        String key = "m|" + rx + "|" + rz + "|", was = d.find(key);
+        String key = "m|" + b.tag + rx + "|" + rz + "|", was = d.find(key);
         DeckFloors.Plan p;
         PoolMaze.Params params;
         int zone;
@@ -504,6 +515,12 @@ final class MazeRooms {
             for (int k = 0; k < density.length; k++) density[k] = Double.parseDouble(t[k]);
         } else {
             params = PoolConfig.get().maze.params();
+            if (b.kind != null) {
+                params.great *= Floors.LARGE[b.kind.ordinal()];
+                params.hall *= Floors.LARGE[b.kind.ordinal()];
+                params.halls = Math.clamp(params.halls + Floors.HALLS[b.kind.ordinal()] - 0.30, 0, 1);
+                if (b.kind == Floors.Kind.UNDERCROFT) params.wet = 0.95;
+            }
             zone = DeckLayout.zone(b, rx, rz);
             p = DeckFloors.mazePlan(b, rx, rz, zone, null);
         }
@@ -514,7 +531,7 @@ final class MazeRooms {
             old[i + 1][j + 1] = true;
         }
         if (was == null) {
-            unique = rx == 0 && rz == 0 || old != null ? null : PoolConfig.get().maze.unique(b.unit(rx, rz, 640), b.unit(rx, rz, 641), p.lower == DeckFloors.NONE && !p.glass && !p.basin);
+            unique = rx == 0 && rz == 0 || old != null ? null : PoolConfig.get().maze.unique(b.unit(rx, rz, 640), b.unit(rx, rz, 641), p.lower == DeckFloors.NONE && !p.glass && !p.basin, b.kind);
             StringBuilder t = new StringBuilder();
             for (double v : density) t.append(t.isEmpty() ? "" : ",").append(v);
             d.write(key + params.save() + ";" + zone + ";" + p.save() + ";" + (unique == null ? "" : unique.name()) + ";" + t);
@@ -532,7 +549,7 @@ final class MazeRooms {
             default -> Kind.POOL;
         };
         List<int[]> mouths = old == null ? List.of() : mouths(b, rx, rz);
-        PoolMaze m = new PoolMaze(b.seed(), rx, rz, params, family, unique, fixed(p, rx == 0 && rz == 0), old, mouths, b::open);
+        PoolMaze m = new PoolMaze(b.seed(), rx, rz, params, family, unique, fixed(p, rx == 0 && rz == 0 && b.hasExit(), b), old, mouths, b::open);
         return new MazeRooms(b, m, p, zone, density);
     }
 }

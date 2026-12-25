@@ -337,6 +337,7 @@ public class StillLifeClientTest implements FabricClientGameTest {
         ok(on(p -> StillLifeDirector.around(p.level(), p.position(), 48)[0]) <= 2, "more than two within 48 blocks");
         ok(on(p -> all.apply(p).stream().allMatch(q -> StillSkins.SHIPPED.stream().anyMatch(s -> q.skin().equals(StillSkins.SHIP + s.name()) && (s.places().contains(StillSkins.Place.OFFICE) || s.places().contains(StillSkins.Place.HALL))))), "somebody is in the wrong place");
         // a picture, from where you would come upon it
+        ok(until(1200, p -> !all.apply(p).isEmpty()), "the first one went, and no other came");      // (they leave again by themselves)
         e = on(p -> all.apply(p).getFirst());
         on(p -> {
             for (double r : new double[]{5, 4, 3, 2.4}) for (int a = 0; a < 24; a++) {

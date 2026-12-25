@@ -80,6 +80,10 @@ public final class DeckFloors {
     }
 
     private static boolean clean(PoolBuilder b, int rx, int rz) {
+        if (b.stack != null) {
+            for (int i = rx * 2; i <= rx * 2 + 1; i++) for (int j = rz * 2; j <= rz * 2 + 1; j++) if (b.version(i, j) < 3) return false;
+            return true;
+        }
         Poolrooms.Data d = Poolrooms.Data.get(b.level());
         for (int i = rx * 2; i <= rx * 2 + 1; i++) for (int j = rz * 2; j <= rz * 2 + 1; j++) if (d.isOld(i, j)) return false;
         return true;
@@ -139,8 +143,8 @@ public final class DeckFloors {
             p.manhole = q[3].equals("1");
         } else {
             int[] m = manholeRegion(b, rx, rz);
-            p.manhole = m[0] == rx && m[1] == rz && b.version(rx * 2, rz * 2 + 1) >= 3;
-            boolean fresh = true;
+            p.manhole = b.hasExit() && m[0] == rx && m[1] == rz && b.version(rx * 2, rz * 2 + 1) >= 3;
+            boolean fresh = b.stack == null;                                            // (the six floors have real floors below, and ways to them of their own)
             for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) fresh &= b.version(rx * 2 + i, rz * 2 + j) >= 3;
             if (fresh && b.unit(rx, rz, 501) < c.lowerRate) {
                 double u = b.unit(rx, rz, 502) * (c.plant + c.service + c.undercroft + c.darkDeep);
@@ -175,7 +179,7 @@ public final class DeckFloors {
         p.rz = rz;
         p.zone = zone(b, rx, rz);
         int[] m = manholeRegion(b, rx, rz);
-        p.manhole = m[0] == rx && m[1] == rz;
+        p.manhole = b.hasExit() && m[0] == rx && m[1] == rz;
         if (!clean(b, rx, rz)) return p;
         // which cell of the four each way down is in: a different one for each, so they never meet
         int[] cell = {0, 1, 2, 3};
@@ -186,7 +190,7 @@ public final class DeckFloors {
         }
         int[][] at = new int[4][];
         for (int k = 0; k < 4; k++) at[k] = new int[]{rx * R + (cell[k] & 1) * CELL, rz * R + (cell[k] >> 1) * CELL};
-        if (lowerZone(p.zone)) {
+        if (lowerZone(p.zone) && b.stack == null) {
             if (b.unit(rx, rz, 501) < c.lowerRate) {
                 double u = b.unit(rx, rz, 502) * (c.plant + c.service + c.undercroft + c.darkDeep);
                 p.lower = u < c.plant ? PLANT : u < c.plant + c.service ? SERVICE : u < c.plant + c.service + c.undercroft ? UNDERCROFT : DARKDEEP;
@@ -219,7 +223,7 @@ public final class DeckFloors {
     }
 
     /** How many columns (x, z) is outside this square (0: in it). */
-    private static int out(int x, int z, int x0, int z0, int x1, int z1) {
+    static int out(int x, int z, int x0, int z0, int x1, int z1) {
         return Math.max(0, Math.max(Math.max(x0 - x, x - x1), Math.max(z0 - z, z - z1)));
     }
 
@@ -344,7 +348,7 @@ public final class DeckFloors {
                 if (lx >= 2 && lx <= 4 && lz >= 2 && lz <= 4) return solid(r);
                 deck(r, ceil);
                 boolean in = lx >= 0 && lx < 7 && lz >= 0 && lz < 7;
-                if (d < 9 && !(in && PoolBuilder.spiralStep(lx, lz) < 7)) {              // the round terrace, open over the stair's last steps
+                if (d < 9 && !(in && RoundStair.step(lx, lz) < 7)) {              // the round terrace, open over the stair's last steps
                     r.mid = TERRACE_TOP;
                     r.midm = (d >= 8 ? PoolStyle.COPING : PoolStyle.TILE).defaultBlockState();
                 }
@@ -685,7 +689,7 @@ public final class DeckFloors {
         if (b.inMaze(x0, z0)) b.maze(Math.floorDiv(i, 2), Math.floorDiv(j, 2)).things().build(i, j);
     }
 
-    private static boolean in(int[] q, int x0, int z0) {
+    static boolean in(int[] q, int x0, int z0) {
         return q != null && q[0] >= x0 && q[0] < x0 + CELL && q[1] >= z0 && q[1] < z0 + CELL;
     }
 
@@ -811,10 +815,12 @@ public final class DeckFloors {
     public static List<BlockPos> find(PoolBuilder b, String thing, int x, int z) {
         List<BlockPos> out = new ArrayList<>();
         int rx = Math.floorDiv(x, R), rz = Math.floorDiv(z, R);
-        for (int d = 0; d <= 40 && out.size() < 4; d++)
+        long until = System.nanoTime() + 1_500_000_000L;
+        for (int d = 0; d <= 40 && out.size() < 4 && System.nanoTime() < until; d++)
             for (int i = -d; i <= d; i++)
                 for (int j = -d; j <= d; j++) {
                     if (Math.max(Math.abs(i), Math.abs(j)) != d) continue;
+                    if (b.real((rx + i) * 2, (rz + j) * 2) == 4 != (b.stack != null)) continue;         // (the stack's floors, and ground from before, each by its own builder)
                     boolean maze = b.mazeRegion(rx + i, rz + j), open = false;                 // (a region can be part maze, part older floor: each thing counts only where it is)
                     for (int c = 0; c < 4; c++) open |= !b.inMaze((rx + i) * R + (c & 1) * CELL, (rz + j) * R + (c >> 1) * CELL);
                     BlockPos q = maze ? spot(b.maze(rx + i, rz + j).plan, thing) : null;

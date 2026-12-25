@@ -1,0 +1,146 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lh/cold_enamel",
+  "t1": "backrooms:block/lh/cold_seam",
+  "particle": "backrooms:block/lh/cold_enamel"
+ },
+ "elements": [
+  {
+   "from": [
+    0.4,
+    0,
+    12
+   ],
+   "to": [
+    15.6,
+    2,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      15.2,
+      2
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      15.2,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      3,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      3,
+      2
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      15.2,
+      3
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      15.2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    0,
+    11.8
+   ],
+   "to": [
+    5,
+    1.4,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "south": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "east": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.5,
+      1.4
+     ]
+    },
+    "west": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      0.5,
+      1.4
+     ]
+    },
+    "up": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      2,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#t1",
+     "uv": [
+      0,
+      0,
+      2,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

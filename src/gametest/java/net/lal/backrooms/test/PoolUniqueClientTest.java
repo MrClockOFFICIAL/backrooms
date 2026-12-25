@@ -39,6 +39,7 @@ public class PoolUniqueClientTest implements FabricClientGameTest {
         PoolConfig.Maze c = PoolConfig.get().maze;
         int every = c.uniqueEvery;
         Map<String, Double> was = c.unique;
+        net.lal.backrooms.pools.PoolConfig.get().layout = "v3";                         // this test is about the one floor of maze
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();

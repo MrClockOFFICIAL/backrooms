@@ -78,7 +78,7 @@ public class StillLifeEntity extends Monster {
         setPersistenceRequired();
         rest = 60;
         // the game's own head control turns a head back to the front whenever nothing asks otherwise; these hold theirs
-        lookControl = new net.minecraft.world.entity.ai.control.StandardLookControl(this) { @Override public void tick() {} };
+        lookControl = new net.minecraft.world.entity.ai.control.LookControl(this) { @Override public void tick() {} };
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -345,6 +345,7 @@ public class StillLifeEntity extends Monster {
             else if (!it && act() == DORMANT) act(STILL);
         }
         if (act() == DORMANT) return;
+        if (tickCount < calledTill) { answer(); return; }
         ServerPlayer p = target(L);
         if (rest > 0) rest--;
         switch (kind) {
@@ -355,6 +356,27 @@ public class StillLifeEntity extends Monster {
         }
         if (act() == WALK && getNavigation().isDone()) halt();
         lastDist = p == null ? -1 : p.distanceTo(this);
+    }
+
+    private Vec3 calledTo;
+    private int calledTill;
+
+    /** A noise came out of the loudspeakers: it goes to where it was made. False if it is not one that would. */
+    public boolean hear(Vec3 booth) {
+        if (show || hunter || dead() || seed() == 0 || act() == DORMANT || act() == RUSH) return false;
+        boolean fresh = tickCount >= calledTill;
+        calledTo = booth;
+        calledTill = tickCount + 500;
+        return fresh;
+    }
+
+    /** On its way to the booth, but only while nobody looks. */
+    private void answer() {
+        doors((ServerLevel) level());
+        if (watched()) { halt(); return; }
+        if (position().distanceTo(calledTo) < 3) { calledTill = 0; home = position(); halt(); return; }
+        if (tickCount % 10 == 0 || getNavigation().isDone()) go(calledTo, 2.2);
+        yHeadRot = yBodyRot;
     }
 
     /** Its head goes after you. Its feet don't, until you have looked somewhere else for a while. */

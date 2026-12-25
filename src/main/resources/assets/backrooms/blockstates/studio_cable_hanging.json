@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/studio_cable_hanging"
+  },
+  "facing=east": {
+   "model": "backrooms:block/studio_cable_hanging",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/studio_cable_hanging",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/studio_cable_hanging",
+   "y": 270
+  }
+ }
+}

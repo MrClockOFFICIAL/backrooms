@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/office_carpet_beige_dirty"
+   },
+   {
+    "model": "backrooms:block/office_carpet_beige_dirty_2"
+   },
+   {
+    "model": "backrooms:block/office_carpet_beige_dirty_3"
+   }
+  ]
+ }
+}

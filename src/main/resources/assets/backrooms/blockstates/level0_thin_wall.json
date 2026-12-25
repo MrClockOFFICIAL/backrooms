@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "low=0,sides=1": {
+   "model": "backrooms:block/level0_thin_wall_1"
+  },
+  "low=1,sides=1": {
+   "model": "backrooms:block/level0_thin_wall_1_low"
+  },
+  "low=0,sides=2": {
+   "model": "backrooms:block/level0_thin_wall_2"
+  },
+  "low=1,sides=2": {
+   "model": "backrooms:block/level0_thin_wall_2_low"
+  },
+  "low=0,sides=3": {
+   "model": "backrooms:block/level0_thin_wall_3"
+  },
+  "low=1,sides=3": {
+   "model": "backrooms:block/level0_thin_wall_3_low"
+  },
+  "low=0,sides=4": {
+   "model": "backrooms:block/level0_thin_wall_4"
+  },
+  "low=1,sides=4": {
+   "model": "backrooms:block/level0_thin_wall_4_low"
+  },
+  "low=0,sides=5": {
+   "model": "backrooms:block/level0_thin_wall_5"
+  },
+  "low=1,sides=5": {
+   "model": "backrooms:block/level0_thin_wall_5_low"
+  },
+  "low=0,sides=6": {
+   "model": "backrooms:block/level0_thin_wall_6"
+  },
+  "low=1,sides=6": {
+   "model": "backrooms:block/level0_thin_wall_6_low"
+  },
+  "low=0,sides=7": {
+   "model": "backrooms:block/level0_thin_wall_7"
+  },
+  "low=1,sides=7": {
+   "model": "backrooms:block/level0_thin_wall_7_low"
+  },
+  "low=0,sides=8": {
+   "model": "backrooms:block/level0_thin_wall_8"
+  },
+  "low=1,sides=8": {
+   "model": "backrooms:block/level0_thin_wall_8_low"
+  },
+  "low=0,sides=9": {
+   "model": "backrooms:block/level0_thin_wall_9"
+  },
+  "low=1,sides=9": {
+   "model": "backrooms:block/level0_thin_wall_9_low"
+  },
+  "low=0,sides=10": {
+   "model": "backrooms:block/level0_thin_wall_10"
+  },
+  "low=1,sides=10": {
+   "model": "backrooms:block/level0_thin_wall_10_low"
+  },
+  "low=0,sides=11": {
+   "model": "backrooms:block/level0_thin_wall_11"
+  },
+  "low=1,sides=11": {
+   "model": "backrooms:block/level0_thin_wall_11_low"
+  },
+  "low=0,sides=12": {
+   "model": "backrooms:block/level0_thin_wall_12"
+  },
+  "low=1,sides=12": {
+   "model": "backrooms:block/level0_thin_wall_12_low"
+  },
+  "low=0,sides=13": {
+   "model": "backrooms:block/level0_thin_wall_13"
+  },
+  "low=1,sides=13": {
+   "model": "backrooms:block/level0_thin_wall_13_low"
+  },
+  "low=0,sides=14": {
+   "model": "backrooms:block/level0_thin_wall_14"
+  },
+  "low=1,sides=14": {
+   "model": "backrooms:block/level0_thin_wall_14_low"
+  },
+  "low=0,sides=15": {
+   "model": "backrooms:block/level0_thin_wall_15"
+  },
+  "low=1,sides=15": {
+   "model": "backrooms:block/level0_thin_wall_15_low"
+  }
+ }
+}

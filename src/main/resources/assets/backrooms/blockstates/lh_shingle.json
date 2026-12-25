@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/lh_shingle"
+   },
+   {
+    "model": "backrooms:block/lh_shingle_1"
+   }
+  ]
+ }
+}

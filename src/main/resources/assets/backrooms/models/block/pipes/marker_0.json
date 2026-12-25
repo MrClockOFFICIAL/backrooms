@@ -1,0 +1,147 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "marker": "backrooms:block/pipes/marker",
+  "tread": "backrooms:block/pipes/tread",
+  "particle": "backrooms:block/pipes/marker"
+ },
+ "elements": [
+  {
+   "from": [
+    6.6,
+    0,
+    6.6
+   ],
+   "to": [
+    9.4,
+    17,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      16
+     ],
+     "texture": "#marker"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      2.8
+     ],
+     "texture": "#marker"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      16
+     ],
+     "texture": "#marker"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      16
+     ],
+     "texture": "#marker"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      2.8
+     ],
+     "texture": "#marker"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      16
+     ],
+     "texture": "#marker"
+    }
+   }
+  },
+  {
+   "from": [
+    5.6,
+    0,
+    5.6
+   ],
+   "to": [
+    10.4,
+    1.4,
+    10.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      1.4
+     ],
+     "texture": "#tread"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      4.8
+     ],
+     "texture": "#tread"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      1.4
+     ],
+     "texture": "#tread"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      1.4
+     ],
+     "texture": "#tread"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      4.8
+     ],
+     "texture": "#tread"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      1.4
+     ],
+     "texture": "#tread"
+    }
+   }
+  }
+ ]
+}

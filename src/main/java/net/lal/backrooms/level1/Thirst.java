@@ -71,7 +71,7 @@ public final class Thirst {
                 if (before < MAX) set(p, before + 0.5f);
                 return;
             }
-            now = Math.clamp(before - (float) (1 / sec), 0, MAX);
+            now = Math.clamp(before - (float) (1 / sec) * net.lal.backrooms.longstair.Perils.thirst(p) * net.lal.backrooms.pipes.Dangers.thirst(p), 0, MAX);
         }
         set(p, now);
         if (before >= 25 && now < 25) p.sendOverlayMessage(Component.literal("Your mouth's dry. You need something to drink."));

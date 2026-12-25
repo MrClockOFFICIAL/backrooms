@@ -1,0 +1,58 @@
+{
+ "variants": {
+  "hue=0,wear=0": {
+   "model": "backrooms:block/lf_inflate_red"
+  },
+  "hue=0,wear=1": {
+   "model": "backrooms:block/lf_inflate_red_w1"
+  },
+  "hue=0,wear=2": {
+   "model": "backrooms:block/lf_inflate_red_w2"
+  },
+  "hue=1,wear=0": {
+   "model": "backrooms:block/lf_inflate_blue"
+  },
+  "hue=1,wear=1": {
+   "model": "backrooms:block/lf_inflate_blue_w1"
+  },
+  "hue=1,wear=2": {
+   "model": "backrooms:block/lf_inflate_blue_w2"
+  },
+  "hue=2,wear=0": {
+   "model": "backrooms:block/lf_inflate_yellow"
+  },
+  "hue=2,wear=1": {
+   "model": "backrooms:block/lf_inflate_yellow_w1"
+  },
+  "hue=2,wear=2": {
+   "model": "backrooms:block/lf_inflate_yellow_w2"
+  },
+  "hue=3,wear=0": {
+   "model": "backrooms:block/lf_inflate_green"
+  },
+  "hue=3,wear=1": {
+   "model": "backrooms:block/lf_inflate_green_w1"
+  },
+  "hue=3,wear=2": {
+   "model": "backrooms:block/lf_inflate_green_w2"
+  },
+  "hue=4,wear=0": {
+   "model": "backrooms:block/lf_inflate_orange"
+  },
+  "hue=4,wear=1": {
+   "model": "backrooms:block/lf_inflate_orange_w1"
+  },
+  "hue=4,wear=2": {
+   "model": "backrooms:block/lf_inflate_orange_w2"
+  },
+  "hue=5,wear=0": {
+   "model": "backrooms:block/lf_inflate_purple"
+  },
+  "hue=5,wear=1": {
+   "model": "backrooms:block/lf_inflate_purple_w1"
+  },
+  "hue=5,wear=2": {
+   "model": "backrooms:block/lf_inflate_purple_w2"
+  }
+ }
+}

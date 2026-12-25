@@ -47,6 +47,12 @@ public class Landmarks extends SavedData {
         }
     }
 
+    /** Forgets every landmark in a dimension (it's being made over). */
+    public static void forget(MinecraftServer server, String dimension) {
+        Landmarks l = get(server);
+        for (List<String> list : l.map.values()) if (list.removeIf(e -> e.startsWith(dimension + "|"))) l.setDirty();
+    }
+
     /** Dimension and position of every landmark of a kind. */
     public record At(String dimension, BlockPos pos) {}
 

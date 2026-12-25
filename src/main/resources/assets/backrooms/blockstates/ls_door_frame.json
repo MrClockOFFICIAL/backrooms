@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/stair/door_frame"
+  },
+  "facing=east": {
+   "model": "backrooms:block/stair/door_frame",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/stair/door_frame",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/stair/door_frame",
+   "y": 270
+  }
+ }
+}

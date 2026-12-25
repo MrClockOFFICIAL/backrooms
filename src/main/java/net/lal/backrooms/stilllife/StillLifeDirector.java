@@ -46,7 +46,7 @@ public final class StillLifeDirector {
     /** The places that have had theirs. */
     public static final class Had extends SavedData {
         private static final Codec<Had> CODEC = Codec.STRING.listOf().xmap(l -> { Had h = new Had(); h.done.addAll(l); return h; }, h -> List.copyOf(h.done));
-        private static final SavedDataType<Had> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "still_lives"), Had::new, CODEC, null);
+        public static final SavedDataType<Had> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "still_lives"), Had::new, CODEC, null);
         private final Set<String> done = new HashSet<>();
         static Had get(ServerLevel L) { return L.getDataStorage().computeIfAbsent(TYPE); }
         boolean has(String k) { return done.contains(k); }
@@ -97,6 +97,7 @@ public final class StillLifeDirector {
             int layer = Strata.of(L, p.getY());
             if (layer == Strata.LEVEL0) level0(L, p);
             else if (Studio.in(L, p.getY())) studio(L, p);
+            else if (layer == Strata.OFFICES) offices(L, p);
         }
     }
 
@@ -114,12 +115,20 @@ public final class StillLifeDirector {
 
     public static int odds(StudioMaze.Kind k) {
         StillLifeConfig.Spawn s = StillLifeConfig.get().spawn;
-        return switch (k) { case STAIR, CLOSET, GREEN, AIRCON, COPY, CLOCKS, LONE, CHAIRS -> 0; case CARPET -> s.studioCarpet; case VHS -> s.studioVhs; default -> s.studio; };
+        return switch (k) { case STAIR, CLOSET, GREEN, AIRCON, COPY, CLOCKS, LONE, CHAIRS, HATCH -> 0; case CARPET -> s.studioCarpet; case VHS -> s.studioVhs; default -> s.studio; };
     }
 
     public static boolean room(long seed, int rx, int rz, int id, StudioMaze.Kind k) {
         int n = odds(k);
         return n > 0 && Math.floorMod(mix(seed, rx, rz, 0x5000 + id), n) == 0;
+    }
+
+    /** The same on any of the Studio's levels: the middle one's as it always was, half as many on the top one, twice as many on the bottom one [ANSWER 23 Dec: "Twice as many"]. */
+    public static boolean room(long seed, int level, int rx, int rz, int id, StudioMaze.Kind k) {
+        if (level == net.lal.backrooms.studio.StudioLevels.MIDDLE) return room(seed, rx, rz, id, k);
+        var c = net.lal.backrooms.studio.StudioConfig.get();
+        double p = odds(k) <= 0 ? 0 : (level == net.lal.backrooms.studio.StudioLevels.TOP ? c.topStillLifes : c.bottomStillLifes) / odds(k);
+        return (mix(seed ^ level * 0x5EEDL, rx, rz, 0x5000 + id) >>> 12 & 0xFFFFF) / (double) 0x100000 < p;
     }
 
     private static void level0(ServerLevel L, ServerPlayer p) {
@@ -135,14 +144,52 @@ public final class StillLifeDirector {
         }
     }
 
+    /** One section of a floor in so many, on the Office Floors. */
+    public static boolean officeSection(long seed, int floor, int i, int j) {
+        int n = StillLifeConfig.get().spawn.office;
+        return n > 0 && Math.floorMod(mix(seed ^ 0x0FF1CEL, i, j, 0x57112 + floor), n) == 0;
+    }
+
+    private static void offices(ServerLevel L, ServerPlayer p) {
+        int S = net.lal.backrooms.offices.OfficePlan.S, floor = net.lal.backrooms.offices.Offices.floorAt(p.getY()), ci = Math.floorDiv(p.getBlockX(), S), cj = Math.floorDiv(p.getBlockZ(), S);
+        for (int i = ci - 1; i <= ci + 1; i++) for (int j = cj - 1; j <= cj + 1; j++) {
+            String key = "o:" + floor + "," + i + "," + j;
+            if (!officeSection(L.getSeed(), floor, i, j) || !net.lal.backrooms.offices.Offices.Data.get(L).has(floor, i, j) || Had.get(L).has(key)) continue;
+            Spot s = officeSpot(L, floor, i, j, p.getRandom());
+            if (s != null && place(L, s, null, key, p)) return;
+        }
+    }
+
+    /** At a desk or in a chair, mostly; or facing a wall. */
+    public static Spot officeSpot(ServerLevel L, int floor, int i, int j, RandomSource r) {
+        int S = net.lal.backrooms.offices.OfficePlan.S, y = net.lal.backrooms.offices.Offices.y(floor) + 1;
+        Spot best = null;
+        double most = -1;
+        for (int t = 0; t < 90; t++) {
+            BlockPos b = new BlockPos(i * S + 2 + r.nextInt(S - 4), y, j * S + 2 + r.nextInt(S - 4));
+            if (!L.isLoaded(b) || !open(L, b) || !hidden(L, Vec3.atBottomCenterOf(b))) continue;
+            Spot s = null;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                String n = net.lal.backrooms.offices.OfficeProps.name(L.getBlockState(b.relative(d)));
+                if (n != null && (n.startsWith("desk") || n.startsWith("files_") || n.equals("lateral")))
+                    s = new Spot(Vec3.atBottomCenterOf(b), d.toYRot(), n.startsWith("desk") ? StillLifeEntity.TYPE : StillLifeEntity.DRAWER, StillSkins.Place.OFFICE);
+            }
+            if (s == null) s = level0At(L, b, r);
+            double v = r.nextDouble() + (s.stance == StillLifeEntity.TYPE || s.stance == StillLifeEntity.DRAWER ? 1 : 0);
+            if (v > most) { most = v; best = s; }
+        }
+        return best;
+    }
+
     private static void studio(ServerLevel L, ServerPlayer p) {
         for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
             int rx = Math.floorDiv(p.getBlockX() + i * 28, StudioRender.S), rz = Math.floorDiv(p.getBlockZ() + j * 28, StudioRender.S);
-            StudioRender R = StudioRegions.region(L, rx, rz);
+            int level = net.lal.backrooms.studio.StudioLevels.of(p.getY());
+            StudioRender R = StudioRegions.region(L, level, rx, rz);
             for (StudioRender.Room q : R.rooms) {
-                if (!room(L.getSeed(), rx, rz, q.s.id, q.s.kind)) continue;
+                if (!room(L.getSeed(), level, rx, rz, q.s.id, q.s.kind)) continue;
                 BlockPos mid = StudioRegions.world(R, new BlockPos(q.x0 + q.w / 2, q.base + 1, q.z0 + q.d / 2));
-                String key = "s:" + rx + "," + rz + "," + q.s.id;
+                String key = "s:" + rx + "," + rz + "," + q.s.id + (level == net.lal.backrooms.studio.StudioLevels.MIDDLE ? "" : "," + level);
                 if (mid.distSqr(p.blockPosition()) > 44 * 44 || !L.isLoaded(mid) || StudioRegions.room(L, mid) == null || Had.get(L).has(key)) continue;
                 Spot s = studioSpot(L, R, q, p.getRandom());
                 if (s != null && place(L, s, q.s.kind == StudioMaze.Kind.VHS ? StillLifeEntity.RUSHER : null, key, p)) return;
@@ -203,7 +250,7 @@ public final class StillLifeDirector {
         StudioMaze.Kind k = q.s.kind;
         boolean stage = q.features.contains("stage"), mirror = q.features.contains("mirror");
         StillSkins.Place place = switch (k) {
-            case CONTROL, BOOTH, CAGE, REPAIR, ARCHIVE, STORE -> StillSkins.Place.DESK;
+            case CONTROL, BOOTH, CAGE, REPAIR, ARCHIVE, STORE, RADIO, DUPE, LAMPS, FOLEY -> StillSkins.Place.DESK;
             case CARPET -> mirror ? StillSkins.Place.MIRROR : StillSkins.Place.CARPET;
             case LONG, JUNCTION -> StillSkins.Place.HALL;
             case VHS -> StillSkins.Place.TAPE;

@@ -1,0 +1,90 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "s": {
+   "sprite": "backrooms:block/lf/smoke_0",
+   "force_translucent": true
+  },
+  "particle": {
+   "sprite": "backrooms:block/lf/smoke_0",
+   "force_translucent": true
+  }
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    4.8,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      16,
+      11.2
+     ],
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      16,
+      11.2
+     ],
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      16,
+      11.2
+     ],
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      16,
+      11.2
+     ],
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#s",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

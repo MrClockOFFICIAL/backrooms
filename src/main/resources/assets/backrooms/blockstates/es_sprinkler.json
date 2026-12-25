@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/es_sprinkler"
+  },
+  "facing=east": {
+   "model": "backrooms:block/es_sprinkler",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/es_sprinkler",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/es_sprinkler",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "fixture": "backrooms:block/pipes/fixture",
+  "red_on": "backrooms:block/pipes/red_on",
+  "particle": "backrooms:block/pipes/fixture"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    6,
+    13
+   ],
+   "to": [
+    11,
+    12,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "texture": "#fixture"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      6,
+      3
+     ],
+     "texture": "#fixture"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      3,
+      6
+     ],
+     "texture": "#fixture"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      3,
+      6
+     ],
+     "texture": "#fixture"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      6,
+      3
+     ],
+     "texture": "#fixture"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "texture": "#fixture"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    7,
+    11.4
+   ],
+   "to": [
+    10,
+    11,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      4,
+      4
+     ],
+     "texture": "#red_on"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      4,
+      1.6
+     ],
+     "texture": "#red_on"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      4
+     ],
+     "texture": "#red_on"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      4
+     ],
+     "texture": "#red_on"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      4,
+      1.6
+     ],
+     "texture": "#red_on"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4,
+      4
+     ],
+     "texture": "#red_on"
+    }
+   }
+  }
+ ]
+}

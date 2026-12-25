@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The two people seen in the Studio (all original; nobody in particular): textures for StudioFigureRenderer's body, whose layout is mirrored here.
-One in plain dark clothes with a sheet of paper, drawn four times finer than the blocks round them; one in black.
+"""The three people seen in the Studio (all original; nobody in particular): textures for StudioFigureRenderer's body, whose layout is mirrored here.
+One in plain dark clothes with a sheet of paper, drawn four times finer than the blocks round them; one in black; and one that is black all over.
 
     python3 tools/make_studio_figures.py   (from the repository root)"""
 import numpy as np
@@ -65,3 +65,4 @@ def make(name, cloth, skin, hair, seed, faint):
 
 make("studio_figure_paper.png", (47, 49, 56), (196, 164, 142), (44, 34, 28), 5, True)
 make("studio_figure_black.png", (11, 11, 12), (24, 23, 23), (8, 8, 8), 9, False)
+make("studio_figure_thin.png", (5, 5, 6), (5, 5, 6), (5, 5, 6), 13, False)

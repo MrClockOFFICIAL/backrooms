@@ -241,6 +241,13 @@ public final class StudioTapes {
         return r.nextInt(RARE) == 0 ? Cassettes.tapeOnly(r.nextInt(Cassettes.tapeOnlyCount())) : Cassettes.song(r);
     }
 
+    /** What comes out of a wall of cassette decks: the very rare ones are much likelier there, one in {@link #COPIED}. */
+    private static final int COPIED = 8;
+
+    public static ItemStack copied(RandomSource r) {
+        return r.nextInt(COPIED) == 0 ? Cassettes.tapeOnly(r.nextInt(Cassettes.tapeOnlyCount())) : roll(r);
+    }
+
     public static ItemStack tape(Local l) {
         return tape(l, Cassettes.Tape.newId());
     }
@@ -281,16 +288,17 @@ public final class StudioTapes {
         RandomSource r = RandomSource.create(L.getSeed() ^ first.asLong() * 0x9E3779B97F4A7C15L);
         r.nextInt();
         boolean shelf = L.getBlockState(first).is(StudioProps.get("tape_shelf_1")) || L.getBlockState(first).is(StudioProps.get("tape_shelf_2"));
-        if (r.nextInt(shelf ? odds * 8 : odds) != 0) return false;                                    // (an archive has shelves and shelves of them)
+        boolean deck = L.getBlockState(first).is(StudioProps.get("deck_wall_1")) || L.getBlockState(first).is(StudioProps.get("deck_wall_2"));
+        if (r.nextInt(shelf ? odds * 8 : deck ? odds * 3 : odds) != 0) return false;                  // (an archive has shelves and shelves of them)
         d.addKey(key);
         L.playSound(null, first, net.lal.backrooms.cassette.TapeNet.EJECT, SoundSource.BLOCKS, 0.5f, 1.1f);
-        give(p, roll(L.getRandom()));
-        p.sendOverlayMessage(Component.literal("A cassette, right at the back."));
+        give(p, deck ? copied(L.getRandom()) : roll(L.getRandom()));
+        p.sendOverlayMessage(Component.literal(deck ? "One of them has finished. It gives you the tape." : "A cassette, right at the back."));
         return true;
     }
 
     /** The objects something can be in. */
     static boolean holds(String name) {
-        return name.equals("studio_rack_full") || name.equals("studio_flight_case") || name.equals("studio_flight_cases") || name.equals("studio_box") || name.startsWith("studio_tape_shelf");
+        return name.equals("studio_rack_full") || name.equals("studio_flight_case") || name.equals("studio_flight_cases") || name.equals("studio_box") || name.startsWith("studio_tape_shelf") || name.startsWith("studio_deck_wall");
     }
 }

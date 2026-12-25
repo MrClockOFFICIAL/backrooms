@@ -31,6 +31,17 @@ public final class StudioConfig {
     /** One 128 x 128 region in this many has a room there is hardly another of. 0: none do. */
     public int strangeRooms = 20;
 
+    /** The three levels. One region in this many has a Loading Dock, one a Backlot, and one the Rigging over its rooms (each counted by itself on each level). 0: none do. */
+    public int loadingDocks = 4, backlots = 4, rigging = 3;
+    /** One of a Loading Dock's shutters in this many does not lead behind it. */
+    public int oddShutter = 12;
+    /** The bottom level: how many of its lamps are dead, of 1. */
+    public double deadLamps = 0.65;
+    /** How many Still Lifes there are, against the middle level: the top level, and the bottom one. */
+    public double topStillLifes = 0.5, bottomStillLifes = 2;
+    /** One visit to the Rigging in this many, somebody down there is looking up. 0: never. */
+    public int lookingUp = 10;
+
     /** How much hangs on the walls: 1 as made, 0 nothing, 2 twice as much. */
     public double wallDecor = 1;
     /** One poster in this many is the smiling sun. */
@@ -85,6 +96,8 @@ public final class StudioConfig {
         double[] w = {carpetRooms, speakerRooms, smallRooms, longHalls, antennaHalls, vhsRooms, junctionRooms, workingRooms, bigHalls};
         for (int k = 0; k < w.length; k++) p.weights[k] = Math.max(0, w[k]);
         p.strangeEvery = Math.max(0, strangeRooms);
+        p.dockEvery = Math.max(0, loadingDocks);
+        p.lotEvery = Math.max(0, backlots);
         return p;
     }
 

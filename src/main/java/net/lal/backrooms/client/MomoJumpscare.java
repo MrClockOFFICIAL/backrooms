@@ -9,7 +9,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -44,7 +44,7 @@ public final class MomoJumpscare {
     private MomoJumpscare() {}
 
     public static void register() {
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "momo_jumpscare"), g -> MomoJumpscare.extract(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "momo_jumpscare"), (g, hudDelta) -> MomoJumpscare.extract(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
     }
 
     /** Ticks until the next one, at this sanity: shorter the lower it is. */
@@ -78,8 +78,8 @@ public final class MomoJumpscare {
         shown++;
         if (mc.player != null) {
             float pitch = 0.9f + (seed % 7) * 0.03f;
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(MomoSounds.ATTACK_SCREAM), pitch, 1.0f));
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(MomoSounds.STINGER), 1.0f, 0.8f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(MomoSounds.ATTACK_SCREAM, pitch, 1.0f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(MomoSounds.STINGER, 1.0f, 0.8f));
         }
     }
 
@@ -103,7 +103,7 @@ public final class MomoJumpscare {
         int sx = (int) ((r.nextFloat() - 0.5f) * 2 * shake), sy = (int) ((r.nextFloat() - 0.5f) * 2 * shake);
         int s = (int) size, x = (W - s) / 2 + sx, y = (H - s) / 2 + sy - (int) (s * 0.04f);
         int a = (int) (alpha * 255);
-        g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, FACE, x, y, 0, 0, s, s, TEX, TEX, TEX, TEX, a << 24 | 0xFFFFFF);
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, FACE, x, y, 0, 0, s, s, TEX, TEX, TEX, TEX, a << 24 | 0xFFFFFF);
         // a red pulse over it, and scratchy lines across, like a bad signal
         g.fill(0, 0, W, H, ((int) (alpha * 50 * (0.5f + 0.5f * Mth.sin(age * 2.2f)))) << 24 | 0x900000);
         for (int i = 0; i < 6; i++) {

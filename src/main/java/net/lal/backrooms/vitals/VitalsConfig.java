@@ -17,7 +17,7 @@ import net.fabricmc.loader.api.FabricLoader;
  */
 public final class VitalsConfig {
     /** Seconds per point of thirst, per level. */
-    public double level0 = 24, poolrooms = 36, mill = 20, potholes = 10, motion = 30, collective = 24, dreamworld = 60, lattice = 24;
+    public double level0 = 24, poolrooms = 36, mill = 20, potholes = 10, motion = 30, collective = 24, dreamworld = 60, lattice = 24, level64bit = 30, pipeDreams = 18;
     /** Bumped when the stamina defaults change, so an older file is replaced (13 Dec: costs cut to a third, and walking-only at 25). */
     public int configVersion = 2;
     /**

@@ -1,0 +1,244 @@
+{
+ "variants": {
+  "facing=north,look=0,part=0": {
+   "model": "backrooms:block/pipes/bank_0_0"
+  },
+  "facing=east,look=0,part=0": {
+   "model": "backrooms:block/pipes/bank_0_0",
+   "y": 90
+  },
+  "facing=south,look=0,part=0": {
+   "model": "backrooms:block/pipes/bank_0_0",
+   "y": 180
+  },
+  "facing=west,look=0,part=0": {
+   "model": "backrooms:block/pipes/bank_0_0",
+   "y": 270
+  },
+  "facing=north,look=1,part=0": {
+   "model": "backrooms:block/pipes/bank_0_1"
+  },
+  "facing=east,look=1,part=0": {
+   "model": "backrooms:block/pipes/bank_0_1",
+   "y": 90
+  },
+  "facing=south,look=1,part=0": {
+   "model": "backrooms:block/pipes/bank_0_1",
+   "y": 180
+  },
+  "facing=west,look=1,part=0": {
+   "model": "backrooms:block/pipes/bank_0_1",
+   "y": 270
+  },
+  "facing=north,look=2,part=0": {
+   "model": "backrooms:block/pipes/bank_0_2"
+  },
+  "facing=east,look=2,part=0": {
+   "model": "backrooms:block/pipes/bank_0_2",
+   "y": 90
+  },
+  "facing=south,look=2,part=0": {
+   "model": "backrooms:block/pipes/bank_0_2",
+   "y": 180
+  },
+  "facing=west,look=2,part=0": {
+   "model": "backrooms:block/pipes/bank_0_2",
+   "y": 270
+  },
+  "facing=north,look=3,part=0": {
+   "model": "backrooms:block/pipes/bank_0_3"
+  },
+  "facing=east,look=3,part=0": {
+   "model": "backrooms:block/pipes/bank_0_3",
+   "y": 90
+  },
+  "facing=south,look=3,part=0": {
+   "model": "backrooms:block/pipes/bank_0_3",
+   "y": 180
+  },
+  "facing=west,look=3,part=0": {
+   "model": "backrooms:block/pipes/bank_0_3",
+   "y": 270
+  },
+  "facing=north,look=0,part=1": {
+   "model": "backrooms:block/pipes/bank_1_0"
+  },
+  "facing=east,look=0,part=1": {
+   "model": "backrooms:block/pipes/bank_1_0",
+   "y": 90
+  },
+  "facing=south,look=0,part=1": {
+   "model": "backrooms:block/pipes/bank_1_0",
+   "y": 180
+  },
+  "facing=west,look=0,part=1": {
+   "model": "backrooms:block/pipes/bank_1_0",
+   "y": 270
+  },
+  "facing=north,look=1,part=1": {
+   "model": "backrooms:block/pipes/bank_1_1"
+  },
+  "facing=east,look=1,part=1": {
+   "model": "backrooms:block/pipes/bank_1_1",
+   "y": 90
+  },
+  "facing=south,look=1,part=1": {
+   "model": "backrooms:block/pipes/bank_1_1",
+   "y": 180
+  },
+  "facing=west,look=1,part=1": {
+   "model": "backrooms:block/pipes/bank_1_1",
+   "y": 270
+  },
+  "facing=north,look=2,part=1": {
+   "model": "backrooms:block/pipes/bank_1_2"
+  },
+  "facing=east,look=2,part=1": {
+   "model": "backrooms:block/pipes/bank_1_2",
+   "y": 90
+  },
+  "facing=south,look=2,part=1": {
+   "model": "backrooms:block/pipes/bank_1_2",
+   "y": 180
+  },
+  "facing=west,look=2,part=1": {
+   "model": "backrooms:block/pipes/bank_1_2",
+   "y": 270
+  },
+  "facing=north,look=3,part=1": {
+   "model": "backrooms:block/pipes/bank_1_3"
+  },
+  "facing=east,look=3,part=1": {
+   "model": "backrooms:block/pipes/bank_1_3",
+   "y": 90
+  },
+  "facing=south,look=3,part=1": {
+   "model": "backrooms:block/pipes/bank_1_3",
+   "y": 180
+  },
+  "facing=west,look=3,part=1": {
+   "model": "backrooms:block/pipes/bank_1_3",
+   "y": 270
+  },
+  "facing=north,look=0,part=2": {
+   "model": "backrooms:block/pipes/bank_2_0"
+  },
+  "facing=east,look=0,part=2": {
+   "model": "backrooms:block/pipes/bank_2_0",
+   "y": 90
+  },
+  "facing=south,look=0,part=2": {
+   "model": "backrooms:block/pipes/bank_2_0",
+   "y": 180
+  },
+  "facing=west,look=0,part=2": {
+   "model": "backrooms:block/pipes/bank_2_0",
+   "y": 270
+  },
+  "facing=north,look=1,part=2": {
+   "model": "backrooms:block/pipes/bank_2_1"
+  },
+  "facing=east,look=1,part=2": {
+   "model": "backrooms:block/pipes/bank_2_1",
+   "y": 90
+  },
+  "facing=south,look=1,part=2": {
+   "model": "backrooms:block/pipes/bank_2_1",
+   "y": 180
+  },
+  "facing=west,look=1,part=2": {
+   "model": "backrooms:block/pipes/bank_2_1",
+   "y": 270
+  },
+  "facing=north,look=2,part=2": {
+   "model": "backrooms:block/pipes/bank_2_2"
+  },
+  "facing=east,look=2,part=2": {
+   "model": "backrooms:block/pipes/bank_2_2",
+   "y": 90
+  },
+  "facing=south,look=2,part=2": {
+   "model": "backrooms:block/pipes/bank_2_2",
+   "y": 180
+  },
+  "facing=west,look=2,part=2": {
+   "model": "backrooms:block/pipes/bank_2_2",
+   "y": 270
+  },
+  "facing=north,look=3,part=2": {
+   "model": "backrooms:block/pipes/bank_2_3"
+  },
+  "facing=east,look=3,part=2": {
+   "model": "backrooms:block/pipes/bank_2_3",
+   "y": 90
+  },
+  "facing=south,look=3,part=2": {
+   "model": "backrooms:block/pipes/bank_2_3",
+   "y": 180
+  },
+  "facing=west,look=3,part=2": {
+   "model": "backrooms:block/pipes/bank_2_3",
+   "y": 270
+  },
+  "facing=north,look=0,part=3": {
+   "model": "backrooms:block/pipes/bank_3_0"
+  },
+  "facing=east,look=0,part=3": {
+   "model": "backrooms:block/pipes/bank_3_0",
+   "y": 90
+  },
+  "facing=south,look=0,part=3": {
+   "model": "backrooms:block/pipes/bank_3_0",
+   "y": 180
+  },
+  "facing=west,look=0,part=3": {
+   "model": "backrooms:block/pipes/bank_3_0",
+   "y": 270
+  },
+  "facing=north,look=1,part=3": {
+   "model": "backrooms:block/pipes/bank_3_1"
+  },
+  "facing=east,look=1,part=3": {
+   "model": "backrooms:block/pipes/bank_3_1",
+   "y": 90
+  },
+  "facing=south,look=1,part=3": {
+   "model": "backrooms:block/pipes/bank_3_1",
+   "y": 180
+  },
+  "facing=west,look=1,part=3": {
+   "model": "backrooms:block/pipes/bank_3_1",
+   "y": 270
+  },
+  "facing=north,look=2,part=3": {
+   "model": "backrooms:block/pipes/bank_3_2"
+  },
+  "facing=east,look=2,part=3": {
+   "model": "backrooms:block/pipes/bank_3_2",
+   "y": 90
+  },
+  "facing=south,look=2,part=3": {
+   "model": "backrooms:block/pipes/bank_3_2",
+   "y": 180
+  },
+  "facing=west,look=2,part=3": {
+   "model": "backrooms:block/pipes/bank_3_2",
+   "y": 270
+  },
+  "facing=north,look=3,part=3": {
+   "model": "backrooms:block/pipes/bank_3_3"
+  },
+  "facing=east,look=3,part=3": {
+   "model": "backrooms:block/pipes/bank_3_3",
+   "y": 90
+  },
+  "facing=south,look=3,part=3": {
+   "model": "backrooms:block/pipes/bank_3_3",
+   "y": 180
+  },
+  "facing=west,look=3,part=3": {
+   "model": "backrooms:block/pipes/bank_3_3",
+   "y": 270
+  }
+ }
+}

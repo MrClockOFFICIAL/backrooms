@@ -41,7 +41,21 @@ public final class BackroomsReset {
     private static List<SavedDataType<? extends SavedData>> types() {
         return List.of(BackroomsTiles.TYPE, net.lal.backrooms.level1.Level1.Data.TYPE, net.lal.backrooms.pools.Poolrooms.Data.TYPE,
                 net.lal.backrooms.level94.Level94.Data.TYPE, net.lal.backrooms.potholes.PotholesData.TYPE, net.lal.backrooms.fisher_mill.FisherMills.TYPE,
-                net.lal.backrooms.fisher_mill.FisherMillPortal.Links.TYPE, net.lal.backrooms.momo.encounter.EncounterTracker.TYPE, Rifts.Links.TYPE, Intercoms.Data.TYPE, net.lal.backrooms.rdd.RddPortals.Data.TYPE, net.lal.backrooms.collective.Collective.Data.TYPE);
+                net.lal.backrooms.fisher_mill.FisherMillPortal.Links.TYPE, net.lal.backrooms.momo.encounter.EncounterTracker.TYPE, Rifts.Links.TYPE, Intercoms.Data.TYPE, net.lal.backrooms.rdd.RddPortals.Data.TYPE, net.lal.backrooms.collective.Collective.Data.TYPE,
+                net.lal.backrooms.dreamworld.Dreamworld.Data.TYPE, net.lal.backrooms.clock.SuburbData.TYPE, net.lal.backrooms.home.Home.Data.TYPE, net.lal.backrooms.fun.Fun.Data.TYPE, net.lal.backrooms.longstair.Columns.Data.TYPE, net.lal.backrooms.pipes.Dangers.Data.TYPE);
+    }
+
+    /** What's written down about the ground in Level 0's dimension, all its layers: gone with its chunks, or it would be taken for built and stay empty. */
+    private static List<SavedDataType<? extends SavedData>> level0Types() {
+        return List.of(BackroomsTiles.TYPE, net.lal.backrooms.studio.Studio.Data.TYPE, net.lal.backrooms.layers.Layers.Data.TYPE_BASEMENT, net.lal.backrooms.layers.Layers.Data.TYPE_WATER,
+                net.lal.backrooms.offices.Offices.Data.TYPE, net.lal.backrooms.stilllife.StillLifeDirector.Had.TYPE, net.lal.backrooms.bacteria.BacteriaNests.TYPE);
+    }
+
+    private static void ground(MinecraftServer server, ServerLevel L) {
+        if (L == null) return;
+        for (var t : level0Types()) fresh(L, t);
+        net.lal.backrooms.studio.Studio.clear();
+        net.lal.backrooms.offices.OfficeThings.clear();
     }
 
     private static <T extends SavedData> void fresh(ServerLevel L, SavedDataType<T> type) {
@@ -63,6 +77,8 @@ public final class BackroomsReset {
         for (ServerLevel L : server.getAllLevels())
             if (BackroomsDims.isBackrooms(L) || L == server.overworld())
                 for (var t : types()) fresh(L, t);
+        ground(server, Level0Dimension.level(server));
+        for (ServerLevel L : server.getAllLevels()) if (BackroomsDims.isBackrooms(L)) Landmarks.forget(server, L.dimension().identifier().toString());
         // what each part keeps in memory
         Ahead.clear();
         Level0Dimension.clear();
@@ -70,6 +86,11 @@ public final class BackroomsReset {
         net.lal.backrooms.lattice.Lattice.clear();
         net.lal.backrooms.level1.Level1.clear();
         net.lal.backrooms.pools.Poolrooms.clear();
+        net.lal.backrooms.home.Home.clear();
+        net.lal.backrooms.fun.Fun.clear();
+        net.lal.backrooms.longstair.Columns.clear();
+        net.lal.backrooms.pipes.PipeDreams.clear();
+        net.lal.backrooms.offices.Offices.clear();
         net.lal.backrooms.potholes.PotholesBuilder.clear();
         net.lal.backrooms.potholes.DustStorm.clear();
         net.lal.backrooms.camp.Camps.clear();
@@ -96,7 +117,8 @@ public final class BackroomsReset {
                 p.sendSystemMessage(Component.literal("The walls fold away like paper, and you're standing outside again. Level 0 is being made over.").withStyle(ChatFormatting.GRAY));
                 out++;
             }
-        fresh(L0, BackroomsTiles.TYPE);
+        ground(server, L0);
+        Landmarks.forget(server, L0.dimension().identifier().toString());
         Ahead.clear();
         Level0Dimension.clear();
         pending = new ArrayList<>(List.of(L0));

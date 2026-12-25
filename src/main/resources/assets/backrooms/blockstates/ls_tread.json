@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "kind=0": {
+   "model": "backrooms:block/stair/tread_0"
+  },
+  "kind=1": {
+   "model": "backrooms:block/stair/tread_1"
+  },
+  "kind=2": {
+   "model": "backrooms:block/stair/tread_2"
+  }
+ }
+}

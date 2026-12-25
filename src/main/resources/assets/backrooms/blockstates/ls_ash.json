@@ -1,0 +1,49 @@
+{
+ "variants": {
+  "facing=north,wear=0": {
+   "model": "backrooms:block/stair/ash_fresh"
+  },
+  "facing=east,wear=0": {
+   "model": "backrooms:block/stair/ash_fresh",
+   "y": 90
+  },
+  "facing=south,wear=0": {
+   "model": "backrooms:block/stair/ash_fresh",
+   "y": 180
+  },
+  "facing=west,wear=0": {
+   "model": "backrooms:block/stair/ash_fresh",
+   "y": 270
+  },
+  "facing=north,wear=1": {
+   "model": "backrooms:block/stair/ash_frosted"
+  },
+  "facing=east,wear=1": {
+   "model": "backrooms:block/stair/ash_frosted",
+   "y": 90
+  },
+  "facing=south,wear=1": {
+   "model": "backrooms:block/stair/ash_frosted",
+   "y": 180
+  },
+  "facing=west,wear=1": {
+   "model": "backrooms:block/stair/ash_frosted",
+   "y": 270
+  },
+  "facing=north,wear=2": {
+   "model": "backrooms:block/stair/ash_scorched"
+  },
+  "facing=east,wear=2": {
+   "model": "backrooms:block/stair/ash_scorched",
+   "y": 90
+  },
+  "facing=south,wear=2": {
+   "model": "backrooms:block/stair/ash_scorched",
+   "y": 180
+  },
+  "facing=west,wear=2": {
+   "model": "backrooms:block/stair/ash_scorched",
+   "y": 270
+  }
+ }
+}

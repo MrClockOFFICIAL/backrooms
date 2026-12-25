@@ -1,0 +1,46 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "backrooms:block/lh/carpet_beige",
+  "particle": "backrooms:block/lh/carpet_beige"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    6,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#a",
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#a",
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#a",
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#a"
+    },
+    "down": {
+     "texture": "#a",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

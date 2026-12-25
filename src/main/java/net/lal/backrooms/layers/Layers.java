@@ -163,8 +163,8 @@ public final class Layers {
     public static class Data extends SavedData {
         private static final Codec<Data> CODEC = Codec.STRING.listOf().xmap(Data::new, d -> d.entries);
         /** One store per layer: they share one dimension now, so each keeps its own list. */
-        private static final SavedDataType<Data> TYPE_BASEMENT = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "layer_basement"), Data::new, CODEC, null);
-        private static final SavedDataType<Data> TYPE_WATER = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "layer_water"), Data::new, CODEC, null);
+        public static final SavedDataType<Data> TYPE_BASEMENT = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "layer_basement"), Data::new, CODEC, null);
+        public static final SavedDataType<Data> TYPE_WATER = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "layer_water"), Data::new, CODEC, null);
         final List<String> entries;
         private Set<String> set;
         private List<Flight> flights;
@@ -331,20 +331,20 @@ public final class Layers {
             int layer = net.lal.backrooms.Strata.at(p.getY());
             if (layer == net.lal.backrooms.Strata.LEVEL0 || layer == net.lal.backrooms.Strata.STUDIO) {
                 // above the layers: a stairwell or chute down that is about to arrive in the Basement has it built
-                if (!paused && layer == net.lal.backrooms.Strata.STUDIO && p.getY() < net.lal.backrooms.Strata.BASEMENT_TOP + PREBUILD) buildHere(L, BASEMENT, p, p.tickCount);
+                if (!paused && layer == net.lal.backrooms.Strata.STUDIO && p.getY() < net.lal.backrooms.studio.StudioLevels.floor(net.lal.backrooms.studio.StudioLevels.BOTTOM) - 3) buildHere(L, BASEMENT, p, p.tickCount);
                 if (!paused && layer == net.lal.backrooms.Strata.LEVEL0 && p.tickCount % 40 == 0) {          // every section round you has its stairwell down, even if it was built earlier
                     int ptx = Math.floorDiv(p.getBlockX(), TILE), ptz = Math.floorDiv(p.getBlockZ(), TILE);
                     for (int ddx = -1; ddx <= 1; ddx++) for (int ddz = -1; ddz <= 1; ddz++) net.lal.backrooms.studio.StudioLinks.ensureStair(L, ptx + ddx, ptz + ddz);
                 }
                 if (!paused && layer == net.lal.backrooms.Strata.LEVEL0 && p.getY() < net.lal.backrooms.Strata.STUDIO_TOP + PREBUILD && p.getY() > net.lal.backrooms.Strata.STUDIO_TOP - 10 && p.tickCount % 10 == 0)
-                    net.lal.backrooms.studio.Studio.ensureAround(L, p.getBlockX(), p.getBlockZ(), 1);       // going down a stairwell or a chute: the Studio is built before you reach it
+                    net.lal.backrooms.studio.Studio.ensureAround(L, net.lal.backrooms.studio.StudioLevels.TOP, p.getBlockX(), p.getBlockZ(), 1);       // going down a stairwell or a chute: the Studio is built before you reach it
                 continue;
             }
             int tx = Math.floorDiv(p.getBlockX(), TILE), tz = Math.floorDiv(p.getBlockZ(), TILE);
             Data d = Data.get(L, layer);
             if (!paused) {
                 buildHere(L, layer, p, p.tickCount);
-                if (layer == BASEMENT && p.getY() > net.lal.backrooms.Strata.BASEMENT_TOP - PREBUILD) net.lal.backrooms.studio.Studio.ensureAround(L, p.getBlockX(), p.getBlockZ(), 1);
+                if (layer == BASEMENT && p.getY() > net.lal.backrooms.Strata.BASEMENT_TOP - PREBUILD) net.lal.backrooms.studio.Studio.ensureAround(L, net.lal.backrooms.studio.StudioLevels.BOTTOM, p.getBlockX(), p.getBlockZ(), 1);
                 if (layer == BASEMENT && p.getY() < net.lal.backrooms.Strata.WATER_TOP + PREBUILD) buildHere(L, WATER, p, p.tickCount);
                 if (layer == WATER && p.getY() > net.lal.backrooms.Strata.WATER_TOP - PREBUILD) buildHere(L, BASEMENT, p, p.tickCount);
             }

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/lh_ceiling"
+   },
+   {
+    "model": "backrooms:block/lh_ceiling_1"
+   },
+   {
+    "model": "backrooms:block/lh_ceiling_2"
+   }
+  ]
+ }
+}

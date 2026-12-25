@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "kind=0": {
+   "model": "backrooms:block/stair/wrong_0"
+  },
+  "kind=1": {
+   "model": "backrooms:block/stair/wrong_1"
+  },
+  "kind=2": {
+   "model": "backrooms:block/stair/wrong_2"
+  },
+  "kind=3": {
+   "model": "backrooms:block/stair/wrong_3"
+  },
+  "kind=4": {
+   "model": "backrooms:block/stair/wrong_going"
+  }
+ }
+}

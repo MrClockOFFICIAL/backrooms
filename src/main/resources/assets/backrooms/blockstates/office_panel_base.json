@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/office_panel_base"
+   },
+   {
+    "model": "backrooms:block/office_panel_base_2"
+   }
+  ]
+ }
+}

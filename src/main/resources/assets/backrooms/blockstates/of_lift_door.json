@@ -1,0 +1,40 @@
+{
+ "variants": {
+  "col=0,high=false,open=false": {
+   "model": "backrooms:block/of_lift_door_0_low"
+  },
+  "col=0,high=false,open=true": {
+   "model": "backrooms:block/of_lift_door_0_low_open"
+  },
+  "col=0,high=true,open=false": {
+   "model": "backrooms:block/of_lift_door_0_high"
+  },
+  "col=0,high=true,open=true": {
+   "model": "backrooms:block/of_lift_door_0_high_open"
+  },
+  "col=1,high=false,open=false": {
+   "model": "backrooms:block/of_lift_door_1_low"
+  },
+  "col=1,high=false,open=true": {
+   "model": "backrooms:block/of_lift_door_1_low_open"
+  },
+  "col=1,high=true,open=false": {
+   "model": "backrooms:block/of_lift_door_1_high"
+  },
+  "col=1,high=true,open=true": {
+   "model": "backrooms:block/of_lift_door_1_high_open"
+  },
+  "col=2,high=false,open=false": {
+   "model": "backrooms:block/of_lift_door_2_low"
+  },
+  "col=2,high=false,open=true": {
+   "model": "backrooms:block/of_lift_door_2_low_open"
+  },
+  "col=2,high=true,open=false": {
+   "model": "backrooms:block/of_lift_door_2_high"
+  },
+  "col=2,high=true,open=true": {
+   "model": "backrooms:block/of_lift_door_2_high_open"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "part=column": {
+   "model": "backrooms:block/pf_fall_column"
+  },
+  "part=foam": {
+   "model": "backrooms:block/pf_fall_foam"
+  },
+  "part=film": {
+   "model": "backrooms:block/pf_fall_film"
+  }
+ }
+}

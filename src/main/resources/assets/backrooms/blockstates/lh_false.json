@@ -1,0 +1,4917 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "kind": "0",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_white_top"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "kind": "0",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_white_top",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "kind": "0",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_white_top",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "kind": "0",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_white_top",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "kind": "1",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_closet_top"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "kind": "1",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_closet_top",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "kind": "1",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_closet_top",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "kind": "1",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_closet_top",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "kind": "2",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_oak_top"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "kind": "2",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_oak_top",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "kind": "2",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_oak_top",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "kind": "2",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_oak_top",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "kind": "3",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_front_top"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "kind": "3",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_front_top",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "kind": "3",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_front_top",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "kind": "3",
+    "high": "true",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_front_top",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "high": "true",
+    "open": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_brick_top"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "high": "true",
+    "open": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_brick_top",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "high": "true",
+    "open": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_brick_top",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "high": "true",
+    "open": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_brick_top",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "kind": "0",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_white_bottom"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "kind": "0",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_white_bottom",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "kind": "0",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_white_bottom",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "kind": "0",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_white_bottom",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "kind": "1",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_closet_bottom"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "kind": "1",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_closet_bottom",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "kind": "1",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_closet_bottom",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "kind": "1",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_closet_bottom",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "kind": "2",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_oak_bottom"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "kind": "2",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_oak_bottom",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "kind": "2",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_oak_bottom",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "kind": "2",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_oak_bottom",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "kind": "3",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_front_bottom"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "kind": "3",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_front_bottom",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "kind": "3",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_front_bottom",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "kind": "3",
+    "high": "false",
+    "open": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_front_bottom",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "high": "false",
+    "open": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_brick_bottom"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "high": "false",
+    "open": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_brick_bottom",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "high": "false",
+    "open": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_brick_bottom",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "high": "false",
+    "open": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_false_brick_bottom",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "0",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "0",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_cream",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "1",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "1",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_white",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "2",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "2",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_terracotta",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "3",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "3",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_damask",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "4",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "4",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_stone",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "5",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "5",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_panel",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "6",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "6",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_blue",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "7",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "7",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_dingy",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "8",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "8",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "9",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "9",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_rose",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "10",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "10",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_concrete",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "11",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "11",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_black",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "12",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "12",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_blue",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "13",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "13",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_red",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "14",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "14",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_siding_grey",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "15",
+    "high": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow_base",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow",
+    "y": 270,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow",
+    "y": 90,
+    "uvlock": false
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "back": "15",
+    "high": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/lh_side_yellow",
+    "y": 180,
+    "uvlock": false
+   }
+  },
+  {
+   "apply": {
+    "model": "backrooms:block/lh_wall_caps"
+   }
+  }
+ ]
+}

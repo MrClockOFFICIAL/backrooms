@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "backrooms:block/pipes/rings",
+  "particle": "backrooms:block/pipes/rings"
+ },
+ "elements": [
+  {
+   "from": [
+    -16,
+    -0.9,
+    -16
+   ],
+   "to": [
+    32,
+    -0.9,
+    32
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

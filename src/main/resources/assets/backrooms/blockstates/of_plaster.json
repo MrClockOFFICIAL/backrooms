@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/of_plaster"
+  },
+  "facing=east": {
+   "model": "backrooms:block/of_plaster",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/of_plaster",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/of_plaster",
+   "y": 270
+  }
+ }
+}

@@ -237,6 +237,7 @@ public final class Level1 {
      * Sector's vaults are cooler, the Ouroboros Sector's machines warmer), a little cooler a floor down.
      */
     public static float temperatureAt(ServerLevel L, BlockPos p) {
+        if (net.lal.backrooms.pipes.PipeDreams.in(L)) return net.lal.backrooms.pipes.Dangers.temperature(L, p);
         if (L.dimension() != KEY) return 21;
         Level1Builder b = builder(L);
         int x = p.getX(), z = p.getZ();
@@ -260,6 +261,19 @@ public final class Level1 {
         if (b.gothic(x, z)) return 2;
         if (b.gild(x, z)) return 1;
         return 0;
+    }
+
+    /** The nearest few cells of a sector, built or not: by their stairwells. */
+    public static java.util.List<BlockPos> findSector(ServerLevel L, int sector, BlockPos from) {
+        java.util.List<BlockPos> out = new java.util.ArrayList<>();
+        int C = Level1Builder.CELL, ci = Math.floorDiv(from.getX(), C), cj = Math.floorDiv(from.getZ(), C), f = Math.clamp(Level1Builder.floorOf(from.getY()), 0, Level1Builder.FLOORS - 1);
+        for (int q = 0; q <= 60 && out.isEmpty(); q++) for (int i = ci - q; i <= ci + q; i++) for (int j = cj - q; j <= cj + q; j++)
+            if (Math.max(Math.abs(i - ci), Math.abs(j - cj)) == q && sector(L, i * C + C / 2, j * C + C / 2) == sector) {
+                int[] s = builder(L).stairwell(i, j);
+                out.add(new BlockPos(s[0] + 3, Level1Builder.floorY(f), s[1] + 8));
+            }
+        out.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(from)));
+        return out;
     }
 
     /** A light switch: every light within r blocks, on this floor, off (or back on, unless it's dead for good). Returns how many changed. */
@@ -581,6 +595,15 @@ public final class Level1 {
                 entries.add("cell|" + i + "|" + j);
                 setDirty();
             }
+        }
+
+        /** Regions that are a Pipe Area. */
+        public boolean hasPipes(int ri, int rj) { return entries.contains("pipes|" + ri + "|" + rj); }
+
+        void addPipes(int ri, int rj) {
+            if (hasPipes(ri, rj)) return;
+            entries.add("pipes|" + ri + "|" + rj);
+            setDirty();
         }
 
         /** Cells whose stairwells have had their headroom opened (Beta 1.0.01). */

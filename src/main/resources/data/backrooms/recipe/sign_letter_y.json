@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:sign_letter",
+ "result": {
+  "id": "backrooms:sign_letter",
+  "count": 1,
+  "components": {
+   "minecraft:block_state": {
+    "glyph": "24"
+   },
+   "minecraft:item_name": {
+    "text": "Sign Letter Y"
+   }
+  }
+ }
+}

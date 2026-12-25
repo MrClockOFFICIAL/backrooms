@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lh_steps"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lh_steps",
+   "y": 90,
+   "uvlock": false
+  },
+  "facing=south": {
+   "model": "backrooms:block/lh_steps",
+   "y": 180,
+   "uvlock": false
+  },
+  "facing=west": {
+   "model": "backrooms:block/lh_steps",
+   "y": 270,
+   "uvlock": false
+  }
+ }
+}

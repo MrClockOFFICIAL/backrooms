@@ -1,0 +1,67 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "backrooms:block/of/wet_carpet",
+  "t": {
+   "sprite": "backrooms:block/of/shallow",
+   "force_translucent": true
+  },
+  "particle": "backrooms:block/of/wet_carpet"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#a",
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#a",
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#a",
+     "cullface": "west"
+    },
+    "down": {
+     "texture": "#a",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#a"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    16,
+    0
+   ],
+   "to": [
+    16,
+    19,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

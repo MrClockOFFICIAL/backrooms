@@ -82,7 +82,7 @@ public final class Level94Weather {
             for (int i = 0; i < 18; i++) {                                       // a column of it, round the player
                 double x = p.getX() + (r.nextDouble() - 0.5) * 24, z = p.getZ() + (r.nextDouble() - 0.5) * 24, y = p.getY() + 6 + r.nextDouble() * 6;
                 if (kind == Kind.CLAYFALL) L.sendParticles(CLAY, x, y, z, 0, 0, -0.6, 0, 1.0);
-                else L.sendParticles(new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM, net.minecraft.world.item.Items.SNOWBALL), x, y, z, 1, 0.05, 0, 0.05, 0.0);
+                else L.sendParticles(ParticleTypes.ITEM_SNOWBALL, x, y, z, 1, 0.05, 0, 0.05, 0.0);
             }
             if (kind == Kind.SNOWSTOS && now % 20 == 0 && exposed(L, p)) {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1, false, true));

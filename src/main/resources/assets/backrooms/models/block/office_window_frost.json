@@ -1,0 +1,113 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "f": "backrooms:block/office_frame",
+  "g": "backrooms:block/office_window_frost",
+  "w": "backrooms:block/office_wall_white",
+  "particle": "backrooms:block/office_frame"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    9
+   ],
+   "to": [
+    16,
+    16,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#g"
+    }
+   },
+   "light_emission": 7,
+   "shade_direction_override": "up"
+  },
+  {
+   "from": [
+    0,
+    0,
+    10
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "east": {
+     "texture": "#f"
+    },
+    "west": {
+     "texture": "#f"
+    },
+    "up": {
+     "texture": "#f"
+    },
+    "down": {
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    10
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "south": {
+     "texture": "#w"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    7
+   ],
+   "to": [
+    0.8,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#f"
+    },
+    "east": {
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "from": [
+    15.2,
+    0,
+    7
+   ],
+   "to": [
+    16,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#f"
+    },
+    "west": {
+     "texture": "#f"
+    }
+   }
+  }
+ ]
+}

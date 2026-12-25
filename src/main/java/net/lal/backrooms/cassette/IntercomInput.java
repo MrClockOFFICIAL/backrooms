@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -170,7 +170,7 @@ public final class IntercomInput {
     }
 
     public static final Block PANEL = BackroomsMod.register("intercom_input", Panel::new,
-            BackroomsMod.indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion().lightLevel(s -> s.getValue(ON_AIR) ? 4 : 0));
+            BackroomsMod.indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> s.getValue(ON_AIR) ? 4 : 0));
 
     public static final BlockEntityType<Deck> DECK = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "intercom_input"), new BlockEntityType<>(Deck::new, java.util.Set.of(PANEL)));

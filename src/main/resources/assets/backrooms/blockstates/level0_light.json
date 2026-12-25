@@ -47,6 +47,30 @@
     },
     "lit=false,switched_off=true,style=3": {
       "model": "backrooms:block/level0_light_s3_off"
+    },
+    "lit=true,switched_off=false,style=4": {
+      "model": "backrooms:block/level0_light_s4"
+    },
+    "lit=true,switched_off=true,style=4": {
+      "model": "backrooms:block/level0_light_s4"
+    },
+    "lit=false,switched_off=false,style=4": {
+      "model": "backrooms:block/level0_light_s4_off"
+    },
+    "lit=false,switched_off=true,style=4": {
+      "model": "backrooms:block/level0_light_s4_off"
+    },
+    "lit=true,switched_off=false,style=5": {
+      "model": "backrooms:block/level0_light_s5"
+    },
+    "lit=true,switched_off=true,style=5": {
+      "model": "backrooms:block/level0_light_s5"
+    },
+    "lit=false,switched_off=false,style=5": {
+      "model": "backrooms:block/level0_light_s5_off"
+    },
+    "lit=false,switched_off=true,style=5": {
+      "model": "backrooms:block/level0_light_s5_off"
     }
   }
 }

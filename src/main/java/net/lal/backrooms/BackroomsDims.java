@@ -43,6 +43,10 @@ public final class BackroomsDims {
                 || dim == net.lal.backrooms.collective.Collective.KEY
                 || dim == net.lal.backrooms.dreamworld.Dreamworld.KEY
                 || dim == net.lal.backrooms.lattice.Lattice.KEY
+                || dim == net.lal.backrooms.home.Home.KEY
+                || dim == net.lal.backrooms.fun.Fun.KEY
+                || dim == net.lal.backrooms.longstair.LongStair.KEY
+                || dim == net.lal.backrooms.pipes.PipeDreams.KEY
                 || dim == net.lal.backrooms.clock.ClockDimension.KEY;
     }
 
@@ -67,6 +71,10 @@ public final class BackroomsDims {
         if (dim == net.lal.backrooms.dreamworld.Dreamworld.KEY) return "the Dreamworld";
         if (dim == net.lal.backrooms.lattice.Lattice.KEY) return "the Lattice";
         if (dim == net.lal.backrooms.clock.ClockDimension.KEY) return "the Clock Dimension";
+        if (dim == net.lal.backrooms.home.Home.KEY) return "Liminal Home";
+        if (dim == net.lal.backrooms.fun.Fun.KEY) return net.lal.backrooms.fun.Fun.NAME;
+        if (dim == net.lal.backrooms.longstair.LongStair.KEY) return net.lal.backrooms.longstair.LongStair.NAME;
+        if (dim == net.lal.backrooms.pipes.PipeDreams.KEY) return net.lal.backrooms.pipes.PipeDreams.NAME;
         if (dim == Level.OVERWORLD) return "the Overworld";
         if (dim == Level.NETHER) return "the Nether";
         if (dim == Level.END) return "the End";

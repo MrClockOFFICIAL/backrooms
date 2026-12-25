@@ -22,7 +22,7 @@ public final class VitalsHud {
     private VitalsHud() {}
 
     public static void init() {
-        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "vitals"), g -> VitalsHud.draw(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
+        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "vitals"), (g, hudDelta) -> VitalsHud.draw(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
         ClientTickEvents.END_CLIENT_TICK.register(VitalsHud::tick);
     }
 
@@ -62,6 +62,8 @@ public final class VitalsHud {
         if (!visible()) return;
         int H = g.guiHeight();
         bar(g, mc, "THIRST", thirstShown, 6, H - 40, 0xFF3c8ce0, 0xb8d0e8, thirstShown < 25, 0xb8d0e8);
+        double t = net.lal.backrooms.longstair.client.StairClient.degrees();                  // the endless staircase alone: how hot or cold it is
+        if (!Double.isNaN(t)) g.text(mc.font, Math.round(t) + " \u00b0C", 6, H - 92, 0xFF000000 | (t < -4 ? 0x9cc8f0 : t > 35 ? 0xf0905a : 0xd8d8d4), true);
         boolean flash = exhausted && (mc.player.tickCount / 4) % 2 == 0;
         bar(g, mc, "STAMINA", staminaShown, 6, H - 66, 0xFFd8c040, 0xe8e0b0, flash || staminaShown < 25, 0xe8e0b0);
     }

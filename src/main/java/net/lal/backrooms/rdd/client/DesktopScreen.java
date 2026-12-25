@@ -245,9 +245,7 @@ public class DesktopScreen extends Screen {
     // ---------------------------------------------------------------- drawing
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
-        final int mx = g.mouseX(), my = g.mouseY();
-        final float pt = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
         float k = k();
         if (k >= 1f) {
             drawScreen(g, mx, my, pt);
@@ -275,7 +273,7 @@ public class DesktopScreen extends Screen {
         } else {
             desktop(g, x, y, w, h, mx, my);
         }
-        super.extractRenderState(g);
+        super.extractRenderState(g, mx, my, pt);
         if (booted() && confirmOverwrite) confirm(g, mx, my);
         if (net.lal.backrooms.momo.mind.client.PerceptionClient.staticNow() || d.getIntOr("anomaly", -1) == 0 && ticks % 40 < 6) staticOver(g, x, y, w, h);
         // the glass: scanlines, a faint roll, a little vignette

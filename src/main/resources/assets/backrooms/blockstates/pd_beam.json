@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "backrooms:block/pipes/beam_x"
+  },
+  "axis=z": {
+   "model": "backrooms:block/pipes/beam_z"
+  }
+ }
+}

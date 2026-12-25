@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/office_carpet_tiles"
+   },
+   {
+    "model": "backrooms:block/office_carpet_tiles_2"
+   },
+   {
+    "model": "backrooms:block/office_carpet_tiles_3"
+   }
+  ]
+ }
+}

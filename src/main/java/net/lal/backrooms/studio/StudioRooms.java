@@ -50,8 +50,9 @@ public final class StudioRooms {
         var done = new java.util.ArrayList<net.minecraft.world.level.chunk.ChunkAccess>();
         for (int cx = x1 >> 4; cx <= x2 >> 4; cx++) for (int cz = z1 >> 4; cz <= z2 >> 4; cz++) {
             var ch = L.getChunk(cx, cz);
-            ch.fillBiomes((x, y, z) -> {
-                var was = ch.getBiome(x, y, z);
+            ch.fillBiomesFromNoise((qx, qy, qz) -> {   // (these count in fours of blocks)
+                int x = qx << 2, y = qy << 2, z = qz << 2;
+                var was = ch.getNoiseBiome(qx, qy, qz);
                 if (y < lo || y >= hi) return was;
                 if (x + 3 >= x1 && x <= x2 && z + 3 >= z1 && z <= z2) return dark ? dim.get() : bright.get();
                 return was.is(dim.get()) ? was : bright.get();

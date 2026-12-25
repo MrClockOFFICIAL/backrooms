@@ -57,6 +57,7 @@ public final class UpperFloors {
      * down to it) the floor under k, then floor k. One of them a call. False if there is nothing to do, or it can't be done there.
      */
     public static boolean step(ServerLevel level, int tx, int tz, int f, int k, RandomSource r) {
+        if (net.lal.backrooms.offices.OfficeLinks.capped(level, tx, tz)) return false;      // the way up to the Office Floors goes through there
         BackroomsTiles tiles = BackroomsTiles.get(level);
         Integer nb = tiles.floorY(tx, tz);
         if (nb != null && (!tiles.isV3(tx, tz) || nb != f)) return false;          // an older section, or one at another height: the floor ends there
@@ -77,11 +78,12 @@ public final class UpperFloors {
      * between them, and null comes back if there's no room for one; without, by chance.
      */
     static Layout build(ServerLevel level, int tx, int tz, int k, RandomSource r, Layout from) {
+        if (net.lal.backrooms.offices.OfficeLinks.capped(level, tx, tz)) return null;
         BackroomsTiles tiles = BackroomsTiles.get(level);
         Integer f = tiles.floorY(tx, tz);
         if (f == null || !tiles.isV3(tx, tz) || k < 1 || k > TOP) return null;
         int y = f + k * GAP;
-        if (tiles.hasFloor(tx, tz, y) || y + BackroomsGenerator.TALL + 3 >= level.getMaxY()) return null;
+        if (tiles.hasFloor(tx, tz, y) || y + BackroomsGenerator.TALL + 3 >= Strata.roof(level)) return null;
         long t0 = System.nanoTime(), seed = level.getSeed();
         boolean below = from != null || tiles.hasFloor(tx, tz, y - GAP), above = tiles.hasFloor(tx, tz, y + GAP);
         BlockPos origin = new BlockPos(tx * TILE, y, tz * TILE);

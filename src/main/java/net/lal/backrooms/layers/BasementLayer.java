@@ -39,6 +39,7 @@ final class BasementLayer {
         if (r.nextFloat() < BasementConfig.get().ironDoor) ironDoorAt(L, fd);
         if (r.nextFloat() < BasementConfig.get().fakeStairs) {                                  // and now and then a stair that goes nowhere: a few steps, then a wall
             Layers.Flight f = Layers.findFlight(P, r, r.nextBoolean(), fy, mine, ox, oz, false);
+            if (f != null) net.lal.backrooms.Landmarks.add(L, "l0:stairs_to_nowhere", new net.minecraft.core.BlockPos(f.x(), fy + 1, f.z()).relative(f.dir(), -2));
             if (f != null) Layers.buildFlight(L, new Layers.Flight(f.x(), f.z(), f.dir(), f.down(), f.floorY(), 3 + r.nextInt(3), false));   // never registered: there is no trigger
         }
         if (patch != null) rottenChute(L, d, patch[0], patch[1]);

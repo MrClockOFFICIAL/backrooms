@@ -43,7 +43,7 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -86,7 +86,7 @@ public final class StudioProps {
                     parts.add(new Part(a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt(), b));
                 }
                 Spec s = new Spec(o.get("name").getAsString(), o.get("group").getAsString(), o.get("solid").getAsBoolean(), o.get("light").getAsInt(), List.copyOf(parts));
-                var props = indestructible(MapColor.COLOR_BLACK, s.group.equals("speaker") || s.name.contains("rack") ? BlockSoundSets.METAL : BlockSoundSets.WOOD).noOcclusion().lightLevel(st -> s.light);
+                var props = indestructible(MapColor.COLOR_BLACK, s.group.equals("speaker") || s.name.contains("rack") ? SoundType.METAL : SoundType.WOOD).noOcclusion().lightLevel(st -> s.light);
                 if (!s.solid) props = props.noCollision();
                 Block b = register(s.name, p -> s.group.equals("turning") ? new Turning(p, s) : s.parts.size() > 1 ? new Big(p, s) : new Prop(p, s), props);
                 BY_NAME.put(s.name.substring("studio_".length()), b);
@@ -98,13 +98,13 @@ public final class StudioProps {
         }
     }
 
-    public static final Block CABLE = register("studio_cable", Cable::new, indestructible(MapColor.COLOR_BLACK, BlockSoundSets.WOOL).noOcclusion().noCollision());
-    public static final Block MIRROR = register("studio_mirror", Mirror::new, indestructible(MapColor.COLOR_GRAY, BlockSoundSets.GLASS));
-    public static final Block MESH = register("studio_mesh", p -> new IronBarsBlock(p) {}, indestructible(MapColor.METAL, BlockSoundSets.METAL).noOcclusion());
-    public static final Block SWITCH = register("studio_switch", Switch::new, indestructible(MapColor.SNOW, BlockSoundSets.STONE).noOcclusion().noCollision());
-    public static final Block DOOR = register("studio_door", p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p) {}, indestructible(MapColor.SNOW, BlockSoundSets.WOOD).noOcclusion());
-    public static final Block DOOR_LOCKED = register("studio_door_locked", ShutDoor::new, indestructible(MapColor.SNOW, BlockSoundSets.WOOD).noOcclusion());
-    public static final Block DOOR_FIRE = register("studio_door_fire", ShutDoor::new, indestructible(MapColor.COLOR_RED, BlockSoundSets.METAL).noOcclusion());
+    public static final Block CABLE = register("studio_cable", Cable::new, indestructible(MapColor.COLOR_BLACK, SoundType.WOOL).noOcclusion().noCollision());
+    public static final Block MIRROR = register("studio_mirror", Mirror::new, indestructible(MapColor.COLOR_GRAY, SoundType.GLASS));
+    public static final Block MESH = register("studio_mesh", p -> new IronBarsBlock(p) {}, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block SWITCH = register("studio_switch", Switch::new, indestructible(MapColor.SNOW, SoundType.STONE).noOcclusion().noCollision());
+    public static final Block DOOR = register("studio_door", p -> new DoorBlock(BlockSetType.OAK, p) {}, indestructible(MapColor.SNOW, SoundType.WOOD).noOcclusion());
+    public static final Block DOOR_LOCKED = register("studio_door_locked", ShutDoor::new, indestructible(MapColor.SNOW, SoundType.WOOD).noOcclusion());
+    public static final Block DOOR_FIRE = register("studio_door_fire", ShutDoor::new, indestructible(MapColor.COLOR_RED, SoundType.METAL).noOcclusion());
 
     public static final BlockEntityType<Turner> TURNER = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "studio_turner"),
             FabricBlockEntityTypeBuilder.create(Turner::new, get("fan"), get("fan_big"), get("placard")).build());
@@ -178,13 +178,17 @@ public final class StudioProps {
         @Override
         protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player p, BlockHitResult hit) {
             boolean tape = spec.name.equals("studio_tape") || spec.name.equals("studio_tape_desk"), sheet = spec.name.equals("studio_paper");
-            if (!tape && !sheet && !StudioTapes.holds(spec.name)) return InteractionResult.PASS;
+            boolean lamp = StudioNoise.isLamp(spec.name), shutter = spec.name.equals("studio_shutter");
+            if (!tape && !sheet && !lamp && !shutter && !StudioTapes.holds(spec.name)) return InteractionResult.PASS;
             if (l instanceof ServerLevel L && p instanceof net.minecraft.server.level.ServerPlayer sp) {
-                if (tape) StudioTapes.take(L, pos, sp);
+                BlockPos first = pos.subtract(offset(spec.parts.get(part(s)), s.getValue(FACING)));
+                if (lamp) StudioNoise.lamp(L, first, spec, s.getValue(FACING));
+                else if (shutter) StudioDock.use(L, first, s.getValue(FACING));
+                else if (tape) StudioTapes.take(L, pos, sp);
                 else if (sheet) StudioTapes.sheet(L, pos, sp);
                 else {
                     L.playSound(null, pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.25f, 0.8f);
-                    if (!StudioTapes.search(L, pos.subtract(offset(spec.parts.get(part(s)), s.getValue(FACING))), sp)) sp.sendOverlayMessage(net.minecraft.network.chat.Component.literal(spec.name.startsWith("studio_tape_shelf") ? "Empty boxes, all of these." : "Nothing in here."));
+                    if (!StudioTapes.search(L, first, sp)) sp.sendOverlayMessage(net.minecraft.network.chat.Component.literal(spec.name.startsWith("studio_deck_wall") ? "All of these are still copying." : spec.name.startsWith("studio_tape_shelf") ? "Empty boxes, all of these." : "Nothing in here."));
                 }
             }
             return InteractionResult.SUCCESS;

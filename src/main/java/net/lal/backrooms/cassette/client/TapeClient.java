@@ -67,7 +67,7 @@ public final class TapeClient {
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> PLAYING.values().removeIf(s -> s.isStopped() && s.started));
         net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.MISC_OVERLAYS,
-                Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "tape_pulse"), g -> TapeClient.pulse(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
+                Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "tape_pulse"), (g, hudDelta) -> TapeClient.pulse(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
     }
 
     static void play(TapeNet.Play p) {

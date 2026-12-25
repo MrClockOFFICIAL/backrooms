@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/lf/poster_c",
+  "particle": "backrooms:block/lf/poster_c"
+ },
+ "elements": [
+  {
+   "from": [
+    2.0,
+    1.0,
+    7.95
+   ],
+   "to": [
+    14.0,
+    15.0,
+    8.05
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

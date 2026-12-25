@@ -1,0 +1,48 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "backrooms:block/lh/asphalt_line",
+  "b": "backrooms:block/lh/asphalt",
+  "particle": "backrooms:block/lh/asphalt"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#b",
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#b",
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#b",
+     "cullface": "west"
+    },
+    "up": {
+     "texture": "#a",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#b",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "backrooms:block/lf/writing_62",
+  "particle": "backrooms:block/lf/writing_62"
+ },
+ "elements": [
+  {
+   "from": [
+    -16,
+    -16,
+    15.9
+   ],
+   "to": [
+    32,
+    32,
+    15.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#a"
+    }
+   }
+  }
+ ]
+}

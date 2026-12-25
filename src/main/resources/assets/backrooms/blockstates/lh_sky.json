@@ -1,0 +1,196 @@
+{
+ "variants": {
+  "tile=0": {
+   "model": "backrooms:block/lh_sky_0"
+  },
+  "tile=1": {
+   "model": "backrooms:block/lh_sky_1"
+  },
+  "tile=2": {
+   "model": "backrooms:block/lh_sky_2"
+  },
+  "tile=3": {
+   "model": "backrooms:block/lh_sky_3"
+  },
+  "tile=4": {
+   "model": "backrooms:block/lh_sky_4"
+  },
+  "tile=5": {
+   "model": "backrooms:block/lh_sky_5"
+  },
+  "tile=6": {
+   "model": "backrooms:block/lh_sky_6"
+  },
+  "tile=7": {
+   "model": "backrooms:block/lh_sky_7"
+  },
+  "tile=8": {
+   "model": "backrooms:block/lh_sky_8"
+  },
+  "tile=9": {
+   "model": "backrooms:block/lh_sky_9"
+  },
+  "tile=10": {
+   "model": "backrooms:block/lh_sky_10"
+  },
+  "tile=11": {
+   "model": "backrooms:block/lh_sky_11"
+  },
+  "tile=12": {
+   "model": "backrooms:block/lh_sky_12"
+  },
+  "tile=13": {
+   "model": "backrooms:block/lh_sky_13"
+  },
+  "tile=14": {
+   "model": "backrooms:block/lh_sky_14"
+  },
+  "tile=15": {
+   "model": "backrooms:block/lh_sky_15"
+  },
+  "tile=16": {
+   "model": "backrooms:block/lh_sky_16"
+  },
+  "tile=17": {
+   "model": "backrooms:block/lh_sky_17"
+  },
+  "tile=18": {
+   "model": "backrooms:block/lh_sky_18"
+  },
+  "tile=19": {
+   "model": "backrooms:block/lh_sky_19"
+  },
+  "tile=20": {
+   "model": "backrooms:block/lh_sky_20"
+  },
+  "tile=21": {
+   "model": "backrooms:block/lh_sky_21"
+  },
+  "tile=22": {
+   "model": "backrooms:block/lh_sky_22"
+  },
+  "tile=23": {
+   "model": "backrooms:block/lh_sky_23"
+  },
+  "tile=24": {
+   "model": "backrooms:block/lh_sky_24"
+  },
+  "tile=25": {
+   "model": "backrooms:block/lh_sky_25"
+  },
+  "tile=26": {
+   "model": "backrooms:block/lh_sky_26"
+  },
+  "tile=27": {
+   "model": "backrooms:block/lh_sky_27"
+  },
+  "tile=28": {
+   "model": "backrooms:block/lh_sky_28"
+  },
+  "tile=29": {
+   "model": "backrooms:block/lh_sky_29"
+  },
+  "tile=30": {
+   "model": "backrooms:block/lh_sky_30"
+  },
+  "tile=31": {
+   "model": "backrooms:block/lh_sky_31"
+  },
+  "tile=32": {
+   "model": "backrooms:block/lh_sky_32"
+  },
+  "tile=33": {
+   "model": "backrooms:block/lh_sky_33"
+  },
+  "tile=34": {
+   "model": "backrooms:block/lh_sky_34"
+  },
+  "tile=35": {
+   "model": "backrooms:block/lh_sky_35"
+  },
+  "tile=36": {
+   "model": "backrooms:block/lh_sky_36"
+  },
+  "tile=37": {
+   "model": "backrooms:block/lh_sky_37"
+  },
+  "tile=38": {
+   "model": "backrooms:block/lh_sky_38"
+  },
+  "tile=39": {
+   "model": "backrooms:block/lh_sky_39"
+  },
+  "tile=40": {
+   "model": "backrooms:block/lh_sky_40"
+  },
+  "tile=41": {
+   "model": "backrooms:block/lh_sky_41"
+  },
+  "tile=42": {
+   "model": "backrooms:block/lh_sky_42"
+  },
+  "tile=43": {
+   "model": "backrooms:block/lh_sky_43"
+  },
+  "tile=44": {
+   "model": "backrooms:block/lh_sky_44"
+  },
+  "tile=45": {
+   "model": "backrooms:block/lh_sky_45"
+  },
+  "tile=46": {
+   "model": "backrooms:block/lh_sky_46"
+  },
+  "tile=47": {
+   "model": "backrooms:block/lh_sky_47"
+  },
+  "tile=48": {
+   "model": "backrooms:block/lh_sky_48"
+  },
+  "tile=49": {
+   "model": "backrooms:block/lh_sky_49"
+  },
+  "tile=50": {
+   "model": "backrooms:block/lh_sky_50"
+  },
+  "tile=51": {
+   "model": "backrooms:block/lh_sky_51"
+  },
+  "tile=52": {
+   "model": "backrooms:block/lh_sky_52"
+  },
+  "tile=53": {
+   "model": "backrooms:block/lh_sky_53"
+  },
+  "tile=54": {
+   "model": "backrooms:block/lh_sky_54"
+  },
+  "tile=55": {
+   "model": "backrooms:block/lh_sky_55"
+  },
+  "tile=56": {
+   "model": "backrooms:block/lh_sky_56"
+  },
+  "tile=57": {
+   "model": "backrooms:block/lh_sky_57"
+  },
+  "tile=58": {
+   "model": "backrooms:block/lh_sky_58"
+  },
+  "tile=59": {
+   "model": "backrooms:block/lh_sky_59"
+  },
+  "tile=60": {
+   "model": "backrooms:block/lh_sky_60"
+  },
+  "tile=61": {
+   "model": "backrooms:block/lh_sky_61"
+  },
+  "tile=62": {
+   "model": "backrooms:block/lh_sky_62"
+  },
+  "tile=63": {
+   "model": "backrooms:block/lh_sky_63"
+  }
+ }
+}

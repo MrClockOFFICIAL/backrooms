@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/office_carpet_speckled"
+   },
+   {
+    "model": "backrooms:block/office_carpet_speckled_2"
+   },
+   {
+    "model": "backrooms:block/office_carpet_speckled_3"
+   },
+   {
+    "model": "backrooms:block/office_carpet_speckled_4"
+   }
+  ]
+ }
+}

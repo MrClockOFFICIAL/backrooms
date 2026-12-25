@@ -1,0 +1,86 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/wood",
+  "particle": "backrooms:block/of/wood"
+ },
+ "elements": [
+  {
+   "from": [
+    9,
+    -13,
+    8
+   ],
+   "to": [
+    9.8,
+    14,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.8,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.8,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.8,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.8,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.8,
+      0.8
+     ]
+    },
+    "down": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      0.8,
+      0.8
+     ]
+    }
+   },
+   "rotation": {
+    "axis": "z",
+    "angle": -8,
+    "origin": [
+     9,
+     -13,
+     8
+    ]
+   }
+  }
+ ]
+}

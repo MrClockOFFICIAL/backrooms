@@ -1,0 +1,12 @@
+{
+ "parent": "minecraft:block/cube",
+ "textures": {
+  "north": "backrooms:block/of/garage_floor",
+  "south": "backrooms:block/of/garage_floor",
+  "east": "backrooms:block/of/garage_floor",
+  "west": "backrooms:block/of/garage_floor",
+  "down": "backrooms:block/of/garage_floor",
+  "up": "backrooms:block/of/garage_line",
+  "particle": "backrooms:block/of/garage_floor"
+ }
+}

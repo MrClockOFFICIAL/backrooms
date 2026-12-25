@@ -44,7 +44,7 @@ public class BacteriaNests extends SavedData {
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!(entity instanceof net.minecraft.server.level.ServerPlayer p) || !(p.level() instanceof ServerLevel level)) return;
             BacteriaConfig cfg = BacteriaConfig.get();
-            if (!cfg.nests || !net.lal.backrooms.momo.spawn.MomoSpawner.inBackrooms(level, p)) return;
+            if (!cfg.nests || !net.lal.backrooms.momo.spawn.MomoSpawner.inBackrooms(level, p) || net.lal.backrooms.offices.Offices.in(level, p.getY())) return;
             BlockPos at = p.blockPosition();
             if (get(level).add(at) && cfg.mould) scatter(level, at, 3, 9);
         });

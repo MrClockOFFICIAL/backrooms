@@ -30,9 +30,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * volume slider.
  */
 public final class LevelAmbience {
-    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE, LATTICE, DREAM, STUDIO, STREET, WATER, BASEMENT }
+    public enum Place { NONE, LEVEL0, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, MOTION, DEEP_POOLS, COLLECTIVE, LATTICE, DREAM, STUDIO, STREET, WATER, BASEMENT, OFFICES, HOME, FUN, PIPES }
 
-    private static int poolFarT = 600;
+    private static int poolFarT = 600, poolFloorT = 500;
     private static final Loop[] poolAreas = new Loop[net.lal.backrooms.pools.PoolSounds.AREA.length];
     private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, fabled, motionDay, motionNight;
     private static Loop colHum, colHall, colBuzz, latticeWind, dreamBreeze;
@@ -43,7 +43,7 @@ public final class LevelAmbience {
     /** the Level 0 update: the Studio's room tone, the Red Street's hum, Water Damage's four stages, and their one-offs. */
     private static Loop studioLoop, streetLoop, basementLoop;
     /** The Studio's rooms, each its own: carpet rooms, long halls, antenna halls, the hiss of a ring of speakers, a booth, a control room's window, and the lamps' buzz. */
-    private static Loop stCarpet, stLong, stAntenna, stHiss, stBooth, stGlass, stPanels, stCold;
+    private static Loop stCarpet, stLong, stAntenna, stHiss, stBooth, stGlass, stPanels, stCold, stRig, stDeep, stDecks;
     private static int stringT = 300, thumpT = 600;
     private static double stepX, stepZ, strode;
     private static int bsmKnockT = 900, bsmDripT = 120, bsmThudT = 2400, bsmVentT = 1500;
@@ -72,7 +72,13 @@ public final class LevelAmbience {
             java.util.Arrays.fill(poolAreas, null);
             java.util.Arrays.fill(waterLoops, null);
             studioLoop = streetLoop = basementLoop = null;
-            stCarpet = stLong = stAntenna = stHiss = stBooth = stGlass = stPanels = stCold = null;
+            stCarpet = stLong = stAntenna = stHiss = stBooth = stGlass = stPanels = stCold = stRig = stDeep = stDecks = null;
+            net.lal.backrooms.offices.client.OfficeAmbience.reset();
+            net.lal.backrooms.home.client.HomeAmbience.reset();
+            net.lal.backrooms.fun.client.FunAmbience.reset();
+            net.lal.backrooms.shop.client.EndClient.reset();
+            net.lal.backrooms.longstair.client.StairAmbience.reset();
+            net.lal.backrooms.pipes.client.PipeAmbience.reset();
             level0 = pools = mill = den = potholes = level1 = gild = gothic = fabled = motionDay = motionNight = colHum = colHall = colBuzz = latticeWind = dreamBreeze = null;
             return;
         }
@@ -80,7 +86,13 @@ public final class LevelAmbience {
             checkTimer = 20;
             place = detect(mc.level, p.blockPosition());
         }
-        level0 = keep(mc, level0, LevelSounds.LEVEL0_LOOP, place == Place.LEVEL0, 0.55f);
+        net.lal.backrooms.offices.client.OfficeAmbience.tick(mc, place == Place.OFFICES);
+        net.lal.backrooms.home.client.HomeAmbience.tick(mc, place == Place.HOME);
+        net.lal.backrooms.fun.client.FunAmbience.tick(mc, place == Place.FUN);
+        net.lal.backrooms.shop.client.EndClient.tick(mc);
+        net.lal.backrooms.longstair.client.StairAmbience.tick(mc);
+        net.lal.backrooms.pipes.client.PipeAmbience.tick(mc);
+        level0 = keep(mc, level0, LevelSounds.LEVEL0_LOOP, place == Place.LEVEL0 && !net.lal.backrooms.shop.client.EndClient.inside(), 0.55f);
         pools = keep(mc, pools, LevelSounds.POOLROOMS_LOOP, place == Place.POOLROOMS, 0.75f);
         mill = keep(mc, mill, LevelSounds.FISHER_MILL_LOOP, place == Place.MILL, 0.6f);
         den = keep(mc, den, LevelSounds.DEN_LOOP, place == Place.DEN, 0.75f);
@@ -100,6 +112,7 @@ public final class LevelAmbience {
             poolFarT = 700 + r.nextInt(1700);
             distant(mc, r.nextBoolean() ? net.lal.backrooms.pools.PoolSounds.FAR_PUMP : net.lal.backrooms.pools.PoolSounds.FAR_WATER, r, 9, 20);
         }
+        floors(mc, p.getRandom(), pa, net.lal.backrooms.pools.client.PoolClient.floor());
         // Motion: a breeze and wind chimes by day; crickets by night
         boolean motion = place == Place.MOTION;
         long clock = Math.floorMod(mc.level.getDefaultClockTime(), 24000L);
@@ -122,12 +135,17 @@ public final class LevelAmbience {
         if (place == Place.STUDIO) {
             RandomSource r = p.getRandom();
             var h = net.lal.backrooms.studio.client.StudioClient.here();
+            if (h.is(Kind.MASTER)) return;                                                                       // (nothing at all in there)
             boolean hush = h.is(Kind.BOOTH) || h.is(Kind.VHS);
             if (--speakerHumT <= 0) {                                                                            // the speakers always hum, quietly: six seconds, seamless, from the nearest one within 14 blocks
                 speakerHumT = 120;
                 if (!hush) fromBlock(mc, LevelSounds.STUDIO_HUM, r, h.is(Kind.SPEAKER) ? 0.35f : 0.25f, net.lal.backrooms.studio.StudioBlocks.SPEAKER, 14, false);
             }
             if (StudioSongClient.playing()) return;                                                             // (every speaker has something else on)
+            if (h.kind() == net.lal.backrooms.studio.StudioNet.RIGGING) {
+                if (--stringT <= 0) { stringT = 300 + r.nextInt(600); distant(mc, LevelSounds.STUDIO_RIG_CREAK, r, 6, 16); }
+                return;
+            }
             if (h.is(Kind.VHS)) {                                                                                // one quiet thump, now and then: but not while they are holding their breath
                 if (--thumpT <= 0) {
                     thumpT = 700 + r.nextInt(1400);
@@ -288,23 +306,34 @@ public final class LevelAmbience {
         return 0;
     }
 
+    /** Test hook: which of the Studio's loops are on. */
+    public static String studioOn() {
+        StringBuilder out = new StringBuilder();
+        for (Loop l : new Loop[]{studioLoop, stCold, stCarpet, stLong, stAntenna, stHiss, stBooth, stGlass, stPanels, stRig, stDeep, stDecks}) if (l != null && !l.isStopped()) out.append(l.getIdentifier()).append(' ');
+        return out.toString();
+    }
+
     /** The Studio's loops, one for the kind of room you are in, and what comes back of your footsteps there. */
     private static void studioRooms(Minecraft mc, LocalPlayer p) {
         boolean in = place == Place.STUDIO;
         var h = net.lal.backrooms.studio.client.StudioClient.here();
         boolean hush = (h.flags() & net.lal.backrooms.studio.StudioNet.HUSH) != 0, dark = (h.flags() & net.lal.backrooms.studio.StudioNet.DARK) != 0;
         boolean big = h.is(Kind.ORCHESTRA) || h.is(Kind.THEATRE) || h.is(Kind.SET) || h.is(Kind.ECHO) || h.is(Kind.LONE), cold = h.is(Kind.AIRCON);
-        boolean carpet = h.is(Kind.CARPET) || h.is(Kind.CHAIRS) || h.is(Kind.CLOCKS), booth = h.is(Kind.BOOTH) || h.is(Kind.DRUM), control = h.is(Kind.CONTROL) || h.is(Kind.COPY), tape = h.is(Kind.VHS), lng = h.is(Kind.LONG) || big, antenna = h.is(Kind.ANTENNA);
-        studioLoop = keep(mc, studioLoop, LevelSounds.STUDIO_LOOP, in && !carpet && !booth && !control && !tape && !lng && !antenna && !cold, 0.6f);
+        boolean none = h.is(Kind.MASTER), rig = h.kind() == net.lal.backrooms.studio.StudioNet.RIGGING, decks = h.is(Kind.DUPE), wide = h.is(Kind.DOCK) || h.is(Kind.LOT);
+        boolean carpet = h.is(Kind.CARPET) || h.is(Kind.CHAIRS) || h.is(Kind.CLOCKS), booth = h.is(Kind.BOOTH) || h.is(Kind.DRUM) || h.is(Kind.RADIO), control = h.is(Kind.CONTROL) || h.is(Kind.COPY), tape = h.is(Kind.VHS), lng = h.is(Kind.LONG) || big, antenna = h.is(Kind.ANTENNA);
+        studioLoop = keep(mc, studioLoop, LevelSounds.STUDIO_LOOP, in && !carpet && !booth && !control && !tape && !lng && !antenna && !cold && !none && !rig && !decks && !wide, 0.6f);
+        stRig = keep(mc, stRig, LevelSounds.STUDIO_RIG, in && rig, 0.6f);
+        stDecks = keep(mc, stDecks, LevelSounds.STUDIO_DECKS, in && decks, 0.5f);
+        stDeep = keep(mc, stDeep, LevelSounds.STUDIO_DEEP, in && (h.flags() & net.lal.backrooms.studio.StudioNet.DEEP) != 0 && !none, 0.5f);
         stCold = keep(mc, stCold, LevelSounds.STUDIO_COLD, in && cold, 0.8f);
         stCarpet = keep(mc, stCarpet, LevelSounds.STUDIO_CARPET, in && carpet, 0.5f);
-        stLong = keep(mc, stLong, LevelSounds.STUDIO_LONG, in && lng, 0.6f);
+        stLong = keep(mc, stLong, LevelSounds.STUDIO_LONG, in && (lng || wide), 0.6f);
         stAntenna = keep(mc, stAntenna, LevelSounds.STUDIO_ANTENNA, in && antenna, 0.5f);
         stHiss = keep(mc, stHiss, LevelSounds.STUDIO_HISS, in && tape && !hush, 0.55f);
         if (stHiss != null && hush) stHiss.cut();
         stBooth = keep(mc, stBooth, LevelSounds.STUDIO_BOOTH, in && booth, 0.6f);
         stGlass = keep(mc, stGlass, LevelSounds.STUDIO_GLASS, in && control, 0.55f);
-        boolean lamps = h.is(Kind.SPEAKER) || h.is(Kind.STAIR) || h.is(Kind.GREEN) || h.is(Kind.CAGE) || h.is(Kind.CLOSET) || h.is(Kind.JUNCTION) || h.is(Kind.PIANO) || h.is(Kind.STORE) || h.is(Kind.ARCHIVE) || h.is(Kind.REPAIR) || h.kind() == net.lal.backrooms.studio.StudioNet.HALL;
+        boolean lamps = h.is(Kind.SPEAKER) || h.is(Kind.STAIR) || h.is(Kind.GREEN) || h.is(Kind.CAGE) || h.is(Kind.CLOSET) || h.is(Kind.JUNCTION) || h.is(Kind.PIANO) || h.is(Kind.STORE) || h.is(Kind.ARCHIVE) || h.is(Kind.REPAIR) || h.is(Kind.LAMPS) || h.is(Kind.FOLEY) || h.kind() == net.lal.backrooms.studio.StudioNet.HALL;
         stPanels = keep(mc, stPanels, LevelSounds.STUDIO_PANELS, in && lamps && !dark, 0.28f);
         if (stPanels != null && dark) stPanels.cut();
         double dx = p.getX() - stepX, dz = p.getZ() - stepZ, d = Math.sqrt(dx * dx + dz * dz);
@@ -347,13 +376,29 @@ public final class LevelAmbience {
         return true;
     }
 
+    /** The poolrooms' other floors: down an atrium you hear them, muffled; through a slab only a dull thud now and then, from the one over you. */
+    private static void floors(Minecraft mc, RandomSource r, int area, int floor) {
+        if (area < 0 || floor == 0 || area == net.lal.backrooms.pools.PoolSounds.QUIET || --poolFloorT > 0) return;
+        boolean open = area == net.lal.backrooms.pools.PoolSounds.ATRIUM || area == net.lal.backrooms.pools.PoolSounds.FALLING;
+        poolFloorT = open ? 300 + r.nextInt(800) : 1200 + r.nextInt(2600);                                   // every 15 to 55 s, or 1 to 3 min
+        if (!open && floor <= 1) return;                                                                      // (there is nothing over the Roof)
+        double a = r.nextDouble() * Math.PI * 2, d = 4 + r.nextInt(8), y = open ? (floor > 1 && r.nextBoolean() ? 30 : -30) : 14;
+        SoundEvent e = !open ? net.lal.backrooms.pools.PoolSounds.OVERHEAD : switch (r.nextInt(4)) {
+            case 0 -> net.lal.backrooms.pools.PoolSounds.FAR_WATER;
+            case 1 -> net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE;
+            default -> net.minecraft.sounds.SoundEvents.GENERIC_SPLASH;
+        };
+        mc.getSoundManager().play(new SimpleSoundInstance(e, net.minecraft.sounds.SoundSource.AMBIENT, open ? 2.4f : 1f, open ? 0.55f + r.nextFloat() * 0.15f : 0.9f + r.nextFloat() * 0.2f, r,
+                mc.player.getX() + Math.cos(a) * d, mc.player.getY() + y, mc.player.getZ() + Math.sin(a) * d));
+    }
+
     private static void distant(Minecraft mc, SoundEvent e, RandomSource r, int min, int max) {
         double a = r.nextDouble() * Math.PI * 2, d = min + r.nextInt(max - min);
         mc.getSoundManager().play(SimpleSoundInstance.forAmbientMood(e, r, Math.cos(a) * d, r.nextInt(9) - 4, Math.sin(a) * d));
     }
 
     /** Starts, keeps or fades out one loop. Returns the loop to keep tracking (or null once gone). */
-    private static Loop keep(Minecraft mc, Loop loop, SoundEvent event, boolean wanted, float volume) {
+    public static Loop keep(Minecraft mc, Loop loop, SoundEvent event, boolean wanted, float volume) {
         if (wanted && (loop == null || loop.isStopped() || !mc.getSoundManager().isActive(loop))) {
             loop = new Loop(event, volume);
             mc.getSoundManager().play(loop);
@@ -374,9 +419,13 @@ public final class LevelAmbience {
         if (level.dimension() == net.lal.backrooms.collective.Collective.KEY) return Place.COLLECTIVE;
         if (level.dimension() == net.lal.backrooms.level94.Level94.KEY) return Place.MOTION;
         if (level.dimension() == net.lal.backrooms.pools.Poolrooms.KEY) return Place.DEEP_POOLS;
+        if (level.dimension() == net.lal.backrooms.home.Home.KEY) return Place.HOME;
+        if (level.dimension() == net.lal.backrooms.fun.Fun.KEY) return Place.FUN;
+        if (net.lal.backrooms.pipes.PipeDreams.in(level)) return Place.PIPES;
         if (net.lal.backrooms.Strata.isLevel0Dim(level)) {                                    // the layers under Level 0 share its dimension: by how deep you are
             int layer = net.lal.backrooms.Strata.at(at.getY());
             if (layer == net.lal.backrooms.Strata.BASEMENT) return Place.BASEMENT;
+            if (layer == net.lal.backrooms.Strata.OFFICES) return Place.OFFICES;
             if (layer == net.lal.backrooms.Strata.STUDIO) return at.getX() >= 300_000 ? Place.STREET : Place.STUDIO;
         }
         int ws = waterStageAt(level, at);
@@ -451,7 +500,7 @@ public final class LevelAmbience {
     private static boolean isLevel0Floor(Level level, BlockPos at) {
         for (int dy = 0; dy >= -2; dy--) {
             BlockState s = level.getBlockState(at.offset(0, dy, 0));
-            if (s.is(BackroomsMod.LEVEL0_CARPET) || s.is(BackroomsMod.LEVEL0_CARPET_SLAB) || s.is(BackroomsMod.LEVEL0_CARPET_STAIRS))
+            if (s.is(BackroomsMod.LEVEL0_CARPET) || s.is(BackroomsMod.LEVEL0_CARPET_TAN) || s.is(BackroomsMod.LEVEL0_CARPET_SLAB) || s.is(BackroomsMod.LEVEL0_CARPET_STAIRS))
                 return true;
         }
         return false;

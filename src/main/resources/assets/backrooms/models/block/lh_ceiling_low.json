@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "bottom": "backrooms:block/lh/ceiling",
+  "top": "backrooms:block/lh/ceiling",
+  "side": "backrooms:block/lh/ceiling"
+ }
+}

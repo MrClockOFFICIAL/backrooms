@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "backrooms:block/lh/wood_light",
+  "top": "backrooms:block/lh/wood_light",
+  "side": "backrooms:block/lh/wood_light"
+ }
+}

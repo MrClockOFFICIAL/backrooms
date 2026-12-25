@@ -55,6 +55,10 @@ public final class StudioVisitors {
         StudioNet.Here told;
         int tears;
         /** The panes of a mirror that show somebody, to this player only. */
+        /** The Rigging they are up in, when they last left one, and whether somebody is to be under it. */
+        StudioRender loft;
+        long down = -10_000;
+        boolean under;
         List<BlockPos> panes = List.of();
         Vec3 pane;
         long paneTill;
@@ -74,7 +78,7 @@ public final class StudioVisitors {
     /** Test hooks: make the next visit's figure sure (its kind), or the next look into a mirror; and how many there have been, how each went. */
     public static volatile int force = -1;
     public static volatile boolean forceMirror;
-    public static volatile int stillShown, crouchingShown, mirrorShown;
+    public static volatile int stillShown, crouchingShown, mirrorShown, lookingShown;
     public static volatile String went = "", why = "";
 
     static void clear() {
@@ -108,6 +112,7 @@ public final class StudioVisitors {
             }
             if (v.now != null) keep(L, p, v);
             else if (v.due >= 0 && p.tickCount % 5 == 0) appear(L, p, v);
+            else if (v.under && v.loft != null && p.tickCount % 5 == 0) lookUp(L, p, v);
             if (v.pane != null || p.tickCount % 20 == 0) mirror(L, p, v);
         }
     }
@@ -127,22 +132,43 @@ public final class StudioVisitors {
             v.came = now;
             if (q != null && !again && !p.isSpectator()) enter(L, p, v, q);
         }
+        StudioRender up = here && q == null ? loft(L, p) : null;
+        if (up != null && v.loft != null && up.level == v.loft.level && up.maze.rx == v.loft.maze.rx && up.maze.rz == v.loft.maze.rz) v.loft = up;      // (the same one, worked out again)
+        if (up != v.loft) {
+            if (v.loft != null) { v.down = L.getGameTime(); if (v.now != null && v.now.who.kind() == StudioFigure.LOOKING) end(L, v, "left"); }
+            v.loft = up;
+            int n = StudioConfig.get().lookingUp;
+            boolean told = force == StudioFigure.LOOKING;
+            v.under = up != null && !p.isSpectator() && (told || L.getGameTime() - v.down > 1200 && n > 0 && p.getRandom().nextInt(n) == 0);
+            if (v.under && told) force = -1;
+        }
         int kind = StudioNet.NONE, flags = 0;
         if (q != null) {
-            StudioRender R = StudioRegions.at(L, at.getX(), at.getZ());
+            StudioRender R = StudioRegions.at(L, at);
             kind = q.s.kind.ordinal();
             if (!StudioLights.lit(L, R, q)) flags |= StudioNet.DARK;
             if (v.now != null && v.now.who.kind() == StudioFigure.CROUCHING) flags |= StudioNet.HUSH;
         } else if (here) {
             int i = Math.floorDiv(at.getX(), StudioBuilder.CELL), j = Math.floorDiv(at.getZ(), StudioBuilder.CELL);
-            Studio.Data d = Studio.Data.get(L);
-            if (d.has(i, j) && !d.old(i, j)) kind = StudioNet.HALL;
+            int level = StudioLevels.of(p.getY());
+            if (up != null) kind = StudioNet.RIGGING;
+            else if (Studio.Data.get(L).has(level, i, j) && !StudioRegions.old(L, at)) kind = StudioNet.HALL;
         }
+        if (here && StudioLevels.of(p.getY()) == StudioLevels.BOTTOM) flags |= StudioNet.DEEP;
         StudioNet.Here h = new StudioNet.Here(kind, flags, v.tears);
         if (!h.equals(v.told)) {
             v.told = h;
             ServerPlayNetworking.send(p, h);
         }
+    }
+
+    /** The Rigging a player is up in, or null. */
+    static StudioRender loft(ServerLevel L, ServerPlayer p) {
+        int level = StudioLevels.of(p.getY());
+        if (p.getY() < StudioLevels.floor(level) + StudioRender.LOFT_FLOOR || p.getY() > StudioLevels.floor(level) + StudioRender.LOFT) return null;
+        if (!Studio.Data.get(L).has(level, Math.floorDiv(p.getBlockX(), StudioBuilder.CELL), Math.floorDiv(p.getBlockZ(), StudioBuilder.CELL))) return null;
+        StudioRender R = StudioRegions.at(L, p.blockPosition());
+        return R.rig != null && R.rig.in(Math.floorMod(p.getBlockX(), StudioRender.S), Math.floorMod(p.getBlockZ(), StudioRender.S)) ? R : null;
     }
 
     private static void enter(ServerLevel L, ServerPlayer p, Visit v, StudioRender.Room q) {
@@ -174,7 +200,7 @@ public final class StudioVisitors {
 
     /** They are never seen to appear: it waits for a moment when nobody in the room is looking that way. */
     private static void appear(ServerLevel L, ServerPlayer p, Visit v) {
-        StudioRender R = StudioRegions.at(L, p.getBlockX(), p.getBlockZ());
+        StudioRender R = StudioRegions.at(L, p.blockPosition());
         StudioRender.Room q = v.room;
         Vec3 at = null;
         float yaw = 0;
@@ -232,6 +258,45 @@ public final class StudioVisitors {
         if (e.kind() == StudioFigure.STILL) stillShown++; else crouchingShown++;
     }
 
+    /** Somebody in a room below, black and thin, looking straight up at you. They are never seen to come. */
+    private static void lookUp(ServerLevel L, ServerPlayer p, Visit v) {
+        StudioRender R = v.loft;
+        if (R.rig == null || R.rig.under.isEmpty()) return;
+        int[] no = new int[4];
+        for (int t = 0; t < 60; t++) {
+            StudioRender.Room q = R.rig.under.get(p.getRandom().nextInt(R.rig.under.size()));
+            BlockPos b = StudioRegions.world(R, new BlockPos(q.x0 + 1 + p.getRandom().nextInt(q.w - 2), q.base + 1, q.z0 + 1 + p.getRandom().nextInt(q.d - 2)));
+            if (!L.getBlockState(b).isAir() || !L.getBlockState(b.above()).isAir() || !L.getBlockState(b.above(2)).isAir() || !L.getBlockState(b.below()).isSolidRender()) { no[0]++; continue; }
+            Vec3 at = Vec3.atBottomCenterOf(b), head = at.add(0, 2, 0);
+            if (head.distanceTo(p.getEyePosition()) > 40) { no[1]++; continue; }
+            if (!unwatched(L, q, head, 0.62)) { no[2]++; continue; }
+            if (!clear(L, p, head)) { no[3]++; continue; }
+            StudioFigure e = StudioFigure.TYPE.create(L, EntitySpawnReason.EVENT);
+            if (e == null) return;
+            Sighting s = new Sighting();
+            s.who = e;
+            s.room = q;
+            s.middle = at;
+            s.born = L.getGameTime();
+            e.kind(StudioFigure.LOOKING);
+            e.kept = s.born;
+            e.snapTo(at.x, at.y, at.z, 0, 0);
+            stare(e, p);
+            L.addFreshEntity(e);
+            v.now = s;
+            v.under = false;
+            lookingShown++;
+            return;
+        }
+        why = "no floor " + no[0] + ", far " + no[1] + ", watched " + no[2] + ", hidden " + no[3];
+    }
+
+    private static void stare(StudioFigure e, ServerPlayer p) {
+        Vec3 d = p.getEyePosition().subtract(e.position().add(0, 2, 0));
+        e.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+        e.setXRot((float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z))));
+    }
+
     private static boolean unwatched(ServerLevel L, StudioRender.Room q, Vec3 at, double cone) {
         for (ServerPlayer o : L.players()) if (o.position().distanceTo(at) < 48 && facing(o, at) > cone && !o.isSpectator()) return false;
         return true;
@@ -243,6 +308,17 @@ public final class StudioVisitors {
         long age = L.getGameTime() - s.born;
         if (e.isRemoved()) { v.now = null; return; }
         e.kept = L.getGameTime();
+        if (e.kind() == StudioFigure.LOOKING) {
+            Vec3 t = e.position().add(0, 1.8, 0);
+            for (ServerPlayer o : L.players()) if (o.position().distanceTo(e.position()) < NEAR && !o.isSpectator()) { end(L, v, "near"); return; }
+            stare(e, p);
+            if (facing(p, t) > 0.6 && clear(L, p, t)) {
+                if (!s.seen) { s.seen = true; scare(p); }
+                s.away = 0;
+            } else if (s.seen && facing(p, t) < 0.4 && ++s.away >= 5) end(L, v, "looked away");
+            else if (age > 2400) end(L, v, "never seen");
+            return;
+        }
         if (e.kind() == StudioFigure.STILL) {
             Vec3 t = e.position().add(0, 1.3, 0);
             for (ServerPlayer o : L.players()) if (o.position().distanceTo(e.position()) < NEAR && !o.isSpectator()) { end(L, v, "near"); return; }
@@ -282,7 +358,7 @@ public final class StudioVisitors {
         StudioFigure e = s.who;
         BlockPos at = e.blockPosition();
         if (e.kind() == StudioFigure.CROUCHING) v.tears++;                                            // (the client is told with its next look round, within a quarter of a second)
-        else if (s.seen && L.getRandom().nextInt(2) == 0 && L.getBlockState(at).isAir() && L.getBlockState(at.below()).isSolidRender())
+        else if (e.kind() == StudioFigure.STILL && s.seen && L.getRandom().nextInt(2) == 0 && L.getBlockState(at).isAir() && L.getBlockState(at.below()).isSolidRender())
             L.setBlock(at, StudioProps.state("paper", Direction.from2DDataValue(L.getRandom().nextInt(4)), 0), 3);
         e.discard();
     }

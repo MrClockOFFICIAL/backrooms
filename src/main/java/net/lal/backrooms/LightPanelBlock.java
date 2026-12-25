@@ -20,8 +20,8 @@ public class LightPanelBlock extends Block {
     /** Turned off at a light switch: stays dark until switched back on. */
     public static final BooleanProperty SWITCHED_OFF = BooleanProperty.create("switched_off");
 
-    /** The look of the panel (the Level 0 update): 0 the old flat panel, 1 a square four-tube panel, 2 a round downlight, 3 a long slit. */
-    public static final net.minecraft.world.level.block.state.properties.IntegerProperty STYLE = net.minecraft.world.level.block.state.properties.IntegerProperty.create("style", 0, 3);
+    /** The look of the panel (the Level 0 update): 0 the old flat panel, 1 a square four-tube panel, 2 a round downlight, 3 a long slit, 4 and 5 a bare strip (along x, along z). */
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty STYLE = net.minecraft.world.level.block.state.properties.IntegerProperty.create("style", 0, 5);
 
     public LightPanelBlock(BlockBehaviour.Properties props) {
         super(props);

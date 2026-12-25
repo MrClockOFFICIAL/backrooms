@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/of_lino"
+   },
+   {
+    "model": "backrooms:block/of_lino_2"
+   }
+  ]
+ }
+}

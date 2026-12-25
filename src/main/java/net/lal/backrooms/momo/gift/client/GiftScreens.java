@@ -37,8 +37,8 @@ public final class GiftScreens {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor g) {
-            super.extractRenderState(g);
+        public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+            super.extractRenderState(g, mx, my, pt);
             int w = 190, line = 13;
             List<FormattedCharSequence> lines = font.split(Component.literal(text), w - 46);
             int h = Math.max(110, 44 + lines.size() * line + 26), x = (width - w) / 2, y = (height - h) / 2;
@@ -69,12 +69,12 @@ public final class GiftScreens {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor g) {
-            super.extractRenderState(g);
+        public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+            super.extractRenderState(g, mx, my, pt);
             int w = Math.min(256, width - 40), h = w * 192 / 256, x = (width - w) / 2, y = (height - h) / 2 - 6;
             g.fill(x - 8, y - 7, x + w + 11, y + h + 27, 0x66000000);
             g.fill(x - 10, y - 10, x + w + 10, y + h + 26, 0xFFECEAE4);
-            g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, PICTURE, x, y, 0, 0, w, h, 256, 192, 256, 192, 0xFFFFFFFF);
+            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, PICTURE, x, y, 0, 0, w, h, 256, 192, 256, 192, 0xFFFFFFFF);
         }
 
         @Override

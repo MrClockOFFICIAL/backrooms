@@ -1,0 +1,68 @@
+{
+ "variants": {
+  "bent=false,facing=north,tip=false": {
+   "model": "backrooms:block/pf_board_base",
+   "y": 0
+  },
+  "bent=true,facing=north,tip=false": {
+   "model": "backrooms:block/pf_board_base_bent",
+   "y": 0
+  },
+  "bent=false,facing=north,tip=true": {
+   "model": "backrooms:block/pf_board_tip",
+   "y": 0
+  },
+  "bent=true,facing=north,tip=true": {
+   "model": "backrooms:block/pf_board_tip_bent",
+   "y": 0
+  },
+  "bent=false,facing=east,tip=false": {
+   "model": "backrooms:block/pf_board_base",
+   "y": 90
+  },
+  "bent=true,facing=east,tip=false": {
+   "model": "backrooms:block/pf_board_base_bent",
+   "y": 90
+  },
+  "bent=false,facing=east,tip=true": {
+   "model": "backrooms:block/pf_board_tip",
+   "y": 90
+  },
+  "bent=true,facing=east,tip=true": {
+   "model": "backrooms:block/pf_board_tip_bent",
+   "y": 90
+  },
+  "bent=false,facing=south,tip=false": {
+   "model": "backrooms:block/pf_board_base",
+   "y": 180
+  },
+  "bent=true,facing=south,tip=false": {
+   "model": "backrooms:block/pf_board_base_bent",
+   "y": 180
+  },
+  "bent=false,facing=south,tip=true": {
+   "model": "backrooms:block/pf_board_tip",
+   "y": 180
+  },
+  "bent=true,facing=south,tip=true": {
+   "model": "backrooms:block/pf_board_tip_bent",
+   "y": 180
+  },
+  "bent=false,facing=west,tip=false": {
+   "model": "backrooms:block/pf_board_base",
+   "y": 270
+  },
+  "bent=true,facing=west,tip=false": {
+   "model": "backrooms:block/pf_board_base_bent",
+   "y": 270
+  },
+  "bent=false,facing=west,tip=true": {
+   "model": "backrooms:block/pf_board_tip",
+   "y": 270
+  },
+  "bent=true,facing=west,tip=true": {
+   "model": "backrooms:block/pf_board_tip_bent",
+   "y": 270
+  }
+ }
+}

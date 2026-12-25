@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/lh_carpet_pale"
+   },
+   {
+    "model": "backrooms:block/lh_carpet_pale_1"
+   },
+   {
+    "model": "backrooms:block/lh_carpet_pale_2"
+   },
+   {
+    "model": "backrooms:block/lh_carpet_pale_3"
+   }
+  ]
+ }
+}

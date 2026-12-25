@@ -3,7 +3,7 @@ package net.lal.backrooms.momo;
 import java.util.List;
 
 import com.mojang.brigadier.CommandDispatcher;
-import net.minecraft.commands.arguments.IntegerArgument;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 
 import net.lal.backrooms.momo.ai.MomoState;
 import net.lal.backrooms.momo.config.MomoConfig;
@@ -61,9 +61,9 @@ public final class MomoCommands {
                     c.getSource().sendSuccess(() -> Component.literal("Momo has forgotten you."), false);
                     return 1;
                 }))
-                .then(Commands.literal("set").then(Commands.argument("count", IntegerArgument.integer(0, 99)).executes(c -> {
+                .then(Commands.literal("set").then(Commands.argument("count", IntegerArgumentType.integer(0, 99)).executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
-                    int n = IntegerArgument.getInteger(c, "count");
+                    int n = IntegerArgumentType.getInteger(c, "count");
                     EncounterTracker t = EncounterTracker.get(c.getSource().getLevel());
                     t.setEncounters(p.getUUID(), n);
                     t.clearCooldowns(p.getUUID());
@@ -83,10 +83,10 @@ public final class MomoCommands {
                     + String.join(", ", net.lal.backrooms.momo.sound.MomoSounds.names())), false);
             return 1;
         }));
-        snd.then(Commands.literal("play").then(Commands.argument("event", net.minecraft.commands.arguments.StringArgument.word())
-                .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String t : net.lal.backrooms.momo.sound.MomoSounds.names()) b.suggest(t); return b.buildFuture(); }).toBrigadier())
+        snd.then(Commands.literal("play").then(Commands.argument("event", com.mojang.brigadier.arguments.StringArgumentType.word())
+                .suggests(((net.lal.backrooms.ServerSuggestion) (srv, c, b) -> { for (String t : net.lal.backrooms.momo.sound.MomoSounds.names()) b.suggest(t); return b.buildFuture(); }).toBrigadier())
                 .executes(c -> {
-                    String n = net.minecraft.commands.arguments.StringArgument.getString(c, "event");
+                    String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "event");
                     int k = net.lal.backrooms.momo.sound.MomoSoundDebug.schedule(c.getSource().getPlayerOrException(), List.of(n), 1);
                     c.getSource().sendSuccess(() -> Component.literal(k == 0 ? "No such event: " + n : "Playing " + n), false);
                     return k;
@@ -167,16 +167,16 @@ public final class MomoCommands {
         });
         var set = Commands.literal("set");
         for (var k : net.lal.backrooms.momo.mind.Bonds.Score.values())
-            set.then(Commands.literal(k.name().toLowerCase()).then(Commands.argument("value", net.minecraft.commands.arguments.DoubleArgument.doubleArg(-100, 100)).executes(c -> {
+            set.then(Commands.literal(k.name().toLowerCase()).then(Commands.argument("value", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(-100, 100)).executes(c -> {
                 ServerPlayer p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "player");
-                double v = net.minecraft.commands.arguments.DoubleArgument.getDouble(c, "value");
+                double v = com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "value");
                 net.lal.backrooms.momo.mind.Bonds.get(c.getSource().getServer()).set(p.getUUID(), k, v, c.getSource().getServer().overworld().getGameTime());
                 c.getSource().sendSuccess(() -> Component.literal(k.name().toLowerCase() + " set to " + v + " (her type follows after a while)."), false);
                 return 1;
             })));
-        set.then(Commands.literal("grudge").then(Commands.argument("value", net.minecraft.commands.arguments.DoubleArgument.doubleArg(0, 100)).executes(c -> {
+        set.then(Commands.literal("grudge").then(Commands.argument("value", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0, 100)).executes(c -> {
             ServerPlayer p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "player");
-            double v = net.minecraft.commands.arguments.DoubleArgument.getDouble(c, "value");
+            double v = com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "value");
             net.lal.backrooms.momo.mind.Bonds.get(c.getSource().getServer()).setGrudge(p.getUUID(), v, "command", c.getSource().getServer().overworld().getGameTime());
             c.getSource().sendSuccess(() -> Component.literal("grudge set to " + v), false);
             return 1;
@@ -201,7 +201,7 @@ public final class MomoCommands {
     /** Everything under /momo needs operator permission, except /momo phone privacy (each player's own switch). */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> operatorsOnly(com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> root) {
-        var op = Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER));
+        var op = Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS);
         var open = Commands.literal("momo");
         for (var child : root.build().getChildren()) {
             if (child.getName().equals("phone")) {
@@ -237,8 +237,8 @@ public final class MomoCommands {
         ServerPlayer p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "player");
         String[] why = new String[1];
         String situation = null, kind = null;
-        try { situation = net.minecraft.commands.arguments.StringArgument.getString(c, "situation"); } catch (IllegalArgumentException ignored) { }
-        try { kind = net.minecraft.commands.arguments.StringArgument.getString(c, "kind"); } catch (IllegalArgumentException ignored) { }
+        try { situation = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "situation"); } catch (IllegalArgumentException ignored) { }
+        try { kind = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "kind"); } catch (IllegalArgumentException ignored) { }
         String sent = situation == null ? net.lal.backrooms.momo.phone.PhoneSupport.text(p, null, why, force)
                 : net.lal.backrooms.momo.phone.PhoneSupport.textSituation(p, situation, kind, why);
         if (sent == null) {
@@ -264,15 +264,15 @@ public final class MomoCommands {
     /** /momo text and /momo phone ...: her phone (Mobile Networks). Groundwork: situations and kinds come with her writing. */
     private static void phone(com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> root) {
         var player = Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player());
-        var sit = Commands.argument("situation", net.minecraft.commands.arguments.StringArgument.word())
-                .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String t : net.lal.backrooms.momo.phone.PhoneSupport.situations()) b.suggest(t); return b.buildFuture(); }).toBrigadier())
+        var sit = Commands.argument("situation", com.mojang.brigadier.arguments.StringArgumentType.word())
+                .suggests(((net.lal.backrooms.ServerSuggestion) (srv, c, b) -> { for (String t : net.lal.backrooms.momo.phone.PhoneSupport.situations()) b.suggest(t); return b.buildFuture(); }).toBrigadier())
                 .executes(c -> phoneText(c, true))
-                .then(Commands.argument("kind", net.minecraft.commands.arguments.StringArgument.word())
-                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String t : new String[]{"short", "odd", "sharp"}) b.suggest(t); return b.buildFuture(); }).toBrigadier())
+                .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests(((net.lal.backrooms.ServerSuggestion) (srv, c, b) -> { for (String t : new String[]{"short", "odd", "sharp"}) b.suggest(t); return b.buildFuture(); }).toBrigadier())
                         .executes(c -> phoneText(c, true)));
         for (String what : new String[]{"call", "call_silent", "flood", "typing"}) player.then(Commands.literal(what).executes(c -> phoneAct(c, what, 0)));
-        player.then(Commands.literal("silence").then(Commands.argument("days", net.minecraft.commands.arguments.DoubleArgument.doubleArg(0, 100))
-                .executes(c -> phoneAct(c, "silence", net.minecraft.commands.arguments.DoubleArgument.getDouble(c, "days")))));
+        player.then(Commands.literal("silence").then(Commands.argument("days", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0, 100))
+                .executes(c -> phoneAct(c, "silence", com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "days")))));
         root.then(Commands.literal("text").then(player.executes(c -> phoneText(c, true)).then(sit)));
         var ph = Commands.literal("phone");
         ph.then(Commands.literal("text").then(Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player()).executes(c -> phoneText(c, true))));

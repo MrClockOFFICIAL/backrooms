@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lf_stage_step"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lf_stage_step",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lf_stage_step",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lf_stage_step",
+   "y": 270
+  }
+ }
+}

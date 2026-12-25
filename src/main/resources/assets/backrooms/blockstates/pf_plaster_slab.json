@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/pf_plaster_slab"
+  },
+  "type=double": {
+   "model": "backrooms:block/pf_plaster"
+  },
+  "type=top": {
+   "model": "backrooms:block/pf_plaster_slab_top"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lh_fern"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lh_fern",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lh_fern",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lh_fern",
+   "y": 270
+  }
+ }
+}

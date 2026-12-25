@@ -4,22 +4,36 @@
   "package": "net.lal.backrooms.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "ItemTintSourcesAccessor",
     "ArmPoseMixin",
     "PerceptionHideMixin",
     "PerceptionParticleMixin",
     "PerceptionSoundMixin",
     "CameraMixin",
+    "BallsOverlayMixin",
+    "ChannelMixin",
+    "AudioLibraryMixin",
     "SoundEngineMixin",
     "PoolFogMixin",
+    "DripMixin",
     "PoolLightMixin",
     "TapeLookMixin",
-    "CreativeTabsMixin"
+    "CreativeTabsMixin",
+    "SlowTurnMixin",
+    "LedFeetMixin",
+    "LevelExtractorMixin",
+    "HudUnderMixin",
+    "HeldPictureMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "mixins": [
+    "StairHungerMixin",
+    "HomeCrawlMixin",
     "CraftingLockMixin",
-    "ViewDistanceMixin"
+    "ViewDistanceMixin",
+    "StudioNoiseMixin",
+    "TextDisplayAccessor"
   ]
 }

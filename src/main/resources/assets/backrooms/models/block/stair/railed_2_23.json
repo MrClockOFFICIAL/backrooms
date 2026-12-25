@@ -1,0 +1,135 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "t0": "backrooms:block/stair/tread_0",
+  "t1": "backrooms:block/stair/tread_1",
+  "t2": "backrooms:block/stair/tread_2",
+  "side": "backrooms:block/stair/tread_side",
+  "outer": "backrooms:block/stair/tread_outer",
+  "inner": "backrooms:block/stair/tread_inner",
+  "particle": "backrooms:block/stair/tread_side",
+  "plaster": "backrooms:block/stair/plaster",
+  "rail": "backrooms:block/stair/rail"
+ },
+ "elements": [
+  {
+   "from": [
+    -0.4879,
+    0,
+    -2.3493
+   ],
+   "to": [
+    4.3121,
+    16,
+    2.3534
+   ],
+   "rotation": {
+    "axis": "y",
+    "angle": -20.4167,
+    "origin": [
+     1.9121,
+     0,
+     0.0021
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      9.6,
+      0,
+      13.6,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "west": {
+     "uv": [
+      9.6,
+      0,
+      13.6,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      4,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4,
+      16
+     ],
+     "texture": "#plaster"
+    }
+   }
+  },
+  {
+   "from": [
+    -1.9114,
+    0,
+    1.3916
+   ],
+   "to": [
+    2.8886,
+    16,
+    6.0943
+   ],
+   "rotation": {
+    "axis": "y",
+    "angle": -21.25,
+    "origin": [
+     0.4886,
+     0,
+     3.7429
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      1.5,
+      0,
+      5.5,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "west": {
+     "uv": [
+      1.5,
+      0,
+      5.5,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      4,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4,
+      16
+     ],
+     "texture": "#plaster"
+    }
+   }
+  }
+ ]
+}

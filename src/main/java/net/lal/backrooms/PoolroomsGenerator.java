@@ -65,6 +65,8 @@ public final class PoolroomsGenerator {
         /** Round-arch pieces: {x, y, z, ArchBlock.Shape ordinal, facing ordinal, the column's airTop when planned}. */
         public final List<int[]> arches = new ArrayList<>();
         /** The dark lower level, per column: its floor, the top of its air (none if not above the floor), its water. */
+        /** columns of deep pool kept shallower because a cavern of the dark level lies under them */
+        public int kept;
         public final int[][] dFloor = new int[SIZE][SIZE], dAir = new int[SIZE][SIZE], dWater = new int[SIZE][SIZE];
         /** A dark stripe in this column's floor block (lane lines). */
         public final boolean[][] lane = new boolean[SIZE][SIZE];
@@ -288,6 +290,7 @@ public final class PoolroomsGenerator {
 
         // ---- waterfalls pouring out of the walls into pools, and drains pouring down into the dark level
         P.waterfalls = waterfalls(P, r, 2 + r.nextInt(5));
+        if (P.darkLevel) keepPoolFloors(P);
         if (P.darkLevel) drains(P, r);
         P.darkZones = P.darkLevel ? P.darkZones : 0;
 
@@ -821,6 +824,37 @@ public final class PoolroomsGenerator {
             return true;
         }
         return false;
+    }
+
+    /**
+     * The deepest white pools reach down as far as the dark level's ceiling: over a cavern, or
+     * right beside one, their floor is kept above it, or the pool runs out into the dark rooms.
+     */
+    private static void keepPoolFloors(Plan P) {
+        for (int x = 1; x < SIZE - 1; x++)
+            for (int z = 1; z < SIZE - 1; z++)
+                if (P.water[x][z] != Integer.MIN_VALUE && P.floorTop[x][z] <= cavernTop(P, x, z)) {
+                    P.floorTop[x][z] = cavernTop(P, x, z) + 1;
+                    P.kept++;
+                }
+    }
+
+    /** The highest block of open cavern under this column or the eight round it. */
+    private static int cavernTop(Plan P, int x, int z) {
+        int top = Integer.MIN_VALUE;
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++)
+                if (P.dAir[x + dx][z + dz] > P.dFloor[x + dx][z + dz]) top = Math.max(top, P.dAir[x + dx][z + dz]);
+        return top;
+    }
+
+    /** Water columns of the white level whose floor or side is open to a cavern (should be none). */
+    public static int leaks(Plan P) {
+        int n = 0;
+        for (int x = 1; x < SIZE - 1; x++)
+            for (int z = 1; z < SIZE - 1; z++)
+                if (P.water[x][z] > P.floorTop[x][z] && P.floorTop[x][z] <= cavernTop(P, x, z)) n++;
+        return n;
     }
 
     /** Drains: where a white pool lies over a dark one, a shaft in its floor pours a waterfall down into it. */

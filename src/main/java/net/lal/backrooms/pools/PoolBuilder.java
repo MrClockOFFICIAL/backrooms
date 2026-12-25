@@ -70,9 +70,35 @@ public final class PoolBuilder {
     public final List<BlockPos> stairSpots = new ArrayList<>(), ladderSpots = new ArrayList<>(), waterfallSpots = new ArrayList<>(), drainSpots = new ArrayList<>(),
             slideSpots = new ArrayList<>(), exitSpots = new ArrayList<>(), fittingSpots = new ArrayList<>(), basketSpots = new ArrayList<>();
 
+    /** The stack of floors this is one of, which one, what it is like, and how far over the main floor's height it is built (0 and null: the poolrooms from before the floors). */
+    final Stack stack;
+    public final int floor, dy;
+    public final Floors.Kind kind;
+    /** What is put before a region's key in what is written down. */
+    final String tag;
+
     public PoolBuilder(ServerLevel level, long seed) {
+        this(level, seed, null, -1);
+    }
+
+    PoolBuilder(ServerLevel level, long seed, Stack stack, int floor) {
         this.level = level;
         this.seed = seed;
+        this.stack = stack;
+        this.floor = floor;
+        dy = stack == null ? 0 : Floors.rise(stack.count, floor);
+        kind = stack == null ? null : stack.kinds[floor];
+        tag = stack == null ? "" : "f" + dy + "|";
+    }
+
+    /** What its floors are laid with, where nothing says otherwise. */
+    BlockState floorTile() {
+        return (kind == Floors.Kind.LOWER ? PoolStyle.POOL_FLOOR : PoolStyle.TILE).defaultBlockState();
+    }
+
+    /** Whether the way out, in one region of 64, is on this floor. */
+    boolean hasExit() {
+        return kind == null || kind == Floors.Kind.MAIN;
     }
 
     public ServerLevel level() {
@@ -81,6 +107,15 @@ public final class PoolBuilder {
 
     public static boolean blue(int L) {
         return L >= 3 && L < LEVELS;
+    }
+
+    /** The heights this builder may write to, for a level. */
+    private int low(int L) {
+        return stack == null ? bandBottom(L) : kind == Floors.Kind.DEEP ? WALK[MAIN] - 63 : WALK[MAIN] - 16;
+    }
+
+    private int high(int L) {
+        return stack == null ? bandTop(L) : floor == 0 ? WALK[MAIN] + 45 : WALK[MAIN] + Floors.HIGHEST;
     }
 
     public static int bandBottom(int L) {
@@ -162,7 +197,15 @@ public final class PoolBuilder {
             versions.clear();
             versionsFor = now;
         }
-        return versions.computeIfAbsent(key(i, j), k -> Poolrooms.Data.get(level).version(i, j));
+        return versions.computeIfAbsent(key(i, j), k -> {
+            int v = real(i, j);
+            return stack == null ? Math.min(v, 3) : v == 4 ? 3 : Math.min(v, 2);              // (3: a maze like this one; less: ground from before it)
+        });
+    }
+
+    /** The same, by its own number: 4 the six floors, and to those the maze of one floor (3) is ground from before. */
+    int real(int i, int j) {
+        return Poolrooms.Data.get(level).version(i, j);
     }
 
     void forgetVersion(int i, int j) {
@@ -175,13 +218,13 @@ public final class PoolBuilder {
      */
     private int openAs(int rx, int rz) {
         return opens.computeIfAbsent(key(rx, rz), k -> {
-            String s = Poolrooms.Data.get(level).find("o|" + rx + "|" + rz + "|");
+            String s = Poolrooms.Data.get(level).find("o|" + tag + rx + "|" + rz + "|");
             if (s != null) return s.equals("0") ? -1 : s.equals("1") ? GreatHalls.STYLES : s.charAt(1) - '0';
             // built, and nothing written down: a maze always is, so it was open, from before the great halls
             Poolrooms.Data d = Poolrooms.Data.get(level);
-            if (wasOpen(d, rx, rz)) return GreatHalls.STYLES;
+            if (stack == null && wasOpen(d, rx, rz)) return GreatHalls.STYLES;
             if (!PoolMaze.open(seed, rx, rz, this::couldOpen)) return -1;
-            for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) if ((i | j) != 0 && wasOpen(d, rx + i, rz + j)) return -1;      // (one from before, chosen by an older config)
+            if (stack == null) for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) if ((i | j) != 0 && wasOpen(d, rx + i, rz + j)) return -1;      // (one from before, chosen by an older config)
             return ordinary(DeckLayout.rolled(this, rx, rz)) ? GreatHalls.style(unit(rx, rz, 712)) : GreatHalls.STYLES;
         });
     }
@@ -213,7 +256,8 @@ public final class PoolBuilder {
     /** Written down as soon as anything of the region or of a maze beside it is built. */
     void note(int rx, int rz) {
         Poolrooms.Data d = Poolrooms.Data.get(level);
-        String k = "o|" + rx + "|" + rz + "|";
+        if (stack != null) stack.note(rx, rz);
+        String k = "o|" + tag + rx + "|" + rz + "|";
         if (d.find(k) != null) return;
         int o = openAs(rx, rz);
         d.write(k + (o < 0 ? "0" : o == GreatHalls.STYLES ? "1" : "g" + o));
@@ -229,6 +273,10 @@ public final class PoolBuilder {
 
     private boolean couldOpen(int rx, int rz) {
         if (rx == 0 && rz == 0) return false;                                              // where you come in
+        if (stack != null) {
+            if (PoolMaze.roll(seed, rx, rz, 0x0BE6L) >= Floors.LARGE[kind.ordinal()]) return false;
+            for (Stack.Feature f : stack.of(rx, rz)) if (f.on(floor) && !f.type.small()) return false;      // (an area needs its walls, and passages to it)
+        }
         double u = PoolMaze.roll(seed, rx, rz, 0x0BE5L);
         boolean could = switch (DeckLayout.rolled(this, rx, rz)) {
             case DeckLayout.LAP, DeckLayout.DRAINED, DeckLayout.LANE, DeckLayout.CHILDREN, DeckLayout.WAVE, DeckLayout.INFINITY -> true;      // (they are nothing without their size)
@@ -280,6 +328,11 @@ public final class PoolBuilder {
     /** Which loop a place in the maze has ({@link PoolSounds#SPACES}), or -1: its family's own, or not the maze. */
     int ambience(int x, int y, int z) {
         if (!inMaze(x, z)) return -1;
+        if (stack != null) {
+            Stack.Feature f = stack.within(x, y + dy, z);
+            String own = f == null ? null : f.type.sound();
+            if (own != null) return PoolSounds.space(own);
+        }
         MazeRooms m = maze(Math.floorDiv(x, REGION), Math.floorDiv(z, REGION));
         PoolMaze.Space s = m.space(x, z);
         if (s == null) {
@@ -305,11 +358,16 @@ public final class PoolBuilder {
             case STAIRWELL, PLUNGE, FLOODED_STAIR, JUNCTION -> "tight";
             default -> null;
         };
+        if (kind != null && (n == null || n.equals("tight")) && (kind == Floors.Kind.UNDERCROFT || kind == Floors.Kind.DEEP)) n = kind == Floors.Kind.DEEP ? "deep" : "undercroft";
         return n == null ? -1 : PoolSounds.space(n);
     }
 
     /** The fog of a place in the maze: 2 dark (the areas below the main floor), 5 steam, or 0. */
     int tint(int x, int y, int z) {
+        if (stack != null) {
+            Stack.Feature f = stack.within(x, y + dy, z);
+            if (f != null) return f.type == Ways.HAMMAM || f.type == Ways.GREENHOUSE ? 7 : f.top != f.bottom && !f.type.joins() ? 6 : 0;
+        }
         PoolMaze.Space s = spaceAt(x, z);
         return s == null ? 0 : s.kind == PoolMaze.Kind.STEAM ? 5 : s.kind.below() && y < WALK[MAIN] - 4 ? 2 : 0;
     }
@@ -328,7 +386,10 @@ public final class PoolBuilder {
             case VESTIBULE -> "a vestibule";
             case JUNCTION -> "a crossing";
             case GREAT -> DeckLayout.title(maze(Math.floorDiv(x, REGION), Math.floorDiv(z, REGION)).windows[s.id].zone());
-            default -> null;
+            default -> {                                                               // (a room is of the family its own window looks into, not always its region's)
+                MazeRooms.Window w = maze(Math.floorDiv(x, REGION), Math.floorDiv(z, REGION)).windows[s.id];
+                yield w == null ? null : DeckLayout.title(w.zone());
+            }
         };
     }
 
@@ -345,7 +406,7 @@ public final class PoolBuilder {
     /** Whether the second column is in a cell built with an older floor plan than the first's: never written into. */
     private boolean older(int x, int z, int nx, int nz) {
         int i = cellOf(nx), j = cellOf(nz);
-        return (i != cellOf(x) || j != cellOf(z)) && version(i, j) < version(cellOf(x), cellOf(z));
+        return (i != cellOf(x) || j != cellOf(z)) && (version(i, j) < version(cellOf(x), cellOf(z)) || real(i, j) != real(cellOf(x), cellOf(z)));
     }
 
     // ------------------------------------------------------------------ which area
@@ -812,7 +873,7 @@ public final class PoolBuilder {
             for (int sx = 0; sx < CELL; sx += 16)
                 for (int sz = 0; sz < CELL; sz += 16) {
                     final int x0 = i * CELL + sx, z0 = j * CELL + sz;
-                    work.add(() -> solidify(x0, z0, bandBottom(MAIN), bandTop(MAIN)));
+                    work.add(() -> solidify(x0, z0, low(MAIN) + dy, high(MAIN) + dy));
                 }
         for (int sx = 0; sx < CELL; sx += 16)
             for (int sz = 0; sz < CELL; sz += 16) {
@@ -827,6 +888,12 @@ public final class PoolBuilder {
                         work.add(() -> carve(LOWER, x0, z0, 16));
                     }
             work.add(() -> DeckFloors.things(this, i, j));
+            if (stack != null)
+                for (int sx = 0; sx < CELL; sx += 16)
+                    for (int sz = 0; sz < CELL; sz += 16) {
+                        final int x0 = i * CELL + sx, z0 = j * CELL + sz;
+                        work.add(() -> stack.build(this, floor, x0, z0));
+                    }
             return;
         }
         work.add(() -> features(i, j, L));
@@ -858,7 +925,7 @@ public final class PoolBuilder {
             if (!level.getBlockState(new BlockPos(x0 + 8, s[1], z0 + 8)).isAir()) continue;          // already tile: a chunk made after the change
             for (int x = x0; x < x0 + 16; x++)
                 for (int z = z0; z < z0 + 16; z++)
-                    for (int y = s[0]; y <= s[1]; y++) set(x, y, z, y < 96 ? dark : white);
+                    for (int y = s[0]; y <= s[1]; y++) level.setBlock(new BlockPos(x, y, z), y < 96 ? dark : white, FLAGS);
         }
     }
 
@@ -872,11 +939,15 @@ public final class PoolBuilder {
     }
 
     private void set(int x, int y, int z, BlockState s) {
-        level.setBlock(new BlockPos(x, y, z), s, FLAGS);
+        if (stack != null) {
+            if (Floors.lamp(s) && !(kind == Floors.Kind.DEEP && s.is(PoolBlocks.BLUE_GLOW)) && unit(x >> 3, z >> 3, 720) >= Floors.LAMPS[kind.ordinal()]) s = s.is(BackroomsMod.POOL_GLOW) ? Blocks.AIR.defaultBlockState() : PoolStyle.TILE.defaultBlockState();
+            s = Floors.skin(kind, s);
+        }
+        level.setBlock(new BlockPos(x, y + dy, z), s, FLAGS);
     }
 
     private BlockState get(int x, int y, int z) {
-        return level.getBlockState(new BlockPos(x, y, z));
+        return level.getBlockState(new BlockPos(x, y + dy, z));
     }
 
     private void resendLight(int minX, int minZ, int maxX, int maxZ) {
@@ -899,9 +970,9 @@ public final class PoolBuilder {
     /** Carves a square of columns: air, water, the floor and ceiling in their materials, and the walls round it skinned in this area's. */
     private void carve(int L, int x0, int z0, int n) {
         BlockState air = Blocks.AIR.defaultBlockState(), water = Blocks.WATER.defaultBlockState();
-        BlockState falling = Blocks.WATER.defaultBlockState().setValue(BlockStateProperties.LEVEL, 8);
+        BlockState falling = stack != null ? FloorBlocks.fall(FloorBlocks.Fall.Part.COLUMN) : Blocks.WATER.defaultBlockState().setValue(BlockStateProperties.LEVEL, 8);
         BlockState def = base(L);
-        int lo = bandBottom(L), hi = bandTop(L);
+        int lo = low(L), hi = high(L);
         for (int x = x0; x < x0 + n; x++)
             for (int z = z0; z < z0 + n; z++) {
                 Col c = column(L, x, z);
@@ -941,7 +1012,8 @@ public final class PoolBuilder {
                 if (c.step != null) set(x, c.floor + 1, z, c.step);
                 if (c.bevel != null && c.ceil - 1 > c.floor + 3) set(x, c.ceil - 1, z, c.bevel);
                 if (c.glowDrop > 0 && c.ceil - c.glowDrop > c.floor + 1 && c.ceil - c.glowDrop > c.water) set(x, c.ceil - c.glowDrop, z, BackroomsMod.POOL_GLOW.defaultBlockState());
-                if (!c.noFloor && c.fm != null) set(x, c.floor, z, c.fm);
+                if (!c.noFloor && c.fm != null) set(x, c.floor, z, kind == Floors.Kind.DEEP && c.water > c.floor + 1 && Math.floorMod(x, 7) == 3 && Math.floorMod(z, 7) == 3
+                        && PoolStyle.fullTile(c.fm) ? PoolBlocks.BLUE_GLOW.defaultBlockState() : c.fm);   // (the Deep's only real light is under its water)
                 if (c.mid != Col.NO_MID) for (int k = 0; k < c.thick; k++) set(x, c.mid - k, z, c.midm);
                 if (!c.noCeil && c.cm != null) set(x, c.ceil, z, c.cm);
                 if (c.fin != null)
@@ -964,10 +1036,24 @@ public final class PoolBuilder {
                     if (nb.kind == Col.SKIP) continue;
                     if (L == MAIN && nb.kind == Col.SOLID && mazeWall(x + d.getStepX(), z + d.getStepZ())) continue;      // (it skins itself)
                     if (L >= MAIN && older(x, z, x + d.getStepX(), z + d.getStepZ())) continue;   // (never write into a cell made the old way)
+                    boolean over = stack != null && (cellOf(x + d.getStepX()) != cellOf(x) || cellOf(z + d.getStepZ()) != cellOf(z));
                     for (int y = Math.max(c.floor, lo); y <= Math.min(c.ceil, hi); y++)
-                        if (!(nb.kind == Col.SOLID && nb.post != null) && !(nb.kind == Col.SOLID && nb.win != null && y > c.floor + nb.winLo - 1 && y <= c.floor + nb.winHi) && !nb.open(y) && !(nb.kind == Col.OPEN && (y == nb.floor || y == nb.ceil))) set(x + d.getStepX(), y, z + d.getStepZ(), y < c.dark ? BackroomsMod.DARK_POOL_TILE.defaultBlockState() : c.dark != Integer.MIN_VALUE ? c.wm : y <= c.water ? c.fm : c.wm);   // (never the neighbour's own floor and ceiling blocks)
+                        if (!(over && skinned(L, x + d.getStepX(), z + d.getStepZ(), y, nb.kind == Col.SOLID && nb.wm != null)) && !(nb.kind == Col.SOLID && nb.post != null) && !(nb.kind == Col.SOLID && nb.win != null && y > c.floor + nb.winLo - 1 && y <= c.floor + nb.winHi) && !nb.open(y) && !(nb.kind == Col.OPEN && (y == nb.floor || y == nb.ceil))) set(x + d.getStepX(), y, z + d.getStepZ(), y < c.dark ? BackroomsMod.DARK_POOL_TILE.defaultBlockState() : c.dark != Integer.MIN_VALUE ? c.wm : y <= c.water ? c.fm : c.wm);   // (never the neighbour's own floor and ceiling blocks)
                 }
             }
+    }
+
+    /** Whether a wall in the next cell gets its skin from its own cell at this height (from itself, or from what is open beside it there): then it is left alone, so that it looks the same
+     *  whichever of the two cells is built first. */
+    private boolean skinned(int L, int x, int z, int y, boolean itself) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            int ox = x + d.getStepX(), oz = z + d.getStepZ();
+            Col o = column(L, ox, oz);
+            if (o.kind != Col.OPEN) continue;
+            if (itself && y > o.floor && y < o.ceil) return true;
+            if (cellOf(ox) == cellOf(x) && cellOf(oz) == cellOf(z) && y >= o.floor && y <= o.ceil) return true;
+        }
+        return false;
     }
 
     // ------------------------------------------------------------------ what goes in: steps, ladders, drains, slides, fountains, chairs
@@ -1065,32 +1151,63 @@ public final class PoolBuilder {
         spiral(sx, sz, lowW, highW, MAIN);
     }
 
-    /** Which of a turn's 16 steps the column (lx, lz) of a stairwell's 7 x 7 is. */
-    static int spiralStep(int lx, int lz) {
-        return (int) Math.floor((Math.atan2(lz + 0.5 - 3.5, lx + 0.5 - 3.5) + Math.PI) / (2 * Math.PI) * 16);
-    }
-
     private void spiral(int sx, int sz, int lowW, int highW, int L) {
-        int rise = highW - lowW;
-        double cx = sx + 3.5, cz = sz + 3.5;
-        BlockState tile = BackroomsMod.POOL_TILE.defaultBlockState();
-        for (int x = sx; x < sx + 7; x++)
-            for (int z = sz; z < sz + 7; z++) {
-                int lx = x - sx, lz = z - sz;
-                if (lx >= 2 && lx <= 4 && lz >= 2 && lz <= 4) continue;
-                double ang = Math.atan2(z + 0.5 - cz, x + 0.5 - cx);
-                double t = (ang + Math.PI) / (2 * Math.PI);                         // 0..1 round the core
-                int step = (int) Math.floor(t * 16);
-                Direction up = tangent(ang);
-                for (int h = step; h < rise; h += 16) {
-                    int y = lowW + h;
-                    set(x, y, z, BackroomsMod.POOL_TILE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, up));
-                    if (h >= 16) for (int d = 1; d <= 2 && y - d > lowW + h - 16; d++) set(x, y - d, z, tile);     // a little thickness under each tread above the first turn
-                }
-            }
+        for (int x = 0; x < 7; x++) for (int z = 0; z < 7; z++) for (int h = 0; h < highW - lowW; h++) {
+            BlockState s = RoundStair.free(x, z, h, highW - lowW);
+            if (s != null) set(sx + x, lowW + h, sz + z, s);
+        }
     }
 
-    private static Direction tangent(double ang) {
+    // ------------------------------------------------------------------ mending the round stairs [ANSWER 24 Dec]
+
+    /** Puts right one block that is still as it was built, if it should be another now (null: nothing there). */
+    private int mend(int x, int y, int z, BlockState old, BlockState now) {
+        BlockState air = Blocks.AIR.defaultBlockState();
+        if (old == null) old = air;
+        if (now == null) now = air;
+        if (stack != null) { old = Floors.skin(kind, old); now = Floors.skin(kind, now); }
+        BlockState is = get(x, y, z);
+        if (is.hasProperty(StairBlock.SHAPE)) is = is.setValue(StairBlock.SHAPE, net.minecraft.world.level.block.state.properties.StairsShape.STRAIGHT);      // (stairs join up with what is next to them)
+        if (old == now || is != old) return 0;
+        set(x, y, z, now);
+        return 1;
+    }
+
+    private int mend(int sx, int sz, int lowW, int highW) {
+        int n = 0;
+        for (int x = 0; x < 7; x++) for (int z = 0; z < 7; z++) for (int h = 0; h < highW - lowW; h++) {
+            BlockState now = RoundStair.free(x, z, h, highW - lowW), old;
+            RoundStair.OLD.set(true);
+            try { old = RoundStair.free(x, z, h, highW - lowW); } finally { RoundStair.OLD.set(false); }
+            n += mend(sx + x, lowW + h, sz + z, old, now);
+        }
+        return n;
+    }
+
+    /** The round stairs of a cell that was built before they were level, made level. How many blocks it changed. */
+    int mendStairs(int i, int j, int lv) {
+        if (stack != null) return stack.mend(this, floor, i * CELL, j * CELL);
+        if (lv != MAIN) {
+            int[] s = lv >= 1 && lv < LEVELS ? stair(i, j, lv - 1) : null;
+            return s == null ? 0 : mend(s[0], s[1], WALK[lv], WALK[lv - 1]);
+        }
+        int n = 0, x0 = i * CELL, z0 = j * CELL;
+        DeckFloors.Plan p = DeckFloors.planAt(this, x0, z0);
+        if (DeckFloors.in(p.well, x0, z0)) n += mend(p.well[0], p.well[1], DeckFloors.LW, WALK[MAIN]);
+        if (DeckFloors.in(p.spiral, x0, z0)) {
+            n += mend(p.spiral[0], p.spiral[1], WALK[MAIN], DeckFloors.TERRACE_TOP + 1);
+            for (int x = 0; x < 7; x++) for (int z = 0; z < 7; z++)                          // (the terrace's floor reaches over what is no longer a step)
+                if (!RoundStair.core(x, z) && RoundStair.step(x, z) >= 7 && RoundStair.was(x, z) < 7) n += mend(p.spiral[0] + x, DeckFloors.TERRACE_TOP, p.spiral[1] + z, null, PoolStyle.TILE.defaultBlockState());
+        }
+        return n;
+    }
+
+    /** For {@link Stack#mend}. */
+    int mendAt(int x, int y, int z, BlockState old, BlockState now) {
+        return mend(x, y, z, old, now);
+    }
+
+    static Direction tangent(double ang) {
         double tx = -Math.sin(ang), tz = Math.cos(ang);                         // counter-clockwise round the core, seen from above
         if (Math.abs(tx) > Math.abs(tz)) return tx > 0 ? Direction.EAST : Direction.WEST;
         return tz > 0 ? Direction.SOUTH : Direction.NORTH;

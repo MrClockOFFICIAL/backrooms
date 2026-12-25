@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/stair/lift_display"
+  },
+  "facing=east": {
+   "model": "backrooms:block/stair/lift_display",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/stair/lift_display",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/stair/lift_display",
+   "y": 270
+  }
+ }
+}

@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -87,7 +87,7 @@ public final class GiftItems {
     private static GiftBlock block(Gifts.Kind k, double[] up, double[] side) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id("momo_gift_" + k.id));
         GiftBlock b = new GiftBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).noCollision().noOcclusion().instabreak().noLootTable()
-                .sound(k == Gifts.Kind.WATER || k == Gifts.Kind.BATTERY ? BlockSoundSets.GLASS : BlockSoundSets.WOOL).setId(key), k, up, side);
+                .sound(k == Gifts.Kind.WATER || k == Gifts.Kind.BATTERY ? SoundType.GLASS : SoundType.WOOL).setId(key), k, up, side);
         return Registry.register(BuiltInRegistries.BLOCK, key, b);
     }
 
@@ -146,7 +146,7 @@ public final class GiftItems {
 
         @Override
         protected FluidState getFluidState(BlockState s) {
-            return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(s);
+            return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
         }
 
         @Override

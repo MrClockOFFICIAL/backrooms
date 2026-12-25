@@ -1,0 +1,40 @@
+{
+ "variants": {
+  "facing=north,low=true": {
+   "model": "backrooms:block/es_soffit_slant_low"
+  },
+  "facing=north,low=false": {
+   "model": "backrooms:block/es_soffit_slant"
+  },
+  "facing=east,low=true": {
+   "model": "backrooms:block/es_soffit_slant_low",
+   "y": 90,
+   "uvlock": false
+  },
+  "facing=east,low=false": {
+   "model": "backrooms:block/es_soffit_slant",
+   "y": 90,
+   "uvlock": false
+  },
+  "facing=south,low=true": {
+   "model": "backrooms:block/es_soffit_slant_low",
+   "y": 180,
+   "uvlock": false
+  },
+  "facing=south,low=false": {
+   "model": "backrooms:block/es_soffit_slant",
+   "y": 180,
+   "uvlock": false
+  },
+  "facing=west,low=true": {
+   "model": "backrooms:block/es_soffit_slant_low",
+   "y": 270,
+   "uvlock": false
+  },
+  "facing=west,low=false": {
+   "model": "backrooms:block/es_soffit_slant",
+   "y": 270,
+   "uvlock": false
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/pipes/bike"
+  },
+  "facing=east": {
+   "model": "backrooms:block/pipes/bike",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/pipes/bike",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/pipes/bike",
+   "y": 270
+  }
+ }
+}

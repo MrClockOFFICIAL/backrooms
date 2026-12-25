@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/sunburst",
+  "particle": "backrooms:block/of/sunburst"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    7.95
+   ],
+   "to": [
+    16.0,
+    16.0,
+    8.05
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

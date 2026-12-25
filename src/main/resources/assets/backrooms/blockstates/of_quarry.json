@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/of_quarry"
+   },
+   {
+    "model": "backrooms:block/of_quarry_2"
+   }
+  ]
+ }
+}

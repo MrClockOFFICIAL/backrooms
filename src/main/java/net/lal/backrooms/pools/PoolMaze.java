@@ -16,7 +16,7 @@ import net.lal.backrooms.maze.MazeGrid;
 public final class PoolMaze extends MazeGrid<PoolMaze.Space> {
     /** What a room is. The fixed ones stand where something else needs them (a stairwell, a ladder, the place you come in). */
     public enum Kind {
-        START(3, 'S'), WELL(3, 'W'), LADDER(2, 'L'), FALL(2, 'F'), BASIN(3, 'O'), EXIT(1, 'E'),
+        START(3, 'S'), WELL(3, 'W'), LADDER(2, 'L'), FALL(2, 'F'), BASIN(3, 'O'), STACK(4, 'X'), EXIT(1, 'E'),
         POOL(3, 'p'), FLOOD(3, 'f'), COURT(3, 'c'), TUNNEL(3, 't'), VAULT(3, 'v'), TERRACE(3, 'r'), MINT(3, 'm'), FOREST(3, 'o'), BASINS(3, 'b'), BATH(3, 'd'),
         HALL(3, 'H'), GREAT(4, 'G'), JUNCTION(6, 'J'), PLUNGE(2, 'g'), CLOSET(1, 'k'), VESTIBULE(2, 'e'),
         SHOWERS(3, 's'), LOCKERS(3, 'l'), CUBICLES(3, 'u'), STAIRWELL(2, 'z'), PUMPS(2, 'q'),

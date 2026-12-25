@@ -16,7 +16,6 @@ import net.lal.backrooms.stilllife.StillNet;
 import net.lal.backrooms.stilllife.StillSkin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemTintSource;
-import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -53,7 +52,7 @@ public final class StillLifeClient {
         ModelLayerRegistry.registerModelLayer(OUTFIT, () -> LayerDefinition.create(PlayerModel.createMesh(new CubeDeformation(0.27f), false), 64, 64));
         ModelLayerRegistry.registerModelLayer(OUTFIT_SLIM, () -> LayerDefinition.create(PlayerModel.createMesh(new CubeDeformation(0.27f), true), 64, 64));
         Renderers.entity(StillLives.TYPE, StillLifeRenderer::new);
-        Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, id("still_life_cloth"), Cloth.CODEC);
+        net.lal.backrooms.mixin.ItemTintSourcesAccessor.backrooms$types().put(id("still_life_cloth"), Cloth.CODEC);
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, r, helper, ctx) -> {
             if (r instanceof AvatarRenderer<?> a) helper.register(new Outfit(a, new PlayerModel(ctx.bakeLayer(OUTFIT), false), new PlayerModel(ctx.bakeLayer(OUTFIT_SLIM), true)));
         });

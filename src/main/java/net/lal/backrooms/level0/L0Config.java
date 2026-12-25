@@ -40,6 +40,21 @@ public final class L0Config {
     public int crawlHatches = 3;
     /** Upper floors: the chance that a new stretch of one has a staircase down to the floor under it, and one up to another floor [DEFAULT]. */
     public double upperStairsDown = 0.25, upperStairsUp = 0.15;
+    /** The Photo: one section of Level 0 in this many has it [ANSWER 24 Dec: a very rare landmark; the number is DEFAULT]. */
+    public int photoRarity = 300;
+    /** The End Is Near: one section in about this many has it (0: none) [ANSWER 24 Dec: 300, not Rec.], and how many blocks there always are between two. */
+    public int theEndIsNear = 300, endSpacing = 2000;
+    /** ... minutes until closing time, minutes empty until it opens again, and how long you have to be out of it (seconds) before its sign can have changed [DEFAULT but the first]. */
+    public double endCountdown = 10, endReset = 5, endSignAway = 60;
+    /** ... how often the sign has changed when you come back (0 to 1), and one change in this many is your own name (0: never) [DEFAULT]. */
+    public double endSignChange = 0.8;
+    public int endSignName = 60;
+    /** ... seconds between announcements, on average, and one in this many is an odd one [DEFAULT]. */
+    public double endAnnounce = 75;
+    public int endAnnounceOdd = 12;
+    /** ... one stockroom in this many has a real way out [ANSWER 24 Dec], and the share of shops with glass doors [DEFAULT]. */
+    public int endExit = 10;
+    public double endGlassDoors = 0.5;
     /** The Exit: how many sections hold one real exit, and one fake [BRIEF: about 1 in 300 and 1 in 30]. */
     public int exitReal = 300, exitFake = 30;
     /** the new areas of 20 Dec (V3 only), relative weights among the unusual zones [DEFAULT, mixed rarity: the halls common, the attic and the mannequins rare]. */

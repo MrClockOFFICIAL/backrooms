@@ -38,7 +38,7 @@ public final class StudioLights {
             L.setBlock(pos, s.setValue(StudioProps.Switch.ON, on), Block.UPDATE_ALL);
             return;
         }
-        StudioRender R = StudioRegions.at(L, pos.getX(), pos.getZ());
+        StudioRender R = StudioRegions.at(L, pos);
         BACK.removeIf(b -> b.q == q);
         int every = StudioConfig.get().oddSwitch;
         if (q.s.kind == StudioMaze.Kind.CARPET && (odd >= 0 || every > 0 && L.getRandom().nextInt(every) == 0)) {
@@ -84,7 +84,7 @@ public final class StudioLights {
             BlockState s = R.get(x, y, z);
             if (lamp(s) && R.room(x, z) == q) return L.getBlockState(StudioRegions.world(R, new BlockPos(x, y, z))).equals(s);
         }
-        return true;
+        return R.level != StudioLevels.BOTTOM;                                                        // (down there it means they are all dead)
     }
 
     /** All of a room's lamps at once, and all its switches with them. */
@@ -92,7 +92,7 @@ public final class StudioLights {
         Studio.Data d = Studio.Data.get(L);
         for (int i = q.x0 >> 5; i <= q.x0 + q.w - 1 >> 5; i++) for (int j = q.z0 >> 5; j <= q.z0 + q.d - 1 >> 5; j++) {       // (a long hall can reach past what is built: or its far lamps would come up lit later)
             int ci = R.maze.rx * 4 + i, cj = R.maze.rz * 4 + j;
-            if (!d.has(ci, cj)) Studio.ensure(L, ci, cj);
+            if (!d.has(R.level, ci, cj)) Studio.ensure(L, R.level, ci, cj);
         }
         for (int x = q.x0; x < q.x0 + q.w; x++) for (int z = q.z0; z < q.z0 + q.d; z++) {
             if (R.room(x, z) != q) continue;

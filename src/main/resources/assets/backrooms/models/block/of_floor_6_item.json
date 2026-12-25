@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "backrooms:block/of/floor_6",
+  "particle": "backrooms:block/of/floor_6"
+ },
+ "elements": [
+  {
+   "from": [
+    2.0,
+    2.0,
+    7.95
+   ],
+   "to": [
+    14.0,
+    14.0,
+    8.05
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

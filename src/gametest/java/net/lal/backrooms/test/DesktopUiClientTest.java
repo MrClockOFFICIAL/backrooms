@@ -334,6 +334,17 @@ public class DesktopUiClientTest implements FabricClientGameTest {
             if (open || took < 450) return;
             ctx.waitTicks(12);
         }
+        // never quick enough here: both clicks to the screen in one go, between two frames
+        ctx.runOnClient(mc -> {
+            var e = new net.minecraft.client.input.MouseButtonEvent(r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, new net.minecraft.client.input.MouseButtonInfo(0, 0));
+            for (int n = 0; n < 2; n++) {
+                var screen = mc.gui.screen();
+                screen.mouseClicked(e, false);
+                screen.mouseReleased(e);
+            }
+        });
+        ctx.waitTick();
+        System.out.println("[ui] double-click " + key + ", both between two frames: " + (has(ctx, app) ? "opened" : "not opened"));
     }
 
     /** Press on the slider's knob end, drag to a fraction of its track (past 0..1 goes beyond the ends), let go. */

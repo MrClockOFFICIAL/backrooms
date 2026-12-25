@@ -1,0 +1,14 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "backrooms:block/of_garage_line"
+  },
+  "axis=z": {
+   "model": "backrooms:block/of_garage_line",
+   "y": 90
+  },
+  "axis=y": {
+   "model": "backrooms:block/of_garage_line"
+  }
+ }
+}

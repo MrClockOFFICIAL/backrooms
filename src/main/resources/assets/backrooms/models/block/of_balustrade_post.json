@@ -1,0 +1,45 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "g": {
+   "sprite": "backrooms:block/of/pane",
+   "force_translucent": true
+  },
+  "s": "backrooms:block/of/steel",
+  "particle": "backrooms:block/of/steel"
+ },
+ "elements": [
+  {
+   "from": [
+    7.2,
+    0,
+    7.2
+   ],
+   "to": [
+    8.8,
+    16,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#s"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    },
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    }
+   }
+  }
+ ]
+}

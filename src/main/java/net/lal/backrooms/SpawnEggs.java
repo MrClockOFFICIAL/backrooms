@@ -36,6 +36,8 @@ public final class SpawnEggs {
         add("slime_walker", net.lal.backrooms.momo.MomoEntities.SLIME_WALKER);
         add("lodger", net.lal.backrooms.lodger.LodgerEntities.LODGER);
         add("still_life", net.lal.backrooms.stilllife.StillLives.TYPE);
+        add("partygoer", net.lal.backrooms.fun.FunDirector.PARTYGOER);
+        add("partypooper", net.lal.backrooms.fun.FunDirector.PARTYPOOPER);
         add("oosna", net.lal.backrooms.lattice.Oosna.TYPE);
         ALL.addAll(List.of(net.lal.backrooms.momo.MomoEntities.MOMO_SPAWN_EGG, net.lal.backrooms.bacteria.BacteriaEntities.BACTERIA_SPAWN_EGG,
                 net.lal.backrooms.level94.Level94Entities.ANIMATION_SPAWN_EGG, net.lal.backrooms.level1.Level1Entities.WORKER_SPAWN_EGG,
@@ -45,7 +47,7 @@ public final class SpawnEggs {
 
     private static void add(String id, EntityType<? extends Mob> type) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, id + "_spawn_egg"));
-        NEW.put(id, Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawns(type))));
+        NEW.put(id, Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(type))));
     }
 
     private SpawnEggs() {}

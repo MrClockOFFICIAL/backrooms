@@ -16,7 +16,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -235,28 +235,28 @@ public final class Level1Decor {
         }
     }
 
-    private static BlockBehaviour.Properties props(MapColor c, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> s) {
+    private static BlockBehaviour.Properties props(MapColor c, net.minecraft.world.level.block.SoundType s) {
         return indestructible(c, s).noOcclusion().noCollision();
     }
 
-    private static Block fitting(String name, Fitting.Kind kind, MapColor c, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> s, double x0, double y0, double z0, double x1, double y1, double z1) {
+    private static Block fitting(String name, Fitting.Kind kind, MapColor c, net.minecraft.world.level.block.SoundType s, double x0, double y0, double z0, double x1, double y1, double z1) {
         return register(name, p -> new Fitting(p, kind, x0, y0, z0, x1, y1, z1), props(c, s));
     }
 
-    public static final Block THERMOSTAT = register("l1_thermostat", Thermostat::new, props(MapColor.SAND, BlockSoundSets.STONE));
-    public static final Block LIGHT_SWITCH = register("l1_light_switch", LightSwitch::new, props(MapColor.SNOW, BlockSoundSets.STONE));
-    public static final Block FIRE_ALARM = register("l1_fire_alarm", FireAlarm::new, props(MapColor.COLOR_RED, BlockSoundSets.METAL));
-    public static final Block BREAKER_BOX = register("l1_breaker_box", BreakerBox::new, props(MapColor.METAL, BlockSoundSets.METAL));
-    public static final Block PUSH_BUTTON = fitting("l1_push_button", Fitting.Kind.BUTTON, MapColor.COLOR_YELLOW, BlockSoundSets.METAL, 5, 5, 12.6, 11, 11, 16);
-    public static final Block INTERCOM = fitting("l1_intercom", Fitting.Kind.INTERCOM, MapColor.SNOW, BlockSoundSets.STONE, 4, 3, 14.2, 12, 13, 16);
-    public static final Block KEYPAD = fitting("l1_keypad", Fitting.Kind.KEYPAD, MapColor.COLOR_BLACK, BlockSoundSets.METAL, 5, 3, 14.7, 11, 13, 16);
-    public static final Block CLOCK = fitting("l1_clock", Fitting.Kind.CLOCK, MapColor.SNOW, BlockSoundSets.STONE, 2, 2, 14.6, 14, 14, 16);
-    public static final Block WALL_VENT = fitting("l1_wall_vent", Fitting.Kind.VENT, MapColor.METAL, BlockSoundSets.METAL, 1, 3, 15.2, 15, 13, 16);
-    public static final Block VALVE = fitting("l1_valve", Fitting.Kind.VALVE, MapColor.COLOR_RED, BlockSoundSets.METAL, 4, 4, 12.4, 12, 12, 16);
-    public static final Block EMERGENCY_LIGHT = fitting("l1_emergency_light", Fitting.Kind.EMERGENCY_LIGHT, MapColor.SNOW, BlockSoundSets.STONE, 1, 6, 11, 15, 12, 16);
-    public static final Block METER = fitting("l1_meter", Fitting.Kind.METER, MapColor.METAL, BlockSoundSets.METAL, 3, 2, 13.8, 13, 14, 16);
-    public static final Block EXTINGUISHER = fitting("l1_extinguisher", Fitting.Kind.EXTINGUISHER, MapColor.COLOR_RED, BlockSoundSets.METAL, 5.5, 0, 11, 11, 14, 16);
-    public static final Block CALL_BOX = fitting("l1_call_box", Fitting.Kind.CALL_BOX, MapColor.COLOR_YELLOW, BlockSoundSets.METAL, 4, 2, 13, 12, 15, 16);
+    public static final Block THERMOSTAT = register("l1_thermostat", Thermostat::new, props(MapColor.SAND, SoundType.STONE));
+    public static final Block LIGHT_SWITCH = register("l1_light_switch", LightSwitch::new, props(MapColor.SNOW, SoundType.STONE));
+    public static final Block FIRE_ALARM = register("l1_fire_alarm", FireAlarm::new, props(MapColor.COLOR_RED, SoundType.METAL));
+    public static final Block BREAKER_BOX = register("l1_breaker_box", BreakerBox::new, props(MapColor.METAL, SoundType.METAL));
+    public static final Block PUSH_BUTTON = fitting("l1_push_button", Fitting.Kind.BUTTON, MapColor.COLOR_YELLOW, SoundType.METAL, 5, 5, 12.6, 11, 11, 16);
+    public static final Block INTERCOM = fitting("l1_intercom", Fitting.Kind.INTERCOM, MapColor.SNOW, SoundType.STONE, 4, 3, 14.2, 12, 13, 16);
+    public static final Block KEYPAD = fitting("l1_keypad", Fitting.Kind.KEYPAD, MapColor.COLOR_BLACK, SoundType.METAL, 5, 3, 14.7, 11, 13, 16);
+    public static final Block CLOCK = fitting("l1_clock", Fitting.Kind.CLOCK, MapColor.SNOW, SoundType.STONE, 2, 2, 14.6, 14, 14, 16);
+    public static final Block WALL_VENT = fitting("l1_wall_vent", Fitting.Kind.VENT, MapColor.METAL, SoundType.METAL, 1, 3, 15.2, 15, 13, 16);
+    public static final Block VALVE = fitting("l1_valve", Fitting.Kind.VALVE, MapColor.COLOR_RED, SoundType.METAL, 4, 4, 12.4, 12, 12, 16);
+    public static final Block EMERGENCY_LIGHT = fitting("l1_emergency_light", Fitting.Kind.EMERGENCY_LIGHT, MapColor.SNOW, SoundType.STONE, 1, 6, 11, 15, 12, 16);
+    public static final Block METER = fitting("l1_meter", Fitting.Kind.METER, MapColor.METAL, SoundType.METAL, 3, 2, 13.8, 13, 14, 16);
+    public static final Block EXTINGUISHER = fitting("l1_extinguisher", Fitting.Kind.EXTINGUISHER, MapColor.COLOR_RED, SoundType.METAL, 5.5, 0, 11, 11, 14, 16);
+    public static final Block CALL_BOX = fitting("l1_call_box", Fitting.Kind.CALL_BOX, MapColor.COLOR_YELLOW, SoundType.METAL, 4, 2, 13, 12, 15, 16);
 
     public static final List<Block> ALL = List.of(THERMOSTAT, LIGHT_SWITCH, FIRE_ALARM, BREAKER_BOX, PUSH_BUTTON, INTERCOM, KEYPAD, CLOCK, WALL_VENT, VALVE, EMERGENCY_LIGHT,
             METER, EXTINGUISHER, CALL_BOX);

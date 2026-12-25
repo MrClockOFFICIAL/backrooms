@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** The Studio's rare rooms with a ring of speakers look like an old tape: one more post effect among the ones the game has asked for this frame. */
+/** The Studio's rare rooms with a ring of speakers look like an old tape, and chlorine blurs your sight: one more post effect among the ones the game has asked for this frame. */
 @Mixin(GameRenderer.class)
 public abstract class TapeLookMixin {
     @Shadow @Final private List<Identifier> requestedPostEffects;
@@ -21,6 +21,10 @@ public abstract class TapeLookMixin {
     @Inject(method = "update", at = @At("TAIL"))
     private void backrooms$tapeLook(DeltaTracker delta, CallbackInfo ci) {
         Identifier look = StudioClient.look();
+        if (look != null) requestedPostEffects.add(look);
+        look = net.lal.backrooms.pools.client.PoolClient.look();
+        if (look != null) requestedPostEffects.add(look);
+        look = net.lal.backrooms.fun.client.FunClient.look();
         if (look != null) requestedPostEffects.add(look);
     }
 }

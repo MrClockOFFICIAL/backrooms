@@ -24,15 +24,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 
-/** The two people seen in the Studio: one body, two ways of holding it. The texture is made by tools/make_studio_figures.py, which has the same layout. */
+/** The three people seen in the Studio: one body, three ways of holding it. The texture is made by tools/make_studio_figures.py, which has the same layout. */
 public class StudioFigureRenderer extends EntityRenderer<StudioFigure, StudioFigureRenderer.State> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "studio_figure"), "main");
     private static final Identifier[] TEX = {Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/studio_figure_paper.png"),
-            Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/studio_figure_black.png")};
+            Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/studio_figure_black.png"),
+            Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/studio_figure_thin.png")};
 
     public static class State extends EntityRenderState {
         int kind;
-        float yaw;
+        float yaw, pitch;
     }
 
     private final Body model;
@@ -53,6 +54,7 @@ public class StudioFigureRenderer extends EntityRenderer<StudioFigure, StudioFig
         super.extractRenderState(e, s, pt);
         s.kind = e.kind();
         s.yaw = Mth.rotLerp(pt, e.yRotO, e.getYRot());
+        s.pitch = e.getXRot();
     }
 
     @Override
@@ -60,11 +62,12 @@ public class StudioFigureRenderer extends EntityRenderer<StudioFigure, StudioFig
         super.submit(s, pose, out, cam);
         pose.pushPose();
         pose.rotateDegrees(Axis.YP, 180 - s.yaw);
+        if (s.kind == StudioFigure.LOOKING) pose.scale(0.62f, 1.28f, 0.62f);
         pose.scale(-1, -1, 1);
         pose.translate(0, -1.501f, 0);
         // the one with the paper is lit a little too well for the room, as if stuck on afterwards
         int light = s.kind == StudioFigure.STILL ? LightCoordsUtil.withBlock(s.lightCoords, 15) : s.lightCoords;
-        out.submitModel(model, s, pose, RenderTypes.entityCutout(TEX[s.kind & 1]), light, OverlayTexture.NO_OVERLAY, s.outlineColor);
+        out.submitModel(model, s, pose, RenderTypes.entityCutout(TEX[Math.floorMod(s.kind, TEX.length)]), light, OverlayTexture.NO_OVERLAY, s.outlineColor);
         pose.popPose();
     }
 
@@ -127,6 +130,16 @@ public class StudioFigureRenderer extends EntityRenderer<StudioFigure, StudioFig
                 }
                 leg[1].xRot = 0.07f;
                 paper.xRot = 0.95f;
+                return;
+            }
+            if (s.kind == StudioFigure.LOOKING) {                                                     // straight up and down, arms hanging, and only the head put back
+                head.xRot = (float) Math.toRadians(Math.clamp(s.pitch, -80, 20));
+                for (int i = 0; i < 2; i++) {
+                    int g = i == 0 ? 1 : -1;
+                    arm[i].zRot = g * 0.05f;
+                    arm[i].yScale = 1.25f;
+                    leg[i].zRot = g * 0.02f;
+                }
                 return;
             }
             // on hands and knees: a limb at a time, each held too long before it comes down

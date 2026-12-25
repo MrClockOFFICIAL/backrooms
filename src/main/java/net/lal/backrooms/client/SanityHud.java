@@ -25,7 +25,7 @@ public final class SanityHud {
     private SanityHud() {}
 
     public static void register() {
-        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "sanity"), g -> SanityHud.extract(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
+        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "sanity"), (g, hudDelta) -> SanityHud.extract(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
     }
 
     public static void tick(Minecraft mc) {

@@ -591,7 +591,7 @@ public class RddController extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveCustomOnly(registries);
     }
 

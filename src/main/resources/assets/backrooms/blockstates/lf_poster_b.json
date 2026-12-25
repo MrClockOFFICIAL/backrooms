@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/lf_poster_b"
+  },
+  "facing=east": {
+   "model": "backrooms:block/lf_poster_b",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/lf_poster_b",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/lf_poster_b",
+   "y": 270
+  }
+ }
+}

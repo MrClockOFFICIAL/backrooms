@@ -84,13 +84,15 @@ public final class MomoSpawner {
     public static double LEVEL0_CHANCE = 0.25, LEVEL0_COOLDOWN = 4;
 
     private static void roll(ServerLevel level, ServerPlayer player, EncounterTracker tracker, long now, RandomSource r, boolean mill) {
+        if (net.lal.backrooms.shop.EndShops.lit(level, player.blockPosition())) return;                    // the shop, while its lights are on
         MomoConfig cfg = MomoConfig.get();
         boolean layers = inLayers(level, player);
         int connected = connectedSections(level, player);
         if (!mill && !layers && connected < cfg.minConnectedSections) return;
         // prefers large, interconnected backrooms: up to 1.5x as likely deep inside a big area
         double chance = layers ? cfg.spawnChance * LAYER_CHANCE : mill ? cfg.spawnChance * FISHER_MILL_CHANCE : cfg.spawnChance * Math.min(1.5, 0.6 + 0.15 * connected) * LEVEL0_CHANCE;
-        chance *= net.lal.backrooms.momo.mind.Director.attention(level, player);     // groups mostly left alone; the one she's fixed on, more
+        chance *= net.lal.backrooms.momo.mind.Director.attention(level, player);
+        if (net.lal.backrooms.pipes.PipeDreams.in(level)) chance *= net.lal.backrooms.pipes.PipeConfig.get().momo;     // groups mostly left alone; the one she's fixed on, more
         if (r.nextDouble() >= chance) return;
         EncounterTracker.Record rec = tracker.get(player.getUUID());
         if (tracker.hasComeback(player.getUUID())) return;
@@ -117,12 +119,15 @@ public final class MomoSpawner {
 
     /** Standing on the floor of a generated section. */
     public static boolean inBackrooms(ServerLevel level, ServerPlayer player) {
+        if (net.lal.backrooms.pipes.PipeDreams.in(level)) return net.lal.backrooms.pipes.PipeConfig.get().momo > 0;           // (Pipe Dreams: as often as on Level 0 [ANSWER 25 Dec])
+        if (net.lal.backrooms.offices.Offices.in(level, player.getY())) return true;                      // (the Office Floors: as on Level 0)
         BackroomsTiles tiles = BackroomsTiles.get(level);
         int tx = Math.floorDiv(player.getBlockX(), BackroomsGenerator.TILE), tz = Math.floorDiv(player.getBlockZ(), BackroomsGenerator.TILE);
         return tiles.floorAt(tx, tz, player.getY()) != null;
     }
 
     private static int connectedSections(ServerLevel level, ServerPlayer player) {
+        if (net.lal.backrooms.offices.Offices.in(level, player.getY()) || net.lal.backrooms.pipes.PipeDreams.in(level)) return 9;
         BackroomsTiles tiles = BackroomsTiles.get(level);
         int tx = Math.floorDiv(player.getBlockX(), BackroomsGenerator.TILE), tz = Math.floorDiv(player.getBlockZ(), BackroomsGenerator.TILE);
         int n = 0;

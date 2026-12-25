@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "top": "backrooms:block/pf/escalator",
+  "bottom": "backrooms:block/pf/escalator",
+  "side": "backrooms:block/pf/escalator"
+ }
+}

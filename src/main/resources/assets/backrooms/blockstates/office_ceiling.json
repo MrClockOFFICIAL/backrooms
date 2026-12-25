@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/office_ceiling"
+   },
+   {
+    "model": "backrooms:block/office_ceiling_2"
+   },
+   {
+    "model": "backrooms:block/office_ceiling_3"
+   }
+  ]
+ }
+}

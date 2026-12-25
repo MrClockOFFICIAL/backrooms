@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "lit=true,switched_off=true,style=0": {
+   "model": "backrooms:block/office_troffer_prismatic"
+  },
+  "lit=true,switched_off=true,style=1": {
+   "model": "backrooms:block/office_troffer_louvred"
+  },
+  "lit=true,switched_off=true,style=2": {
+   "model": "backrooms:block/office_troffer_plain"
+  },
+  "lit=true,switched_off=true,style=3": {
+   "model": "backrooms:block/office_troffer_half"
+  },
+  "lit=true,switched_off=false,style=0": {
+   "model": "backrooms:block/office_troffer_prismatic"
+  },
+  "lit=true,switched_off=false,style=1": {
+   "model": "backrooms:block/office_troffer_louvred"
+  },
+  "lit=true,switched_off=false,style=2": {
+   "model": "backrooms:block/office_troffer_plain"
+  },
+  "lit=true,switched_off=false,style=3": {
+   "model": "backrooms:block/office_troffer_half"
+  },
+  "lit=false,switched_off=true,style=0": {
+   "model": "backrooms:block/office_troffer_prismatic_off"
+  },
+  "lit=false,switched_off=true,style=1": {
+   "model": "backrooms:block/office_troffer_louvred_off"
+  },
+  "lit=false,switched_off=true,style=2": {
+   "model": "backrooms:block/office_troffer_plain_off"
+  },
+  "lit=false,switched_off=true,style=3": {
+   "model": "backrooms:block/office_troffer_half_off"
+  },
+  "lit=false,switched_off=false,style=0": {
+   "model": "backrooms:block/office_troffer_prismatic_off"
+  },
+  "lit=false,switched_off=false,style=1": {
+   "model": "backrooms:block/office_troffer_louvred_off"
+  },
+  "lit=false,switched_off=false,style=2": {
+   "model": "backrooms:block/office_troffer_plain_off"
+  },
+  "lit=false,switched_off=false,style=3": {
+   "model": "backrooms:block/office_troffer_half_off"
+  }
+ }
+}

@@ -15,6 +15,22 @@ public abstract class PoolFogMixin {
     private void backrooms$tint(CallbackInfoReturnable<FogData> cir) {
         FogData d = cir.getReturnValue();
         if (d == null) return;
+        place(d);
+        net.lal.backrooms.fun.client.FunClient.fog(d);
+        net.lal.backrooms.longstair.client.StairClient.fog(d);
+        float a = PoolClient.fog();                                                     // and what fills the whole floor now and then: white, or the chlorine's yellow-green
+        if (a < 0.005f) return;
+        boolean gas = PoolClient.gas();
+        float c = Math.min(1, a * 1.4f), lit = 1 - PoolClient.dark() * 0.75f, end = 90 * (float) Math.pow((gas ? 13f : 7f) / 90, a);
+        d.color.set(d.color.x + ((gas ? 0.68f : 0.84f) * lit - d.color.x) * c, d.color.y + ((gas ? 0.74f : 0.88f) * lit - d.color.y) * c, d.color.z + ((gas ? 0.26f : 0.89f) * lit - d.color.z) * c, d.color.w);
+        d.environmentalStart = Math.min(d.environmentalStart, 0);
+        d.renderDistanceStart = Math.min(d.renderDistanceStart, 0);
+        d.environmentalEnd = Math.min(d.environmentalEnd, end);
+        d.renderDistanceEnd = Math.min(d.renderDistanceEnd, end);
+    }
+
+    @org.spongepowered.asm.mixin.Unique
+    private static void place(FogData d) {
         float k = PoolClient.dark();
         if (k > 0.01f) {                                                               // under the deck: the distance goes dark, and closes in
             float m = (1 - k * 1.1f) * (PoolClient.tint() == 4 ? 0.5f : 1);                   // (water fog brightens as your eyes get used to it: not down here)
@@ -27,6 +43,13 @@ public abstract class PoolFogMixin {
             d.environmentalStart = d.renderDistanceStart = 0f;
             d.environmentalEnd = Math.min(d.environmentalEnd, 9f);
             d.renderDistanceEnd = Math.min(d.renderDistanceEnd, 9f);
+            return;
+        }
+        if (PoolClient.tint() == 7) {                                                   // the greenhouse: a warm haze under the glass
+            d.color.set(0.90f, 0.93f, 0.84f, d.color.w);
+            d.environmentalStart = d.renderDistanceStart = 2f;
+            d.environmentalEnd = Math.min(d.environmentalEnd, 60f);
+            d.renderDistanceEnd = Math.min(d.renderDistanceEnd, 60f);
             return;
         }
         if (PoolClient.tint() != 1) return;

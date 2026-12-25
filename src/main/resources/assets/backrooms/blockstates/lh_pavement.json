@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/lh_pavement"
+   },
+   {
+    "model": "backrooms:block/lh_pavement_1"
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/of_table_round"
+  },
+  "facing=east": {
+   "model": "backrooms:block/of_table_round",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/of_table_round",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/of_table_round",
+   "y": 270
+  }
+ }
+}

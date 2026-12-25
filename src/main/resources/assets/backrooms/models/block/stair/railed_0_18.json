@@ -1,0 +1,307 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "t0": "backrooms:block/stair/tread_0",
+  "t1": "backrooms:block/stair/tread_1",
+  "t2": "backrooms:block/stair/tread_2",
+  "side": "backrooms:block/stair/tread_side",
+  "outer": "backrooms:block/stair/tread_outer",
+  "inner": "backrooms:block/stair/tread_inner",
+  "particle": "backrooms:block/stair/tread_side",
+  "plaster": "backrooms:block/stair/plaster",
+  "rail": "backrooms:block/stair/rail"
+ },
+ "elements": [
+  {
+   "from": [
+    -1.8228,
+    0,
+    7.7447
+   ],
+   "to": [
+    2.9772,
+    3.3333,
+    12.4473
+   ],
+   "rotation": {
+    "axis": "y",
+    "angle": 7.9167,
+    "origin": [
+     0.5772,
+     0,
+     10.096
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      9.0,
+      12.6667,
+      13.0,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "west": {
+     "uv": [
+      9.0,
+      12.6667,
+      13.0,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "north": {
+     "uv": [
+      0,
+      12.6667,
+      4,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "south": {
+     "uv": [
+      0,
+      12.6667,
+      4,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "texture": "#plaster"
+    }
+   }
+  },
+  {
+   "from": [
+    -2.6228,
+    3.3333,
+    7.7447
+   ],
+   "to": [
+    3.7772,
+    5.0933,
+    12.4473
+   ],
+   "rotation": {
+    "axis": "y",
+    "angle": 7.9167,
+    "origin": [
+     0.5772,
+     0,
+     10.096
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      9.0,
+      10.9067,
+      13.0,
+      12.6667
+     ],
+     "texture": "#rail"
+    },
+    "west": {
+     "uv": [
+      9.0,
+      10.9067,
+      13.0,
+      12.6667
+     ],
+     "texture": "#rail"
+    },
+    "north": {
+     "uv": [
+      0,
+      10.9067,
+      4,
+      12.6667
+     ],
+     "texture": "#rail"
+    },
+    "south": {
+     "uv": [
+      0,
+      10.9067,
+      4,
+      12.6667
+     ],
+     "texture": "#rail"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "texture": "#rail"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "texture": "#rail"
+    }
+   }
+  },
+  {
+   "from": [
+    -1.3004,
+    0,
+    11.713
+   ],
+   "to": [
+    3.4996,
+    4.6667,
+    16.4156
+   ],
+   "rotation": {
+    "axis": "y",
+    "angle": 7.0833,
+    "origin": [
+     1.0996,
+     0,
+     14.0643
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      0.9,
+      11.3333,
+      4.9,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "west": {
+     "uv": [
+      0.9,
+      11.3333,
+      4.9,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "north": {
+     "uv": [
+      0,
+      11.3333,
+      4,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "south": {
+     "uv": [
+      0,
+      11.3333,
+      4,
+      16
+     ],
+     "texture": "#plaster"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "texture": "#plaster"
+    }
+   }
+  },
+  {
+   "from": [
+    -2.1004,
+    4.6667,
+    11.713
+   ],
+   "to": [
+    4.2996,
+    6.4267,
+    16.4156
+   ],
+   "rotation": {
+    "axis": "y",
+    "angle": 7.0833,
+    "origin": [
+     1.0996,
+     0,
+     14.0643
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      0.9,
+      9.5733,
+      4.9,
+      11.3333
+     ],
+     "texture": "#rail"
+    },
+    "west": {
+     "uv": [
+      0.9,
+      9.5733,
+      4.9,
+      11.3333
+     ],
+     "texture": "#rail"
+    },
+    "north": {
+     "uv": [
+      0,
+      9.5733,
+      4,
+      11.3333
+     ],
+     "texture": "#rail"
+    },
+    "south": {
+     "uv": [
+      0,
+      9.5733,
+      4,
+      11.3333
+     ],
+     "texture": "#rail"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "texture": "#rail"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "texture": "#rail"
+    }
+   }
+  }
+ ]
+}

@@ -46,10 +46,10 @@ public final class Sanity {
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "sanity"),
             b -> b.persistent(Codec.FLOAT).initializer(() -> MAX).syncWith(ByteBufCodecs.FLOAT, AttachmentSyncPredicate.targetOnly()));
 
-    public enum Place { NONE, LEVEL0, BASEMENT, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, COLLECTIVE, WATER_DAMAGE, STUDIO, RED_STREET }
+    public enum Place { NONE, LEVEL0, BASEMENT, POOLROOMS, MILL, DEN, POTHOLES, LEVEL1, COLLECTIVE, WATER_DAMAGE, STUDIO, RED_STREET, PIPES }
 
     /** Sanity lost per second in each place (before the dark, threats and sickness). */
-    public static final float[] DRAIN = {0, 0.09f, 0.16f, 0.05f, 0.12f, 0.45f, 0.2f, 0.1f, 0.06f, 0.13f, 0.05f, 0.3f};
+    public static final float[] DRAIN = {0, 0.09f, 0.16f, 0.05f, 0.12f, 0.45f, 0.2f, 0.1f, 0.06f, 0.13f, 0.05f, 0.3f, 0.1f};
     public static final float REGEN = 0.5f, DARK = 0.12f, MOMO = 0.5f, MOMO_HUNTING = 1.2f, BACTERIA = 0.6f, LIFEFORM = 0.5f, GHOST = 0.3f, SICK = 0.12f;
     /** How much a bottle of Almond Water gives back. */
     public static final float ALMOND_WATER = 35;
@@ -79,11 +79,12 @@ public final class Sanity {
     public static Place place(net.minecraft.world.level.Level level, Player p) {
         BlockPos at = p.blockPosition();
         if (level.dimension() == net.lal.backrooms.collective.Collective.KEY) return Place.COLLECTIVE;
+        if (net.lal.backrooms.pipes.PipeDreams.in(level)) return Place.PIPES;
         if (net.lal.backrooms.studio.Studio.in(level, at.getY())) return at.getX() > net.lal.backrooms.studio.Studio.STREET_X - 100 ? Place.RED_STREET : Place.STUDIO;       // slowly in the studios, fast on the Red Street
         if (waterDamageStage(level, at) > 0) return Place.WATER_DAMAGE;
         for (int dy = 0; dy <= 3; dy++) {
             BlockState s = level.getBlockState(at.below(dy));
-            if (s.is(BackroomsMod.LEVEL0_CARPET) || s.is(BackroomsMod.LEVEL0_CARPET_SLAB) || s.is(BackroomsMod.LEVEL0_CARPET_STAIRS)) return Place.LEVEL0;
+            if (s.is(BackroomsMod.LEVEL0_CARPET) || s.is(BackroomsMod.LEVEL0_CARPET_TAN) || s.is(BackroomsMod.LEVEL0_CARPET_SLAB) || s.is(BackroomsMod.LEVEL0_CARPET_STAIRS)) return Place.LEVEL0;
             if (s.is(BackroomsMod.BASEMENT_FLOOR) || s.is(BackroomsMod.BASEMENT_PUDDLE)) return Place.BASEMENT;
             if (BackroomsMod.POTHOLES_BLOCKS.contains(s.getBlock())) return Place.POTHOLES;
             if (s.is(BackroomsMod.POOL_TILE) || s.is(BackroomsMod.DARK_POOL_TILE) || s.is(BackroomsMod.POOL_TILE_STAIRS) || s.is(BackroomsMod.DARK_POOL_TILE_STAIRS))
@@ -127,6 +128,9 @@ public final class Sanity {
 
     /** Sanity change per second for this player right now (negative: losing it). */
     public static float rate(ServerLevel level, ServerPlayer p, Place place) {
+        if (net.lal.backrooms.fun.Fun.in(level)) return net.lal.backrooms.fun.FunThings.sanity(level, p);
+        if (net.lal.backrooms.home.Home.in(level)) return net.lal.backrooms.home.HomeThings.sanity(level, p);
+        if (net.lal.backrooms.longstair.LongStair.in(level)) return net.lal.backrooms.longstair.Perils.sanity(p);
         if (place == Place.NONE) return REGEN;
         float d = DRAIN[place.ordinal()];
         if (place == Place.WATER_DAMAGE) d += new float[]{0, 0, 0.02f, 0.07f, 0.12f}[waterDamageStage(level, p.blockPosition())];     // [DEFAULT] more the further in

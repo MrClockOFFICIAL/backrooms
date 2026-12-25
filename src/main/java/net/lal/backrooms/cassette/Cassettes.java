@@ -177,6 +177,15 @@ public final class Cassettes {
         return t;
     }
 
+    /** The music of The End Is Near: only ever in the manager's desk there [ANSWER 24 Dec]. */
+    public static ItemStack shopTape() {
+        ItemStack t = burned(new Tape(Tape.newId(), "song", "backrooms", "shop_thank_you_for_shopping", "Thank You for Shopping", "", "", "ogg", 0, SHOP_SECONDS, 0));
+        t.set(DataComponents.RARITY, Rarity.RARE);
+        return t;
+    }
+
+    private static final int SHOP_SECONDS = 96;
+
     public static int tapeOnlyCount() {
         return TAPE_ONLY.length;
     }

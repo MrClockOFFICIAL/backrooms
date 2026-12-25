@@ -27,6 +27,9 @@ public final class LevelSounds {
             STUDIO_HISS = register("ambient.backrooms.studio.hiss"), STUDIO_BOOTH = register("ambient.backrooms.studio.booth"), STUDIO_GLASS = register("ambient.backrooms.studio.glass"),
             STUDIO_PANELS = register("ambient.backrooms.studio.panels"), STUDIO_COLD = register("ambient.backrooms.studio.cold"), STUDIO_AIRCON = register("music.backrooms.studio.air_conditioning"), STUDIO_STEP = register("ambient.backrooms.studio.step"), STUDIO_STEP_LATE = register("ambient.backrooms.studio.step_late"),
             STUDIO_STRING = register("ambient.backrooms.studio.string"), STUDIO_THUMP = register("ambient.backrooms.studio.thump"), STUDIO_SWITCH = register("block.backrooms.studio_switch"),
+            STUDIO_LAMP = register("block.backrooms.studio_lamp"), STUDIO_SHUTTER = register("block.backrooms.studio_shutter"), STUDIO_SHUTTER_STUCK = register("block.backrooms.studio_shutter_stuck"),
+            STUDIO_RIG = register("ambient.backrooms.studio.rig"), STUDIO_DEEP = register("ambient.backrooms.studio.deep"), STUDIO_DECKS = register("ambient.backrooms.studio.decks"),
+            STUDIO_RIG_CREAK = register("ambient.backrooms.studio.rig_creak"),
             WATER_DRIP = register("ambient.backrooms.water.drip"), WATER_GROAN = register("ambient.backrooms.water.groan"),
             WATER_TRICKLE = register("ambient.backrooms.water.trickle"), WATER_FALL = register("ambient.backrooms.water.fall"), WATER_INTERCOM = register("ambient.backrooms.water.intercom"),
             EXIT_WIND = register("ambient.backrooms.exit.wind"), CEILING_SHIFT = register("ambient.backrooms.level0.ceiling");

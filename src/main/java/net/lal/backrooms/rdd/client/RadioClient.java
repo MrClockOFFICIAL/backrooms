@@ -72,7 +72,7 @@ public final class RadioClient {
             var r = mc.player.getRandom();
             String[] copies = {"mimic_chime", "mimic_door", "mimic_switch", "mimic_hm", "mimic_cough", "mimic_squeak"};
             var ev = net.lal.backrooms.momo.sound.MomoSounds.get(r.nextInt(5) == 0 ? copies[r.nextInt(copies.length)] : "radio_breath");
-            if (ev != null) mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(ev), 1f, 0.35f + 0.5f * near));
+            if (ev != null) mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(ev, 1f, 0.35f + 0.5f * near));
         }
         lastIntensity = intensity;
         if (carrierFor > 0) carrierFor--;
@@ -98,7 +98,7 @@ public final class RadioClient {
             default -> {
                 // the PA, far off, through the static
                 SoundEvent ev = SoundEvent.createVariableRangeEvent(Identifier.parse("backrooms:block.backrooms.intercom.chime"));
-                mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(ev), 0.55f, 0.25f));
+                mc.getSoundManager().play(SimpleSoundInstance.forUI(ev, 0.55f, 0.25f));
                 carrierFor = 30;
                 echoes++;
             }

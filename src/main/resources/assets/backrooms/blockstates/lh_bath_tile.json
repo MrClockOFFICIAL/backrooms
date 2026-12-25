@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/lh_bath_tile"
+   },
+   {
+    "model": "backrooms:block/lh_bath_tile_1"
+   }
+  ]
+ }
+}

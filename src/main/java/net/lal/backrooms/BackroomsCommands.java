@@ -3,8 +3,8 @@ package net.lal.backrooms;
 import java.util.List;
 
 import com.mojang.brigadier.CommandDispatcher;
-import net.minecraft.commands.arguments.FloatArgument;
-import net.minecraft.commands.arguments.StringArgument;
+import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
@@ -89,11 +89,11 @@ public final class BackroomsCommands {
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("backroomshelp")
                 .executes(c -> help(c, "commands"))
-                .then(Commands.argument("topic", StringArgument.word())
-                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); }).toBrigadier())
-                        .executes(c -> help(c, StringArgument.getString(c, "topic")))));
+                .then(Commands.argument("topic", StringArgumentType.word())
+                        .suggests(((net.lal.backrooms.ServerSuggestion) (srv, c, b) -> { for (String t : List.of("commands", "levels", "creatures", "survival", "items")) b.suggest(t); return b.buildFuture(); }).toBrigadier())
+                        .executes(c -> help(c, StringArgumentType.getString(c, "topic")))));
 
-        d.register(Commands.literal("backroomskit").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> give(c, "10 crackers and 10 Almond Water",
+        d.register(Commands.literal("backroomskit").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "10 crackers and 10 Almond Water",
                 new ItemStack(SanityItems.CRACKERS, 10), new ItemStack(SanityItems.ALMOND_WATER, 10))));
 
         var root = Commands.literal("backrooms").executes(c -> {
@@ -103,7 +103,7 @@ public final class BackroomsCommands {
             }
             return noclip(c);
         });
-        root.then(Commands.literal("exit").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
+        root.then(Commands.literal("exit").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             if (!BackroomsDims.isBackrooms(p.level())) {
                 c.getSource().sendFailure(Component.literal("You're not in the backrooms."));
@@ -114,7 +114,7 @@ public final class BackroomsCommands {
             return 1;
         }));
         root.then(Commands.literal("where").executes(BackroomsCommands::where));
-        root.then(Commands.literal("tapes").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))   // your own music
+        root.then(Commands.literal("tapes").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))   // your own music
                 .then(Commands.literal("list").executes(c -> tapes(c.getSource(), net.lal.backrooms.studio.StudioTapes.found(), false)))
                 .then(Commands.literal("reload").executes(c -> {
                     var from = c.getSource();
@@ -126,45 +126,51 @@ public final class BackroomsCommands {
             c.getSource().sendSuccess(() -> net.lal.backrooms.rdd.Papers.summary(who), false);
             return 1;
         }));
-        root.then(Commands.literal("locate").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+        root.then(Commands.literal("locate").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> locate(c, "any"))
-                .then(Commands.argument("kind", StringArgument.word())
-                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (Locator.Lvl l : Locator.LEVELS) if (!l.secret()) b.suggest(l.word()); b.suggest("momo_den"); b.suggest("levels"); return b.buildFuture(); }).toBrigadier())
-                        .executes(c -> locate(c, StringArgument.getString(c, "kind")))
-                        .then(Commands.argument("thing", StringArgument.word())
-                                .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> {
-                                    String lv = StringArgument.getString(c, "kind");
+                .then(Commands.argument("kind", StringArgumentType.word())
+                        .suggests(((net.lal.backrooms.ServerSuggestion) (srv, c, b) -> { b.suggest("any"); for (String k : Teleporters.KINDS.keySet()) b.suggest(k); for (Locator.Lvl l : Locator.LEVELS) if (!l.secret()) b.suggest(l.word()); b.suggest("momo_den"); b.suggest("levels"); return b.buildFuture(); }).toBrigadier())
+                        .executes(c -> locate(c, StringArgumentType.getString(c, "kind")))
+                        .then(Commands.argument("thing", StringArgumentType.word())
+                                .suggests(((net.lal.backrooms.ServerSuggestion) (srv, c, b) -> {
+                                    String lv = StringArgumentType.getString(c, "kind");
                                     Locator.Lvl l = Locator.level(lv);
                                     if (l != null && !l.secret()) for (String t : Locator.things(lv, false)) b.suggest(t);
                                     return b.buildFuture();
                                 }).toBrigadier())
-                                .executes(c -> locateThing(c, StringArgument.getString(c, "kind"), StringArgument.getString(c, "thing"))))));
-        root.then(Commands.literal("hint").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
+                                .executes(c -> locateThing(c, StringArgumentType.getString(c, "kind"), StringArgumentType.getString(c, "thing"))))));
+        root.then(Commands.literal("hint").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)).executes(c -> {
             String h = HINTS[c.getSource().getLevel().getRandom().nextInt(HINTS.length)];
             c.getSource().sendSuccess(() -> Component.literal("Hint: " + h).withStyle(ChatFormatting.YELLOW), false);
             return 1;
         }));
-        root.then(Commands.literal("sanity").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+        root.then(Commands.literal("sanity").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     float s = Sanity.get(p);
                     c.getSource().sendSuccess(() -> Component.literal(String.format("Sanity: %.0f / 100 (%s)", s, sanityWord(s))), false);
                     return Math.round(s);
                 })
-                .then(Commands.literal("set").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
-                        .then(Commands.argument("value", FloatArgument.floatArg(0, 100))
+                .then(Commands.literal("set").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("value", FloatArgumentType.floatArg(0, 100))
                                 .executes(c -> setSanity(c, List.of(c.getSource().getPlayerOrException())))
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .executes(c -> setSanity(c, List.copyOf(EntityArgument.getPlayers(c, "players"))))))));
-        var go = Commands.literal("go").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
-        for (String where : List.of("level0", "poolrooms", "deep_pools", "studio", "basement", "water_damage", "hollow_suburb", "red_street", "parking_lot", "fisher_mill", "potholes", "motion", "dreamworld")) {
+        var go = Commands.literal("go").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS));
+        for (String where : List.of("level0", "poolrooms", "deep_pools", "studio", "basement", "water_damage", "hollow_suburb", "red_street", "parking_lot", "fisher_mill", "potholes", "motion", "dreamworld", "liminal_home", "level_fun")) {
             var node = Commands.literal(where).executes(c -> go(c, where));
             if (Locator.level(where) != null)                                          // /backrooms go <level> <thing>
-                node.then(Commands.argument("thing", StringArgument.word())
-                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String t : Locator.things(where, false)) b.suggest(t); return b.buildFuture(); }).toBrigadier())
-                        .executes(c -> goThing(c, where, StringArgument.getString(c, "thing"))));
+                node.then(Commands.argument("thing", StringArgumentType.word())
+                        .suggests(((net.lal.backrooms.ServerSuggestion) (srv, c, b) -> { for (String t : Locator.things(where, false)) b.suggest(t); return b.buildFuture(); }).toBrigadier())
+                        .executes(c -> goThing(c, where, StringArgumentType.getString(c, "thing"))));
             go.then(node);
         }
+        go.then(Commands.literal("pipe_dreams").executes(c -> net.lal.backrooms.pipes.PipeDreams.enter(c.getSource().getPlayerOrException()) ? 1 : 0));
+        var stair = Commands.literal("level_64bit").executes(c -> go64(c, (Long) null));
+        for (String t : List.of("way_in", "starting_room", "top", "predatory_door")) stair.then(Commands.literal(t).executes(c -> go64(c, t)));
+        go.then(stair.then(Commands.argument("step", com.mojang.brigadier.arguments.LongArgumentType.longArg()).executes(c -> go64(c, com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "step")))));
+        go.then(Commands.literal("offices").executes(c -> go(c, "offices")).then(Commands.argument("floor", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, Strata.OFFICE_COUNT))
+                .executes(c -> go(c, "offices" + com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "floor")))));
         go.then(Commands.literal("dream_hole").executes(c -> {
             return goWord(c, "dream_hole");
         }));
@@ -175,14 +181,14 @@ public final class BackroomsCommands {
             }));
         }
         // Secret places are typed, never suggested: one word argument with no suggestions handles them.
-        go.then(Commands.argument("secret", StringArgument.word()).executes(c -> goSecret(c, StringArgument.getString(c, "secret")))
-                .then(Commands.argument("thing", StringArgument.word()).executes(c -> goThing(c, StringArgument.getString(c, "secret"), StringArgument.getString(c, "thing")))));
+        go.then(Commands.argument("secret", StringArgumentType.word()).executes(c -> goSecret(c, StringArgumentType.getString(c, "secret")))
+                .then(Commands.argument("thing", StringArgumentType.word()).executes(c -> goThing(c, StringArgumentType.getString(c, "secret"), StringArgumentType.getString(c, "thing")))));
         root.then(go);
-        root.then(Commands.literal("kit").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> give(c, "a survival kit",
+        root.then(Commands.literal("kit").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "a survival kit",
                 new ItemStack(SanityItems.ALMOND_WATER, 6), new ItemStack(SanityItems.CRACKERS, 6), new ItemStack(FisherMillItems.WALL_CHALK),
                 new ItemStack(BackroomsMod.WARD_CANDLE, 2), new ItemStack(ObeliskItems.SODIUM_EMBER, 6), new ItemStack(ObeliskItems.STILLWATER_VIAL, 2),
                 new ItemStack(ObeliskItems.HOLLOW_FEATHER), new ItemStack(ObeliskItems.HUMMING_STONE))));
-        root.then(Commands.literal("storm").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
+        root.then(Commands.literal("storm").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)).executes(c -> {
             ServerLevel ph = c.getSource().getServer().getLevel(PotholesData.DIMENSION);
             if (ph == null || ph.players().isEmpty()) {
                 c.getSource().sendFailure(Component.literal("Nobody's in the Potholes for a storm to roll over."));
@@ -197,7 +203,7 @@ public final class BackroomsCommands {
             c.getSource().sendSuccess(() -> Component.literal("A dust storm is coming. (Again to stop it.)"), true);
             return 1;
         }));
-        root.then(Commands.literal("studio_song").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> {
+        root.then(Commands.literal("studio_song").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)).executes(c -> {
             ServerLevel st = net.lal.backrooms.studio.Studio.level(c.getSource().getServer());
             if (st == null || net.lal.backrooms.studio.StudioSong.here(st).isEmpty()) {
                 c.getSource().sendFailure(Component.literal("Nobody's in the Studio to play it to."));
@@ -212,12 +218,12 @@ public final class BackroomsCommands {
             c.getSource().sendSuccess(() -> Component.literal("Do You Like Air Conditioning, on every speaker in the Studio. (Again to stop it. Nothing hunts you in Creative or on Peaceful.)"), true);
             return 1;
         }));
-        root.then(Commands.literal("loosen").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(BackroomsCommands::loosen));
-        root.then(Commands.literal("generators").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes(c -> give(c, "every generator",
+        root.then(Commands.literal("loosen").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)).executes(BackroomsCommands::loosen));
+        root.then(Commands.literal("generators").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)).executes(c -> give(c, "every generator",
                 stack(BackroomsMod.BACKROOMS_GENERATOR), stack(BackroomsMod.FULL_BACKROOMS_GENERATOR), stack(BackroomsMod.POOLROOMS_GENERATOR),
                 stack(BackroomsMod.FISHER_MILL_GENERATOR), stack(BackroomsMod.POTHOLES_GENERATOR), stack(net.lal.backrooms.level94.Level94Blocks.DOOR),
                 stack(net.lal.backrooms.level1.Level1Blocks.GENERATOR))));
-        root.then(Commands.literal("reset").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+        root.then(Commands.literal("reset").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
                 .executes(c -> {
                     c.getSource().sendSuccess(() -> Component.literal("This wipes every backrooms level clean: everything built in them, everything left there, every record of them. "
                             + "Anyone inside is sent out. They'll be built fresh as people come in. To go ahead: /backrooms reset confirm").withStyle(ChatFormatting.RED), false);
@@ -233,11 +239,15 @@ public final class BackroomsCommands {
                             + ". They're closed until it's done.").withStyle(ChatFormatting.GOLD), true);
                     return 1;
                 })));
-        root.then(Commands.literal("audio").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
-                .then(Commands.literal("test").then(Commands.argument("place", StringArgument.word())
-                        .suggests(((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) (srv, c, b) -> { for (String k : AudioTest.PLACES.keySet()) b.suggest(k); return b.buildFuture(); }).toBrigadier())
+        root.then(Commands.literal("poolfog").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("thick").executes(c -> poolFog(c.getSource(), net.lal.backrooms.pools.PoolFog.Kind.THICK)))
+                .then(Commands.literal("chlorine").executes(c -> poolFog(c.getSource(), net.lal.backrooms.pools.PoolFog.Kind.CHLORINE)))
+                .then(Commands.literal("stop").executes(c -> poolFog(c.getSource(), null))));
+        root.then(Commands.literal("audio").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("test").then(Commands.argument("place", StringArgumentType.word())
+                        .suggests(((net.lal.backrooms.ServerSuggestion) (srv, c, b) -> { for (String k : AudioTest.PLACES.keySet()) b.suggest(k); return b.buildFuture(); }).toBrigadier())
                         .executes(c -> {
-                            String place = StringArgument.getString(c, "place");
+                            String place = StringArgumentType.getString(c, "place");
                             if (!AudioTest.PLACES.containsKey(place)) {
                                 c.getSource().sendFailure(Component.literal("No such place: " + place + ". Try " + String.join(", ", AudioTest.PLACES.keySet()) + "."));
                                 return 0;
@@ -255,7 +265,7 @@ public final class BackroomsCommands {
                     c.getSource().sendSuccess(() -> Component.literal(was ? "Audio test stopped." : "No audio test is running."), false);
                     return was ? 1 : 0;
                 })));
-        root.then(Commands.literal("level0").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+        root.then(Commands.literal("level0").requires(Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("reset")
                         .executes(c -> {
                             c.getSource().sendSuccess(() -> Component.literal("This wipes only Level 0: everything built in it and left there. Other levels are untouched. Anyone inside is sent out. To go ahead: /backrooms level0 reset confirm").withStyle(ChatFormatting.RED), false);
@@ -283,7 +293,7 @@ public final class BackroomsCommands {
     }
 
     static boolean op(CommandSourceStack src) {
-        return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(src);
+        return Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS).test(src);
     }
 
     private static ItemStack stack(ItemLike i) {
@@ -400,7 +410,7 @@ public final class BackroomsCommands {
     }
 
     private static int setSanity(CommandContext<CommandSourceStack> c, List<ServerPlayer> players) {
-        float v = FloatArgument.getFloat(c, "value");
+        float v = FloatArgumentType.getFloat(c, "value");
         for (ServerPlayer p : players) Sanity.set(p, v);
         c.getSource().sendSuccess(() -> Component.literal("Set sanity to " + Math.round(v) + " for " + players.size() + (players.size() == 1 ? " player." : " players.")), true);
         return players.size();
@@ -417,9 +427,9 @@ public final class BackroomsCommands {
         ServerPlayer p = c.getSource().getPlayerOrException();
         ServerLevel lv = (ServerLevel) p.level();
         Sanity.Place place = Sanity.place(lv, p);
-        String level = switch (place) {
-            case LEVEL0 -> "Level 0";
-            case BASEMENT -> "Level 0's basement";
+        String level = net.lal.backrooms.pipes.PipeDreams.in(lv) ? net.lal.backrooms.pipes.PipeFind.where(lv, p.blockPosition()) : net.lal.backrooms.longstair.LongStair.in(lv) ? net.lal.backrooms.longstair.Columns.where(p) : net.lal.backrooms.fun.Fun.in(lv) ? net.lal.backrooms.fun.Fun.where(lv, p.blockPosition()) : net.lal.backrooms.home.Home.in(lv) ? net.lal.backrooms.home.Home.where(lv, p.blockPosition()) : net.lal.backrooms.offices.Offices.in(lv, p.getY()) ? net.lal.backrooms.offices.Offices.where(lv, p.blockPosition()) : switch (place) {
+            case LEVEL0 -> net.lal.backrooms.shop.EndShops.inside(lv, p.blockPosition()) != null ? net.lal.backrooms.shop.EndShop.TITLE + ", in Level 0" : "Level 0";
+            case BASEMENT -> "Level 0's basement" + (Strata.isLevel0Dim(lv) && Strata.at(p.getY()) == Strata.BASEMENT ? ", " + net.lal.backrooms.layers.LayerPlaces.basement(lv, p.blockPosition()) : "");
             case POOLROOMS -> "the Poolrooms";
             case MILL -> "the Fisher Mill";
             case DEN -> "Momo's den";
@@ -528,11 +538,11 @@ public final class BackroomsCommands {
             Locator.Place f = found.get(i);
             BlockPos q = f.pos();
             String at = q.getX() + " " + q.getY() + " " + q.getZ();
-            boolean same = f.dim() == lv.dimension();
+            boolean same = f.dim() == lv.dimension(), step = f.go() != null && f.go().startsWith("level_64bit ");          // (a step of the endless staircase has a number, not a place)
             String click = f.go() != null ? "/backrooms go " + f.go() : same ? "/tp @s " + at : "/backrooms go " + (f.dim() == BackroomsDims.FISHER_MILL ? "fisher_mill" : "oosna");
-            out.append(Component.literal((i == 0 ? "" : "\n - ") + f.what() + ", " + (same ? ObeliskItems.describe(p.blockPosition(), q) : "in " + BackroomsDims.name(f.dim())) + " ")
+            out.append(Component.literal((i == 0 ? "" : "\n - ") + f.what() + (step ? "" : ", ") + (step ? "" : same ? ObeliskItems.describe(p.blockPosition(), q) : "in " + BackroomsDims.name(f.dim())) + " ")
                     .withStyle(i == 0 ? ChatFormatting.WHITE : ChatFormatting.GRAY));
-            out.append(Component.literal("[" + at + "]").withStyle(s -> s.withColor(ChatFormatting.GREEN)
+            out.append(Component.literal(step ? "[go there]" : "[" + at + "]").withStyle(s -> s.withColor(ChatFormatting.GREEN)
                     .withClickEvent(new net.minecraft.network.chat.ClickEvent.SuggestCommand(click))));
         }
         c.getSource().sendSuccess(() -> out, false);
@@ -599,6 +609,7 @@ public final class BackroomsCommands {
             c.getSource().sendFailure(Component.literal("No such thing in " + level + ": " + thing + ". Try " + String.join(", ", Locator.things(level, false)) + "."));
             return 0;
         }
+        if (level.equals("level_64bit")) return go64(c, thing);
         if (thing.equals("way_in")) return l.secret() ? goSecret(c, l.go()) : go(c, l.go());
         var server = c.getSource().getServer();
         List<Locator.Place> found = Locator.findThing(server, level, thing, p.level().dimension(), p.blockPosition());
@@ -627,10 +638,14 @@ public final class BackroomsCommands {
                 : to.dimension() == net.lal.backrooms.pools.Poolrooms.KEY ? Ahead.Area.cell(net.lal.backrooms.pools.PoolBuilder.cellOf(f.pos().getX()), net.lal.backrooms.pools.PoolBuilder.cellOf(f.pos().getZ()), net.lal.backrooms.pools.PoolBuilder.CELL)
                 : Ahead.Area.around(f.pos().getX(), f.pos().getZ(), 32);
         return whenLoaded(c, p, to, area, () -> {
-        if (to.dimension() == net.lal.backrooms.pools.Poolrooms.KEY) net.lal.backrooms.pools.Poolrooms.ensure(to, net.lal.backrooms.pools.PoolBuilder.cellOf(f.pos().getX()), net.lal.backrooms.pools.PoolBuilder.cellOf(f.pos().getZ()), 0);
-        if (level.equals("studio")) net.lal.backrooms.studio.Studio.ensureAround(to, f.pos().getX(), f.pos().getZ(), 1);
+        if (to.dimension() == net.lal.backrooms.pools.Poolrooms.KEY) net.lal.backrooms.pools.Poolrooms.ensureAt(to, f.pos());
+        if (net.lal.backrooms.fun.Fun.in(to)) net.lal.backrooms.fun.Fun.ensureAt(to, f.pos());
+        if (net.lal.backrooms.home.Home.in(to)) net.lal.backrooms.home.Home.ensureAt(to, f.pos());
+        if (Strata.isLevel0Dim(to) && Strata.at(f.pos().getY()) == Strata.OFFICES) net.lal.backrooms.offices.Offices.ensureAt(to, f.pos());
+        if (level.equals("studio")) net.lal.backrooms.studio.Studio.ensureAround(to, net.lal.backrooms.studio.StudioLevels.of(f.pos().getY()), f.pos().getX(), f.pos().getZ(), 1);
+        BlockPos at = Locator.settle(to, level, f.pos());
         BackroomsDims.noteEntry(p);
-        BackroomsDims.send(p, to, f.pos().getX() + 0.5, f.pos().getY(), f.pos().getZ() + 0.5, p.getYRot());
+        BackroomsDims.send(p, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot());
         return 1;
         });
     }
@@ -725,6 +740,30 @@ public final class BackroomsCommands {
         });
     }
 
+    /** The Starting Room, or a step of the staircase by its number. */
+    private static int go64(CommandContext<CommandSourceStack> c, String thing) throws CommandSyntaxException {
+        if (thing.equals("top")) return go64(c, net.lal.backrooms.longstair.Num.TOP.n());
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        ServerLevel S = net.lal.backrooms.longstair.LongStair.level(c.getSource().getServer());
+        if (!thing.equals("predatory_door") || S == null) return go64(c, (Long) null);
+        var n = net.lal.backrooms.longstair.Deco.nearestDoor(S, net.lal.backrooms.longstair.Columns.of(p), p.getY());
+        return n == null ? go64(c, (Long) null) : go64(c, n.plus(-3).n());
+    }
+
+    private static int go64(CommandContext<CommandSourceStack> c, Long step) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        if (net.lal.backrooms.longstair.LongStair.level(c.getSource().getServer()) == null) {
+            c.getSource().sendFailure(Component.literal("This world has no " + net.lal.backrooms.longstair.LongStair.NAME + "."));
+            return 0;
+        }
+        if (step == null) net.lal.backrooms.longstair.LongStair.enter(p);
+        else {
+            net.lal.backrooms.longstair.Num n = new net.lal.backrooms.longstair.Num(0, step);
+            net.lal.backrooms.longstair.Columns.go(p, n.compareTo(net.lal.backrooms.longstair.Num.TOP) > 0 ? net.lal.backrooms.longstair.Num.TOP : n, null);
+        }
+        return 1;
+    }
+
     private static int go(CommandContext<CommandSourceStack> c, String where) throws CommandSyntaxException {
         return go(c, where, null);
     }
@@ -760,6 +799,18 @@ public final class BackroomsCommands {
             }
             case "basement", "water_damage" -> area = Ahead.Area.tile(0, 0);
             case "studio" -> area = Ahead.Area.around(16, 16, 80);
+            case "offices", "offices1", "offices2", "offices3", "offices4", "offices5", "offices6" -> {
+                BlockPos at = net.lal.backrooms.offices.Offices.arrival(L0, 0);
+                area = Ahead.Area.around(at.getX(), at.getZ(), 80);
+            }
+            case "level_fun" -> {
+                to = net.lal.backrooms.fun.Fun.level(server);
+                area = Ahead.Area.cell(0, 0, net.lal.backrooms.fun.FunPlan.S);
+            }
+            case "liminal_home" -> {
+                to = net.lal.backrooms.home.Home.level(server);
+                area = Ahead.Area.cell(0, 0, net.lal.backrooms.home.HomePlan.S);
+            }
             case "hollow_suburb" -> area = new Ahead.Area(net.lal.backrooms.studio.Studio.SUBURB_X, 0, net.lal.backrooms.studio.Studio.SUBURB_X + 96, 44);
             case "red_street" -> area = new Ahead.Area(net.lal.backrooms.studio.Studio.STREET_X - 16, -48, net.lal.backrooms.studio.Studio.STREET_X + 120, 48);
             case "parking_lot" -> {
@@ -849,6 +900,9 @@ public final class BackroomsCommands {
                     return 0;
                 }
             }
+            case "offices", "offices1", "offices2", "offices3", "offices4", "offices5", "offices6" -> net.lal.backrooms.offices.Offices.enter(p, where.length() > 7 ? where.charAt(7) - '1' : 0);
+            case "level_fun" -> net.lal.backrooms.fun.FunDoors.enter(p, 0, 0);
+            case "liminal_home" -> net.lal.backrooms.home.HomeDoors.enter(p, 0, 0);
             case "studio" -> {
                 if (!net.lal.backrooms.studio.Studio.enter(p)) {
                     c.getSource().sendFailure(Component.literal("This world has no Abandoned Studio."));
@@ -926,5 +980,18 @@ public final class BackroomsCommands {
         for (String k : f.skipped()) b.append("\n  Not used: ").append(k);
         from.sendSuccess(() -> Component.literal(b.toString()), false);
         return f.tapes().size();
+    }
+
+    /** One of the poolrooms' fogs, now, on the floor you are on; null: none. */
+    private static int poolFog(net.minecraft.commands.CommandSourceStack src, net.lal.backrooms.pools.PoolFog.Kind k) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        if (p.level().dimension() != net.lal.backrooms.pools.Poolrooms.KEY) {
+            src.sendFailure(Component.literal("Only in the poolrooms."));
+            return 0;
+        }
+        boolean was = net.lal.backrooms.pools.PoolFog.stop(p.level(), p);
+        if (k != null) net.lal.backrooms.pools.PoolFog.start(p.level(), p, k, true);
+        src.sendSuccess(() -> Component.literal(k == null ? was ? "The fog on this floor is clearing." : "There is no fog on this floor." : (k == net.lal.backrooms.pools.PoolFog.Kind.THICK ? "A thick fog" : "A chlorine leak") + " on this floor, in ten seconds or so.").withStyle(ChatFormatting.GOLD), false);
+        return 1;
     }
 }

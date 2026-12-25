@@ -33,7 +33,7 @@ public final class Level1Client {
             last = payload;
             lastAt = System.currentTimeMillis();
         });
-        HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1_air"), g -> Level1Client.air(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
+        HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1_air"), (g, hudDelta) -> Level1Client.air(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
         ClientTickEvents.END_CLIENT_TICK.register(Level1Client::tick);
         SiteAudio.init();
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(WorkerRenderer.LAYER, WorkerRenderer::createLayer);

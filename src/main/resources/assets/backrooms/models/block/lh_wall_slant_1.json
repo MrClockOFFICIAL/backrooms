@@ -1,0 +1,52 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "a": "backrooms:block/lh/wall_warm",
+  "c": "backrooms:block/lh/ceiling",
+  "particle": "backrooms:block/lh/wall_warm"
+ },
+ "elements": [
+  {
+   "from": [
+    -3.314,
+    0,
+    7.4
+   ],
+   "to": [
+    19.314,
+    16,
+    8
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": -45
+   },
+   "faces": {
+    "south": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/po_judge_cards"
+  },
+  "facing=east": {
+   "model": "backrooms:block/po_judge_cards",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/po_judge_cards",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/po_judge_cards",
+   "y": 270
+  }
+ }
+}
