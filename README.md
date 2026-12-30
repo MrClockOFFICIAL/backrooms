@@ -2,6 +2,8 @@
 
 *A Fabric mod for Minecraft. Current version: **Beta 1.2 "The update that probably comes before the fisher mill update"** (see Versions). It is for Minecraft 26.3.*
 
+*This page already describes **Beta 1.3 "The Fisher Mill Update"**, which isn't out yet. If you have Beta 1.2, some of what's below will look or work differently in your game, or won't be there.*
+
 The backrooms, as a place you can get lost in: endless yellow offices, sometimes several floors of them, flooded poolrooms, a concrete
 parking garage, an abandoned flour mill, a moonlit lot of potholes and obelisks, a stop-motion town of hills, a bright and quiet dreamworld, and a
 secret level. Each is its own dimension, built around you as you go. Things live in them. Your
@@ -50,7 +52,7 @@ Newest first; every date is in 2026. Each version has a short description, then 
 
 | Version | Date | Changes |
 |---|---|---|
-| **Beta 1.3** *The Fisher Mill Update* | Coming Soon | The Fisher Mill is rebuilt from the ground up, with machines you can start and a lot more to explore. Level 0 is generated in a new way, and Momo, the Dreamworld and Motion are remodelled. Not out yet, so things may still change.<br><br>**Added**<br>• **The Fisher Mill, rebuilt.** A whole new building: fifteen floors and a basement, a lower wing and a tower, five staircases, silos, a gallery and a sloping bridge. The walls, machines, pipes, graffiti and sliding doors are all new, and new mills carry a name: Fisher Flour Mill, est. 1911<br>• **Machines you can start.** Get the old generator going, then switch the power on floor by floor. Running machines hurt to touch, and Momo hears them<br>• **A new basement** with a generator and boiler hall, plant rooms, workshops and stores, and Momo's den done again<br>• **More of the mill to explore:** a foreman's control room with a microphone, a man-lift, a sack chute, a packing line, a test kitchen, a dust room, a rail dock, a truck scale, a conveyor tunnel and a store full of flour<br>• **Something to look for** in the mill, and something to find if you manage it<br>• **Level 0 in three styles.** *Rooms* is room after room, *Open* is one floor that never ends, and *Hybrid*, which new worlds get, is both, running into each other. You can choose the style in the settings<br>• **Food on the shelves.** Take cans, bottles and boxed food off Level 0's shelves, and put them back. Some of it has gone off, so look before you eat. There are also rare big stockrooms, and supply boxes in seven sizes<br>• **Eleven new rare places in the Dreamworld**<br><br>**Changed**<br>• **Level 0's look:** redrawn wallpapers, new carpets and floors, real 3D molding and baseboards, and new models for the furniture, lights and fittings<br>• **Momo** has a new face and body, and she's filthy<br>• **The Fisher Mill Lifeform and the blob** are remodelled, and the Lifeform now climbs out of it<br>• **The Dreamworld** is remodelled from end to end, and four of its places are now one open country you can walk across<br>• **Motion** is remodelled: a town among round hills, a bigger castle on a glass mountain, and new cars, Robo-Men, King and Deathmoths. The Animations are new too<br>• **New sounds** for the Fisher Mill, Momo's den and Level 0<br>• **Older worlds:** mills already in your world stay as they are. Motion and the Dreamworld are cleared and built again once, the first time you open the world, so anything you left there will be gone<br><br>**Fixed**<br>• Occasional far-off sounds in several levels could never be heard. Now they can<br>• Lamps, plants and glowing things in every level are as bright as they were meant to be<br>• Momo always follows you through a clock crack when she's hunting you<br><br>**Removed**<br>• Motion's daytime music and its film grain |
+| **Beta 1.3** *The Fisher Mill Update* | Coming Soon | The Fisher Mill is rebuilt from the ground up, with machines you can start and a lot more to explore. Level 0 is generated in a new way, the Parking Lot is redone and has people in it, and Momo, the Dreamworld and Motion are remodelled. Not out yet, so things may still change.<br><br>**Added**<br>• **The Fisher Mill, rebuilt.** A whole new building: fifteen floors and a basement, a lower wing and a tower, five staircases, silos, a gallery and a sloping bridge. The walls, machines, pipes, graffiti and sliding doors are all new, and new mills carry a name: Fisher Flour Mill, est. 1911<br>• **Machines you can start.** Get the old generator going, then switch the power on floor by floor. Running machines hurt to touch, and Momo hears them<br>• **A new basement** with a generator and boiler hall, plant rooms, workshops and stores, and Momo's den done again<br>• **More of the mill to explore:** a foreman's control room with a microphone, a man-lift, a sack chute, a packing line, a test kitchen, a dust room, a rail dock, a truck scale, a conveyor tunnel and a store full of flour<br>• **A new way in.** Some of Level 0's walls have been torn open. Walk in, and it slowly turns into the mill, with no loading screen and no way back. The old crawl holes in your world still work<br>• **Something to look for** in the mill, and something to find if you manage it<br>• **The Parking Lot, redone:** eight floors, lifts, vaults, warehouses, narrow Corridors behind push doors, and a Garden you shouldn't stay in<br>• **Other people.** Three settlements to find, with patrols, traders, medics, jobs and a bunk for the night. Follow the cloths tied to the pillars<br>• **Crates** that turn up when you aren't looking, with good and bad things in them, and lights that go out for a few seconds at a time<br>• **Distances lie** in the Parking Lot. Pick something and keep your eyes on it<br>• **Level 0 in three styles.** *Rooms* is room after room, *Open* is one floor that never ends, and *Hybrid*, which new worlds get, is both, running into each other. You can choose the style in the settings<br>• **Food on the shelves.** Take cans, bottles and boxed food off Level 0's shelves, and put them back. Some of it has gone off, so look before you eat. There are also rare big stockrooms, and supply boxes in seven sizes<br>• **Eleven new rare places in the Dreamworld**<br>• **New jumpscares.** Nearly everything that can kill you has a scene of its own, played in the world where it caught you. Very low sanity can bring one on too. You can turn them down or off in the settings<br><br>**Changed**<br>• **Level 0's look:** redrawn wallpapers, new carpets and floors, real 3D molding and baseboards, and new models for the furniture, lights and fittings<br>• **Momo** has a new face and body, and she's filthy<br>• **The Fisher Mill Lifeform and the blob** are remodelled, and the Lifeform now climbs out of it<br>• **The Dreamworld** is remodelled from end to end, and four of its places are now one open country you can walk across<br>• **Motion** is remodelled: a town among round hills, a bigger castle on a glass mountain, and new cars, Robo-Men, King and Deathmoths. The Animations are new too<br>• **The Smilers** are remodelled, and they watch you before they come<br>• **Two secret levels** are rebuilt, far bigger, with a lot more in them<br>• **New sounds** for the Fisher Mill, Momo's den and Level 0<br>• **Older worlds:** mills already in your world stay as they are. Motion, the Dreamworld and two secret levels are cleared and built again once, the first time you open the world, so anything you left there will be gone<br><br>**Fixed**<br>• Occasional far-off sounds in several levels could never be heard. Now they can<br>• Lamps, plants and glowing things in every level are as bright as they were meant to be<br>• Momo always follows you through a clock crack when she's hunting you<br><br>**Removed**<br>• Motion's daytime music and its film grain |
 | **Beta 1.2** *The update that probably comes before the fisher mill update* | 25 Dec | Level 0 is rebuilt, the poolrooms and the Studio are now mazes, there are places under Level 0 that few will find, Momo and the Bacteria are rebuilt, Momo can text you, and there are new people about who aren't quite right. The full list, with spoilers, is in [Everything in Beta 1.2](#everything-in-beta-12).<br><br>**Added and changed**<br>• **A new Level 0.** One main floor with half-block split levels, ceilings from 3 to 12 blocks, and six finishes (classic, pale, arcade, manor, waiting and red), with new wallpapers, floors and lights, and round arches in 16 materials<br>• **New places in Level 0:** pit grids, a very long hall, thresholds, dead lights, a break room, a lone chair, a living corner, low rooms, an exhibit corridor, leaning pillars, chamfered passages, an overhang, a showroom, and crawlspaces up a metal ladder<br>• **Furnished rooms:** a piano room, a dining room, a laundry, a lounge, a conference room, a red-carpet hall, a waiting room, a manor suite and a study, with more than 30 new pieces of furniture<br>• **Somewhere under Level 0**, with papers of its own to find<br>• **A way out that very few will find**<br>• Fixed: flickering wallpaper no longer crashes on the newer wallpapers<br>• **The poolrooms are redesigned, and they're a maze.** New ground is six floors, from a bright roof to the dark deep, each a maze of its own: tiled rooms and narrow passages, dead ends, loops, crossings that all look alike, flooded culverts and underwater passages to swim, catwalks behind the walls, showers, locker rooms, and great pool halls. Stairs, ramps, lifts, ladders, slides, waterfalls and shafts of water join them, and now and then an **atrium** opens through several floors at once. More than 40 new places, from a rooftop under painted sky to a cistern whose far wall you can't see. Pools no longer leak or drip. New tiles, curved and sloped pieces, arches, skylights and moving light on the water. Pools you have already explored stay as they are<br>• **Rare areas in the poolrooms** that you may never find, and **things people left behind**: bags and shelves to search, and radios, taps, showers and telephones that work<br>• **The Abandoned Studio is rebuilt as a maze on three levels**, worse the deeper you go: foley rooms, radio booths, a loading dock, an indoor street, catwalks over the ceilings, carpet rooms, speaker rooms, long halls, antenna halls, drum and piano rooms, archives, workshops, rare big halls and very rare tape rooms, with 150 new objects, more than 20 posters, light switches that work, mirrors, and its own sound in each kind of room. Now and then, very rarely, a song. Studio rooms you already have stay as they are<br>• **Cassettes in the Studio**, and you can add your own music to your own game<br>• **[Still Lifes](#still-lifes):** people in Level 0 and the Studio, dressed exactly right and shaped wrong. No two are the same, and you can add your own skins to your own game<br>• **A glowing doorway into the poolrooms** at the bottom of the deepest old pool<br>• **Upstairs in Level 0.** About half of the new sections have at least one floor above, up staircases with landings, each darker and emptier than the last. They go on for ever too, with staircases back down along the way, and now and then a balcony over a deep void with a pool at the bottom. You always arrive on the lowest floor<br>• **The Office Floors**, over Level 0: climb high enough and the yellow stops. Six floors of empty offices, joined by stairs and lifts, bright at the bottom and dark at the top. Cafeterias, call centres, gyms, boiler rooms, auditoriums and glass atriums among them. Water coolers, vending machines, phones and copiers that work, papers to find, and rare places<br>• **Liminal Home**, behind a white door on the Office Floors: whole houses with real floor plans that lead into each other for ever, and streets of houses, indoors, where every house can be walked into<br>• **[Level Fun = )](#level-fun--)**: a party that's always about to start. You'll want an invitation<br>• **[Pipe Dreams](#pipe-dreams-1):** hot, narrow tunnels full of pipes, six depths of them, off the Parking Lot<br>• **[Level 9223372036854775807](#level-9223372036854775807-1):** a staircase you'll never finish<br>• **300 new papers** in the new places, with five new stories among them<br>• **Six more places in Level 0:** halls of deep door frames, an auditorium, an attic hall with skylights, a mannequin room, an abandoned store and a wall of windows<br>• **A yellower, calmer Level 0:** classic halls are about 95 in 100, split levels, odd rooms, furnished rooms and stockrooms are rarer, and stockrooms are smaller<br>• **More under Level 0.** It goes deeper, you walk or fall down to it with no teleport, and the ways down are easier to find<br>• **Something in the ceilings**<br>• **Momo can text you**, if the Mobile Networks mod is installed too. She answers what you write, sometimes calls, and her messages make noise. Nothing changes without it<br>• **Momo remembers** how you treat her<br>• **A new voice for Momo**, with a classic set to switch back to (`sounds` in her config), and new sounds for her moods, the hunt, her den and the momolings<br>• **The Bacteria are rebuilt:** one kind, with a new body and voice. They have moods and suspicion, they listen for noise, they crawl, they leave mould and nests, and a chase can be lost<br>• **The Fisher Mill Lifeform and the momolings are redrawn.** Momolings are at most half a block tall<br>• **A rare trader** who turns up in Level 0<br>• **Hemp and vapes:** a hemp crop, burlaps, crates, joints, pipes, a bong you can set down, brownies, a salve, a deerstalker, carts, pens and fourteen Geek Bars, with a tolerance bar<br>• **More than 60 new papers**, and *Warm Nights* on the intercom<br>• **Realistic sound for the new places**, each made as a room with a real size and real walls. (None of it has been tuned by ear yet)<br>• **`/backrooms go` and `/backrooms locate`** take a level and then a place, room or stair inside it, and build outward until they find it<br>• **For operators and creative:** `/backrooms level0 reset confirm`, `/backrooms level0 defaults`, `/backrooms audio test`, spawn eggs for every mob, and three blocks that build a whole working RDD, one per tier<br>• **Slower stamina drain**, a more compact Dreamworld (areas 1024 blocks apart, were 4096) with more trees, and enterable houses in the Clockwork Suburbs<br>• Fixed: holes in Level 0's ceilings, claws sinking into the floor, and the roof stairs on Dreamworld houses<br><br>**Planned, not built yet**<br>• **Poolrooms fittings:** footbaths, wall jets and fountains, and a pool cover you can roll out<br>• **Poolrooms items:** a locker key, a kickboard, swim fins, a snorkel, a waterproof torch and a pool test kit<br>• **More poolrooms sound**, with its own water, pumps and echo for every area<br>• **More poolrooms shapes and rooms**, such as rounder rings, curving light corridors and skylight courts<br>• **Photos in Momo's texts**, and numbers you can text<br>• **More small events in Level 0**, and finishing touches to the places under it |
 | **Beta 1.1.1** *The Clock Guys* | 10 Dec | The clock guys' town comes alive: they work and panic, cars drive the streets, there are cul-de-sacs and military tunnels, and there is a lot more to read.<br><br>**Added**<br>• **The Clockwork Suburbs come alive.** Residents really work at their jobs, with poses and sounds, and throw up their arms, scream and run for home when frightened. Cars drive the roads in lanes and stop for anyone in the way. Some streets end in cul-de-sacs, the roads, sidewalks and house walls have new photo-style blocks, and under the military bases there are barracks, an armoury, a checkpoint and a motor pool<br>• **A way in and out of the Clock Dimension that you build yourself**, a brass ring you make from scrap alloy and clock parts, powered from the research setup. Its crack is one big picture across the opening<br>• **157 new papers** in the Clockwork Suburbs, on loose sheets and in chests: travellers' diaries, memoirs and notes from the clock guys themselves, police and military reports, and notices from the Clock Co Union<br><br>**Changed**<br>• **A secret level is much taller**, running from the very bottom of the world to the build limit<br><br>**Fixed**<br>• Open rings are remembered if the world stops suddenly, and cars turn corners smoothly<br> |
 | **Beta 1.1** *Days before Fisher Mill* | 9 Dec | Thirst and stamina in every level, a lot more papers to find, Motion rebuilt with a king, guards, moths and weather, and a new dreamworld to wander.<br><br>**Added**<br>• **`/backrooms locate` always finds somewhere.** It remembers every crawl hole the world has built, builds Level 0 ahead if it has to, and also takes `momo_den`, `level0`, `fisher_mill`, `motion`, `parking_lot`, `potholes` and `poolrooms`.<br>• **Momo hunts animals.** She kills passive mobs she sees.<br>• **Another secret level**, with things in it that are not named here<br>• **Thirst and stamina in every level.** The thirst bar that used to be the Parking Lot's now runs in every level of the backrooms, at a pace of its own for each (slowest in the quiet places, fastest in the Fisher Mill and the Potholes), and there's a stamina bar under it: sprinting, jumping and swimming spend it, it comes back when you rest, and being thirsty slows it. At no thirst you're slowed and then hurt, as in the Parking Lot. `config/backrooms_vitals.json` holds the numbers<br>• **122 new papers**: about 15 more for each of Level 0, the poolrooms, the Parking Lot, the Fisher Mill, the Potholes, Motion and the places beyond, journals, reports and letters that don't always agree (`/backrooms papers` counts them). Papers you've already read keep their numbers<br>• **Motion's Animated King**: he sits before the throne and cannot be hurt. Speak to him and he offers a little game: three nightmare rooms under the castle (the wrong way, the copy, the dark). Pass and you're sent on; fail and he lunges<br>• **Motion's Robo-Men**: two steel guards keep the castle gate by day and stand down at night<br>• **Motion's night**: Male Deathmoths drift toward lights and attack inside a circle of them; Smilers wait in the dark. Both are rare, and gone at dawn<br>• **Motion's weather**: rarely, by day, Clayfall (harmless) or Snowstos (a warning first, then a snow that isn't snow: get under a roof)<br>• **A fun-house inside the castle's mountain**: two floors of ball pits, crawl tunnels, giant toys and a stage, reached by a ladder shaft in the hollow<br>• **Motion's mountain** fades in as you come near and is gone from afar; Motion also has its own 20-minute day and night; a very few house doors now lead to the Parking Lot or the poolrooms<br>• **The Dreamworld**, a new level: a bright, quiet dream of eight places (striped hills, a poppy field with a long white building, a wind farm over a glass city, and more) with nothing alive in it, linked by slits in the walls, with its own wood, turf, poppies and lamps, a breeze, and papers lying on the ground<br>• **A hole in Motion**, a huge crater that steepens into a shaft going down to the bottom of the world. It leads to the Dreamworld<br>• **A new secret level**, and a way to be taken there that very few will find. It is not on `/backroomshelp`<br><br>**Changed**<br>• **The RDD's rudimentary core** is now made with an amethyst block where it needed Anomalous Alloy, so a new player can start the research without a Tier 3 part. The other tiers still use Anomalous Alloy<br>• The README's numbers for the atriums, stockrooms, Momo's config, the Fisher Mill, her pictures and the perception events are brought up to date<br>• `/backrooms go` no longer suggests the secret levels (they still work if you type them)<br><br>**Fixed**<br>• The README's Beta 1.0.02 row, which named a secret level, now calls it only "a secret level" |
@@ -130,7 +132,7 @@ hunting you and how it thinks. If you'd rather find it all yourself, stop readin
 - [The Collective](#the-collective)
 - [The Reality Displacement Device](#the-reality-displacement-device)
 - [Cassettes](#cassettes)
-- [The Lattice, Oosna and the clock guys](#the-lattice-oosna-and-the-clock-guys) (and [the Clockwork Suburbs](#the-clockwork-suburbs))
+- [The Lattice, Oosna and the clock guys](#the-lattice-oosna-and-the-clock-guys) (and [the Clock Dimension](#the-clock-dimension))
 - [Creatures](#creatures)
 - [Staying alive: sanity, light, camps and items](#staying-alive-sanity-light-camps-and-items)
 - [Rifts: the old way in](#rifts-the-old-way-in)
@@ -148,6 +150,9 @@ scripts, and nobody has tuned them by ear yet.
 
 ### Level 0
 
+- **Since Beta 1.3 it comes in three styles.** *Rooms*: room after room, doorway after doorway. *Open*: one floor that doesn't end, with walls standing about in it, steps where there's no need of any, long views, dark patches, and hardly anything else. *Hybrid*, which new worlds get, has both, and you walk from one into the other. A world from before goes on with Rooms, and nothing you've already seen changes. To choose: `/backrooms level0 style`.
+- In the open parts there are rare places where everything is far too big, or far too low. You may also pass the same corner twice.
+- The hum belongs to the lights. Where they are dead, listen.
 - One main floor with half-block split levels, ceilings 3 to 12 blocks high, and six finishes: classic, pale, arcade, manor, waiting and red.
 - Four new wallpapers, wood, mustard and pale floors, three new light styles and a crooked hanging tube. Round arches come in 16 materials, and there is a chamfered arch shape.
 - Places: Pit Grid, Long Hall, Thresholds, Dead Lights, Break Room, Lone Chair, Living Corner, Low Rooms, Exhibit Corridor, Leaning Pillars, Chamfered Passages, Overhang and Showroom. Crawlspaces over the ceiling, up a 3D metal ladder.
@@ -194,7 +199,7 @@ lights going out), comfort settings and a multiplayer pass.
 ### Papers and finding places
 
 - **300 new papers:** 75 in the Studio, 75 in the poolrooms, 50 on the Office Floors, 50 in Liminal Home, 25 in the Basement and 25 in Water Damage, with five new stories among them.
-- **`/backrooms locate <level> <place>`** knows every kind of room, area, floor and landmark of the poolrooms, the Office Floors, Liminal Home, the Studio, the Basement and Water Damage, and the Parking Lot's sectors.
+- **`/backrooms locate <level> <place>`** knows every kind of room, area, floor and landmark of the poolrooms, the Office Floors, Liminal Home, the Studio, the Basement and Water Damage, and the Parking Lot's sectors, settlements, Corridors, lifts, cloths and crates.
 
 ### Under Level 0
 
@@ -411,7 +416,7 @@ There's a way out. It won't look like fun.
 - **[Still Lifes](#still-lifes):** people in Level 0 and the Studio, dressed exactly right and shaped wrong. Copied from Minecraft skins, yours too if you like.
 - **[The Lodger](#the-lodger)** lives in Level 0's ceilings.
 - **The Wallflower** moves smoothly, and has sounds of its own.
-- **Baylin**, a rare trader with a voice, turns up after 1 to 12 hours in Level 0, and more often in the Clockwork Suburbs. His stock changes daily.
+- **Baylin**, a rare trader with a voice, turns up after 1 to 12 hours in Level 0. His stock changes daily.
 - Spawn eggs for every mob.
 
 **Planned:** photos in Momo's texts, numbers you can text, her walking towards her den when you name it, money back for a delivery that was on its way when you
@@ -437,16 +442,17 @@ entered the backrooms, and a shadow on the floor and a lifting ceiling tile for 
 |---|---|---|
 | **Level 0** | `backrooms:level0` | The yellow rooms: offices, open halls, corridors, atriums and stranger spaces, endless in every direction, some of them several floors high; with basements under some of it, and the old pools |
 | **The Office Floors** | `backrooms:level0`, high up | Six endless floors of empty offices over Level 0, bright and clean at the bottom, dark and falling apart at the top |
+| **The Abandoned Studio** | `backrooms:level0`, far below | An endless recording studio on three levels under Level 0: sound stages, control rooms and corridors, with nobody working in them |
 | **Liminal Home** | `backrooms:liminal_home` | An endless house on thirteen floors, lights on, nobody in, behind a white door on the Office Floors |
 | **Level Fun = )** | `backrooms:level_fun` | A party that's always about to start, a long way down a hall in party colours |
 | **Level 9223372036854775807**, "64-bit Integer" | `backrooms:level_64bit` | A staircase of floating concrete steps round nothing, in a white shaft, each step with its own number |
 | **Pipe Dreams** | `backrooms:pipe_dreams` | Hot, narrow service tunnels full of pipes, on six depths, off the Parking Lot |
 | **The poolrooms** | `backrooms:poolrooms` | Endless white-tiled pool halls, tunnels, vaults and baths on six floors, from a bright roof to the dark deep, joined by stairs, lifts, slides and atriums (older ground: one main floor, or five stacked levels) |
-| **The Parking Lot** | `backrooms:level1` | An endless concrete parking garage four floors deep, with its sectors (Gild, Gothic, Ouroboros, Fabled) |
-| **The Fisher Mill** | `backrooms:fisher_mill` | Abandoned ten-storey flour mills, with flooded and muddy basements and Momo's den |
+| **The Parking Lot** | `backrooms:level1` | An endless concrete garage eight floors deep, with its sectors (Aquila, Gild, Gothic, Ouroboros, Fabled, the Garden), the Corridors, and three settlements |
+| **The Fisher Mill** | `backrooms:fisher_mill` | An abandoned fifteen-storey flour mill, with silos, a basement and Momo's den |
 | **The Potholes** | `backrooms:potholes` | A dark lot of asphalt and potholes under a concrete roof, with hollow obelisks and dust storms |
-| **Motion** | `backrooms:level94` | Endless felt-and-clay hills with little houses, a castle on a mirror cone, and the Animations by night |
-| **The Dreamworld** | `backrooms:dreamworld` | A bright, quiet dream of eight places: striped hills, a poppy field, a wind farm, with nothing alive in it |
+| **Motion** | `backrooms:level94` | A town of cream houses, then hills that never end, a castle on a glass mountain, and the Animations by night |
+| **The Dreamworld** | `backrooms:dreamworld` | A bright, quiet dream of nineteen places, eight you'll find often and eleven you won't: green hills, a poppy field, a wind farm, a corridor of cornflowers, with nothing alive in it |
 | **The Collective** | `backrooms:collective` | An endless brutalist megastructure: corridors, pillar halls, wards, mines, a fogged void, plazas |
 
 All of it is indestructible in survival (except what you build yourself, and the things you're meant to pick up).
@@ -475,10 +481,10 @@ back there.
 | Level 0 | The Office Floors | A very long stairwell (about one section in five of those with upper floors), a lift lobby (about one section in sixty), or, rarely, a ladder up into a ceiling hatch |
 | The Office Floors | The overworld | Rarely, a door |
 | Level 0 | The poolrooms | The old pools under Level 0, where the floor gives way; the glowing doorway at the bottom of their deepest pool |
-| Level 0 | The Fisher Mill | A crawl hole low in a wall (about one section in twenty); each leads to its own mill, and back |
+| Level 0 | The Fisher Mill | A wall that has been torn open (about one section in fourteen); each leads to its own mill, and caves in behind you. In ground built before Beta 1.3, a crawl hole low in a wall, which goes both ways |
 | Level 0 | Motion | The Door to Motion, a mint-green door on a wall in about one section in forty |
 | Level 0 | The overworld | A Reality Displacement Device built in Level 0 (out at twelve times the distance) |
-| The Fisher Mill | The Potholes | The sewer grate under the water in a mill's flooded basement; the manhole there brings you back |
+| The Fisher Mill | The Potholes | The sewer grate in a mill's basement; the manhole there brings you back |
 | The Potholes | The Collective | A rare concrete stair-shaft standing on the asphalt |
 | The overworld | The Collective | Only by accident: a cheap device's rift sometimes misfires there |
 | The Collective | Level 0 | Only the stairwells that climb to a steel door |
@@ -487,6 +493,37 @@ The old **Electromagnetic Sensitive Block** rifts (Alpha 1.14) can't be made any
 work: see [Rifts](#rifts-the-old-way-in).
 
 ## Level 0
+
+Since Beta 1.3, Level 0 comes in three styles:
+
+| Style | What it's like |
+|---|---|
+| **Rooms** | Room after room, doorway after doorway: offices, halls and corridors, closest to how Level 0 used to be |
+| **Open** | One yellow floor that doesn't end. Walls stand about in it for no reason, and you see a long way between them. Now and then the floor goes up or down a step or two. A tenth of it is dark. There is next to nothing in it |
+| **Hybrid** | Both, in areas a few hundred blocks across, about half and half, and you walk from one into the other. Where you first arrive it's mostly Rooms |
+
+| | |
+|---|---|
+| ![](samples/level0_styles/transition.jpg) | ![](samples/level0_styles/step_edge.jpg) |
+| ![](samples/level0_styles/pillar_dark.jpg) | ![](samples/level0_styles/long_corridor.jpg) |
+
+New worlds get Hybrid. A world from before 1.3 goes on with Rooms, joined to what's there by a wall with a few doorways in it,
+and nothing that's already built is touched. `/backrooms level0 style` changes it for what's built from then on. In
+`config/backrooms_level0.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `preset` | | `rooms`, `kane` (nothing but Open, nearly silent and nearly empty) or `hybrid`: sets the ones below once, and you can change them after |
+| `style` | `hybrid` | What new worlds get |
+| `hybridOpen`, `hybridArea` | 0.5, 3.2 | How much of Hybrid is Open; how wide its areas are, in sections of 200 blocks |
+| `hybridFade`, `hybridKeep` | 40, 0.25 | How near the open floor, in blocks, rooms get plainer; how many of the furnished and strange ones are left there |
+| `openDark` | 0.10 | How much of the open floor is dark |
+| `openSplit` | 0.25 | How much of it is off the main level |
+| `openRepeat` | 15 | One patch in this many is one you may have seen before (0: none) |
+| `openProps`, `openFixtures`, `openSpeakers` | 0.12, 0.35, 0.3 | How many of the loose things, the outlets and switches, and the speakers there are, beside Rooms |
+| `openWrongHeight` | 6 | One switch in this many is a block too high |
+| `openLoneThing`, `openSlant` | 5, 4 | One section in this many has a single chair or table in it; or a wall that runs at a slant |
+| `pillarDark`, `greatPits`, `crawlRooms`, `emptyHall`, `longCorridor` | 30, 50, 40, 50, 120 | One section in this many has one of the places where the size of everything is wrong |
 
 Every new section of Level 0 has one main floor, and about half have more above it, up a staircase with landings (each one
 has a two in five chance of another above it; a few reach six). Each upper floor is darker and emptier than the last, with
@@ -504,8 +541,8 @@ whole floor. The weights are in `config/backrooms_level0.json`:
 | Large open rooms | 20 | Wide carpeted halls with pillars, lights in a grid, now and then a partial wall |
 | Corridors | 20 | L, T and X junctions, branches, dead ends, widths that change; some have pitfalls |
 | Atriums and multi-floor spaces | 1 | Two to six floors high: some with balconies and railings round a void, some a sheer drop you can fall down |
-| Furnished rooms | 2 | **Lived-in rooms**, each kind its own zone: a piano room, a dining room with an arched fireplace, a laundry and storeroom, a lounge with red sofas, a conference room and a long red-carpeted hall hung with paintings. About one zone in twenty; there can be several in a section, and they open onto the zones round them |
-| Unusual spaces | 4 | Storage and maintenance rooms with shelving, furniture piles, floors full of sunken holes, colonnades of arched windows, abandoned **laboratories** (research for the device, below) and, about one zone in a hundred, an **indoor garage street** |
+| Furnished rooms | 1 | **Lived-in rooms**, each kind its own zone: a piano room, a dining room with an arched fireplace, a laundry and storeroom, a lounge with red sofas, a conference room and a long red-carpeted hall hung with paintings. About one zone in twenty; there can be several in a section, and they open onto the zones round them |
+| Unusual spaces | 2 | Storage and maintenance rooms with shelving, furniture piles, floors full of sunken holes, colonnades of arched windows, abandoned **laboratories** (research for the device, below) and, about one zone in a hundred, an **indoor garage street** |
 
 Zones are joined by doorways (one to three on every shared wall; some round-topped and two wide, now and then a big round
 arch four wide, now and then a wide opening). Every floor has fixed doorways on each edge that the neighbouring section
@@ -513,7 +550,7 @@ works out the same way, and a final pass makes sure every open space can be walk
 knocked through. **Stairwells** climb from each floor to the next (one or two per floor), with a railing round the hole at
 the top. A tall space through several floors is built all at once, so you never look up into nothing.
 
-Everything else Level 0 had is still there on the new floors: stairwells down to the Parking Lot, crawl holes to the Fisher
+Everything else Level 0 had is still there on the new floors: stairwells down to the Parking Lot, torn walls to the Fisher
 Mill, supply boxes, stray furniture, camps, flickering wallpaper, the intercoms, basements and pitfalls on the bottom floor.
 Sections you'd already explored before Beta 1.0 stay exactly as they were; the new ones line up with them.
 
@@ -535,7 +572,7 @@ Place a **Full Backrooms Generator** and right-click it. It builds **5 x 5 secti
 backrooms, 1000 x 1000 blocks**, all on one floor and joined up, with you in the middle one.
 What's in each section is rolled separately: **97% Level 0, 3% the Poolrooms** (the floor
 gives way into them). It tells you how many ways down to the poolrooms are out there. (It
-used to roll Fisher Mills too; they come with Level 0's own crawl holes now.) Sections already built
+used to roll Fisher Mills too; they come with Level 0's own torn walls now.) Sections already built
 are left alone. It's a lot of building: the game stops for a minute or so while it works
 (about 75 seconds on the slow test machine). The test rolls it 100,000 times and builds a
 full 5 x 5 grid.
@@ -566,9 +603,12 @@ lower, they can't enter. They only ever turn up where they can walk to you.
 |---|---|
 | ![](samples/53_doorway.jpg) | ![](samples/54_doorway_angle.jpg) |
 
-Every wall also gets a white **crown molding** where it meets the ceiling (fillet,
-cove and bead), running over doorways too: each wallpaper has a "with Crown Molding"
-block for the top block of every wall.
+Every wall also gets an old plaster **crown molding** where it meets the ceiling: real 3D, chipped
+and cracked, meeting properly at corners and running over doorways too. Each wallpaper has a "with
+Crown Molding" block for the top block of every wall.
+
+The **wallpaper** is old. It has yellowed in patches, it is creased and water-marked here and there,
+and now and then a corner has let go of the wall.
 
 ![](samples/52_crown_molding.jpg)
 
@@ -628,7 +668,7 @@ round arches.
 
 ### Furnished rooms
 
-Now and then a zone is a furnished room instead of bare offices: a **piano room** (upright piano and stool, round-patterned rug, easels, bookshelves, armchairs), a **dining room** (a long table with chairs, an arched fireplace with a candle, a sideboard), a **laundry and storeroom** (washing machines, wicker baskets, barrels, leaning planks, a wagon wheel, tyres), a **lounge** (red sofas and armchairs round a coffee table), a **conference room** (a long table with navy office chairs) and a **red-carpet hall** (paintings down both walls, benches). Doorways between their rooms have a casing: a **carved** one with an arched head and stepped pediment, a **patchwork** wooden one, or a plain **mint** one (no door, no round window: it's only a frame), and some walls have a **leaded window** onto the room beyond. The ceilings are a block higher than the offices'.
+Now and then a zone is a furnished room instead of bare offices: a **piano room** (upright piano and stool, patterned rug, easels, bookshelves, armchairs), a **dining room** (a long table with chairs, an arched fireplace with candles and a clock, a sideboard), a **laundry and storeroom** (washing machines, wicker baskets, barrels, leaning planks, a wagon wheel, tyres), a **lounge** (red sofas and armchairs round a coffee table), a **conference room** (a long table with navy office chairs) and a **red-carpet hall** (paintings down both walls, benches). Doorways between their rooms have a casing: a **carved** one with an arched head, a shell and a broken pediment, a **patchwork** wooden one, or a plain **mint** one (no door, no round window: it's only a frame), and some walls have a **leaded window** onto the room beyond. The ceilings are a block higher than the offices'.
 
 Unlike the level's own blocks, the furniture, paintings, fireplace, door frames, red carpet and window **can be crafted and mined** (each drops itself); they're all in the Backrooms creative tab. Sections you explored before this update keep what they have: only floors built afterwards can hold furnished rooms.
 
@@ -638,11 +678,14 @@ Each Level 0 section has 4 to 14 pieces of furniture left where they don't belon
 
 ### Stockrooms and supply boxes
 
-About one section in ten has a **stockroom** district: small storerooms lined with
-steel shelving units (crammed) and taped-up **supply boxes** (`backrooms:supply_box`).
-Open a box (use it) and its contents spill out, once: one to three things, about
-half of them **Almond Water** (`backrooms:almond_water`), otherwise crackers
-(`backrooms:crackers`), torches, wall chalk, paper or string. Opened boxes stay open
+About one section in ten has a **stockroom** district: small storerooms with a concrete floor and dusty, bent steel shelves.
+About half of the shelves have food on them. Look at a can, a bottle or a box and use it, and it's yours. Use one on a gap
+to put it back. Some of it went off long ago, and you can tell: swollen cans, cloudy bottles, damp boxes. Eat it and you'll be sorry.
+Shelves fill up again, slowly, but never while anyone is near.
+
+There are taped-up **supply boxes** too, in seven sizes, from one you could carry under your arm to one as big as a wardrobe.
+Open a box (use it) and its contents spill out, once: about half of them **Almond Water** (`backrooms:almond_water`), otherwise crackers
+(`backrooms:crackers`), torches, wall chalk, paper or string. Bigger boxes hold more. Opened boxes stay open
 and empty. The Level 0 basement has the odd box too.
 
 **Dying in the backrooms** doesn't get you out: whoever dies in any backrooms level wakes up somewhere random in Level 0
@@ -967,19 +1010,40 @@ The poolrooms have their own fittings (all indestructible, all in the creative t
 
 ## The Parking Lot
 
-**The Parking Lot** (once called Level 1) is an endless multi-storey parking garage of bare, grey concrete, four floors deep. Fractures and cracks run across its walls; square pillars stand every 8 blocks in rows every 20; between the rows are bays of parking spaces either side of a wide aisle, with the white lines painted on the floor and a dashed line down the middle. Fluorescent tubes buzz overhead (a few are dead for good), and ducts, red sprinkler pipes and cable trays run under the ceiling; the pipes drip, and puddles lie under them and wherever the floor dips.
+**The Parking Lot** (once called Level 1; the people who live in it call it **the Habitable Zone**) is an endless garage of bare concrete, eight floors deep. It has a small, steady supply of electricity, a small, unsteady supply of everything else, and, for the first time since you fell through a floor, other people.
 
-- **Floors.** You can come out on any of the four. The pillars tell you which: in the regions where they're painted (a yellow kick band at the bottom), each carries its floor's letter, **A** at the bottom up to **D** at the top. Every 48 x 48 block cell has a switchback **stairwell** through all the floors (go up on the left flight, down on the right), and about a third have a **ramp** up to the next floor, with a curb round the opening above.
-- **Regions** (3 x 3 cells) differ: bare or painted pillars; what's slung under the ceiling; and the signs' script: plain EXIT, or one nobody can read. The signs, on walls and pillars, point anywhere, usually at a blank wall.
-- **Walls** cross some floors, with gaps to get through, plain white doors that go nowhere, signs, working **outlets** and padlocked green **maintenance lockers**. There are outlets on the pillars and the stairwells too.
-- **Cars.** Now and then a dead car sits in a bay (or skewed across an aisle, as if it crashed and was left): red, blue, white or black, boxy, with no badges and no plates. They're made of some odd grey alloy. Right-click one and a loose panel comes away in your hands: **Scrap Alloy**. A crowbar gets two at a time; three in all and the car's stripped.
-- **Getting there.** Rarely (about one section in forty, where there's no basement; rarer than the poolrooms) a section of Level 0 has a concrete stairwell going down nine steps to a small bare landing with a buzzing tube and a steel **stairwell door**. Open it and you come out of one of the Parking Lot's stairwells. `/backrooms go parking_lot` and the **Parking Lot Generator** (right-click it) go there too. About one cell in four has a stairwell door on its stairwell's back wall, on every floor: those take you back up, to where you came down.
+*In a world you already have, everything you've built or been to stays as it was: the new Halls begin where the old garage ends.*
 
-**The Gild Sector.** About one region in five (never the one you first come into) isn't garage at all but warehouse: more colourful than the grey garage (the Aquila Sector), brighter, and built more variously, though it's still as endless and as unreliable as the rest of the Parking Lot. The floor is pale concrete, patched where it's been resurfaced; slender columns stand where the garage's pillars would; dark steel beams run across under the ceiling, with big grey ducts, and panel lights hang on wires from them, far more of them than the garage's tubes. Painted partition walls (white, yellow, mint, salmon, sky blue) box off rooms of all sizes, with doorways cut through them, outlets, and signs pointing nowhere. And there are **crates** everywhere, in stacks and clusters, plain wood or painted red, blue, yellow or green, more than anywhere else in the Parking Lot. Right-click one to work its lid off: inside, packed in straw, food and bottles (crackers, Almond Water, empty glass bottles, old bread, canned peaches, sometimes Almond Milk). Each crate opens once. If you find yourself in the Gild Sector, stock up.
+- **Floors.** Eight of them, **A** at the top down to **H** at the bottom, and the pillars say which you're on. The further down, the more of the lights are dead. There are switchback **stairwells** all the way through, **ramps** you could drive a car up, and by some of the stairwells a **lift** that works: press the button and wait.
+- **Distances lie here.** The numbers on the pillars go up as you walk, and you don't always get any nearer to what you're walking to. **Pick something that isn't like the rest and keep your eyes on it**: a red pillar, a table, a car, a scrap of cloth, something you put down yourself. The longer you've lived here, the less it happens.
+- **The signs** point anywhere, usually at a blank wall.
+- **Cars.** Now and then a dead car sits in a bay, or skewed across an aisle as if it was left in a hurry. They have no badges and no plates, and they're made of some odd grey alloy. Right-click one and a loose panel comes away in your hands: **Scrap Alloy**. A crowbar gets two at a time; three in all and the car's stripped.
+- **Lockers and outlets.** Padlocked green maintenance lockers and working outlets, mostly by the stairwells.
+- **Getting there.** Rarely, a section of Level 0 has a concrete stairwell going down to a steel **stairwell door**. Open it and you come out of one of the Parking Lot's stairwells. `/backrooms go parking_lot` (or `level1`) and the **Parking Lot Generator** go there too. About one stairwell in four has a door that takes you back up.
 
-**The Gothic Sector.** About one region in five (not the first, and not where the Gild Sector is) gets its name from its curves: arches and round pillars make up most of it. Round concrete columns stand every 8 blocks each way, each with a darker collar band two thirds of the way up, flaring out at the top into broad concrete arches that sweep up from column to column and meet under the ceiling, so that every bay is vaulted. A lamp hangs in the crown of each bay. About half the arches are walled up: the arch taken out and one clean wall put up from floor to ceiling, most with a doorway left through it, so it closes in. It's still a garage underneath (painted lines, the odd dead car, stairwells and ramps), and the blackouts reach it too.
+**The sectors.** Most of it is **the Aquila Sector**: grey halls, white walls, pillars, tubes and puddles. The rest:
 
-**The Ouroboros Sector.** The smallest sector yet: a single cell (all four of its floors), rare, and never in the first region or inside the Gild or Gothic Sectors. It's in a perpetual state of construction. The ceiling's bare and dark, with red sprinkler pipes and fat ducts wrapped in sprayed insulation; the pillars are patched and scraped, wrapped in insulation at the top with a fluffy pad round each; rope lights sag between their hangers; half-built cinder-block walls step down where they were left; patched walls have doors that go nowhere; scaffolding towers stand about, grilles lean against the pillars, work lights stand on tripods, and debris litters the floor. There's no base here and nothing to help you: find a way out.
+- **The Gild Sector** (about one part in five) is warehouse: halls two storeys high under steel beams, with racking, painted partitions and more crates than anywhere.
+- **The Gothic Sector** (about one part in five) is all vaults: pillars that open out into arches overhead, a lamp in the crown of each bay, and a drip that takes a long time to finish.
+- **The Ouroboros Sector** (rare) has been under construction for ever. Nobody's in charge and nothing gets finished. See the workers, below.
+- **The Fabled Sector** (very rare) is what all of it looked like, a long time ago: dark planks, ochre walls, coloured glass with a light behind it. Somebody has been back with neon.
+- **The Garden** (very rare) is grass and flowers in the middle of the concrete, with the light coming down as if there were a sky. You won't be hungry there, or thirsty, or tired. It's a lovely place to sit. **Don't stay.**
+
+**The Corridors.** Now and then, in a wall, a pair of steel push doors under a green light. Behind them the halls stop and it's all narrow: cream paint, carpet, low ceilings, and small rooms that don't have much to do with each other. Nothing hunts you in there, and the power doesn't fail, but it's very easy to lose the way you came. A **ball of yarn** lays a thread along the floor behind you.
+
+**Crates.** Wooden crates turn up in the Halls when you aren't looking, and are gone again when you aren't looking. A crowbar opens one quickly; your hands do it slowly. **Look before you reach in:** crouch and use an open crate to see what's in it. Reach into one blind and it may be broken glass, or something very cold, or a jar nobody should have kept. Most are food, water, medicine, batteries and parts, and a few are little tin robots.
+
+**The lights.** Every few minutes some of the lights near you stutter, go out for a few seconds and come back. It's worth holding still, and it's worth a flashlight. Afterwards there may be a crate that wasn't there before.
+
+**The people.** Three groups live here, far apart, each behind a wall made of whatever they could carry. Inside a settlement nothing comes in after you, and the lights stay on.
+
+| Who | Where | What they do |
+|---|---|---|
+| **The Wayfinders** | Lantern Hall, in Aquila | They walk the Halls in teams of four or five, in bright lime-yellow, and look for people who are lost. They'll take you home if you want to go |
+| **The Even Trade** | The Counting House, in Gild | They swap things. Alloy, water, batteries, robots and yarn, for food, flashlights, backpacks and more, or for a bunk for the night |
+| **The Ward** | Ward Nine, in Gothic | They heal you, and they can cure what the puddle water and the Garden do to you |
+
+They're friendly unless you hurt them or steal from them. Do a job for a group, or leave something for the next person, and they'll come to like you: better prices, warmer words. Round each settlement, pieces of coloured **cloth** are tied to pillars, with food and a note underneath. **The note says which way to walk.** A backpack gives you more to carry with, and yes, you can sleep in a bunk: it's where you'll wake up if something happens to you.
 
 **The workers.** Shadowy figures in dusty overalls and yellow hard hats, faceless, smoke coming off them, work here, always. One pulls a block out of a wall or a pillar, hammers at it for a while, and puts it back in exactly as it was; another runs the cutting saw or the welding rig; some work up on the scaffolding. In decades, nothing has ever got any further. They don't answer you, don't look at you, and don't notice you at all; hitting them does nothing. They never attack, but they don't stop for you either, and wanderers get hurt:
 
@@ -1019,8 +1083,6 @@ The pictures below are made from the shipped files. The first is one hammer blow
 
 **Using recordings instead.** The library can be swapped for real recordings without touching the code: `tools/site_audio/build_library.py` writes `assets/backrooms/sounds/site/<kind>_<take>_<variant>.ogg` (mono Ogg Vorbis; variants `nt`, `nh`, `mt`, `mh`, `f`, `m`, or just `nh`, `mh`, `f`, `m` for the machines and loops), the matching events in `sounds.json` (`site.<kind>.<take>.<variant>`) and `site_takes.json` (each kind's loudness, and each take's length in seconds). Put recordings in under those names (levels between the variants matter: `baked_db` in `site_takes.json` says how far each is below the close one) and the game plays them.
 
-**The Fabled Sector.** The rarest place in the Parking Lot: a single cell (all four floors), about one in seventy, rarer even than the Ouroboros Sector. It was once a stronghold of human life, and three hundred years ago all of the Parking Lot looked like this; then the halls shifted, cut it off, and the rest of the level moved on to concrete and rebar. It's walled off from the garage around it, with only a few doorways in. Inside, the floor is dark, worn planks; the walls are beadboard wainscot below and ochre plaster above; the posts are dark wood lacquered with vermilion bands; the ceiling is old boards on exposed joists; and rooms are partitioned off with frosted windows in dark wooden frames, and old glazed doors. But it's been found again: neon tubes in pink, cyan, violet and lime glow along the old walls and posts, coloured cables are draped all across the ceiling, and fluorescent tubes hang among the joists. Old cardboard boxes are left about. (The neon's on its own circuit: it stays lit in the blackouts.)
-
 **Wall fittings, and reading the temperature.** The Parking Lot's walls and pillars are covered in fittings, in every sector. The temperature differs from room to room (each 16-block stretch a little warmer or cooler, the Gothic Sector's vaults cooler, the Ouroboros Sector's machines warmer, lower floors a touch cooler), and the only way to know it is to read it: on a **thermostat**, whose little amber read-out shows the room's temperature live (half of them in Celsius, half in Fahrenheit), or with a **thermometer**. The others:
 
 | Fitting | What it does |
@@ -1044,9 +1106,9 @@ The pictures below are made from the shipped files. The first is one hammer blow
 | Glow Stick | Snap it and, held, it glows green round you for 2 minutes |
 | Pocket Fan | Switch it on and, held in either hand, it halves how fast the heat and fog dry you out. 10 minutes of battery; sneak and use it with a Battery to reload |
 
-**Smilers.** In the dark of the Parking Lot, a pair of glowing white eyes and a wide grin full of teeth, and behind them a shape of shadow you can barely see. They only come where there's no light at all, and not often; but in a blackout, far more often (at most two near you, six in all). Once one sees you it screams and comes at you very fast, and hits hard (and if it kills you, it lunges into your face). They can't bear light: a flashlight's beam on one for half a second and it's gone, the grin going out like a light; out under the lights it fades away within a few seconds. Glow sticks, lanterns and flashlights keep you safe; a fire alarm brings them; a key fob's honk draws them off.
+**Smilers.** In the dark of the Parking Lot: two small burning eyes, a long smile with too many teeth in it, and next to nothing behind them. They only come where there's no light at all, and not often; but in a blackout, far more often (at most two near you, six in all). One that has seen you doesn't come at once. It stands a long way off, quite still, and watches, its head tipping slowly to one side. Every time you look away it's nearer. When it's near enough, or tired of waiting, or somebody hits it, its mouth opens and it rushes you, very fast, and hits hard. They can't bear light: a flashlight's beam on one for half a second and it's gone; out under the lights it fades away within a few seconds, and there you can just make out the shape behind the smile. Glow sticks, lanterns and flashlights keep you safe; a fire alarm brings them running; a key fob's honk draws them off.
 
-**Ambience.** Each of the Parking Lot's sectors sounds different: the garage, its tubes' buzz and the ducts' drone; the Gild Sector, a huge airy warehouse hum, reversing beeps far off, rafters creaking; the Gothic Sector, a deep drone ringing round the vaults and slow echoing drips; the Ouroboros Sector, a construction site at work (below); the Fabled Sector, old wood creaking, the neon's buzz, and a faint, slow, far-off music box.
+**Ambience.** Every sector has its own air: the tubes' buzz and the ducts in Aquila, a huge airy hum and rafters creaking in Gild, a low note going round the vaults in Gothic, the construction site in Ouroboros, old wood and a slow music box in Fabled, and birds in the Garden, which say the same thing every time. The Corridors are close and dry, and your own footsteps are loud in them.
 
 **The heat, the fog, and the dark.** It's 27 degrees down here. Rarely (every hour and a half to three hours of play there) the heat spikes, climbing to 50 for up to a minute and a half (the edges of your sight go orange and waver); the puddles steam. Rarely too (every one to two hours, and now and then right after a heat spike) the puddles' steam becomes a thick grey fog, low and drifting, for a minute or so. And every 15 to 35 minutes the power fails: with a heavy clunk every tube for 48 blocks round you dies, on every floor, for 20 to 50 seconds; then the ballasts tick back on, one after another. Only the stairwells' lights stay on.
 
@@ -1067,76 +1129,83 @@ And the outlets still work: right-click one holding a flashlight and the battery
 
 ## The Fisher Mill
 
-A dark, abandoned 1940s flour mill on the other side of a Level 0 wall. About one section of
-Level 0 in twenty has a low **crawl hole** in a wall, down by the carpet, papered round in
-the wall's own wallpaper; the mill behind it is built the first time anyone crawls in. Or build a
-**Fisher Mill Generator** into a wall at floor level and right-click it while facing it: the
-wall caves in to a low **crawl hole**, and the mill is built out of sight (about 70 blocks
-above). Right-click the hole to crawl through (a moment of darkness and gravel, then you're
-inside); the hole inside the mill's west wall takes you back to where you were standing.
+A dark, abandoned flour mill on the other side of a Level 0 wall. In about one section of
+Level 0 in fourteen, a wall has been **torn open**: a ragged gap three blocks wide and nearly up to the ceiling, with
+strips of wallpaper hanging in it, snapped studs and broken plaster and bricks all over the carpet. Walk in. The space
+behind it goes round a corner, the laths and plaster turn into old brick, there's flour on the floor and less and less light, and then
+you're in the mill. There's no loading screen. It caves in behind you, so you'll have to find another way out.
 
-- **10 floors**, 150 x 125 blocks each: brick and concrete walls with a dark kick plate along
-  the bottom and a painted band along the top, a grid of concrete columns and beams, plank
-  upper floors with holes in them, stairs zig-zagging up the south-east corner behind yellow
-  pipe railings, and two wooden bucket-elevator legs running up through floors 5 to 10.
-  Doorways are trimmed with yellow-painted steel posts and a header.
-- **Floors 1-4: hallways and rooms.** Six spine corridors and seven cross corridors, pipes along their
-  ceilings, and over 600 rooms off them: pipe stores (shelves of pipe fittings, pipe racks,
-  drums), tool rooms, general stores, electrical rooms, **utility rooms** (cold boilers,
-  tanks, seized valves, risers), **control rooms** (control desks, chairs, lever switches,
-  start/stop stations), a workshop, and the **offices** (the whole west side of floor 2:
-  desks and chairs, filing cabinets, calendars, clocks). Floors 1 and 4 also have a big
-  machine room.
-- **Floors 5-10: big open halls**, each its own department: roller mills, purifiers and dust
-  collectors, sifters and hoppers, packing (bagging machines, scales, sacks, crates), bins,
-  and the drive floor (line shafts, belt wheels, motors, the elevator heads). Dead
-  **forklifts** are parked here and there.
-- **On the walls everywhere:** old outlet boxes, stopped clocks (4:17), lever switches,
-  start/stop button stations, wall shelves, the odd calendar (MARCH 1949).
-- **The stairwell** (from photos of the real one): walled in, with a framed doorway onto each
-  floor, worn concrete flights and landings, yellow-painted pipe handrails sloping up both
-  sides of every flight (they run up into the guard rail round the opening at the top),
-  pipes running up the walls, and the walls covered in bubble-letter throw-ups (all
-  made-up words) and sheets of tagged corrugated metal.
-- **Four stairwells, one in the middle of each side**, running the whole height of the mill:
-  concrete flights with yellow handrails up into the guard rail round each opening. Each
-  landing has two sliding doors: one onto a hallway (these always open: on floors 1-4 a
-  corridor runs from it to the rest, on the open floors above a walled hallway leads out to
-  the hall), and one into the area beside the stairwell (below).
-- **Sliding doors into the areas.** Every landing has a big corrugated sliding door, covered
-  in (made-up) graffiti, hanging from a rail in front of a doorway into an area off the
-  stairs. Doors come in four sheets: bare rusted metal (about a third of them) or one of
-  three coats of graffiti. Right-click it and it grinds along its rail, or doesn't: about **3 in 10 are rusted
-  onto their tracks** and never open (a 7 in 10 chance it opens). Behind about **3 in 10 of
-  the ones that open is an asbestos area**: torn red warning tape across the door and more
-  of it fallen on the floor by the doorway, lagged pipes, debris everywhere, and white fibres
-  drifting in the air. Breathe it and you catch **Fisher Mill's Disease**: 1 HP (half a
-  heart) every 10 seconds, starting straight away, and it lasts 3 minutes after you leave
-  (milk cures it). While you have it **your vision shakes**: an uneven wobble that eases in as you catch it,
-  jolts harder each time it hurts you, and settles once you're cured.
+| | |
+|---|---|
+| ![](samples/fisher_mill/torn_wall.jpg) | ![](samples/fisher_mill/torn_wall_inside.jpg) |
+| ![](samples/fisher_mill/torn_wall_bend.jpg) | ![](samples/fisher_mill/torn_wall_caved_in.jpg) |
+
+Places you'd already been before Beta 1.3 keep their low **crawl holes**, and they still work: right-click one to crawl through,
+and the hole inside the mill takes you back. You can also make one: build a **Fisher Mill Generator** into a wall at floor
+level and right-click it while facing it.
+
+- **Mills are rebuilt in Beta 1.3**, from photos and videos of a real one. A mill already in your
+  world stays exactly as it was; new ones are the new kind.
+- The name is still on it: **Fisher Flour Mill, est. 1911**, on a brass plate by the main stair, the flour
+  sacks and the grain cars.
+- **15 floors** and a basement, five blocks from floor to floor, inside a sealed building. Two parts:
+  a wide **lower wing** (floors 1 to 4) and a narrow, much taller **tower**. Walls of white-painted
+  block with the paint coming off, bare concrete floors, thick columns, dead lamps. No lamp works
+  anywhere. The windows let in a little night, and don't break.
+- **Floor 1:** a room of parked forklifts, dark column halls, a corridor of sliding doors, stores, a
+  wrecked office, a lobby with a torn roller shutter. **2 to 4:** white column halls, stores,
+  offices and a blower room. **5:** the old machine floor and the window room. **6:** bins and
+  hoppers. **7:** square columns, a wet floor and a big painted 7.
+- **8 to 14 is where the flour was made:** packing, two floors of roller mills, purifiers, sifters,
+  the tops of the bins, and the drive floor with its shafts and belt wheels. **15** is one small,
+  wet lobby at the top.
+- **Five stairs, and none of them goes everywhere.** Only the bare concrete stair in the tower runs
+  from the basement to 15. The others join a few floors each, so you have to find the next one.
+  Every landing in the tower has its number and a mark of its own.
+- **The old part of the tower, floors 1 to 4,** is far worse: peeling brown and black walls, mould,
+  rubble, puddles, and **asbestos** in patches with clear gaps between them, behind tape and stained
+  signs. Breathe it and you catch **Fisher Mill's Disease**: 1 HP (half a heart) every 10 seconds,
+  until 3 minutes after you leave (milk cures it), and **your vision shakes**. A Dust Respirator
+  keeps it out. There is also about twice as much to find there as in the wing.
 
   ![](samples/fisher_mills_disease_shake.gif)
- The other areas are utility rooms, control rooms, offices, stores and so on.
-- Interior only and very dark: about 50 dim bulbs and 70 old enamel industrial lamps (only
-  about a third still glowing), every window boarded with indestructible 3-pixel **plywood**.
-- About 3000 pieces of rusted, seized machinery, furniture and junk, 37 kinds, all custom
-  blocks. Using them clanks (or creaks), and they tell you so ("The clock stopped at 4:17.",
-  "The tyres are flat and the controls are rusted solid.").
-- **Graffiti everywhere: 100 different pieces**, from one block up to 4 wide by 2 tall,
-  sprayed as decals over whatever wall is behind (brick, concrete, sheet metal), about 650
-  pieces per mill and thickest in the stairwells. Each sits at one of eight offsets within its
-  blocks (so they don't line up with the block grid, and only where the wall carries on under
-  the overhang), and the same piece is never sprayed within 20 blocks of another of itself
-  (nor are the old single-block tags). Bubble-letter throw-ups, chrome pieces on
-  clouds, blocky 3D letters, hollow outlines never filled in, marker tags and hand-styles,
-  stencils, doodles (eyes, crowns, arrows, smileys, ghosts), splatters, roller strokes, and
-  layers on layers: old faded tags under new pieces, grey buff patches painted over, crew
-  tags across throw-ups. All made-up words (FSHR, KAYO, ZEPH, VOID...) and phrases (WAS HERE,
-  TOO QUIET, COUNT THE FLOORS, NO WAY OUT...). Made by `tools/make_graffiti.py`; every piece:
+- **Drop holes:** here and there a hole in the floor of a hall drops you one storey.
+- **The silos:** along the north side, reached from a gallery. Some are open, with a ladder down to
+  the old grain. There's no other way out of one, and Momo can use the ladder. A closed-in
+  **bridge** slopes from the tower to the gallery.
+- **Bringing the power back:** light one of the four giant boilers in the basement first, then start a
+  generator. A fire lasts about 20 minutes, and the pipes down there let go bursts of steam. After that, each floor from 8 to 14 has a breaker somewhere. Throw it and that floor's machines run.
+  The lamps stay dead. It's loud, **rollers, sifters and belts hurt you** for as long as you touch
+  them, and Momo hears it.
+- **Places to find in there:** a foreman's **control room** with a lamp for every floor and a
+  microphone that sends Momo to the floor you pick (mostly); a **man-lift** that carries you up while
+  there's power, so get off before the top; a **sack chute** all the way down; the **packing line**; a
+  **test kitchen**; a room so full of flour dust that **any flame sets it off**; a **rail dock** with
+  old grain cars; a **truck scale**; a low **conveyor tunnel** under it all; and a store with flour
+  to its ceiling, which doesn't stay dug.
+- **Something to look for:** a floor that's running shakes something loose. There are seven of them,
+  and there's a place for them. What they open has one thing in it you won't find anywhere else:
+  - **The Mill's Whistle**: blow it in any level and whatever is hunting you goes to where you blew
+    it, not to where you are. It looks about there for a few seconds, and if it can't see you, it has
+    lost you. Five minutes between blows.
+- **Thousands of machines, desks, chairs, cabinets, tools and forklifts**, each a detailed 3D model
+  with its own wear: old paint, rust, gauges, plates and switches. They look the same in your hand.
+  Overhead run **conduit, cable, junction boxes and old pipes**, tall **red silencers** stand on the
+  blowers, and people left things: red steps on castors, pails, elbows of white duct, heaps of office
+  paper, trailing tape, a fire door hanging by one roller.
+  Using a dead one clanks (or creaks), and it tells you so ("The clock stopped at 4:17.").
+
+- **Graffiti everywhere: 124 different pieces**, as people really leave it in empty buildings: quick
+  one-line tags in black, green, red and blue, chalky scrawls, runs of paint, a few hollow outlines
+  nobody filled in, now and then a big coloured mural, and **words sprayed down the columns**. Pieces
+  go from one block up to 4 wide by 2 tall, laid over whatever wall is behind, thickest in the
+  stairwells. Each sits at one of eight offsets within its blocks (so they don't line up with the
+  block grid), and the same piece is never sprayed on a wall within 20 blocks of another of itself. All
+  made-up words. Made by `tools/make_graffiti.py`; every piece:
 
   ![](samples/graffiti_all.jpg)
-- **Rusted chests**, a couple of hundred of them, against the walls of rooms and halls (more
-  in the asbestos areas). Pry one open, once, and whatever's inside tumbles out:
+- **Rusted chests**, about 170 of them, against the walls of rooms and halls (more in the old part
+  of the tower). Pry one open, once, and whatever's inside tumbles out:
   - **Old Bread** (stale, but it fills you up) and **Canned Peaches** (better than you'd think).
   - **Old Medicine**: a brown bottle of something bitter; drinking it cures Fisher Mill's Disease.
   - **Dust Respirator**: wear it on your head and the asbestos can't get you; it slowly wears out.
@@ -1146,89 +1215,53 @@ inside); the hole inside the mill's west wall takes you back to where you were s
     close she's simply gone.** It can be picked back up.
   ![](samples/153_fisher_mill_chest_and_ward_candle.jpg)
 - Only Momo comes here (about 1.6x as likely as in Level 0, and her cooldown is shorter). The Bacteria never spawn here.
-- The test walks six mills from the crawl hole: every floor reachable, and nearly all of
-  each floor; opens every door, checks the rusted ones won't, and stands in an asbestos area
-  to check the disease does its 1 HP every 10 seconds.
 
 | | |
 |---|---|
-| ![](samples/120_fisher_mill_crawl_hole_level0.jpg) | ![](samples/123_fisher_mill_floor1_hallway.jpg) |
-| ![](samples/141_fisher_mill_stairwell_down.jpg) | ![](samples/142_fisher_mill_stairwell_landing.jpg) |
-| ![](samples/143_fisher_mill_stairwell_up.jpg) | ![](samples/145_fisher_mill_asbestos_door_taped.jpg) |
-| ![](samples/146_fisher_mill_asbestos_door_open.jpg) | ![](samples/147_fisher_mill_asbestos_area.jpg) |
-| ![](samples/144_fisher_mill_industrial_lamp.jpg) | ![](samples/128_fisher_mill_storage_desk.jpg) |
-| ![](samples/129_fisher_mill_storage_control_desk.jpg) | ![](samples/130_fisher_mill_storage_boiler.jpg) |
-| ![](samples/126_fisher_mill_storage_pipe_shelf.jpg) | ![](samples/127_fisher_mill_storage_tool_rack.jpg) |
-| ![](samples/133_fisher_mill_storage_button_station.jpg) | ![](samples/131_fisher_mill_storage_forklift.jpg) |
-| ![](samples/134_fisher_mill_floor5_roller_mills.jpg) | ![](samples/137_fisher_mill_floor8_packing.jpg) |
-| ![](samples/139_fisher_mill_floor10_drive_floor.jpg) |  |
+| ![](samples/120_fisher_mill_crawl_hole_level0.jpg) | ![](samples/fisher_mill/hall_wing.jpg) |
+| ![](samples/fisher_mill/stair_tower.jpg) | ![](samples/fisher_mill/old_tower.jpg) |
+| ![](samples/fisher_mill/floor5.jpg) | ![](samples/fisher_mill/floor7.jpg) |
+| ![](samples/fisher_mill/rollers.jpg) | ![](samples/fisher_mill/sifters.jpg) |
+| ![](samples/fisher_mill/drive.jpg) | ![](samples/fisher_mill/gallery.jpg) |
+| ![](samples/fisher_mill/silo.jpg) | ![](samples/fisher_mill/bridge.jpg) |
+| ![](samples/fisher_mill/packing.jpg) | ![](samples/fisher_mill/kitchen.jpg) |
+| ![](samples/fisher_mill/dock.jpg) | ![](samples/fisher_mill/grain_car.jpg) |
+| ![](samples/fisher_mill/dust.jpg) | ![](samples/fisher_mill/tunnel.jpg) |
 
-![](samples/148_fisher_mill_machines_lineup.jpg)
+![](samples/fisher_mill/machines.png)
 
-![](samples/150_fisher_mill_sliding_door_sheets.jpg)
-
-| | |
-|---|---|
-| ![](samples/145_fisher_mill_nw_stairwell.jpg) | ![](samples/146_fisher_mill_nw_stairwell_door_open.jpg) |
-| ![](samples/147_fisher_mill_nw_hallway.jpg) | ![](samples/153_fisher_mill_stair_rail_side.jpg) |
+![](samples/fisher_mill/furniture.png)
 
 (The inside photos are taken with night vision; without it you see almost nothing.)
 
-#### The basements and Momo's den
+#### The basement and Momo's den
 
-The north stairwell carries on down past the ground floor, two more flights, into the
-mill's basements. They're sealed: the stairs are the only way in or out.
+The tower's concrete stair carries on down from floor 1 to the basement, the plant that ran the mill.
+The stair is the usual way in, the sack chute the quick one, and the grate the only other way out.
 
-- **The muddy basement** (floor -1): a floor of thick mud over the whole 150 x 125, with
-  **hallways and rooms** like the floors above, and **Level 0 in among them**. The same grid of
-  hallways as upstairs (three wide, rusty pipes along the ceilings), a corridor from the
-  stairwell and another up to Momo's door. Between the hallways:
-  - **Walled rooms** with trimmed doorways (about seven blocks in ten):
-    - **Supply closets** (every small room, and more): rusty shelves, shelves of pipe fittings,
-      crates, sacks and drums.
-    - **Generator rooms**: rows of **dead diesel generators** (engine, alternator, day tank,
-      exhaust stack and gauges; pull the cord and it coughs once and dies), switch panels,
-      fuel drums and tanks, lever switches on the walls.
-    - **Equipment rooms**: cold boilers, tanks, seized valves, pipe racks, motors and
-      electrical panels.
-  - **Level 0**: a few big stretches (two or three blocks each way, no hallways through them)
-    and the other blocks are each a piece of a Level 0 floor plan, different every mill: mazes,
-    pillar halls, parallel halls, offices, partitions, nested rings of rooms, big rooms, with
-    Level 0's **crawlspaces two blocks high** and **low doorways three high** under a low
-    concrete ceiling, opening onto the hallways through doorways. Offices and nested rooms are
-    supply closets, partitions and big rooms generator rooms, pillar and parallel halls
-    equipment; mazes are left bare, like Level 0.
-  - Damp concrete and brick, moss on some of the blocks (about 1 in 10), the odd drape of it
-    down a wall, moss hanging here and there and patches of it on the mud. Furniture never
-    blocks a narrow passage, anything cut off is joined back on (the test checks 90%+ of the
-    floor can be walked to from the stairs; it's about 95%), rusted chests turn up down here
-    too, and only four lamps still light, so it's very nearly black.
-
-  ![](samples/basement_floor_plans.png)
-
-- **The flooded basement** (floor -2), under that: open, just the columns and wrecked
-  machinery left to rot, two blocks deep in still water. Two lamps.
-- Rarely, on the walls down there, a **picture of Momo**, printed out and stuck up.
-- **Momo's den**: one per mill, in the south-west corner of the muddy basement, behind a
+- **Real plant rooms:** boilers, the generator room, pumps, switches, a coal room, a workshop, the
+  bottoms of the grain silos, tanks, lockers, stores and a low hall of columns, joined by short
+  bending corridors and pipe tunnels. The same painted block and bare concrete as upstairs, but wet,
+  stained, peeling and black dark.
+- **Mud** only where the ground has come in, in a few of the rooms. The blobs live there.
+- **One sewer grate**, on dry floor out in the open. It leads down to the Potholes.
+- Rarely, on the walls down there, a **picture of Momo**: a grainy black and white print, taped up and curling off
+  the wall at the bottom. There are four.
+- **Moss** where it's wettest: cushions of it on the floor, pads on the walls, long strands off the ceiling.
+- **Momo's den**: one per mill, in the south-west corner of the basement, behind a
   sliding door with **PLEASE NO DONT OPEN** painted on it. There's no graffiti in it at all.
-  It isn't a box: 22 by 19, its **walls wander in and out** (bulges and alcoves up to three
-  blocks deep), a corner or two is cut off in a stair-stepped diagonal, **lumps and spurs of
-  wall stand about inside**, and chunks of the **ceiling hang low** in places (different every
-  mill). Her **nest** is in the deepest part, the furthest you can get from the door, with her
-  chest beside it facing back the way you came. Rusty **pipes** run across the ceiling (two
-  layers of them) and up the walls. **Steel Shelving** units (new block: grey steel, slotted
-  angle posts, six lipped shelves, X bracing on the ends and across the back, two blocks wide
-  and two tall) stand against the walls, crammed with her hoard; little wall shelves too.
-  **Clutter** everywhere: her **hoard** heaped over half the floor, crates (some stacked),
-  drums, sacks, broken chairs, filing cabinets and debris, all kept off the way to the
-  chest. One lamp, and 6 to 9 **momolings**.
-- **The blood: 50 different stains** (`tools/make_blood.py`), in fresh red, dark or dried
-  brown, of very different sizes: 24 a block or less (from a few drops to a whole splash),
-  12 two blocks wide (long smears, arcs of flung droplets), 8 two blocks tall (handprints
-  dragged down the wall, long drips, finger trails) and 6 two by two (big splashes). Each one
-  sits at one of eight offsets within its blocks, so they don't line up with the block grid,
-  and **the same stain is never within 12 blocks of another of itself** (the test checks
-  every den; a den uses around 35 to 40 different ones). Every stain:
+  It isn't a box: its **walls wander in and out**, **lumps and spurs of wall stand about inside**, and
+  chunks of the **ceiling hang low** in places (different every mill). Her **nest** is in the deepest
+  part, the furthest you can get from the door, with her chest beside it facing back the way you came.
+  **Steel shelves** stand against the walls, crammed with what she has kept: folded clothes, shoes,
+  jars, tins, books and somebody's bear. Her **hoard** is heaped over the floor, all kept off the way
+  to the chest. No light, and a handful of **momolings**.
+- **The blood: 50 different stains** (`tools/make_blood.py`), all of it dried brown years ago and
+  flaking: hands put flat on the wall or pulled down it, a wet sleeve wiped along, thin runs that end
+  in a bead, fine spatter thrown one way. 24 are a block or less, 12 two blocks wide, 8 two blocks tall
+  and 6 two by two. The same stain is never within 12 blocks of another of itself. It's **only in and
+  around the den**, and something was dragged in at the door. Everywhere else in the mill the brown is
+  rust and damp. Every stain:
 
   ![](samples/blood_all.png)
 - **Momolings** are her babies: little Momos between a quarter of a block and half a block
@@ -1252,15 +1285,10 @@ mill's basements. They're sealed: the stairs are the only way in or out.
 
 | | |
 |---|---|
-| ![](samples/173_basement_muddy.jpg) | ![](samples/174_basement_generator_room.jpg) |
-| ![](samples/175_basement_supply_closet.jpg) | ![](samples/178_basement_flooded.jpg) |
-| ![](samples/175_basement_hallway.jpg) | ![](samples/176_basement_equipment_room.jpg) |
-| ![](samples/177_basement_crawlspace.jpg) | |
-| ![](samples/179_basement_momo_picture.jpg) | ![](samples/162_den_door.jpg) |
-| ![](samples/163_den_inside.jpg) | ![](samples/169_den_from_the_nest.jpg) |
-| ![](samples/164_den_chest_and_nest.jpg) | ![](samples/167_den_momolings.jpg) |
-| ![](samples/170_den_blood_wall.jpg) | ![](samples/165_den_steel_shelving.jpg) |
-| ![](samples/166_den_shape.jpg) | |
+| ![](samples/fisher_mill/base_boilers.jpg) | ![](samples/fisher_mill/base_generators.jpg) |
+| ![](samples/fisher_mill/base_pumps.jpg) | ![](samples/fisher_mill/base_mud.jpg) |
+| ![](samples/fisher_mill/den_door.jpg) | ![](samples/fisher_mill/den_inside.jpg) |
+| ![](samples/fisher_mill/den_nest.jpg) | ![](samples/fisher_mill/den_shelves.jpg) |
 | ![](samples/168_den_momoling_closeup.jpg) | ![](samples/171_momolings_lineup.jpg) |
 | ![](samples/187_momoling_level0.jpg) | ![](samples/172_momolings_lineup_low.jpg) |
 
@@ -1272,16 +1300,17 @@ Momo with her momolings:
 
 #### The blob
 
-Every muddy basement has **five blobs**, each in the middle of a corridor crossing, spread
-out (50-odd blocks apart) and well away from the stairs and from Momo's door: wide, low,
-lumpy spreads of glistening **white and grey slime**, about two and a half blocks across
-and only half a block high, darker veins glimmering faintly in the dark. Each **beats like
+Every basement has **five blobs**, in its muddy rooms, well away from the stairs and from
+Momo's door: wide, low, wet
+heaps of **dirty white and grey slime**, stained with mud and old flour and slightly see-through, with dark veins that glimmer
+faintly, strands stuck to the floor, and roots growing out over the mud. Each **beats like
 a heart**: a big swell and a smaller one straight after (lub-dub), 50 times a minute, and
 you can hear it thumping before you see it. They don't move, and nothing hurts them.
 
-**Punch it** and it bursts open, and the thing inside, **The Fisher Mill Lifeform**, climbs out after you: about four
-blocks tall, hunched, **faceless**, coated head to toe in **layer on layer of the blob's white slime** (a skin of it, then sheets and clumps over that, drips hanging off everywhere), long thin arms hanging past its hips, its head
-lolling, walking on **three legs** (two splayed in front, one behind, one leg at a time). It has its own voice:
+**Punch it** and it splits down the middle and sags, and the thing inside, **The Fisher Mill Lifeform**, **pulls itself up out of it**: a hand first, then the other,
+then the rest, over about two seconds, before it comes after you. It's about four
+blocks tall, hunched, thin, wet and **faceless**, made of the same dirty slime, with ribs, a row of knuckles down its back, long hands hanging past its hips, its head
+hanging, walking on **three legs** (two splayed in front, one behind, one leg at a time). It has its own voice:
 **slow, deep, sludgy groans**, a groan when you hurt it, a long one collapsing into slime when
 it dies, and slow footsteps that sink in and suck free. It's **weaker than Momo and nearly as
 fast** (60 health against her 150, 2.5 hearts a hit against her 4, speed 0.30 against her 0.32:
@@ -1292,6 +1321,7 @@ faster than you walk; sprint to get away).
   blocks where it's going, or when it can't find a way to you standing up, and it stands back
   up once there's room. Under a three-block ceiling, like a doorway, it stoops to duck its
   head.
+- **It can climb after you**, up the tower's stair.
 - **Get away from it** (out of its sight, or 40 blocks off) and if it's lost you for **two
   minutes** it gives up and **melts down into a new blob**, right where it stands.
 - **Kill it** and a new blob slowly **grows back where the first one was**, over two minutes.
@@ -1404,34 +1434,37 @@ Sheltered, the dust is only a haze, the wind is muffled, and you're safe. Operat
 
 ## Motion
 
-**Motion** is round green hills that never end, mown in rings, with little cream houses perched on top and narrow roads winding through the valleys between them. Everything looks hand-made, like felt, clay and painted card on a stop-motion set. While you're there, an old-film grain flickers over the picture at twelve frames a second, with a sepia cast, a dark vignette, and a home-video camera's date stamp in the corner (the time of day, and a day in June 1994).
+**Motion** is one big, quiet town of cream houses with brown roofs and white fences, and past its last street, round green hills that never end. Everything looks hand-made, like felt, clay and painted card on a stop-motion set. While you're there, a home-video camera's date stamp sits in the corner (the time of day, and a day in June 1994).
 
 **Getting there.** The way in is the **Door to Motion**, a mint-green door with a round porthole window.
 
 - About one Level 0 section in 40 has one, set into a wall.
-- It's also in the creative tab, and `/backrooms generators` gives you one. Placed anywhere, in any dimension, it opens onto Motion. You come out on the paved plaza round the fountain, facing it. The same door stands on the plaza's north-west side, in a little white arch, and takes you back to where you came in. Operators can use `/backrooms go motion`, and `/backrooms locate door` finds the nearest door.
+- It's also in the creative tab, and `/backrooms generators` gives you one. Placed anywhere, in any dimension, it opens onto Motion. You come out in the town square, facing the fountain. The same door stands in the square, in a little white arch, and takes you back to where you came in. Operators can use `/backrooms go motion`, and `/backrooms locate door` finds the nearest door.
 
-**The land.** It's hills everywhere: one big round dome in every 96-block cell, wide enough to run into its neighbours, over a gentle swell, so there's no flat ground except where it's been cut away.
+**The town.**
 
-- **Roads** run along the cells' edges, winding left and right between the hills: grey asphalt, a dashed yellow centre line, white kerbs, a narrow grass verge, then grassy banks up into the hills on both sides. About two edges in three have a road; some go nowhere.
-- **Rivers** wind along some of the edges that have no road, sunk below the verge with banks cut down to them, and a steel guardrail where a road runs beside one.
-- **On the hilltops:** mostly a little cream (now and then white or butter yellow) two-storey house with a dark red or brown shingled roof and a chimney, in a levelled yard with a white picket fence round it and a worn dirt path down the hill to the road. Otherwise a **water tower**, or one round lollipop tree. About one house in eight has an odd door inside, in the back of the kitchen, that takes you back out.
-- **By the roads:** stop signs where three or four roads meet (with a siren pole at some), yellow **No Outlet** signs at the start of roads that go nowhere, round **curve signs** before the bendy stretches, short runs of picket fence, trees on the hillsides, and old cars and milk vans parked along the straights.
-- **The plaza**, where you arrive, is where four roads meet: paved, with the big stone fountain of Almond Water in the middle (wade in, or fill a glass bottle from it), siren poles round it, a milk van parked on the road south, and a big red-and-yellow **welcome billboard** ("The King welcomes you! Plenty to eat and drink. Everyone here is friendly. Live in the moment!").
-- **The castle** stands just north-east of the plaza, on top of a cone of mirror about 58 blocks tall that shows the sky. It has white walls, red roofs and four turrets. There's a door at the foot of the cone, on the side toward the plaza; inside, the cone is hollow and lit by hanging lanterns, and a rope ladder goes up a shaft in the middle to the throne room.
-- **It never ends.** The four cells round the plaza (and the castle) are built the moment you first go in, in a few seconds. After that, Motion is built a cell at a time around wherever anyone is, about 240 blocks ahead, nearest first, so wherever you walk there's more.
+- **The square** has a big stone fountain of Almond Water in the middle (wade in, or fill a glass bottle from it), lawns, trees, benches, lamps and siren poles, and a red-and-yellow **welcome billboard** ("The King welcomes you! Plenty to eat and drink. Everyone here is friendly. Live in the moment!").
+- **Shops** stand round it: a bakery, toys, pictures, a post office, a grocer, radios, a tea room, and one with nothing in it.
+- **Streets** of pale road with white kerbs curve away from it between round green hills, each with a house on top in its own picket fence and a dirt path up to the door. No house stands on flat ground. There are stop signs, yellow **No Outlet** signs, siren poles, and cars parked at the kerb.
 
-**Vehicles** are full size, parked along the straighter roads.
+**The hills** start where the last street stops, and they go on forever in every direction. They rise in low, soft steps, so you can walk nearly anywhere. Most of them are empty. On the others you may find a house by itself, a **white water tower**, one round tree, a pond, a **root cellar** dug into a slope, a row of parked cars nobody left, a wall with a door in it and no house, or a bedroom standing in the grass.
 
-- 1930s sedans are 2 blocks wide, 5 long and about 1.7 tall, in maroon, bottle green, cream, black and blue, with a long hood, chrome grille and headlamps, sweeping fenders, running boards, whitewall tyres and a spare on the back.
-- Milk vans are 2 wide, 6 long and 2 tall, with Almond Milk painted on the sides and crates of bottles in the open back. Use any part of a van to take a bottle of **Almond Milk** (4 a van, slowly restocking). Almond Milk clears every effect off you, like milk, and gives +20 sanity.
+**The castle** floats north of the town, white with red roofs, with nothing under it that you can see. Walk closer and the mountain it stands on fades in: glass, clear as air. A stone path winds up round the outside to the gate.
+
+- By day the gate is barred and two **Robo-Men** guard it: big tin wind-up toys, riveted and rusting, each with a key turning in its back. They warn you once. At night the gate is open.
+- Inside are a yard, a wall you can walk along, the **throne room** (a checkered floor, red and yellow striped pillars, suits of armour), and the **great hall** above it with a long table laid for a feast.
+- **The King** is waiting in front of his throne. He'd love to play a game.
+- A stair goes down a very long way, to the **fun-house** under the hill: ball pits, slides, a climbing frame four decks high, a carousel, and five rooms at the side that aren't quite what they look like.
+
+**The hole.** Out in the hills there's a round pit, wider than a street, with grass all the way down. It has no bottom that you'd want to call one.
+
+**Vehicles** are full size.
+
+- 1930s sedans are 2 blocks wide and 5 long, in maroon, bottle green, cream, black and blue, with a long hood, chrome grille, round headlamps, sweeping mudguards, running boards, whitewall tyres and a spare on the back.
+- Milk vans are 2 wide, 6 long and 2 tall: cream with a tan roof and blue mudguards, gold lettering, and crates of bottles in the open back. Use any part of a van to take a bottle of **Almond Milk** (4 a van, slowly restocking). Almond Milk clears every effect off you, like milk, and gives +20 sanity.
 - Placed from the creative tab, a car or van fills its whole size if there's room.
 
-**Insides.**
-
-- **Houses.** A parlour at the front (brick fireplace, armchair or lamp, piano or console radio, braided rug, a painted picture, a wall clock, a ceiling lamp) and a kitchen at the back (enamel range, sink, hutch, rounded refrigerator, dinette table), through a doorway in a plank wall. A ladder climbs through a hatch to a bedroom (quilted bed, nightstand with a lamp, chest of drawers, rug) and a bathroom (clawfoot tub, pedestal sink, toilet).
-- **Root cellars.** Some of the bigger hills with a house on have a cellar dug into the side facing the road: a timbered tunnel with hanging lanterns into a plank room with barrels, shelves of preserves, a workbench and a rug.
-- **The castle**, as bright as a funfair inside. The **throne room**: a floor checkered blue-and-white and yellow-and-black, a red carpet up to a gold throne with a star set into the floor before it, four red-and-yellow striped pillars, suits of armour, candelabras and tapestries. A ladder goes up to the **great hall**: a banquet table and candelabras, the **library** and the **armoury** (weapon racks, a suit of armour, and coffers).
+**Insides.** You can go into every house. Most have a front room, a kitchen, bedrooms and a bathroom upstairs, and a ladder to the attic; some have a cellar. A few are wrong: empty, or with every chair facing one wall. About one house in eight has an odd door inside. Most of those take you back out, and very rarely one leads somewhere else.
 
 **Things to find.** Each container can be opened once:
 
@@ -1452,38 +1485,75 @@ Sheltered, the dust is only a haze, the wind is muffled, and you're safe. Operat
 
 All of them are 3D models with something animated, like the other items.
 
-**Day.** Motion is completely safe by day: there are no entities at all. Every 1.5 to 3.5 minutes, the siren poles and water towers play a jaunty 1930s tune on a steam calliope, with oom-pah bass, through crackly horn speakers.
+**Day.** Motion is completely safe by day: there are no entities at all.
 
 **Night** (when the clock is between 13000 and 23000) works like this:
 
-- The siren poles and water towers let out one long wail, and the music stops completely.
-- **The Animations** come out. They are old rubber-hose cartoon figures come loose from their film: bendy noodle arms, big white gloves, big shoes, little bowler hats and painted grins. They move in jerky stop-motion "on twos".
-- There are three kinds: **the Grinner**, with a pale face, pie-cut eyes and a huge grin; **the Sack**, a stitched burlap head with button eyes; and **the Inkblot**, all ink with a white mask.
-- They wander and giggle until one sees you. Then it shrieks and comes at you flat out, arms flailing. It hits hard (7 damage, and it slows you) and has 30 health.
+- The siren poles and water towers let out one long wail.
+- **The Animations** come out: tall, thin, sea-green figures about three blocks high, with a square head and no face, not even eyes, and long arms and legs that run out to points. No two are quite the same height or shade. They glide about without a footstep, and giggle now and then.
+- One that sees you doesn't come at once. It stops and stares, quite silent. Then it comes a little closer and stares again. After the third time it shrieks and runs at you with both arms out. Go right up to one, or hit it, and it doesn't wait.
+- It hits hard (7 damage, and it slows you) and has 30 health. It ducks to follow you through a door.
 - Up to 4 can be near any one player, and up to 12 can be out at once. They appear out of sight, 24 to 48 blocks away.
 - **At sunrise** they all vanish in a puff of smoke.
 
-Furniture, cars, signs, the billboard, siren poles, grass slabs and the doors are also in the creative tab. All of it can't be broken in survival, like the rest of the backrooms.
+Furniture, cars, signs, the billboard, siren poles, turf, roofs and the doors are also in the creative tab. All of it can't be broken in survival, like the rest of the backrooms.
+
+**Worlds from before Beta 1.3.** The first time you open an older world, its Motion is cleared and built again as this one. Anything you built or left in the old Motion is gone. Nothing else in the world is touched.
 
 ## The Dreamworld
 
-`backrooms:dreamworld`. Nothing lives here: no creature spawns, no weather, no ceiling, a soft warm day that never changes, and a gentle breeze for a sound.
-It is made of eight places, each built round you as you walk, 4096 blocks apart:
+`backrooms:dreamworld`. Nothing lives here: no creature spawns, no weather, no ceiling, a bright day that never changes, and a gentle breeze for a sound.
+
+Seven of its places lie side by side in one open country that goes on forever. These four take turns, over and over. You can walk from one to the next:
 
 | Place | What's there |
 |---|---|
-| **Village Hills** | Hills of turf mown in light and dark stripes, little white houses with lamp posts and pots, and a round terraced hole with houses sunk in its slopes |
-| **Sky Platform** | A striped walkway high in the sky |
-| **Cornflower Corridor** | A long, dim white hallway with grass and cornflowers underfoot, iron doors on one side and tall curtained windows on the other |
-| **Wooden Room** | A small oak room with blue-framed windows and a lamp |
-| **Lonely Houses** | A lawn that goes on, with single houses far apart |
-| **Poppy Line** | A field of poppies in rows, and a long white building of glass and concrete standing in it, with benches inside |
-| **Overgrown Halls** | A walled, grassy block of halls, sixteen blocks high |
-| **Wind Farm City** | Wind turbines over a glass city, far apart |
+| **Village Hills** | Smooth green hills in low steps, white houses with thick dark roofs and tall black windows, and a huge crater with houses leaning down its slopes and mist at the bottom |
+| **Lonely Houses** | A sea-blue house in a fenced yard at the edge of a sheer green cliff, a purple house with a black roof behind two deep square pits and a road, and a field of lime and dark stripes with one pale house far away |
+| **Poppy Line** | Poppies and pale grass as far as you can see, and a long line of white carriages with rose windows, dark red seats, hanging chains and ivy. You can walk through all of it |
+| **Wind Farm City** | Giant white turbines, glass globes hanging in the sky, and a two-storey villa of curved blue glass with a blue path running through it, sofas, flower shelves, a glass box of plants and a pool |
 
-You get from one place to the next through **slits**, one-block gaps in thick walls. Step off the Sky Platform and you land in another place. The hole in the Village Hills drops you into **Motion**; Motion's own great crater drops you back here.
+Four more are shut away by themselves, and only the slits lead there:
+
+| Place | What's there |
+|---|---|
+| **Sky Platform** | White rooms and bridges high above a sea of cloud |
+| **Cornflower Corridor** | A long, dim, blue-white hallway with grass and cornflowers for a floor, white doors on one side, tall windows on the other, and a white light at the far end |
+| **Wooden Room** | An oak room with blue-framed windows, and a gap in one wall that you can see the corridor through |
+| **Overgrown Halls** | Blue-grey walls standing in deep grass, under a roof of beams with square holes to the sky |
+
+About one place in four that you find is one of the **rarer** ones. Three are out in the open country:
+
+| Place | What's there |
+|---|---|
+| **Beach of Doors** | A flat white beach by a still, shallow sea, with painted front doors standing alone in the sand. Some of them open on white light, and go somewhere |
+| **Sunken Meadow** | Bright grass and flowers under clear, knee-deep water, and a few white houses standing in it |
+| **Balloon Fields** | Round hills with striped hot-air balloons tied down on them. A few are loose, and drift about near the ground: climb in, and one takes you up into the white and on to another place |
+
+Four are indoors:
+
+| Place | What's there |
+|---|---|
+| **Sky Hallway** | A long carpeted hotel hallway. There's only sky behind its windows and its open doors |
+| **Indoor Hills** | A huge room with real grass hills, trees and a small house in it, and the sky painted on its walls and ceiling |
+| **Glasshouse** | White greenhouses one after another, full of flowers, with misty panes and warm lamps |
+| **Empty Classroom** | A sunny classroom, again and again, with paper stars on strings and a field right outside the windows |
+
+And four are in the sky:
+
+| Place | What's there |
+|---|---|
+| **Cloud Railway** | A white line on arches across the clouds, with five empty stations and one small train that goes to and fro. Use it to get on, sneak to get off |
+| **Floating Houses** | Small houses with gardens on floating pieces of ground, joined by rope bridges and stairs |
+| **Moon Garden** | A white garden round a glowing pool, under one giant pale moon that hangs in the daytime sky |
+| **Staircase in the Clouds** | White stairs that wind up and up past lone windows and doors, with a slit at the top |
+
+**Slits** are one-block gaps in a wall. You can see where one leads by looking into it, and walking in takes you there. Step off the Sky Platform, or anywhere else in the sky, and you land in another place. The crater in the Village Hills drops you into **Motion**; Motion's own great crater drops you back here.
 Papers lie flat on the ground now and then (take one by using it): the Dreamworld's own, written by people who disagree about it.
-It has its own blocks (dream wood, turf, poppies, cornflowers, lamps, railings and more), all indestructible except what you build yourself.
+It has its own blocks (turf, walls, roofs, glass, seats, sofas, plants, lamps and more), all indestructible except what you build yourself.
+
+**Worlds made before this version:** the first time you open one, its Dreamworld is cleared and built fresh, once. Anything built or left in the old Dreamworld is lost. No other level is touched.
+
 `/backrooms go dreamworld` (operators) takes you there; `config/backrooms_dreamworld.json` holds its numbers.
 
 ## The Collective
@@ -1728,73 +1798,83 @@ repairer following the water down), *Temp Work* (two weeks, light admin), *House
 
 ## The Lattice, Oosna and the clock guys
 
-Past the levels above there is a bright, silent white void with no ground: **the Lattice**. A cubic frame of black, white and
-gray beams 12 blocks wide, one every 48 blocks, with slatted panels and the odd numbered plate, all in thick white fog. You
-walk on the beams; fall off the bottom and you land back near the top. Finding the way in is part of it, and once you are
-inside, a survival player cannot simply leave.
+Past the levels above there is a bright, silent white void with no ground: **the Lattice**. Beams of every size in black, white
+and gray go on for ever into a white haze, with hard shadows across them: snapped ones with their pieces still hanging there,
+tilted ones, frames inside frames, panels of slats, long hollow shafts, and stairs from one floor of it to the next. You walk on
+the beams; fall off the bottom and you land back near the top. Now and then a torn-off corner of some other place is lodged
+in it. Finding the way in is part of it, and once you are inside, a survival player cannot simply leave.
 
-**Oosna** lives in a den out in the Lattice, in a cage of iron bars. He is a tall, pale thing with tentacles on his back.
+**Oosna** lives far out in the Lattice, in a lair the size of a small castle: a dark knot of beams with a hole in its roof, and
+room after room inside. At the heart of it is a tall bare hall, and in the hall a cage of iron bars, and in the cage him: a tall,
+thin, pale thing with tentacles on his back. Nobody knows who built it for him.
 While the cage holds he only watches, and lashes out at Momo if she comes close (the two hate each other). If a bar or the
-door of his cage is broken, he walks to the gap, tears down whatever is round it, runs to the hole in the den's roof and
-hauls himself out with his tentacles. Out, he stays around the den:
+door of his cage is broken, he walks out, tearing down whatever is in his way, climbs the wall of the hall and
+hauls himself up through the roof with his tentacles. Out, he stays around the lair:
 
-- **Walking or crawling**, he pulls his tentacles in against his back. **Hunting**, he runs, terrifyingly fast, with them out.
+- **Walking or crawling**, he pulls his tentacles in against his back. **Hunting**, he runs, with them out.
 - He **grabs** players, Momo and other mobs with a tentacle and pulls them in. Mobs are killed. **Mash Space** to fill the bar
   and break free; Momo can break free too, but it takes her a while. If the bar runs out, you die.
 - Being killed by him has its own death jumpscare.
 
-Inside his den, in a chest outside the cage, is a block called **Shielded Anomalous Alloy**. It hums and glows a little. Break
-it and it opens a crack you can walk into: **the Clock Dimension**, which is no longer a flat plane but **the Clockwork Suburbs**.
-A crack there leads back to where you came from.
+Inside his lair, in a chest in one of the rooms, is a block called **Shielded Anomalous Alloy**. It hums and glows a little. Break
+it and it opens a crack you can walk into: **the Clock Dimension**. That crack is the only way in. A crack where you arrive leads
+back to where you came from.
 
-**A Clockwork Ring** (brass, built from scrap alloy and clock parts that clock guys drop) is a second way in and out: build the ring
-five blocks wide, put the core in its top, keep a research computer and a charged generator within eight blocks, and use the core.
-Its crack is one big picture across the whole opening, and it opens a crack 25 times as far away on the surface of the overworld.
-What lives in the suburbs can come through it. To keep something in, shut the ring inside a sealed room of obsidian, crying
-obsidian, bedrock, reinforced deepslate and alloy blocks.
+### The Clock Dimension
 
-### The Clockwork Suburbs
+A round town with a wall round it, built like a clock face, and you come in at the twelve. It is about 1,250 blocks across: ring
+streets, twelve avenues running in to the middle, and in the middle **the tower**, whose four faces show the town's real time.
+Wherever the hands point, their light runs down the avenue, and the traffic goes with them. The streets never move.
 
-A whole American town of **clock guys**: round, thin-legged figures with a bar on a stem, going about their lives. About 23
-blocks across in every direction, laid out in 64-block squares: a downtown grid with the **police station**, shops and civic
-buildings (**hospital, school, fire station, post office, library, town hall**, each with a first floor), parks with a pond,
-streets of houses with garages, cars, yards and sometimes a pool, **the Estate** (a gated district of luxury houses), and
-fenced **military bases**. Streetlights burn from 19:00 to 06:00 and the shops, school, post office, library and town hall lock their
-doors at night. The day is 40 minutes long and the town chimes the hour from the town hall.
+Everything in it is open to you. Every house, shop and office has rooms behind its door and glass in its windows, and everything
+can be broken in survival (nothing drops).
 
-Every house can be entered: the front door is a wide double door that opens onto a floor level with the path, the rooms inside are tall enough for the residents, and they can be found indoors. Everything in the town, the roads, lawns, lamps and tunnel walls included, can be broken in survival (nothing drops).
+| At | District | What's there |
+|---|---|---|
+| XII | Civic | Town hall, courthouse, bank, police headquarters |
+| I | Market | Shops, a covered market, stalls |
+| II | School | School, library, playgrounds |
+| III | Hospital | Hospital, clinic, gardens |
+| IIII | Workshops | The clock-parts works, warehouses, a rail yard |
+| V | Station | Buses, post office, fire station |
+| VI | Low Town | Narrow lanes, stairs, a canal under the wall |
+| VII | Parks | A lake, a bandstand, the cemetery |
+| VIII | Suburbs | Houses, lawns, garages, swimming pools |
+| IX | The Estate | Big houses behind a gate |
+| X | The Base | Soldiers. There is a bell. Leave when you hear it |
+| XI | The Unfinished | Streets that stop, and fronts with nothing behind them |
 
-**Baylin** is a trader who very rarely turns up (1 in 10000 in Level 0; likelier in the town). He sells a bottle of almond water for two emeralds, four a day, and a few other things two a day.
+**Outside the wall** are fields, forests, rivers and lakes without end, and a few farms. Four gates lead out, at XII, III, VI and
+IX. They are open by day and shut at night.
+
+**The clock guys** are round, thin-legged people with a dial for a face. There are three sorts, and it's only looks. Each has a name, a home, a
+job, a family and a day that goes by the clock: they walk to work, really do it, eat, go to the park, come home and sleep. A day
+is an hour long, and the tower strikes every hour. The buses are never late.
+
+- **They remember you.** Greet them, be rude, rob them, help them: each one has an opinion, and they talk to each other.
+- **They ask for things**: a letter taken round, a lost pet, a fence, something for the bakery, a morning on a stall. Help
+  enough and you may get presents, a key, or a room of your own with a bed that works in the daytime.
+- **They can be hurt, and they die.** People run, and then you are **wanted**. The police chase you, taser you and
+  lock you up for a while. **Crouch and stand still** to give yourself up. The house goes dark, there's a funeral, and after about a week a
+  newcomer steps off the bus. Babies are born, and grow up.
+- **The Base:** soldiers there shoot to kill, and lock up what you had on you. One in four carries the key.
+- **Underneath** are the tunnels, with their maintenance workers and guards, and under those **the Works**: the machinery that
+  turns all of it. Some of the wheels cross the walkways. They keep time, so watch one before you walk.
+- **At night** the lamps are lit, doors are locked and curtains are drawn. The police will ask what you're doing out. Nobody will hurt you.
+- **If the tower strikes thirteen, get inside.** Shut the door.
+- **If Momo is already hunting you** when you go through the crack, she may come after you. The townspeople run and the police go for her.
+
+There's a way up the tower, and more than one thing in the town is kept locked. Somewhere out past the wall, under the ground, there is said to be another way
+home.
+
+**Older worlds:** the town replaces the one from Beta 1.1.1 once, the first time you load the world. Anything built or left in the old
+one is gone. The Clockwork Ring no longer opens anything.
+
+### Baylin's goods
+
+**Baylin** is a trader who very rarely turns up in Level 0. He sells a bottle of almond water for two emeralds, four a day, and a few other things two a day.
 
 **Hemp and vaping** (a rewrite of the Nirvana mod, with new art and sounds): hemp grows from seeds into a crop; hemp cloth makes 17 colours of burlap and woven burlap; weed buds fill joints, pipes and a bong; a THC block puffs out a cloud of Peace when lit; and a vape set (distillate, 510 carts, battery, pen, dispo cart, fourteen 3D Geek Bar flavours with a live puff and battery screen) gives a short Buzz. Everything is in the Backrooms creative tab and craftable; there is also a minecart that carries THC. The only way to find any of it in the world is to trade with Baylin.
-
-- **Residents.** Each has a home, a job and a daily routine: sleep at home, commute, work (cashiers, cooks, teachers, medics,
-  firefighters, postal workers, librarians, police, security, soldiers, park crews and more), then the park or home. Their job is the
-  hat they wear: police cap, military helmet, firefighter helmet, medical cap, postal cap, hard hat, chef hat, cashier visor and
-  others. With a hat on, the propeller bar is gone and the hat sits straight on the head. They only exist near you.
-- **They can be hurt, and they die.** Hurting or killing one makes **you wanted** and everyone near panics and runs.
-  **Police** chase you, taser you (slows you and does a little damage) and **arrest** you into a holding cell; you are let out
-  after a while with your things. **Crouch and stand still** near police to surrender. Break into someone's home and, depending
-  on them, they call the police (most likely), fight you, or very rarely shoot.
-- **Military.** Walk into a base and the soldiers sound a bell. Stay and they shoot to kill. If a soldier kills you, your things
-  are locked in a chest in the base. One soldier in four carries the key.
-- **Underneath.** A utility tunnel runs under every street, with pipes, cables, valves, signs, puddles and rooms off it:
-  pumps, transformers, workshops, a break room, storage, and small **hiding rooms**. **Maintenance workers** (hard hats) and
-  **security guards** walk it. Guards chase you if they see you; crouch in a hiding room and they lose you. Manholes lead up to
-  the street. Two ways are hidden: under every military base, a **bunker** behind a locked iron door (the key opens it), and in the
-  Estate, a **garden shed** with a carpet over a hatch that goes down to the tunnels.
-- **Work, panic and cars.** Residents really work: cooks stir, cashiers ring up, builders hammer, and so on, with sounds. When something
-  frightens them they throw their arms up, scream and run for home. **Cars** drive the town's roads in lanes and stop for anyone in
-  the way. Some streets end in **cul-de-sacs**, and the roads, sidewalks, stucco, brick and siding are now photo-style blocks.
-- **Wrongness.** Now and then, rarely, something is off: every light in every house comes on at once, the streetlights burn in the
-  daytime, bells ring far away where there is no bell, houses change colour while you aren't looking, and a road leads
-  somewhere it should not.
-- **When Oosna comes.** If he is hunting you when you step through the crack, he follows you in. The clock guys stop what
-  they are doing, gather round him, kneel, and ignore you completely. If **Momo** comes, the townspeople run, the soldiers and
-  police shoot at her, and she kills any who get close.
-
-Everything is vanilla-style blocks for now; more realistic blocks may come later. Nothing about the suburbs has been
-tested by playing it by hand yet.
 
 ## Creatures
 
@@ -1803,12 +1883,11 @@ tested by playing it by hand yet.
 > **Classification:** Euclid · **Threat:** High · 150 HP · 1.5 blocks tall · speed 0.32 ·
 > 8 damage · notices you from 45 blocks · follows you up to 60 blocks
 
-Each Momo is randomly one of two looks (see `look` below); this is the original one. A starved, bird-bodied figure: a large head hanging at a crooked angle, huge bulging
-white eyes with black pupils, in sockets sunk almost to black (they glow faintly in the dark, so when
-the lights die they're what you see first), a small flat nose, a raw smile cut far too
-wide, long wet black hair parted in the middle with strands across her face, a hunched
-body with ribs and spine showing and no arms, and two long scaly bird legs ending in
-black talons. She moves in jerky stop-motion, twitches violently, and every so often
+A plucked bird that something has given a woman's head. The face is long, sallow and filthy: huge bloodshot bulging eyes in
+black sockets that have run down her cheeks, each looking a little wide of the other, two holes where a nose would be, and a thin smile that runs
+up to her ears. Lank wet black hair hangs in strings down her front. There are no arms, only a hunched, bare body on two scaly
+legs with long black claws. Now and then she looks different: about one Momo in twenty has one of her two older looks (see `look` below).
+She moves in jerky stop-motion, twitches violently, and every so often
 snaps her head around like an owl. She lives in the backrooms (Level 0 and the Fisher Mill), and turns up now and then. She is not a
 normal hostile mob. The first time she only watches; after that she hunts more and
 more often, so whenever you see her you can't tell which it will be. **Hit her and she
@@ -1955,6 +2034,7 @@ Health, speed and damage apply to Momo spawned after a restart.
 | `resumeHuntChance` | 0.25 | chance a broken-off hunt resumes from elsewhere |
 | `huntRandomBreakOffChancePerTick` | 0.0006 | |
 | `huntLoseTrackTicks` | 220 | |
+| `look` | `random` | `random` (19 Momos in 20 have the real look), `real`, or one of her older two: `new` (Beta 1.0.01), `classic` (the alphas and Beta 1.0) |
 | `sounds` | `match` | `new` (the Beta 1.2 voice), `classic` (the older synthesised set) or `match` (follows her `look` setting) |
 | `ambientSoundIntervalTicks` | 90 | drone/whisper frequency |
 | `footstepIntervalTicks` | 160 | phantom footsteps frequency |
@@ -2079,7 +2159,7 @@ made from them. Start a file's name with `slim_` for thin arms, then run `/still
 ### The others
 
 - **Momolings**: Momo's young, in her den in the Fisher Mill's basements (and out of loose outlets in Level 0).
-- **The Fisher Mill Lifeform** and **the blob**: in the muddy basements (see [the Fisher Mill](#the-fisher-mill)).
+- **The Fisher Mill Lifeform** and **the blob**: in the mills' basements (see [the Fisher Mill](#the-fisher-mill)).
 - **Smilers** and **the workers**: in the Parking Lot (see [the Parking Lot](#the-parking-lot)).
 - **The Animations**: in Motion, by night (see [Motion](#motion)).
 - **Oosna** and **the clock guys**: see [The Lattice, Oosna and the clock guys](#the-lattice-oosna-and-the-clock-guys).
@@ -2114,11 +2194,35 @@ Everything above is in `config/backrooms_lodger.json`. Its sounds (joint clicks,
 
 ### Death jumpscares
 
-When **Momo**, any of **the Bacteria**, an **Animation**, the **Fisher Mill Lifeform** or **the blob** kills you, it doesn't just end: the creature itself (its own 3D model, in the pose it attacks in) lunges up at you out of a blood-red dark, from below, and fills your screen. As it grabs you the screen flashes red and jolts, and it keeps lurching at you, shaking and screaming (its own scream, loud, twice), for about two seconds; then it cuts to black and the death screen comes back. It's drawn over everything, the death screen included. Momolings don't do it, and nothing else does either.
+When a creature kills you, you see it do it, in the room where it happened. There is no red screen and no picture stuck over the game: you die at once, but the death screen waits a few seconds while your view is dragged round to whatever got you, from where it really was. Then a hard cut to black, a moment of silence with your ears ringing, and the death screen. Your things lie where you fell, as always.
+
+Every killer has a scene of its own and no two are alike: where it comes from, how your view is moved, what reaches you first, the light, the sound and the ending all differ. They last between about one and a half and five seconds. **Momo** has three, and so do the **Animations**; the **Momolings**, the **Bacteria**, the **Animated King**, the **Robo-Men**, the **Deathmoths**, the **Fisher Mill Lifeform**, **the blob**, the **Smilers**, the **Still Lifes**, three kinds of **Partygoer** and the **dust storm** in the Parking Lot have one each. So does nearly everything secret that can kill you. The police and soldiers of the Clock Dimension have none, and neither do the Ouroboros workers.
+
+Other players nearby see it too: the creature doing it on the spot where you stood. Only your own view is taken.
 
 ### Low-sanity jumpscares
 
-When your sanity is under 25, Momo's face now and then lunges out at you on your own screen. It cuts to black, then her face (built from her own textures) rushes closer and shakes, with a red pulse, static lines and a scream. It lasts under a second and nothing is really there. At 25 the next one comes after 30 seconds to 2 minutes; near 0, after 15 seconds to 1 minute. It doesn't happen in creative or spectator mode.
+Under 25 sanity you start seeing something that isn't there. Usually it's Momo; about 3 times in 10 it's whatever hunts on the level you're on.
+
+- **Mostly a glimpse:** she stands far off, near the edge of what you see, for under a second. Look straight at her and she's gone. Sometimes there's a single breath.
+- **Sometimes steps come up behind you,** and then a breath. Turn round within a second and there's a face.
+- **About 1 time in 10, the whole thing:** you're grabbed, exactly as if it were real, and then you're standing in the empty room with your ears ringing. Never twice running, never while something real is near, and it doesn't hurt you.
+
+At 25 the next one comes after 30 seconds to 2 minutes; near 0, after 15 seconds to 1 minute. None in creative or spectator mode.
+
+### Jumpscare settings
+
+`config/backrooms_jumpscares.json` (written the first time the game needs it; it's your own, each player has theirs). Restart the game after changing it.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `enabled` | `true` | `false`: no jumpscares at all. You just die. |
+| `intensity` | `1` | 0 to 1: how hard your view is pulled about, shaken and smeared. |
+| `reduceFlashes` | `false` | `true`: lights that go out stay out, nothing goes white, no colours coming apart. **Turn this on if flashing lights are bad for you.** |
+| `maxVolume` | `1` | 0 to 1: how loud any of it may be. |
+| `lowSanityScares` | `"on"` | `"on"`, `"glimpses"` (it never takes your view) or `"off"`. |
+| `fullLungeChance` | `0.1` | 0 to 1: how many of the low-sanity ones are the whole thing. |
+| `length` | `1` | 0.5 (half as long) to 2 (twice as long). |
 
 ## Staying alive: sanity, light, camps and items
 
@@ -2236,10 +2340,13 @@ Operators only:
 | `/backrooms storm` | Starts (or stops) a dust storm in the Potholes |
 | `/backrooms loosen` | Makes the outlet you're looking at a loose one |
 | `/backrooms level0 reset confirm` | Wipes only Level 0 (everyone in it is sent out first); it is rebuilt fresh as people go back in |
+| `/backrooms level0 style [rooms\|open\|hybrid]` | What this world's Level 0 is built like from now on. What's built already stays |
+| `/backrooms level0 validate [radius]` | Looks for holes in the sections round you |
 | `/backrooms level0 defaults` | Puts `config/backrooms_level0.json` back to the default weights |
 | `/backrooms poolfog thick` / `chlorine` / `stop` | Starts one of the poolrooms' fogs on the floor you are on, or ends it |
 | `/backrooms audio test <place>` / `audio stop` | Plays every sound of one place near you, one after another, and says each one's name in chat |
 | `/backrooms reset confirm` | Wipes every backrooms level clean (everyone in them is sent home first); they're rebuilt fresh as people go back in |
+| `/backrooms clock` / `clock time <hour>` / `clock thirteen` / `clock resident <name>` | The Clock Dimension (spoiler): what time it is there and how many live there, set the time, start the thirteenth hour, find somebody |
 | `/momo ...` | Spawn, reset or reload Momo (see her config); `debug`, `trigger rare\|small <name>`, `forget` |
 | `/stilllife ...` | [Still Lifes](#still-lifes): `spawn`, `preview`, `sheet`, `list`, `reload` |
 | `/bacteria spawn [hunt]`, `debug [on\|off]`, `nest [clear]` | Spawn one of the Bacteria; show what each one is thinking; record or forget a nest |
@@ -2260,6 +2367,7 @@ Operators only:
 | `config/backrooms_rdd.json` | The Reality Displacement Device: timings, power, heat, malfunctions, misfires, research time |
 | `config/backrooms_basement.json` | The Basement (spoiler): the share of each district kind, lamp and rotten-patch rates, how often the stairs lead back to Level 0, how many workshops and closets |
 | `config/backrooms_collective.json` | The Collective: sector style weights, landmark and hazard rarity, stairwells, camps, notes |
+| `config/backrooms_clock.json` | The Clock Dimension (spoiler): how long its day is, how many people are about, how often the thirteenth hour comes, standing, police, soldiers, the Works |
 | `config/backrooms_site_audio.json` | The Ouroboros Sector's construction-site sound: volume, how busy, range, muffling, voices, workers |
 
 Each is written with its defaults the first time the game starts.
@@ -2283,31 +2391,26 @@ tags, so they behave like any other stairs and slabs (placement, shapes, double 
 
 ## Ambience
 
-* **Level 0:** a looping fluorescent hum and ballast buzz with low room tone and
-  faint beating tones, plus occasional distant oddities (knocking, a reversed chime,
-  a pressure swell, a groan in the walls, a second hum that stops dead).
+* **Level 0:** the hum of old lamps, near and far, swelling and sinking against each
+  other; now and then something a long way off, or something shifting above the ceiling.
+  The carpet is damp underfoot. Water coolers, televisions, radiators and the odd
+  washing machine can be heard when you come near one, and failing lights stutter.
 * **Poolrooms:** a deep, heavy, near-silent wash with cavernous reverb, water
   lapping against tile and slow ethereal drones, plus drips and sloshes echoing far off.
-* **The Fisher Mill:** desolate. A very quiet loop of empty-building room tone and wind
-  rushing faintly through the gaps round the boarded windows (now and then it whistles);
-  creaks of wood, beams and rusted hinges every 15-40 seconds; something dropping every
-  minute or three (a thud and a clank, a pipe bouncing and rolling away, a distant crash,
-  a sheet of metal falling flat); and rarely, every 3-8 minutes, something worse: the frame
-  groaning, chains shifting, footsteps a few floors up that stop, a moan in the ducts, a
-  sliding door grinding along its rail somewhere.
+* **The Fisher Mill:** a big empty building, mostly quiet, so each sound stands out. Wind humming low over the
+  open tops of the silos; old timber creaking every 15-40 seconds; water dripping; a loose sheet of metal rattling when the
+  wind gets under it; pigeons up in the beams; now and then a long gust. Something falls far off every
+  minute or three (a steel door, a bolt going down a stair, a plank, a sheet of roof). And rarely, every 3-8 minutes, something
+  worse. The doors, chests, switches, coal, fires and the scale all have sounds of their own.
 
-* **Momo's den:** its own ambience, close, airless and wrong. A muffled, dead little room
-  with something large breathing slowly, a fly drifting about the hoard and the one lamp
-  buzzing; the hoard shifting every 10-25 seconds (cloth and paper, small things clinking,
-  now and then a toy's squeak); drips onto the steel shelves or into a puddle every 6-15
-  seconds; the shelving creaking and pipes ticking every 20-40 seconds; every minute or two a
-  music box somewhere in the hoard plays a few out-of-tune notes, winding down and sagging on
-  the last one; every couple of minutes, very faint, someone hums an off-key lullaby; and
-  every few minutes a slow breath right behind you. It starts as you step in among her
-  things and fades back to the mill's when you leave (`tools/make_den_sounds.py`).
+* **Momo's den:** close, soft and airless. The hoard settling and shifting, drips into mud, the shelves creaking; every minute
+  or two a worn music box plays part of a little tune, with teeth missing and its spring running down; every
+  couple of minutes someone hums the same tune, badly, breathing in the wrong places; the nest shifts, she clucks softly to
+  her young; and every few minutes a slow breath right behind you. It starts as you step in among her
+  things and fades back to the mill's when you leave.
 
 Ambience fades between levels as you walk. All sounds are synthesised by
-`tools/make_ambience.py`, `tools/make_fisher_mill_sounds.py`, `tools/make_den_sounds.py` and `tools/make_bacteria.py`.
+`tools/make_ambience.py`, `tools/make_mill_audio.py`, `tools/make_momo_voice_sounds.py` and `tools/make_bacteria.py`.
 * **The Parking Lot, the poolrooms, Motion and the Potholes:** each has its own; see their sections.
 * **The Collective:** a dry hum in corridors, a long hollow drone in the great halls, the buzz of tubes in the
   institutional wing, drips, distant clangs and booms, concrete creaking, air in a vent; near-silence in the dark.
@@ -2328,6 +2431,10 @@ Collective. Screenshots go to `build/run/clientGameTest/screenshots/`.
 
 ## Credits
 
+The Parking Lot's Habitable Zone (its sectors, its crates, its Corridors, its Garden, its distances and its settlements) is built on ideas from [Level 1](https://backrooms-wiki.wikidot.com/level-1) on the Backrooms Wikidot wiki, by its authors there, shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The words, the people, the groups' names, the textures and the models here are the mod's own.
+
 Level Fun, the Partygoers and the Partypooper come from the Backrooms wikis' community stories, which are shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Everything written, drawn and heard in ours was made for this mod; no text was copied.
+
+The look of Level 0's *Open* style is inspired by Kane Parsons' Backrooms films. Nothing in it is taken from them.
 
 Special thanks to 6Bit Calvin, Lank, Kalcifer, Lemon, Kia, JK, Jake, AderSeek and Faye.
