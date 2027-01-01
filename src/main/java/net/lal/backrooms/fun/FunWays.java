@@ -13,7 +13,6 @@ import net.lal.backrooms.fun.FunPits.Hole;
 import net.lal.backrooms.fun.FunPits.Pit;
 import net.lal.backrooms.level94.BallPitBlock;
 import net.lal.backrooms.level94.Level94;
-import net.lal.backrooms.level94.Level94Town;
 import net.lal.backrooms.offices.OfficePlan;
 import net.lal.backrooms.offices.Offices;
 import net.lal.backrooms.pools.PoolStyle;
@@ -49,6 +48,16 @@ public final class FunWays {
     public static final int BREATH = 30;
     /** Where the deepest pits can let you out. Never one of the levels nobody talks about. */
     public static final List<String> OUT = List.of("level0", "parking_lot", "poolrooms", "motion", "fisher_mill", "dreamworld", "offices", "liminal_home");
+    /** The ways out at the bottom of the deepest pits, one to each of {@link #OUT}; and the hidden ways in. */
+    private static final Map<String, net.lal.backrooms.LevelLinks.Link> PITS = new HashMap<>(), INS = new HashMap<>();
+    static {
+        for (String l : OUT) PITS.put(l, net.lal.backrooms.LevelLinks.way("fun_pit_" + l, "level_fun", l, "The bottom of the deepest ball pits", "a few of them", false).hidden());
+        INS.put("motion", net.lal.backrooms.LevelLinks.way("fun_motion", "motion", "level_fun", "The ball pit in the fun-house", "1 fun-house in 8", false).hidden());
+        INS.put("slide", net.lal.backrooms.LevelLinks.way("fun_slide", "poolrooms", "level_fun", "The wrong slide", "1 slide in 80", false).hidden());
+        INS.put("crawl", net.lal.backrooms.LevelLinks.way("fun_crawl", "level0", "level_fun", "An old crawl hole that goes somewhere else", "very rare", false).hidden());
+        INS.put("stairs", net.lal.backrooms.LevelLinks.way("fun_stairs", "offices", "level_fun", "Stairs that go up too far", "very rare", false).hidden());
+        INS.put("studio", net.lal.backrooms.LevelLinks.way("fun_backstage", "studio", "level_fun", "A painted door backstage", "very rare", false).hidden());
+    }
     /** Test hook: the last way anybody took, and where to. */
     public static volatile String last = "";
 
@@ -94,6 +103,7 @@ public final class FunWays {
         int[] a = area(F.getSeed(), place);
         BlockPos to = FunExits.hall(FunPlan.of(F.getSeed(), a[0], a[1]), place);
         last = how;
+        if (INS.containsKey(how)) net.lal.backrooms.LevelLinks.by(p, INS.get(how));
         Ahead.when(p, F, Ahead.Area.cell(a[0], a[1], FunPlan.S), () -> {
             Fun.ensureAt(F, to);
             p.fallDistance = 0;
@@ -113,6 +123,7 @@ public final class FunWays {
         int[] o = FunPits.other(from, new Hole(Pit.DEEP, -9, -9, -9, -9, 10));
         if (o == null) { in(p, how, place); return; }
         last = how;
+        if (INS.containsKey(how)) net.lal.backrooms.LevelLinks.by(p, INS.get(how));
         come(F, p, o);
     }
 
@@ -135,7 +146,7 @@ public final class FunWays {
         for (Direction d : Direction.Plane.HORIZONTAL) in &= L.getBlockState(at.relative(d)).getBlock() instanceof BallPitBlock;
         int n = since(p, 0, in && p.getDeltaMovement().horizontalDistanceSqr() < .002);
         if (n < 40) return;
-        long place = FunPlan.mix(Math.floorDiv(at.getX(), Level94Town.CELL), Math.floorDiv(at.getZ(), Level94Town.CELL), at.getY());
+        long place = FunPlan.mix(Math.floorDiv(at.getX(), 96), Math.floorDiv(at.getZ(), 96), at.getY());
         if (!one(MOTION_IN, L.getSeed(), 1, place)) return;
         since(p, 0, false);
         L.playSound(null, at, FunSounds.UNDER, SoundSource.BLOCKS, 1, 1);
@@ -146,6 +157,7 @@ public final class FunWays {
         BlockPos at = p.blockPosition();
         boolean on = L.getBlockState(at).is(PoolStyle.SLIDE) || L.getBlockState(at.below()).is(PoolStyle.SLIDE);
         int n = since(p, 1, on);
+        if (n == 24) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.INTERACTED, p, "slide");
         if (n >= 24 && slid(L, p, at)) since(p, 1, false);
     }
 
@@ -159,7 +171,7 @@ public final class FunWays {
 
     /** One of Level 0's crawl holes, the first time anybody goes in. */
     public static boolean crawled(ServerLevel L, ServerPlayer p, BlockPos hole) {
-        if (!Strata.isLevel0Dim(L) || !one(CRAWL_IN, L.getSeed(), 3, hole.asLong())) return false;
+        if (!Strata.isLevel0Dim(L) || !one(CRAWL_IN, L.getSeed(), 3, hole.asLong()) && net.lal.backrooms.Landmarks.get(L.getServer()).all("fun_hole").stream().noneMatch(a -> a.pos().equals(hole))) return false;
         L.playSound(null, hole, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1, .7f);
         in(p, "crawl", hole.asLong());
         return true;
@@ -236,6 +248,7 @@ public final class FunWays {
         if (since(p, 2, p.getY() < Fun.FLOOR - h.depth() + 1.6) < 14) return;
         since(p, 2, false);
         L.playSound(null, p.blockPosition(), FunSounds.UNDER, SoundSource.BLOCKS, 1, 1);
+        net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.REACHED_PLACE, p, "pit_bottom");
         if (h.out(q)) { out(p, OUT.get(FunPlan.dice(OUT.size(), q.seed, q.i, q.j, h.x0(), h.z0(), 0x0F))); return; }
         int[] o = FunPits.other(q, h);
         if (o == null) return;
@@ -256,6 +269,7 @@ public final class FunWays {
     /** Out into another level, from the bottom of the deepest pit. */
     public static void out(ServerPlayer p, String level) {
         last = "out:" + level;
+        net.lal.backrooms.LevelLinks.by(p, PITS.getOrDefault(level, PITS.get("level0")));
         p.fallDistance = 0;
         ServerLevel L0 = net.lal.backrooms.Level0Dimension.level(p.level().getServer());
         switch (level) {

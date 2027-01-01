@@ -12,5 +12,5 @@ import net.lal.backrooms.fun.client.FunDull;
 @Mixin(Library.class)
 public class AudioLibraryMixin {
     @Inject(method = "init", at = @At("HEAD"))
-    private void backrooms$new(CallbackInfo ci) { FunDull.forget(); }
+    private void backrooms$new(CallbackInfo ci) { FunDull.forget(); net.lal.backrooms.client.MillEcho.forget(); }
 }

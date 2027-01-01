@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "WW",
+  "WW",
+  "P "
+ ],
+ "key": {
+  "W": "minecraft:white_wool",
+  "P": "#minecraft:planks"
+ },
+ "result": {
+  "id": "backrooms:padded_wall",
+  "count": 4
+ }
+}

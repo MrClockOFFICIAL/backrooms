@@ -33,6 +33,9 @@ import net.minecraft.world.level.LightLayer;
  */
 public class DeathmothEntity extends Monster {
     private BlockPos light;
+    /** Whoever it last bit, and how long it has let them be since. */
+    public java.util.UUID bit;
+    private int let;
 
     public DeathmothEntity(EntityType<? extends DeathmothEntity> type, Level level) {
         super(type, level);
@@ -68,10 +71,23 @@ public class DeathmothEntity extends Monster {
     @Override
     public void tick() {
         super.tick();
-        if (level() instanceof ServerLevel server && tickCount > 20 && server.dimension() == Level94.KEY && !Level94.isNight(server)) {
+        if (bit != null && !level().isClientSide() && (let = getTarget() != null && bit.equals(getTarget().getUUID()) ? 0 : let + 1) >= 200) over();
+        if (level() instanceof ServerLevel server && tickCount > 20 && server.dimension() == Level94.KEY && !Level94.isNight(server) && !net.lal.backrooms.facility.CellEntity.kept(this)) {
             server.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, getX(), getY() + 0.5, getZ(), 12, 0.5, 0.4, 0.5, 0.02);
             discard();
         }
+    }
+
+    /** It's gone, or has lost them: they've outlived it, if they're there to say so. */
+    private void over() {
+        if (bit != null && level().getPlayerByUUID(bit) instanceof net.minecraft.server.level.ServerPlayer p && p.isAlive()) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.SURVIVED_HUNT, p, "deathmoth");
+        bit = null;
+    }
+
+    @Override
+    public void remove(RemovalReason why) {
+        if (why.shouldDestroy() && !level().isClientSide()) over();
+        super.remove(why);
     }
 
     @Override
@@ -114,16 +130,20 @@ public class DeathmothEntity extends Monster {
             setFlags(EnumSet.of(Flag.MOVE));
         }
 
+        private int shine(BlockPos p) {
+            return level() instanceof net.minecraft.server.level.ServerLevel in ? net.lal.backrooms.lights.Lights.at(in, p) : level().getBrightness(LightLayer.BLOCK, p);
+        }
+
         @Override
         public boolean canUse() {
             if (getTarget() != null) return false;
-            if (light != null && level().getBrightness(LightLayer.BLOCK, light) >= 10) return true;
+            if (light != null && shine(light) >= 10) return true;
             light = null;
             BlockPos best = null;
             double bd = Double.MAX_VALUE;
             for (int i = 0; i < 40; i++) {
                 BlockPos p = blockPosition().offset(random.nextInt(33) - 16, random.nextInt(17) - 6, random.nextInt(33) - 16);
-                if (level().getBrightness(LightLayer.BLOCK, p) < 11) continue;
+                if (shine(p) < 11) continue;
                 double d = p.distSqr(blockPosition());
                 if (d < bd) { bd = d; best = p; }
             }

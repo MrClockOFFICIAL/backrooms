@@ -6,14 +6,12 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "backrooms:rdd_casing_2"
+     "name": "backrooms:gate_ring_2"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:survives_explosion"
-    }
-   ]
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   }
   }
  ]
 }

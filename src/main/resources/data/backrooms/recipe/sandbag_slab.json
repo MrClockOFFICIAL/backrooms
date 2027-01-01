@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:sandbags",
+ "result": {
+  "id": "backrooms:sandbag_slab",
+  "count": 2
+ }
+}

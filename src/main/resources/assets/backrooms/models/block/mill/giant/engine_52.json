@@ -1,0 +1,116 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "brass": "backrooms:block/mill/obj/brass",
+  "g_green": "backrooms:block/mill/obj/g_green",
+  "particle": "backrooms:block/mill/obj/brass"
+ },
+ "elements": [
+  {
+   "from": [
+    3.624,
+    14.0,
+    0
+   ],
+   "to": [
+    12.376,
+    17.0,
+    2
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      7.25,
+      13.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#g_green"
+    },
+    "down": {
+     "uv": [
+      7.25,
+      0,
+      16.0,
+      2
+     ],
+     "texture": "#g_green"
+    }
+   }
+  },
+  {
+   "from": [
+    3.883,
+    15.3,
+    12
+   ],
+   "to": [
+    12.117,
+    16.5,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.77,
+      14.8,
+      16.0,
+      16.0
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      7.77,
+      14.8,
+      16.0,
+      16.0
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      2.81,
+      12,
+      11.05,
+      14
+     ],
+     "texture": "#brass"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    16,
+    14
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_green"
+    }
+   }
+  }
+ ]
+}

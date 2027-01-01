@@ -1,0 +1,283 @@
+{
+ "map.players": {},
+ "map.where": {
+  "id": "text"
+ },
+ "tp.here": {
+  "id": "text",
+  "x": "number",
+  "z": "number",
+  "level": "text",
+  "floor": "number"
+ },
+ "player.goto": {
+  "id": "text"
+ },
+ "player.bring": {
+  "id": "text"
+ },
+ "player.spectate": {
+  "id": "text"
+ },
+ "player.heal": {
+  "id": "text"
+ },
+ "player.freeze": {
+  "id": "text",
+  "on": "yes or no"
+ },
+ "creatures.kinds": {},
+ "creature.spawn": {
+  "kind": "text",
+  "x": "number",
+  "z": "number",
+  "level": "text",
+  "floor": "number",
+  "option": "text",
+  "choice": "text"
+ },
+ "creature.goto": {
+  "id": "text"
+ },
+ "creature.remove": {
+  "id": "text"
+ },
+ "creature.away": {
+  "id": "text"
+ },
+ "creature.hunt": {
+  "id": "text",
+  "player": "text"
+ },
+ "creatures": {},
+ "creature.allow": {
+  "kind": "text",
+  "on": "yes or no"
+ },
+ "creature.clear": {
+  "kind": "text"
+ },
+ "creature.still": {
+  "id": "text",
+  "on": "yes or no"
+ },
+ "creature.be": {
+  "id": "text",
+  "option": "text",
+  "choice": "number"
+ },
+ "doings": {
+  "n": "number"
+ },
+ "warnings": {},
+ "graph": {},
+ "events": {},
+ "event.start": {
+  "event": "text",
+  "player": "text",
+  "x": "number",
+  "z": "number",
+  "floor": "number",
+  "level": "text"
+ },
+ "event.stop": {
+  "event": "text"
+ },
+ "overview": {},
+ "hello": {},
+ "bye": {},
+ "search": {
+  "text": "text",
+  "n": "number"
+ },
+ "log": {
+  "kind": "text",
+  "find": "text",
+  "from": "number",
+  "n": "number"
+ },
+ "log.undo": {
+  "id": "number"
+ },
+ "players": {},
+ "player.sheet": {
+  "id": "text"
+ },
+ "player.set": {
+  "id": "text",
+  "bar": "text",
+  "value": "decimal"
+ },
+ "player.feed": {
+  "id": "text"
+ },
+ "player.clear": {
+  "id": "text"
+ },
+ "player.send": {
+  "id": "text",
+  "level": "text"
+ },
+ "player.feat": {
+  "id": "text",
+  "feat": "text",
+  "on": "yes or no"
+ },
+ "player.papers": {
+  "id": "text",
+  "on": "yes or no"
+ },
+ "momo.set": {
+  "id": "text",
+  "score": "text",
+  "value": "decimal"
+ },
+ "momo.forget": {
+  "id": "text"
+ },
+ "clock.free": {
+  "id": "text"
+ },
+ "sounds": {},
+ "sound.play": {
+  "id": "text",
+  "far": "decimal",
+  "wall": "yes or no",
+  "volume": "number",
+  "pitch": "number"
+ },
+ "sound.stop": {},
+ "sound.test": {
+  "place": "text"
+ },
+ "items": {},
+ "item.give": {
+  "n": "number",
+  "kind": "text",
+  "player": "text",
+  "id": "text"
+ },
+ "paper": {
+  "id": "text"
+ },
+ "tape.play": {
+  "id": "text"
+ },
+ "tape.stop": {},
+ "kits": {},
+ "kit.give": {
+  "name": "text",
+  "player": "text"
+ },
+ "kit.save": {
+  "name": "text"
+ },
+ "kit.delete": {
+  "name": "text"
+ },
+ "settings": {
+  "file": "text",
+  "find": "text"
+ },
+ "setting.set": {
+  "file": "text",
+  "path": "text",
+  "value": "text"
+ },
+ "settings.reset": {
+  "file": "text"
+ },
+ "presets": {},
+ "preset.use": {
+  "id": "text"
+ },
+ "preset.save": {
+  "name": "text"
+ },
+ "preset.delete": {
+  "id": "text"
+ },
+ "world": {},
+ "time.set": {
+  "level": "text",
+  "time": "number"
+ },
+ "time.stop": {
+  "level": "text",
+  "on": "yes or no"
+ },
+ "style.set": {
+  "style": "text"
+ },
+ "walls.check": {
+  "level": "text",
+  "x": "number",
+  "z": "number",
+  "radius": "number"
+ },
+ "piece.rebuild": {
+  "level": "text",
+  "x": "number",
+  "z": "number",
+  "floor": "number"
+ },
+ "weights": {},
+ "weight.set": {
+  "n": "decimal",
+  "id": "text"
+ },
+ "map.things": {
+  "level": "text"
+ },
+ "map.watch": {
+  "level": "text",
+  "x0": "decimal",
+  "y0": "decimal",
+  "z0": "decimal",
+  "x1": "decimal",
+  "y1": "decimal",
+  "z1": "decimal"
+ },
+ "map.trail": {
+  "id": "text",
+  "level": "text"
+ },
+ "maps": {},
+ "map.nearest": {
+  "what": "text",
+  "level": "text",
+  "x": "decimal",
+  "y": "decimal",
+  "z": "decimal",
+  "dim": "text",
+  "floor": "number"
+ },
+ "map.tile": {
+  "level": "text",
+  "floor": "number",
+  "detail": "number",
+  "i": "number",
+  "j": "number"
+ },
+ "map.real": {
+  "check": "yes or no",
+  "level": "text",
+  "floor": "number",
+  "i": "number",
+  "j": "number"
+ },
+ "map.explored": {
+  "i": "number",
+  "j": "number"
+ },
+ "side": {
+  "level": "text"
+ },
+ "side.cut": {
+  "level": "text",
+  "x0": "number",
+  "z0": "number",
+  "x1": "number",
+  "z1": "number"
+ }
+}

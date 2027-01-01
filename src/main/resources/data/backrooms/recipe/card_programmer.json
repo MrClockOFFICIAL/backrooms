@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SGS",
+  "SCS",
+  "SRS"
+ ],
+ "key": {
+  "S": "backrooms:steel_plate",
+  "G": "minecraft:glass",
+  "C": "backrooms:circuit_board",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "backrooms:card_programmer",
+  "count": 1
+ }
+}

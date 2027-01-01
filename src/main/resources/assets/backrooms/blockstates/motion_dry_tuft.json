@@ -1,0 +1,76 @@
+{
+ "variants": {
+  "sink=0": [
+   {
+    "model": "backrooms:block/motion_dry_tuft_0"
+   },
+   {
+    "model": "backrooms:block/motion_dry_tuft_0",
+    "y": 90
+   }
+  ],
+  "sink=1": [
+   {
+    "model": "backrooms:block/motion_dry_tuft_1"
+   },
+   {
+    "model": "backrooms:block/motion_dry_tuft_1",
+    "y": 90
+   }
+  ],
+  "sink=2": [
+   {
+    "model": "backrooms:block/motion_dry_tuft_2"
+   },
+   {
+    "model": "backrooms:block/motion_dry_tuft_2",
+    "y": 90
+   }
+  ],
+  "sink=3": [
+   {
+    "model": "backrooms:block/motion_dry_tuft_3"
+   },
+   {
+    "model": "backrooms:block/motion_dry_tuft_3",
+    "y": 90
+   }
+  ],
+  "sink=4": [
+   {
+    "model": "backrooms:block/motion_dry_tuft_4"
+   },
+   {
+    "model": "backrooms:block/motion_dry_tuft_4",
+    "y": 90
+   }
+  ],
+  "sink=5": [
+   {
+    "model": "backrooms:block/motion_dry_tuft_5"
+   },
+   {
+    "model": "backrooms:block/motion_dry_tuft_5",
+    "y": 90
+   }
+  ],
+  "sink=6": [
+   {
+    "model": "backrooms:block/motion_dry_tuft_6"
+   },
+   {
+    "model": "backrooms:block/motion_dry_tuft_6",
+    "y": 90
+   }
+  ],
+  "sink=7": [
+   {
+    "model": "backrooms:block/motion_dry_tuft_7"
+   },
+   {
+    "model": "backrooms:block/motion_dry_tuft_7",
+    "y": 90
+   }
+  ]
+ }
+}

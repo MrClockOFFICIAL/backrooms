@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:scene_stealer",
+ "display": {
+  "icon": {
+   "id": "minecraft:wither_skeleton_skull"
+  },
+  "title": {
+   "translate": "advancements.backrooms.collect_them_all.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.collect_them_all.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:completed",
+   "conditions": {
+    "what": "killers"
+   }
+  }
+ }
+}

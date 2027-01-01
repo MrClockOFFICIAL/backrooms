@@ -43,6 +43,18 @@ public class WallflowerEntity extends Monster {
     public static final int HIDDEN = 0, CROUCH = 1, AWAKE = 2;
     private static final EntityDataAccessor<Integer> DATA_FORM = SynchedEntityData.defineId(WallflowerEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<BlockState> DATA_BLOCK = SynchedEntityData.defineId(WallflowerEntity.class, EntityDataSerializers.BLOCK_STATE);
+    /** The wall it was against: what it unfolds on its back, and the colour it is. */
+    private static final EntityDataAccessor<BlockState> DATA_WALL = SynchedEntityData.defineId(WallflowerEntity.class, EntityDataSerializers.BLOCK_STATE);
+    /** It takes this long to unfold, and does nothing else till it has [DEFAULT]. */
+    public static final int UNFOLD = 26;
+    private int unfold = -1;
+
+    /** 0 folded up as it was, 1 standing. */
+    public float unfolded(float partial) { return form() != AWAKE ? 0 : net.minecraft.util.Mth.clamp((unfold + partial) / UNFOLD, 0, 1); }
+
+    private boolean up() { return !isDisguised() && unfold >= UNFOLD; }
+
+    public BlockState wall() { return entityData.get(DATA_WALL); }
 
     private int stare, lost, alone, struckTicks;
     private final java.util.Map<java.util.UUID, Long> rested = new java.util.HashMap<>();
@@ -70,6 +82,7 @@ public class WallflowerEntity extends Monster {
         super.defineSynchedData(b);
         b.define(DATA_FORM, HIDDEN);
         b.define(DATA_BLOCK, Blocks.AIR.defaultBlockState());
+        b.define(DATA_WALL, CollectiveBlocks.CONCRETE.defaultBlockState());
     }
 
     @Override
@@ -78,12 +91,12 @@ public class WallflowerEntity extends Monster {
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true) {
             @Override
             public boolean canUse() {
-                return !isDisguised() && super.canUse();
+                return up() && super.canUse();
             }
 
             @Override
             public boolean canContinueToUse() {
-                return !isDisguised() && super.canContinueToUse();
+                return up() && super.canContinueToUse();
             }
         });
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true) {
@@ -119,7 +132,8 @@ public class WallflowerEntity extends Monster {
     public void setDisguise(Wallflowers.Look l) {
         unplace();
         look = l.state();
-        placedIsPhoto = look.getBlock() instanceof CollectiveBlocks.Photo;
+        placedIsPhoto = Wallflowers.flat(look);
+        entityData.set(DATA_WALL, l.wall());
         for (BlockPos p : l.cells()) {
             level().setBlock(p, look, 3);
             placed.add(p);
@@ -207,6 +221,9 @@ public class WallflowerEntity extends Monster {
     @Override
     public void tick() {
         super.tick();
+        if (form() != AWAKE) unfold = 0;
+        else if (unfold < 0) unfold = UNFOLD;                               // (it was standing when we first saw it)
+        else if (unfold < UNFOLD) unfold++;
         if (hold || !(level() instanceof ServerLevel server)) return;
         gaitSounds();
         if (isDisguised()) {
@@ -237,7 +254,7 @@ public class WallflowerEntity extends Monster {
     }
 
     private boolean canCreep() {
-        return !(look.getBlock() instanceof CollectiveBlocks.Photo) && !placedIsPhoto;
+        return !placedIsPhoto;
     }
 
     private boolean placedIsPhoto;
@@ -275,11 +292,16 @@ public class WallflowerEntity extends Monster {
     /** Freezes back into the wall where it stands, if the two cells are free. */
     private void freeze() {
         BlockPos p = blockPosition();
-        if (!level().getBlockState(p).isAir() || !level().getBlockState(p.above()).isAir()) return;
+        boolean tall = look.isCollisionShapeFullBlock(level(), p);
+        if (!level().getBlockState(p).isAir() || tall && !level().getBlockState(p.above()).isAir()) return;
+        var facing = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
+        Player near = level().getNearestPlayer(this, 40);
+        if (!tall && near != null && look.hasProperty(facing))                    // a chair always turns out to be facing you
+            look = look.setValue(facing, Direction.getApproximateNearest(near.getX() - getX(), 0, near.getZ() - getZ()));
         getNavigation().stop();
         setDeltaMovement(0, 0, 0);
         snapTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, getYRot(), 0);
-        setDisguise(new Wallflowers.Look(look, java.util.List.of(p, p.above())));
+        setDisguise(new Wallflowers.Look(look, tall ? java.util.List.of(p, p.above()) : java.util.List.of(p), wall()));
     }
 
     private void tickDisguised(ServerLevel server) {
@@ -326,10 +348,13 @@ public class WallflowerEntity extends Monster {
     }
 
     private void tickAwake(ServerLevel server) {
+        if (!up()) { getNavigation().stop(); return; }
         var t = getTarget();
         if (t instanceof ServerPlayer p && (!p.isAlive() || p.isSpectator() || p.isCreative())) t = null;
+        if (t != null && Collective.inFirstRoom(server, t.blockPosition())) { setTarget(null); t = null; lost = LOST; }
         if (t != null && hasLineOfSight(t) && distanceToSqr(t) < 30 * 30) lost = 0;
         else lost++;
+        if (t != null) net.lal.backrooms.achieve.Hunts.after(this, "wallflower", t);
         if (struckTicks > 0) struckTicks--;
         // it has struck, or lost them: slip away and become a wall again, when nobody is looking
         boolean retreat = struckTicks == 0 && hasStruck || lost > LOST;
@@ -380,6 +405,7 @@ public class WallflowerEntity extends Monster {
         out.putInt("Form", form());
         out.putBoolean("Photo", placedIsPhoto);
         out.store("Look", BlockState.CODEC, look);
+        out.store("Wall", BlockState.CODEC, wall());
         out.putInt("N", placed.size());
         for (int i = 0; i < placed.size(); i++) out.putLong("P" + i, placed.get(i).asLong());
     }
@@ -390,6 +416,7 @@ public class WallflowerEntity extends Monster {
         entityData.set(DATA_FORM, in.getIntOr("Form", HIDDEN));
         placedIsPhoto = in.getBooleanOr("Photo", false);
         in.read("Look", BlockState.CODEC).ifPresent(s -> look = s);
+        in.read("Wall", BlockState.CODEC).ifPresent(s -> entityData.set(DATA_WALL, s));
         placed.clear();
         for (int i = 0, n = in.getIntOr("N", 0); i < n; i++) placed.add(BlockPos.of(in.getLongOr("P" + i, 0L)));
         setInvisible(form() == HIDDEN);

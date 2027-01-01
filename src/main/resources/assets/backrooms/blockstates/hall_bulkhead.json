@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "backrooms:block/halls/bulkhead_0"
+  },
+  "lit=true": {
+   "model": "backrooms:block/halls/bulkhead_1"
+  }
+ }
+}

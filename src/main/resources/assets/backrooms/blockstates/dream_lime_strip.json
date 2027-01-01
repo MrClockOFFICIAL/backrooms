@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/dream_lime_strip"
+  },
+  "facing=east": {
+   "model": "backrooms:block/dream_lime_strip"
+  },
+  "facing=south": {
+   "model": "backrooms:block/dream_lime_strip"
+  },
+  "facing=west": {
+   "model": "backrooms:block/dream_lime_strip"
+  }
+ }
+}

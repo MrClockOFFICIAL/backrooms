@@ -119,7 +119,7 @@ def box(f, t, uv, rot=None, light=0, faces=None, shade=True):
     if light:
         e["light_emission"] = light
     if not shade:
-        e["shade"] = False
+        e["shade_direction_override"] = "up"
     return e
 
 

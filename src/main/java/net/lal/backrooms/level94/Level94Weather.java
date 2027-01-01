@@ -56,6 +56,12 @@ public final class Level94Weather {
         endsAt = startsAt + EVENT_TICKS;
     }
 
+    /** Ticks until it's over, its warning included; 0 if there's none. */
+    public static long left(long now) { return kind == Kind.NONE ? 0 : Math.max(0, endsAt - now); }
+
+    /** Ends it. */
+    public static void stop() { kind = Kind.NONE; startsAt = endsAt = -1; }
+
     public static void tick(ServerLevel L) {
         long now = L.getGameTime();
         boolean night = Level94.isNight(L);

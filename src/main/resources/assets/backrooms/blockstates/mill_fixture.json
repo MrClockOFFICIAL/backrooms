@@ -1,0 +1,319 @@
+{
+ "variants": {
+  "facing=north,kind=0": {
+   "model": "backrooms:block/mill/fix_conduit"
+  },
+  "facing=east,kind=0": {
+   "model": "backrooms:block/mill/fix_conduit",
+   "y": 90
+  },
+  "facing=south,kind=0": {
+   "model": "backrooms:block/mill/fix_conduit",
+   "y": 180
+  },
+  "facing=west,kind=0": {
+   "model": "backrooms:block/mill/fix_conduit",
+   "y": 270
+  },
+  "facing=north,kind=1": {
+   "model": "backrooms:block/mill/fix_conduit_box"
+  },
+  "facing=east,kind=1": {
+   "model": "backrooms:block/mill/fix_conduit_box",
+   "y": 90
+  },
+  "facing=south,kind=1": {
+   "model": "backrooms:block/mill/fix_conduit_box",
+   "y": 180
+  },
+  "facing=west,kind=1": {
+   "model": "backrooms:block/mill/fix_conduit_box",
+   "y": 270
+  },
+  "facing=north,kind=2": {
+   "model": "backrooms:block/mill/fix_conduit_coil"
+  },
+  "facing=east,kind=2": {
+   "model": "backrooms:block/mill/fix_conduit_coil",
+   "y": 90
+  },
+  "facing=south,kind=2": {
+   "model": "backrooms:block/mill/fix_conduit_coil",
+   "y": 180
+  },
+  "facing=west,kind=2": {
+   "model": "backrooms:block/mill/fix_conduit_coil",
+   "y": 270
+  },
+  "facing=north,kind=3": {
+   "model": "backrooms:block/mill/fix_red_main"
+  },
+  "facing=east,kind=3": {
+   "model": "backrooms:block/mill/fix_red_main",
+   "y": 90
+  },
+  "facing=south,kind=3": {
+   "model": "backrooms:block/mill/fix_red_main",
+   "y": 180
+  },
+  "facing=west,kind=3": {
+   "model": "backrooms:block/mill/fix_red_main",
+   "y": 270
+  },
+  "facing=north,kind=4": {
+   "model": "backrooms:block/mill/fix_silencer_low"
+  },
+  "facing=east,kind=4": {
+   "model": "backrooms:block/mill/fix_silencer_low",
+   "y": 90
+  },
+  "facing=south,kind=4": {
+   "model": "backrooms:block/mill/fix_silencer_low",
+   "y": 180
+  },
+  "facing=west,kind=4": {
+   "model": "backrooms:block/mill/fix_silencer_low",
+   "y": 270
+  },
+  "facing=north,kind=5": {
+   "model": "backrooms:block/mill/fix_silencer_mid"
+  },
+  "facing=east,kind=5": {
+   "model": "backrooms:block/mill/fix_silencer_mid",
+   "y": 90
+  },
+  "facing=south,kind=5": {
+   "model": "backrooms:block/mill/fix_silencer_mid",
+   "y": 180
+  },
+  "facing=west,kind=5": {
+   "model": "backrooms:block/mill/fix_silencer_mid",
+   "y": 270
+  },
+  "facing=north,kind=6": {
+   "model": "backrooms:block/mill/fix_silencer_top"
+  },
+  "facing=east,kind=6": {
+   "model": "backrooms:block/mill/fix_silencer_top",
+   "y": 90
+  },
+  "facing=south,kind=6": {
+   "model": "backrooms:block/mill/fix_silencer_top",
+   "y": 180
+  },
+  "facing=west,kind=6": {
+   "model": "backrooms:block/mill/fix_silencer_top",
+   "y": 270
+  },
+  "facing=north,kind=7": {
+   "model": "backrooms:block/mill/fix_red_steps"
+  },
+  "facing=east,kind=7": {
+   "model": "backrooms:block/mill/fix_red_steps",
+   "y": 90
+  },
+  "facing=south,kind=7": {
+   "model": "backrooms:block/mill/fix_red_steps",
+   "y": 180
+  },
+  "facing=west,kind=7": {
+   "model": "backrooms:block/mill/fix_red_steps",
+   "y": 270
+  },
+  "facing=north,kind=8": {
+   "model": "backrooms:block/mill/fix_white_elbow"
+  },
+  "facing=east,kind=8": {
+   "model": "backrooms:block/mill/fix_white_elbow",
+   "y": 90
+  },
+  "facing=south,kind=8": {
+   "model": "backrooms:block/mill/fix_white_elbow",
+   "y": 180
+  },
+  "facing=west,kind=8": {
+   "model": "backrooms:block/mill/fix_white_elbow",
+   "y": 270
+  },
+  "facing=north,kind=9": {
+   "model": "backrooms:block/mill/fix_fallen_door"
+  },
+  "facing=east,kind=9": {
+   "model": "backrooms:block/mill/fix_fallen_door",
+   "y": 90
+  },
+  "facing=south,kind=9": {
+   "model": "backrooms:block/mill/fix_fallen_door",
+   "y": 180
+  },
+  "facing=west,kind=9": {
+   "model": "backrooms:block/mill/fix_fallen_door",
+   "y": 270
+  },
+  "facing=north,kind=10": {
+   "model": "backrooms:block/mill/fix_drag"
+  },
+  "facing=east,kind=10": {
+   "model": "backrooms:block/mill/fix_drag",
+   "y": 90
+  },
+  "facing=south,kind=10": {
+   "model": "backrooms:block/mill/fix_drag",
+   "y": 180
+  },
+  "facing=west,kind=10": {
+   "model": "backrooms:block/mill/fix_drag",
+   "y": 270
+  },
+  "facing=north,kind=11": {
+   "model": "backrooms:block/mill/fix_drag_start"
+  },
+  "facing=east,kind=11": {
+   "model": "backrooms:block/mill/fix_drag_start",
+   "y": 90
+  },
+  "facing=south,kind=11": {
+   "model": "backrooms:block/mill/fix_drag_start",
+   "y": 180
+  },
+  "facing=west,kind=11": {
+   "model": "backrooms:block/mill/fix_drag_start",
+   "y": 270
+  },
+  "facing=north,kind=12": {
+   "model": "backrooms:block/mill/fix_buckets"
+  },
+  "facing=east,kind=12": {
+   "model": "backrooms:block/mill/fix_buckets",
+   "y": 90
+  },
+  "facing=south,kind=12": {
+   "model": "backrooms:block/mill/fix_buckets",
+   "y": 180
+  },
+  "facing=west,kind=12": {
+   "model": "backrooms:block/mill/fix_buckets",
+   "y": 270
+  },
+  "facing=north,kind=13": {
+   "model": "backrooms:block/mill/fix_paper_heap"
+  },
+  "facing=east,kind=13": {
+   "model": "backrooms:block/mill/fix_paper_heap",
+   "y": 90
+  },
+  "facing=south,kind=13": {
+   "model": "backrooms:block/mill/fix_paper_heap",
+   "y": 180
+  },
+  "facing=west,kind=13": {
+   "model": "backrooms:block/mill/fix_paper_heap",
+   "y": 270
+  },
+  "facing=north,kind=14": {
+   "model": "backrooms:block/mill/fix_ribbon"
+  },
+  "facing=east,kind=14": {
+   "model": "backrooms:block/mill/fix_ribbon",
+   "y": 90
+  },
+  "facing=south,kind=14": {
+   "model": "backrooms:block/mill/fix_ribbon",
+   "y": 180
+  },
+  "facing=west,kind=14": {
+   "model": "backrooms:block/mill/fix_ribbon",
+   "y": 270
+  },
+  "facing=north,kind=15": {
+   "model": "backrooms:block/mill/fix_seat"
+  },
+  "facing=east,kind=15": {
+   "model": "backrooms:block/mill/fix_seat",
+   "y": 90
+  },
+  "facing=south,kind=15": {
+   "model": "backrooms:block/mill/fix_seat",
+   "y": 180
+  },
+  "facing=west,kind=15": {
+   "model": "backrooms:block/mill/fix_seat",
+   "y": 270
+  },
+  "facing=north,kind=16": {
+   "model": "backrooms:block/mill/fix_grain_heap"
+  },
+  "facing=east,kind=16": {
+   "model": "backrooms:block/mill/fix_grain_heap",
+   "y": 90
+  },
+  "facing=south,kind=16": {
+   "model": "backrooms:block/mill/fix_grain_heap",
+   "y": 180
+  },
+  "facing=west,kind=16": {
+   "model": "backrooms:block/mill/fix_grain_heap",
+   "y": 270
+  },
+  "facing=north,kind=17": {
+   "model": "backrooms:block/mill/fix_conduit_end_a"
+  },
+  "facing=east,kind=17": {
+   "model": "backrooms:block/mill/fix_conduit_end_a",
+   "y": 90
+  },
+  "facing=south,kind=17": {
+   "model": "backrooms:block/mill/fix_conduit_end_a",
+   "y": 180
+  },
+  "facing=west,kind=17": {
+   "model": "backrooms:block/mill/fix_conduit_end_a",
+   "y": 270
+  },
+  "facing=north,kind=18": {
+   "model": "backrooms:block/mill/fix_conduit_end_b"
+  },
+  "facing=east,kind=18": {
+   "model": "backrooms:block/mill/fix_conduit_end_b",
+   "y": 90
+  },
+  "facing=south,kind=18": {
+   "model": "backrooms:block/mill/fix_conduit_end_b",
+   "y": 180
+  },
+  "facing=west,kind=18": {
+   "model": "backrooms:block/mill/fix_conduit_end_b",
+   "y": 270
+  },
+  "facing=north,kind=19": {
+   "model": "backrooms:block/mill/fix_red_main_end_a"
+  },
+  "facing=east,kind=19": {
+   "model": "backrooms:block/mill/fix_red_main_end_a",
+   "y": 90
+  },
+  "facing=south,kind=19": {
+   "model": "backrooms:block/mill/fix_red_main_end_a",
+   "y": 180
+  },
+  "facing=west,kind=19": {
+   "model": "backrooms:block/mill/fix_red_main_end_a",
+   "y": 270
+  },
+  "facing=north,kind=20": {
+   "model": "backrooms:block/mill/fix_red_main_end_b"
+  },
+  "facing=east,kind=20": {
+   "model": "backrooms:block/mill/fix_red_main_end_b",
+   "y": 90
+  },
+  "facing=south,kind=20": {
+   "model": "backrooms:block/mill/fix_red_main_end_b",
+   "y": 180
+  },
+  "facing=west,kind=20": {
+   "model": "backrooms:block/mill/fix_red_main_end_b",
+   "y": 270
+  }
+ }
+}

@@ -35,7 +35,7 @@ public class TheEndClientTest implements FabricClientGameTest {
         BackroomsGenerator.legacyPlanner = false;
         BackroomsGenerator.v2Only = false;
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         Level0Basement.never = true;

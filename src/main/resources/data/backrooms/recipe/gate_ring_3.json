@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "AQA",
+  "QNQ",
+  "AQA"
+ ],
+ "key": {
+  "A": "backrooms:reinforced_alloy",
+  "Q": "minecraft:gold_ingot",
+  "N": "backrooms:anomalous_alloy"
+ },
+ "result": {
+  "id": "backrooms:gate_ring_3",
+  "count": 8
+ }
+}

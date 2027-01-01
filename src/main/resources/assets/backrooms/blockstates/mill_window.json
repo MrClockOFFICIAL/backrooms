@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,v=0": {
+   "model": "backrooms:block/mill/window_0"
+  },
+  "facing=east,v=0": {
+   "model": "backrooms:block/mill/window_0",
+   "y": 90
+  },
+  "facing=south,v=0": {
+   "model": "backrooms:block/mill/window_0",
+   "y": 180
+  },
+  "facing=west,v=0": {
+   "model": "backrooms:block/mill/window_0",
+   "y": 270
+  },
+  "facing=north,v=1": {
+   "model": "backrooms:block/mill/window_1"
+  },
+  "facing=east,v=1": {
+   "model": "backrooms:block/mill/window_1",
+   "y": 90
+  },
+  "facing=south,v=1": {
+   "model": "backrooms:block/mill/window_1",
+   "y": 180
+  },
+  "facing=west,v=1": {
+   "model": "backrooms:block/mill/window_1",
+   "y": 270
+  },
+  "facing=north,v=2": {
+   "model": "backrooms:block/mill/window_2"
+  },
+  "facing=east,v=2": {
+   "model": "backrooms:block/mill/window_2",
+   "y": 90
+  },
+  "facing=south,v=2": {
+   "model": "backrooms:block/mill/window_2",
+   "y": 180
+  },
+  "facing=west,v=2": {
+   "model": "backrooms:block/mill/window_2",
+   "y": 270
+  },
+  "facing=north,v=3": {
+   "model": "backrooms:block/mill/window_3"
+  },
+  "facing=east,v=3": {
+   "model": "backrooms:block/mill/window_3",
+   "y": 90
+  },
+  "facing=south,v=3": {
+   "model": "backrooms:block/mill/window_3",
+   "y": 180
+  },
+  "facing=west,v=3": {
+   "model": "backrooms:block/mill/window_3",
+   "y": 270
+  }
+ }
+}

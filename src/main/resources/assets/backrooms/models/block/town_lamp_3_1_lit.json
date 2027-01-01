@@ -1,0 +1,81 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "backrooms:block/town_black_iron",
+  "f": "backrooms:block/town_black_iron",
+  "b": "backrooms:block/town_brass_trim",
+  "g": "backrooms:block/town_glow",
+  "o": "backrooms:block/town_glow_off"
+ },
+ "elements": [
+  {
+   "from": [
+    6.8,
+    0,
+    6.8
+   ],
+   "to": [
+    9.2,
+    16,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#f",
+     "uv": [
+      6.800000000000001,
+      0,
+      9.2,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#f",
+     "uv": [
+      6.8,
+      0,
+      9.2,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#f",
+     "uv": [
+      6.800000000000001,
+      0,
+      9.2,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#f",
+     "uv": [
+      6.8,
+      0,
+      9.2,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#f",
+     "uv": [
+      6.8,
+      6.8,
+      9.2,
+      9.2
+     ]
+    },
+    "down": {
+     "texture": "#f",
+     "uv": [
+      6.8,
+      6.800000000000001,
+      9.2,
+      9.2
+     ]
+    }
+   }
+  }
+ ]
+}

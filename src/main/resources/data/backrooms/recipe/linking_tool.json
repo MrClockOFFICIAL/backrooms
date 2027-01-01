@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:steel_ingot",
+  "minecraft:redstone"
+ ],
+ "result": {
+  "id": "backrooms:linking_tool",
+  "count": 1
+ }
+}

@@ -51,7 +51,7 @@ public class CassetteClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         Sanity.paused = true;
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
         TapeSources.offline = true;
@@ -92,9 +92,9 @@ public class CassetteClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             server.runOnServer(s -> {
                 ItemStack blank = new ItemStack(Cassettes.BLANK, 3);
-                check(ctl(s, comp).insertCassette(blank, player(s)), "the blank tape didn't go in");
+                check(ctl(s, comp).drive().insert(blank), "the blank tape didn't go in");
                 check(blank.getCount() == 2, "the drive took more than one tape");
-                check(!ctl(s, comp).insertCassette(new ItemStack(Cassettes.BLANK), player(s)), "a second tape went into a full drive");
+                check(!ctl(s, comp).drive().insert(new ItemStack(Cassettes.BLANK)), "a second tape went into a full drive");
                 check(s.overworld().getBlockState(comp).getValue(net.lal.backrooms.rdd.RddBlocks.Computer.LOADED), "the tower doesn't show the tape in it");
             });
             // the computer: switched on from its monitor, booting, the burner open
@@ -118,7 +118,7 @@ public class CassetteClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             shot(ctx, "desktop_cassette_info");
             // asked before overwriting; then overwritten with the MP3, titled by hand
-            server.runOnServer(s -> ctl(s, comp).command(player(s), "burn", "tone_mp3.mp3\nLow Hum", 0));
+            server.runOnServer(s -> ctl(s, comp).drive().command(player(s), "burn", "tone_mp3.mp3\nLow Hum", 0));
             ctx.waitTicks(5);
             check(server.computeOnServer(s -> Cassettes.tapeOf(ctl(s, comp).cassette())).id().equals(t1.id()), "it overwrote a tape without asking");
             check(server.computeOnServer(s -> snapshotMsg(s, comp)).equals("cassette.backrooms.err.overwrite"), "it didn't ask before overwriting");
@@ -132,14 +132,14 @@ public class CassetteClientTest implements FabricClientGameTest {
             burn(ctx, server, comp, "https://music.apple.com/us/album/heavenly-windows/123456789\n", 1);
             Cassettes.Tape t4 = server.computeOnServer(s -> Cassettes.tapeOf(ctl(s, comp).cassette()));
             check(t4.service().equals("apple_music") && t4.title().equals("Heavenly Windows"), "the Apple Music tape is wrong: " + t4);
-            server.runOnServer(s -> ctl(s, comp).command(player(s), "burn", "just some words\n", 1));
+            server.runOnServer(s -> ctl(s, comp).drive().command(player(s), "burn", "just some words\n", 1));
             ctx.waitTicks(10);
             check(server.computeOnServer(s -> snapshotMsg(s, comp)).equals("cassette.backrooms.err.unknown"), "it took a source it can't use");
             // the WAV, to play; ejected, and the tape keeps what's on it
             burn(ctx, server, comp, "tone_wav.wav\nShort Tone", 1);
             shot(ctx, "desktop_burner_done");
             ctx.setScreen(() -> null);
-            server.runOnServer(s -> ctl(s, comp).ejectCassette(player(s)));
+            server.runOnServer(s -> ctl(s, comp).drive().eject(player(s)));
             ctx.waitTicks(5);
             Cassettes.Tape out = server.computeOnServer(s -> {
                 for (ItemStack st : player(s).getInventory().getNonEquipmentItems()) if (st.is(Cassettes.CASSETTE)) return Cassettes.tapeOf(st);
@@ -307,12 +307,12 @@ public class CassetteClientTest implements FabricClientGameTest {
     }
 
     static String snapshotMsg(MinecraftServer s, BlockPos comp) {
-        return ctl(s, comp).snapshotForTest().getStringOr("burnMsg", "");
+        return RddController.Desk.snapshot(s.overworld(), comp, false).getStringOr("burnMsg", "");
     }
 
     /** Burns this onto the tape in the drive, and waits for it to finish. */
     static void burn(ClientGameTestContext ctx, TestServerContext server, BlockPos comp, String arg, int flags) {
-        server.runOnServer(s -> ctl(s, comp).command(player(s), "burn", arg, flags));
+        server.runOnServer(s -> ctl(s, comp).drive().command(player(s), "burn", arg, flags));
         for (int i = 0; i < 100; i++) {
             ctx.waitTicks(10);
             String msg = server.computeOnServer(s -> snapshotMsg(s, comp));

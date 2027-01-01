@@ -1,0 +1,428 @@
+{
+ "variants": {
+  "facing=north,part=0,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p0"
+  },
+  "facing=east,part=0,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "y": 90
+  },
+  "facing=south,part=0,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "y": 180
+  },
+  "facing=west,part=0,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "y": 270
+  },
+  "facing=north,part=0,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "x": 180
+  },
+  "facing=east,part=0,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "x": 180,
+   "y": 90
+  },
+  "facing=south,part=0,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "x": 180,
+   "y": 180
+  },
+  "facing=west,part=0,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "x": 180,
+   "y": 270
+  },
+  "facing=north,part=0,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "x": 90
+  },
+  "facing=east,part=0,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south,part=0,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west,part=0,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p0",
+   "x": 90,
+   "y": 270
+  },
+  "facing=north,part=1,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p1"
+  },
+  "facing=east,part=1,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "y": 90
+  },
+  "facing=south,part=1,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "y": 180
+  },
+  "facing=west,part=1,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "y": 270
+  },
+  "facing=north,part=1,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "x": 180
+  },
+  "facing=east,part=1,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "x": 180,
+   "y": 90
+  },
+  "facing=south,part=1,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "x": 180,
+   "y": 180
+  },
+  "facing=west,part=1,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "x": 180,
+   "y": 270
+  },
+  "facing=north,part=1,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "x": 90
+  },
+  "facing=east,part=1,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south,part=1,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west,part=1,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p1",
+   "x": 90,
+   "y": 270
+  },
+  "facing=north,part=2,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p2"
+  },
+  "facing=east,part=2,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "y": 90
+  },
+  "facing=south,part=2,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "y": 180
+  },
+  "facing=west,part=2,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "y": 270
+  },
+  "facing=north,part=2,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "x": 180
+  },
+  "facing=east,part=2,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "x": 180,
+   "y": 90
+  },
+  "facing=south,part=2,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "x": 180,
+   "y": 180
+  },
+  "facing=west,part=2,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "x": 180,
+   "y": 270
+  },
+  "facing=north,part=2,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "x": 90
+  },
+  "facing=east,part=2,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south,part=2,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west,part=2,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p2",
+   "x": 90,
+   "y": 270
+  },
+  "facing=north,part=3,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p3"
+  },
+  "facing=east,part=3,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "y": 90
+  },
+  "facing=south,part=3,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "y": 180
+  },
+  "facing=west,part=3,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "y": 270
+  },
+  "facing=north,part=3,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "x": 180
+  },
+  "facing=east,part=3,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "x": 180,
+   "y": 90
+  },
+  "facing=south,part=3,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "x": 180,
+   "y": 180
+  },
+  "facing=west,part=3,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "x": 180,
+   "y": 270
+  },
+  "facing=north,part=3,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "x": 90
+  },
+  "facing=east,part=3,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south,part=3,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west,part=3,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p3",
+   "x": 90,
+   "y": 270
+  },
+  "facing=north,part=4,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p4"
+  },
+  "facing=east,part=4,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "y": 90
+  },
+  "facing=south,part=4,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "y": 180
+  },
+  "facing=west,part=4,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "y": 270
+  },
+  "facing=north,part=4,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "x": 180
+  },
+  "facing=east,part=4,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "x": 180,
+   "y": 90
+  },
+  "facing=south,part=4,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "x": 180,
+   "y": 180
+  },
+  "facing=west,part=4,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "x": 180,
+   "y": 270
+  },
+  "facing=north,part=4,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "x": 90
+  },
+  "facing=east,part=4,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south,part=4,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west,part=4,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p4",
+   "x": 90,
+   "y": 270
+  },
+  "facing=north,part=5,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p5"
+  },
+  "facing=east,part=5,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "y": 90
+  },
+  "facing=south,part=5,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "y": 180
+  },
+  "facing=west,part=5,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "y": 270
+  },
+  "facing=north,part=5,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "x": 180
+  },
+  "facing=east,part=5,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "x": 180,
+   "y": 90
+  },
+  "facing=south,part=5,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "x": 180,
+   "y": 180
+  },
+  "facing=west,part=5,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "x": 180,
+   "y": 270
+  },
+  "facing=north,part=5,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "x": 90
+  },
+  "facing=east,part=5,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south,part=5,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west,part=5,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p5",
+   "x": 90,
+   "y": 270
+  },
+  "facing=north,part=6,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p6"
+  },
+  "facing=east,part=6,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "y": 90
+  },
+  "facing=south,part=6,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "y": 180
+  },
+  "facing=west,part=6,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "y": 270
+  },
+  "facing=north,part=6,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "x": 180
+  },
+  "facing=east,part=6,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "x": 180,
+   "y": 90
+  },
+  "facing=south,part=6,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "x": 180,
+   "y": 180
+  },
+  "facing=west,part=6,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "x": 180,
+   "y": 270
+  },
+  "facing=north,part=6,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "x": 90
+  },
+  "facing=east,part=6,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south,part=6,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west,part=6,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p6",
+   "x": 90,
+   "y": 270
+  },
+  "facing=north,part=7,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p7"
+  },
+  "facing=east,part=7,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "y": 90
+  },
+  "facing=south,part=7,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "y": 180
+  },
+  "facing=west,part=7,pose=wheels": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "y": 270
+  },
+  "facing=north,part=7,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "x": 180
+  },
+  "facing=east,part=7,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "x": 180,
+   "y": 90
+  },
+  "facing=south,part=7,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "x": 180,
+   "y": 180
+  },
+  "facing=west,part=7,pose=roof": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "x": 180,
+   "y": 270
+  },
+  "facing=north,part=7,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "x": 90
+  },
+  "facing=east,part=7,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "x": 90,
+   "y": 90
+  },
+  "facing=south,part=7,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west,part=7,pose=nose": {
+   "model": "backrooms:block/potholes_wreck_red_p7",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:paper",
+  "minecraft:paper",
+  "minecraft:blue_dye",
+  "backrooms:circuit_board",
+  "backrooms:linking_tool"
+ ],
+ "result": {
+  "id": "backrooms:cell_kit",
+  "count": 1
+ }
+}

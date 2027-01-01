@@ -1,0 +1,382 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "duct": "backrooms:block/mill/duct",
+  "particle": "backrooms:block/mill/duct"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    3,
+    5.9289
+   ],
+   "to": [
+    16,
+    13,
+    10.0711
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0.0,
+      16,
+      3.0
+     ],
+     "texture": "#duct",
+     "rotation": 0
+    },
+    "up": {
+     "uv": [
+      0,
+      0.0,
+      16,
+      3.0
+     ],
+     "texture": "#duct",
+     "rotation": 0
+    },
+    "west": {
+     "uv": [
+      2,
+      2,
+      6,
+      6
+     ],
+     "texture": "#duct"
+    },
+    "east": {
+     "uv": [
+      2,
+      2,
+      6,
+      6
+     ],
+     "texture": "#duct"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    5.9289,
+    3
+   ],
+   "to": [
+    16,
+    10.0711,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      2.0,
+      16,
+      5.0
+     ],
+     "texture": "#duct"
+    },
+    "south": {
+     "uv": [
+      0,
+      2.0,
+      16,
+      5.0
+     ],
+     "texture": "#duct"
+    },
+    "west": {
+     "uv": [
+      2,
+      2,
+      6,
+      6
+     ],
+     "texture": "#duct"
+    },
+    "east": {
+     "uv": [
+      2,
+      2,
+      6,
+      6
+     ],
+     "texture": "#duct"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    3,
+    5.9289
+   ],
+   "to": [
+    16,
+    13,
+    10.0711
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      4.0,
+      16,
+      7.0
+     ],
+     "texture": "#duct",
+     "rotation": 0
+    },
+    "up": {
+     "uv": [
+      0,
+      4.0,
+      16,
+      7.0
+     ],
+     "texture": "#duct",
+     "rotation": 0
+    },
+    "west": {
+     "uv": [
+      2,
+      2,
+      6,
+      6
+     ],
+     "texture": "#duct"
+    },
+    "east": {
+     "uv": [
+      2,
+      2,
+      6,
+      6
+     ],
+     "texture": "#duct"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "x",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    0,
+    5.9289,
+    3
+   ],
+   "to": [
+    16,
+    10.0711,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      6.0,
+      16,
+      9.0
+     ],
+     "texture": "#duct"
+    },
+    "south": {
+     "uv": [
+      0,
+      6.0,
+      16,
+      9.0
+     ],
+     "texture": "#duct"
+    },
+    "west": {
+     "uv": [
+      2,
+      2,
+      6,
+      6
+     ],
+     "texture": "#duct"
+    },
+    "east": {
+     "uv": [
+      2,
+      2,
+      6,
+      6
+     ],
+     "texture": "#duct"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "x",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7,
+    2.5,
+    5.7218
+   ],
+   "to": [
+    9,
+    13.5,
+    10.2782
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0.0,
+      16,
+      3.0
+     ],
+     "texture": "#duct",
+     "rotation": 0
+    },
+    "up": {
+     "uv": [
+      0,
+      0.0,
+      16,
+      3.0
+     ],
+     "texture": "#duct",
+     "rotation": 0
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    5.7218,
+    2.5
+   ],
+   "to": [
+    9,
+    10.2782,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      2.0,
+      16,
+      5.0
+     ],
+     "texture": "#duct"
+    },
+    "south": {
+     "uv": [
+      0,
+      2.0,
+      16,
+      5.0
+     ],
+     "texture": "#duct"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    2.5,
+    5.7218
+   ],
+   "to": [
+    9,
+    13.5,
+    10.2782
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      4.0,
+      16,
+      7.0
+     ],
+     "texture": "#duct",
+     "rotation": 0
+    },
+    "up": {
+     "uv": [
+      0,
+      4.0,
+      16,
+      7.0
+     ],
+     "texture": "#duct",
+     "rotation": 0
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "x",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7,
+    5.7218,
+    2.5
+   ],
+   "to": [
+    9,
+    10.2782,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      6.0,
+      16,
+      9.0
+     ],
+     "texture": "#duct"
+    },
+    "south": {
+     "uv": [
+      0,
+      6.0,
+      16,
+      9.0
+     ],
+     "texture": "#duct"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "x",
+    "angle": 45
+   }
+  }
+ ]
+}

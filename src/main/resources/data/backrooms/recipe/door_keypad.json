@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:door_panel_box",
+  "minecraft:iron_ingot",
+  "minecraft:comparator",
+  "minecraft:redstone_lamp"
+ ],
+ "result": {
+  "id": "backrooms:door_keypad",
+  "count": 1
+ }
+}

@@ -21,6 +21,7 @@
       "destroy_on_use": false
     },
     "minecraft:visual/ambient_light_color": "#141414",
+    "minecraft:visual/block_light_tint": "#f1ebdf",
     "minecraft:visual/fog_color": "#56585a",
     "minecraft:visual/fog_end_distance": 150.0,
     "minecraft:visual/fog_start_distance": 12.0,

@@ -9,11 +9,9 @@
      "name": "backrooms:camp_cloth_vertical_slab"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:survives_explosion"
-    }
-   ]
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   }
   }
  ]
 }

@@ -27,7 +27,7 @@ public class LatticeClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
@@ -136,7 +136,7 @@ public class LatticeClientTest implements FabricClientGameTest {
             double y = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).getY());
             System.out.println("[lattice] y after dropping through the floor: " + y);
             check(y > 900, "the bottom (-64) should drop you back near the top (1024) (y " + y + ")");
-            // the lattice runs from the void to the build limit, and a column built the old way (0 to 192) is extended when visited
+            // the lattice runs from the void to the build limit
             String h = server.computeOnServer(s -> {
                 var L = Lattice.level(s);
                 int low = 0, high = 0, den = 0;
@@ -145,7 +145,6 @@ public class LatticeClientTest implements FabricClientGameTest {
                     if (solid && yy < 0) low++;
                     if (solid && yy >= 300) high++;
                 }
-                Lattice.ensureAround(L, 8, 8, 0);
                 return "low=" + low + " high=" + high + " minY=" + L.getMinY() + " maxY=" + L.getMaxY();
             });
             System.out.println("[lattice] height " + h);

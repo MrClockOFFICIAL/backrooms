@@ -1,6 +1,14 @@
 {
  "model": {
-  "type": "minecraft:model",
-  "model": "backrooms:item/rdd_document"
+  "type": "minecraft:condition",
+  "property": "backrooms:wet_paper",
+  "on_true": {
+   "type": "minecraft:model",
+   "model": "backrooms:item/rdd_document_wet"
+  },
+  "on_false": {
+   "type": "minecraft:model",
+   "model": "backrooms:item/rdd_document"
+  }
  }
 }

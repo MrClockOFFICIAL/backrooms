@@ -40,10 +40,11 @@ public class HomeRoomsClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         BackroomsGenerator.legacyPlanner = false;
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
-        Level0Basement.never = true;
+        Level0Basement.never = BackroomsGenerator.noStairs = true;
+        net.lal.backrooms.level0.L0Style.force = net.lal.backrooms.level0.L0Style.ROOMS;
         stats();
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
@@ -72,8 +73,7 @@ public class HomeRoomsClientTest implements FabricClientGameTest {
                 search:
                 for (int tx = 40 + ti * 12; tx < 120; tx++)
                     for (int tz = 40; tz < 44; tz++) {
-                        Layout L = new Layout();
-                        L0Planner.plan(L, seed, tx, tz, 0, -1, -1);
+                        Layout L = L0PlanClientTest.plain(seed, net.lal.backrooms.level0.L0Style.ROOMS, tx, tz);
                         for (int i = 0; i < L.zones.size(); i++) {
                             int[] z = L.zones.get(i);
                             if (theme.equals(L.zoneVariants.get(i)) && z[2] - z[0] >= 24 && z[3] - z[1] >= 24) { ftx = tx; ftz = tz; break search; }
@@ -124,7 +124,8 @@ public class HomeRoomsClientTest implements FabricClientGameTest {
             }
             net.lal.backrooms.level0.L0Home.force = null;
         }
-        Level0Basement.never = false;
+        Level0Basement.never = BackroomsGenerator.noStairs = false;
+        net.lal.backrooms.level0.L0Style.force = null;
     }
 
     /** Many plans: how common furnished zones are, the rates of the older kinds, and that nothing is shut in. */
@@ -136,8 +137,7 @@ public class HomeRoomsClientTest implements FabricClientGameTest {
         for (long seed = 1; seed <= 6; seed++)
             for (int tx = 0; tx < 6; tx++)
                 for (int k = 0; k < L0Config.FLOORS; k += 2) {
-                    Layout L = new Layout();
-                    L0Planner.plan(L, seed * 7919, tx, (int) seed, k, -1, -1);
+                    Layout L = L0PlanClientTest.make(seed * 7919, net.lal.backrooms.level0.L0Style.ROOMS, tx, (int) seed, k, new int[]{1, 1, 1, 1});
                     plans++;
                     for (int i = 0; i < L.zones.size(); i++) {
                         int[] z = L.zones.get(i);

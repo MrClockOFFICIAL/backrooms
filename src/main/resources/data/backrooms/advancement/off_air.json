@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "backrooms:cassette"
+  },
+  "title": {
+   "translate": "advancements.backrooms.off_air.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.off_air.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "studio"
+   }
+  }
+ }
+}

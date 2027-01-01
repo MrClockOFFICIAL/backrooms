@@ -44,7 +44,7 @@ public class StudioSongClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
         net.lal.backrooms.stilllife.StillLifeConfig.get().enabled = false;
@@ -171,12 +171,19 @@ public class StudioSongClientTest implements FabricClientGameTest {
         server.runOnServer(s -> {
             ServerLevel L = Studio.level(s);
             ServerPlayer p = L.players().getFirst();
-            StillLifeEntity e = all(L).stream().filter(x -> x.seenFrom(p)).min(java.util.Comparator.comparingDouble(x -> x.distanceTo(p))).orElseThrow();
-            double yaw = Math.toDegrees(Math.atan2(-(e.getX() - p.getX()), e.getZ() - p.getZ()));
+            // (they may all have crowded in on one side: turn to where the fewest of them are in view, but somebody is)
+            double yaw = 0;
+            int fewest = 99;
+            for (int d = 0; d < 360; d += 5) {
+                p.teleportTo(L, p.getX(), p.getY(), p.getZ(), Set.of(), d, 0, false);
+                int n1 = (int) all(L).stream().filter(StillLifeEntity::watched).count();
+                if (n1 >= 1 && n1 < fewest) { fewest = n1; yaw = d; }
+            }
+            check(fewest < 12, "nowhere to look without seeing all of them");
             p.teleportTo(L, p.getX(), p.getY(), p.getZ(), Set.of(), (float) yaw, 0, false);
+            // (at once: they are running, and a moment later others would be in view, or none)
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "execute as @p at @s run backrooms studio_song");
         });
-        ctx.waitTicks(4);
-        server.runCommand("execute as @p at @s run backrooms studio_song");
         ctx.waitTicks(40);
         int left = server.computeOnServer(s -> {
             for (StillLifeEntity e : all(Studio.level(s))) check(e.act() == StillLifeEntity.STILL && e.getDeltaMovement().horizontalDistance() < 0.01, "one is still going");

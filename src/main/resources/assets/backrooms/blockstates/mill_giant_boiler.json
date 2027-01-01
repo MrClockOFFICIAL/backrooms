@@ -1,0 +1,1096 @@
+{
+ "variants": {
+  "part=0": {
+   "model": "backrooms:block/mill/giant/boiler_0"
+  },
+  "part=1": {
+   "model": "backrooms:block/mill/giant/boiler_1"
+  },
+  "part=2": {
+   "model": "backrooms:block/mill/giant/boiler_2"
+  },
+  "part=3": {
+   "model": "backrooms:block/mill/giant/boiler_3"
+  },
+  "part=4": {
+   "model": "backrooms:block/mill/giant/boiler_4"
+  },
+  "part=5": {
+   "model": "backrooms:block/mill/giant/boiler_5"
+  },
+  "part=6": {
+   "model": "backrooms:block/mill/giant/boiler_6"
+  },
+  "part=7": {
+   "model": "backrooms:block/mill/giant/boiler_7"
+  },
+  "part=8": {
+   "model": "backrooms:block/mill/giant/boiler_8"
+  },
+  "part=9": {
+   "model": "backrooms:block/mill/giant/boiler_9"
+  },
+  "part=10": {
+   "model": "backrooms:block/mill/giant/boiler_10"
+  },
+  "part=11": {
+   "model": "backrooms:block/mill/giant/boiler_11"
+  },
+  "part=12": {
+   "model": "backrooms:block/mill/giant/boiler_12"
+  },
+  "part=13": {
+   "model": "backrooms:block/mill/giant/boiler_13"
+  },
+  "part=14": {
+   "model": "backrooms:block/mill/giant/boiler_14"
+  },
+  "part=15": {
+   "model": "backrooms:block/mill/giant/boiler_15"
+  },
+  "part=16": {
+   "model": "backrooms:block/mill/giant/boiler_16"
+  },
+  "part=17": {
+   "model": "backrooms:block/mill/giant/boiler_17"
+  },
+  "part=18": {
+   "model": "backrooms:block/mill/giant/boiler_18"
+  },
+  "part=19": {
+   "model": "backrooms:block/mill/giant/boiler_19"
+  },
+  "part=20": {
+   "model": "backrooms:block/mill/giant/boiler_20"
+  },
+  "part=21": {
+   "model": "backrooms:block/mill/giant/boiler_21"
+  },
+  "part=22": {
+   "model": "backrooms:block/mill/giant/boiler_22"
+  },
+  "part=23": {
+   "model": "backrooms:block/mill/giant/boiler_23"
+  },
+  "part=24": {
+   "model": "backrooms:block/mill/giant/boiler_24"
+  },
+  "part=25": {
+   "model": "backrooms:block/mill/giant/boiler_25"
+  },
+  "part=26": {
+   "model": "backrooms:block/mill/giant/boiler_26"
+  },
+  "part=27": {
+   "model": "backrooms:block/mill/giant/boiler_27"
+  },
+  "part=28": {
+   "model": "backrooms:block/mill/giant/boiler_28"
+  },
+  "part=29": {
+   "model": "backrooms:block/mill/giant/boiler_29"
+  },
+  "part=30": {
+   "model": "backrooms:block/mill/giant/boiler_30"
+  },
+  "part=31": {
+   "model": "backrooms:block/mill/giant/boiler_31"
+  },
+  "part=32": {
+   "model": "backrooms:block/mill/giant/boiler_30"
+  },
+  "part=33": {
+   "model": "backrooms:block/mill/giant/boiler_32"
+  },
+  "part=34": {
+   "model": "backrooms:block/mill/giant/boiler_33"
+  },
+  "part=35": {
+   "model": "backrooms:block/mill/giant/boiler_34"
+  },
+  "part=36": {
+   "model": "backrooms:block/mill/giant/boiler_35"
+  },
+  "part=37": {
+   "model": "backrooms:block/mill/giant/boiler_36"
+  },
+  "part=38": {
+   "model": "backrooms:block/mill/giant/boiler_37"
+  },
+  "part=39": {
+   "model": "backrooms:block/mill/giant/boiler_38"
+  },
+  "part=40": {
+   "model": "backrooms:block/mill/giant/boiler_39"
+  },
+  "part=41": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=42": {
+   "model": "backrooms:block/mill/giant/boiler_41"
+  },
+  "part=43": {
+   "model": "backrooms:block/mill/giant/boiler_42"
+  },
+  "part=44": {
+   "model": "backrooms:block/mill/giant/boiler_43"
+  },
+  "part=45": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=46": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=47": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=48": {
+   "model": "backrooms:block/mill/giant/boiler_44"
+  },
+  "part=49": {
+   "model": "backrooms:block/mill/giant/boiler_45"
+  },
+  "part=50": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=51": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=52": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=53": {
+   "model": "backrooms:block/mill/giant/boiler_46"
+  },
+  "part=54": {
+   "model": "backrooms:block/mill/giant/boiler_47"
+  },
+  "part=55": {
+   "model": "backrooms:block/mill/giant/boiler_48"
+  },
+  "part=56": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=57": {
+   "model": "backrooms:block/mill/giant/boiler_49"
+  },
+  "part=58": {
+   "model": "backrooms:block/mill/giant/boiler_50"
+  },
+  "part=59": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=60": {
+   "model": "backrooms:block/mill/giant/boiler_51"
+  },
+  "part=61": {
+   "model": "backrooms:block/mill/giant/boiler_52"
+  },
+  "part=62": {
+   "model": "backrooms:block/mill/giant/boiler_53"
+  },
+  "part=63": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=64": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=65": {
+   "model": "backrooms:block/mill/giant/boiler_54"
+  },
+  "part=66": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=67": {
+   "model": "backrooms:block/mill/giant/boiler_55"
+  },
+  "part=68": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=69": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=70": {
+   "model": "backrooms:block/mill/giant/boiler_56"
+  },
+  "part=71": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=72": {
+   "model": "backrooms:block/mill/giant/boiler_57"
+  },
+  "part=73": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=74": {
+   "model": "backrooms:block/mill/giant/boiler_54"
+  },
+  "part=75": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=76": {
+   "model": "backrooms:block/mill/giant/boiler_55"
+  },
+  "part=77": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=78": {
+   "model": "backrooms:block/mill/giant/boiler_58"
+  },
+  "part=79": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=80": {
+   "model": "backrooms:block/mill/giant/boiler_59"
+  },
+  "part=81": {
+   "model": "backrooms:block/mill/giant/boiler_60"
+  },
+  "part=82": {
+   "model": "backrooms:block/mill/giant/boiler_61"
+  },
+  "part=83": {
+   "model": "backrooms:block/mill/giant/boiler_62"
+  },
+  "part=84": {
+   "model": "backrooms:block/mill/giant/boiler_63"
+  },
+  "part=85": {
+   "model": "backrooms:block/mill/giant/boiler_64"
+  },
+  "part=86": {
+   "model": "backrooms:block/mill/giant/boiler_65"
+  },
+  "part=87": {
+   "model": "backrooms:block/mill/giant/boiler_66"
+  },
+  "part=88": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=89": {
+   "model": "backrooms:block/mill/giant/boiler_67"
+  },
+  "part=90": {
+   "model": "backrooms:block/mill/giant/boiler_68"
+  },
+  "part=91": {
+   "model": "backrooms:block/mill/giant/boiler_43"
+  },
+  "part=92": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=93": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=94": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=95": {
+   "model": "backrooms:block/mill/giant/boiler_44"
+  },
+  "part=96": {
+   "model": "backrooms:block/mill/giant/boiler_45"
+  },
+  "part=97": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=98": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=99": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=100": {
+   "model": "backrooms:block/mill/giant/boiler_46"
+  },
+  "part=101": {
+   "model": "backrooms:block/mill/giant/boiler_47"
+  },
+  "part=102": {
+   "model": "backrooms:block/mill/giant/boiler_69"
+  },
+  "part=103": {
+   "model": "backrooms:block/mill/giant/boiler_70"
+  },
+  "part=104": {
+   "model": "backrooms:block/mill/giant/boiler_71"
+  },
+  "part=105": {
+   "model": "backrooms:block/mill/giant/boiler_50"
+  },
+  "part=106": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=107": {
+   "model": "backrooms:block/mill/giant/boiler_72"
+  },
+  "part=108": {
+   "model": "backrooms:block/mill/giant/boiler_73"
+  },
+  "part=109": {
+   "model": "backrooms:block/mill/giant/boiler_74"
+  },
+  "part=110": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=111": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=112": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=113": {
+   "model": "backrooms:block/mill/giant/boiler_75"
+  },
+  "part=114": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=115": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=116": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=117": {
+   "model": "backrooms:block/mill/giant/boiler_76"
+  },
+  "part=118": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=119": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=120": {
+   "model": "backrooms:block/mill/giant/boiler_75"
+  },
+  "part=121": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=122": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=123": {
+   "model": "backrooms:block/mill/giant/boiler_77"
+  },
+  "part=124": {
+   "model": "backrooms:block/mill/giant/boiler_78"
+  },
+  "part=125": {
+   "model": "backrooms:block/mill/giant/boiler_79"
+  },
+  "part=126": {
+   "model": "backrooms:block/mill/giant/boiler_80"
+  },
+  "part=127": {
+   "model": "backrooms:block/mill/giant/boiler_81"
+  },
+  "part=128": {
+   "model": "backrooms:block/mill/giant/boiler_82"
+  },
+  "part=129": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=130": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=131": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=132": {
+   "model": "backrooms:block/mill/giant/boiler_83"
+  },
+  "part=133": {
+   "model": "backrooms:block/mill/giant/boiler_84"
+  },
+  "part=134": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=135": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=136": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=137": {
+   "model": "backrooms:block/mill/giant/boiler_85"
+  },
+  "part=138": {
+   "model": "backrooms:block/mill/giant/boiler_86"
+  },
+  "part=139": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=140": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=141": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=142": {
+   "model": "backrooms:block/mill/giant/boiler_87"
+  },
+  "part=143": {
+   "model": "backrooms:block/mill/giant/boiler_88"
+  },
+  "part=144": {
+   "model": "backrooms:block/mill/giant/boiler_89"
+  },
+  "part=145": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=146": {
+   "model": "backrooms:block/mill/giant/boiler_90"
+  },
+  "part=147": {
+   "model": "backrooms:block/mill/giant/boiler_91"
+  },
+  "part=148": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=149": {
+   "model": "backrooms:block/mill/giant/boiler_92"
+  },
+  "part=150": {
+   "model": "backrooms:block/mill/giant/boiler_93"
+  },
+  "part=151": {
+   "model": "backrooms:block/mill/giant/boiler_94"
+  },
+  "part=152": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=153": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=154": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=155": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=156": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=157": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=158": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=159": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=160": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=161": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=162": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=163": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=164": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=165": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=166": {
+   "model": "backrooms:block/mill/giant/boiler_95"
+  },
+  "part=167": {
+   "model": "backrooms:block/mill/giant/boiler_96"
+  },
+  "part=168": {
+   "model": "backrooms:block/mill/giant/boiler_97"
+  },
+  "part=169": {
+   "model": "backrooms:block/mill/giant/boiler_98"
+  },
+  "part=170": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=171": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=172": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=173": {
+   "model": "backrooms:block/mill/giant/boiler_99"
+  },
+  "part=174": {
+   "model": "backrooms:block/mill/giant/boiler_100"
+  },
+  "part=175": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=176": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=177": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=178": {
+   "model": "backrooms:block/mill/giant/boiler_101"
+  },
+  "part=179": {
+   "model": "backrooms:block/mill/giant/boiler_102"
+  },
+  "part=180": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=181": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=182": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=183": {
+   "model": "backrooms:block/mill/giant/boiler_103"
+  },
+  "part=184": {
+   "model": "backrooms:block/mill/giant/boiler_104"
+  },
+  "part=185": {
+   "model": "backrooms:block/mill/giant/boiler_105"
+  },
+  "part=186": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=187": {
+   "model": "backrooms:block/mill/giant/boiler_106"
+  },
+  "part=188": {
+   "model": "backrooms:block/mill/giant/boiler_107"
+  },
+  "part=189": {
+   "model": "backrooms:block/mill/giant/boiler_108"
+  },
+  "part=190": {
+   "model": "backrooms:block/mill/giant/boiler_109"
+  },
+  "part=191": {
+   "model": "backrooms:block/mill/giant/boiler_110"
+  },
+  "part=192": {
+   "model": "backrooms:block/mill/giant/boiler_111"
+  },
+  "part=193": {
+   "model": "backrooms:block/mill/giant/boiler_112"
+  },
+  "part=194": {
+   "model": "backrooms:block/mill/giant/boiler_113"
+  },
+  "part=195": {
+   "model": "backrooms:block/mill/giant/boiler_114"
+  },
+  "part=196": {
+   "model": "backrooms:block/mill/giant/boiler_115"
+  },
+  "part=197": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=198": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=199": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=200": {
+   "model": "backrooms:block/mill/giant/boiler_116"
+  },
+  "part=201": {
+   "model": "backrooms:block/mill/giant/boiler_117"
+  },
+  "part=202": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=203": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=204": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=205": {
+   "model": "backrooms:block/mill/giant/boiler_44"
+  },
+  "part=206": {
+   "model": "backrooms:block/mill/giant/boiler_45"
+  },
+  "part=207": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=208": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=209": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=210": {
+   "model": "backrooms:block/mill/giant/boiler_46"
+  },
+  "part=211": {
+   "model": "backrooms:block/mill/giant/boiler_47"
+  },
+  "part=212": {
+   "model": "backrooms:block/mill/giant/boiler_118"
+  },
+  "part=213": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=214": {
+   "model": "backrooms:block/mill/giant/boiler_119"
+  },
+  "part=215": {
+   "model": "backrooms:block/mill/giant/boiler_50"
+  },
+  "part=216": {
+   "model": "backrooms:block/mill/giant/boiler_120"
+  },
+  "part=217": {
+   "model": "backrooms:block/mill/giant/boiler_121"
+  },
+  "part=218": {
+   "model": "backrooms:block/mill/giant/boiler_122"
+  },
+  "part=219": {
+   "model": "backrooms:block/mill/giant/boiler_123"
+  },
+  "part=220": {
+   "model": "backrooms:block/mill/giant/boiler_124"
+  },
+  "part=221": {
+   "model": "backrooms:block/mill/giant/boiler_125"
+  },
+  "part=222": {
+   "model": "backrooms:block/mill/giant/boiler_126"
+  },
+  "part=223": {
+   "model": "backrooms:block/mill/giant/boiler_127"
+  },
+  "part=224": {
+   "model": "backrooms:block/mill/giant/boiler_128"
+  },
+  "part=225": {
+   "model": "backrooms:block/mill/giant/boiler_129"
+  },
+  "part=226": {
+   "model": "backrooms:block/mill/giant/boiler_130"
+  },
+  "part=227": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=228": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=229": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=230": {
+   "model": "backrooms:block/mill/giant/boiler_131"
+  },
+  "part=231": {
+   "model": "backrooms:block/mill/giant/boiler_132"
+  },
+  "part=232": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=233": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=234": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=235": {
+   "model": "backrooms:block/mill/giant/boiler_133"
+  },
+  "part=236": {
+   "model": "backrooms:block/mill/giant/boiler_134"
+  },
+  "part=237": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=238": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=239": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=240": {
+   "model": "backrooms:block/mill/giant/boiler_135"
+  },
+  "part=241": {
+   "model": "backrooms:block/mill/giant/boiler_136"
+  },
+  "part=242": {
+   "model": "backrooms:block/mill/giant/boiler_137"
+  },
+  "part=243": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=244": {
+   "model": "backrooms:block/mill/giant/boiler_138"
+  },
+  "part=245": {
+   "model": "backrooms:block/mill/giant/boiler_139"
+  },
+  "part=246": {
+   "model": "backrooms:block/mill/giant/boiler_140"
+  },
+  "part=247": {
+   "model": "backrooms:block/mill/giant/boiler_141"
+  },
+  "part=248": {
+   "model": "backrooms:block/mill/giant/boiler_142"
+  },
+  "part=249": {
+   "model": "backrooms:block/mill/giant/boiler_143"
+  },
+  "part=250": {
+   "model": "backrooms:block/mill/giant/boiler_144"
+  },
+  "part=251": {
+   "model": "backrooms:block/mill/giant/boiler_145"
+  },
+  "part=252": {
+   "model": "backrooms:block/mill/giant/boiler_146"
+  },
+  "part=253": {
+   "model": "backrooms:block/mill/giant/boiler_147"
+  },
+  "part=254": {
+   "model": "backrooms:block/mill/giant/boiler_148"
+  },
+  "part=255": {
+   "model": "backrooms:block/mill/giant/boiler_149"
+  },
+  "part=256": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=257": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=258": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=259": {
+   "model": "backrooms:block/mill/giant/boiler_150"
+  },
+  "part=260": {
+   "model": "backrooms:block/mill/giant/boiler_151"
+  },
+  "part=261": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=262": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=263": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=264": {
+   "model": "backrooms:block/mill/giant/boiler_152"
+  },
+  "part=265": {
+   "model": "backrooms:block/mill/giant/boiler_153"
+  },
+  "part=266": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=267": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=268": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=269": {
+   "model": "backrooms:block/mill/giant/boiler_154"
+  },
+  "part=270": {
+   "model": "backrooms:block/mill/giant/boiler_155"
+  },
+  "part=271": {
+   "model": "backrooms:block/mill/giant/boiler_156"
+  },
+  "part=272": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=273": {
+   "model": "backrooms:block/mill/giant/boiler_157"
+  },
+  "part=274": {
+   "model": "backrooms:block/mill/giant/boiler_158"
+  },
+  "part=275": {
+   "model": "backrooms:block/mill/giant/boiler_159"
+  },
+  "part=276": {
+   "model": "backrooms:block/mill/giant/boiler_160"
+  },
+  "part=277": {
+   "model": "backrooms:block/mill/giant/boiler_161"
+  },
+  "part=278": {
+   "model": "backrooms:block/mill/giant/boiler_162"
+  },
+  "part=279": {
+   "model": "backrooms:block/mill/giant/boiler_163"
+  },
+  "part=280": {
+   "model": "backrooms:block/mill/giant/boiler_164"
+  },
+  "part=281": {
+   "model": "backrooms:block/mill/giant/boiler_165"
+  },
+  "part=282": {
+   "model": "backrooms:block/mill/giant/boiler_166"
+  },
+  "part=283": {
+   "model": "backrooms:block/mill/giant/boiler_167"
+  },
+  "part=284": {
+   "model": "backrooms:block/mill/giant/boiler_168"
+  },
+  "part=285": {
+   "model": "backrooms:block/mill/giant/boiler_169"
+  },
+  "part=286": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=287": {
+   "model": "backrooms:block/mill/giant/boiler_170"
+  },
+  "part=288": {
+   "model": "backrooms:block/mill/giant/boiler_171"
+  },
+  "part=289": {
+   "model": "backrooms:block/mill/giant/boiler_172"
+  },
+  "part=290": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=291": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=292": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=293": {
+   "model": "backrooms:block/mill/giant/boiler_173"
+  },
+  "part=294": {
+   "model": "backrooms:block/mill/giant/boiler_45"
+  },
+  "part=295": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=296": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=297": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=298": {
+   "model": "backrooms:block/mill/giant/boiler_46"
+  },
+  "part=299": {
+   "model": "backrooms:block/mill/giant/boiler_47"
+  },
+  "part=300": {
+   "model": "backrooms:block/mill/giant/boiler_118"
+  },
+  "part=301": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=302": {
+   "model": "backrooms:block/mill/giant/boiler_119"
+  },
+  "part=303": {
+   "model": "backrooms:block/mill/giant/boiler_50"
+  },
+  "part=304": {
+   "model": "backrooms:block/mill/giant/boiler_174"
+  },
+  "part=305": {
+   "model": "backrooms:block/mill/giant/boiler_175"
+  },
+  "part=306": {
+   "model": "backrooms:block/mill/giant/boiler_176"
+  },
+  "part=307": {
+   "model": "backrooms:block/mill/giant/boiler_177"
+  },
+  "part=308": {
+   "model": "backrooms:block/mill/giant/boiler_178"
+  },
+  "part=309": {
+   "model": "backrooms:block/mill/giant/boiler_179"
+  },
+  "part=310": {
+   "model": "backrooms:block/mill/giant/boiler_180"
+  },
+  "part=311": {
+   "model": "backrooms:block/mill/giant/boiler_181"
+  },
+  "part=312": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=313": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=314": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=315": {
+   "model": "backrooms:block/mill/giant/boiler_182"
+  },
+  "part=316": {
+   "model": "backrooms:block/mill/giant/boiler_183"
+  },
+  "part=317": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=318": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=319": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=320": {
+   "model": "backrooms:block/mill/giant/boiler_184"
+  },
+  "part=321": {
+   "model": "backrooms:block/mill/giant/boiler_185"
+  },
+  "part=322": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=323": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=324": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=325": {
+   "model": "backrooms:block/mill/giant/boiler_186"
+  },
+  "part=326": {
+   "model": "backrooms:block/mill/giant/boiler_187"
+  },
+  "part=327": {
+   "model": "backrooms:block/mill/giant/boiler_188"
+  },
+  "part=328": {
+   "model": "backrooms:block/mill/giant/boiler_40"
+  },
+  "part=329": {
+   "model": "backrooms:block/mill/giant/boiler_189"
+  },
+  "part=330": {
+   "model": "backrooms:block/mill/giant/boiler_190"
+  },
+  "part=331": {
+   "model": "backrooms:block/mill/giant/boiler_191"
+  },
+  "part=332": {
+   "model": "backrooms:block/mill/giant/boiler_192"
+  },
+  "part=333": {
+   "model": "backrooms:block/mill/giant/boiler_193"
+  },
+  "part=334": {
+   "model": "backrooms:block/mill/giant/boiler_194"
+  },
+  "part=335": {
+   "model": "backrooms:block/mill/giant/boiler_195"
+  },
+  "part=336": {
+   "model": "backrooms:block/mill/giant/boiler_196"
+  },
+  "part=337": {
+   "model": "backrooms:block/mill/giant/boiler_197"
+  },
+  "part=338": {
+   "model": "backrooms:block/mill/giant/boiler_198"
+  },
+  "part=339": {
+   "model": "backrooms:block/mill/giant/boiler_199"
+  },
+  "part=340": {
+   "model": "backrooms:block/mill/giant/boiler_200"
+  },
+  "part=341": {
+   "model": "backrooms:block/mill/giant/boiler_201"
+  },
+  "part=342": {
+   "model": "backrooms:block/mill/giant/boiler_202"
+  },
+  "part=343": {
+   "model": "backrooms:block/mill/giant/boiler_203"
+  },
+  "part=344": {
+   "model": "backrooms:block/mill/giant/boiler_204"
+  },
+  "part=345": {
+   "model": "backrooms:block/mill/giant/boiler_205"
+  },
+  "part=346": {
+   "model": "backrooms:block/mill/giant/boiler_206"
+  },
+  "part=347": {
+   "model": "backrooms:block/mill/giant/boiler_207"
+  },
+  "part=348": {
+   "model": "backrooms:block/mill/giant/boiler_208"
+  },
+  "part=349": {
+   "model": "backrooms:block/mill/giant/boiler_209"
+  },
+  "part=350": {
+   "model": "backrooms:block/mill/giant/boiler_210"
+  },
+  "part=351": {
+   "model": "backrooms:block/mill/giant/boiler_211"
+  },
+  "part=352": {
+   "model": "backrooms:block/mill/giant/boiler_212"
+  },
+  "part=353": {
+   "model": "backrooms:block/mill/giant/boiler_213"
+  },
+  "part=354": {
+   "model": "backrooms:block/mill/giant/boiler_214"
+  },
+  "part=355": {
+   "model": "backrooms:block/mill/giant/boiler_215"
+  },
+  "part=356": {
+   "model": "backrooms:block/mill/giant/boiler_216"
+  },
+  "part=357": {
+   "model": "backrooms:block/mill/giant/boiler_217"
+  },
+  "part=358": {
+   "model": "backrooms:block/mill/giant/boiler_218"
+  },
+  "part=359": {
+   "model": "backrooms:block/mill/giant/boiler_219"
+  },
+  "part=360": {
+   "model": "backrooms:block/mill/giant/boiler_220"
+  },
+  "part=361": {
+   "model": "backrooms:block/mill/giant/boiler_221"
+  },
+  "part=362": {
+   "model": "backrooms:block/mill/giant/boiler_222"
+  },
+  "part=363": {
+   "model": "backrooms:block/mill/giant/boiler_223"
+  }
+ }
+}

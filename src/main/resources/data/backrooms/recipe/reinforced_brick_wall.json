@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:reinforced_bricks",
+ "result": {
+  "id": "backrooms:reinforced_brick_wall",
+  "count": 1
+ }
+}

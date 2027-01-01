@@ -1,6 +1,88 @@
 {
- "parent": "minecraft:block/cube_all",
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
  "textures": {
-  "all": "backrooms:block/dream_curtain"
- }
+  "particle": "backrooms:block/dream_curtain",
+  "a": "backrooms:block/dream_curtain",
+  "m": "backrooms:block/dream_dark_boards"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    14.6
+   ],
+   "to": [
+    15,
+    16,
+    15.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      15,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#a",
+     "uv": [
+      0.40000000000000036,
+      0,
+      1.4000000000000004,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      14.6,
+      0,
+      15.6,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#a",
+     "uv": [
+      0,
+      14.6,
+      15,
+      15.6
+     ]
+    },
+    "down": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0.40000000000000036,
+      15,
+      1.4000000000000004
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     0,
+     8,
+     15
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  }
+ ]
 }

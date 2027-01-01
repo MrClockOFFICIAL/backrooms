@@ -1,0 +1,156 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "dark": "backrooms:block/mill/obj/dark",
+  "red": "backrooms:block/mill/obj/red",
+  "particle": "backrooms:block/mill/obj/dark"
+ },
+ "elements": [
+  {
+   "from": [
+    7.7,
+    25,
+    8.9
+   ],
+   "to": [
+    8.3,
+    29.2,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.59,
+      2.8,
+      4.19,
+      7.0
+     ],
+     "texture": "#red"
+    },
+    "south": {
+     "uv": [
+      3.59,
+      2.8,
+      4.19,
+      7.0
+     ],
+     "texture": "#red"
+    },
+    "east": {
+     "uv": [
+      5.63,
+      2.8,
+      5.93,
+      7.0
+     ],
+     "texture": "#red"
+    },
+    "west": {
+     "uv": [
+      5.63,
+      2.8,
+      5.93,
+      7.0
+     ],
+     "texture": "#red"
+    },
+    "up": {
+     "uv": [
+      5.1,
+      8.9,
+      5.7,
+      9.2
+     ],
+     "texture": "#red"
+    },
+    "down": {
+     "uv": [
+      5.1,
+      8.9,
+      5.7,
+      9.2
+     ],
+     "texture": "#red"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     25.4,
+     9
+    ],
+    "axis": "z",
+    "angle": -45
+   }
+  },
+  {
+   "from": [
+    7.3,
+    24.7,
+    8.8
+   ],
+   "to": [
+    8.7,
+    26.1,
+    9.25
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.64,
+      5.9,
+      4.04,
+      7.3
+     ],
+     "texture": "#dark"
+    },
+    "south": {
+     "uv": [
+      2.64,
+      5.9,
+      4.04,
+      7.3
+     ],
+     "texture": "#dark"
+    },
+    "east": {
+     "uv": [
+      5.19,
+      5.9,
+      5.64,
+      7.3
+     ],
+     "texture": "#dark"
+    },
+    "west": {
+     "uv": [
+      5.19,
+      5.9,
+      5.64,
+      7.3
+     ],
+     "texture": "#dark"
+    },
+    "up": {
+     "uv": [
+      4.33,
+      8.8,
+      5.73,
+      9.25
+     ],
+     "texture": "#dark"
+    },
+    "down": {
+     "uv": [
+      4.33,
+      8.8,
+      5.73,
+      9.25
+     ],
+     "texture": "#dark"
+    }
+   }
+  }
+ ]
+}

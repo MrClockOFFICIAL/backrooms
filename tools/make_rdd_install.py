@@ -29,7 +29,7 @@ def facing_variants(m, extra=""):
 
 def drops_self(name):
     w(D + f"backrooms/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [
-        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"backrooms:{name}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"backrooms:{name}"}], "condition": {"type": "minecraft:survives_explosion"}}]})
     if f"backrooms:{name}" not in pickaxe["values"]:
         pickaxe["values"].append(f"backrooms:{name}")
 

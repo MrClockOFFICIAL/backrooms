@@ -327,6 +327,7 @@ public class LodgerModel extends EntityModel<LodgerRenderState> {
             float off = (CONTACT - low) * wContact;                                  // find where the tips land and shift the wrist so that they touch (never gap, never go through)
             placeLimb(i, side, sx, isHand, upper, root, new Vector3f(rx, ry + off - lift, rz + dz), pole, parentRotOf(isHand, chestRot, bodyRot), mode, tapCurl, fidget, t);
         }
+        net.lal.backrooms.scare.client.Scares.bend(s, root());
     }
 
     /** Where the lowest fingertip or toe-tip should end up: the ground plane (24) with a pixel of grip. */

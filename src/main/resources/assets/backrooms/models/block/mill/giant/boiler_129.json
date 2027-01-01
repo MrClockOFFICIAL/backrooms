@@ -1,0 +1,192 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "rust": "backrooms:block/mill/obj/rust",
+  "particle": "backrooms:block/mill/obj/rust"
+ },
+ "elements": [
+  {
+   "from": [
+    1.8,
+    0.0,
+    9.089
+   ],
+   "to": [
+    6.2,
+    16.0,
+    10.911
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      6.6,
+      0,
+      8.42,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "east": {
+     "uv": [
+      6.6,
+      0,
+      8.42,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      7.4,
+      4.822539674441618
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    3.089,
+    -0.012,
+    7.8
+   ],
+   "to": [
+    4.911,
+    16.0,
+    12.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.6,
+      0,
+      10.42,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "south": {
+     "uv": [
+      8.6,
+      0,
+      10.42,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      4.822539674441618,
+      7.4
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    1.8,
+    -0.024,
+    9.089
+   ],
+   "to": [
+    6.2,
+    16.0,
+    10.911
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      10.6,
+      0,
+      12.42,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "east": {
+     "uv": [
+      10.6,
+      0,
+      12.42,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      7.4,
+      4.822539674441618
+     ],
+     "texture": "#rust"
+    }
+   },
+   "rotation": {
+    "origin": [
+     4,
+     8,
+     10
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    3.089,
+    -0.036,
+    7.8
+   ],
+   "to": [
+    4.911,
+    16.0,
+    12.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12.6,
+      0,
+      14.42,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "south": {
+     "uv": [
+      12.6,
+      0,
+      14.42,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      4.822539674441618,
+      7.4
+     ],
+     "texture": "#rust"
+    }
+   },
+   "rotation": {
+    "origin": [
+     4,
+     8,
+     10
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  }
+ ]
+}

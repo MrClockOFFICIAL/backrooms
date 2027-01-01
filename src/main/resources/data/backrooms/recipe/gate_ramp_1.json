@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "  P",
+  " PI",
+  "PII"
+ ],
+ "key": {
+  "P": "#minecraft:planks",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "backrooms:gate_ramp_1",
+  "count": 4
+ }
+}

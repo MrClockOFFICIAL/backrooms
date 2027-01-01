@@ -12,7 +12,6 @@ import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.client.StormClient;
 import net.lal.backrooms.potholes.DustStorm;
 import net.lal.backrooms.potholes.PotholesData;
-import net.lal.backrooms.potholes.PotholesGenerator;
 import net.lal.backrooms.potholes.PotholesGeneratorBlock;
 import net.lal.backrooms.sanity.Sanity;
 import net.minecraft.core.BlockPos;
@@ -31,7 +30,7 @@ public class StormClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         DustStorm.disabled = true;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
@@ -112,7 +111,7 @@ public class StormClientTest implements FabricClientGameTest {
                 for (int r = 2; r < 120; r++)
                     for (int dx = -r; dx <= r; dx++)
                         for (int dz = -r; dz <= r; dz += (Math.abs(dx) == r ? 1 : 2 * r)) {
-                            BlockPos q = new BlockPos(spawn.getX() + dx, PotholesGenerator.FLOOR_Y + 1 - DustStorm.DEEP - 1, spawn.getZ() + dz);
+                            BlockPos q = new BlockPos(spawn.getX() + dx, net.lal.backrooms.potholes.Potholes.FLOOR - DustStorm.DEEP - 1, spawn.getZ() + dz);
                             if (L.getBlockState(q).isAir() && L.getBlockState(q.above()).isAir() && !L.getBlockState(q.below()).isAir()
                                     && L.getBlockState(q.below()).getCollisionShape(L, q.below()).isEmpty() == false) return q;
                         }
@@ -136,9 +135,10 @@ public class StormClientTest implements FabricClientGameTest {
             // 5. inside a hollow obelisk: safe (they have ladders, and nothing else does)
             BlockPos ladder = server.computeOnServer(s -> {
                 ServerLevel L = PH(s);
-                for (int r = 0; r < 300; r += 2)
-                    for (BlockPos q : BlockPos.betweenClosed(spawn.offset(-r, 0, -r), spawn.offset(r, 4, r))) {
-                        if (Math.max(Math.abs(q.getX() - spawn.getX()), Math.abs(q.getZ() - spawn.getZ())) < r - 1) continue;
+                BlockPos door = net.lal.backrooms.potholes.Potholes.nearest(L, "hollow_obelisk", spawn);
+                for (int r = 0; r < 14; r += 2)
+                    for (BlockPos q : BlockPos.betweenClosed(door.offset(-r, 0, -r), door.offset(r, 4, r))) {
+                        if (Math.max(Math.abs(q.getX() - door.getX()), Math.abs(q.getZ() - door.getZ())) < r - 1) continue;
                         if (L.getBlockState(q).is(BackroomsMod.POTHOLES_LADDER)) return q.immutable();
                     }
                 return null;

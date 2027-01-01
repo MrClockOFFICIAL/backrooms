@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:smile",
+ "display": {
+  "icon": {
+   "id": "minecraft:firework_rocket"
+  },
+  "title": {
+   "translate": "advancements.backrooms.partys_over.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.partys_over.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:event_survived",
+   "conditions": {
+    "what": "party"
+   }
+  }
+ }
+}

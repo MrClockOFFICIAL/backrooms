@@ -123,7 +123,7 @@ public final class HomeBlocks {
     public static final Block BENTWOOD_CHAIR = register("home_bentwood_chair", p -> new DecorBlock(p, 3, 0, 3, 13, 16, 13), wood());
     public static final Block OCTAGONAL_TABLE = register("home_octagonal_table", p -> new DecorBlock(p, 0, 0, 0, 16, 14, 16), wood());
     public static final Block CABINET_DESK = register("home_cabinet_desk", p -> new DecorBlock(p, 0, 0, 1, 16, 16, 16), wood());
-    public static final Block WARDROBE = register("home_wardrobe", p -> new DecorBlock(p, 0, 0, 2, 16, 16, 16), wood());
+    public static final Block WARDROBE = register("home_wardrobe", p -> new DecorBlock(p, 0, 0, 2, 16, 28, 16), wood());
     /** The new areas' pieces (20 Dec, tools/make_level0_home.py): mannequins in three poses, a chandelier, a rack of monitors, a folding chair, a yellow floor decal. */
     private static BlockBehaviour.Properties plaster() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.STONE).strength(0.8F).noOcclusion();

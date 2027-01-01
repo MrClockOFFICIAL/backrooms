@@ -1,0 +1,204 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_cast": "backrooms:block/mill/obj/g_cast",
+  "iron": "backrooms:block/mill/obj/iron",
+  "rust": "backrooms:block/mill/obj/rust",
+  "tread_plate": "backrooms:block/mill/obj/tread_plate",
+  "particle": "backrooms:block/mill/obj/g_cast"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    2,
+    1
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "west": {
+     "uv": [
+      0,
+      14,
+      1,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "texture": "#rust"
+    },
+    "down": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    0
+   ],
+   "to": [
+    16,
+    14,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      2,
+      16,
+      4
+     ],
+     "texture": "#g_cast"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_cast"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_cast"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    14,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      2
+     ],
+     "texture": "#tread_plate"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#tread_plate"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#tread_plate"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    9,
+    10
+   ],
+   "to": [
+    1.4,
+    13,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14.6,
+      3,
+      16,
+      7
+     ],
+     "texture": "#iron"
+    },
+    "west": {
+     "uv": [
+      10,
+      3,
+      16,
+      7
+     ],
+     "texture": "#iron"
+    },
+    "east": {
+     "uv": [
+      0,
+      3,
+      6,
+      7
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      0,
+      10,
+      1.4,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      6
+     ],
+     "texture": "#iron"
+    }
+   }
+  }
+ ]
+}

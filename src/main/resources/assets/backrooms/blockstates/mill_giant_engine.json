@@ -1,0 +1,1132 @@
+{
+ "variants": {
+  "part=0": {
+   "model": "backrooms:block/mill/giant/engine_0"
+  },
+  "part=1": {
+   "model": "backrooms:block/mill/giant/engine_1"
+  },
+  "part=2": {
+   "model": "backrooms:block/mill/giant/engine_2"
+  },
+  "part=3": {
+   "model": "backrooms:block/mill/giant/engine_3"
+  },
+  "part=4": {
+   "model": "backrooms:block/mill/giant/engine_4"
+  },
+  "part=5": {
+   "model": "backrooms:block/mill/giant/engine_5"
+  },
+  "part=6": {
+   "model": "backrooms:block/mill/giant/engine_2"
+  },
+  "part=7": {
+   "model": "backrooms:block/mill/giant/engine_6"
+  },
+  "part=8": {
+   "model": "backrooms:block/mill/giant/engine_7"
+  },
+  "part=9": {
+   "model": "backrooms:block/mill/giant/engine_8"
+  },
+  "part=10": {
+   "model": "backrooms:block/mill/giant/engine_2"
+  },
+  "part=11": {
+   "model": "backrooms:block/mill/giant/engine_9"
+  },
+  "part=12": {
+   "model": "backrooms:block/mill/giant/engine_10"
+  },
+  "part=13": {
+   "model": "backrooms:block/mill/giant/engine_11"
+  },
+  "part=14": {
+   "model": "backrooms:block/mill/giant/engine_12"
+  },
+  "part=15": {
+   "model": "backrooms:block/mill/giant/engine_13"
+  },
+  "part=16": {
+   "model": "backrooms:block/mill/giant/engine_14"
+  },
+  "part=17": {
+   "model": "backrooms:block/mill/giant/engine_15"
+  },
+  "part=18": {
+   "model": "backrooms:block/mill/giant/engine_16"
+  },
+  "part=19": {
+   "model": "backrooms:block/mill/giant/engine_17"
+  },
+  "part=20": {
+   "model": "backrooms:block/mill/giant/engine_18"
+  },
+  "part=21": {
+   "model": "backrooms:block/mill/giant/engine_19"
+  },
+  "part=22": {
+   "model": "backrooms:block/mill/giant/engine_20"
+  },
+  "part=23": {
+   "model": "backrooms:block/mill/giant/engine_21"
+  },
+  "part=24": {
+   "model": "backrooms:block/mill/giant/engine_21"
+  },
+  "part=25": {
+   "model": "backrooms:block/mill/giant/engine_22"
+  },
+  "part=26": {
+   "model": "backrooms:block/mill/giant/engine_23"
+  },
+  "part=27": {
+   "model": "backrooms:block/mill/giant/engine_24"
+  },
+  "part=28": {
+   "model": "backrooms:block/mill/giant/engine_25"
+  },
+  "part=29": {
+   "model": "backrooms:block/mill/giant/engine_26"
+  },
+  "part=30": {
+   "model": "backrooms:block/mill/giant/engine_27"
+  },
+  "part=31": {
+   "model": "backrooms:block/mill/giant/engine_28"
+  },
+  "part=32": {
+   "model": "backrooms:block/mill/giant/engine_29"
+  },
+  "part=33": {
+   "model": "backrooms:block/mill/giant/engine_30"
+  },
+  "part=34": {
+   "model": "backrooms:block/mill/giant/engine_31"
+  },
+  "part=35": {
+   "model": "backrooms:block/mill/giant/engine_32"
+  },
+  "part=36": {
+   "model": "backrooms:block/mill/giant/engine_33"
+  },
+  "part=37": {
+   "model": "backrooms:block/mill/giant/engine_34"
+  },
+  "part=38": {
+   "model": "backrooms:block/mill/giant/engine_35"
+  },
+  "part=39": {
+   "model": "backrooms:block/mill/giant/engine_36"
+  },
+  "part=40": {
+   "model": "backrooms:block/mill/giant/engine_36"
+  },
+  "part=41": {
+   "model": "backrooms:block/mill/giant/engine_37"
+  },
+  "part=42": {
+   "model": "backrooms:block/mill/giant/engine_38"
+  },
+  "part=43": {
+   "model": "backrooms:block/mill/giant/engine_39"
+  },
+  "part=44": {
+   "model": "backrooms:block/mill/giant/engine_40"
+  },
+  "part=45": {
+   "model": "backrooms:block/mill/giant/engine_41"
+  },
+  "part=46": {
+   "model": "backrooms:block/mill/giant/engine_42"
+  },
+  "part=47": {
+   "model": "backrooms:block/mill/giant/engine_43"
+  },
+  "part=48": {
+   "model": "backrooms:block/mill/giant/engine_44"
+  },
+  "part=49": {
+   "model": "backrooms:block/mill/giant/engine_45"
+  },
+  "part=50": {
+   "model": "backrooms:block/mill/giant/engine_46"
+  },
+  "part=51": {
+   "model": "backrooms:block/mill/giant/engine_47"
+  },
+  "part=52": {
+   "model": "backrooms:block/mill/giant/engine_48"
+  },
+  "part=53": {
+   "model": "backrooms:block/mill/giant/engine_46"
+  },
+  "part=54": {
+   "model": "backrooms:block/mill/giant/engine_46"
+  },
+  "part=55": {
+   "model": "backrooms:block/mill/giant/engine_47"
+  },
+  "part=56": {
+   "model": "backrooms:block/mill/giant/engine_49"
+  },
+  "part=57": {
+   "model": "backrooms:block/mill/giant/engine_46"
+  },
+  "part=58": {
+   "model": "backrooms:block/mill/giant/engine_46"
+  },
+  "part=59": {
+   "model": "backrooms:block/mill/giant/engine_46"
+  },
+  "part=60": {
+   "model": "backrooms:block/mill/giant/engine_50"
+  },
+  "part=61": {
+   "model": "backrooms:block/mill/giant/engine_51"
+  },
+  "part=62": {
+   "model": "backrooms:block/mill/giant/engine_52"
+  },
+  "part=63": {
+   "model": "backrooms:block/mill/giant/engine_53"
+  },
+  "part=64": {
+   "model": "backrooms:block/mill/giant/engine_54"
+  },
+  "part=65": {
+   "model": "backrooms:block/mill/giant/engine_55"
+  },
+  "part=66": {
+   "model": "backrooms:block/mill/giant/engine_56"
+  },
+  "part=67": {
+   "model": "backrooms:block/mill/giant/engine_57"
+  },
+  "part=68": {
+   "model": "backrooms:block/mill/giant/engine_58"
+  },
+  "part=69": {
+   "model": "backrooms:block/mill/giant/engine_59"
+  },
+  "part=70": {
+   "model": "backrooms:block/mill/giant/engine_60"
+  },
+  "part=71": {
+   "model": "backrooms:block/mill/giant/engine_61"
+  },
+  "part=72": {
+   "model": "backrooms:block/mill/giant/engine_62"
+  },
+  "part=73": {
+   "model": "backrooms:block/mill/giant/engine_63"
+  },
+  "part=74": {
+   "model": "backrooms:block/mill/giant/engine_63"
+  },
+  "part=75": {
+   "model": "backrooms:block/mill/giant/engine_64"
+  },
+  "part=76": {
+   "model": "backrooms:block/mill/giant/engine_65"
+  },
+  "part=77": {
+   "model": "backrooms:block/mill/giant/engine_66"
+  },
+  "part=78": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=79": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=80": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=81": {
+   "model": "backrooms:block/mill/giant/engine_68"
+  },
+  "part=82": {
+   "model": "backrooms:block/mill/giant/engine_69"
+  },
+  "part=83": {
+   "model": "backrooms:block/mill/giant/engine_70"
+  },
+  "part=84": {
+   "model": "backrooms:block/mill/giant/engine_71"
+  },
+  "part=85": {
+   "model": "backrooms:block/mill/giant/engine_72"
+  },
+  "part=86": {
+   "model": "backrooms:block/mill/giant/engine_73"
+  },
+  "part=87": {
+   "model": "backrooms:block/mill/giant/engine_74"
+  },
+  "part=88": {
+   "model": "backrooms:block/mill/giant/engine_74"
+  },
+  "part=89": {
+   "model": "backrooms:block/mill/giant/engine_74"
+  },
+  "part=90": {
+   "model": "backrooms:block/mill/giant/engine_75"
+  },
+  "part=91": {
+   "model": "backrooms:block/mill/giant/engine_76"
+  },
+  "part=92": {
+   "model": "backrooms:block/mill/giant/engine_77"
+  },
+  "part=93": {
+   "model": "backrooms:block/mill/giant/engine_78"
+  },
+  "part=94": {
+   "model": "backrooms:block/mill/giant/engine_79"
+  },
+  "part=95": {
+   "model": "backrooms:block/mill/giant/engine_80"
+  },
+  "part=96": {
+   "model": "backrooms:block/mill/giant/engine_81"
+  },
+  "part=97": {
+   "model": "backrooms:block/mill/giant/engine_82"
+  },
+  "part=98": {
+   "model": "backrooms:block/mill/giant/engine_83"
+  },
+  "part=99": {
+   "model": "backrooms:block/mill/giant/engine_81"
+  },
+  "part=100": {
+   "model": "backrooms:block/mill/giant/engine_84"
+  },
+  "part=101": {
+   "model": "backrooms:block/mill/giant/engine_85"
+  },
+  "part=102": {
+   "model": "backrooms:block/mill/giant/engine_86"
+  },
+  "part=103": {
+   "model": "backrooms:block/mill/giant/engine_87"
+  },
+  "part=104": {
+   "model": "backrooms:block/mill/giant/engine_88"
+  },
+  "part=105": {
+   "model": "backrooms:block/mill/giant/engine_89"
+  },
+  "part=106": {
+   "model": "backrooms:block/mill/giant/engine_90"
+  },
+  "part=107": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=108": {
+   "model": "backrooms:block/mill/giant/engine_91"
+  },
+  "part=109": {
+   "model": "backrooms:block/mill/giant/engine_92"
+  },
+  "part=110": {
+   "model": "backrooms:block/mill/giant/engine_93"
+  },
+  "part=111": {
+   "model": "backrooms:block/mill/giant/engine_94"
+  },
+  "part=112": {
+   "model": "backrooms:block/mill/giant/engine_95"
+  },
+  "part=113": {
+   "model": "backrooms:block/mill/giant/engine_96"
+  },
+  "part=114": {
+   "model": "backrooms:block/mill/giant/engine_97"
+  },
+  "part=115": {
+   "model": "backrooms:block/mill/giant/engine_98"
+  },
+  "part=116": {
+   "model": "backrooms:block/mill/giant/engine_99"
+  },
+  "part=117": {
+   "model": "backrooms:block/mill/giant/engine_100"
+  },
+  "part=118": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=119": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=120": {
+   "model": "backrooms:block/mill/giant/engine_101"
+  },
+  "part=121": {
+   "model": "backrooms:block/mill/giant/engine_102"
+  },
+  "part=122": {
+   "model": "backrooms:block/mill/giant/engine_103"
+  },
+  "part=123": {
+   "model": "backrooms:block/mill/giant/engine_104"
+  },
+  "part=124": {
+   "model": "backrooms:block/mill/giant/engine_105"
+  },
+  "part=125": {
+   "model": "backrooms:block/mill/giant/engine_106"
+  },
+  "part=126": {
+   "model": "backrooms:block/mill/giant/engine_107"
+  },
+  "part=127": {
+   "model": "backrooms:block/mill/giant/engine_107"
+  },
+  "part=128": {
+   "model": "backrooms:block/mill/giant/engine_108"
+  },
+  "part=129": {
+   "model": "backrooms:block/mill/giant/engine_109"
+  },
+  "part=130": {
+   "model": "backrooms:block/mill/giant/engine_110"
+  },
+  "part=131": {
+   "model": "backrooms:block/mill/giant/engine_111"
+  },
+  "part=132": {
+   "model": "backrooms:block/mill/giant/engine_112"
+  },
+  "part=133": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=134": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=135": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=136": {
+   "model": "backrooms:block/mill/giant/engine_113"
+  },
+  "part=137": {
+   "model": "backrooms:block/mill/giant/engine_114"
+  },
+  "part=138": {
+   "model": "backrooms:block/mill/giant/engine_115"
+  },
+  "part=139": {
+   "model": "backrooms:block/mill/giant/engine_116"
+  },
+  "part=140": {
+   "model": "backrooms:block/mill/giant/engine_117"
+  },
+  "part=141": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=142": {
+   "model": "backrooms:block/mill/giant/engine_118"
+  },
+  "part=143": {
+   "model": "backrooms:block/mill/giant/engine_119"
+  },
+  "part=144": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=145": {
+   "model": "backrooms:block/mill/giant/engine_120"
+  },
+  "part=146": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=147": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=148": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=149": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=150": {
+   "model": "backrooms:block/mill/giant/engine_121"
+  },
+  "part=151": {
+   "model": "backrooms:block/mill/giant/engine_122"
+  },
+  "part=152": {
+   "model": "backrooms:block/mill/giant/engine_123"
+  },
+  "part=153": {
+   "model": "backrooms:block/mill/giant/engine_124"
+  },
+  "part=154": {
+   "model": "backrooms:block/mill/giant/engine_125"
+  },
+  "part=155": {
+   "model": "backrooms:block/mill/giant/engine_126"
+  },
+  "part=156": {
+   "model": "backrooms:block/mill/giant/engine_127"
+  },
+  "part=157": {
+   "model": "backrooms:block/mill/giant/engine_128"
+  },
+  "part=158": {
+   "model": "backrooms:block/mill/giant/engine_129"
+  },
+  "part=159": {
+   "model": "backrooms:block/mill/giant/engine_130"
+  },
+  "part=160": {
+   "model": "backrooms:block/mill/giant/engine_131"
+  },
+  "part=161": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=162": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=163": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=164": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=165": {
+   "model": "backrooms:block/mill/giant/engine_132"
+  },
+  "part=166": {
+   "model": "backrooms:block/mill/giant/engine_133"
+  },
+  "part=167": {
+   "model": "backrooms:block/mill/giant/engine_134"
+  },
+  "part=168": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=169": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=170": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=171": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=172": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=173": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=174": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=175": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=176": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=177": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=178": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=179": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=180": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=181": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=182": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=183": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=184": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=185": {
+   "model": "backrooms:block/mill/giant/engine_135"
+  },
+  "part=186": {
+   "model": "backrooms:block/mill/giant/engine_136"
+  },
+  "part=187": {
+   "model": "backrooms:block/mill/giant/engine_137"
+  },
+  "part=188": {
+   "model": "backrooms:block/mill/giant/engine_137"
+  },
+  "part=189": {
+   "model": "backrooms:block/mill/giant/engine_137"
+  },
+  "part=190": {
+   "model": "backrooms:block/mill/giant/engine_137"
+  },
+  "part=191": {
+   "model": "backrooms:block/mill/giant/engine_137"
+  },
+  "part=192": {
+   "model": "backrooms:block/mill/giant/engine_138"
+  },
+  "part=193": {
+   "model": "backrooms:block/mill/giant/engine_139"
+  },
+  "part=194": {
+   "model": "backrooms:block/mill/giant/engine_140"
+  },
+  "part=195": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=196": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=197": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=198": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=199": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=200": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=201": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=202": {
+   "model": "backrooms:block/mill/giant/engine_141"
+  },
+  "part=203": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=204": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=205": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=206": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=207": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=208": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=209": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=210": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=211": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=212": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=213": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=214": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=215": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=216": {
+   "model": "backrooms:block/mill/giant/engine_142"
+  },
+  "part=217": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=218": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=219": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=220": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=221": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=222": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=223": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=224": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=225": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=226": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=227": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=228": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=229": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=230": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=231": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=232": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=233": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=234": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=235": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=236": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=237": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=238": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=239": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=240": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=241": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=242": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=243": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=244": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=245": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=246": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=247": {
+   "model": "backrooms:block/mill/giant/engine_143"
+  },
+  "part=248": {
+   "model": "backrooms:block/mill/giant/engine_144"
+  },
+  "part=249": {
+   "model": "backrooms:block/mill/giant/engine_145"
+  },
+  "part=250": {
+   "model": "backrooms:block/mill/giant/engine_146"
+  },
+  "part=251": {
+   "model": "backrooms:block/mill/giant/engine_147"
+  },
+  "part=252": {
+   "model": "backrooms:block/mill/giant/engine_148"
+  },
+  "part=253": {
+   "model": "backrooms:block/mill/giant/engine_149"
+  },
+  "part=254": {
+   "model": "backrooms:block/mill/giant/engine_150"
+  },
+  "part=255": {
+   "model": "backrooms:block/mill/giant/engine_151"
+  },
+  "part=256": {
+   "model": "backrooms:block/mill/giant/engine_152"
+  },
+  "part=257": {
+   "model": "backrooms:block/mill/giant/engine_153"
+  },
+  "part=258": {
+   "model": "backrooms:block/mill/giant/engine_154"
+  },
+  "part=259": {
+   "model": "backrooms:block/mill/giant/engine_155"
+  },
+  "part=260": {
+   "model": "backrooms:block/mill/giant/engine_156"
+  },
+  "part=261": {
+   "model": "backrooms:block/mill/giant/engine_157"
+  },
+  "part=262": {
+   "model": "backrooms:block/mill/giant/engine_158"
+  },
+  "part=263": {
+   "model": "backrooms:block/mill/giant/engine_159"
+  },
+  "part=264": {
+   "model": "backrooms:block/mill/giant/engine_160"
+  },
+  "part=265": {
+   "model": "backrooms:block/mill/giant/engine_161"
+  },
+  "part=266": {
+   "model": "backrooms:block/mill/giant/engine_162"
+  },
+  "part=267": {
+   "model": "backrooms:block/mill/giant/engine_163"
+  },
+  "part=268": {
+   "model": "backrooms:block/mill/giant/engine_164"
+  },
+  "part=269": {
+   "model": "backrooms:block/mill/giant/engine_165"
+  },
+  "part=270": {
+   "model": "backrooms:block/mill/giant/engine_166"
+  },
+  "part=271": {
+   "model": "backrooms:block/mill/giant/engine_167"
+  },
+  "part=272": {
+   "model": "backrooms:block/mill/giant/engine_168"
+  },
+  "part=273": {
+   "model": "backrooms:block/mill/giant/engine_169"
+  },
+  "part=274": {
+   "model": "backrooms:block/mill/giant/engine_170"
+  },
+  "part=275": {
+   "model": "backrooms:block/mill/giant/engine_171"
+  },
+  "part=276": {
+   "model": "backrooms:block/mill/giant/engine_172"
+  },
+  "part=277": {
+   "model": "backrooms:block/mill/giant/engine_173"
+  },
+  "part=278": {
+   "model": "backrooms:block/mill/giant/engine_174"
+  },
+  "part=279": {
+   "model": "backrooms:block/mill/giant/engine_175"
+  },
+  "part=280": {
+   "model": "backrooms:block/mill/giant/engine_176"
+  },
+  "part=281": {
+   "model": "backrooms:block/mill/giant/engine_177"
+  },
+  "part=282": {
+   "model": "backrooms:block/mill/giant/engine_178"
+  },
+  "part=283": {
+   "model": "backrooms:block/mill/giant/engine_179"
+  },
+  "part=284": {
+   "model": "backrooms:block/mill/giant/engine_180"
+  },
+  "part=285": {
+   "model": "backrooms:block/mill/giant/engine_181"
+  },
+  "part=286": {
+   "model": "backrooms:block/mill/giant/engine_182"
+  },
+  "part=287": {
+   "model": "backrooms:block/mill/giant/engine_183"
+  },
+  "part=288": {
+   "model": "backrooms:block/mill/giant/engine_184"
+  },
+  "part=289": {
+   "model": "backrooms:block/mill/giant/engine_185"
+  },
+  "part=290": {
+   "model": "backrooms:block/mill/giant/engine_186"
+  },
+  "part=291": {
+   "model": "backrooms:block/mill/giant/engine_187"
+  },
+  "part=292": {
+   "model": "backrooms:block/mill/giant/engine_188"
+  },
+  "part=293": {
+   "model": "backrooms:block/mill/giant/engine_189"
+  },
+  "part=294": {
+   "model": "backrooms:block/mill/giant/engine_190"
+  },
+  "part=295": {
+   "model": "backrooms:block/mill/giant/engine_191"
+  },
+  "part=296": {
+   "model": "backrooms:block/mill/giant/engine_192"
+  },
+  "part=297": {
+   "model": "backrooms:block/mill/giant/engine_193"
+  },
+  "part=298": {
+   "model": "backrooms:block/mill/giant/engine_194"
+  },
+  "part=299": {
+   "model": "backrooms:block/mill/giant/engine_195"
+  },
+  "part=300": {
+   "model": "backrooms:block/mill/giant/engine_196"
+  },
+  "part=301": {
+   "model": "backrooms:block/mill/giant/engine_197"
+  },
+  "part=302": {
+   "model": "backrooms:block/mill/giant/engine_198"
+  },
+  "part=303": {
+   "model": "backrooms:block/mill/giant/engine_199"
+  },
+  "part=304": {
+   "model": "backrooms:block/mill/giant/engine_200"
+  },
+  "part=305": {
+   "model": "backrooms:block/mill/giant/engine_201"
+  },
+  "part=306": {
+   "model": "backrooms:block/mill/giant/engine_202"
+  },
+  "part=307": {
+   "model": "backrooms:block/mill/giant/engine_203"
+  },
+  "part=308": {
+   "model": "backrooms:block/mill/giant/engine_204"
+  },
+  "part=309": {
+   "model": "backrooms:block/mill/giant/engine_205"
+  },
+  "part=310": {
+   "model": "backrooms:block/mill/giant/engine_206"
+  },
+  "part=311": {
+   "model": "backrooms:block/mill/giant/engine_207"
+  },
+  "part=312": {
+   "model": "backrooms:block/mill/giant/engine_208"
+  },
+  "part=313": {
+   "model": "backrooms:block/mill/giant/engine_209"
+  },
+  "part=314": {
+   "model": "backrooms:block/mill/giant/engine_210"
+  },
+  "part=315": {
+   "model": "backrooms:block/mill/giant/engine_211"
+  },
+  "part=316": {
+   "model": "backrooms:block/mill/giant/engine_212"
+  },
+  "part=317": {
+   "model": "backrooms:block/mill/giant/engine_213"
+  },
+  "part=318": {
+   "model": "backrooms:block/mill/giant/engine_214"
+  },
+  "part=319": {
+   "model": "backrooms:block/mill/giant/engine_215"
+  },
+  "part=320": {
+   "model": "backrooms:block/mill/giant/engine_216"
+  },
+  "part=321": {
+   "model": "backrooms:block/mill/giant/engine_217"
+  },
+  "part=322": {
+   "model": "backrooms:block/mill/giant/engine_218"
+  },
+  "part=323": {
+   "model": "backrooms:block/mill/giant/engine_219"
+  },
+  "part=324": {
+   "model": "backrooms:block/mill/giant/engine_220"
+  },
+  "part=325": {
+   "model": "backrooms:block/mill/giant/engine_221"
+  },
+  "part=326": {
+   "model": "backrooms:block/mill/giant/engine_222"
+  },
+  "part=327": {
+   "model": "backrooms:block/mill/giant/engine_223"
+  },
+  "part=328": {
+   "model": "backrooms:block/mill/giant/engine_224"
+  },
+  "part=329": {
+   "model": "backrooms:block/mill/giant/engine_225"
+  },
+  "part=330": {
+   "model": "backrooms:block/mill/giant/engine_226"
+  },
+  "part=331": {
+   "model": "backrooms:block/mill/giant/engine_227"
+  },
+  "part=332": {
+   "model": "backrooms:block/mill/giant/engine_228"
+  },
+  "part=333": {
+   "model": "backrooms:block/mill/giant/engine_229"
+  },
+  "part=334": {
+   "model": "backrooms:block/mill/giant/engine_230"
+  },
+  "part=335": {
+   "model": "backrooms:block/mill/giant/engine_231"
+  },
+  "part=336": {
+   "model": "backrooms:block/mill/giant/engine_232"
+  },
+  "part=337": {
+   "model": "backrooms:block/mill/giant/engine_233"
+  },
+  "part=338": {
+   "model": "backrooms:block/mill/giant/engine_234"
+  },
+  "part=339": {
+   "model": "backrooms:block/mill/giant/engine_235"
+  },
+  "part=340": {
+   "model": "backrooms:block/mill/giant/engine_236"
+  },
+  "part=341": {
+   "model": "backrooms:block/mill/giant/engine_237"
+  },
+  "part=342": {
+   "model": "backrooms:block/mill/giant/engine_238"
+  },
+  "part=343": {
+   "model": "backrooms:block/mill/giant/engine_239"
+  },
+  "part=344": {
+   "model": "backrooms:block/mill/giant/engine_240"
+  },
+  "part=345": {
+   "model": "backrooms:block/mill/giant/engine_241"
+  },
+  "part=346": {
+   "model": "backrooms:block/mill/giant/engine_242"
+  },
+  "part=347": {
+   "model": "backrooms:block/mill/giant/engine_243"
+  },
+  "part=348": {
+   "model": "backrooms:block/mill/giant/engine_244"
+  },
+  "part=349": {
+   "model": "backrooms:block/mill/giant/engine_245"
+  },
+  "part=350": {
+   "model": "backrooms:block/mill/giant/engine_246"
+  },
+  "part=351": {
+   "model": "backrooms:block/mill/giant/engine_247"
+  },
+  "part=352": {
+   "model": "backrooms:block/mill/giant/engine_248"
+  },
+  "part=353": {
+   "model": "backrooms:block/mill/giant/engine_249"
+  },
+  "part=354": {
+   "model": "backrooms:block/mill/giant/engine_250"
+  },
+  "part=355": {
+   "model": "backrooms:block/mill/giant/engine_251"
+  },
+  "part=356": {
+   "model": "backrooms:block/mill/giant/engine_252"
+  },
+  "part=357": {
+   "model": "backrooms:block/mill/giant/engine_253"
+  },
+  "part=358": {
+   "model": "backrooms:block/mill/giant/engine_254"
+  },
+  "part=359": {
+   "model": "backrooms:block/mill/giant/engine_255"
+  },
+  "part=360": {
+   "model": "backrooms:block/mill/giant/engine_256"
+  },
+  "part=361": {
+   "model": "backrooms:block/mill/giant/engine_253"
+  },
+  "part=362": {
+   "model": "backrooms:block/mill/giant/engine_257"
+  },
+  "part=363": {
+   "model": "backrooms:block/mill/giant/engine_258"
+  },
+  "part=364": {
+   "model": "backrooms:block/mill/giant/engine_259"
+  },
+  "part=365": {
+   "model": "backrooms:block/mill/giant/engine_260"
+  },
+  "part=366": {
+   "model": "backrooms:block/mill/giant/engine_261"
+  },
+  "part=367": {
+   "model": "backrooms:block/mill/giant/engine_262"
+  },
+  "part=368": {
+   "model": "backrooms:block/mill/giant/engine_263"
+  },
+  "part=369": {
+   "model": "backrooms:block/mill/giant/engine_264"
+  },
+  "part=370": {
+   "model": "backrooms:block/mill/giant/engine_265"
+  },
+  "part=371": {
+   "model": "backrooms:block/mill/giant/engine_266"
+  },
+  "part=372": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=373": {
+   "model": "backrooms:block/mill/giant/engine_267"
+  },
+  "part=374": {
+   "model": "backrooms:block/mill/giant/engine_67"
+  },
+  "part=375": {
+   "model": "backrooms:block/mill/giant/engine_268"
+  }
+ }
+}

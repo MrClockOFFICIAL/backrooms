@@ -90,8 +90,8 @@ public class FisherMillClientTest implements FabricClientGameTest {
             ctx.waitTicks(20);
             FisherMillGenerator.Mill mill = FisherMillGenerator.last;
             check(mill != null, "no mill built");
-            System.out.printf(Locale.ROOT, "[mill-test] built in %d ms at %s..%s: %d machines, %d boarded windows, %d bulbs, %d rooms%n",
-                    ms, mill.min(), mill.max(), mill.machines(), mill.boards(), mill.bulbs(), mill.rooms());
+            System.out.printf(Locale.ROOT, "[mill-test] built in %d ms at %s..%s: %d machines, %d rooms%n",
+                    ms, mill.min(), mill.max(), mill.machines(), mill.rooms());
             check(server.computeOnServer(s -> lvl(s).getBlockState(w).is(BackroomsMod.CRAWL_HOLE)
                     && lvl(s).getBlockState(w).getValue(net.lal.backrooms.fisher_mill.CrawlHoleBlock.FACING) == Direction.WEST), "the generator didn't become a crawl hole facing you");
             check(mill.machines() >= 400, "too little machinery");
@@ -108,12 +108,14 @@ public class FisherMillClientTest implements FabricClientGameTest {
                 Direction fd = server.computeOnServer(s -> lvl(s).getBlockState(fork).getValue(net.lal.backrooms.level94.VehicleBlock.FACING));
                 Vec3 eye = Vec3.atBottomCenterOf(fork.relative(fd, 4).relative(fd.getClockWise(), 2));
                 server.runCommand("effect give @p night_vision 60 0 true");
+                net.minecraft.world.level.GameType was = server.computeOnServer(s -> player(s).gameMode.getGameModeForPlayer());
+                server.runOnServer(s -> player(s).setGameMode(net.minecraft.world.level.GameType.SPECTATOR));       // (the spot may be over nothing)
                 look(ctx, server, eye.x, eye.y, eye.z, Vec3.atCenterOf(fork.relative(fd.getOpposite(), 1)).add(0, 0.3, 0));
                 snap(ctx, sp, "forklift_full_size");
+                tp(ctx, server, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, -90, 0);
+                server.runOnServer(s -> player(s).setGameMode(was));
             }
             check(mill.rooms() >= 30, "too few rooms off the hallways");
-            check(mill.boards() >= 20, "too few boarded windows");
-            check(mill.bulbs() >= 30 && mill.bulbs() <= 400, "bulb count off");
 
             int[] survey = server.computeOnServer(s -> survey(lvl(s), mill));
             // the lighting engine can still be catching up with a freshly built mill (it lags when the server is busy): give it time
@@ -186,10 +188,10 @@ public class FisherMillClientTest implements FabricClientGameTest {
             server.runCommand("effect give @p minecraft:night_vision infinite 0 true");
             snap(ctx, sp, "fisher_mill_inside_ground_floor");
             int FH = FisherMillGenerator.FH, MW = FisherMillGenerator.W, MD = FisherMillGenerator.D;
-            for (int f = 0; f < 3; f++) {                                     // down the hallways
+            for (int f = 0; f < 4; f++) {                                     // the wing's halls
                 int y = fy + f * FH + 1;
-                look(ctx, server, fx + 19.5, y, fz + 3.5, new Vec3(fx + 19.5, y + 1.3, fz + 40));
-                snap(ctx, sp, "fisher_mill_floor" + (f + 1) + "_hallway");
+                look(ctx, server, fx + 35.5, y, fz + 27.5, new Vec3(fx + 70, y + 1.3, fz + 42));
+                snap(ctx, sp, "fisher_mill_floor" + (f + 1) + "_hall");
             }
             int[] room = {0};
             for (MachineBlock.Kind k : new MachineBlock.Kind[]{MachineBlock.Kind.PIPE_SHELF, MachineBlock.Kind.TOOL_RACK, MachineBlock.Kind.DESK,
@@ -201,25 +203,18 @@ public class FisherMillClientTest implements FabricClientGameTest {
                 room[0]++;
             }
             check(room[0] >= 5, "couldn't find the offices, control rooms, utility rooms and the rest");
-            String[] halls = {"roller_mills", "purifiers", "sifters", "packing", "bins", "drive_floor"};
-            for (int f = FisherMillGenerator.STORAGE_FLOORS; f < FisherMillGenerator.FLOORS; f++) {
+            String[] halls = {"packing", "roller_mills_1", "roller_mills_2", "purifiers", "sifters", "bin_tops", "drive_floor"};
+            for (int f = 7; f < 14; f++) {
                 int y = fy + f * FH + 1;
-                look(ctx, server, fx + 3.5, y, fz + 3.5, new Vec3(fx + MW * 0.57, y + 1, fz + MD * 0.5));
-                snap(ctx, sp, "fisher_mill_floor" + (f + 1) + "_" + halls[f - FisherMillGenerator.STORAGE_FLOORS]);
+                look(ctx, server, fx + 81.5, y, fz + 39.5, new Vec3(fx + 126, y + 1, fz + 80));
+                snap(ctx, sp, "fisher_mill_floor" + (f + 1) + "_" + halls[f - 7]);
             }
-            // the bottom of the stairs, looking up
-            check(mill.stairwells().size() == 4, "a stairwell on each side");
-            var north = mill.stairwells().get(0);
-            look(ctx, server, local(north, 8, fy + 1, 9), local(north, 1.5, fy + 4, 4));
-            snap(ctx, sp, "fisher_mill_stairs");
-            // the stairwell: concrete flights with yellow pipe handrails, walled in, tagged all over
-            int concreteSteps = server.computeOnServer(s -> count(lvl(s), mill.min(), mill.max(), BackroomsMod.FISHER_MILL_CONCRETE_STAIRS));
-            System.out.printf(Locale.ROOT, "[mill-test] stairwell: %d concrete steps, %d handrail pieces, %d tags and sheets on its walls%n",
-                    concreteSteps, mill.stairRails(), mill.stairwellTags());
-            check(concreteSteps >= (FisherMillGenerator.FLOORS - 1) * 14, "the stairs aren't concrete");
+            // the five stairs: concrete flights (and steel ones), with handrails
+            int concreteSteps = server.computeOnServer(s -> count(lvl(s), mill.min(), mill.max(), net.minecraft.world.level.block.StairBlock.class));
+            System.out.printf(Locale.ROOT, "[mill-test] stairs: %d steps, %d handrail pieces%n", concreteSteps, mill.stairRails());
+            check(concreteSteps >= 14 * 10 + 3 * 12, "steps missing");
             check(server.computeOnServer(s -> count(lvl(s), mill.min(), mill.max(), BackroomsMod.FISHER_MILL_STAIRS)) == 0, "wooden stairs left");
-            check(mill.stairRails() >= (FisherMillGenerator.FLOORS - 1) * 12, "handrails missing");
-            check(mill.stairwellTags() >= FisherMillGenerator.FLOORS * 10, "no old tags or sheet metal in the stairwells");
+            check(mill.stairRails() >= 14 * 8, "handrails missing");
             int decalBlocks = server.computeOnServer(s -> count(lvl(s), mill.min(), mill.max(), BackroomsMod.GRAFFITI_DECAL));
             int kindsUsed = server.computeOnServer(s -> {
                 java.util.Set<Integer> tiles = new java.util.HashSet<>();
@@ -269,123 +264,109 @@ public class FisherMillClientTest implements FabricClientGameTest {
             });
             System.out.printf(Locale.ROOT, "[mill-test] old tag blocks: closest repeat %d blocks apart%n", oldGap);
             check(oldGap >= FisherMillGenerator.REPEAT_GAP, "the same tag block sprayed close to itself");
-            int f2y = fy + 2 * FH + 1;
-            look(ctx, server, local(north, 5, f2y, 9.5), local(north, 5, fy + FH + 3, 2));                // down the flight from floor 3
-            snap(ctx, sp, "fisher_mill_stairwell_down");
-            int f5y = fy + 4 * FH + 1;
-            look(ctx, server, local(north, 1, f5y, 9.5), local(north, 10, f5y + 1.5, 4.5));                // across the landing to the area door
-            snap(ctx, sp, "fisher_mill_stairwell_landing");
-            look(ctx, server, local(north, 0.5, f5y, 0.5), local(north, 2, f5y + 3, 6));                  // up the next flight
-            snap(ctx, sp, "fisher_mill_stairwell_up");
-            // a lamp that still works
-            BlockPos lamp = server.computeOnServer(s -> findLitLamp(lvl(s), mill));
-            check(lamp != null, "no lit industrial lamps");
-            BlockPos lampCam = server.computeOnServer(s -> {
-                BlockPos fl = lamp.below(FisherMillGenerator.FH - 2);
-                for (Direction d : Direction.Plane.HORIZONTAL) {
-                    BlockPos c = fl.relative(d, 4);
-                    if (passable(lvl(s), c) && passable(lvl(s), c.above()) && !passable(lvl(s), c.below())) return c;
-                }
-                return fl;
-            });
-            look(ctx, server, lampCam.getX() + 0.5, lampCam.getY(), lampCam.getZ() + 0.5, Vec3.atCenterOf(lamp));
-            snap(ctx, sp, "fisher_mill_industrial_lamp");
+            // no lamp works
+            check(server.computeOnServer(s -> findLitLamp(lvl(s), mill)) == null, "a lamp works");
 
-            // the sliding doors off the stair landings: one per floor; the rusted ones stay put, the rest slide open and shut
-            check(mill.areas().size() == 4 * FisherMillGenerator.FLOORS, "an area off every stairwell on every floor");
-            int stuck = 0, asb = 0;
-            for (FisherMillGenerator.Area a : mill.areas()) {
-                check(server.computeOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.door(lvl(s), a.door()).size()) == 6, "a door isn't 2 x 3");
-                check(server.computeOnServer(s -> lvl(s).getBlockState(a.door().above(3)).is(BackroomsMod.DOOR_RAIL)), "no rail over a door");
-                int fibres = server.computeOnServer(s -> count(lvl(s), a.min(), a.max(), BackroomsMod.ASBESTOS_AIR));
-                check(a.asbestos() == (fibres > 20), "asbestos air where it shouldn't be, or none where it should: asbestos " + a.asbestos() + ", " + fibres + " fibres in " + a.min() + " to " + a.max());
-                boolean tape = server.computeOnServer(s -> lvl(s).getBlockState(a.door().relative(a.facing())).is(BackroomsMod.FALLEN_TAPE));
-                check(a.asbestos() == tape, "fallen tape doesn't match the asbestos areas");
-                String msg = server.computeOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.slide(lvl(s), a.door()));
-                boolean moved = !server.computeOnServer(s -> lvl(s).getBlockState(a.door()).is(BackroomsMod.SLIDING_DOOR));
-                if (a.stuck()) {
+            // the sliding doors: two wide and three high on a rail; the rusted ones stay put (never on the only way), the rest slide open and shut
+            java.util.List<BlockPos> doors = server.computeOnServer(s -> {
+                java.util.List<BlockPos> out = new java.util.ArrayList<>();
+                for (BlockPos q : BlockPos.betweenClosed(mill.min(), mill.max())) {
+                    var st = lvl(s).getBlockState(q);
+                    if (st.is(BackroomsMod.SLIDING_DOOR) && st.getValue(net.lal.backrooms.fisher_mill.SlidingDoorBlock.PART) == 0) out.add(q.immutable());
+                }
+                return out;
+            });
+            int stuck = 0;
+            java.util.Set<Integer> sheets = new java.util.TreeSet<>();
+            for (BlockPos d : doors) {
+                check(server.computeOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.door(lvl(s), d).size()) == 6, "a door isn't 2 x 3");
+                check(server.computeOnServer(s -> lvl(s).getBlockState(d.above(3)).is(BackroomsMod.DOOR_RAIL)), "no rail over a door");
+                sheets.add(server.computeOnServer(s -> lvl(s).getBlockState(d).getValue(net.lal.backrooms.fisher_mill.SlidingDoorBlock.VARIANT)));
+                boolean rusted = server.computeOnServer(s -> lvl(s).getBlockState(d).getValue(net.lal.backrooms.fisher_mill.SlidingDoorBlock.STUCK));
+                Direction facing = server.computeOnServer(s -> lvl(s).getBlockState(d).getValue(net.lal.backrooms.fisher_mill.SlidingDoorBlock.FACING));
+                String msg = server.computeOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.slide(lvl(s), d));
+                boolean moved = !server.computeOnServer(s -> lvl(s).getBlockState(d).is(BackroomsMod.SLIDING_DOOR));
+                if (rusted) {
                     stuck++;
                     check(!moved && msg.contains("budge"), "a rusted door moved");
-                } else {
-                    check(moved, "a door wouldn't open: " + msg);
-                    check(server.computeOnServer(s -> lvl(s).getBlockState(a.open()).is(BackroomsMod.SLIDING_DOOR)), "the door didn't slide along its rail");
-                    String back = server.computeOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.slide(lvl(s), a.open()));
-                    check(server.computeOnServer(s -> lvl(s).getBlockState(a.door()).is(BackroomsMod.SLIDING_DOOR)), "the door didn't slide shut: " + back);
+                    continue;
                 }
-                if (a.asbestos()) asb++;
+                check(moved, "a door wouldn't open at " + d.subtract(mill.min()) + ": " + msg);
+                BlockPos open = server.computeOnServer(s -> {
+                    for (Direction side : new Direction[]{facing.getClockWise(), facing.getCounterClockWise()})
+                        for (int k = 1; k <= 3; k++)
+                            if (lvl(s).getBlockState(d.relative(side, k)).is(BackroomsMod.SLIDING_DOOR)) return d.relative(side, k);
+                    return null;
+                });
+                check(open != null, "the door didn't slide along its rail");
+                // some are hung standing open: one of its two places covers the doorway, all of it, and the other is against the wall
+                int ways = server.computeOnServer(s -> {
+                    int n = 0;
+                    for (BlockPos place : new BlockPos[]{d, open}) {
+                        BlockPos behind = place.relative(facing.getOpposite());
+                        boolean free = lvl(s).getBlockState(behind).getCollisionShape(lvl(s), behind).isEmpty() && lvl(s).getBlockState(behind.above()).getCollisionShape(lvl(s), behind.above()).isEmpty();
+                        if (free) n++;
+                    }
+                    return n;
+                });
+                check(ways == 1, "no way through a sliding door at " + d.subtract(mill.min()) + ": " + ways + " of its two places are doorways");
+                String back = server.computeOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.slide(lvl(s), open));
+                check(server.computeOnServer(s -> lvl(s).getBlockState(d).is(BackroomsMod.SLIDING_DOOR)), "the door didn't slide shut: " + back);
             }
-            System.out.printf(Locale.ROOT, "[mill-test] stair doors: %d of %d rusted shut, %d asbestos areas%n", stuck, mill.areas().size(), asb);
-            // the stairwells' doors onto their hallways: one a floor in each, and every one opens
-            check(mill.stairDoors().size() == 4 * FisherMillGenerator.FLOORS, "a hallway door on every landing");
-            for (var d : mill.stairDoors()) {
-                check(server.computeOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.door(lvl(s), d.door()).size()) == 6, "a stairwell door isn't 2 x 3");
-                Direction facing = server.computeOnServer(s -> lvl(s).getBlockState(d.door()).getValue(net.lal.backrooms.fisher_mill.SlidingDoorBlock.FACING));
-                String msg = server.computeOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.slide(lvl(s), d.door()));
-                check(server.computeOnServer(s -> lvl(s).getBlockState(d.open()).is(BackroomsMod.SLIDING_DOOR)), "a stairwell door wouldn't open: " + msg);
-                BlockPos way = d.door().relative(facing.getOpposite());
-                check(server.computeOnServer(s -> lvl(s).getBlockState(way).getCollisionShape(lvl(s), way).isEmpty()), "no way through the stairwell door");
-                server.runOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.slide(lvl(s), d.open()));
-                check(server.computeOnServer(s -> lvl(s).getBlockState(d.door()).is(BackroomsMod.SLIDING_DOOR)), "a stairwell door didn't shut");
-            }
-            // photos: up a stairwell, its door open onto the hallway, the hallway out to the hall
-            var east = mill.stairwells().get(1);
-            var nd = mill.stairDoors().get(FisherMillGenerator.FLOORS + 5);
-            int ny = nd.door().getY();
-            look(ctx, server, local(east, 8, ny, 9), local(east, 2, ny + 3, 2));
-            snap(ctx, sp, "fisher_mill_nw_stairwell");
-            server.runOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.slide(lvl(s), nd.door()));
-            look(ctx, server, local(east, 3, ny, 8), local(east, 7.5, ny + 1.2, 12));
-            snap(ctx, sp, "fisher_mill_nw_stairwell_door_open");
-            look(ctx, server, local(east, 7.5, ny, 12.5), local(east, 7.5, ny + 1.2, 30));
-            snap(ctx, sp, "fisher_mill_nw_hallway");
-            server.runOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.slide(lvl(s), nd.open()));
-            java.util.Set<Integer> sheets = new java.util.TreeSet<>();
-            for (FisherMillGenerator.Area a : mill.areas())
-                sheets.add(server.computeOnServer(s -> lvl(s).getBlockState(a.door()).getValue(net.lal.backrooms.fisher_mill.SlidingDoorBlock.VARIANT)));
-            System.out.println("[mill-test] door sheets used (0 = bare): " + sheets);
+            System.out.printf(Locale.ROOT, "[mill-test] %d sliding doors, %d of them rusted shut; sheets used (0 = bare): %s%n", doors.size(), stuck, sheets);
+            check(doors.size() >= 8 && stuck < doors.size() / 2, "too few sliding doors that slide");
             check(sheets.size() >= 2, "every door has the same sheet");
 
-            // an asbestos area (building more mills until one turns up)
-            FisherMillGenerator.Area asbestos = mill.areas().stream().filter(FisherMillGenerator.Area::asbestos).findFirst().orElse(null);
-            for (int k = 0; k < 12 && asbestos == null; k++) {
-                BlockPos at3 = new BlockPos(3200 + k * 120, 0, 3200);
-                FisherMillGenerator.Mill m3 = server.computeOnServer(s -> FisherMillGenerator.generate(lvl(s), at3, Direction.WEST, RandomSource.create()));
-                asbestos = m3.areas().stream().filter(FisherMillGenerator.Area::asbestos).findFirst().orElse(null);
+            // asbestos: only in the tower below floor 5, never on floor 1 of the stair, in patches you can see the way round
+            java.util.List<BlockPos> fibres = server.computeOnServer(s -> {
+                java.util.List<BlockPos> out = new java.util.ArrayList<>();
+                for (BlockPos q : BlockPos.betweenClosed(mill.basementMin(), mill.max())) if (lvl(s).getBlockState(q).is(BackroomsMod.ASBESTOS_AIR)) out.add(q.immutable());
+                return out;
+            });
+            for (BlockPos q : fibres) {
+                BlockPos r = q.subtract(mill.min());
+                check(r.getX() >= 80 && r.getY() > 0 && r.getY() < 4 * FH, "asbestos at " + r + ": it belongs in the tower below floor 5");
+                check(!(r.getY() < FH && r.getX() >= 141 && r.getZ() >= 60 && r.getZ() <= 64), "asbestos on floor 1 of the stair");
             }
-            check(asbestos != null, "no asbestos areas in a dozen mills");
-            FisherMillGenerator.Area as = asbestos;
-            BlockPos dz = as.door();
-            ctx.waitTicks(20);
-            Direction af = as.facing();
-            BlockPos cam = dz.relative(af, 4).relative(af.getCounterClockWise());
-            look(ctx, server, cam.getX() + 0.5, cam.getY(), cam.getZ() + 0.5, Vec3.atCenterOf(dz).add(0, 0.7, 0));
-            snap(ctx, sp, "fisher_mill_asbestos_door_taped");
-            server.runOnServer(s -> net.lal.backrooms.fisher_mill.SlidingDoorBlock.slide(lvl(s), dz));
-            snap(ctx, sp, "fisher_mill_asbestos_door_open");
+            check(fibres.size() > 200, "hardly any asbestos: " + fibres.size());
+            int taped = server.computeOnServer(s -> count(lvl(s), mill.min(), mill.min().offset(149, 19, 124), BackroomsMod.FALLEN_TAPE));
+            System.out.printf(Locale.ROOT, "[mill-test] asbestos: %d blocks of bad air, %d of warning tape%n", fibres.size(), taped);
+            check(taped >= 6, "nothing warns you of the asbestos");
+            // somewhere inside a patch, on the floor
+            BlockPos in = server.computeOnServer(s -> {
+                BlockPos best = null;
+                int most = -1;
+                for (BlockPos q : fibres) {
+                    if (!standable(lvl(s), q) || q.getX() - mill.min().getX() > 128) continue;
+                    int n = 0;
+                    for (BlockPos o : BlockPos.betweenClosed(q.offset(-2, 0, -2), q.offset(2, 1, 2))) if (lvl(s).getBlockState(o).is(BackroomsMod.ASBESTOS_AIR)) n++;
+                    if (n > most) { most = n; best = q; }
+                }
+                return best;
+            });
             server.runOnServer(s -> {
                 player(s).setHealth(20);
                 player(s).getFoodData().setFoodLevel(17);                     // no natural healing to hide the damage
                 player(s).getFoodData().setSaturation(0);
             });
-            double cx = (as.min().getX() + as.max().getX()) / 2.0 + 0.5, cz = (as.min().getZ() + as.max().getZ()) / 2.0 + 0.5;
+            double cx = in.getX() + 0.5, cz = in.getZ() + 0.5;
             // first with a respirator on: nothing gets through
             server.runOnServer(s -> player(s).setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.lal.backrooms.fisher_mill.FisherMillItems.RESPIRATOR)));
-            tp(ctx, server, cx, as.min().getY(), cz, 0, 0);
+            // (healthy to begin with: you may have breathed some on the way through the mill, and it lingers)
+            server.runOnServer(s -> { if (player(s).removeEffect(BackroomsMod.FISHER_MILLS_DISEASE)) System.out.println("[mill-test] was ill already before the respirator"); });
+            tp(ctx, server, cx, in.getY(), cz, 0, 0);
             ctx.waitTicks(60);
             check(!server.computeOnServer(s -> player(s).hasEffect(BackroomsMod.FISHER_MILLS_DISEASE)), "the respirator didn't keep the asbestos out");
             check(server.computeOnServer(s -> player(s).getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getDamageValue()) > 0, "the respirator doesn't wear");
             server.runOnServer(s -> player(s).setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.item.ItemStack.EMPTY));
-            look(ctx, server, cx, as.min().getY(), cz, new Vec3(as.min().getX() + 0.5, as.min().getY() + 1.5, as.max().getZ()));
             ctx.waitTicks(20);
-            boolean sick = server.computeOnServer(s -> player(s).hasEffect(BackroomsMod.FISHER_MILLS_DISEASE));
-            check(sick, "breathing the asbestos didn't give you Fisher Mill's Disease");
+            check(server.computeOnServer(s -> player(s).hasEffect(BackroomsMod.FISHER_MILLS_DISEASE)), "breathing the asbestos didn't give you Fisher Mill's Disease");
             snap(ctx, sp, "fisher_mill_asbestos_area");
             ctx.waitTicks(420);
             float hp = server.computeOnServer(s -> player(s).getHealth());
             System.out.printf(Locale.ROOT, "[mill-test] after ~22 s in the asbestos: health %.1f of 20%n", hp);
             check(hp <= 18.01f && hp >= 16.99f, "Fisher Mill's Disease should take 1 HP every 10 seconds (health " + hp + ")");
-            BlockPos outside = dz.relative(af, 2);
-            tp(ctx, server, outside.getX() + 0.5, outside.getY(), outside.getZ() + 0.5, 90, 0);
+            tp(ctx, server, mill.min().getX() + 143.5, mill.min().getY() + 1, mill.min().getZ() + 64.5, 90, 0);     // the foot of the tower's stair: clear air
             ctx.waitTicks(40);
             check(server.computeOnServer(s -> player(s).hasEffect(BackroomsMod.FISHER_MILLS_DISEASE)), "the disease should linger after you leave");
             // and your vision shakes: the camera wobbles off where you're facing (frames for a little film of it)
@@ -443,6 +424,7 @@ public class FisherMillClientTest implements FabricClientGameTest {
             ctx.waitTicks(45);
             int momoLeft = server.computeOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive()).size());
             check(momoLeft == 0, "Momo stayed beside a ward candle");
+            check(server.computeOnServer(s -> player(s).isAlive()), "Momo killed you beside a ward candle");
             server.runCommand("setblock " + here.getX() + " " + here.getY() + " " + here.getZ() + " minecraft:air");
 
             server.runCommand("effect clear @p");
@@ -531,6 +513,11 @@ public class FisherMillClientTest implements FabricClientGameTest {
     }
 
     /** {kinds of machine, plywood, interior air, dark air, sky-lit air, plywood that breaks}. */
+    /** Whether a spot is in a room, a doorway, a stair, a silo or the bridge: the box round the mill has the ground outside in it too. */
+    private static boolean indoors(FisherMillGenerator.Mill m, BlockPos p) {
+        return net.lal.backrooms.fisher_mill.MillLayout.real(p.getX() - m.min().getX(), p.getY() - m.min().getY(), p.getZ() - m.min().getZ());
+    }
+
     private static int[] survey(ServerLevel level, FisherMillGenerator.Mill m) {
         java.util.Set<MachineBlock.Kind> kinds = java.util.EnumSet.noneOf(MachineBlock.Kind.class);
         int ply = 0, air = 0, dark = 0, sky = 0, breaks = 0;
@@ -541,11 +528,11 @@ public class FisherMillClientTest implements FabricClientGameTest {
                     q.set(x, y, z);
                     var st = level.getBlockState(q);
                     if (st.getBlock() instanceof MachineBlock mb) kinds.add(mb.kind);
-                    if (st.isAir()) {
+                    if (st.isAir() && indoors(m, q)) {
                         air++;
                         int b = level.getBrightness(LightLayer.BLOCK, q), s = level.getBrightness(LightLayer.SKY, q);
                         if (b <= 3 && s == 0) dark++;
-                        if (s > 0) sky++;
+                        if (s > 0 && sky++ % 4000 == 0) System.out.println("[mill-test] sky light " + s + " at " + q.subtract(m.min()));
                     }
                 }
         for (int x = m.min().getX(); x <= m.max().getX(); x++)
@@ -599,6 +586,12 @@ public class FisherMillClientTest implements FabricClientGameTest {
         return n;
     }
 
+    private static int count(ServerLevel level, BlockPos a, BlockPos b, Class<?> kind) {
+        int n = 0;
+        for (BlockPos p : BlockPos.betweenClosed(a, b)) if (kind.isInstance(level.getBlockState(p).getBlock())) n++;
+        return n;
+    }
+
     private static java.util.Set<BlockPos> lastSeen = java.util.Set.of();
 
     /** A map of one floor: '.' reached, 'X' standable but not reached, '#' solid, ' ' other. */
@@ -616,16 +609,6 @@ public class FisherMillClientTest implements FabricClientGameTest {
             }
             System.out.println(sb);
         }
-    }
-
-    /** A point in a stairwell's own frame (lx across, lz in from its outside wall), in the world. */
-    private static Vec3 local(FisherMillGenerator.Stairwell s, double lx, double y, double lz) {
-        return new Vec3(s.origin().getX() + 0.5 + s.across().getStepX() * lx + s.in().getStepX() * lz, y,
-                s.origin().getZ() + 0.5 + s.across().getStepZ() * lx + s.in().getStepZ() * lz);
-    }
-
-    private static void look(ClientGameTestContext ctx, TestServerContext server, Vec3 from, Vec3 at) {
-        look(ctx, server, from.x, from.y, from.z, at);
     }
 
     private static boolean passable(ServerLevel level, BlockPos p) {
@@ -673,7 +656,7 @@ public class FisherMillClientTest implements FabricClientGameTest {
             for (int x = m.min().getX() + 2; x <= m.max().getX() - 2; x++)
                 for (int z = m.min().getZ() + 2; z <= m.max().getZ() - 2; z++) {
                     BlockPos p = new BlockPos(x, y, z);
-                    if (!standable(level, p)) continue;
+                    if (!indoors(m, p) || !standable(level, p)) continue;
                     out[f][1]++;
                     if (seen.contains(p)) out[f][0]++;
                 }

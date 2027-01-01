@@ -9,12 +9,10 @@
      "name": "backrooms:rope"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:random_chance",
-     "chance": 0.2
-    }
-   ]
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.2
+   }
   }
  ]
 }

@@ -36,6 +36,8 @@ import net.minecraft.world.phys.Vec3;
 
 /** What the staircase does to people: cold and heat, gusts (always warned of), lightning, the lightness you feel in the mist, and falling. */
 public final class Perils {
+    public static final net.lal.backrooms.LevelLinks.Link FELL = net.lal.backrooms.LevelLinks.way("stairs_fall", "level_64bit", "level0", "Falling a long way: you wake up", "always", false);
+
     private Perils() {}
 
     private static final Identifier FLOAT = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "stair_mist");
@@ -137,7 +139,7 @@ public final class Perils {
         p.connection.send(new ClientboundSetEntityMotionPacket(p));
     }
 
-    private static boolean inLift(ServerPlayer p) { return !p.level().getBlockState(BlockPos.containing(p.getX(), p.getY() + 3.2, p.getZ())).isAir(); }
+    public static boolean inLift(ServerPlayer p) { return !p.level().getBlockState(BlockPos.containing(p.getX(), p.getY() + 3.2, p.getZ())).isAir(); }
 
     /** In an electrical storm: sparks where it's going to strike for a second and a half, then it does. */
     private static void lightning(ServerLevel L, ServerPlayer p, One o, Num n) {
@@ -192,17 +194,25 @@ public final class Perils {
             p.resetFallDistance();
             p.setDeltaMovement(Vec3.ZERO);
             light(p, 0);
+            leapt(p);
             Doors.enter((ServerLevel) p.level(), p, Doors.OWN, n == null ? Num.ZERO : n);
             ServerPlayNetworking.send(p, new StairNet.Ride(5, Num.ZERO, Num.ZERO, 0, 0));
             taken++;
             return;
         }
+        leapt(p);
         wake(p);
         taken++;
     }
 
     /** Test hook: the next one falls into a place made from their own world. */
     public static boolean ownNext;
+
+    /** Off into the middle after twenty-one turns: it counts once they've woken up. */
+    private static void leapt(ServerPlayer p) {
+        var t = net.lal.backrooms.achieve.Tally.of(p);
+        if ((t.get("visit.stairs_hi") - t.get("visit.stairs_lo")) / LongStair.TURN >= 21) t.set("visit.leapt", 1);
+    }
 
     /** In Level 0, with something of them gone. */
     static void wake(ServerPlayer p) {
@@ -212,8 +222,10 @@ public final class Perils {
         p.resetFallDistance();
         p.setDeltaMovement(Vec3.ZERO);
         light(p, 0);
+        net.lal.backrooms.LevelLinks.by(p, FELL);
         BackroomsDims.send(p, to, at.getX() + .5, at.getY(), at.getZ() + .5, p.getRandom().nextFloat() * 360);
         p.resetFallDistance();
+        if (net.lal.backrooms.achieve.Tally.of(p).has("visit.leapt")) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.STAIRCASE, p, "leapt");
         Sanity.set(p, Math.min(Sanity.get(p), Math.max(12, Sanity.get(p) - 45)));
         ItemStack page = page(p);
         if (!p.getInventory().add(page)) p.drop(page, false, null);

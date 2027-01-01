@@ -221,8 +221,8 @@ def cuboid(f, t, texture, light=0):
 
 def drops_self(name, extra=None):
     w(D + f"backrooms/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [
-        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"backrooms:{name}"} | ({"functions": extra} if extra else {})],
-         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"backrooms:{name}"} | ({"modifier": extra} if extra else {})],
+         "condition": {"type": "minecraft:survives_explosion"}}]})
 
 
 def recipe(name, obj):
@@ -254,10 +254,9 @@ for name, (fn, title) in MATS.items():
     item_from(name + "_slab", s_b)
     lang[f"block.backrooms.{name}_slab"] = title + " Slab"
     w(D + f"backrooms/loot_table/blocks/{name}_slab.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
-        {"type": "minecraft:item", "name": f"backrooms:{name}_slab", "functions": [
-            {"function": "minecraft:set_count", "count": 2, "conditions": [{"condition": "minecraft:block_state_property", "block": f"backrooms:{name}_slab",
-                                                                             "properties": {"type": "double"}}]}]}],
-        "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        {"type": "minecraft:item", "name": f"backrooms:{name}_slab", "modifier":
+            {"type": "minecraft:set_count", "count": 2, "condition": {"type": "minecraft:match_block", "blocks": f"backrooms:{name}_slab", "state": {"type": "double"}}}}],
+        "condition": {"type": "minecraft:survives_explosion"}}]})
     # vertical slab: against north, turned
     vf, vt = (0, 0, 0), (16, 16, 8)
     v = bmodel(name + "_vertical_slab", {"textures": {"t": t, "particle": t}, "elements": [cuboid(vf, vt, t)]})
@@ -455,8 +454,8 @@ w(R + "models/item/sleeping_bag.json", {"parent": head, "display": scaled_displa
 item_from("sleeping_bag", "backrooms:item/sleeping_bag")
 lang["block.backrooms.sleeping_bag"] = "Sleeping Bag"
 w(D + "backrooms/loot_table/blocks/sleeping_bag.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "backrooms:sleeping_bag"}],
-    "conditions": [{"condition": "minecraft:block_state_property", "block": "backrooms:sleeping_bag", "properties": {"part": "head"}},
-                   {"condition": "minecraft:survives_explosion"}]}]})
+    "condition": {"type": "minecraft:all_of", "terms": [{"type": "minecraft:match_block", "blocks": "backrooms:sleeping_bag", "state": {"part": "head"}},
+                   {"type": "minecraft:survives_explosion"}]}}]})
 shaped("sleeping_bag", ["CCC", "KKK"], {"C": "backrooms:camp_cloth", "K": "backrooms:camp_carpet_scrap"}, "backrooms:sleeping_bag", 1, "misc")
 
 # the stash: a dented olive footlocker, rope round it, tape on the corners (shut, and with its lid up)
@@ -546,7 +545,7 @@ shapeless("spike_board", ["backrooms:camp_pallet_slab", "backrooms:ball_bearings
 # loot for the lines: now and then a length of rope (or the lights) back
 for blk, it in (("tripwire_rope", "rope"), ("hanging_rope", "rope"), ("fairy_lights", "fairy_light_string")):
     w(D + f"backrooms/loot_table/blocks/{blk}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"backrooms:{it}"}],
-                                                                                          "conditions": [{"condition": "minecraft:random_chance", "chance": 0.2}]}]})
+                                                                                          "condition": {"type": "minecraft:random_chance", "chance": 0.2}}]})
 w(D + "backrooms/loot_table/blocks/burning_flare.json", {"type": "minecraft:block", "pools": []})
 lang["block.backrooms.burning_flare"] = "Burning Flare"
 lang["block.backrooms.fairy_lights"] = "Fairy Lights"

@@ -40,7 +40,7 @@ public class BacteriaBrainClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         BacteriaConfig cfg = BacteriaConfig.get();
         cfg.spawnChance = 0;
@@ -116,6 +116,9 @@ public class BacteriaBrainClientTest implements FabricClientGameTest {
             check(t[0] >= cfg.noticeMinSeconds && t[1] <= cfg.noticeMaxSeconds * 1.5 + 0.01, "noticing times out of range");
 
             // a real one: in view down the corridor, it stops, takes you in, and hunts, after the notice time and not before
+            // (from more than 14 blocks it may turn and leave instead, one time in five: off here, and certain in the check after)
+            double retreat = cfg.falseRetreatChance;
+            cfg.falseRetreatChance = 0;
             tp(ctx, server, B.getX() + 2.5, B.getY(), B.getZ() + 3.5);
             ctx.waitTicks(10);
             server.runOnServer(s -> { b.brain.forceMood(Mood.WANDER); b.brain.forceGuess(null, 0); b.brain.hold(100000); b.teleportTo(B.getX() + 2.5, B.getY(), B.getZ() + 18.5); });
@@ -133,6 +136,20 @@ public class BacteriaBrainClientTest implements FabricClientGameTest {
             check(noticing >= 0, "it never stopped to look");
             check(hunted > noticing, "it hunted without noticing first: " + trace);
             check(hunted >= 10 && hunted <= 4.6 * 20, "noticing took " + hunted + " ticks");
+            // the false retreat: it takes you in the same way, then turns and leaves instead of hunting
+            cfg.falseRetreatChance = 1;
+            server.runOnServer(s -> { b.brain.forceMood(Mood.WANDER); b.brain.forceGuess(null, 0); b.brain.hold(100000); b.teleportTo(B.getX() + 2.5, B.getY(), B.getZ() + 18.5); });
+            server.runOnServer(s -> b.setYRot(180));
+            List<String> left = new ArrayList<>();
+            for (int i = 0; i < 160 && !(left.size() > 1 && left.get(left.size() - 2).startsWith("NOTICE")); i++) {
+                ctx.waitTick();
+                Mood m = server.computeOnServer(s -> b.brain.mood());
+                if (left.isEmpty() || !left.get(left.size() - 1).startsWith(m.name())) left.add(m + "@" + i);
+            }
+            BacteriaBrain.Act after = server.computeOnServer(s -> b.brain.act());
+            System.out.println("[bacteria-test] false retreat " + left + " " + after);
+            check(left.size() > 1 && left.get(left.size() - 1).startsWith("WANDER") && after == BacteriaBrain.Act.FALSE_RETREAT, "it should have turned and left: " + left + " " + after);
+            cfg.falseRetreatChance = retreat;
             server.runOnServer(s -> b.discard());
 
             // ---- losing the player: the hunt ends in a search, and the search in wandering again

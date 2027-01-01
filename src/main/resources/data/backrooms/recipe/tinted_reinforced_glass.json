@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " A ",
+  "AGA",
+  " A "
+ ],
+ "key": {
+  "G": "backrooms:reinforced_glass",
+  "A": "minecraft:amethyst_shard"
+ },
+ "result": {
+  "id": "backrooms:tinted_reinforced_glass",
+  "count": 2
+ }
+}

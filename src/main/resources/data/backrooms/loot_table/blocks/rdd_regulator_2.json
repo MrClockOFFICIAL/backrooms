@@ -6,14 +6,12 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "backrooms:rdd_regulator_2"
+     "name": "backrooms:gate_pump_2"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:survives_explosion"
-    }
-   ]
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   }
   }
  ]
 }

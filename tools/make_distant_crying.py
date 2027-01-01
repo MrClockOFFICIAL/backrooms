@@ -232,14 +232,14 @@ def corrupt(x, rng, amount):
 RMS_DB = {'distant_sobbing': -19.8, 'crying_between_breaths': -22.3, 'broken_whimpering': -20.6, 'stifled_crying': -21.5, 'crying_dying_down': -20.2, 'barely_there': -29.7}
 
 
-def finish(name, x, rng, cutoff, wet, rt60, corner, corrupt_amount, level):
+def finish(name, x, rng, cutoff, wet, rt60, corner, corrupt_amount, level, db=None):
     nz = np.nonzero(np.abs(x) > 1e-4 * np.abs(x).max())[0]
     x = x[: nz[-1] + int(0.3 * SR)] if len(nz) else x                                 # (no long empty tail)
     y = distance(x, rng, cutoff, wet, rt60, corner)
     y = corrupt(y, rng, corrupt_amount)
     fade = int(0.25 * SR)
     y[-fade:] *= np.linspace(1, 0, fade)
-    y = y / (y.std() + 1e-9) * 10 ** (RMS_DB[name] / 20)                                 # as quiet as the old recordings were
+    y = y / (y.std() + 1e-9) * 10 ** ((RMS_DB[name] if db is None else db) / 20)                                 # as quiet as the old recordings were
     y = y / max(1.0, np.abs(y).max() / 0.98)
     pcm = (y * 32767).astype(np.int16).tobytes()
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
@@ -247,78 +247,83 @@ def finish(name, x, rng, cutoff, wet, rt60, corner, corrupt_amount, level):
     print(f"{name}: {len(y) / SR:.1f} s")
 
 
-# ------------------------------------------------------------------ the six recordings
+def main():
+    # ------------------------------------------------------------------ the six recordings
 
-import os
-os.makedirs(OUT, exist_ok=True)
+    import os
+    os.makedirs(OUT, exist_ok=True)
 
-# 1. quiet, distant sobbing
-k = Take(101, 15)
-while k.t < 12:
-    k.sob_cluster(k.rng.uniform(0.6, 1.0))
-    if k.rng.random() < 0.4: k.sniff(0.5)
-    k.rest(0.8, 2.6)
-finish("distant_sobbing", k.buf, k.rng, 1500, 0.55, 2.2, False, 0.5, 0.8)
+    # 1. quiet, distant sobbing
+    k = Take(101, 15)
+    while k.t < 12:
+        k.sob_cluster(k.rng.uniform(0.6, 1.0))
+        if k.rng.random() < 0.4: k.sniff(0.5)
+        k.rest(0.8, 2.6)
+    finish("distant_sobbing", k.buf, k.rng, 1500, 0.55, 2.2, False, 0.5, 0.8)
 
-# 2. someone crying quietly between breaths
-k = Take(202, 17)
-while k.t < 14:
-    v, r = k.v, k.rng
-    k.put(v.breath(r.uniform(0.7, 1.2), True, shaky=r.integers(1, 4)), 0.9, (0.1, 0.3))
-    if r.random() < 0.7:
-        d = r.uniform(0.6, 1.3)
-        k.put(v.voiced(d, v.base * 1.15, v.base * 0.85, "uh", breathy=0.65, tremble=0.08) * 0.7 + v.breath(d, False), 0.8, (0.3, 0.9))
-    else:
-        k.put(v.breath(r.uniform(0.8, 1.4), False, shaky=r.integers(1, 4)), 0.8, (0.3, 0.9))
-    if r.random() < 0.35: k.sniff(0.5)
-    k.rest(0.4, 1.6)
-finish("crying_between_breaths", k.buf, k.rng, 1700, 0.5, 1.9, True, 0.45, 0.75)
+    # 2. someone crying quietly between breaths
+    k = Take(202, 17)
+    while k.t < 14:
+        v, r = k.v, k.rng
+        k.put(v.breath(r.uniform(0.7, 1.2), True, shaky=r.integers(1, 4)), 0.9, (0.1, 0.3))
+        if r.random() < 0.7:
+            d = r.uniform(0.6, 1.3)
+            k.put(v.voiced(d, v.base * 1.15, v.base * 0.85, "uh", breathy=0.65, tremble=0.08) * 0.7 + v.breath(d, False), 0.8, (0.3, 0.9))
+        else:
+            k.put(v.breath(r.uniform(0.8, 1.4), False, shaky=r.integers(1, 4)), 0.8, (0.3, 0.9))
+        if r.random() < 0.35: k.sniff(0.5)
+        k.rest(0.4, 1.6)
+    finish("crying_between_breaths", k.buf, k.rng, 1700, 0.5, 1.9, True, 0.45, 0.75)
 
-# 3. broken whimpering, now and then
-k = Take(303, 16)
-while k.t < 13:
-    k.whimper(k.rng.uniform(0.6, 1.0))
-    if k.rng.random() < 0.5: k.whimper(k.rng.uniform(0.4, 0.8))
-    k.put(k.v.breath(k.rng.uniform(0.4, 0.9), True, shaky=k.rng.integers(1, 3)), 0.6, (0.3, 1.0))
-    k.rest(1.2, 3.2)
-finish("broken_whimpering", k.buf, k.rng, 1900, 0.5, 2.0, False, 0.6, 0.75)
+    # 3. broken whimpering, now and then
+    k = Take(303, 16)
+    while k.t < 13:
+        k.whimper(k.rng.uniform(0.6, 1.0))
+        if k.rng.random() < 0.5: k.whimper(k.rng.uniform(0.4, 0.8))
+        k.put(k.v.breath(k.rng.uniform(0.4, 0.9), True, shaky=k.rng.integers(1, 3)), 0.6, (0.3, 1.0))
+        k.rest(1.2, 3.2)
+    finish("broken_whimpering", k.buf, k.rng, 1900, 0.5, 2.0, False, 0.6, 0.75)
 
-# 4. someone trying not to be heard
-k = Take(404, 16)
-while k.t < 13:
-    k.stifled(k.rng.uniform(0.6, 0.9))
-    if k.rng.random() < 0.5: k.sniff(0.4)
-    k.rest(1.0, 2.5)
-finish("stifled_crying", k.buf, k.rng, 1300, 0.45, 1.7, True, 0.4, 0.65)
+    # 4. someone trying not to be heard
+    k = Take(404, 16)
+    while k.t < 13:
+        k.stifled(k.rng.uniform(0.6, 0.9))
+        if k.rng.random() < 0.5: k.sniff(0.4)
+        k.rest(1.0, 2.5)
+    finish("stifled_crying", k.buf, k.rng, 1300, 0.45, 1.7, True, 0.4, 0.65)
 
-# 5. harder crying that slowly quiets
-k = Take(505, 22)
-while k.t < 19:
-    p = k.t / 19                                                                                 # how far through: it dies down
-    g = 1.0 - 0.75 * p
-    if p < 0.35 and k.rng.random() < 0.5: k.wail(g)
-    k.sob_cluster(g, n=int(k.rng.integers(3, 6) * (1 - p * 0.6)) or 1, pitch=1.15 - 0.2 * p)
-    k.rest(0.2 + 2.0 * p, 0.8 + 2.6 * p)
-    if p > 0.5 and k.rng.random() < 0.5: k.sniff(0.5 * g + 0.2)
-finish("crying_dying_down", k.buf, k.rng, 1700, 0.5, 2.4, False, 0.55, 0.85)
+    # 5. harder crying that slowly quiets
+    k = Take(505, 22)
+    while k.t < 19:
+        p = k.t / 19                                                                                 # how far through: it dies down
+        g = 1.0 - 0.75 * p
+        if p < 0.35 and k.rng.random() < 0.5: k.wail(g)
+        k.sob_cluster(g, n=int(k.rng.integers(3, 6) * (1 - p * 0.6)) or 1, pitch=1.15 - 0.2 * p)
+        k.rest(0.2 + 2.0 * p, 0.8 + 2.6 * p)
+        if p > 0.5 and k.rng.random() < 0.5: k.sniff(0.5 * g + 0.2)
+    finish("crying_dying_down", k.buf, k.rng, 1700, 0.5, 2.4, False, 0.55, 0.85)
 
-# 6. so faint it's almost the room tone
-k = Take(606, 14)
-while k.t < 11:
-    k.sob_cluster(k.rng.uniform(0.4, 0.8), n=int(k.rng.integers(1, 3)))
-    k.rest(1.5, 3.5)
-x = k.buf
-finish("barely_there", x, k.rng, 900, 0.7, 2.8, True, 0.8, 0.35)
+    # 6. so faint it's almost the room tone
+    k = Take(606, 14)
+    while k.t < 11:
+        k.sob_cluster(k.rng.uniform(0.4, 0.8), n=int(k.rng.integers(1, 3)))
+        k.rest(1.5, 3.5)
+    x = k.buf
+    finish("barely_there", x, k.rng, 900, 0.7, 2.8, True, 0.8, 0.35)
 
-# ------------------------------------------------------------------ the sound events
-NAMES = ["distant_sobbing", "crying_between_breaths", "broken_whimpering", "stifled_crying", "crying_dying_down", "barely_there"]
-sounds = json.load(open(R + "sounds.json"))
-lang = json.load(open(R + "lang/en_us.json"))
-for nm in NAMES:
-    key = f"ambient.backrooms.crying.{nm}"
-    sounds[key] = {"subtitle": "subtitles.backrooms.crying",
-                   "sounds": [{"name": f"backrooms:ambient/crying/{nm}", "attenuation_distance": 96, "stream": True}]}
-lang["subtitles.backrooms.crying"] = "Someone is crying, far away"
-json.dump(sounds, open(R + "sounds.json", "w"), indent=1)
-json.dump(lang, open(R + "lang/en_us.json", "w"), indent=1)
-print("sound events:", len(NAMES))
+    # ------------------------------------------------------------------ the sound events
+    NAMES = ["distant_sobbing", "crying_between_breaths", "broken_whimpering", "stifled_crying", "crying_dying_down", "barely_there"]
+    sounds = json.load(open(R + "sounds.json"))
+    lang = json.load(open(R + "lang/en_us.json"))
+    for nm in NAMES:
+        key = f"ambient.backrooms.crying.{nm}"
+        sounds[key] = {"subtitle": "subtitles.backrooms.crying",
+                       "sounds": [{"name": f"backrooms:ambient/crying/{nm}", "attenuation_distance": 96, "stream": True}]}
+    lang["subtitles.backrooms.crying"] = "Someone is crying, far away"
+    json.dump(sounds, open(R + "sounds.json", "w"), indent=1)
+    json.dump(lang, open(R + "lang/en_us.json", "w"), indent=1)
+    print("sound events:", len(NAMES))
+
+
+if __name__ == "__main__":
+    main()

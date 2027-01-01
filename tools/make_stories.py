@@ -38,6 +38,17 @@ from stories_fun import FUN
 from stories_shop import SHOP
 from stories_stair import STAIR
 from stories_pipes import PIPES
+from stories_lot import LOT
+from stories_rdd import RDD_NEW
+from stories_collective_new import COLLECTIVE_NEW
+from stories_potholes_new import POTHOLES_NEW
+from stories_level0_new import LEVEL0_NEW
+from stories_lot_new import LOT_NEW
+from stories_lattice_new import LATTICE_NEW
+from stories_dream import DREAM_NEW
+from stories_motion import MOTION_NEW
+from stories_mill import MILL_NEW
+from stories_town import TOWN
 
 COLS, ROWS = 33, 12
 
@@ -70,7 +81,7 @@ def java(s):
 
 
 entries = []
-for group in (SERIAL, HISTORY, MOMO, LEVELS, MORE_A, MORE_B, MORE_C, MORE_D, LATTICE, CLOCK, CLOCK_B, CLOCK_C, CLOCK_D, STUDIO, OFFICES, HOME, WATER, WEED, BACTERIA, BASEMENT, NEW_STUDIO, NEW_POOLS, NEW_OFFICES, NEW_HOME, NEW_BASEMENT, NEW_WATER, FUN, SHOP + STAIR, PIPES):
+for group in (SERIAL, HISTORY, MOMO, LEVELS, MORE_A, MORE_B, MORE_C, MORE_D, LATTICE, CLOCK, CLOCK_B, CLOCK_C, CLOCK_D, STUDIO, OFFICES, HOME, WATER, WEED, BACTERIA, BASEMENT, NEW_STUDIO, NEW_POOLS, NEW_OFFICES, NEW_HOME, NEW_BASEMENT, NEW_WATER, FUN, SHOP + STAIR, PIPES, LOT, TOWN, MILL_NEW, MOTION_NEW, DREAM_NEW, LATTICE_NEW, LOT_NEW, LEVEL0_NEW, RDD_NEW, COLLECTIVE_NEW, POTHOLES_NEW):
     for series, place, title, text in group:
         pages = []
         for p in text.strip().split("\n---\n"):
@@ -81,9 +92,17 @@ body = []
 for series, place, title, pages in entries:
     ps = ",\n                ".join(java(p) for p in pages)
     body.append(f"            new Lore.Entry({java(place)}, {java(title)}, new String[]{{\n                {ps}}}, {java(series) if series else 'null'})")
-joined = ",\n".join(body)
+PART = 300                                                    # (one method may hold only so much: the papers are listed in parts)
+parts = [body[i:i + PART] for i in range(0, len(body), PART)]
+methods = "\n".join(f"""
+    private static List<Lore.Entry> part{n}() {{
+        return List.of(
+{",".join(chr(10) + b for b in part)[1:]});
+    }}""" for n, part in enumerate(parts))
+calls = "\n".join(f"        all.addAll(part{n}());" for n in range(len(parts)))
 src = f"""package net.lal.backrooms.rdd;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -95,9 +114,11 @@ final class Stories {{
     private Stories() {{}}
 
     static List<Lore.Entry> all() {{
-        return List.of(
-{joined});
+        List<Lore.Entry> all = new ArrayList<>();
+{calls}
+        return List.copyOf(all);
     }}
+{methods}
 }}
 """
 open("src/main/java/net/lal/backrooms/rdd/Stories.java", "w").write(src)

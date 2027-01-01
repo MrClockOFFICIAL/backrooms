@@ -1,0 +1,60 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "bare": "backrooms:block/mill/obj/bare",
+  "particle": "backrooms:block/mill/obj/bare"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    3,
+    6.8
+   ],
+   "to": [
+    16,
+    4.6,
+    9.2
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      11.4,
+      16,
+      13
+     ],
+     "texture": "#bare"
+    },
+    "north": {
+     "uv": [
+      0,
+      11.4,
+      16,
+      13
+     ],
+     "texture": "#bare"
+    },
+    "up": {
+     "uv": [
+      0,
+      6.8,
+      16,
+      9.2
+     ],
+     "texture": "#bare"
+    },
+    "down": {
+     "uv": [
+      0,
+      6.8,
+      16,
+      9.2
+     ],
+     "texture": "#bare"
+    }
+   }
+  }
+ ]
+}

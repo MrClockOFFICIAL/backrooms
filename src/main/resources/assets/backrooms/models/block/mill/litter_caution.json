@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "litter_caution": "backrooms:block/mill/litter_caution",
+  "particle": "backrooms:block/mill/litter_caution"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.22999999999999998,
+    0
+   ],
+   "to": [
+    16,
+    0.22999999999999998,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#litter_caution"
+    }
+   }
+  }
+ ]
+}

@@ -40,7 +40,7 @@ public final class SpawnEggs {
         add("partypooper", net.lal.backrooms.fun.FunDirector.PARTYPOOPER);
         add("oosna", net.lal.backrooms.lattice.Oosna.TYPE);
         ALL.addAll(List.of(net.lal.backrooms.momo.MomoEntities.MOMO_SPAWN_EGG, net.lal.backrooms.bacteria.BacteriaEntities.BACTERIA_SPAWN_EGG,
-                net.lal.backrooms.level94.Level94Entities.ANIMATION_SPAWN_EGG, net.lal.backrooms.level1.Level1Entities.WORKER_SPAWN_EGG,
+                net.lal.backrooms.level94.Level94Entities.ANIMATION_SPAWN_EGG, net.lal.backrooms.level1.Level1Entities.WORKER_SPAWN_EGG, net.lal.backrooms.level1.Level1Entities.SURVIVOR_SPAWN_EGG,
                 net.lal.backrooms.level1.Level1Entities.SMILER_SPAWN_EGG, net.lal.backrooms.baylin.BaylinEntities.BAYLIN_SPAWN_EGG));
         ALL.addAll(NEW.values());
     }

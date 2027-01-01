@@ -72,7 +72,7 @@ public class BackroomsTiles extends SavedData {
         Integer main = floorY(tx, tz);
         if (main != null) out.add(main);
         String prefix = key(tx, tz) + "@";
-        for (var e : floors.entrySet()) if (e.getKey().startsWith(prefix)) out.add(e.getValue());
+        for (var e : floors.entrySet()) if (e.getKey().startsWith(prefix) && !e.getKey().contains("#")) out.add(e.getValue());
         return out;
     }
 
@@ -103,6 +103,37 @@ public class BackroomsTiles extends SavedData {
         setDirty();
     }
 
+    /** Which style of Level 0 a floor was built in, by the generator that plans before it builds (28 Dec); null: by an older one, or not built. Such sections are V3 too. */
+    public net.lal.backrooms.level0.L0Style planned(int tx, int tz, int y) {
+        Integer s = floors.get(layerKey(tx, tz, y) + "#v4");
+        return s == null ? null : net.lal.backrooms.level0.L0Style.values()[Math.max(0, Math.min(2, s))];
+    }
+
+    public void markPlanned(int tx, int tz, int y, net.lal.backrooms.level0.L0Style style) {
+        floors.put(layerKey(tx, tz, y) + "#v4", style.ordinal());
+        setDirty();
+    }
+
+    /**
+     * The style of new sections in this world. A world that had Level 0 in it before there were styles goes on in Rooms [ANSWER 28 Dec]; a new one gets the
+     * config's (Hybrid, unless changed), and keeps it.
+     */
+    public net.lal.backrooms.level0.L0Style style() {
+        if (net.lal.backrooms.level0.L0Style.force != null) return net.lal.backrooms.level0.L0Style.force;
+        Integer s = floors.get("#style");
+        if (s == null) {
+            net.lal.backrooms.level0.L0Style v = count() > 0 ? net.lal.backrooms.level0.L0Style.ROOMS : net.lal.backrooms.level0.L0Style.named(net.lal.backrooms.level0.L0Config.get().style);
+            setStyle(v);
+            return v;
+        }
+        return net.lal.backrooms.level0.L0Style.values()[Math.max(0, Math.min(2, s))];
+    }
+
+    public void setStyle(net.lal.backrooms.level0.L0Style style) {
+        floors.put("#style", style.ordinal());
+        setDirty();
+    }
+
     /** Built by either new generator (V2 tower or V3). */
     public boolean isNew(int tx, int tz) {
         return isV2(tx, tz) || isV3(tx, tz);
@@ -116,6 +147,12 @@ public class BackroomsTiles extends SavedData {
     /** Whether the floor at this height of the section has been built. */
     public boolean hasFloor(int tx, int tz, int y) {
         return floors.containsKey(layerKey(tx, tz, y)) || !isNew(tx, tz) && Integer.valueOf(y).equals(floorY(tx, tz));
+    }
+
+    /** Forgets that a floor of a section has been built (the section itself is still known, and what it's called), so that it can be built again. */
+    public void forgetFloor(int tx, int tz, int y) {
+        floors.remove(layerKey(tx, tz, y));
+        setDirty();
     }
 
     public void addFloor(int tx, int tz, int y) {

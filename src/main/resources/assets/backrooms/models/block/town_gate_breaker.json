@@ -1,0 +1,207 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "m": "backrooms:block/town_gate_steel",
+  "k": "backrooms:block/town_duct_black",
+  "r": "backrooms:block/town_duct_red",
+  "h": "backrooms:block/town_gate_hazard",
+  "g": "backrooms:block/town_duct_glow",
+  "b": "backrooms:block/town_duct_brass_pipe",
+  "particle": "backrooms:block/town_gate_steel"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    12
+   ],
+   "to": [
+    14,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#m"
+    },
+    "south": {
+     "texture": "#m"
+    },
+    "east": {
+     "texture": "#m"
+    },
+    "west": {
+     "texture": "#m"
+    },
+    "up": {
+     "texture": "#m"
+    },
+    "down": {
+     "texture": "#m"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    1,
+    11.5
+   ],
+   "to": [
+    13,
+    15,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#h"
+    },
+    "south": {
+     "texture": "#h"
+    },
+    "east": {
+     "texture": "#h"
+    },
+    "west": {
+     "texture": "#h"
+    },
+    "up": {
+     "texture": "#h"
+    },
+    "down": {
+     "texture": "#h"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    2.5,
+    11.2
+   ],
+   "to": [
+    11.5,
+    13.5,
+    11.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#k"
+    },
+    "south": {
+     "texture": "#k"
+    },
+    "east": {
+     "texture": "#k"
+    },
+    "west": {
+     "texture": "#k"
+    },
+    "up": {
+     "texture": "#k"
+    },
+    "down": {
+     "texture": "#k"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    4,
+    8.5
+   ],
+   "to": [
+    11,
+    6,
+    11.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#r"
+    },
+    "south": {
+     "texture": "#r"
+    },
+    "east": {
+     "texture": "#r"
+    },
+    "west": {
+     "texture": "#r"
+    },
+    "up": {
+     "texture": "#r"
+    },
+    "down": {
+     "texture": "#r"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    13.8,
+    11
+   ],
+   "to": [
+    7.4,
+    14.8,
+    11.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#k"
+    },
+    "south": {
+     "texture": "#k"
+    },
+    "east": {
+     "texture": "#k"
+    },
+    "west": {
+     "texture": "#k"
+    },
+    "up": {
+     "texture": "#k"
+    },
+    "down": {
+     "texture": "#k"
+    }
+   }
+  },
+  {
+   "from": [
+    8.6,
+    13.8,
+    11
+   ],
+   "to": [
+    10,
+    14.8,
+    11.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#r"
+    },
+    "south": {
+     "texture": "#r"
+    },
+    "east": {
+     "texture": "#r"
+    },
+    "west": {
+     "texture": "#r"
+    },
+    "up": {
+     "texture": "#r"
+    },
+    "down": {
+     "texture": "#r"
+    }
+   },
+   "light_emission": 10
+  }
+ ]
+}

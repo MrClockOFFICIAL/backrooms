@@ -1,0 +1,244 @@
+{
+ "variants": {
+  "facing=north,letter=0,worn=false": {
+   "model": "backrooms:block/halls/letter_a_0"
+  },
+  "facing=east,letter=0,worn=false": {
+   "model": "backrooms:block/halls/letter_a_0",
+   "y": 90
+  },
+  "facing=south,letter=0,worn=false": {
+   "model": "backrooms:block/halls/letter_a_0",
+   "y": 180
+  },
+  "facing=west,letter=0,worn=false": {
+   "model": "backrooms:block/halls/letter_a_0",
+   "y": 270
+  },
+  "facing=north,letter=0,worn=true": {
+   "model": "backrooms:block/halls/letter_a_1"
+  },
+  "facing=east,letter=0,worn=true": {
+   "model": "backrooms:block/halls/letter_a_1",
+   "y": 90
+  },
+  "facing=south,letter=0,worn=true": {
+   "model": "backrooms:block/halls/letter_a_1",
+   "y": 180
+  },
+  "facing=west,letter=0,worn=true": {
+   "model": "backrooms:block/halls/letter_a_1",
+   "y": 270
+  },
+  "facing=north,letter=1,worn=false": {
+   "model": "backrooms:block/halls/letter_b_0"
+  },
+  "facing=east,letter=1,worn=false": {
+   "model": "backrooms:block/halls/letter_b_0",
+   "y": 90
+  },
+  "facing=south,letter=1,worn=false": {
+   "model": "backrooms:block/halls/letter_b_0",
+   "y": 180
+  },
+  "facing=west,letter=1,worn=false": {
+   "model": "backrooms:block/halls/letter_b_0",
+   "y": 270
+  },
+  "facing=north,letter=1,worn=true": {
+   "model": "backrooms:block/halls/letter_b_1"
+  },
+  "facing=east,letter=1,worn=true": {
+   "model": "backrooms:block/halls/letter_b_1",
+   "y": 90
+  },
+  "facing=south,letter=1,worn=true": {
+   "model": "backrooms:block/halls/letter_b_1",
+   "y": 180
+  },
+  "facing=west,letter=1,worn=true": {
+   "model": "backrooms:block/halls/letter_b_1",
+   "y": 270
+  },
+  "facing=north,letter=2,worn=false": {
+   "model": "backrooms:block/halls/letter_c_0"
+  },
+  "facing=east,letter=2,worn=false": {
+   "model": "backrooms:block/halls/letter_c_0",
+   "y": 90
+  },
+  "facing=south,letter=2,worn=false": {
+   "model": "backrooms:block/halls/letter_c_0",
+   "y": 180
+  },
+  "facing=west,letter=2,worn=false": {
+   "model": "backrooms:block/halls/letter_c_0",
+   "y": 270
+  },
+  "facing=north,letter=2,worn=true": {
+   "model": "backrooms:block/halls/letter_c_1"
+  },
+  "facing=east,letter=2,worn=true": {
+   "model": "backrooms:block/halls/letter_c_1",
+   "y": 90
+  },
+  "facing=south,letter=2,worn=true": {
+   "model": "backrooms:block/halls/letter_c_1",
+   "y": 180
+  },
+  "facing=west,letter=2,worn=true": {
+   "model": "backrooms:block/halls/letter_c_1",
+   "y": 270
+  },
+  "facing=north,letter=3,worn=false": {
+   "model": "backrooms:block/halls/letter_d_0"
+  },
+  "facing=east,letter=3,worn=false": {
+   "model": "backrooms:block/halls/letter_d_0",
+   "y": 90
+  },
+  "facing=south,letter=3,worn=false": {
+   "model": "backrooms:block/halls/letter_d_0",
+   "y": 180
+  },
+  "facing=west,letter=3,worn=false": {
+   "model": "backrooms:block/halls/letter_d_0",
+   "y": 270
+  },
+  "facing=north,letter=3,worn=true": {
+   "model": "backrooms:block/halls/letter_d_1"
+  },
+  "facing=east,letter=3,worn=true": {
+   "model": "backrooms:block/halls/letter_d_1",
+   "y": 90
+  },
+  "facing=south,letter=3,worn=true": {
+   "model": "backrooms:block/halls/letter_d_1",
+   "y": 180
+  },
+  "facing=west,letter=3,worn=true": {
+   "model": "backrooms:block/halls/letter_d_1",
+   "y": 270
+  },
+  "facing=north,letter=4,worn=false": {
+   "model": "backrooms:block/halls/letter_e_0"
+  },
+  "facing=east,letter=4,worn=false": {
+   "model": "backrooms:block/halls/letter_e_0",
+   "y": 90
+  },
+  "facing=south,letter=4,worn=false": {
+   "model": "backrooms:block/halls/letter_e_0",
+   "y": 180
+  },
+  "facing=west,letter=4,worn=false": {
+   "model": "backrooms:block/halls/letter_e_0",
+   "y": 270
+  },
+  "facing=north,letter=4,worn=true": {
+   "model": "backrooms:block/halls/letter_e_1"
+  },
+  "facing=east,letter=4,worn=true": {
+   "model": "backrooms:block/halls/letter_e_1",
+   "y": 90
+  },
+  "facing=south,letter=4,worn=true": {
+   "model": "backrooms:block/halls/letter_e_1",
+   "y": 180
+  },
+  "facing=west,letter=4,worn=true": {
+   "model": "backrooms:block/halls/letter_e_1",
+   "y": 270
+  },
+  "facing=north,letter=5,worn=false": {
+   "model": "backrooms:block/halls/letter_f_0"
+  },
+  "facing=east,letter=5,worn=false": {
+   "model": "backrooms:block/halls/letter_f_0",
+   "y": 90
+  },
+  "facing=south,letter=5,worn=false": {
+   "model": "backrooms:block/halls/letter_f_0",
+   "y": 180
+  },
+  "facing=west,letter=5,worn=false": {
+   "model": "backrooms:block/halls/letter_f_0",
+   "y": 270
+  },
+  "facing=north,letter=5,worn=true": {
+   "model": "backrooms:block/halls/letter_f_1"
+  },
+  "facing=east,letter=5,worn=true": {
+   "model": "backrooms:block/halls/letter_f_1",
+   "y": 90
+  },
+  "facing=south,letter=5,worn=true": {
+   "model": "backrooms:block/halls/letter_f_1",
+   "y": 180
+  },
+  "facing=west,letter=5,worn=true": {
+   "model": "backrooms:block/halls/letter_f_1",
+   "y": 270
+  },
+  "facing=north,letter=6,worn=false": {
+   "model": "backrooms:block/halls/letter_g_0"
+  },
+  "facing=east,letter=6,worn=false": {
+   "model": "backrooms:block/halls/letter_g_0",
+   "y": 90
+  },
+  "facing=south,letter=6,worn=false": {
+   "model": "backrooms:block/halls/letter_g_0",
+   "y": 180
+  },
+  "facing=west,letter=6,worn=false": {
+   "model": "backrooms:block/halls/letter_g_0",
+   "y": 270
+  },
+  "facing=north,letter=6,worn=true": {
+   "model": "backrooms:block/halls/letter_g_1"
+  },
+  "facing=east,letter=6,worn=true": {
+   "model": "backrooms:block/halls/letter_g_1",
+   "y": 90
+  },
+  "facing=south,letter=6,worn=true": {
+   "model": "backrooms:block/halls/letter_g_1",
+   "y": 180
+  },
+  "facing=west,letter=6,worn=true": {
+   "model": "backrooms:block/halls/letter_g_1",
+   "y": 270
+  },
+  "facing=north,letter=7,worn=false": {
+   "model": "backrooms:block/halls/letter_h_0"
+  },
+  "facing=east,letter=7,worn=false": {
+   "model": "backrooms:block/halls/letter_h_0",
+   "y": 90
+  },
+  "facing=south,letter=7,worn=false": {
+   "model": "backrooms:block/halls/letter_h_0",
+   "y": 180
+  },
+  "facing=west,letter=7,worn=false": {
+   "model": "backrooms:block/halls/letter_h_0",
+   "y": 270
+  },
+  "facing=north,letter=7,worn=true": {
+   "model": "backrooms:block/halls/letter_h_1"
+  },
+  "facing=east,letter=7,worn=true": {
+   "model": "backrooms:block/halls/letter_h_1",
+   "y": 90
+  },
+  "facing=south,letter=7,worn=true": {
+   "model": "backrooms:block/halls/letter_h_1",
+   "y": 180
+  },
+  "facing=west,letter=7,worn=true": {
+   "model": "backrooms:block/halls/letter_h_1",
+   "y": 270
+  }
+ }
+}

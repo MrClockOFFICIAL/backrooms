@@ -381,7 +381,7 @@ def smoke():
             for f in faces:
                 if f != "down" or not low: faces[f]["cullface"] = f
             t = {"sprite": f"backrooms:block/lf/smoke_{thin}", "force_translucent": True}
-            w(R + f"models/block/lf_smoke_{low}{thin}.json", {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": {"s": t, "particle": t}, "elements": [{"from": [0, y, 0], "to": [16, 16, 16], "shade": False, "faces": faces}]})
+            w(R + f"models/block/lf_smoke_{low}{thin}.json", {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": {"s": t, "particle": t}, "elements": [{"from": [0, y, 0], "to": [16, 16, 16], "shade_direction_override": "up", "faces": faces}]})
             v[f"low={str(bool(low)).lower()},thin={str(bool(thin)).lower()}"] = {"model": f"backrooms:block/lf_smoke_{low}{thin}"}
     w(R + "blockstates/lf_smoke.json", {"variants": v})
     S.MADE["lf_smoke"] = "Afterparty Smoke"
@@ -405,7 +405,7 @@ def lights():
             hot = ((255, 240, 206), (255, 214, 150), (244, 246, 236), (150, 90, 255))[st] if on else (150, 142, 124)
             t = f"glass_{st}_{'on' if on else 'off'}"
             save(flat(hot, 32, 3), t)
-            em = {"light_emission": 15, "shade": False} if on else {}
+            em = {"light_emission": 15, "shade_direction_override": "up"} if on else {}
             tex = {"c": "backrooms:block/lf/" + ("ceiling_dark" if st == 3 else "ceiling_tile" if st == 0 else "ceiling"), "g": "backrooms:block/lf/" + t, "r": "backrooms:block/lf/white"}
             tex["particle"] = tex["c"]
             els = [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {f: {"texture": "#c", "cullface": f} for f in S.FACES}}]

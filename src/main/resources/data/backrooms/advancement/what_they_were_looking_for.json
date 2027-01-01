@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:power_to_the_floors",
+ "display": {
+  "icon": {
+   "id": "backrooms:mill_whistle"
+  },
+  "title": {
+   "translate": "advancements.backrooms.what_they_were_looking_for.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.what_they_were_looking_for.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:interacted",
+   "conditions": {
+    "what": "hidden_chest"
+   }
+  }
+ }
+}

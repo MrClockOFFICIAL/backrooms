@@ -1,0 +1,27 @@
+{
+ "parent": "backrooms:push_bar",
+ "display": {
+  "icon": {
+   "id": "backrooms:hall_folding_chair"
+  },
+  "title": {
+   "translate": "advancements.backrooms.safe_room.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.safe_room.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:counted",
+   "conditions": {
+    "what": "corridor_ticks",
+    "at_least": 12000
+   }
+  }
+ }
+}

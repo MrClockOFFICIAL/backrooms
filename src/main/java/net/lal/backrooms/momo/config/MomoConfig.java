@@ -30,11 +30,11 @@ public final class MomoConfig {
     public int configVersion = 0;
     public static final int CURRENT_VERSION = 6;
 
-    /** Her look: "random" (each Momo one or the other, half and half), "new" (the bird-human hybrid of Beta 1.0.01) or "classic" (Alpha and Beta 1.0). */
+    /** Her look: "random" (95 in 100 are the real one, the rest one of the older two), "real" (after the sculpture, Beta 1.3), "new" (the bird-human hybrid of Beta 1.0.01) or "classic" (Alpha and Beta 1.0). */
     public String look = "random";
 
     /**
-     * Her sounds: "match" (the default: a classic-look Momo uses the old sounds, a new-look one the new voice),
+     * Her sounds: "match" (the default: a classic-look Momo uses the old sounds, any other the new voice),
      * "new" (always the new set) or "classic" (always the old set: drone, reversed vanish, stinger sweep).
      */
     public String sounds = "match";
@@ -58,59 +58,92 @@ public final class MomoConfig {
         public double overworldReplyChance = 0.6, overworldDelayFactor = 3.0;
         /** How much each text draws her (ticks of her pace brought nearer; several in a short time add up), and how many lies until she stops believing. */
         public int textCostTicks = 600;
+        /** How many lies until she stops believing you. */
         public int liesUntilDisbelief = 2;
         /** She brings up the player's own chats with friends (read_chats), about this share of her messages, from the last read_chats_days days. */
         public boolean readChats = true;
+        /** The share of her messages that bring up your own chats (0 to 1). */
         public double readChatsChance = 1.0 / 30;
+        /** How many days back she reads. */
         public int readChatsDays = 3;
         /** Special messages. */
         public boolean lateNight = true, friendImpersonation = true;
         /** Nothing can be ordered in the backrooms (Manny, trapeatzbeatz, DoorDash, shops). */
         public boolean blockOrdering = true;
+        /** The chance, per message, that she writes as a friend of yours (0 to 1). */
         public double friendImpersonationChance = 0.0003;
+        /** Whether she swears. */
         public boolean swearing = true;
+        /** Whether her messages may be gory. */
         public boolean gore = true;
+        /** What she may know about the world outside the game. */
         @com.google.gson.annotations.SerializedName("fourth_wall") public FourthWall fourthWall = new FourthWall();
+        /** Whether the lines meant for certain players by name are used. */
         public boolean namedPlayers = true;
 
         // ---- calls and voicemail
+        /** Whether she calls. */
         public boolean calls = true;
         /** Of the messages she starts on her own, this share is a call instead; of those, this share leaves a voicemail transcript. */
         @com.google.gson.annotations.SerializedName("call_chance") public double callChance = 1.0 / 12;
+        /** Of her calls, the share that leaves a voicemail you can read (0 to 1). */
         @com.google.gson.annotations.SerializedName("voicemail_chance") public double voicemailChance = 0.5;
         // ---- long silences, and the flood that ends one
+        /** Whether she sometimes goes silent for days and then writes a great deal at once. */
         public boolean floods = true;
+        /** The chance, each day, that a silence begins (0 to 1). */
         @com.google.gson.annotations.SerializedName("silence_chance") public double silenceChance = 0.08;
+        /** Days a silence lasts at least. */
         @com.google.gson.annotations.SerializedName("silence_days_min") public double silenceDaysMin = 2;
+        /** Days a silence lasts at most. */
         @com.google.gson.annotations.SerializedName("silence_days_max") public double silenceDaysMax = 5;
+        /** Messages in the flood after it, at least. */
         @com.google.gson.annotations.SerializedName("flood_min") public int floodMin = 10;
+        /** Messages in the flood after it, at most. */
         @com.google.gson.annotations.SerializedName("flood_max") public int floodMax = 25;
+        /** The most floods in an hour. */
         @com.google.gson.annotations.SerializedName("flood_max_per_hour") public int floodMaxPerHour = 1;
         // ---- her messages make a noise
+        /** Whether a message from her makes your phone buzz out loud. */
         public boolean buzz = true;
+        /** How loud the buzz is. */
         @com.google.gson.annotations.SerializedName("buzz_volume") public double buzzVolume = 1.2;
+        /** How far away the buzz can be heard by things that listen, in blocks. */
         @com.google.gson.annotations.SerializedName("buzz_hearing") public double buzzHearing = 24;
+        /** How often she writes on purpose, to hear where you are (0 to 1). */
         @com.google.gson.annotations.SerializedName("buzz_tactic_chance") public double buzzTacticChance = 0.2;
         // ---- typing, and nothing sent
+        /** Whether she is sometimes seen typing and sends nothing. */
         @com.google.gson.annotations.SerializedName("typing_tease") public boolean typingTease = true;
+        /** How often that is (0 to 1). */
         @com.google.gson.annotations.SerializedName("typing_tease_chance") public double typingTeaseChance = 1.0 / 6;
+        /** Seconds she types, at least. */
         @com.google.gson.annotations.SerializedName("typing_min_seconds") public int typingMinSeconds = 30;
+        /** Seconds she types, at most. */
         @com.google.gson.annotations.SerializedName("typing_max_seconds") public int typingMaxSeconds = 240;
+        /** How often she sends something after all (0 to 1). */
         @com.google.gson.annotations.SerializedName("typing_then_send_chance") public double typingThenSendChance = 0.25;
         // ---- messages that come through broken: sanity below these, or her nearer than these (blocks), for mild / medium / heavy
+        /** Whether messages come through broken when your sanity is low or she is near. */
         public boolean corruption = true;
+        /** Whether her name breaks up too. */
         @com.google.gson.annotations.SerializedName("corruption_name") public boolean corruptionName = true;
+        /** Sanity (0 to 100) below which they are a little, more and badly broken. */
         @com.google.gson.annotations.SerializedName("corruption_sanity") public double[] corruptionSanity = {60, 40, 20};
+        /** Sanity (0 to 100) below which her name breaks up. */
         @com.google.gson.annotations.SerializedName("corruption_name_sanity") public double corruptionNameSanity = 12;
+        /** How near she has to be for them to be more, and badly, broken, in blocks. */
         @com.google.gson.annotations.SerializedName("corruption_near") public double[] corruptionNear = {16, 5};
         /** How often she writes about something that has just happened (within her usual cooldowns). */
         @com.google.gson.annotations.SerializedName("event_text_chance") public double eventTextChance = 0.12;
         /** Single subjects that can be turned off. */
         public Topics topics = new Topics();
         public static final class Topics {
+            /** Whether she talks about him. */
             @com.google.gson.annotations.SerializedName("pooh_shiesty") public boolean poohShiesty = true;
         }
         public static final class FourthWall {
+            /** Whether she may use your name, the real time and date, and that this is a game. */
             public boolean username = true, realtime = true, game = true;
         }
     }
@@ -119,6 +152,7 @@ public final class MomoConfig {
     public Relationship relationship = new Relationship();
 
     public static final class Relationship {
+        /** Whether she keeps score of what each player does, and changes with it. */
         public boolean enabled = true;
         /** Multiplies every change below. */
         public double changeScale = 1;
@@ -130,19 +164,27 @@ public final class MomoConfig {
         public double friendAffection = 35, fearHigh = 30, preyAffection = 20, rivalRespect = 35, enemyAffection = 45, enemyRespect = 30, obsessionInterest = 65, obsessionAffection = 55;
         /** While a grudge stands affection can't rise above this; a grudge fades by this much a Minecraft day, and by this much for an apology. */
         public double grudgeAffectionCap = 10, grudgeFadePerDay = 1, grudgeApology = 8;
+        /** Whether she gets jealous. */
         public boolean jealousy = true;
         /** Her opinions about things players mention: on or off, how often she reacts, and how long a subject stays open once they have brought it up. */
         public boolean mentions = true;
+        /** How often she reacts to something you mention (0 to 1). */
         @com.google.gson.annotations.SerializedName("mention_reaction_chance") public double mentionReactionChance = 0.7;
+        /** Minutes a subject stays open once you have brought it up. */
         @com.google.gson.annotations.SerializedName("topic_open_minutes") public double topicOpenMinutes = 10;
+        /** Messages a subject stays open for. */
         @com.google.gson.annotations.SerializedName("topic_open_messages") public int topicOpenMessages = 6;
         /** What she leaves in the world for players: on or off, how far apart (minutes of play), and how often a gift is a real one, for each type. */
         public boolean gifts = true;
+        /** Minutes of play between two gifts, at least. */
         @com.google.gson.annotations.SerializedName("gift_minutes_min") public double giftMinutesMin = 30;
+        /** Minutes of play between two gifts, at most. */
         @com.google.gson.annotations.SerializedName("gift_minutes_max") public double giftMinutesMax = 60;
+        /** How often a gift is a real one, for each type of relationship (0 to 1). */
         @com.google.gson.annotations.SerializedName("gift_real") public java.util.Map<String, Double> giftReal = defaultGiftReal();
         /** Which kinds of trap she may use, and whether any of them may be poison. */
         @com.google.gson.annotations.SerializedName("gift_traps") public java.util.List<String> giftTraps = new java.util.ArrayList<>(java.util.List.of("bait", "poison", "edge", "empty"));
+        /** How often a gift that is not real is poisoned (0 to 1). */
         @com.google.gson.annotations.SerializedName("gift_poison") public boolean giftPoison = true;
 
         static java.util.Map<String, Double> defaultGiftReal() {
@@ -214,6 +256,7 @@ public final class MomoConfig {
         }
     }
 
+    /** Ticks between two rolls for her to come, for each player in the backrooms (20 are a second). */
     public int spawnCheckIntervalTicks = 600;
     /** Chance per roll that something happens (a real encounter or a false sighting). */
     public double spawnChance = 0.4;
@@ -223,6 +266,7 @@ public final class MomoConfig {
     public int encounterCooldownTicks = 3000;
     /** Minimum time between false sightings for one player. */
     public int apparitionCooldownTicks = 2400;
+    /** The most of her near one player at once. */
     public int maxActiveMomo = 1;
     /** She never spawns closer than this to a player. */
     public double minSpawnDistance = 18;
@@ -230,8 +274,11 @@ public final class MomoConfig {
     public int minConnectedSections = 1;
 
     // ---- the entity
+    /** Hit points (a player has 20). */
     public double maxHealth = 150;
+    /** How fast she walks (a player is 0.1, a zombie .23). */
     public double movementSpeed = 0.32;
+    /** What one blow does, in hit points. */
     public double attackDamage = 8;
     /** How far she notices and tracks players. */
     public double detectionRange = 45;
@@ -267,6 +314,7 @@ public final class MomoConfig {
     public List<Stage> stages = defaultStages();
 
     public static final class Stage {
+        /** What this step is, for whoever reads the file. */
         public String note = "";
         /** Distance band for observation sightings. */
         public double observeMinDistance, observeMaxDistance;
@@ -304,13 +352,25 @@ public final class MomoConfig {
         return s;
     }
 
-    /** Whether this Momo wears her original look (the "look" setting; "random" is half and half by her id). */
-    public static boolean classicLook(java.util.UUID id) {
-        return switch (get().look) {
-            case "classic" -> true;
-            case "new" -> false;
-            default -> (id.getLeastSignificantBits() & 1) == 0;
+    /** How a Momo can look. */
+    public enum Look { REAL, BIRD, CLASSIC }
+
+    /** Which look is this Momo's (the "look" setting; with "random", by her id: 95 in 100 real, and the other five shared by the older two). */
+    public static Look look(java.util.UUID id) {
+        return switch (get().look == null ? "random" : get().look) {
+            case "real" -> Look.REAL;
+            case "classic" -> Look.CLASSIC;
+            case "new" -> Look.BIRD;
+            default -> {
+                long n = Math.floorMod(id.getLeastSignificantBits(), 1000L);
+                yield n < 25 ? Look.CLASSIC : n < 50 ? Look.BIRD : Look.REAL;
+            }
         };
+    }
+
+    /** Whether this Momo wears her original look. */
+    public static boolean classicLook(java.util.UUID id) {
+        return look(id) == Look.CLASSIC;
     }
 
     /** Whether this Momo uses the classic sounds, by the "sounds" setting. */

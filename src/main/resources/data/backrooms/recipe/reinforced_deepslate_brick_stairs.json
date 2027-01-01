@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:reinforced_deepslate_bricks",
+ "result": {
+  "id": "backrooms:reinforced_deepslate_brick_stairs",
+  "count": 1
+ }
+}

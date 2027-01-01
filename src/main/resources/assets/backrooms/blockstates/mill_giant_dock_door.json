@@ -1,0 +1,76 @@
+{
+ "variants": {
+  "part=0": {
+   "model": "backrooms:block/mill/giant/dock_door_0"
+  },
+  "part=1": {
+   "model": "backrooms:block/mill/giant/dock_door_1"
+  },
+  "part=2": {
+   "model": "backrooms:block/mill/giant/dock_door_1"
+  },
+  "part=3": {
+   "model": "backrooms:block/mill/giant/dock_door_1"
+  },
+  "part=4": {
+   "model": "backrooms:block/mill/giant/dock_door_1"
+  },
+  "part=5": {
+   "model": "backrooms:block/mill/giant/dock_door_2"
+  },
+  "part=6": {
+   "model": "backrooms:block/mill/giant/dock_door_3"
+  },
+  "part=7": {
+   "model": "backrooms:block/mill/giant/dock_door_4"
+  },
+  "part=8": {
+   "model": "backrooms:block/mill/giant/dock_door_4"
+  },
+  "part=9": {
+   "model": "backrooms:block/mill/giant/dock_door_4"
+  },
+  "part=10": {
+   "model": "backrooms:block/mill/giant/dock_door_4"
+  },
+  "part=11": {
+   "model": "backrooms:block/mill/giant/dock_door_5"
+  },
+  "part=12": {
+   "model": "backrooms:block/mill/giant/dock_door_6"
+  },
+  "part=13": {
+   "model": "backrooms:block/mill/giant/dock_door_7"
+  },
+  "part=14": {
+   "model": "backrooms:block/mill/giant/dock_door_8"
+  },
+  "part=15": {
+   "model": "backrooms:block/mill/giant/dock_door_9"
+  },
+  "part=16": {
+   "model": "backrooms:block/mill/giant/dock_door_10"
+  },
+  "part=17": {
+   "model": "backrooms:block/mill/giant/dock_door_11"
+  },
+  "part=18": {
+   "model": "backrooms:block/mill/giant/dock_door_12"
+  },
+  "part=19": {
+   "model": "backrooms:block/mill/giant/dock_door_13"
+  },
+  "part=20": {
+   "model": "backrooms:block/mill/giant/dock_door_14"
+  },
+  "part=21": {
+   "model": "backrooms:block/mill/giant/dock_door_15"
+  },
+  "part=22": {
+   "model": "backrooms:block/mill/giant/dock_door_16"
+  },
+  "part=23": {
+   "model": "backrooms:block/mill/giant/dock_door_17"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "backrooms:riveted_steel",
+  "minecraft:water_bucket"
+ ],
+ "result": {
+  "id": "backrooms:rusted_riveted_steel",
+  "count": 1
+ }
+}

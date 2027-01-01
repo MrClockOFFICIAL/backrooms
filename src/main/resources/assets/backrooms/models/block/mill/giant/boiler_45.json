@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_plate": "backrooms:block/mill/obj/g_plate",
+  "particle": "backrooms:block/mill/obj/g_plate"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2.638,
+    3.269
+   ],
+   "to": [
+    16,
+    12.644,
+    4.769
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      5.99,
+      16,
+      16.0
+     ],
+     "texture": "#g_plate"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     7.641,
+     4.019
+    ],
+    "axis": "x",
+    "angle": 15.0
+   }
+  }
+ ]
+}

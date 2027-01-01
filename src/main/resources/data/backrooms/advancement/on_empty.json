@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:almond_water",
+ "display": {
+  "icon": {
+   "id": "minecraft:glass_bottle"
+  },
+  "title": {
+   "translate": "advancements.backrooms.on_empty.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.on_empty.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:vital_changed",
+   "conditions": {
+    "what": "on_empty"
+   }
+  }
+ }
+}

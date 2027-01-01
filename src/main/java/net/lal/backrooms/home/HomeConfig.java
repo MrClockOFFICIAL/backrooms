@@ -19,6 +19,7 @@ import net.lal.backrooms.BackroomsMod;
 public final class HomeConfig {
     /** One of the right sort of office area in so many has a glowing door in it; every sunken carpet room has one. It gets likelier by so much of itself with each floor up. */
     public int glowingDoorIn = 60;
+    /** How much likelier a glowing door gets with each floor up (.1: a tenth). */
     public double glowingDoorPerFloor = .1;
     /** One section floor in so many has a glowing door back to the offices, and the Front Door. */
     public int wayBack = 40, frontDoor = 400;

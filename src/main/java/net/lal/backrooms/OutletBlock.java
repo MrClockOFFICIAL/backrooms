@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -70,7 +69,7 @@ public class OutletBlock extends WallFixtureBlock {
         if (shake == 0) {
             if (r.nextFloat() < 0.4f) {                                             // a shiver starts
                 level.setBlock(pos, state.setValue(SHAKE, 1 + r.nextInt(2)), Block.UPDATE_CLIENTS);
-                level.playSound(null, pos, SoundEvents.SILVERFISH_STEP, SoundSource.BLOCKS, 0.12f, 1.6f + r.nextFloat() * 0.3f);
+                level.playSound(null, pos, LevelSounds.OUTLET_RATTLE, SoundSource.BLOCKS, 0.5f, 0.95f + r.nextFloat() * 0.15f);
                 level.scheduleTick(pos, this, 2);
             } else level.scheduleTick(pos, this, 20 + r.nextInt(50));
         } else if (r.nextFloat() < 0.22f) {                                         // and stops
@@ -78,7 +77,7 @@ public class OutletBlock extends WallFixtureBlock {
             level.scheduleTick(pos, this, 30 + r.nextInt(60));
         } else {
             level.setBlock(pos, state.setValue(SHAKE, 3 - shake), Block.UPDATE_CLIENTS);
-            if (r.nextInt(3) == 0) level.playSound(null, pos, SoundEvents.SILVERFISH_STEP, SoundSource.BLOCKS, 0.08f, 1.8f);
+            if (r.nextInt(5) == 0) level.playSound(null, pos, LevelSounds.OUTLET_RATTLE, SoundSource.BLOCKS, 0.35f, 1.1f);
             level.scheduleTick(pos, this, 2);
         }
     }
@@ -99,8 +98,7 @@ public class OutletBlock extends WallFixtureBlock {
         if (!level.getBlockState(behind).isAir())
             level.setBlock(behind, BackroomsMod.OUTLET_HOLE.defaultBlockState().setValue(OutletHoleBlock.FACING, facing).setValue(OutletHoleBlock.PAPER, paper), Block.UPDATE_ALL);
         double x = pos.getX() + 0.5 - facing.getStepX() * 0.3, y = pos.getY() + 0.2, z = pos.getZ() + 0.5 - facing.getStepZ() * 0.3;
-        level.playSound(null, pos, SoundEvents.ITEM_BREAK.value(), SoundSource.BLOCKS, 0.9f, 0.7f);
-        level.playSound(null, pos, SoundEvents.REDSTONE_TORCH_BURNOUT, SoundSource.BLOCKS, 0.6f, 1.4f);
+        level.playSound(null, pos, LevelSounds.OUTLET_BURST, SoundSource.BLOCKS, 0.9f, 0.95f + level.getRandom().nextFloat() * 0.1f);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y + 0.1, z, 14, 0.12, 0.12, 0.12, 0.25);
         level.sendParticles(ParticleTypes.SMOKE, x, y + 0.1, z, 6, 0.08, 0.08, 0.08, 0.01);
         MomolingEntity m = MomoEntities.MOMOLING.create(level, EntitySpawnReason.EVENT);

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "look=0": {
+   "model": "backrooms:block/halls/tuft_0"
+  },
+  "look=1": {
+   "model": "backrooms:block/halls/tuft_1"
+  },
+  "look=2": {
+   "model": "backrooms:block/halls/tuft_2"
+  },
+  "look=3": {
+   "model": "backrooms:block/halls/tuft_3"
+  }
+ }
+}

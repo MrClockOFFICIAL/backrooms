@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "backrooms:block/town_ceiling_lamp"
+  },
+  "lit=true": {
+   "model": "backrooms:block/town_ceiling_lamp_lit"
+  }
+ }
+}

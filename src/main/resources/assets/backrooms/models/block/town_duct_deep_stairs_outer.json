@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "bottom": "backrooms:block/town_duct_deep",
+  "top": "backrooms:block/town_duct_deep",
+  "side": "backrooms:block/town_duct_deep"
+ }
+}

@@ -366,7 +366,7 @@ def lights():
                 draw(t, hot, lambda d, W, H: [d.rectangle((W * a, 0, W * (a + .12), H), fill=tuple(min(255, int(c * (1.06 if on else .92))) for c in hot)) for a in (.2, .62)], g=3)
             else:
                 save(flat(hot, 32, 3), t)
-            em = {"light_emission": 15, "shade": False} if on else {}
+            em = {"light_emission": 15, "shade_direction_override": "up"} if on else {}
             tex = {"c": "backrooms:block/lh/" + under[st], "g": "backrooms:block/lh/" + t, "r": "backrooms:block/lh/trim", "particle": "backrooms:block/lh/ceiling"}
             els = [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {f: {"texture": "#c", "cullface": f} for f in S.FACES}}]
             if st == 0:

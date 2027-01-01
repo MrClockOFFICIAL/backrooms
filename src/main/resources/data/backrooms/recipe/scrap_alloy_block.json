@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XXX",
+  "XXX",
+  "XXX"
+ ],
+ "key": {
+  "X": "backrooms:scrap_alloy"
+ },
+ "result": {
+  "id": "backrooms:scrap_alloy_block",
+  "count": 1
+ }
+}

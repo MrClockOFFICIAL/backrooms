@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:glass_mountain",
+ "display": {
+  "icon": {
+   "id": "minecraft:iron_block"
+  },
+  "title": {
+   "translate": "advancements.backrooms.you_were_warned.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.you_were_warned.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "warned"
+   }
+  }
+ }
+}

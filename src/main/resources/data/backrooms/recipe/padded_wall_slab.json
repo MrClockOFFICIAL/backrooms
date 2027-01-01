@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:padded_wall",
+ "result": {
+  "id": "backrooms:padded_wall_slab",
+  "count": 2
+ }
+}

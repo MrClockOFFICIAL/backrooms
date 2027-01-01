@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:diamond_plate",
+ "result": {
+  "id": "backrooms:diamond_plate_wall",
+  "count": 1
+ }
+}

@@ -62,7 +62,7 @@ public class StillLifeClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext c) {
         ctx = c;
         Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
@@ -319,6 +319,7 @@ public class StillLifeClientTest implements FabricClientGameTest {
         cfg.spawn.level0 = 1;
         cfg.firstMinutes = 0;
         cfg.types.rusher = cfg.types.mimic = cfg.types.follower = 0;
+        cfg.selfChance = 0;                                                                            // a copy of you (1 in 100 when alone) wears your skin and may come anywhere: impostor() has its own test
         server.runCommand("gamemode creative @p");
         on(p -> { ServerLevel L = Level0Dimension.level(p.level().getServer()); BlockPos b = Level0Dimension.randomSpot(L, p.getRandom(), 1); net.lal.backrooms.BackroomsDims.send(p, L, b.getX() + 0.5, b.getY(), b.getZ() + 0.5, 0); return 0; });
         ctx.waitTicks(140);
@@ -335,9 +336,11 @@ public class StillLifeClientTest implements FabricClientGameTest {
         ok(!seen[0], "one came where it could be seen");
         ctx.waitTicks(400);
         ok(on(p -> StillLifeDirector.around(p.level(), p.position(), 48)[0]) <= 2, "more than two within 48 blocks");
-        ok(on(p -> all.apply(p).stream().allMatch(q -> StillSkins.SHIPPED.stream().anyMatch(s -> q.skin().equals(StillSkins.SHIP + s.name()) && (s.places().contains(StillSkins.Place.OFFICE) || s.places().contains(StillSkins.Place.HALL))))), "somebody is in the wrong place");
+        ok(on(p -> all.apply(p).stream().allMatch(q -> StillSkins.SHIPPED.stream().anyMatch(s -> q.skin().equals(StillSkins.SHIP + s.name()) && (s.places().contains(StillSkins.Place.OFFICE) || s.places().contains(StillSkins.Place.HALL))))), "somebody is in the wrong place: " + on(p -> all.apply(p).stream().map(q -> q.kind() + " " + q.skin().replaceAll("[0-9a-f-]{36}", "id") + " at " + q.blockPosition()).toList()));
         // a picture, from where you would come upon it
-        ok(until(1200, p -> !all.apply(p).isEmpty()), "the first one went, and no other came");      // (they leave again by themselves)
+        if (on(p -> all.apply(p).isEmpty()))                                                          // (they leave again by themselves, and a section only ever has the one: on to ground nobody has been to)
+            on(p -> { ServerLevel L = p.level(); BlockPos b = Level0Dimension.randomSpot(L, p.getRandom(), 12); net.lal.backrooms.BackroomsDims.send(p, L, b.getX() + 0.5, b.getY(), b.getZ() + 0.5, 0); return null; });
+        ok(until(1200, p -> !all.apply(p).isEmpty()), "the first one went, and there was none in the next section");
         e = on(p -> all.apply(p).getFirst());
         on(p -> {
             for (double r : new double[]{5, 4, 3, 2.4}) for (int a = 0; a < 24; a++) {

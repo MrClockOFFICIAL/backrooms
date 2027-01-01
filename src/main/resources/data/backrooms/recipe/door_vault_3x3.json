@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " B ",
+  "BDB",
+  " B "
+ ],
+ "key": {
+  "B": "backrooms:rebar",
+  "D": "backrooms:door_bolted_3x3"
+ },
+ "result": {
+  "id": "backrooms:door_vault_3x3",
+  "count": 1
+ }
+}

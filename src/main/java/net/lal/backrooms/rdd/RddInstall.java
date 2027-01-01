@@ -338,13 +338,13 @@ public final class RddInstall {
     // ---------------------------------------------------------------- the research computer: monitor and keyboard
 
     /** The computer interface (the computer's tower) this monitor or keyboard sits by: within two blocks. */
-    public static RddController computerNear(Level l, BlockPos p) {
-        RddController best = null;
+    public static BlockPos computerNear(Level l, BlockPos p) {
+        BlockPos best = null;
         double bd = 99;
         for (BlockPos q : BlockPos.betweenClosed(p.offset(-2, -2, -2), p.offset(2, 2, 2)))
-            if (l.getBlockEntity(q) instanceof RddController c) {
+            if (l.getBlockEntity(q) instanceof RddController || l.getBlockEntity(q) instanceof net.lal.backrooms.gate.GateMachine) {
                 double d = q.distSqr(p);
-                if (d < bd) { bd = d; best = c; }
+                if (d < bd) { bd = d; best = q.immutable(); }
             }
         return best;
     }
@@ -379,12 +379,13 @@ public final class RddInstall {
         @Override
         protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player player, BlockHitResult hit) {
             if (!(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
-            RddController c = computerNear(l, p);
+            BlockPos c = computerNear(l, p);
             if (c == null) {
                 sp.sendOverlayMessage(Component.translatable("rdd.backrooms.terminal.no_computer"));
                 return InteractionResult.SUCCESS;
             }
-            c.openDesktop(sp);
+            RddController.Desk.open(sp, c);
+            screens(l, c, true);
             return InteractionResult.SUCCESS;
         }
     }

@@ -1,0 +1,29 @@
+{
+ "parent": "backrooms:chlorine",
+ "display": {
+  "icon": {
+   "id": "backrooms:rdd_document",
+   "components": {
+    "backrooms:document": 47
+   }
+  },
+  "title": {
+   "translate": "advancements.backrooms.archive_on_waters.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.archive_on_waters.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:completed",
+   "conditions": {
+    "what": "wet_papers"
+   }
+  }
+ }
+}

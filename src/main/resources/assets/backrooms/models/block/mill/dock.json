@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_concrete": "backrooms:block/mill/obj/g_concrete",
+  "particle": "backrooms:block/mill/obj/g_concrete"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0,
+      16.0,
+      16
+     ],
+     "texture": "#g_concrete"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0,
+      16.0,
+      16
+     ],
+     "texture": "#g_concrete"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0,
+      16.0,
+      16
+     ],
+     "texture": "#g_concrete"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0,
+      16.0,
+      16
+     ],
+     "texture": "#g_concrete"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0,
+      16.0,
+      16
+     ],
+     "texture": "#g_concrete"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0,
+      16.0,
+      16
+     ],
+     "texture": "#g_concrete"
+    }
+   }
+  }
+ ]
+}

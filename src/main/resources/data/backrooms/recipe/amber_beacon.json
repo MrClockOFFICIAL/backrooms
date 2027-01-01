@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GDG",
+  " L ",
+  "IRI"
+ ],
+ "key": {
+  "G": "minecraft:glass",
+  "D": "minecraft:orange_dye",
+  "L": "minecraft:redstone_lamp",
+  "I": "backrooms:steel_ingot",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "backrooms:amber_beacon",
+  "count": 1
+ }
+}

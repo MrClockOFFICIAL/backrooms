@@ -1,0 +1,78 @@
+{
+ "targets": {
+  "swap": {}
+ },
+ "passes": [
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "backrooms:post/scare",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": true
+    }
+   ],
+   "output": "swap",
+   "uniforms": {
+    "ScareConfig": [
+     {
+      "name": "Rush",
+      "type": "float",
+      "value": 0.0
+     },
+     {
+      "name": "Whip",
+      "type": "float",
+      "value": 0.0
+     },
+     {
+      "name": "Fringe",
+      "type": "float",
+      "value": 0.0
+     },
+     {
+      "name": "Murk",
+      "type": "float",
+      "value": 0.0
+     },
+     {
+      "name": "Close",
+      "type": "float",
+      "value": 0.0
+     },
+     {
+      "name": "Burn",
+      "type": "float",
+      "value": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "minecraft:post/blit",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "swap"
+    }
+   ],
+   "output": "minecraft:main",
+   "uniforms": {
+    "BlitConfig": [
+     {
+      "name": "ColorModulate",
+      "type": "vec4",
+      "value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

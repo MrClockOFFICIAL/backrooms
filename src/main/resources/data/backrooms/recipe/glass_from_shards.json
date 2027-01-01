@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:glass_shards",
+  "backrooms:glass_shards",
+  "backrooms:glass_shards",
+  "backrooms:glass_shards"
+ ],
+ "result": {
+  "id": "minecraft:glass",
+  "count": 1
+ }
+}

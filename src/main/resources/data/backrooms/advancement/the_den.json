@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:grist",
+ "display": {
+  "icon": {
+   "id": "backrooms:fisher_mill_momo_poster"
+  },
+  "title": {
+   "translate": "advancements.backrooms.the_den.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.the_den.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:reached_place",
+   "conditions": {
+    "what": "den"
+   }
+  }
+ }
+}

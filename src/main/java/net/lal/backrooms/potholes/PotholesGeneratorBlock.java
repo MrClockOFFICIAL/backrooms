@@ -15,15 +15,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The Potholes Generator: the only way into the Potholes. Right-click it and the ground gives
- * way: a new Potholes opens in the Potholes dimension, you drop into the middle of it, and the
- * generator is left as a manhole cover (use it again to go back down). The Potholes has a
- * manhole of its own, by where you arrive, that brings you back here. Ultra rare: no generator
- * makes one; very rarely, one turns up in a supply box.
+ * The Potholes Generator: right-click it and the ground gives way. You drop onto the lot at a place no other generator leads to, and the
+ * generator is left as a manhole cover (use it again to go back down, and so can anybody else). A manhole by where you arrive brings you back
+ * here. Ultra rare: no generator makes one; very rarely, one turns up in a supply box.
  */
 public class PotholesGeneratorBlock extends Block {
-    /** Chunks built round the way in before you arrive (the rest follows you round). */
-    public static final int ARRIVAL_RADIUS = 3;
+    public static final net.lal.backrooms.LevelLinks.Link WAY = net.lal.backrooms.LevelLinks.way("potholes_generator", "overworld", "potholes", "A Potholes Generator; back up by the manhole it leaves", "one that's been placed", true);
+    public static final net.lal.backrooms.LevelLinks.Link GRATE = net.lal.backrooms.LevelLinks.way("sewer_grate", "fisher_mill", "potholes", "The sewer grate in the flooded basement; back up by a manhole", "one in each mill", true);
 
     public PotholesGeneratorBlock(BlockBehaviour.Properties props) {
         super(props);
@@ -47,14 +45,14 @@ public class PotholesGeneratorBlock extends Block {
         player.sendOverlayMessage(Component.literal("The asphalt splits. Something enormous and hollow breathes out below..."));
         server.setBlock(pos, BackroomsMod.POTHOLES_MANHOLE.defaultBlockState(), Block.UPDATE_ALL);
         server.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.6f, 0.5f);
+        net.lal.backrooms.LevelLinks.by(player, WAY);
         enter(potholes, index, player);
         return InteractionResult.SUCCESS;
     }
 
-    /** Builds what's round the way in, if it isn't yet, and puts the player there. */
+    /** Puts the player where that way in comes out. */
     public static void enter(ServerLevel potholes, int index, Player player) {
-        BlockPos spawn = PotholesGenerator.spawnOf(index);
-        PotholesBuilder.buildAround(potholes, index, spawn, ARRIVAL_RADIUS);
+        BlockPos spawn = Potholes.spawnOf(potholes, index);
         net.lal.backrooms.BackroomsDims.send(player, potholes, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, player.getYRot());
     }
 }

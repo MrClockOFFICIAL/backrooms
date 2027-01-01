@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fifty blood stains for Momo's den: different sizes (24 one block, 12 two blocks wide, 8 two
-blocks tall, 6 two by two), each made of a few of: splashes with droplets thrown off them,
-smears, handprints dragged down the wall, finger trails, drips, arcs of flung droplets, wiped
-streaks and spatter, in fresh red, dark or dried brown. Like the graffiti, each block of a stain
+blocks tall, 6 two by two), each made as a real mark is: hands put flat on the wall or
+pulled down it, a wet sleeve wiped along, thin runs ending in a bead, fine spatter thrown one way;
+all of it dried brown years ago and flaking. Like the graffiti, each block of a stain
 is a decal tile, drawn at one of eight offsets within its block so stains don't sit square on
 the block grid.
 
@@ -26,9 +26,9 @@ T = 64                                                  # pixels per block
 rng = np.random.default_rng(1313)
 OFFSETS = [(0, 0), (5, 3), (-6, -2), (3, -5), (-4, 5), (7, -1), (-2, -6), (6, 6)]
 SIZES = [(1, 1)] * 24 + [(2, 1)] * 12 + [(1, 2)] * 8 + [(2, 2)] * 6
-SHADES = {"fresh": [(150, 12, 12), (120, 8, 8), (95, 6, 6)],
-          "dark": [(92, 6, 8), (70, 4, 6), (52, 3, 4)],
-          "dried": [(96, 30, 18), (78, 22, 14), (60, 18, 12)]}
+SHADES = {"dark": [(84, 30, 22), (62, 20, 16), (44, 13, 11)],
+          "dried": [(98, 48, 32), (74, 34, 24), (54, 23, 17)],
+          "fresh": [(90, 38, 27), (68, 27, 20), (48, 17, 14)]}                 # none of it is fresh any more
 
 
 def blob(d, cx, cy, r, col, wobble=0.35):
@@ -122,12 +122,99 @@ def wipe(d, cx, cy, r, cols):
         d.arc(box, math.degrees(a0), math.degrees(a0) + rng.uniform(80, 160), fill=cols[k % 3], width=5)
 
 
+# ---- drawn as marks a hand, a sleeve or a drip leaves, not as splashes: each is a map of how much is there
+def noise(h, w, c, g=None):
+    return np.asarray(Image.fromarray(((g or rng).random((max(2, h // c), max(2, w // c))) * 255).astype("uint8")).resize((w, h), Image.BICUBIC), float) / 255
+
+
+def blurred(im, r): return np.asarray(im.filter(ImageFilter.GaussianBlur(r)), float) / 255
+
+
+def hand(h, w, cx, cy, size, turn, pull=0.0):
+    """A hand put flat on the wall: the heel, the pads and the joints of the fingers touch, the hollows don't. Pulled down, it leaves four or five streaks."""
+    im = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(im)
+    c, s = math.cos(turn), math.sin(turn)
+    at = lambda x, y: (cx + (x * c - y * s) * size, cy + (x * s + y * c) * size)
+    def pad(x, y, rx, ry, v=230):
+        d.polygon([at(x + rx * math.cos(a), y + ry * math.sin(a)) for a in np.linspace(0, math.tau, 14)[:-1]], fill=v)
+    pad(-.17, .3, .16, .2); pad(.17, .3, .15, .22); pad(0, .03, .33, .11); pad(.02, .24, .2, .12, 130)
+    for x, a, ln in ((-.28, -.24, .42), (-.1, -.08, .56), (.09, .05, .6), (.27, .19, .5)):
+        for k in range(3):
+            q = .12 + ln * (k + .5) / 3; pad(x + math.sin(a) * q, -.08 - math.cos(a) * q, .062 - .006 * k, ln / 6.6, 235 - 15 * k)
+    for k in range(2): pad(.38 + .13 * k, .06 - .11 * k, .075, .1)
+    m = blurred(im, size * .028)
+    if pull:
+        lo = np.asarray(im, float) / 255
+        run = m.copy()
+        for q in range(1, int(pull)): run = np.maximum(run, np.roll(lo, q, 0) * (1 - q / pull) ** .7 * .85)
+        m = np.maximum(m, run * (.35 + .9 * np.repeat(noise(1, w, 2)[:1], h, 0)))
+    return m
+
+
+def smear(h, w, x0, y0, x1, y1, wide):
+    """Something wet wiped along the wall: dense where it began, thinning into threads."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    dx, dy = x1 - x0, y1 - y0
+    L = math.hypot(dx, dy)
+    t = ((xx - x0) * dx + (yy - y0) * dy) / L / L
+    side = ((xx - x0) * -dy + (yy - y0) * dx) / L + 3 * np.sin(t * 5)
+    thread = np.interp(side.ravel(), np.linspace(-wide, wide, 90), rng.random(90)).reshape(h, w)
+    edge = np.clip(1.25 - np.abs(side) / wide, 0, 1)
+    return np.clip(edge * (1.25 - t * 1.05) * (.35 + 1.1 * thread) - .12, 0, 1) * (t > -.06 * thread - .02) * (t < 1)
+
+
+def runs(h, w, x0, x1, y0, longest, n):
+    """Drips: thin, not quite straight, stopping at a bead."""
+    im = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(im)
+    for _ in range(int(n)):
+        x, y, ln = rng.uniform(x0, x1), y0 + rng.uniform(-3, 3), longest * rng.uniform(.25, 1)
+        wd = rng.uniform(1.1, 2.3)
+        for k in range(int(ln)):
+            x += rng.normal(0, .12)
+            d.ellipse([x - wd / 2, y + k, x + wd / 2, y + k + 1.4], fill=int(215 - 90 * k / ln))
+        d.ellipse([x - wd * .75, y + ln - 1, x + wd * .75, y + ln + 2.4], fill=235)
+    return blurred(im, .5)
+
+
+def spatter(h, w, cx, cy, spread, n, way):
+    """Fine drops, thrown one way: ovals along the way they flew."""
+    im = Image.new("L", (w * 2, h * 2), 0)
+    d = ImageDraw.Draw(im)
+    for _ in range(int(n)):
+        q = rng.exponential(spread); a = way + rng.normal(0, .5); x, y = cx + math.cos(a) * q, cy + math.sin(a) * q; r_ = min(3.0, .4 + rng.exponential(.5)); st = 1 + rng.random() * 1.6
+        d.polygon([((x + r_ * st * math.cos(b) * math.cos(a) - r_ * math.sin(b) * math.sin(a)) * 2, (y + r_ * st * math.cos(b) * math.sin(a) + r_ * math.sin(b) * math.cos(a)) * 2) for b in np.linspace(0, math.tau, 9)[:-1]], fill=int(rng.uniform(140, 240)))
+    return np.asarray(im.resize((w, h), Image.LANCZOS), float) / 255
+
+
 def piece(i, wb, hb):
-    for attempt in range(20):                            # redraw any that come out too faint to see
-        img = draw(i, wb, hb)
-        if (np.asarray(img)[..., 3] > 0).sum() >= 120 * wb * hb:
-            return img
-    return img
+    w, h = wb * T, hb * T
+    a = np.zeros((h, w))
+    k = rng.integers(0, 10)
+    size = T * .46
+    if wb == 1 and hb == 1:
+        if k < 4: a = hand(h, w, w * .5, h * .5, size * rng.uniform(.85, 1.05), rng.uniform(-.6, .6))
+        elif k < 6: a = smear(h, w, w * .1, h * rng.uniform(.3, .6), w * .95, h * rng.uniform(.4, .8), T * .16)
+        elif k < 8: a = runs(h, w, w * .2, w * .8, h * .12, h * .74, rng.integers(2, 5))
+        else: a = spatter(h, w, w * .25, h * .6, T * .2, 60, rng.uniform(-.7, .2))
+    elif hb == 1:
+        if k < 4: a = smear(h, w, w * .06, h * .4, w * .96, h * rng.uniform(.35, .75), T * .24)
+        elif k < 7: a = np.maximum(hand(h, w, w * .24, h * .5, size, -.35), hand(h, w, w * .72, h * .55, size * .97, .3))
+        else: a = np.maximum(spatter(h, w, w * .1, h * .7, T * .5, 130, -.3), runs(h, w, w * .1, w * .5, h * .5, h * .4, 3))
+    elif wb == 1:
+        if k < 6: a = hand(h, w, w * .5, h * .27, size, rng.uniform(-.2, .2), pull=h * rng.uniform(.4, .62))
+        else: a = np.maximum(runs(h, w, w * .15, w * .85, h * .14, h * .75, 7), smear(h, w, w * .08, h * .1, w * .92, h * .16, T * .12))
+    else:
+        if k < 4: a = np.maximum(hand(h, w, w * .3, h * .27, size, -.2, pull=h * .55), hand(h, w, w * .72, h * .33, size, .22, pull=h * .4))
+        elif k < 7: a = np.maximum(smear(h, w, w * .1, h * .22, w * .93, h * .8, T * .4), runs(h, w, w * .15, w * .6, h * .4, h * .5, 6))
+        else: a = np.maximum(np.maximum(smear(h, w, w * .12, h * .3, w * .9, h * .42, T * .3), runs(h, w, w * .15, w * .7, h * .42, h * .5, 7)), spatter(h, w, w * .6, h * .35, T * .4, 120, -.4))
+    a = np.clip(a * (.55 + .7 * noise(h, w, 4)) * (.7 + .5 * noise(h, w, 14)), 0, 1)
+    c = np.array(SHADES[["dark", "dried", "fresh"][int(rng.integers(0, 3))]], float)
+    q = np.clip(a * 1.5, 0, 1)[..., None]
+    col = c[0] * (1 - q) + c[2] * q
+    return Image.fromarray(np.dstack([col, np.where(a > .07, 40 + a * 215, 0)]).clip(0, 255).astype("uint8"))
+
 
 
 def draw(i, wb, hb):
@@ -166,6 +253,22 @@ def draw(i, wb, hb):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
 
 
+DRY = np.random.default_rng(77)
+
+
+def dry(img):
+    """What years do to it: thin where it was thin, darker at the rims, and flaking off in patches."""
+    a = np.asarray(img, float).copy()
+    h, w = a.shape[:2]
+    def soft(c): return np.asarray(Image.fromarray((DRY.random((max(2, h // c), max(2, w // c))) * 255).astype("uint8")).resize((w, h), Image.BICUBIC), float) / 255
+    al = a[..., 3] / 255
+    inner = np.asarray(Image.fromarray((al * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(2.2)), float) / 255
+    rim = np.clip((al > .4) * (1 - inner) * 1.8, 0, 1)
+    a[..., :3] *= (.85 + .35 * soft(9) - .25 * rim)[..., None]
+    a[..., 3] = 255 * np.clip(al * (.45 + .75 * soft(5)), 0, .95) * (soft(3) * .6 + soft(8) * .4 > .24)
+    return Image.fromarray(a.clip(0, 255).astype("uint8"))
+
+
 def main():
     os.makedirs(TEX, exist_ok=True)
     os.makedirs(MOD, exist_ok=True)
@@ -176,7 +279,7 @@ def main():
     rng.shuffle(order)
     pieces, tile, sheet = [], 0, []
     for i, (wb, hb) in enumerate(order):
-        img = piece(i, wb, hb)
+        img = dry(piece(i, wb, hb))
         pieces.append((wb, hb, tile))
         for r_ in range(hb):
             for c in range(wb):

@@ -41,7 +41,9 @@ public final class Papers {
         List<Integer> v = new ArrayList<>(read(p));
         v.add(doc);
         p.setAttached(READ, List.copyOf(v));
+        if (doc >= CellReports.FIRST) return;                                    // (a report on something in a cell isn't one of the papers)
         net.lal.backrooms.momo.mind.Bonds.event(p, "read_paper");
+        net.lal.backrooms.achieve.Sets.read(p, doc);
         String series = Lore.seriesOf(doc);
         if (series != null) {
             List<Integer> parts = Lore.SERIES.get(series);
@@ -76,8 +78,16 @@ public final class Papers {
         }
         out.append(Component.literal("\nFound on each level:").withStyle(ChatFormatting.YELLOW));
         for (var e : places.entrySet())
-            out.append(Component.literal("\n  " + placeName(e.getKey()) + ": " + e.getValue()[0] + "/" + e.getValue()[1]).withStyle(ChatFormatting.WHITE));
+            out.append(Component.literal("\n  " + (hidden(e.getKey()) && e.getValue()[0] == 0 ? "???" : placeName(e.getKey())) + ": " + e.getValue()[0] + "/" + e.getValue()[1]).withStyle(ChatFormatting.WHITE));
         return out;
+    }
+
+    /** Places nobody is told about: "???" until you've read something from there. */
+    private static boolean hidden(String place) {
+        return switch (place) {
+            case Lore.COLLECTIVE, Lore.LATTICE, Lore.CLOCK, Lore.WATER, Lore.BASEMENT, "shop" -> true;
+            default -> false;
+        };
     }
 
     static String placeName(String place) {
@@ -88,7 +98,17 @@ public final class Papers {
             case Lore.LEVEL1 -> "The Parking Lot";
             case Lore.POOLS -> "The Poolrooms";
             case Lore.MOTION -> "Motion";
-            case Lore.COLLECTIVE, Lore.DREAM, "shop" -> "???";
+            case Lore.DREAM -> "The Dreamworld";
+            case Lore.STUDIO -> "The Abandoned Studio";
+            case Lore.OFFICES -> "The Office Floors";
+            case Lore.HOME -> "Liminal Home";
+            case Lore.STAIR -> "Level 9223372036854775807";
+            case Lore.COLLECTIVE -> "The Collective";
+            case Lore.LATTICE -> "The Lattice";
+            case Lore.CLOCK -> "The Clock Dimension";
+            case Lore.WATER -> "Water Damage";
+            case Lore.BASEMENT -> "The Basement";
+            case "shop" -> "The End Is Near";
             case Lore.FUN -> net.lal.backrooms.fun.Fun.NAME;
             case Lore.PIPES -> net.lal.backrooms.pipes.PipeFind.NAME;
             case Lore.CAMP -> "Camps";

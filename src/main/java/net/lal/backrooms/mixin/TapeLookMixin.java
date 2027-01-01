@@ -20,6 +20,7 @@ public abstract class TapeLookMixin {
 
     @Inject(method = "update", at = @At("TAIL"))
     private void backrooms$tapeLook(DeltaTracker delta, CallbackInfo ci) {
+        net.lal.backrooms.scare.client.Scares.looks(requestedPostEffects);
         Identifier look = StudioClient.look();
         if (look != null) requestedPostEffects.add(look);
         look = net.lal.backrooms.pools.client.PoolClient.look();

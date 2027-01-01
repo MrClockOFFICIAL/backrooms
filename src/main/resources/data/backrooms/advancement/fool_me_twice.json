@@ -1,0 +1,27 @@
+{
+ "parent": "backrooms:fooled_you",
+ "display": {
+  "icon": {
+   "id": "backrooms:l1_exit_sign_right"
+  },
+  "title": {
+   "translate": "advancements.backrooms.fool_me_twice.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.fool_me_twice.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:used_exit",
+   "conditions": {
+    "what": "fake",
+    "at_least": 5
+   }
+  }
+ }
+}

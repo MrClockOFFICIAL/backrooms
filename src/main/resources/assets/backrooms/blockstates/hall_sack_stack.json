@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/halls/sacks"
+  },
+  "facing=east": {
+   "model": "backrooms:block/halls/sacks",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/halls/sacks",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/halls/sacks",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/dream_pot_white"
+  },
+  "facing=east": {
+   "model": "backrooms:block/dream_pot_white"
+  },
+  "facing=south": {
+   "model": "backrooms:block/dream_pot_white"
+  },
+  "facing=west": {
+   "model": "backrooms:block/dream_pot_white"
+  }
+ }
+}

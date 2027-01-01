@@ -41,6 +41,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * hitbox always match. Also the doors, the cubicles' walls and the sunken carpet. All are indestructible.
  */
 public final class OfficeProps {
+    public static final net.lal.backrooms.LevelLinks.Link ROOF = net.lal.backrooms.LevelLinks.way("roof_door", "offices", "overworld", "A door on the top floor", "1 stair core in 40", false);
+
     private OfficeProps() {}
 
     private static final Map<String, Block> BY_NAME = new LinkedHashMap<>();
@@ -125,6 +127,7 @@ public final class OfficeProps {
         protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player p, BlockHitResult hit) {
             if (p instanceof net.minecraft.server.level.ServerPlayer sp && Offices.in(l, pos.getY())) {
                 l.playSound(null, pos, net.minecraft.sounds.SoundEvents.IRON_DOOR_OPEN, net.minecraft.sounds.SoundSource.BLOCKS, .8f, .8f);
+                net.lal.backrooms.LevelLinks.by(sp, ROOF);
                 net.lal.backrooms.BackroomsDims.leave(sp);
             }
             return InteractionResult.SUCCESS;

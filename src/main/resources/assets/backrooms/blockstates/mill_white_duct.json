@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "backrooms:block/mill/white_duct_x"
+  },
+  "axis=y": {
+   "model": "backrooms:block/mill/white_duct_y"
+  },
+  "axis=z": {
+   "model": "backrooms:block/mill/white_duct_z"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "backrooms:door_facility_3x3",
+  "backrooms:door_bolted_3x3",
+  "backrooms:door_chevron_3x3",
+  "backrooms:door_bulkhead_3x3",
+  "backrooms:door_blast_3x3",
+  "backrooms:door_vault_3x3"
+ ]
+}

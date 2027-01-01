@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:twenty_one",
+ "display": {
+  "icon": {
+   "id": "minecraft:feather"
+  },
+  "title": {
+   "translate": "advancements.backrooms.leap_of_faith.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.leap_of_faith.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:staircase",
+   "conditions": {
+    "what": "leapt"
+   }
+  }
+ }
+}

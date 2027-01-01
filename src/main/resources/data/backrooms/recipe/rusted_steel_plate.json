@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "backrooms:steel_plate",
+  "minecraft:water_bucket"
+ ],
+ "result": {
+  "id": "backrooms:rusted_steel_plate",
+  "count": 1
+ }
+}

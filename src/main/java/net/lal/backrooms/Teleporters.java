@@ -8,7 +8,6 @@ import java.util.Map;
 
 import net.lal.backrooms.fisher_mill.FisherMillPortal;
 import net.lal.backrooms.potholes.PotholesData;
-import net.lal.backrooms.potholes.PotholesGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +29,8 @@ public final class Teleporters {
     public static final Map<String, List<Block>> KINDS = new LinkedHashMap<>();
 
     static {
-        KINDS.put("crawl_hole", List.of(BackroomsMod.CRAWL_HOLE, BackroomsMod.FISHER_MILL_CRAWL_HOLE));
+        KINDS.put("crawl_hole", List.of(BackroomsMod.CRAWL_HOLE, BackroomsMod.FISHER_MILL_CRAWL_HOLE, net.lal.backrooms.fisher_mill.TearBlocks.TORN_WALL));
+        KINDS.put("torn_wall", List.of(net.lal.backrooms.fisher_mill.TearBlocks.TORN_WALL));
         KINDS.put("sewer_grate", List.of(BackroomsMod.SEWER_GRATE));
         KINDS.put("manhole", List.of(BackroomsMod.POTHOLES_MANHOLE));
         KINDS.put("door", List.of(net.lal.backrooms.level94.Level94Blocks.DOOR, net.lal.backrooms.level1.Level1Blocks.STAIR_DOOR));
@@ -50,6 +50,7 @@ public final class Teleporters {
 
     /** What a teleporter block is, and where it takes you. */
     public static String describe(ServerLevel level, BlockPos pos, Block b) {
+        if (b == net.lal.backrooms.fisher_mill.TearBlocks.TORN_WALL) return "a wall torn open, into the Fisher Mill";
         if (b == BackroomsMod.CRAWL_HOLE || b == BackroomsMod.FISHER_MILL_CRAWL_HOLE) {
             FisherMillPortal.Links links = FisherMillPortal.Links.get(level.getServer());
             if (links.outer(level.dimension(), pos) >= 0) return "a crawl hole into the Fisher Mill";
@@ -93,11 +94,10 @@ public final class Teleporters {
         }
         PotholesData data = PotholesData.get(level.getServer());
         if (level.dimension() == net.lal.backrooms.level94.Level94.KEY) {
-            BlockPos d = net.lal.backrooms.level94.Level94.Data.get(level).door();
-            if (d != null) recorded.add(d);
+            recorded.add(net.lal.backrooms.level94.MotionPlan.DOOR);
         }
         for (int i = 0; i < data.count(); i++) {
-            if (level.dimension() == PotholesData.DIMENSION) recorded.add(PotholesGenerator.exitOf(i));
+            if (level.dimension() == PotholesData.DIMENSION) recorded.add(net.lal.backrooms.potholes.Potholes.exitOf(level, i));
             if (data.entryDimension(i) == level.dimension()) recorded.add(data.entry(i));
         }
         for (BlockPos p : recorded) {
@@ -124,7 +124,9 @@ public final class Teleporters {
                     for (int y = 0; y < 16; y++)
                         for (int z = 0; z < 16; z++)
                             for (int x = 0; x < 16; x++) {
-                                Block b = s.getBlockState(x, y, z).getBlock();
+                                net.minecraft.world.level.block.state.BlockState st = s.getBlockState(x, y, z);
+                                Block b = st.getBlock();
+                                if (b == net.lal.backrooms.fisher_mill.TearBlocks.TORN_WALL && (st.getValue(net.lal.backrooms.fisher_mill.TearBlocks.PART) != 0 || st.getValue(net.lal.backrooms.fisher_mill.TearBlocks.WALL) == net.lal.backrooms.fisher_mill.TearBlocks.INNER)) continue;       // (once for each, not eleven times)
                                 if (wanted.test(b)) hits.put(new BlockPos(chunk.getPos().getMinBlockX() + x, baseY + y, chunk.getPos().getMinBlockZ() + z), b);
                             }
                 }

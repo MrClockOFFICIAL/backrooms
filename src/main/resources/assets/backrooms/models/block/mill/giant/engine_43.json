@@ -1,0 +1,164 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "brass": "backrooms:block/mill/obj/brass",
+  "particle": "backrooms:block/mill/obj/brass"
+ },
+ "elements": [
+  {
+   "from": [
+    13.3,
+    1.58,
+    2
+   ],
+   "to": [
+    14.7,
+    2.42,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14.43,
+      13.58,
+      15.83,
+      14.42
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      14.43,
+      13.58,
+      15.83,
+      14.42
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      8,
+      13.58,
+      16,
+      14.42
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      8,
+      13.58,
+      16,
+      14.42
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      2.01,
+      2,
+      3.41,
+      10
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      2.01,
+      2,
+      3.41,
+      10
+     ],
+     "texture": "#brass"
+    }
+   },
+   "rotation": {
+    "origin": [
+     14,
+     2,
+     2
+    ],
+    "axis": "x",
+    "angle": -40
+   }
+  },
+  {
+   "from": [
+    13.3,
+    1.58,
+    2
+   ],
+   "to": [
+    14.7,
+    2.42,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14.43,
+      13.58,
+      15.83,
+      14.42
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      14.43,
+      13.58,
+      15.83,
+      14.42
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      8,
+      13.58,
+      16,
+      14.42
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      8,
+      13.58,
+      16,
+      14.42
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      2.01,
+      2,
+      3.41,
+      10
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      2.01,
+      2,
+      3.41,
+      10
+     ],
+     "texture": "#brass"
+    }
+   },
+   "rotation": {
+    "origin": [
+     14,
+     2,
+     2
+    ],
+    "axis": "x",
+    "angle": 40
+   }
+  }
+ ]
+}

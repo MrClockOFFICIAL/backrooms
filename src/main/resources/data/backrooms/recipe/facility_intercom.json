@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IWI",
+  "INI",
+  "RCR"
+ ],
+ "key": {
+  "I": "backrooms:steel_ingot",
+  "W": "backrooms:wire_mesh",
+  "N": "minecraft:note_block",
+  "R": "minecraft:redstone",
+  "C": "backrooms:circuit_board"
+ },
+ "result": {
+  "id": "backrooms:facility_intercom",
+  "count": 1
+ }
+}

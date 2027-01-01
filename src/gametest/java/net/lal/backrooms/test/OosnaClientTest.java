@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.lal.backrooms.BackroomsDims;
+import net.lal.backrooms.lattice.Lair;
 import net.lal.backrooms.lattice.Lattice;
 import net.lal.backrooms.lattice.Oosna;
 import net.lal.backrooms.lattice.OosnaDen;
@@ -29,7 +30,7 @@ public class OosnaClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
@@ -61,18 +62,19 @@ public class OosnaClientTest implements FabricClientGameTest {
             var checks = server.computeOnServer(s -> {
                 var L = Lattice.level(s);
                 int[] od = OosnaDen.origin(L.getSeed());
-                java.util.function.BiFunction<int[], Void, Object> unused = null;
+                java.util.function.Function<int[], net.minecraft.world.level.block.state.BlockState> b = q -> L.getBlockState(new BlockPos(od[0] + q[0], od[1] + q[1], od[2] + q[2]));
+                int x = Lair.CX, y = Lair.CY, z = Lair.CZ;
                 return new boolean[]{
-                    L.getBlockState(new BlockPos(od[0] + 27, od[1] + 2, od[2] + 5)).is(net.minecraft.world.level.block.Blocks.IRON_DOOR),
-                    L.getBlockState(new BlockPos(od[0] + 26, od[1] + 3, od[2] + 5)).is(net.minecraft.world.level.block.Blocks.LEVER),
-                    L.getBlockState(new BlockPos(od[0] + 28, od[1] + 3, od[2] + 5)).is(net.minecraft.world.level.block.Blocks.LEVER),
-                    L.getBlockState(new BlockPos(od[0] + 30, od[1] + 3, od[2] + 2)).is(net.minecraft.world.level.block.Blocks.IRON_BARS),
-                    L.getBlockState(new BlockPos(od[0] + 5, od[1] + 11, od[2] + 5)).isAir(),
-                    L.getBlockState(new BlockPos(od[0] + 13, od[1] + 0, od[2] + 3)).isAir(),
-                    !L.getBlockState(new BlockPos(od[0] + 13, od[1] + 0, od[2] + 8)).isAir(),
-                    L.getBlockState(new BlockPos(od[0] + 20, od[1] + 3, od[2] + 2)).isAir()};
+                    b.apply(new int[]{x, y, z + 3}).is(net.minecraft.world.level.block.Blocks.IRON_DOOR),
+                    b.apply(new int[]{x - 1, y + 1, z + 3}).is(net.minecraft.world.level.block.Blocks.LEVER),
+                    b.apply(new int[]{x + 1, y + 1, z + 3}).is(net.minecraft.world.level.block.Blocks.LEVER),
+                    b.apply(new int[]{x + 3, y + 1, z}).is(net.minecraft.world.level.block.Blocks.IRON_BARS),
+                    b.apply(new int[]{18, Lair.H - 1, 7}).isAir(),
+                    b.apply(new int[]{45, 60, 11}).isAir(),
+                    !b.apply(new int[]{49, 64, 11}).isAir() || !b.apply(new int[]{49, 63, 11}).isAir() || !b.apply(new int[]{49, 65, 11}).isAir(),
+                    b.apply(new int[]{40, 11, 59}).isAir()};
             });
-            System.out.println("[oosna] den parts (door, lever out, lever in, bars, roof hole, floor gap, floor kept, corridor open): " + java.util.Arrays.toString(checks));
+            System.out.println("[oosna] den parts (door, lever out, lever in, bars, roof hole, floor gap, floor kept, passage open): " + java.util.Arrays.toString(checks));
             for (boolean b : checks) check(b, "a part of the den is missing: " + java.util.Arrays.toString(checks));
             // ---- he is neutral, caged and cannot die
             var states = server.computeOnServer(s -> {
@@ -179,27 +181,6 @@ public class OosnaClientTest implements FabricClientGameTest {
             shot(ctx, "985_den_roof");
             at(server, ctx, door.getX() - 14.5, door.getY(), door.getZ() + 0.5, -90, 0);
             shot(ctx, "986_den_corridor");
-            server.computeOnServer(s -> {
-                var L = Lattice.level(s);
-                int[] oo = OosnaDen.origin(L.getSeed());
-                for (int rz : new int[]{0, 1, 2}) {
-                    StringBuilder sb = new StringBuilder("[oosna] rz" + rz + "\n");
-                    for (int ry = 9; ry >= 2; ry--) {
-                        for (int rx = 18; rx <= 24; rx++) {
-                            var b = L.getBlockState(new BlockPos(oo[0] + rx, oo[1] + ry, oo[2] + rz)).getBlock();
-                            sb.append(b == net.minecraft.world.level.block.Blocks.AIR ? '.' : b == net.minecraft.world.level.block.Blocks.CONCRETE.pick(net.minecraft.world.item.DyeColor.BLACK) ? 'B' : '#');
-                        }
-                        sb.append('\n');
-                    }
-                    System.out.println(sb);
-                }
-                return 0;
-            });
-            // the clock men carved on the long walls (front on the north wall, back on the south wall)
-            at(server, ctx, door.getX() - 2.5, door.getY(), door.getZ() + 4.0, 180, 0);
-            shot(ctx, "987_clock_men_north");
-            at(server, ctx, door.getX() - 0.5, door.getY(), door.getZ() - 2.5, 0, 0);
-            shot(ctx, "988_clock_men_south");
         }
     }
 

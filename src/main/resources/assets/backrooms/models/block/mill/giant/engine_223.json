@@ -1,0 +1,344 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_stator": "backrooms:block/mill/obj/g_stator",
+  "g_steel": "backrooms:block/mill/obj/g_steel",
+  "particle": "backrooms:block/mill/obj/g_stator"
+ },
+ "elements": [
+  {
+   "from": [
+    -6.0,
+    -2,
+    6.807
+   ],
+   "to": [
+    10.0,
+    10,
+    9.193
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      4.39,
+      16,
+      6.77
+     ],
+     "texture": "#g_steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      4.39,
+      16,
+      6.77
+     ],
+     "texture": "#g_steel"
+    }
+   }
+  },
+  {
+   "from": [
+    -6.0,
+    2.807,
+    2
+   ],
+   "to": [
+    10.0,
+    5.193,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      5.39,
+      16,
+      7.77
+     ],
+     "texture": "#g_steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      5.39,
+      16,
+      7.77
+     ],
+     "texture": "#g_steel"
+    }
+   }
+  },
+  {
+   "from": [
+    -6.0,
+    -2,
+    6.807
+   ],
+   "to": [
+    10.0,
+    10,
+    9.193
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      6.39,
+      16,
+      8.77
+     ],
+     "texture": "#g_steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      6.39,
+      16,
+      8.77
+     ],
+     "texture": "#g_steel"
+    }
+   },
+   "rotation": {
+    "origin": [
+     -72,
+     4,
+     8
+    ],
+    "axis": "x",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    -6.0,
+    2.807,
+    2
+   ],
+   "to": [
+    10.0,
+    5.193,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      7.39,
+      16,
+      9.77
+     ],
+     "texture": "#g_steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      7.39,
+      16,
+      9.77
+     ],
+     "texture": "#g_steel"
+    }
+   },
+   "rotation": {
+    "origin": [
+     -72,
+     4,
+     8
+    ],
+    "axis": "x",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    -6.0,
+    -2,
+    6.807
+   ],
+   "to": [
+    10.0,
+    10,
+    9.193
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      8.39,
+      16,
+      10.77
+     ],
+     "texture": "#g_steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      8.39,
+      16,
+      10.77
+     ],
+     "texture": "#g_steel"
+    }
+   },
+   "rotation": {
+    "origin": [
+     -72,
+     4,
+     8
+    ],
+    "axis": "x",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    -6.0,
+    2.807,
+    2
+   ],
+   "to": [
+    10.0,
+    5.193,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      9.39,
+      16,
+      11.77
+     ],
+     "texture": "#g_steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      9.39,
+      16,
+      11.77
+     ],
+     "texture": "#g_steel"
+    }
+   },
+   "rotation": {
+    "origin": [
+     -72,
+     4,
+     8
+    ],
+    "axis": "x",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    -6.0,
+    -2,
+    6.807
+   ],
+   "to": [
+    10.0,
+    10,
+    9.193
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      10.39,
+      16,
+      12.77
+     ],
+     "texture": "#g_steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      10.39,
+      16,
+      12.77
+     ],
+     "texture": "#g_steel"
+    }
+   },
+   "rotation": {
+    "origin": [
+     -72,
+     4,
+     8
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    -6.0,
+    2.807,
+    2
+   ],
+   "to": [
+    10.0,
+    5.193,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      11.39,
+      16,
+      13.77
+     ],
+     "texture": "#g_steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      11.39,
+      16,
+      13.77
+     ],
+     "texture": "#g_steel"
+    }
+   },
+   "rotation": {
+    "origin": [
+     -72,
+     4,
+     8
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    0
+   ],
+   "to": [
+    14,
+    16,
+    16
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      6.857,
+      6.286,
+      9.143,
+      8.571
+     ],
+     "texture": "#g_stator"
+    }
+   }
+  }
+ ]
+}

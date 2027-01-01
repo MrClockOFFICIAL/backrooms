@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "corner=none": {
+   "model": "backrooms:block/motion_siding_blue"
+  },
+  "corner=nw": {
+   "model": "backrooms:block/motion_siding_blue_corner"
+  },
+  "corner=ne": {
+   "model": "backrooms:block/motion_siding_blue_corner",
+   "y": 90
+  },
+  "corner=se": {
+   "model": "backrooms:block/motion_siding_blue_corner",
+   "y": 180
+  },
+  "corner=sw": {
+   "model": "backrooms:block/motion_siding_blue_corner",
+   "y": 270
+  }
+ }
+}

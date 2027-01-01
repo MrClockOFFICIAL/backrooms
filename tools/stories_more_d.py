@@ -191,14 +191,14 @@ There's a mark on every column at the same height, about six feet up. A high-wat
 
 The water is a few inches deep. That line isn't. I walked to the middle and listened for the tide.
 """),
-(None, "collective", "The Mine", """
-Low rock tunnels, timber-propped, almost lightless. The props are old and silvered, but the ends are still green and sappy.
+(None, "collective", "The Vats", """
+Steel walls, steel floor, a hall you could park aircraft in. Two rows of round vats, each one full to the brim and dead still.
 
-The mine is the oldest-looking part and the newest-made. The rock has been cut, and the cuts are still wet.
+Nothing in here is running. Put your palm on the floor and you'll feel something that is.
 ---
-In the roof of a gallery there's a bright seam of something, running away, and a tiny pick, left in the wall.
+I walked the grating over the top of them and counted eleven. On the way back I counted twelve.
 
-The handle was warm. I think someone had just gone round the corner.
+The twelfth one's rim was still warm, and its water was still going round.
 """),
 (None, "collective", "The Void Bridges", """
 In the void sectors there's no floor. Railed bridges run across grey fog from tower to tower, and the towers rise from a bottom nobody has seen.

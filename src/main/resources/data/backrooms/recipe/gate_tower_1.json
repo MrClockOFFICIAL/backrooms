@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  " L ",
+  "CWC",
+  "SIS"
+ ],
+ "key": {
+  "L": "minecraft:lightning_rod",
+  "C": "minecraft:copper_block",
+  "W": "#minecraft:logs",
+  "S": "minecraft:smooth_stone",
+  "I": "minecraft:iron_block"
+ },
+ "result": {
+  "id": "backrooms:gate_tower_1",
+  "count": 1
+ }
+}

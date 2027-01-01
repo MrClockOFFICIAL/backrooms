@@ -152,7 +152,7 @@
         9,
         11
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "faces": {
         "north": {
           "uv": [
@@ -221,7 +221,7 @@
         9.5,
         10.5
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "faces": {
         "north": {
           "uv": [

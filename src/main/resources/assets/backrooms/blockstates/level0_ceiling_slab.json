@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "backrooms:block/level0_ceiling_slab"
+    },
+    "type=double": {
+      "model": "backrooms:block/level0_ceiling_tile"
+    },
+    "type=top": {
+      "model": "backrooms:block/level0_ceiling_slab_top"
+    }
+  }
+}

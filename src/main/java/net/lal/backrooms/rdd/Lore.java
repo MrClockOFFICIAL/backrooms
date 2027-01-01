@@ -137,8 +137,8 @@ public final class Lore {
 
             // ---------------------------------------------------------------- Motion
             new Entry(MOTION, "DSR Report: Motion", new String[]{
-                    "Formerly Level 94. Rolling green hills mown in rings, small cream houses, a castle of mirror on a hill.\n\nIt is daytime. It is always daytime until the siren, and then it is night, and the Animations come out.",
-                    "The Animations are figures like old film. They hate real light: a flashlight held on one for two seconds and it comes apart. Staff are issued two flashlights each."}),
+                    "Formerly Level 94. A town of small cream houses, rolling green hills, a castle on a mountain of glass.\n\nIt is daytime. It is always daytime until the siren, and then it is night, and the Animations come out.",
+                    "The Animations are tall, thin and green, and they glide. They stare before they come. They hate real light: a flashlight held on one for two seconds and it comes apart. Staff are issued two flashlights each."}),
             new Entry(MOTION, "Journal: The Siren", new String[]{
                     "There's a tune before the siren. Cheerful, like an ice cream van. Then the siren, then the dark comes down like a lid.\n\nThe houses are safe if you shut the door. I think. I've only been in three houses. The fourth one had someone already in it.",
                     "They sat at the table and they were made of the same stuff as the hills. They smiled at me. I left. I'm not going into houses anymore."}),
@@ -181,6 +181,12 @@ public final class Lore {
     /** Where the first lore paper is in RddDocs.ALL. */
     public static final int FIRST = 21;
 
+    /** Its title, or "". */
+    public static String titleOf(int doc) { int i = doc - FIRST; return i >= 0 && i < ENTRIES.size() ? ENTRIES.get(i).title : ""; }
+    public static java.util.Set<String> places() { return BY_PLACE.keySet(); }
+    /** The papers that turn up in a place, as documents. */
+    public static List<Integer> at(String place) { return BY_PLACE.getOrDefault(place, List.of()); }
+
     static final Map<String, List<Integer>> BY_PLACE = new HashMap<>();
 
     /** Each story's parts, in order (as documents), and the order the stories are listed in. */
@@ -214,14 +220,41 @@ public final class Lore {
         List<Integer> parts = SERIES.get(series);
         if (parts == null) return null;
         found++;
-        return Rdd.document(parts.get(r.nextInt(parts.size())));
+        return Rdd.document(choose(parts, r));
+    }
+
+    /** Who has just reached into something, and on which tick: what they find is for them. */
+    private static java.util.UUID finder;
+    private static long when;
+
+    public static void init() {
+        net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((p, l, hand, hit) -> { reaching(p); return net.minecraft.world.InteractionResult.PASS; });
+        net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.register((p, l, hand, e, hit) -> { reaching(p); return net.minecraft.world.InteractionResult.PASS; });
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((l, p, at, s, be) -> { reaching(p); return true; });
+    }
+
+    public static void reaching(net.minecraft.world.entity.player.Player p) {
+        if (p instanceof net.minecraft.server.level.ServerPlayer s) { finder = s.getUUID(); when = s.level().getServer().getTickCount(); server = s.level().getServer(); }
+    }
+    private static net.minecraft.server.MinecraftServer server;
+
+    /** One of these; and one that whoever's looking hasn't read, and isn't carrying, while there are any [ANSWER 30 Dec]. */
+    private static int choose(List<Integer> pool, RandomSource r) {
+        var p = server != null && server.isSameThread() && server.getTickCount() == when ? server.getPlayerList().getPlayer(finder) : null;
+        if (p != null) {
+            java.util.Set<Integer> had = new java.util.HashSet<>(Papers.read(p));
+            for (int i = 0; i < p.getInventory().getContainerSize(); i++) { Integer d = p.getInventory().getItem(i).get(Rdd.DOCUMENT); if (d != null) had.add(d); }
+            List<Integer> fresh = pool.stream().filter(d -> !had.contains(d)).toList();
+            if (!fresh.isEmpty()) pool = fresh;
+        }
+        return pool.get(r.nextInt(pool.size()));
     }
 
     /** Always a paper about this place (for something that holds exactly one: a sheet lying on the ground). */
     public static void pick(String place, RandomSource r, List<ItemStack> out) {
         List<Integer> pool = BY_PLACE.get(place);
         if (pool == null || pool.isEmpty()) return;
-        out.add(Rdd.document(pool.get(r.nextInt(pool.size()))));
+        out.add(Rdd.document(choose(pool, r)));
         found++;
     }
 
@@ -230,7 +263,7 @@ public final class Lore {
         if (r.nextInt(ODDS) != 0) return;
         List<Integer> pool = BY_PLACE.get(place);
         if (pool == null || pool.isEmpty()) return;
-        out.add(Rdd.document(pool.get(r.nextInt(pool.size()))));
+        out.add(Rdd.document(choose(pool, r)));
         found++;
     }
 }

@@ -1,0 +1,156 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "octagon_foot": "backrooms:block/mill/octagon_foot",
+  "particle": "backrooms:block/mill/octagon_foot"
+ },
+ "elements": [
+  {
+   "from": [
+    0.40000000000000036,
+    0,
+    4.851976925964478
+   ],
+   "to": [
+    15.6,
+    16,
+    11.148023074035521
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#octagon_foot"
+    },
+    "west": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#octagon_foot"
+    }
+   }
+  },
+  {
+   "from": [
+    4.851976925964478,
+    0,
+    0.40000000000000036
+   ],
+   "to": [
+    11.148023074035521,
+    16,
+    15.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#octagon_foot"
+    },
+    "south": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#octagon_foot"
+    }
+   }
+  },
+  {
+   "from": [
+    0.40000000000000036,
+    0,
+    4.851976925964478
+   ],
+   "to": [
+    15.6,
+    16,
+    11.148023074035521
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#octagon_foot"
+    },
+    "west": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#octagon_foot"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    4.851976925964478,
+    0,
+    0.40000000000000036
+   ],
+   "to": [
+    11.148023074035521,
+    16,
+    15.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#octagon_foot"
+    },
+    "south": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#octagon_foot"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  }
+ ]
+}

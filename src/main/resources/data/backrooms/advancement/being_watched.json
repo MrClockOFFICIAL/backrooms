@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "backrooms:momo_spawn_egg"
+  },
+  "title": {
+   "translate": "advancements.backrooms.being_watched.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.being_watched.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:momo",
+   "conditions": {
+    "what": "seen"
+   }
+  }
+ }
+}

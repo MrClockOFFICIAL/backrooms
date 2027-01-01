@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XXX",
+  "XoX",
+  "XXX"
+ ],
+ "key": {
+  "X": "backrooms:cinder_block",
+  "o": "backrooms:rebar"
+ },
+ "result": {
+  "id": "backrooms:reinforced_cinder_block",
+  "count": 8
+ }
+}

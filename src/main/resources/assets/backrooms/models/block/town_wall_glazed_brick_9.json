@@ -1,0 +1,7 @@
+{
+ "parent": "backrooms:block/town_wall",
+ "textures": {
+  "o": "backrooms:block/town_glazed_brick",
+  "i": "backrooms:block/town_wainscot"
+ }
+}

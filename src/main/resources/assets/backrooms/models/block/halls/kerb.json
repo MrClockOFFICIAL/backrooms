@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "kerb": "backrooms:block/halls/kerb",
+  "particle": "backrooms:block/halls/kerb"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    3
+   ],
+   "to": [
+    16,
+    5,
+    13
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      10
+     ],
+     "texture": "#kerb"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      10
+     ],
+     "texture": "#kerb"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      5
+     ],
+     "texture": "#kerb"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      10,
+      5
+     ],
+     "texture": "#kerb"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      5
+     ],
+     "texture": "#kerb"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      10,
+      5
+     ],
+     "texture": "#kerb"
+    }
+   }
+  }
+ ]
+}

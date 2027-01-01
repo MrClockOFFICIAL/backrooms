@@ -57,11 +57,11 @@
     3.2,
     15.5
    ],
-   "shade": false,
+   "shade_direction_override": "up",
+   "light_emission": 15,
    "faces": {
     "down": {
-     "texture": "#glow",
-     "light_emission": 15
+     "texture": "#glow"
     }
    }
   }

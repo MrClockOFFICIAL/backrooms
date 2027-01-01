@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "backrooms:diamond_plate_slab",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "condition": {
+       "type": "minecraft:match_block",
+       "blocks": "backrooms:diamond_plate_slab",
+       "state": {
+        "type": "double"
+       }
+      },
+      "count": 2,
+      "add": false
+     }
+    }
+   ]
+  }
+ ]
+}

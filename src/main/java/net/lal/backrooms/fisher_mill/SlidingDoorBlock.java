@@ -10,8 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -33,7 +31,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * doorway. A door is 2 wide and 3 tall ({@link #PART}: column {@code part % 2}, row
  * {@code part / 2}); it sits against the wall face, {@code FACING} toward you. Right-click
  * it and the whole door grinds two blocks along its rail, off the doorway or back over it,
- * unless it's rusted onto the track ({@link #STUCK}). {@link #TAPED}: torn red warning tape
+ * unless it's rusted onto the track ({@link #STUCK}). {@link #TAPED}: torn caution tape
  * across it. {@link #VARIANT}: bare metal, or one of several coats of graffiti.
  */
 public class SlidingDoorBlock extends HorizontalDirectionalBlock {
@@ -108,7 +106,7 @@ public class SlidingDoorBlock extends HorizontalDirectionalBlock {
         if (parts.isEmpty()) return "";
         BlockState first = level.getBlockState(parts.getFirst());
         if (first.getValue(STUCK)) {
-            level.playSound(null, pos, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1f, 0.5f);
+            MillSounds.at(level, pos, MillSounds.DOOR_STUCK, 1);
             return "It's rusted onto its track. It won't budge.";
         }
         Direction facing = first.getValue(FACING);
@@ -122,15 +120,14 @@ public class SlidingDoorBlock extends HorizontalDirectionalBlock {
                 if (parts.contains(q)) continue;
                 BlockPos behind = q.relative(facing.getOpposite());
                 boolean wallBehind = !level.getBlockState(behind).getCollisionShape(level, behind).isEmpty();
-                if (!level.getBlockState(q).isAir() || wallBehind != wasClosed) { ok = false; break; }
+                if (!level.getBlockState(q).isAir() && !level.getBlockState(q).is(MillRooms.AIR) || wallBehind != wasClosed) { ok = false; break; }
                 if (railed && p.getY() == topY && !(level.getBlockState(q.above()).getBlock() instanceof DoorRailBlock)) { ok = false; break; }   // only along its rail
             }
             if (!ok) continue;
             List<BlockState> states = parts.stream().map(level::getBlockState).toList();
             for (BlockPos p : parts) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             for (int i = 0; i < parts.size(); i++) level.setBlock(parts.get(i).relative(side, WIDTH), states.get(i), Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 0.45f);
-            level.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.6f, 0.5f);
+            MillSounds.at(level, pos, MillSounds.DOOR_SLIDE, 1);
             return wasClosed ? (first.getValue(TAPED) ? "The door grinds open. White dust drifts out of the dark..."
                     : "The door screeches along its rusted track.") : "You drag the door shut.";
         }

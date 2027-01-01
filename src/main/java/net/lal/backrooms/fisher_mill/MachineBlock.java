@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -103,13 +102,26 @@ public class MachineBlock extends HorizontalDirectionalBlock {
     private static final String[] JUNK = {"Nothing in it but dust.", "Everything on it has rusted together.", "It won't budge.",
             "Old flour and mouse droppings.", "The tools are rusted to the hooks."};
 
+    /** Whether it's going: only the milling machines ever do, once their floor's breaker is on. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty RUNNING = net.minecraft.world.level.block.state.properties.BooleanProperty.create("running");
+
+    /** Whether this kind of machine starts when the power's on. */
+    public boolean moves() {
+        return kind == Kind.ROLLER_MILL || kind == Kind.BELT_WHEEL || kind == Kind.SIFTER || kind == Kind.PURIFIER || kind == Kind.MOTOR || kind == Kind.BAG_PACKER;
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource r) {
+        if (state.getValue(RUNNING)) MillPower.rattle(level, pos, r, kind == Kind.MOTOR ? 1.25f : kind == Kind.ROLLER_MILL ? 0.8f : 1);
+    }
+
     public final Kind kind;
     private final Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
 
     public MachineBlock(BlockBehaviour.Properties props, Kind kind) {
         super(props);
         this.kind = kind;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(RUNNING, false));
         for (Direction d : Direction.Plane.HORIZONTAL) {
             VoxelShape v = Shapes.empty();
             for (double[] b : kind.boxes) v = Shapes.or(v, rotated(b, d));
@@ -130,7 +142,7 @@ public class MachineBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, RUNNING);
     }
 
     @Override
@@ -146,8 +158,12 @@ public class MachineBlock extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server) {
+            if (state.getValue(RUNNING)) {
+                player.sendOverlayMessage(Component.literal("It's running. Keep your hands off it."));
+                return InteractionResult.SUCCESS;
+            }
             RandomSource r = server.getRandom();
-            server.playSound(null, pos, kind.storage ? net.lal.backrooms.Snd.WOOD_HIT : net.lal.backrooms.Snd.CHAIN_HIT, SoundSource.BLOCKS, 0.8f, 0.5f + r.nextFloat() * 0.2f);
+            server.playSound(null, pos, kind.storage ? MillSounds.WOOD : MillSounds.IRON, SoundSource.BLOCKS, 0.8f, 0.9f + r.nextFloat() * 0.2f);
             String[] lines = switch (kind) {
                 case CLOCK -> new String[]{"The clock stopped at 4:17. A long time ago.", "The hands don't move."};
                 case CALENDAR -> new String[]{"MARCH 1949. Nobody turned the page.", "Someone circled the 18th."};
@@ -165,5 +181,11 @@ public class MachineBlock extends HorizontalDirectionalBlock {
             player.sendOverlayMessage(Component.literal(lines[r.nextInt(lines.length)]));
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Too much in the way to walk through: whoever's after you goes round it. */
+    @Override
+    protected boolean isPathfindable(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.pathfinder.PathComputationType t) {
+        return MillBlocks.passable(s);
     }
 }

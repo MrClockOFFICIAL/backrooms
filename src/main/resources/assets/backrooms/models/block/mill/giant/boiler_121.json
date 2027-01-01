@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_plate": "backrooms:block/mill/obj/g_plate",
+  "particle": "backrooms:block/mill/obj/g_plate"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2.5,
+    2.997
+   ],
+   "to": [
+    16,
+    4.0,
+    13.003
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0.0,
+      16,
+      10.01
+     ],
+     "texture": "#g_plate"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "CCC",
+  "CFC",
+  "IRI"
+ ],
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "F": "minecraft:furnace",
+  "I": "minecraft:iron_ingot",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "backrooms:gate_generator_1",
+  "count": 1
+ }
+}

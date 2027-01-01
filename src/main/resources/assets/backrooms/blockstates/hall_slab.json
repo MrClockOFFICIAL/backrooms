@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/halls/slab"
+  },
+  "type=top": {
+   "model": "backrooms:block/halls/slab_top"
+  },
+  "type=double": {
+   "model": "backrooms:block/halls/slab_double"
+  }
+ }
+}

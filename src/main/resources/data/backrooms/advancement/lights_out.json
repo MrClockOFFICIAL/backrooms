@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:humming",
+ "display": {
+  "icon": {
+   "id": "backrooms:light_switch"
+  },
+  "title": {
+   "translate": "advancements.backrooms.lights_out.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.lights_out.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "lights_out"
+   }
+  }
+ }
+}

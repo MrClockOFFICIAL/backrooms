@@ -9,12 +9,10 @@
      "name": "backrooms:fairy_light_string"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:random_chance",
-     "chance": 0.2
-    }
-   ]
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.2
+   }
   }
  ]
 }

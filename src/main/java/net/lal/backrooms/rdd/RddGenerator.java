@@ -22,7 +22,16 @@ public class RddGenerator extends BlockEntity {
     int fuel, buffer;
 
     public RddGenerator(BlockPos pos, BlockState state) {
-        super(Rdd.GENERATOR, pos, state);
+        this(Rdd.GENERATOR, pos, state);
+    }
+
+    protected RddGenerator(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    /** Whether it's to be seen and heard going. */
+    protected boolean going(boolean burning) {
+        return burning;
     }
 
     public int tier() {
@@ -82,6 +91,10 @@ public class RddGenerator extends BlockEntity {
         setChanged();
     }
 
+    /** What it holds, to be put into another. */
+    public int[] store() { return new int[]{fuel, buffer}; }
+    public void store(int[] had) { fuel = had[0]; buffer = had[1]; setChanged(); }
+
     /** Takes up to n from the store; returns how much it got. */
     public int draw(int n) {
         int got = Math.min(n, buffer);
@@ -100,8 +113,9 @@ public class RddGenerator extends BlockEntity {
             g.setChanged();
             if (level.getGameTime() % 80 == 0) level.playSound(null, pos, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.6f, 0.7f);
         }
-        if (state.getValue(RddBlocks.Generator.LIT) != burning && level.getGameTime() % 10 == 0)
-            level.setBlock(pos, state.setValue(RddBlocks.Generator.LIT, burning), Block.UPDATE_CLIENTS);
+        boolean going = g.going(burning);
+        if (state.getValue(RddBlocks.Generator.LIT) != going && level.getGameTime() % 10 == 0)
+            level.setBlock(pos, state.setValue(RddBlocks.Generator.LIT, going), Block.UPDATE_CLIENTS);
         if (burning && level instanceof ServerLevel s && level.getGameTime() % 15 == 0)
             s.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 1, 0.1, 0, 0.1, 0.01);
     }

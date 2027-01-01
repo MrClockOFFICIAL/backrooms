@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:door_bolted_3x3",
+  "backrooms:door_section",
+  "backrooms:reinforced_alloy",
+  "backrooms:reinforced_alloy"
+ ],
+ "result": {
+  "id": "backrooms:door_bolted_4x3",
+  "count": 1
+ }
+}

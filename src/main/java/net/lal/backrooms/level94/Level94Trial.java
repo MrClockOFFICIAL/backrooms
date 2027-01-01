@@ -36,6 +36,10 @@ import net.minecraft.world.phys.Vec3;
  * of light, and you are somewhere else: the town, or another of the main levels.
  */
 public final class Level94Trial {
+    public static final net.lal.backrooms.LevelLinks.Link LOT = net.lal.backrooms.LevelLinks.way("king_parking_lot", "motion", "parking_lot", "The Animated King lets you go", "1 time in 4", false);
+    public static final net.lal.backrooms.LevelLinks.Link POOLS = net.lal.backrooms.LevelLinks.way("king_poolrooms", "motion", "poolrooms", "The Animated King lets you go", "1 time in 4", false);
+    public static final net.lal.backrooms.LevelLinks.Link HOME = net.lal.backrooms.LevelLinks.way("king_level0", "motion", "level0", "The Animated King lets you go", "1 time in 4", false);
+
     private static final int Y0 = 8, SIZE = 17, LOOPS = 6, DARK_SECONDS = 30, COPY_SECONDS = 150;
     private static final Map<UUID, State> STATE = new HashMap<>();
     private static final Map<UUID, AnimationEntity> COPIES = new HashMap<>();
@@ -53,8 +57,7 @@ public final class Level94Trial {
 
     /** Where the rooms are: well west of the castle's middle, deep underground. */
     public static int[] origin(ServerLevel L) {
-        int[] cc = Level94.builder(L).castleCenter();
-        return new int[]{cc[0] - 70, cc[1] - 8};
+        return new int[]{MotionPlan.CASTLE_X - 70, MotionPlan.CASTLE_Z - 8};
     }
 
     public static int roomX(ServerLevel L, int room) {
@@ -163,6 +166,7 @@ public final class Level94Trial {
         if (old != null && !old.isRemoved()) return old;
         AnimationEntity e = Level94Entities.ANIMATION.create(L, EntitySpawnReason.TRIGGERED);
         e.setNoAi(true);
+        e.setVariant(p.getUUID().hashCode());
         e.setPersistenceRequired();
         COPIES.put(p.getUUID(), e);
         e.setPos(p.getX(), p.getY(), p.getZ());
@@ -176,6 +180,7 @@ public final class Level94Trial {
             enterRoom(L, p, next);
             return;
         }
+        net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, p, "trial_passed");
         STATE.remove(p.getUUID());
         AnimationEntity c0 = COPIES.remove(p.getUUID());
         if (c0 != null) c0.discard();
@@ -191,12 +196,12 @@ public final class Level94Trial {
     /** Out: the town, or one of the other main levels. */
     private static void send(ServerLevel L, ServerPlayer p) {
         switch (L.getRandom().nextInt(4)) {
-            case 1 -> { if (net.lal.backrooms.level1.Level1.enter(p)) return; }
-            case 2 -> { if (net.lal.backrooms.pools.Poolrooms.enter(p)) return; }
-            case 3 -> { Level94.leave(p); return; }
+            case 1 -> { net.lal.backrooms.LevelLinks.by(p, LOT); if (net.lal.backrooms.level1.Level1.enter(p)) return; }
+            case 2 -> { net.lal.backrooms.LevelLinks.by(p, POOLS); if (net.lal.backrooms.pools.Poolrooms.enter(p)) return; }
+            case 3 -> { net.lal.backrooms.LevelLinks.by(p, HOME); Level94.leave(p); return; }
             default -> { }
         }
-        BlockPos at = Level94.Data.get(L).spawn();
+        BlockPos at = MotionPlan.SPAWN;
         BackroomsDims.send(p, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0);
     }
 

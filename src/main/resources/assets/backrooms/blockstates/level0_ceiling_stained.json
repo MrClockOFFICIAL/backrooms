@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "backrooms:block/level0_ceiling_stained0"
+      },
+      {
+        "model": "backrooms:block/level0_ceiling_stained1"
+      },
+      {
+        "model": "backrooms:block/level0_ceiling_stained2"
+      }
+    ]
+  }
+}

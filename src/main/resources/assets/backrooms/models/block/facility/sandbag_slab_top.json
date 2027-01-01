@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "side": "backrooms:block/facility/sandbags",
+  "top": "backrooms:block/facility/sandbags",
+  "bottom": "backrooms:block/facility/sandbags"
+ }
+}

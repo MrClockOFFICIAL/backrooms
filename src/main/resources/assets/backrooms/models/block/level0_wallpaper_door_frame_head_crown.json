@@ -1,7 +1,7 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "side": "backrooms:block/level0_wallpaper_crown",
+  "side": "backrooms:block/level0_wallpaper",
   "top": "backrooms:block/level0_wallpaper",
   "particle": "backrooms:block/level0_wallpaper",
   "casing": "backrooms:block/door_casing",

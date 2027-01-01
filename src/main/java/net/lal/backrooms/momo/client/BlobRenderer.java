@@ -1,28 +1,18 @@
 package net.lal.backrooms.momo.client;
 
-import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.fisher_mill.SlimeBlobEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.EyesLayer;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.AABB;
 
-/** The pulsing blob, with its veins glowing faintly in the dark. */
-public class BlobRenderer extends MobRenderer<SlimeBlobEntity, BlobRenderState, BlobModel> {
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/slime_blob.png");
-    private static final RenderType GLOW = RenderTypes.eyes(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/slime_blob_glow.png"));
+/** The beating blob ({@link BlobShape}), with its veins glimmering faintly in the dark. */
+public class BlobRenderer extends MobRenderer<SlimeBlobEntity, BlobRenderState, SlimeLayer.Nothing<BlobRenderState>> {
+    private static final Identifier TEXTURE = SlimeLayer.texture("slime_blob");
 
     public BlobRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new BlobModel(ctx.bakeLayer(BlobModel.LAYER)), 0.9f);
-        addLayer(new EyesLayer<>(this) {
-            @Override
-            public RenderType renderType() {
-                return GLOW;
-            }
-        });
+        super(ctx, new SlimeLayer.Nothing<>(), 0.9f);
+        addLayer(new SlimeLayer<>(this, BlobShape.MESH, "slime_blob", true, s -> BlobShape.pose(s.ageInTicks, s.grown, s.split)));
     }
 
     @Override
@@ -34,6 +24,17 @@ public class BlobRenderer extends MobRenderer<SlimeBlobEntity, BlobRenderState, 
     public void extractRenderState(SlimeBlobEntity blob, BlobRenderState state, float partialTick) {
         super.extractRenderState(blob, state, partialTick);
         state.grown = blob.grownFraction();
+        state.split = blob.split(partialTick);
+    }
+
+    @Override
+    protected float getShadowRadius(BlobRenderState state) {
+        return 0;                                                     // it lies on the floor
+    }
+
+    @Override
+    protected AABB getBoundingBoxForCulling(SlimeBlobEntity blob, float partialTick) {
+        return super.getBoundingBoxForCulling(blob, partialTick).inflate(1.3, .4, 1.3);       // its roots
     }
 
     @Override

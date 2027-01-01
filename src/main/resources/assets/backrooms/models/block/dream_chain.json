@@ -1,0 +1,94 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "backrooms:block/dream_chain",
+  "a": "backrooms:block/dream_chain"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    0,
+    8
+   ],
+   "to": [
+    10,
+    16,
+    8
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      2,
+      0,
+      6,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      2,
+      0,
+      6,
+      16
+     ]
+    }
+   },
+   "shade_direction_override": "up"
+  },
+  {
+   "from": [
+    6,
+    0,
+    8
+   ],
+   "to": [
+    10,
+    16,
+    8
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": -45
+   },
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      10,
+      0,
+      14,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      10,
+      0,
+      14,
+      16
+     ]
+    }
+   },
+   "shade_direction_override": "up"
+  }
+ ]
+}

@@ -123,6 +123,7 @@ public class FullGeneratorBlock extends Block {
                 break;
             }
         }
+        if (player != null) LevelLinks.by(player, GeneratorBlock.WAY);
         if (!layout.extended && player != null) BackroomsDims.send(player, level, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, player.getYRot());
         return msg;
     }

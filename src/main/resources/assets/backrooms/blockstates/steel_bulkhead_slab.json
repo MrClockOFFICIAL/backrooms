@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/facility/steel_bulkhead_slab"
+  },
+  "type=top": {
+   "model": "backrooms:block/facility/steel_bulkhead_slab_top"
+  },
+  "type=double": {
+   "model": "backrooms:block/facility/steel_bulkhead"
+  }
+ }
+}

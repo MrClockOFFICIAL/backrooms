@@ -1,0 +1,1 @@
+{"variants":{"formed=true":{"model":"backrooms:block/gate_formed_3"},"formed=false,burnt=true":{"model":"backrooms:block/gate_magnet_3_burnt"},"formed=false,burnt=false":{"model":"backrooms:block/gate_magnet_3"}}}

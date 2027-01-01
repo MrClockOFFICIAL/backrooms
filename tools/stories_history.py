@@ -137,13 +137,13 @@ And yet the team's psychologist recommended limiting time in the pools to two ho
 (None, "motion", "DSR Memo: Motion", """
 DESIGNATION: MOTION (formerly LEVEL 94)
 
-Reached through mint-green doors that appear in Level 0's walls. A bright, hilly, hand-made world, like a toy town, with houses on every hill and a castle on a cone.
+Reached through mint-green doors that appear in Level 0's walls. A bright, hilly, hand-made world, like a toy town, with rows of cream houses, hills that never end and a castle on a mountain of glass.
 
 By day: safe. Almond water in the fountain. Milk vans with their keys in.
 ---
-By night: the Animations. Rubber-hose cartoon figures that move in stop-motion, as if a few frames were missing. They wander and giggle until they see you.
+By night: the Animations. Tall green figures, thin as a drawing, with square heads, no faces, and no hands or feet. They glide. One that sees you will stand and stare. It will come a little closer, and stare again. Do not be there for the third time.
 
-Rule: be inside before the dusk siren stops playing its tune. The tune is a warning. The wail after it is not.
+Rule: be inside before the dusk siren. It wails once. There is no second one.
 """),
 (None, "collective", "DSR Memo: First Contact With The Collective", """
 INITIAL ASSESSMENT - LOCATION "COLLECTIVE"

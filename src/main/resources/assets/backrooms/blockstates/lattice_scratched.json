@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "part=0": {
+   "model": "backrooms:block/lattice_scratched_0",
+   "y": 270
+  },
+  "part=1": {
+   "model": "backrooms:block/lattice_scratched_1",
+   "y": 270
+  },
+  "part=2": {
+   "model": "backrooms:block/lattice_scratched_2",
+   "y": 270
+  },
+  "part=3": {
+   "model": "backrooms:block/lattice_scratched_3",
+   "y": 270
+  },
+  "part=4": {
+   "model": "backrooms:block/lattice_scratched_4",
+   "y": 270
+  },
+  "part=5": {
+   "model": "backrooms:block/lattice_scratched_5",
+   "y": 270
+  }
+ }
+}

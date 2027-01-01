@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.85,
+  "ambient_light": 0.0,
   "attributes": {
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "never",
@@ -12,23 +12,26 @@
       "can_sleep": "never",
       "destroy_on_use": false
     },
-    "minecraft:visual/ambient_light_color": "#ffffff",
-    "minecraft:visual/cloud_color": "#00ffffff",
-    "minecraft:visual/cloud_height": 150.0,
-    "minecraft:visual/fog_color": "#a9a9ab",
-    "minecraft:visual/fog_start_distance": 0.0,
-    "minecraft:visual/fog_end_distance": 96.0,
-    "minecraft:visual/sky_color": "#b4b4b6"
+    "minecraft:visual/ambient_light_color": "#0a0a0a",
+    "minecraft:visual/cloud_color": "#ccf4efe2",
+    "minecraft:visual/cloud_height": 300.0,
+    "minecraft:visual/fog_color": "#d9dfe2",
+    "minecraft:visual/fog_start_distance": 130.0,
+    "minecraft:visual/fog_end_distance": 460.0,
+    "minecraft:visual/sky_color": "#8fb4d8"
   },
   "coordinate_scale": 1.0,
+  "default_clock": "backrooms:clock",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
-  "has_fixed_time": true,
   "has_skylight": true,
-  "height": 128,
+  "height": 320,
   "infiniburn": "#minecraft:infiniburn_overworld",
-  "logical_height": 128,
+  "logical_height": 320,
   "min_y": 0,
   "monster_spawn_block_light_limit": 0,
-  "monster_spawn_light_level": 0
+  "monster_spawn_light_level": 0,
+  "timelines": [
+    "backrooms:clock_day"
+  ]
 }

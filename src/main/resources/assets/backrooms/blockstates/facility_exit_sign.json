@@ -1,0 +1,46 @@
+{
+ "variants": {
+  "facing=up,lit=false": {
+   "model": "backrooms:block/facility/facility_exit"
+  },
+  "facing=down,lit=false": {
+   "model": "backrooms:block/facility/facility_exit"
+  },
+  "facing=north,lit=false": {
+   "model": "backrooms:block/facility/facility_exit",
+   "y": 180
+  },
+  "facing=south,lit=false": {
+   "model": "backrooms:block/facility/facility_exit"
+  },
+  "facing=west,lit=false": {
+   "model": "backrooms:block/facility/facility_exit",
+   "y": 90
+  },
+  "facing=east,lit=false": {
+   "model": "backrooms:block/facility/facility_exit",
+   "y": 270
+  },
+  "facing=up,lit=true": {
+   "model": "backrooms:block/facility/facility_exit_on"
+  },
+  "facing=down,lit=true": {
+   "model": "backrooms:block/facility/facility_exit_on"
+  },
+  "facing=north,lit=true": {
+   "model": "backrooms:block/facility/facility_exit_on",
+   "y": 180
+  },
+  "facing=south,lit=true": {
+   "model": "backrooms:block/facility/facility_exit_on"
+  },
+  "facing=west,lit=true": {
+   "model": "backrooms:block/facility/facility_exit_on",
+   "y": 90
+  },
+  "facing=east,lit=true": {
+   "model": "backrooms:block/facility/facility_exit_on",
+   "y": 270
+  }
+ }
+}

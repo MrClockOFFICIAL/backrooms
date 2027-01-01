@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:scrap_alloy_block",
+ "result": {
+  "id": "backrooms:scrap_alloy_slab",
+  "count": 2
+ }
+}

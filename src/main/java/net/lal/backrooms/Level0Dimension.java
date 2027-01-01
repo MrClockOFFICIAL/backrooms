@@ -23,6 +23,8 @@ import net.minecraft.world.entity.player.Player;
 public final class Level0Dimension {
     /** How near the edge of what's built you have to come for the next section to be built. */
     public static final int REACH = 48;
+    /** The same for sections that are planned whole: far enough that the plain wall in an edge with nothing over it yet is seldom seen [DEFAULT]. */
+    public static final int REACH_PLANNED = 80;
     /** Ticks between new sections (each takes a moment to build). */
     public static final int GAP = 40;
     /** Test hook: no sections built on the walk. */
@@ -48,12 +50,12 @@ public final class Level0Dimension {
         int tx = Math.floorDiv(pos.getX(), BackroomsGenerator.TILE), tz = Math.floorDiv(pos.getZ(), BackroomsGenerator.TILE);
         if (tiles.has(tx, tz)) {
             BlockPos spot = openSpot(L0, tx, tz, r);
-            BackroomsDims.send(player, L0, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, player.getYRot());
+            BackroomsDims.send(player, L0, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, player.getYRot());    // [links: the caller says]
             return null;
         }
         BackroomsGenerator.Layout L = BackroomsGenerator.generate(L0, pos, r, false);
         BlockPos spawn = L.spawn != null ? L.spawn : openSpot(L0, tx, tz, r);
-        BackroomsDims.send(player, L0, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, player.getYRot());
+        BackroomsDims.send(player, L0, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, player.getYRot());    // [links: the caller says]
         return L;
     }
 
@@ -139,7 +141,9 @@ public final class Level0Dimension {
                     lastAny = now;
                     return;
                 }
-                int[][] sides3 = {{-1, 0, lx < REACH ? 1 : 0}, {1, 0, lx > BackroomsGenerator.TILE - REACH ? 1 : 0}, {0, -1, lz < REACH ? 1 : 0}, {0, 1, lz > BackroomsGenerator.TILE - REACH ? 1 : 0}};
+                boolean planned = tiles.planned(tx, tz, f + k * BackroomsGenerator.FLOOR_GAP) != null;
+                int reach = planned ? REACH_PLANNED : REACH, w = lx < reach ? 1 : 0, e = lx > BackroomsGenerator.TILE - reach ? 1 : 0, n = lz < reach ? 1 : 0, s = lz > BackroomsGenerator.TILE - reach ? 1 : 0, corner = planned ? 1 : 0;
+                int[][] sides3 = {{-1, 0, w}, {1, 0, e}, {0, -1, n}, {0, 1, s}, {-1, -1, w * n * corner}, {1, -1, e * n * corner}, {-1, 1, w * s * corner}, {1, 1, e * s * corner}};
                 for (int[] sd : sides3) {
                     if (sd[2] == 0) continue;
                     int nx = tx + sd[0], nz = tz + sd[1];

@@ -17,15 +17,14 @@
     0.04,
     16
    ],
-   "shade": false,
+   "shade_direction_override": "up",
+   "light_emission": 12,
    "faces": {
     "up": {
-     "texture": "#all",
-     "light_emission": 12
+     "texture": "#all"
     },
     "down": {
-     "texture": "#all",
-     "light_emission": 12
+     "texture": "#all"
     }
    }
   }

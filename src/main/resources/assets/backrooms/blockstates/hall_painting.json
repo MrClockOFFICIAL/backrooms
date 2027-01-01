@@ -1,0 +1,274 @@
+{
+ "variants": {
+  "art=0,facing=north,pose=0": {
+   "model": "backrooms:block/halls/painting_0_0"
+  },
+  "art=0,facing=east,pose=0": {
+   "model": "backrooms:block/halls/painting_0_0",
+   "y": 90
+  },
+  "art=0,facing=south,pose=0": {
+   "model": "backrooms:block/halls/painting_0_0",
+   "y": 180
+  },
+  "art=0,facing=west,pose=0": {
+   "model": "backrooms:block/halls/painting_0_0",
+   "y": 270
+  },
+  "art=0,facing=north,pose=1": {
+   "model": "backrooms:block/halls/painting_0_1"
+  },
+  "art=0,facing=east,pose=1": {
+   "model": "backrooms:block/halls/painting_0_1",
+   "y": 90
+  },
+  "art=0,facing=south,pose=1": {
+   "model": "backrooms:block/halls/painting_0_1",
+   "y": 180
+  },
+  "art=0,facing=west,pose=1": {
+   "model": "backrooms:block/halls/painting_0_1",
+   "y": 270
+  },
+  "art=0,facing=north,pose=2": {
+   "model": "backrooms:block/halls/painting_0_2"
+  },
+  "art=0,facing=east,pose=2": {
+   "model": "backrooms:block/halls/painting_0_2",
+   "y": 90
+  },
+  "art=0,facing=south,pose=2": {
+   "model": "backrooms:block/halls/painting_0_2",
+   "y": 180
+  },
+  "art=0,facing=west,pose=2": {
+   "model": "backrooms:block/halls/painting_0_2",
+   "y": 270
+  },
+  "art=1,facing=north,pose=0": {
+   "model": "backrooms:block/halls/painting_1_0"
+  },
+  "art=1,facing=east,pose=0": {
+   "model": "backrooms:block/halls/painting_1_0",
+   "y": 90
+  },
+  "art=1,facing=south,pose=0": {
+   "model": "backrooms:block/halls/painting_1_0",
+   "y": 180
+  },
+  "art=1,facing=west,pose=0": {
+   "model": "backrooms:block/halls/painting_1_0",
+   "y": 270
+  },
+  "art=1,facing=north,pose=1": {
+   "model": "backrooms:block/halls/painting_1_1"
+  },
+  "art=1,facing=east,pose=1": {
+   "model": "backrooms:block/halls/painting_1_1",
+   "y": 90
+  },
+  "art=1,facing=south,pose=1": {
+   "model": "backrooms:block/halls/painting_1_1",
+   "y": 180
+  },
+  "art=1,facing=west,pose=1": {
+   "model": "backrooms:block/halls/painting_1_1",
+   "y": 270
+  },
+  "art=1,facing=north,pose=2": {
+   "model": "backrooms:block/halls/painting_1_2"
+  },
+  "art=1,facing=east,pose=2": {
+   "model": "backrooms:block/halls/painting_1_2",
+   "y": 90
+  },
+  "art=1,facing=south,pose=2": {
+   "model": "backrooms:block/halls/painting_1_2",
+   "y": 180
+  },
+  "art=1,facing=west,pose=2": {
+   "model": "backrooms:block/halls/painting_1_2",
+   "y": 270
+  },
+  "art=2,facing=north,pose=0": {
+   "model": "backrooms:block/halls/painting_2_0"
+  },
+  "art=2,facing=east,pose=0": {
+   "model": "backrooms:block/halls/painting_2_0",
+   "y": 90
+  },
+  "art=2,facing=south,pose=0": {
+   "model": "backrooms:block/halls/painting_2_0",
+   "y": 180
+  },
+  "art=2,facing=west,pose=0": {
+   "model": "backrooms:block/halls/painting_2_0",
+   "y": 270
+  },
+  "art=2,facing=north,pose=1": {
+   "model": "backrooms:block/halls/painting_2_1"
+  },
+  "art=2,facing=east,pose=1": {
+   "model": "backrooms:block/halls/painting_2_1",
+   "y": 90
+  },
+  "art=2,facing=south,pose=1": {
+   "model": "backrooms:block/halls/painting_2_1",
+   "y": 180
+  },
+  "art=2,facing=west,pose=1": {
+   "model": "backrooms:block/halls/painting_2_1",
+   "y": 270
+  },
+  "art=2,facing=north,pose=2": {
+   "model": "backrooms:block/halls/painting_2_2"
+  },
+  "art=2,facing=east,pose=2": {
+   "model": "backrooms:block/halls/painting_2_2",
+   "y": 90
+  },
+  "art=2,facing=south,pose=2": {
+   "model": "backrooms:block/halls/painting_2_2",
+   "y": 180
+  },
+  "art=2,facing=west,pose=2": {
+   "model": "backrooms:block/halls/painting_2_2",
+   "y": 270
+  },
+  "art=3,facing=north,pose=0": {
+   "model": "backrooms:block/halls/painting_3_0"
+  },
+  "art=3,facing=east,pose=0": {
+   "model": "backrooms:block/halls/painting_3_0",
+   "y": 90
+  },
+  "art=3,facing=south,pose=0": {
+   "model": "backrooms:block/halls/painting_3_0",
+   "y": 180
+  },
+  "art=3,facing=west,pose=0": {
+   "model": "backrooms:block/halls/painting_3_0",
+   "y": 270
+  },
+  "art=3,facing=north,pose=1": {
+   "model": "backrooms:block/halls/painting_3_1"
+  },
+  "art=3,facing=east,pose=1": {
+   "model": "backrooms:block/halls/painting_3_1",
+   "y": 90
+  },
+  "art=3,facing=south,pose=1": {
+   "model": "backrooms:block/halls/painting_3_1",
+   "y": 180
+  },
+  "art=3,facing=west,pose=1": {
+   "model": "backrooms:block/halls/painting_3_1",
+   "y": 270
+  },
+  "art=3,facing=north,pose=2": {
+   "model": "backrooms:block/halls/painting_3_2"
+  },
+  "art=3,facing=east,pose=2": {
+   "model": "backrooms:block/halls/painting_3_2",
+   "y": 90
+  },
+  "art=3,facing=south,pose=2": {
+   "model": "backrooms:block/halls/painting_3_2",
+   "y": 180
+  },
+  "art=3,facing=west,pose=2": {
+   "model": "backrooms:block/halls/painting_3_2",
+   "y": 270
+  },
+  "art=4,facing=north,pose=0": {
+   "model": "backrooms:block/halls/painting_4_0"
+  },
+  "art=4,facing=east,pose=0": {
+   "model": "backrooms:block/halls/painting_4_0",
+   "y": 90
+  },
+  "art=4,facing=south,pose=0": {
+   "model": "backrooms:block/halls/painting_4_0",
+   "y": 180
+  },
+  "art=4,facing=west,pose=0": {
+   "model": "backrooms:block/halls/painting_4_0",
+   "y": 270
+  },
+  "art=4,facing=north,pose=1": {
+   "model": "backrooms:block/halls/painting_4_1"
+  },
+  "art=4,facing=east,pose=1": {
+   "model": "backrooms:block/halls/painting_4_1",
+   "y": 90
+  },
+  "art=4,facing=south,pose=1": {
+   "model": "backrooms:block/halls/painting_4_1",
+   "y": 180
+  },
+  "art=4,facing=west,pose=1": {
+   "model": "backrooms:block/halls/painting_4_1",
+   "y": 270
+  },
+  "art=4,facing=north,pose=2": {
+   "model": "backrooms:block/halls/painting_4_2"
+  },
+  "art=4,facing=east,pose=2": {
+   "model": "backrooms:block/halls/painting_4_2",
+   "y": 90
+  },
+  "art=4,facing=south,pose=2": {
+   "model": "backrooms:block/halls/painting_4_2",
+   "y": 180
+  },
+  "art=4,facing=west,pose=2": {
+   "model": "backrooms:block/halls/painting_4_2",
+   "y": 270
+  },
+  "art=5,facing=north,pose=0": {
+   "model": "backrooms:block/halls/painting_5_0"
+  },
+  "art=5,facing=east,pose=0": {
+   "model": "backrooms:block/halls/painting_5_0",
+   "y": 90
+  },
+  "art=5,facing=south,pose=0": {
+   "model": "backrooms:block/halls/painting_5_0",
+   "y": 180
+  },
+  "art=5,facing=west,pose=0": {
+   "model": "backrooms:block/halls/painting_5_0",
+   "y": 270
+  },
+  "art=5,facing=north,pose=1": {
+   "model": "backrooms:block/halls/painting_5_1"
+  },
+  "art=5,facing=east,pose=1": {
+   "model": "backrooms:block/halls/painting_5_1",
+   "y": 90
+  },
+  "art=5,facing=south,pose=1": {
+   "model": "backrooms:block/halls/painting_5_1",
+   "y": 180
+  },
+  "art=5,facing=west,pose=1": {
+   "model": "backrooms:block/halls/painting_5_1",
+   "y": 270
+  },
+  "art=5,facing=north,pose=2": {
+   "model": "backrooms:block/halls/painting_5_2"
+  },
+  "art=5,facing=east,pose=2": {
+   "model": "backrooms:block/halls/painting_5_2",
+   "y": 90
+  },
+  "art=5,facing=south,pose=2": {
+   "model": "backrooms:block/halls/painting_5_2",
+   "y": 180
+  },
+  "art=5,facing=west,pose=2": {
+   "model": "backrooms:block/halls/painting_5_2",
+   "y": 270
+  }
+ }
+}

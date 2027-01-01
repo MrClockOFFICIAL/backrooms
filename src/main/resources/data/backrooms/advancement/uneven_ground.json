@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "backrooms:potholes_gravel"
+  },
+  "title": {
+   "translate": "advancements.backrooms.uneven_ground.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.uneven_ground.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "potholes"
+   }
+  }
+ }
+}

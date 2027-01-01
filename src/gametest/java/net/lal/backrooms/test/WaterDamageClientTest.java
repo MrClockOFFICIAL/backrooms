@@ -29,7 +29,7 @@ public class WaterDamageClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
@@ -131,6 +131,15 @@ public class WaterDamageClientTest implements FabricClientGameTest {
                 pl.teleportTo(s.overworld(), rot[0] + 0.5, rot[1] + 1, rot[2] + 0.5, java.util.Set.of(), 0, 0, false);
             });
             ctx.waitTicks(60);
+            String under = server.computeOnServer(s -> {
+                var pl = s.getPlayerList().getPlayers().get(0);
+                return pl.position() + " " + s.overworld().getBlockState(new BlockPos(rot[0], rot[1], rot[2])) + ", under him " + s.overworld().getBlockState(pl.getOnPos()) + ", on ground " + pl.onGround() + ", " + pl.gameMode() + ", sneaking " + pl.isShiftKeyDown();
+            });
+            System.out.println("[water] three seconds on it, standing: " + under);
+            if (server.computeOnServer(s -> s.overworld().getBlockState(new BlockPos(rot[0], rot[1], rot[2])).is(WaterBlocks.FLOOR_ROTTEN))) {   // (put there, he may never have taken a step)
+                ctx.getInput().holdKeyFor(o -> o.keyUp, 3);
+                ctx.waitTicks(60);
+            }
             double fellTo = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).getY());
             System.out.println("[water] after stepping on the rotten patch the player is at y " + fellTo + " (the floor was at " + rot[1] + ")");
             check(fellTo < rot[1] - 3, "the rotten patch didn't drop the player");

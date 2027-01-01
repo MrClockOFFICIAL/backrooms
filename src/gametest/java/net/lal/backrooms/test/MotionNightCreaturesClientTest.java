@@ -11,7 +11,6 @@ import net.lal.backrooms.level1.SmilerEntity;
 import net.lal.backrooms.level94.DeathmothEntity;
 import net.lal.backrooms.level94.Level94;
 import net.lal.backrooms.level94.Level94Entities;
-import net.lal.backrooms.level94.Level94Town;
 import net.minecraft.world.entity.EntitySpawnReason;
 
 /** Male Deathmoths and Smilers: rare at night in Motion, gone at dawn. */
@@ -19,12 +18,10 @@ public class MotionNightCreaturesClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         Level94.noSpawns = true;
-        Level94.noMusic = true;
-        Level94.pauseBuilding = true;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
@@ -68,7 +65,7 @@ public class MotionNightCreaturesClientTest implements FabricClientGameTest {
             System.out.println("[night] moths left after dawn: " + left);
             if (left != 0) throw new AssertionError("the moths should be gone at dawn");
         } finally {
-            Level94.pauseBuilding = false;
+            Level94.noSpawns = false;
         }
     }
 }

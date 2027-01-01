@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/mill/floor_slab_bottom"
+  },
+  "type=top": {
+   "model": "backrooms:block/mill/floor_slab_top"
+  },
+  "type=double": {
+   "model": "backrooms:block/mill/floor_slab_double"
+  }
+ }
+}

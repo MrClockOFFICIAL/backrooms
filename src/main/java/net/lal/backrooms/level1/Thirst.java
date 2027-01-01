@@ -60,7 +60,7 @@ public final class Thirst {
     /** Once a second, for each player. */
     static void second(ServerLevel L, ServerPlayer p, boolean inLevel1, float temperature, float fog) {
         if (inLevel1) Level1Items.fanSecond(L, p);
-        if (paused || p.isCreative() || p.isSpectator() || !p.isAlive()) return;
+        if (paused || p.isCreative() || p.isSpectator() || !p.isAlive() || net.lal.backrooms.level1.halls.Garden.gone(p) >= net.lal.backrooms.level1.halls.Garden.SLOW) return;
         float before = get(p);
         float now;
         if (inLevel1) {

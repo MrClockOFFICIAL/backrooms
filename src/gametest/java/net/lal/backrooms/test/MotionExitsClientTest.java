@@ -12,11 +12,10 @@ public class MotionExitsClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         Level94.noSpawns = true;
-        Level94.pauseBuilding = true;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
@@ -37,12 +36,13 @@ public class MotionExitsClientTest implements FabricClientGameTest {
                     return p.level().dimension().identifier().toString();
                 });
                 ctx.waitTicks(20);
+                // all drawn before the server is kept busy again: the test holds the drawing thread meanwhile, and the workers, full of sections that wait for it, could make no ground for the next door (it hung for an hour once)
+                sp.getConnection().waitForChunksRender();
                 System.out.println("[exits] kind " + kind + " led to " + where);
                 String expect = kind == 1 ? "backrooms:level1" : "backrooms:pools";
                 if (!where.equals(expect) && !where.contains(kind == 1 ? "level1" : "pool")) throw new AssertionError("kind " + kind + " led to " + where);
             }
         } finally {
-            Level94.pauseBuilding = false;
         }
     }
 }

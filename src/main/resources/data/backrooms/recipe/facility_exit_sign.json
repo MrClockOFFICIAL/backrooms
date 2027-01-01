@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:green_dye",
+  "minecraft:glass",
+  "minecraft:redstone_lamp",
+  "backrooms:steel_ingot"
+ ],
+ "result": {
+  "id": "backrooms:facility_exit_sign",
+  "count": 1
+ }
+}

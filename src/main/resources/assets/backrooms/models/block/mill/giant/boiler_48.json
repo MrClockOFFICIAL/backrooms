@@ -1,0 +1,180 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_cast": "backrooms:block/mill/obj/g_cast",
+  "g_plate": "backrooms:block/mill/obj/g_plate",
+  "particle": "backrooms:block/mill/obj/g_cast"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    13.509,
+    0.372
+   ],
+   "to": [
+    16,
+    15.009,
+    10.378
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      5.99,
+      16,
+      16.0
+     ],
+     "texture": "#g_plate"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     14.259,
+     5.375
+    ],
+    "axis": "x",
+    "angle": -30.0
+   }
+  },
+  {
+   "from": [
+    11.106,
+    14,
+    10.909
+   ],
+   "to": [
+    19.144,
+    16,
+    12.409
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.96,
+      14,
+      16.0,
+      16
+     ],
+     "texture": "#g_cast"
+    },
+    "down": {
+     "uv": [
+      6.3,
+      10.91,
+      14.34,
+      12.41
+     ],
+     "texture": "#g_cast"
+    }
+   },
+   "rotation": {
+    "origin": [
+     15.125,
+     15.0,
+     11.659
+    ],
+    "axis": "y",
+    "angle": -30.0
+   }
+  },
+  {
+   "from": [
+    3.981,
+    14,
+    9.0
+   ],
+   "to": [
+    12.019,
+    16,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.23,
+      14,
+      8.27,
+      16
+     ],
+     "texture": "#g_cast"
+    },
+    "down": {
+     "uv": [
+      7.96,
+      9.0,
+      16.0,
+      10.5
+     ],
+     "texture": "#g_cast"
+    }
+   }
+  },
+  {
+   "from": [
+    -3.144,
+    14,
+    10.909
+   ],
+   "to": [
+    4.894,
+    16,
+    12.409
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.96,
+      14,
+      16.0,
+      16
+     ],
+     "texture": "#g_cast"
+    },
+    "down": {
+     "uv": [
+      7.96,
+      10.91,
+      16.0,
+      12.41
+     ],
+     "texture": "#g_cast"
+    }
+   },
+   "rotation": {
+    "origin": [
+     0.875,
+     15.0,
+     11.659
+    ],
+    "axis": "y",
+    "angle": 30.0
+   }
+  },
+  {
+   "from": [
+    0,
+    6,
+    6
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      10
+     ],
+     "texture": "#g_cast"
+    }
+   }
+  }
+ ]
+}

@@ -1,7 +1,19 @@
 {
  "variants": {
-  "": {
+  "facing=north": {
    "model": "backrooms:block/dream_curtain"
+  },
+  "facing=east": {
+   "model": "backrooms:block/dream_curtain",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/dream_curtain",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/dream_curtain",
+   "y": 270
   }
  }
 }

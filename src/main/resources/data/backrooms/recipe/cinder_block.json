@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SS",
+  "SS",
+  "G "
+ ],
+ "key": {
+  "S": "minecraft:stone",
+  "G": "minecraft:gravel"
+ },
+ "result": {
+  "id": "backrooms:cinder_block",
+  "count": 4
+ }
+}

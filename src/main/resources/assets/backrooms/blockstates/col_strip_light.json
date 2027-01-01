@@ -1,0 +1,32 @@
+{
+ "variants": {
+  "axis=x,failing=false,lit=false": {
+   "model": "backrooms:block/col_strip_light_off"
+  },
+  "axis=x,failing=false,lit=true": {
+   "model": "backrooms:block/col_strip_light_on"
+  },
+  "axis=x,failing=true,lit=false": {
+   "model": "backrooms:block/col_strip_light_off"
+  },
+  "axis=x,failing=true,lit=true": {
+   "model": "backrooms:block/col_strip_light_on"
+  },
+  "axis=z,failing=false,lit=false": {
+   "model": "backrooms:block/col_strip_light_off",
+   "y": 90
+  },
+  "axis=z,failing=false,lit=true": {
+   "model": "backrooms:block/col_strip_light_on",
+   "y": 90
+  },
+  "axis=z,failing=true,lit=false": {
+   "model": "backrooms:block/col_strip_light_off",
+   "y": 90
+  },
+  "axis=z,failing=true,lit=true": {
+   "model": "backrooms:block/col_strip_light_on",
+   "y": 90
+  }
+ }
+}

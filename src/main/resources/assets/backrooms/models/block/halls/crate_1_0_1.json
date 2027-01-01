@@ -1,0 +1,522 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "c": "backrooms:block/halls/crate_0",
+  "crate_in": "backrooms:block/halls/crate_in",
+  "crate_lid": "backrooms:block/halls/crate_lid",
+  "straw": "backrooms:block/halls/straw",
+  "particle": "backrooms:block/halls/crate_0"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    2.5
+   ],
+   "to": [
+    15,
+    10,
+    3.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_lid"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_lid"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0,
+    12.5
+   ],
+   "to": [
+    15,
+    10,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_lid"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_lid"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0,
+    3.5
+   ],
+   "to": [
+    2.0,
+    10,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_lid"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_lid"
+    }
+   }
+  },
+  {
+   "from": [
+    14.0,
+    0,
+    3.5
+   ],
+   "to": [
+    15,
+    10,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_lid"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_lid"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    0,
+    3.5
+   ],
+   "to": [
+    14.0,
+    9.9,
+    3.52
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_in"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    0,
+    12.48
+   ],
+   "to": [
+    14.0,
+    9.9,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_in"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    0,
+    3.5
+   ],
+   "to": [
+    2.02,
+    9.9,
+    12.5
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_in"
+    }
+   }
+  },
+  {
+   "from": [
+    13.98,
+    0,
+    3.5
+   ],
+   "to": [
+    14.0,
+    9.9,
+    12.5
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_in"
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    0,
+    3.5
+   ],
+   "to": [
+    14.0,
+    6.16,
+    12.5
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      12.0,
+      9.0
+     ],
+     "texture": "#straw"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      12.0,
+      9.0
+     ],
+     "texture": "#straw"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      12.0,
+      6.16
+     ],
+     "texture": "#straw"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      9.0,
+      6.16
+     ],
+     "texture": "#straw"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      12.0,
+      6.16
+     ],
+     "texture": "#straw"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      9.0,
+      6.16
+     ],
+     "texture": "#straw"
+    }
+   }
+  },
+  {
+   "from": [
+    1.4,
+    0,
+    13.6
+   ],
+   "to": [
+    14.6,
+    11,
+    14.4
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      13.2,
+      0.8
+     ],
+     "texture": "#crate_lid"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      13.2,
+      0.8
+     ],
+     "texture": "#crate_lid"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      13.2,
+      11
+     ],
+     "texture": "#crate_lid"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      11
+     ],
+     "texture": "#crate_lid"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      13.2,
+      11
+     ],
+     "texture": "#crate_lid"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      11
+     ],
+     "texture": "#crate_lid"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     0,
+     13.5
+    ],
+    "axis": "x",
+    "angle": -10
+   }
+  }
+ ]
+}

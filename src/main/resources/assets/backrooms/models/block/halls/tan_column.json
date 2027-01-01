@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "tan": "backrooms:block/halls/tan",
+  "particle": "backrooms:block/halls/tan"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    16,
+    13
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "texture": "#tan"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "texture": "#tan"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      10,
+      16
+     ],
+     "texture": "#tan"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      10,
+      16
+     ],
+     "texture": "#tan"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      10,
+      16
+     ],
+     "texture": "#tan"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      10,
+      16
+     ],
+     "texture": "#tan"
+    }
+   }
+  }
+ ]
+}

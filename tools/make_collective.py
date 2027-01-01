@@ -4,7 +4,7 @@ plaster, the yellow ward, lights (bulbs on wires, fluorescent tubes, emergency l
 barriers, panels, vents, drains, railings, benches, radiators, a potted tree, debris, puddles, timber props), the stencilled
 sector signs (64 codes), survey notes, the Potholes' stair-shaft, and the steel exit door.
 
-    python3 tools/make_collective.py
+    python3 tools/make_collective.py        (then make_collective_remodel.py and make_collective_parts.py: this alone puts the old plain concrete back)
 """
 import json
 import os
@@ -229,11 +229,11 @@ def m(name, els):
 
 
 # lights
-bulb_on = m("col_bulb_on", [box((7.5, 10, 7.5), (8.5, 16, 8.5), c["wire"]), box((6.5, 8, 6.5), (9.5, 10, 9.5), c["steel"]), box((6, 5, 6), (10, 8, 10), c["bulb_on"], light=15)])
+bulb_on = m("col_bulb_on", [box((7.5, 10, 7.5), (8.5, 16, 8.5), c["wire"]), box((6.5, 8, 6.5), (9.5, 10, 9.5), c["steel"]), box((6, 5, 6), (10, 8, 10), c["bulb_on"], light=15, shade=False)])
 bulb_off = m("col_bulb_off", [box((7.5, 10, 7.5), (8.5, 16, 8.5), c["wire"]), box((6.5, 8, 6.5), (9.5, 10, 9.5), c["steel"]), box((6, 5, 6), (10, 8, 10), c["bulb_off"])])
 w(R + "blockstates/col_bulb.json", {"variants": {f"failing={f},lit={l}": {"model": bulb_on if l == "true" else bulb_off} for f in ("false", "true") for l in ("false", "true")}})
 item("col_bulb", bulb_on, "Hanging Bulb")
-tube_on = m("col_fluorescent_on", [box((0, 0, 0), (16, 16, 16), {**{k: c["white"] for k in ("north", "south", "east", "west", "up")}, "down": c["white"]}), box((3, -0.5, 2), (13, 0, 5), c["tube_on"], light=15), box((3, -0.5, 11), (13, 0, 14), c["tube_on"], light=15)])
+tube_on = m("col_fluorescent_on", [box((0, 0, 0), (16, 16, 16), {**{k: c["white"] for k in ("north", "south", "east", "west", "up")}, "down": c["white"]}), box((3, -0.5, 2), (13, 0, 5), c["tube_on"], light=15, shade=False), box((3, -0.5, 11), (13, 0, 14), c["tube_on"], light=15, shade=False)])
 tube_off = m("col_fluorescent_off", [box((0, 0, 0), (16, 16, 16), c["white"]), box((3, -0.5, 2), (13, 0, 5), c["tube_off"]), box((3, -0.5, 11), (13, 0, 14), c["tube_off"])])
 w(R + "blockstates/col_fluorescent.json", {"variants": {f"failing={f},lit={l}": {"model": tube_on if l == "true" else tube_off} for f in ("false", "true") for l in ("false", "true")}})
 item("col_fluorescent", tube_on, "Fluorescent Panel")

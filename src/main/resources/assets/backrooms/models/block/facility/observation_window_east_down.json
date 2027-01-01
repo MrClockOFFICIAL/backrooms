@@ -1,0 +1,82 @@
+{
+ "textures": {
+  "f": "backrooms:block/facility/observation_window_frame",
+  "particle": "backrooms:block/facility/observation_window"
+ },
+ "elements": [
+  {
+   "from": [
+    13,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    3,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0,
+      3,
+      16
+     ],
+     "texture": "#f",
+     "rotation": 90
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      3,
+      16
+     ],
+     "texture": "#f",
+     "rotation": 90,
+     "cullface": "east"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      3,
+      16
+     ],
+     "texture": "#f",
+     "cullface": "down"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      3,
+      16
+     ],
+     "texture": "#f"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      3,
+      3
+     ],
+     "texture": "#f",
+     "cullface": "north"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      3,
+      3
+     ],
+     "texture": "#f",
+     "cullface": "south"
+    }
+   }
+  }
+ ]
+}

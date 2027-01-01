@@ -1,0 +1,320 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tag_8": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_8",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tag_8": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_8",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tag_8": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_8",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tag_8": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_8",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tag_9": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_9",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tag_9": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_9",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tag_9": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_9",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tag_9": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_9",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tag_10": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_10",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tag_10": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_10",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tag_10": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_10",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tag_10": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_10",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tag_11": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_11",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tag_11": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_11",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tag_11": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_11",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tag_11": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_11",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tag_12": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_12",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tag_12": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_12",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tag_12": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_12",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tag_12": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_12",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tag_13": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_13",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tag_13": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_13",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tag_13": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_13",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tag_13": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_13",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "tag_14": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_14",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "tag_14": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_14",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "tag_14": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_14",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "tag_14": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/hooks_14",
+    "y": 270
+   }
+  }
+ ]
+}

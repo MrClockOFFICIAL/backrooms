@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "backrooms:reinforced_door",
+     "condition": {
+      "type": "minecraft:match_block",
+      "blocks": "backrooms:reinforced_door",
+      "state": {
+       "half": "lower"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

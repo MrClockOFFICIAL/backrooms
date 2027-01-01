@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "side": "backrooms:block/facility/reinforced_planks",
+  "top": "backrooms:block/facility/reinforced_planks",
+  "bottom": "backrooms:block/facility/reinforced_planks"
+ }
+}

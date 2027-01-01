@@ -20,6 +20,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** The far ends of the staircase: the last step and the door by it, how far out nobody comes back from, and what the stairs are like past the end of the numbers. */
 public final class Ends {
+    public static final net.lal.backrooms.LevelLinks.Link TOP = net.lal.backrooms.LevelLinks.way("last_step", "level_64bit", "overworld", "The door by the last step", "one, at the very top", false);
+    public static final net.lal.backrooms.LevelLinks.Link SHORT = net.lal.backrooms.LevelLinks.way("last_step_short", "level_64bit", "level0", "The same door, now and then", () -> net.lal.backrooms.LevelLinks.oneIn(StairConfig.get().topToLevel0) + " times", false);
+
     private Ends() {}
 
     /** Test hooks: how many have gone out at the top, and how many of those to Level 0; people turned round on their way back to a room that's gone. */
@@ -92,9 +95,11 @@ public final class Ends {
         if (zero && l0 != null) {
             down++;
             BlockPos s = Level0Dimension.randomSpot(l0, p.getRandom(), 25);
+            net.lal.backrooms.LevelLinks.by(p, SHORT);
             BackroomsDims.send(p, l0, s.getX() + .5, s.getY(), s.getZ() + .5, p.getRandom().nextFloat() * 360);
         } else {                                                                          // as the Exit does: somewhere out in the open, not far from where the world begins
             BlockPos o = L.getServer().overworld().getRespawnData().pos();
+            net.lal.backrooms.LevelLinks.by(p, TOP);
             net.lal.backrooms.level0.ExitDoors.getOut(p, new BlockPos(o.getX() / 12 + p.getRandom().nextInt(161) - 80, 0, o.getZ() / 12 + p.getRandom().nextInt(161) - 80));
         }
     }

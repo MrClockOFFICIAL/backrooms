@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "backrooms:block/facility/cell_controller"
+  },
+  "facing=west": {
+   "model": "backrooms:block/facility/cell_controller",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "backrooms:block/facility/cell_controller",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "backrooms:block/facility/cell_controller",
+   "y": 270
+  }
+ }
+}

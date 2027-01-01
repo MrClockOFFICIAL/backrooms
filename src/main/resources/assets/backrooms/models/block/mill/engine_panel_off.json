@@ -1,0 +1,215 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "brass": "backrooms:block/mill/obj/brass",
+  "dark": "backrooms:block/mill/obj/dark",
+  "particle": "backrooms:block/mill/obj/brass"
+ },
+ "elements": [
+  {
+   "from": [
+    15.15,
+    9.6,
+    2
+   ],
+   "to": [
+    16.05,
+    10.6,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.39,
+      5.4,
+      3.29,
+      6.4
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      2.39,
+      5.4,
+      3.29,
+      6.4
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      9.4,
+      5.4,
+      16.0,
+      6.4
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      9.4,
+      5.4,
+      16.0,
+      6.4
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      11.55,
+      2,
+      12.46,
+      8.6
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      11.55,
+      2,
+      12.46,
+      8.6
+     ],
+     "texture": "#brass"
+    }
+   }
+  },
+  {
+   "from": [
+    18.95,
+    9.6,
+    2
+   ],
+   "to": [
+    19.85,
+    10.6,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.85,
+      5.4,
+      9.75,
+      6.4
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      8.85,
+      5.4,
+      9.75,
+      6.4
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      9.4,
+      5.4,
+      16.0,
+      6.4
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      9.4,
+      5.4,
+      16.0,
+      6.4
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      2.01,
+      2,
+      2.91,
+      8.6
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      2.01,
+      2,
+      2.91,
+      8.6
+     ],
+     "texture": "#brass"
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    9.4,
+    1.2
+   ],
+   "to": [
+    20,
+    10.8,
+    2.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.96,
+      5.2,
+      6.96,
+      6.6
+     ],
+     "texture": "#dark"
+    },
+    "south": {
+     "uv": [
+      1.96,
+      5.2,
+      6.96,
+      6.6
+     ],
+     "texture": "#dark"
+    },
+    "east": {
+     "uv": [
+      10.5,
+      5.2,
+      11.7,
+      6.6
+     ],
+     "texture": "#dark"
+    },
+    "west": {
+     "uv": [
+      10.5,
+      5.2,
+      11.7,
+      6.6
+     ],
+     "texture": "#dark"
+    },
+    "up": {
+     "uv": [
+      10.58,
+      1.2,
+      15.58,
+      2.4
+     ],
+     "texture": "#dark"
+    },
+    "down": {
+     "uv": [
+      10.58,
+      1.2,
+      15.58,
+      2.4
+     ],
+     "texture": "#dark"
+    }
+   }
+  }
+ ]
+}

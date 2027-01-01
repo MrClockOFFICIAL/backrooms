@@ -28,14 +28,12 @@ That is why it is kept. You do not cage a god. You cannot. You cage the half tha
 ---
 I do not think the cage is for our sake. I do not think it is for its. I think it is a courtesy, between powers, and the bars are only the part of it we can see.
 """),
-(None, "lattice", "Notes on the Den", """
-Twelve across, hollow, a beam with its inside taken out. Nobody dug it. There are no spoil heaps, no tool marks, no dust. It is hollow the way a held breath is hollow.
+(None, "lattice", "Notes on the Lair", """
+It isn't a cave. It's beams, hundreds of them, crowded together in one dark knot you can see from a long way off through the haze. You go in by the hole in the roof. I didn't find another way.
 
-Tables, and what is on them. A bowl. Bones that are too clean. Somebody has been keeping house here, and it was not him: his hands are not made for bowls.
----
-The cage is at the far end, in the wall of an obelisk, which I do not understand. The obelisk is the cage. The bars are what we were allowed.
+Inside there are rooms. Somebody planned them. They're much too tall for us, and they're exactly tall enough for him.
 
-I did not go close. I counted the tentacles from the door and stopped at two, and he moved, and I stopped counting.
+I looked for a name. A maker's mark, a date, a joke behind a door, the things people leave. There's nothing. Whoever did this took care about it.
 """),
 (None, "lattice", "She Does Not Like It Here", """
 Momo does not come into the Lattice. I have watched for her and she has never come. I used to think she could not.

@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:bookworm",
+ "display": {
+  "icon": {
+   "id": "minecraft:bookshelf"
+  },
+  "title": {
+   "translate": "advancements.backrooms.archivist.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.archivist.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:completed",
+   "conditions": {
+    "what": "papers"
+   }
+  }
+ }
+}

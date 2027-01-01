@@ -1,0 +1,2 @@
+{"title": "Recording", "about": "For filming: nothing drawn over the game (F1 brings it back), no creatures, and lamps that burn steadily.", "order": 4, "creatures": false, "hud": false,
+ "settings": {"Panel.steadyLight": true, "Scare.enabled": false, "Pipe.powerCutMinutes": 0, "Studio.stillFigure": false, "Studio.crouchingFigure": false, "Studio.mirrorFigure": 0, "Basement.figureChance": 0, "Fun.partyHours": 0}}

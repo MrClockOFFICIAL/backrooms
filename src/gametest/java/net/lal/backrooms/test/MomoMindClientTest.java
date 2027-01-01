@@ -63,7 +63,7 @@ public class MomoMindClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
         Deception.legacy = false;
@@ -354,7 +354,7 @@ public class MomoMindClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             tp(ctx, server, comp.getX() + 0.5, comp.getY(), comp.getZ() + 2.5, 180, 10);
             ctx.waitTicks(5);
-            int linked = server.computeOnServer(s -> ((RddController) s.overworld().getBlockEntity(comp)).snapshotForTest().getListOrEmpty("cameras").size());
+            int linked = server.computeOnServer(s -> RddController.Desk.snapshot(s.overworld(), comp, false).getListOrEmpty("cameras").size());
             check(linked == 1, "the camera isn't linked to the computer: " + linked);
             boolean sees = server.computeOnServer(s -> ((Cameras.CameraEntity) s.overworld().getBlockEntity(cam)).sees(s.overworld(), player(s)));
             check(sees, "the camera can't see the player down the corridor");
@@ -371,11 +371,15 @@ public class MomoMindClientTest implements FabricClientGameTest {
             shot(ctx, "cameras_feed");
             // the camera sweeps on its own
             float[] a0 = ctx.computeOnClient(mc -> ((Cameras.CameraEntity) mc.level.getBlockEntity(cam)).aim(mc.level.getGameTime(), mc.level::getEntity));
-            ctx.waitTicks(60);
-            float[] a1 = ctx.computeOnClient(mc -> ((Cameras.CameraEntity) mc.level.getBlockEntity(cam)).aim(mc.level.getGameTime(), mc.level::getEntity));
-            check(Math.abs(a0[0] - a1[0]) > 2, "the camera doesn't sweep");
+            float swept = 0;                                                     // (looked at twice: two looks alone can fall either side of its turn)
+            for (int i = 0; i < 2; i++) {
+                ctx.waitTicks(60);
+                float[] a1 = ctx.computeOnClient(mc -> ((Cameras.CameraEntity) mc.level.getBlockEntity(cam)).aim(mc.level.getGameTime(), mc.level::getEntity));
+                swept = Math.max(swept, Math.abs(a0[0] - a1[0]));
+            }
+            check(swept > 2, "the camera doesn't sweep");
             // the surveillance encounter: on the feed (only), she's right behind you; the camera follows you
-            ctx.runOnClient(mc -> ((DesktopScreen) mc.gui.screen()).open("diag"));
+            ctx.runOnClient(mc -> ((DesktopScreen) mc.gui.screen()).open("info"));
             String sv = fire(server, Director.Rare.SURVEILLANCE, null);
             check(sv.startsWith("rare"), "no surveillance encounter: " + sv);
             ctx.waitTicks(15);
@@ -388,12 +392,12 @@ public class MomoMindClientTest implements FabricClientGameTest {
             check(mode == Cameras.TRACK, "the camera didn't follow the player");
             shot(ctx, "cameras_surveillance");
             String presence = server.computeOnServer(s -> {
-                CompoundTag t = ((RddController) s.overworld().getBlockEntity(comp)).snapshotForTest();
+                CompoundTag t = RddController.Desk.snapshot(s.overworld(), comp, false);
                 Director.decorateSnapshot(player(s), t);
                 return t.getStringOr("presence", "");
             });
             check(presence.startsWith("UNIDENTIFIED"), "the computer doesn't report the presence: '" + presence + "'");
-            ctx.runOnClient(mc -> ((DesktopScreen) mc.gui.screen()).open("diag"));
+            ctx.runOnClient(mc -> ((DesktopScreen) mc.gui.screen()).open("info"));
             shot(ctx, "computer_unknown_presence");
             ctx.runOnClient(mc -> mc.gui.setScreen(null));
             ctx.waitTicks(10);

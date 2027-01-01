@@ -1,0 +1,159 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_back": "backrooms:block/mill/obj/g_back",
+  "g_band": "backrooms:block/mill/obj/g_band",
+  "g_cast": "backrooms:block/mill/obj/g_cast",
+  "g_plate": "backrooms:block/mill/obj/g_plate",
+  "particle": "backrooms:block/mill/obj/g_back"
+ },
+ "elements": [
+  {
+   "from": [
+    8,
+    13.509,
+    5.622
+   ],
+   "to": [
+    16,
+    15.009,
+    15.628
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0.92,
+      0.99,
+      10.92,
+      2.49
+     ],
+     "texture": "#g_plate"
+    },
+    "up": {
+     "uv": [
+      8,
+      4.01,
+      16,
+      14.02
+     ],
+     "texture": "#g_plate"
+    }
+   },
+   "rotation": {
+    "origin": [
+     12.0,
+     14.259,
+     10.625
+    ],
+    "axis": "x",
+    "angle": 30.0
+   }
+  },
+  {
+   "from": [
+    8,
+    0,
+    0
+   ],
+   "to": [
+    8,
+    16,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      9.684,
+      0.842,
+      13.053,
+      4.211
+     ],
+     "texture": "#g_back"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    14.242,
+    6.037
+   ],
+   "to": [
+    14,
+    16.442,
+    16.463
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      2.28,
+      13.8,
+      12.71,
+      16.0
+     ],
+     "texture": "#g_band"
+    },
+    "west": {
+     "uv": [
+      2.28,
+      13.8,
+      12.71,
+      16.0
+     ],
+     "texture": "#g_band"
+    },
+    "up": {
+     "uv": [
+      7,
+      4.85,
+      14,
+      15.28
+     ],
+     "texture": "#g_band"
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.5,
+     15.342,
+     11.25
+    ],
+    "axis": "x",
+    "angle": 30.0
+   }
+  },
+  {
+   "from": [
+    6,
+    6,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    10
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      6,
+      0,
+      16,
+      10
+     ],
+     "texture": "#g_cast"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      10,
+      10
+     ],
+     "texture": "#g_cast"
+    }
+   }
+  }
+ ]
+}

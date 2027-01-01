@@ -1,0 +1,244 @@
+{
+ "variants": {
+  "facing=up,open=false,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0"
+  },
+  "facing=up,open=true,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0",
+   "x": 90,
+   "y": 180
+  },
+  "facing=down,open=false,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0",
+   "x": 180
+  },
+  "facing=down,open=true,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0",
+   "x": 90,
+   "y": 180
+  },
+  "facing=north,open=false,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0",
+   "x": 90
+  },
+  "facing=north,open=true,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0"
+  },
+  "facing=south,open=false,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0",
+   "x": 90,
+   "y": 180
+  },
+  "facing=south,open=true,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0"
+  },
+  "facing=west,open=false,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0",
+   "x": 90,
+   "y": 270
+  },
+  "facing=west,open=true,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0"
+  },
+  "facing=east,open=false,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0",
+   "x": 90,
+   "y": 90
+  },
+  "facing=east,open=true,screws=0": {
+   "model": "backrooms:block/facility/ventilation_grate_0"
+  },
+  "facing=up,open=false,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1"
+  },
+  "facing=up,open=true,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1",
+   "x": 90,
+   "y": 180
+  },
+  "facing=down,open=false,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1",
+   "x": 180
+  },
+  "facing=down,open=true,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1",
+   "x": 90,
+   "y": 180
+  },
+  "facing=north,open=false,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1",
+   "x": 90
+  },
+  "facing=north,open=true,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1"
+  },
+  "facing=south,open=false,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1",
+   "x": 90,
+   "y": 180
+  },
+  "facing=south,open=true,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1"
+  },
+  "facing=west,open=false,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1",
+   "x": 90,
+   "y": 270
+  },
+  "facing=west,open=true,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1"
+  },
+  "facing=east,open=false,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1",
+   "x": 90,
+   "y": 90
+  },
+  "facing=east,open=true,screws=1": {
+   "model": "backrooms:block/facility/ventilation_grate_1"
+  },
+  "facing=up,open=false,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2"
+  },
+  "facing=up,open=true,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2",
+   "x": 90,
+   "y": 180
+  },
+  "facing=down,open=false,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2",
+   "x": 180
+  },
+  "facing=down,open=true,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2",
+   "x": 90,
+   "y": 180
+  },
+  "facing=north,open=false,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2",
+   "x": 90
+  },
+  "facing=north,open=true,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2"
+  },
+  "facing=south,open=false,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2",
+   "x": 90,
+   "y": 180
+  },
+  "facing=south,open=true,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2"
+  },
+  "facing=west,open=false,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2",
+   "x": 90,
+   "y": 270
+  },
+  "facing=west,open=true,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2"
+  },
+  "facing=east,open=false,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2",
+   "x": 90,
+   "y": 90
+  },
+  "facing=east,open=true,screws=2": {
+   "model": "backrooms:block/facility/ventilation_grate_2"
+  },
+  "facing=up,open=false,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3"
+  },
+  "facing=up,open=true,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3",
+   "x": 90,
+   "y": 180
+  },
+  "facing=down,open=false,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3",
+   "x": 180
+  },
+  "facing=down,open=true,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3",
+   "x": 90,
+   "y": 180
+  },
+  "facing=north,open=false,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3",
+   "x": 90
+  },
+  "facing=north,open=true,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3"
+  },
+  "facing=south,open=false,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3",
+   "x": 90,
+   "y": 180
+  },
+  "facing=south,open=true,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3"
+  },
+  "facing=west,open=false,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3",
+   "x": 90,
+   "y": 270
+  },
+  "facing=west,open=true,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3"
+  },
+  "facing=east,open=false,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3",
+   "x": 90,
+   "y": 90
+  },
+  "facing=east,open=true,screws=3": {
+   "model": "backrooms:block/facility/ventilation_grate_3"
+  },
+  "facing=up,open=false,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4"
+  },
+  "facing=up,open=true,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4",
+   "x": 90,
+   "y": 180
+  },
+  "facing=down,open=false,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4",
+   "x": 180
+  },
+  "facing=down,open=true,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4",
+   "x": 90,
+   "y": 180
+  },
+  "facing=north,open=false,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4",
+   "x": 90
+  },
+  "facing=north,open=true,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4"
+  },
+  "facing=south,open=false,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4",
+   "x": 90,
+   "y": 180
+  },
+  "facing=south,open=true,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4"
+  },
+  "facing=west,open=false,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4",
+   "x": 90,
+   "y": 270
+  },
+  "facing=west,open=true,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4"
+  },
+  "facing=east,open=false,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4",
+   "x": 90,
+   "y": 90
+  },
+  "facing=east,open=true,screws=4": {
+   "model": "backrooms:block/facility/ventilation_grate_4"
+  }
+ }
+}

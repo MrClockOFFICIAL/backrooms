@@ -2,7 +2,6 @@ package net.lal.backrooms;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -44,8 +43,8 @@ public class LightSwitchBlock extends WallFixtureBlock {
         if (level instanceof ServerLevel server) {
             boolean on = !state.getValue(ON);
             server.setBlock(pos, state.setValue(ON, on), Block.UPDATE_ALL);
-            server.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.4f, on ? 1.4f : 1.2f);
-            if (state.getValue(WIRED)) switchRoom(server, pos, on);
+            server.playSound(null, pos, LevelSounds.LIGHT_SWITCH, SoundSource.BLOCKS, 0.7f, on ? 1.05f : 0.93f);
+            if (state.getValue(WIRED) && switchRoom(server, pos, on) > 0 && !on && net.lal.backrooms.Strata.of(server, pos.getY()) == net.lal.backrooms.Strata.LEVEL0) net.lal.backrooms.achieve.Feats.dark(player, pos);
         }
         return InteractionResult.SUCCESS;
     }

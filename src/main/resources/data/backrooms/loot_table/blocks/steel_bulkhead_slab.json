@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "backrooms:steel_bulkhead_slab",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "condition": {
+       "type": "minecraft:match_block",
+       "blocks": "backrooms:steel_bulkhead_slab",
+       "state": {
+        "type": "double"
+       }
+      },
+      "count": 2,
+      "add": false
+     }
+    }
+   ]
+  }
+ ]
+}

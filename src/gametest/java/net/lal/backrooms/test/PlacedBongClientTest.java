@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 public class PlacedBongClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
@@ -52,6 +52,7 @@ public class PlacedBongClientTest implements FabricClientGameTest {
             if (!q[1].equals("true")) throw new AssertionError("the bong was not placed: " + res);
             if (!q[2].equals("true")) throw new AssertionError("drawing gave no Peace: " + res);
             if (!q[3].equals("2")) throw new AssertionError("drawing did not use one weed: " + res);
+            Ach.check(sp, "nirvana");
         }
     }
 }

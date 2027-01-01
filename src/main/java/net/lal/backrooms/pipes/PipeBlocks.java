@@ -95,6 +95,9 @@ public final class PipeBlocks {
 
         public Thing(BlockBehaviour.Properties p, VoxelShape s, Property<?>... of) {
             super(with(p, of));
+            BlockState off = stateDefinition.any();                                 // whatever can be on or off starts off, but for lamps
+            for (Property<?> q : of) if (q instanceof BooleanProperty o && o != LIT) off = off.setValue(o, false);
+            registerDefaultState(off);
             for (int k = 0; k < 4; k++) shape[k] = s == null || k == 0 || s == Shapes.block() ? s : turn(shape[k - 1]);
         }
 
@@ -108,6 +111,15 @@ public final class PipeBlocks {
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { next.forEach(b::add); }
+
+        /** The mill's: whoever's after you goes round it. */
+        @Override
+        protected boolean isPathfindable(BlockState s, net.minecraft.world.level.pathfinder.PathComputationType t) {
+            if (mill == null) mill = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this).getPath().startsWith("mill_");
+            return mill ? net.lal.backrooms.fisher_mill.MillBlocks.passable(s) : super.isPathfindable(s, t);
+        }
+
+        private Boolean mill;
 
         @Override
         protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {

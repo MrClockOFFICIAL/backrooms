@@ -1,124 +1,89 @@
 package net.lal.backrooms.test;
 
-import java.nio.file.Path;
-import java.util.ArrayDeque;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Set;
+import java.util.*;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
-import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
-import net.lal.backrooms.collective.Collective;
-import net.lal.backrooms.collective.CollectiveBlocks;
-import net.lal.backrooms.collective.CollectiveBuilder;
-import net.lal.backrooms.collective.CollectiveConfig;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
+import net.fabricmc.fabric.api.client.gametest.v1.context.*;
+import net.lal.backrooms.collective.*;
+import net.lal.backrooms.collective.plan.*;
+import net.minecraft.core.*;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.phys.Vec3;
 
-/**
- * The Collective's way out (the stairwell up to Level 0): the door is two blocks tall and walking into it takes you out, and the
- * stairwell has no holes in its walls or ceiling (found by flooding the air inside it and looking for a way out of the shell).
- */
+/** The ways out: about as many as there should be; a steel door two blocks tall at the top of a closed stair with no holes in it, that takes you to Level 0; and chalk that leads there. */
 public class CollectiveExitClientTest implements FabricClientGameTest {
-    private int shot = 950;
-
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
-        Collective.pauseBuilding = true;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
             server.runCommand("gamerule doMobSpawning false");
             server.runCommand("effect give @p resistance 99999 255 true");
             server.runCommand("gamemode creative @p");
-            ctx.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
-            CollectiveConfig cfg = CollectiveConfig.get();
-            cfg.exitChance = 1;
-            cfg.loopChance = 0;
-            int leaks = 0, doors = 0;
-            for (int k = 0; k < 6; k++) {
-                int cx = 40 + 2 * k, cz = 40 + k;
-                server.runOnServer(s -> Collective.ensure(Collective.level(s), cx, cz));
-                BlockPos door = server.computeOnServer(s -> find(Collective.level(s), cx, cz, CollectiveBlocks.EXIT_DOOR));
-                if (door == null) continue;
-                doors++;
-                boolean top = server.computeOnServer(s -> Collective.level(s).getBlockState(door.above()).is(CollectiveBlocks.EXIT_DOOR_TOP));
-                check(top, "the exit door is not two blocks tall");
-                Set<String> found = server.computeOnServer(s -> leaks(Collective.level(s), door));
-                System.out.printf(Locale.ROOT, "[exit] cell %d,%d door %s: %d leaks %s%n", cx, cz, door, found.size(), found.stream().limit(12).toList());
-                leaks += found.size();
-                if (doors == 1) {
-                    shotAt(ctx, sp, server, door.getX() + 0.5, door.getY(), door.getZ() - 2.5, new Vec3(door.getX() + 0.5, door.getY() + 1, door.getZ() + 0.5), "exit_door_close");
-                    shotAt(ctx, sp, server, door.getX() + 0.5, door.getY() - 6, door.getZ() - 9.5, new Vec3(door.getX() + 0.5, door.getY() - 3, door.getZ() - 2), "exit_flight_up");
-                    shotAt(ctx, sp, server, door.getX() + 0.5, door.getY(), door.getZ() - 2.5, new Vec3(door.getX() + 0.5, door.getY() + 6, door.getZ() - 6), "exit_ceiling");
-                    // walking into it takes you out
-                    server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %.2f %d %.2f 0 0", door.getX() + 0.5, door.getY(), door.getZ() + 0.35));
-                    ctx.waitTicks(40);
-                    String dim = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).level().dimension().identifier().getPath());
-                    check(dim.equals("level0"), "walking into the exit door didn't take the player out (in " + dim + ")");
-                }
+            Gen g = server.computeOnServer(s -> Collective.gen(Collective.level(s)));
+
+            int areas = 0;
+            List<int[]> exits = new ArrayList<>();
+            for (int sx = 0; sx < 14; sx++) for (int sz = 0; sz < 14; sz++) {
+                Gen.Area a = g.area(sx, sz);
+                if (a == Gen.Area.VOID || a == Gen.Area.HALL || a == Gen.Area.PLAZA) continue;
+                areas++;
+                int[] e = g.exit(sx, sz);
+                if (e != null) exits.add(e);
             }
-            check(doors > 0, "no exit doors built");
-            check(leaks == 0, "the exit stairwells have holes: " + leaks);
+            System.out.println("[exit] " + exits.size() + " ways out in " + areas + " areas that could have one");
+            check(exits.size() > areas * g.exits * .5 && exits.size() < areas * Math.min(1, g.exits * 1.4), "not the share of ways out there should be");
+            int leaks = 0;
+            for (int k = 0; k < 6; k++) {
+                int[] e = exits.get(k * (exits.size() / 6));
+                BlockPos door = new BlockPos(e[0], Gen.MAIN + 21, e[1] + 3);
+                Set<String> found = server.computeOnServer(s -> {
+                    ServerLevel L = Collective.level(s);
+                    if (!L.getBlockState(door).is(CollectiveBlocks.EXIT_DOOR) || !L.getBlockState(door.above()).is(CollectiveBlocks.EXIT_DOOR_TOP)) return Set.of("no door two blocks tall");
+                    return leaks(L, door);
+                });
+                System.out.println("[exit] " + door.toShortString() + ": " + found);
+                leaks += found.size();
+            }
+            check(leaks == 0, "the stairs up to the way out have holes in them: " + leaks);
+            int[] e = exits.get(0);
+            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %.2f %d %.2f 180 0", e[0] + .5, Gen.MAIN + 21, e[1] + 3 + .5));
+            ctx.waitTicks(60);
+            String dim = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).level().dimension().identifier().getPath());
+            check(dim.equals("level0"), "walking into the steel door didn't take you out (still in " + dim + ")");
+            System.out.println("[exit] all good");
+        } finally {
+            net.lal.backrooms.Level0Dimension.paused = false;
         }
     }
 
-    /** Air blocks on the stairwell's walls or roof that the air inside reaches (a hole). */
+    /** Where the air on the stair gets out of it, other than by the way in at the bottom. */
     private static Set<String> leaks(ServerLevel L, BlockPos door) {
-        Set<String> out = new HashSet<>();
+        Set<String> out = new TreeSet<>();
         Set<BlockPos> seen = new HashSet<>();
         ArrayDeque<BlockPos> q = new ArrayDeque<>();
-        BlockPos start = door.north();
-        q.add(start);
-        seen.add(start);
-        int x0 = door.getX() - 2, x1 = door.getX() + 2, zlo = door.getZ() - 26, zhi = door.getZ() + 1, ylo = door.getY() - 24, yhi = door.getY() + 8;
+        q.add(door.south());
+        seen.add(door.south());
+        int x0 = door.getX() - 3, z0 = door.getZ();
+        boolean foot = false;
         while (!q.isEmpty()) {
             BlockPos p = q.poll();
-            if (p.getX() < x0 || p.getX() > x1 || p.getZ() < zlo || p.getZ() > zhi || p.getY() < ylo || p.getY() > yhi) { out.add("box " + p.toShortString()); continue; }
-            if (p.getX() == x0 || p.getX() == x1) { out.add("wall " + p.toShortString()); continue; }
+            if (p.getZ() < z0 && p.getY() <= Gen.MAIN + 3) { foot = true; continue; }
+            if (p.getX() < x0 || p.getX() > x0 + 6 || p.getZ() < z0 || p.getZ() > z0 + 10 || p.getY() <= Gen.MAIN || p.getY() > Gen.MAIN + 24) { out.add(p.toShortString()); continue; }
             for (Direction d : Direction.values()) {
                 BlockPos n = p.relative(d);
-                if (seen.contains(n) || !L.getBlockState(n).getCollisionShape(L, n).isEmpty()) continue;
-                if (d == Direction.SOUTH && n.getZ() > door.getZ()) continue;
-                // the foot of the stair opens into its corridor: stop following it there
-                if (n.getZ() < door.getZ() - 21) continue;
-                seen.add(n);
+                var b = L.getBlockState(n);
+                if (b.is(CollectiveBlocks.EXIT_DOOR) || b.is(CollectiveBlocks.EXIT_DOOR_TOP) || b.isSolidRender() || !seen.add(n)) continue;
                 q.add(n);
             }
         }
+        if (!foot) out.add("the foot of the stair can't be got to");
         return out;
     }
 
-    private static BlockPos find(ServerLevel L, int cx, int cz, net.minecraft.world.level.block.Block b) {
-        for (BlockPos p : BlockPos.betweenClosed(cx * 32, CollectiveBuilder.MAIN - 2, cz * 32, cx * 32 + 31, CollectiveBuilder.MAIN + 40, cz * 32 + 31))
-            if (L.getBlockState(p).is(b)) return p.immutable();
-        return null;
-    }
-
-    private static void check(boolean ok, String msg) {
-        if (!ok) throw new AssertionError(msg);
-    }
-
-    private void shotAt(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, double x, double y, double z, Vec3 at, String name) {
-        double dx = at.x - x, dy = at.y - (y + 1.62), dz = at.z - z;
-        float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz)), pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
-        server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch));
-        ctx.waitTicks(25);
-        try {
-            sp.getConnection().waitForChunksRender();
-        } catch (AssertionError e) {
-            ctx.waitTicks(100);
-        }
-        ctx.takeScreenshot(TestScreenshotOptions.of(String.format("%03d_%s", shot++, name)).withSize(1600, 900).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
-    }
+    private static void check(boolean ok, String why) { if (!ok) throw new AssertionError(why); }
 }

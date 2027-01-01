@@ -189,19 +189,17 @@ public final class RddBlocks {
         @Override
         protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             if (net.lal.backrooms.cassette.Cassettes.isTape(stack)) {                   // a cassette into the drive
-                if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof RddController c && !c.insertCassette(stack, player))
+                if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof RddController c && !c.drive().insert(stack))
                     player.sendOverlayMessage(Component.translatable("cassette.backrooms.drive_full"));
                 return InteractionResult.SUCCESS;
             }
-            if (!(stack.getItem() instanceof Rdd.Module)) return InteractionResult.TRY_WITH_EMPTY_HAND;
-            if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof RddController c) c.install(stack, player);
-            return InteractionResult.SUCCESS;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof RddController c) {
-                if (sp.isShiftKeyDown() && !c.cassette().isEmpty()) c.ejectCassette(sp);           // sneak: the tape out
+                if (sp.isShiftKeyDown() && !c.cassette().isEmpty()) c.drive().eject(sp);           // sneak: the tape out
                 else c.openDesktop(sp);
             }
             return InteractionResult.SUCCESS;
@@ -361,7 +359,7 @@ public final class RddBlocks {
 
         @Override
         protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier fx, boolean b) {
-            if (level instanceof ServerLevel s && entity instanceof ServerPlayer p) RddPortals.enter(s, pos, p);
+            if (level instanceof ServerLevel s) s.removeBlock(pos, false);                        // (left over from an old machine: it leads nowhere now)
         }
 
         @Override

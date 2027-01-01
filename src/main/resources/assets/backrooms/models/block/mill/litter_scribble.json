@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "litter_scribble": "backrooms:block/mill/litter_scribble",
+  "particle": "backrooms:block/mill/litter_scribble"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.29000000000000004,
+    0
+   ],
+   "to": [
+    16,
+    0.29000000000000004,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#litter_scribble"
+    }
+   }
+  }
+ ]
+}

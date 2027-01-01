@@ -59,6 +59,13 @@ public final class Fun {
         lastMs = (System.nanoTime() - t) / 1e6;
     }
 
+    /** Builds a piece that's there already over again, as it was planned; false if it isn't there. */
+    public static boolean again(ServerLevel L, int i, int j) {
+        if (!Data.get(L).hasKey(i + "|" + j)) return false;
+        FunRender.build(L, i, j);
+        return true;
+    }
+
     /** The area a place is in and those round it whose walls it can have. */
     public static void ensureAt(ServerLevel L, BlockPos at) {
         int i = Math.floorDiv(at.getX(), S), j = Math.floorDiv(at.getZ(), S);

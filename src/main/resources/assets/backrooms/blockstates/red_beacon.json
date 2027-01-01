@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "backrooms:block/facility/red_beacon"
+  },
+  "facing=down": {
+   "model": "backrooms:block/facility/red_beacon",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "backrooms:block/facility/red_beacon",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/facility/red_beacon",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/facility/red_beacon",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "backrooms:block/facility/red_beacon",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

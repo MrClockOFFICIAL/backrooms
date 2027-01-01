@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "backrooms:block/motion_net",
+  "a": "backrooms:block/motion_net"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7.8
+   ],
+   "to": [
+    16,
+    16,
+    8.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

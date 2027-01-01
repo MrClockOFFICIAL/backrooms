@@ -15,6 +15,6 @@ import net.minecraft.world.entity.Entity;
 public class PerceptionHideMixin {
     @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
     private <E extends Entity> void backrooms$missing(E e, Frustum f, double x, double y, double z, float pt, CallbackInfoReturnable<Boolean> cir) {
-        if (PerceptionClient.hidden(e)) cir.setReturnValue(false);
+        if (PerceptionClient.hidden(e) || net.lal.backrooms.scare.client.Scares.hides(e)) cir.setReturnValue(false);
     }
 }

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "CAC",
+  "ARA",
+  "CAC"
+ ],
+ "key": {
+  "C": "minecraft:copper_block",
+  "A": "minecraft:amethyst_shard",
+  "R": "minecraft:redstone_block"
+ },
+ "result": {
+  "id": "backrooms:gate_core_1",
+  "count": 1
+ }
+}

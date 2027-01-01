@@ -1,7 +1,51 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/potholes_rubble"
-  }
+  "": [
+   {
+    "model": "backrooms:block/potholes_rubble"
+   },
+   {
+    "model": "backrooms:block/potholes_rubble",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/potholes_rubble",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/potholes_rubble",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/potholes_rubble_1"
+   },
+   {
+    "model": "backrooms:block/potholes_rubble_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/potholes_rubble_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/potholes_rubble_1",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/potholes_rubble_2"
+   },
+   {
+    "model": "backrooms:block/potholes_rubble_2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/potholes_rubble_2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/potholes_rubble_2",
+    "y": 270
+   }
+  ]
  }
 }

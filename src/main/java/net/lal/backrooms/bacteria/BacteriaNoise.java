@@ -88,6 +88,7 @@ public final class BacteriaNoise {
         if (dist > reach) return null;                                     // out of range before the walls
         int walls = walls(level, e.pos, ear, cfg.maxWallsCounted);
         reach *= Math.pow(cfg.wallMuffle, walls);
+        if (walls > 0) reach *= net.lal.backrooms.facility.Tough.quiet(level, e.pos, ear);                 // (lead-lined panels: nothing at all)
         if (dist > reach) return null;
         double clarity = Math.max(0, 1 - dist / Math.max(0.1, reach)) * (walls == 0 ? 1.0 : 0.6);
         // the further and the more muffled, the worse its guess at where

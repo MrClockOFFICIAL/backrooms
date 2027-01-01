@@ -16,7 +16,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -28,7 +27,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
  * The Fisher Mill is a dimension of its own: each mill stands in its own square of it, far apart,
- * and its only way in is the crawl hole knocked through a wall (in Level 0, or wherever the
+ * and the way in is a wall that has been torn open ({@link TornWay}), or in older ground a crawl hole knocked through one (or wherever the
  * Fisher Mill Generator was used). Crawl through it and you come out of the hole at the bottom of
  * the mill's wall; crawl back through that one and you're back where you were.
  *
@@ -38,10 +37,16 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * hole, in the same world.
  */
 public final class FisherMillPortal {
+    public static final net.lal.backrooms.LevelLinks.Link HOLE = net.lal.backrooms.LevelLinks.way("crawl_hole", "level0", "fisher_mill", "A crawl hole from before Beta 1.3", "only in old parts", true);
+    public static final net.lal.backrooms.LevelLinks.Link PIPE_HOLE = net.lal.backrooms.LevelLinks.way("pipes_crawl_hole", "pipe_dreams", "fisher_mill", "A crawl hole", "very rare", false);
+
     /** Each mill has its own square of the mill dimension, this far apart along x. */
     public static final int SPACING = 1024;
     /** The ground the mill is built against (as if the hole were at this height). */
     public static final int GROUND = 40;
+
+    /** The height of a mill's ground floor in the mills' own dimension: the same for them all. */
+    public static int ground() { return GROUND + FisherMillGenerator.RISE_ABOVE; }
 
     /** Test hook: build mills in place, above the hole, as before they had a dimension of their own. */
     public static volatile boolean inPlace;
@@ -81,6 +86,19 @@ public final class FisherMillPortal {
         return m;
     }
 
+    /** Builds a new Fisher Mill for the torn wall that starts at {@code at} ({@link TornWay}) and links the two. */
+    static boolean torn(ServerLevel level, BlockPos at, RandomSource r) {
+        ServerLevel mills = millLevel(level.getServer());
+        Links links = Links.get(level.getServer());
+        long t0 = System.nanoTime();
+        FisherMillGenerator.Mill m = mills == null ? null : FisherMillGenerator.generate(mills, new BlockPos(links.count() * SPACING, GROUND, 0), Direction.EAST, r, true);
+        BackroomsMod.LOGGER.info("[torn] a mill built in {} ms", (System.nanoTime() - t0) / 1_000_000);
+        if (m == null) return false;
+        links.add(level.dimension(), at, Direction.NORTH, m.innerHole(), m.sewerGrate());
+        links.entries.set(links.count() - 1, links.entries.getLast() + "|torn");
+        return true;
+    }
+
     /** Crawls through a hole linked across dimensions; false if this hole isn't one. */
     public static boolean crawl(ServerLevel level, ServerPlayer player, BlockPos hole) {
         if (net.lal.backrooms.pipes.PipeDreams.in(level)) return net.lal.backrooms.pipes.PipeLife.crawl(level, player, hole);
@@ -107,17 +125,18 @@ public final class FisherMillPortal {
             face = links.outerFacing(i);
         } else return false;
         if (to == null) return false;
+        net.lal.backrooms.LevelLinks.by(player, HOLE);
         through(level, player, hole, to, at, face);
         return true;
     }
 
     /** Through a hole, to a spot in front of another one. */
     public static void through(ServerLevel level, ServerPlayer player, BlockPos hole, ServerLevel to, BlockPos at, Direction face) {
-        level.playSound(null, hole, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.7f);
+        level.playSound(null, hole, MillSounds.CRAWL, SoundSource.PLAYERS, 1.0f, 1.05f);
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 2, false, false));
         BackroomsDims.send(player, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, face.toYRot());
-        to.playSound(null, at, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.6f);
+        to.playSound(null, at, MillSounds.CRAWL, SoundSource.PLAYERS, 1.0f, 0.95f);
         player.sendOverlayMessage(Component.literal("You crawl through the hole in the wall..."));
     }
 
@@ -130,7 +149,7 @@ public final class FisherMillPortal {
         private static final SavedDataType<Links> OLD_TYPE = new SavedDataType<>(
                 Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "mill_links"), Links::new, CODEC, null);
 
-        /** "outer dimension|x|y|z|facing|inner x|y|z", then "|sewer grate x|y|z" if the mill has one. */
+        /** "outer dimension|x|y|z|facing|inner x|y|z", then "|sewer grate x|y|z" if the mill has one, then "|torn" if its way in is a torn wall. */
         private final List<String> entries;
 
         public Links() {
@@ -165,6 +184,15 @@ public final class FisherMillPortal {
                     + "|" + inner.getX() + "|" + inner.getY() + "|" + inner.getZ()
                     + (grate == null ? "" : "|" + grate.getX() + "|" + grate.getY() + "|" + grate.getZ()));
             setDirty();
+        }
+
+        public boolean isTorn(int i) { return entries.get(i).endsWith("|torn"); }
+
+        /** Every mill whose way in is a torn wall. */
+        public List<Integer> torn() {
+            List<Integer> out = new ArrayList<>();
+            for (int i = 0; i < entries.size(); i++) if (isTorn(i)) out.add(i);
+            return out;
         }
 
         private String[] e(int i) {

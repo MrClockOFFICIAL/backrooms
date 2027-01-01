@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:being_watched",
+ "display": {
+  "icon": {
+   "id": "minecraft:tripwire_hook"
+  },
+  "title": {
+   "translate": "advancements.backrooms.dont_trust_it.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.dont_trust_it.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:momo",
+   "conditions": {
+    "what": "trap"
+   }
+  }
+ }
+}

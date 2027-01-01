@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/potholes_wall_cover"
+  },
+  "facing=east": {
+   "model": "backrooms:block/potholes_wall_cover",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/potholes_wall_cover",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/potholes_wall_cover",
+   "y": 270
+  },
+  "facing=down": {
+   "model": "backrooms:block/potholes_wall_cover",
+   "x": 90
+  },
+  "facing=up": {
+   "model": "backrooms:block/potholes_wall_cover",
+   "x": 270
+  }
+ }
+}

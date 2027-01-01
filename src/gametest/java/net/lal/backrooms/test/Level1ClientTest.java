@@ -52,12 +52,13 @@ public class Level1ClientTest implements FabricClientGameTest {
         Level1.noWorkers = true;
         Level1.noSmilers = true;
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
 
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
+            Level1Builder.legacy = true;                                                       // the old garage, as it is in worlds from before the Halls (HallsLifeClientTest has the new ground)
             server.runCommand("gamerule doMobSpawning false");
             server.runCommand("effect give @p resistance 99999 255 true");
             server.runCommand("effect give @p saturation 99999 5 true");
@@ -716,7 +717,7 @@ public class Level1ClientTest implements FabricClientGameTest {
             Level1.noWorkers = false;
             Level1.pauseBuilding = false;
             net.lal.backrooms.Level0Dimension.paused = false;
-            net.lal.backrooms.client.MomoJumpscare.paused = false;
+            net.lal.backrooms.scare.client.Unreal.paused = false;
         }
     }
 

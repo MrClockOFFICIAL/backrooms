@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " W ",
+  "GLG",
+  " I "
+ ],
+ "key": {
+  "W": "backrooms:wire_mesh",
+  "G": "minecraft:glass",
+  "L": "minecraft:redstone_lamp",
+  "I": "backrooms:steel_ingot"
+ },
+ "result": {
+  "id": "backrooms:emergency_bulkhead_light",
+  "count": 2
+ }
+}

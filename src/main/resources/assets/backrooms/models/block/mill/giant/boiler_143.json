@@ -1,0 +1,184 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "dark": "backrooms:block/mill/obj/dark",
+  "g_plate": "backrooms:block/mill/obj/g_plate",
+  "particle": "backrooms:block/mill/obj/dark"
+ },
+ "elements": [
+  {
+   "from": [
+    2.725,
+    0,
+    10.874
+   ],
+   "to": [
+    4.225,
+    3,
+    18.376
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      8.5,
+      0,
+      16.0,
+      3
+     ],
+     "texture": "#g_plate"
+    },
+    "up": {
+     "uv": [
+      14.42,
+      8.5,
+      15.92,
+      16.0
+     ],
+     "texture": "#g_plate"
+    }
+   },
+   "rotation": {
+    "origin": [
+     3.475,
+     1.5,
+     14.625
+    ],
+    "axis": "y",
+    "angle": -30.0
+   }
+  },
+  {
+   "from": [
+    4.5,
+    0,
+    4.249
+   ],
+   "to": [
+    6.0,
+    3,
+    11.751
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      6.51,
+      0,
+      14.01,
+      3
+     ],
+     "texture": "#g_plate"
+    },
+    "up": {
+     "uv": [
+      11.47,
+      4.25,
+      12.97,
+      11.75
+     ],
+     "texture": "#g_plate"
+    }
+   }
+  },
+  {
+   "from": [
+    2.725,
+    0,
+    -2.376
+   ],
+   "to": [
+    4.225,
+    3,
+    5.126
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      8.5,
+      0,
+      16.0,
+      3
+     ],
+     "texture": "#g_plate"
+    },
+    "up": {
+     "uv": [
+      2.49,
+      8.5,
+      3.99,
+      16.0
+     ],
+     "texture": "#g_plate"
+    }
+   },
+   "rotation": {
+    "origin": [
+     3.475,
+     1.5,
+     1.375
+    ],
+    "axis": "y",
+    "angle": 30.0
+   }
+  },
+  {
+   "from": [
+    2.2,
+    4,
+    7.2
+   ],
+   "to": [
+    3.8,
+    4.3,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.94,
+      11.7,
+      2.54,
+      12.0
+     ],
+     "texture": "#dark"
+    },
+    "south": {
+     "uv": [
+      0.94,
+      11.7,
+      2.54,
+      12.0
+     ],
+     "texture": "#dark"
+    },
+    "east": {
+     "uv": [
+      12.64,
+      11.7,
+      14.24,
+      12.0
+     ],
+     "texture": "#dark"
+    },
+    "west": {
+     "uv": [
+      12.64,
+      11.7,
+      14.24,
+      12.0
+     ],
+     "texture": "#dark"
+    },
+    "up": {
+     "uv": [
+      10.22,
+      7.2,
+      11.82,
+      8.8
+     ],
+     "texture": "#dark"
+    }
+   }
+  }
+ ]
+}

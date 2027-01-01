@@ -27,7 +27,7 @@ public class DreamHouseClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
@@ -37,18 +37,19 @@ public class DreamHouseClientTest implements FabricClientGameTest {
             server.runCommand("gamemode creative @p");
             ctx.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
             int[] house = null;
-            for (int gi = 0; gi < 6 && house == null; gi++) for (int gj = 0; gj < 6 && house == null; gj++) house = DreamLayout.hillHouse(gi, gj);
+            for (int gi = 0; gi < 6 && house == null; gi++) for (int gj = 0; gj < 6 && house == null; gj++) { house = DreamLayout.hillHouse(gi, gj); if (house != null && house[5] != 0) house = null; }
             check(house != null, "no house");
             final int[] h = house;
-            server.runOnServer(s -> { Dreamworld.sendToArea(s.getPlayerList().getPlayers().get(0), DreamLayout.HILLS); Dreamworld.ensureAround(Dreamworld.level(s), h[0], h[1], 3); });
+            server.runOnServer(s -> { Dreamworld.sendToArea(s.getPlayerList().getPlayers().get(0), DreamLayout.HILLS); Dreamworld.ensureAround(Dreamworld.level(s), h[0], h[1], 2); });
             ctx.waitTicks(20);
             int y = h[2];
-            look(ctx, server, h[0] + 4.5, y + 14, h[1] + 22, new Vec3(h[0] + 4.5, y + 6, h[1] + 3)); snap(ctx, sp, "house_front_high");
-            look(ctx, server, h[0] + 4.5, y + 2, h[1] + 20, new Vec3(h[0] + 4.5, y + 6, h[1] + 3)); snap(ctx, sp, "house_front");
-            look(ctx, server, h[0] + 4.5, y + 14, h[1] - 16, new Vec3(h[0] + 4.5, y + 6, h[1] + 3)); snap(ctx, sp, "house_back_high");
-            look(ctx, server, h[0] + 22, y + 8, h[1] + 3, new Vec3(h[0] + 4.5, y + 6, h[1] + 3)); snap(ctx, sp, "house_side");
-            look(ctx, server, h[0] + 4.5, y + 1, h[1] + 5, new Vec3(h[0] + 4.5, y + 7, h[1] + 3)); snap(ctx, sp, "house_inside_up");
-            look(ctx, server, h[0] + 4.5, y + 30, h[1] + 3.5, new Vec3(h[0] + 4.5, y, h[1] + 3.5)); snap(ctx, sp, "house_top");
+            check(net.lal.backrooms.dreamworld.DreamLayout.areaOf(h[0], h[1]) == DreamLayout.HILLS, "a white house outside the hills");
+            look(ctx, server, h[0] + 0.5, y + 14, h[1] + 22, new Vec3(h[0] + 0.5, y + 6, h[1] + 0.5)); snap(ctx, sp, "house_front_high");
+            look(ctx, server, h[0] + 0.5, y + 2, h[1] + 20, new Vec3(h[0] + 0.5, y + 6, h[1] + 0.5)); snap(ctx, sp, "house_front");
+            look(ctx, server, h[0] + 0.5, y + 14, h[1] - 16, new Vec3(h[0] + 0.5, y + 6, h[1] + 0.5)); snap(ctx, sp, "house_back_high");
+            look(ctx, server, h[0] + 22, y + 8, h[1] + 0.5, new Vec3(h[0] + 0.5, y + 6, h[1] + 0.5)); snap(ctx, sp, "house_side");
+            look(ctx, server, h[0] + 0.5, y + 1, h[1] + 5, new Vec3(h[0] + 0.5, y + 7, h[1] + 0.5)); snap(ctx, sp, "house_inside_up");
+            look(ctx, server, h[0] + 0.5, y + 30, h[1] + 0.5, new Vec3(h[0] + 0.5, y, h[1] + 0.5)); snap(ctx, sp, "house_top");
         }
     }
 

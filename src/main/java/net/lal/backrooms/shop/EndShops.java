@@ -220,10 +220,20 @@ public final class EndShops {
     // ------------------------------------------------------------------ closing time
 
     /** Zero: the last announcement, and then the rows of lights, front to back. */
+    /** Closes the shop somebody is in so many ticks from now; false if they aren't in one that's open. */
+    public static boolean closeIn(ServerLevel L, BlockPos at, int ticks) {
+        Rec r = inside(L, at);
+        if (r == null || r.phase != OPEN) return false;
+        r.left = Math.max(1, ticks);
+        for (ServerPlayer p : L.players()) if (inside(L, p.blockPosition()) == r && r.visitors.get(p.getUUID()) instanceof Visitor v) tell(p, r, v);
+        return true;
+    }
+
     static void close(ServerLevel L, Rec r, List<ServerPlayer> in) {
         r.left = 0;
         r.phase = CLOSING;
         r.row = 0;
+        for (ServerPlayer p : in) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, p, "closing_time");
         r.step = 90;                                                                                        // (once the announcement's been said)
         say(in, LAST);
         tellAll(L, r);

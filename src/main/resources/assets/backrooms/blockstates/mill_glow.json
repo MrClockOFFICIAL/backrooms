@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "a=0,b=0": {
+   "model": "backrooms:block/mill/glow_00"
+  },
+  "a=0,b=1": {
+   "model": "backrooms:block/mill/glow_01"
+  },
+  "a=0,b=2": {
+   "model": "backrooms:block/mill/glow_02"
+  },
+  "a=0,b=3": {
+   "model": "backrooms:block/mill/glow_03"
+  },
+  "a=1,b=0": {
+   "model": "backrooms:block/mill/glow_10"
+  },
+  "a=1,b=1": {
+   "model": "backrooms:block/mill/glow_11"
+  },
+  "a=1,b=2": {
+   "model": "backrooms:block/mill/glow_12"
+  },
+  "a=1,b=3": {
+   "model": "backrooms:block/mill/glow_13"
+  },
+  "a=2,b=0": {
+   "model": "backrooms:block/mill/glow_20"
+  },
+  "a=2,b=1": {
+   "model": "backrooms:block/mill/glow_21"
+  },
+  "a=2,b=2": {
+   "model": "backrooms:block/mill/glow_22"
+  },
+  "a=2,b=3": {
+   "model": "backrooms:block/mill/glow_23"
+  },
+  "a=3,b=0": {
+   "model": "backrooms:block/mill/glow_30"
+  },
+  "a=3,b=1": {
+   "model": "backrooms:block/mill/glow_31"
+  },
+  "a=3,b=2": {
+   "model": "backrooms:block/mill/glow_32"
+  },
+  "a=3,b=3": {
+   "model": "backrooms:block/mill/glow_33"
+  }
+ }
+}

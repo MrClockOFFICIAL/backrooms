@@ -1,64 +1,896 @@
 {
- "variants": {
-  "facing=north,right=false,top=false": {
-   "model": "backrooms:block/fisher_mill_stair_rail_left"
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "right": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_post"
+   }
   },
-  "facing=north,right=false,top=true": {
-   "model": "backrooms:block/fisher_mill_stair_rail_left_top"
+  {
+   "when": {
+    "facing": "north",
+    "right": "false",
+    "low": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low0"
+   }
   },
-  "facing=north,right=true,top=false": {
-   "model": "backrooms:block/fisher_mill_stair_rail_right"
+  {
+   "when": {
+    "facing": "north",
+    "right": "false",
+    "low": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low1"
+   }
   },
-  "facing=north,right=true,top=true": {
-   "model": "backrooms:block/fisher_mill_stair_rail_right_top"
+  {
+   "when": {
+    "facing": "north",
+    "right": "false",
+    "low": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low2"
+   }
   },
-  "facing=east,right=false,top=false": {
-   "model": "backrooms:block/fisher_mill_stair_rail_left",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "right": "false",
+    "low": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low3"
+   }
   },
-  "facing=east,right=false,top=true": {
-   "model": "backrooms:block/fisher_mill_stair_rail_left_top",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "right": "false",
+    "top": "false",
+    "high": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high0"
+   }
   },
-  "facing=east,right=true,top=false": {
-   "model": "backrooms:block/fisher_mill_stair_rail_right",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "right": "false",
+    "top": "false",
+    "high": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high1"
+   }
   },
-  "facing=east,right=true,top=true": {
-   "model": "backrooms:block/fisher_mill_stair_rail_right_top",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "right": "false",
+    "top": "false",
+    "high": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high2"
+   }
   },
-  "facing=south,right=false,top=false": {
-   "model": "backrooms:block/fisher_mill_stair_rail_left",
-   "y": 180
+  {
+   "when": {
+    "facing": "north",
+    "right": "false",
+    "top": "false",
+    "high": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high3"
+   }
   },
-  "facing=south,right=false,top=true": {
-   "model": "backrooms:block/fisher_mill_stair_rail_left_top",
-   "y": 180
+  {
+   "when": {
+    "facing": "north",
+    "right": "false",
+    "top": "false",
+    "high": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high4"
+   }
   },
-  "facing=south,right=true,top=false": {
-   "model": "backrooms:block/fisher_mill_stair_rail_right",
-   "y": 180
+  {
+   "when": {
+    "facing": "north",
+    "right": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_post"
+   }
   },
-  "facing=south,right=true,top=true": {
-   "model": "backrooms:block/fisher_mill_stair_rail_right_top",
-   "y": 180
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "low": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low0"
+   }
   },
-  "facing=west,right=false,top=false": {
-   "model": "backrooms:block/fisher_mill_stair_rail_left",
-   "y": 270
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "low": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low1"
+   }
   },
-  "facing=west,right=false,top=true": {
-   "model": "backrooms:block/fisher_mill_stair_rail_left_top",
-   "y": 270
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "low": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low2"
+   }
   },
-  "facing=west,right=true,top=false": {
-   "model": "backrooms:block/fisher_mill_stair_rail_right",
-   "y": 270
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "low": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low3"
+   }
   },
-  "facing=west,right=true,top=true": {
-   "model": "backrooms:block/fisher_mill_stair_rail_right_top",
-   "y": 270
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "top": "false",
+    "high": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "top": "false",
+    "high": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "top": "false",
+    "high": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "top": "false",
+    "high": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "true",
+    "top": "false",
+    "high": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_post",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false",
+    "low": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false",
+    "low": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false",
+    "low": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false",
+    "low": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false",
+    "top": "false",
+    "high": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false",
+    "top": "false",
+    "high": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false",
+    "top": "false",
+    "high": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false",
+    "top": "false",
+    "high": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false",
+    "top": "false",
+    "high": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_post",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "low": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "low": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "low": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "low": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "top": "false",
+    "high": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "top": "false",
+    "high": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "top": "false",
+    "high": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "top": "false",
+    "high": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "true",
+    "top": "false",
+    "high": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_post",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false",
+    "low": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false",
+    "low": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false",
+    "low": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false",
+    "low": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false",
+    "top": "false",
+    "high": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false",
+    "top": "false",
+    "high": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false",
+    "top": "false",
+    "high": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false",
+    "top": "false",
+    "high": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false",
+    "top": "false",
+    "high": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_post",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "low": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "low": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "low": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "low": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "top": "false",
+    "high": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "top": "false",
+    "high": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "top": "false",
+    "high": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "top": "false",
+    "high": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "true",
+    "top": "false",
+    "high": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_post",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false",
+    "low": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false",
+    "low": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false",
+    "low": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false",
+    "low": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_low3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false",
+    "top": "false",
+    "high": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false",
+    "top": "false",
+    "high": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false",
+    "top": "false",
+    "high": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false",
+    "top": "false",
+    "high": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false",
+    "top": "false",
+    "high": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_left_high4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_post",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "low": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "low": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "low": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "low": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_low3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "top": "false",
+    "high": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "top": "false",
+    "high": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "top": "false",
+    "high": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "top": "false",
+    "high": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "true",
+    "top": "false",
+    "high": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rail_right_high4",
+    "y": 270
+   }
   }
- }
+ ]
 }

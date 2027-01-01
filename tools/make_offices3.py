@@ -205,7 +205,7 @@ def props():
     prop("exam_bed", "Examination Bed", [el(2, 9, 0, 14, 12, 32, "vinyl"), el(3, 12, .6, 13, 12.2, 31, "paper"), el(3, 12, 24, 13, 14.4, 31, "white")] + [el(x, 0, z, x + 1, 9, z + 1, "steel") for x in (3, 12) for z in (2, 29)] + [el(3, 4, 2, 13, 5, 30, "steel")], group="floor")
     prop("eye_chart", "Eye Chart", O_whole(1, 0, 15, 22, "eyechart", "white"), solid=False, group="wall")
     prop("scales", "Scales", [el(2, 0, 3, 14, 2, 15, "black"), el(7, 2, 13, 9, 26, 15, "white"), el(3, 25, 12.4, 13, 28, 14, "white"), el(9, 24.4, 12, 10.4, 26, 12.6, "steel")], group="floor")
-    prop("medicine", "First Aid Cabinet", [el(1, 1, 11, 15, 15, 16, "white"), el(6.6, 4, 10.7, 9.4, 12, 11, "red"), el(4, 6.6, 10.6, 12, 9.4, 11, "red")], solid=False, group="wall")
+    prop("medicine", "First Aid Cabinet", [el(1, 1, 11, 15, 15, 16, "white"), el(6.6, 4, 10.7, 9.4, 12, 11, "aid_green"), el(4, 6.6, 10.6, 12, 9.4, 11, "aid_green")], solid=False, group="wall")   # (green: the red cross on white is somebody's, by law)
     prop("changing", "Changing Table", [el(0, 0, 3, 16, 11, 16, "white"), el(.6, 11, 3.4, 15.4, 13, 15.6, "vinyl"), el(1, 1, 2.7, 15, 5.4, 3, "light"), el(1, 6, 2.7, 15, 10.4, 3, "light")], group="floor")
     prop("mini_fridge", "Little Fridge", [el(1.4, 0, 3, 14.6, 14, 16, "white"), el(1.8, .8, 2.5, 14.2, 13.4, 3, "light"), el(12.4, 6, 1.8, 13.2, 12, 2.5, "steel"), el(4, 14, 7, 9, 18, 12, "steel")], group="floor")
     prop("treadmill", "Treadmill", [el(2, 0, 0, 14, 2.6, 32, "black"), el(3.4, 2.6, 0, 12.6, 2.9, 25, "grey"), el(2, 2, 26, 3.4, 20, 28, "steel"), el(12.6, 2, 26, 14, 20, 28, "steel"), el(2, 18, 24.6, 14, 22, 27.6, "black", north="indicator"), el(2, 15, 16, 3.2, 16, 26, "black"), el(12.8, 15, 16, 14, 16, 26, "black")], group="gym")
@@ -265,4 +265,5 @@ def main():
     blocks()
     pictures()
     props()
+    save(flat((36, 142, 78), 32, 8), "aid_green")
     S.rng = keep

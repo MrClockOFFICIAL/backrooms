@@ -68,6 +68,19 @@ public final class StairGen extends ChunkGenerator {
         return CompletableFuture.completedFuture(c);
     }
 
+    /** What a chunk is made of, for whoever only wants to look (the map): good until this thread asks for the next. By x and z in the chunk, and height. */
+    public static net.lal.backrooms.panel.map.MapSource.Blocks look(int cx, int cz) {
+        int x0 = cx * 16, z0 = cz * 16;
+        if (x0 >= Doors.X - 2048) return (x, y, z) -> { BlockState b = y == Doors.Y - 1 ? LongStair.at(x0 + x, y, z0 + z) : null; return b == null ? Blocks.AIR.defaultBlockState() : b; };
+        boolean room = x0 < LongStair.ROOM_END;
+        int c = room ? z0 : z0 - Math.floorDiv(z0 + LongStair.COLUMN_GAP / 2, LongStair.COLUMN_GAP) * LongStair.COLUMN_GAP, a = room ? x0 : x0 - LongStair.COLUMNS_X;
+        boolean shaft = a >= -48 && a < 48 && c >= -48 && c < 48;
+        return (x, y, z) -> {
+            BlockState b = shaft || room && y > -20 && y < LongStair.ROOM_H + 17 ? LongStair.at(x0 + x, y, z0 + z) : null;
+            return b == null ? Blocks.AIR.defaultBlockState() : b;
+        };
+    }
+
     @Override
     public void spawnOriginalMobs(WorldGenRegion r) {}
 

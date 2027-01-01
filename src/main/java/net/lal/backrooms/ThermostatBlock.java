@@ -3,7 +3,6 @@ package net.lal.backrooms;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -82,7 +81,7 @@ public class ThermostatBlock extends WallFixtureBlock {
             String msg = state.getValue(MOMO) ? "The display reads: MOMO" : r.nextInt(14) == 0 ? ODD[r.nextInt(ODD.length)]
                     : "The thermostat reads " + (71 + r.nextInt(3)) + "°F. Set to 72°F. The fan hums.";
             player.sendOverlayMessage(Component.literal(msg));
-            server.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.3f, 1.8f);
+            server.playSound(null, pos, LevelSounds.THERMOSTAT, SoundSource.BLOCKS, 0.7f, 1f);
         }
         return InteractionResult.SUCCESS;
     }

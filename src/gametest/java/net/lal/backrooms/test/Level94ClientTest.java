@@ -17,7 +17,11 @@ import net.lal.backrooms.level94.AnimationEntity;
 import net.lal.backrooms.level94.Level94;
 import net.lal.backrooms.level94.Level94Blocks;
 import net.lal.backrooms.level94.Level94Entities;
-import net.lal.backrooms.level94.Level94Town;
+import net.lal.backrooms.level94.MotionBlocks;
+import net.lal.backrooms.level94.MotionCastle;
+import net.lal.backrooms.level94.MotionPlan;
+import net.lal.backrooms.level94.MotionPlan.Kind;
+import net.lal.backrooms.level94.MotionPlan.Spot;
 import net.lal.backrooms.sanity.Sanity;
 import net.lal.backrooms.sanity.SanityItems;
 import net.minecraft.core.BlockPos;
@@ -48,10 +52,9 @@ public class Level94ClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         Sanity.paused = true;
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         Level94.noSpawns = true;
-        Level94.tunesPlayed = 0;
 
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
@@ -111,86 +114,75 @@ public class Level94ClientTest implements FabricClientGameTest {
             ctx.waitTicks(40);
             sp.getConnection().waitForChunksRender();
             shot(ctx, sp, "motion_arrival");
-            Level94.pauseBuilding = true;
-            Level94Town town = server.computeOnServer(s -> {
+            MotionPlan plan = server.computeOnServer(s -> MotionPlan.of(L94(s)));
+            int G = MotionPlan.GROUND;
+            BlockPos castle = new BlockPos(MotionPlan.CASTLE_X, MotionCastle.TOP, MotionPlan.CASTLE_Z);
+            List<Spot> houses = plan.spots.stream().filter(h -> h.kind() == Kind.HOUSE).toList();
+            Spot cellar = plan.nearest(0, 400, 9, h -> h.kind() == Kind.CELLAR);
+            int[] things = new int[8];
+            plan.things.forEach(t -> things[t.kind()]++);
+            server.runOnServer(s -> {
                 ServerLevel L94 = L94(s);
                 long t0 = System.nanoTime();
-                Level94Town t = Level94.buildAround(L94, 0, 0, 2);               // 5 x 5 cells, 480 blocks across (normally it goes up around you as you go)
-                System.out.printf(Locale.ROOT, "[l94-test] built %d cells in %.1f s: %d hilltop houses (%d with an odd door), %d water towers, %d trees, %d river stretches, "
-                                + "%d stop signs, %d no-outlet signs, %d curve signs, %d fence runs, %d cars, %d milk vans, %d cellars%n",
-                        t.cellsBuilt, (System.nanoTime() - t0) / 1e9, t.houseCount, t.oddDoors, t.towers, t.trees, t.rivers, t.stopSigns, t.noOutlets, t.curveSigns,
-                        t.fences, t.cars, t.vans, Level94.Data.get(L94).cellars().size());
-                check(t.cellsBuilt >= 25, "only " + t.cellsBuilt + " cells");
-                check(t.houseCount >= 6, "only " + t.houseCount + " houses on the hills");
-                check(t.towers + t.trees >= 3, "no water towers or trees on the hills");
-                check(t.stopSigns >= 4, "only " + t.stopSigns + " stop signs");
-                check(t.cars + t.vans >= 2 && t.vans >= 1, "no cars or milk van parked");
-                Level94.Data data = Level94.Data.get(L94);
-                check(data.built(), "Motion not built");
-                check(data.sirens().size() >= 3, "only " + data.sirens().size() + " siren poles and towers");
-                check(L94.getBlockState(new BlockPos(0, Level94Town.GROUND + 5, 0)).is(Level94Blocks.FOUNTAIN_SPOUT), "no fountain spout");
-                check(L94.getBlockState(new BlockPos(3, Level94Town.GROUND, 3)).is(Level94Blocks.ALMOND_WATER), "no Almond Water in the fountain");
-                check(L94.getBlockState(data.door()).is(Level94Blocks.DOOR), "no door back");
-                check(L94.getBlockState(new BlockPos(Level94Town.ROAD + 4, Level94Town.GROUND + 3, Level94Town.PLAZA + 10)).is(Level94Blocks.BILLBOARD), "no welcome billboard");
-                // roads with kerbs, hills mown in rings, grass slabs smoothing them
-                int road = 0, curb = 0, line = 0, slabs = 0, path = 0;
-                for (BlockPos q : BlockPos.betweenClosed(-100, Level94Town.GROUND - 1, -100, 100, Level94Town.GROUND - 1, 100)) {
-                    BlockState st = L94.getBlockState(q);
-                    if (st.is(Level94Blocks.ROAD)) road++;
-                    if (st.is(Level94Blocks.CURB)) curb++;
-                    if (st.is(Level94Blocks.ROAD_LINE)) line++;
+                for (int cx = -9; cx <= 8; cx++) for (int cz = -9; cz <= 8; cz++) L94.getChunk(cx, cz);
+                System.out.printf(Locale.ROOT, "[l94-test] 324 chunks in %.1f s; the plan: %d houses, %d signs with stop on, %d no-outlet, %d curve, %d cars, %d milk vans, %d trees, %d sirens%n",
+                        (System.nanoTime() - t0) / 1e9, houses.size(), things[3], things[2], things[4], things[5], things[6], things[7], things[1]);
+                check(houses.size() >= 20, "only " + houses.size() + " houses in the town");
+                List<Spot> homes = new java.util.ArrayList<>(plan.spots);                    // every house stands on a hill, in the town and out of it
+                for (int i = -12; i < 12; i++) for (int j = -12; j < 12; j++) if (plan.cell(i, j).spot() != null) homes.add(plan.cell(i, j).spot());
+                homes.removeIf(h -> h.kind() != Kind.HOUSE && h.kind() != Kind.COTTAGE);
+                double least = 99;
+                for (Spot h : homes) {
+                    double round = 0;
+                    for (int k = 0; k < 24; k++) round += plan.height((int) (h.x() + Math.cos(k * Math.PI / 12) * 28), (int) (h.z() + Math.sin(k * Math.PI / 12) * 28)) / 24;
+                    check(h.hill() && h.y() - G >= 6, "a house on the flat at " + h.x() + ", " + h.z());
+                    least = Math.min(least, h.y() - round);
                 }
-                for (BlockPos q : BlockPos.betweenClosed(-100, Level94Town.GROUND, -100, 100, Level94Town.GROUND + 32, 100)) {
-                    BlockState st = L94.getBlockState(q);
-                    if (st.is(Level94Blocks.GRASS_SLAB) || st.is(Level94Blocks.GRASS_DARK_SLAB)) slabs++;
-                    if (st.is(Level94Blocks.PATH)) path++;
+                System.out.printf(Locale.ROOT, "[l94-test] %d houses, every one on a hill; the least it stands above what's round it: %.1f%n", homes.size(), least);
+                List<MotionPlan.Path> ways = new java.util.ArrayList<>(plan.paths);           // and you can walk up every path: never more than a block at a time
+                for (int i = -5; i < 5; i++) for (int j = -5; j < 5; j++) ways.addAll(plan.cell(i, j).paths());
+                double step = 0;
+                for (MotionPlan.Path w : ways) {
+                    double len = Math.hypot(w.x1() - w.x0(), w.z1() - w.z0()), was = -1;
+                    int px = 0, pz = 0;
+                    for (double d = len; d >= 0; d -= .1) {
+                        int x = (int) Math.floor(w.x0() + (w.x1() - w.x0()) * d / len), z = (int) Math.floor(w.z0() + (w.z1() - w.z0()) * d / len);
+                        if (was >= 0 && x == px && z == pz) continue;
+                        double y = plan.height(x, z), up = y - was;
+                        if (was >= 0 && x != px && z != pz) {                                // round the corner, whichever way is easier
+                            double a = plan.height(px, z), b = plan.height(x, pz);
+                            up = Math.min(Math.max(a - was, y - a), Math.max(b - was, y - b));
+                        }
+                        if (was >= 0) step = Math.max(step, up);
+                        was = y;
+                        px = x;
+                        pz = z;
+                    }
                 }
-                System.out.printf(Locale.ROOT, "[l94-test] within 100 of the plaza: %d road, %d kerb, %d centre line, %d grass slabs on the hills, %d path%n", road, curb, line, slabs, path);
-                check(road > 2000 && curb > 400 && line > 50 && slabs > 500 && path > 30, "the roads or hills are missing");
-                return t;
+                System.out.printf(Locale.ROOT, "[l94-test] %d paths; the highest step on any: %.2f%n", ways.size(), step);
+                check(step <= 1.2, "a path too steep to walk up: a step of " + step);
+                check(least >= 3, "a house that isn't on top of its hill: " + least);
+                check(plan.spots.stream().filter(h -> h.kind() == Kind.TOWER || h.kind() == Kind.TREE).count() >= 3, "no water towers or trees on the hills");
+                check(things[3] >= 4, "only " + things[3] + " stop signs");
+                check(things[5] >= 2 && things[6] >= 1, "no cars or milk van parked");
+                check(plan.sirens(0, 0, 150).size() >= 3, "only " + plan.sirens(0, 0, 150).size() + " siren poles and towers");
+                check(L94.getBlockState(new BlockPos(0, G + 7, 0)).is(Level94Blocks.FOUNTAIN_SPOUT), "no fountain spout");
+                check(L94.getBlockState(new BlockPos(3, G, 3)).is(Level94Blocks.ALMOND_WATER), "no Almond Water in the fountain");
+                check(L94.getBlockState(MotionPlan.DOOR).is(Level94Blocks.DOOR), "no door back");
+                check(L94.getBlockState(new BlockPos(-MotionPlan.SQ_X + 2, G + 3, 0)).is(Level94Blocks.BILLBOARD), "no welcome billboard");
+                int road = 0, kerb = 0, soft = 0, path = 0;
+                for (BlockPos q : BlockPos.betweenClosed(-100, G - 1, -100, 100, G + 32, 100)) {
+                    BlockState st = L94.getBlockState(q);
+                    if (st.is(MotionBlocks.ROAD)) road++;
+                    if (st.is(MotionBlocks.KERB)) kerb++;
+                    if (st.is(MotionBlocks.PATH)) path++;
+                    if (st.is(MotionBlocks.TURF) && st.getValue(MotionBlocks.Layer.LAYERS) < 8) soft++;
+                }
+                System.out.printf(Locale.ROOT, "[l94-test] within 100 of the square: %d road, %d kerb, %d part layers of turf, %d path%n", road, kerb, soft, path);
+                check(road > 2000 && kerb > 400 && soft > 5000 && path > 30, "the roads or hills are missing");
             });
-            BlockPos castle = server.computeOnServer(s -> Level94.Data.get(L94(s)).castle());
-            int G = Level94Town.GROUND;
-
-            // the sights, by day, framed like the old photos of the place
-            ctx.runOnClient(c -> c.options.renderDistance().set(8));
-            view(ctx, sp, server, new Vec3(13.5, G + 2, 7.5), new Vec3(0, G + 2.5, 0), "motion_fountain_plaza");
-            view(ctx, sp, server, new Vec3(-3.5, G, 22.5), new Vec3(Level94Town.ROAD + 4, G + 2.4, Level94Town.PLAZA + 11.5), "motion_welcome_billboard");
-            view(ctx, sp, server, new Vec3(0.5, G + 0.3, 30.5), new Vec3(0.5, G + 9, 110), "motion_road_between_hills");
-            view(ctx, sp, server, new Vec3(-30.5, G + 0.3, 1.5), new Vec3(-110, G + 9, 1), "motion_road_west");
-            view(ctx, sp, server, new Vec3(-22, G + 4, 30), Vec3.atCenterOf(castle).add(0, -18, 0), "motion_castle_on_its_cone");
-            view(ctx, sp, server, Vec3.atCenterOf(castle).add(18, -2, 40), Vec3.atCenterOf(castle).add(0, 6, 0), "motion_castle_close");
-            view(ctx, sp, server, new Vec3(castle.getX() + 3.5, G, castle.getZ() + Level94Town.CONE_R + 8.5), new Vec3(castle.getX() + 3.5, G + 2, castle.getZ() + Level94Town.CONE_R), "motion_castle_door");
-            for (int k = 0; k < Math.min(3, town.houseSpots.size()); k++) {
-                BlockPos h = town.houseSpots.get(k);
-                Vec3 away = Vec3.atCenterOf(h).add(new Vec3(h.getX(), 0, h.getZ()).normalize().scale(40));
-                view(ctx, sp, server, new Vec3(away.x, G + 1, away.z), Vec3.atCenterOf(h).add(0, 4, 0), "motion_hilltop_house_" + (k + 1));
-            }
-            if (!town.houseSpots.isEmpty()) {
-                BlockPos h = town.houseSpots.getFirst();
-                view(ctx, sp, server, Vec3.atBottomCenterOf(h).add(9, 0, 9), Vec3.atCenterOf(h).add(0, 3, 0), "motion_house_yard_fence");
-            }
-            if (!town.towerSpots.isEmpty()) {
-                BlockPos h = town.towerSpots.getFirst();
-                view(ctx, sp, server, new Vec3(h.getX() + 34, G + 1, h.getZ() + 30), Vec3.atCenterOf(h).add(0, 10, 0), "motion_water_tower");
-            }
-            if (!town.stopSpots.isEmpty()) {
-                BlockPos h = town.stopSpots.getFirst();
-                view(ctx, sp, server, Vec3.atBottomCenterOf(h).add(7, 0, 6), Vec3.atCenterOf(h).add(0, 1, 0), "motion_stop_sign");
-            }
-            if (!town.noOutletSpots.isEmpty()) {
-                BlockPos h = town.noOutletSpots.getFirst();
-                view(ctx, sp, server, Vec3.atBottomCenterOf(h).add(5, 0, 5), Vec3.atCenterOf(h).add(0, 1, 0), "motion_no_outlet");
-            }
-            if (!town.curveSpots.isEmpty()) {
-                BlockPos h = town.curveSpots.getFirst();
-                view(ctx, sp, server, Vec3.atBottomCenterOf(h).add(5, 0, 5), Vec3.atCenterOf(h).add(0, 1, 0), "motion_curve_sign");
-            }
-            if (!town.riverSpots.isEmpty()) {
-                BlockPos h = town.riverSpots.getFirst();
-                view(ctx, sp, server, Vec3.atCenterOf(h).add(12, 6, 12), Vec3.atCenterOf(h), "motion_river");
-            }
-            view(ctx, sp, server, new Vec3(0, G + 70, 110), new Vec3(0, G, 0), "motion_from_the_air");
+            // round the town by air, for a clip
+            ctx.runOnClient(c -> c.options.renderDistance().set(10));
             for (int f = 0; f < 40; f++) {
                 double a = f / 40.0 * Math.PI * 2;
                 tpLook(server, "backrooms:level94", new Vec3(Math.sin(a) * 95, G + 55, Math.cos(a) * 95), new Vec3(0, G + 10, 0));
@@ -198,34 +190,24 @@ public class Level94ClientTest implements FabricClientGameTest {
                 ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "fly_%02d", f)).withSize(W, H).disableCounterPrefix()
                         .withDestinationDir(Path.of("screenshots/l94")));
             }
-            // a drive down the road south of the plaza, at eye height
-            for (int f = 0; f < 36; f++) {
-                double z = 22 + f * 2.0;
-                tpLook(server, "backrooms:level94", new Vec3(1.5, G + 0.3, z), new Vec3(1.5, G + 4, z + 40));
-                ctx.waitTicks(2);
-                ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "drive_%02d", f)).withSize(W, H).disableCounterPrefix()
-                        .withDestinationDir(Path.of("screenshots/l94")));
-            }
 
-            // 2a. it never ends: walk out a long way, and more is built around you
-            Level94.pauseBuilding = false;
-            server.runCommand("execute in backrooms:level94 run tp @p 600.5 " + (G + 40) + " 600.5");
-            boolean grew = false;
-            for (int k = 0; k < 600 && !grew; k += 20) {
-                ctx.waitTicks(20);
-                grew = server.computeOnServer(s -> Level94.Data.get(L94(s)).hasCell(Level94Town.cellOf(600), Level94Town.cellOf(600)));
-            }
-            int cells = server.computeOnServer(s -> Level94.Data.get(L94(s)).cellCount());
-            System.out.println("[l94-test] walked 850 blocks out: the cell underfoot was built (" + grew + "); " + cells + " cells now");
-            check(grew, "nothing was built where the player went");
-            Level94.pauseBuilding = true;
+            // 2a. it never ends
+            server.runOnServer(s -> {
+                for (int k = 1; k <= 3; k++) {
+                    int x = k * 5000, z = -k * 7000;
+                    int y = Level94.surface(L94(s), x, z);
+                    check(y >= G - 4 && !L94(s).getBlockState(new BlockPos(x, y - 1, z)).isAir(), "nothing out at " + x + ", " + z);
+                }
+            });
 
-            // 2b. the insides: rooms and fixtures in the houses, cellars in the hills, the castle's rooms, the rope ladder up the cone
-            int[] fx = server.computeOnServer(s -> {
+            // 2b. the insides: rooms and fixtures in the houses, a cellar in a hill, the castle's rooms
+            server.runOnServer(s -> {
+                ServerLevel LL = L94(s);
+                int hc = Math.min(20, houses.size());
                 int[] n = new int[8];
-                for (BlockPos h : town.houseSpots)
-                    for (BlockPos q : BlockPos.betweenClosed(h.offset(-6, 0, -6), h.offset(6, 7, 6))) {
-                        BlockState st = L94(s).getBlockState(q);
+                for (Spot h : houses.subList(0, hc))
+                    for (BlockPos q : BlockPos.betweenClosed(h.x() - 14, h.y() - 3, h.z() - 14, h.x() + 14, h.y() + 14, h.z() + 14)) {
+                        BlockState st = LL.getBlockState(q);
                         if (st.is(Level94Blocks.STOVE)) n[0]++;
                         if (st.is(Level94Blocks.FIREPLACE)) n[1]++;
                         if (st.is(Level94Blocks.BED)) n[2]++;
@@ -234,52 +216,28 @@ public class Level94ClientTest implements FabricClientGameTest {
                         if (st.is(net.minecraft.world.level.block.Blocks.LADDER)) n[5]++;
                         if (st.is(Level94Blocks.PICKET_FENCE)) n[6]++;
                     }
-                return n;
-            });
-            System.out.printf(Locale.ROOT, "[l94-test] houses' insides: %d ranges, %d fireplaces, %d beds, %d tubs, %d hutches/dressers, %d ladder rungs; %d pickets round the yards%n",
-                    fx[0], fx[1], fx[2], fx[3], fx[4], fx[5], fx[6]);
-            int hc = town.houseSpots.size();
-            check(fx[0] >= hc - 1 && fx[1] >= hc - 1 && fx[2] >= hc - 1 && fx[3] >= hc - 1 && fx[4] >= hc && fx[5] >= 5 * hc && fx[6] >= 20 * hc, "houses' insides or yards missing");
-            List<BlockPos> cellars = server.computeOnServer(s -> Level94.Data.get(L94(s)).cellars());
-            BlockPos ladderFoot = server.computeOnServer(s -> Level94.Data.get(L94(s)).ladderFoot());
-            System.out.println("[l94-test] cellars at " + cellars + "; rope ladder up the cone from " + ladderFoot);
-            check(ladderFoot != null, "no rope ladder");
-            server.runOnServer(s -> {
-                ServerLevel LL = L94(s);
-                BlockState lad = LL.getBlockState(ladderFoot);
-                check(lad.is(Level94Blocks.ROPE_LADDER) && lad.is(net.minecraft.tags.BlockTags.CLIMBABLE), "the rope ladder isn't climbable: " + lad);
-                int rungs = 0;
-                for (int y = ladderFoot.getY(); y < 200; y++) if (LL.getBlockState(ladderFoot.atY(y)).is(Level94Blocks.ROPE_LADDER)) rungs++;
-                BlockPos c = Level94.Data.get(LL).castle();
-                check(rungs > 55, "the rope ladder doesn't reach: " + rungs);
-                check(LL.getBlockState(c.offset(0, 0, -4)).is(Level94Blocks.THRONE), "no throne in the castle");
-                check(LL.getBlockState(c.offset(0, 0, -2)).is(Level94Blocks.STAR_RUG), "no star in the throne room's floor");
-                check(LL.getBlockState(c.offset(2, 0, 2)).is(Level94Blocks.CANDY_PILLAR), "no striped pillars");
-                check(LL.getBlockState(c.offset(1, -1, 0)).is(Level94Blocks.TILE_BLUE) || LL.getBlockState(c.offset(1, -1, 0)).is(Level94Blocks.TILE_YELLOW), "no checkered floor");
+                System.out.printf(Locale.ROOT, "[l94-test] %d houses' insides: %d ranges, %d fireplaces, %d beds, %d tubs, %d hutches/dressers, %d ladder rungs; %d pickets round the yards%n",
+                        hc, n[0], n[1], n[2], n[3], n[4], n[5], n[6]);
+                // (some houses are empty or odd, on purpose; only some have a bathroom)
+                check(n[0] >= hc / 2 && n[1] >= hc / 2 && n[2] >= hc / 2 && n[3] >= hc / 5 && n[4] >= hc && n[5] >= 5 * hc && n[6] >= 20 * hc, "houses' insides or yards missing");
+                check(cellar != null, "no cellar in the hills");
+                int shelves = 0;
+                for (BlockPos q : BlockPos.betweenClosed(cellar.x() - 9, cellar.y() - 7, cellar.z() - 9, cellar.x() + 9, cellar.y() - 2, cellar.z() + 9)) if (LL.getBlockState(q).is(Level94Blocks.PRESERVES_SHELF)) shelves++;
+                check(shelves >= 2, "no preserves in the cellar");
+                BlockPos c = castle;
+                check(LL.getBlockState(c.offset(0, 1, -11)).is(Level94Blocks.THRONE), "no throne in the castle");
+                check(LL.getBlockState(c.offset(4, 0, -7)).is(Level94Blocks.CANDY_PILLAR), "no striped pillars");
+                check(LL.getBlockState(c.offset(3, -1, 0)).is(MotionBlocks.CHECK_BLUE) || LL.getBlockState(c.offset(3, -1, 0)).is(MotionBlocks.CHECK_BLACK), "no checkered floor");
                 int coffers = 0;
-                for (BlockPos q : BlockPos.betweenClosed(c.offset(-5, 0, -5), c.offset(5, 12, 5))) if (LL.getBlockState(q).is(Level94Blocks.COFFER)) coffers++;
+                for (BlockPos q : BlockPos.betweenClosed(c.offset(-10, 0, -14), c.offset(10, 16, 6))) if (LL.getBlockState(q).is(Level94Blocks.COFFER)) coffers++;
                 check(coffers >= 2, "no coffers in the castle");
             });
-            // photos of the insides
-            room(ctx, sp, server, Level94Blocks.STOVE, "motion_room_kitchen");
-            room(ctx, sp, server, Level94Blocks.FIREPLACE, "motion_room_parlour");
-            room(ctx, sp, server, Level94Blocks.BED, "motion_room_bedroom");
-            room(ctx, sp, server, Level94Blocks.BATHTUB, "motion_room_bathroom");
-            room(ctx, sp, server, Level94Blocks.PRESERVES_SHELF, "motion_room_cellar");
-            if (!cellars.isEmpty()) {
-                BlockPos cel = cellars.getFirst();
-                view(ctx, sp, server, Vec3.atBottomCenterOf(cel).add(0, 0.2, 0).add(Vec3.atLowerCornerOf(towardOrigin(cel)).scale(-4)), Vec3.atCenterOf(cel).add(0, 1, 0), "motion_cellar_entrance");
-            }
-            view(ctx, sp, server, Vec3.atBottomCenterOf(castle).add(0, 0.1, 4), Vec3.atCenterOf(castle).add(0, 0.6, -4), "motion_castle_throne_room");
-            view(ctx, sp, server, Vec3.atBottomCenterOf(castle).add(-3, 0.1, -3), Vec3.atCenterOf(castle).add(2, 0.5, 3), "motion_castle_throne_room_2");
-            view(ctx, sp, server, Vec3.atBottomCenterOf(castle).add(3, 8.1, 3), Vec3.atCenterOf(castle).add(-2, 8.5, -2), "motion_castle_great_hall");
-            view(ctx, sp, server, Vec3.atBottomCenterOf(ladderFoot).add(0, 0, 3), Vec3.atCenterOf(ladderFoot).add(0, 20, 0), "motion_cone_ladder");
             // loot: a castle coffer
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
                 ServerLevel LL = L94(s);
-                BlockPos c = Level94.Data.get(LL).castle();
-                for (BlockPos q : BlockPos.betweenClosed(c.offset(-5, 0, -5), c.offset(5, 12, 5)))
+                BlockPos c = castle;
+                for (BlockPos q : BlockPos.betweenClosed(c.offset(-10, 0, -14), c.offset(10, 16, 6)))
                     if (LL.getBlockState(q).is(Level94Blocks.COFFER)) {
                         LL.getBlockState(q).useWithoutItem(LL, p, new BlockHitResult(Vec3.atCenterOf(q), Direction.UP, q, false));
                         check(LL.getBlockState(q).getValue(net.lal.backrooms.level94.LootFixtureBlock.OPENED), "the coffer didn't open");
@@ -290,20 +248,13 @@ public class Level94ClientTest implements FabricClientGameTest {
             });
 
             // 3. a bottle of Almond Milk from the milk van by the plaza; Almond Water from the fountain
-            BlockPos van = server.computeOnServer(s -> {
-                for (BlockPos q : BlockPos.betweenClosed(-20, G, 0, 20, G, 70)) if (L94(s).getBlockState(q).is(Level94Blocks.MILK_VAN)) return q.immutable();
-                return null;
-            });
-            check(van != null, "no milk van");
+            MotionPlan.Thing vt = plan.things.stream().filter(t -> t.kind() == 6).min(java.util.Comparator.comparingDouble(t -> Math.hypot(t.x(), t.z()))).orElseThrow();
+            BlockPos van = new BlockPos(vt.x(), G, vt.z());
+            check(server.computeOnServer(s -> L94(s).getBlockState(van).is(Level94Blocks.MILK_VAN)), "no milk van at " + van);
             view(ctx, sp, server, Vec3.atBottomCenterOf(van).add(4.5, 1.5, 4.5), Vec3.atCenterOf(van).add(0, 0, 2), "motion_milk_van");
-            BlockPos car = server.computeOnServer(s -> {
-                for (BlockPos q : BlockPos.betweenClosed(-240, G, -240, 240, G, 240)) {
-                    BlockState st = L94(s).getBlockState(q);
-                    if (Level94Blocks.CARS.contains(st.getBlock()) && st.getValue(net.lal.backrooms.level94.VehicleBlock.Car.PART) == 0) return q.immutable();
-                }
-                return null;
-            });
-            if (car != null) view(ctx, sp, server, Vec3.atBottomCenterOf(car).add(6, 1, 4), Vec3.atCenterOf(car).add(0, 0, 0), "motion_parked_car");
+            MotionPlan.Thing ct = plan.things.stream().filter(t -> t.kind() == 5).min(java.util.Comparator.comparingDouble(t -> Math.hypot(t.x(), t.z()))).orElseThrow();
+            BlockPos car = new BlockPos(ct.x(), G, ct.z());
+            view(ctx, sp, server, Vec3.atBottomCenterOf(car).add(6, 1, 4), Vec3.atCenterOf(car).add(0, 0, 0), "motion_parked_car");
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
                 L94(s).getBlockState(van).useWithoutItem(L94(s), p, new BlockHitResult(Vec3.atCenterOf(van), Direction.UP, van, false));
@@ -314,19 +265,13 @@ public class Level94ClientTest implements FabricClientGameTest {
                 check(p.getInventory().countItem(SanityItems.ALMOND_WATER) >= 1, "no Almond Water from the fountain");
             });
 
-            // 4. the tune, by day
-            int tunes = 0;                                                  // (counted since the town was first entered)
-            ctx.waitTicks(260);
-            System.out.println("[l94-test] tunes played by day: " + (Level94.tunesPlayed - tunes) + "; " + server.computeOnServer(s -> Level94.debug(L94(s))));
-            check(Level94.tunesPlayed > tunes, "the siren poles never played");
-
-            // 5. night: the music stops; the Animations come out, and chase you once they see you
+            // 5. night: the Animations come out, and chase you once they see you
             server.runCommand("execute in backrooms:level94 run time set 14000");
             ctx.waitTicks(5);
             server.runOnServer(s -> check(Level94.isNight(L94(s)), "not night"));
             server.runCommand("gamemode survival @a");
             server.runCommand("effect give @p night_vision 99999 0 true");
-            server.runCommand("execute in backrooms:level94 run tp @p 0.5 " + G + " 30.5 180 0");
+            server.runCommand("execute in backrooms:level94 run tp @p 6.5 " + G + " 30.5 180 0");
             Level94.noSpawns = false;
             ctx.waitTicks(200);
             for (int k = 0; k < 40 && server.computeOnServer(s -> L94(s).getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(300)).isEmpty()); k++)
@@ -337,12 +282,12 @@ public class Level94ClientTest implements FabricClientGameTest {
             Level94.noSpawns = true;
             server.runOnServer(s -> L94(s).getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(300)).forEach(a -> a.discard()));
             // one for each variant, lined up for a photo, standing still
-            server.runCommand("execute in backrooms:level94 run tp @p 0.5 " + G + " 30.5 180 0");
+            server.runCommand("execute in backrooms:level94 run tp @p 6.5 " + G + " 30.5 180 0");
             ctx.waitTicks(5);
             server.runOnServer(s -> {
-                for (int v = 0; v < AnimationEntity.VARIANTS; v++) {
+                for (int v = 0; v < 5; v++) {
                     AnimationEntity a = Level94Entities.ANIMATION.create(L94(s), EntitySpawnReason.COMMAND);
-                    a.snapTo(-1.5 + v * 1.5, G, 26.5, 0, 0);
+                    a.snapTo(2.5 + v * 2, G, 24.5, 0, 0);
                     a.setVariant(v);
                     a.setNoAi(true);
                     L94(s).addFreshEntity(a);
@@ -352,25 +297,41 @@ public class Level94ClientTest implements FabricClientGameTest {
             shot(ctx, sp, "l94_animations_lineup");
             server.runOnServer(s -> L94(s).getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(300)).forEach(a -> a.discard()));
             // one sees you, and comes at you: filmed
-            server.runCommand("execute in backrooms:level94 run tp @p 0.5 " + G + " 30.5 180 6");
+            server.runCommand("execute in backrooms:level94 run tp @p 6.5 " + G + " 30.5 180 6");
             ctx.waitTicks(5);
             server.runOnServer(s -> {
                 AnimationEntity a = Level94Entities.ANIMATION.create(L94(s), EntitySpawnReason.COMMAND);
-                a.snapTo(0.5, G, 8.5, 0, 0);
+                a.snapTo(6.5, G, 9.5, 0, 0);
                 a.setVariant(0);
                 L94(s).addFreshEntity(a);
             });
-            boolean chased = false;
-            for (int f = 0; f < 60; f++) {
-                double dist = server.computeOnServer(s -> L94(s).getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(300)).stream()
-                        .mapToDouble(a -> a.distanceTo(player(s))).min().orElse(99));
-                if (dist < 2.2 && f > 5) break;
+            // it stands and stares first, then comes closer, stares again, and only after the third time does it run
+            boolean chased = false, watched = false;
+            int most = 0, shots = 0;
+            double first = -1, nearestStare = 99;
+            for (int f = 0; f < 420 && !chased; f++) {
+                ctx.waitTicks(4);
+                server.runCommand("effect give @p resistance 5 4 true");
+                double[] q = server.computeOnServer(s -> L94(s).getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(300)).stream()
+                        .map(a -> new double[]{a.distanceTo(player(s)), a.isWatching() ? 1 : 0, a.isChasing() ? 1 : 0, a.stares()}).findFirst().orElse(null));
+                check(q != null, "the Animation has gone");
+                if (first < 0 && q[1] > 0) first = q[0];
+                watched |= q[1] > 0;
+                if (q[1] > 0) nearestStare = Math.min(nearestStare, q[0]);
+                most = Math.max(most, (int) q[3]);
+                chased = q[2] > 0;
+                if (chased) check(most >= AnimationEntity.STARES, "it ran at you after only " + most + " stares");
+                if (f % 25 == 0 || chased) ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "stalk_%02d", shots++)).withSize(W, H).disableCounterPrefix()
+                        .withDestinationDir(Path.of("screenshots/l94")));
+            }
+            for (int f = 0; f < 14; f++) {
                 ctx.waitTicks(2);
                 ctx.takeScreenshot(TestScreenshotOptions.of(String.format(Locale.ROOT, "chase_%02d", f)).withSize(W, H).disableCounterPrefix()
                         .withDestinationDir(Path.of("screenshots/l94")));
-                server.runCommand("execute in backrooms:level94 run tp @p 0.5 " + G + " 30.5 180 6");
-                chased |= server.computeOnServer(s -> L94(s).getEntitiesOfClass(AnimationEntity.class, new AABB(BlockPos.ZERO).inflate(300)).stream().anyMatch(AnimationEntity::isChasing));
             }
+            System.out.printf(Locale.ROOT, "[l94-test] the Animation stared first from %.1f blocks, and nearest from %.1f, %d times before it ran%n", first, nearestStare, most);
+            check(watched, "the Animation didn't stop to stare");
+            check(nearestStare < first - 5, "it never came closer to stare");
             check(chased, "the Animation never came after you");
 
             // 5b. the tools: the whistle freezes them, the splicer cuts one out, the sunbeam clears them away
@@ -418,7 +379,7 @@ public class Level94ClientTest implements FabricClientGameTest {
             // 8. and back out through the door
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
-                BlockPos door = Level94.Data.get(L94(s)).door();
+                BlockPos door = MotionPlan.DOOR;
                 L94(s).getBlockState(door).useWithoutItem(L94(s), p, new BlockHitResult(Vec3.atCenterOf(door), Direction.SOUTH, door, false));
                 check(p.level().dimension() == BackroomsDims.LEVEL0, "the door back didn't go to Level 0: " + p.level().dimension());
                 check(p.blockPosition().distManhattan(L.oddDoor) <= 3, "came back at " + p.blockPosition() + ", door at " + L.oddDoor);
@@ -451,57 +412,7 @@ public class Level94ClientTest implements FabricClientGameTest {
         }
     }
 
-    /** A photo of a room with one of these in it: from the farthest indoor spot nearby with a clear view of it. */
-    private static void room(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, net.minecraft.world.level.block.Block b, String name) {
-        Vec3[] cam = server.computeOnServer(s -> {
-            ServerLevel L = L94(s);
-            Vec3[] best = null;
-            double bestD = 0;
-            int seen = 0;
-            for (BlockPos q : BlockPos.betweenClosed(-240, Level94Town.GROUND - 2, -240, 240, Level94Town.GROUND + 36, 240)) {
-                if (!L.getBlockState(q).is(b)) continue;
-                if (++seen > 6) break;
-                Vec3 target = Vec3.atCenterOf(q).add(0, -0.1, 0);
-                for (int dx = -4; dx <= 4; dx++)
-                    for (int dz = -4; dz <= 4; dz++) {
-                        BlockPos e = q.offset(dx, 0, dz);
-                        double d = Math.hypot(dx, dz);
-                        if (d < 1.9 || d <= bestD) continue;
-                        boolean floor = L.getBlockState(e).isAir() || L.getBlockState(e).is(Level94Blocks.RUG);
-                        if (!floor || !L.getBlockState(e.above()).isAir() || L.canSeeSky(e.above())) continue;
-                        Vec3 eye = Vec3.atBottomCenterOf(e).add(0, 1.62, 0);
-                        var hit = L.clip(new net.minecraft.world.level.ClipContext(eye, target, net.minecraft.world.level.ClipContext.Block.VISUAL,
-                                net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
-                        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS && !hit.getBlockPos().equals(q)) continue;
-                        bestD = d;
-                        best = new Vec3[]{Vec3.atBottomCenterOf(e).add(0, L.getBlockState(e).is(Level94Blocks.RUG) ? 0.1 : 0, 0), target};
-                    }
-                if (bestD >= 3) break;
-            }
-            return best;
-        });
-        if (cam == null) {
-            System.out.println("[l94-test] nowhere to photograph " + name + " from");
-            return;
-        }
-        view(ctx, sp, server, cam[0], cam[1], name);
-    }
-
-    private static BlockPos towardOrigin(BlockPos p) {
-        return Math.abs(p.getX()) > Math.abs(p.getZ()) ? new BlockPos(-Integer.signum(p.getX()), 0, 0) : new BlockPos(0, 0, -Integer.signum(p.getZ()));
-    }
-
     private static void view(ClientGameTestContext ctx, TestSingleplayerContext sp, TestServerContext server, Vec3 eye, Vec3 at, String name) {
-        // never inside a hill: stand on the ground if the spot's under it (only out of doors)
-        final Vec3 e0 = eye;
-        double ground = server.computeOnServer(s -> (double) Level94.surface(L94(s), (int) Math.floor(e0.x), (int) Math.floor(e0.z)));
-        // under the ground means inside a hill (hills are hollow shells): the top of the column is hillside, not a roof
-        boolean underHill = eye.y < ground && server.computeOnServer(s -> {
-            BlockState top = L94(s).getBlockState(BlockPos.containing(e0.x, ground - 1, e0.z));
-            return top.is(Level94Blocks.GRASS) || top.is(Level94Blocks.GRASS_DARK) || top.is(Level94Blocks.GRASS_SLAB) || top.is(Level94Blocks.GRASS_DARK_SLAB)
-                    || top.is(Level94Blocks.DIRT) || top.is(Level94Blocks.PATH) || top.is(Level94Blocks.LEAVES);
-        });
-        if (underHill) eye = new Vec3(eye.x, ground + 0.2, eye.z);
         tpLook(server, "backrooms:level94", eye, at);
         ctx.waitTicks(20);
         try {

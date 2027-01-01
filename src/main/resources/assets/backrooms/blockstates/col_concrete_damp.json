@@ -1,7 +1,18 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/col_concrete_damp"
-  }
+  "": [
+   {
+    "model": "backrooms:block/col_concrete_damp",
+    "weight": 6
+   },
+   {
+    "model": "backrooms:block/col_concrete_damp_1",
+    "weight": 3
+   },
+   {
+    "model": "backrooms:block/col_concrete_damp_2",
+    "weight": 1
+   }
+  ]
  }
 }

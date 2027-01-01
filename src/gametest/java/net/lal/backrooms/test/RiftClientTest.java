@@ -39,7 +39,7 @@ public class RiftClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         Sanity.paused = true;
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
         Level1.noEvents = true;
@@ -188,16 +188,15 @@ public class RiftClientTest implements FabricClientGameTest {
             check(Noclip.noclipped == 1, "noclipped " + Noclip.noclipped);
             shot(ctx, sp, "flicker_arrived_parking_lot");
 
-            // ---- 4a. a crawl hole Level 0 was built with: its mill is only built when someone crawls in
-            BackroomsGenerator.CRAWL_RARITY = 1;
+            // ---- 4a. a crawl hole like the ones Level 0 was built with before there were torn walls: its mill is only built when someone crawls in
             BlockPos hole = server.computeOnServer(s -> {
                 for (int t = 0; t < 6; t++) {
                     BackroomsGenerator.Layout L = BackroomsGenerator.generate(s.getLevel(BackroomsDims.LEVEL0), new BlockPos(-6000 - t * 400, 65, 6000), RandomSource.create(77 + t), false);
-                    if (L != null && L.crawlHole != null) return L.crawlHole;
+                    BlockPos q = L == null ? null : BackroomsGenerator.placeCrawlHole(s.getLevel(BackroomsDims.LEVEL0), L.origin, BackroomsGenerator.SIZE, L.origin.getY() + 1, new java.util.Random(5), 2);
+                    if (q != null) return q;
                 }
                 return null;
             });
-            BackroomsGenerator.CRAWL_RARITY = 20;
             check(hole != null, "no crawl hole in Level 0, even at 1 in 1");
             int millsBefore = server.computeOnServer(s -> net.lal.backrooms.fisher_mill.FisherMillPortal.Links.get(s).count());
             Direction hOut = server.computeOnServer(s -> s.getLevel(BackroomsDims.LEVEL0).getBlockState(hole).getValue(net.lal.backrooms.fisher_mill.CrawlHoleBlock.FACING));

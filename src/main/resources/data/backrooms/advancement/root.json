@@ -1,0 +1,26 @@
+{
+ "display": {
+  "icon": {
+   "id": "backrooms:level0_wallpaper"
+  },
+  "title": {
+   "translate": "advancements.backrooms.root.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.root.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false,
+  "background": "backrooms:gui/advancements/backgrounds/level0"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "level0"
+   }
+  }
+ }
+}

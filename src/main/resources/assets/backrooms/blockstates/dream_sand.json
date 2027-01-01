@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/dream_sand"
+   },
+   {
+    "model": "backrooms:block/dream_sand",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/dream_sand",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/dream_sand",
+    "y": 270
+   }
+  ]
+ }
+}

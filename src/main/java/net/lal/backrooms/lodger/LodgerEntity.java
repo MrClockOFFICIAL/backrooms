@@ -48,7 +48,10 @@ public class LodgerEntity extends Mob {
     private double vy, ceilY = Double.NaN;
     private boolean driven, grabbed;
     /** Test hooks. */
-    public int grabs, misses, repelled, drops;
+    public int grabs, misses, repelled, drops, ducts;
+    /** The duct it's going along, and how far it's got. */
+    private java.util.List<BlockPos> route = java.util.List.of();
+    private int routeAt, routeWait;
     public boolean stareFrozen;
     /** Client-side animation drivers: distance crawled, a smoothed speed, ticks in this state. */
     public float crawl, crawlO, speedNow, speedO;
@@ -125,6 +128,9 @@ public class LodgerEntity extends Mob {
         setState(FLOOR);                                                  // no ceiling to hang from here: it stalks along the floor
     }
 
+    public boolean after(ServerPlayer p) { return p.getUUID().equals(target) && state() != FLEE; }
+    /** The mill's whistle: it can't come down to look, so it goes. */
+    public void whistled() { if (state() == FLOOR) setState(CLIMB); else if (state() < FALL) setState(FLEE); }
     public void setTarget(ServerPlayer p) { target = p.getUUID(); anchor = p.position(); }
 
     @Override
@@ -293,10 +299,12 @@ public class LodgerEntity extends Mob {
         ServerPlayer p = target == null ? null : (sl.getPlayerByUUID(target) instanceof ServerPlayer sp ? sp : null);
         if (target == null && cfg.enabled && ++orphan < 1200) return;      // nobody near yet: wait a minute before giving up
         if (p == null || p.isSpectator() || p.level() != sl || !cfg.enabled) { discard(); return; }
+        if (tickCount % 10 == 0 && hanging() && net.lal.backrooms.achieve.Feats.sees(p, this, 24)) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, p, "above_you");
         int st = state();
         if (++age2 > cfg.ticks(cfg.giveUpMinutes * 60) && st <= CREEP) setState(FLEE);
         double dist = Math.hypot(p.getX() - getX(), p.getZ() - getZ());
 
+        if (!route.isEmpty() && st <= CREEP) { along(sl, p, cfg); return; }
         switch (st) {
             case FALL -> fall(sl, p, cfg);
             case FLOOR -> floor(sl, p, cfg);
@@ -370,6 +378,7 @@ public class LodgerEntity extends Mob {
     }
 
     private void leave(ServerLevel sl) {
+        if (net.lal.backrooms.facility.CellEntity.kept(this)) return;
         if (driven && target != null) Lodger.drivenOff(sl, target);
         discard();
     }
@@ -412,6 +421,7 @@ public class LodgerEntity extends Mob {
         if (p.position().distanceToSqr(anchor.x, p.getY(), anchor.z) > cfg.lingerRadius * cfg.lingerRadius) { anchor = p.position(); linger = 0; }
         else linger++;
         boolean moved = false;
+        if (LodgerDucts.duct(sl, p.blockPosition()) && tickCount % 40 == 0 && intoDuct(p)) return;      // nobody's by themselves in there
         if (st == STALK) {
             if (linger > cfg.ticks(cfg.lingerSeconds)) setState(CREEP);
             else if (dist > cfg.followDistance + 1.5) moved = step(p.position(), SPEED);
@@ -423,7 +433,7 @@ public class LodgerEntity extends Mob {
             if (dist > 0.55) {
                 moved = step(p.position(), CREEP_SPEED);
                 blocked = moved ? 0 : blocked + 1;
-                if (blocked > 60) { crossOver(p); blocked = 0; }                       // hesitates at the wall, then finds its way over
+                if (blocked > 60) { if (!intoDuct(p)) crossOver(p); blocked = 0; }                       // hesitates at the wall, then finds its way over
                 ambientSounds(moved);
                 return;
             }
@@ -445,6 +455,60 @@ public class LodgerEntity extends Mob {
             setPos(getX(), getY() - (1.9 - 0.9), getZ());                              // the taller body hangs down from the same ceiling
             vy = 0;
         }
+    }
+
+    /** In a duct it's in a block, and none the worse for it. */
+    @Override public boolean isInWall() { return route.isEmpty() && super.isInWall(); }
+
+    /** Into a duct near it, if one leads nearer to them. */
+    private boolean intoDuct(ServerPlayer p) {
+        route = LodgerDucts.route(level(), position(), p.position());
+        routeAt = 0;
+        routeWait = 0;
+        if (route.isEmpty()) return false;
+        ducts++;
+        BlockPos in = route.getFirst();
+        setPos(in.getX() + .5, in.getY() + .07, in.getZ() + .5);
+        sound(LodgerSounds.SCRAMBLE, .6f);
+        return true;
+    }
+
+    /** Along the duct in bursts, knocking on the metal; out at the other end, onto whatever ceiling's there. */
+    private void along(ServerLevel sl, ServerPlayer p, LodgerConfig cfg) {
+        if (LodgerDucts.duct(sl, p.blockPosition()) && p.distanceToSqr(this) < 1.7) {                    // it has you, in there
+            grabs++;
+            p.hurtServer(sl, damageSources().mobAttack(this), cfg.dropDamage);
+            p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, cfg.ticks(cfg.slownessSeconds), 2));
+            sound(LodgerSounds.HISS, .9f);
+            leave(sl);
+            return;
+        }
+        if (routeAt >= route.size() - 1) {
+            BlockPos end = route.getLast();
+            if (LodgerDucts.duct(sl, p.blockPosition())) { if (++routeWait > 20 && !intoDuct(p)) leave(sl); return; }
+            for (int r = 0; r <= 2; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+                if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                double x = end.getX() + .5 + dx, z = end.getZ() + .5 + dz, c = ceilingFor(x, z);
+                if (Double.isNaN(c) || c < end.getY()) continue;
+                if (!sl.noCollision(this, getBoundingBox().move(x - getX(), c - getBbHeight() - getY(), z - getZ()))) continue;
+                setPos(x, c - getBbHeight(), z);
+                ceilY = c;
+                route = java.util.List.of();
+                sound(LodgerSounds.SCRAMBLE, .5f);
+                return;
+            }
+            if (++routeWait > 200) leave(sl);                                                             // nothing out there to hang from: it watches from the end, then goes
+            return;
+        }
+        if (tickCount % 26 > 19) return;
+        BlockPos to = route.get(routeAt + 1);
+        if (!LodgerDucts.duct(sl, to)) { route = route.subList(0, routeAt + 1); return; }                 // somebody's taken a piece out
+        Vec3 t = new Vec3(to.getX() + .5, to.getY() + .07, to.getZ() + .5), d = t.subtract(position());
+        double k = Math.min(1, CREEP_SPEED / Math.max(1e-6, d.length()));
+        setPos(position().add(d.scale(k)));
+        if (d.horizontalDistanceSqr() > 1e-4) { setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z))); yBodyRot = getYRot(); }
+        if (k == 1) routeAt++;
+        if (tickCount % 13 == 0) net.lal.backrooms.facility.Facility.sound(sl, position(), "duct_crawl", .7f);
     }
 
     /** After hesitating at a wall: find the next stretch of tile ceiling on the player's side and be there. */

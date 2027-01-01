@@ -1,0 +1,424 @@
+{
+ "variants": {
+  "kind=0,part=0,row=0": {
+   "model": "backrooms:block/halls/pillar_plain_00"
+  },
+  "kind=0,part=1,row=0": {
+   "model": "backrooms:block/halls/pillar_plain_01"
+  },
+  "kind=0,part=2,row=0": {
+   "model": "backrooms:block/halls/pillar_plain_02"
+  },
+  "kind=0,part=3,row=0": {
+   "model": "backrooms:block/halls/pillar_plain_03"
+  },
+  "kind=0,part=0,row=1": {
+   "model": "backrooms:block/halls/pillar_plain_10"
+  },
+  "kind=0,part=1,row=1": {
+   "model": "backrooms:block/halls/pillar_plain_11"
+  },
+  "kind=0,part=2,row=1": {
+   "model": "backrooms:block/halls/pillar_plain_12"
+  },
+  "kind=0,part=3,row=1": {
+   "model": "backrooms:block/halls/pillar_plain_13"
+  },
+  "kind=0,part=0,row=2": {
+   "model": "backrooms:block/halls/pillar_plain_20"
+  },
+  "kind=0,part=1,row=2": {
+   "model": "backrooms:block/halls/pillar_plain_21"
+  },
+  "kind=0,part=2,row=2": {
+   "model": "backrooms:block/halls/pillar_plain_22"
+  },
+  "kind=0,part=3,row=2": {
+   "model": "backrooms:block/halls/pillar_plain_23"
+  },
+  "kind=0,part=0,row=3": {
+   "model": "backrooms:block/halls/pillar_plain_30"
+  },
+  "kind=0,part=1,row=3": {
+   "model": "backrooms:block/halls/pillar_plain_31"
+  },
+  "kind=0,part=2,row=3": {
+   "model": "backrooms:block/halls/pillar_plain_32"
+  },
+  "kind=0,part=3,row=3": {
+   "model": "backrooms:block/halls/pillar_plain_33"
+  },
+  "kind=0,part=0,row=4": {
+   "model": "backrooms:block/halls/pillar_plain_40"
+  },
+  "kind=0,part=1,row=4": {
+   "model": "backrooms:block/halls/pillar_plain_41"
+  },
+  "kind=0,part=2,row=4": {
+   "model": "backrooms:block/halls/pillar_plain_42"
+  },
+  "kind=0,part=3,row=4": {
+   "model": "backrooms:block/halls/pillar_plain_43"
+  },
+  "kind=1,part=0,row=0": {
+   "model": "backrooms:block/halls/pillar_flaked_00"
+  },
+  "kind=1,part=1,row=0": {
+   "model": "backrooms:block/halls/pillar_flaked_01"
+  },
+  "kind=1,part=2,row=0": {
+   "model": "backrooms:block/halls/pillar_flaked_02"
+  },
+  "kind=1,part=3,row=0": {
+   "model": "backrooms:block/halls/pillar_flaked_03"
+  },
+  "kind=1,part=0,row=1": {
+   "model": "backrooms:block/halls/pillar_flaked_10"
+  },
+  "kind=1,part=1,row=1": {
+   "model": "backrooms:block/halls/pillar_flaked_11"
+  },
+  "kind=1,part=2,row=1": {
+   "model": "backrooms:block/halls/pillar_flaked_12"
+  },
+  "kind=1,part=3,row=1": {
+   "model": "backrooms:block/halls/pillar_flaked_13"
+  },
+  "kind=1,part=0,row=2": {
+   "model": "backrooms:block/halls/pillar_flaked_20"
+  },
+  "kind=1,part=1,row=2": {
+   "model": "backrooms:block/halls/pillar_flaked_21"
+  },
+  "kind=1,part=2,row=2": {
+   "model": "backrooms:block/halls/pillar_flaked_22"
+  },
+  "kind=1,part=3,row=2": {
+   "model": "backrooms:block/halls/pillar_flaked_23"
+  },
+  "kind=1,part=0,row=3": {
+   "model": "backrooms:block/halls/pillar_flaked_30"
+  },
+  "kind=1,part=1,row=3": {
+   "model": "backrooms:block/halls/pillar_flaked_31"
+  },
+  "kind=1,part=2,row=3": {
+   "model": "backrooms:block/halls/pillar_flaked_32"
+  },
+  "kind=1,part=3,row=3": {
+   "model": "backrooms:block/halls/pillar_flaked_33"
+  },
+  "kind=1,part=0,row=4": {
+   "model": "backrooms:block/halls/pillar_flaked_40"
+  },
+  "kind=1,part=1,row=4": {
+   "model": "backrooms:block/halls/pillar_flaked_41"
+  },
+  "kind=1,part=2,row=4": {
+   "model": "backrooms:block/halls/pillar_flaked_42"
+  },
+  "kind=1,part=3,row=4": {
+   "model": "backrooms:block/halls/pillar_flaked_43"
+  },
+  "kind=2,part=0,row=0": {
+   "model": "backrooms:block/halls/pillar_white_00"
+  },
+  "kind=2,part=1,row=0": {
+   "model": "backrooms:block/halls/pillar_white_01"
+  },
+  "kind=2,part=2,row=0": {
+   "model": "backrooms:block/halls/pillar_white_02"
+  },
+  "kind=2,part=3,row=0": {
+   "model": "backrooms:block/halls/pillar_white_03"
+  },
+  "kind=2,part=0,row=1": {
+   "model": "backrooms:block/halls/pillar_white_10"
+  },
+  "kind=2,part=1,row=1": {
+   "model": "backrooms:block/halls/pillar_white_11"
+  },
+  "kind=2,part=2,row=1": {
+   "model": "backrooms:block/halls/pillar_white_12"
+  },
+  "kind=2,part=3,row=1": {
+   "model": "backrooms:block/halls/pillar_white_13"
+  },
+  "kind=2,part=0,row=2": {
+   "model": "backrooms:block/halls/pillar_white_20"
+  },
+  "kind=2,part=1,row=2": {
+   "model": "backrooms:block/halls/pillar_white_21"
+  },
+  "kind=2,part=2,row=2": {
+   "model": "backrooms:block/halls/pillar_white_22"
+  },
+  "kind=2,part=3,row=2": {
+   "model": "backrooms:block/halls/pillar_white_23"
+  },
+  "kind=2,part=0,row=3": {
+   "model": "backrooms:block/halls/pillar_white_30"
+  },
+  "kind=2,part=1,row=3": {
+   "model": "backrooms:block/halls/pillar_white_31"
+  },
+  "kind=2,part=2,row=3": {
+   "model": "backrooms:block/halls/pillar_white_32"
+  },
+  "kind=2,part=3,row=3": {
+   "model": "backrooms:block/halls/pillar_white_33"
+  },
+  "kind=2,part=0,row=4": {
+   "model": "backrooms:block/halls/pillar_white_40"
+  },
+  "kind=2,part=1,row=4": {
+   "model": "backrooms:block/halls/pillar_white_41"
+  },
+  "kind=2,part=2,row=4": {
+   "model": "backrooms:block/halls/pillar_white_42"
+  },
+  "kind=2,part=3,row=4": {
+   "model": "backrooms:block/halls/pillar_white_43"
+  },
+  "kind=3,part=0,row=0": {
+   "model": "backrooms:block/halls/pillar_block_00"
+  },
+  "kind=3,part=1,row=0": {
+   "model": "backrooms:block/halls/pillar_block_01"
+  },
+  "kind=3,part=2,row=0": {
+   "model": "backrooms:block/halls/pillar_block_02"
+  },
+  "kind=3,part=3,row=0": {
+   "model": "backrooms:block/halls/pillar_block_03"
+  },
+  "kind=3,part=0,row=1": {
+   "model": "backrooms:block/halls/pillar_block_10"
+  },
+  "kind=3,part=1,row=1": {
+   "model": "backrooms:block/halls/pillar_block_11"
+  },
+  "kind=3,part=2,row=1": {
+   "model": "backrooms:block/halls/pillar_block_12"
+  },
+  "kind=3,part=3,row=1": {
+   "model": "backrooms:block/halls/pillar_block_13"
+  },
+  "kind=3,part=0,row=2": {
+   "model": "backrooms:block/halls/pillar_block_20"
+  },
+  "kind=3,part=1,row=2": {
+   "model": "backrooms:block/halls/pillar_block_21"
+  },
+  "kind=3,part=2,row=2": {
+   "model": "backrooms:block/halls/pillar_block_22"
+  },
+  "kind=3,part=3,row=2": {
+   "model": "backrooms:block/halls/pillar_block_23"
+  },
+  "kind=3,part=0,row=3": {
+   "model": "backrooms:block/halls/pillar_block_30"
+  },
+  "kind=3,part=1,row=3": {
+   "model": "backrooms:block/halls/pillar_block_31"
+  },
+  "kind=3,part=2,row=3": {
+   "model": "backrooms:block/halls/pillar_block_32"
+  },
+  "kind=3,part=3,row=3": {
+   "model": "backrooms:block/halls/pillar_block_33"
+  },
+  "kind=3,part=0,row=4": {
+   "model": "backrooms:block/halls/pillar_block_40"
+  },
+  "kind=3,part=1,row=4": {
+   "model": "backrooms:block/halls/pillar_block_41"
+  },
+  "kind=3,part=2,row=4": {
+   "model": "backrooms:block/halls/pillar_block_42"
+  },
+  "kind=3,part=3,row=4": {
+   "model": "backrooms:block/halls/pillar_block_43"
+  },
+  "kind=4,part=0,row=0": {
+   "model": "backrooms:block/halls/pillar_red_00"
+  },
+  "kind=4,part=1,row=0": {
+   "model": "backrooms:block/halls/pillar_red_01"
+  },
+  "kind=4,part=2,row=0": {
+   "model": "backrooms:block/halls/pillar_red_02"
+  },
+  "kind=4,part=3,row=0": {
+   "model": "backrooms:block/halls/pillar_red_03"
+  },
+  "kind=4,part=0,row=1": {
+   "model": "backrooms:block/halls/pillar_red_10"
+  },
+  "kind=4,part=1,row=1": {
+   "model": "backrooms:block/halls/pillar_red_11"
+  },
+  "kind=4,part=2,row=1": {
+   "model": "backrooms:block/halls/pillar_red_12"
+  },
+  "kind=4,part=3,row=1": {
+   "model": "backrooms:block/halls/pillar_red_13"
+  },
+  "kind=4,part=0,row=2": {
+   "model": "backrooms:block/halls/pillar_red_20"
+  },
+  "kind=4,part=1,row=2": {
+   "model": "backrooms:block/halls/pillar_red_21"
+  },
+  "kind=4,part=2,row=2": {
+   "model": "backrooms:block/halls/pillar_red_22"
+  },
+  "kind=4,part=3,row=2": {
+   "model": "backrooms:block/halls/pillar_red_23"
+  },
+  "kind=4,part=0,row=3": {
+   "model": "backrooms:block/halls/pillar_red_30"
+  },
+  "kind=4,part=1,row=3": {
+   "model": "backrooms:block/halls/pillar_red_31"
+  },
+  "kind=4,part=2,row=3": {
+   "model": "backrooms:block/halls/pillar_red_32"
+  },
+  "kind=4,part=3,row=3": {
+   "model": "backrooms:block/halls/pillar_red_33"
+  },
+  "kind=4,part=0,row=4": {
+   "model": "backrooms:block/halls/pillar_red_40"
+  },
+  "kind=4,part=1,row=4": {
+   "model": "backrooms:block/halls/pillar_red_41"
+  },
+  "kind=4,part=2,row=4": {
+   "model": "backrooms:block/halls/pillar_red_42"
+  },
+  "kind=4,part=3,row=4": {
+   "model": "backrooms:block/halls/pillar_red_43"
+  },
+  "kind=5,part=0,row=0": {
+   "model": "backrooms:block/halls/pillar_blue_00"
+  },
+  "kind=5,part=1,row=0": {
+   "model": "backrooms:block/halls/pillar_blue_01"
+  },
+  "kind=5,part=2,row=0": {
+   "model": "backrooms:block/halls/pillar_blue_02"
+  },
+  "kind=5,part=3,row=0": {
+   "model": "backrooms:block/halls/pillar_blue_03"
+  },
+  "kind=5,part=0,row=1": {
+   "model": "backrooms:block/halls/pillar_blue_10"
+  },
+  "kind=5,part=1,row=1": {
+   "model": "backrooms:block/halls/pillar_blue_11"
+  },
+  "kind=5,part=2,row=1": {
+   "model": "backrooms:block/halls/pillar_blue_12"
+  },
+  "kind=5,part=3,row=1": {
+   "model": "backrooms:block/halls/pillar_blue_13"
+  },
+  "kind=5,part=0,row=2": {
+   "model": "backrooms:block/halls/pillar_blue_20"
+  },
+  "kind=5,part=1,row=2": {
+   "model": "backrooms:block/halls/pillar_blue_21"
+  },
+  "kind=5,part=2,row=2": {
+   "model": "backrooms:block/halls/pillar_blue_22"
+  },
+  "kind=5,part=3,row=2": {
+   "model": "backrooms:block/halls/pillar_blue_23"
+  },
+  "kind=5,part=0,row=3": {
+   "model": "backrooms:block/halls/pillar_blue_30"
+  },
+  "kind=5,part=1,row=3": {
+   "model": "backrooms:block/halls/pillar_blue_31"
+  },
+  "kind=5,part=2,row=3": {
+   "model": "backrooms:block/halls/pillar_blue_32"
+  },
+  "kind=5,part=3,row=3": {
+   "model": "backrooms:block/halls/pillar_blue_33"
+  },
+  "kind=5,part=0,row=4": {
+   "model": "backrooms:block/halls/pillar_blue_40"
+  },
+  "kind=5,part=1,row=4": {
+   "model": "backrooms:block/halls/pillar_blue_41"
+  },
+  "kind=5,part=2,row=4": {
+   "model": "backrooms:block/halls/pillar_blue_42"
+  },
+  "kind=5,part=3,row=4": {
+   "model": "backrooms:block/halls/pillar_blue_43"
+  },
+  "kind=6,part=0,row=0": {
+   "model": "backrooms:block/halls/pillar_green_00"
+  },
+  "kind=6,part=1,row=0": {
+   "model": "backrooms:block/halls/pillar_green_01"
+  },
+  "kind=6,part=2,row=0": {
+   "model": "backrooms:block/halls/pillar_green_02"
+  },
+  "kind=6,part=3,row=0": {
+   "model": "backrooms:block/halls/pillar_green_03"
+  },
+  "kind=6,part=0,row=1": {
+   "model": "backrooms:block/halls/pillar_green_10"
+  },
+  "kind=6,part=1,row=1": {
+   "model": "backrooms:block/halls/pillar_green_11"
+  },
+  "kind=6,part=2,row=1": {
+   "model": "backrooms:block/halls/pillar_green_12"
+  },
+  "kind=6,part=3,row=1": {
+   "model": "backrooms:block/halls/pillar_green_13"
+  },
+  "kind=6,part=0,row=2": {
+   "model": "backrooms:block/halls/pillar_green_20"
+  },
+  "kind=6,part=1,row=2": {
+   "model": "backrooms:block/halls/pillar_green_21"
+  },
+  "kind=6,part=2,row=2": {
+   "model": "backrooms:block/halls/pillar_green_22"
+  },
+  "kind=6,part=3,row=2": {
+   "model": "backrooms:block/halls/pillar_green_23"
+  },
+  "kind=6,part=0,row=3": {
+   "model": "backrooms:block/halls/pillar_green_30"
+  },
+  "kind=6,part=1,row=3": {
+   "model": "backrooms:block/halls/pillar_green_31"
+  },
+  "kind=6,part=2,row=3": {
+   "model": "backrooms:block/halls/pillar_green_32"
+  },
+  "kind=6,part=3,row=3": {
+   "model": "backrooms:block/halls/pillar_green_33"
+  },
+  "kind=6,part=0,row=4": {
+   "model": "backrooms:block/halls/pillar_green_40"
+  },
+  "kind=6,part=1,row=4": {
+   "model": "backrooms:block/halls/pillar_green_41"
+  },
+  "kind=6,part=2,row=4": {
+   "model": "backrooms:block/halls/pillar_green_42"
+  },
+  "kind=6,part=3,row=4": {
+   "model": "backrooms:block/halls/pillar_green_43"
+  }
+ }
+}

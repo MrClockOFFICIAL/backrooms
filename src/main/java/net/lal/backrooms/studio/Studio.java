@@ -33,6 +33,9 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * Out: a stage door marked EXIT. Rarely a back corridor ends in a plain door onto the Hollow Suburb or the Red Street.
  */
 public final class Studio {
+    public static final net.lal.backrooms.LevelLinks.Link PIT = net.lal.backrooms.LevelLinks.way("studio_pit", "level0", "studio", "A pit with no visible bottom, or spiral stairs going down", "rare", false);
+    public static final net.lal.backrooms.LevelLinks.Link STAIR = net.lal.backrooms.LevelLinks.way("studio_stair", "studio", "level0", "A stage door with an EXIT sign, and the stairs behind it", "several in each part of it", false);
+
     /** Where a player went into a special place from, "x|y|z" in the studio. */
     public static final AttachmentType<String> CAME_FROM = AttachmentRegistry.create(
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "studio_came_from"), b -> b.persistent(Codec.STRING));
@@ -82,6 +85,14 @@ public final class Studio {
         StudioNoise.clear();
         StudioDock.clear();
         MOVED.clear();
+    }
+
+    /** Builds a piece that's there already over again, as it was planned; false if it isn't there. */
+    public static boolean again(ServerLevel L, int level, int i, int j) {
+        Data d = Data.get(L);
+        if (!d.has(level, i, j)) return false;
+        if (level == StudioLevels.MIDDLE && d.old(i, j)) builder(L).build(i, j); else StudioRegions.build(L, level, i, j);
+        return true;
     }
 
     public static void ensure(ServerLevel L, int i, int j) {
@@ -134,6 +145,7 @@ public final class Studio {
     public static void fall(ServerPlayer p) {
         if (!cooled(p)) return;
         boolean walked = p.getDeltaMovement().y > -0.6 && p.onGround();      // down the stair, not through a pit
+        net.lal.backrooms.LevelLinks.by(p, PIT);
         if (enter(p)) p.sendOverlayMessage(Component.literal(walked
                 ? "The stairs go on longer than they should. Then you are standing on a wooden floor, among the cables."
                 : "You fall for a long time. Then you are lying on a wooden floor, among the cables, and nothing hurts."));
@@ -143,6 +155,7 @@ public final class Studio {
 
     /** A stage door: onto a long concrete stair that climbs to a landing and a spiral stairwell on up into Level 0 (see {@link StudioBuilder#stair}). */
     public static void leave(ServerPlayer p) {
+        net.lal.backrooms.LevelLinks.by(p, STAIR);
         ServerLevel L = level(p.level().getServer());
         if (L == null) return;
         BlockPos at = builder(L).stair();

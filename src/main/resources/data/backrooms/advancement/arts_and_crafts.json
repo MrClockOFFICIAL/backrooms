@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:scrap_collector",
+ "display": {
+  "icon": {
+   "id": "backrooms:alloy_pipe"
+  },
+  "title": {
+   "translate": "advancements.backrooms.arts_and_crafts.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.arts_and_crafts.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:recipe_crafted",
+   "conditions": {
+    "recipes": "backrooms:alloy_pipe"
+   }
+  }
+ }
+}

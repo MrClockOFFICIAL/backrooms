@@ -14,7 +14,7 @@ import net.minecraft.world.item.SpawnEggItem;
 
 public final class Level94Entities {
     public static final EntityType<AnimationEntity> ANIMATION = register("animation",
-            EntityType.Builder.of(AnimationEntity::new, MobCategory.MONSTER).sized(0.8f, 2.0f).eyeHeight(1.75f).clientTrackingRange(10));
+            EntityType.Builder.of(AnimationEntity::new, MobCategory.MONSTER).sized(0.7f, 2.95f).eyeHeight(2.5f).clientTrackingRange(10));
     public static final EntityType<RoboManEntity> ROBO_MAN = register("robo_man",
             EntityType.Builder.of(RoboManEntity::new, MobCategory.MONSTER).sized(0.7f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10));
     public static final EntityType<KingEntity> KING = register("animated_king",

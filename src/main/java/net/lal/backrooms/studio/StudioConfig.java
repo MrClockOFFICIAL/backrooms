@@ -64,6 +64,7 @@ public final class StudioConfig {
     /** The tape look in the rare rooms with a ring of speakers. Off: those rooms look like the others. */
     public boolean vhsEffect = true;
 
+    /** Whether the figure that stands still is ever there, and the one that crouches. */
     public boolean stillFigure = true, crouchingFigure = true;
     /** One carpet room visit in this many, and at most once in this many minutes for each player; one visit to a ring of speakers in this many. */
     public int stillFigureOdds = 300, stillFigureMinutes = 60, crouchingFigureOdds = 8;
@@ -71,7 +72,9 @@ public final class StudioConfig {
     /** The song: about how many hours of somebody being in the Studio there are between one time and the next (0: never), how many come while it plays (0: none), and how fast they
      * are (blocks a second; a sprinting player does 5.6) and what they do to you. */
     public double songHours = 5;
+    /** How many Still Lifes come while the song plays (0: none). */
     public int songStillLifes = 12;
+    /** How fast those are (blocks a second; a sprinting player does 5.6), and what one hit does. */
     public double songSpeed = 5.2, songDamage = 5;
 
     private static StudioConfig instance;

@@ -39,7 +39,6 @@ public final class Dress {
         if (c > 0) {
             Seg s = p.seg(c);
             along = s.alongX();
-            if (!p.rooms.isEmpty() && p.rooms.getFirst().what() == Rooms.What.MILL && p.rooms.getFirst().off() == s) return Rooms.brick(x, ly, z);
             int across = (along ? z : x) - s.line();
             boolean big = across * p.side(s) > 0;
             if (Math.abs(across) <= s.kind().half) along = !along;                                             // (the wall a tunnel ends at)

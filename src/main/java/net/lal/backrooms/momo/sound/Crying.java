@@ -51,15 +51,16 @@ public final class Crying {
     /** Somewhere far off in the dark: only this player hears it. */
     public static void farOff(ServerLevel L, ServerPlayer p) {
         RandomSource r = L.getRandom();
+        boolean there = L.dimension() == net.lal.backrooms.collective.Collective.KEY;
         int i = pick(r, p.getUUID(), false);
-        SoundEvent s = sound(i);
+        SoundEvent s = there ? net.lal.backrooms.LevelSounds.COLLECTIVE_CRY[i] : sound(i);
         Vec3 at = hidden(L, p, 25, 70);
         lastHidden = at != null;
         if (at == null) {
             double a = r.nextDouble() * Math.PI * 2, d = 30 + r.nextDouble() * 30;
             at = new Vec3(p.getX() + Math.cos(a) * d, p.getY() + r.nextInt(9) - 4, p.getZ() + Math.sin(a) * d);
         }
-        boolean wail = i == MomoSounds.CRYING.length;
+        boolean wail = !there && i == MomoSounds.CRYING.length;
         float vol = wail ? 3.0f + r.nextFloat() : 2.2f + r.nextFloat() * 1.6f, pitch = wail ? 0.75f + r.nextFloat() * 0.2f : 0.98f + r.nextFloat() * 0.04f;
         send(p, s, at, vol, pitch, r.nextLong());
         if (!wail && r.nextInt(4) == 0) {                                     // and faintly from somewhere else as well: where is it?

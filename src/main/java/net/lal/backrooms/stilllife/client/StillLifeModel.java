@@ -147,6 +147,7 @@ public class StillLifeModel extends HumanoidModel<StillLifeState> {
         if (s.reach > 0) for (int i = 0; i < 2; i++) { limb[i].xRot = Mth.lerp(s.reach, limb[i].xRot, -1.45f); limb[i].zRot = Mth.lerp(s.reach, limb[i].zRot, 0); }
         else if (s.swingAnimation > 0) limb[0].xRot -= Mth.sin(s.swingAnimation * Mth.PI) * 1.2f;
         if (arm3 != null && t.thirdArm) arm3.xRot += limb[t.arm3Side < 0 ? 0 : 1].xRot * 0.6f;            // the spare one follows, out of step
+        net.lal.backrooms.scare.client.Scares.bend(s, root());
     }
 
     /** A hand or a foot of its own size. A foot stands on the floor and grows up and forward; a fist hangs. */

@@ -6,14 +6,12 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "backrooms:rdd_coil_3"
+     "name": "backrooms:gate_magnet_3"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:survives_explosion"
-    }
-   ]
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   }
   }
  ]
 }

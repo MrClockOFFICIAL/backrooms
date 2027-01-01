@@ -117,6 +117,7 @@ public class PartypooperEntity extends PathfinderMob {
         else if (FUELLED.contains(s.getItem()) && s.getCount() >= 2) { n = 2; out = new ItemStack(SanityItems.CRACKERS); line = "You weren't going to eat that. Tell me you weren't. Crackers."; }
         else return false;
         s.shrink(n);
+        net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.TRADED, p, "partypooper");
         FunThings.give(p, out);
         say(p, line);
         return true;

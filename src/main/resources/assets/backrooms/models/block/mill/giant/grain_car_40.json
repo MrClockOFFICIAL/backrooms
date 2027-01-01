@@ -1,0 +1,126 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "car_name_0": "backrooms:block/mill/obj/car_name_0",
+  "car_side": "backrooms:block/mill/obj/car_side",
+  "rust": "backrooms:block/mill/obj/rust",
+  "particle": "backrooms:block/mill/obj/car_name_0"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    12,
+    16,
+    4
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      12,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "north": {
+     "uv": [
+      4,
+      0,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "east": {
+     "uv": [
+      12,
+      0,
+      14,
+      16
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    0,
+    0.8
+   ],
+   "to": [
+    12,
+    16,
+    2.0
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      10,
+      0,
+      12,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "north": {
+     "uv": [
+      4,
+      0,
+      6,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "west": {
+     "uv": [
+      0.8,
+      0,
+      2.0,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "east": {
+     "uv": [
+      14.0,
+      0,
+      15.2,
+      16
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    -3,
+    2,
+    1.9
+   ],
+   "to": [
+    11,
+    16,
+    1.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#car_name_0"
+    }
+   }
+  }
+ ]
+}

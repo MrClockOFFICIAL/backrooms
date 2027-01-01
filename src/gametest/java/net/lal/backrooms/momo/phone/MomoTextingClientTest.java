@@ -30,7 +30,7 @@ public class MomoTextingClientTest implements FabricClientGameTest {
         bank();
         broken();
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         MomoConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             var server = sp.getServer();
@@ -46,6 +46,7 @@ public class MomoTextingClientTest implements FabricClientGameTest {
                 PhoneSupport.text(p, "first_contact", new String[1], true);
             });
             ctx.waitTicks(20);
+            net.lal.backrooms.test.Ach.check(sp, "new_message");
             // buzzing, and silent mode
             int[] was = server.computeOnServer(s -> new int[]{PhoneBuzz.made});
             server.runOnServer(s -> PhoneSupport.textSituation(player(s), "hallway", null, new String[1]));

@@ -1,7 +1,21 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/shielded_anomalous_alloy"
-  }
+  "": [
+   {
+    "model": "backrooms:block/shielded_anomalous_alloy"
+   },
+   {
+    "model": "backrooms:block/shielded_anomalous_alloy",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/shielded_anomalous_alloy",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/shielded_anomalous_alloy",
+    "y": 270
+   }
+  ]
  }
 }

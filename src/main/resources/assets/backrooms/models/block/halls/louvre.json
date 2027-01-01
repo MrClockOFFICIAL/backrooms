@@ -1,0 +1,283 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "louvre": "backrooms:block/halls/louvre",
+  "steel": "backrooms:block/halls/steel",
+  "particle": "backrooms:block/halls/louvre"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    1,
+    2
+   ],
+   "to": [
+    16,
+    15,
+    14
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      12
+     ],
+     "texture": "#louvre"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      12
+     ],
+     "texture": "#louvre"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      14
+     ],
+     "texture": "#louvre"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      12,
+      14
+     ],
+     "texture": "#louvre"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      14
+     ],
+     "texture": "#louvre"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      12,
+      14
+     ],
+     "texture": "#louvre"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0,
+    3
+   ],
+   "to": [
+    3,
+    1,
+    13
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      2,
+      10
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      2,
+      10
+     ],
+     "texture": "#steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      10,
+      1
+     ],
+     "texture": "#steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      10,
+      1
+     ],
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    0,
+    3
+   ],
+   "to": [
+    15,
+    1,
+    13
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      2,
+      10
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      2,
+      10
+     ],
+     "texture": "#steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      10,
+      1
+     ],
+     "texture": "#steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      10,
+      1
+     ],
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15,
+    2
+   ],
+   "to": [
+    16,
+    15.6,
+    14
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      12
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      12
+     ],
+     "texture": "#steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.6
+     ],
+     "texture": "#steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      12,
+      0.6
+     ],
+     "texture": "#steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.6
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      12,
+      0.6
+     ],
+     "texture": "#steel"
+    }
+   }
+  }
+ ]
+}

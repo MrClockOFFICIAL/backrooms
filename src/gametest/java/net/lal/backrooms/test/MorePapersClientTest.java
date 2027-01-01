@@ -18,7 +18,7 @@ public class MorePapersClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
@@ -26,12 +26,20 @@ public class MorePapersClientTest implements FabricClientGameTest {
             TestServerContext server = sp.getServer();
             String report = server.computeOnServer(s -> {
                 StringBuilder sb = new StringBuilder();
-                for (String place : new String[]{Lore.LEVEL0, Lore.POOLS, Lore.LEVEL1, Lore.MILL, Lore.POTHOLES, Lore.MOTION, Lore.DREAM, Lore.COLLECTIVE}) {
+                for (String place : new String[]{Lore.LEVEL0, Lore.POOLS, Lore.LEVEL1, Lore.MILL, Lore.POTHOLES, Lore.MOTION, Lore.DREAM, Lore.COLLECTIVE, Lore.CLOCK, Lore.LATTICE}) {
                     int n = 0;
                     for (int i = 0; i < Lore.count(); i++) if (place.equals(Lore.placeOf(Lore.FIRST + i))) n++;
                     sb.append(place).append('=').append(n).append(' ');
                     if (n < 15) throw new AssertionError(place + " has only " + n + " papers");
                 }
+                // 30 Dec: every new story is there, whole, and a place nobody has told you about isn't named until you've read something from it
+                for (String story : new String[]{"Round the Dial", "The Late Shift", "Night Turn", "The Milk Round", "All Stations", "The Long Walk", "Eleven Bays", "The Open Part", "The Shed Machine"})
+                    check(Lore.SERIES.containsKey(story) && Lore.SERIES.get(story).size() >= 4, "the story " + story + " is missing or short");
+                var p = s.getPlayerList().getPlayers().get(0);
+                String before = net.lal.backrooms.rdd.Papers.summary(p).getString();
+                check(!before.contains("Clock Dimension") && !before.contains("Lattice") && !before.contains("clock:") && !before.contains("Collective"), "the list of papers gives a secret place away: " + before);
+                net.lal.backrooms.rdd.Papers.opened(p, Lore.SERIES.get("The Late Shift").get(0));
+                check(net.lal.backrooms.rdd.Papers.summary(p).getString().contains("The Clock Dimension: 1/"), "a paper read in the clock town isn't counted there");
                 return sb.toString();
             });
             System.out.println("[papers-test] per place: " + report);

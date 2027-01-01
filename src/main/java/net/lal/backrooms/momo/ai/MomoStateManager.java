@@ -112,7 +112,7 @@ public class MomoStateManager {
         MomoMemory mem = momo.memory;
         mem.observedTicks = looked ? mem.observedTicks + 4 : 0;
         if (inView) mem.visibleTicks += 4;
-        if (looked && PlayerObservation.isLookingAt(target, momo, range)) mem.seenByTarget = true;
+        if (looked && PlayerObservation.isLookingAt(target, momo, range)) { mem.seenByTarget = true; net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.MOMO, target, "seen"); }
         if (PlayerObservation.couldSee(target, momo.getEyePosition(), range)) mem.rememberPlayer(target.position(), level.getGameTime());
     }
 

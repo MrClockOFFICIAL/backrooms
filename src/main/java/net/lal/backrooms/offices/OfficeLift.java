@@ -99,16 +99,23 @@ public class OfficeLift extends Entity {
 
     @Override
     public void tick() {
-        double was = getY();
+        // (its own last height: on a player's side, where the server last said it was comes in between, and may be behind or ahead)
+        double was = level().isClientSide() && !Double.isNaN(last) ? last : getY();
         super.tick();
         if (level() instanceof ServerLevel L) think(L);
         double from = entityData.get(FROM), to = entityData.get(TO), gone = Math.max(0, level().getGameTime() - entityData.get(START)) * SPEED;
         double y = Math.abs(to - from) <= gone ? to : from + Math.signum(to - from) * gone;
         setDeltaMovement(Vec3.ZERO);
         setPos(getX(), y, getZ());
-        if (y != was) carry(was, y);
+        last = y;
+        if (y != was) still = 0;
+        if (still < 40) { still++; carry(was, y); }                                       // (and for a while after it stops, for anybody who has slipped)
         if (panel != null && !panel.isRemoved()) panel.setPos(getX() + 1.3, y + 1.1, getZ() + .7);
     }
+
+    /** Where it was a tick ago, and how long it's been standing. */
+    private double last = Double.NaN;
+    private int still = 40;
 
     /** Whoever stands on it goes with it. Each player's own game moves them; the server moves the rest. */
     private void carry(double was, double now) {
@@ -117,6 +124,7 @@ public class OfficeLift extends Entity {
             boolean mine = level().isClientSide() ? e instanceof Player p && p.isLocalPlayer() : !(e instanceof Player);
             e.resetFallDistance();
             if (!mine || e.getY() > was + .2 + .45 || e.getDeltaMovement().y > .1) continue;       // (jumping: let them)
+            if (was == now && e.getY() >= now + getBbHeight() - .01) continue;                     // (standing on it, and it's standing still)
             e.setPos(e.getX(), now + getBbHeight(), e.getZ());
             if (e.getDeltaMovement().y < 0) e.setDeltaMovement(e.getDeltaMovement().multiply(1, 0, 1));
             e.setOnGround(true);
@@ -138,6 +146,8 @@ public class OfficeLift extends Entity {
             if (tickCount > 5) sound(L, OfficeSounds.LIFT_BELL, .5f);
             if (then >= 0) { chosen = then; then = -1; wait = 90; }                       // (it stopped where nobody asked; it goes on by itself)
         }
+        if (chosen < 0 && tickCount % 40 == 0 && at > 0) for (Player p : L.players())                 // somebody in the shaft, under it: down to them
+            if (!p.isSpectator() && Math.abs(p.getX() - getX()) < 1.5 && Math.abs(p.getZ() - getZ()) < 1.5 && p.getY() < getY() - 2 && p.getY() > base - 2) { chosen = 0; wait = 20; }
         if (chosen < 0 || --wait > 0) return;
         if (chosen == at) { chosen = -1; return; }
         for (Player p : L.players()) if (Math.abs(p.getX() - getX()) < 1.9 && p.getZ() > getZ() + 1.1 && p.getZ() < getZ() + 2.8 && Math.abs(p.getY() - getY()) < 3) { wait = 10; return; }   // somebody in the doorway

@@ -1,0 +1,286 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "fitting": "backrooms:block/halls/fitting",
+  "steel": "backrooms:block/halls/steel",
+  "tube_on": "backrooms:block/halls/tube_on",
+  "particle": "backrooms:block/halls/fitting"
+ },
+ "elements": [
+  {
+   "from": [
+    0.5,
+    5,
+    7.7
+   ],
+   "to": [
+    1,
+    16,
+    8.2
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ],
+     "texture": "#steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      11
+     ],
+     "texture": "#steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      11
+     ],
+     "texture": "#steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      11
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      11
+     ],
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    5,
+    7.7
+   ],
+   "to": [
+    15.5,
+    16,
+    8.2
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      0.5
+     ],
+     "texture": "#steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      11
+     ],
+     "texture": "#steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      11
+     ],
+     "texture": "#steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      11
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.5,
+      11
+     ],
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    -2,
+    3,
+    3
+   ],
+   "to": [
+    18,
+    5,
+    13
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      10
+     ],
+     "texture": "#fitting"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      10
+     ],
+     "texture": "#fitting"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      2
+     ],
+     "texture": "#fitting"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      10,
+      2
+     ],
+     "texture": "#fitting"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      2
+     ],
+     "texture": "#fitting"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      10,
+      2
+     ],
+     "texture": "#fitting"
+    }
+   }
+  },
+  {
+   "from": [
+    -1.4,
+    2.6,
+    3.6
+   ],
+   "to": [
+    17.4,
+    3,
+    12.4
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      8.8
+     ],
+     "texture": "#tube_on"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      8.8
+     ],
+     "texture": "#tube_on"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.4
+     ],
+     "texture": "#tube_on"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      8.8,
+      0.4
+     ],
+     "texture": "#tube_on"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.4
+     ],
+     "texture": "#tube_on"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      8.8,
+      0.4
+     ],
+     "texture": "#tube_on"
+    }
+   },
+   "light_emission": 15,
+   "shade_direction_override": "up"
+  }
+ ]
+}

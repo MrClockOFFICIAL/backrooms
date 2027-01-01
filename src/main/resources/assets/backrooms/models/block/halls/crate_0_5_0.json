@@ -1,0 +1,275 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "c": "backrooms:block/halls/crate_5",
+  "crate_lid": "backrooms:block/halls/crate_lid",
+  "tape_orange": "backrooms:block/halls/tape_orange",
+  "particle": "backrooms:block/halls/crate_5"
+ },
+ "elements": [
+  {
+   "from": [
+    3.5,
+    0,
+    4.5
+   ],
+   "to": [
+    12.5,
+    7,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crate_lid"
+    }
+   }
+  },
+  {
+   "from": [
+    3.2,
+    7,
+    4.2
+   ],
+   "to": [
+    12.8,
+    8,
+    11.8
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      9.6,
+      7.6
+     ],
+     "texture": "#crate_lid"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      9.6,
+      7.6
+     ],
+     "texture": "#crate_lid"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      9.6,
+      1
+     ],
+     "texture": "#crate_lid"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      7.6,
+      1
+     ],
+     "texture": "#crate_lid"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      9.6,
+      1
+     ],
+     "texture": "#crate_lid"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      7.6,
+      1
+     ],
+     "texture": "#crate_lid"
+    }
+   }
+  },
+  {
+   "from": [
+    4.3,
+    5.4,
+    4.44
+   ],
+   "to": [
+    5.9,
+    8.04,
+    5.5
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      1.06
+     ],
+     "texture": "#tape_orange"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      1.06
+     ],
+     "texture": "#tape_orange"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      2.64
+     ],
+     "texture": "#tape_orange"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.06,
+      2.64
+     ],
+     "texture": "#tape_orange"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      2.64
+     ],
+     "texture": "#tape_orange"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.06,
+      2.64
+     ],
+     "texture": "#tape_orange"
+    }
+   }
+  },
+  {
+   "from": [
+    10.1,
+    5.4,
+    4.44
+   ],
+   "to": [
+    11.7,
+    8.04,
+    5.5
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      1.06
+     ],
+     "texture": "#tape_orange"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      1.06
+     ],
+     "texture": "#tape_orange"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      2.64
+     ],
+     "texture": "#tape_orange"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.06,
+      2.64
+     ],
+     "texture": "#tape_orange"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      2.64
+     ],
+     "texture": "#tape_orange"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.06,
+      2.64
+     ],
+     "texture": "#tape_orange"
+    }
+   }
+  }
+ ]
+}

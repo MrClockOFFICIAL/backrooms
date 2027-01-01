@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "floor_5": "backrooms:block/mill/obj/floor_5",
+  "particle": "backrooms:block/mill/obj/floor_5"
+ },
+ "elements": [
+  {
+   "from": [
+    2.4,
+    6,
+    13.94
+   ],
+   "to": [
+    10.6,
+    13.6,
+    13.94
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#floor_5"
+    }
+   }
+  }
+ ]
+}

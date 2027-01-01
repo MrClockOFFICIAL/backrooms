@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "backrooms:block/town_brass",
+  "side": "backrooms:block/town_brass",
+  "top": "backrooms:block/town_brass"
+ }
+}

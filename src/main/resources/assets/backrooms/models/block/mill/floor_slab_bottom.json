@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "backrooms:block/mill/floor_slab",
+  "top": "backrooms:block/mill/floor_slab",
+  "side": "backrooms:block/mill/floor_slab"
+ }
+}

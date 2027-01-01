@@ -60,6 +60,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * and the two are joined, both ways. Build one inside the backrooms and it opens back out, twelve times as far.
  */
 public final class Rifts {
+    public static final LevelLinks.Link WAY = LevelLinks.way("rift", "overworld", "level0", "A rift left by an old Reality Displacement Device", "one that's been made", true);
+
     private Rifts() {}
 
     /** One backrooms block is this many blocks outside. */
@@ -255,6 +257,7 @@ public final class Rifts {
         COOLDOWN.put(p.getUUID(), now + 60);
         travels++;
         from.playSound(null, bottom, TRAVEL, SoundSource.PLAYERS, 1.2f, 1.0f);
+        LevelLinks.by(p, WAY);
         if (BackroomsDims.isBackrooms(to)) BackroomsDims.send(p, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, n.toYRot());
         else {
             p.teleportTo(to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), n.toYRot(), 0, false);

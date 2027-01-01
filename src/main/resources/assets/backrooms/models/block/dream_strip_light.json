@@ -1,73 +1,75 @@
 {
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
  "textures": {
-  "particle": "backrooms:block/dream_lamp_metal",
-  "metal": "backrooms:block/dream_lamp_metal",
-  "glass": "backrooms:block/dream_lamp_glass"
+  "particle": "backrooms:block/dream_lamp",
+  "a": "backrooms:block/dream_lamp",
+  "m": "backrooms:block/dream_plaster"
  },
  "elements": [
   {
    "from": [
-    1,
-    14,
-    5
+    5,
+    13,
+    0
    ],
    "to": [
-    15,
+    11,
     16,
-    11
+    16
    ],
    "faces": {
     "north": {
-     "texture": "#metal",
+     "texture": "#m",
      "uv": [
+      5,
       0,
-      0,
-      16,
-      16
+      11,
+      3
      ]
     },
     "south": {
-     "texture": "#metal",
+     "texture": "#m",
      "uv": [
+      5,
       0,
-      0,
-      16,
-      16
+      11,
+      3
      ]
     },
     "east": {
-     "texture": "#metal",
+     "texture": "#m",
      "uv": [
       0,
       0,
       16,
-      16
+      3
      ]
     },
     "west": {
-     "texture": "#metal",
+     "texture": "#m",
      "uv": [
       0,
       0,
       16,
-      16
+      3
      ]
     },
     "up": {
-     "texture": "#metal",
+     "texture": "#m",
      "uv": [
+      5,
       0,
-      0,
-      16,
+      11,
       16
      ]
     },
     "down": {
-     "texture": "#metal",
+     "texture": "#m",
      "uv": [
+      5,
       0,
-      0,
-      16,
+      11,
       16
      ]
     }
@@ -75,67 +77,67 @@
   },
   {
    "from": [
-    2,
-    13,
-    6
+    6,
+    12.4,
+    0
    ],
    "to": [
-    14,
-    14,
-    10
+    10,
+    13,
+    16
    ],
    "faces": {
     "north": {
-     "texture": "#glass",
+     "texture": "#a",
      "uv": [
-      0,
-      0,
-      16,
-      16
+      6,
+      3,
+      10,
+      3.5999999999999996
      ]
     },
     "south": {
-     "texture": "#glass",
+     "texture": "#a",
      "uv": [
-      0,
-      0,
-      16,
-      16
+      6,
+      3,
+      10,
+      3.5999999999999996
      ]
     },
     "east": {
-     "texture": "#glass",
+     "texture": "#a",
      "uv": [
       0,
-      0,
+      3,
       16,
-      16
+      3.5999999999999996
      ]
     },
     "west": {
-     "texture": "#glass",
+     "texture": "#a",
      "uv": [
       0,
-      0,
+      3,
       16,
-      16
+      3.5999999999999996
      ]
     },
     "up": {
-     "texture": "#glass",
+     "texture": "#a",
      "uv": [
+      6,
       0,
-      0,
-      16,
+      10,
       16
      ]
     },
     "down": {
-     "texture": "#glass",
+     "texture": "#a",
      "uv": [
+      6,
       0,
-      0,
-      16,
+      10,
       16
      ]
     }

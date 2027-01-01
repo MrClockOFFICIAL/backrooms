@@ -149,7 +149,7 @@ public final class Level1Decor {
                 server.playSound(null, pos, Level1Sounds.ALARM, SoundSource.BLOCKS, 3.0f, 1.0f);
                 server.scheduleTick(pos, this, 120);
                 player.sendOverlayMessage(Component.literal("The bell rings out across the whole floor. Then, somewhere in the dark, something else is moving."));
-                for (SmilerEntity s : server.getEntitiesOfClass(SmilerEntity.class, new AABB(pos).inflate(48))) s.setTarget(player);
+                for (SmilerEntity s : server.getEntitiesOfClass(SmilerEntity.class, new AABB(pos).inflate(48))) { s.setTarget(player); s.rush(); }
             }
             return InteractionResult.SUCCESS;
         }
@@ -260,6 +260,9 @@ public final class Level1Decor {
 
     public static final List<Block> ALL = List.of(THERMOSTAT, LIGHT_SWITCH, FIRE_ALARM, BREAKER_BOX, PUSH_BUTTON, INTERCOM, KEYPAD, CLOCK, WALL_VENT, VALVE, EMERGENCY_LIGHT,
             METER, EXTINGUISHER, CALL_BOX);
+
+    /** Everything here that hangs on a wall. */
+    public static final java.util.Set<Block> FITTINGS = java.util.Set.of(THERMOSTAT, LIGHT_SWITCH, FIRE_ALARM, BREAKER_BOX, PUSH_BUTTON, INTERCOM, KEYPAD, CLOCK, WALL_VENT, VALVE, EMERGENCY_LIGHT, METER, EXTINGUISHER, CALL_BOX);
 
     public static void init() {}
 }

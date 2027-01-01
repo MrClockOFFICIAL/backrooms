@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:upstairs",
+ "display": {
+  "icon": {
+   "id": "backrooms:level0_office_chair"
+  },
+  "title": {
+   "translate": "advancements.backrooms.office_hours.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.office_hours.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "offices"
+   }
+  }
+ }
+}

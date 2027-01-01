@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:steel_ingot",
+  "minecraft:redstone_lamp",
+  "minecraft:glass"
+ ],
+ "result": {
+  "id": "backrooms:airlock_light",
+  "count": 1
+ }
+}

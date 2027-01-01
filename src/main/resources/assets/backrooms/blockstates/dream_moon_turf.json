@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/dream_moon_turf"
+   },
+   {
+    "model": "backrooms:block/dream_moon_turf",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/dream_moon_turf",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/dream_moon_turf",
+    "y": 270
+   }
+  ]
+ }
+}

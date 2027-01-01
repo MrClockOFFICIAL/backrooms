@@ -1,19 +1,38 @@
 package net.lal.backrooms.lattice.client;
 
-import net.lal.backrooms.BackroomsMod;
+import com.mojang.blaze3d.vertex.PoseStack;
+
 import net.lal.backrooms.lattice.OosnaEntity;
+import net.lal.backrooms.momo.client.SlimeLayer;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 
-public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, OosnaModel> {
-    private static final Identifier TEX = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/oosna.png");
+import java.util.Map;
+import java.util.WeakHashMap;
+
+/** Oosna: many small boxes, posed by {@link OosnaRig}. */
+public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, EntityModel<OosnaRenderState>> {
+    private static final Identifier SKIN = SlimeLayer.texture("oosna_real");
+    private static final Map<OosnaEntity, OosnaStride> STRIDES = new WeakHashMap<>();
 
     public OosnaRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new OosnaModel(ctx.bakeLayer(OosnaModel.LAYER)), 0.35f);
+        super(ctx, new SlimeLayer.Nothing<>(), .35f);
+        addLayer(new Body(this));
+    }
+
+    /** Once a tick for each of him there is (OosnaClient). */
+    public static void tick(OosnaEntity e) {
+        STRIDES.computeIfAbsent(e, k -> new OosnaStride()).tick(e);
     }
 
     @Override
@@ -21,21 +40,19 @@ public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, Oo
         return new OosnaRenderState();
     }
 
+    /** His tentacles go a good way past the rest of him. */
+    @Override
+    protected AABB getBoundingBoxForCulling(OosnaEntity e, float pt) {
+        return super.getBoundingBoxForCulling(e, pt).inflate(6);
+    }
+
     @Override
     public void extractRenderState(OosnaEntity e, OosnaRenderState s, float pt) {
         super.extractRenderState(e, s, pt);
-        s.glow = e.glow();
         s.reach = Mth.lerp(pt, e.reachO, e.reach);
         s.twitch = e.twitchTicks() / 14f;
         s.flinch = e.flinchTicks() / 10f;
         s.seed = e.getId() * 31;
-        s.gait = e.gait();
-        s.stridePos = s.walkAnimationPos;
-        s.strideSpeed = Math.clamp(s.walkAnimationSpeed, 0, 1);
-        if (s.gait > 0 && s.strideSpeed < 0.3f) {
-            s.strideSpeed = 1f;
-            s.stridePos = s.ageInTicks * (s.gait == 2 ? 0.9f : 0.5f);
-        }
         s.retract = Mth.lerp(pt, e.retractSO, e.retractS);
         Entity w = e.grabId() >= 0 ? e.level().getEntity(e.grabId()) : e.watching() >= 0 ? e.level().getEntity(e.watching()) : null;
         s.watching = w != null;
@@ -44,25 +61,30 @@ public class OosnaRenderer extends MobRenderer<OosnaEntity, OosnaRenderState, Oo
             double yaw = Math.toDegrees(Math.atan2(-dx, dz));                      // the world yaw of the player from him
             s.relYaw = (float) Math.toRadians(Mth.wrapDegrees(yaw - s.bodyRot));
             s.relPitch = (float) Math.atan2(dy, Math.sqrt(dx * dx + dz * dz));
-            s.grabSide = e.grabId() >= 0 ? (s.relYaw > 0 ? 1 : 0) : -1;
+        } else {
+            s.relYaw = 0;
+            s.relPitch = 0;
         }
-        s.lash = false;
-        Entity lt = e.lashId() >= 0 ? e.level().getEntity(e.lashId()) : null;
-        if (lt != null && e.tipS > 0.02f) {
-            s.lash = true;
-            s.lashSide = e.lashSideSynced();
-            Vec3 sh = OosnaEntity.shoulderOffset(s.bodyRot, s.lashSide);
-            Vec3 pos = e.getPosition(pt);
-            Vec3 c = lt.getPosition(pt).add(0, lt.getBbHeight() * 0.55, 0).subtract(pos);       // the target's middle, from his feet
-            Vec3 dir = c.subtract(sh);
-            Vec3 tip = e.grabId() >= 0 ? c : sh.add(dir.normalize().scale(Mth.lerp(pt, e.tipSO, e.tipS)));
-            s.shX = sh.x; s.shY = sh.y; s.shZ = sh.z;
-            s.tipX = tip.x; s.tipY = tip.y; s.tipZ = tip.z;
-        }
+        OosnaStride st = STRIDES.computeIfAbsent(e, k -> new OosnaStride());
+        Entity after = e.lashId() >= 0 ? e.level().getEntity(e.lashId()) : null;
+        if (after != null) st.follow(e, after, s.bodyRot, pt);
+        st.into(s, pt);
     }
 
     @Override
     public Identifier getTextureLocation(OosnaRenderState s) {
-        return TEX;
+        return SKIN;
+    }
+
+    private static final class Body extends RenderLayer<OosnaRenderState, EntityModel<OosnaRenderState>> {
+        Body(RenderLayerParent<OosnaRenderState, EntityModel<OosnaRenderState>> parent) { super(parent); }
+
+        @Override
+        public void submit(PoseStack pose, SubmitNodeCollector out, int light, OosnaRenderState s, float yRot, float xRot) {
+            if (s.isInvisible) return;
+            float[] v = OosnaRig.corners(s);
+            int overlay = LivingEntityRenderer.getOverlayCoords(s, 0);
+            out.submitCustomGeometry(pose, RenderTypes.entityCutout(SKIN), (p, vc) -> OosnaRig.MESH.draw(v, p, vc, light, overlay, 0xFFFFFFFF, false, 0));
+        }
     }
 }

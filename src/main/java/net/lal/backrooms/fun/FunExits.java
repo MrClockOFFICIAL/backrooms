@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** What is behind the doors that say EXIT: Level 0, or the party. A fake always does the same thing, for everyone. */
 public final class FunExits {
+    public static final net.lal.backrooms.LevelLinks.Link EXIT = net.lal.backrooms.LevelLinks.way("fun_exit", "level_fun", "level0", "A plain grey door under an EXIT sign: a real one", "most aren't", false).hidden();
+
     private FunExits() {}
 
     /** WALL painted to look like more hall; TABLE one more laid table in a closet; DEEPER you come out further in; LAUGH nothing at all, and somebody finds it funny. */
@@ -34,6 +36,7 @@ public final class FunExits {
         FunPlan.Exit e = at(L, low);
         L.playSound(null, low, FunSounds.CLUNK, SoundSource.BLOCKS, .8f, .9f);
         if (e != null && e.real()) { out(p); return; }
+        net.lal.backrooms.achieve.Feats.fooled(p);
         Fake k = fake(L.getSeed(), low);
         if (k == Fake.DEEPER) { deeper(L, low, p); return; }
         BlockPos back = low.relative(in);
@@ -60,6 +63,7 @@ public final class FunExits {
         ServerLevel L0 = Level0Dimension.level(p.level().getServer());
         if (L0 == null) return;
         BlockPos at = Level0Dimension.randomSpot(L0, p.getRandom(), 25);
+        net.lal.backrooms.LevelLinks.by(p, EXIT);
         p.removeAttached(FunDoors.CAME_FROM);
         p.fallDistance = 0;
         BackroomsDims.send(p, L0, at.getX() + .5, at.getY(), at.getZ() + .5, p.getRandom().nextFloat() * 360);

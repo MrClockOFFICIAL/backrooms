@@ -1,0 +1,318 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "car_side": "backrooms:block/mill/obj/car_side",
+  "g_plate": "backrooms:block/mill/obj/g_plate",
+  "iron": "backrooms:block/mill/obj/iron",
+  "rust": "backrooms:block/mill/obj/rust",
+  "particle": "backrooms:block/mill/obj/car_side"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    12,
+    4
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "north": {
+     "uv": [
+      0,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      0,
+      2,
+      16,
+      4
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    0,
+    0.8
+   ],
+   "to": [
+    3.0,
+    13,
+    2.0
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      1.0,
+      3,
+      3.0,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "north": {
+     "uv": [
+      13.0,
+      3,
+      15.0,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "west": {
+     "uv": [
+      0.8,
+      3,
+      2.0,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "east": {
+     "uv": [
+      14.0,
+      3,
+      15.2,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "up": {
+     "uv": [
+      1.0,
+      0.8,
+      3.0,
+      2.0
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    1
+   ],
+   "to": [
+    16,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      2,
+      16,
+      4
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      0,
+      1,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      15
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    -0.4
+   ],
+   "to": [
+    13,
+    10,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      6,
+      16,
+      16
+     ],
+     "texture": "#g_plate"
+    },
+    "east": {
+     "uv": [
+      0,
+      6,
+      0.4,
+      16
+     ],
+     "texture": "#g_plate"
+    },
+    "up": {
+     "uv": [
+      0,
+      15.6,
+      13,
+      16
+     ],
+     "texture": "#g_plate"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    13,
+    10,
+    0.8
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      6,
+      13,
+      16
+     ],
+     "texture": "#g_plate"
+    },
+    "east": {
+     "uv": [
+      15.2,
+      6,
+      16,
+      16
+     ],
+     "texture": "#g_plate"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      13,
+      0.8
+     ],
+     "texture": "#g_plate"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    -0.4
+   ],
+   "to": [
+    16,
+    11.4,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      4.6,
+      16,
+      6
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      0,
+      15.6,
+      16,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.4
+     ],
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    0
+   ],
+   "to": [
+    16,
+    11.4,
+    0.8
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      4.6,
+      16,
+      6
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#iron"
+    },
+    "down": {
+     "uv": [
+      0,
+      15.2,
+      16,
+      16
+     ],
+     "texture": "#iron"
+    }
+   }
+  }
+ ]
+}

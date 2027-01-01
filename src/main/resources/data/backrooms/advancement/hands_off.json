@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:spark",
+ "display": {
+  "icon": {
+   "id": "backrooms:fisher_mill_roller_mill"
+  },
+  "title": {
+   "translate": "advancements.backrooms.hands_off.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.hands_off.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "machinery"
+   }
+  }
+ }
+}

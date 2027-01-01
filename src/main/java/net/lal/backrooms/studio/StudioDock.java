@@ -138,7 +138,7 @@ public final class StudioDock {
         double x = p.getX() - a.mid().getX() - 0.5, z = p.getZ() - a.mid().getZ() - 0.5, out = x * f.getStepX() + z * f.getStepZ(), along = x * u.getStepX() + z * u.getStepZ();
         INSIDE.put(p.getUUID(), b.mid());
         gone++;
-        p.teleportTo(L, b.mid().getX() + 0.5 + g.getStepX() * out + v.getStepX() * along, b.mid().getY() + p.getY() - a.mid().getY(), b.mid().getZ() + 0.5 + g.getStepZ() * out + v.getStepZ() * along,
+        p.teleportTo(L, b.mid().getX() + 0.5 + g.getStepX() * out + v.getStepX() * along, b.mid().getY() + p.getY() - a.mid().getY(), b.mid().getZ() + 0.5 + g.getStepZ() * out + v.getStepZ() * along,    // [links: stays in the level]
                 EnumSet.of(Relative.DELTA_X, Relative.DELTA_Y, Relative.DELTA_Z, Relative.ROTATE_DELTA), p.getYRot() + g.toYRot() - f.toYRot(), p.getXRot(), false);
     }
 }

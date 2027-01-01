@@ -1,0 +1,321 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "car_side": "backrooms:block/mill/obj/car_side",
+  "iron": "backrooms:block/mill/obj/iron",
+  "rust": "backrooms:block/mill/obj/rust",
+  "particle": "backrooms:block/mill/obj/car_side"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    12
+   ],
+   "to": [
+    16,
+    12,
+    14
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "north": {
+     "uv": [
+      0,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "east": {
+     "uv": [
+      2,
+      4,
+      4,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      0,
+      12,
+      16,
+      14
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    14
+   ],
+   "to": [
+    16,
+    13,
+    15.2
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      14,
+      3,
+      16,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "north": {
+     "uv": [
+      0,
+      3,
+      2,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "west": {
+     "uv": [
+      14,
+      3,
+      15.2,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "east": {
+     "uv": [
+      0.8,
+      3,
+      2,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "up": {
+     "uv": [
+      14,
+      14,
+      16,
+      15.2
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    12,
+    12
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      14,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "west": {
+     "uv": [
+      0,
+      4,
+      12,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "east": {
+     "uv": [
+      4,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      14,
+      0,
+      16,
+      12
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    0
+   ],
+   "to": [
+    16,
+    14,
+    15
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      2,
+      16,
+      4
+     ],
+     "texture": "#car_side"
+    },
+    "east": {
+     "uv": [
+      1,
+      2,
+      16,
+      4
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      15
+     ],
+     "texture": "#car_side"
+    },
+    "down": {
+     "uv": [
+      0,
+      1,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    15.2
+   ],
+   "to": [
+    2,
+    11.4,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14,
+      4.6,
+      16,
+      6
+     ],
+     "texture": "#iron"
+    },
+    "east": {
+     "uv": [
+      0,
+      4.6,
+      0.8,
+      6
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      0,
+      15.2,
+      2,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      2,
+      0.8
+     ],
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    16
+   ],
+   "to": [
+    2,
+    11.4,
+    16.4
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      4.6,
+      2,
+      6
+     ],
+     "texture": "#iron"
+    },
+    "east": {
+     "uv": [
+      15.6,
+      4.6,
+      16,
+      6
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      2,
+      0.4
+     ],
+     "texture": "#iron"
+    },
+    "down": {
+     "uv": [
+      0,
+      15.6,
+      2,
+      16
+     ],
+     "texture": "#iron"
+    }
+   }
+  }
+ ]
+}

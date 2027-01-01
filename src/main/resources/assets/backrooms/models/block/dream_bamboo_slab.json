@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "backrooms:block/dream_bamboo",
+  "top": "backrooms:block/dream_bamboo",
+  "side": "backrooms:block/dream_bamboo"
+ }
+}

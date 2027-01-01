@@ -1,0 +1,110 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "column_foot": "backrooms:block/mill/column_foot",
+  "particle": "backrooms:block/mill/column_foot"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    2.4
+   ],
+   "to": [
+    15,
+    16,
+    13.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      14,
+      16
+     ],
+     "texture": "#column_foot"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      11.2,
+      16
+     ],
+     "texture": "#column_foot"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      11.2,
+      16
+     ],
+     "texture": "#column_foot"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      14,
+      16
+     ],
+     "texture": "#column_foot"
+    }
+   }
+  },
+  {
+   "from": [
+    2.4,
+    0,
+    1
+   ],
+   "to": [
+    13.6,
+    16,
+    15
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      11.2,
+      16
+     ],
+     "texture": "#column_foot"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      14,
+      16
+     ],
+     "texture": "#column_foot"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      14,
+      16
+     ],
+     "texture": "#column_foot"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      11.2,
+      16
+     ],
+     "texture": "#column_foot"
+    }
+   }
+  }
+ ]
+}

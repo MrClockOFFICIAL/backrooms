@@ -1,16 +1,129 @@
 {
- "variants": {
-  "axis=y": {
-   "model": "backrooms:block/rusted_pipe"
+ "multipart": [
+  {
+   "when": {
+    "axis": "x",
+    "north": "false",
+    "east": "false",
+    "south": "false",
+    "west": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/rusted_pipe",
+    "x": 90,
+    "y": 90
+   }
   },
-  "axis=x": {
-   "model": "backrooms:block/rusted_pipe",
-   "x": 90,
-   "y": 90
+  {
+   "when": {
+    "axis": "y",
+    "north": "false",
+    "east": "false",
+    "south": "false",
+    "west": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/rusted_pipe"
+   }
   },
-  "axis=z": {
-   "model": "backrooms:block/rusted_pipe",
-   "x": 90
+  {
+   "when": {
+    "axis": "z",
+    "north": "false",
+    "east": "false",
+    "south": "false",
+    "west": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/rusted_pipe",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rusted_pipe_arm"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rusted_pipe_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rusted_pipe_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rusted_pipe_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rusted_pipe_arm",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rusted_pipe_arm",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "north": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "down": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "backrooms:block/mill/rusted_pipe_core"
+   }
   }
- }
+ ]
 }

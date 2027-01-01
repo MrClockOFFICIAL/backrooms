@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=z": {
+   "model": "backrooms:block/town_duct_pipes"
+  },
+  "axis=x": {
+   "model": "backrooms:block/town_duct_pipes",
+   "y": 90
+  }
+ }
+}

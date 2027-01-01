@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:up_the_tower",
+ "display": {
+  "icon": {
+   "id": "backrooms:fisher_mill_gearbox"
+  },
+  "title": {
+   "translate": "advancements.backrooms.fifteen_floors.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.fifteen_floors.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:reached_place",
+   "conditions": {
+    "what": "mill_top"
+   }
+  }
+ }
+}

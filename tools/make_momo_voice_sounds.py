@@ -731,69 +731,120 @@ def _(v, r):
 
 # ===================================================================== den, dance
 
+# one little tune, made up for her: the music box plays it, and she hums it, badly. (semitones over the first note, beats)
+DEN_TUNE = [(0, 1), (3, .5), (7, 1.5), (8, .5), (7, .5), (3, 1), (2, 1), (5, .5), (3, .5), (0, 2)]
+
+
+def close_by(x, r, hz=2600):
+    """In a small den hung with cloth: soft on top, and hardly any room behind it."""
+    y = lp(x, hz)
+    for ms, g in ((7, .22), (13, .16), (22, .1), (34, .06)):
+        k = int(ms * r.uniform(.9, 1.1) * SR / 1000)
+        y[k:] += lp(x, 1200)[:-k] * g
+    return y
+
+
 @ev("den_breath", 6, -20, 10, "Something breathes close behind you", vol=0.6)
 def _(v, r):
-    return breath_pair(r, "wet" if v % 2 else "mouth", r.uniform(1.8, 2.6), r.uniform(2.4, 3.2), r.uniform(0.3, 0.8), 0.35)
+    # in through the nose; it catches; then out through an open mouth, slowly, with spit in it
+    i_d, hold, o_d = r.uniform(1.3, 2.0), r.uniform(0.35, 1.1), r.uniform(2.2, 3.4)
+    inh = m.breath(i_d, r, "nasal", True, 0.4) * env([(0, 0), (i_d * 0.6, 1), (i_d * 0.92, 0.8), (i_d, 0)], i_d, 0.03)
+    out = m.breath(o_d, r, "mouth", False, 0.45) * env([(0, 0), (0.12, 1), (o_d * 0.5, 0.5), (o_d, 0)], o_d, 0.03)
+    parts = [(0, inh / (np.std(inh) + 1e-9) * 0.7), (i_d + hold, out / (np.std(out) + 1e-9))]
+    if v % 2:
+        c = m.crackle(o_d * 0.6, r, 0.35, 1500)
+        parts.append((i_d + hold + 0.2, c / (np.max(np.abs(c)) + 1e-9) * 0.9))
+    if v in (2, 4):                                    # the smallest sound at the back of her throat, as it ends
+        f = voice(0.5, lambda t: 82 - 26 * t, r, [(0, "uh"), (0.5, "uh")], rd=0.8, breath=0.5, fry=0.7, jitter=0.03)
+        parts.append((i_d + hold + o_d * 0.72, f / (np.std(f) + 1e-9) * env([(0, 0), (0.1, 1), (0.5, 0)], 0.5) * 0.4))
+    return close_by(mix(i_d + hold + o_d + 0.2, parts), r, 5200)
 
 
 @ev("den_hum", 6, -19, 14, "A lullaby is hummed, badly", True, vol=0.55)
 def _(v, r):
-    base = [0, 4, 7, 4, 0, 7, 5, 4]                  # a lullaby shape, sung wrong
     parts, t = [], 0.0
-    for k, semi in enumerate(base):
-        d = r.uniform(0.5, 0.9)
-        cents = semi * 100 + r.uniform(-45, 45)       # never quite on the note
-        f = 165 * 2 ** (cents / 1200)
-        x = voice(d, lambda tt, f=f, d=d: f * (1 + 0.02 * np.sin(2 * np.pi * 5 * tt) - 0.03 * tt / d), r, [(0, "nasal"), (d, "mouth")],
-                  rd=0.6, nasal=0.6, breath=0.22, jitter=0.02, wander=0.015, fry=0.1)
-        x = x / (np.std(x) + 1e-9) * env([(0, 0), (0.08, 1), (d * 0.7, 0.8), (d, 0.05)], d, 0.03)
-        parts.append((t, x))
-        t += d
-        if k in (1, 4) or r.random() < 0.2:           # a breath in the wrong place
-            b = m.breath(r.uniform(0.25, 0.45), r, "mouth", True) * 0.5
-            parts.append((t, b))
-            t += len(b) / SR
-        else:
-            t += r.uniform(0.02, 0.15)
-    return mix(t + 0.3, parts)
+    a = (0, 0, 3, 0, 5, 0)[v]                          # she starts in different places, and doesn't always finish
+    tune = DEN_TUNE[a:a + (6, 10, 7, 4, 5, 8)[v]]
+    base, beat = r.uniform(150, 172), r.uniform(0.62, 0.78)
+    prev = None
+    for k, (semi, beats) in enumerate(tune):
+        d = beat * beats * r.uniform(0.9, 1.15)
+        f = base * 2 ** ((semi * 100 + r.uniform(-38, 38)) / 1200)
+        start = prev or f * 0.94                       # sliding up to each note, and never quite arriving
+        x = voice(d, lambda tt, f=f, s=start, d=d: (f + (s - f) * np.exp(-tt * 9)) * (1 + 0.012 * np.sin(2 * np.pi * 4.6 * tt) * np.clip(tt * 2, 0, 1) - 0.02 * tt / d), r,
+                  [(0, "nasal"), (d, "nasal")], rd=0.7, nasal=0.85, breath=0.18, jitter=0.014, wander=0.012, fry=0.08)
+        last = k == len(tune) - 1
+        parts.append((t, x / (np.std(x) + 1e-9) * env([(0, 0.15 if prev else 0), (0.09, 1), (d * 0.75, 0.85), (d, 0 if last else 0.3)], d, 0.025)))
+        t += d * 0.985
+        prev = f
+        if not last and (k == 3 or r.random() < 0.14):   # a breath in the wrong place
+            b = m.breath(r.uniform(0.3, 0.5), r, "nasal", True) * 0.35
+            parts.append((t + 0.03, b))
+            t += len(b) / SR + 0.08
+            prev = None
+    return close_by(mix(t + 0.4, parts), r, 1900)
 
 
 @ev("den_musicbox", 6, -22, 14, "A music box plays", vol=0.6)
 def _(v, r):
-    # a comb of tuned steel tines: inharmonic bar modes, each plucked a little off
-    notes = [r.choice([0, 2, 4, 7, 9]) + 12 * r.integers(0, 2) for _ in range(r.integers(4, 8))]
-    parts, t = [], 0.0
-    for semi in notes:
-        f = 523.25 * 2 ** ((semi + r.uniform(-0.3, 0.3)) / 12)
-        n = int(1.6 * SR)
-        x = ring(n, f, 3.0) + 0.5 * ring(n, f * 2.76, 7.0) + 0.25 * ring(n, f * 5.4, 14.0)
-        x += 0.15 * lp(r.standard_normal(n), 3000) * np.exp(-np.arange(n) / SR * 90)
-        parts.append((t, x))
-        t += r.uniform(0.42, 0.62)
-    return mix(t + 1.0, parts)
+    # steel teeth plucked by a worn drum: some are missing, some stick, and the spring is running down
+    parts, t = [], 0.1
+    base, beat, tired = 1046.5 * 2 ** (r.uniform(-0.4, 0.1) / 12), r.uniform(0.34, 0.42), r.uniform(0.02, 0.11)
+    dead = set(r.choice(len(DEN_TUNE), 1 + v % 3, replace=False))
+    detune = {s: r.uniform(-22, 22) for s, _ in DEN_TUNE}
+    count = (10, 7, 10, 5, 10, 8)[v]
+    for k, (semi, beats) in enumerate(DEN_TUNE[:count]):
+        n = int(1.8 * SR)
+        f = base * 2 ** ((semi + detune[semi] / 100) / 12)
+        pluck = lp(r.standard_normal(n), 5200) * np.exp(-np.arange(n) / SR * 260) * 0.1
+        if k in dead:
+            parts.append((t, pluck * 0.6))             # only the click of the pin going by
+        else:
+            tooth = ring(n, f, 3.4) + 0.32 * ring(n, f * 2.02, 6) + 0.22 * ring(n, f * 6.27, 26) + pluck
+            parts.append((t, tooth * r.uniform(0.7, 1)))
+            if beats >= 1:                             # its low note, under the long ones
+                parts.append((t + 0.004, ring(n, f / 2 * (1.0 if semi != 2 else 0.944), 4) * 0.35))
+        t += beat * beats * (1 + tired * k) * r.uniform(0.97, 1.05)
+    n = int((t + 0.2) * SR)
+    works, w = np.zeros(n), 0.0                        # the little wheels, slowing with it
+    while w < t:
+        works[int(w * SR)] = r.uniform(0.5, 1)
+        w += 0.041 * (1 + tired * w / beat)
+    return close_by(mix(t + 1.7, parts + [(0, resonator(works, 3400, 900) * 0.05)]), r, 6500)
 
 
 @ev("nest_shift", 8, -17, 12, "A nest shifts", vol=0.7)
 def _(v, r):
-    d = r.uniform(1.2, 2.5)
+    # something heavy turning over on rags, paper and straw: the weight first, then what's under it
+    d = r.uniform(1.5, 2.8)
     n = int(d * SR)
-    cloth = bp(r.standard_normal(n), 1500, 8000) * (0.1 + lp(np.abs(r.standard_normal(n)), 25, 1) * 4)
-    paper = np.zeros(n)
-    cnt = int(d * 40)
-    paper[r.integers(0, n, cnt)] = r.uniform(0.3, 1.0, cnt)
-    paper = resonator(paper, 4200, 1500) * 0.8
-    return (cloth * 0.5 + paper) * env([(0, 0), (0.1, 1), (d * 0.6, 0.7), (d, 0)], d, 0.05) + m.creak(d, r, 300) * 0.2
+    move = np.clip(0.35 + 0.6 * m.smooth_noise(r, n, 4), 0.03, None) * env([(0, 0), (0.15, 1), (d * 0.6, 0.6), (d, 0)], d, 0.05)
+    rag = bp(r.standard_normal(n), 400, 2600)
+    straw = np.zeros(n)
+    straw[r.integers(0, n, int(d * 70))] = r.uniform(0.2, 1.0, int(d * 70))
+    straw = resonator(straw * move, r.uniform(3200, 4800), 1700)
+    x = rag / (np.std(rag) + 1e-9) * move * 0.3 + straw / (np.max(np.abs(straw)) + 1e-9) * 0.7
+    parts = [(0, x), (r.uniform(0.05, 0.2), lp(m.slap(r, 0.25, r.uniform(70, 110), 0.9, 0.1), 300) * 0.8)]
+    if v % 3 == 0:                                     # and she settles, with a breath out
+        b = m.breath(1.0, r, "nasal", False, 0.4)
+        parts.append((d * 0.8, b / (np.std(b) + 1e-9) * 0.07))
+    return close_by(mix(d + 0.6, parts), r, 6000)
 
 
 @ev("den_cluck", 8, -16, 10, "Momo clucks softly", True, vol=0.5)
 def _(v, r):
+    # low, closed clucks, the way a hen talks to eggs; now and then one drawn out and rising
     parts, t = [], 0.0
-    for k in range(r.integers(2, 5)):
-        d = r.uniform(0.08, 0.14)
-        f0 = r.uniform(250, 360)
-        parts.append((t, syllable(r, d, f0, f0 * 0.7, [(0, "uh"), (d, "o")], rd=0.5, nasal=0.5, breath=0.12, jitter=0.02)))
-        t += d + r.uniform(0.08, 0.2)
-    return mix(t + 0.1, parts)
+    count = int(r.integers(2, 6))
+    f0 = r.uniform(215, 290)
+    for k in range(count):
+        long = v % 4 == 3 and k == count - 1
+        d = r.uniform(0.35, 0.5) if long else r.uniform(0.06, 0.1)
+        a, b = (f0 * 0.9, f0 * 1.35) if long else (f0 * r.uniform(1, 1.12), f0 * 0.68)
+        parts.append((t, syllable(r, d, a, b, [(0, "uh"), (d, "o" if not long else "uh")], rd=0.55, nasal=0.6, breath=0.1, jitter=0.02) * (0.6 if long else r.uniform(0.7, 1))))
+        parts.append((t, m.click(r.uniform(900, 1300), 420, 0.03, r, 0.3, 0.18)))      # her tongue
+        t += d + r.uniform(0.09, 0.26)
+    return close_by(mix(t + 0.15, parts), r, 3000)
 
 
 @ev("dance_wing", 8, -14, 12, "Stub wings twitch", vol=0.7)
@@ -1014,8 +1065,7 @@ def write_registry():
     for key, name, sub in (("ambient.backrooms.den.hum", "den_hum", None), ("ambient.backrooms.den.breath", "den_breath", None),
                            ("ambient.backrooms.den.musicbox", "den_musicbox", None),
                            ("ambient.backrooms.den.nest", "nest_shift", "The nest shifts"),
-                           ("ambient.backrooms.den.cluck", "den_cluck", "Momo clucks softly"),
-                           ("ambient.backrooms.den.preen", "pick_skin", "Something picks at itself")):
+                           ("ambient.backrooms.den.cluck", "den_cluck", "Momo clucks softly")):      # (the preening has its own takes: make_mill_audio.py)
         e = EVENTS[name]
         old = sj.get(key, {})
         subkey = old.get("subtitle", "subtitles.backrooms." + key.split("ambient.backrooms.")[1])

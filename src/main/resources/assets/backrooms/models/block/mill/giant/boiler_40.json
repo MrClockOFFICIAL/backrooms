@@ -1,0 +1,7 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "backrooms:block/mill/obj/g_cast"
+ },
+ "elements": []
+}

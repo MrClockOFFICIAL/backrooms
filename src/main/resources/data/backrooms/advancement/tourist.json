@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "minecraft:filled_map"
+  },
+  "title": {
+   "translate": "advancements.backrooms.tourist.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.tourist.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:completed",
+   "conditions": {
+    "what": "levels"
+   }
+  }
+ }
+}

@@ -40,30 +40,8 @@ def lodger_scrape(i):
     return x
 
 
-def wallflower_stride(i):
-    n = int(0.7 * mb.SR)
-    t = mb.tt(0.7)
-    thump = np.sin(2 * np.pi * (58 + 7 * i) * t) * env(n, 0.003, 0.09)
-    flap = mb.band(mb.noise(0.7), 180, 1400 + 200 * i) * env(n, 0.004, 0.11)
-    flap = np.roll(flap, int(0.035 * mb.SR)) * 0.55                    # the cloth of it landing just after the foot
-    return thump + flap
-
-
-def wallflower_rattle(i):
-    dur = 0.5 + 0.1 * i
-    x = np.zeros(int(dur * mb.SR))
-    for _ in range(5 + 2 * i):
-        at = int(rng.uniform(0, dur - 0.1) * mb.SR)
-        k = int(0.07 * mb.SR)
-        click = mb.band(mb.noise(0.07), 1800, 5200) * env(k, 0.0004, 0.01) * rng.uniform(0.4, 1.0)
-        x[at:at + k] += click[:len(x) - at]
-    return x
-
-
 for i in range(4):
     mb.save(f"lodger_press{i + 1}", ac.apply(lodger_press(i), IR, 0.25), 0.55)
-    mb.save(f"wallflower_stride{i + 1}", ac.apply(wallflower_stride(i), IR, 0.3), 0.7)
 for i in range(3):
     mb.save(f"lodger_scrape{i + 1}", ac.apply(lodger_scrape(i), IR, 0.25), 0.5)
-    mb.save(f"wallflower_rattle{i + 1}", ac.apply(wallflower_rattle(i), IR, 0.3), 0.55)
 print("written to", mb.OUT)

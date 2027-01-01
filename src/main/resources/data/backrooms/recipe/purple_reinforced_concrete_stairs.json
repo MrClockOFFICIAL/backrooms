@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:purple_reinforced_concrete",
+ "result": {
+  "id": "backrooms:purple_reinforced_concrete_stairs",
+  "count": 1
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "bottom": "backrooms:block/town_concrete_floor",
+  "side": "backrooms:block/town_concrete_floor",
+  "top": "backrooms:block/town_concrete_floor"
+ }
+}

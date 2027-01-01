@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/mill/steam_joint"
+  },
+  "facing=east": {
+   "model": "backrooms:block/mill/steam_joint",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/mill/steam_joint",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/mill/steam_joint",
+   "y": 270
+  }
+ }
+}

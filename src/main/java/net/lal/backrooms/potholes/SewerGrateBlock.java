@@ -83,9 +83,12 @@ public class SewerGrateBlock extends Block implements SimpleWaterloggedBlock {
             data.add(level.dimension(), pos);
         }
         server.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, 0.5f);
-        server.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0f, 0.4f);
+        if (state.getValue(WATERLOGGED)) server.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0f, 0.4f);
+        net.lal.backrooms.LevelLinks.by(player, PotholesGeneratorBlock.GRATE);
         PotholesGeneratorBlock.enter(potholes, index, player);
-        player.sendOverlayMessage(Component.literal("The grate lifts, and the water takes you down the drain... You come up gasping, on broken asphalt."));
+        player.sendOverlayMessage(Component.literal(state.getValue(WATERLOGGED)
+                ? "The grate lifts, and the water takes you down the drain... You come up gasping, on broken asphalt."
+                : "The grate lifts. You climb down a long dry shaft, and come out on broken asphalt."));
         return InteractionResult.SUCCESS;
     }
 }

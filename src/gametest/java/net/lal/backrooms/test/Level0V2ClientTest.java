@@ -39,7 +39,7 @@ public class Level0V2ClientTest implements FabricClientGameTest {
         net.lal.backrooms.BackroomsGenerator.legacyPlanner = false;
         net.lal.backrooms.BackroomsGenerator.v2Only = true;                    // this test is about the Beta 1.0 twelve-floor tower (old sections must keep working)
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         Level0Basement.never = true;

@@ -29,8 +29,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The two blocks that lead to the Clock Dimension (9 Dec, the author's idea; textures from tools/make_clock.py).
- * Shielded Anomalous Alloy sits in a chest in Oosna's den. It glows a little and hums once it is placed; broken, it leaves a crack (a
- * {@link #CLOCK_CRACK}) in its place that you walk into to reach the Clock Dimension.
+ * Shielded Anomalous Alloy sits in a chest in Oosna's den: a dark, cracked, humming lump with light leaking out [ANSWER 30 Dec]. Broken, it
+ * leaves a tear ({@link #CLOCK_CRACK}), tall and glassy, that you can see the town through and walk into. The client draws it (client/Tear).
  */
 public final class ClockBlocks {
     private ClockBlocks() {}
@@ -43,9 +43,21 @@ public final class ClockBlocks {
     public static final SoundEvent HUM = sound("block.backrooms.alloy_hum"), CRACK_OPEN = sound("block.backrooms.crack_open");
 
     public static final Block SHIELDED_ALLOY = register("shielded_anomalous_alloy", AlloyBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.NETHERITE_BLOCK).strength(4.0F, 30.0F).lightLevel(s -> 5).noLootTable());
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.NETHERITE_BLOCK).strength(4.0F, 30.0F).lightLevel(s -> 8).noOcclusion().noLootTable());
     public static final Block CLOCK_CRACK = register("clock_crack", CrackBlock::new,
-            net.lal.backrooms.BackroomsMod.indestructible(MapColor.COLOR_BLACK, SoundType.AMETHYST).noOcclusion().noCollision().lightLevel(s -> 6));
+            net.lal.backrooms.BackroomsMod.indestructible(MapColor.COLOR_BLACK, SoundType.AMETHYST).noOcclusion().noCollision().lightLevel(s -> 11));
+
+    /** Nothing in them but where they are: so that the client knows what to draw there. */
+    public static class Drawn extends net.minecraft.world.level.block.entity.BlockEntity {
+        /** The client's game time when it first saw this. */
+        public long since = -1;
+        public Drawn(BlockPos p, BlockState s) { super(s.is(CLOCK_CRACK) ? TEAR : GEAR, p, s); }
+    }
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<Drawn> TEAR = drawn("clock_crack", CLOCK_CRACK), GEAR = drawn("town_duct_gear", TownBlocks.get("duct_gear"));
+
+    private static net.minecraft.world.level.block.entity.BlockEntityType<Drawn> drawn(String n, Block b) {
+        return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, n), net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.<Drawn>create(Drawn::new, b).build());
+    }
 
     /** The suburbs' own green lawn, foliage, lamp pole and street lamp (tools/make_suburb.py): untinted, so the grey biome cannot dull them. */
     public static final Block SUBURB_GRASS = register("suburb_grass", Block::new, soft(MapColor.GRASS, SoundType.GRASS));
@@ -160,21 +172,30 @@ public final class ClockBlocks {
 
     /** It hums, now and then, for anyone near it: the sound is made on the client. */
     public static class AlloyBlock extends Block {
+        private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 15, 15);
+
         public AlloyBlock(Properties p) {
             super(p);
         }
 
         @Override
+        protected VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos p, CollisionContext c) { return SHAPE; }
+
+        @Override
         public void animateTick(BlockState s, Level level, BlockPos pos, RandomSource r) {
             if (r.nextInt(45) == 0)
                 level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, HUM, SoundSource.BLOCKS, 0.55f, 0.92f + r.nextFloat() * 0.16f, false);
+            if (r.nextInt(6) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD, pos.getX() + .2 + r.nextDouble() * .6, pos.getY() + .5 + r.nextDouble() * .5, pos.getZ() + .2 + r.nextDouble() * .6, 0, .012, 0);
         }
     }
 
     /** The way in: no collision, walk into it. */
-    public static class CrackBlock extends Block {
+    public static class CrackBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
+        @Override
+        public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos p, BlockState s) { return new Drawn(p, s); }
+
         public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction.Axis> AXIS = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS;
-        /** 0..8: which ninth of the ring's one big crack picture this block shows (row-major, 0 top-left); 9: a whole crack in one block. */
+        /** 9: a whole tear, three blocks tall, from its foot; 0: the foot of the great one in the soldiers' machine; 1: a part of that one that shows nothing itself. */
         public static final net.minecraft.world.level.block.state.properties.IntegerProperty TILE = net.minecraft.world.level.block.state.properties.IntegerProperty.create("tile", 0, 9);
 
         public CrackBlock(Properties p) {

@@ -773,7 +773,7 @@ ALL_NAMES = [n for n, *_ in PIECES] + [n for n, *_ in ART_PIECES] + [n for n, *_
 for n in ALL_NAMES:
     w(D + f"backrooms/loot_table/blocks/{n}.json", {"type": "minecraft:block", "pools": [
         {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"backrooms:{n}"}],
-         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+         "condition": {"type": "minecraft:survives_explosion"}}]})
 
 
 def shaped(name, pattern, key, count=1):

@@ -18,7 +18,6 @@ public class DreamSapling extends DreamPlant {
         for (int y = 1; y <= 10; y++) if (!level.getBlockState(pos.above(y)).isAir() && y > 1) return;
         level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
         DreamCanvas c = new DreamCanvas(level);
-        c.unbounded();
         DreamTree.draw(c, pos.getX(), pos.getY() - 1, pos.getZ(), random.nextLong());
     }
 }

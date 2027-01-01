@@ -76,6 +76,7 @@ public final class FunParty {
             FunThings.light(L, b, true);
         }
         now = o;
+        for (ServerPlayer q : L.players()) if (q.blockPosition().closerThan(best, 64)) net.lal.backrooms.achieve.Through.joined("party", q);
         List<PartygoerEntity> all = L.getEntitiesOfClass(PartygoerEntity.class, new AABB(best).inflate(64), g -> g.kind() != PartygoerEntity.BAKER);
         for (PartygoerEntity g : all) g.sing(best, SONG);
         FunPlan bp = Fun.plan(L, best);
@@ -101,6 +102,7 @@ public final class FunParty {
         }
         if (o.t == SONG + 40) for (PartygoerEntity g : L.getEntitiesOfClass(PartygoerEntity.class, new AABB(o.at).inflate(64), g -> g.kind() != PartygoerEntity.BAKER)) g.discard();
         if (o.t < SONG + DARK) return;
+        net.lal.backrooms.achieve.Through.over("party", L);
         for (BlockPos b : o.were) if (L.isLoaded(b)) FunThings.light(L, b, true);
         for (int r = 0; r < 4; r++) for (int a = -r; a <= r; a++) for (int c = -r; c <= r; c++) {
             BlockPos b = o.at.offset(a, 0, c);

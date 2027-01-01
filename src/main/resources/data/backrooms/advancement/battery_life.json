@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "backrooms:battery"
+  },
+  "title": {
+   "translate": "advancements.backrooms.battery_life.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.battery_life.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "flashlight_flat"
+   }
+  }
+ }
+}

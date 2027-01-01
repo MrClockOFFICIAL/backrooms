@@ -4,6 +4,8 @@
   "package": "net.lal.backrooms.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "GuiStateAccessor",
+    "AdvancementTabNameMixin",
     "ItemTintSourcesAccessor",
     "ArmPoseMixin",
     "PerceptionHideMixin",
@@ -15,25 +17,51 @@
     "AudioLibraryMixin",
     "SoundEngineMixin",
     "PoolFogMixin",
+    "TownSkyMixin",
     "DripMixin",
     "PoolLightMixin",
+    "BeamShaderMixin",
+    "BeamFogMixin",
+    "HolderLightMixin",
     "TapeLookMixin",
     "CreativeTabsMixin",
     "SlowTurnMixin",
     "LedFeetMixin",
     "LevelExtractorMixin",
     "HudUnderMixin",
-    "HeldPictureMixin"
+    "HeldPictureMixin",
+    "ScareScreenMixin",
+    "ScareSelfMixin",
+    "ScareRespawnMixin",
+    "ScareHandMixin",
+    "ScareInputMixin",
+    "ScareKeysMixin",
+    "ScareMouseMixin",
+    "ScareToastMixin",
+    "PaperToastMixin",
+    "ItemConditionsAccessor",
+    "ScareTurnMixin",
+    "ScaleInvoker"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "mixins": [
+    "TownBreakMixin",
+    "MaySpawnMixin",
+    "AppearMixin",
+    "WhyHereMixin",
+    "PlacedMixin",
+    "AdvancementSaidMixin",
+    "AdvancementQuietMixin",
+    "MobMixin",
+    "DyingMixin",
     "StairHungerMixin",
     "HomeCrawlMixin",
     "CraftingLockMixin",
     "ViewDistanceMixin",
     "StudioNoiseMixin",
-    "TextDisplayAccessor"
+    "TextDisplayAccessor",
+    "ScorchMixin"
   ]
 }

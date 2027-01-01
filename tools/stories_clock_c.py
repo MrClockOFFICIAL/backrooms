@@ -1,255 +1,191 @@
-# The Clockwork Suburbs, second set (c): food and resources arriving on space ships (cargo drops at the edge of town), and everyday life, reports, travellers.
-# 9 Dec, for update 1.1.1. [ANSWERS 9 Dec: food and resources arrive by "Cargo drops at the edge of town".]
+# The clock town's papers, written 9 Dec for update 1.1.1. On 30 Dec the ones that no longer fitted the rebuilt round town (the Union and its city, the supply ships,
+# Oosna the protector, the brass ring, wind-up people, a square suburb with no night) were rewritten in place [ANSWER 30 Dec]. Keep their number and order: a paper's place
+# in the lists is its number in people's saves. The new town's papers are in stories_town.py.
 CLOCK_C = [
-# ------------------------------------------------------------------ the ships and the drops
-(None, "clock", "Notice: Drop Day", """
-DROP DAY. Hour 18.
+(None, "clock", "Notice: Gate Hours", """
+THE GATES (XII, III, VI, IX)
+Open at six. Shut at nine.
 
-Crews to the east road with carts. A drop is expected at the edge of the grass.
+If you find yourself outside after nine, walk to the nearest gate and wait by it. You'll be let in at six. You won't be asked.
 
-All others: indoors. Do not look up. Do not follow the crates.
----
-After the drop: bread, flour, salt, thread, lamp oil, glass, and one case of the good tea.
-
-Please collect your share at the market. One share per placed one.
+Do not call up to the gateman. He's facing in.
 """),
-(None, "clock", "Memoir of a Haul Crew", """
-We go out to the grass when the light comes down.
+(None, "clock", "Memoir of a Farmer", """
+I've the first farm past the VI. Two fields, a barn, a horse that knows what day it is.
 
-It is not a light you can look at. It is white, like the sky, but it makes a sound, a long low chord, and then the crates fall out of the white onto the ground.
----
-They do not break. They are made not to. We load them on the carts and we pull them in.
+We bring it all in by cart. People in town think it comes from the market. I've had it said to my face, over a crate of my own carrots, "You ought to try the market."
 
-I have hauled four hundred drops. I have never once seen what sends them.
+It's good land. It goes on for ever. I've only ever needed the two fields.
 """),
-(None, "clock", "Manifest, Drop 41", """
-MANIFEST. East drop, hour 18:04.
+(None, "clock", "Cart List, Thursday", """
+12 sacks flour
+40 doz. eggs
+9 churns
+1 crate pears, hard
+1 pig (visiting)
+1 grandmother, to be set down at the Hospital, back by five
+1 letter for "the little one at the bakery"
 
-Flour, 40 sacks.
-Salt, 6 sacks.
-Eggs, 300 (cased).
-Lamp oil, 12 drums.
-Glass, 2 crates, mind the edges.
-Springs, 1 crate, assorted.
----
-Short: one case of tea (the usual).
-Over: one crate, unlabeled. Contents: a small brass bell, no clapper.
-
-Disposition: the bell was hung in the east watch house. It rings when no one touches it.
+(Gateman's hand:) all in order. Pig says good morning
 """),
-(None, "clock", "The Light in the White Sky", """
-Some nights, in the white, there is a place that is whiter.
+(None, "clock", "The Light From the Rim", """
+If you sleep in a hayloft two miles out you'll see it: a glow on the clouds with a slow bright bit going round in it, like somebody stirring.
 
-It moves very slowly across the sky, like a coin being turned. It makes no sound. It is far above the clouds, if there are clouds.
----
-We call it the Ship. Nobody has seen it land. It gives us what we need, and it takes what we send back, and in between we do not look up.
+My grandfather used to tell the time by the clouds. He'd lick a finger and hold it up, but that was for show.
 
-My neighbor says it is looking down. I say it has no eyes.
+There was a night he took us all down to the cellar, and he hung his coat over the window. He said there was a storm. It was the stillest night I can remember.
 """),
 (None, "clock", "What Is in Crate 7", """
-Crate 7 was bread. Plain, round, and cold.
+Crate 7 has been in the warehouse since before the warehouse. It's on every list. It's on this list.
 
-It had no taste. I want that understood: it did not taste of nothing. It tasted of the idea of bread.
----
-I ate all of it. I felt full for a long time afterward, and sad, and I did not know why.
+It's been signed for eleven times. Nobody's signed it out.
 
-The Union says the food is good for us. I think it is. I just wish it came from someone's hands.
+Rufus says he put his ear on it and it was ticking. I said Rufus, you're ticking. He went very quiet, and he's moved to nights.
 """),
 (None, "clock", "Grocer's Memo", """
-To the market staff.
+Staff please note:
 
-The shelves are full today. Flour, eggs, salt, oil. Please remember that none of it was made here. We do not bake. We do not grow. We only sell what falls.
----
-Do not put the cans in the window. Do not put the labels where children can read them. The labels say things we do not understand.
+The visitors like the red apples. Let them take one. They don't have the right money and we wouldn't know what to do with it.
 
-(One label reads: "Packed under a red sun.")
+If one's crying in the tins, leave it alone for five minutes, then ask if it's found everything.
+
+Whoever has been putting the clocks in with the cheese: it isn't funny, and it's upset the cheese.
 """),
-(None, "clock", "The Ships Do Not Land", """
-Note for the record.
+(None, "clock", "Nobody Comes by Air", """
+A visitor asked if anything ever flies over. Birds, I said. He said no, bigger. I said geese.
 
-The Ships do not land. Nothing lands. At the edge of the grass the white comes down and the crates fall out of it, and then the white goes up.
----
-We have asked the haul crews to wait nearby. They say there is a presence. They say it looks at them, and then at the crates, and then up.
+He told me that where he's from there are houses that go up in the sky with people in, having their dinner.
 
-It does not seem unkind. It seems like a shopkeeper who has delivered an order.
+I've been back to my window all week. I don't think I'd like it. But I've moved my chair.
 """),
-(None, "clock", "The Haul Road", """
-The haul road runs east from the last house to the grass, a mile of packed dirt.
+(None, "clock", "The Low Road", """
+Behind the canal there's a stair that goes down to a grating. The lads dare each other. You go down, you touch it, you come up.
 
-It is the only road that is not on the map. The Union has painted a line down its middle and nobody drives on it unless a cart is going out.
----
-At the far end, where it stops, there is a post with a number on it. Nobody knows who put it there.
+It's warm. That's all there is to it. It's warm and it breathes, out for a bit, and then in.
 
-The number goes up by one on each drop day. It is at 412 now.
+One of ours put his hand through and pulled it back so quick he sat down. He said something had gone by. He said it hadn't been going for him. It had just been going.
 """),
-(None, "clock", "A Cook's Note: Where the Flour Comes From", """
-I have asked everyone. Nobody knows where flour comes from.
+(None, "clock", "A Cook's Note: Pie", """
+To whoever's on after me.
 
-The market says the Ship. The Ship says nothing. The Union says it is a very good flour.
----
-I make the bread. It rises. I do not know what it is rising out of.
+Cut it in twelve. You'll have one over. I don't know how. I've cut it in twelve in front of witnesses.
 
-I think about this at night. I think there must be a field, and a wind, and a great many of us, somewhere, cutting wheat in a green that has never been white.
+Don't eat it. Don't give it to anybody. Put it out on the back step at closing, with a fork. In the morning the plate's clean, and it's been washed.
 """),
 (None, "clock", "Hospital Supply Slip", """
-Received by the hospital, hour 19:
-Bandage, 400 rolls.
-Springs, 120.
-Tonic, 30 flasks.
-Oil, 2 drums.
----
-Missing: the usual box of hearts.
-
-Note: the box of hearts has not come for six drops. If anyone knows what a "heart" is, please tell the quartermaster.
+WANTED:
+Oil, light, 2 cans
+Bandage (for visitors), 1 roll
+Hat pins
+A new clock for Ward 4. This one frightens Mr. Ambler
+A screen for Ward 4, so Mr. Ambler can't see where the clock was
 """),
-(None, "clock", "Quartermaster Report: Resources", """
-QUARTERMASTER. Month's drops, summarized.
+(None, "clock", "Quartermaster: Boots", """
+BOOTS, black: 120 pair.
+BOOTS, soft, felt soles: 4 pair.
 
-Food: sufficient. Oil: sufficient. Glass: sufficient. Steel: scarce.
----
-The Ships have sent less steel since the third drop. They are sending more brass instead.
-
-I do not know why. I have been told not to ask. But I note that brass is what you make rings from.
+Query from above: why have we four pair of felt boots?
+Reply: for the ladder party, sir.
+Query: what ladder party?
+Reply: quite right, sir.
 """),
 (None, "clock", "Parts Go Up", """
-When the Ship takes the parts, it takes them from the east post.
+Every Friday a man comes with a barrow for whatever we've made. Wheels, pins, a chain, once a thing like a fish-hook as long as a bed.
 
-We leave the box on the ground at the edge of the grass, with the springs and the gears and the little faces, and we walk back without looking.
----
-In the morning the box is gone. Nobody hears it go.
+He goes in at the foot of the tower and he comes out with an empty barrow.
 
-I have wondered what is done with them. I have wondered if the new ones are made from the old.
+I've done the sum. I've been here a good while and I've done it carefully. It would have to be full to the top, ten times over. I asked him where it all goes. He said, "Up." He was looking down.
 """),
-(None, "clock", "Letter: The Noise of the Ship", """
-Dear Tilly,
+(None, "clock", "Letter: The Hand Goes Over", """
+Dear Ivy,
 
-On drop night the whole town hums. The cups on the shelves, the glass in the windows, the springs in our chests. It is a single note, very low.
----
-I put my hand on the wall and I could feel it come up through the floor.
+Our new flat is on the Four, on the corner, so we get it both ways. The big hand comes along the avenue once an hour, all lit up, and there's a sort of grinding in the road, and the buses go with it like ducks.
 
-I think it is not a sound. I think it is a kind of knocking. I think the Ship is asking to be let in, and we keep not answering.
+Baby won't sleep until it's gone by. Then she's off. I lie there and count how long till the next one, and then of course I know exactly how long.
+
+Come and stay. Come on a Tuesday. We don't have them but I live in hope.
 """),
 (None, "clock", "A Child's Question", """
-Class 1. A pupil asks: "Who drives the ships?"
+Why does the clock have a face if it hasn't got a mouth?
 
-Teacher: Nobody drives them.
-Pupil: Then who sends them?
-Teacher: The Union.
-Pupil: Who is the Union?
-Teacher: It is how things go on.
----
-Pupil: What if it stops?
-Teacher: Then we eat the last of the flour, and we wait.
-Pupil: For what?
-Teacher: (no answer recorded)
+(Answer, in red:) So that nobody can ask it.
+
+(Under that, in pencil:) it has it opens at night
 """),
-(None, "clock", "Union Notice: Drop Schedule", """
-CLOCK CO UNION. DROP SCHEDULE.
+(None, "clock", "Notice: The Canal", """
+THE CANAL runs under the wall at the Six and comes in again at the Six. This has been looked into.
 
-East: every sixth hour.
-North: every twelfth hour.
-West: when needed.
-South: never.
----
-Crews are asked to be punctual. The Ship does not wait.
-
-Do not approach the white. Do not touch the post. Do not speak to anything that speaks to you from above.
+Bathing: no.
+Boats: no.
+Dropping things in to see if they come round again: they do. Please stop. It took all morning to get the piano out.
 """),
-(None, "clock", "Soldier's Log: Watching the Drop", """
-LOG. North post, hour 12.
+(None, "clock", "Soldier's Log: A Quiet One", """
+00:00 Tower strikes. Counted.
+00:00 Counted again, since I'd lost my place.
+00:01 All quiet.
 
-The white came down at 12:00 and the crates fell. Rifles trained on the white. It did nothing. It never does.
----
-12:02: a crate landed on its side. Something moved inside it. Rifles raised.
-
-12:03: a small bell rang. Nothing came out. The crate was taken to the quartermaster, still ringing.
+(In the margin, small:) Why have I written midnight twice. Why's my tea cold. I'd only just poured it.
 """),
-(None, "clock", "Traveller: I Followed a Haul Crew", """
-I walked out with a haul crew to the edge of the grass. I stayed back.
+(None, "clock", "Traveller: I Followed the Barrow", """
+I followed the brass barrow, because I wanted to see where it went.
 
-The white came down. It was not a light, it was a hole, as if the sky had a drawer that had been pulled open.
----
-Crates tumbled out. The crew loaded them. One of them looked at me and put a finger to its mouth, very slowly.
+He left it at the foot of the stairs and took off his cap. There's a hatch there. He tipped the lot in. It went down for a long while. I listened. It never hit anything. After a bit the sound just joined in with the rest.
 
-When the hole closed I was standing alone in the grass, and I could hear my own heart.
+He put his cap back on and he saw me. "Feeding time," he said, and winked, and all the way home I tried to decide if it was a joke.
 """),
-(None, "clock", "DSR Field Note: The Ships Are Not Ours", """
-DSR Field Note: the "Ships".
+(None, "clock", "DSR Field Note: Supply", """
+FIELD NOTE. Earlier reports of flying supply ships are withdrawn. The officer had been looking at the sun behind a church tower, except that it isn't a church.
 
-We have no ships that can do this. We have no records of any. The cargo is addressed in a script we cannot read, to a city we have not found.
----
-The goods are good. The food is real. The tea is exceptional.
+Food comes in by cart. Brass is made in the Four. People come on the bus.
 
-We do not know who is feeding them. We do not know what they are being fattened for.
+We've traced the food and the brass. We haven't traced the bus.
 """),
 (None, "clock", "Note: What We Do with the Empty Crates", """
-We build with them.
+Beds. Hutches. A very good boat, which we weren't allowed to keep.
 
-A crate makes a bench. Two make a table. Twelve make a wall. The wood is pale and smooth and smells of something we do not have a word for.
----
-The children play in the empty ones. They say it is like being inside the Ship.
-
-I do not think they should say that. I do not think the Ship likes to be imagined.
+Hester's lad put four of them end to end in the Eleven and lived in it for a week. He said it was more finished than the houses.
 """),
-(None, "clock", "Memoir of a Builder: The Lumber Drops", """
-The lumber came in the fourth year. Long straight beams, cut by no saw I know.
+(None, "clock", "Memoir of a Builder: The Timber", """
+It's already cut when it gets here. It's already got the pencil marks on it, where to saw, in my writing.
 
-I raised thirty houses from it. When I was done the lumber was gone, and the houses were done, and a family stood at every door.
----
-I asked the foreman if he had noticed that. He said, "It is how things go on."
-
-I have started to dislike that phrase. It is a very large door with very little behind it.
+I don't remember measuring it. I used to think about that. Now I check the marks, and they're right, and I saw.
 """),
-(None, "clock", "Ration Slip", """
-RATION SLIP. Name: ______ Hour: ______
+(None, "clock", "Slip, Pinned to a Bun", """
+FOR THE NIGHT WATCHMAN.
 
-Bread, 1 loaf.
-Salt, a pinch.
-Oil, a cup.
-Tea, none (the case is short).
----
-This slip is not to be traded. This slip is not to be lost.
-
-(In pencil, on the back:) the tea is never short for the officers.
+One bun. One flask.
+If it goes on longer than it should, there's a second bun under the first.
+Don't look for who left it. Somebody left them for me.
 """),
-(None, "clock", "Rumor: The Ship That Did Not Leave", """
-They say one Ship did not leave.
+(None, "clock", "Rumour: The House That's Finished", """
+There's one in the Eleven that's got a back. Everyone who works out there knows somebody who's seen it.
 
-It came down, they say, at the east edge, in the second year. It did not drop its crates. It stayed, a pale shape in the grass, and the haul crew would not go near.
----
-After a time it was gone. But where it had been, the grass was flat in a ring five blocks wide, and nothing has grown there since.
+You go in and there's a hall and a stair and a table laid. It's all done properly, skirting, everything. The lamps work.
 
-Do not go to the ring. Please. It is only grass. But do not.
+Nobody's ever found it twice, and it isn't because it moves. Nothing moves here. It's because nobody's ever wanted to go in and find out who'd finished it.
 """),
 # ------------------------------------------------------------------ police
-(None, "clock", "Police Report: Kneeling in the Road", """
-Hour 14, Maple and Third. Fourteen residents found kneeling in the road, facing east. No cause.
+(None, "clock", "Police Report: Standing in the Road", """
+REPORT. 06:01. A visitor came to the desk and said that at midnight all the constables on the Three were standing in the road with their backs to her, and that she'd asked every one of them for help.
 
-They were not in distress. They were quiet. They said they had heard a bell.
----
-Action: traffic diverted. A cup of water brought to each.
+Entered in the book. Tea given.
 
-Note: we did not move them. It did not feel right to move them.
+I was one of the constables on the Three. I'd like it noted that I'd have helped. I'd like that put down somewhere.
 """),
-(None, "clock", "Case File: The Blue Door", """
-CASE 114. The door at 22 Elm.
+(None, "clock", "Case File: The Door on the Eight", """
+CASE 114. Mr. Copperfield of the Eight says his front door was tried in the night. He heard the handle go down and come up.
 
-Reported blue at hour 10. Reported red at hour 11. Reported gone at hour 12, though the house stands.
----
-Interviewed the resident. It said the door "has been very busy."
+No footprints. A long scuff on the path, then nothing for four yards, then another long scuff.
 
-Case closed. Nothing was stolen. Nothing was lost. Only a little time.
+He's been told it was the wind. He's asked us to come and say that again at midnight.
 """),
 (None, "clock", "Night Patrol Notes", """
-PATROL. Hours 19 to 6.
+PATROL. Nine till six. Two of us on foot, one in the car.
 
-Streetlights on. Streets empty. One officer on foot, one in the car.
-
-The sound of the lamps is very loud at night. We have agreed not to talk.
----
-Hour 3: a figure at the end of Third. Very tall. We stopped. We removed our caps.
-
-It did not move. After a time, we put our caps back on and walked on. Neither of us spoke of it.
+21:00 Doors locked. All together. Nice sound.
+23:15 A visitor, under a lamp. Asked its business. It said it was counting. We said carry on.
+03:00 Cat. Asked its business.
+05:58 Quiet. The lamps hum before they go out. If there's two of you, you can do it in thirds.
 """),
 (None, "clock", "Taser Log", """
 TASER LOG. One entry this week.
@@ -258,16 +194,14 @@ Hour 8: subject struck a lamp. Subject warned. Subject struck again. Subject tas
 ---
 Subject was a Late One, a tall wanderer. It looked at me with something that was not anger. It said, "I only wanted to see if it was real."
 
-It was released at hour 14. I was told it left by the same crack it came in.
+It was released at two. I was told it left by the same crack it came in.
 """),
 (None, "clock", "Missing Lamp Report", """
-REPORT. Missing: one streetlamp, corner of Fourth and Oak.
+REPORT. A streetlamp in the Eleven. The pole's there. The glass is there. We were told there'd be a light in it.
 
-The pole is there. The glass is there. The light is not.
----
-Resident says the lamp was on at dusk and then, at hour 21, simply was not.
+The builders say it was lit at the opening, with a band and a ribbon, and it stayed on for the whole tune.
 
-Officer note: the glass was warm. Cause unknown. We have posted a guard. It is very dark on the corner now, and the guard keeps looking at the pole.
+Officer's note: stood under it an hour. You do get the feeling it's trying.
 """),
 (None, "clock", "Officer Notes: The End of the Street", """
 The cul-de-sac at the end of Willow is the quietest street in the town.
@@ -280,82 +214,72 @@ I have never reached a conclusion. It does not feel like a place for conclusions
 """),
 # ------------------------------------------------------------------ military
 (None, "clock", "Armoury Inventory", """
-ARMOURY, Base East.
+ARMOURY, the Ten.
+Rifles: 80
+Rounds: 12,000
+Bells: 4
+Helmets: 120
+Long box, red cloth, lid barred: 1 (EMPTY)
 
-Rifles: 80. Rounds: 12,000. Bells: 4.
-Helmets: 120. Boots: 120.
----
-Item: one large cage-door, iron, taken from a hall. Purpose unknown. Held on the Union's orders.
-
-(Below, in a different hand:) it is warm to the touch. We keep it covered.
+(Below, in another hand:) empty since when?
+(Below, in a third:) don't write that down. fetch a ladder
 """),
-(None, "clock", "Checkpoint Order", """
-CHECKPOINT ORDER 6.
+(None, "clock", "Order: Sentries", """
+TO ALL SENTRIES.
 
-All persons approaching the base are to be warned by the bell. All persons crossing the line after the second bell are to be fired on.
----
-Exemption: any resident kneeling.
-Exemption: any figure taller than a house.
+1. On the stroke of twelve you will be facing the tower.
+2. I am aware you'll be facing it anyway.
+3. I'd like it to have been an order.
 
-If a tall figure approaches, do not fire. Stand at attention. Wait.
+Capt. Morrow
 """),
 (None, "clock", "Motor Pool Log", """
-MOTOR POOL. Six cars, two vans, one wagon.
-
-All six cars are serviced weekly. None has been driven further than the edge of town.
----
-We were told the cars are for the day of the drop. We were told they are for evacuation. We were told they are for show.
-
-We keep them clean. A clean car is a good thing to look at while the bells ring.
+Truck 1: runs.
+Truck 2: runs. Horn sticks at noon.
+Truck 3: won't start. It was running when it was parked. It was running when the driver got out. There's a pair of gloves on the seat and he hasn't been back for them.
+Truck 4: used for the ladder. Tyres muffled. Wash the red off before Thursday.
 """),
 (None, "clock", "A Soldier's Letter Home", """
-Dear Mother (I have been told I have no mother; I write anyway),
+Dear all,
 
-The base is quiet. We drill at dawn. We stand at the gate. We watch the road.
----
-Sometimes I think the road is watching us.
+It's a good posting. The food's hot. We guard a hut with nothing in it, and there's a lift in the floor of the nothing.
 
-I am well. I am on time. I am doing what I was placed to do. I would like it if someone, somewhere, knew that.
+There's something down there that isn't ours. It's got levers. It hasn't been run since before the Captain. He told us what'd happen if anyone tried, and all it was is, "You'd be gone, and I'd have to write to your mother."
+
+So I'm writing first. I haven't tried it.
+
+Fergus
 """),
 # ------------------------------------------------------------------ residents
-(None, "clock", "Recipe: Drop Bread", """
-DROP BREAD.
+(None, "clock", "Recipe: Six O'Clock Loaf", """
+Flour, a stone. Water, warm. Salt. A little of yesterday's.
 
-One sack of the drop flour. One cup of the drop oil. A pinch of salt.
-Add water until it is not dry.
----
-Knead for the length of one chime.
+Set it at midnight and go to bed.
 
-It will taste of nothing. Add a little of what you have. A smile. A hum. A thought of the sea.
-
-It will taste better.
+If you set it on a night when it's risen twice as high as it should by one, don't sell it. There's nothing wrong with it. It's only had longer than anybody else.
 """),
 (None, "clock", "A Child's Diary", """
-I am four hundred hours old today.
+I am 12 days old. I got new shoes.
 
-I went to school. I drew a picture of the tall man. The teacher put it on the wall.
----
-Mother says I should not talk about him. I said, "Why?" She said, "Because he might hear."
+I saw a visitor and she had FIVE FINGERS on each hand like a pair of gloves.
 
-I said, "Good." She did not say anything.
+Mum said never stay up. I said why. She said because I said. I said what happens. She said NOTHING HAPPENS, that is what is so awful about it.
+
+Then she gave me a jam one.
 """),
 (None, "clock", "Garden Note", """
-We do not grow anything. The soil is just soil. Nothing takes.
+The sunflowers don't follow the sun. They follow the big hand. You can hear them creak round, about ten past.
 
-But I have a row of stones, and every morning I water them. The neighbors think I am foolish.
----
-Yesterday one of them was green on the underside. I do not know what that means.
+I put one in a pot in the shed to see what it would do in the dark. In the morning it was bent right over with its face against the wall.
 
-I did not tell anyone. I am watching it very closely.
+I've moved it back out. I said sorry to it.
 """),
-(None, "clock", "Placement Anniversary", """
-Today is the anniversary of my placement. Three hundred hours.
+(None, "clock", "Bus Day", """
+We don't have birthdays, those of us that came by bus. We have bus day. You go down to the depot, and they let you sit in the seat.
 
-I put on my hat. I stood in the yard. I counted the lamps. There were two hundred and four, same as ever.
----
-Nobody came. I had not expected anyone.
+I went on my own this year. The driver switched the engine on for me, just so it'd shake.
 
-I said a small thing aloud to the sky, in case. I said: "I am here. I am still here." The lamps flickered, once, all together. I will take that.
+I shut my eyes. For a second I nearly had it. There was a kitchen. There was somebody in it with their back to me, and they were just about to turn round.
 """),
 (None, "clock", "Note: The Cars", """
 Please, whoever is driving the blue car: slow down.
@@ -364,16 +288,14 @@ It does not hurt anyone. But it is the only thing in this town that goes fast, a
 ---
 Also: please, the car should stop for the child on Third. The child does not look both ways. It looks at the car.
 """),
-(None, "clock", "Shop Sign Notes", """
-Signs, to be put up this week:
-
-OPEN. (We are open.)
-CLOSED. (We are closed.)
-BACK AT HOUR TEN. (We are not back.)
----
-PLEASE DO NOT ASK. (This one is for the baker.)
-
-LATE ONES WELCOME. (Please remove this one. The Union will see.)
+(None, "clock", "Signs, to Be Put Up This Week", """
+OPEN.
+SHUT.
+BACK AT TEN. (Do not put this up unless you'll be back at ten.)
+PLEASE DON'T ASK FOR A BAKER'S DOZEN.
+MIND THE STEP.
+MIND THE OTHER STEP.
+VISITORS WELCOME. (The one we had fell down. Someone's put it back with better nails.)
 """),
 (None, "clock", "Complaint: The Lamp on the Corner", """
 To the Neighborhood Committee.
@@ -404,15 +326,13 @@ It came every day at hour ten and watched the pond.
 It did not say anything. It did not need to. We sat beside it and we all watched the pond together, and it was the best part of the day.
 """),
 (None, "clock", "The Chime Sheet", """
-THE CHIME. Town Hall.
+THE CHIME. Posted by the Town Hall.
 
-Every hour, on the hour, a single bell.
+One at one, and so on up.
+At twelve, twelve.
+The bell weighs four tons. It was cast in one pour, and it was cracked before it was hung. The crack only sounds on some nights.
 
-On the long hour, twelve. On the short hour, one.
----
-On the hour of drops, a double.
-
-If you hear a thirteenth, do not count it. Do not name it. Do not tell anyone. It is only the building settling.
+The ringer is deaf. That was in the advertisement.
 """),
 (None, "clock", "Hat Repair Notice", """
 HATS MENDED. Hour 8 to 16.
@@ -424,23 +344,19 @@ Bring your hat and your reason. We do not ask what happened to it. We only sew.
 Note: a hat is not a thing you can lose. It is a thing that comes off. Please come in and let us put it back.
 """),
 (None, "clock", "Weather Note", """
-There is no weather. There is a white sky and a still air.
+RAIN, 14:00 to 14:25. Everybody was indoors by 13:59.
 
-But once, in the fortieth hour of a long day, a single cloud crossed the town. It was grey and it was small and it did not rain.
----
-We all stood in the street and watched it go. We had never seen a thing so far from us move so slowly.
+FOG on the canal till nine. The big hand came through it all lit up and you could see the whole beam, from the tower to the wall, solid as a plank.
 
-It was the most beautiful thing I have ever seen. I wish I could tell someone who would understand.
+SNOW: once. It came down in the ordinary way, but everyone will tell you it landed on the beat.
 """),
 # ------------------------------------------------------------------ travellers
 (None, "clock", "Traveller: Day Seven", """
-Day seven. I have stopped counting hours.
+I've got a favourite café. I've got a usual. A man I don't know asked after my knee.
 
-I have learned to eat the drop bread. I have learned to kneel at the bell. I have learned that they are not afraid of me, and that is the most frightening thing.
----
-They watch me the way you watch a visitor who has overstayed, with great patience and no words.
+I came to find out what was wrong with this place, and I've been here a week and I've only found out what was wrong with me.
 
-I think they are waiting for me to leave. I think they have been waiting for all of us to leave since the very first crossing.
+I'm on the list for a room.
 """),
 (None, "clock", "Traveller: The Cashier and the Sea", """
 A cashier asked me, quietly, what the sea was.
@@ -459,13 +375,11 @@ I gave it to a child. It held it for a very long time. Then it said, "It is so s
 I said it was a clock. It said, "It is a person." And it put it gently down and would not touch it again.
 """),
 (None, "clock", "Traveller: I Left", """
-I left by the crack at the end of the park.
+I went back up the avenue to the Twelve with my bag. They said goodbye. All of them, one at a time, by name, all the way up.
 
-It was very strange to go. They all stopped what they were doing and stood, hands at their sides, and watched me go. A policeman took off his cap.
----
-On the other side the air was loud. A great deal of noise, and a very great many people, all moving.
+At the gate Marnie from the bakery gave me a loaf and told me the time. I said thank you. She said, "No, take it. You'll want it."
 
-I stood a long time, and I did not know whether I had come home or been taken away.
+It's on my kitchen table, back home. It's still warm. All my clocks agree with it.
 """),
 (None, "clock", "Traveller: Second Crossing", """
 I came back.
@@ -474,74 +388,57 @@ The town was the same. The lamps were the same. But a baker I had met on my firs
 
 I said, "I have been away three days." It said, "We have been here forty thousand hours." And it handed me a loaf, warm, and said, "Welcome, Late One."
 """),
-(None, "clock", "DSR Recommendation: Close the Seam", """
-DSR RECOMMENDATION.
+(None, "clock", "DSR Recommendation: Leave Them Be", """
+RECOMMENDATION. That nobody be sent.
 
-The crossing into the Clock Dimension is unsafe. The inhabitants are not hostile, but they are not fully independent. A power greater than them places them, feeds them, and takes their parts.
----
-We recommend the seam be closed and the dimension left alone.
+They aren't hostile, or a resource, or a mystery we've any right to. They're nine hundred people who get up at the same time.
 
-Counter-recommendation, filed by a field officer: we are the Late. We are guests. Let us be good ones, and learn what we can before we are asked to leave.
+Something in the arrangement is wrong, and most of them don't know it, and the ones who do have asked us not to go on about it.
+
+Counter-recommendation (field staff, unsigned): then at least tell people to shut the door.
 """),
-# ------------------------------------------------------------------ Union notices
-(None, "clock", "Union Notice: Library Hours", """
-CLOCK CO UNION. THE LIBRARY.
+(None, "clock", "Notice: Library Hours", """
+THE LIBRARY is open from eight until six.
 
-Open: hour 8 to hour 20.
-Closed: otherwise.
-
-Books may be borrowed for up to forty hours. Late fees: none.
----
-The library does not hold any book about the Union. Please do not ask for one. The librarian will not find it.
+Books may be kept for twelve days. There's one book out at present that's been out for longer. If you've got it, you needn't bring it back. We'd only like to know how it ends.
 """),
-(None, "clock", "Union Notice: Hat Colors", """
-HAT COLORS.
+(None, "clock", "Notice: Hats", """
+HATS, so that everybody knows:
+Police, blue. Fire, red. Post, grey. Builders, yellow. Cooks, white and tall. Army, green, and don't touch it.
 
-Police: blue. Military: green. Medical: white. Postal: grey. Fire: red.
-Builders: yellow. Cooks: white and tall.
----
-Please do not trade hats.
-Please do not wear another's hat to see how it feels.
-It will feel like a different life. This is not permitted.
+Please don't swap. Two people swapped in the spring, for a joke, and went to each other's homes for their tea. It was three days before either of the wives said anything, and then it was only that he'd improved.
 """),
-(None, "clock", "Union Notice: Quiet Hours", """
-QUIET HOURS. 19 to 6.
+(None, "clock", "Notice: Quiet After Ten", """
+Residents are asked to keep quiet after ten.
 
-All activity indoors. All lamps on. All doors shut.
+This includes pianos, mangles, and Mr. Swingle.
 
-If you hear a knock, do not answer unless you know the knock.
----
-If you hear a bell, kneel.
-If you hear a step, kneel.
-If you hear nothing at all, be very quiet, and kneel.
+If you hear anybody walking on the roof with a very long gap between the steps, please do not bang on the ceiling with a broom.
 """),
-(None, "clock", "Union Notice: Reporting Anomalies", """
-REPORTING ANOMALIES.
+(None, "clock", "Notice: Things to Report", """
+PLEASE REPORT:
+a bus that's early
+a lamp that's grey
+a clock that's wrong (a WHOLE HOUSE of clocks that are wrong: walk, don't run, to the station)
+yourself, if you see yourself
 
-If a door changes color, report it. If a road leads elsewhere, report it. If every lamp lights at once, report it.
----
-Reports are to be made to the nearest officer, who will write them down and file them.
-
-They are not to be investigated. They are not to be discussed. They are to be kept, quietly, in a drawer.
+PLEASE DO NOT REPORT:
+what the visitors tell you they saw at night
 """),
-(None, "clock", "Union Notice: Welcome to the Placed", """
-CLOCK CO UNION. WELCOME.
+(None, "clock", "Notice: To New Arrivals", """
+You will be asked to join something. It's best to choose early. There is:
 
-You have been placed in the Open. You have a house, a hat, an hour.
-
-Be on time. Be kind. Return what is owed.
----
-You will have questions. We ask you to keep them.
-
-Someday a tall one will walk the street, and you will kneel, and for the length of a breath you will know the answer to all of them. Until then, be well.
+the choir (Monday)
+the other choir (Monday, for people who've fallen out with the choir)
+bowls
+the Society for Walking Round
+the Society for Walking Round the Other Way (three members, meets after dark)
 """),
-(None, "clock", "Oosna, in Short", """
-For the new placed, who ask.
+(None, "clock", "About the Thing in the Beams", """
+A visitor told us that before you get here you've to go past somebody in a cage who's got no one to talk to.
 
-Oosna was the Protector. He is very tall. He has many hands and none of them were ever raised against us.
----
-He went away long ago. We do not say where. We do not say why.
+We've had a whip-round. There's a scarf, and some biscuits, and a clock with a good loud tick.
 
-We say his name at the end of the day, softly, the way you say goodnight to someone in the next room.
+If you're going back that way, would you take it to him? Nobody here's ever been. We don't like to think of him not knowing what time it is.
 """),
 ]

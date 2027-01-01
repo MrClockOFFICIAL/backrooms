@@ -37,6 +37,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * it, all the way in, and you noclip through, out of Level 0 and into the Parking Lot.
  */
 public final class Noclip {
+    public static final LevelLinks.Link IN = LevelLinks.way("noclip_in", "overworld", "level0", "A flickering wall in a mineshaft, or suffocating in sand or gravel", "rare", false);
+    public static final LevelLinks.Link THROUGH = LevelLinks.way("noclip_lot", "level0", "parking_lot", "Flickering wallpaper", "about 1 section in 6", false);
+
     private Noclip() {}
 
     /** The wallpaper it is (index into BackroomsMod.WALLPAPERS), and whether it's the bottom block (with the baseboard). */
@@ -107,6 +110,7 @@ public final class Noclip {
             });
             return;
         }
+        LevelLinks.by(p, THROUGH);
         if (net.lal.backrooms.level1.Level1.enter(p)) {
             noclipped++;
             p.sendSystemMessage(Component.literal("You press into the flickering wall, and through it, and out of Level 0 altogether.").withStyle(net.minecraft.ChatFormatting.GRAY));
@@ -124,6 +128,7 @@ public final class Noclip {
         if (L0 == null || BackroomsReset.busy) return false;
         BlockPos at = Rifts.inside(L0, Math.floorDiv(from.getX(), Rifts.SCALE), Math.floorDiv(from.getZ(), Rifts.SCALE), Level0Dimension.arrivalFloor(from.getY()), p.getRandom());
         if (at == null) return false;
+        LevelLinks.by(p, IN);
         BackroomsDims.send(p, L0, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot());
         p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0, false, false));
         noclipped++;
@@ -149,7 +154,7 @@ public final class Noclip {
         }
         if (!mineshaft) return;
         var pos = chunk.getPos();
-        if (Math.floorMod(net.lal.backrooms.collective.CollectiveBuilder.hash(level.getSeed(), pos.x(), pos.z(), 811), MINESHAFT_RARITY) != 0) return;
+        if (Math.floorMod(net.lal.backrooms.collective.plan.Gen.hash(level.getSeed(), pos.x(), pos.z(), 811), MINESHAFT_RARITY) != 0) return;
         // not here: this runs while the chunk is still being finished, and setBlock would ask for the very chunk being finished and wait for it for ever
         WAITING.add(new Waiting(pos.x(), pos.z(), level.getServer().getTickCount()));
     }
@@ -212,6 +217,15 @@ public final class Noclip {
         if (!intoLevel0(p, p.blockPosition())) return true;
         p.sendSystemMessage(Component.literal("The sand closes over you, and then it doesn't. You're lying on damp carpet, under buzzing lights.").withStyle(net.minecraft.ChatFormatting.GRAY));
         return false;
+    }
+
+    /** The same, at a place already picked: the wall's foot, and the way out of it. Null if it isn't plain wall any more. */
+    public static BlockPos cut(ServerLevel level, BlockPos q, Direction out, int flags) {
+        int base = BackroomsMod.BASEBOARDS.indexOf(level.getBlockState(q).getBlock()), paper = BackroomsMod.WALLPAPERS.indexOf(level.getBlockState(q.above()).getBlock());
+        if (base < 0 || paper < 0 || !level.getBlockState(q.relative(out)).isAir()) return null;
+        level.setBlock(q, FLICKER.defaultBlockState().setValue(THEME, base).setValue(LOWER, true), flags);
+        level.setBlock(q.above(), FLICKER.defaultBlockState().setValue(THEME, paper).setValue(LOWER, false), flags);
+        return q;
     }
 
     /** Puts a patch of flickering wallpaper (two high) on a wall of this section, somewhere with open floor in front of it. Returns where, or null. */

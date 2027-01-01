@@ -36,6 +36,7 @@ public class LongRestlessClientTest implements FabricClientGameTest {
         for (int i = -10_000; i < 10_000; i++) check(!Deco.crumbled(5, new Num(0, i)), "crumbled near the Starting Room: " + i);
         TheEndClientTest.quiet();
         StairConfig.get().stepMoves = 0;
+        StairConfig.get().gusts = 0;                                            // (a gust in the middle of the one jump below blows you back off it: that is LongPeril's to test)
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();

@@ -42,6 +42,7 @@ public final class OfficeConfig {
     public int breathing = 12;
     /** How many drinks are in a water cooler, and how much thirst one takes off (of 100). */
     public int coolerDrinks = 4;
+    /** How much thirst one drink from a cooler takes off (of 100). */
     public float coolerThirst = 10;
     /** One drawer, cabinet, tray or printer in so many has a paper in it. */
     public int papers = 9;

@@ -170,7 +170,7 @@ public final class Rdd {
         @Override
         public Component getName(ItemStack s) {
             if (fixed >= 0) return super.getName(s);
-            return Component.literal(RddDocs.ALL.get(RddDocs.clamp(doc(s))).title());
+            return Component.literal(RddDocs.get(doc(s)).title());
         }
     }
 
@@ -226,6 +226,7 @@ public final class Rdd {
 
     /** Which tier a crafted item belongs to (for the research lock), or 0. */
     public static int tierOf(Item item) {
+        if (item instanceof BlockItem gi && gi.getBlock() instanceof net.lal.backrooms.gate.GateBlocks.Piece g) return g.tier == 1 ? 0 : g.tier;       // (the first tier's never locked)
         if (item instanceof BlockItem bi && bi.getBlock() instanceof RddBlocks.PartOf p) return p.tier();
         if (item instanceof BlockItem bi && (bi.getBlock() instanceof RddInstall.Wire || bi.getBlock() == RddInstall.TOWER || bi.getBlock() == RddInstall.RING_FRAME
                 || bi.getBlock() == RddInstall.MONITOR || bi.getBlock() == RddInstall.KEYBOARD)) return 1;      // the installation: rudimentary research
@@ -237,8 +238,7 @@ public final class Rdd {
     public static List<ItemStack> creativeItems() {
         List<ItemStack> out = new ArrayList<>();
         for (Item i : new Item[]{REINFORCED_ALLOY, CIRCUIT_BOARD, RUBBER, ADVANCED_CIRCUIT, ANOMALOUS_ALLOY, REALITY_FRAGMENT}) out.add(new ItemStack(i));
-        for (int t = 1; t <= 3; t++) for (Part p : Part.values()) out.add(new ItemStack(partBlock(p, t)));
-        for (Item m : MODULES) out.add(new ItemStack(m));
+        for (int t = 1; t <= 3; t++) for (var k : net.lal.backrooms.gate.GateBlocks.Kind.values()) out.add(new ItemStack(net.lal.backrooms.gate.GateBlocks.of(k, t)));
         for (Item s : SCHEMATICS) out.add(new ItemStack(s));
         out.add(new ItemStack(GUIDE));
         for (int d = 3; d < RddDocs.ALL.size(); d++) if (d != RddDocs.GUIDE) out.add(document(d));
@@ -282,17 +282,22 @@ public final class Rdd {
         ServerPlayNetworking.registerGlobalReceiver(Action.TYPE, (a, ctx) -> {
             var p = ctx.player();
             if (!(p.level() instanceof ServerLevel s) || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(a.pos())) > 100) return;
-            if (s.getBlockEntity(a.pos()) instanceof RddController c) c.action(p, a.action());
+            if (a.action() == 3) RddController.Desk.closed(p);
         });
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
             RddResearch.tick(server);
-            RddPortals.tick(server);
-            RddController.tickViewers(server);
+            RddController.Desk.tick(server);
         });
     }
 
     public static void clear() {
         RddResearch.clear();
-        RddController.clearViewers();
+        net.lal.backrooms.facility.CellEntity.forget();
+        RddController.Desk.clear();
+    }
+
+    /** A piece of the machine before this one: still in old worlds, no longer made or handed out. */
+    public static boolean retired(Block b) {
+        return b instanceof RddBlocks.PartOf && b != GENERATOR_BLOCK[0] && !(b instanceof net.lal.backrooms.clock.TownGenerator) || b instanceof RddInstall.Wire || b instanceof RddInstall.Tower || b == RddInstall.RING_FRAME || b == RIFT;
     }
 }

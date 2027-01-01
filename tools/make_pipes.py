@@ -375,7 +375,7 @@ def halo(y, t, wide=1.0):
     """Two crossed sheets of light round a lamp: too bright to look at."""
     r = 14 * wide; out = []
     for a, b, f in (([8 - r, y - 14, 8], [8 + r, y + 14, 8], ("north", "south")), ([8, y - 14, 8 - r], [8, y + 14, 8 + r], ("east", "west"))):
-        out.append({"from": a, "to": b, "shade": False, "light_emission": 15, "faces": {q: {"uv": [0, 0, 16, 16], "texture": "#" + t} for q in f}})
+        out.append({"from": a, "to": b, "shade_direction_override": "up", "light_emission": 15, "faces": {q: {"uv": [0, 0, 16, 16], "texture": "#" + t} for q in f}})
     return out
 
 
@@ -422,7 +422,7 @@ def places():
     model("bike", bike); turned("bike", {"": "bike"}); item("bike", "bike")
     model("carton_0", [box([2, -3, 2], [13, 6, 14], "carton")]); model("carton_1", [box([1, 0, 1], [15, 12, 15], "carton"), box([3, 12, 3], [12, 19, 13], "carton")]); turned("carton", {"look=0": "carton_0", "look=1": "carton_1"}); item("carton", "carton_1")
     w(R + "models/block/pipes/upwelling.json", {"parent": "minecraft:block/block", "textures": {"t": T("rings"), "particle": T("rings")}, "elements": [{"from": [-16, -.9, -16], "to": [32, -.9, 32], "faces": {"up": {"uv": [0, 0, 16, 16], "texture": "#t"}, "down": {"uv": [0, 0, 16, 16], "texture": "#t"}}}]})
-    for a, u in (("x", 90), ("z", 0)): w(R + f"models/block/pipes/glint_{a}.json", {"parent": "minecraft:block/block", "textures": {"t": T("glint"), "particle": T("glint")}, "elements": [{"from": [-16, -1.1, -16], "to": [32, -1.1, 32], "shade": False, "light_emission": 15, "faces": {"up": {"uv": [0, 0, 16, 16], "texture": "#t", "rotation": u}}}]})
+    for a, u in (("x", 90), ("z", 0)): w(R + f"models/block/pipes/glint_{a}.json", {"parent": "minecraft:block/block", "textures": {"t": T("glint"), "particle": T("glint")}, "elements": [{"from": [-16, -1.1, -16], "to": [32, -1.1, 32], "shade_direction_override": "up", "light_emission": 15, "faces": {"up": {"uv": [0, 0, 16, 16], "texture": "#t", "rotation": u}}}]})
     state("glint", {"axis=x": {"model": T("glint_x")}, "axis=z": {"model": T("glint_z")}}); w(R + "items/pd_glint.json", {"model": {"type": "minecraft:model", "model": T("glint_x")}})
     state("upwelling", {"": {"model": T("upwelling")}}); w(R + "items/pd_upwelling.json", {"model": {"type": "minecraft:model", "model": T("upwelling")}})
 

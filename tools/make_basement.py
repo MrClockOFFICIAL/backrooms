@@ -214,9 +214,9 @@ for v in range(4):
         a[0:ln // 2, max(0, x - 1)] = (40, 66, 28, 255)
     save(f"fisher_mill_hanging_moss_{v}", a, "RGBA")
     model(f"fisher_mill_hanging_moss_{v}", {"t": f"backrooms:block/fisher_mill_hanging_moss_{v}"},
-          [{"from": [0.8, 0, 8], "to": [15.2, 16, 8], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade": False,
+          [{"from": [0.8, 0, 8], "to": [15.2, 16, 8], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade_direction_override": "up",
             "faces": {"north": {"texture": "#t"}, "south": {"texture": "#t"}}},
-           {"from": [8, 0, 0.8], "to": [8, 16, 15.2], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade": False,
+           {"from": [8, 0, 0.8], "to": [8, 16, 15.2], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade_direction_override": "up",
             "faces": {"east": {"texture": "#t"}, "west": {"texture": "#t"}}}])
 w(R + "blockstates/fisher_mill_hanging_moss.json", {"variants": {f"variant={v}": {"model": f"backrooms:block/fisher_mill_hanging_moss_{v}"} for v in range(4)}})
 item_block("fisher_mill_hanging_moss", "fisher_mill_hanging_moss_0")

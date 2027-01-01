@@ -13,3 +13,11 @@ config/backrooms_studio_tapes/
 **/backrooms_studio_posters/
 config/backrooms_still_life_skins/
 **/backrooms_still_life_skins/
+
+# Level 1 reference screenshots: photographers' work, never committed
+references/level1/
+samples/level1/compare_*
+references/jumpscares/
+references/clock/
+references/admin_panel/
+references/doors/

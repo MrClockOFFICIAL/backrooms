@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "backrooms:block/facility/stencil_sign_yellow"
+  },
+  "facing=west": {
+   "model": "backrooms:block/facility/stencil_sign_yellow",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "backrooms:block/facility/stencil_sign_yellow",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "backrooms:block/facility/stencil_sign_yellow",
+   "y": 270
+  }
+ }
+}

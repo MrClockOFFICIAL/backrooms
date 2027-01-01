@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "tag_13": "backrooms:block/mill/obj/tag_13",
+  "particle": "backrooms:block/mill/obj/tag_13"
+ },
+ "elements": [
+  {
+   "from": [
+    6.55,
+    2.6,
+    14.1
+   ],
+   "to": [
+    9.45,
+    5.7,
+    14.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#tag_13"
+    },
+    "south": {
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ],
+     "texture": "#tag_13"
+    }
+   }
+  }
+ ]
+}

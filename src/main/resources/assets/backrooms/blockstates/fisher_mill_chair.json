@@ -1,19 +1,69 @@
 {
  "variants": {
-  "facing=north": {
-   "model": "backrooms:block/fisher_mill_chair"
-  },
-  "facing=east": {
-   "model": "backrooms:block/fisher_mill_chair",
-   "y": 90
-  },
-  "facing=south": {
-   "model": "backrooms:block/fisher_mill_chair",
-   "y": 180
-  },
-  "facing=west": {
-   "model": "backrooms:block/fisher_mill_chair",
-   "y": 270
-  }
+  "facing=north": [
+   {
+    "model": "backrooms:block/fisher_mill_chair",
+    "weight": 5
+   },
+   {
+    "model": "backrooms:block/fisher_mill_chair_1",
+    "weight": 4
+   },
+   {
+    "model": "backrooms:block/fisher_mill_chair_2",
+    "weight": 1
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "backrooms:block/fisher_mill_chair",
+    "weight": 5,
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/fisher_mill_chair_1",
+    "weight": 4,
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/fisher_mill_chair_2",
+    "weight": 1,
+    "y": 90
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "backrooms:block/fisher_mill_chair",
+    "weight": 5,
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/fisher_mill_chair_1",
+    "weight": 4,
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/fisher_mill_chair_2",
+    "weight": 1,
+    "y": 180
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "backrooms:block/fisher_mill_chair",
+    "weight": 5,
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/fisher_mill_chair_1",
+    "weight": 4,
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/fisher_mill_chair_2",
+    "weight": 1,
+    "y": 270
+   }
+  ]
  }
 }

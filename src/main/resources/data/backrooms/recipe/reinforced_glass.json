@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GG",
+  "GG",
+  "S "
+ ],
+ "key": {
+  "G": "minecraft:glass",
+  "S": "backrooms:steel_ingot"
+ },
+ "result": {
+  "id": "backrooms:reinforced_glass",
+  "count": 4
+ }
+}

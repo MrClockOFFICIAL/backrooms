@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "CPC",
+  "CBC",
+  "ICI"
+ ],
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "P": "minecraft:piston",
+  "B": "minecraft:bucket",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "backrooms:gate_pump_1",
+  "count": 1
+ }
+}

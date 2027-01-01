@@ -1,0 +1,580 @@
+{
+ "variants": {
+  "a=0,b=0,row=0": {
+   "model": "backrooms:block/halls/vault_00_0"
+  },
+  "a=0,b=0,row=1": {
+   "model": "backrooms:block/halls/vault_00_1"
+  },
+  "a=0,b=0,row=2": {
+   "model": "backrooms:block/halls/vault_00_2"
+  },
+  "a=0,b=1,row=0": {
+   "model": "backrooms:block/halls/vault_01_0"
+  },
+  "a=0,b=1,row=1": {
+   "model": "backrooms:block/halls/vault_01_1"
+  },
+  "a=0,b=1,row=2": {
+   "model": "backrooms:block/halls/vault_01_2"
+  },
+  "a=0,b=2,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=0,b=2,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=0,b=2,row=2": {
+   "model": "backrooms:block/halls/vault_02_2"
+  },
+  "a=0,b=3,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=0,b=3,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=0,b=3,row=2": {
+   "model": "backrooms:block/halls/vault_03_2"
+  },
+  "a=0,b=4,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=0,b=4,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=0,b=4,row=2": {
+   "model": "backrooms:block/halls/vault_04_2"
+  },
+  "a=0,b=5,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=0,b=5,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=0,b=5,row=2": {
+   "model": "backrooms:block/halls/vault_05_2"
+  },
+  "a=0,b=6,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=0,b=6,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=0,b=6,row=2": {
+   "model": "backrooms:block/halls/vault_06_2"
+  },
+  "a=0,b=7,row=0": {
+   "model": "backrooms:block/halls/vault_07_0"
+  },
+  "a=0,b=7,row=1": {
+   "model": "backrooms:block/halls/vault_07_1"
+  },
+  "a=0,b=7,row=2": {
+   "model": "backrooms:block/halls/vault_07_2"
+  },
+  "a=1,b=0,row=0": {
+   "model": "backrooms:block/halls/vault_10_0"
+  },
+  "a=1,b=0,row=1": {
+   "model": "backrooms:block/halls/vault_10_1"
+  },
+  "a=1,b=0,row=2": {
+   "model": "backrooms:block/halls/vault_10_2"
+  },
+  "a=1,b=1,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=1,row=1": {
+   "model": "backrooms:block/halls/vault_11_1"
+  },
+  "a=1,b=1,row=2": {
+   "model": "backrooms:block/halls/vault_11_2"
+  },
+  "a=1,b=2,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=2,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=2,row=2": {
+   "model": "backrooms:block/halls/vault_12_2"
+  },
+  "a=1,b=3,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=3,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=3,row=2": {
+   "model": "backrooms:block/halls/vault_13_2"
+  },
+  "a=1,b=4,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=4,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=4,row=2": {
+   "model": "backrooms:block/halls/vault_14_2"
+  },
+  "a=1,b=5,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=5,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=5,row=2": {
+   "model": "backrooms:block/halls/vault_15_2"
+  },
+  "a=1,b=6,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=6,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=6,row=2": {
+   "model": "backrooms:block/halls/vault_16_2"
+  },
+  "a=1,b=7,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=1,b=7,row=1": {
+   "model": "backrooms:block/halls/vault_17_1"
+  },
+  "a=1,b=7,row=2": {
+   "model": "backrooms:block/halls/vault_17_2"
+  },
+  "a=2,b=0,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=0,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=0,row=2": {
+   "model": "backrooms:block/halls/vault_20_2"
+  },
+  "a=2,b=1,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=1,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=1,row=2": {
+   "model": "backrooms:block/halls/vault_21_2"
+  },
+  "a=2,b=2,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=2,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=2,row=2": {
+   "model": "backrooms:block/halls/vault_22_2"
+  },
+  "a=2,b=3,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=3,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=3,row=2": {
+   "model": "backrooms:block/halls/vault_23_2"
+  },
+  "a=2,b=4,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=4,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=4,row=2": {
+   "model": "backrooms:block/halls/vault_24_2"
+  },
+  "a=2,b=5,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=5,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=5,row=2": {
+   "model": "backrooms:block/halls/vault_25_2"
+  },
+  "a=2,b=6,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=6,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=6,row=2": {
+   "model": "backrooms:block/halls/vault_26_2"
+  },
+  "a=2,b=7,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=7,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=2,b=7,row=2": {
+   "model": "backrooms:block/halls/vault_27_2"
+  },
+  "a=3,b=0,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=0,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=0,row=2": {
+   "model": "backrooms:block/halls/vault_30_2"
+  },
+  "a=3,b=1,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=1,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=1,row=2": {
+   "model": "backrooms:block/halls/vault_31_2"
+  },
+  "a=3,b=2,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=2,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=2,row=2": {
+   "model": "backrooms:block/halls/vault_32_2"
+  },
+  "a=3,b=3,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=3,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=3,row=2": {
+   "model": "backrooms:block/halls/vault_33_2"
+  },
+  "a=3,b=4,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=4,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=4,row=2": {
+   "model": "backrooms:block/halls/vault_34_2"
+  },
+  "a=3,b=5,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=5,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=5,row=2": {
+   "model": "backrooms:block/halls/vault_35_2"
+  },
+  "a=3,b=6,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=6,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=6,row=2": {
+   "model": "backrooms:block/halls/vault_36_2"
+  },
+  "a=3,b=7,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=7,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=3,b=7,row=2": {
+   "model": "backrooms:block/halls/vault_37_2"
+  },
+  "a=4,b=0,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=0,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=0,row=2": {
+   "model": "backrooms:block/halls/vault_40_2"
+  },
+  "a=4,b=1,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=1,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=1,row=2": {
+   "model": "backrooms:block/halls/vault_41_2"
+  },
+  "a=4,b=2,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=2,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=2,row=2": {
+   "model": "backrooms:block/halls/vault_42_2"
+  },
+  "a=4,b=3,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=3,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=3,row=2": {
+   "model": "backrooms:block/halls/vault_43_2"
+  },
+  "a=4,b=4,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=4,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=4,row=2": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=5,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=5,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=5,row=2": {
+   "model": "backrooms:block/halls/vault_45_2"
+  },
+  "a=4,b=6,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=6,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=6,row=2": {
+   "model": "backrooms:block/halls/vault_46_2"
+  },
+  "a=4,b=7,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=7,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=4,b=7,row=2": {
+   "model": "backrooms:block/halls/vault_47_2"
+  },
+  "a=5,b=0,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=0,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=0,row=2": {
+   "model": "backrooms:block/halls/vault_50_2"
+  },
+  "a=5,b=1,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=1,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=1,row=2": {
+   "model": "backrooms:block/halls/vault_51_2"
+  },
+  "a=5,b=2,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=2,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=2,row=2": {
+   "model": "backrooms:block/halls/vault_52_2"
+  },
+  "a=5,b=3,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=3,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=3,row=2": {
+   "model": "backrooms:block/halls/vault_53_2"
+  },
+  "a=5,b=4,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=4,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=4,row=2": {
+   "model": "backrooms:block/halls/vault_54_2"
+  },
+  "a=5,b=5,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=5,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=5,row=2": {
+   "model": "backrooms:block/halls/vault_55_2"
+  },
+  "a=5,b=6,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=6,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=6,row=2": {
+   "model": "backrooms:block/halls/vault_56_2"
+  },
+  "a=5,b=7,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=7,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=5,b=7,row=2": {
+   "model": "backrooms:block/halls/vault_57_2"
+  },
+  "a=6,b=0,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=0,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=0,row=2": {
+   "model": "backrooms:block/halls/vault_60_2"
+  },
+  "a=6,b=1,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=1,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=1,row=2": {
+   "model": "backrooms:block/halls/vault_61_2"
+  },
+  "a=6,b=2,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=2,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=2,row=2": {
+   "model": "backrooms:block/halls/vault_62_2"
+  },
+  "a=6,b=3,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=3,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=3,row=2": {
+   "model": "backrooms:block/halls/vault_63_2"
+  },
+  "a=6,b=4,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=4,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=4,row=2": {
+   "model": "backrooms:block/halls/vault_64_2"
+  },
+  "a=6,b=5,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=5,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=5,row=2": {
+   "model": "backrooms:block/halls/vault_65_2"
+  },
+  "a=6,b=6,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=6,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=6,row=2": {
+   "model": "backrooms:block/halls/vault_66_2"
+  },
+  "a=6,b=7,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=7,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=6,b=7,row=2": {
+   "model": "backrooms:block/halls/vault_67_2"
+  },
+  "a=7,b=0,row=0": {
+   "model": "backrooms:block/halls/vault_70_0"
+  },
+  "a=7,b=0,row=1": {
+   "model": "backrooms:block/halls/vault_70_1"
+  },
+  "a=7,b=0,row=2": {
+   "model": "backrooms:block/halls/vault_70_2"
+  },
+  "a=7,b=1,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=1,row=1": {
+   "model": "backrooms:block/halls/vault_71_1"
+  },
+  "a=7,b=1,row=2": {
+   "model": "backrooms:block/halls/vault_71_2"
+  },
+  "a=7,b=2,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=2,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=2,row=2": {
+   "model": "backrooms:block/halls/vault_72_2"
+  },
+  "a=7,b=3,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=3,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=3,row=2": {
+   "model": "backrooms:block/halls/vault_73_2"
+  },
+  "a=7,b=4,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=4,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=4,row=2": {
+   "model": "backrooms:block/halls/vault_74_2"
+  },
+  "a=7,b=5,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=5,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=5,row=2": {
+   "model": "backrooms:block/halls/vault_75_2"
+  },
+  "a=7,b=6,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=6,row=1": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=6,row=2": {
+   "model": "backrooms:block/halls/vault_76_2"
+  },
+  "a=7,b=7,row=0": {
+   "model": "minecraft:block/air"
+  },
+  "a=7,b=7,row=1": {
+   "model": "backrooms:block/halls/vault_77_1"
+  },
+  "a=7,b=7,row=2": {
+   "model": "backrooms:block/halls/vault_77_2"
+  }
+ }
+}

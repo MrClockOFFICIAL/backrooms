@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:park_anywhere",
+ "display": {
+  "icon": {
+   "id": "backrooms:flashlight"
+  },
+  "title": {
+   "translate": "advancements.backrooms.not_in_the_dark.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.not_in_the_dark.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "smiler_beamed"
+   }
+  }
+ }
+}

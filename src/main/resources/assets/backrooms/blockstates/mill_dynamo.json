@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=false": {
+   "model": "backrooms:block/mill/dynamo_0"
+  },
+  "facing=east,on=false": {
+   "model": "backrooms:block/mill/dynamo_0",
+   "y": 90
+  },
+  "facing=south,on=false": {
+   "model": "backrooms:block/mill/dynamo_0",
+   "y": 180
+  },
+  "facing=west,on=false": {
+   "model": "backrooms:block/mill/dynamo_0",
+   "y": 270
+  },
+  "facing=north,on=true": {
+   "model": "backrooms:block/mill/dynamo_1"
+  },
+  "facing=east,on=true": {
+   "model": "backrooms:block/mill/dynamo_1",
+   "y": 90
+  },
+  "facing=south,on=true": {
+   "model": "backrooms:block/mill/dynamo_1",
+   "y": 180
+  },
+  "facing=west,on=true": {
+   "model": "backrooms:block/mill/dynamo_1",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_band": "backrooms:block/mill/obj/g_band",
+  "g_plate": "backrooms:block/mill/obj/g_plate",
+  "particle": "backrooms:block/mill/obj/g_band"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2.91,
+    8.657
+   ],
+   "to": [
+    16,
+    4.41,
+    18.663
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      5.99,
+      16,
+      16.0
+     ],
+     "texture": "#g_plate"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     3.66,
+     13.66
+    ],
+    "axis": "x",
+    "angle": 45.0
+   }
+  },
+  {
+   "from": [
+    0,
+    6.372,
+    6.991
+   ],
+   "to": [
+    16,
+    16.378,
+    8.491
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0.08,
+      16,
+      10.09
+     ],
+     "texture": "#g_plate"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     11.375,
+     7.741
+    ],
+    "axis": "x",
+    "angle": -30.0
+   }
+  },
+  {
+   "from": [
+    15,
+    1.676,
+    7.563
+   ],
+   "to": [
+    16,
+    3.876,
+    17.99
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      5.57,
+      12.12,
+      16.0,
+      14.32
+     ],
+     "texture": "#g_band"
+    },
+    "down": {
+     "uv": [
+      15,
+      5.57,
+      16,
+      16.0
+     ],
+     "texture": "#g_band"
+    }
+   },
+   "rotation": {
+    "origin": [
+     15.5,
+     2.776,
+     12.776
+    ],
+    "axis": "x",
+    "angle": 45.0
+   }
+  },
+  {
+   "from": [
+    15,
+    5.537,
+    5.558
+   ],
+   "to": [
+    16,
+    15.963,
+    7.758
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      15,
+      5.57,
+      16,
+      16.0
+     ],
+     "texture": "#g_band"
+    },
+    "west": {
+     "uv": [
+      12.83,
+      0.04,
+      15.03,
+      10.46
+     ],
+     "texture": "#g_band"
+    }
+   },
+   "rotation": {
+    "origin": [
+     15.5,
+     10.75,
+     6.658
+    ],
+    "axis": "x",
+    "angle": -30.0
+   }
+  }
+ ]
+}

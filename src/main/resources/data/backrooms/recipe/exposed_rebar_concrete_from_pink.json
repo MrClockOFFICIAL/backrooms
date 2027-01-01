@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:pink_reinforced_concrete",
+ "result": {
+  "id": "backrooms:exposed_rebar_concrete",
+  "count": 1
+ }
+}

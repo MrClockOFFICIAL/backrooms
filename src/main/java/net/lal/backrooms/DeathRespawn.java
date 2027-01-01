@@ -20,6 +20,7 @@ public final class DeathRespawn {
     public static void init() {
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             if (alive || !BackroomsDims.isBackrooms(oldPlayer.level())) return;
+            LevelLinks.by(newPlayer, LevelLinks.DEATH);
             if (oldPlayer.level().dimension() == net.lal.backrooms.clock.ClockDimension.KEY && net.lal.backrooms.lattice.Lattice.trapped(oldPlayer)
                     && String.valueOf(oldPlayer.getAttached(net.lal.backrooms.clock.ClockDimension.RETURN)).startsWith("backrooms:lattice")) {
                 net.lal.backrooms.lattice.Lattice.enter(newPlayer);                       // the Clock Dimension is a side door out of the Lattice's den, not a way home

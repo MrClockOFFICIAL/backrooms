@@ -1,0 +1,76 @@
+{
+ "variants": {
+  "sink=0": [
+   {
+    "model": "backrooms:block/motion_daisies_0"
+   },
+   {
+    "model": "backrooms:block/motion_daisies_0",
+    "y": 90
+   }
+  ],
+  "sink=1": [
+   {
+    "model": "backrooms:block/motion_daisies_1"
+   },
+   {
+    "model": "backrooms:block/motion_daisies_1",
+    "y": 90
+   }
+  ],
+  "sink=2": [
+   {
+    "model": "backrooms:block/motion_daisies_2"
+   },
+   {
+    "model": "backrooms:block/motion_daisies_2",
+    "y": 90
+   }
+  ],
+  "sink=3": [
+   {
+    "model": "backrooms:block/motion_daisies_3"
+   },
+   {
+    "model": "backrooms:block/motion_daisies_3",
+    "y": 90
+   }
+  ],
+  "sink=4": [
+   {
+    "model": "backrooms:block/motion_daisies_4"
+   },
+   {
+    "model": "backrooms:block/motion_daisies_4",
+    "y": 90
+   }
+  ],
+  "sink=5": [
+   {
+    "model": "backrooms:block/motion_daisies_5"
+   },
+   {
+    "model": "backrooms:block/motion_daisies_5",
+    "y": 90
+   }
+  ],
+  "sink=6": [
+   {
+    "model": "backrooms:block/motion_daisies_6"
+   },
+   {
+    "model": "backrooms:block/motion_daisies_6",
+    "y": 90
+   }
+  ],
+  "sink=7": [
+   {
+    "model": "backrooms:block/motion_daisies_7"
+   },
+   {
+    "model": "backrooms:block/motion_daisies_7",
+    "y": 90
+   }
+  ]
+ }
+}

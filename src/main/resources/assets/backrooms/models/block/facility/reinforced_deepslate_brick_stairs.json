@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "side": "backrooms:block/facility/reinforced_deepslate_bricks",
+  "top": "backrooms:block/facility/reinforced_deepslate_bricks",
+  "bottom": "backrooms:block/facility/reinforced_deepslate_bricks"
+ }
+}

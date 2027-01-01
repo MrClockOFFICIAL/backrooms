@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_it": {
+   "conditions": {
+    "items": [
+     {
+      "items": "backrooms:circuit_board"
+     }
+    ]
+   },
+   "trigger": "minecraft:inventory_changed"
+  },
+  "has_the_recipe": {
+   "conditions": {
+    "recipes": "backrooms:cell_kit"
+   },
+   "trigger": "minecraft:recipe_unlocked"
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_it"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "backrooms:cell_kit"
+  ]
+ }
+}

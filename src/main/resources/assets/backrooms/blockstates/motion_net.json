@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/motion_net"
+  },
+  "facing=east": {
+   "model": "backrooms:block/motion_net",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/motion_net",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/motion_net",
+   "y": 270
+  }
+ }
+}

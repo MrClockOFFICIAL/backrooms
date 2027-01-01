@@ -1,0 +1,533 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "vault": "backrooms:block/halls/vault",
+  "particle": "backrooms:block/halls/vault"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    15.51,
+    0
+   ],
+   "to": [
+    4,
+    16,
+    4
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      4.0,
+      0.0,
+      5.0,
+      1.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      8,
+      1.0,
+      8.12
+     ],
+     "texture": "#vault"
+    },
+    "north": {
+     "uv": [
+      4.0,
+      8,
+      5.0,
+      8.12
+     ],
+     "texture": "#vault"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      8,
+      5.0,
+      8.12
+     ],
+     "texture": "#vault"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15.51,
+    12
+   ],
+   "to": [
+    4,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      4.0,
+      3.0,
+      5.0,
+      4.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      3.0,
+      8,
+      4.0,
+      8.12
+     ],
+     "texture": "#vault"
+    },
+    "north": {
+     "uv": [
+      4.0,
+      8,
+      5.0,
+      8.12
+     ],
+     "texture": "#vault"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      8,
+      5.0,
+      8.12
+     ],
+     "texture": "#vault"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    15.17,
+    0
+   ],
+   "to": [
+    8,
+    16,
+    4
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      1.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      8,
+      1.0,
+      8.21
+     ],
+     "texture": "#vault"
+    },
+    "north": {
+     "uv": [
+      5.0,
+      8,
+      6.0,
+      8.21
+     ],
+     "texture": "#vault"
+    },
+    "south": {
+     "uv": [
+      5.0,
+      8,
+      6.0,
+      8.21
+     ],
+     "texture": "#vault"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    15.56,
+    4
+   ],
+   "to": [
+    8,
+    16,
+    12
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5.0,
+      1.0,
+      6.0,
+      3.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      1.0,
+      8,
+      2.0,
+      8.11
+     ],
+     "texture": "#vault"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    15.17,
+    12
+   ],
+   "to": [
+    8,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5.0,
+      3.0,
+      6.0,
+      4.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      3.0,
+      8,
+      4.0,
+      8.21
+     ],
+     "texture": "#vault"
+    },
+    "north": {
+     "uv": [
+      5.0,
+      8,
+      6.0,
+      8.21
+     ],
+     "texture": "#vault"
+    },
+    "south": {
+     "uv": [
+      5.0,
+      8,
+      6.0,
+      8.21
+     ],
+     "texture": "#vault"
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    14.85,
+    0
+   ],
+   "to": [
+    12,
+    16,
+    4
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      6.0,
+      0.0,
+      7.0,
+      1.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      8,
+      1.0,
+      8.29
+     ],
+     "texture": "#vault"
+    },
+    "north": {
+     "uv": [
+      6.0,
+      8,
+      7.0,
+      8.29
+     ],
+     "texture": "#vault"
+    },
+    "south": {
+     "uv": [
+      6.0,
+      8,
+      7.0,
+      8.29
+     ],
+     "texture": "#vault"
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    15.25,
+    4
+   ],
+   "to": [
+    12,
+    16,
+    12
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      6.0,
+      1.0,
+      7.0,
+      3.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      1.0,
+      8,
+      2.0,
+      8.19
+     ],
+     "texture": "#vault"
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    14.85,
+    12
+   ],
+   "to": [
+    12,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      6.0,
+      3.0,
+      7.0,
+      4.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      3.0,
+      8,
+      4.0,
+      8.29
+     ],
+     "texture": "#vault"
+    },
+    "north": {
+     "uv": [
+      6.0,
+      8,
+      7.0,
+      8.29
+     ],
+     "texture": "#vault"
+    },
+    "south": {
+     "uv": [
+      6.0,
+      8,
+      7.0,
+      8.29
+     ],
+     "texture": "#vault"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    14.55,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    4
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      7.0,
+      0.0,
+      8.0,
+      1.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      8,
+      1.0,
+      8.36
+     ],
+     "texture": "#vault"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      8,
+      1.0,
+      8.36
+     ],
+     "texture": "#vault"
+    },
+    "north": {
+     "uv": [
+      7.0,
+      8,
+      8.0,
+      8.36
+     ],
+     "texture": "#vault"
+    },
+    "south": {
+     "uv": [
+      7.0,
+      8,
+      8.0,
+      8.36
+     ],
+     "texture": "#vault"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    14.96,
+    4
+   ],
+   "to": [
+    16,
+    16,
+    12
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      7.0,
+      1.0,
+      8.0,
+      3.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      1.0,
+      8,
+      2.0,
+      8.26
+     ],
+     "texture": "#vault"
+    },
+    "east": {
+     "uv": [
+      1.0,
+      8,
+      2.0,
+      8.26
+     ],
+     "texture": "#vault"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    14.55,
+    12
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      7.0,
+      3.0,
+      8.0,
+      4.0
+     ],
+     "texture": "#vault"
+    },
+    "west": {
+     "uv": [
+      3.0,
+      8,
+      4.0,
+      8.36
+     ],
+     "texture": "#vault"
+    },
+    "east": {
+     "uv": [
+      3.0,
+      8,
+      4.0,
+      8.36
+     ],
+     "texture": "#vault"
+    },
+    "north": {
+     "uv": [
+      7.0,
+      8,
+      8.0,
+      8.36
+     ],
+     "texture": "#vault"
+    },
+    "south": {
+     "uv": [
+      7.0,
+      8,
+      8.0,
+      8.36
+     ],
+     "texture": "#vault"
+    }
+   }
+  }
+ ]
+}

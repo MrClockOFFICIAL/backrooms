@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "backrooms:block/town_portcullis",
+  "a": "backrooms:block/town_portcullis"
+ },
+ "elements": []
+}

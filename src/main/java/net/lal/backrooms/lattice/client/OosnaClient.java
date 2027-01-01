@@ -29,6 +29,9 @@ public final class OosnaClient {
             dx = p.dx();
             dz = p.dz();
         });
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            if (mc.level != null && !mc.isPaused()) for (var e : mc.level.entitiesForRendering()) if (e instanceof net.lal.backrooms.lattice.OosnaEntity o) OosnaRenderer.tick(o);
+        });
     }
 
     public static void reset() {

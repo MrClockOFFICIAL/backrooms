@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "III",
+  "IGI",
+  "RCR"
+ ],
+ "key": {
+  "I": "backrooms:steel_ingot",
+  "G": "minecraft:glass",
+  "R": "minecraft:redstone",
+  "C": "backrooms:circuit_board"
+ },
+ "result": {
+  "id": "backrooms:facility_monitor",
+  "count": 1
+ }
+}

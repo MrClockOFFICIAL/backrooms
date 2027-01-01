@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "backrooms:block/town_scaffold_boards",
+  "side": "backrooms:block/town_scaffold_boards",
+  "top": "backrooms:block/town_scaffold_boards"
+ }
+}

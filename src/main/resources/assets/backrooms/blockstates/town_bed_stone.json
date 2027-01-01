@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/town_bed_stone"
+   },
+   {
+    "model": "backrooms:block/town_bed_stone",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/town_bed_stone",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/town_bed_stone",
+    "y": 270
+   }
+  ]
+ }
+}

@@ -66,7 +66,7 @@ public class CampClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         Sanity.paused = true;
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
         Level1.noEvents = true;
@@ -403,12 +403,8 @@ public class CampClientTest implements FabricClientGameTest {
             });
             look(server, "minecraft:overworld", new Vec3(X0 + 8.5, Y0, Z0 + 1.5), new Vec3(X0 + 6.5, Y0 + 0.5, Z0 + 12.5));
             ctx.waitTicks(10);
-            int lit = server.computeOnServer(s -> {
-                int n = 0;
-                for (BlockPos q : BlockPos.betweenClosed(X0, Y0, Z0, X0 + IW - 1, Y0 + IH - 1, Z0 + ID - 1)) if (s.overworld().getBlockState(q).is(Lights.HELD_LIGHT)) n++;
-                return n;
-            });
-            check(lit >= 2, "the headlamp lights nothing (" + lit + ")");
+            int lit = ctx.computeOnClient(cl -> net.lal.backrooms.lights.client.BeamLights.drawn());      // (each player's own game draws the beam: there are no blocks to count)
+            check(lit >= 1, "the headlamp lights nothing (" + lit + ")");
             shot(ctx, sp, "camp_headlamp");
             server.runOnServer(s -> player(s).setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY));
             // the stash: open it (its contents), and it shuts again after

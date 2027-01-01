@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_it": {
+   "conditions": {
+    "items": [
+     {
+      "items": "backrooms:reinforced_glass"
+     }
+    ]
+   },
+   "trigger": "minecraft:inventory_changed"
+  },
+  "has_the_recipe": {
+   "conditions": {
+    "recipes": "backrooms:reinforced_glass_pane"
+   },
+   "trigger": "minecraft:recipe_unlocked"
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_it"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "backrooms:reinforced_glass_pane"
+  ]
+ }
+}

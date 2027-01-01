@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "AGA",
+  "GKG",
+  "ABA"
+ ],
+ "key": {
+  "A": "backrooms:reinforced_alloy",
+  "G": "minecraft:gold_ingot",
+  "K": "backrooms:gate_core_1",
+  "B": "backrooms:circuit_board"
+ },
+ "result": {
+  "id": "backrooms:gate_core_2",
+  "count": 1
+ }
+}

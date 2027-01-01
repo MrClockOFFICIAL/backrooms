@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/motion_arrowslit"
+  },
+  "facing=east": {
+   "model": "backrooms:block/motion_arrowslit",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/motion_arrowslit",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/motion_arrowslit",
+   "y": 270
+  }
+ }
+}

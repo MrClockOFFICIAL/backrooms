@@ -2,7 +2,6 @@ package net.lal.backrooms.fisher_mill;
 
 import net.lal.backrooms.momo.MomoEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -46,9 +45,14 @@ public class SlimeWalkerEntity extends Monster {
     public static final int MELT = 100;
 
     /** Crouched, it's under two blocks tall, and a bit slower. */
-    public static final EntityDimensions CROUCHED = EntityDimensions.scalable(1.1f, 1.8f).withEyeHeight(1.5f);
+    public static final EntityDimensions CROUCHED = EntityDimensions.scalable(0.95f, 1.8f).withEyeHeight(1.5f);   // under a block wide: any wider and it plans its way two blocks at a time, and gets caught on stair rails
     private static final net.minecraft.resources.Identifier CROUCH_SLOW =
             net.minecraft.resources.Identifier.fromNamespaceAndPath(net.lal.backrooms.BackroomsMod.MOD_ID, "slime_walker_crouch");
+
+    /** Ticks it takes to climb up out of its blob. */
+    public static final int CLIMB = 40;
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> DATA_CLIMB =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(SlimeWalkerEntity.class, net.minecraft.network.syncher.EntityDataSerializers.INT);
 
     private BlockPos home;
     private int lostTicks;
@@ -85,6 +89,32 @@ public class SlimeWalkerEntity extends Monster {
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+    }
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_CLIMB, 0);
+    }
+
+    /** It starts under the floor and pulls itself up out of its blob; it can't do anything else until it's up. */
+    public void climbOut() {
+        entityData.set(DATA_CLIMB, CLIMB);
+    }
+
+    public boolean isClimbingOut() {
+        return entityData.get(DATA_CLIMB) > 0;
+    }
+
+    /** 0 to 1: how far up out of its blob it is. */
+    public float emerged(float partialTick) {
+        int n = entityData.get(DATA_CLIMB);
+        return n == 0 ? 1 : Math.clamp((CLIMB - n + partialTick) / CLIMB, 0, 1);
+    }
+
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || isClimbingOut();
     }
 
     public void setHome(BlockPos home) {
@@ -127,6 +157,7 @@ public class SlimeWalkerEntity extends Monster {
     @Override
     public void tick() {
         super.tick();
+        if (!level().isClientSide() && isClimbingOut()) entityData.set(DATA_CLIMB, entityData.get(DATA_CLIMB) - 1);
         if (level().isClientSide()) {
             crouchAnimO = crouchAnim;
             float want = hasPose(Pose.CROUCHING) ? 1 : headroomHereAndAhead() < 4 ? 0.5f : 0;
@@ -179,12 +210,15 @@ public class SlimeWalkerEntity extends Monster {
     public void meltDown(ServerLevel level) {
         SlimeBlobEntity blob = MomoEntities.SLIME_BLOB.create(level, EntitySpawnReason.EVENT);
         if (blob == null) return;
-        blob.snapTo(getX(), getY(), getZ(), getYRot(), 0);
+        FisherMills mills = FisherMills.get(level);
+        boolean upstairs = mills.origin(home()) != null && !mills.inBasement(getX(), getY(), getZ());
+        if (upstairs) blob.snapTo(home().getX() + 0.5, home().getY(), home().getZ() + 0.5, getYRot(), 0);       // it followed you up the tower: the blobs stay in the mud
+        else blob.snapTo(getX(), getY(), getZ(), getYRot(), 0);
         blob.setHome(home());
         blob.startGrowing(MELT);
         level.addFreshEntity(blob);
         level.playSound(null, blockPosition(), BlobSounds.MELT, SoundSource.HOSTILE, 1.2f, 0.9f);
-        level.sendParticles(ParticleTypes.ITEM_SLIME, getX(), getY() + 1.5, getZ(), 50, 0.5, 1.2, 0.5, 0.05);
+        level.sendParticles(SlimeBlobEntity.BITS, getX(), getY() + 1.5, getZ(), 50, 0.5, 1.2, 0.5, 0.05);
         melted++;
         discard();
     }
@@ -202,7 +236,7 @@ public class SlimeWalkerEntity extends Monster {
                 blob.startGrowing(SlimeBlobEntity.REGROW);
                 level.addFreshEntity(blob);
             }
-            level.sendParticles(ParticleTypes.ITEM_SLIME, getX(), getY() + 1.5, getZ(), 80, 0.6, 1.4, 0.6, 0.1);
+            level.sendParticles(SlimeBlobEntity.BITS, getX(), getY() + 1.5, getZ(), 80, 0.6, 1.4, 0.6, 0.1);
             killed++;
         }
     }

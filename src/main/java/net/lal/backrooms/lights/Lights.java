@@ -20,7 +20,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -57,9 +56,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * (found in the Fisher Mill's rusted chests) lights all round you while you hold it, never runs out,
  * and can be set down like a block.
  *
- * <p>Minecraft doesn't light the world from what you hold, so an unseen light block follows the beam
- * and your hands about, put down and taken up again as you move. Any left behind (if the game stops
- * suddenly, say) go out by themselves a moment later.
+ * <p>What you see is drawn by {@link net.lal.backrooms.lights.client.BeamLights}, on each player's own computer, every frame. This
+ * class keeps count of where the light falls for everything that minds the dark ({@link #at}): Smilers, bacteria, your own nerves.
+ * No blocks are put down for it any more; {@link HeldLightBlock}s left in older worlds go out by themselves.
  */
 public final class Lights {
     private Lights() {}
@@ -104,8 +103,7 @@ public final class Lights {
 
         @Override
         protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-            if (!LIT.contains(key(level, pos))) level.removeBlock(pos, false);    // nobody's shining it any more
-            else level.scheduleTick(pos, this, 10);
+            level.removeBlock(pos, false);                    // (from before the beams were drawn)
         }
     }
 
@@ -139,20 +137,27 @@ public final class Lights {
                 }
                 if (slot >= 0 && !player.isCreative()) player.getInventory().getItem(slot).shrink(1);
                 stack.setDamageValue(0);
-                level.playSound(null, player.blockPosition(), SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.PLAYERS, 0.6f, 1.8f);
+                level.playSound(null, player.blockPosition(), SWAP, SoundSource.PLAYERS, 0.8f, 1);
                 player.sendOverlayMessage(Component.literal("A fresh battery. The beam's bright again."));
                 return InteractionResult.SUCCESS;
             }
             if (!isOn(stack) && stack.getDamageValue() >= stack.getMaxDamage() - 1) {
                 player.sendOverlayMessage(Component.literal("Click. Nothing. The battery's flat (sneak + use with a battery to change it)."));
-                level.playSound(null, player.blockPosition(), SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.PLAYERS, 0.6f, 1.6f);
+                level.playSound(null, player.blockPosition(), CLICK_OFF, SoundSource.PLAYERS, 0.8f, 1);
                 return InteractionResult.FAIL;
             }
             setOn(stack, !isOn(stack));
-            level.playSound(null, player.blockPosition(), isOn(stack) ? SoundEvents.STONE_BUTTON_CLICK_ON : SoundEvents.STONE_BUTTON_CLICK_OFF,
-                    SoundSource.PLAYERS, 0.6f, 1.6f);
+            level.playSound(null, player.blockPosition(), isOn(stack) ? CLICK_ON : CLICK_OFF,
+                    SoundSource.PLAYERS, 0.8f, 1);
             return InteractionResult.SUCCESS;
         }
+    }
+
+    private static final net.minecraft.sounds.SoundEvent CLICK_ON = sound("on"), CLICK_OFF = sound("off"), SWAP = sound("battery");
+
+    private static net.minecraft.sounds.SoundEvent sound(String name) {
+        Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "item.backrooms.flashlight." + name);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, id, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(id));
     }
 
     public static boolean isOn(ItemStack stack) {
@@ -176,16 +181,26 @@ public final class Lights {
 
     // ------------------------------------------------------------------ the lights that follow you
 
-    /** Every unseen light that's being kept up, as "dimension|pos". */
-    private static final Set<String> LIT = new HashSet<>();
-    /** Each player's lights, last tick. */
-    private static final Map<UUID, Set<String>> MINE = new HashMap<>();
+    /** How far along a beam its light is counted, and how bright it is there. */
+    public static final double[][] STEPS = {{1.6, 15}, {3.5, 14}, {6, 12}, {9, 10}, {13, 8}, {18, 6}};
+
+    /** Where each player's light falls, last tick, and in which level. */
+    private static final Map<UUID, Map<BlockPos, Integer>> MINE = new HashMap<>();
     private static final Map<UUID, ServerLevel> WHERE = new HashMap<>();
     /** How long each Animation has been in someone's beam. */
     private static final Map<UUID, Integer> SCARED = new HashMap<>();
 
-    private static String key(Level level, BlockPos pos) {
-        return level.dimension().identifier() + "|" + pos.asLong();
+    /** The block light at a place, with what people are carrying counted in: it fades by one a block, as a lamp's does. */
+    public static int at(ServerLevel level, BlockPos pos) {
+        return Math.max(level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, pos), carried(level, pos));
+    }
+
+    /** The light from carried things alone at a place. */
+    public static int carried(ServerLevel level, BlockPos pos) {
+        int best = 0;
+        for (var e : MINE.entrySet()) if (WHERE.get(e.getKey()) == level)
+            for (var g : e.getValue().entrySet()) best = Math.max(best, g.getValue() - g.getKey().distManhattan(pos));
+        return best;
     }
 
     private static boolean holding(Player p, Item item) {
@@ -213,8 +228,7 @@ public final class Lights {
                 Vec3 end = hit.getType() == HitResult.Type.MISS ? eye.add(look.scale(BEAM)) : hit.getLocation().subtract(look.scale(0.6));
                 double len = end.distanceTo(eye);
                 // a pool of light just ahead of you, fading out along the beam (not a bright spot wherever the crosshair lands)
-                double[][] steps = {{1.6, 15}, {3.5, 14}, {6, 12}, {9, 10}, {13, 8}, {18, 6}};
-                for (double[] st : steps) {
+                for (double[] st : STEPS) {
                     if (st[0] > len) break;
                     want.merge(BlockPos.containing(eye.add(look.scale(st[0]))), (int) st[1], Math::max);
                 }
@@ -223,8 +237,9 @@ public final class Lights {
                     torch.setDamageValue(torch.getDamageValue() + 1);
                     if (torch.getDamageValue() >= torch.getMaxDamage() - 1) {
                         setOn(torch, false);
-                        p.sendOverlayMessage(Component.literal("The flashlight flickers and dies. You'll need a battery."));
-                        level.playSound(null, p.blockPosition(), SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.PLAYERS, 0.6f, 0.8f);
+                        p.sendOverlayMessage(Component.literal("The last of the light goes out of the flashlight. You'll need a battery."));
+                        net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, p, "flashlight_flat");
+                        level.playSound(null, p.blockPosition(), CLICK_OFF, SoundSource.PLAYERS, 0.8f, 0.8f);
                     }
                 }
                 scareAnimations(level, p, eye, look, len);
@@ -255,7 +270,7 @@ public final class Lights {
                     }
                     if (level.dimension() == net.lal.backrooms.level1.Level1.KEY)
                         for (var sm : level.getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, p.getBoundingBox().inflate(16)))
-                            if (sm.getBoundingBox().inflate(0.4).clip(eye, end).isPresent()) sm.inBeam();
+                            if (sm.getBoundingBox().inflate(0.4).clip(eye, end).isPresent()) sm.inBeam(p);
                 }
             }
             for (ItemStack g : List.of(p.getMainHandItem(), p.getOffhandItem()))              // a glow stick: a dim green glow, for two minutes
@@ -274,48 +289,12 @@ public final class Lights {
             if (level.dimension() == net.lal.backrooms.level1.Level1.KEY)
                 for (var sm : level.getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, p.getBoundingBox().inflate(40)))
                     if (!sm.isRemoved()) want.putIfAbsent(BlockPos.containing(sm.getX(), sm.getY() + 1.6, sm.getZ()), 7);
-            // put down the new lights, take up the old
-            Set<String> mine = new HashSet<>();
-            for (var e : want.entrySet()) {
-                BlockPos at = e.getKey();
-                BlockState here = level.getBlockState(at);
-                if (here.is(HELD_LIGHT)) {
-                    if (here.getValue(HeldLightBlock.LEVEL) < e.getValue()) level.setBlock(at, here.setValue(HeldLightBlock.LEVEL, e.getValue()), Block.UPDATE_ALL);
-                } else if (here.isAir()) level.setBlock(at, HELD_LIGHT.defaultBlockState().setValue(HeldLightBlock.LEVEL, e.getValue()), Block.UPDATE_ALL);
-                else continue;
-                String k = key(level, at);
-                mine.add(k);
-                LIT.add(k);
-                LEVEL_OF.put(k, level);
-            }
-            drop(p.getUUID(), mine, level);
-            MINE.put(p.getUUID(), mine);
-            WHERE.put(p.getUUID(), level);
+            if (want.isEmpty()) { MINE.remove(p.getUUID()); WHERE.remove(p.getUUID()); }
+            else { MINE.put(p.getUUID(), want); WHERE.put(p.getUUID(), level); }
         }
-        for (UUID gone : new HashSet<>(MINE.keySet())) if (!seen.contains(gone)) drop(gone, Set.of(), WHERE.get(gone));
+        MINE.keySet().retainAll(seen);
+        WHERE.keySet().retainAll(seen);
     }
-
-    /** Takes up the player's lights that aren't wanted any more. */
-    private static void drop(UUID player, Set<String> keep, ServerLevel unused) {
-        Set<String> was = MINE.get(player);
-        if (was == null) return;
-        for (String k : was) {
-            if (keep.contains(k)) continue;
-            boolean someoneElse = false;
-            for (var e : MINE.entrySet()) if (!e.getKey().equals(player) && e.getValue().contains(k)) someoneElse = true;
-            if (someoneElse) continue;
-            LIT.remove(k);
-            ServerLevel in = LEVEL_OF.remove(k);
-            BlockPos pos = BlockPos.of(Long.parseLong(k.substring(k.lastIndexOf('|') + 1)));
-            if (in != null && in.isLoaded(pos) && in.getBlockState(pos).is(HELD_LIGHT)) in.removeBlock(pos, false);
-        }
-        if (keep.isEmpty()) {
-            MINE.remove(player);
-            WHERE.remove(player);
-        }
-    }
-
-    private static final Map<String, ServerLevel> LEVEL_OF = new HashMap<>();
 
     /** Animations caught in the beam: two seconds of real light and they give up, and fade away. */
     private static void scareAnimations(ServerLevel level, ServerPlayer p, Vec3 eye, Vec3 look, double len) {
@@ -335,7 +314,7 @@ public final class Lights {
         for (net.lal.backrooms.level1.SmilerEntity sm : level.getEntitiesOfClass(net.lal.backrooms.level1.SmilerEntity.class, new AABB(BlockPos.containing(eye)).inflate(BEAM))) {
             Vec3 to = sm.getBoundingBox().getCenter().subtract(eye);
             if (to.length() > BEAM || to.normalize().dot(look) < Math.cos(Math.toRadians(16)) || !p.hasLineOfSight(sm)) continue;
-            sm.inBeam();
+            sm.inBeam(p);
             if (sm.isRemoved()) p.sendOverlayMessage(Component.literal("The beam finds it. The grin goes out like a light, and it's gone."));
         }
     }
@@ -343,23 +322,16 @@ public final class Lights {
     /** Where the lights are and how bright (tests). */
     public static String describe() {
         StringBuilder sb = new StringBuilder();
-        for (String k : LIT) {
-            ServerLevel l = LEVEL_OF.get(k);
-            BlockPos pos = BlockPos.of(Long.parseLong(k.substring(k.lastIndexOf('|') + 1)));
-            BlockState st = l == null ? null : l.getBlockState(pos);
-            sb.append(pos.toShortString()).append('=').append((int) (st != null && st.is(HELD_LIGHT) ? st.getValue(HeldLightBlock.LEVEL) : -1)).append(' ');
-        }
+        for (var m : MINE.values()) for (var g : m.entrySet()) sb.append(g.getKey().toShortString()).append('=').append(g.getValue()).append(' ');
         return sb.toString();
     }
 
-    /** Lights currently kept up (tests). */
+    /** How many places carried light is counted from (tests). */
     public static int litCount() {
-        return LIT.size();
+        return MINE.values().stream().mapToInt(Map::size).sum();
     }
 
     public static void clear() {
-        LIT.clear();
-        LEVEL_OF.clear();
         MINE.clear();
         WHERE.clear();
         SCARED.clear();

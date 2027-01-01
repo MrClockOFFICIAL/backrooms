@@ -1,72 +1,73 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
-  "t": "backrooms:block/l94_interior",
-  "particle": "backrooms:block/l94_interior"
+  "t": "backrooms:block/motion_furniture",
+  "particle": "backrooms:block/motion_furniture"
  },
  "elements": [
   {
    "from": [
-    -2,
+    -3,
     0,
-    -2
+    -3
    ],
    "to": [
-    18,
-    0.6,
-    18
+    19,
+    0.5,
+    19
    ],
    "faces": {
     "north": {
      "uv": [
-      14.0,
       2.0,
-      16.0,
-      4.0
+      4.8055,
+      4.0,
+      4.868
      ],
      "texture": "#t"
     },
     "south": {
      "uv": [
-      14.0,
       2.0,
-      16.0,
-      4.0
+      4.3919,
+      4.0,
+      4.4544
      ],
      "texture": "#t"
     },
     "east": {
      "uv": [
-      14.0,
       2.0,
-      16.0,
-      4.0
+      5.1538,
+      4.0,
+      5.2163
      ],
      "texture": "#t"
     },
     "west": {
      "uv": [
-      14.0,
       2.0,
-      16.0,
-      4.0
+      4.2177,
+      4.0,
+      4.2802
      ],
      "texture": "#t"
     },
     "up": {
      "uv": [
-      14.0,
-      2.0,
-      16.0,
-      4.0
+      8.0,
+      6.0,
+      10.0,
+      8.0
      ],
      "texture": "#t"
     },
     "down": {
      "uv": [
-      14.0,
       2.0,
-      16.0,
-      4.0
+      4.0,
+      4.0,
+      6.0
      ],
      "texture": "#t"
     }

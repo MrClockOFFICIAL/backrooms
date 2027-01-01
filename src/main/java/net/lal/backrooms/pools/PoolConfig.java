@@ -17,6 +17,7 @@ import net.lal.backrooms.BackroomsMod;
  */
 public final class PoolConfig {
     public static final int VERSION = 5;
+    /** Which layout this file has, so that old ones can be brought up to date. Not to be changed. */
     public int version = VERSION;
 
     /** "v4" builds new ground as a stack of floors, each a maze; "v3" as one floor of maze; "v2" as the open main floor it was before; "v1" as the old five levels. Ground already built always stays as it is. */
@@ -27,9 +28,13 @@ public final class PoolConfig {
     public Fog fog = new Fog();
 
     public static final class Fog {
+        /** Hours spent in the poolrooms between two thick fogs, and between two leaks of chlorine (0: never). */
         public double hoursPerThick = 1, hoursPerChlorine = 4;
+        /** Seconds a thick fog and a leak last, and how long the warning is. */
         public int thickSeconds = 180, chlorineSeconds = 90, warningSeconds = 10;
+        /** What chlorine does every two seconds (2: a heart), and how much of that gets through a Dust Respirator (0 to 1). */
         public float damage = 2, respirator = 0.5f;
+        /** Whether chlorine blurs your sight. */
         public boolean blur = true;
     }
 
@@ -60,7 +65,9 @@ public final class PoolConfig {
     public static final class Maze {
         /** The most ways out of an ordinary room (1 to 4), the share of passages that end nowhere, the share of extra links that make loops, how far you can see (in blocks). */
         public int exits = 3;
+        /** The share of passages that end nowhere, and of extra links that make loops (0 to 1). */
         public double deadEnds = 0.25, loops = 0.15;
+        /** How far you can see at most, in blocks. */
         public int sightline = 28;
         /** Of a maze's rooms: how many are of the region's own family, how many are small, how many are lookalike junctions, how many are big halls. */
         public double ownFamily = 0.65, smallRooms = 0.22, junctions = 0.09, bigHalls = 0.06;
@@ -71,6 +78,7 @@ public final class PoolConfig {
         public double lowPassages = 0.25, culverts = 0.15, underwaterPassages = 0.35, catwalks = 0.15, stairs = 0.15, oneWays = 0.10;
         /** One region of this many has a one-of-a-kind area (0: none), and how often it is each of them (weights). */
         public int uniqueEvery = 12;
+        /** How often a one-of-a-kind area is each of them, next to the others. */
         public java.util.Map<String, Double> unique = weights();
 
         private static java.util.Map<String, Double> weights() {
@@ -129,6 +137,7 @@ public final class PoolConfig {
     public Objects objects = new Objects();
 
     public static final class Objects {
+        /** Objects: how many there are in ordinary rooms, passages and big halls (1: as made); how often a corner has a little scene, and how often a scene is a wrong one (0 to 1). */
         public double rooms = 1, passages = 1, bigHalls = 0.3, scenes = 0.45, wrongScenes = 0.02;
     }
 

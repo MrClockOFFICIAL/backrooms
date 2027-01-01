@@ -11,14 +11,13 @@ import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptio
 import net.lal.backrooms.rdd.Rdd;
 import net.lal.backrooms.rdd.RddDocs;
 import net.lal.backrooms.rdd.RddInstall;
-import net.lal.backrooms.rdd.RddMultiblock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The build guide's pictures: each tier of the Reality Displacement Device built exactly as the blueprint shows (with the cradle),
+ * The build guide's pictures: each tier of the Reality Displacement Device built exactly as the blueprint shows,
  * checked by the game as complete, and photographed; and the guide book itself, opened to its blueprint pages.
  */
 public class RddGuideClientTest implements FabricClientGameTest {
@@ -38,17 +37,15 @@ public class RddGuideClientTest implements FabricClientGameTest {
                 int tier = t;
                 BlockPos o = new BlockPos(400 + t * 40, -60, 400);
                 String problems = server.computeOnServer(s -> {
-                    BlockPos comp = RddClientTest.build(s.overworld(), o, tier);
-                    for (BlockPos q : RddMultiblock.cradleCells(o, Direction.Axis.X)) s.overworld().setBlock(q, RddInstall.RING_FRAME.defaultBlockState(), Block.UPDATE_ALL);
-                    var f = RddMultiblock.check(s.overworld(), comp);
-                    return f.valid && f.cradled() && f.tier == tier ? "" : "valid " + f.valid + " cradled " + f.cradled() + " tier " + f.tier + " " + f.problems.stream().map(c -> c.getString()).toList();
+                    var f = net.lal.backrooms.gate.GateFrame.look(s.overworld(), net.lal.backrooms.rdd.RddDebugBlock.build(s.overworld(), o, tier));
+                    return f.ready() && f.tier == tier ? "" : "ready " + f.ready() + " tier " + f.tier + " " + f.problems.stream().map(c -> c.getString()).toList();
                 });
                 System.out.println("[guide] tier " + t + ": " + (problems.isEmpty() ? "complete" : problems));
                 if (!problems.isEmpty()) throw new AssertionError("tier " + t + " built from the blueprint isn't complete: " + problems);
                 // a three-quarter view from the front-left, and one straight on
-                look(ctx, server, new Vec3(o.getX() - 7.5, o.getY() + 2, o.getZ() - 12.5), new Vec3(o.getX() + 4.5, o.getY() + 3.5, o.getZ()));
+                look(ctx, server, new Vec3(o.getX() - 7.5, o.getY() + 2, o.getZ() + 13.5), new Vec3(o.getX() + 4.5, o.getY() + 3.5, o.getZ()));
                 shot(ctx, sp, "rdd_tier" + t + "_built");
-                look(ctx, server, new Vec3(o.getX() + 4.5, o.getY() + 14, o.getZ() - 7.5), new Vec3(o.getX() + 4.5, o.getY(), o.getZ() - 1));
+                look(ctx, server, new Vec3(o.getX() + 4.5, o.getY() + 14, o.getZ() + 9.5), new Vec3(o.getX() + 4.5, o.getY(), o.getZ() + 2));
                 shot(ctx, sp, "rdd_tier" + t + "_from_above");
             }
             ctx.getInput().pressKey(o -> o.keyToggleGui);

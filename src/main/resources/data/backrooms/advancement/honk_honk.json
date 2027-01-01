@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:scrap_collector",
+ "display": {
+  "icon": {
+   "id": "backrooms:key_fob"
+  },
+  "title": {
+   "translate": "advancements.backrooms.honk_honk.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.honk_honk.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "smiler_lured"
+   }
+  }
+ }
+}

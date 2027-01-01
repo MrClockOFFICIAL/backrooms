@@ -1,0 +1,23 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "backrooms:boombox"
+  },
+  "title": {
+   "translate": "advancements.backrooms.tape_deck.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.tape_deck.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:found_tape"
+  }
+ }
+}

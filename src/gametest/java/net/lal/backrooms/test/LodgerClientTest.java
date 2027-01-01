@@ -37,7 +37,7 @@ public class LodgerClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
@@ -102,6 +102,12 @@ public class LodgerClientTest implements FabricClientGameTest {
             ctx.waitTicks(5);
             server.runOnServer(s -> { double c = ceil(s, spot); e2.setState(LodgerEntity.CREEP); e2.setPos(spot.getX() + 0.5, c - e2.getBbHeight(), spot.getZ() + 0.5); });
             ctx.waitTicks(40);
+            if (e2.state() != LodgerEntity.WARN) server.runOnServer(s -> {
+                var p = s.getPlayerList().getPlayers().getFirst();
+                StringBuilder b = new StringBuilder("[lodger] no warning: it is at " + e2.position() + ", the player at " + p.position() + ", ceiling " + ceil(s, spot) + "; over the spot:");
+                for (int y = 0; y < 8; y++) b.append(' ').append(p.level().getBlockState(spot.above(y)).getBlock().getName().getString());
+                System.out.println(b);
+            });
             check(e2.state() == LodgerEntity.WARN, "the Lodger didn't give its warning over a player standing under it, state " + e2.state());
             below(server, e2, 0.5);
             snap(ctx, "lodger_warning_from_below");

@@ -1,0 +1,88 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "backrooms:block/motion_roof_slate",
+  "a": "backrooms:block/motion_roof_slate",
+  "t": "backrooms:block/motion_trim"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    6,
+    -3.3137
+   ],
+   "to": [
+    16,
+    8,
+    19.3137
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      8,
+      16,
+      10
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      0,
+      8,
+      16,
+      10
+     ]
+    },
+    "east": {
+     "texture": "#a",
+     "uv": [
+      0,
+      8,
+      16,
+      10
+     ]
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      0,
+      8,
+      16,
+      10
+     ]
+    },
+    "up": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "x",
+    "angle": 45
+   }
+  }
+ ]
+}

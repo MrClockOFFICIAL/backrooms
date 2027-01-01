@@ -41,6 +41,7 @@ public final class FunAmbience {
             want = Math.clamp((s - 3) / 25, 0, .7f);
             if (mc.level.getBlockState(BlockPos.containing(mc.player.getEyePosition())).is(FunBlocks.BALLS)) want = 1;
         }
+        want = Math.max(want, FunDull.asked);
         FunDull.now = Math.abs(want - FunDull.now) < .02f ? want : FunDull.now + (want - FunDull.now) * .25f;
         hum = LevelAmbience.keep(mc, hum, FunSounds.HUM, here && !unlit && !big, .4f);
         hall = LevelAmbience.keep(mc, hall, FunSounds.HALL, here && !big, .45f);
@@ -72,7 +73,7 @@ public final class FunAmbience {
         BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
         big = at.getY() > Fun.FLOOR + 5 || at.getY() < Fun.FLOOR - 1;
         if (!big) { big = true; for (int y = 5; y <= 8; y++) if (!mc.level.getBlockState(q.set(at.getX(), Fun.FLOOR + y, at.getZ())).isAir()) big = false; }
-        unlit = mc.level.getMaxLocalRawBrightness(at) < 5;
+        unlit = Math.max(mc.level.getMaxLocalRawBrightness(at), net.lal.backrooms.lights.client.BeamLights.near(mc.player)) < 5;
         for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) for (int y = 1; y <= 3; y++) {
             BlockState s = mc.level.getBlockState(q.set(at.getX() + x, Fun.FLOOR + y, at.getZ() + z));
             if (s.isAir()) continue;

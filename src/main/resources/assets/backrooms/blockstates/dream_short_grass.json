@@ -1,7 +1,21 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/dream_short_grass"
-  }
+  "": [
+   {
+    "model": "backrooms:block/dream_short_grass"
+   },
+   {
+    "model": "backrooms:block/dream_short_grass",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/dream_short_grass",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/dream_short_grass",
+    "y": 270
+   }
+  ]
  }
 }

@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:off_air",
+ "display": {
+  "icon": {
+   "id": "minecraft:armor_stand"
+  },
+  "title": {
+   "translate": "advancements.backrooms.dont_blink.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.dont_blink.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:survived_hunt",
+   "conditions": {
+    "what": "still_life"
+   }
+  }
+ }
+}

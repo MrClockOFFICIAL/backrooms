@@ -90,7 +90,7 @@ public final class Sanity {
             if (s.is(BackroomsMod.POOL_TILE) || s.is(BackroomsMod.DARK_POOL_TILE) || s.is(BackroomsMod.POOL_TILE_STAIRS) || s.is(BackroomsMod.DARK_POOL_TILE_STAIRS))
                 return Place.POOLROOMS;
             if (s.is(BackroomsMod.FISHER_MILL_PLANKS) || s.is(BackroomsMod.FISHER_MILL_CONCRETE) || s.is(BackroomsMod.FISHER_MILL_MUD) || s.is(BackroomsMod.FISHER_MILL_CONCRETE_STAIRS)
-                    || s.is(BackroomsMod.FISHER_MILL_STAIRS) || s.is(BackroomsMod.FISHER_MILL_DEBRIS) || s.is(BackroomsMod.MOMO_HOARD)) {
+                    || s.is(BackroomsMod.FISHER_MILL_STAIRS) || s.is(BackroomsMod.FISHER_MILL_DEBRIS) || s.is(BackroomsMod.MOMO_HOARD) || net.lal.backrooms.fisher_mill.MillBlocks.underfoot(s)) {
                 for (BlockPos q : BlockPos.betweenClosed(at.offset(-5, -1, -5), at.offset(5, 1, 5)))
                     if (level.getBlockState(q).is(BackroomsMod.MOMO_HOARD) || level.getBlockState(q).is(BackroomsMod.MOMO_NEST)) return Place.DEN;
                 return Place.MILL;
@@ -134,7 +134,7 @@ public final class Sanity {
         if (place == Place.NONE) return REGEN;
         float d = DRAIN[place.ordinal()];
         if (place == Place.WATER_DAMAGE) d += new float[]{0, 0, 0.02f, 0.07f, 0.12f}[waterDamageStage(level, p.blockPosition())];     // [DEFAULT] more the further in
-        if (level.getMaxLocalRawBrightness(p.blockPosition()) <= 4) d += DARK;
+        if (Math.max(level.getMaxLocalRawBrightness(p.blockPosition()), net.lal.backrooms.lights.Lights.carried(level, p.blockPosition())) <= 4) d += DARK;
         AABB near = p.getBoundingBox().inflate(32);
         for (var e : level.getEntitiesOfClass(net.lal.backrooms.momo.MomoEntity.class, near, x -> x.isAlive()))
             d += e.isHunting() ? MOMO_HUNTING : MOMO;
@@ -161,6 +161,10 @@ public final class Sanity {
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(20, 70, 30));
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("Water Damage")));
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("Level 0.11")));
+            }
+            if (here == Place.COLLECTIVE && net.lal.backrooms.collective.Collective.inFirstRoom(level, p.blockPosition())) {        // (the one place in there that does you good)
+                if (before < MAX) set(p, Math.min(MAX, before + .1f));
+                continue;
             }
             float now = Math.clamp(before + rate(level, p, here), 0, MAX);
             if (now != before) set(p, now);

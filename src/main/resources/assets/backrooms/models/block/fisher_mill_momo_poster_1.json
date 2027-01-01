@@ -1,31 +1,230 @@
 {
  "parent": "minecraft:block/block",
+ "ambientocclusion": true,
  "textures": {
-  "t": "backrooms:block/fisher_mill_momo_poster_1",
+  "old_tape": "backrooms:block/mill/obj/old_tape",
+  "p": "backrooms:block/fisher_mill_momo_poster_1",
+  "paper": "backrooms:block/mill/obj/paper",
   "particle": "backrooms:block/fisher_mill_momo_poster_1"
  },
  "elements": [
   {
    "from": [
-    0,
-    0,
-    15.9
+    2.6,
+    4.2,
+    15.72
    ],
    "to": [
-    16,
-    16,
-    15.9
+    13.4,
+    15.6,
+    15.8
    ],
    "faces": {
     "north": {
-     "texture": "#t",
      "uv": [
       0,
       0,
       16,
-      16
-     ]
+      12.49
+     ],
+     "texture": "#p"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      12.49
+     ],
+     "texture": "#paper"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.3
+     ],
+     "texture": "#paper"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.3
+     ],
+     "texture": "#paper"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.3
+     ],
+     "texture": "#paper"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.3
+     ],
+     "texture": "#paper"
     }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     15.7
+    ],
+    "x": 0,
+    "y": 0,
+    "z": 2.2
+   }
+  },
+  {
+   "from": [
+    2.6,
+    1,
+    15.72
+   ],
+   "to": [
+    13.4,
+    4.2,
+    15.78
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      12.49,
+      16,
+      16
+     ],
+     "texture": "#p"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      5
+     ],
+     "texture": "#paper"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     4.2,
+     15.75
+    ],
+    "x": 14,
+    "y": 0,
+    "z": 2.2
+   }
+  },
+  {
+   "from": [
+    1.9,
+    14.8,
+    15.66
+   ],
+   "to": [
+    4.5,
+    15.8,
+    15.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      6
+     ],
+     "texture": "#old_tape"
+    }
+   },
+   "rotation": {
+    "origin": [
+     3.2,
+     15.3,
+     15.68
+    ],
+    "x": 0,
+    "y": 0,
+    "z": 38
+   }
+  },
+  {
+   "from": [
+    11.5,
+    14.8,
+    15.66
+   ],
+   "to": [
+    14.1,
+    15.8,
+    15.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      6
+     ],
+     "texture": "#old_tape"
+    }
+   },
+   "rotation": {
+    "origin": [
+     12.8,
+     15.3,
+     15.68
+    ],
+    "x": 0,
+    "y": 0,
+    "z": -34
+   }
+  },
+  {
+   "from": [
+    1.5,
+    7.5,
+    15.66
+   ],
+   "to": [
+    4.1,
+    8.5,
+    15.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      6
+     ],
+     "texture": "#old_tape"
+    }
+   },
+   "rotation": {
+    "origin": [
+     2.8,
+     8,
+     15.68
+    ],
+    "x": 0,
+    "y": 0,
+    "z": 8
    }
   }
  ]

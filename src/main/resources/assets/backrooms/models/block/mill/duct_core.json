@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "galv": "backrooms:block/mill/obj/galv",
+  "particle": "backrooms:block/mill/obj/galv"
+ },
+ "elements": [
+  {
+   "from": [
+    2.9,
+    2.9,
+    2.9
+   ],
+   "to": [
+    13.1,
+    13.1,
+    13.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.8,
+      2.9,
+      16.0,
+      13.1
+     ],
+     "texture": "#galv"
+    },
+    "south": {
+     "uv": [
+      5.8,
+      2.9,
+      16.0,
+      13.1
+     ],
+     "texture": "#galv"
+    },
+    "east": {
+     "uv": [
+      5.8,
+      2.9,
+      16.0,
+      13.1
+     ],
+     "texture": "#galv"
+    },
+    "west": {
+     "uv": [
+      5.8,
+      2.9,
+      16.0,
+      13.1
+     ],
+     "texture": "#galv"
+    },
+    "up": {
+     "uv": [
+      5.8,
+      2.9,
+      16.0,
+      13.1
+     ],
+     "texture": "#galv"
+    },
+    "down": {
+     "uv": [
+      5.8,
+      2.9,
+      16.0,
+      13.1
+     ],
+     "texture": "#galv"
+    }
+   }
+  }
+ ]
+}

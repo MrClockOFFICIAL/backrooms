@@ -228,7 +228,7 @@ pickaxe = json.load(open(D + "minecraft/tags/block/mineable/pickaxe.json"))
 
 def drops_self(name):
     w(D + f"backrooms/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [
-        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"backrooms:{name}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"backrooms:{name}"}], "condition": {"type": "minecraft:survives_explosion"}}]})
     if f"backrooms:{name}" not in pickaxe["values"]:
         pickaxe["values"].append(f"backrooms:{name}")
 
@@ -351,7 +351,7 @@ for outward in ("false", "true"):
         uv = [round(U + i * U, 4), round((6 - j) * U, 4), round(U + (i + 1) * U, 4), round((7 - j) * U, 4)]
         mname = f"rdd_rift_{'out' if outward == 'true' else 'in'}_{part}"
         w(R + f"models/block/{mname}.json", {"ambientocclusion": False, "textures": {"t": tex, "particle": tex}, "elements": [
-            {"from": [0, 0, 7.5], "to": [16, 16, 8.5], "shade": False, "light_emission": 12,
+            {"from": [0, 0, 7.5], "to": [16, 16, 8.5], "shade_direction_override": "up", "light_emission": 12,
              "faces": {"north": {"uv": uv, "texture": "#t"}, "south": {"uv": [uv[2], uv[1], uv[0], uv[3]], "texture": "#t"}}}]})
         for axis, y in (("x", 0), ("z", 90)):
             variants[f"axis={axis},outward={outward},part={part}"] = {"model": f"backrooms:block/{mname}"} | ({"y": y} if y else {})

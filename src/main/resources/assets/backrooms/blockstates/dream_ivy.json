@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/dream_ivy"
+  },
+  "facing=east": {
+   "model": "backrooms:block/dream_ivy",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/dream_ivy",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/dream_ivy",
+   "y": 270
+  }
+ }
+}

@@ -28,7 +28,7 @@ public final class AudioTest {
     public static final Map<String, String[]> PLACES = new LinkedHashMap<>();
     static {
         PLACES.put("level0", new String[] {"ambient.backrooms.level0", "ambient.backrooms.crying", "block.backrooms.flickering_wallpaper", "block.backrooms.alloy_hum", "block.backrooms.pr", "block.backrooms.intercom"});
-        PLACES.put("parking_lot", new String[] {"ambient.backrooms.level1", "block.backrooms.l1"});
+        PLACES.put("parking_lot", new String[] {"ambient.backrooms.level1", "ambient.backrooms.lot", "block.backrooms.l1"});
         PLACES.put("poolrooms", new String[] {"ambient.backrooms.poolrooms", "ambient.backrooms.pools"});
         PLACES.put("fisher_mill", new String[] {"ambient.backrooms.mill"});
         PLACES.put("den", new String[] {"ambient.backrooms.den"});
@@ -41,6 +41,12 @@ public final class AudioTest {
         PLACES.put("red_street", new String[] {"ambient.backrooms.street"});
         PLACES.put("exit", new String[] {"ambient.backrooms.exit"});
         PLACES.put("basement", new String[] {"ambient.backrooms.basement", "block.backrooms.pull_chain"});
+        for (net.lal.backrooms.facility.DoorKind.Style s : net.lal.backrooms.facility.DoorKind.Style.values()) {                    // (each style's by itself: there are some two hundred and fifty of the doors' in all)
+            java.util.List<String> l = new ArrayList<>(List.of("doors.bolt_" + s.id(), "doors.bolt_" + s.id() + "_far"));
+            for (String e : new String[]{"slam_", "stop_"}) for (var k : net.lal.backrooms.facility.DoorKind.ALL) if (k.style() == s) for (String v : new String[]{"", "_far", "_hall"}) l.add("doors." + e + k.id() + v);
+            PLACES.put("doors_" + s.id(), l.toArray(String[]::new));
+        }
+        PLACES.put("doors_all", new String[] {"doors"});
         PLACES.put("water_damage", new String[] {"ambient.backrooms.water"});
     }
 
@@ -116,7 +122,7 @@ public final class AudioTest {
             SoundEvent ev = BuiltInRegistries.SOUND_EVENT.getValue(id);
             if (ev != null) p.level().playSound(null, p.getX(), p.getY() + 1, p.getZ(), ev, SoundSource.MASTER, 1f, 1f);
             s.playing = id;
-            s.clock = CUT_TICKS;
+            s.clock = id.getPath().startsWith("doors.") ? CUT_TICKS / 2 : CUT_TICKS;
             p.sendSystemMessage(Component.literal((s.index + 1) + "/" + s.ids.size() + "  " + id.getPath()).withStyle(ChatFormatting.GRAY));
         }
     }

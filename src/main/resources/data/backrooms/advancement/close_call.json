@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:being_watched",
+ "display": {
+  "icon": {
+   "id": "minecraft:feather"
+  },
+  "title": {
+   "translate": "advancements.backrooms.close_call.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.close_call.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:survived_hunt",
+   "conditions": {
+    "what": "momo"
+   }
+  }
+ }
+}

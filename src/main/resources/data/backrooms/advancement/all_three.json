@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:follow_the_cloth",
+ "display": {
+  "icon": {
+   "id": "minecraft:map"
+  },
+  "title": {
+   "translate": "advancements.backrooms.all_three.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.all_three.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:completed",
+   "conditions": {
+    "what": "settlements"
+   }
+  }
+ }
+}

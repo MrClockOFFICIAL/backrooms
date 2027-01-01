@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "backrooms:l94_door"
+  },
+  "title": {
+   "translate": "advancements.backrooms.motion_picture.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.motion_picture.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "level94"
+   }
+  }
+ }
+}

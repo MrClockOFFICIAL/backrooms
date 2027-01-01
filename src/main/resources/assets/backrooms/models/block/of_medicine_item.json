@@ -2,7 +2,7 @@
  "parent": "minecraft:block/block",
  "textures": {
   "t0": "backrooms:block/of/white",
-  "t1": "backrooms:block/of/red",
+  "t1": "backrooms:block/of/aid_green",
   "particle": "backrooms:block/of/white"
  },
  "elements": [

@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:white_reinforced_concrete",
+ "result": {
+  "id": "backrooms:white_reinforced_concrete_wall",
+  "count": 1
+ }
+}

@@ -116,6 +116,7 @@ final class MomoPhone {
         if (!first) line = PhoneSlots.corrupt(p, me, line, voice);
         if (voice) line = PhoneCalls.transcript(line);
         Object chat = sendOperator.invoke(repo(s), SERVER, profile(s), p.getUUID().toString(), line, true);
+        net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.MOMO, p, "text");
         if (first) chat = sendOperator.invoke(repo(s), SERVER, profile(s), p.getUUID().toString(), NUMBER, true);  // her number, so it can be texted back later
         me.chat = (String) chatId.invoke(chat);
         if (!me.revealed) me.revealedAt = System.currentTimeMillis();

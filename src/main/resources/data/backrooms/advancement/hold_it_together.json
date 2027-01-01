@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:losing_it",
+ "display": {
+  "icon": {
+   "id": "backrooms:almond_milk"
+  },
+  "title": {
+   "translate": "advancements.backrooms.hold_it_together.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.hold_it_together.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:sanity_changed",
+   "conditions": {
+    "what": "back_to_75"
+   }
+  }
+ }
+}

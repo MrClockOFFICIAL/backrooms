@@ -6,7 +6,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -25,7 +24,7 @@ public final class FisherMillItems {
     /** A brown glass bottle of something bitter. Cures Fisher Mill's Disease. */
     public static final Item OLD_MEDICINE = register("old_medicine", new Item.Properties().stacksTo(8).usingConvertsTo(Items.GLASS_BOTTLE)
             .component(net.minecraft.core.component.DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.6f).animation(ItemUseAnimation.DRINK)
-                    .sound(SoundEvents.GENERIC_DRINK).hasConsumeParticles(false)
+                    .sound(MillSounds.holder(MillSounds.MEDICINE)).hasConsumeParticles(false)
                     .onConsume(new RemoveStatusEffectsConsumeEffect(BackroomsMod.FISHER_MILLS_DISEASE)).build()));
     /** A canvas dust respirator. Worn on your head, it keeps the asbestos out, until it wears through. */
     public static final Item RESPIRATOR = register("respirator", new Item.Properties().stacksTo(1).durability(240).equippable(EquipmentSlot.HEAD));
@@ -34,6 +33,10 @@ public final class FisherMillItems {
     public static final Item MOMOS_BELL = register("momos_bell", new Item.Properties().stacksTo(1).durability(3), DenItems.Bell::new);
     public static final Item WALL_CHALK = register("wall_chalk", new Item.Properties().stacksTo(1).durability(48), DenItems.Chalk::new);
     public static final Item LOST_COMPASS = register("lost_compass", new Item.Properties().stacksTo(1), DenItems.Compass::new);
+
+    /** The seven brass tags, 8 to 14, and what they're for (see {@link MillSearch}, {@link MillWhistle}). */
+    public static final java.util.List<Item> TAGS = java.util.stream.IntStream.rangeClosed(MillPower.FIRST, MillPower.LAST).mapToObj(n -> register("mill_tag_" + n, new Item.Properties().stacksTo(1))).toList();
+    public static final Item MILL_WHISTLE = register("mill_whistle", new Item.Properties().stacksTo(1), MillWhistle::new);
 
     private static Item register(String name, Item.Properties props) {
         return register(name, props, Item::new);

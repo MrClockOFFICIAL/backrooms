@@ -138,6 +138,9 @@ public final class MomoSpawner {
     /** Far enough off, and never popping into existence right in front of someone at close range. */
     private static boolean goodSpot(ServerPlayer player, BlockPos at, MomoConfig cfg) {
         if (at == null) return false;
+        ServerLevel level = player.level();
+        if (net.lal.backrooms.level1.halls.Bases.in(player) != null || net.lal.backrooms.level1.halls.Bases.in(level, at)) return false;                               // nor to anyone in a settlement
+        if (net.lal.backrooms.fisher_mill.FisherMills.inMill(level, player) && !net.lal.backrooms.fisher_mill.FisherMills.get(level).inRoom(at)) return false;   // never on a roof, or between the walls
         Vec3 pos = Vec3.atBottomCenterOf(at);
         double d = pos.distanceTo(player.position());
         return d >= cfg.minSpawnDistance && !(d < 28 && PlayerObservation.inView(player, pos.add(0, 1.35, 0), 64));
@@ -153,7 +156,7 @@ public final class MomoSpawner {
         for (int i = 0; i < 80; i++) {
             double a = r.nextDouble() * Math.PI * 2, d = 18 + r.nextDouble() * 22;
             BlockPos p = BlockPos.containing(player.getX() + Math.cos(a) * d, player.getY(), player.getZ() + Math.sin(a) * d);
-            if (!mills.inside(p.getX() + 0.5, p.getY(), p.getZ() + 0.5)) continue;
+            if (!mills.inRoom(p)) continue;
             if (!level.getBlockState(p.below()).isSolidRender()) continue;
             if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()
                     || !level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()
@@ -224,7 +227,7 @@ public final class MomoSpawner {
         BlockPos at = LurkPointFinder.hallwayEnd(level, player, 26, 45, r);
         if (at == null) at = LurkPointFinder.find(level, player, player.position(), 24, 40, LurkPointFinder.Visibility.PEEK, null, r);
         if (at == null && net.lal.backrooms.fisher_mill.FisherMills.inMill(level, player)) at = millSpot(level, player, r);
-        if (at == null) return null;
+        if (at == null || net.lal.backrooms.fisher_mill.FisherMills.inMill(level, player) && !net.lal.backrooms.fisher_mill.FisherMills.get(level).inRoom(at)) return null;
         Vec3 pos = Vec3.atBottomCenterOf(at);
         if (PlayerObservation.inView(player, pos.add(0, 1.35, 0), 30)) return null;
         MomoApparition ghost = MomoEntities.MOMO_APPARITION.create(level, EntitySpawnReason.EVENT);

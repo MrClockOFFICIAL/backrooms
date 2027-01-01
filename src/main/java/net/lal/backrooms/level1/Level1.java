@@ -46,6 +46,9 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * there. The garage is built a cell at a time around wherever anyone is ({@link Level1Builder}).
  */
 public final class Level1 {
+    public static final net.lal.backrooms.LevelLinks.Link STAIRS = net.lal.backrooms.LevelLinks.way("lot_stairs", "level0", "parking_lot", "A stairwell down to a steel door", "about 1 section in 28; about 1 of its stairwells in 4 goes back", true);
+    public static final net.lal.backrooms.LevelLinks.Link GENERATOR = net.lal.backrooms.LevelLinks.way("lot_generator", "overworld", "parking_lot", "A Level 1 Generator", "one that's been placed", true);
+
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1"));
     /** "dimension|x|y|z|yaw": where you came down from, to go back to. */
     public static final AttachmentType<String> CAME_FROM = AttachmentRegistry.create(
@@ -81,8 +84,14 @@ public final class Level1 {
         PayloadTypeRegistry.clientboundPlay().register(Level1Payload.TYPE, Level1Payload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SitePayload.TYPE, SitePayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SiteStationsPayload.TYPE, SiteStationsPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(net.lal.backrooms.level1.halls.Drift.Soon.TYPE, net.lal.backrooms.level1.halls.Drift.Soon.CODEC);
         Level1Blocks.init();
+        net.lal.backrooms.level1.halls.HallBlocks.init();
         Level1Items.init();
+        net.lal.backrooms.level1.halls.Crates.init();
+        net.lal.backrooms.level1.halls.Lies.init();
+        net.lal.backrooms.level1.halls.Garden.init();
+        net.lal.backrooms.level1.halls.Settlements.init();
         Level1Entities.init();
         Level1Sounds.init();
         Level1Decor.init();
@@ -106,9 +115,16 @@ public final class Level1 {
             for (int j = cj - radius; j <= cj + radius; j++)
                 if (!d.hasCell(i, j)) {
                     b.buildCell(i, j);
-                    d.addCell(i, j);
+                    if (Level1Builder.legacy) d.addCell(i, j); else d.addHall(i, j);
                 }
         return b;
+    }
+
+    /** Builds a piece that's there already over again, as it was planned; false if it isn't there. */
+    public static boolean again(ServerLevel L, int i, int j) {
+        if (!Data.get(L).hasCell(i, j)) return false;
+        builder(L).buildCell(i, j);
+        return true;
     }
 
     private static int[] nextCell(ServerLevel L, Data d) {
@@ -143,8 +159,22 @@ public final class Level1 {
 
     /** Where you come out: in front of one of the first stairwell's doors, on any floor. */
     public static BlockPos arrival(ServerLevel L, int floor) {
+        if (hall(L, BlockPos.ZERO)) return builder(L).halls.region(0, 0).marks.get("door").stream().filter(p -> p.getY() == Level1Builder.floorY(floor)).findFirst().orElseThrow().east();
         int[] sw = builder(L).stairwell(0, 0);
         return new BlockPos(sw[0] + 3, Level1Builder.floorY(floor), sw[1] + 8);
+    }
+
+    /** Whether a place is in the Halls (ground built since Beta 1.3, or not built yet), not the old garage. */
+    public static boolean hall(ServerLevel L, BlockPos p) {
+        int i = Level1Builder.cellOf(p.getX()), j = Level1Builder.cellOf(p.getZ());
+        Data d = Data.get(L);
+        return !d.hasCell(i, j) || d.isHall(i, j);
+    }
+
+    /** A floor's letter. In the old garage they go up, A at the bottom; in the Halls, down. */
+    public static char letter(ServerLevel L, BlockPos p) {
+        int f = Level1Builder.floorOf(p.getY());
+        return hall(L, p) ? net.lal.backrooms.level1.halls.Halls.letter(f) : "ABCD".charAt(Math.max(0, f));
     }
 
     /** Into Level 1, out of a stairwell door, on a floor picked at random (the garage is built round it the first time). */
@@ -161,13 +191,14 @@ public final class Level1 {
             d.setBuilt();
             BackroomsMod.LOGGER.info("The Parking Lot: built round the first stairwell in {} ms; the rest goes up around you as you go", (System.nanoTime() - t0) / 1_000_000);
         }
-        BlockPos at = arrival(L, player.getRandom().nextInt(Level1Builder.FLOORS));
+        boolean hall = hall(L, BlockPos.ZERO);
+        BlockPos at = arrival(L, hall ? net.lal.backrooms.level1.halls.Halls.LOW + player.getRandom().nextInt(net.lal.backrooms.level1.halls.Halls.FLOORS) : player.getRandom().nextInt(Level1Builder.FLOORS));
         L.playSound(null, at, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 0.8f);
         if (Thirst.get(player) < 60) Thirst.set(player, 60);
-        BackroomsDims.send(player, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0);
+        BackroomsDims.send(player, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, hall ? -90 : 0);
         L.playSound(null, at, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.0f, 0.8f);
         player.sendOverlayMessage(Component.literal("Concrete, pillars, the buzz of the tubes; warm, damp air. The Parking Lot. Floor "
-                + "ABCD".charAt(Level1Builder.floorOf(at.getY())) + "."));
+                + letter(L, at) + "."));
         return true;
     }
 
@@ -189,6 +220,7 @@ public final class Level1 {
             if (to == null) to = server.overworld();
             at = to.dimension() == BackroomsDims.LEVEL0 ? Level0Dimension.randomSpot(to, player.getRandom(), 25) : to.getRespawnData().pos();
         }
+        net.lal.backrooms.LevelLinks.by(player, STAIRS);
         player.removeAttached(CAME_FROM);
         BackroomsDims.send(player, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw);
         player.sendOverlayMessage(Component.literal("Up the stairs, through the door. The yellow hum again, and it's cooler."));
@@ -206,6 +238,7 @@ public final class Level1 {
         }
         int n = Math.min(crowbar ? 2 : 1, SCRAP_PER_CAR - taken);
         d.setScrapTaken(origin, taken + n);
+        if (taken + n >= SCRAP_PER_CAR) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.INTERACTED, player, "car_stripped");
         ItemStack s = new ItemStack(Level1Items.SCRAP_ALLOY, n);
         if (!player.getInventory().add(s)) player.spawnAtLocation(L, s);
         if (crowbar) {
@@ -239,6 +272,7 @@ public final class Level1 {
     public static float temperatureAt(ServerLevel L, BlockPos p) {
         if (net.lal.backrooms.pipes.PipeDreams.in(L)) return net.lal.backrooms.pipes.Dangers.temperature(L, p);
         if (L.dimension() != KEY) return 21;
+        if (net.lal.backrooms.level1.halls.Passages.in(p.getY())) return COOL;
         Level1Builder b = builder(L);
         int x = p.getX(), z = p.getZ();
         float off = (float) (b.unit(Math.floorDiv(x, 16), Math.floorDiv(z, 16) * 3 + Level1Builder.floorOf(p.getY()), 90) - 0.5) * 3;
@@ -247,30 +281,48 @@ public final class Level1 {
             case 2 -> -2.5f;
             case 3 -> 2.5f;
             case 4 -> 1f;
+            case 5 -> 2f;                                                                              // (sun, or something like it)
             default -> 0f;
         };
         off -= 0.4f * Level1Builder.floorOf(p.getY());
         return temperature(L.getGameTime()) + off;
     }
 
-    /** Which sector a spot is in: 0 the garage (the Aquila Sector), 1 Gild, 2 Gothic, 3 Ouroboros, 4 Fabled. */
+    /** Which sector a spot is in: 0 the garage (the Aquila Sector), 1 Gild, 2 Gothic, 3 Ouroboros, 4 Fabled, 5 the Garden. */
+    public static final String[] SECTORS = {"the Aquila Sector", "the Gild Sector", "the Gothic Sector", "the Ouroboros Sector", "the Fabled Sector", "the Garden"};
+
+    /** Where somebody is, for /backrooms where: the sector, the floor, the settlement if it's one, and what's painted on the nearest pillar. */
+    public static String where(ServerLevel L, ServerPlayer p) {
+        if (inCorridors(p)) return "The Corridors.";
+        BlockPos at = p.blockPosition();
+        var base = net.lal.backrooms.level1.halls.Bases.in(p);
+        String s = (base != null ? net.lal.backrooms.level1.halls.Bases.NAMES[base.group()] + ", in " : "") + SECTORS[sector(L, at.getX(), at.getZ())];
+        s = Character.toUpperCase(s.charAt(0)) + s.substring(1) + ", floor " + net.lal.backrooms.level1.halls.Halls.letter(net.lal.backrooms.level1.halls.Halls.floorOf(p.getY() + .5));
+        BlockPos best = null;
+        for (BlockPos q : BlockPos.betweenClosed(at.offset(-12, 0, -24), at.offset(12, 3, 24))) if (L.getBlockState(q).is(net.lal.backrooms.level1.halls.HallBlocks.NUMBER) && (best == null || q.distSqr(at) < best.distSqr(at))) best = q.immutable();
+        return s + (best == null ? "." : "; the nearest pillar says " + L.getBlockState(best).getValue(net.lal.backrooms.level1.halls.HallBlocks.NUMBER_OF) + ".");
+    }
+
     public static int sector(ServerLevel L, int x, int z) {
         Level1Builder b = builder(L);
         if (b.fabled(x, z)) return 4;
         if (b.ouroboros(x, z)) return 3;
         if (b.gothic(x, z)) return 2;
         if (b.gild(x, z)) return 1;
+        if (b.garden(x, z)) return 5;
         return 0;
     }
 
     /** The nearest few cells of a sector, built or not: by their stairwells. */
     public static java.util.List<BlockPos> findSector(ServerLevel L, int sector, BlockPos from) {
         java.util.List<BlockPos> out = new java.util.ArrayList<>();
-        int C = Level1Builder.CELL, ci = Math.floorDiv(from.getX(), C), cj = Math.floorDiv(from.getZ(), C), f = Math.clamp(Level1Builder.floorOf(from.getY()), 0, Level1Builder.FLOORS - 1);
+        int C = Level1Builder.CELL, ci = Math.floorDiv(from.getX(), C), cj = Math.floorDiv(from.getZ(), C), f = Level1Builder.floorOf(from.getY());
         for (int q = 0; q <= 60 && out.isEmpty(); q++) for (int i = ci - q; i <= ci + q; i++) for (int j = cj - q; j <= cj + q; j++)
             if (Math.max(Math.abs(i - ci), Math.abs(j - cj)) == q && sector(L, i * C + C / 2, j * C + C / 2) == sector) {
+                BlockPos mid = new BlockPos(i * C + C / 2, Level1Builder.floorY(f), j * C + C / 2);
                 int[] s = builder(L).stairwell(i, j);
-                out.add(new BlockPos(s[0] + 3, Level1Builder.floorY(f), s[1] + 8));
+                BlockPos in = hall(L, mid) ? builder(L).halls.stairs(mid, f) : new BlockPos(s[0] + 3, Level1Builder.floorY(Math.max(0, f)), s[1] + 8);
+                if (in != null) out.add(in);
             }
         out.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(from)));
         return out;
@@ -280,6 +332,13 @@ public final class Level1 {
     public static int switchLights(ServerLevel L, BlockPos at, int r, boolean on) {
         int n = 0, f = Level1Builder.floorOf(at.getY()), y = Level1Builder.floorY(f) + 4;
         Level1Builder b = builder(L);
+        for (BlockPos q : b.halls.lamps(at, r)) {
+            BlockState s = L.getBlockState(q);
+            boolean want = on && !blackout;
+            if (Level1Builder.floorOf(q.getY()) != f || !net.lal.backrooms.level1.halls.HallBuilder.isLamp(s) || s.getValue(Level1Blocks.Tube.LIT) == want) continue;
+            L.setBlock(q, s.setValue(Level1Blocks.Tube.LIT, want), Block.UPDATE_CLIENTS);
+            n++;
+        }
         for (int x = at.getX() - r; x <= at.getX() + r; x++)
             for (int z = at.getZ() - r; z <= at.getZ() + r; z++) {
                 if (!Level1Builder.isLightSpot(x, z)) continue;
@@ -299,6 +358,9 @@ public final class Level1 {
     public static float fog(long now) {
         return ramp(now, fogStart, fogEnd, 200);
     }
+
+    /** Whether somebody's in the Corridors, where none of what goes on in the Halls does. */
+    public static boolean inCorridors(net.minecraft.world.entity.Entity e) { return e.level().dimension() == KEY && net.lal.backrooms.level1.halls.Passages.in(e.getY()); }
 
     public static boolean blackout() {
         return blackout;
@@ -320,21 +382,29 @@ public final class Level1 {
             Level1Builder b = builder(L);
             if (!b.busy()) {
                 int[] c = nextCell(L, d);
-                if (c != null && net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.cell(c[0], c[1], Level1Builder.CELL))) b.startCell(c[0], c[1]);
+                if (c != null && b.ready(c[0], c[1]) && net.lal.backrooms.Ahead.ready(L, net.lal.backrooms.Ahead.Area.cell(c[0], c[1], Level1Builder.CELL))) b.startCell(c[0], c[1]);
             }
             if (b.busy()) {
                 int[] c = b.current();
-                if (b.run(10_000_000L)) d.addCell(c[0], c[1]);
+                if (b.run(10_000_000L)) d.addHall(c[0], c[1]);
             }
             if (now % 20 == 0)                                                   // cells built before the stair fix: their stairwells' headroom
                 for (ServerPlayer p : L.players()) {
                     int ci = Level1Builder.cellOf(p.getX()), cj = Level1Builder.cellOf(p.getZ());
                     for (int i = ci - 1; i <= ci + 1; i++)
                         for (int j = cj - 1; j <= cj + 1; j++)
-                            if (d.hasCell(i, j) && !d.hasHeadroom(i, j) && !(b.busy() && b.current()[0] == i && b.current()[1] == j) && b.headroom(i, j))
+                            if (d.hasCell(i, j) && !d.isHall(i, j) && !d.hasHeadroom(i, j) && !(b.busy() && b.current()[0] == i && b.current()[1] == j) && b.headroom(i, j))
                                 d.addHeadroom(i, j);
                 }
         }
+        if (anyone && Data.get(L).built() && !pauseBuilding) {
+            builder(L).halls.passages.tick();
+            net.lal.backrooms.level1.halls.Ways.tick(L);
+        }
+        if (anyone) net.lal.backrooms.level1.halls.Crates.tick(L);
+        net.lal.backrooms.level1.halls.Lies.tick(L);
+        if (anyone) net.lal.backrooms.level1.halls.Settlements.tick(L);
+        net.lal.backrooms.level1.halls.Flickers.tick(L, anyone && !noEvents);
         RandomSource r = L.getRandom();
         if (nextFog < 0) {
             nextFog = now + (3600 + r.nextInt(3600)) * WEATHER_RARITY;
@@ -346,10 +416,11 @@ public final class Level1 {
             if (now >= nextFog && now >= fogEnd) startFog(L, 1200 + r.nextInt(600));
             if (now >= nextBlackout && !blackout) startBlackout(L, 400 + r.nextInt(600));
         }
+        if (heatEnd > 0 && now == heatEnd) net.lal.backrooms.achieve.Through.over("heat", L);
         if (heatEnd > 0 && now == heatEnd && r.nextInt(4) == 0 && now >= fogEnd) startFog(L, 900 + r.nextInt(600));   // the puddles, steamed off
         if (blackout) {
             if (now >= blackoutEnd) endBlackout(L);
-            else if (now % 40 == 0) for (ServerPlayer p : L.players()) darken(L, p.blockPosition());
+            else if (now % 40 == 0) for (ServerPlayer p : L.players()) if (!inCorridors(p)) darken(L, p.blockPosition());
         }
         if (now % 100 == 0 && !relight.isEmpty()) relightPending(L);
         if (anyone && now % 40 == 0 && !noWorkers) workers(L);
@@ -357,11 +428,14 @@ public final class Level1 {
         if (anyone && now % 20 == 7) SiteStations.sync(L);                                   // where the construction site's work goes on, for each player
         float temp = temperature(now), fog = fog(now);
         if (now % 20 == 0)
-            for (ServerPlayer p : server.getPlayerList().getPlayers())
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                net.lal.backrooms.level1.halls.Garden.second(p);
                 Thirst.second(p.level(), p, p.level() == L, p.level() == L ? temperatureAt(L, p.blockPosition()) : temp, fog);
+            }
         if (now % 10 == 0)
             for (ServerPlayer p : L.players())
-                ServerPlayNetworking.send(p, new Level1Payload(Thirst.get(p), temperatureAt(L, p.blockPosition()), fog, blackout, sector(L, p.getBlockX(), p.getBlockZ())));
+                ServerPlayNetworking.send(p, new Level1Payload(Thirst.get(p), temperatureAt(L, p.blockPosition()), inCorridors(p) ? 0 : fog, blackout && !inCorridors(p), sector(L, p.getBlockX(), p.getBlockZ()),
+                        inCorridors(p) ? 2 : net.lal.backrooms.level1.halls.Bases.in(p) != null ? 1 : 0));
     }
 
     /** The Ouroboros Sector's workers: kept at work round anyone in it, and gone once nobody's near. */
@@ -369,7 +443,7 @@ public final class Level1 {
         Level1Builder b = builder(L);
         RandomSource r = L.getRandom();
         for (ServerPlayer p : L.players()) {
-            if (p.isSpectator() || !b.ouroboros(p.getBlockX(), p.getBlockZ())) continue;
+            if (p.isSpectator() || inCorridors(p) || !b.ouroboros(p.getBlockX(), p.getBlockZ())) continue;
             if (L.getEntitiesOfClass(WorkerEntity.class, p.getBoundingBox().inflate(40, 8, 40)).size() >= MAX_WORKERS) continue;
             int f = Level1Builder.floorOf(p.getY()), y = Level1Builder.floorY(f);
             int cx = Level1Builder.cellOf(p.getX()) * Level1Builder.CELL, cz = Level1Builder.cellOf(p.getZ()) * Level1Builder.CELL;
@@ -403,7 +477,7 @@ public final class Level1 {
         for (SmilerEntity s : all) if (L.getNearestPlayer(s, 80) == null) s.discard();
         if (all.size() >= MAX_SMILERS) return;
         for (ServerPlayer p : L.players()) {
-            if (p.isSpectator() || p.isCreative()) continue;
+            if (p.isSpectator() || p.isCreative() || inCorridors(p)) continue;
             if (r.nextFloat() >= (blackout ? SMILER_CHANCE_BLACKOUT : SMILER_CHANCE)) continue;
             if (L.getEntitiesOfClass(SmilerEntity.class, p.getBoundingBox().inflate(48, 8, 48)).size() >= MAX_SMILERS_NEAR) continue;
             int y = Level1Builder.floorY(Level1Builder.floorOf(p.getY()));
@@ -425,7 +499,8 @@ public final class Level1 {
     public static boolean spawnable(ServerLevel L, BlockPos at) {
         return L.isLoaded(at) && L.getBlockState(at).isAir() && L.getBlockState(at.above()).isAir() && L.getBlockState(at.above(2)).isAir()
                 && !L.getBlockState(at.below()).getCollisionShape(L, at.below()).isEmpty()
-                && L.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, at) <= 1 && L.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, at.above()) <= 1;
+                && net.lal.backrooms.lights.Lights.at(L, at) <= 1 && net.lal.backrooms.lights.Lights.at(L, at.above()) <= 1
+                && !net.lal.backrooms.level1.halls.Bases.in(L, at);
     }
 
     /** The nearest dead car (its front left block) within r blocks, on this floor, or null. */
@@ -451,6 +526,7 @@ public final class Level1 {
         heatEnd = now + ticks;
         nextHeat = heatEnd + (4800 + L.getRandom().nextInt(4800)) * WEATHER_RARITY;
         heatSpikes++;
+        for (ServerPlayer p : L.players()) if (!inCorridors(p)) net.lal.backrooms.achieve.Through.joined("heat", p);
         for (ServerPlayer p : L.players()) p.sendOverlayMessage(Component.literal("The air goes thick and hot, all at once. The concrete's warm to the touch."));
     }
 
@@ -463,13 +539,27 @@ public final class Level1 {
         for (ServerPlayer p : L.players()) p.sendOverlayMessage(Component.literal("The puddles are steaming. A grey fog rolls in, low and thick."));
     }
 
+    /** Ends a heat spike or a fog early: the last ten seconds of it are left, so it goes as it came. */
+    public static void calm(ServerLevel L, boolean heat) {
+        long soon = L.getGameTime() + 200;
+        if (heat) heatEnd = Math.min(heatEnd, soon); else fogEnd = Math.min(fogEnd, soon);
+    }
+
+    /** Ticks left of the blackout (0), the heat (1) or the fog (2); 0 if there's none. */
+    public static long left(ServerLevel L, int what) {
+        long now = L.getGameTime();
+        return Math.max(0, what == 0 ? blackout ? blackoutEnd - now : 0 : (what == 1 ? heatEnd : fogEnd) - now);
+    }
+
     public static void startBlackout(ServerLevel L, int ticks) {
         long now = L.getGameTime();
+        net.lal.backrooms.level1.halls.Flickers.end(L);
         blackout = true;
         blackoutEnd = now + ticks;
         nextBlackout = blackoutEnd + (3600 + L.getRandom().nextInt(4800)) * BLACKOUT_RARITY;
         blackouts++;
         for (ServerPlayer p : L.players()) {
+            if (inCorridors(p)) continue;
             darken(L, p.blockPosition());
             L.playSound(null, p.blockPosition(), LevelSounds.LEVEL1_POWER_DOWN, SoundSource.AMBIENT, 1.5f, 1.0f);
         }
@@ -483,12 +573,39 @@ public final class Level1 {
             else relight.add(k);
         }
         darkened.clear();
-        for (ServerPlayer p : L.players()) L.playSound(null, p.blockPosition(), LevelSounds.LEVEL1_POWER_UP, SoundSource.AMBIENT, 1.2f, 1.0f);
+        for (ServerPlayer p : L.players()) if (!inCorridors(p)) L.playSound(null, p.blockPosition(), LevelSounds.LEVEL1_POWER_UP, SoundSource.AMBIENT, 1.2f, 1.0f);
     }
 
     private static void light(ServerLevel L, BlockPos p) {
         BlockState s = L.getBlockState(p);
-        if ((s.is(Level1Blocks.TUBE) || s.is(Level1Blocks.PANEL_LIGHT)) && !builder(L).deadTube(p.getX(), p.getY(), p.getZ())) L.setBlock(p, s.setValue(Level1Blocks.Tube.LIT, true), Block.UPDATE_CLIENTS);
+        if (net.lal.backrooms.level1.halls.HallBuilder.isLamp(s) || (s.is(Level1Blocks.TUBE) || s.is(Level1Blocks.PANEL_LIGHT)) && !builder(L).deadTube(p.getX(), p.getY(), p.getZ())) L.setBlock(p, s.setValue(Level1Blocks.Tube.LIT, true), Block.UPDATE_CLIENTS);
+    }
+
+    public static boolean isLight(BlockState s) { return net.lal.backrooms.level1.halls.HallBuilder.isLamp(s) || s.is(Level1Blocks.TUBE) || s.is(Level1Blocks.PANEL_LIGHT); }
+
+    /** To be lit when it's loaded again. */
+    public static void relightLater(BlockPos p) { relight.add(p.asLong()); }
+
+    /** Where there are lights that should be on, within so many blocks each way: the Halls' and the old garage's. */
+    public static List<BlockPos> lamps(ServerLevel L, BlockPos c, int R) {
+        List<BlockPos> out = new ArrayList<>(builder(L).halls.lamps(c, R));
+        for (int x = c.getX() - R; x <= c.getX() + R; x++) for (int z = c.getZ() - R; z <= c.getZ() + R; z++)
+            if (Level1Builder.isLightSpot(x, z) && !hall(L, new BlockPos(x, 0, z))) for (int f = 0; f < Level1Builder.FLOORS; f++) out.add(new BlockPos(x, Level1Builder.floorY(f) + 4, z));
+        return out;
+    }
+
+    /** A Smiler there, if there's room, dark, and not too many already. */
+    public static boolean smiler(ServerLevel L, BlockPos at) {
+        if (noSmilers || !spawnable(L, at)) return false;
+        int n = 0;
+        for (net.minecraft.world.entity.Entity e : L.getAllEntities()) if (e instanceof SmilerEntity) n++;
+        if (n >= MAX_SMILERS || L.getEntitiesOfClass(SmilerEntity.class, new net.minecraft.world.phys.AABB(at).inflate(48, 8, 48)).size() >= MAX_SMILERS_NEAR) return false;
+        SmilerEntity s = Level1Entities.SMILER.create(L, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
+        if (s == null) return false;
+        s.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, L.getRandom().nextFloat() * 360, 0);
+        L.addFreshEntity(s);
+        smilersSpawned++;
+        return true;
     }
 
     private static void relightPending(ServerLevel L) {
@@ -504,6 +621,12 @@ public final class Level1 {
     /** Puts out the tubes within 48 blocks of here, on every floor. */
     private static void darken(ServerLevel L, BlockPos c) {
         int R = 48;
+        for (BlockPos p : builder(L).halls.lamps(c, R)) {
+            BlockState s = L.isLoaded(p) ? L.getBlockState(p) : null;
+            if (s == null || !net.lal.backrooms.level1.halls.HallBuilder.isLamp(s) || !s.getValue(Level1Blocks.Tube.LIT)) continue;
+            L.setBlock(p, s.setValue(Level1Blocks.Tube.LIT, false), Block.UPDATE_CLIENTS);
+            darkened.add(p.asLong());
+        }
         for (int x = c.getX() - R; x <= c.getX() + R; x++)
             for (int z = c.getZ() - R; z <= c.getZ() + R; z++) {
                 if (!Level1Builder.isLightSpot(x, z)) continue;
@@ -533,6 +656,10 @@ public final class Level1 {
         blackout = false;
         darkened.clear();
         relight.clear();
+        net.lal.backrooms.level1.halls.Flickers.forget();
+        net.lal.backrooms.level1.halls.Lies.forget();
+        net.lal.backrooms.level1.halls.Garden.forget();
+        net.lal.backrooms.level1.halls.Settlements.forget();
     }
 
     // ------------------------------------------------------------------ what's been built, and stripped
@@ -597,8 +724,45 @@ public final class Level1 {
             }
         }
 
+        private Set<Long> halls;
+
+        /** Whether a cell is one of the Halls: built since Beta 1.3, eight floors deep. */
+        public boolean isHall(int i, int j) {
+            if (halls == null) {
+                halls = new HashSet<>();
+                for (String e : entries) if (e.startsWith("hall|")) { String[] s = e.split("\\|"); halls.add(key(Integer.parseInt(s[1]), Integer.parseInt(s[2]))); }
+            }
+            return halls.contains(key(i, j));
+        }
+
+        void addHall(int i, int j) {
+            addCell(i, j);
+            if (isHall(i, j)) return;
+            halls.add(key(i, j));
+            entries.add("hall|" + i + "|" + j);
+            setDirty();
+        }
+
         /** Regions that are a Pipe Area. */
         public boolean hasPipes(int ri, int rj) { return entries.contains("pipes|" + ri + "|" + rj); }
+
+        private Set<Long> passages;
+
+        /** Whether a cell of the Corridors is there. */
+        public boolean hasPassage(int i, int j) {
+            if (passages == null) {
+                passages = new HashSet<>();
+                for (String e : entries) if (e.startsWith("corr|")) { String[] s = e.split("\\|"); passages.add(key(Integer.parseInt(s[1]), Integer.parseInt(s[2]))); }
+            }
+            return passages.contains(key(i, j));
+        }
+
+        public void addPassage(int i, int j) {
+            if (hasPassage(i, j)) return;
+            passages.add(key(i, j));
+            entries.add("corr|" + i + "|" + j);
+            setDirty();
+        }
 
         void addPipes(int ri, int rj) {
             if (hasPipes(ri, rj)) return;

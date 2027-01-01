@@ -46,7 +46,7 @@ public class MomoSoundsClientTest implements FabricClientGameTest {
         MomoConfig cfg = MomoConfig.get();
         String look0 = cfg.look, sounds0 = cfg.sounds;
         try {
-            UUID even = new UUID(0, 2), odd = new UUID(0, 3);                  // classic look when the id's low bit is 0 ("random" look)
+            UUID even = new UUID(0, 2), odd = new UUID(0, 503);                // the first has the classic look with "random", the second the real one
             cfg.look = "random";
             cfg.sounds = "match";
             check(MomoConfig.classicSounds(even) && !MomoConfig.classicSounds(odd), "match: a classic-look Momo should use the old sounds, a new-look one the new");

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "III",
+  "INI",
+  "IXI"
+ ],
+ "key": {
+  "I": "backrooms:steel_ingot",
+  "N": "minecraft:iron_chain",
+  "X": "minecraft:piston"
+ },
+ "result": {
+  "id": "backrooms:roller_shutter",
+  "count": 3
+ }
+}

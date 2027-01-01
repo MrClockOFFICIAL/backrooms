@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,full=true": {
+   "model": "backrooms:block/town_parts_crate"
+  },
+  "facing=north,full=false": {
+   "model": "backrooms:block/town_parts_crate_empty"
+  },
+  "facing=east,full=true": {
+   "model": "backrooms:block/town_parts_crate",
+   "y": 90
+  },
+  "facing=east,full=false": {
+   "model": "backrooms:block/town_parts_crate_empty",
+   "y": 90
+  },
+  "facing=south,full=true": {
+   "model": "backrooms:block/town_parts_crate",
+   "y": 180
+  },
+  "facing=south,full=false": {
+   "model": "backrooms:block/town_parts_crate_empty",
+   "y": 180
+  },
+  "facing=west,full=true": {
+   "model": "backrooms:block/town_parts_crate",
+   "y": 270
+  },
+  "facing=west,full=false": {
+   "model": "backrooms:block/town_parts_crate_empty",
+   "y": 270
+  }
+ }
+}

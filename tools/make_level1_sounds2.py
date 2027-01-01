@@ -106,81 +106,7 @@ save("item", "pocket_fan", (bp(rng.standard_normal(len(t)), 200, 2500) * 0.5 + n
 t = t_(0.1)
 save("item", "pocket_fan_click", bp(rng.standard_normal(len(t)), 1000, 6000) * np.exp(-t * 80), 0.6)
 
-# ---- the Smiler
-t = t_(2.2)                                                                      # a breathy giggle, pitched wrong, chopped into "he-he-he"
-chops = (np.sin(2 * np.pi * 6 * t) > 0.2).astype(float)
-f = 140 * (1 + 0.15 * np.sin(2 * np.pi * 0.7 * t))
-gig = (tone(f, t) + 0.6 * tone(f * 2.1, t)) * 0.4 + bp(rng.standard_normal(len(t)), 600, 3000) * 0.6
-save("entity", "smiler_ambient", echo(gig * chops * np.sin(np.pi * t / t[-1]) ** 0.5), 0.7)
-t = t_(0.9)                                                                      # teeth chattering
-x = np.zeros(len(t))
-for s in np.arange(0.0, 0.8, 0.055):
-    i = int(s * SR); n = 500
-    x[i:i + n] += bp(rng.standard_normal(n), 2000, 9000) * np.exp(-np.arange(n) / 60)
-save("entity", "smiler_chatter", x, 0.8)
-t = t_(1.6)                                                                      # the scream
-f = 700 + 500 * np.sin(2 * np.pi * 3 * t) + 300 * t
-scream = np.tanh(3 * (tone(f, t) + 0.7 * tone(f * 1.5, t) + 0.5 * bp(rng.standard_normal(len(t)), 1000, 6000)))
-save("entity", "smiler_scream", echo(scream * np.minimum(1, t / 0.05) * np.minimum(1, (t[-1] - t) / 0.4)), 0.95)
-t = t_(1.2)                                                                      # gone: a reversed whoosh, sucked in
-wh = bp(rng.standard_normal(len(t)), 300, 5000) * (t / t[-1]) ** 3
-save("entity", "smiler_vanish", wh * (t < t[-1] - 0.02), 0.8)
-
-
-# ---- ambience loops
-def loop(name, x, gain=0.5):
-    save("ambience", name, x, gain, loop=True)
-
-
-n = int(45 * SR); t = np.arange(n) / SR
-# the Gild Sector: an airy hum in a huge space, reversing beeps far off, rafters creaking
-x = bp(rng.standard_normal(n), 60, 400) * 0.6 + bp(rng.standard_normal(n), 800, 3000) * 0.08 + np.sin(2 * np.pi * 100 * t) * 0.03
-for s in rng.uniform(2, 40, 4):
-    i = int(s * SR); tt = t_(1.6)
-    b = np.sin(2 * np.pi * 1050 * tt) * ((tt % 0.5) < 0.25) * 0.08
-    x[i:i + len(b)] += echo(b)[: n - i]
-for s in rng.uniform(1, 42, 6):
-    i = int(s * SR); tt = t_(1.0)
-    c = bp(rng.standard_normal(len(tt)), 200, 1200) * np.exp(-((tt - 0.4) * 6) ** 2) * 0.3
-    x[i:i + len(c)] += c[: n - i]
-loop("level1_gild_loop", x)
-# the Gothic Sector: a deep drone, ringing round the vaults; slow drips
-x = (tone(55, t) * 0.5 + tone(82.5, t) * 0.3 + tone(110 * (1 + 0.003 * np.sin(2 * np.pi * 0.1 * t)), t) * 0.2) * (0.6 + 0.4 * slow(n, 0.1))
-x += bp(rng.standard_normal(n), 100, 700) * 0.25 * slow(n, 0.2)
-for s in rng.uniform(1, 43, 7):
-    i = int(s * SR); tt = t_(2.5)
-    d = np.sin(2 * np.pi * 1300 * (1 + 0.5 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 14) * 0.25
-    x[i:i + len(d)] += echo(d, ((0.31, 0.5), (0.67, 0.35), (1.1, 0.22), (1.7, 0.12)))[: n - i]
-loop("level1_gothic_loop", x)
-# (the Ouroboros Sector has no loop of its own any more: its construction site is tools/site_audio/build_library.py)
-# the Fabled Sector: old wood creaking, the neon's buzz, a slow, far-off music box
-x = np.sign(np.sin(2 * np.pi * 120 * t)) * 0.012 + bp(rng.standard_normal(n), 60, 300) * 0.25
-for s in rng.uniform(1, 42, 8):
-    i = int(s * SR); tt = t_(1.4)
-    c = bp(rng.standard_normal(len(tt)), 150, 900) * np.abs(np.sin(2 * np.pi * 9 * tt)) * np.exp(-((tt - 0.6) * 4) ** 2) * 0.35
-    x[i:i + len(c)] += c[: n - i]
-notes = [523, 659, 784, 659, 587, 523, 440, 392]
-for k, s in enumerate(np.arange(3, 42, 1.6)):
-    i = int(s * SR); tt = t_(1.5)
-    nb = (np.sin(2 * np.pi * notes[k % len(notes)] * tt) + 0.3 * np.sin(2 * np.pi * notes[k % len(notes)] * 3 * tt)) * np.exp(-tt * 3) * 0.05
-    x[i:i + len(nb)] += bp(nb, 200, 2000)[: n - i]
-loop("level1_fabled_loop", x)
-# Motion by day: a breeze, wind chimes, toy-like birdsong
-x = bp(rng.standard_normal(n), 100, 1200) * 0.3 * (0.5 + 0.5 * slow(n, 0.15))
-for s in rng.uniform(0, 42, 14):
-    i = int(s * SR); tt = t_(2.0)
-    ch = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * 2.5) for f in rng.choice([1320, 1480, 1760, 1980, 2220], 2)) * 0.06
-    x[i:i + len(ch)] += ch[: n - i]
-for s in rng.uniform(0, 42, 18):
-    i = int(s * SR); tt = t_(0.35)
-    bird = np.sin(2 * np.pi * np.cumsum(3000 + 1200 * np.sin(2 * np.pi * 12 * tt)) / SR) * np.sin(np.pi * tt / tt[-1]) * 0.08
-    x[i:i + len(bird)] += bird[: n - i]
-loop("motion_day_loop", x)
-# Motion by night: crickets, a low hum
-cr = np.sin(2 * np.pi * 4300 * t) * ((np.sin(2 * np.pi * 30 * t) > 0) & (np.sin(2 * np.pi * 0.7 * t) > -0.2)) * 0.05
-cr2 = np.sin(2 * np.pi * 4700 * t) * ((np.sin(2 * np.pi * 26 * t + 1) > 0) & (np.sin(2 * np.pi * 0.55 * t + 2) > 0)) * 0.04
-x = cr + cr2 + bp(rng.standard_normal(n), 40, 200) * 0.3
-loop("motion_night_loop", x)
+# (the Smiler's are in make_smiler_sounds.py)
 
 S = R + "sounds.json"
 d = json.load(open(S))
@@ -191,8 +117,6 @@ reg = {
     "item.backrooms.thermometer": ("item/thermometer", "Thermometer beeps"), "item.backrooms.key_fob": ("item/key_fob", "Key fob chirps"),
     "item.backrooms.car_horn": ("item/car_horn", "A car horn"), "item.backrooms.glow_stick": ("item/glow_stick", "Glow stick snaps"),
     "item.backrooms.pocket_fan": ("item/pocket_fan", "Pocket fan whirs"), "item.backrooms.pocket_fan.click": ("item/pocket_fan_click", "Pocket fan clicks"),
-    "entity.backrooms.smiler.ambient": ("entity/smiler_ambient", "Something giggles in the dark"), "entity.backrooms.smiler.chatter": ("entity/smiler_chatter", "Teeth chatter"),
-    "entity.backrooms.smiler.scream": ("entity/smiler_scream", "Smiler screams"), "entity.backrooms.smiler.vanish": ("entity/smiler_vanish", "Smiler vanishes"),
     "ambient.backrooms.level1.gild": ("ambience/level1_gild_loop", "Warehouse hum"), "ambient.backrooms.level1.gothic": ("ambience/level1_gothic_loop", "The vaults ring"),
     "ambient.backrooms.level1.fabled": ("ambience/level1_fabled_loop", "Old wood creaks"),
     "ambient.backrooms.motion.day": ("ambience/motion_day_loop", "A breeze, and wind chimes"), "ambient.backrooms.motion.night": ("ambience/motion_night_loop", "Crickets"),

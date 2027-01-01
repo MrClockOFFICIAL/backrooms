@@ -1,0 +1,949 @@
+{
+ "variants": {
+  "facing=north,part=0": {
+   "model": "backrooms:block/potholes_digger_p0"
+  },
+  "facing=east,part=0": {
+   "model": "backrooms:block/potholes_digger_p0",
+   "y": 90
+  },
+  "facing=south,part=0": {
+   "model": "backrooms:block/potholes_digger_p0",
+   "y": 180
+  },
+  "facing=west,part=0": {
+   "model": "backrooms:block/potholes_digger_p0",
+   "y": 270
+  },
+  "facing=north,part=1": {
+   "model": "backrooms:block/potholes_digger_p1"
+  },
+  "facing=east,part=1": {
+   "model": "backrooms:block/potholes_digger_p1",
+   "y": 90
+  },
+  "facing=south,part=1": {
+   "model": "backrooms:block/potholes_digger_p1",
+   "y": 180
+  },
+  "facing=west,part=1": {
+   "model": "backrooms:block/potholes_digger_p1",
+   "y": 270
+  },
+  "facing=north,part=2": {
+   "model": "backrooms:block/potholes_digger_p2"
+  },
+  "facing=east,part=2": {
+   "model": "backrooms:block/potholes_digger_p2",
+   "y": 90
+  },
+  "facing=south,part=2": {
+   "model": "backrooms:block/potholes_digger_p2",
+   "y": 180
+  },
+  "facing=west,part=2": {
+   "model": "backrooms:block/potholes_digger_p2",
+   "y": 270
+  },
+  "facing=north,part=3": {
+   "model": "backrooms:block/potholes_digger_p3"
+  },
+  "facing=east,part=3": {
+   "model": "backrooms:block/potholes_digger_p3",
+   "y": 90
+  },
+  "facing=south,part=3": {
+   "model": "backrooms:block/potholes_digger_p3",
+   "y": 180
+  },
+  "facing=west,part=3": {
+   "model": "backrooms:block/potholes_digger_p3",
+   "y": 270
+  },
+  "facing=north,part=4": {
+   "model": "backrooms:block/potholes_digger_p4"
+  },
+  "facing=east,part=4": {
+   "model": "backrooms:block/potholes_digger_p4",
+   "y": 90
+  },
+  "facing=south,part=4": {
+   "model": "backrooms:block/potholes_digger_p4",
+   "y": 180
+  },
+  "facing=west,part=4": {
+   "model": "backrooms:block/potholes_digger_p4",
+   "y": 270
+  },
+  "facing=north,part=5": {
+   "model": "backrooms:block/potholes_digger_p5"
+  },
+  "facing=east,part=5": {
+   "model": "backrooms:block/potholes_digger_p5",
+   "y": 90
+  },
+  "facing=south,part=5": {
+   "model": "backrooms:block/potholes_digger_p5",
+   "y": 180
+  },
+  "facing=west,part=5": {
+   "model": "backrooms:block/potholes_digger_p5",
+   "y": 270
+  },
+  "facing=north,part=6": {
+   "model": "backrooms:block/potholes_digger_p6"
+  },
+  "facing=east,part=6": {
+   "model": "backrooms:block/potholes_digger_p6",
+   "y": 90
+  },
+  "facing=south,part=6": {
+   "model": "backrooms:block/potholes_digger_p6",
+   "y": 180
+  },
+  "facing=west,part=6": {
+   "model": "backrooms:block/potholes_digger_p6",
+   "y": 270
+  },
+  "facing=north,part=7": {
+   "model": "backrooms:block/potholes_digger_p7"
+  },
+  "facing=east,part=7": {
+   "model": "backrooms:block/potholes_digger_p7",
+   "y": 90
+  },
+  "facing=south,part=7": {
+   "model": "backrooms:block/potholes_digger_p7",
+   "y": 180
+  },
+  "facing=west,part=7": {
+   "model": "backrooms:block/potholes_digger_p7",
+   "y": 270
+  },
+  "facing=north,part=8": {
+   "model": "backrooms:block/potholes_digger_p8"
+  },
+  "facing=east,part=8": {
+   "model": "backrooms:block/potholes_digger_p8",
+   "y": 90
+  },
+  "facing=south,part=8": {
+   "model": "backrooms:block/potholes_digger_p8",
+   "y": 180
+  },
+  "facing=west,part=8": {
+   "model": "backrooms:block/potholes_digger_p8",
+   "y": 270
+  },
+  "facing=north,part=9": {
+   "model": "backrooms:block/potholes_digger_p9"
+  },
+  "facing=east,part=9": {
+   "model": "backrooms:block/potholes_digger_p9",
+   "y": 90
+  },
+  "facing=south,part=9": {
+   "model": "backrooms:block/potholes_digger_p9",
+   "y": 180
+  },
+  "facing=west,part=9": {
+   "model": "backrooms:block/potholes_digger_p9",
+   "y": 270
+  },
+  "facing=north,part=10": {
+   "model": "backrooms:block/potholes_digger_p10"
+  },
+  "facing=east,part=10": {
+   "model": "backrooms:block/potholes_digger_p10",
+   "y": 90
+  },
+  "facing=south,part=10": {
+   "model": "backrooms:block/potholes_digger_p10",
+   "y": 180
+  },
+  "facing=west,part=10": {
+   "model": "backrooms:block/potholes_digger_p10",
+   "y": 270
+  },
+  "facing=north,part=11": {
+   "model": "backrooms:block/potholes_digger_p11"
+  },
+  "facing=east,part=11": {
+   "model": "backrooms:block/potholes_digger_p11",
+   "y": 90
+  },
+  "facing=south,part=11": {
+   "model": "backrooms:block/potholes_digger_p11",
+   "y": 180
+  },
+  "facing=west,part=11": {
+   "model": "backrooms:block/potholes_digger_p11",
+   "y": 270
+  },
+  "facing=north,part=12": {
+   "model": "backrooms:block/potholes_digger_p12"
+  },
+  "facing=east,part=12": {
+   "model": "backrooms:block/potholes_digger_p12",
+   "y": 90
+  },
+  "facing=south,part=12": {
+   "model": "backrooms:block/potholes_digger_p12",
+   "y": 180
+  },
+  "facing=west,part=12": {
+   "model": "backrooms:block/potholes_digger_p12",
+   "y": 270
+  },
+  "facing=north,part=13": {
+   "model": "backrooms:block/potholes_digger_p13"
+  },
+  "facing=east,part=13": {
+   "model": "backrooms:block/potholes_digger_p13",
+   "y": 90
+  },
+  "facing=south,part=13": {
+   "model": "backrooms:block/potholes_digger_p13",
+   "y": 180
+  },
+  "facing=west,part=13": {
+   "model": "backrooms:block/potholes_digger_p13",
+   "y": 270
+  },
+  "facing=north,part=14": {
+   "model": "backrooms:block/potholes_digger_p14"
+  },
+  "facing=east,part=14": {
+   "model": "backrooms:block/potholes_digger_p14",
+   "y": 90
+  },
+  "facing=south,part=14": {
+   "model": "backrooms:block/potholes_digger_p14",
+   "y": 180
+  },
+  "facing=west,part=14": {
+   "model": "backrooms:block/potholes_digger_p14",
+   "y": 270
+  },
+  "facing=north,part=15": {
+   "model": "backrooms:block/potholes_digger_p15"
+  },
+  "facing=east,part=15": {
+   "model": "backrooms:block/potholes_digger_p15",
+   "y": 90
+  },
+  "facing=south,part=15": {
+   "model": "backrooms:block/potholes_digger_p15",
+   "y": 180
+  },
+  "facing=west,part=15": {
+   "model": "backrooms:block/potholes_digger_p15",
+   "y": 270
+  },
+  "facing=north,part=16": {
+   "model": "backrooms:block/potholes_digger_p16"
+  },
+  "facing=east,part=16": {
+   "model": "backrooms:block/potholes_digger_p16",
+   "y": 90
+  },
+  "facing=south,part=16": {
+   "model": "backrooms:block/potholes_digger_p16",
+   "y": 180
+  },
+  "facing=west,part=16": {
+   "model": "backrooms:block/potholes_digger_p16",
+   "y": 270
+  },
+  "facing=north,part=17": {
+   "model": "backrooms:block/potholes_digger_p17"
+  },
+  "facing=east,part=17": {
+   "model": "backrooms:block/potholes_digger_p17",
+   "y": 90
+  },
+  "facing=south,part=17": {
+   "model": "backrooms:block/potholes_digger_p17",
+   "y": 180
+  },
+  "facing=west,part=17": {
+   "model": "backrooms:block/potholes_digger_p17",
+   "y": 270
+  },
+  "facing=north,part=18": {
+   "model": "backrooms:block/potholes_digger_p18"
+  },
+  "facing=east,part=18": {
+   "model": "backrooms:block/potholes_digger_p18",
+   "y": 90
+  },
+  "facing=south,part=18": {
+   "model": "backrooms:block/potholes_digger_p18",
+   "y": 180
+  },
+  "facing=west,part=18": {
+   "model": "backrooms:block/potholes_digger_p18",
+   "y": 270
+  },
+  "facing=north,part=19": {
+   "model": "backrooms:block/potholes_digger_p19"
+  },
+  "facing=east,part=19": {
+   "model": "backrooms:block/potholes_digger_p19",
+   "y": 90
+  },
+  "facing=south,part=19": {
+   "model": "backrooms:block/potholes_digger_p19",
+   "y": 180
+  },
+  "facing=west,part=19": {
+   "model": "backrooms:block/potholes_digger_p19",
+   "y": 270
+  },
+  "facing=north,part=20": {
+   "model": "backrooms:block/potholes_digger_p20"
+  },
+  "facing=east,part=20": {
+   "model": "backrooms:block/potholes_digger_p20",
+   "y": 90
+  },
+  "facing=south,part=20": {
+   "model": "backrooms:block/potholes_digger_p20",
+   "y": 180
+  },
+  "facing=west,part=20": {
+   "model": "backrooms:block/potholes_digger_p20",
+   "y": 270
+  },
+  "facing=north,part=21": {
+   "model": "backrooms:block/potholes_digger_p21"
+  },
+  "facing=east,part=21": {
+   "model": "backrooms:block/potholes_digger_p21",
+   "y": 90
+  },
+  "facing=south,part=21": {
+   "model": "backrooms:block/potholes_digger_p21",
+   "y": 180
+  },
+  "facing=west,part=21": {
+   "model": "backrooms:block/potholes_digger_p21",
+   "y": 270
+  },
+  "facing=north,part=22": {
+   "model": "backrooms:block/potholes_digger_p22"
+  },
+  "facing=east,part=22": {
+   "model": "backrooms:block/potholes_digger_p22",
+   "y": 90
+  },
+  "facing=south,part=22": {
+   "model": "backrooms:block/potholes_digger_p22",
+   "y": 180
+  },
+  "facing=west,part=22": {
+   "model": "backrooms:block/potholes_digger_p22",
+   "y": 270
+  },
+  "facing=north,part=23": {
+   "model": "backrooms:block/potholes_digger_p23"
+  },
+  "facing=east,part=23": {
+   "model": "backrooms:block/potholes_digger_p23",
+   "y": 90
+  },
+  "facing=south,part=23": {
+   "model": "backrooms:block/potholes_digger_p23",
+   "y": 180
+  },
+  "facing=west,part=23": {
+   "model": "backrooms:block/potholes_digger_p23",
+   "y": 270
+  },
+  "facing=north,part=24": {
+   "model": "backrooms:block/potholes_digger_p24"
+  },
+  "facing=east,part=24": {
+   "model": "backrooms:block/potholes_digger_p24",
+   "y": 90
+  },
+  "facing=south,part=24": {
+   "model": "backrooms:block/potholes_digger_p24",
+   "y": 180
+  },
+  "facing=west,part=24": {
+   "model": "backrooms:block/potholes_digger_p24",
+   "y": 270
+  },
+  "facing=north,part=25": {
+   "model": "backrooms:block/potholes_digger_p25"
+  },
+  "facing=east,part=25": {
+   "model": "backrooms:block/potholes_digger_p25",
+   "y": 90
+  },
+  "facing=south,part=25": {
+   "model": "backrooms:block/potholes_digger_p25",
+   "y": 180
+  },
+  "facing=west,part=25": {
+   "model": "backrooms:block/potholes_digger_p25",
+   "y": 270
+  },
+  "facing=north,part=26": {
+   "model": "backrooms:block/potholes_digger_p26"
+  },
+  "facing=east,part=26": {
+   "model": "backrooms:block/potholes_digger_p26",
+   "y": 90
+  },
+  "facing=south,part=26": {
+   "model": "backrooms:block/potholes_digger_p26",
+   "y": 180
+  },
+  "facing=west,part=26": {
+   "model": "backrooms:block/potholes_digger_p26",
+   "y": 270
+  },
+  "facing=north,part=27": {
+   "model": "backrooms:block/potholes_digger_p27"
+  },
+  "facing=east,part=27": {
+   "model": "backrooms:block/potholes_digger_p27",
+   "y": 90
+  },
+  "facing=south,part=27": {
+   "model": "backrooms:block/potholes_digger_p27",
+   "y": 180
+  },
+  "facing=west,part=27": {
+   "model": "backrooms:block/potholes_digger_p27",
+   "y": 270
+  },
+  "facing=north,part=28": {
+   "model": "backrooms:block/potholes_digger_p28"
+  },
+  "facing=east,part=28": {
+   "model": "backrooms:block/potholes_digger_p28",
+   "y": 90
+  },
+  "facing=south,part=28": {
+   "model": "backrooms:block/potholes_digger_p28",
+   "y": 180
+  },
+  "facing=west,part=28": {
+   "model": "backrooms:block/potholes_digger_p28",
+   "y": 270
+  },
+  "facing=north,part=29": {
+   "model": "backrooms:block/potholes_digger_p29"
+  },
+  "facing=east,part=29": {
+   "model": "backrooms:block/potholes_digger_p29",
+   "y": 90
+  },
+  "facing=south,part=29": {
+   "model": "backrooms:block/potholes_digger_p29",
+   "y": 180
+  },
+  "facing=west,part=29": {
+   "model": "backrooms:block/potholes_digger_p29",
+   "y": 270
+  },
+  "facing=north,part=30": {
+   "model": "backrooms:block/potholes_digger_p30"
+  },
+  "facing=east,part=30": {
+   "model": "backrooms:block/potholes_digger_p30",
+   "y": 90
+  },
+  "facing=south,part=30": {
+   "model": "backrooms:block/potholes_digger_p30",
+   "y": 180
+  },
+  "facing=west,part=30": {
+   "model": "backrooms:block/potholes_digger_p30",
+   "y": 270
+  },
+  "facing=north,part=31": {
+   "model": "backrooms:block/potholes_digger_p31"
+  },
+  "facing=east,part=31": {
+   "model": "backrooms:block/potholes_digger_p31",
+   "y": 90
+  },
+  "facing=south,part=31": {
+   "model": "backrooms:block/potholes_digger_p31",
+   "y": 180
+  },
+  "facing=west,part=31": {
+   "model": "backrooms:block/potholes_digger_p31",
+   "y": 270
+  },
+  "facing=north,part=32": {
+   "model": "backrooms:block/potholes_digger_p32"
+  },
+  "facing=east,part=32": {
+   "model": "backrooms:block/potholes_digger_p32",
+   "y": 90
+  },
+  "facing=south,part=32": {
+   "model": "backrooms:block/potholes_digger_p32",
+   "y": 180
+  },
+  "facing=west,part=32": {
+   "model": "backrooms:block/potholes_digger_p32",
+   "y": 270
+  },
+  "facing=north,part=33": {
+   "model": "backrooms:block/potholes_digger_p33"
+  },
+  "facing=east,part=33": {
+   "model": "backrooms:block/potholes_digger_p33",
+   "y": 90
+  },
+  "facing=south,part=33": {
+   "model": "backrooms:block/potholes_digger_p33",
+   "y": 180
+  },
+  "facing=west,part=33": {
+   "model": "backrooms:block/potholes_digger_p33",
+   "y": 270
+  },
+  "facing=north,part=34": {
+   "model": "backrooms:block/potholes_digger_p34"
+  },
+  "facing=east,part=34": {
+   "model": "backrooms:block/potholes_digger_p34",
+   "y": 90
+  },
+  "facing=south,part=34": {
+   "model": "backrooms:block/potholes_digger_p34",
+   "y": 180
+  },
+  "facing=west,part=34": {
+   "model": "backrooms:block/potholes_digger_p34",
+   "y": 270
+  },
+  "facing=north,part=35": {
+   "model": "backrooms:block/potholes_digger_p35"
+  },
+  "facing=east,part=35": {
+   "model": "backrooms:block/potholes_digger_p35",
+   "y": 90
+  },
+  "facing=south,part=35": {
+   "model": "backrooms:block/potholes_digger_p35",
+   "y": 180
+  },
+  "facing=west,part=35": {
+   "model": "backrooms:block/potholes_digger_p35",
+   "y": 270
+  },
+  "facing=north,part=36": {
+   "model": "backrooms:block/potholes_digger_p36"
+  },
+  "facing=east,part=36": {
+   "model": "backrooms:block/potholes_digger_p36",
+   "y": 90
+  },
+  "facing=south,part=36": {
+   "model": "backrooms:block/potholes_digger_p36",
+   "y": 180
+  },
+  "facing=west,part=36": {
+   "model": "backrooms:block/potholes_digger_p36",
+   "y": 270
+  },
+  "facing=north,part=37": {
+   "model": "backrooms:block/potholes_digger_p37"
+  },
+  "facing=east,part=37": {
+   "model": "backrooms:block/potholes_digger_p37",
+   "y": 90
+  },
+  "facing=south,part=37": {
+   "model": "backrooms:block/potholes_digger_p37",
+   "y": 180
+  },
+  "facing=west,part=37": {
+   "model": "backrooms:block/potholes_digger_p37",
+   "y": 270
+  },
+  "facing=north,part=38": {
+   "model": "backrooms:block/potholes_digger_p38"
+  },
+  "facing=east,part=38": {
+   "model": "backrooms:block/potholes_digger_p38",
+   "y": 90
+  },
+  "facing=south,part=38": {
+   "model": "backrooms:block/potholes_digger_p38",
+   "y": 180
+  },
+  "facing=west,part=38": {
+   "model": "backrooms:block/potholes_digger_p38",
+   "y": 270
+  },
+  "facing=north,part=39": {
+   "model": "backrooms:block/potholes_digger_p39"
+  },
+  "facing=east,part=39": {
+   "model": "backrooms:block/potholes_digger_p39",
+   "y": 90
+  },
+  "facing=south,part=39": {
+   "model": "backrooms:block/potholes_digger_p39",
+   "y": 180
+  },
+  "facing=west,part=39": {
+   "model": "backrooms:block/potholes_digger_p39",
+   "y": 270
+  },
+  "facing=north,part=40": {
+   "model": "backrooms:block/potholes_digger_p40"
+  },
+  "facing=east,part=40": {
+   "model": "backrooms:block/potholes_digger_p40",
+   "y": 90
+  },
+  "facing=south,part=40": {
+   "model": "backrooms:block/potholes_digger_p40",
+   "y": 180
+  },
+  "facing=west,part=40": {
+   "model": "backrooms:block/potholes_digger_p40",
+   "y": 270
+  },
+  "facing=north,part=41": {
+   "model": "backrooms:block/potholes_digger_p41"
+  },
+  "facing=east,part=41": {
+   "model": "backrooms:block/potholes_digger_p41",
+   "y": 90
+  },
+  "facing=south,part=41": {
+   "model": "backrooms:block/potholes_digger_p41",
+   "y": 180
+  },
+  "facing=west,part=41": {
+   "model": "backrooms:block/potholes_digger_p41",
+   "y": 270
+  },
+  "facing=north,part=42": {
+   "model": "backrooms:block/potholes_digger_p42"
+  },
+  "facing=east,part=42": {
+   "model": "backrooms:block/potholes_digger_p42",
+   "y": 90
+  },
+  "facing=south,part=42": {
+   "model": "backrooms:block/potholes_digger_p42",
+   "y": 180
+  },
+  "facing=west,part=42": {
+   "model": "backrooms:block/potholes_digger_p42",
+   "y": 270
+  },
+  "facing=north,part=43": {
+   "model": "backrooms:block/potholes_digger_p43"
+  },
+  "facing=east,part=43": {
+   "model": "backrooms:block/potholes_digger_p43",
+   "y": 90
+  },
+  "facing=south,part=43": {
+   "model": "backrooms:block/potholes_digger_p43",
+   "y": 180
+  },
+  "facing=west,part=43": {
+   "model": "backrooms:block/potholes_digger_p43",
+   "y": 270
+  },
+  "facing=north,part=44": {
+   "model": "backrooms:block/potholes_digger_p44"
+  },
+  "facing=east,part=44": {
+   "model": "backrooms:block/potholes_digger_p44",
+   "y": 90
+  },
+  "facing=south,part=44": {
+   "model": "backrooms:block/potholes_digger_p44",
+   "y": 180
+  },
+  "facing=west,part=44": {
+   "model": "backrooms:block/potholes_digger_p44",
+   "y": 270
+  },
+  "facing=north,part=45": {
+   "model": "backrooms:block/potholes_digger_p45"
+  },
+  "facing=east,part=45": {
+   "model": "backrooms:block/potholes_digger_p45",
+   "y": 90
+  },
+  "facing=south,part=45": {
+   "model": "backrooms:block/potholes_digger_p45",
+   "y": 180
+  },
+  "facing=west,part=45": {
+   "model": "backrooms:block/potholes_digger_p45",
+   "y": 270
+  },
+  "facing=north,part=46": {
+   "model": "backrooms:block/potholes_digger_p46"
+  },
+  "facing=east,part=46": {
+   "model": "backrooms:block/potholes_digger_p46",
+   "y": 90
+  },
+  "facing=south,part=46": {
+   "model": "backrooms:block/potholes_digger_p46",
+   "y": 180
+  },
+  "facing=west,part=46": {
+   "model": "backrooms:block/potholes_digger_p46",
+   "y": 270
+  },
+  "facing=north,part=47": {
+   "model": "backrooms:block/potholes_digger_p47"
+  },
+  "facing=east,part=47": {
+   "model": "backrooms:block/potholes_digger_p47",
+   "y": 90
+  },
+  "facing=south,part=47": {
+   "model": "backrooms:block/potholes_digger_p47",
+   "y": 180
+  },
+  "facing=west,part=47": {
+   "model": "backrooms:block/potholes_digger_p47",
+   "y": 270
+  },
+  "facing=north,part=48": {
+   "model": "backrooms:block/potholes_digger_p48"
+  },
+  "facing=east,part=48": {
+   "model": "backrooms:block/potholes_digger_p48",
+   "y": 90
+  },
+  "facing=south,part=48": {
+   "model": "backrooms:block/potholes_digger_p48",
+   "y": 180
+  },
+  "facing=west,part=48": {
+   "model": "backrooms:block/potholes_digger_p48",
+   "y": 270
+  },
+  "facing=north,part=49": {
+   "model": "backrooms:block/potholes_digger_p49"
+  },
+  "facing=east,part=49": {
+   "model": "backrooms:block/potholes_digger_p49",
+   "y": 90
+  },
+  "facing=south,part=49": {
+   "model": "backrooms:block/potholes_digger_p49",
+   "y": 180
+  },
+  "facing=west,part=49": {
+   "model": "backrooms:block/potholes_digger_p49",
+   "y": 270
+  },
+  "facing=north,part=50": {
+   "model": "backrooms:block/potholes_digger_p50"
+  },
+  "facing=east,part=50": {
+   "model": "backrooms:block/potholes_digger_p50",
+   "y": 90
+  },
+  "facing=south,part=50": {
+   "model": "backrooms:block/potholes_digger_p50",
+   "y": 180
+  },
+  "facing=west,part=50": {
+   "model": "backrooms:block/potholes_digger_p50",
+   "y": 270
+  },
+  "facing=north,part=51": {
+   "model": "backrooms:block/potholes_digger_p51"
+  },
+  "facing=east,part=51": {
+   "model": "backrooms:block/potholes_digger_p51",
+   "y": 90
+  },
+  "facing=south,part=51": {
+   "model": "backrooms:block/potholes_digger_p51",
+   "y": 180
+  },
+  "facing=west,part=51": {
+   "model": "backrooms:block/potholes_digger_p51",
+   "y": 270
+  },
+  "facing=north,part=52": {
+   "model": "backrooms:block/potholes_digger_p52"
+  },
+  "facing=east,part=52": {
+   "model": "backrooms:block/potholes_digger_p52",
+   "y": 90
+  },
+  "facing=south,part=52": {
+   "model": "backrooms:block/potholes_digger_p52",
+   "y": 180
+  },
+  "facing=west,part=52": {
+   "model": "backrooms:block/potholes_digger_p52",
+   "y": 270
+  },
+  "facing=north,part=53": {
+   "model": "backrooms:block/potholes_digger_p53"
+  },
+  "facing=east,part=53": {
+   "model": "backrooms:block/potholes_digger_p53",
+   "y": 90
+  },
+  "facing=south,part=53": {
+   "model": "backrooms:block/potholes_digger_p53",
+   "y": 180
+  },
+  "facing=west,part=53": {
+   "model": "backrooms:block/potholes_digger_p53",
+   "y": 270
+  },
+  "facing=north,part=54": {
+   "model": "backrooms:block/potholes_digger_p54"
+  },
+  "facing=east,part=54": {
+   "model": "backrooms:block/potholes_digger_p54",
+   "y": 90
+  },
+  "facing=south,part=54": {
+   "model": "backrooms:block/potholes_digger_p54",
+   "y": 180
+  },
+  "facing=west,part=54": {
+   "model": "backrooms:block/potholes_digger_p54",
+   "y": 270
+  },
+  "facing=north,part=55": {
+   "model": "backrooms:block/potholes_digger_p55"
+  },
+  "facing=east,part=55": {
+   "model": "backrooms:block/potholes_digger_p55",
+   "y": 90
+  },
+  "facing=south,part=55": {
+   "model": "backrooms:block/potholes_digger_p55",
+   "y": 180
+  },
+  "facing=west,part=55": {
+   "model": "backrooms:block/potholes_digger_p55",
+   "y": 270
+  },
+  "facing=north,part=56": {
+   "model": "backrooms:block/potholes_digger_p56"
+  },
+  "facing=east,part=56": {
+   "model": "backrooms:block/potholes_digger_p56",
+   "y": 90
+  },
+  "facing=south,part=56": {
+   "model": "backrooms:block/potholes_digger_p56",
+   "y": 180
+  },
+  "facing=west,part=56": {
+   "model": "backrooms:block/potholes_digger_p56",
+   "y": 270
+  },
+  "facing=north,part=57": {
+   "model": "backrooms:block/potholes_digger_p57"
+  },
+  "facing=east,part=57": {
+   "model": "backrooms:block/potholes_digger_p57",
+   "y": 90
+  },
+  "facing=south,part=57": {
+   "model": "backrooms:block/potholes_digger_p57",
+   "y": 180
+  },
+  "facing=west,part=57": {
+   "model": "backrooms:block/potholes_digger_p57",
+   "y": 270
+  },
+  "facing=north,part=58": {
+   "model": "backrooms:block/potholes_digger_p58"
+  },
+  "facing=east,part=58": {
+   "model": "backrooms:block/potholes_digger_p58",
+   "y": 90
+  },
+  "facing=south,part=58": {
+   "model": "backrooms:block/potholes_digger_p58",
+   "y": 180
+  },
+  "facing=west,part=58": {
+   "model": "backrooms:block/potholes_digger_p58",
+   "y": 270
+  },
+  "facing=north,part=59": {
+   "model": "backrooms:block/potholes_digger_p59"
+  },
+  "facing=east,part=59": {
+   "model": "backrooms:block/potholes_digger_p59",
+   "y": 90
+  },
+  "facing=south,part=59": {
+   "model": "backrooms:block/potholes_digger_p59",
+   "y": 180
+  },
+  "facing=west,part=59": {
+   "model": "backrooms:block/potholes_digger_p59",
+   "y": 270
+  },
+  "facing=north,part=60": {
+   "model": "backrooms:block/potholes_digger_p60"
+  },
+  "facing=east,part=60": {
+   "model": "backrooms:block/potholes_digger_p60",
+   "y": 90
+  },
+  "facing=south,part=60": {
+   "model": "backrooms:block/potholes_digger_p60",
+   "y": 180
+  },
+  "facing=west,part=60": {
+   "model": "backrooms:block/potholes_digger_p60",
+   "y": 270
+  },
+  "facing=north,part=61": {
+   "model": "backrooms:block/potholes_digger_p61"
+  },
+  "facing=east,part=61": {
+   "model": "backrooms:block/potholes_digger_p61",
+   "y": 90
+  },
+  "facing=south,part=61": {
+   "model": "backrooms:block/potholes_digger_p61",
+   "y": 180
+  },
+  "facing=west,part=61": {
+   "model": "backrooms:block/potholes_digger_p61",
+   "y": 270
+  },
+  "facing=north,part=62": {
+   "model": "backrooms:block/potholes_digger_p62"
+  },
+  "facing=east,part=62": {
+   "model": "backrooms:block/potholes_digger_p62",
+   "y": 90
+  },
+  "facing=south,part=62": {
+   "model": "backrooms:block/potholes_digger_p62",
+   "y": 180
+  },
+  "facing=west,part=62": {
+   "model": "backrooms:block/potholes_digger_p62",
+   "y": 270
+  }
+ }
+}

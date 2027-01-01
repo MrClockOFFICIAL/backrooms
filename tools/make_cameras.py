@@ -39,7 +39,7 @@ head = [box((5.5, 4, 1), (10.5, 8, 9), {"north": c["dark"], "south": c["housing"
 item_m = model("security_camera_item", S, bracket + [box(e["from"], e["to"], c["housing"]) for e in []] + head)
 w(R + "items/security_camera.json", {"model": {"type": "minecraft:model", "model": item_m}})
 w(D + "backrooms/loot_table/blocks/security_camera.json", {"type": "minecraft:block", "pools": [
-    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "backrooms:security_camera"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "backrooms:security_camera"}], "condition": {"type": "minecraft:survives_explosion"}}]})
 if "backrooms:security_camera" not in pickaxe["values"]:
     pickaxe["values"].append("backrooms:security_camera")
 

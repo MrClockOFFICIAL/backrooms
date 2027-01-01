@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "backrooms:block/town_parquet",
+  "side": "backrooms:block/town_parquet",
+  "bottom": "backrooms:block/town_plaster_white"
+ }
+}

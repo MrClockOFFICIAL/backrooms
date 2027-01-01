@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/dream_slit_oak"
+  },
+  "facing=east": {
+   "model": "backrooms:block/dream_slit_oak",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/dream_slit_oak",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/dream_slit_oak",
+   "y": 270
+  }
+ }
+}

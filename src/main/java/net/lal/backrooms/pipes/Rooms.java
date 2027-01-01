@@ -13,6 +13,7 @@ import net.lal.backrooms.pipes.Maze.Kind;
 import net.lal.backrooms.pipes.Maze.Plan;
 import net.lal.backrooms.pipes.Maze.Seg;
 import net.lal.backrooms.studio.StudioProps;
+import net.lal.backrooms.fisher_mill.TornWay;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -46,12 +47,14 @@ public final class Rooms {
         List<Room> out = new ArrayList<>();
         double share = PipeConfig.get().rooms;
         int one = PipeConfig.get().fisherMill;
-        if (one > 0 && p.special == null && (p.i != 0 || p.j != 0) && Maze.unit(p.seed, p.i, p.j, p.d, 109) < 1.26 / one) {          // (1.26: what stretches with no room for it leave)
+        if (one > 0 && p.special == null && (p.i != 0 || p.j != 0) && Maze.unit(p.seed, p.i, p.j, p.d, 109) < SPARE / one) {          // (SPARE: for the stretches with no room for it)
             // the rare one, wherever in the stretch there's room for it
-            for (Seg s : p.segs) for (int side = -1; side < 2 && out.isEmpty(); side += 2) {
-                if (!s.alongX() || s.kind().special() || s.to() - s.from() < 12 || p.wayOff(s) != null) continue;
-                Room r = new Room(What.MILL, s, (s.from() + s.to()) / 2, s.line() + side * (s.kind().half + 1), side, s.id());
-                if (fits(p, r, out)) out.add(r);
+            for (Seg s : p.segs) {
+                if (!out.isEmpty() || !s.alongX() || s.kind().special() || s.kind() == Maze.Kind.SQUEEZE || s.to() - s.from() < 12 || p.wayOff(s) != null) continue;
+                for (int k = 0, n = s.to() - s.from() - 9; k < n && out.isEmpty(); k++) {
+                    Room r = new Room(What.MILL, s, s.from() + 5 + k, s.line() + s.kind().half + 1, 1, s.id());
+                    if (tears(p, r)) out.add(r);
+                }
             }
         }
         for (Seg s : p.segs) {
@@ -65,6 +68,26 @@ public final class Rooms {
         return out;
     }
 
+    static final double SPARE = 3.6;
+
+    /** Whether there's room for a torn wall there: solid ground for all of the passage behind it, and tunnel in front. {@code r.x} is the middle of the hole. */
+    private static boolean tears(Plan p, Room r) {
+        int i0 = p.i * Maze.S, j0 = p.j * Maze.S;
+        for (int u = -1; u <= TornWay.WIDE - 2; u++) for (int v = 0; v < TornWay.DEEP; v++) {
+            int x = r.x - 1 + u, z = r.wall + v;
+            if (x < i0 || z < j0 || x >= i0 + Maze.S || z >= j0 + Maze.S || p.at(x, z) != 0 || v > 0 && p.wall(x, z) != 0) return false;
+            for (Maze.Way w : new Maze.Way[]{p.down, p.up}) if (w != null && Math.abs(x - w.x()) <= 2 && w.v(z) >= -2 && w.v(z) <= 3) return false;
+        }
+        for (int u = -2; u <= 4; u++) if (p.at(r.x - 1 + u, r.wall - 1) == 0) return false;
+        return true;
+    }
+
+    /** Where a stretch's torn wall into the Fisher Mill starts, or null. */
+    public static BlockPos torn(Plan p) {
+        for (Room r : p.rooms) if (r.what == What.MILL) return new BlockPos(r.x - 1, Maze.floorY(p.d), r.wall);
+        return null;
+    }
+
     private static boolean fits(Plan p, Room r, List<Room> others) {
         int i0 = p.i * Maze.S, j0 = p.j * Maze.S;
         for (int v = -1; v <= 5; v++) for (int x = r.x - 4; x <= r.x + 4; x++) {
@@ -72,16 +95,21 @@ public final class Rooms {
             if (x < i0 || z < j0 || x >= i0 + Maze.S || z >= j0 + Maze.S || p.at(x, z) != 0 || v >= 0 && p.wall(x, z) != 0) return false;
             for (Maze.Way w : new Maze.Way[]{p.down, p.up}) if (w != null && Math.abs(x - w.x()) <= 2 && w.v(z) >= -2 && w.v(z) <= 3) return false;
         }
-        for (Room o : others) if (Math.abs(o.x - r.x) < 9 && Math.abs(o.wall + o.side * 3 - r.wall - r.side * 3) < 9) return false;
+        for (Room o : others) if (o.what == What.MILL ? r.x + 4 >= o.x - 3 && r.x - 4 <= o.x + 13 && Math.max(r.wall, r.wall + r.side * 6) >= o.wall - 1 && Math.min(r.wall, r.wall + r.side * 6) <= o.wall + 12 : Math.abs(o.x - r.x) < 9 && Math.abs(o.wall + o.side * 3 - r.wall - r.side * 3) < 9) return false;
         return true;
     }
 
     /** What's there, or null outside every room. */
     static BlockState at(Plan p, int x, int z, int ly) {
         for (Room r : p.rooms) {
+            if (r.what == What.MILL) {
+                int kind = switch (r.off.kind()) { case WARM -> 19; case DARK -> 18; default -> 16; };
+                BlockState t = z < r.wall ? ly == 0 && z > r.wall - 4 ? TornWay.front(kind, x - r.x + 1, z - r.wall) : null : TornWay.at(kind, x - r.x + 1, z - r.wall, ly);
+                if (t != null) return t;
+                continue;
+            }
             int u = r.u(x), v = r.v(z);
             if (u < -1 || u > 5 || v < -1 || v > 4 || ly < -1 || ly > 3) continue;
-            if (r.what == What.MILL) return mill(r, u, v, x, z, ly);
             if (v == -1) return u == 2 && (ly == 0 || ly == 1) ? DOOR.defaultBlockState().setValue(DoorBlock.FACING, r.side > 0 ? Direction.SOUTH : Direction.NORTH).setValue(DoorBlock.HALF, ly == 0 ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER) : null;
             Block skin = switch (r.what) { case BREAK, STORE -> PipeBlocks.WARM; case BOILER, PUMP -> BRICK; default -> BLOCKWALL; };
             if (u < 0 || u > 4 || v > 3) return Dress.mural(ly < 0 || ly > 2 ? CONCRETE : skin, r.id, u < 0 || u > 4 ? z : x, ly);
@@ -92,17 +120,7 @@ public final class Rooms {
         return null;
     }
 
-    /** A low passage of the mill's own brick, flour on the floor, and at the end of it the hole. */
-    private static BlockState mill(Room r, int u, int v, int x, int z, int ly) {
-        boolean in = u >= 1 && u <= 3 && v < 4;
-        if (!in || ly > 2 || v == -1 && ly == 2) return v == -1 && (u < 1 || u > 3) ? null : brick(x, ly, z);
-        if (ly == -1) return Dress.mural(FLOOR, r.id, x, z);
-        if (v == -1) return AIR;
-        if (v == 3) return u == 2 && ly == 0 ? PipeLife.hole(r.side > 0 ? Direction.NORTH : Direction.SOUTH) : brick(x, ly, z);
-        return ly == 0 && Maze.unit(r.id, x, z, 111) < .7 ? FLOUR.defaultBlockState() : AIR;
-    }
-
-    static BlockState brick(int x, int y, int z) { return (Maze.unit(x, y, z, 112) < .25 ? net.lal.backrooms.BackroomsMod.FISHER_MILL_MOSSY_BRICK : net.lal.backrooms.BackroomsMod.FISHER_MILL_BRICK).defaultBlockState(); }
+    public static BlockState brick(int x, int y, int z) { return (Maze.unit(x, y, z, 112) < .25 ? net.lal.backrooms.BackroomsMod.FISHER_MILL_MOSSY_BRICK : net.lal.backrooms.BackroomsMod.FISHER_MILL_BRICK).defaultBlockState(); }
 
     // ------------------------------------------------------------------ what's in them
 

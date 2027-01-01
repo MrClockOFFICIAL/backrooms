@@ -35,4 +35,10 @@ public class FisherMillGeneratorBlock extends Block {
         }
         return InteractionResult.SUCCESS;
     }
+
+    /** Too much in the way to walk through: whoever's after you goes round it. */
+    @Override
+    protected boolean isPathfindable(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.pathfinder.PathComputationType t) {
+        return MillBlocks.passable(s);
+    }
 }

@@ -24,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
  * the GUI scales a smaller window or a higher setting gives.
  */
 public class DesktopUiClientTest implements FabricClientGameTest {
-    static final int ESC = 256;
+    static final int ESC = com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE;
     static final String LINK = "https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC";
     /**
      * {window width, window height, GUI scale (0: auto)}: the sizes people really play at. (The game never makes the GUI smaller than
@@ -37,7 +37,6 @@ public class DesktopUiClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
-        RddConfig.get().activationSeconds = new int[]{5, 5, 5};
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
@@ -50,12 +49,13 @@ public class DesktopUiClientTest implements FabricClientGameTest {
             BlockPos o = new BlockPos(1500, 100, 600);
             server.runCommand(String.format(Locale.ROOT, "tp @p %d %d %d", o.getX() + 4, o.getY() + 3, o.getZ() - 8));
             ctx.waitTicks(20);
-            BlockPos comp = server.computeOnServer(s -> RddClientTest.build(s.overworld(), o, 1));
+            BlockPos comp = server.computeOnServer(s -> computer(s.overworld(), o));
             server.runCommand(String.format(Locale.ROOT, "tp @p %d %d %d", o.getX() + 4, o.getY(), o.getZ() - 8));
             ctx.waitTicks(10);
-            server.runOnServer(s -> check(ctl(s, comp).insertCassette(new ItemStack(Cassettes.BLANK, 5), player(s)), "the blank tape didn't go in"));
+            server.runOnServer(s -> check(ctl(s, comp).drive().insert(new ItemStack(Cassettes.BLANK, 5)), "the blank tape didn't go in"));
 
-            for (int[] combo : COMBOS) {
+            String only = System.getenv("UI_SIZE");                                       // (one size only, e.g. 2560x1440, as often as it says: 2560x1440*4)
+            for (int[] combo : only == null ? COMBOS : only(only)) {
                 int scale = combo[2];
                 ctx.getInput().resizeWindow(combo[0], combo[1]);
                 ctx.waitTicks(10);
@@ -79,11 +79,8 @@ public class DesktopUiClientTest implements FabricClientGameTest {
     void use(ClientGameTestContext ctx, TestServerContext server, BlockPos comp, String tag) {
         server.runOnServer(s -> {
             RddController c = ctl(s, comp);
-            c.setting(player(s), "on", 0);
-            c.setting(player(s), "power", 0);
-            c.setting(player(s), "field", 0);
-            c.ejectCassette(player(s));
-            c.insertCassette(new ItemStack(Cassettes.BLANK, 1), player(s));
+            c.drive().eject(player(s));
+            c.drive().insert(new ItemStack(Cassettes.BLANK, 1));
         });
         server.runOnServer(s -> ctl(s, comp).openDesktop(player(s)));
         ctx.waitTicks(10);
@@ -91,70 +88,11 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         ok(!ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).isBooted()), tag + ": it was booted at once, with no boot screen");
         ctx.waitTicks(40);
         ok(ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).isBooted()), tag + ": it never finished booting");
-        ok(has(ctx, "control"), tag + ": RDD CONTROL didn't open by itself after boot");
+        ok(has(ctx, "burner"), tag + ": the burner didn't open by itself after boot");
         shot(ctx, tag + "_1_booted");
 
-        // ---- everything in RDD CONTROL has to be on the screen (inside its window) to be used
-        for (String k : new String[]{"ctl:switch", "slider:power", "slider:field", "ctl:emergency", "ctl:diag"})
-            ok(inside(ctx, k, "win:control"), tag + ": " + k + " isn't inside the RDD CONTROL window: " + show(rect(ctx, k)) + " vs " + show(rect(ctx, "win:control")));
-        for (String k : new String[]{"start", "win:control", "icon:control", "icon:cameras"})
+        for (String k : new String[]{"start", "win:burner", "icon:burner", "icon:cameras"})
             ok(onScreen(ctx, k), tag + ": " + k + " is off the screen: " + show(rect(ctx, k)));
-
-        // ---- the power switch
-        click(ctx, "ctl:switch");
-        ctx.waitTicks(4);
-        ok(server.computeOnServer(s -> ctl(s, comp).on()), tag + ": the power switch didn't switch it on");
-        ok(server.computeOnServer(s -> ctl(s, comp).powerPct()) == 100 && server.computeOnServer(s -> ctl(s, comp).fieldPct()) == 100,
-                tag + ": switched on from nothing, it should start at full power with the field matched (power " + server.computeOnServer(s -> ctl(s, comp).powerPct()) + ", field " + server.computeOnServer(s -> ctl(s, comp).fieldPct()) + ")");
-        click(ctx, "ctl:switch");
-        ctx.waitTicks(4);
-        ok(!server.computeOnServer(s -> ctl(s, comp).on()), tag + ": the power switch didn't switch it off again");
-        // ---- sliders: click part-way, then drag, then drag past each end
-        slideTo(ctx, "slider:power", 0.5);
-        ctx.waitTicks(4);
-        int p = server.computeOnServer(s -> ctl(s, comp).powerPct());
-        ok(Math.abs(p - 60) <= 3, tag + ": the power slider's middle gave " + p + " (wanted about 60)");
-        slideTo(ctx, "slider:power", 5.0);
-        ctx.waitTicks(4);
-        ok(server.computeOnServer(s -> ctl(s, comp).powerPct()) == 120, tag + ": dragging the power slider to the end gave " + server.computeOnServer(s -> ctl(s, comp).powerPct()));
-        slideTo(ctx, "slider:power", -5.0);
-        ctx.waitTicks(4);
-        ok(server.computeOnServer(s -> ctl(s, comp).powerPct()) == 0, tag + ": dragging the power slider to the start gave " + server.computeOnServer(s -> ctl(s, comp).powerPct()));
-        slideTo(ctx, "slider:field", 0.25);
-        ctx.waitTicks(4);
-        int f = server.computeOnServer(s -> ctl(s, comp).fieldPct());
-        ok(Math.abs(f - 25) <= 3, tag + ": the field slider's quarter gave " + f);
-        shot(ctx, tag + "_2_sliders");
-
-        // ---- the keyboard works RDD CONTROL too: O switches, up/down move POWER, right/left move FIELD
-        server.runOnServer(s -> { ctl(s, comp).setting(player(s), "on", 0); ctl(s, comp).setting(player(s), "power", 50); ctl(s, comp).setting(player(s), "field", 50); });
-        ctx.waitTicks(6);
-        ctx.getInput().pressKey(79);
-        ctx.waitTicks(4);
-        ok(server.computeOnServer(s -> ctl(s, comp).on()), tag + ": the O key didn't switch it on");
-        ctx.getInput().pressKey(265);
-        ctx.waitTicks(6);
-        ok(server.computeOnServer(s -> ctl(s, comp).powerPct()) == 55, tag + ": the up arrow gave power " + server.computeOnServer(s -> ctl(s, comp).powerPct()) + " (wanted 55)");
-        ctx.getInput().pressKey(264);
-        ctx.waitTicks(6);
-        ok(server.computeOnServer(s -> ctl(s, comp).powerPct()) == 50, tag + ": the down arrow gave power " + server.computeOnServer(s -> ctl(s, comp).powerPct()) + " (wanted 50)");
-        ctx.getInput().pressKey(262);
-        ctx.waitTicks(6);
-        ok(server.computeOnServer(s -> ctl(s, comp).fieldPct()) == 55, tag + ": the right arrow gave field " + server.computeOnServer(s -> ctl(s, comp).fieldPct()) + " (wanted 55)");
-        ctx.getInput().pressKey(263);
-        ctx.waitTicks(6);
-        ok(server.computeOnServer(s -> ctl(s, comp).fieldPct()) == 50, tag + ": the left arrow gave field " + server.computeOnServer(s -> ctl(s, comp).fieldPct()) + " (wanted 50)");
-        ctx.getInput().pressKey(79);
-        ctx.waitTicks(4);
-        ok(!server.computeOnServer(s -> ctl(s, comp).on()), tag + ": the O key didn't switch it off again");
-        // ... and RDD CONTROL says why when it's on with no power (and not otherwise)
-        ok(!ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).hasHint()), tag + ": a hint showed up with it switched off");
-        server.runOnServer(s -> { ctl(s, comp).setting(player(s), "field", 10); ctl(s, comp).setting(player(s), "on", 1); ctl(s, comp).setting(player(s), "power", 0); });
-        ctx.waitTicks(6);
-        ok(ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).hasHint()), tag + ": switched on with no power, RDD CONTROL said nothing about it");
-        shot(ctx, tag + "_2b_hint");
-        server.runOnServer(s -> { ctl(s, comp).setting(player(s), "on", 0); ctl(s, comp).setting(player(s), "power", 0); ctl(s, comp).setting(player(s), "field", 0); });
-        ctx.waitTicks(6);
 
         // ---- the Start menu: opens, closes when Start is clicked again, closes when something else is, opens a program
         click(ctx, "start");
@@ -168,7 +106,9 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         ok(!menu(ctx) && has(ctx, "burner"), tag + ": the menu's Cassette Burner didn't open it (menu open " + menu(ctx) + ", window " + has(ctx, "burner") + ")");
         click(ctx, "start");
         ok(menu(ctx), tag + ": the menu didn't open with a window up");
-        click(ctx, "win:control", 0.5, 0.5);                                              // away from the menu (into a window)
+        ctx.runOnClient(mc -> ((DesktopScreen) mc.gui.screen()).open("info"));
+        ctx.waitTicks(4);                                                              // (drawn before it can be clicked)
+        click(ctx, "win:info", 0.5, 0.5);                                              // away from the menu (into a window)
         ok(!menu(ctx), tag + ": clicking elsewhere left the menu open");
 
         // ---- windows: the burner's in front now. Minimise, restore from the taskbar, drag, close.
@@ -181,7 +121,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         int[] ti = rect(ctx, "title:burner");
         drag(ctx, ti[0] + 20, ti[1] + ti[3] / 2.0, ti[0] + 20 - 24, ti[1] + ti[3] / 2.0 - 8);
         int[] t1 = rect(ctx, "win:burner");
-        ok(t1 != null && (t1[0] != t0[0] || t1[1] != t0[1]) && t1[0] >= rect(ctx, "win:control")[0] - 400, tag + ": dragging the title bar didn't move the window: " + show(t0) + " -> " + show(t1));
+        ok(t1 != null && (t1[0] != t0[0] || t1[1] != t0[1]), tag + ": dragging the title bar didn't move the window: " + show(t0) + " -> " + show(t1));
 
         // ---- the burner: the text boxes take typing, burn writes the tape, a second burn asks first
         int[] box = ctx.computeOnClient(mc -> ((DesktopScreen) mc.gui.screen()).sourceBox());
@@ -199,7 +139,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
             click(ctx, "burner:burn");
             waitBurn(ctx, server, comp);
             Cassettes.Tape t = server.computeOnServer(s -> Cassettes.tapeOf(ctl(s, comp).cassette()));
-            ok(t != null && t.kind().equals("link"), tag + ": Burn didn't write the tape (" + t + ", message " + server.computeOnServer(s -> ctl(s, comp).snapshotForTest().getStringOr("burnMsg", "")) + ")");
+            ok(t != null && t.kind().equals("link"), tag + ": Burn didn't write the tape (" + t + ", message " + server.computeOnServer(s -> RddController.Desk.snapshot(s.overworld(), comp, false).getStringOr("burnMsg", "")) + ")");
             ctx.waitTicks(10);
             shot(ctx, tag + "_5_burned");
             // burn again onto a written tape: it asks first
@@ -230,19 +170,8 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         click(ctx, "close:burner");
         ok(!has(ctx, "burner"), tag + ": the x button didn't close the window");
 
-        // ---- diagnostics from RDD CONTROL, and the emergency button
-        click(ctx, "win:control", 0.5, 0.3);
-        click(ctx, "ctl:diag");
-        ok(has(ctx, "diag"), tag + ": Diagnostics didn't open from RDD CONTROL");
-        click(ctx, "close:diag");
-        server.runOnServer(s -> { ctl(s, comp).setting(player(s), "on", 1); ctl(s, comp).setting(player(s), "power", 80); });
-        ctx.waitTicks(5);
-        click(ctx, "ctl:emergency");
-        ctx.waitTicks(4);
-        ok(!server.computeOnServer(s -> ctl(s, comp).on()) && server.computeOnServer(s -> ctl(s, comp).powerPct()) == 0, tag + ": Emergency shutdown didn't shut it down");
-
         // ---- the desktop's icons: double-click to open, one click doesn't
-        for (String app : new String[]{"control", "burner", "info", "diag", "cameras"}) for (int n = 0; n < 3 && has(ctx, app) && rect(ctx, "close:" + app) != null; n++) click(ctx, "close:" + app);
+        for (String app : new String[]{"burner", "info", "cameras"}) for (int n = 0; n < 3 && has(ctx, app) && rect(ctx, "close:" + app) != null; n++) click(ctx, "close:" + app);
         click(ctx, "icon:info");
         ok(!has(ctx, "info"), tag + ": one click on an icon opened it");
         doubleClick(ctx, "icon:info");
@@ -268,6 +197,20 @@ public class DesktopUiClientTest implements FabricClientGameTest {
     // ---------------------------------------------------------------- the player's hands
 
     /** Where the thing was drawn (GUI pixels), or null. */
+    private static int[][] only(String w) {
+        String[] p = w.split("\\*");
+        var l = new java.util.ArrayList<int[]>();
+        for (int n = p.length > 1 ? Integer.parseInt(p[1]) : 1; n > 0; n--) for (int[] c : COMBOS) if (p[0].equals(c[0] + "x" + c[1])) l.add(c);
+        return l.toArray(int[][]::new);
+    }
+
+    /** What the computer's screen is like now, for when a click on it did nothing. */
+    static String state(ClientGameTestContext ctx, String key) {
+        return ctx.computeOnClient(mc -> !(mc.gui.screen() instanceof DesktopScreen d) ? "screen " + mc.gui.screen() : "screen " + System.identityHashCode(d) + " " + d.width + "x" + d.height + " scale " + d.uiScale() + " booted " + d.isBooted() + " asking " + d.asking()
+                + " menu " + d.startMenuOpen() + " windows " + d.hasWindow("burner") + d.hasWindow("info") + d.hasWindow("cameras") + " " + key + " " + show(d.rect(key)) + " cursor " + mc.mouseHandler.xpos() + "," + mc.mouseHandler.ypos()
+                + " window " + mc.getWindow().getScreenWidth() + "x" + mc.getWindow().getScreenHeight() + " gui " + mc.getWindow().getGuiScaledWidth() + "x" + mc.getWindow().getGuiScaledHeight());
+    }
+
     static int[] rect(ClientGameTestContext ctx, String key) {
         return ctx.computeOnClient(mc -> mc.gui.screen() instanceof DesktopScreen d ? d.rect(key) : null);
     }
@@ -294,7 +237,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
     static void clickAt(ClientGameTestContext ctx, double gx, double gy) {
         moveTo(ctx, gx, gy);
         ctx.waitTick();
-        ctx.getInput().pressMouse(0);
+        ctx.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
         ctx.waitTick();
     }
 
@@ -323,20 +266,20 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         String app = key.substring(key.indexOf(':') + 1);
         // two clicks count as one double-click within 450 ms. A big window drawn without a graphics card can take longer than that over a single
         // frame, and then it was never a double-click: only those are tried again. One that was quick enough and opened nothing is a failure.
-        for (int go = 1; go <= 8; go++) {
+        for (int go = System.getenv("UI_SLOW") != null ? 9 : 1; go <= 8; go++) {                   // (UI_SLOW: as if it never was quick enough)
             long from = System.nanoTime();
-            ctx.getInput().pressMouse(0);
-            ctx.getInput().pressMouse(0);
+            ctx.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
+            ctx.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
             long took = (System.nanoTime() - from) / 1_000_000;
             ctx.waitTick();
             boolean open = has(ctx, app);
-            System.out.println("[ui] double-click " + key + ", try " + go + ": " + took + " ms, " + (open ? "opened" : "not opened"));
+            System.out.println("[ui] double-click " + key + ", try " + go + ": " + took + " ms, " + (open ? "opened" : "not opened; " + state(ctx, key)));
             if (open || took < 450) return;
             ctx.waitTicks(12);
         }
         // never quick enough here: both clicks to the screen in one go, between two frames
         ctx.runOnClient(mc -> {
-            var e = new net.minecraft.client.input.MouseButtonEvent(r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, new net.minecraft.client.input.MouseButtonInfo(0, 0));
+            var e = new net.minecraft.client.input.MouseButtonEvent(r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0));
             for (int n = 0; n < 2; n++) {
                 var screen = mc.gui.screen();
                 screen.mouseClicked(e, false);
@@ -344,7 +287,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
             }
         });
         ctx.waitTick();
-        System.out.println("[ui] double-click " + key + ", both between two frames: " + (has(ctx, app) ? "opened" : "not opened"));
+        System.out.println("[ui] double-click " + key + ", both between two frames: " + (has(ctx, app) ? "opened" : "not opened; " + state(ctx, key)));
     }
 
     /** Press on the slider's knob end, drag to a fraction of its track (past 0..1 goes beyond the ends), let go. */
@@ -356,14 +299,14 @@ public class DesktopUiClientTest implements FabricClientGameTest {
         }
         moveTo(ctx, r[0] + r[2] * 0.1, r[1] + r[3] / 2.0);
         ctx.waitTick();
-        ctx.getInput().holdMouse(0);
+        ctx.getInput().holdMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
         ctx.waitTick();
         for (int i = 1; i <= 4; i++) {
             moveTo(ctx, r[0] + r[2] * (0.1 + (frac - 0.1) * i / 4), r[1] + r[3] / 2.0);
             ctx.waitTick();
         }
         ctx.waitTicks(4);                                                                      // (the slider sends at most every 150 ms; letting go sends the last)
-        ctx.getInput().releaseMouse(0);
+        ctx.getInput().releaseMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
         ctx.waitTick();
     }
 
@@ -371,7 +314,7 @@ public class DesktopUiClientTest implements FabricClientGameTest {
     void waitBurn(ClientGameTestContext ctx, TestServerContext server, BlockPos comp) {
         for (int i = 0; i < 60; i++) {
             ctx.waitTicks(10);
-            String msg = server.computeOnServer(s -> ctl(s, comp).snapshotForTest().getStringOr("burnMsg", ""));
+            String msg = server.computeOnServer(s -> RddController.Desk.snapshot(s.overworld(), comp, false).getStringOr("burnMsg", ""));
             if (msg.endsWith("done") || msg.contains(".err.")) break;
         }
         ctx.waitTicks(5);
@@ -380,13 +323,13 @@ public class DesktopUiClientTest implements FabricClientGameTest {
     void drag(ClientGameTestContext ctx, double x0, double y0, double x1, double y1) {
         moveTo(ctx, x0, y0);
         ctx.waitTick();
-        ctx.getInput().holdMouse(0);
+        ctx.getInput().holdMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
         ctx.waitTick();
         for (int i = 1; i <= 4; i++) {
             moveTo(ctx, x0 + (x1 - x0) * i / 4, y0 + (y1 - y0) * i / 4);
             ctx.waitTick();
         }
-        ctx.getInput().releaseMouse(0);
+        ctx.getInput().releaseMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
         ctx.waitTick();
     }
 
@@ -430,5 +373,16 @@ public class DesktopUiClientTest implements FabricClientGameTest {
 
     static void check(boolean ok, String msg) {
         if (!ok) throw new AssertionError(msg);
+    }
+
+    /** One of the old computers, with its monitor and keyboard. */
+    static BlockPos computer(net.minecraft.server.level.ServerLevel L, BlockPos o) {
+        for (BlockPos q : BlockPos.betweenClosed(o.offset(-6, -1, -15), o.offset(12, 10, 5)))
+            L.setBlock(q, q.getY() == o.getY() - 1 ? net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+        BlockPos c = o.offset(4, 0, -5);
+        L.setBlock(c, net.lal.backrooms.rdd.Rdd.COMPUTER[0].defaultBlockState(), 3);
+        L.setBlock(c.above(), net.lal.backrooms.rdd.RddInstall.MONITOR.defaultBlockState(), 3);
+        L.setBlock(c.east(), net.lal.backrooms.rdd.RddInstall.KEYBOARD.defaultBlockState(), 3);
+        return c;
     }
 }

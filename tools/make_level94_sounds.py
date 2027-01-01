@@ -149,7 +149,7 @@ def tune():
     return wow + crackle + hiss
 
 
-save("siren_tune", tune(), 0.85)
+tune()       # not used any more [27 Dec: "Remove the music"]; still run, so that every sound after it comes out the same
 
 # ----------------------------------------------------------------------------- the dusk siren
 
@@ -229,7 +229,6 @@ def entry(key, files, sub, dist=16, stream=False):
                                           for f in files]}
 
 
-entry("level94.siren_tune", ["siren_tune"], "subtitles.backrooms.level94.siren_tune", 96, True)
 entry("level94.dusk_siren", ["dusk_siren"], "subtitles.backrooms.level94.dusk_siren", 128, True)
 entry("level94.honk", ["honk1", "honk2", "honk3"], "subtitles.backrooms.level94.honk", 24)
 entry("entity.animation.giggle", ["giggle1", "giggle2", "giggle3"], "subtitles.backrooms.animation.giggle", 24)
@@ -241,7 +240,6 @@ json.dump(d, open(SJ, "w"), indent=1)
 L = "src/main/resources/assets/backrooms/lang/en_us.json"
 lang = json.load(open(L))
 lang.update({
-    "subtitles.backrooms.level94.siren_tune": "Siren poles play a happy tune",
     "subtitles.backrooms.level94.dusk_siren": "Siren poles wail",
     "subtitles.backrooms.level94.honk": "Honk",
     "subtitles.backrooms.animation.giggle": "Animation giggles",

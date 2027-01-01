@@ -107,7 +107,11 @@ public final class Ahead {
         while (it.hasNext()) {
             Trip t = it.next();
             // gone, or died and came back as someone new, or the place is being made over: no trip
-            if (server.getPlayerList().getPlayer(t.who.getUUID()) != t.who || !t.who.isAlive() || BackroomsReset.busy) { it.remove(); continue; }
+            if (server.getPlayerList().getPlayer(t.who.getUUID()) != t.who || !t.who.isAlive() || BackroomsReset.busy) {
+                BackroomsMod.LOGGER.info("{}'s trip to {} is off (alive {}, being made over {})", t.who.getPlainTextName(), t.to.dimension().identifier().getPath(), t.who.isAlive(), BackroomsReset.busy);
+                it.remove();
+                continue;
+            }
             if (!ready(t.to, t.area) && server.getTickCount() - t.since < PATIENCE) continue;
             it.remove();
             now.add(t);
@@ -135,7 +139,7 @@ public final class Ahead {
         if (!BackroomsDims.isBackrooms(dim)) return 32;
         int fog = dim == BackroomsDims.LEVEL0 || dim == net.lal.backrooms.level1.Level1.KEY ? 170
                 : dim == net.lal.backrooms.pools.Poolrooms.KEY ? 190
-                : dim == net.lal.backrooms.level94.Level94.KEY ? 260
+                : dim == net.lal.backrooms.level94.Level94.KEY ? 420
                 : dim == net.lal.backrooms.dreamworld.Dreamworld.KEY ? 420
                 : 150;                                                            // (The Collective's; the rest are thicker)
         return Math.min(32, (fog + 15) / 16 + 2);

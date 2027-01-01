@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "#backrooms:industrial_doors_1x2",
+  "#backrooms:industrial_doors_2x2",
+  "#backrooms:industrial_doors_3x3",
+  "#backrooms:industrial_doors_3x2",
+  "#backrooms:industrial_doors_4x3",
+  "#backrooms:industrial_doors_4x4"
+ ]
+}

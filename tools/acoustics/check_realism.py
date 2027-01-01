@@ -96,8 +96,12 @@ FUN += SHOP + STAIR + PIPES
 FUN_LOOPS += SHOP_LOOPS + STAIR_LOOPS + PIPE_LOOPS
 FUN, FUN_LOOPS = [f.replace("//", "/") for f in FUN], [f.replace("//", "/") for f in FUN_LOOPS]
 check(len(FUN) >= 170 and len(FUN_LOOPS) == 27, f"{len(FUN)} Level Fun, shop and staircase sounds and {len(FUN_LOOPS)} loops present")
-HOME += FUN
-LOOPS += FUN_LOOPS
+LOT = sorted(glob.glob(SND.replace("basement", "lot") + "/*.ogg"))
+LOT_LOOPS = [f for f in LOT if f.endswith("_loop.ogg")]
+LOT = [f for f in LOT if f not in LOT_LOOPS]
+check(len(LOT) >= 50 and len(LOT_LOOPS) == 7, f"{len(LOT)} sounds of the Parking Lot's Habitable Zone and {len(LOT_LOOPS)} loops present")
+HOME += FUN + LOT
+LOOPS += FUN_LOOPS + LOT_LOOPS
 for p in files + HOME:
     nme = os.path.basename(p)
     x = decode(p)

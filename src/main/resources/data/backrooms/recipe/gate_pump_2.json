@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "ABA",
+  "APA",
+  "AIA"
+ ],
+ "key": {
+  "A": "backrooms:reinforced_alloy",
+  "B": "backrooms:circuit_board",
+  "P": "backrooms:gate_pump_1",
+  "I": "minecraft:iron_block"
+ },
+ "result": {
+  "id": "backrooms:gate_pump_2",
+  "count": 1
+ }
+}

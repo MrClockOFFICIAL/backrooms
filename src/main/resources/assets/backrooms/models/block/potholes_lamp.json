@@ -1,6 +1,226 @@
 {
- "parent": "minecraft:block/cube_all",
  "textures": {
-  "all": "backrooms:block/potholes_lamp"
- }
+  "t": "backrooms:block/potholes_iron",
+  "particle": "backrooms:block/potholes_iron"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    2,
+    -0.01
+   ],
+   "to": [
+    14,
+    14,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade_direction_override": "up",
+   "light_emission": 15
+  },
+  {
+   "from": [
+    2,
+    2,
+    16
+   ],
+   "to": [
+    14,
+    14,
+    16.01
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade_direction_override": "up",
+   "light_emission": 15
+  },
+  {
+   "from": [
+    -0.01,
+    2,
+    2
+   ],
+   "to": [
+    0,
+    14,
+    14
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade_direction_override": "up",
+   "light_emission": 15
+  },
+  {
+   "from": [
+    16,
+    2,
+    2
+   ],
+   "to": [
+    16.01,
+    14,
+    14
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade_direction_override": "up",
+   "light_emission": 15
+  },
+  {
+   "from": [
+    2,
+    -0.01,
+    2
+   ],
+   "to": [
+    14,
+    0,
+    14
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade_direction_override": "up",
+   "light_emission": 15
+  },
+  {
+   "from": [
+    2,
+    16,
+    2
+   ],
+   "to": [
+    14,
+    16.01,
+    14
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   },
+   "shade_direction_override": "up",
+   "light_emission": 15
+  }
+ ]
 }

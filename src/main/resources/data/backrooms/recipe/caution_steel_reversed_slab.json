@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:caution_steel_reversed",
+ "result": {
+  "id": "backrooms:caution_steel_reversed_slab",
+  "count": 2
+ }
+}

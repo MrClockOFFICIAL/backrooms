@@ -1,0 +1,214 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "kerb": "backrooms:block/mill/kerb",
+  "particle": "backrooms:block/mill/kerb"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2,
+    11
+   ],
+   "to": [
+    16,
+    8,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      6
+     ],
+     "texture": "#kerb"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      2
+     ],
+     "texture": "#kerb"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      2,
+      6
+     ],
+     "texture": "#kerb"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      2,
+      6
+     ],
+     "texture": "#kerb"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      2
+     ],
+     "texture": "#kerb"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      6
+     ],
+     "texture": "#kerb"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    11.6
+   ],
+   "to": [
+    4,
+    7,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      7
+     ],
+     "texture": "#kerb"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      2,
+      4.4
+     ],
+     "texture": "#kerb"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      4.4,
+      7
+     ],
+     "texture": "#kerb"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      4.4,
+      7
+     ],
+     "texture": "#kerb"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      2,
+      4.4
+     ],
+     "texture": "#kerb"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      2,
+      7
+     ],
+     "texture": "#kerb"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    0,
+    11.6
+   ],
+   "to": [
+    14,
+    7,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      7
+     ],
+     "texture": "#kerb"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      2,
+      4.4
+     ],
+     "texture": "#kerb"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      4.4,
+      7
+     ],
+     "texture": "#kerb"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      4.4,
+      7
+     ],
+     "texture": "#kerb"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      2,
+      4.4
+     ],
+     "texture": "#kerb"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      2,
+      7
+     ],
+     "texture": "#kerb"
+    }
+   }
+  }
+ ]
+}

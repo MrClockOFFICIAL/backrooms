@@ -87,7 +87,7 @@ sign().save(B + "exit_sign.png")
 side().save(B + "exit_side.png")
 glow().save(B + "exit_glow.png")
 w(R + "models/block/exit_open.json", {"ambientocclusion": False, "textures": {"all": "backrooms:block/exit_glow", "particle": "backrooms:block/exit_glow"},
-    "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "shade": False, "faces": {d: {"texture": "#all", "light_emission": 15, "cullface": d}
+    "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "shade_direction_override": "up", "light_emission": 15, "faces": {d: {"texture": "#all", "cullface": d}
                   for d in ("north", "south", "east", "west", "up", "down")}}]})
 vs = {}
 for part, front in enumerate(("exit_door_lower", "exit_door_upper", "exit_sign")):

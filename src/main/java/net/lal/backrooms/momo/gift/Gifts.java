@@ -380,6 +380,7 @@ public final class Gifts extends SavedData {
         L.playSound(null, pos, PhoneSounds.TAKE, SoundSource.BLOCKS, 0.7f, 0.9f + RNG.nextFloat() * 0.2f);
         if (!p.getInventory().add(item)) p.drop(item, false, null);
         if (!hers) return;
+        net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.MOMO, p, e.trap.equals("real") ? "gift" : "trap");
         Gifts all = get(L.getServer());
         Given g = null;
         for (Given x : all.out) if (x.pos.equals(pos) && x.dim.equals(L.dimension().identifier().toString())) g = x;

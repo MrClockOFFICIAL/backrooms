@@ -33,7 +33,7 @@ public class LocateRivalryClientTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
@@ -65,16 +65,16 @@ public class LocateRivalryClientTest implements FabricClientGameTest {
                 return 0;
             });
             ctx.waitTicks(60);
-            int before = server.computeOnServer(s -> Landmarks.get(s).all("crawl_hole").size());
+            int before = server.computeOnServer(s -> Landmarks.get(s).all("crawl_hole").size() + Landmarks.get(s).all("torn_wall").size());
             boolean started = server.computeOnServer(s -> Locator.startSeek(s.getPlayerList().getPlayers().get(0)));
             check(started, "seek did not start in Level 0");
             int after = before;
             for (int t = 0; t < 120 && after == before; t++) {
                 ctx.waitTicks(40);
-                after = server.computeOnServer(s -> Landmarks.get(s).all("crawl_hole").size());
+                after = server.computeOnServer(s -> Landmarks.get(s).all("crawl_hole").size() + Landmarks.get(s).all("torn_wall").size());
             }
-            System.out.println("[locate] crawl holes recorded: " + before + " -> " + after);
-            check(after > before, "the seek never produced a crawl hole");
+            System.out.println("[locate] ways into the mill recorded: " + before + " -> " + after);
+            check(after > before, "the seek never produced a way into the mill");
 
             // ---- Momo hunts a passive mob (on open ground: fourteen clear blocks to the east, so a wall can't hide the pig; both start well over
             //      five blocks from the player, because a stalking Momo who finds herself nearer than that, unseen, leaves at once)

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "NCN",
+  "ATA",
+  "AAA"
+ ],
+ "key": {
+  "N": "backrooms:anomalous_alloy",
+  "C": "backrooms:advanced_circuit",
+  "T": "backrooms:gate_tower_2",
+  "A": "backrooms:reinforced_alloy"
+ },
+ "result": {
+  "id": "backrooms:gate_tower_3",
+  "count": 1
+ }
+}

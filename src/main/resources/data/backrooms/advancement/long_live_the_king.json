@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:glass_mountain",
+ "display": {
+  "icon": {
+   "id": "backrooms:animated_king_spawn_egg"
+  },
+  "title": {
+   "translate": "advancements.backrooms.long_live_the_king.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.long_live_the_king.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "trial_passed"
+   }
+  }
+ }
+}

@@ -21,6 +21,9 @@ import net.minecraft.world.level.block.DoorBlock;
 
 /** The glowing doors between the Office Floors and Liminal Home, and the Front Door. */
 public final class HomeDoors {
+    public static final net.lal.backrooms.LevelLinks.Link GLOWING = net.lal.backrooms.LevelLinks.way("glowing_door", "offices", "liminal_home", "A white door with light under it", () -> "about 1 suitable office in 60; back, " + net.lal.backrooms.LevelLinks.oneIn(HomeConfig.get().wayBack) + " house sections", true);
+    public static final net.lal.backrooms.LevelLinks.Link FRONT = net.lal.backrooms.LevelLinks.way("front_door", "liminal_home", "overworld", "The Front Door", () -> net.lal.backrooms.LevelLinks.oneIn(HomeConfig.get().frontDoor) + " sections", false).hidden();
+
     private HomeDoors() {}
 
     /** "x|y|z|yaw": where on the Office Floors somebody came in from, for the door they arrive by. */
@@ -38,10 +41,11 @@ public final class HomeDoors {
         Direction in = L.getBlockState(low).getValue(DoorBlock.FACING).getOpposite();                 // (it was hung facing into its wall)
         BlockPos at = low.relative(in);
         if (Home.in(L)) {
-            if (Home.area(L, at).kind == HomePlan.Kind.DEEP_DOOR) deeper(L, at, p); else back(L, low, p);
+            if (Home.area(L, at).kind == HomePlan.Kind.DEEP_DOOR) deeper(L, at, p); else { net.lal.backrooms.LevelLinks.by(p, GLOWING); back(L, low, p); }
             return;
         }
         p.setAttached(CAME_FROM, at.getX() + "|" + at.getY() + "|" + at.getZ() + "|" + (int) in.toYRot());
+        net.lal.backrooms.LevelLinks.by(p, GLOWING);
         // each door leads to an office of its own; there's one in every eight sections by eight
         int S = HomePlan.S, i = Math.floorDiv(low.getX(), 640) * 8, j = Math.floorDiv(low.getZ(), 640) * 8;
         enter(p, i, j);
@@ -108,6 +112,8 @@ public final class HomeDoors {
     static void leave(ServerLevel L, BlockPos at, ServerPlayer p) {
         L.playSound(null, at, net.minecraft.sounds.SoundEvents.WOODEN_DOOR_OPEN, SoundSource.BLOCKS, .8f, .9f);
         p.removeAttached(CAME_FROM);
+        net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.USED_EXIT, p, "front_door");
+        net.lal.backrooms.LevelLinks.by(p, FRONT);
         net.lal.backrooms.level0.ExitDoors.getOut(p, at);
     }
 }

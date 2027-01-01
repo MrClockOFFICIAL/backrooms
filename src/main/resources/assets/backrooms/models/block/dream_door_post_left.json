@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "backrooms:block/dream_plaster",
+  "a": "backrooms:block/dream_plaster"
+ },
+ "elements": [
+  {
+   "from": [
+    12,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      4,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      12,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#a",
+     "uv": [
+      12,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      4,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#a",
+     "uv": [
+      12,
+      0,
+      16,
+      4
+     ]
+    },
+    "down": {
+     "texture": "#a",
+     "uv": [
+      12,
+      12,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

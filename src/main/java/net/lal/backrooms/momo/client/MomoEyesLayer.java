@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 
-/** Her eyes, drawn fullbright, in her original look: when the lights die, they're what you see first. (Not in the new look.) */
+/** Her eyes, drawn fullbright, in her original look: when the lights die, they're what you see first. (Not in the other two.) */
 public class MomoEyesLayer extends EyesLayer<MomoRenderState, EntityModel<MomoRenderState>> {
     private static final RenderType EYES = RenderTypes.eyes(
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "textures/entity/momo_classic_eyes.png"));
@@ -22,7 +22,7 @@ public class MomoEyesLayer extends EyesLayer<MomoRenderState, EntityModel<MomoRe
 
     @Override
     public void submit(PoseStack pose, SubmitNodeCollector out, int light, MomoRenderState state, float yRot, float xRot) {
-        if (state.classic) super.submit(pose, out, light, state, yRot, xRot);
+        if (state.look == net.lal.backrooms.momo.config.MomoConfig.Look.CLASSIC) super.submit(pose, out, light, state, yRot, xRot);
     }
 
     @Override

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "backrooms:padded_wall_slab",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "condition": {
+       "type": "minecraft:match_block",
+       "blocks": "backrooms:padded_wall_slab",
+       "state": {
+        "type": "double"
+       }
+      },
+      "count": 2,
+      "add": false
+     }
+    }
+   ]
+  }
+ ]
+}

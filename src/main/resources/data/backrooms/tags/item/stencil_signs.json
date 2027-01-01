@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "backrooms:stencil_sign_green",
+  "backrooms:stencil_sign_red",
+  "backrooms:stencil_sign_steel",
+  "backrooms:stencil_sign_yellow"
+ ]
+}

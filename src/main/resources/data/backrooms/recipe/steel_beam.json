@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "S",
+  "S",
+  "S"
+ ],
+ "key": {
+  "S": "backrooms:steel_ingot"
+ },
+ "result": {
+  "id": "backrooms:steel_beam",
+  "count": 4
+ }
+}

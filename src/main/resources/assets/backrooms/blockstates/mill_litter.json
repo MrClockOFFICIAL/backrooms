@@ -1,0 +1,140 @@
+{
+ "variants": {
+  "litter=0": [
+   {
+    "model": "backrooms:block/mill/litter_papers"
+   },
+   {
+    "model": "backrooms:block/mill/litter_papers",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/mill/litter_papers",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/mill/litter_papers",
+    "y": 270
+   }
+  ],
+  "litter=1": [
+   {
+    "model": "backrooms:block/mill/litter_sheets"
+   },
+   {
+    "model": "backrooms:block/mill/litter_sheets",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/mill/litter_sheets",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/mill/litter_sheets",
+    "y": 270
+   }
+  ],
+  "litter=2": [
+   {
+    "model": "backrooms:block/mill/litter_flakes"
+   },
+   {
+    "model": "backrooms:block/mill/litter_flakes",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/mill/litter_flakes",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/mill/litter_flakes",
+    "y": 270
+   }
+  ],
+  "litter=3": [
+   {
+    "model": "backrooms:block/mill/litter_flakes_thick"
+   },
+   {
+    "model": "backrooms:block/mill/litter_flakes_thick",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/mill/litter_flakes_thick",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/mill/litter_flakes_thick",
+    "y": 270
+   }
+  ],
+  "litter=4": [
+   {
+    "model": "backrooms:block/mill/litter_caution"
+   },
+   {
+    "model": "backrooms:block/mill/litter_caution",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/mill/litter_caution",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/mill/litter_caution",
+    "y": 270
+   }
+  ],
+  "litter=5": [
+   {
+    "model": "backrooms:block/mill/litter_puddle"
+   },
+   {
+    "model": "backrooms:block/mill/litter_puddle",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/mill/litter_puddle",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/mill/litter_puddle",
+    "y": 270
+   }
+  ],
+  "litter=6": [
+   {
+    "model": "backrooms:block/mill/litter_rubble"
+   },
+   {
+    "model": "backrooms:block/mill/litter_rubble",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/mill/litter_rubble",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/mill/litter_rubble",
+    "y": 270
+   }
+  ],
+  "litter=7": [
+   {
+    "model": "backrooms:block/mill/litter_scribble"
+   },
+   {
+    "model": "backrooms:block/mill/litter_scribble",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/mill/litter_scribble",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/mill/litter_scribble",
+    "y": 270
+   }
+  ]
+ }
+}

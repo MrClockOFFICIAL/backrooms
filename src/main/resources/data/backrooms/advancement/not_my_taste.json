@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:being_watched",
+ "display": {
+  "icon": {
+   "id": "backrooms:blank_cassette"
+  },
+  "title": {
+   "translate": "advancements.backrooms.not_my_taste.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.not_my_taste.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:momo",
+   "conditions": {
+    "what": "phonk"
+   }
+  }
+ }
+}

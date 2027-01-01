@@ -1,0 +1,80 @@
+{
+ "variants": {
+  "facing=north,piece=0": {
+   "model": "backrooms:block/potholes_post",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,piece=1": {
+   "model": "backrooms:block/potholes_post_foot",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,piece=2": {
+   "model": "backrooms:block/potholes_post_lamp",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,piece=3": {
+   "model": "backrooms:block/potholes_post_lamp_dark",
+   "x": 270,
+   "y": 180
+  },
+  "facing=east,piece=0": {
+   "model": "backrooms:block/potholes_post",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,piece=1": {
+   "model": "backrooms:block/potholes_post_foot",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,piece=2": {
+   "model": "backrooms:block/potholes_post_lamp",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,piece=3": {
+   "model": "backrooms:block/potholes_post_lamp_dark",
+   "x": 270,
+   "y": 270
+  },
+  "facing=south,piece=0": {
+   "model": "backrooms:block/potholes_post",
+   "x": 270
+  },
+  "facing=south,piece=1": {
+   "model": "backrooms:block/potholes_post_foot",
+   "x": 270
+  },
+  "facing=south,piece=2": {
+   "model": "backrooms:block/potholes_post_lamp",
+   "x": 270
+  },
+  "facing=south,piece=3": {
+   "model": "backrooms:block/potholes_post_lamp_dark",
+   "x": 270
+  },
+  "facing=west,piece=0": {
+   "model": "backrooms:block/potholes_post",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,piece=1": {
+   "model": "backrooms:block/potholes_post_foot",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,piece=2": {
+   "model": "backrooms:block/potholes_post_lamp",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,piece=3": {
+   "model": "backrooms:block/potholes_post_lamp_dark",
+   "x": 270,
+   "y": 90
+  }
+ }
+}

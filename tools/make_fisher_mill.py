@@ -648,14 +648,9 @@ def fallen_tape(n=32):
 
 
 fallen_tape().save(B + "fisher_mill_fallen_tape.png")
-icon = Image.new("RGBA", (18, 18), (0, 0, 0, 0))
-di = ImageDraw.Draw(icon)
-di.ellipse([2, 3, 9, 15], fill=(196, 120, 120, 255), outline=(90, 40, 40, 255))        # lungs
-di.ellipse([9, 3, 16, 15], fill=(196, 120, 120, 255), outline=(90, 40, 40, 255))
-for x, y in ((4, 6), (12, 9), (6, 12), (14, 5), (8, 2), (11, 13)):
-    di.point((x, y), fill=(250, 250, 250, 255))
 os.makedirs(R + "textures/mob_effect", exist_ok=True)
-icon.save(R + "textures/mob_effect/fisher_mills_disease.png")
+import make_disease_icon
+make_disease_icon.main()
 
 # ---- models
 for b, nm in (("fisher_mill_concrete_base", "Stained Concrete (Kick Plate)"), ("fisher_mill_concrete_top", "Stained Concrete (Top Band)"),

@@ -1,0 +1,111 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "backrooms:block/town_wall_gear",
+  "a": "backrooms:block/town_wall_gear",
+  "b": "backrooms:block/town_brass_trim"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    13.5
+   ],
+   "to": [
+    16,
+    16,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    6.5,
+    12.5
+   ],
+   "to": [
+    9.5,
+    9.5,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b",
+     "uv": [
+      6.5,
+      6.5,
+      9.5,
+      9.5
+     ]
+    },
+    "south": {
+     "texture": "#b",
+     "uv": [
+      6.5,
+      6.5,
+      9.5,
+      9.5
+     ]
+    },
+    "east": {
+     "texture": "#b",
+     "uv": [
+      0,
+      6.5,
+      3.5,
+      9.5
+     ]
+    },
+    "west": {
+     "texture": "#b",
+     "uv": [
+      12.5,
+      6.5,
+      16,
+      9.5
+     ]
+    },
+    "up": {
+     "texture": "#b",
+     "uv": [
+      6.5,
+      12.5,
+      9.5,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#b",
+     "uv": [
+      6.5,
+      0,
+      9.5,
+      3.5
+     ]
+    }
+   }
+  }
+ ]
+}

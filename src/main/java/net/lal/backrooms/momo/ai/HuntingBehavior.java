@@ -68,6 +68,7 @@ public class HuntingBehavior implements MomoBehavior {
         if (momo.attackCooldown > 0) momo.attackCooldown--;
         double reach = 1.2 + momo.getBbWidth();
         if (momo.attackCooldown <= 0 && momo.distanceToSqr(target) <= reach * reach && momo.hasLineOfSight(target)) {
+            if (momo.warded((ServerLevel) momo.level())) return MomoState.VANISHING;           // never beside a candle, however fast she came
             momo.broadcastAttack();
             MomoSoundDirector.play(momo, momo.getEyePosition(), MomoSounds.ATTACK_SCREAM, 1.6f, 0.95f + 0.1f * r.nextFloat());
             if (momo.doHurtTarget((ServerLevel) momo.level(), target))

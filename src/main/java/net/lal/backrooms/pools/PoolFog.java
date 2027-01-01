@@ -109,6 +109,16 @@ public final class PoolFog {
         return FOGS.remove(floor(L, p)) != null;
     }
 
+    /** Ends every one of a kind, on whatever floor. */
+    public static void stop(ServerLevel L, Kind k) { FOGS.values().removeIf(f -> f.kind == k); }
+
+    /** Ticks until the last of a kind is over; 0 if there's none. */
+    public static long left(ServerLevel L, Kind k) {
+        long now = L.getServer().getTickCount(), most = 0;
+        for (Now f : FOGS.values()) if (f.kind == k) most = Math.max(most, f.until - now);
+        return most;
+    }
+
     static void clear() {
         FOGS.clear();
     }

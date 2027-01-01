@@ -35,6 +35,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * Studio; neither can be reached this way yet, so it is the long walk for now).
  */
 public final class ExitDoors {
+    public static final net.lal.backrooms.LevelLinks.Link EXIT = net.lal.backrooms.LevelLinks.way("exit", "level0", "overworld", "The Exit: a real one", "1 section in 300; 1 in 30 has one that isn't", false).hidden();
+
     private ExitDoors() {}
 
     /** Test hooks: 1 every section gets the real exit, 2 a fake, 0 by chance. */
@@ -85,6 +87,7 @@ public final class ExitDoors {
             return;
         }
         if (state.getValue(ExitDoor.REAL)) {
+            net.lal.backrooms.LevelLinks.by(p, EXIT);
             getOut(p, low);
             return;
         }
@@ -93,6 +96,7 @@ public final class ExitDoors {
             p.teleportTo(level, back.getX() + 0.5, back.getY(), back.getZ() + 0.5, java.util.Set.of(), p.getYRot() + 180, 0, false);
             return;
         }
+        net.lal.backrooms.achieve.Feats.fooled(p);
         switch (kind(level, low)) {
             case 0 -> closet(level, low, out, p);
             case 2 -> {                                                                // a wall: the door was never a door
@@ -138,6 +142,7 @@ public final class ExitDoors {
 
     /** The real one: out into the overworld at the spot matching the door (x and z times 12, as the RDD does), on the surface. */
     public static void getOut(ServerPlayer p, BlockPos door) {
+        net.lal.backrooms.achieve.Feats.out(p);
         ServerLevel ow = p.level().getServer().overworld();
         int x = door.getX() * 12, z = door.getZ() * 12;
         BlockPos at = safeSpot(ow, x, z);
@@ -151,8 +156,6 @@ public final class ExitDoors {
         ow.playSound(null, at, net.lal.backrooms.LevelSounds.EXIT_WIND, SoundSource.AMBIENT, 0.9f, 1f);   // wind (synthesised; not heard by ear)
         p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 30));
         p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("You got out.")));
-        var adv = p.level().getServer().getAdvancements().get(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "you_got_out"));
-        if (adv != null) p.getAdvancements().award(adv, "got_out");
     }
 
     /** The surface at (x, z), or the nearest dry place with room to stand within thirty blocks of it. */

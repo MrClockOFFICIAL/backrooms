@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:smithing_transform",
+ "base": "#backrooms:industrial_doors_3x3",
+ "addition": "minecraft:gray_dye",
+ "result": {
+  "id": "backrooms:door_facility_3x3"
+ }
+}

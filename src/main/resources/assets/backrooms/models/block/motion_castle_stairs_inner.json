@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "backrooms:block/motion_castle_dark",
+  "top": "backrooms:block/motion_castle_dark",
+  "side": "backrooms:block/motion_castle_dark"
+ }
+}

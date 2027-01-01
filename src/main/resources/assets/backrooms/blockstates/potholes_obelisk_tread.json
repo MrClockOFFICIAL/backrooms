@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/potholes_obelisk_tread"
+   },
+   {
+    "model": "backrooms:block/potholes_obelisk_tread_1"
+   },
+   {
+    "model": "backrooms:block/potholes_obelisk_tread_2"
+   }
+  ]
+ }
+}

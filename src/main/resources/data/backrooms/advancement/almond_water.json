@@ -1,0 +1,28 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "backrooms:almond_water"
+  },
+  "title": {
+   "translate": "advancements.backrooms.almond_water.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.almond_water.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:consume_item",
+   "conditions": {
+    "item": {
+     "items": "backrooms:almond_water"
+    }
+   }
+  }
+ }
+}

@@ -224,7 +224,7 @@ public final class Doors {
             HELD.remove(p.getUUID());
             build(L, v, p.getRandom());
             if (kind == OWN) OwnPlace.build(L, p, v, p.getRandom(), (q, s) -> put(L, v, q, s));
-            BackroomsDims.send(p, L, mid.getX() + .5, Y, mid.getZ() + .5, kind == OWN ? -90 : p.getRandom().nextFloat() * 360);
+            BackroomsDims.send(p, L, mid.getX() + .5, Y, mid.getZ() + .5, kind == OWN ? -90 : p.getRandom().nextFloat() * 360);    // [links: stays in the level]
             v.last = Vec3.atBottomCenterOf(mid);
             L.playSound(null, mid, StairSounds.DOOR_SHUT, SoundSource.BLOCKS, 1.6f, .9f);
             p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 25, 0, false, false));
@@ -396,11 +396,11 @@ public final class Doors {
             if (p.getY() < Y - 20) {
                 p.resetFallDistance();
                 p.setDeltaMovement(Vec3.ZERO);
-                p.teleportTo(v.mid.getX() + .5, Y, v.mid.getZ() + .5);
+                p.teleportTo(v.mid.getX() + .5, Y, v.mid.getZ() + .5);    // [links: stays in the level]
                 if (!free) p.hurtServer(L, L.damageSources().magic(), 4);
             }
         } else if (v.kind == CHAMBER) after(L, p, v, r);
-        else if (v.kind == OWN) { if (p.getY() < Y - 24) { p.resetFallDistance(); p.setDeltaMovement(Vec3.ZERO); p.teleportTo(v.mid.getX() + .5, Y, v.mid.getZ() + .5); } }
+        else if (v.kind == OWN) { if (p.getY() < Y - 24) { p.resetFallDistance(); p.setDeltaMovement(Vec3.ZERO); p.teleportTo(v.mid.getX() + .5, Y, v.mid.getZ() + .5); } }    // [links: stays in the level]
         else {
             // nothing, and more of it: once you've walked far enough there's a door ahead of you
             Vec3 by = p.position().subtract(v.last).multiply(1, 0, 1);

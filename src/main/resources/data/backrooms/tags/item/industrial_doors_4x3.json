@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "backrooms:door_bolted_4x3",
+  "backrooms:door_chevron_4x3",
+  "backrooms:door_bulkhead_4x3"
+ ]
+}

@@ -1,7 +1,51 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/potholes_asphalt_worn"
-  }
+  "": [
+   {
+    "model": "backrooms:block/potholes_asphalt_worn"
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn_1"
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn_1",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn_2"
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn_2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn_2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/potholes_asphalt_worn_2",
+    "y": 270
+   }
+  ]
  }
 }

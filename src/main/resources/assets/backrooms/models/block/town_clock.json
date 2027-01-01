@@ -1,0 +1,111 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "backrooms:block/town_clock",
+  "a": "backrooms:block/town_clock",
+  "b": "backrooms:block/town_brass_trim"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    1,
+    14.4
+   ],
+   "to": [
+    15,
+    15,
+    15.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    3,
+    15.4
+   ],
+   "to": [
+    13,
+    13,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b",
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ]
+    },
+    "south": {
+     "texture": "#b",
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ]
+    },
+    "east": {
+     "texture": "#b",
+     "uv": [
+      0,
+      3,
+      0.5999999999999996,
+      13
+     ]
+    },
+    "west": {
+     "texture": "#b",
+     "uv": [
+      15.4,
+      3,
+      16,
+      13
+     ]
+    },
+    "up": {
+     "texture": "#b",
+     "uv": [
+      3,
+      15.4,
+      13,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#b",
+     "uv": [
+      3,
+      0,
+      13,
+      0.5999999999999996
+     ]
+    }
+   }
+  }
+ ]
+}

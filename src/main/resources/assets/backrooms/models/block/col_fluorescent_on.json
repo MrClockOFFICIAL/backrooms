@@ -139,6 +139,7 @@
      "texture": "#t"
     }
    },
+   "shade_direction_override": "up",
    "light_emission": 15
   },
   {
@@ -208,6 +209,7 @@
      "texture": "#t"
     }
    },
+   "shade_direction_override": "up",
    "light_emission": 15
   }
  ]

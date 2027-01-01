@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "top=false": {
+   "model": "backrooms:block/facility/steel_grating"
+  },
+  "top=true": {
+   "model": "backrooms:block/facility/steel_grating_top"
+  }
+ }
+}

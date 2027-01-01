@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "backrooms:block/clock_crack"
+  "model": "backrooms:item/clock_crack"
  }
 }

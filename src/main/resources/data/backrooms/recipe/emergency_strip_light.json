@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "ILI"
+ ],
+ "key": {
+  "G": "minecraft:glass",
+  "L": "minecraft:redstone_lamp",
+  "I": "backrooms:steel_ingot"
+ },
+ "result": {
+  "id": "backrooms:emergency_strip_light",
+  "count": 2
+ }
+}

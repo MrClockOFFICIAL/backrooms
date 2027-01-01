@@ -1,0 +1,130 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "backrooms:block/dream_doorlight",
+  "a": "backrooms:block/dream_doorlight",
+  "b": "backrooms:block/dream_plaster"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0.5
+   ],
+   "to": [
+    16,
+    16,
+    2
+   ],
+   "faces": {
+    "south": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#b",
+     "uv": [
+      14,
+      0,
+      15.5,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#b",
+     "uv": [
+      0.5,
+      0,
+      2,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0.5,
+      16,
+      2
+     ]
+    },
+    "down": {
+     "texture": "#b",
+     "uv": [
+      0,
+      14,
+      16,
+      15.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    0.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#a",
+     "uv": [
+      15.5,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      0.5,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#a",
+     "uv": [
+      0,
+      15.5,
+      16,
+      16
+     ]
+    }
+   },
+   "light_emission": 15
+  }
+ ]
+}

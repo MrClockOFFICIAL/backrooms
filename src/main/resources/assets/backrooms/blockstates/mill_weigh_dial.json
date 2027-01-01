@@ -1,0 +1,663 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_dial"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "5"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "6"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_6"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "7"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_7"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "8"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_8"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "9"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_9"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "10"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_10"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "11"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_11"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "12"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_12"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "13"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_13"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "14"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_14"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "load": "15"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_15"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_dial",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "5"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "6"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_6",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "7"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_7",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "8"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_8",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "9"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_9",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "10"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_10",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "11"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_11",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "12"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_12",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "13"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_13",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "14"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_14",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "load": "15"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_15",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_dial",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "5"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "6"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_6",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "7"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_7",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "8"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_8",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "9"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_9",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "10"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_10",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "11"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_11",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "12"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_12",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "13"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_13",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "14"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_14",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "load": "15"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_15",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_dial",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "5"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "6"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_6",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "7"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_7",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "8"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_8",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "9"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_9",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "10"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_10",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "11"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_11",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "12"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_12",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "13"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_13",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "14"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_14",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "load": "15"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/weigh_needle_15",
+    "y": 270
+   }
+  }
+ ]
+}

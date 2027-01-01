@@ -1,0 +1,146 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "t": "backrooms:block/halls/trunk",
+  "particle": "backrooms:block/halls/trunk"
+ },
+ "elements": [
+  {
+   "from": [
+    5.6,
+    0,
+    5.6
+   ],
+   "to": [
+    10.4,
+    16,
+    10.4
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      4.8
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      4.8
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      16
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      16
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      16
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      4.8,
+      16
+     ],
+     "texture": "#t"
+    }
+   }
+  },
+  {
+   "from": [
+    4.6,
+    0,
+    6.6
+   ],
+   "to": [
+    11.4,
+    3,
+    9.4
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      6.8,
+      2.8
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      6.8,
+      2.8
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      6.8,
+      3
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      3
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      6.8,
+      3
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      3
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/potholes_old_pavement"
+   },
+   {
+    "model": "backrooms:block/potholes_old_pavement_1"
+   },
+   {
+    "model": "backrooms:block/potholes_old_pavement_2"
+   }
+  ]
+ }
+}

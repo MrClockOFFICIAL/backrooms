@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,size=0": {
+   "model": "backrooms:block/town_duct_gear"
+  },
+  "facing=north,size=1": {
+   "model": "backrooms:block/town_duct_gear"
+  },
+  "facing=north,size=2": {
+   "model": "backrooms:block/town_duct_gear"
+  },
+  "facing=north,size=3": {
+   "model": "backrooms:block/town_duct_gear"
+  },
+  "facing=east,size=0": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 90
+  },
+  "facing=east,size=1": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 90
+  },
+  "facing=east,size=2": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 90
+  },
+  "facing=east,size=3": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 90
+  },
+  "facing=south,size=0": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 180
+  },
+  "facing=south,size=1": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 180
+  },
+  "facing=south,size=2": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 180
+  },
+  "facing=south,size=3": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 180
+  },
+  "facing=west,size=0": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 270
+  },
+  "facing=west,size=1": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 270
+  },
+  "facing=west,size=2": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 270
+  },
+  "facing=west,size=3": {
+   "model": "backrooms:block/town_duct_gear",
+   "y": 270
+  }
+ }
+}

@@ -30,7 +30,7 @@ public class StudioClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         Level0Basement.never = true;
@@ -118,10 +118,12 @@ public class StudioClientTest implements FabricClientGameTest {
                 BlockPos eye = server.computeOnServer(sv -> {                                                     // from the middle of its room
                     ServerLevel L = Studio.level(sv);
                     var q = net.lal.backrooms.studio.StudioRegions.room(L, at);
-                    if (q == null) return at.south(8);
-                    var R = net.lal.backrooms.studio.StudioRegions.at(L, at.getX(), at.getZ());
-                    return net.lal.backrooms.studio.StudioRegions.world(R, R.stand(q));
+                    if (q == null) return null;
+                    var R = net.lal.backrooms.studio.StudioRegions.at(L, at);
+                    BlockPos on = R.stand(q);                                                          // (of the level the room is on: there are three)
+                    return on == null ? null : net.lal.backrooms.studio.StudioRegions.world(R, on);
                 });
+                if (eye == null) { System.out.println("[studio] no photo of the " + nm[k] + ": nowhere in its room to stand"); continue; }   // (a guess beside it can be over a drop)
                 look(ctx, server, eye.getX() + 0.5, eye.getY(), eye.getZ() + 0.5, Vec3.atCenterOf(at));
                 snap(ctx, sp, "studio_split_" + nm[k]);
             }
@@ -167,6 +169,7 @@ public class StudioClientTest implements FabricClientGameTest {
             ctx.waitTicks(30);
             // the stage door puts you at the foot of a long concrete stair; the hatch at its top is the way out
             boolean onStair = server.computeOnServer(s -> { var p = s.getPlayerList().getPlayers().get(0); return Studio.in(p.level(), p.getY()) && p.getX() >= Studio.STAIR_X && p.getX() < Studio.STAIR_X + 5; });
+            System.out.println("[studio] stage door " + door + " " + server.computeOnServer(s -> Studio.level(s).getBlockState(door) + " / player at " + s.getPlayerList().getPlayers().get(0).position() + " in " + s.getPlayerList().getPlayers().get(0).level().dimension().identifier()));
             check(out && onStair, "the stage door should put you at the foot of the stair");
             ctx.runOnClient(mc -> mc.player.setYRot(-90));
             ctx.waitTicks(20);

@@ -13,23 +13,27 @@ import net.lal.backrooms.BackroomsMod;
 
 /** The Collective's numbers (config/backrooms_collective.json): how often each kind of sector turns up, and its rarities. */
 public final class CollectiveConfig {
-    /** Sector styles, by weight: bulb corridors, dark passages, institutional wing, wards, pillar hall, cistern, mine, void, plaza. */
-    public double bulbs = 20, dark = 12, institution = 14, ward = 10, pillarHall = 12, cistern = 8, mine = 8, voidSector = 5, plaza = 9;
-    /** The chance a sector is a landmark (of the kinds its style allows). */
-    public double landmarkChance = 0.06;
-    /** The share of sectors that are unsafe: drops, flooded tunnels, failing lights. */
-    public double unsafeShare = 0.35;
-    /** Per cell: a stairwell up and out to Level 0; the endless stair; a stairwell down to the tunnels; the surveyors' camp. */
-    public double exitChance = 0.025, loopChance = 0.006, downChance = 0.2, campChance = 0.012;
+    /** Kinds of area, by weight. */
+    public double corridors = 20, dark = 12, hall = 12, ward = 10, institution = 14, cistern = 9, voidArea = 6, plaza = 11, copies = 11, housing = 9, machines = 9, archive = 9;
+    /** The share of areas that are unsafe: failing lights, wet tunnels. */
+    public double unsafeShare = 0.33;
+    /** The share of areas (of the kinds that can) with a well through all three layers. */
+    public double wellShare = 0.33;
     /** How often a wall spot gets a survey note (of those that could). */
     public double noteChance = 0.35;
-    /** The pillar halls' height. */
-    public int hallHeight = 16;
-    /** How far round each player cells are built (cells of 32). */
-    public int buildRadius = 3;
+    /** Her photograph hangs in one stretch of tunnel in so many, and one stretch of the main level in so many. */
+    public double photoUnder = 5, photoMain = 12;
 
-    double[] weights() {
-        return new double[]{bulbs, dark, institution, ward, pillarHall, cistern, mine, voidSector, plaza};
+    /** The share of areas that are something to talk about (round plazas, a hall of doors; an endless hall is rarer still). */
+    public double landmarks = 0.06;
+    /** The share of areas with a way out, with a stair that has no top, and with the surveyors' camp. */
+    public double exitChance = 0.5, loopChance = 0.2, campChance = 0.3;
+
+    /** How many times an hour (of someone being in there) the level builds something where nobody's looking. 0 for never. */
+    public double buildsPerHour = 1;
+
+    double[] areas() {
+        return new double[]{corridors, dark, hall, ward, institution, cistern, voidArea, plaza, copies, housing, machines, archive};
     }
 
     private static CollectiveConfig INSTANCE;
@@ -41,6 +45,7 @@ public final class CollectiveConfig {
 
     public static void set(CollectiveConfig c) {
         INSTANCE = c;
+        CollectiveGen.forget();
     }
 
     private static CollectiveConfig load() {

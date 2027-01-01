@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "side": "backrooms:block/facility/rusted_steel_plate",
+  "top": "backrooms:block/facility/rusted_steel_plate",
+  "bottom": "backrooms:block/facility/rusted_steel_plate"
+ }
+}

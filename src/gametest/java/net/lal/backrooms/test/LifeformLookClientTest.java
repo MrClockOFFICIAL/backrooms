@@ -22,7 +22,7 @@ public class LifeformLookClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
@@ -53,7 +53,38 @@ public class LifeformLookClientTest implements FabricClientGameTest {
             server.runOnServer(s -> { w.snapTo(x, y, z + 12.5, 0, 0); w.setYHeadRot(0); });
             ctx.waitTicks(5);
             look(ctx, server, x, y, z + 3.5, new Vec3(x, y + 2.2, z + 12.5)); snap(ctx, "lifeform_back");
+            server.runOnServer(s -> { w.snapTo(x, y, z + 12.5, 180, 0); w.setYHeadRot(180); w.setPose(net.minecraft.world.entity.Pose.CROUCHING); });
+            ctx.waitTicks(20);
+            look(ctx, server, x + 1.6, y, z + 8.5, new Vec3(x, y + 0.9, z + 12.5)); snap(ctx, "lifeform_crouched");
             server.runOnServer(s -> w.discard());
+
+            // the blob: whole, on a beat, and split open with the thing climbing out of it
+            net.lal.backrooms.fisher_mill.SlimeBlobEntity blob = server.computeOnServer(s -> {
+                var b = MomoEntities.SLIME_BLOB.create(s.overworld(), EntitySpawnReason.COMMAND);
+                b.snapTo(x, y, z + 11.5, 0, 0);
+                s.overworld().addFreshEntity(b);
+                return b;
+            });
+            ctx.waitTicks(10);
+            look(ctx, server, x + 1.4, y, z + 7.2, new Vec3(x, y + 0.3, z + 11.5)); snap(ctx, "blob");
+            look(ctx, server, x - 1.2, y, z + 9.2, new Vec3(x, y + 0.2, z + 11.5)); snap(ctx, "blob_close");
+            for (int i = 0; i < 6; i++) { ctx.waitTicks(4); ctx.takeScreenshot(TestScreenshotOptions.of(String.format("%02d_film_blob_%02d", shot, i)).withSize(960, 540).disableCounterPrefix().withDestinationDir(Path.of("screenshots/lifeform"))); }
+            look(ctx, server, x + 1.6, y, z + 5.6, new Vec3(x, y + 1.6, z + 11.5));
+            server.runOnServer(s -> blob.burst(s.overworld(), s.getPlayerList().getPlayers().getFirst()));
+            for (int i = 0; i < 24; i++) {
+                ctx.waitTicks(2);
+                ctx.takeScreenshot(TestScreenshotOptions.of(String.format("%02d_film_climb_%02d", shot, i)).withSize(960, 540).disableCounterPrefix().withDestinationDir(Path.of("screenshots/lifeform")));
+                int n = i;
+                var it = server.computeOnServer(s -> s.overworld().getEntitiesOfClass(net.lal.backrooms.fisher_mill.SlimeWalkerEntity.class, new net.minecraft.world.phys.AABB(BlockPos.containing(x, y, z + 11.5)).inflate(12)));
+                if (it.size() != 1) throw new AssertionError("one Lifeform should have come out of the blob, not " + it.size());
+                if (n < 16 && it.getFirst().position().distanceTo(new Vec3(x, y, z + 11.5)) > .6) throw new AssertionError("it went off before it had climbed out");
+                if (n == 23 && it.getFirst().isClimbingOut()) throw new AssertionError("it never got out");
+            }
+            ctx.waitTicks(30);
+            if (blob.isAlive()) throw new AssertionError("the burst blob should have sunk away");
+            server.runCommand("kill @e[type=backrooms:slime_walker]");
+            ctx.waitTicks(5);
+            server.runCommand("kill @e[type=backrooms:slime_blob]");
 
             for (int i = 0; i < 3; i++) {
                 final int k = i;

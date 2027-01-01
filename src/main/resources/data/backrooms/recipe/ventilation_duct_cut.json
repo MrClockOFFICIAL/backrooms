@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:steel_plate",
+ "result": {
+  "id": "backrooms:ventilation_duct",
+  "count": 2
+ }
+}

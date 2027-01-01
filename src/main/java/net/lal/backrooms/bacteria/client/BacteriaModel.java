@@ -284,6 +284,7 @@ public class BacteriaModel extends EntityModel<BacteriaRenderState> {
                 arm[i].xScale = arm[i].yScale = arm[i].zScale = f;
             }
         }
+        net.lal.backrooms.scare.client.Scares.bend(s, root());
     }
 
     private static Matrix4f world(ModelPart... chain) {

@@ -2,7 +2,7 @@
 """The Photo's own materials (24 Dec, after the author's photograph): the cream paper with its columns of small grey leaves in arrowheads,
 its low skirting board and plain top, the tan carpet, the plain ceiling, the bare strip lights, the thin rail low on the walls, and a wall with one olive end.
 
-Run it before make_arches.py, make_crawl_holes_and_grate.py and make_outlet_hole.py (they read the paper it makes).
+Run it before make_arches.py, make_mill_doors.py and make_outlet_hole.py (they read the paper it makes).
 
     PYTHONPATH=tools python3 tools/make_level0_photo.py
 """

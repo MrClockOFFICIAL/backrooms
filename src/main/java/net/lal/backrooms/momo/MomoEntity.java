@@ -161,7 +161,7 @@ public class MomoEntity extends AbstractMomo {
     /** Instant, silent move to a spot nobody is watching. */
     public void relocate(Vec3 to) {
         getNavigation().stop();
-        teleportTo(to.x, to.y, to.z);
+        teleportTo(to.x, to.y, to.z);    // [links: stays in the level]
     }
 
     /** Spawned by a player (spawn egg, /summon, dispenser, spawner): she comes straight for them. */
@@ -178,18 +178,24 @@ public class MomoEntity extends AbstractMomo {
         return super.finalizeSpawn(level, difficulty, reason, data);
     }
 
+    /** Whether a ward candle burns near, and if one does she's gone. Asked four times a second and again before she strikes, or she can run in from outside its reach and kill first. */
+    public boolean warded(ServerLevel level) {
+        if (!(net.lal.backrooms.fisher_mill.WardCandleBlock.wardNear(level, blockPosition()) || net.lal.backrooms.shop.EndShops.lit(level, blockPosition()))) return false;
+        outcome = "warded";
+        vanishNow();
+        return true;
+    }
+
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         // a ward candle burning near: she won't stay
-        if (!vanished && tickCount % 20 == 0 && (net.lal.backrooms.fisher_mill.WardCandleBlock.wardNear(level, blockPosition()) || net.lal.backrooms.shop.EndShops.lit(level, blockPosition()))) {
-            outcome = "warded";
-            vanishNow();
-            return;
-        }
+        if (!vanished && tickCount % 5 == 1 && warded(level)) return;
         if (!vanished) {
-            brain.tick();
+            if (!net.lal.backrooms.fisher_mill.MillClimb.tick(this, level)) brain.tick();
             if (!vanished) MomoRivalry.tick(this, level);
+            if (!vanished && brain.state() == MomoState.HUNTING && targetPlayer() != null) net.lal.backrooms.achieve.Hunts.after(this, "momo", targetPlayer());
+            if (!vanished && tickCount % 10 == 0 && net.lal.backrooms.level1.halls.Bases.in(this) != null) vanishNow();      // (not in the settlements)
         }
     }
 
@@ -200,6 +206,7 @@ public class MomoEntity extends AbstractMomo {
         MomoSoundDirector.lingerAfterVanish(level, position(), getRandom(), net.lal.backrooms.momo.config.MomoConfig.classicSounds(getUUID()));
         ServerPlayer t = targetPlayer();
         if (t != null) {
+            if (outcome.equals("seen_stalking") || outcome.equals("trailed_seen") || outcome.equals("held")) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.MOMO, t, "stared_down");
             EncounterTracker tracker = EncounterTracker.get(level);
             tracker.finishEncounter(t.getUUID(), outcome, level.getGameTime());
             net.lal.backrooms.momo.mind.Director.noteEncounterEnd(this, t, outcome);

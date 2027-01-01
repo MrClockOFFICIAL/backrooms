@@ -1,0 +1,60 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "up": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/facility/ventilation_duct_wall",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "down": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/facility/ventilation_duct_wall"
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/facility/ventilation_duct_wall",
+    "x": 90,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/facility/ventilation_duct_wall",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/facility/ventilation_duct_wall",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/facility/ventilation_duct_wall",
+    "x": 90,
+    "y": 270
+   }
+  }
+ ]
+}

@@ -14,7 +14,6 @@ import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptio
 import net.lal.backrooms.collective.Collective;
 import net.lal.backrooms.collective.Wallflowers;
 import net.lal.backrooms.collective.WallflowerEntity;
-import net.lal.backrooms.collective.CollectiveBuilder;
 import net.lal.backrooms.collective.CollectiveConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,29 +29,35 @@ public class WallflowerClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
-        Collective.pauseBuilding = true;
+        
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
             server.runCommand("gamerule doMobSpawning false");
             server.runCommand("gamemode survival @p");
             ctx.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
-            int cx = 40, cz = 40;
-            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {      // build the neighbours too, so no teleport lands in an unbuilt (void) cell
-                int bx = cx + dx, bz = cz + dz;
-                server.runOnServer(s -> Collective.ensure(Collective.level(s), bx, bz));
-            }
             // stand somewhere in the cell
-            BlockPos spot = server.computeOnServer(s -> Collective.spotNear(Collective.level(s), cx * 32 + 16, cz * 32 + 16));
+            BlockPos spot = server.computeOnServer(s -> {
+                // in the wards: wide corridors, well lit, with plain walls on both sides
+                var g = Collective.gen(Collective.level(s));
+                for (int d = 0; d < 20; d++) for (int x = -d; x <= d; x++) for (int z = -d; z <= d; z++)
+                    if (g.area(x, z) == net.lal.backrooms.collective.plan.Gen.Area.WARD) return Collective.spotNear(Collective.level(s), x * 256 + 40, z * 256 + 40);
+                return null;
+            });
             check(spot != null, "no floor found in the cell");
             server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %d %d %d", spot.getX(), spot.getY(), spot.getZ()));
             ctx.waitTicks(20);
+            // the real roll, as it's made in play: how often there's somewhere for it to stand at all
+            for (int t = 0; t < 40 && !server.computeOnServer(s -> { for (int a = -48; a <= 48; a += 16) for (int b = -48; b <= 48; b += 16) if (!Collective.level(s).hasChunkAt(spot.offset(a, 0, b))) return false; return true; }); t++) ctx.waitTicks(10);
+            int could = server.computeOnServer(s -> { int n = 0; for (int i = 0; i < 40; i++) if (Wallflowers.find(Collective.level(s), spot, 28, 48, Collective.level(s).getRandom()) != null) n++; return n; });
+            System.out.println("[wallflower] somewhere to hide 28 to 48 blocks off, " + could + " times of 40, at " + spot.toShortString());
+            check(could >= 20, "it can hardly ever find anywhere to hide: " + could + " times of 40");
             // the spawn roll: it comes disguised, far off
-            Wallflowers.photoOdds = 1_000_000;                                    // a pillar of the wall, for the creep
+            Wallflowers.photoOdds = Wallflowers.doorOdds = 1_000_000; Wallflowers.castOdds = 0;                                   // a pillar of the wall, for the creep
             // (the real spawn roll puts it 28 to 48 blocks off, outside the built area: place one 8 to 14 blocks off by the same routine)
             WallflowerEntity w = server.computeOnServer(s -> {
                 var L = Collective.level(s);
@@ -123,6 +128,25 @@ public class WallflowerClientTest implements FabricClientGameTest {
                     String n = form == WallflowerEntity.CROUCH ? "crouched" : "awake";
                     shotAt(ctx, sp, server, wx + 2.6, wy + 0.2, wz - 2.6, new Vec3(wx, wy + 1.4, wz), "wallflower_" + n + "_front");
                     shotAt(ctx, sp, server, wx - 2.6, wy + 0.2, wz + 2.6, new Vec3(wx, wy + 1.4, wz), "wallflower_" + n + "_back");
+                }
+                double ux = server.computeOnServer(s -> w.getX()), uy = server.computeOnServer(s -> w.getY()), uz = server.computeOnServer(s -> w.getZ());
+                server.runOnServer(s -> w.testForm(WallflowerEntity.CROUCH));
+                shotAt(ctx, sp, server, ux + 2.4, uy, uz - 2.4, new Vec3(ux, uy + 1.2, uz), "wallflower_folded");
+                server.runOnServer(s -> w.testForm(WallflowerEntity.AWAKE));
+                for (int i = 0; i < 6; i++) {                                        // getting up
+                    ctx.waitTicks(4);
+                    ctx.takeScreenshot(TestScreenshotOptions.of(String.format("%03d_wallflower_unfold_%d", shot++, i)).withSize(960, 720).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
+                }
+                for (String as : new String[] {"lh_armchair_grey", "lh_toilet"}) {      // and as the furniture, creeping
+                    server.runOnServer(s -> {
+                        BlockPos b = w.blockPosition();
+                        w.testForm(WallflowerEntity.CROUCH);
+                        w.setDisguise(new Wallflowers.Look(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", "col_cast_" + as)).defaultBlockState(), java.util.List.of(b), w.wall()));
+                    });
+                    shotAt(ctx, sp, server, ux + 1.8, uy, uz - 1.8, new Vec3(ux, uy + .7, uz), "wallflower_as_" + as);
+                    server.runOnServer(s -> w.testForm(WallflowerEntity.CROUCH));
+                    ctx.waitTicks(5);
+                    shotAt(ctx, sp, server, ux + 1.8, uy, uz - 1.8, new Vec3(ux, uy + .7, uz), "wallflower_as_" + as + "_creeping");
                 }
                 WallflowerEntity.hold = false;
                 server.runOnServer(s -> { w.testForm(WallflowerEntity.CROUCH); w.refreeze(); });

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/town_duct_valve_brass"
+  },
+  "facing=east": {
+   "model": "backrooms:block/town_duct_valve_brass",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/town_duct_valve_brass",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/town_duct_valve_brass",
+   "y": 270
+  }
+ }
+}

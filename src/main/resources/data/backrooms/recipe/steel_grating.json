@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SSS"
+ ],
+ "key": {
+  "S": "backrooms:steel_ingot"
+ },
+ "result": {
+  "id": "backrooms:steel_grating",
+  "count": 4
+ }
+}

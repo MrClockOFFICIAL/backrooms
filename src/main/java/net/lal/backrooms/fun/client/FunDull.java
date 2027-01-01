@@ -12,6 +12,8 @@ public final class FunDull {
 
     /** How dull it is now, 0 (not at all) to 1. */
     public static volatile float now;
+    /** At least this dull, whatever's going on: the panel's soundboard, with a wall between. */
+    public static volatile float asked;
     /** Test hook: how many times a sound has been given the filter. */
     public static volatile int used;
     private static int filter;

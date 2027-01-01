@@ -40,7 +40,7 @@ public class MomoGiftsClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.Level0Dimension.paused = true;
         MomoConfig.get().spawnChance = 0;
         odds();

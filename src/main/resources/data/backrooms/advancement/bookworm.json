@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:read_the_room",
+ "display": {
+  "icon": {
+   "id": "minecraft:book"
+  },
+  "title": {
+   "translate": "advancements.backrooms.bookworm.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.bookworm.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:read_paper",
+   "conditions": {
+    "at_least": 100
+   }
+  }
+ }
+}

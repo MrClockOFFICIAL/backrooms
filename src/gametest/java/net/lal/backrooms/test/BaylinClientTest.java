@@ -12,7 +12,6 @@ import net.lal.backrooms.baylin.BaylinDirector;
 import net.lal.backrooms.baylin.BaylinEntities;
 import net.lal.backrooms.baylin.BaylinEntity;
 import net.lal.backrooms.clock.ClockDimension;
-import net.lal.backrooms.clock.Suburb;
 import net.lal.backrooms.sanity.SanityItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,7 +34,7 @@ public class BaylinClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         ClockDimension.pauseBuilding = true;
@@ -46,9 +45,8 @@ public class BaylinClientTest implements FabricClientGameTest {
             server.runCommand("effect give @p night_vision 99999 0 true");
             double[] spot = server.computeOnServer(s -> {
                 ServerLevel L = ClockDimension.level(s);
-                BackroomsDims.send(s.getPlayerList().getPlayers().get(0), L, 0.5, 80, 0.5, 0);
-                for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) Suburb.build(L, i, j);
-                for (int cx = -8; cx < 8; cx++) for (int cz = -8; cz < 8; cz++) L.setChunkForced(cx, cz, true);
+                BackroomsDims.send(s.getPlayerList().getPlayers().get(0), L, 0.5, 144, -560.5, 0);
+                for (int cx = -8; cx < 8; cx++) for (int cz = -41; cz < -28; cz++) L.setChunkForced(cx, cz, true);
                 return new double[]{0};
             });
             ctx.waitTicks(300);
@@ -84,8 +82,7 @@ public class BaylinClientTest implements FabricClientGameTest {
             int[] res = server.computeOnServer(s -> {
                 ServerLevel L = ClockDimension.level(s);
                 ServerPlayer p = s.getPlayerList().getPlayers().get(0);
-                double x = 0.5, z = 0.5, y = Suburb.GROUND + 1;
-                for (int dy = 4; dy >= -4; dy--) if (!L.getBlockState(new net.minecraft.core.BlockPos(0, Suburb.GROUND + dy - 1, 0)).isAir()) { y = Suburb.GROUND + dy; break; }
+                double x = 0.5, z = -560.5, y = 144;
                 BaylinEntity e = BaylinEntities.BAYLIN.create(L, EntitySpawnReason.COMMAND);
                 e.setPos(x, y, z);
                 e.setNoAi(true);
@@ -96,13 +93,13 @@ public class BaylinClientTest implements FabricClientGameTest {
             });
             double y = res[0];
             String[] names = {"baylin_front", "baylin_side", "baylin_back", "baylin_face"};
-            double[][] cam = {{0.5, y, 3.3, 180}, {3.3, y, 0.5, 90}, {0.5, y, -2.3, 0}, {0.5, y + 0.1, 1.5, 180}};
+            double[][] cam = {{0.5, y, -557.7, 180}, {3.3, y, -560.5, 90}, {0.5, y, -563.3, 0}, {0.5, y + 0.1, -559.5, 180}};
             for (int i = 0; i < 4; i++) {
                 server.runCommand(String.format("execute in backrooms:clock run tp @p %f %f %f %f " + (i == 3 ? "0" : "8"), cam[i][0], cam[i][1], cam[i][2], cam[i][3]));
                 ctx.waitTicks(30);
                 shot(ctx, names[i]);
             }
-            // the director: 1 in 1 forces a roll every 10 s; one lands near the player in Level 0 and in the suburbs
+            // the director: 1 in 1 forces a roll every 10 s; one lands near the player in Level 0 and here
             int[] counts = server.computeOnServer(s -> {
                 ServerLevel L = ClockDimension.level(s);
                 ServerPlayer p = s.getPlayerList().getPlayers().get(0);

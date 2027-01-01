@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/door_bottom_left",
+ "textures": {
+  "top": "backrooms:block/dream_door_yellow_top",
+  "bottom": "backrooms:block/dream_door_yellow_bottom"
+ }
+}

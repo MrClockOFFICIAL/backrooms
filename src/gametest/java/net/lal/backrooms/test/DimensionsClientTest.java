@@ -18,7 +18,6 @@ import net.lal.backrooms.fisher_mill.CrawlHoleBlock;
 import net.lal.backrooms.fisher_mill.FisherMillGenerator;
 import net.lal.backrooms.fisher_mill.FisherMillPortal;
 import net.lal.backrooms.potholes.PotholesData;
-import net.lal.backrooms.potholes.PotholesGenerator;
 import net.lal.backrooms.sanity.Sanity;
 import net.lal.backrooms.sanity.SanityItems;
 import net.minecraft.core.BlockPos;
@@ -37,7 +36,7 @@ import net.minecraft.world.phys.Vec3;
  * The backrooms' dimensions and commands: a Backrooms Generator used in the overworld takes you
  * into Level 0's own dimension, which keeps building itself as you walk; the commands get you
  * around and home; a Fisher Mill Generator knocks a crawl hole (in the wall's own wallpaper)
- * through to the mill's dimension and back; the sewer grate under the flooded basement's water
+ * through to the mill's dimension and back; the sewer grate in the basement's floor
  * drops you into the Potholes, and the manhole brings you back.
  */
 public class DimensionsClientTest implements FabricClientGameTest {
@@ -270,19 +269,18 @@ public class DimensionsClientTest implements FabricClientGameTest {
                 check(p.blockPosition().distManhattan(hole.relative(toward)) <= 2, "came out at " + p.blockPosition() + ", hole " + hole);
             });
 
-            // 5. the sewer grate under the flooded basement's water, to the Potholes, and back by the manhole
+            // 5. the sewer grate in the basement's floor, to the Potholes, and back by the manhole
             BlockPos grate = server.computeOnServer(s -> FisherMillGenerator.last.sewerGrate());
-            check(grate != null, "the flooded basement has no sewer grate");
+            check(grate != null, "the basement has no sewer grate");
             server.runOnServer(s -> {
                 ServerLevel mill = FisherMillPortal.millLevel(s);
                 BlockState g = mill.getBlockState(grate);
                 check(g.is(BackroomsMod.SEWER_GRATE), "no grate at " + grate + ": " + g);
-                check(g.getValue(BlockStateProperties.WATERLOGGED), "the grate isn't under water");
-                check(mill.getBlockState(grate.above()).getFluidState().isSource(), "no water over the grate");
+                check(!g.getValue(BlockStateProperties.WATERLOGGED), "the grate is under water");
+                check(mill.getBlockState(grate.above()).getFluidState().isEmpty(), "water over the grate");
             });
             server.runCommand(String.format(Locale.ROOT, "execute in backrooms:fisher_mill run tp @p %.1f %d %.1f 0 60", grate.getX() + 0.5, grate.getY() + 1, grate.getZ() - 1.5));
             server.runCommand("effect give @p night_vision 60 0 true");
-            server.runCommand("effect give @p water_breathing 60 0 true");
             ctx.waitTicks(60);
             settle(ctx, sp);
             shot(ctx, "dimension_sewer_grate");
@@ -309,7 +307,7 @@ public class DimensionsClientTest implements FabricClientGameTest {
             server.runOnServer(s -> {
                 ServerPlayer p = player(s);
                 ServerLevel ph = s.getLevel(PotholesData.DIMENSION);
-                BlockPos exit = PotholesGenerator.exitOf(index[0]);
+                BlockPos exit = net.lal.backrooms.potholes.Potholes.exitOf(ph, index[0]);
                 BackroomsMod.POTHOLES_MANHOLE.defaultBlockState().useWithoutItem(ph, p, new BlockHitResult(Vec3.atCenterOf(exit), Direction.UP, exit, false));
                 check(p.level().dimension() == BackroomsDims.FISHER_MILL, "the manhole didn't go back to the mill: " + p.level().dimension());
                 check(p.blockPosition().distManhattan(grate) <= 2, "the manhole came out at " + p.blockPosition() + ", grate " + grate);

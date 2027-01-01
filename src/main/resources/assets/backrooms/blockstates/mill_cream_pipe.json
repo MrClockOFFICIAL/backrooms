@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "backrooms:block/mill/cream_pipe_x"
+  },
+  "axis=y": {
+   "model": "backrooms:block/mill/cream_pipe_y"
+  },
+  "axis=z": {
+   "model": "backrooms:block/mill/cream_pipe_z"
+  }
+ }
+}

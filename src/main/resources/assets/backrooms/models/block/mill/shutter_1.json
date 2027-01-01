@@ -1,0 +1,300 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "slats": "backrooms:block/mill/slats",
+  "particle": "backrooms:block/mill/slats"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    9,
+    7
+   ],
+   "to": [
+    16,
+    16,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      7
+     ],
+     "texture": "#slats"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "texture": "#slats"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1,
+      7
+     ],
+     "texture": "#slats"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1,
+      7
+     ],
+     "texture": "#slats"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "texture": "#slats"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      7
+     ],
+     "texture": "#slats"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    4,
+    7.5
+   ],
+   "to": [
+    11,
+    9,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      11,
+      5
+     ],
+     "texture": "#slats"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      11,
+      1.0
+     ],
+     "texture": "#slats"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.0,
+      5
+     ],
+     "texture": "#slats"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.0,
+      5
+     ],
+     "texture": "#slats"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      11,
+      1.0
+     ],
+     "texture": "#slats"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      11,
+      5
+     ],
+     "texture": "#slats"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    -1,
+    7.6
+   ],
+   "to": [
+    8,
+    5,
+    8.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      7,
+      6
+     ],
+     "texture": "#slats"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      7,
+      0.8
+     ],
+     "texture": "#slats"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      6
+     ],
+     "texture": "#slats"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      6
+     ],
+     "texture": "#slats"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      7,
+      0.8
+     ],
+     "texture": "#slats"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      7,
+      6
+     ],
+     "texture": "#slats"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     4,
+     8
+    ],
+    "axis": "x",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    11,
+    3,
+    7.2
+   ],
+   "to": [
+    16,
+    10,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      5,
+      7
+     ],
+     "texture": "#slats"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      5,
+      0.8
+     ],
+     "texture": "#slats"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      7
+     ],
+     "texture": "#slats"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      7
+     ],
+     "texture": "#slats"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      5,
+      0.8
+     ],
+     "texture": "#slats"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      5,
+      7
+     ],
+     "texture": "#slats"
+    }
+   },
+   "rotation": {
+    "origin": [
+     14,
+     9,
+     8
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  }
+ ]
+}

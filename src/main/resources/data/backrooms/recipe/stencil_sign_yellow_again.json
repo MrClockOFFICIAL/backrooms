@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "#backrooms:stencil_signs",
+ "result": {
+  "id": "backrooms:stencil_sign_yellow",
+  "count": 1
+ }
+}

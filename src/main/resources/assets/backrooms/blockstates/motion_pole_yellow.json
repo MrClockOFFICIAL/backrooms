@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/motion_pole_yellow"
+  },
+  "facing=east": {
+   "model": "backrooms:block/motion_pole_yellow",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/motion_pole_yellow",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/motion_pole_yellow",
+   "y": 270
+  }
+ }
+}

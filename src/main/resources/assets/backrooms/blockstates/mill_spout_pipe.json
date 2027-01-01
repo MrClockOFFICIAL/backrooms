@@ -1,0 +1,153 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "x",
+    "north": "false",
+    "east": "false",
+    "south": "false",
+    "west": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": [
+    {
+     "model": "backrooms:block/mill/spout_pipe_x",
+     "weight": 4
+    },
+    {
+     "model": "backrooms:block/mill/spout_pipe_x1"
+    },
+    {
+     "model": "backrooms:block/mill/spout_pipe_x2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "axis": "y",
+    "north": "false",
+    "east": "false",
+    "south": "false",
+    "west": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": [
+    {
+     "model": "backrooms:block/mill/spout_pipe_y",
+     "weight": 4
+    },
+    {
+     "model": "backrooms:block/mill/spout_pipe_y1"
+    },
+    {
+     "model": "backrooms:block/mill/spout_pipe_y2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "axis": "z",
+    "north": "false",
+    "east": "false",
+    "south": "false",
+    "west": "false",
+    "up": "false",
+    "down": "false"
+   },
+   "apply": [
+    {
+     "model": "backrooms:block/mill/spout_pipe_z",
+     "weight": 4
+    },
+    {
+     "model": "backrooms:block/mill/spout_pipe_z1"
+    },
+    {
+     "model": "backrooms:block/mill/spout_pipe_z2"
+    }
+   ]
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/spout_pipe_arm"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/spout_pipe_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/spout_pipe_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/spout_pipe_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/spout_pipe_arm",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/spout_pipe_arm",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "north": "true"
+     },
+     {
+      "east": "true"
+     },
+     {
+      "south": "true"
+     },
+     {
+      "west": "true"
+     },
+     {
+      "up": "true"
+     },
+     {
+      "down": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "backrooms:block/mill/spout_pipe_core"
+   }
+  }
+ ]
+}

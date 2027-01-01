@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SBS",
+  "BXB",
+  "SBS"
+ ],
+ "key": {
+  "S": "backrooms:steel_plate",
+  "B": "backrooms:rebar",
+  "X": "minecraft:piston"
+ },
+ "result": {
+  "id": "backrooms:pressure_hatch",
+  "count": 1
+ }
+}

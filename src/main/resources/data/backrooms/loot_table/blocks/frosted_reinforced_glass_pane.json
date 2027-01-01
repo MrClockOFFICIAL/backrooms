@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "backrooms:frosted_reinforced_glass_pane"
+    }
+   ]
+  }
+ ]
+}

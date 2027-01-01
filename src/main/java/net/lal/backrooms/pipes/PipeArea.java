@@ -22,6 +22,8 @@ import net.minecraft.world.phys.Vec3;
  * Coming back round it, you are moved back.
  */
 public final class PipeArea {
+    public static final net.lal.backrooms.LevelLinks.Link WAY = net.lal.backrooms.LevelLinks.way("pipe_area", "parking_lot", "pipe_dreams", "A tunnel in the Pipe Area", "about 1 region in 12", true);
+
     private PipeArea() {}
 
     /**
@@ -136,6 +138,7 @@ public final class PipeArea {
         GOING.remove(id); DEEP.remove(id);
         Vec3 v = p.getDeltaMovement();
         int k = lot ? -1 : 1;
+        net.lal.backrooms.LevelLinks.by(p, WAY);
         p.teleportTo(there, p.getX() + k * s.dx, p.getY() + k * s.dy, p.getZ() + k * s.dz, java.util.Set.of(), p.getYRot(), p.getXRot(), false);
         p.setDeltaMovement(v);
         p.resetFallDistance();

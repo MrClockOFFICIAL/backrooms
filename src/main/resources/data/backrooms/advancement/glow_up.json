@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:not_in_the_dark",
+ "display": {
+  "icon": {
+   "id": "backrooms:glow_stick"
+  },
+  "title": {
+   "translate": "advancements.backrooms.glow_up.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.glow_up.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "glow_in_blackout"
+   }
+  }
+ }
+}

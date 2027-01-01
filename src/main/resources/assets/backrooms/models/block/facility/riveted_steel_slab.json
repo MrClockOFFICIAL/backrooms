@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "side": "backrooms:block/facility/riveted_steel",
+  "top": "backrooms:block/facility/riveted_steel",
+  "bottom": "backrooms:block/facility/riveted_steel"
+ }
+}

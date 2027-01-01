@@ -1,60 +1,55 @@
-# The Clockwork Suburbs: papers found on loose sheets and in chests in the Clock Dimension. (series or None, place, title, pages). Pages split at "---".
-# Written 9 Dec for update 1.1.1 on the author's brief: 50 papers, some by travellers and the agency (the DSR), a lot of memoirs and notes by the clock guys
-# themselves, military and police reports. The clock guys know little of other dimensions; they were sent to live here by the Clock Co Union (never seen).
-# Oosna and the brass ring are only hinted at. The clock guys' words: "hours" for time, "stopped" or "unwound" for dead, "seams" for cracks, "the Late" for visitors.
+# The clock town's papers, written 9 Dec for update 1.1.1. On 30 Dec the ones that no longer fitted the rebuilt round town (the Union and its city, the supply ships,
+# Oosna the protector, the brass ring, wind-up people, a square suburb with no night) were rewritten in place [ANSWER 30 Dec]. Keep their number and order: a paper's place
+# in the lists is its number in people's saves. The new town's papers are in stories_town.py.
 CLOCK = [
 # ------------------------------------------------------------------ travellers and the agency
-(None, "clock", "Crossing Report 1: The Crack", """
-DSR FIELD REPORT. Crossing 1.
-Subject stepped into a black crack in a wall and came out under a white sky.
+(None, "clock", "Crossing Report 1: The Tear", """
+DEPARTMENT OF SPATIAL RESEARCH
+Crossing Report 1. We came out under a wall as high as a house of ten floors, beneath a very large XII.
 
-Ground: green. Not our green. Too even, like paint on a toy. Houses in rows. Streetlamps lit in full daylight.
----
-Contact: within four minutes. A round figure on two thin legs, a bar on a stem above it. It looked at me for a long moment and said, in a perfectly ordinary voice, "You are late."
+In front of us, a road, dead straight. At the end of it, a tower with a lit face. It was ten past nine by the tower and ten past nine by my watch, which had been stopped for a year.
 
-I have no idea what I was late for. It seemed to think the matter was settled.
+The tear stayed open behind us. A round person with a dial for a face came along the pavement, read us from top to bottom, and said, "Visitors. By the Twelve. As usual."
+
+We have not been told by whom it is usual.
 """),
 (None, "clock", "I Was Not Alone Here", """
-Day one, I think. There is no night that I could swear to.
+I came through and waited for the thing that comes for you. There's always one. I stood with my back to the big wall and I waited a good hour.
 
-I came through a crack and I expected something to come for me. Nothing did. A round thing in a police cap walked past me on the sidewalk and nodded, like you nod to a neighbor.
----
-I have been standing in this street for an hour trying to decide what is wrong with it.
+A bus went by. Somebody watered a window box. A bell struck, and forty people came out of forty doors and went to work.
 
-Nothing is wrong with it. That is what is wrong with it. Everyone is exactly where they should be, and I am the only thing out of place.
+I've been in seven of these places and I never cried in one till then. It was the window box.
 """),
-(None, "clock", "DSR Field Note: The Clockwork Suburbs", """
-DEPARTMENT OF SPATIAL RESEARCH
-Field Note: the Clock Dimension.
+(None, "clock", "DSR Field Note: The Lie of the Land", """
+FIELD NOTE. It is not a suburb, as first reported. It is a whole town, round, about twelve hundred and fifty paces from wall to wall.
 
-Not a level. A place with an economy. About 23 blocks in every direction, laid out in squares, bounded by open grass that goes nowhere useful.
----
-Inhabitants: round, thin-legged, a bar on a stem. Pleasant, literal, and forever busy. They keep a calendar. They keep a law.
+Twelve avenues run in to the tower like the marks on a dial. Streets go round between them in rings.
 
-Recommendation: do not harm any of them. See the Law, below. The Law has a holding cell.
+If you know the time you know where you are. If you know where you are you can very nearly tell the time. Two of our party have stopped carrying maps. One has stopped carrying a compass. I have asked them both not to get comfortable.
 """),
 (None, "clock", "DSR Field Note: Population", """
-DSR Field Note: head count.
+HEAD COUNT. Sat on a bench in the plaza with a clicker from six in the morning until nine at night.
 
-I counted forty in the main street and gave up. They go indoors at night and the streets empty out.
+Just under nine hundred. Did it again the next day: the same, less one. There was a funeral at two. Did it again a week later: the same as the first day. Somebody had got off a bus with a suitcase.
 
-They do not seem to be born. I asked a cashier where the young ones were kept. It said, "The Union places us. We are placed."
----
-The word "placed" comes up every time. Nobody here arrived; everyone was placed. Nobody I asked could tell me by whom, or from where. Only that it was a good posting.
+I asked the clerk at the Town Hall what happens if two die at once. She said, "Then it's a busy bus."
 """),
 (None, "clock", "A Visitor's Day One", """
-I walked the whole town in about forty minutes, and the whole day was forty minutes.
+06:00 The lamps go out. All of them, on the stroke.
+08:00 Everybody leaves the house.
+12:00 Everybody eats soup.
+17:00 Everybody goes home.
+19:00 The lamps come on.
+21:00 A sound like one very long zip. That was every door in town being locked.
 
-I do not know how to say this: a chime sounded from the tall building and every one of them looked up at the same time, then went on with what they were doing.
----
-Slept in a house with the door unlocked. The family inside did not mind. The mother set a bowl on the table for me and did not ask my name. The bowl was empty. I think it was a courtesy.
+I was on the wrong side of the zip.
 """),
 (None, "clock", "A Visitor's Day Three", """
-Day three. They are starting to ask me things.
+They've started asking me things. "What's it like where you come from?" I said we've clocks too, but they don't agree.
 
-"What is it like, where you are from?" I said it had no hours. The cashier set its hands down on the counter and said, very gently, that it did not think that could be true.
----
-I tried to explain a place with no clocks. It listened for a long while. Then it asked me, kindly, who winds me.
+The cashier put down my change. She asked, very gently, how anybody ever met anybody.
+
+I said sometimes you just wait. She thought about that. Then she came round the counter and patted my arm, the way you'd do for somebody who has had bad news.
 """),
 (None, "clock", "Do Not Hurt Them", """
 A WARNING, to whoever comes through after me.
@@ -70,18 +65,18 @@ They took me into a white building with an iron door. A police officer stood ver
 
 It was not cruel. They gave me a blanket. They brought a tray.
 ---
-I waited. Hours went by, whatever hours are here. Then a different officer opened the door and handed me my things, folded, and said, "You are released."
+I waited. Hours went by. I heard every one of them struck. Then a different officer opened the door and handed me my things, folded, and said, "You are released."
 
 I asked what I had been guilty of. It said, "Nothing now."
 """),
-(None, "clock", "DSR Memo: The Union", """
-DSR MEMO. Re: "the Union".
+(None, "clock", "DSR Memo: Who Runs It", """
+MEMO. We've been asked who is in charge.
 
-Every inhabitant refers to an authority called the Clock Co Union. It placed them. It sets the hours. It collects parts.
+There's a Mayor. He says the Council is. The Council says the Clerk is. The Clerk says it depends what time it is.
 
-Nobody has seen it. Nobody has asked to. Asked what it is, a postal worker said, "It is how things go on."
----
-We have found no building that could house it. We have found no one who has been to it, or who would say they wished to. Treat it as real until shown otherwise.
+There's an army, which says nothing, behind a fence, very politely. There's a man in the tower who greases a wheel.
+
+Our finding: nobody runs it. It runs. They all just happen to be standing near it.
 """),
 (None, "clock", "The Bunker Door", """
 Under the military base there is a locked iron door, and behind it a room that is not on any plan I have seen.
@@ -91,23 +86,19 @@ I did not get in. One in four soldiers carries a key, but you do not ask one for
 I asked a soldier what was behind the door. It said, "The things we do not need to look at." Then it saluted, which I took for a dismissal.
 """),
 (None, "clock", "DSR Field Note: The Brass Ring", """
-DSR Field Note: unconfirmed.
+FIELD NOTE, REVISED. Earlier notes told crews to look for a ring of brass, and said that with it you could step across from anywhere. A good many people went looking.
 
-Three separate inhabitants described a ring of brass, five blocks wide, that was "put away" by the Union. A cashier called it "the way home that is not ours."
----
-None had used it. None had touched it. It is, they say, a thing you build, not a thing you find. Parts from the stopped. Power from the research hall.
+We've now had one on the bench for a year. It's a ring. It's brass. It opens nothing.
 
-If it exists, it faces outward: not to where they came from, but to where we did. Do not build it.
+Whatever it once did, it has stopped doing. The way in is the tear and only the tear. If anyone offers to sell you a ring, buy it if you like it.
 """),
 # ------------------------------------------------------------------ memoirs
-(None, "clock", "Memoir of a Cashier: Hours One to Forty", """
-I was placed at the market the same hour I was wound. There was a till. There was a customer. I knew what to do.
+(None, "clock", "Memoir of a Cashier: My First Week", """
+I came on the bus, like anybody who isn't born here. I had a suitcase. I don't know who packed it. Everything in it fitted.
 
-This is the whole of my memoir, and it is enough: I have rung up every sale, and not one was wrong.
----
-The customers are not always friendly. Some do not look at me. I do not mind.
+There was a house with a warm kettle and a card with my name on it, and a shop with a gap behind the till exactly as wide as I am.
 
-At the end of the day I count the coins twice and I go home. The count is always right. I find that very restful.
+By Friday I knew everyone's change by heart. By Sunday I couldn't have told you what the road had looked like, on the way in. I've asked the driver. He says, "Straight."
 """),
 (None, "clock", "Memoir of a Postal Worker", """
 They told me the mail would never stop. It has not.
@@ -118,41 +109,33 @@ Once I delivered a letter to a house that had no one in it. It sat in the box fo
 
 I did not look. It is not my business to look.
 """),
-(None, "clock", "Memoir: The Placement", """
-I woke in a house that was already mine. A key was on the table. A hat hung on the hook, a police cap, and I knew I was a policeman.
+(None, "clock", "Memoir: The Suitcase", """
+Everybody who came by bus has kept their suitcase. We don't talk about it, but look on top of the wardrobes.
 
-No one had told me. I think that is how it works.
----
-My neighbor was placed the same hour. We never spoke of it. In the evening we sat on the step and looked at the street, and the lamps came on. We did not ask who had lit them.
+Mine has a label. It's been rubbed out and written over, more than once, and what's there now is this address.
 
-The Union sent us, our neighbor said. I said that sounded right.
+I held it up to the lamp the other night to read what's underneath. It's this address. So is the one under that.
 """),
 (None, "clock", "Memoir of a Teacher", """
-The children do not remember being wound. I do not tell them. It would only trouble them.
+I teach the hours. One to twelve, forwards. We don't do them backwards; it upsets the little ones.
 
-I teach them hours, and the names of the days, and how to wind a spring. We do not teach what is outside the town. There is nothing to teach.
----
-A child once asked me what was past the grass. I said, "More grass." She said, "And then?"
+A girl at the back asked what's past the wall. I said fields. She said, "And then?" I said more fields. She said, "And then what time is it?"
 
-I told her I did not know. It was the first time I had said so in front of the class. She wrote it down.
+I've taught for longer than I can say and nobody had ever asked me that. I let them go four minutes early. There was a complaint.
 """),
 (None, "clock", "Memoir of a Firefighter, Retired", """
-In all my posting there was one fire. It was in the second house on Maple, at hour twenty-three, and nobody was in it.
+In all my time there was one fire. A chip pan, in the Eight, a Thursday. We were there in ninety seconds. The kettle in the next room hadn't boiled.
 
-We put it out in nine minutes. The captain said it was a very good fire. I have never forgotten that.
----
-I retired the next day, though no one retires here. I simply stood in the engine house and did not move for some hours, and they let me.
+It's the finest thing I ever did. They gave me a clock. I had eleven. I put it with the others.
 
-I am told I was missed. I do not know by whom.
+I still wake at the bell. I'm down the stairs with one boot on before I remember. My wife leaves the other boot by the door. She's never said anything about it.
 """),
 (None, "clock", "Memoir of a Medic", """
-We heal the ones who are cracked and the ones whose springs have run down. We cannot heal the stopped.
+Bent bars, dropped seconds, a child with a button in the works. That's most days. You straighten, you oil, you say "there we are".
 
-When one is stopped we take the parts, as the Union asks, and we put the rest in the ground. I say a word over each. I do not know whose word it is.
----
-The worst day was when a Late One came through the hospital door, bleeding. We had never seen that. It had a different color inside.
+When it's the other thing, there's nothing to straighten. We stop the ward clock and send somebody to tell the house. They always know. They've been looking at the window.
 
-We dressed the wound. It said thank you. It was the strangest thing I ever heard said.
+Once a visitor came in cut across the hand. It ran out of him and he wasn't even frightened. "It does that," he said. "It stops by itself." I've thought about that more than about anything I was taught.
 """),
 (None, "clock", "Memoir of a Cook", """
 There are twelve dishes. I have made each of them eight thousand times.
@@ -164,20 +147,18 @@ Once, a stranger asked for a thing I had never made. It described it with its ha
 It was not good. The stranger ate all of it and wept, and then left a coin. I keep the coin in my apron. I do not know what it was for.
 """),
 (None, "clock", "Memoir of a Librarian", """
-The library has four thousand books and none were written here.
+Four thousand books and I've read them all, some of them twice, waiting for eight o'clock.
 
-We lend them. They come back. We shelve them. I read them in the hours between, and I have never found one that was about us.
----
-I have found three that were about stranger places. One mentioned a "sky that is not white." One mentioned a "sea." One mentioned something it called a "Momo," which I did not understand, and I put it back very carefully.
+Nearly all are about clocks. Three aren't. One's about a mill. One's about a sea. One is about somebody tall and white with long black hair, and it's been read so often it falls open at the drawing.
+
+I don't have a card for who borrowed it. I've put it on the high shelf. It's never there in the morning. It's always back on the table, open.
 """),
 (None, "clock", "Memoir: What My Mother Told Me", """
-I did not have a mother. I want that understood. But the woman who ran the school told me, when I was newly wound, a story she said she had been told.
+My mother said: be on time, wash your dial, don't put your hands anywhere you'd need them back from.
 
-Once, she said, we were in a place with no hours, and the Union saw us, and found us work.
----
-I asked if that was a good thing. She said that was the wrong question. She said the right question was whether we would have liked the other place.
+And she said: if you ever wake in the night standing up, and you're in the kitchen and you don't know why, don't fret about it. Go back to bed.
 
-I thought about that for a very long time. I still do not have an answer.
+"Has it happened to you?" I said. She said, "Eat your toast."
 """),
 (None, "clock", "Memoir of a Soldier", """
 There are no wars here. There are walls, and I stand at them.
@@ -198,31 +179,25 @@ The Late ones are not like that. They shout. They swing. They run toward the ver
 I do not dislike them for it. It is merely that they make the town louder, and the town had been so quiet before.
 """),
 (None, "clock", "Memoir of a Lamp Keeper", """
-I light the lamps at hour nineteen and I put them out at hour six. Two hundred and four lamps. I know them by the sound of their glass.
+On at seven, off at six. People think there's a switch. There is. I'm the one who stands next to it.
 
-The lamp on the corner of Third is the loneliest. It hums a note the others do not.
----
-Some days, the lamps burn in the middle of the day with no one's hand on them. The Union says it is a fault.
+They'll take anywhere in town but the Eleven. I've run new cable out there four times. They glow a bit, like somebody remembering something, and then they think better of it.
 
-I do not believe it is a fault. I believe something is trying to be seen.
+One night in a great while I put my hand on the pole at midnight and it's stone cold, and the glass is burning grey. I don't know what I do then. I've asked my wife. She says I've never mentioned it.
 """),
-(None, "clock", "Memoir: The Day the Lights All Came On", """
-It was hour fourteen. Every house on Maple lit up at once, every window, every lamp, to the cellars.
+(None, "clock", "Memoir: The Day We All Looked Up", """
+It was ten to three. I was carrying eggs. I stopped, and I looked up, and there was nothing there but sky, and it was the most important sky I ever saw.
 
-Nobody had touched a switch. Nobody spoke. We stood on the sidewalk and looked at the houses looking back.
----
-It lasted nine minutes. Then it was over, and the lights went out in the same order they had come, as if something had walked down the street and switched them off one by one.
+Then I was carrying eggs again. Everybody on the street was just then starting to walk.
 
-We went back to our posts. By evening we had stopped talking about it.
+I counted the eggs. I had a dozen. I went home and counted them again. There's nothing wrong with the eggs.
 """),
 (None, "clock", "Memoir of a Builder", """
-I raise the houses. I have raised four hundred.
+I've worked on the Eleven all my life and my father did before me. You start at the front. Everyone starts at the front. Door, windows, a nice bit of moulding.
 
-They are always finished by the next hour. I put in the last nail and turn around and there is a family at the door with a key.
----
-I asked the foreman where the lumber came from. He pointed at the ground. I asked where the families came from. He pointed at the sky.
+Then you go round the back to do the rest, and it's five o'clock.
 
-We went back to work. It was very good work. I would not change a nail.
+I've put up two hundred fronts. Lovely, every one. Some of them have curtains now. We didn't hang any curtains.
 """),
 # ------------------------------------------------------------------ notes
 (None, "clock", "Shopping List", """
@@ -235,11 +210,13 @@ the good salt
 and, if there is any, something to read that is not about us
 """),
 (None, "clock", "School Note to Parents", """
-To the parents of Class 3:
+Dear Parents,
 
-Please wind your child's spring at hour six, not hour seven. Several have run down in the second lesson.
----
-Also: the children have begun drawing a round figure with a thin line above it. They say it is "the one who stands at the end of the road." Please do not worry. We have asked them to stop.
+Please make sure your child has ELEVEN sharp pencils and ONE spare.
+
+Some of the children have been drawing the same person. It's very tall and has been left without a face. Please don't be cross with them. They each say a different child drew it first.
+
+We've used the backs of the drawings for sums.
 """),
 (None, "clock", "Note on the Fridge", """
 We are out of milk. I have gone to the market.
@@ -271,39 +248,37 @@ Note: the hat was a police cap. I do not remember how it got on the shelf.
 (None, "clock", "Letter to a Sibling", """
 Dear Tilly,
 
-I am well. The house is warm. The work is steady.
+I'm well. The house is warm. The new people next door are quiet, and they put their lamp out at half past ten on the dot.
 
-You asked if I miss the Union's rooms, the long hall with the hours. I do not. I do not think I was ever there. I think it was a thing I was told so I would feel I had come from somewhere.
----
-Write soon. I keep the lamp on in your window.
+You asked if I remember the farm. I remember the bus. I remember you waving, and I can see your hat, but when I try to look at what was behind you there's only field, the same bit of field, over and over like wallpaper.
 
-(I know you are not in the window. I keep it on anyway.)
+Write soon. Say what colour the door was.
 
-Yours at every hour,
 Ned
 """),
 (None, "clock", "Lost and Found Notice", """
-FOUND: one front door, blue.
-
-It was red at hour nine. It was found blue at hour ten. If it is yours, it can be collected from the station.
-
-If it is not yours, please do not ask who changed it.
+HELD AT THE POST OFFICE:
+1 glove (left)
+1 glove (left)
+1 glove (left)
+1 umbrella, never opened
+1 letter, addressed to "Whoever You Are By Now"
+1 left hand, minute, brass, 4 in. Somebody must be missing this
+1 suitcase, locked. It's been on the shelf for nine years and it's still warm
 """),
-(None, "clock", "The Bell With No Bell", """
-Note for the record:
+(None, "clock", "The Bell Below", """
+FOR THE RECORD. After the tower struck twelve last night a bell answered it, faint, a long way down. It was a beat behind.
 
-At hour twelve, again, a bell rang. It came from the east. We looked east and there is no tower east.
+The Keeper says it's an echo. I asked off what. He said, "Off the bottom."
 
-We rang our own bell to answer. It did not answer back.
----
-We have decided to stop answering. It is not that we are afraid. It is that we do not want to be heard by whatever is listening.
+We've agreed to go with echo.
 """),
-(None, "clock", "The Road That Goes Elsewhere", """
-Please note: the road at the end of Fifth now ends in the park.
+(None, "clock", "The Road Out", """
+There's a road past the VI gate that goes to a farm, and past the farm, and past another farm. I walked it all one day to see where it went.
 
-Last hour it ended at the market. The hour before, it went on past the grass and did not end at all.
+It didn't go anywhere. It wasn't lost or crooked, it just had nothing at the end of it, for as long as I had legs.
 
-We have put up a sign. The sign says ROAD. It is the best we can do.
+I turned round at noon. I could still see the tower. I could still read it. I don't think I'd have liked to go far enough that I couldn't.
 """),
 (None, "clock", "Cul-de-sac Meeting Minutes", """
 Minutes. The residents of the end of the street, with the circle.
@@ -325,20 +300,22 @@ Stir twelve times and listen.
 If it hums, it is done. If it does not hum, start again.
 """),
 (None, "clock", "Library Slip", """
-DUE: hour 22.
+DUE: twelve days ago.
 BORROWER: a Late One, no name given.
 TITLE: "The Sea."
 
 Returned late. Sandy. A pressed flower fell out. We have kept the flower. We do not know what it is.
 """),
 (None, "clock", "Note Under a Door", """
-If a tall pale thing walks the street, do not run.
+Mrs. Pallet,
 
-Kneel. It is what we do. It does not hurt those who kneel.
+I know it's you moving my milk bottle. I put it on the left. In the morning it's on the right.
 
-It does not hurt those who kneel. Remember that. It does not hurt those who kneel.
----
-(In another hand:) I do not know who wrote this. But I have seen it. I knelt. It passed. I am writing so you will not be surprised.
+I sat up to catch you. At about midnight I must have nodded off on my feet. When I came to I was at the window, and the bottle was on the right, and so was the plant, and so was the chair I'd been sitting in.
+
+If it isn't you, would you knock?
+
+No. 9
 """),
 (None, "clock", "Do Not Stand in the Seam", """
 A seam is a crack in a wall that is not a wall.
@@ -347,17 +324,12 @@ If you see one, do not stand in it. A Late One may come through. Or you may go t
 
 We do not know what is on the other side. We have chosen not to.
 """),
-# ------------------------------------------------------------------ reports and the Union
 (None, "clock", "Police Incident Report: A Late One", """
-INCIDENT. Hour 11, Main and Second.
+INCIDENT. 11:06, Market Avenue. A visitor struck a baker. Baker stopped. Witnesses: nine, all of whom ran, all of whom were able to give the time.
 
-A Late One struck a baker. Baker unwound. Witnesses: nine.
+The visitor was asked to crouch down and stay still. The visitor did not. The visitor was tasered at 11:09 beside the cabbages.
 
-Action: wanted flag raised. The Late One was tasered at hour 11:06 and taken to the cell.
----
-Release at hour 15, belongings returned.
-
-Note: this is the third this cycle. Recommend a sign at the crack. "Please do not."
+Released after a spell, belongings returned. Funeral tomorrow at two. The visitor asked if they could come. The family said they'd rather they didn't. Then the mother said yes.
 """),
 (None, "clock", "Holding Cell Rules", """
 HOLDING CELL, POSTED RULES.
@@ -369,28 +341,25 @@ HOLDING CELL, POSTED RULES.
 4. Belongings are kept in the locker, returned in full.
 5. Please do not ask the officer what you did. It will tell you. You will not like the answer.
 """),
-(None, "clock", "Base Log: The Gate", """
-GATE LOG. Military base, east.
-
-Hour 4: nothing.
-Hour 9: nothing.
-Hour 13: a Late One approached the fence. Bell sounded. Left by hour 13:02.
----
-Hour 22: a tall white figure on the far road. Did not come closer. Did not leave.
-
-Orders: fire on any that cross. It did not cross. It did not leave. I have noted it twice.
+(None, "clock", "Base Log: The Fence", """
+FENCE LOG, the Ten.
+04:00 Nothing.
+09:00 Nothing.
+11:20 A visitor put one hand on the fence, to see. Bell. Visitor went away.
+11:21 Visitor's hat came over the fence. Not known why.
+11:40 Hat put in the locker.
+16:00 Visitor came back for the hat. Bell.
+22:00 Nothing. Quiet. They say it's always quiet.
 """),
 (None, "clock", "Locker Key Inventory", """
-KEYS. One in four soldiers carries the base locker key.
+KEYS TO THE LOCKER. One man in four has one. This is so that nobody knows which.
 
-Key 1: Sergeant.
-Key 2: Gate, east.
-Key 3: the Quartermaster (lost, hour 400).
-Key 4: spare, kept in the bunker.
----
-The locker holds: the effects of the Late whom we were obliged to stop. Their belongings stay until claimed.
+Key 1: Sgt. Leverett
+Key 2: Whitlock
+Key 3: Keyes (we've all made the joke)
+Key 4: lost, found, lost
 
-Nobody has claimed one yet.
+IN THE LOCKER: what visitors had on them when we had to be firm. Two swords. A great many torches. Bread. A small tin whistle that nobody's allowed to blow.
 """),
 (None, "clock", "Warning Bell Procedure", """
 BASE PROCEDURE.
@@ -402,47 +371,41 @@ BASE PROCEDURE.
 The bell is a courtesy. It is how we say: please go. Most go.
 """),
 (None, "clock", "Military Incident Report: The Tall White Woman", """
-INCIDENT. Hour 31. Gate, north.
+INCIDENT. 15:12. A visitor ran in at the XII gate and all the way to the plaza without stopping. That was how we knew there'd be something behind.
 
-A tall white figure came through the seam and walked toward the base. Rifles raised. Fire opened at 40 paces.
+She came down the middle of the avenue. She was tall, with black hair in front of her. Buses braked. A bus has never braked.
 
-It did not stop. It did not run. It looked at us, and one by one it looked at the rifles.
----
-Four hundred rounds, by my count. It left, slowly. Behind it the grass was dark in a long line.
-
-All residents within the base were told to stay indoors. Nobody spoke for the rest of the hour.
+Police engaged by the bank. We engaged by the fountain. Four hundred rounds. She looked at the men one at a time, as if she'd be asked about them later. Then she wasn't there, and the tower struck a quarter past, on time.
 """),
-(None, "clock", "Union Notice: Terms of Placement", """
-CLOCK CO UNION. NOTICE TO THE PLACED.
+(None, "clock", "Welcome Card, Bus Depot", """
+WELCOME TO THE TOWN
 
-You are placed. You will be given work, a home and an hour.
+You've a house. It's the one with the kettle on.
+You've a job. You'll know it when you see the gap.
+You've neighbours. They've been told your name.
 
-In return you are asked to be on time, to be kind, and to return what is owed.
----
-What is owed: parts, upon stopping. The Union will collect them.
+If you remember anything about before, there's a box by the door you can put it in.
 
-You are not to ask where the parts go. You are not to ask where you came from. These are not offences. They are simply not what we do.
+(The box is quite small.)
 """),
-(None, "clock", "Union Notice: The Rules of the Hour", """
-THE RULES OF THE HOUR.
-
-1. The hour is forty minutes long. Do not make it longer.
-2. At hour 19, the lamps. At hour 6, the lamps go out.
-3. The chime is for everyone.
----
-4. A Late One is a guest, until it is not.
-5. If the lights come on all at once, stay in.
-6. If you see a ring, do not name it.
+(None, "clock", "By-Laws of the Town, Abridged", """
+1. Be on time.
+2. If you can't be on time, be early, and stand outside.
+3. Doors are locked at nine.
+4. No striking of persons, clocks or matches in the library.
+5. No whistling a tune with more than twelve notes.
+6. Nobody's to go up the tower without saying.
+7. Nobody's to go down a manhole.
+8. (This by-law has been withdrawn. Please don't ask what it was.)
 """),
 (None, "clock", "Maintenance Log: Tunnel B", """
-TUNNEL B. Crew of four.
+TUNNEL B, second level. Crew of four.
 
-Pipes: ok. Valves: two stuck, one freed. Lamps: three dead, replaced.
-Water: one puddle, 1 hand deep. Left alone.
----
-Found: a loose paper. Kept it, as is the rule. It read only "Do not look for the ring."
+Lamps: three out, replaced.
+Valves: two stuck, one freed, one freed itself.
+Water: a puddle. It was running uphill. Left it.
 
-Found: a hiding room. Empty. The door was open. Closed it, as is the rule.
+At the far stairs Ellery put his ear on the floor and said there's a tune in it. We all had a go. It isn't a tune. It's only very big and very regular. But we all walked back in step, and nobody could stop.
 """),
 (None, "clock", "Guard Note: The Hiding Rooms", """
 Note to the tunnel guard.
@@ -453,15 +416,138 @@ If a Late One goes into one, let it. If it goes in and crouches, leave it. We do
 ---
 It is not that we are kind. It is that, if we found one, we would have to arrest it, and that would be a sad day for everyone.
 """),
-(None, "clock", "Union Notice: Return of Parts", """
-CLOCK CO UNION. REMINDER.
+(None, "clock", "The Works Collects", """
+NOTICE from the Clock-Parts Works.
 
-When a placed one is stopped, its parts are to be returned. Gears, springs, a face. Small things. They are needed.
+When somebody's stopped, their clock stays in the house and their name goes on the stone. We don't take anything. We want that understood, because there's been talk.
 
-Do not keep them. Do not wear them. Do not try to build a new one.
+What the Works collects on a Friday is brass. If you've brass you don't want, put it out by eight.
+
+Please stop putting out things that are still going.
+"""),
+# 30 Dec, for the round town: the tower, the thirteenth hour, what walks, the Works, the machine under the Base, the eight layers of tunnels.
+(None, "clock", "A Visitor's Night, With Counting", """
+I counted because everybody here counts.
+
+Nine. Ten. Eleven. Twelve. I had my hand on the light. Then one more, lower than the others and cracked down the middle, and it went on a long time after it had finished.
 ---
-There are rumors that parts, enough of them, can make a ring. These are false.
+Mr. Tock from downstairs was on the landing. He was facing the wall. It is the wall the tower is behind.
 
-If you hear such a rumor, return what you have and wait for the chime.
+I said his name. I waved a hand where he keeps his eyes. He was as still as a coat.
+
+I went back in and shut the door, and I sat with my back to it until I heard one strike, ordinary. Then I heard him go down and say good night to somebody.
+"""),
+(None, "clock", "Instructions, Written on a Bus Ticket", """
+if it goes to thirteen
+
+in. door shut. not locked, SHUT
+
+if you cant get in: stop. look at the tower. dont look at anything else. look at the tower like you love it
+
+down is all right too. it doesnt like the machines
+---
+dont run dont run dont run
+"""),
+(None, "clock", "Unsigned, From the Low Town", """
+You asked what it looks like. It looks like us from a long way off.
+
+Then it takes a step, and the step is too long. It has nothing on its face. We all have our two hands on our faces, quarter to and on the hour. It has a clean plate.
+---
+I think it goes about looking for a time that would suit it.
+
+Yes, I remember. I am the only one who does. They look at me kindly and say I should sleep more.
+"""),
+(None, "clock", "Keeper's Log, Loose Leaf", """
+06:00. Greased the great wheel.
+07:00. Greased the great wheel.
+Wind from the VII. Pendulum true.
+---
+Asked again by the Council whether the clock is right. Told them it is right. Told them what I always tell them, that a clock with two hands is right to the minute, and what happens inside the minute is its own affair.
+
+The seconds do not go anywhere. They are not shown, that is all. They must be piling up somewhere.
+"""),
+(None, "clock", "Army Receipt No. 1", """
+RECEIVED from the Tower, one (1) hand, second, red, 9 ft.
+REASON: it was noticed that with it on, nights were of the proper length.
+---
+TO BE KEPT below the Base.
+IF REMOVED: fetch back. Allow seven nights so as not to be seen hurrying.
+
+Signed for by the General, who asks that nobody ask.
+"""),
+(None, "clock", "DSR Field Note: The Plan of the Town", """
+It is round, one thousand and a quarter blocks from wall to wall, and it is a clock face.
+
+Twelve districts, twelve avenues, and the hours painted where they should be. The tower's shadow has nothing to do with it. Light runs down whichever avenue the hands point at, and so does the traffic.
+---
+Practical use: if you are lost, find out what time it is and follow the cars. If you are more lost than that, go towards the ticking.
+"""),
+(None, "clock", "DSR Field Note: Under the Street", """
+There are tunnels fourteen blocks down and they are only tunnels. There are more under those.
+
+Under all of it is the other thing. Our survey called it the Works, because the crews do. Wheels three times the height of a house. Walks between them a yard and a half wide.
+---
+They cross the walks on a beat. Stand and count before you step. It never changes, except on the nights we were told not to be out, when it runs about two and a half times as fast.
+
+At the very bottom there is a spring. We did not find who winds it.
+"""),
+(None, "clock", "Standing Orders, Lower Level", """
+STANDING ORDERS, LOWER LEVEL. Not to be left lying about.
+
+1. The generator is kept EMPTY. A machine that can't run can't be asked to.
+2. All three breakers stay DOWN.
+3. Nobody touches the lever. It is a lever. It has no other uses.
+---
+4. If it is running, you will not need telling. You will hear it in the mess hall.
+5. It stops by itself after half a minute. Do not look through it for longer than that. It is only grass.
+"""),
+(None, "clock", "DSR Field Note: How Far Down", """
+We were told there was one level of tunnel. We have now counted eight.
+
+The first two are swept, lit and guarded. After the third nobody has painted the numbers in a long while. After the fourth the concrete gives out and it's brick, and older than the town says it is.
+---
+From the sixth down it is brass and gaslight, and most of the gas is off. We met no one. The wheels on the walls were turning.
+
+The town was put on top of this. I don't believe the people who live there know that.
+"""),
+(None, "clock", "Work Sheet, Third Level Crew", """
+Mon. Lamps, third level. Changed 9.
+Tue. Lamps, third level. Changed the same 9.
+Wed. Went down to the fourth for a valve. Didn't care for it.
+---
+Thu. Asked the foreman who looks after the ones below. He said the ones below.
+Fri. Lamps, third level.
+"""),
+(None, "clock", "School Exercise: My Street", """
+MY STREET by Pim, aged 9 days
+
+My street is number 3. There are 22 doors. The bus goes past at 8 and I go on it.
+
+My best friend is Dora Fusee. My second best friend is the clock.
+---
+One day we all looked up. I do not know why. Miss says it was a nice day for it.
+
+(See me about your sevens. Otherwise very punctual.)
+"""),
+(None, "clock", "Notice at the Cemetery", """
+FUNERALS are the day after, at two.
+Family stand nearest. Neighbours behind. Visitors may come, and should not say it was quick.
+---
+The clock on the stone is set by the family and does not go. Please do not wind it. People have wound them.
+"""),
+(None, "clock", "To Whoever Has the Room", """
+The key sticks. Lift it.
+
+You'll hear them through the wall, all of them, all at once, on the hour. You get so you can't sleep without it. That's when you should think about whether you're staying.
+---
+They'll ask you to do things. A letter, a fence. Do them. It's the nicest I've ever been treated, and I've been home since.
+"""),
+(None, "clock", "Bus Drivers: Standing Orders", """
+1. Four buses. Every half hour. To the second.
+2. If you are early, wait. If you are late, you are not, because you never are.
+3. Do not ring the bell for fun.
+---
+4. If the engine stops at night by itself and the lights stay on, face front.
+5. There is no rule 5.
 """),
 ]

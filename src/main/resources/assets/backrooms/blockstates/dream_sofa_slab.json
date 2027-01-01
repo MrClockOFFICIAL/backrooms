@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "type=bottom,waterlogged=false": {
+   "model": "backrooms:block/dream_sofa_slab"
+  },
+  "type=top,waterlogged=false": {
+   "model": "backrooms:block/dream_sofa_slab_top"
+  },
+  "type=double,waterlogged=false": {
+   "model": "backrooms:block/dream_sofa"
+  },
+  "type=bottom,waterlogged=true": {
+   "model": "backrooms:block/dream_sofa_slab"
+  },
+  "type=top,waterlogged=true": {
+   "model": "backrooms:block/dream_sofa_slab_top"
+  },
+  "type=double,waterlogged=true": {
+   "model": "backrooms:block/dream_sofa"
+  }
+ }
+}

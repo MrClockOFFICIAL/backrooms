@@ -59,6 +59,7 @@ public final class Level1Builder {
     public Level1Builder(ServerLevel level, long seed) {
         this.level = level;
         this.seed = seed;
+        halls = new net.lal.backrooms.level1.halls.HallBuilder(this);
     }
 
     public ServerLevel level() {
@@ -70,9 +71,9 @@ public final class Level1Builder {
         return BASE + f * STOREY;
     }
 
-    /** Which floor a height is on (clamped). */
+    /** Which floor a height is on (clamped): below 0 are the four that only the new ground has. */
     public static int floorOf(double y) {
-        return Math.max(0, Math.min(FLOORS - 1, (int) Math.floor((y - BASE) / STOREY)));
+        return Math.max(net.lal.backrooms.level1.halls.Halls.LOW, Math.min(FLOORS - 1, (int) Math.floor((y - BASE) / STOREY)));
     }
 
     public static int cellOf(double v) {
@@ -122,7 +123,7 @@ public final class Level1Builder {
     public boolean gild(int x, int z) {
         int ri = Math.floorDiv(Math.floorDiv(x, CELL), 3), rj = Math.floorDiv(Math.floorDiv(z, CELL), 3);
         if (ri == 0 && rj == 0) return false;
-        return Math.floorMod(hash(ri, rj, 14), 5) == 0;
+        return Math.floorMod(hash(ri, rj, 14), net.lal.backrooms.level1.halls.HallsConfig.get().gildOneIn) == 0;
     }
 
     /**
@@ -133,7 +134,7 @@ public final class Level1Builder {
     public boolean gothic(int x, int z) {
         int ri = Math.floorDiv(Math.floorDiv(x, CELL), 3), rj = Math.floorDiv(Math.floorDiv(z, CELL), 3);
         if (ri == 0 && rj == 0 || gild(x, z)) return false;
-        return Math.floorMod(hash(ri, rj, 15), 5) == 0;
+        return Math.floorMod(hash(ri, rj, 15), net.lal.backrooms.level1.halls.HallsConfig.get().gothicOneIn) == 0;
     }
 
     /** Where the Gothic Sector's lamps hang: the crown of each bay. */
@@ -154,7 +155,7 @@ public final class Level1Builder {
         int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
         if (Math.floorDiv(i, 3) == 0 && Math.floorDiv(j, 3) == 0) return false;
         if (gild(x, z) || gothic(x, z) || pipes(Math.floorDiv(i, 3), Math.floorDiv(j, 3))) return false;
-        return unit(i, j, 16) < 0.045 && !fabledCell(i, j);
+        return unit(i, j, 16) < net.lal.backrooms.level1.halls.HallsConfig.get().ouroborosCells && !fabledCell(i, j);
     }
 
     /**
@@ -166,6 +167,15 @@ public final class Level1Builder {
         int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
         if (Math.floorDiv(i, 3) == 0 && Math.floorDiv(j, 3) == 0) return false;
         return fabledCell(i, j) && !gild(x, z) && !gothic(x, z) && !pipes(Math.floorDiv(i, 3), Math.floorDiv(j, 3));
+    }
+
+    /** The Garden: one cell in about fifty, never where something else is, nor on ground that was built before there was one. */
+    public boolean garden(int x, int z) {
+        int i = Math.floorDiv(x, CELL), j = Math.floorDiv(z, CELL);
+        if (Math.floorDiv(i, 3) == 0 && Math.floorDiv(j, 3) == 0 || unit(i, j, 19) >= net.lal.backrooms.level1.halls.HallsConfig.get().gardenCells) return false;   // (.032 of what the other sectors leave: .02 of all)
+        if (gild(x, z) || gothic(x, z) || fabledCell(i, j) || ouroboros(x, z) || pipes(Math.floorDiv(i, 3), Math.floorDiv(j, 3))) return false;
+        Level1.Data d = Level1.Data.get(level);
+        return !d.hasCell(i, j) || d.isHall(i, j);
     }
 
     private final java.util.Map<Long, Boolean> pipeRegions = new java.util.HashMap<>();
@@ -201,7 +211,7 @@ public final class Level1Builder {
     }
 
     private boolean fabledCell(int i, int j) {
-        return unit(i, j, 17) < 0.014;
+        return unit(i, j, 17) < net.lal.backrooms.level1.halls.HallsConfig.get().fabledCells;
     }
 
     /** Where the Gild Sector's panel lights hang. */
@@ -241,6 +251,20 @@ public final class Level1Builder {
         ci = i;
         cj = j;
         busy = true;
+        if (legacy) { garage(i, j); return; }
+        if (pipes(Math.floorDiv(i, 3), Math.floorDiv(j, 3))) Level1.Data.get(level).addPipes(Math.floorDiv(i, 3), Math.floorDiv(j, 3));
+        halls.jobs(i, j, work::add);
+        work.add(() -> tunnelIn(i, j));
+        for (int f = net.lal.backrooms.level1.halls.Halls.LOW; f < FLOORS; f++) {
+            final int ff = f;
+            work.add(() -> camp(i, j, ff));
+        }
+    }
+
+    /** Test hook: builds the garage as it was before the Halls (Beta 1.2 and earlier), to have an old world to try things on. */
+    public static boolean legacy;
+
+    private void garage(int i, int j) {
         int x0 = i * CELL, z0 = j * CELL;
         work.add(() -> plan(i, j));
         for (int f = 0; f <= FLOORS; f++) {
@@ -263,6 +287,72 @@ public final class Level1Builder {
         for (int f = 0; f < FLOORS; f++) {
             final int ff = f;
             work.add(() -> camp(i, j, ff));
+        }
+    }
+
+    public final net.lal.backrooms.level1.halls.HallBuilder halls;
+
+    public long seed() { return seed; }
+
+    /** Whether a cell can be begun: its region has been worked out. */
+    public boolean ready(int i, int j) { return halls.ready(i, j) != null; }
+
+    /** The mouth of Pipe Dreams, if it's in this cell, and the pipes that gather towards it over the garage. */
+    private void tunnelIn(int i, int j) {
+        for (int f = 0; f < FLOORS; f++) for (int x = i * CELL; x < (i + 1) * CELL; x++) for (int z = j * CELL; z < (j + 1) * CELL; z++) {
+            double thick = pipey(x, z);
+            if (thick <= 0 || net.lal.backrooms.level1.halls.Halls.isWall(get(x, floorY(f) + 4, z))) continue;
+            int mz = Math.floorMod(z, ROW), top = floorY(f) + 4;
+            if (get(x, top, z).isAir() && unit(Math.floorDiv(x, 24), z * 5 + f, 19) < thick * .75) set(x, top, z, net.lal.backrooms.pipes.Dress.runOver(z, Math.floorMod(x, 4) == 2));
+            if (thick > .35 && mz != 4 && mz != 10 && mz != 16 && get(x, top - 1, z).isAir() && unit(Math.floorDiv(x, 48), z * 5 + f, 20) < (thick - .35) * .6) set(x, top - 1, z, net.lal.backrooms.pipes.Dress.runOver(z + 3, Math.floorMod(x, 4) == 2));
+        }
+        var t = tunnel(i, j);
+        if (t != null) net.lal.backrooms.pipes.PipeArea.tunnel(t, this::set, (x, z) -> net.lal.backrooms.level1.halls.Halls.isWall(get(x, floorY(t.floor()), z)) ? 1 : 0);
+    }
+
+    /** A dead car, if there's still room. */
+    public void car(BlockPos at, Direction facing, int kind) {
+        VehicleBlock v = (VehicleBlock) Level1Blocks.CARS.get(kind);
+        VehicleBlock.place(level, at, facing, v, FLAGS);
+        carSpots.add(at);
+        cars++;
+    }
+
+    /** What a region has in this cell, added to what's known to be built. */
+    public void marks(net.lal.backrooms.level1.halls.Region g, int i, int j) {
+        g.marks.forEach((what, l) -> {
+            for (BlockPos p : l) {
+                if (cellOf(p.getX()) != i || cellOf(p.getZ()) != j) continue;
+                switch (what) {
+                    case "stairs" -> { stairwellSpots.add(p); stairwells++; }
+                    case "door" -> { stairDoorSpots.add(p); stairDoors++; }
+                    case "ramp" -> { rampSpots.add(p); ramps++; }
+                    case "locker" -> { lockerSpots.add(p); lockers++; }
+                    case "outlet" -> { outletSpots.add(p); outlets++; }
+                    case "sign" -> signs++;
+                    case "scaffold" -> { scaffoldSpots.add(p); scaffolds++; }
+                    case "machine" -> { contraptionSpots.add(p); contraptions++; }
+                    case "room" -> { roomSpots.add(p); fabledRooms++; }
+                    case "neon" -> { neonSpots.add(p); neons++; }
+                    case "fabled_door" -> fabledDoorSpots.add(p);
+                    case "ouroboros" -> ouroCells++;
+                    case "fabled" -> fabledCells++;
+                    default -> {}
+                }
+            }
+        });
+        for (int f = net.lal.backrooms.level1.halls.Halls.LOW; f < FLOORS; f++) for (int x = i * CELL; x < (i + 1) * CELL; x++) for (int z = j * CELL; z < (j + 1) * CELL; z++) {
+            BlockState w = g.get(x, floorY(f), z);
+            if (w.is(net.lal.backrooms.level1.halls.HallBlocks.WATER)) puddles++;
+            else if (net.lal.backrooms.level1.halls.Halls.isWall(w)) walls++;
+            for (int up = 0; up < 4; up++) {
+                Block b = g.get(x, floorY(f) + up, z).getBlock();
+                if (!Level1Decor.FITTINGS.contains(b)) continue;
+                BlockPos at = new BlockPos(x, floorY(f) + up, z);
+                if (b == Level1Decor.THERMOSTAT) { thermostats++; thermostatSpots.add(at); } else fittings++;
+                if (b == Level1Decor.LIGHT_SWITCH) switchSpots.add(at);
+                if (b == Level1Decor.FIRE_ALARM) alarmSpots.add(at);
+            }
         }
     }
 

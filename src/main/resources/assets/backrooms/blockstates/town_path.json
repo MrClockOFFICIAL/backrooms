@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/town_path"
+   },
+   {
+    "model": "backrooms:block/town_path",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/town_path",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/town_path",
+    "y": 270
+   }
+  ]
+ }
+}

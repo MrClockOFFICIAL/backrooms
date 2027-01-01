@@ -37,6 +37,7 @@ public final class TabLayout {
         COLLECTIVE("collective", "The Collective"),
         LATTICE("lattice", "The Lattice"),
         RDD("rdd", "The Reality Displacement Device"),
+        FACILITY("facility", "Reinforced blocks and doors"),
         CASSETTES("cassettes", "Cassettes and radios"),
         CAMPS("camps", "Camps"),
         SURVIVAL("survival", "Survival items"),
@@ -91,9 +92,9 @@ public final class TabLayout {
         if (path.startsWith("col_")) return Group.COLLECTIVE;
         if (path.startsWith("dream_")) return Group.DREAM;
         if (path.startsWith("lattice_")) return Group.LATTICE;
-        if (path.startsWith("l94_")) return Group.MOTION;
+        if (path.startsWith("l94_") || path.startsWith("motion_")) return Group.MOTION;
         if (path.startsWith("fisher_mill_")) return Group.MILL;
-        if (path.startsWith("rdd_")) return Group.RDD;
+        if (path.startsWith("rdd_") || path.startsWith("gate_")) return Group.RDD;
         if (path.startsWith("pool") || path.startsWith("level0") || path.startsWith("l0_")) return Group.LEVEL0;
         return Group.OTHER;
     }

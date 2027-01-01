@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "drag_start": "backrooms:block/mill/obj/drag_start",
+  "particle": "backrooms:block/mill/obj/drag_start"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.23,
+    0
+   ],
+   "to": [
+    16,
+    0.23,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#drag_start"
+    }
+   }
+  }
+ ]
+}

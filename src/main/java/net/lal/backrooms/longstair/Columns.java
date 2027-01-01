@@ -190,7 +190,7 @@ public final class Columns {
     /** Moved, but not so as you'd know: speed, view and everything else as they were. */
     private static void shift(ServerPlayer p, ServerLevel L, double dx, double dy, double dz) {
         double fell = p.fallDistance;
-        p.teleportTo(L, dx, dy, dz, java.util.EnumSet.allOf(Relative.class), 0, 0, false);
+        p.teleportTo(L, dx, dy, dz, java.util.EnumSet.allOf(Relative.class), 0, 0, false);    // [links: stays in the level]
         p.fallDistance = fell;
     }
 
@@ -264,7 +264,7 @@ public final class Columns {
             int k = (int) n.minus(c.base);
             Vec3 at = LongStair.middle(k);
             c.deco.around(L, at.y);
-            BackroomsDims.send(p, L, c.x() + at.x, at.y, c.z() + at.z, LongStair.uphill(k));
+            BackroomsDims.send(p, L, c.x() + at.x, at.y, c.z() + at.z, LongStair.uphill(k));    // [links: stays in the level]
             Data.get(L).held.remove(c.id);
             tell(p, c);
             if (then != null) then.accept(p);

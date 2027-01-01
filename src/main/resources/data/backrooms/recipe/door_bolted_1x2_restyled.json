@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:smithing_transform",
+ "base": "#backrooms:industrial_doors_1x2",
+ "addition": "backrooms:steel_ingot",
+ "result": {
+  "id": "backrooms:door_bolted_1x2"
+ }
+}

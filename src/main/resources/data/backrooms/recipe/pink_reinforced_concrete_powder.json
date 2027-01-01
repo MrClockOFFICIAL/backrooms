@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XXX",
+  "XoX",
+  "XXX"
+ ],
+ "key": {
+  "X": "minecraft:pink_concrete_powder",
+  "o": "backrooms:rebar"
+ },
+ "result": {
+  "id": "backrooms:pink_reinforced_concrete_powder",
+  "count": 8
+ }
+}

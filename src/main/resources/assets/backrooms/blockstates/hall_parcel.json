@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=north,full=false,look=0": {
+   "model": "backrooms:block/halls/parcel_0_0"
+  },
+  "facing=north,full=true,look=0": {
+   "model": "backrooms:block/halls/parcel_0_1"
+  },
+  "facing=north,full=false,look=1": {
+   "model": "backrooms:block/halls/parcel_1_0"
+  },
+  "facing=north,full=true,look=1": {
+   "model": "backrooms:block/halls/parcel_1_1"
+  },
+  "facing=north,full=false,look=2": {
+   "model": "backrooms:block/halls/parcel_2_0"
+  },
+  "facing=north,full=true,look=2": {
+   "model": "backrooms:block/halls/parcel_2_1"
+  },
+  "facing=east,full=false,look=0": {
+   "model": "backrooms:block/halls/parcel_0_0",
+   "y": 90
+  },
+  "facing=east,full=true,look=0": {
+   "model": "backrooms:block/halls/parcel_0_1",
+   "y": 90
+  },
+  "facing=east,full=false,look=1": {
+   "model": "backrooms:block/halls/parcel_1_0",
+   "y": 90
+  },
+  "facing=east,full=true,look=1": {
+   "model": "backrooms:block/halls/parcel_1_1",
+   "y": 90
+  },
+  "facing=east,full=false,look=2": {
+   "model": "backrooms:block/halls/parcel_2_0",
+   "y": 90
+  },
+  "facing=east,full=true,look=2": {
+   "model": "backrooms:block/halls/parcel_2_1",
+   "y": 90
+  },
+  "facing=south,full=false,look=0": {
+   "model": "backrooms:block/halls/parcel_0_0",
+   "y": 180
+  },
+  "facing=south,full=true,look=0": {
+   "model": "backrooms:block/halls/parcel_0_1",
+   "y": 180
+  },
+  "facing=south,full=false,look=1": {
+   "model": "backrooms:block/halls/parcel_1_0",
+   "y": 180
+  },
+  "facing=south,full=true,look=1": {
+   "model": "backrooms:block/halls/parcel_1_1",
+   "y": 180
+  },
+  "facing=south,full=false,look=2": {
+   "model": "backrooms:block/halls/parcel_2_0",
+   "y": 180
+  },
+  "facing=south,full=true,look=2": {
+   "model": "backrooms:block/halls/parcel_2_1",
+   "y": 180
+  },
+  "facing=west,full=false,look=0": {
+   "model": "backrooms:block/halls/parcel_0_0",
+   "y": 270
+  },
+  "facing=west,full=true,look=0": {
+   "model": "backrooms:block/halls/parcel_0_1",
+   "y": 270
+  },
+  "facing=west,full=false,look=1": {
+   "model": "backrooms:block/halls/parcel_1_0",
+   "y": 270
+  },
+  "facing=west,full=true,look=1": {
+   "model": "backrooms:block/halls/parcel_1_1",
+   "y": 270
+  },
+  "facing=west,full=false,look=2": {
+   "model": "backrooms:block/halls/parcel_2_0",
+   "y": 270
+  },
+  "facing=west,full=true,look=2": {
+   "model": "backrooms:block/halls/parcel_2_1",
+   "y": 270
+  }
+ }
+}

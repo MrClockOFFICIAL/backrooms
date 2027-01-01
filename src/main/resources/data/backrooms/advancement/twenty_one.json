@@ -1,0 +1,27 @@
+{
+ "parent": "backrooms:one_step_at_a_time",
+ "display": {
+  "icon": {
+   "id": "minecraft:smooth_quartz_stairs"
+  },
+  "title": {
+   "translate": "advancements.backrooms.twenty_one.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.twenty_one.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:staircase",
+   "conditions": {
+    "what": "turns",
+    "at_least": 21
+   }
+  }
+ }
+}

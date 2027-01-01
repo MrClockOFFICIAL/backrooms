@@ -78,7 +78,7 @@ public class ItemsClientTest implements FabricClientGameTest {
             java.util.function.Function<MinecraftServer, Integer> nearWall = s -> {                 // the brightest block light by the far wall, where the beam lands
                 int best = 0;
                 for (BlockPos q : BlockPos.betweenClosed(lit.offset(-2, -1, -2), lit.offset(1, 1, 2)))
-                    best = Math.max(best, s.overworld().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, q));
+                    best = Math.max(best, Lights.at(s.overworld(), q));      // (what creatures notice; what you see is FlashlightClientTest's)
                 return best;
             };
             int dark = server.computeOnServer(nearWall::apply);
@@ -120,7 +120,7 @@ public class ItemsClientTest implements FabricClientGameTest {
             server.runCommand("tp @p 112.5 -60 112.5 0 20");
             server.runOnServer(s -> player(s).setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Lights.LANTERN)));
             ctx.waitTicks(12);
-            int lantern = server.computeOnServer(s -> s.overworld().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, BlockPos.containing(player(s).getEyePosition())));
+            int lantern = server.computeOnServer(s -> Lights.at(s.overworld(), BlockPos.containing(player(s).getEyePosition())));
             shot(ctx, "lantern_held_in_the_dark");
             check(lantern >= 13, "the lantern doesn't light round you: " + lantern);
             System.out.println("[items-test] lantern: light at your eyes " + lantern + " while held");
@@ -171,6 +171,10 @@ public class ItemsClientTest implements FabricClientGameTest {
                     var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b);
                     if (!id.getNamespace().equals(BackroomsMod.MOD_ID) || b.asItem() == net.minecraft.world.item.Items.AIR) continue;
                     if (net.lal.backrooms.studio.StudioProps.hidden(b)) continue;                      // (the turning halves of fans and signs, drawn by the renderer: left out of the tab on purpose)
+                    if (net.lal.backrooms.rdd.Rdd.retired(b) || id.getPath().equals("gate_far")) {               // the first RDD's blocks, and the far end of a hole: kept for worlds that have them, and never offered
+                        if (in.contains(b.asItem())) return "a retired block is still in the Backrooms tab: " + id.getPath();
+                        continue;
+                    }
                     blocks++;
                     if (!in.contains(b.asItem())) missing.add(id.getPath());
                 }
@@ -252,12 +256,12 @@ public class ItemsClientTest implements FabricClientGameTest {
                 lv.setBlock(at, BackroomsMod.WALL_OUTLET.defaultBlockState().setValue(OutletBlock.FACING, Direction.SOUTH).setValue(OutletBlock.LOOSE, true), 3);
             });
             server.runCommand("tp @p 5.5 -60 1.5 180 25");
-            int shakes = 0;
-            for (int t = 0; t < 240; t++) {
+            int shakes = 0, looks = 0;
+            for (; looks < 240 || shakes < 3 && looks < 600; looks++) {                 // it shivers when it likes: a quiet spell is watched for longer, up to a minute
                 ctx.waitTicks(2);
                 if (server.computeOnServer(s -> s.overworld().getBlockState(at).getValue(OutletBlock.SHAKE)) != 0) shakes++;
             }
-            System.out.println("[items-test] the loose outlet was mid-shiver in " + shakes + " of 240 looks");
+            System.out.println("[items-test] the loose outlet was mid-shiver in " + shakes + " of " + looks + " looks");
             check(shakes >= 3 && shakes < 200, "the loose outlet didn't shiver (or never stopped): " + shakes);
             server.runCommand("tp @p 5.5 -60 -2.2 180 50");
             ctx.waitTicks(10);

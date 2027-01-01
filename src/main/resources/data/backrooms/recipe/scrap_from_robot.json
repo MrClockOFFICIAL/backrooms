@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:tin_robot"
+ ],
+ "result": {
+  "id": "backrooms:scrap_alloy",
+  "count": 1
+ }
+}

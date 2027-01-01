@@ -36,10 +36,10 @@ Somebody painted arrows on the basement walls. They all point back to the stairs
 
 The ones that don't are older. Fainter. They point further in. I didn't follow them. I don't think whoever painted them came back to paint the new ones.
 """),
-(None, "fisher_mill", "Fisher's Flour Mill: A History", """
-A brass plate by the mill's main stair: FISHER & SONS ROLLER MILL, EST. 1891.
+(None, "fisher_mill", "Fisher Flour Mill: A History", """
+A brass plate by the mill's main stair: FISHER FLOUR MILL, EST. 1911.
 
-Ten floors. Roller mills, purifiers, sifters, packing, bins, the drive floor at the top with its great wheels and belts.
+Fifteen floors. Roller mills, purifiers, sifters, packing, bins, the drive floor at the top with its great wheels and belts.
 ---
 No Fisher family ever owned a mill like it, as far as anyone can find. The flour in the bins is real. It's very old.
 
@@ -104,16 +104,16 @@ If you hear one when nobody's on it, someone has just arrived. Go and say hello.
 (None, "motion", "Motion: Rules of the Town", """
 Pinned to the noticeboard outside the fountain plaza:
 
-1. The siren plays a happy tune at dusk. Go inside.
-2. When the tune stops and the wail starts, lock the door.
+1. The siren wails once, at dusk. Go inside.
+2. When it stops, lock the door.
 3. Do not answer the door at night, even if it knocks politely.
 ---
 4. The milk vans have keys in them. Bring the van back.
-5. The castle is open to visitors by day. Take the rope ladder up the cone. Do not stay for dinner.
-6. Animations cannot climb stairs quickly. They try. Bedrooms are upstairs for a reason.
+5. The castle keeps its gate shut by day. If you find it open, it is too late to be out. Do not stay for dinner.
+6. If one is standing on the hill looking at your house, do not look back. Bedrooms are upstairs for a reason.
 """),
-(None, "motion", "The Castle on the Cone", """
-At the centre of Motion there's a cone of rock with a castle on top. You reach it by a rope ladder.
+(None, "motion", "The Castle on the Glass", """
+North of the town in Motion there's a castle with nothing under it. Walk closer and you can see the mountain it stands on. It's glass. A path goes up round the outside.
 
 Inside: a throne room, a great hall with long tables laid for a feast nobody eats.
 ---
@@ -126,7 +126,7 @@ Some of the hills in Motion have doors in their sides. Wooden doors, round tops,
 
 Behind them: cellars. Preserves on shelves, barrels, a cold stone smell.
 ---
-This is where the Animations go in the day. Not every cellar. You can tell the ones they use: the jars are all empty and the floor is covered in white glove prints.
+This is where the Animations go in the day. Not every cellar. You can tell the ones they use: the jars are all empty and the floor is covered in little round holes, in pairs, as if someone had walked across it on two sharp sticks.
 
 The cellars they don't use are the safest places in Motion at night. Nobody knows why they don't use them. Maybe something else does.
 """),

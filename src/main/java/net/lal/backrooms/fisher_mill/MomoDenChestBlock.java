@@ -9,7 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -71,11 +70,11 @@ public class MomoDenChestBlock extends HorizontalDirectionalBlock {
         int hits = state.getValue(HITS) + 1;
         if (hits >= PUNCHES) {
             server.setBlock(pos, state.setValue(LOCKED, false).setValue(HITS, 0), Block.UPDATE_ALL);
-            server.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.5f, 1.6f);
+            MillSounds.at(server, pos, MillSounds.LOCK_BREAK, 1);
             player.sendOverlayMessage(Component.literal("The rusted lock snaps off and drops into the mud."));
         } else {
             server.setBlock(pos, state.setValue(HITS, hits), Block.UPDATE_ALL);
-            server.playSound(null, pos, net.lal.backrooms.Snd.CHAIN_HIT, SoundSource.BLOCKS, 0.9f, 0.6f + hits * 0.1f);
+            server.playSound(null, pos, MillSounds.LOCK, SoundSource.BLOCKS, 0.9f, 0.85f + hits * 0.05f);
             player.sendOverlayMessage(Component.literal("The lock rattles."));
         }
     }
@@ -92,7 +91,7 @@ public class MomoDenChestBlock extends HorizontalDirectionalBlock {
             return InteractionResult.SUCCESS;
         }
         server.setBlock(pos, state.setValue(OPEN, true), Block.UPDATE_ALL);
-        server.playSound(null, pos, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 0.9f, 0.45f);
+        MillSounds.at(server, pos, MillSounds.DEN_CHEST, 1);
         Direction front = state.getValue(FACING);
         Vec3 out = Vec3.atCenterOf(pos).add(front.getStepX() * 0.7, 0.2, front.getStepZ() * 0.7);
         for (ItemStack stack : roll(server.getRandom())) {
@@ -118,5 +117,11 @@ public class MomoDenChestBlock extends HorizontalDirectionalBlock {
         net.lal.backrooms.cassette.Cassettes.maybe(r, out);
         net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.MILL, r, out);   // and now and then, a paper                    // now and then, a cassette
         return out;
+    }
+
+    /** Too much in the way to walk through: whoever's after you goes round it. */
+    @Override
+    protected boolean isPathfindable(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.pathfinder.PathComputationType t) {
+        return MillBlocks.passable(s);
     }
 }

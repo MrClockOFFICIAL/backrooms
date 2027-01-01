@@ -1,0 +1,70 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "riser": "backrooms:block/halls/riser",
+  "step": "backrooms:block/halls/step",
+  "particle": "backrooms:block/halls/riser"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    -2.2,
+    -0.246
+   ],
+   "to": [
+    16,
+    2,
+    16.246
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     2,
+     8
+    ],
+    "axis": "x",
+    "angle": 14.036
+   },
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#step"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ],
+     "texture": "#riser"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ],
+     "texture": "#riser"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#step"
+    }
+   }
+  }
+ ]
+}

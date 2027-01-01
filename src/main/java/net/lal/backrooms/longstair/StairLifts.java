@@ -297,7 +297,7 @@ public final class StairLifts {
             if (p == null || p.level() != L || !p.getBoundingBox().intersects(l.cab.inside().inflate(.6))) continue;
             Vec3 v = p.position().subtract(a).yRot((float) Math.toRadians(-90 * turn));
             if (c != null) Columns.tell(p, c); else Columns.tell(p, Columns.Data.get(L).column(Columns.UP));
-            p.teleportTo(L, b.x + Math.clamp(v.x, -1.1, 1.1), b.y, b.z + Math.clamp(v.z, -1.1, 1.1), Set.of(), p.getYRot() + 90 * turn, p.getXRot(), false);
+            p.teleportTo(L, b.x + Math.clamp(v.x, -1.1, 1.1), b.y, b.z + Math.clamp(v.z, -1.1, 1.1), Set.of(), p.getYRot() + 90 * turn, p.getXRot(), false);    // [links: stays in the level]
             p.resetFallDistance();
         }
         if (c != null) Columns.Data.get(L).held.remove(c.id);

@@ -1,0 +1,148 @@
+{
+ "variants": {
+  "east=false,north=false,shine=0,south=false,west=false": {
+   "model": "backrooms:block/halls/water_0_0"
+  },
+  "east=false,north=false,shine=1,south=false,west=false": {
+   "model": "backrooms:block/halls/water_0_1"
+  },
+  "east=false,north=false,shine=2,south=false,west=false": {
+   "model": "backrooms:block/halls/water_0_2"
+  },
+  "east=false,north=true,shine=0,south=false,west=false": {
+   "model": "backrooms:block/halls/water_1_0"
+  },
+  "east=false,north=true,shine=1,south=false,west=false": {
+   "model": "backrooms:block/halls/water_1_1"
+  },
+  "east=false,north=true,shine=2,south=false,west=false": {
+   "model": "backrooms:block/halls/water_1_2"
+  },
+  "east=true,north=false,shine=0,south=false,west=false": {
+   "model": "backrooms:block/halls/water_2_0"
+  },
+  "east=true,north=false,shine=1,south=false,west=false": {
+   "model": "backrooms:block/halls/water_2_1"
+  },
+  "east=true,north=false,shine=2,south=false,west=false": {
+   "model": "backrooms:block/halls/water_2_2"
+  },
+  "east=true,north=true,shine=0,south=false,west=false": {
+   "model": "backrooms:block/halls/water_3_0"
+  },
+  "east=true,north=true,shine=1,south=false,west=false": {
+   "model": "backrooms:block/halls/water_3_1"
+  },
+  "east=true,north=true,shine=2,south=false,west=false": {
+   "model": "backrooms:block/halls/water_3_2"
+  },
+  "east=false,north=false,shine=0,south=true,west=false": {
+   "model": "backrooms:block/halls/water_4_0"
+  },
+  "east=false,north=false,shine=1,south=true,west=false": {
+   "model": "backrooms:block/halls/water_4_1"
+  },
+  "east=false,north=false,shine=2,south=true,west=false": {
+   "model": "backrooms:block/halls/water_4_2"
+  },
+  "east=false,north=true,shine=0,south=true,west=false": {
+   "model": "backrooms:block/halls/water_5_0"
+  },
+  "east=false,north=true,shine=1,south=true,west=false": {
+   "model": "backrooms:block/halls/water_5_1"
+  },
+  "east=false,north=true,shine=2,south=true,west=false": {
+   "model": "backrooms:block/halls/water_5_2"
+  },
+  "east=true,north=false,shine=0,south=true,west=false": {
+   "model": "backrooms:block/halls/water_6_0"
+  },
+  "east=true,north=false,shine=1,south=true,west=false": {
+   "model": "backrooms:block/halls/water_6_1"
+  },
+  "east=true,north=false,shine=2,south=true,west=false": {
+   "model": "backrooms:block/halls/water_6_2"
+  },
+  "east=true,north=true,shine=0,south=true,west=false": {
+   "model": "backrooms:block/halls/water_7_0"
+  },
+  "east=true,north=true,shine=1,south=true,west=false": {
+   "model": "backrooms:block/halls/water_7_1"
+  },
+  "east=true,north=true,shine=2,south=true,west=false": {
+   "model": "backrooms:block/halls/water_7_2"
+  },
+  "east=false,north=false,shine=0,south=false,west=true": {
+   "model": "backrooms:block/halls/water_8_0"
+  },
+  "east=false,north=false,shine=1,south=false,west=true": {
+   "model": "backrooms:block/halls/water_8_1"
+  },
+  "east=false,north=false,shine=2,south=false,west=true": {
+   "model": "backrooms:block/halls/water_8_2"
+  },
+  "east=false,north=true,shine=0,south=false,west=true": {
+   "model": "backrooms:block/halls/water_9_0"
+  },
+  "east=false,north=true,shine=1,south=false,west=true": {
+   "model": "backrooms:block/halls/water_9_1"
+  },
+  "east=false,north=true,shine=2,south=false,west=true": {
+   "model": "backrooms:block/halls/water_9_2"
+  },
+  "east=true,north=false,shine=0,south=false,west=true": {
+   "model": "backrooms:block/halls/water_10_0"
+  },
+  "east=true,north=false,shine=1,south=false,west=true": {
+   "model": "backrooms:block/halls/water_10_1"
+  },
+  "east=true,north=false,shine=2,south=false,west=true": {
+   "model": "backrooms:block/halls/water_10_2"
+  },
+  "east=true,north=true,shine=0,south=false,west=true": {
+   "model": "backrooms:block/halls/water_11_0"
+  },
+  "east=true,north=true,shine=1,south=false,west=true": {
+   "model": "backrooms:block/halls/water_11_1"
+  },
+  "east=true,north=true,shine=2,south=false,west=true": {
+   "model": "backrooms:block/halls/water_11_2"
+  },
+  "east=false,north=false,shine=0,south=true,west=true": {
+   "model": "backrooms:block/halls/water_12_0"
+  },
+  "east=false,north=false,shine=1,south=true,west=true": {
+   "model": "backrooms:block/halls/water_12_1"
+  },
+  "east=false,north=false,shine=2,south=true,west=true": {
+   "model": "backrooms:block/halls/water_12_2"
+  },
+  "east=false,north=true,shine=0,south=true,west=true": {
+   "model": "backrooms:block/halls/water_13_0"
+  },
+  "east=false,north=true,shine=1,south=true,west=true": {
+   "model": "backrooms:block/halls/water_13_1"
+  },
+  "east=false,north=true,shine=2,south=true,west=true": {
+   "model": "backrooms:block/halls/water_13_2"
+  },
+  "east=true,north=false,shine=0,south=true,west=true": {
+   "model": "backrooms:block/halls/water_14_0"
+  },
+  "east=true,north=false,shine=1,south=true,west=true": {
+   "model": "backrooms:block/halls/water_14_1"
+  },
+  "east=true,north=false,shine=2,south=true,west=true": {
+   "model": "backrooms:block/halls/water_14_2"
+  },
+  "east=true,north=true,shine=0,south=true,west=true": {
+   "model": "backrooms:block/halls/water_15_0"
+  },
+  "east=true,north=true,shine=1,south=true,west=true": {
+   "model": "backrooms:block/halls/water_15_1"
+  },
+  "east=true,north=true,shine=2,south=true,west=true": {
+   "model": "backrooms:block/halls/water_15_2"
+  }
+ }
+}

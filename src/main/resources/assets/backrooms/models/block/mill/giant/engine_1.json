@@ -1,0 +1,335 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "brass": "backrooms:block/mill/obj/brass",
+  "g_concrete": "backrooms:block/mill/obj/g_concrete",
+  "g_green": "backrooms:block/mill/obj/g_green",
+  "particle": "backrooms:block/mill/obj/brass"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    9,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      7,
+      16,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "up": {
+     "uv": [
+      4,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_green"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    3,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      13,
+      16,
+      16
+     ],
+     "texture": "#g_concrete"
+    },
+    "up": {
+     "uv": [
+      1,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    9,
+    2
+   ],
+   "to": [
+    16,
+    16,
+    14
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      9,
+      0,
+      16,
+      7
+     ],
+     "texture": "#g_green"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      7,
+      7
+     ],
+     "texture": "#g_green"
+    },
+    "west": {
+     "uv": [
+      2,
+      0,
+      14,
+      7
+     ],
+     "texture": "#g_green"
+    }
+   }
+  },
+  {
+   "from": [
+    5.1,
+    9.0,
+    3.42
+   ],
+   "to": [
+    7.9,
+    13.0,
+    4.58
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      4.2,
+      5.0,
+      5.36,
+      9.0
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      4.2,
+      5.0,
+      5.36,
+      9.0
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      5.8,
+      4.1597979746446665
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      3,
+      3,
+      5.8,
+      4.1597979746446665
+     ],
+     "texture": "#brass"
+    }
+   }
+  },
+  {
+   "from": [
+    5.92,
+    8.988,
+    2.6
+   ],
+   "to": [
+    7.08,
+    13.012,
+    5.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.2,
+      5.0,
+      7.36,
+      9.0
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      6.2,
+      5.0,
+      7.36,
+      9.0
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      4.1597979746446665,
+      5.8
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      3,
+      3,
+      4.1597979746446665,
+      5.8
+     ],
+     "texture": "#brass"
+    }
+   }
+  },
+  {
+   "from": [
+    5.1,
+    8.976,
+    3.42
+   ],
+   "to": [
+    7.9,
+    13.024,
+    4.58
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      8.2,
+      5.0,
+      9.36,
+      9.0
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      8.2,
+      5.0,
+      9.36,
+      9.0
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      5.8,
+      4.1597979746446665
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      3,
+      3,
+      5.8,
+      4.1597979746446665
+     ],
+     "texture": "#brass"
+    }
+   },
+   "rotation": {
+    "origin": [
+     6.5,
+     8,
+     4
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    5.92,
+    8.964,
+    2.6
+   ],
+   "to": [
+    7.08,
+    13.036,
+    5.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.2,
+      5.0,
+      11.36,
+      9.0
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      10.2,
+      5.0,
+      11.36,
+      9.0
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      4.1597979746446665,
+      5.8
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      3,
+      3,
+      4.1597979746446665,
+      5.8
+     ],
+     "texture": "#brass"
+    }
+   },
+   "rotation": {
+    "origin": [
+     6.5,
+     8,
+     4
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  }
+ ]
+}

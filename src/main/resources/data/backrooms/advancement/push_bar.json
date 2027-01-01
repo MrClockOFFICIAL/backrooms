@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:park_anywhere",
+ "display": {
+  "icon": {
+   "id": "backrooms:hall_push_door"
+  },
+  "title": {
+   "translate": "advancements.backrooms.push_bar.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.push_bar.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:reached_place",
+   "conditions": {
+    "what": "corridors"
+   }
+  }
+ }
+}

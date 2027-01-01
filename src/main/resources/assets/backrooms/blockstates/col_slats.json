@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/col_slats"
+   },
+   {
+    "model": "backrooms:block/col_slats_1"
+   }
+  ]
+ }
+}

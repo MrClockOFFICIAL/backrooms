@@ -127,7 +127,7 @@ public final class FunThings {
             case "tickets" -> {
                 boolean had = FunItems.take(p, FunItems.INVITATION);
                 sound(L, root, had ? FunSounds.TICKET : FunSounds.CLUNK, .9f);
-                if (had) give(sp, new ItemStack(FunItems.TICKET));
+                if (had) { give(sp, new ItemStack(FunItems.TICKET)); net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.INTERACTED, sp, "invitation"); }
             }
             case "present" -> { sound(L, root, FunSounds.EAT, .6f); remove(L, spec, s, root); unwrap(L, sp, false); }
             case "yours" -> { remove(L, spec, s, root); ItemStack yours = new ItemStack(FunItems.PRESENT); yours.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("For " + sp.getGameProfile().name() + " = )").withStyle(q -> q.withItalic(false))); give(sp, yours); }

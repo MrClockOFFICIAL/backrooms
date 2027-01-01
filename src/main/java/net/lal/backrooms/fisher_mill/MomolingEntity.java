@@ -58,6 +58,7 @@ public class MomolingEntity extends AbstractMomo {
         angry = true;
         setTarget(who);
         syncState(MomoState.HUNTING);
+        net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, who, "momoling_angry");
         playSound(voice(MomoSounds.MOMOLING_ANGRY), 0.8f, getVoicePitch());
     }
 

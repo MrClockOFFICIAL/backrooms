@@ -58,6 +58,13 @@ public final class PipeGen extends ChunkGenerator {
         return CompletableFuture.completedFuture(c);
     }
 
+    /** What a chunk is made of, for whoever only wants to look (the map): good until this thread asks for the next. By x and z in the chunk, and height. */
+    public static net.lal.backrooms.panel.map.MapSource.Blocks look(long seed, int cx, int cz) {
+        int x0 = cx * 16, z0 = cz * 16;
+        Maze.Plan[] p = new Maze.Plan[Maze.DEPTHS];
+        return (x, y, z) -> { int d = Maze.depthAt(y); if (p[d] == null) p[d] = Maze.at(seed, x0, z0, d); return PipeDreams.at(p[d], x0 + x, y, z0 + z); };
+    }
+
     @Override
     public void spawnOriginalMobs(WorldGenRegion r) {}
 

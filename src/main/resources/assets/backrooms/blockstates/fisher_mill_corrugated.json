@@ -1,7 +1,30 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/fisher_mill_corrugated"
-  }
+  "": [
+   {
+    "model": "backrooms:block/fisher_mill_corrugated",
+    "weight": 2
+   },
+   {
+    "model": "backrooms:block/fisher_mill_corrugated_1",
+    "weight": 3
+   },
+   {
+    "model": "backrooms:block/fisher_mill_corrugated_2",
+    "weight": 2
+   },
+   {
+    "model": "backrooms:block/fisher_mill_corrugated_3",
+    "weight": 4
+   },
+   {
+    "model": "backrooms:block/fisher_mill_corrugated_4",
+    "weight": 1
+   },
+   {
+    "model": "backrooms:block/fisher_mill_corrugated_5",
+    "weight": 5
+   }
+  ]
  }
 }

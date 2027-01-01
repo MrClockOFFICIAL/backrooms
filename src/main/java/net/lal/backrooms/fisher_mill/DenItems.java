@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -35,7 +34,7 @@ public final class DenItems {
         public InteractionResult use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (level instanceof ServerLevel server) {
-                server.playSound(null, player.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 0.6f, 1.8f);
+                server.playSound(null, player.blockPosition(), MillSounds.BELL, SoundSource.PLAYERS, 0.8f, 1);
                 int gone = 0;
                 for (MomoEntity m : server.getEntitiesOfClass(MomoEntity.class, player.getBoundingBox().inflate(48))) {
                     m.outcome = "belled";
@@ -79,7 +78,7 @@ public final class DenItems {
                 }
                 BlockState s = BackroomsMod.CHALK_MARK.defaultBlockState().setValue(WallDecalBlock.FACING, face).setValue(WallDecalBlock.VARIANT, mark);
                 server.setBlock(at, s, net.minecraft.world.level.block.Block.UPDATE_ALL);
-                server.playSound(null, at, net.lal.backrooms.Snd.SAND_STEP, SoundSource.PLAYERS, 0.5f, 1.6f);
+                server.playSound(null, at, MillSounds.CHALK, SoundSource.PLAYERS, 0.8f, 1);
                 if (ctx.getPlayer() != null) ctx.getItemInHand().hurtAndBreak(1, ctx.getPlayer(), net.minecraft.world.entity.EquipmentSlot.MAINHAND);
             }
             return InteractionResult.SUCCESS;
@@ -100,6 +99,9 @@ public final class DenItems {
             if (level instanceof ServerLevel server) {
                 // the nearest crawl hole: the way out, inside a mill (its own dimension, or an old mill built in place)
                 var holes = net.lal.backrooms.Teleporters.find(server, player.blockPosition(), net.lal.backrooms.Teleporters.KINDS.get("crawl_hole"));
+                var links = FisherMillPortal.Links.get(server.getServer());
+                int mill = server.dimension() == net.lal.backrooms.BackroomsDims.FISHER_MILL ? Math.floorDiv(player.getBlockX() + FisherMillPortal.SPACING / 2, FisherMillPortal.SPACING) : -1;
+                if (mill >= 0 && mill < links.count() && links.isTorn(mill) && links.grate(mill) != null) holes = java.util.List.of(new net.lal.backrooms.Teleporters.Found(links.grate(mill), net.lal.backrooms.BackroomsMod.SEWER_GRATE, ""));   // (the way in fell in: it's the grate, then)
                 BlockPos way = holes.isEmpty() ? FisherMills.get(server).nearestHole(player.blockPosition()) : holes.getFirst().pos();
                 if (way == null) player.sendOverlayMessage(Component.literal("The needle spins and spins. There's no way out near here."));
                 else {
@@ -110,7 +112,7 @@ public final class DenItems {
                     String up = Math.abs(dy) < 3 ? "" : dy > 0 ? ", " + dy + " up" : ", " + (-dy) + " down";
                     player.sendOverlayMessage(Component.literal("The needle settles: the way out is " + dist + " blocks " + dir + up + "."));
                 }
-                server.playSound(null, player.blockPosition(), SoundEvents.LODESTONE_COMPASS_LOCK, SoundSource.PLAYERS, 0.5f, 1.2f);
+                server.playSound(null, player.blockPosition(), MillSounds.COMPASS, SoundSource.PLAYERS, 0.8f, 1);
                 player.getCooldowns().addCooldown(player.getItemInHand(hand), 40);
             }
             return InteractionResult.SUCCESS;

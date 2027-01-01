@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:between_the_shelves",
+ "display": {
+  "icon": {
+   "id": "backrooms:lattice_white_stairs"
+  },
+  "title": {
+   "translate": "advancements.backrooms.sixty_four_bit.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.sixty_four_bit.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "level_64bit"
+   }
+  }
+ }
+}

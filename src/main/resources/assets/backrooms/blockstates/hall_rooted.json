@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/halls/rooted"
+  },
+  "facing=east": {
+   "model": "backrooms:block/halls/rooted"
+  },
+  "facing=south": {
+   "model": "backrooms:block/halls/rooted"
+  },
+  "facing=west": {
+   "model": "backrooms:block/halls/rooted"
+  }
+ }
+}

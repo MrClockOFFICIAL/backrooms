@@ -14,6 +14,8 @@ repositories {
 
 repositories {
     mavenCentral()
+    // Simple Voice Chat's API, to build against only: intercoms carry voices if that mod's there (facility/voice)
+    maven { url = 'https://maven.maxhenkel.de/repository/public'; content { includeGroup 'de.maxhenkel.voicechat' } }
 }
 
 dependencies {
@@ -23,6 +25,7 @@ dependencies {
     // MP3 decoding for cassettes burned from .mp3 files (shipped inside the mod jar)
     implementation "javazoom:jlayer:1.0.1"
     include "javazoom:jlayer:1.0.1"
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:2.6.27"
     // Optional: a local copy of Mobile Networks (git-ignored, never shipped) for testing Momo's phone. Run with -PwithPhone
     if (project.hasProperty('withPhone') && file('libs/local/mobilenetworks-test.jar').exists())
         runtimeOnly files('libs/local/mobilenetworks-test.jar')

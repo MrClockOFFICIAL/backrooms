@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import net.lal.backrooms.fisher_mill.FisherMillGenerator;
 import net.lal.backrooms.fisher_mill.FisherMills;
 import net.lal.backrooms.lattice.Lattice;
 import net.lal.backrooms.lattice.OosnaDen;
@@ -55,7 +54,7 @@ public final class Locator {
             }
             case "momo_den" -> {
                 ServerLevel fm = server.getLevel(BackroomsDims.FISHER_MILL);
-                if (fm != null) for (BlockPos min : FisherMills.get(fm).mins()) out.add(new Place(BackroomsDims.FISHER_MILL, FisherMillGenerator.denDoorFrom(min), "the door of Momo's den, in the basement", true));
+                if (fm != null) for (BlockPos door : FisherMills.get(fm).denDoors()) out.add(new Place(BackroomsDims.FISHER_MILL, door, "the door of Momo's den, in the basement", true));
                 if (out.isEmpty())
                     out.add(new Place(BackroomsDims.FISHER_MILL, new BlockPos(0, 40, 0), "the first Fisher Mill, where Momo's den will be: not built yet (crawl into one)", false));
             }
@@ -82,6 +81,9 @@ public final class Locator {
         for (Landmarks.At a : Landmarks.get(server).all("crawl_hole"))
             if (a.dimension().equals(dim.identifier().toString()))
                 out.add(new Teleporters.Found(a.pos(), BackroomsMod.CRAWL_HOLE, "a crawl hole into the Fisher Mill"));
+        for (Landmarks.At a : Landmarks.get(server).all("torn_wall"))
+            if (a.dimension().equals(dim.identifier().toString()))
+                out.add(new Teleporters.Found(a.pos().offset(1, 0, -2), net.lal.backrooms.fisher_mill.TearBlocks.TORN_WALL, "a wall torn open, into the Fisher Mill"));      // (in front of it)
         return out;
     }
 
@@ -91,6 +93,25 @@ public final class Locator {
     /** A level: the word for it, its dimension, whether it's a secret (typed only), and its word for {@code /backrooms go}. */
     public record Lvl(String word, ResourceKey<Level> dim, boolean secret, String go, int layer) {
         public Lvl(String word, ResourceKey<Level> dim, boolean secret, String go) { this(word, dim, secret, go, -1); }
+
+        /** The word after /backrooms go that lands in the level itself: "poolrooms" is the old pools under Level 0, whose drain is the way in. */
+        public String straight() { return word.equals("poolrooms") ? "deep_pools" : go; }
+
+        /** Its colour on the admin panel's maps; one worked out from its name, for a level nobody has picked one for. */
+        public int colour() {
+            return switch (word) {
+                case "level0" -> 0xD9C35A; case "offices" -> 0x9AA3BD; case "level_fun" -> 0xE8779F; case "liminal_home" -> 0xD9A066; case "level_64bit" -> 0xE8E4DA; case "parking_lot" -> 0xA9A79C;
+                case "pipe_dreams" -> 0xD07B45; case "motion" -> 0x7FC46B; case "fisher_mill" -> 0xC9604A; case "potholes" -> 0xB59A78; case "poolrooms" -> 0x62C7CF; case "dreamworld" -> 0x9DB4F2;
+                case "studio" -> 0xAB82D9; case "basement" -> 0x8C7A5E; case "water_damage" -> 0x5C8FA8; case "collective" -> 0x7E8794; case "clock" -> 0xC9A24A; case "lattice" -> 0xD9DDE2;
+                default -> java.awt.Color.HSBtoRGB((word.hashCode() & 0xFFFF) / 65536f, .45f, .85f) & 0xFFFFFF;
+            };
+        }
+
+        /** What to call it, for people. */
+        public String title() {
+            String n = layer < 0 ? BackroomsDims.name(dim) : Strata.title(layer);
+            return Character.toUpperCase(n.charAt(0)) + n.substring(1);
+        }
     }
 
     public static final List<Lvl> LEVELS = List.of(
@@ -116,7 +137,7 @@ public final class Locator {
     /** Level 0's rooms (every module variant, plus the furnished rooms), as {@code /backrooms locate level0 <room>} words. */
     public static final List<String> L0_ROOMS = List.of("break_room", "chamfered_passages", "colonnade", "dead_lights", "exhibit_corridor", "furniture_pile",
             "garage_street", "laboratory", "leaning_pillars", "living_corner", "lone_chair", "long_hall", "low_rooms", "overhang", "pit_grid", "showroom",
-            "storage", "sunken_holes", "thresholds", "furnished", "deep_frames", "auditorium", "attic", "mannequins", "store", "window_wall", "atrium", "the_photo", "the_end_is_near");
+            "stockroom", "storage", "sunken_holes", "thresholds", "furnished", "deep_frames", "auditorium", "attic", "mannequins", "store", "window_wall", "atrium", "the_photo", "the_end_is_near");
     /** Places whose sections the world's seed alone decides. */
     private static boolean seeded(String kind) { return kind.equals("l0:the_photo") || kind.equals("l0:the_end_is_near"); }
 
@@ -124,7 +145,7 @@ public final class Locator {
         return kind.equals("l0:the_photo") ? net.lal.backrooms.level0.ThePhoto.here(seed, tx, tz) : net.lal.backrooms.shop.EndShop.of(seed, tx, tz) != null;
     }
 
-    public static final List<String> L0_WAYS = List.of("crawl_ladder", "upper_stair", "crawl_hole", "generator");
+    public static final List<String> L0_WAYS = List.of("crawl_ladder", "upper_stair", "crawl_hole", "torn_wall", "generator");
     public static final List<String> L0_SECRET = List.of("studio_stair", "deep_pit", "exit", "fake_exit", "lodger");
     public static final List<String> LAYER_STAIRS = List.of("basement_stair", "water_stair");
 
@@ -134,7 +155,9 @@ public final class Locator {
     }
 
     /** The Parking Lot's sectors, in the order {@link net.lal.backrooms.level1.Level1#sector} numbers them. */
-    public static final List<String> SECTORS = List.of("aquila_sector", "gild_sector", "gothic_sector", "ouroboros_sector", "fabled_sector");
+    public static final List<String> SECTORS = List.of("aquila_sector", "gild_sector", "gothic_sector", "ouroboros_sector", "fabled_sector", "garden_sector");
+    /** Its settlements, in the order of the groups; and the ways into the Corridors. */
+    public static final List<String> SETTLEMENTS = List.of("lantern_hall", "counting_house", "ward_nine");
 
     /**
      * Somewhere to stand at a place, now it is built: the nearest column with a floor and two blocks of air that {@code name} calls the same as the place itself (dry if there is one,
@@ -196,6 +219,7 @@ public final class Locator {
             case "liminal_home" -> { for (String t : net.lal.backrooms.home.Home.THINGS) if (withSecret || !t.equals("front_door")) out.add(t); }
             case "pipe_dreams" -> out.addAll(net.lal.backrooms.pipes.PipeFind.THINGS);
             case "fisher_mill" -> out.add("momo_den");
+            case "potholes" -> { out.addAll(net.lal.backrooms.potholes.Potholes.THINGS); if (withSecret) out.add("stair_shaft"); }
             case "level_64bit" -> out.addAll(List.of("starting_room", "top", "predatory_door"));
             case "poolrooms" -> { out.addAll(net.lal.backrooms.pools.PoolPlaces.suggested()); if (withSecret) out.add("glass_floor"); }
             case "dreamworld" -> { out.addAll(List.of(net.lal.backrooms.dreamworld.DreamLayout.IDS)); out.add("hole"); }
@@ -207,8 +231,10 @@ public final class Locator {
             }
             case "basement" -> out.addAll(net.lal.backrooms.layers.LayerPlaces.BASEMENT);
             case "water_damage" -> out.addAll(net.lal.backrooms.layers.LayerPlaces.WATER);
-            case "parking_lot" -> { out.addAll(SECTORS); out.add("pipe_area"); }
-            case "lattice" -> out.addAll(List.of("den", "entrance"));
+            case "parking_lot" -> { out.addAll(SECTORS); out.addAll(SETTLEMENTS); out.add("corridors"); out.add("lift"); out.add("cloth"); out.add("crate"); out.add("pipe_area"); }
+            case "clock" -> out.addAll(net.lal.backrooms.clock.TownFind.things());
+            case "collective" -> out.addAll(net.lal.backrooms.collective.Collective.things());
+            case "lattice" -> out.addAll(List.of("den", "entrance", "wreck"));
             default -> { }
         }
         return out;
@@ -218,7 +244,7 @@ public final class Locator {
     public static String l0Kind(String thing) {
         if (thing.equals("rooms")) return String.join(",", L0_ROOMS.stream().map(r -> "l0:" + r).toList());
         if (thing.equals("stairs")) return "l0:crawl_ladder,l0:upper_stair";
-        return L0_ROOMS.contains(thing) || thing.equals("crawl_ladder") || thing.equals("upper_stair") || L0_SECRET.contains(thing) && !thing.equals("lodger") ? "l0:" + thing : null;
+        return thing.equals("torn_wall") ? thing : thing.equals("crawl_hole") ? "crawl_hole,torn_wall" : L0_ROOMS.contains(thing) || thing.equals("crawl_ladder") || thing.equals("upper_stair") || L0_SECRET.contains(thing) && !thing.equals("lodger") ? "l0:" + thing : null;
     }
 
     /** Every landmark of these kinds (comma-separated). */
@@ -247,6 +273,9 @@ public final class Locator {
             ServerLevel P = server.getLevel(net.lal.backrooms.pipes.PipeDreams.KEY), G = server.getLevel(net.lal.backrooms.level1.Level1.KEY);
             if (thing.equals("way_in") || thing.equals("pipe_area")) { if (G != null && P != null) for (BlockPos q : net.lal.backrooms.pipes.PipeFind.areas(G, dim == G.dimension() ? from : BlockPos.ZERO)) out.add(new Place(G.dimension(), q, "the Pipe Area, in the Parking Lot", true)); }
             else if (P != null) for (BlockPos q : net.lal.backrooms.pipes.PipeFind.locate(P, thing, dim == P.dimension() ? from : net.lal.backrooms.pipes.PipeDreams.start(P))) out.add(new Place(P.dimension(), q, thing.replace('_', ' '), true));
+        } else if (level.equals("clock")) {
+            ServerLevel T = server.getLevel(lv.dim());
+            if (T != null) for (var e : net.lal.backrooms.clock.TownFind.find(T, thing.equals("way_in") ? "crack" : thing, from).entrySet()) out.add(new Place(lv.dim(), e.getKey(), e.getValue(), true, null));
         } else if (level.equals("offices")) {
             ServerLevel L0 = server.getLevel(BackroomsDims.LEVEL0);
             if (L0 != null) for (BlockPos q : net.lal.backrooms.offices.Offices.locate(L0, thing, dim == lv.dim() ? from : from.atY(Strata.OFFICE_FLOOR))) out.add(new Place(lv.dim(), q, thing.equals("way_in") ? "a way up to the Office Floors" : thing.replace('_', ' '), true));
@@ -267,7 +296,7 @@ public final class Locator {
             if (L0 != null)
                 for (var e : L0.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.lal.backrooms.lodger.LodgerEntity.class), x -> true))
                     out.add(new Place(BackroomsDims.LEVEL0, e.blockPosition(), "the Lodger (somewhere in the ceilings)", true));
-        } else if (thing.equals("way_in") || thing.equals("crawl_hole") || thing.equals("generator")) {
+        } else if (thing.equals("way_in") || thing.equals("crawl_hole") || thing.equals("torn_wall") || thing.equals("generator")) {
             if (level.equals("basement") || level.equals("water_damage")) {
                 for (Landmarks.At a : Landmarks.get(server).all(level.equals("basement") ? "l0:basement_stair" : "l0:water_stair"))
                     out.add(new Place(BackroomsDims.LEVEL0, a.pos(), level.equals("basement") ? "a staircase down to the Basement" : "a staircase down to Water Damage", true));
@@ -275,10 +304,10 @@ public final class Locator {
             } else if (level.equals("studio")) {
                 for (Landmarks.At a : Landmarks.get(server).all("l0:studio_stair")) out.add(new Place(BackroomsDims.LEVEL0, a.pos(), "a staircase down to the Studio", true));
                 for (Landmarks.At a : Landmarks.get(server).all("l0:deep_pit")) out.add(new Place(BackroomsDims.LEVEL0, a.pos(), "a bottomless pit into the Studio", true));
-            } else if (level.equals("level0") && thing.equals("crawl_hole")) {
+            } else if (level.equals("level0") && (thing.equals("crawl_hole") || thing.equals("torn_wall"))) {
                 ServerLevel L0 = server.getLevel(BackroomsDims.LEVEL0);
-                if (L0 != null) for (Teleporters.Found f : Teleporters.find(L0, from, Teleporters.KINDS.get("crawl_hole"))) out.add(new Place(BackroomsDims.LEVEL0, f.pos(), f.what(), true));
-                if (L0 != null) for (Teleporters.Found f : recordedCrawlHoles(server, BackroomsDims.LEVEL0)) out.add(new Place(BackroomsDims.LEVEL0, f.pos(), f.what(), true));
+                if (L0 != null) for (Teleporters.Found f : Teleporters.find(L0, from, Teleporters.KINDS.get(thing))) out.add(new Place(BackroomsDims.LEVEL0, f.pos(), f.what(), true));
+                if (L0 != null) for (Teleporters.Found f : recordedCrawlHoles(server, BackroomsDims.LEVEL0)) if (thing.equals("crawl_hole") || f.block() != BackroomsMod.CRAWL_HOLE) out.add(new Place(BackroomsDims.LEVEL0, f.pos(), f.what(), true));
             } else if (isPlace(level)) out.addAll(find(server, level, dim, from));
             else {
                 ServerLevel there = server.getLevel(lv.dim());                      // collective, clock, dreamworld, lattice: the level itself
@@ -295,7 +324,19 @@ public final class Locator {
                 out.add(new Place(lv.dim(), q, thing.replace('_', ' '), true));
         } else if (level.equals("parking_lot")) {
             ServerLevel P = server.getLevel(lv.dim());
-            if (P != null) for (BlockPos q : net.lal.backrooms.level1.Level1.findSector(P, SECTORS.indexOf(thing), dim == lv.dim() ? from : BlockPos.ZERO)) out.add(new Place(lv.dim(), q, "the " + thing.replace('_', ' '), true));
+            BlockPos at = dim == lv.dim() ? from : BlockPos.ZERO;
+            if (P != null && SETTLEMENTS.contains(thing)) {
+                var a = net.lal.backrooms.level1.halls.Bases.of(P).nearest(SETTLEMENTS.indexOf(thing), at.getX(), at.getZ());
+                if (a != null) out.add(new Place(lv.dim(), a.gate(), net.lal.backrooms.level1.halls.Bases.NAMES[a.group()], true));
+            } else if (P != null && thing.equals("cloth")) {
+                for (BlockPos q : net.lal.backrooms.level1.Level1.builder(P).halls.cloths(at)) out.add(new Place(lv.dim(), q, "a settlement's cloth", true));
+            } else if (P != null && thing.equals("crate")) {
+                for (BlockPos q : net.lal.backrooms.level1.halls.Crates.all(P)) out.add(new Place(lv.dim(), q, "a crate", true));
+            } else if (P != null && thing.equals("lift")) {
+                for (BlockPos q : net.lal.backrooms.level1.Level1.builder(P).halls.lifts(at)) out.add(new Place(lv.dim(), q, "a lift", true));
+            } else if (P != null && thing.equals("corridors")) {
+                for (BlockPos q : net.lal.backrooms.level1.Level1.builder(P).halls.doors(at)) out.add(new Place(lv.dim(), q, "a door into the Corridors", true));
+            } else if (P != null) for (BlockPos q : net.lal.backrooms.level1.Level1.findSector(P, SECTORS.indexOf(thing), dim == lv.dim() ? from : BlockPos.ZERO)) out.add(new Place(lv.dim(), q, "the " + thing.replace('_', ' '), true));
         } else if (level.equals("fisher_mill") && thing.equals("momo_den")) out.addAll(find(server, "momo_den", dim, from));
         else if (level.equals("studio") && (thing.equals("hollow_suburb") || thing.equals("red_street")))
             out.add(new Place(lv.dim(), new BlockPos(thing.equals("red_street") ? net.lal.backrooms.studio.Studio.STREET_X : net.lal.backrooms.studio.Studio.SUBURB_X, Strata.STUDIO_FLOOR + 1, 0),
@@ -304,9 +345,20 @@ public final class Locator {
             for (BlockPos q : net.lal.backrooms.studio.StudioRegions.find(server.getLevel(lv.dim()), thing, from)) out.add(new Place(lv.dim(), q, thing.replace('_', ' '), true));
         else if (level.equals("dreamworld") && thing.equals("hole")) {
             var dc = net.lal.backrooms.dreamworld.DreamConfig.get();
-            out.add(new Place(lv.dim(), new BlockPos(dc.pitX, net.lal.backrooms.dreamworld.DreamLayout.natural(dc.pitX, dc.pitZ), dc.pitZ), "the hole back to Motion", true, "dream_hole"));
-        } else if (level.equals("dreamworld")) out.add(new Place(lv.dim(), BlockPos.ZERO.atY(64), "the dream area " + thing.replace('_', ' '), true, "dream_" + thing));
-        else if (level.equals("lattice")) out.addAll(find(server, thing.equals("den") ? "oosna" : "oosna_entrance", dim, from));
+            out.add(new Place(lv.dim(), new BlockPos(dc.craterX, net.lal.backrooms.dreamworld.DreamLayout.natural(dc.craterX, dc.craterZ), dc.craterZ), "the hole back to Motion", true, "dream_hole"));
+        } else if (level.equals("dreamworld")) out.add(new Place(lv.dim(), dreamAt(thing), "the dream area " + thing.replace('_', ' '), true, "dream_" + thing));
+        else if (level.equals("collective")) {
+            ServerLevel C = server.getLevel(lv.dim());
+            BlockPos q = C == null ? null : net.lal.backrooms.collective.Collective.nearest(C, thing, dim == lv.dim() ? from : new BlockPos(0, 61, 0));
+            if (q != null) out.add(new Place(lv.dim(), q, thing.replace('_', ' '), true));
+        } else if (level.equals("potholes")) {
+            ServerLevel H = server.getLevel(lv.dim());
+            BlockPos q = H == null ? null : net.lal.backrooms.potholes.Potholes.nearest(H, thing, dim == lv.dim() ? from : new BlockPos(0, 137, 0));
+            if (q != null) out.add(new Place(lv.dim(), q, thing.replace('_', ' '), true));
+        } else if (level.equals("lattice") && thing.equals("wreck")) {
+            var w = net.lal.backrooms.lattice.Wreck.nearest(Lattice.level(server).getSeed(), from.getX(), from.getZ());
+            out.add(new Place(Lattice.KEY, new BlockPos(w.x(), w.y(), w.z()), "a piece of " + net.lal.backrooms.lattice.Wreck.FROM[w.kind()], true));
+        } else if (level.equals("lattice")) out.addAll(find(server, thing.equals("den") ? "oosna" : "oosna_entrance", dim, from));
         out.sort(java.util.Comparator.comparingDouble(p -> p.dim() == dim ? p.pos().distSqr(from) : Double.MAX_VALUE));
         return out;
     }
@@ -320,7 +372,7 @@ public final class Locator {
     private static final class Seek {
         final int tx0, tz0, f, k;
         final int before;
-        String kind = "crawl_hole";
+        String kind = "crawl_hole,torn_wall";
         boolean go;
         int n;
         int[] cur;
@@ -329,7 +381,7 @@ public final class Locator {
     }
 
     /** Start (or restart) a seek for this player in Level 0. False if it can't (not in Level 0 on a built section). */
-    public static boolean startSeek(ServerPlayer p) { return startSeek(p, "crawl_hole", false); }
+    public static boolean startSeek(ServerPlayer p) { return startSeek(p, "crawl_hole,torn_wall", false); }
 
     /** The same, for any landmark kind Level 0 writes down; with {@code go}, the player is taken there when one turns up. */
     public static boolean startSeek(ServerPlayer p, String kind, boolean go) {
@@ -378,8 +430,9 @@ public final class Locator {
                 for (Landmarks.At a : now.subList(s.before, now.size()))
                     if (best == null || a.pos().distSqr(p.blockPosition()) < best.distSqr(p.blockPosition())) best = a.pos();
                 String at = best.getX() + " " + best.getY() + " " + best.getZ();
-                String name = s.kind.equals("crawl_hole") ? "a crawl hole into the Fisher Mill" : s.kind.contains(",") ? "one" : s.kind.equals("l0:the_photo") ? "The Photo" : s.kind.equals("l0:the_end_is_near") ? "The End Is Near" : s.kind.replace("l0:", "").replace('_', ' ');
+                String name = s.kind.contains("torn_wall") ? "a way into the Fisher Mill" : s.kind.contains(",") ? "one" : s.kind.equals("l0:the_photo") ? "The Photo" : s.kind.equals("l0:the_end_is_near") ? "The End Is Near" : s.kind.replace("l0:", "").replace('_', ' ');
                 if (s.go) {
+                    LevelLinks.by(p, LevelLinks.COMMAND);
                     BackroomsDims.noteEntry(p);
                     BackroomsDims.send(p, L0, best.getX() + 0.5, best.getY(), best.getZ() + 0.5, p.getYRot());
                     p.sendSystemMessage(Component.literal("Found one, built ahead for you: " + name + ". Taking you there.").withStyle(ChatFormatting.GOLD));
@@ -420,5 +473,13 @@ public final class Locator {
 
     public static void clear() {
         SEEKS.clear();
+    }
+
+    /** Where you'd arrive in one of the Dreamworld's places. */
+    private static BlockPos dreamAt(String id) {
+        int area = net.lal.backrooms.dreamworld.DreamLayout.byName(id);
+        if (area < 0) return new BlockPos(0, net.lal.backrooms.dreamworld.DreamLayout.GROUND, 0);
+        var a = net.lal.backrooms.dreamworld.DreamLayout.arrival(area);
+        return BlockPos.containing(a.x(), a.y(), a.z());
     }
 }

@@ -41,6 +41,11 @@ public class FlickeringLightBlock extends Block {
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(LightPanelBlock.SWITCHED_OFF)) return;    // switched off: no flicker until switched on
         int next;
+        if (net.lal.backrooms.panel.PanelConfig.steady()) {
+            if (!state.getValue(LIT)) level.setBlock(pos, state.setValue(LIT, true), Block.UPDATE_ALL);
+            level.scheduleTick(pos, this, 100);
+            return;
+        }
         if (state.getValue(LIT)) {
             if (random.nextInt(3) == 0) {
                 level.setBlock(pos, state.setValue(LIT, false), Block.UPDATE_ALL);
@@ -50,6 +55,7 @@ public class FlickeringLightBlock extends Block {
             }
         } else {
             level.setBlock(pos, state.setValue(LIT, true), Block.UPDATE_ALL);
+            if (random.nextInt(3) == 0) level.playSound(null, pos, LevelSounds.LIGHT_STUTTER, net.minecraft.sounds.SoundSource.BLOCKS, 0.35f + random.nextFloat() * 0.25f, 0.9f + random.nextFloat() * 0.2f);   // now and then you hear it catch
             // 60%: stutter again almost immediately, otherwise stay on
             next = random.nextInt(100) < 60 ? 2 + random.nextInt(5) : 20 + random.nextInt(80);
         }

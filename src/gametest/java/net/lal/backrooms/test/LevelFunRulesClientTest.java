@@ -52,16 +52,35 @@ public class LevelFunRulesClientTest implements FabricClientGameTest {
             // out of its sight for ten seconds and more, and it gives up
             server.runOnServer(s -> FunDirector.spawn(Fun.level(s), 2, b, 5).alert(me(s)));
             ctx.waitTicks(10);
-            BlockPos off = server.computeOnServer(s -> {
-                ServerLevel L = Fun.level(s);
-                check(FunDirector.all(L).get(0).mood == PartygoerEntity.Mood.HUNT, "it isn't after me");
-                for (int t = 0; t < 200; t++) { BlockPos q = FunDirector.spot(L, a, 44, 58, L.getRandom()); if (q != null && !FunDirector.visible(L, me(s), q)) { go(s, q); return q; } }
-                return null;
-            });
-            check(off != null, "nowhere to get away to");
-            ctx.waitTicks(320);
-            String mood = server.computeOnServer(s -> { var l = FunDirector.all(Fun.level(s)); String m = l.isEmpty() ? "gone" : l.get(0).mood.name(); clear(Fun.level(s)); return m; });
-            check(!mood.equals("HUNT"), "it can't be lost");
+            // it guesses where you went for two seconds, so it can run after you and see you again: every time it does, the ten seconds start over
+            server.runOnServer(s -> check(FunDirector.all(Fun.level(s)).get(0).mood == PartygoerEntity.Mood.HUNT, "it isn't after me"));
+            String mood = null;
+            int unseen = 0, again = 0;
+            boolean away = false;
+            for (int t = 0; t < 400 && mood == null; t++) {
+                if (!away) {
+                    check(server.computeOnServer(s -> {
+                        ServerLevel L = Fun.level(s);
+                        for (int n = 0; n < 200; n++) { BlockPos q = FunDirector.spot(L, a, 44, 58, L.getRandom()); if (q != null && !FunDirector.visible(L, me(s), q)) { go(s, q); return true; } }
+                        return false;
+                    }), "nowhere to get away to");
+                    away = true;
+                    unseen = 0;
+                }
+                ctx.waitTicks(5);
+                int now = server.computeOnServer(s -> {
+                    var l = FunDirector.all(Fun.level(s));
+                    if (l.isEmpty()) return 2;
+                    return l.get(0).mood != PartygoerEntity.Mood.HUNT ? 3 : l.get(0).sees(me(s)) ? 1 : 0;
+                });
+                if (now >= 2) mood = now == 2 ? "gone" : "gave up";
+                else if (now == 1) { away = false; again++; }
+                else unseen += 5;
+                check(unseen <= 300, "it can't be lost: " + unseen + " ticks out of its sight and still after me");
+            }
+            check(mood != null, "it can't be lost: it found me " + again + " times");
+            server.runOnServer(s -> clear(Fun.level(s)));
+            mood += " after " + unseen + " ticks out of sight, found me again " + again + " times";
             said.append("lost it (").append(mood).append("); ");
 
             // the Baker

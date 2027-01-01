@@ -631,22 +631,22 @@ def drop_table(name, entries, extra=None):
 
 
 def simple_drop(name, item_id=None):
-    drop_table(name, [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": item_id or f"backrooms:{name}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}])
+    drop_table(name, [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": item_id or f"backrooms:{name}"}], "condition": {"type": "minecraft:survives_explosion"}}])
 
 
 def write_loot():
     for b in burlap_ids() + ["hemp_crate", "weed_crate", "thc"]:
         simple_drop(b)
-    seeds = lambda lo, hi: {"type": "minecraft:item", "name": "backrooms:hemp_seeds", "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}
-    mature = {"condition": "minecraft:block_state_property", "block": "backrooms:hemp", "properties": {"age": "7"}}
+    seeds = lambda lo, hi: {"type": "minecraft:item", "name": "backrooms:hemp_seeds", "modifier": {"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}}
+    mature = {"type": "minecraft:match_block", "blocks": "backrooms:hemp", "state": {"age": "7"}}
     drop_table("hemp", [
         {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "backrooms:hemp_seeds"}]},
-        {"rolls": 1, "conditions": [mature], "entries": [seeds(1, 3)]},
-        {"rolls": 1, "conditions": [mature], "entries": [{"type": "minecraft:item", "name": "backrooms:hemp", "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]}]},
-        {"rolls": 1, "conditions": [mature, {"condition": "minecraft:random_chance", "chance": 0.5}], "entries": [{"type": "minecraft:item", "name": "backrooms:weed"}]}])
-    drop_table("wild_hemp", [{"rolls": 1, "entries": [seeds(1, 2)]}, {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.35}], "entries": [{"type": "minecraft:item", "name": "backrooms:hemp"}]}])
+        {"rolls": 1, "condition": mature, "entries": [seeds(1, 3)]},
+        {"rolls": 1, "condition": mature, "entries": [{"type": "minecraft:item", "name": "backrooms:hemp", "modifier": {"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}}]},
+        {"rolls": 1, "condition": {"type": "minecraft:all_of", "terms": [mature, {"type": "minecraft:random_chance", "chance": 0.5}]}, "entries": [{"type": "minecraft:item", "name": "backrooms:weed"}]}])
+    drop_table("wild_hemp", [{"rolls": 1, "entries": [seeds(1, 2)]}, {"rolls": 1, "condition": {"type": "minecraft:random_chance", "chance": 0.35}, "entries": [{"type": "minecraft:item", "name": "backrooms:hemp"}]}])
     drop_table("potted_wild_hemp", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:flower_pot"}]}, {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "backrooms:wild_hemp"}]}])
-    drop_table("bliss_bloom", [{"rolls": 1, "conditions": [{"condition": "minecraft:block_state_property", "block": "backrooms:bliss_bloom", "properties": {"half": "lower"}}, {"condition": "minecraft:survives_explosion"}],
+    drop_table("bliss_bloom", [{"rolls": 1, "condition": {"type": "minecraft:all_of", "terms": [{"type": "minecraft:match_block", "blocks": "backrooms:bliss_bloom", "state": {"half": "lower"}}, {"type": "minecraft:survives_explosion"}]},
                                 "entries": [{"type": "minecraft:item", "name": "backrooms:bliss_bloom"}]}])
 
 

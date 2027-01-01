@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "dark=false,foot=false": {
+   "model": "backrooms:block/halls/round_0_0"
+  },
+  "dark=false,foot=true": {
+   "model": "backrooms:block/halls/round_0_1"
+  },
+  "dark=true,foot=false": {
+   "model": "backrooms:block/halls/round_1_0"
+  },
+  "dark=true,foot=true": {
+   "model": "backrooms:block/halls/round_1_1"
+  }
+ }
+}

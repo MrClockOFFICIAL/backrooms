@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=true": {
+   "model": "backrooms:block/mill/sewing_on"
+  },
+  "facing=north,on=false": {
+   "model": "backrooms:block/mill/sewing"
+  },
+  "facing=east,on=true": {
+   "model": "backrooms:block/mill/sewing_on",
+   "y": 90
+  },
+  "facing=east,on=false": {
+   "model": "backrooms:block/mill/sewing",
+   "y": 90
+  },
+  "facing=south,on=true": {
+   "model": "backrooms:block/mill/sewing_on",
+   "y": 180
+  },
+  "facing=south,on=false": {
+   "model": "backrooms:block/mill/sewing",
+   "y": 180
+  },
+  "facing=west,on=true": {
+   "model": "backrooms:block/mill/sewing_on",
+   "y": 270
+  },
+  "facing=west,on=false": {
+   "model": "backrooms:block/mill/sewing",
+   "y": 270
+  }
+ }
+}

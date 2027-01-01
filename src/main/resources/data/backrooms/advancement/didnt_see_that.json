@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:behind_you",
+ "display": {
+  "icon": {
+   "id": "backrooms:l1_crate"
+  },
+  "title": {
+   "translate": "advancements.backrooms.didnt_see_that.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.didnt_see_that.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "crate_gone"
+   }
+  }
+ }
+}

@@ -1,7 +1,15 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/potholes_subbase"
-  }
+  "": [
+   {
+    "model": "backrooms:block/potholes_subbase"
+   },
+   {
+    "model": "backrooms:block/potholes_subbase_1"
+   },
+   {
+    "model": "backrooms:block/potholes_subbase_2"
+   }
+  ]
  }
 }

@@ -131,7 +131,7 @@ public final class TapeNet {
         ServerPlayNetworking.registerGlobalReceiver(Command.TYPE, (c, ctx) -> {
             ServerPlayer p = ctx.player();
             if (!(p.level() instanceof ServerLevel s) || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(c.pos())) > 144) return;
-            if (s.getBlockEntity(c.pos()) instanceof RddController rc) rc.command(p, c.cmd(), c.arg(), c.value());
+            RddController.Desk.command(p, c.pos(), c.cmd(), c.arg(), c.value());
         });
         ServerPlayNetworking.registerGlobalReceiver(Request.TYPE, (r, ctx) -> queue(ctx.player(), r.hash()));
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(TapeNet::tick);

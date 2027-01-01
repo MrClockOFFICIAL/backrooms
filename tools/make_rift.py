@@ -79,7 +79,7 @@ w(R + "blockstates/electromagnetic_sensitive_block.json", {"variants": {"axis=x"
 w(R + "items/electromagnetic_sensitive_block.json", {"model": {"type": "minecraft:model", "model": m}})
 lang["block.backrooms.electromagnetic_sensitive_block"] = "Electromagnetic Sensitive Block"
 w(D + "backrooms/loot_table/blocks/electromagnetic_sensitive_block.json", {"type": "minecraft:block", "pools": [
-    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "backrooms:electromagnetic_sensitive_block"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "backrooms:electromagnetic_sensitive_block"}], "condition": {"type": "minecraft:survives_explosion"}}]})
 w(D + "backrooms/recipe/electromagnetic_sensitive_block.json", {"type": "minecraft:crafting_shaped", "category": "redstone",
                                                                "pattern": ["ICI", "ARA", "ICI"],
                                                                "key": {"I": "minecraft:iron_ingot", "C": "minecraft:copper_ingot", "A": "minecraft:amethyst_shard", "R": "minecraft:redstone_block"},
@@ -116,7 +116,7 @@ for part, (y0, name) in enumerate(((2 * RP, "rift_bottom"), (RP, "rift_middle"),
     sheet = np.concatenate([fr[y0:y0 + RP] for fr in frames], 0)
     save_png(name, sheet, F, 2, True)
     mdl = {"textures": {"t": f"backrooms:block/{name}", "particle": f"backrooms:block/{name}"}, "ambientocclusion": False,
-           "elements": [{"from": [0, 0, 8], "to": [16, 16, 8], "shade": False, "light_emission": 15,
+           "elements": [{"from": [0, 0, 8], "to": [16, 16, 8], "shade_direction_override": "up", "light_emission": 15,
                          "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#t"}, "south": {"uv": [0, 0, 16, 16], "texture": "#t"}}}]}
     w(R + f"models/block/{name}.json", mdl)
 w(R + "blockstates/rift.json", {"variants": {f"axis={a},part={p}": {"model": f"backrooms:block/{n}"} | ({"y": 90} if a == "z" else {})
@@ -149,7 +149,7 @@ for i, suf in enumerate(PAPERS):
         ofaces = {d: {"uv": [0, 0, 16, 16], "texture": "#over"} for d in ("north", "south", "east", "west")}
         w(R + f"models/block/{name}.json", {"textures": {"side": tex, "top": paper, "over": "backrooms:block/flicker_overlay", "particle": paper},
                                            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces},
-                                                        {"from": [-0.02, -0.0, -0.02], "to": [16.02, 16, 16.02], "faces": ofaces, "shade": False, "light_emission": 6}]})
+                                                        {"from": [-0.02, -0.0, -0.02], "to": [16.02, 16, 16.02], "faces": ofaces, "shade_direction_override": "up", "light_emission": 6}]})
         variants[f"lower={'true' if lower else 'false'},theme={i}"] = {"model": f"backrooms:block/{name}"}
 w(R + "blockstates/flickering_wallpaper.json", {"variants": variants})
 w(R + "items/flickering_wallpaper.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/flickering_wallpaper_0"}})

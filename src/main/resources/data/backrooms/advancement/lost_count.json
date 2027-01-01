@@ -1,0 +1,27 @@
+{
+ "parent": "backrooms:mono_yellow",
+ "display": {
+  "icon": {
+   "id": "minecraft:compass"
+  },
+  "title": {
+   "translate": "advancements.backrooms.lost_count.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.lost_count.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:counted",
+   "conditions": {
+    "what": "level0_walked_visit",
+    "at_least": 10000
+   }
+  }
+ }
+}

@@ -1,7 +1,82 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/col_floor"
-  }
+  "": [
+   {
+    "model": "backrooms:block/col_floor",
+    "weight": 6
+   },
+   {
+    "model": "backrooms:block/col_floor",
+    "weight": 6,
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/col_floor",
+    "weight": 6,
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/col_floor",
+    "weight": 6,
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/col_floor_1",
+    "weight": 3
+   },
+   {
+    "model": "backrooms:block/col_floor_1",
+    "weight": 3,
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/col_floor_1",
+    "weight": 3,
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/col_floor_1",
+    "weight": 3,
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/col_floor_2",
+    "weight": 1
+   },
+   {
+    "model": "backrooms:block/col_floor_2",
+    "weight": 1,
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/col_floor_2",
+    "weight": 1,
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/col_floor_2",
+    "weight": 1,
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/col_floor_3",
+    "weight": 2
+   },
+   {
+    "model": "backrooms:block/col_floor_3",
+    "weight": 2,
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/col_floor_3",
+    "weight": 2,
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/col_floor_3",
+    "weight": 2,
+    "y": 270
+   }
+  ]
  }
 }

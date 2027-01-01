@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "type=bottom,waterlogged=false": {
+   "model": "backrooms:block/dream_roof_slab_white"
+  },
+  "type=top,waterlogged=false": {
+   "model": "backrooms:block/dream_roof_slab_white_top"
+  },
+  "type=double,waterlogged=false": {
+   "model": "backrooms:block/dream_roof_white"
+  },
+  "type=bottom,waterlogged=true": {
+   "model": "backrooms:block/dream_roof_slab_white"
+  },
+  "type=top,waterlogged=true": {
+   "model": "backrooms:block/dream_roof_slab_white_top"
+  },
+  "type=double,waterlogged=true": {
+   "model": "backrooms:block/dream_roof_white"
+  }
+ }
+}

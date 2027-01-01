@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=true": {
+   "model": "backrooms:block/mill/oven_on"
+  },
+  "facing=north,on=false": {
+   "model": "backrooms:block/mill/oven"
+  },
+  "facing=east,on=true": {
+   "model": "backrooms:block/mill/oven_on",
+   "y": 90
+  },
+  "facing=east,on=false": {
+   "model": "backrooms:block/mill/oven",
+   "y": 90
+  },
+  "facing=south,on=true": {
+   "model": "backrooms:block/mill/oven_on",
+   "y": 180
+  },
+  "facing=south,on=false": {
+   "model": "backrooms:block/mill/oven",
+   "y": 180
+  },
+  "facing=west,on=true": {
+   "model": "backrooms:block/mill/oven_on",
+   "y": 270
+  },
+  "facing=west,on=false": {
+   "model": "backrooms:block/mill/oven",
+   "y": 270
+  }
+ }
+}

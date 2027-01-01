@@ -16,36 +16,31 @@
     16,
     16
    ],
-   "shade": false,
+   "shade_direction_override": "up",
+   "light_emission": 15,
    "faces": {
     "north": {
      "texture": "#all",
-     "light_emission": 15,
      "cullface": "north"
     },
     "south": {
      "texture": "#all",
-     "light_emission": 15,
      "cullface": "south"
     },
     "east": {
      "texture": "#all",
-     "light_emission": 15,
      "cullface": "east"
     },
     "west": {
      "texture": "#all",
-     "light_emission": 15,
      "cullface": "west"
     },
     "up": {
      "texture": "#all",
-     "light_emission": 15,
      "cullface": "up"
     },
     "down": {
      "texture": "#all",
-     "light_emission": 15,
      "cullface": "down"
     }
    }

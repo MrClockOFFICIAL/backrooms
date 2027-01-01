@@ -20,7 +20,8 @@
       "can_sleep": "never",
       "destroy_on_use": false
     },
-    "minecraft:visual/ambient_light_color": "#161818",
+    "minecraft:visual/ambient_light_color": "#1c1c1b",
+    "minecraft:visual/block_light_tint": "#f8f9fb",
     "minecraft:visual/fog_color": "#3a3d40",
     "minecraft:visual/fog_end_distance": 170.0,
     "minecraft:visual/fog_start_distance": 24.0,

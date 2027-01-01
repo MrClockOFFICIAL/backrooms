@@ -37,6 +37,9 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * waterfalls, slides and deep basins. Ground built before the redesign keeps its old five levels.
  */
 public final class Poolrooms {
+    public static final net.lal.backrooms.LevelLinks.Link DRAIN = net.lal.backrooms.LevelLinks.way("pool_drain", "level0", "poolrooms", "The glowing doorway at the bottom of the old pools; back up by a manhole", "rare", true);
+    public static final net.lal.backrooms.LevelLinks.Link LADDER = net.lal.backrooms.LevelLinks.way("collective_ladder", "collective", "poolrooms", "A long ladder up from a flooded place", "rare", false).hidden();
+
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "poolrooms"));
     public static final AttachmentType<String> CAME_FROM = AttachmentRegistry.create(
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "poolrooms_came_from"), b -> b.persistent(Codec.STRING));
@@ -97,13 +100,20 @@ public final class Poolrooms {
         return server.getLevel(KEY);
     }
 
+    /** Set while something on this thread only wants to look at the plans ({@link PoolLook}): it has notes and plans of its own, and the real ones are left alone. */
+    static final ThreadLocal<PoolLook> LOOKING = new ThreadLocal<>();
+
     public static PoolBuilder builder(ServerLevel L) {
+        PoolLook look = LOOKING.get();
+        if (look != null) return look.builder;
         if (building == null || building.level() != L) building = new PoolBuilder(L, L.getSeed() ^ 0x37L);
         return building;
     }
 
     /** The stack of floors [23 Dec]. Its number of floors is written down with the first of it that is built. */
     public static Stack stack(ServerLevel L) {
+        PoolLook look = LOOKING.get();
+        if (look != null) return look.stack;
         if (stack == null || stack.level != L) {
             String n = Data.get(L).find("n|");
             stack = new Stack(L, L.getSeed() ^ 0x37L, n == null ? PoolConfig.get().floors.count : Integer.parseInt(n));
@@ -159,6 +169,15 @@ public final class Poolrooms {
         if (lv >= FLOOR) stack(L).floor(lv - FLOOR).build(i, j, PoolBuilder.MAIN);
         else builder(L).build(i, j, lv);
         d.add(i, j, lv);
+    }
+
+    /** Builds a piece that's there already over again, as it was planned; false if it isn't there. */
+    public static boolean again(ServerLevel L, BlockPos p) {
+        int i = PoolBuilder.cellOf(p.getX()), j = PoolBuilder.cellOf(p.getZ());
+        int lv = isStack(L, i, j) ? FLOOR + Floors.at(stack(L).count, p.getY()) : isDeck(L, i, j) ? PoolBuilder.MAIN : PoolBuilder.levelOf(p.getY());
+        if (!Data.get(L).has(i, j, lv)) return false;
+        if (lv >= FLOOR) stack(L).floor(lv - FLOOR).build(i, j, PoolBuilder.MAIN); else builder(L).build(i, j, lv);
+        return true;
     }
 
     /** Builds what is at a place, and the floors a way through it leads to, if it is not built. */
@@ -265,6 +284,7 @@ public final class Poolrooms {
     /** From the deep drain at the bottom of the old pools under Level 0. */
     public static void enterFromDrain(ServerLevel from, ServerPlayer p, BlockPos drain) {
         if (!cooled(p)) return;
+        net.lal.backrooms.LevelLinks.by(p, DRAIN);
         p.setAttached(CAME_FROM, from.dimension().identifier() + "|" + drain.getX() + "|" + (drain.getY() + 3) + "|" + drain.getZ());
         enter(p);
     }
@@ -284,9 +304,44 @@ public final class Poolrooms {
         return true;
     }
 
+    /** Up the long ladder from the flooded place under The Collective: out of a drain at the edge of a pool. */
+    public static boolean enterFromBelow(ServerPlayer p) {
+        ServerLevel L = level(p.level().getServer());
+        if (L == null || !cooled(p)) return false;
+        net.lal.backrooms.LevelLinks.by(p, LADDER);
+        for (int t = 0; t < 6; t++) {
+            int x = 20 + (p.getRandom().nextInt(1600) - 800), z = 20 + (p.getRandom().nextInt(1600) - 800), i = PoolBuilder.cellOf(x), j = PoolBuilder.cellOf(z);
+            int lv = isDeck(L, i, j) ? PoolBuilder.MAIN : 0;
+            for (int di = -1; di <= 1; di++) for (int dj = -1; dj <= 1; dj++) ensure(L, i + di, j + dj, lv);
+            BlockPos wet = spot(L, lv, x, z, true), at = edge(L, wet);
+            if (at == null) continue;
+            var floor = PoolBlocks.DRAIN.defaultBlockState();
+            L.setBlock(at.below(), floor, net.minecraft.world.level.block.Block.UPDATE_ALL);
+            L.playSound(null, at, PoolSounds.DRAIN, SoundSource.BLOCKS, 0.9f, 1.2f);
+            BackroomsDims.send(p, L, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot());
+            p.sendOverlayMessage(Component.literal("You put your shoulder to the cover and it lifts. Light. Wet tile. You climb out beside a pool."));
+            return true;
+        }
+        return enter(p);
+    }
+
+    /** The nearest whole tile floor beside a pool to a place in its water, or null. */
+    private static BlockPos edge(ServerLevel L, BlockPos wet) {
+        for (int r = 1; r <= 14; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+            if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+            for (int dy = 2; dy >= -1; dy--) {
+                BlockPos q = wet.offset(dx, dy, dz);
+                if (!L.getBlockState(q).isAir() || !L.getBlockState(q.above()).isAir() || !L.getFluidState(q.below()).isEmpty() || !L.getBlockState(q.below()).isCollisionShapeFullBlock(L, q.below())) continue;
+                for (var d : net.minecraft.core.Direction.Plane.HORIZONTAL) if (!L.getFluidState(q.below().relative(d)).isEmpty() || !L.getFluidState(q.below(2).relative(d)).isEmpty()) return q;
+            }
+        }
+        return null;
+    }
+
     /** A drain or a slide: down to the level below, into its water if it has any near. */
     public static void down(ServerLevel L, ServerPlayer p, BlockPos from, String how) {
         if (L.dimension() != KEY || !cooled(p)) return;
+        if (how.equals("slide")) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.INTERACTED, p, "slide");
         if (how.equals("slide") && net.lal.backrooms.fun.FunWays.slid(L, p, from)) return;
         if (isDeck(L, PoolBuilder.cellOf(from.getX()), PoolBuilder.cellOf(from.getZ()))) {      // (the new main floor has no levels under it, and its own ways down)
             p.sendOverlayMessage(Component.literal("It doesn't go any further down."));
@@ -353,6 +408,7 @@ public final class Poolrooms {
             if (to == null) to = server.overworld();
             at = to.dimension() == BackroomsDims.LEVEL0 ? Level0Dimension.randomSpot(to, p.getRandom(), 25) : to.getRespawnData().pos();
         }
+        net.lal.backrooms.LevelLinks.by(p, DRAIN);
         p.removeAttached(CAME_FROM);
         BackroomsDims.send(p, to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot());
         p.sendOverlayMessage(Component.literal("You shove the manhole cover aside and climb out, dripping."));
@@ -453,7 +509,12 @@ public final class Poolrooms {
             entries = new ArrayList<>(e);
         }
 
+        /** The same notes, to be looked at (and scribbled on) somewhere else: never saved. */
+        Data copy() { return new Data(entries); }
+
         public static Data get(ServerLevel L) {
+            PoolLook look = LOOKING.get();
+            if (look != null) return look.notes;
             return L.getDataStorage().computeIfAbsent(TYPE);
         }
 

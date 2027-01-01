@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GGG",
+  "GGG"
+ ],
+ "key": {
+  "G": "backrooms:wired_glass"
+ },
+ "result": {
+  "id": "backrooms:wired_glass_pane",
+  "count": 16
+ }
+}

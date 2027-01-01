@@ -1,0 +1,364 @@
+{
+ "variants": {
+  "part=0": {
+   "model": "backrooms:block/mill/giant/grain_car_0"
+  },
+  "part=1": {
+   "model": "backrooms:block/mill/giant/grain_car_1"
+  },
+  "part=2": {
+   "model": "backrooms:block/mill/giant/grain_car_2"
+  },
+  "part=3": {
+   "model": "backrooms:block/mill/giant/grain_car_3"
+  },
+  "part=4": {
+   "model": "backrooms:block/mill/giant/grain_car_4"
+  },
+  "part=5": {
+   "model": "backrooms:block/mill/giant/grain_car_5"
+  },
+  "part=6": {
+   "model": "backrooms:block/mill/giant/grain_car_6"
+  },
+  "part=7": {
+   "model": "backrooms:block/mill/giant/grain_car_7"
+  },
+  "part=8": {
+   "model": "backrooms:block/mill/giant/grain_car_8"
+  },
+  "part=9": {
+   "model": "backrooms:block/mill/giant/grain_car_9"
+  },
+  "part=10": {
+   "model": "backrooms:block/mill/giant/grain_car_10"
+  },
+  "part=11": {
+   "model": "backrooms:block/mill/giant/grain_car_11"
+  },
+  "part=12": {
+   "model": "backrooms:block/mill/giant/grain_car_12"
+  },
+  "part=13": {
+   "model": "backrooms:block/mill/giant/grain_car_13"
+  },
+  "part=14": {
+   "model": "backrooms:block/mill/giant/grain_car_14"
+  },
+  "part=15": {
+   "model": "backrooms:block/mill/giant/grain_car_15"
+  },
+  "part=16": {
+   "model": "backrooms:block/mill/giant/grain_car_16"
+  },
+  "part=17": {
+   "model": "backrooms:block/mill/giant/grain_car_17"
+  },
+  "part=18": {
+   "model": "backrooms:block/mill/giant/grain_car_18"
+  },
+  "part=19": {
+   "model": "backrooms:block/mill/giant/grain_car_19"
+  },
+  "part=20": {
+   "model": "backrooms:block/mill/giant/grain_car_20"
+  },
+  "part=21": {
+   "model": "backrooms:block/mill/giant/grain_car_21"
+  },
+  "part=22": {
+   "model": "backrooms:block/mill/giant/grain_car_22"
+  },
+  "part=23": {
+   "model": "backrooms:block/mill/giant/grain_car_23"
+  },
+  "part=24": {
+   "model": "backrooms:block/mill/giant/grain_car_24"
+  },
+  "part=25": {
+   "model": "backrooms:block/mill/giant/grain_car_25"
+  },
+  "part=26": {
+   "model": "backrooms:block/mill/giant/grain_car_26"
+  },
+  "part=27": {
+   "model": "backrooms:block/mill/giant/grain_car_27"
+  },
+  "part=28": {
+   "model": "backrooms:block/mill/giant/grain_car_28"
+  },
+  "part=29": {
+   "model": "backrooms:block/mill/giant/grain_car_29"
+  },
+  "part=30": {
+   "model": "backrooms:block/mill/giant/grain_car_30"
+  },
+  "part=31": {
+   "model": "backrooms:block/mill/giant/grain_car_31"
+  },
+  "part=32": {
+   "model": "backrooms:block/mill/giant/grain_car_20"
+  },
+  "part=33": {
+   "model": "backrooms:block/mill/giant/grain_car_21"
+  },
+  "part=34": {
+   "model": "backrooms:block/mill/giant/grain_car_32"
+  },
+  "part=35": {
+   "model": "backrooms:block/mill/giant/grain_car_33"
+  },
+  "part=36": {
+   "model": "backrooms:block/mill/giant/grain_car_24"
+  },
+  "part=37": {
+   "model": "backrooms:block/mill/giant/grain_car_25"
+  },
+  "part=38": {
+   "model": "backrooms:block/mill/giant/grain_car_26"
+  },
+  "part=39": {
+   "model": "backrooms:block/mill/giant/grain_car_27"
+  },
+  "part=40": {
+   "model": "backrooms:block/mill/giant/grain_car_34"
+  },
+  "part=41": {
+   "model": "backrooms:block/mill/giant/grain_car_35"
+  },
+  "part=42": {
+   "model": "backrooms:block/mill/giant/grain_car_36"
+  },
+  "part=43": {
+   "model": "backrooms:block/mill/giant/grain_car_37"
+  },
+  "part=44": {
+   "model": "backrooms:block/mill/giant/grain_car_38"
+  },
+  "part=45": {
+   "model": "backrooms:block/mill/giant/grain_car_39"
+  },
+  "part=46": {
+   "model": "backrooms:block/mill/giant/grain_car_40"
+  },
+  "part=47": {
+   "model": "backrooms:block/mill/giant/grain_car_41"
+  },
+  "part=48": {
+   "model": "backrooms:block/mill/giant/grain_car_42"
+  },
+  "part=49": {
+   "model": "backrooms:block/mill/giant/grain_car_25"
+  },
+  "part=50": {
+   "model": "backrooms:block/mill/giant/grain_car_26"
+  },
+  "part=51": {
+   "model": "backrooms:block/mill/giant/grain_car_43"
+  },
+  "part=52": {
+   "model": "backrooms:block/mill/giant/grain_car_44"
+  },
+  "part=53": {
+   "model": "backrooms:block/mill/giant/grain_car_35"
+  },
+  "part=54": {
+   "model": "backrooms:block/mill/giant/grain_car_36"
+  },
+  "part=55": {
+   "model": "backrooms:block/mill/giant/grain_car_45"
+  },
+  "part=56": {
+   "model": "backrooms:block/mill/giant/grain_car_46"
+  },
+  "part=57": {
+   "model": "backrooms:block/mill/giant/grain_car_25"
+  },
+  "part=58": {
+   "model": "backrooms:block/mill/giant/grain_car_26"
+  },
+  "part=59": {
+   "model": "backrooms:block/mill/giant/grain_car_47"
+  },
+  "part=60": {
+   "model": "backrooms:block/mill/giant/grain_car_44"
+  },
+  "part=61": {
+   "model": "backrooms:block/mill/giant/grain_car_35"
+  },
+  "part=62": {
+   "model": "backrooms:block/mill/giant/grain_car_36"
+  },
+  "part=63": {
+   "model": "backrooms:block/mill/giant/grain_car_45"
+  },
+  "part=64": {
+   "model": "backrooms:block/mill/giant/grain_car_46"
+  },
+  "part=65": {
+   "model": "backrooms:block/mill/giant/grain_car_25"
+  },
+  "part=66": {
+   "model": "backrooms:block/mill/giant/grain_car_26"
+  },
+  "part=67": {
+   "model": "backrooms:block/mill/giant/grain_car_47"
+  },
+  "part=68": {
+   "model": "backrooms:block/mill/giant/grain_car_48"
+  },
+  "part=69": {
+   "model": "backrooms:block/mill/giant/grain_car_35"
+  },
+  "part=70": {
+   "model": "backrooms:block/mill/giant/grain_car_36"
+  },
+  "part=71": {
+   "model": "backrooms:block/mill/giant/grain_car_49"
+  },
+  "part=72": {
+   "model": "backrooms:block/mill/giant/grain_car_50"
+  },
+  "part=73": {
+   "model": "backrooms:block/mill/giant/grain_car_51"
+  },
+  "part=74": {
+   "model": "backrooms:block/mill/giant/grain_car_52"
+  },
+  "part=75": {
+   "model": "backrooms:block/mill/giant/grain_car_53"
+  },
+  "part=76": {
+   "model": "backrooms:block/mill/giant/grain_car_54"
+  },
+  "part=77": {
+   "model": "backrooms:block/mill/giant/grain_car_25"
+  },
+  "part=78": {
+   "model": "backrooms:block/mill/giant/grain_car_26"
+  },
+  "part=79": {
+   "model": "backrooms:block/mill/giant/grain_car_55"
+  },
+  "part=80": {
+   "model": "backrooms:block/mill/giant/grain_car_56"
+  },
+  "part=81": {
+   "model": "backrooms:block/mill/giant/grain_car_57"
+  },
+  "part=82": {
+   "model": "backrooms:block/mill/giant/grain_car_58"
+  },
+  "part=83": {
+   "model": "backrooms:block/mill/giant/grain_car_59"
+  },
+  "part=84": {
+   "model": "backrooms:block/mill/giant/grain_car_60"
+  },
+  "part=85": {
+   "model": "backrooms:block/mill/giant/grain_car_61"
+  },
+  "part=86": {
+   "model": "backrooms:block/mill/giant/grain_car_62"
+  },
+  "part=87": {
+   "model": "backrooms:block/mill/giant/grain_car_63"
+  },
+  "part=88": {
+   "model": "backrooms:block/mill/giant/grain_car_64"
+  },
+  "part=89": {
+   "model": "backrooms:block/mill/giant/grain_car_25"
+  },
+  "part=90": {
+   "model": "backrooms:block/mill/giant/grain_car_26"
+  },
+  "part=91": {
+   "model": "backrooms:block/mill/giant/grain_car_65"
+  },
+  "part=92": {
+   "model": "backrooms:block/mill/giant/grain_car_66"
+  },
+  "part=93": {
+   "model": "backrooms:block/mill/giant/grain_car_17"
+  },
+  "part=94": {
+   "model": "backrooms:block/mill/giant/grain_car_18"
+  },
+  "part=95": {
+   "model": "backrooms:block/mill/giant/grain_car_67"
+  },
+  "part=96": {
+   "model": "backrooms:block/mill/giant/grain_car_68"
+  },
+  "part=97": {
+   "model": "backrooms:block/mill/giant/grain_car_69"
+  },
+  "part=98": {
+   "model": "backrooms:block/mill/giant/grain_car_70"
+  },
+  "part=99": {
+   "model": "backrooms:block/mill/giant/grain_car_71"
+  },
+  "part=100": {
+   "model": "backrooms:block/mill/giant/grain_car_72"
+  },
+  "part=101": {
+   "model": "backrooms:block/mill/giant/grain_car_25"
+  },
+  "part=102": {
+   "model": "backrooms:block/mill/giant/grain_car_26"
+  },
+  "part=103": {
+   "model": "backrooms:block/mill/giant/grain_car_73"
+  },
+  "part=104": {
+   "model": "backrooms:block/mill/giant/grain_car_74"
+  },
+  "part=105": {
+   "model": "backrooms:block/mill/giant/grain_car_75"
+  },
+  "part=106": {
+   "model": "backrooms:block/mill/giant/grain_car_76"
+  },
+  "part=107": {
+   "model": "backrooms:block/mill/giant/grain_car_77"
+  },
+  "part=108": {
+   "model": "backrooms:block/mill/giant/grain_car_78"
+  },
+  "part=109": {
+   "model": "backrooms:block/mill/giant/grain_car_79"
+  },
+  "part=110": {
+   "model": "backrooms:block/mill/giant/grain_car_80"
+  },
+  "part=111": {
+   "model": "backrooms:block/mill/giant/grain_car_81"
+  },
+  "part=112": {
+   "model": "backrooms:block/mill/giant/grain_car_82"
+  },
+  "part=113": {
+   "model": "backrooms:block/mill/giant/grain_car_83"
+  },
+  "part=114": {
+   "model": "backrooms:block/mill/giant/grain_car_84"
+  },
+  "part=115": {
+   "model": "backrooms:block/mill/giant/grain_car_85"
+  },
+  "part=116": {
+   "model": "backrooms:block/mill/giant/grain_car_86"
+  },
+  "part=117": {
+   "model": "backrooms:block/mill/giant/grain_car_87"
+  },
+  "part=118": {
+   "model": "backrooms:block/mill/giant/grain_car_88"
+  },
+  "part=119": {
+   "model": "backrooms:block/mill/giant/grain_car_89"
+  }
+ }
+}

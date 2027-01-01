@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/dream_doorlight"
+  },
+  "facing=east": {
+   "model": "backrooms:block/dream_doorlight",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/dream_doorlight",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/dream_doorlight",
+   "y": 270
+  }
+ }
+}

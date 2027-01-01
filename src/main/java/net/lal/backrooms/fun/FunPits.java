@@ -40,6 +40,9 @@ public final class FunPits {
         return out;
     }
 
+    /** The corners of a section's pits: {x0, z0, x1, z1}. */
+    public static List<int[]> pits(FunPlan p) { return holes(p).stream().map(h -> new int[]{h.x0, h.z0, h.x1, h.z1}).toList(); }
+
     public static List<Hole> holes(FunPlan p) {
         List<Hole> out = new ArrayList<>();
         for (Room m : p.rooms) if (m.kind == Kind.PLAY) for (Zone z : zones(p, m)) if (z.part == Part.PITS) {

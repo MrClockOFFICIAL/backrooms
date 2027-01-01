@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:office_hours",
+ "display": {
+  "icon": {
+   "id": "backrooms:l94_house_door"
+  },
+  "title": {
+   "translate": "advancements.backrooms.home_sweet_home.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.home_sweet_home.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "liminal_home"
+   }
+  }
+ }
+}

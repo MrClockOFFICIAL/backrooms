@@ -55,6 +55,15 @@ public final class Vitals {
         return v == null ? MAX : v;
     }
 
+    public static void setStamina(ServerPlayer p, float v) {
+        v = Math.clamp(v, 0, MAX);
+        float[] st = state.computeIfAbsent(p.getUUID(), k -> new float[]{MAX, 0, 1});
+        st[0] = v;
+        st[1] = stillExhausted(st[1] > 0, v) ? 1 : 0;
+        p.setAttached(STAMINA, (float) Math.round(v));
+        p.setAttached(EXHAUSTED, st[1] > 0);
+    }
+
     public static boolean exhausted(net.minecraft.world.entity.player.Player p) {
         Boolean v = p.getAttached(EXHAUSTED);
         return v != null && v;

@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:home_sweet_home",
+ "display": {
+  "icon": {
+   "id": "backrooms:dream_balloon_yellow"
+  },
+  "title": {
+   "translate": "advancements.backrooms.smile.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.smile.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "level_fun"
+   }
+  }
+ }
+}

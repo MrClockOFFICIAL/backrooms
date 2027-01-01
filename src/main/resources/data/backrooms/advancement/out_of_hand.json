@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:losing_it",
+ "display": {
+  "icon": {
+   "id": "minecraft:barrier"
+  },
+  "title": {
+   "translate": "advancements.backrooms.out_of_hand.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.out_of_hand.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:vital_changed",
+   "conditions": {
+    "what": "all_gone"
+   }
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_fire": "backrooms:block/mill/obj/g_fire",
+  "particle": "backrooms:block/mill/obj/g_fire"
+ },
+ "elements": [
+  {
+   "from": [
+    -3,
+    -5,
+    12.3
+   ],
+   "to": [
+    19,
+    17,
+    12.3
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_fire"
+    }
+   }
+  },
+  {
+   "from": [
+    -1.6,
+    -4,
+    9
+   ],
+   "to": [
+    17.6,
+    -0.4,
+    12.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0.4,
+      16,
+      4.0
+     ],
+     "texture": "#g_fire"
+    },
+    "east": {
+     "uv": [
+      11.7,
+      0.4,
+      14.9,
+      4.0
+     ],
+     "texture": "#g_fire"
+    },
+    "west": {
+     "uv": [
+      11.7,
+      0.4,
+      14.9,
+      4.0
+     ],
+     "texture": "#g_fire"
+    },
+    "up": {
+     "uv": [
+      0,
+      9,
+      16,
+      12.2
+     ],
+     "texture": "#g_fire"
+    },
+    "down": {
+     "uv": [
+      0,
+      9,
+      16,
+      12.2
+     ],
+     "texture": "#g_fire"
+    }
+   }
+  }
+ ]
+}

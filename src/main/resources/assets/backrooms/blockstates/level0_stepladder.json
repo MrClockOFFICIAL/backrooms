@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/level0_stepladder"
+  },
+  "facing=east": {
+   "model": "backrooms:block/level0_stepladder",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/level0_stepladder",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/level0_stepladder",
+   "y": 270
+  }
+ }
+}

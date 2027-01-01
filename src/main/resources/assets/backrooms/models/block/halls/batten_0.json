@@ -1,0 +1,215 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "fitting": "backrooms:block/halls/fitting",
+  "tube_off": "backrooms:block/halls/tube_off",
+  "particle": "backrooms:block/halls/fitting"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    14.6,
+    6
+   ],
+   "to": [
+    16,
+    16,
+    10
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ],
+     "texture": "#fitting"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ],
+     "texture": "#fitting"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      1.4
+     ],
+     "texture": "#fitting"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      4,
+      1.4
+     ],
+     "texture": "#fitting"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      1.4
+     ],
+     "texture": "#fitting"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      4,
+      1.4
+     ],
+     "texture": "#fitting"
+    }
+   }
+  },
+  {
+   "from": [
+    0.6,
+    13,
+    6.4
+   ],
+   "to": [
+    15.4,
+    14.6,
+    7.6
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      14.8,
+      1.2
+     ],
+     "texture": "#tube_off"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      14.8,
+      1.2
+     ],
+     "texture": "#tube_off"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      14.8,
+      1.6
+     ],
+     "texture": "#tube_off"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.6
+     ],
+     "texture": "#tube_off"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      14.8,
+      1.6
+     ],
+     "texture": "#tube_off"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.6
+     ],
+     "texture": "#tube_off"
+    }
+   }
+  },
+  {
+   "from": [
+    0.6,
+    13,
+    8.4
+   ],
+   "to": [
+    15.4,
+    14.6,
+    9.6
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      14.8,
+      1.2
+     ],
+     "texture": "#tube_off"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      14.8,
+      1.2
+     ],
+     "texture": "#tube_off"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      14.8,
+      1.6
+     ],
+     "texture": "#tube_off"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.6
+     ],
+     "texture": "#tube_off"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      14.8,
+      1.6
+     ],
+     "texture": "#tube_off"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.6
+     ],
+     "texture": "#tube_off"
+    }
+   }
+  }
+ ]
+}

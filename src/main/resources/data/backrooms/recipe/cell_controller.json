@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KGK",
+  "ACA",
+  "KRK"
+ ],
+ "key": {
+  "K": "backrooms:steel_bulkhead",
+  "G": "minecraft:glass",
+  "A": "backrooms:reinforced_alloy",
+  "C": "backrooms:advanced_circuit",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "backrooms:cell_controller",
+  "count": 1
+ }
+}

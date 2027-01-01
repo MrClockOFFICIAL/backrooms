@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=true": {
+   "model": "backrooms:block/mill/tunnel_belt_on",
+   "y": 270
+  },
+  "facing=north,on=false": {
+   "model": "backrooms:block/mill/tunnel_belt",
+   "y": 270
+  },
+  "facing=east,on=true": {
+   "model": "backrooms:block/mill/tunnel_belt_on"
+  },
+  "facing=east,on=false": {
+   "model": "backrooms:block/mill/tunnel_belt"
+  },
+  "facing=south,on=true": {
+   "model": "backrooms:block/mill/tunnel_belt_on",
+   "y": 90
+  },
+  "facing=south,on=false": {
+   "model": "backrooms:block/mill/tunnel_belt",
+   "y": 90
+  },
+  "facing=west,on=true": {
+   "model": "backrooms:block/mill/tunnel_belt_on",
+   "y": 180
+  },
+  "facing=west,on=false": {
+   "model": "backrooms:block/mill/tunnel_belt",
+   "y": 180
+  }
+ }
+}

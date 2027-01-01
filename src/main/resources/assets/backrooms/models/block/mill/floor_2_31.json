@@ -1,0 +1,85 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "backrooms:block/mill/floor_2",
+  "particle": "backrooms:block/mill/floor_2",
+  "c": "backrooms:block/mill/ceiling",
+  "s": "backrooms:block/mill/grey_0"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      12,
+      8,
+      16,
+      12
+     ],
+     "texture": "#s",
+     "cullface": "south"
+    },
+    "north": {
+     "uv": [
+      16,
+      8,
+      12,
+      12
+     ],
+     "texture": "#s",
+     "cullface": "north"
+    },
+    "west": {
+     "uv": [
+      12,
+      8,
+      16,
+      12
+     ],
+     "texture": "#s",
+     "cullface": "west"
+    },
+    "east": {
+     "uv": [
+      16,
+      8,
+      12,
+      12
+     ],
+     "texture": "#s",
+     "cullface": "east"
+    },
+    "up": {
+     "uv": [
+      12,
+      4,
+      16,
+      8
+     ],
+     "texture": "#t",
+     "cullface": "up"
+    },
+    "down": {
+     "uv": [
+      12,
+      8,
+      16,
+      4
+     ],
+     "texture": "#c",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

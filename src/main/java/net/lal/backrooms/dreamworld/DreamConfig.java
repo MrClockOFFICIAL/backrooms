@@ -10,31 +10,36 @@ import com.google.gson.GsonBuilder;
 
 import net.fabricmc.loader.api.FabricLoader;
 
-/**
- * The Dreamworld's numbers (config/backrooms_dreamworld.json): where its return hole is, how many houses there are,
- * how long the long things are, how far round each player it is built. Areas sit {@link DreamLayout#SPACING} apart along x.
- */
+/** The Dreamworld's numbers (config/backrooms_dreamworld.json). Changes show on ground nobody has been near yet. */
 public final class DreamConfig {
-    /** The terraced hole in the Village Hills that leads back to Motion: where (x, z), how wide, how deep, how many sunk houses on its slopes. */
-    public int pitX = 150, pitZ = 110, pitRadius = 34, pitDepth = 56, pitHouses = 5;
-    /** Falling this low in the hole sends you back to Motion. */
-    public int pitTriggerY = 24;
-    /** Village Hills: a house in each square of this size with this chance (houses are far apart). */
-    public int houseSpacing = 160;
-    public double houseChance = 0.55;
+    /** The great crater in the Village Hills that leads back to Motion: its middle, in each region of hills, and how wide. */
+    public int craterX = 180, craterZ = 96, craterRadius = 172;
+    /** Falling this low in its shaft sends you back to Motion. */
+    public int craterTriggerY = 20;
+    /** Village Hills: a house in each square of this size, with this chance. */
+    public int houseEvery = 58;
+    /** Village Hills: how many of the places for a house have one (0 to 1). */
+    public double houseOdds = 0.72;
     /** The Sky Platform's walkway: how far from where you arrive to the slit at its end. */
     public int skyLength = 600;
     /** The Cornflower Corridor's length. */
     public int corridorLength = 400;
     /** The Poppy Line: how many carriages. */
-    public int carriages = 12;
-    /** Wind Farm City: how far apart the turbines stand, and how many glass spheres float over each 160-block square (chance). */
-    public int turbineSpacing = 150;
-    public double sphereChance = 0.5;
-    /** How many cells (of 32) are built round each player. */
-    public int buildRadius = 4;
-    /** Distant chimes, in ticks between them (per player). */
-    public int chimeMin = 900, chimeMax = 2600;
+    public int trainCarriages = 28;
+    /** Wind Farm City: how far apart the turbines stand, how many of the places for one have one, and the same for the floating spheres. */
+    public int turbineEvery = 74;
+    /** Wind Farm City: how many of the places for a turbine have one (0 to 1). */
+    public double turbineOdds = 0.8;
+    /** Wind Farm City: how far apart the places for floating spheres are, in blocks. */
+    public int sphereEvery = 64;
+    /** Wind Farm City: how many of the places for a sphere have one (0 to 1). */
+    public double sphereOdds = 0.4;
+    /** About one chunk in this many has a sheet of paper lying in it. */
+    public int paperOdds = 40;
+    /** Whether its two songs play, and how many minutes of only the breeze there are between them. [ANSWER 31 Dec: 5 to 10] */
+    public boolean music = true;
+    /** Minutes of only the breeze between two songs, at least and at most. */
+    public double musicMinMinutes = 5, musicMaxMinutes = 10;
 
     private static DreamConfig INSTANCE;
 

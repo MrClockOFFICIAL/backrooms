@@ -1,0 +1,7 @@
+{
+ "parent": "backrooms:block/town_wall",
+ "textures": {
+  "o": "backrooms:block/town_daub",
+  "i": "backrooms:block/town_paper_clocks"
+ }
+}

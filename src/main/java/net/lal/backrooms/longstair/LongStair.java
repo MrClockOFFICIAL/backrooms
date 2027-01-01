@@ -25,6 +25,8 @@ import net.minecraft.world.phys.Vec3;
  * See docs/plans/level-64bit.md.
  */
 public final class LongStair {
+    public static final net.lal.backrooms.LevelLinks.Link SHELF = net.lal.backrooms.LevelLinks.way("flickering_shelf", "level0", "level_64bit", "The flickering shelf in The End Is Near", () -> net.lal.backrooms.LevelLinks.oneIn(StairConfig.get().shelf) + " of its shops", false);
+
     private LongStair() {}
 
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level_64bit"));
@@ -162,6 +164,8 @@ public final class LongStair {
         if (p.isSpectator() || Ahead.waiting(p) || Math.abs(p.getX() - at.getX() - .5) > .32 || Math.abs(p.getZ() - at.getZ() - .5) > .32) return;
         if (!enter(p)) return;
         through++;
+        net.lal.backrooms.LevelLinks.by(p, SHELF);
+        net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.NOCLIPPED, p, "shelf");
         L.playSound(null, at, net.lal.backrooms.LevelSounds.FLICKER, net.minecraft.sounds.SoundSource.BLOCKS, 1.4f, .6f);
         p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA, 100, 0, false, false));
         p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 30, 0, false, false));

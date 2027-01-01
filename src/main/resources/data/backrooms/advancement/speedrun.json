@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:you_got_out",
+ "display": {
+  "icon": {
+   "id": "minecraft:clock"
+  },
+  "title": {
+   "translate": "advancements.backrooms.speedrun.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.speedrun.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:used_exit",
+   "conditions": {
+    "what": "quick"
+   }
+  }
+ }
+}

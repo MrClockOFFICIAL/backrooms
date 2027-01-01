@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GG",
+  "GG",
+  "Q "
+ ],
+ "key": {
+  "G": "backrooms:reinforced_glass",
+  "Q": "minecraft:quartz"
+ },
+ "result": {
+  "id": "backrooms:frosted_reinforced_glass",
+  "count": 4
+ }
+}

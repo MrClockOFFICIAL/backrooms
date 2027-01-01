@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SSS",
+  " S "
+ ],
+ "key": {
+  "S": "backrooms:steel_ingot"
+ },
+ "result": {
+  "id": "backrooms:reinforced_trapdoor",
+  "count": 2
+ }
+}

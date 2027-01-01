@@ -125,11 +125,31 @@ public final class StudioRegions {
         return "p|" + rx + "|" + rz + (level == StudioLevels.MIDDLE ? "" : "|" + level);
     }
 
-    private static StudioMaze plan(ServerLevel L, int level, int rx, int rz) {
+    private static StudioMaze plan(ServerLevel L, int level, int rx, int rz) { return prepare(L, level, rx, rz, true).get(); }
+
+    /** A region as it is or would be, for whoever only wants to look: nothing is written down. Asked for on the server's thread; the work itself is what comes back. */
+    public static java.util.function.Supplier<StudioRender> foresee(ServerLevel L, int level, int rx, int rz) {
+        var maze = prepare(L, level, rx, rz, false);
+        StudioConfig cfg = StudioConfig.get();
+        return () -> new StudioRender(maze.get(), cfg);
+    }
+
+    /** Only where its rooms are: far less work than all of it. */
+    public static java.util.function.Supplier<StudioMaze> foreseePlan(ServerLevel L, int level, int rx, int rz) { return prepare(L, level, rx, rz, false); }
+
+    /** Changes when a region would come out different: once it's written down, and as its cells are built. */
+    public static String stamp(ServerLevel L, int level, int rx, int rz) {
+        Studio.Data d = Studio.Data.get(L);
+        StringBuilder b = new StringBuilder(d.find(planName(level, rx, rz)) == null ? "?" : "!");
+        for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) b.append(level == StudioLevels.MIDDLE && d.old(rx * 4 + i, rz * 4 + j) ? 'o' : '.');
+        return b.toString();
+    }
+
+    private static java.util.function.Supplier<StudioMaze> prepare(ServerLevel L, int level, int rx, int rz, boolean write) {
         Studio.Data d = Studio.Data.get(L);
         StudioBuilder B = Studio.builder(L);
         boolean middle = level == StudioLevels.MIDDLE;
-        StudioLevels.Links links = StudioLevels.links(L, rx, rz);
+        StudioLevels.Links links = StudioLevels.links(L, rx, rz, write);
         String name = planName(level, rx, rz), was = d.find(name);
         StudioMaze.Params params;
         int[] stairs, special = new int[3];
@@ -148,7 +168,7 @@ public final class StudioRegions {
                 if (k >= 0) special[k]++;
             }
             stairs = st.stream().mapToInt(Integer::intValue).toArray();
-            d.write(name, params.save() + ";" + String.join(",", st.stream().map(String::valueOf).toList()) + ";" + special[0] + "," + special[1] + "," + special[2]);
+            if (write) d.write(name, params.save() + ";" + String.join(",", st.stream().map(String::valueOf).toList()) + ";" + special[0] + "," + special[1] + "," + special[2]);
         }
         boolean[][] old = null;
         List<int[]> mouths = new ArrayList<>();
@@ -171,7 +191,10 @@ public final class StudioRegions {
         params.rig = params.gen >= 3 && StudioLevels.rigging(L, level, rx, rz);
         params.ladder = level < StudioLevels.TOP ? links.ladder()[level] : -1;
         if (level == StudioLevels.TOP) params.pipes = pipes(L, rx, rz);
-        return new StudioMaze(StudioLevels.seed(L, level), rx, rz, params, stairs, old, mouths, special);
+        long seed = StudioLevels.seed(L, level);
+        int[] cells = stairs, sorts = special;
+        boolean[][] ground = old;
+        return () -> new StudioMaze(seed, rx, rz, params, cells, ground, mouths, sorts);
     }
 
     /** The drops from Level 0's deep pits that were dug when the Studio had only one floor, and go on through this one: {node a, node b, w, d}, left solid. */

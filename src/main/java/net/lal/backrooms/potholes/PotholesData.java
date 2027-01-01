@@ -20,9 +20,8 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
- * Every Potholes built in a world, saved with it (in the overworld's data): its number (which
- * fixes where in the Potholes dimension it is), the dimension and spot it was entered from (where
- * the Potholes Generator was used), and which of its chunks have been built so far.
+ * Every way into the Potholes used in a world, saved with it (in the overworld's data): its number (which fixes where it comes out,
+ * {@link Potholes#spawnOf}), and the dimension and spot it was entered from.
  */
 public class PotholesData extends SavedData {
     /** The Potholes dimension (one per world; each Potholes has its own square of it). */
@@ -30,22 +29,23 @@ public class PotholesData extends SavedData {
 
     private static final Codec<PotholesData> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.listOf().fieldOf("entries").forGetter(d -> d.entries),
-            Codec.LONG.listOf().fieldOf("built").forGetter(d -> new ArrayList<>(d.built))
+            Codec.STRING.listOf().optionalFieldOf("notes", List.of()).forGetter(d -> new ArrayList<>(d.notes))
     ).apply(i, PotholesData::new));
     public static final SavedDataType<PotholesData> TYPE = new SavedDataType<>(
             Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "potholes"), PotholesData::new, CODEC, null);
 
     /** "dimension|x|y|z" per Potholes, in index order: where it was entered from. */
     private final List<String> entries;
-    private final Set<Long> built;
+    /** That the redone lot replaced an old one, and who has been moved since. */
+    private final Set<String> notes;
 
     public PotholesData() {
         this(new ArrayList<>(), new ArrayList<>());
     }
 
-    private PotholesData(List<String> entries, List<Long> built) {
+    private PotholesData(List<String> entries, List<String> notes) {
         this.entries = new ArrayList<>(entries);
-        this.built = new HashSet<>(built);
+        this.notes = new HashSet<>(notes);
     }
 
     public static PotholesData get(MinecraftServer server) {
@@ -69,15 +69,29 @@ public class PotholesData extends SavedData {
         setDirty();
     }
 
-    /** The Potholes this spot is in, or -1 (only in the Potholes dimension, only inside one's walls). */
-    public int containing(Level level, BlockPos pos) {
-        if (level.dimension() != DIMENSION) return -1;
-        int i = Math.floorDiv(pos.getX(), PotholesGenerator.SPACING);
-        if (i < 0 || i >= count()) return -1;
-        BlockPos o = PotholesGenerator.originOf(i);
-        if (pos.getX() - o.getX() >= PotholesGenerator.SIZE || pos.getZ() < o.getZ() || pos.getZ() >= o.getZ() + PotholesGenerator.SIZE) return -1;
-        if (pos.getY() <= o.getY() - PotholesGenerator.UNDER || pos.getY() > o.getY() + PotholesGenerator.HEADROOM + 2) return -1;
-        return i;
+    Set<String> notes() { return notes; }
+
+    /** A Folded Road Cone was set down here. */
+    void cone(BlockPos at) { if (notes.add("cone|" + at.asLong())) setDirty(); }
+
+    /** Whether one of them is standing within {@code r} blocks (those picked up since are forgotten). */
+    boolean coned(ServerLevel L, BlockPos at, int r) {
+        boolean[] yes = {false};
+        if (notes.removeIf(n -> {
+            if (!n.startsWith("cone|")) return false;
+            BlockPos c = BlockPos.of(Long.parseLong(n.substring(5)));
+            if (Math.hypot(c.getX() - at.getX(), c.getZ() - at.getZ()) > r) return false;
+            if (!L.getBlockState(c).is(LotBlocks.SET_CONE)) return true;
+            yes[0] = true;
+            return false;
+        })) setDirty();
+        return yes[0];
+    }
+
+    /** The way in whose manhole back up is at this spot in the Potholes, or -1. */
+    public int leaving(ServerLevel level, BlockPos pos) {
+        if (level.dimension() == DIMENSION) for (int i = 0; i < count(); i++) if (Potholes.exitOf(level, i).equals(pos)) return i;
+        return -1;
     }
 
     /** The Potholes entered by the manhole at this spot, or -1. */
@@ -93,22 +107,5 @@ public class PotholesData extends SavedData {
     public BlockPos entry(int i) {
         String[] p = entries.get(i).split("\\|");
         return new BlockPos(Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]));
-    }
-
-    public BlockPos spawn(int i) {
-        return PotholesGenerator.spawnOf(i);
-    }
-
-    public boolean isBuilt(int chunkX, int chunkZ) {
-        return built.contains(((long) chunkX << 32) | (chunkZ & 0xffffffffL));
-    }
-
-    public void markBuilt(int chunkX, int chunkZ) {
-        built.add(((long) chunkX << 32) | (chunkZ & 0xffffffffL));
-        setDirty();
-    }
-
-    public int builtCount() {
-        return built.size();
     }
 }

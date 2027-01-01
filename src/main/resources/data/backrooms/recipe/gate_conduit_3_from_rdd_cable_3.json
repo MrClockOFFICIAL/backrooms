@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "redstone",
+ "ingredients": [
+  "backrooms:rdd_cable_3"
+ ],
+ "result": {
+  "id": "backrooms:gate_conduit_3",
+  "count": 1
+ }
+}

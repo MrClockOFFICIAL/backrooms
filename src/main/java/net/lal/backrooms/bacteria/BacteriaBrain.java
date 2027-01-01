@@ -143,6 +143,7 @@ public final class BacteriaBrain extends Goal {
         }
         if (e.tickCount % 20 == 0) lifetime(level, cfg);
         if (e.isRemoved()) return;
+        if (mood == Mood.HUNT && targetPlayer(level) instanceof Player hunted) net.lal.backrooms.achieve.Hunts.after(e, "bacteria", hunted);
         switch (mood) {
             case WANDER -> wander(level, cfg);
             case LISTEN -> listen(level, cfg);
@@ -315,6 +316,7 @@ public final class BacteriaBrain extends Goal {
         else if (p.isSprinting()) t *= 0.6;
         else if (speed > 0.08) t *= 0.85;
         int light = p.level().getMaxLocalRawBrightness(p.blockPosition());
+        if (p.level() instanceof ServerLevel in) light = Math.max(light, Lights.carried(in, p.blockPosition()));
         if (light < 4) t *= 1.7;
         else if (light < 9) t *= 1.25;
         if (holdingFlashlight(p)) t *= 0.5;

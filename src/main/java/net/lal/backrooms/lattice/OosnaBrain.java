@@ -37,8 +37,10 @@ public final class OosnaBrain {
     /** The tentacle: it leaves his shoulder at LASH_SPEED blocks a tick, goes no further than LASH_MAX, and returns at RETRACT_SPEED; a held target is pulled in at PULL blocks a tick. All [DEFAULT]. */
     public static final double LASH_FROM = 4.8, LASH_SPEED = 0.7, LASH_MAX = 5.6, RETRACT_SPEED = 0.9, PULL = 0.3;
 
-    /** Waypoints of the climb out, in the den's plan (rx, ry, rz): up the corridor end, over the pile, up the shaft, onto the roof. */
-    private static final double[][] CLIMB_PATH = {{9.5, 6.5, 6.0}, {6.0, 6.5, 6.0}, {6.0, 12.4, 6.0}, {9.5, 12.4, 6.0}};
+    /** The climb out, in the lair's plan: up the standing beam at the cage's back, along under the ceiling, up the feeding shaft and through its lid, onto the roof. */
+    private static final double[][] CLIMB_PATH = {{64.5, 51, 54.6}, {59.5, 51.5, 56}, {59.5, 52, 59.5}, {59.5, 80.2, 59.5}, {63.5, 80.2, 59.5}};
+    /** How fast he climbs, in blocks a tick: a pull, and a moment's hang before the next. */
+    private static final double HAUL = 0.17;
 
     public static void tick(OosnaEntity o, ServerLevel L) {
         long seed = L.getSeed();
@@ -77,7 +79,7 @@ public final class OosnaBrain {
     }
 
     private static void breakOut(OosnaEntity o, ServerLevel L, long seed) {
-        Vec3 door = OosnaDen.at(seed, 24.5, 2, 5.5);
+        Vec3 door = OosnaDen.at(seed, Lair.CX - 2.5, Lair.CY, Lair.CZ + 2.5);
         o.setGait(1);
         o.setRetract(100);                                                     // [ANSWER 9 Dec] tentacles drawn in when he is only walking
         walkTo(o, door, 0.9);
@@ -86,7 +88,7 @@ public final class OosnaBrain {
     }
 
     private static void toHole(OosnaEntity o, ServerLevel L, long seed) {
-        Vec3 base = OosnaDen.at(seed, 9.5, 2, 6.0);
+        Vec3 base = OosnaDen.at(seed, 64.5, Lair.CY, 54.6);
         o.setGait(2);
         o.setRetract(100);
         walkTo(o, base, RUN);
@@ -100,7 +102,7 @@ public final class OosnaBrain {
         }
     }
 
-    // ---- the climb: tentacles planted on the roof's edge, hauling him up through the hole
+    // ---- the climb: tentacles planted on the roof's edge, hauling him up the wall and out by the feeding shaft
 
     private static void climb(OosnaEntity o, ServerLevel L, long seed) {
         o.setGait(4);
@@ -114,7 +116,16 @@ public final class OosnaBrain {
         double[] w = CLIMB_PATH[o.climbStep];
         Vec3 to = OosnaDen.at(seed, w[0], w[1], w[2]);
         Vec3 d = to.subtract(o.position());
-        double sp = o.climbStep == 1 || o.climbStep == 3 ? 0.1 : 0.07;
+        double sp = HAUL * (o.tickCount % 18 < 13 ? 1.2 : .35);
+        float yaw = o.climbStep == 0 ? 0 : o.climbStep == 1 ? 90 : o.climbStep == 4 ? -90 : o.getYRot();                       // his front to what he's climbing
+        o.setYRot(Mth.rotLerp(.2f, o.getYRot(), yaw));
+        o.yBodyRot = o.getYRot();
+        if (o.tickCount % 6 == 0) for (BlockPos p : BlockPos.betweenClosed(o.getBoundingBox().expandTowards(0, 1.2, 0)))
+            if (OosnaDen.breakable(L.getBlockState(p))) {                                       // the shaft's lid
+                L.destroyBlock(p.immutable(), false, o);
+                o.twitch();
+                break;
+            }
         if (d.length() < sp * 1.5) {
             o.setPos(to);
             o.climbStep++;
@@ -148,16 +159,9 @@ public final class OosnaBrain {
 
     private static void out(OosnaEntity o, ServerLevel L, long seed) {
         o.setNoGravity(false);
-        boolean clock = o.rampage || L.dimension() == net.lal.backrooms.clock.ClockDimension.KEY;                     // a visitor in the Clockwork Suburbs: no den to stay near
-        Vec3 home = clock ? o.position() : OosnaDen.at(seed, 22, 12, 6);
+        boolean clock = L.dimension() == net.lal.backrooms.clock.ClockDimension.KEY;                     // a visitor in the Clockwork Suburbs: no den to stay near
+        Vec3 home = clock ? o.position() : OosnaDen.at(seed, 60, Lair.H, 60);
         if (o.grabCool > 0) o.grabCool--;
-        if (o.ringTicks > 0 && o.ringTarget != null && o.grabbed == null) {                  // the Clock RDD is open: he makes for it
-            o.ringTicks--;
-            o.setGait(2);
-            o.setRetract(0);
-            walkTo(o, o.ringTarget, RUN);
-            return;
-        }
         Entity held = o.grabbed;
         if (held != null) {
             hold(o, L, held);
@@ -187,21 +191,11 @@ public final class OosnaBrain {
             return;
         }
         o.hunting = false;
-        if (o.rampage && t == null) {                                                    // raising hell: any player in range is the next one
-            Player far = L.getNearestPlayer(o, 160);
-            if (far != null && !far.isCreative() && !far.isSpectator()) {
-                o.setGait(2);
-                o.setRetract(0);
-                o.getNavigation().moveTo(far, RUN);
-                o.getLookControl().setLookAt(far, 40f, 40f);
-                return;
-            }
-        }
         // nothing to hunt: wander the roof, crawling with his tentacles drawn in, or walking with them out
         if (o.wanderTicks-- <= 0) {
             o.wanderTicks = 60 + o.getRandom().nextInt(120);
             o.crawling = o.getRandom().nextInt(3) != 0;
-            Vec3 w = clock ? o.position().add(o.getRandom().nextInt(31) - 15, 0, o.getRandom().nextInt(31) - 15) : OosnaDen.at(seed, 10 + o.getRandom().nextInt(25), 12, 3 + o.getRandom().nextInt(7));
+            Vec3 w = clock ? o.position().add(o.getRandom().nextInt(31) - 15, 0, o.getRandom().nextInt(31) - 15) : OosnaDen.at(seed, 40.5 + o.getRandom().nextInt(40), Lair.H, 40.5 + o.getRandom().nextInt(40));
             o.wanderTo = w;
         }
         if (o.wanderTo != null) {
@@ -353,6 +347,7 @@ public final class OosnaBrain {
             if (o.struggle >= 100f) {
                 p.sendOverlayMessage(Component.literal("You tear free."));
                 release(o, true);
+                net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, p, "broke_free");
             } else if (o.struggle <= 0f || o.grabTicks > 240) {
                 var src = L.damageSources().mobAttack(o);
                 p.hurtServer(L, src, Float.MAX_VALUE);

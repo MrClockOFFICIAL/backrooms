@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:smile",
+ "display": {
+  "icon": {
+   "id": "backrooms:lf_ticket"
+  },
+  "title": {
+   "translate": "advancements.backrooms.party_pooper.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.party_pooper.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:traded",
+   "conditions": {
+    "what": "partypooper"
+   }
+  }
+ }
+}

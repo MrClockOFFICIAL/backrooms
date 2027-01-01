@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The lights you can carry: the flashlight (off, and on with its lens glowing), its battery, and the
+"""The lights you can carry (the flashlight itself is made by make_flashlight.py): its battery, and the
 Fisher Mill's old hurricane lantern (a block you can hold or set down). 3D models on one sheet.
 
     python3 tools/make_lights.py
@@ -81,36 +81,6 @@ S.save()
 
 lang = json.load(open(R + "lang/en_us.json"))
 
-
-def flashlight(on):
-    lens = lens_on if on else lens_off
-    e = [box((7, 1, 6.5), (9, 3, 13), body),                                   # the tail cap end
-         box((6.75, 1, 3), (9.25, 3.25, 6.5), grip),
-         box((6.5, 0.75, 13), (9.5, 3.5, 15.5), chrome),                       # the head, a little wider
-         box((6.6, 0.85, 15.5), (9.4, 3.4, 15.7), {"south": lens, "north": chrome, "east": chrome, "west": chrome, "up": chrome, "down": chrome},
-             light=15 if on else 0),
-         box((7.5, 3, 9), (8.5, 3.6, 10.5), button),
-         box((7.25, 1.25, 1.5), (8.75, 2.75, 3), chrome)]
-    if on:                                                                     # a soft glow off the lens
-        e.append(box((6.2, 0.5, 15.7), (9.8, 3.8, 16.4), {"south": flame, "north": flame}, shade=False, light=15))
-    return e
-
-
-disp = {
-    "gui": {"rotation": [30, -135, 0], "translation": [0, 2, 0], "scale": [1.2, 1.2, 1.2]},
-    "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.6, 0.6, 0.6]},
-    "fixed": {"rotation": [0, 90, 0], "translation": [0, 0, 0], "scale": [1.0, 1.0, 1.0]},
-    "thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 2, 1], "scale": [0.8, 0.8, 0.8]},
-    "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 2, 1], "scale": [0.8, 0.8, 0.8]},
-    "firstperson_righthand": {"rotation": [0, 180, 0], "translation": [1, 3, 0], "scale": [0.9, 0.9, 0.9]},
-    "firstperson_lefthand": {"rotation": [0, 180, 0], "translation": [1, 3, 0], "scale": [0.9, 0.9, 0.9]},
-}
-model("flashlight", S, flashlight(False), display=disp, kind="item")
-model("flashlight_on", S, flashlight(True), display=disp, kind="item")
-w(R + "items/flashlight.json", {"model": {"type": "minecraft:condition", "property": "minecraft:custom_model_data", "index": 0,
-                                          "on_true": {"type": "minecraft:model", "model": "backrooms:item/flashlight_on"},
-                                          "on_false": {"type": "minecraft:model", "model": "backrooms:item/flashlight"}}})
-lang["item.backrooms.flashlight"] = "Flashlight"
 
 model("battery", S, [box((6, 0, 6), (10, 9, 10), {"north": cell_y, "south": cell_y, "east": cell_y, "west": cell_y, "up": cap, "down": cap}),
                      box((7.25, 9, 7.25), (8.75, 10, 8.75), cap)], display=scaled_display(1.6), kind="item")

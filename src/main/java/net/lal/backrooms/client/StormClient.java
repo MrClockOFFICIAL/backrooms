@@ -45,6 +45,7 @@ public final class StormClient {
         });
         HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "dust_storm"), (g, hudDelta) -> StormClient.overlay(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
         net.lal.backrooms.client.Renderers.entity(net.lal.backrooms.potholes.DustStorm.WALL, DustWallRenderer::new);
+        DreamRideRenderers.init();
     }
 
     /** How thick the dust is where you are, 0 to 1. */
@@ -63,7 +64,7 @@ public final class StormClient {
         thick = Mth.approach(thick, want, 0.04f);
         // the roar: faint with the warning, growing as the front comes on, loud in it, muffled in shelter
         float vol = 0;
-        if (s.phase() == 1) vol = 0.15f;
+        if (s.phase() == 1) vol = 0.05f;
         else if (s.phase() == 2) vol = inside ? (s.sheltered() ? 0.4f : 1.0f) : Math.clamp(1 - s.distance() / 600f, 0.15f, 1f) * 0.9f;
         if (vol > 0 && (loop == null || loop.isStopped())) {
             loop = new LevelAmbience.Loop(LevelSounds.STORM_LOOP, vol);
@@ -83,15 +84,15 @@ public final class StormClient {
                 double lat = (r.nextDouble() - 0.5) * 160, up = r.nextDouble() * 48 - 4, depth = r.nextDouble() * 10;
                 double x = fx + sx * lat - s.dirX() * depth, z = fz + sz * lat - s.dirZ() * depth;
                 mc.level.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, x, py + up, z, s.dirX() * 0.4, 0.01, s.dirZ() * 0.4);
-                if (i % 3 == 0) mc.level.addAlwaysVisibleParticle(new DustParticleOptions(0x8a6a44, 4.0f), true, x, py + up, z, 0, 0, 0);
+                if (i % 3 == 0) mc.level.addAlwaysVisibleParticle(new DustParticleOptions(0x7a5630, 4.0f), true, x, py + up, z, 0, 0, 0);
             }
         }
         // in it: grit streaming past
         if (s.distance() <= 0) {
-            int n = s.sheltered() ? 6 : 40;
+            int n = s.sheltered() ? 6 : 60;
             for (int i = 0; i < n; i++) {
                 double x = px + (r.nextDouble() - 0.5) * 16 - s.dirX() * 6, z = pz + (r.nextDouble() - 0.5) * 16 - s.dirZ() * 6, y = py + r.nextDouble() * 5 - 1;
-                mc.level.addParticle(new DustParticleOptions(r.nextBoolean() ? 0x8a6a44 : 0x6e5434, 1.5f + r.nextFloat()), x, y, z, s.dirX() * 1.4, 0, s.dirZ() * 1.4);
+                mc.level.addParticle(new DustParticleOptions(r.nextBoolean() ? 0x7a5630 : 0x573c20, 1.5f + r.nextFloat()), x, y, z, s.dirX() * 1.4, 0, s.dirZ() * 1.4);
             }
         }
     }
@@ -101,11 +102,11 @@ public final class StormClient {
         int W = g.guiWidth(), H = g.guiHeight();
         float t = thickness(delta.getGameTimeDeltaPartialTick(false));
         if (t <= 0.01f) return;
-        g.fill(0, 0, W, H, ((int) (t * 235)) << 24 | 0x7a5c3a);
+        g.fill(0, 0, W, H, ((int) (t * 235)) << 24 | 0x5e4122);
         long frame = mc.level == null ? 0 : mc.level.getGameTime();
         int u = (int) ((frame * 37) % 256), v = (int) ((frame * 11) % 256);
         for (int x = -u; x < W; x += 256)
             for (int y = -v; y < H; y += 256)
-                g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, GRAIN, x, y, 0, 0, 256, 256, 256, 256, 256, 256, ((int) (t * 140)) << 24 | 0xC8A070);
+                g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, GRAIN, x, y, 0, 0, 256, 256, 256, 256, 256, 256, ((int) (t * 140)) << 24 | 0xB08048);
     }
 }

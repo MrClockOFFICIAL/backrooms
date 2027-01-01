@@ -146,7 +146,7 @@ One of them was the right size for me. I held it, and for a second I knew exactl
 """),
 # ------------------------------------------------------------------ The Fisher Mill
 (None, "fisher_mill", "Shift Ledger: Rolling Floor", """
-FISHER & SONS. ROLLING FLOOR, 2ND SHIFT.
+FISHER FLOUR MILL. ROLLING FLOOR, 2ND SHIFT.
 
 Rolls checked 6:00, 8:00, 10:00. Grind steady. Hands: 11 present, 11 working. Flour 41 sacks.
 ---
@@ -173,7 +173,7 @@ Foreign matter this week: one button, one tooth, a child's mitten, a wedding rin
 The rolls were still turning, softly, and they didn't have a motor. We put the items in an envelope and left it.
 """),
 (None, "fisher_mill", "The Sifter Floor", """
-The sifters are tall wooden boxes on the fifth floor, hanging from the ceiling on rods. They sway, a little, on their own.
+The sifters are tall wooden boxes on the twelfth floor, hanging from the ceiling on rods. They sway, a little, on their own.
 
 In each of them, a sieve of silk. And in each sieve, a very fine, very white powder that isn't flour.
 ---
@@ -182,7 +182,7 @@ It doesn't smell. It doesn't taste of anything. It piles up in a corner as if fr
 A child's. Walking toward the sifter.
 """),
 (None, "fisher_mill", "Canteen Menu", """
-FISHER & SONS WORKS CANTEEN, WEEK OF 3RD
+FISHER FLOUR MILL CANTEEN, WEEK OF 3RD
 
 Mon: bread, dripping, tea. Tue: bread, cheese, tea. Wed: bread, tea.
 ---

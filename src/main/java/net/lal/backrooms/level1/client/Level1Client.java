@@ -22,13 +22,16 @@ import net.minecraft.util.RandomSource;
  * wavering), and the dark of a blackout.
  */
 public final class Level1Client {
-    private static Level1Payload last = new Level1Payload(100, Level1.COOL, 0, false, 0);
+    private static Level1Payload last = new Level1Payload(100, Level1.COOL, 0, false, 0, 0);
     private static long lastAt;
     private static float fog, fogO, heat, heatO, thirstShown = 100;
 
     private Level1Client() {}
 
     public static void init() {
+        DriftView.init();
+        GardenClient.init();
+        net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.level1.halls.Crates.INSIDE, CrateRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(Level1Payload.TYPE, (payload, ctx) -> {
             last = payload;
             lastAt = System.currentTimeMillis();
@@ -36,9 +39,13 @@ public final class Level1Client {
         HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "level1_air"), (g, hudDelta) -> Level1Client.air(g, net.minecraft.client.Minecraft.getInstance().getDeltaTracker()));
         ClientTickEvents.END_CLIENT_TICK.register(Level1Client::tick);
         SiteAudio.init();
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(SurvivorRenderer.LAYER, SurvivorRenderer::createLayer);
+        net.lal.backrooms.client.Renderers.entity(net.lal.backrooms.level1.Level1Entities.SURVIVOR, SurvivorRenderer::new);
+        ClientPlayNetworking.registerGlobalReceiver(net.lal.backrooms.level1.halls.Talk.TYPE, (t, ctx) -> Minecraft.getInstance().gui.setScreen(new TalkScreen(t)));
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(WorkerRenderer.LAYER, WorkerRenderer::createLayer);
         net.lal.backrooms.client.Renderers.entity(net.lal.backrooms.level1.Level1Entities.WORKER, WorkerRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(SmilerModel.LAYER, SmilerModel::createLayer);
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(SmilerModel.FACE, SmilerModel::createFace);
         net.lal.backrooms.client.Renderers.entity(net.lal.backrooms.level1.Level1Entities.SMILER, SmilerRenderer::new);
     }
 

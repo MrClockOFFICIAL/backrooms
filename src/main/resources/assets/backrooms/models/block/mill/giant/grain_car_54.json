@@ -1,0 +1,386 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "car_side": "backrooms:block/mill/obj/car_side",
+  "g_plate": "backrooms:block/mill/obj/g_plate",
+  "iron": "backrooms:block/mill/obj/iron",
+  "rust": "backrooms:block/mill/obj/rust",
+  "particle": "backrooms:block/mill/obj/car_side"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    12,
+    4
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      4,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "north": {
+     "uv": [
+      0,
+      4,
+      12,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "west": {
+     "uv": [
+      2,
+      4,
+      4,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      4,
+      2,
+      16,
+      4
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0,
+    0.8
+   ],
+   "to": [
+    6,
+    13,
+    2.0
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      4,
+      3,
+      6,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "north": {
+     "uv": [
+      10,
+      3,
+      12,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "west": {
+     "uv": [
+      0.8,
+      3,
+      2.0,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "east": {
+     "uv": [
+      14.0,
+      3,
+      15.2,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "up": {
+     "uv": [
+      4,
+      0.8,
+      6,
+      2.0
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    8,
+    2
+   ],
+   "to": [
+    4,
+    12,
+    4
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      4,
+      4,
+      8
+     ],
+     "texture": "#car_side"
+    },
+    "north": {
+     "uv": [
+      12,
+      4,
+      16,
+      8
+     ],
+     "texture": "#car_side"
+    },
+    "east": {
+     "uv": [
+      12,
+      4,
+      14,
+      8
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      0,
+      2,
+      4,
+      4
+     ],
+     "texture": "#car_side"
+    },
+    "down": {
+     "uv": [
+      0,
+      12,
+      4,
+      14
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    1
+   ],
+   "to": [
+    16,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      2,
+      16,
+      4
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      0,
+      1,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      15
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0,
+    -0.4
+   ],
+   "to": [
+    16,
+    10,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      6,
+      11,
+      16
+     ],
+     "texture": "#g_plate"
+    },
+    "west": {
+     "uv": [
+      15.6,
+      6,
+      16,
+      16
+     ],
+     "texture": "#g_plate"
+    },
+    "up": {
+     "uv": [
+      5,
+      15.6,
+      16,
+      16
+     ],
+     "texture": "#g_plate"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    10,
+    0.8
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      5,
+      6,
+      16,
+      16
+     ],
+     "texture": "#g_plate"
+    },
+    "west": {
+     "uv": [
+      0,
+      6,
+      0.8,
+      16
+     ],
+     "texture": "#g_plate"
+    },
+    "up": {
+     "uv": [
+      5,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#g_plate"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    -0.4
+   ],
+   "to": [
+    16,
+    11.4,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      4.6,
+      16,
+      6
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      0,
+      15.6,
+      16,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.4
+     ],
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    0
+   ],
+   "to": [
+    16,
+    11.4,
+    0.8
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      4.6,
+      16,
+      6
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#iron"
+    },
+    "down": {
+     "uv": [
+      0,
+      15.2,
+      16,
+      16
+     ],
+     "texture": "#iron"
+    }
+   }
+  }
+ ]
+}

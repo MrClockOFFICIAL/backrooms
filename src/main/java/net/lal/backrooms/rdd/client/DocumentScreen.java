@@ -12,13 +12,15 @@ import net.minecraft.util.FormattedCharSequence;
 /** Reading a report, a log or a schematic: an old typed page (or, on a terminal, green text on black), a page at a time. */
 public class DocumentScreen extends Screen {
     private final RddDocs.Doc doc;
-    private final boolean terminal;
+    private static final net.minecraft.resources.Identifier STAINS = net.minecraft.resources.Identifier.fromNamespaceAndPath("backrooms", "textures/gui/wet_paper.png");
+    private final boolean terminal, wet;
     private int page;
 
     public DocumentScreen(int index, boolean terminal) {
-        super(Component.literal(RddDocs.ALL.get(RddDocs.clamp(index)).title()));
-        this.doc = RddDocs.ALL.get(RddDocs.clamp(index));
+        super(Component.literal(RddDocs.get(index).title()));
+        this.doc = RddDocs.get(index);
         this.terminal = terminal;
+        this.wet = !terminal && WetPaper.wet(index);
     }
 
     @Override
@@ -36,6 +38,7 @@ public class DocumentScreen extends Screen {
         int paper = terminal ? 0xF0080C08 : 0xFFE9E2CC, ink = terminal ? 0xFF59FF7A : 0xFF2A2620, edge = terminal ? 0xFF1E3A22 : 0xFFB8AE8E;
         g.fill(x - 2, y - 2, x + w + 2, y + h + 2, edge);
         g.fill(x, y, x + w, y + h, paper);
+        if (wet) g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, STAINS, x - 2, y - 2, 0, 0, w + 4, h + 4, w + 4, h + 4);
         if (terminal) for (int sy = y; sy < y + h; sy += 2) g.fill(x, sy, x + w, sy + 1, 0x22000000);
         g.text(font, doc.title(), x + 8, y + 8, terminal ? 0xFFA8FFB8 : 0xFF5A2018, false);
         g.horizontalLine(x + 8, x + w - 8, y + 19, edge);
@@ -52,6 +55,7 @@ public class DocumentScreen extends Screen {
         int ly = y + 26;
         for (FormattedCharSequence l : lines) {
             if (ly > y + h - 20) break;
+            if (wet) { g.text(font, l, x + 8, ly + 2, 0x203A4A6A, false); g.text(font, l, x + 8, ly + 1, 0x483A4A6A, false); }         // (where the ink ran)
             g.text(font, l, x + 8, ly, ink, false);
             ly += 10;
         }

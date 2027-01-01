@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "I I",
+  " W ",
+  "I I"
+ ],
+ "key": {
+  "I": "backrooms:steel_ingot",
+  "W": "backrooms:wire_mesh"
+ },
+ "result": {
+  "id": "backrooms:ventilation_grate",
+  "count": 2
+ }
+}

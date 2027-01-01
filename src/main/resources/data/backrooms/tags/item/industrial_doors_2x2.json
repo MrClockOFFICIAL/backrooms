@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "backrooms:door_facility_2x2",
+  "backrooms:door_bolted_2x2",
+  "backrooms:door_chevron_2x2",
+  "backrooms:door_bulkhead_2x2",
+  "backrooms:door_blast_2x2"
+ ]
+}

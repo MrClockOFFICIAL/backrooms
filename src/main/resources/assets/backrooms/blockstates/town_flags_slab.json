@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/town_flags_slab"
+  },
+  "type=top": {
+   "model": "backrooms:block/town_flags_slab_top"
+  },
+  "type=double": {
+   "model": "backrooms:block/town_flags"
+  }
+ }
+}

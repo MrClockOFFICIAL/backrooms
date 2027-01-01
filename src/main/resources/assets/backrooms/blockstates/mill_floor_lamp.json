@@ -1,0 +1,780 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "5"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "6"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_6"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "7"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_7"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "8"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_8"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "9"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_9"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "10"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_10"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "11"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_11"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "12"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_12"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "13"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_13"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "14"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_14"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "floor": "15"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_15"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "on": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_green"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "on": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_off"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "picked": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_in"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "picked": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_up"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "5"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "6"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_6",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "7"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_7",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "8"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_8",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "9"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_9",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "10"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_10",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "11"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_11",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "12"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_12",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "13"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_13",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "14"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_14",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "floor": "15"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_15",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "on": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_green",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "on": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "picked": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_in",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "picked": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_up",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "5"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "6"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_6",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "7"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_7",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "8"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_8",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "9"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_9",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "10"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_10",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "11"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_11",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "12"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_12",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "13"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_13",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "14"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_14",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "floor": "15"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_15",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "on": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_green",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "on": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "picked": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_in",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "picked": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_up",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "4"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "5"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "6"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_6",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "7"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_7",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "8"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_8",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "9"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_9",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "10"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_10",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "11"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_11",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "12"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_12",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "13"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_13",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "14"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_14",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "floor": "15"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_15",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "on": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_green",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "on": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_off",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "picked": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_in",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "picked": "false"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/floor_lamp_up",
+    "y": 270
+   }
+  }
+ ]
+}

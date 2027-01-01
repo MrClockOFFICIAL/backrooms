@@ -1,0 +1,168 @@
+{
+ "values": [
+  {
+   "id": "backrooms:almond_water",
+   "required": false
+  },
+  {
+   "id": "backrooms:puddle_water",
+   "required": false
+  },
+  {
+   "id": "backrooms:almond_milk",
+   "required": false
+  },
+  {
+   "id": "backrooms:old_bread",
+   "required": false
+  },
+  {
+   "id": "backrooms:canned_peaches",
+   "required": false
+  },
+  {
+   "id": "backrooms:old_medicine",
+   "required": false
+  },
+  {
+   "id": "backrooms:wayfinding_shard",
+   "required": false
+  },
+  {
+   "id": "backrooms:humming_stone",
+   "required": false
+  },
+  {
+   "id": "backrooms:stillwater_vial",
+   "required": false
+  },
+  {
+   "id": "backrooms:hollow_feather",
+   "required": false
+  },
+  {
+   "id": "backrooms:sodium_ember",
+   "required": false
+  },
+  {
+   "id": "backrooms:pocket_sunbeam",
+   "required": false
+  },
+  {
+   "id": "backrooms:wall_chalk",
+   "required": false
+  },
+  {
+   "id": "backrooms:lost_compass",
+   "required": false
+  },
+  {
+   "id": "backrooms:scrap_alloy",
+   "required": false
+  },
+  {
+   "id": "backrooms:film_splicer",
+   "required": false
+  },
+  {
+   "id": "backrooms:clay_mallet",
+   "required": false
+  },
+  {
+   "id": "backrooms:chlorinated_water",
+   "required": false
+  },
+  {
+   "id": "backrooms:pool_noodle",
+   "required": false
+  },
+  {
+   "id": "backrooms:lifeguard_whistle",
+   "required": false
+  },
+  {
+   "id": "backrooms:reality_fragment",
+   "required": false
+  },
+  {
+   "id": "backrooms:rdd_schematic_1",
+   "required": false
+  },
+  {
+   "id": "backrooms:rdd_schematic_2",
+   "required": false
+  },
+  {
+   "id": "backrooms:rdd_schematic_3",
+   "required": false
+  },
+  {
+   "id": "backrooms:rdd_module_speed",
+   "required": false
+  },
+  {
+   "id": "backrooms:rdd_module_duration",
+   "required": false
+  },
+  {
+   "id": "backrooms:rdd_module_efficiency",
+   "required": false
+  },
+  {
+   "id": "backrooms:rdd_module_reliability",
+   "required": false
+  },
+  {
+   "id": "backrooms:lf_cake_slice",
+   "required": false
+  },
+  {
+   "id": "backrooms:lf_punch",
+   "required": false
+  },
+  {
+   "id": "backrooms:lf_sweets",
+   "required": false
+  },
+  {
+   "id": "backrooms:lf_kazoo",
+   "required": false
+  },
+  {
+   "id": "backrooms:can_beans",
+   "required": false
+  },
+  {
+   "id": "backrooms:can_soup",
+   "required": false
+  },
+  {
+   "id": "backrooms:mill_whistle",
+   "required": false
+  },
+  {
+   "id": "backrooms:packing_straw",
+   "required": false
+  },
+  {
+   "id": "backrooms:chemical_jar",
+   "required": false
+  },
+  {
+   "id": "backrooms:nitrogen_cube",
+   "required": false
+  },
+  {
+   "id": "backrooms:human_tooth",
+   "required": false
+  },
+  {
+   "id": "backrooms:lock_of_hair",
+   "required": false
+  },
+  {
+   "id": "backrooms:momo_note",
+   "required": false
+  }
+ ]
+}

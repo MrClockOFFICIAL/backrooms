@@ -1,0 +1,79 @@
+{
+ "variants": {
+  "facing=north,kind=0": {
+   "model": "backrooms:block/potholes_tiny_lot_0"
+  },
+  "facing=north,kind=1": {
+   "model": "backrooms:block/potholes_tiny_lot_1"
+  },
+  "facing=north,kind=2": {
+   "model": "backrooms:block/potholes_tiny_lot_2"
+  },
+  "facing=north,kind=3": {
+   "model": "backrooms:block/potholes_tiny_lot_3"
+  },
+  "facing=north,kind=4": {
+   "model": "backrooms:block/potholes_tiny_lot_4"
+  },
+  "facing=east,kind=0": {
+   "model": "backrooms:block/potholes_tiny_lot_0",
+   "y": 90
+  },
+  "facing=east,kind=1": {
+   "model": "backrooms:block/potholes_tiny_lot_1",
+   "y": 90
+  },
+  "facing=east,kind=2": {
+   "model": "backrooms:block/potholes_tiny_lot_2",
+   "y": 90
+  },
+  "facing=east,kind=3": {
+   "model": "backrooms:block/potholes_tiny_lot_3",
+   "y": 90
+  },
+  "facing=east,kind=4": {
+   "model": "backrooms:block/potholes_tiny_lot_4",
+   "y": 90
+  },
+  "facing=south,kind=0": {
+   "model": "backrooms:block/potholes_tiny_lot_0",
+   "y": 180
+  },
+  "facing=south,kind=1": {
+   "model": "backrooms:block/potholes_tiny_lot_1",
+   "y": 180
+  },
+  "facing=south,kind=2": {
+   "model": "backrooms:block/potholes_tiny_lot_2",
+   "y": 180
+  },
+  "facing=south,kind=3": {
+   "model": "backrooms:block/potholes_tiny_lot_3",
+   "y": 180
+  },
+  "facing=south,kind=4": {
+   "model": "backrooms:block/potholes_tiny_lot_4",
+   "y": 180
+  },
+  "facing=west,kind=0": {
+   "model": "backrooms:block/potholes_tiny_lot_0",
+   "y": 270
+  },
+  "facing=west,kind=1": {
+   "model": "backrooms:block/potholes_tiny_lot_1",
+   "y": 270
+  },
+  "facing=west,kind=2": {
+   "model": "backrooms:block/potholes_tiny_lot_2",
+   "y": 270
+  },
+  "facing=west,kind=3": {
+   "model": "backrooms:block/potholes_tiny_lot_3",
+   "y": 270
+  },
+  "facing=west,kind=4": {
+   "model": "backrooms:block/potholes_tiny_lot_4",
+   "y": 270
+  }
+ }
+}

@@ -571,10 +571,10 @@ D = "src/main/resources/data/"
 def drop(name, item=None, count=1, double=False):
     entry = {"type": "minecraft:item", "name": f"backrooms:{item or name}"}
     if double:
-        entry["functions"] = [{"function": "minecraft:set_count", "count": 2, "conditions": [{
-            "condition": "minecraft:block_state_property", "block": f"backrooms:{name}", "properties": {"type": "double"}}]}]
+        entry["modifier"] = {"type": "minecraft:set_count", "count": 2, "condition": {
+            "type": "minecraft:match_block", "blocks": f"backrooms:{name}", "state": {"type": "double"}}}
     w(D + f"backrooms/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [entry],
-                                                                                                 "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+                                                                                                 "condition": {"type": "minecraft:survives_explosion"}}]})
 
 
 for n in ("dream_log", "dream_stripped_log", "dream_planks", "dream_wood_stairs", "dream_wood_fence", "dream_leaves", "dream_sapling", "dream_short_grass",

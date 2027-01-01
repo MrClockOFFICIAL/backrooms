@@ -22,7 +22,6 @@ public class KingEntity extends AnimationEntity {
 
     public KingEntity(EntityType<? extends KingEntity> type, Level level) {
         super(type, level);
-        setVariant(3);
         setNoAi(true);
         setPersistenceRequired();
     }

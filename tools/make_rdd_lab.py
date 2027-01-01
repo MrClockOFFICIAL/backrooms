@@ -499,7 +499,7 @@ def recipe(name, pattern, key, count=1):
 
 for name in ALL:
     w(D + f"backrooms/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [
-        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"backrooms:{name}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"backrooms:{name}"}], "condition": {"type": "minecraft:survives_explosion"}}]})
     if f"backrooms:{name}" not in pickaxe["values"]:
         pickaxe["values"].append(f"backrooms:{name}")
 w(D + "minecraft/tags/block/mineable/pickaxe.json", pickaxe)

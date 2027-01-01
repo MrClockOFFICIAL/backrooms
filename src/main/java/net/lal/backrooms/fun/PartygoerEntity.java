@@ -186,7 +186,7 @@ public class PartygoerEntity extends Monster {
     static boolean fair(Player p) { return p.isAlive() && !p.isSpectator() && !p.isCreative(); }
 
     /** Whether it has a line to somebody. */
-    boolean sees(Entity p) {
+    public boolean sees(Entity p) {
         if (p.level() != level()) return false;
         for (double h : new double[]{p.getEyeHeight(), .3}) {
             HitResult r = level().clip(new ClipContext(getEyePosition(), p.position().add(0, h, 0), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, this));
@@ -229,6 +229,9 @@ public class PartygoerEntity extends Monster {
         mood = Mood.HUNT;
         sinceSight = 0;
     }
+
+    /** It has gone somewhere to look and there was nobody. */
+    public void lose() { prey = null; lastSeen = null; mood = Mood.PATROL; }
 
     /** Everybody who's having a party within so far of here gets told about somebody. */
     public static int call(ServerLevel L, Vec3 at, double far, Player p) {
@@ -413,7 +416,7 @@ public class PartygoerEntity extends Monster {
             }
             if (!baker && mood != Mood.AMBUSH) for (FunThings.Noise n : FunThings.noises(L)) {
                 double d = Math.sqrt(blockPosition().distSqr(n.at()));
-                if (d < n.reach()) { mood = Mood.LISTEN; lastSeen = Vec3.atBottomCenterOf(n.at()); wait = 10; prey = n.who(); act(TILT); face(lastSeen); halt(); break; }
+                if (d < n.reach() && d < n.reach() * net.lal.backrooms.facility.Tough.quiet(L, Vec3.atCenterOf(n.at()), getEyePosition())) { mood = Mood.LISTEN; lastSeen = Vec3.atBottomCenterOf(n.at()); wait = 10; prey = n.who(); act(TILT); face(lastSeen); halt(); break; }
             }
         }
         if (wait > 0) { wait--; if (p != null && mood == Mood.HUNT) turn(p.getEyePosition()); return; }

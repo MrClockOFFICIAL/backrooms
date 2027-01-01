@@ -1,0 +1,223 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "roof_dark": "backrooms:block/halls/roof_dark",
+  "particle": "backrooms:block/halls/roof_dark"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    13,
+    6
+   ],
+   "to": [
+    16,
+    16,
+    10
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ],
+     "texture": "#roof_dark"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ],
+     "texture": "#roof_dark"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      3
+     ],
+     "texture": "#roof_dark"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      4,
+      3
+     ],
+     "texture": "#roof_dark"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      3
+     ],
+     "texture": "#roof_dark"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      4,
+      3
+     ],
+     "texture": "#roof_dark"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    1,
+    6
+   ],
+   "to": [
+    16,
+    3,
+    10
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ],
+     "texture": "#roof_dark"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ],
+     "texture": "#roof_dark"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      2
+     ],
+     "texture": "#roof_dark"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      4,
+      2
+     ],
+     "texture": "#roof_dark"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      2
+     ],
+     "texture": "#roof_dark"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      4,
+      2
+     ],
+     "texture": "#roof_dark"
+    }
+   }
+  },
+  {
+   "from": [
+    -1,
+    7.2,
+    7.4
+   ],
+   "to": [
+    17,
+    8.6,
+    8.6
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      1.2
+     ],
+     "texture": "#roof_dark"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      1.2
+     ],
+     "texture": "#roof_dark"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      1.4
+     ],
+     "texture": "#roof_dark"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.4
+     ],
+     "texture": "#roof_dark"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      1.4
+     ],
+     "texture": "#roof_dark"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.4
+     ],
+     "texture": "#roof_dark"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "z",
+    "angle": 45
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/col_pressed"
+   },
+   {
+    "model": "backrooms:block/col_pressed_1"
+   },
+   {
+    "model": "backrooms:block/col_pressed_2"
+   }
+  ]
+ }
+}

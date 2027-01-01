@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "side": "backrooms:block/facility/purple_reinforced_concrete",
+  "top": "backrooms:block/facility/purple_reinforced_concrete",
+  "bottom": "backrooms:block/facility/purple_reinforced_concrete"
+ }
+}

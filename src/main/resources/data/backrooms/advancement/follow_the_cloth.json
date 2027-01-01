@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:park_anywhere",
+ "display": {
+  "icon": {
+   "id": "backrooms:hall_cloth"
+  },
+  "title": {
+   "translate": "advancements.backrooms.follow_the_cloth.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.follow_the_cloth.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "followed_the_cloth"
+   }
+  }
+ }
+}

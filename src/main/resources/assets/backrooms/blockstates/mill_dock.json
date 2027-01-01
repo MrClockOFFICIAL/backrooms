@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "head=false": {
+   "model": "backrooms:block/mill/dock"
+  },
+  "head=true": {
+   "model": "backrooms:block/mill/dock_edge"
+  }
+ }
+}

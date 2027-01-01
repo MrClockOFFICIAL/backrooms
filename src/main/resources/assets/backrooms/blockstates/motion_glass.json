@@ -1,0 +1,100 @@
+{
+ "variants": {
+  "layers=1,stage=0": {
+   "model": "backrooms:block/motion_glass_0_l1"
+  },
+  "layers=2,stage=0": {
+   "model": "backrooms:block/motion_glass_0_l2"
+  },
+  "layers=3,stage=0": {
+   "model": "backrooms:block/motion_glass_0_l3"
+  },
+  "layers=4,stage=0": {
+   "model": "backrooms:block/motion_glass_0_l4"
+  },
+  "layers=5,stage=0": {
+   "model": "backrooms:block/motion_glass_0_l5"
+  },
+  "layers=6,stage=0": {
+   "model": "backrooms:block/motion_glass_0_l6"
+  },
+  "layers=7,stage=0": {
+   "model": "backrooms:block/motion_glass_0_l7"
+  },
+  "layers=8,stage=0": {
+   "model": "backrooms:block/motion_glass_0_l8"
+  },
+  "layers=1,stage=1": {
+   "model": "backrooms:block/motion_glass_1_l1"
+  },
+  "layers=2,stage=1": {
+   "model": "backrooms:block/motion_glass_1_l2"
+  },
+  "layers=3,stage=1": {
+   "model": "backrooms:block/motion_glass_1_l3"
+  },
+  "layers=4,stage=1": {
+   "model": "backrooms:block/motion_glass_1_l4"
+  },
+  "layers=5,stage=1": {
+   "model": "backrooms:block/motion_glass_1_l5"
+  },
+  "layers=6,stage=1": {
+   "model": "backrooms:block/motion_glass_1_l6"
+  },
+  "layers=7,stage=1": {
+   "model": "backrooms:block/motion_glass_1_l7"
+  },
+  "layers=8,stage=1": {
+   "model": "backrooms:block/motion_glass_1_l8"
+  },
+  "layers=1,stage=2": {
+   "model": "backrooms:block/motion_glass_2_l1"
+  },
+  "layers=2,stage=2": {
+   "model": "backrooms:block/motion_glass_2_l2"
+  },
+  "layers=3,stage=2": {
+   "model": "backrooms:block/motion_glass_2_l3"
+  },
+  "layers=4,stage=2": {
+   "model": "backrooms:block/motion_glass_2_l4"
+  },
+  "layers=5,stage=2": {
+   "model": "backrooms:block/motion_glass_2_l5"
+  },
+  "layers=6,stage=2": {
+   "model": "backrooms:block/motion_glass_2_l6"
+  },
+  "layers=7,stage=2": {
+   "model": "backrooms:block/motion_glass_2_l7"
+  },
+  "layers=8,stage=2": {
+   "model": "backrooms:block/motion_glass_2_l8"
+  },
+  "layers=1,stage=3": {
+   "model": "backrooms:block/motion_glass_3_l1"
+  },
+  "layers=2,stage=3": {
+   "model": "backrooms:block/motion_glass_3_l2"
+  },
+  "layers=3,stage=3": {
+   "model": "backrooms:block/motion_glass_3_l3"
+  },
+  "layers=4,stage=3": {
+   "model": "backrooms:block/motion_glass_3_l4"
+  },
+  "layers=5,stage=3": {
+   "model": "backrooms:block/motion_glass_3_l5"
+  },
+  "layers=6,stage=3": {
+   "model": "backrooms:block/motion_glass_3_l6"
+  },
+  "layers=7,stage=3": {
+   "model": "backrooms:block/motion_glass_3_l7"
+  },
+  "layers=8,stage=3": {
+   "model": "backrooms:block/motion_glass_3_l8"
+  }
+ }
+}

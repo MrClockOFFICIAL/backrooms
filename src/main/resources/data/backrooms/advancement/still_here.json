@@ -1,0 +1,27 @@
+{
+ "parent": "backrooms:humming",
+ "display": {
+  "icon": {
+   "id": "backrooms:l1_clock"
+  },
+  "title": {
+   "translate": "advancements.backrooms.still_here.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.still_here.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:counted",
+   "conditions": {
+    "what": "visit_ticks",
+    "at_least": 24000
+   }
+  }
+ }
+}

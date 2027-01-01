@@ -77,6 +77,8 @@ public final class CollectiveBlocks {
     public static final Block DRAIN = register("col_drain", p -> new DecorBlock.Ghost(p, 3, 0, 3, 13, 0.5, 13), stone().noOcclusion());
     public static final Block HATCH = register("col_hatch", p -> new DecorBlock(p, 1, 0, 1, 15, 1, 15), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     public static final Block RAILING = register("col_railing", p -> new DecorBlock(p, 0, 0, 14, 16, 16, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    /** Two sides of a block: the one the plain rail has, and the next clockwise. */
+    public static final Block RAILING_CORNER = register("col_railing_corner", CornerRail::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
     public static final Block BENCH = register("col_bench", p -> new DecorBlock(p, 1, 0, 4, 15, 9, 12), indestructible(MapColor.WOOD, SoundType.WOOD).noOcclusion());
     public static final Block RADIATOR = register("col_radiator", p -> new DecorBlock(p, 1, 2, 12, 15, 12, 16), indestructible(MapColor.SNOW, SoundType.METAL).noOcclusion());
     public static final Block PLANT = register("col_potted_tree", p -> new DecorBlock.Ghost(p, 2, 0, 2, 14, 16, 14), indestructible(MapColor.PLANT, SoundType.GRASS).noOcclusion());
@@ -124,13 +126,90 @@ public final class CollectiveBlocks {
     /** The way out: the steel door at the top of a stairwell up to Level 0. */
     public static final Block EXIT_DOOR = register("col_exit_door", Exit::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 4));
     public static final Block EXIT_DOOR_TOP = register("col_exit_door_top", Exit::new, indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 4));
+    // the redone level's parts (tools/make_collective_parts.py): on a wall unless they say otherwise
+    /** A tube in a wire guard under a ceiling, along x or z; a failing one goes on and off like {@link #BULB}. */
+    public static final Block STRIP_LIGHT = register("col_strip_light", StripLight::new, indestructible(MapColor.SNOW, SoundType.GLASS).noOcclusion().noCollision()
+            .lightLevel(s -> s.getValue(LIT) ? 14 : 0).randomTicks());
+    public static final Block LITTLE_ROOM = register("col_little_room", LittleRoom::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(.6f).noOcclusion().lightLevel(s -> 12));
+    public static final Block BULKHEAD_LIGHT = register("col_bulkhead_light", p -> new DecorBlock.Ghost(p, 3, 4, 12, 13, 16, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion().lightLevel(s -> 11));
+    /** The top quarter of a block, all the way across: the edge of a floor, a shelf along a wall. */
+    public static final Block LEDGE = register("col_ledge", p -> new DecorBlock(p, 0, 12, 0, 16, 16, 16), stone().noOcclusion());
+    public static final Block FIN = register("col_fin", p -> new DecorBlock(p, 5.5, 0, 6, 10.5, 16, 16), stone().noOcclusion());
+    public static final Block PARAPET = register("col_parapet", p -> new DecorBlock(p, 0, 0, 10, 16, 16, 16), stone().noOcclusion());
+    public static final Block COFFER = register("col_coffer", Block::new, stone().noOcclusion());
+    /** A steel walkway's floor, level with the top of the block. */
+    public static final Block GRATING = register("col_grating", p -> new DecorBlock(p, 0, 14, 0, 16, 16, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block PIPES = register("col_pipes", p -> new DecorBlock.Ghost(p, 0, 2, 10, 16, 15, 16), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    public static final Block DUCT = register("col_duct", p -> new DecorBlock(p, 0, 4, 1, 16, 16, 15), indestructible(MapColor.METAL, SoundType.METAL).noOcclusion());
+    /** The survey crews' chalk: 0 nothing this way, 1 left, 2 right, 3 on up. (As you face the wall.) */
+    public static final IntegerProperty WAY = IntegerProperty.create("way", 0, 3);
+    public static final Block CHALK = register("col_chalk", Chalk::new, stone().noOcclusion().noCollision().replaceable());
+
+    public static class StripLight extends Bulb {
+        public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction.Axis> AXIS = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS;
+
+        public StripLight(BlockBehaviour.Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(LIT, true).setValue(FAILING, false).setValue(AXIS, Direction.Axis.X));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            super.createBlockStateDefinition(b);
+            b.add(AXIS);
+        }
+
+        @Override
+        public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext c) {
+            return defaultBlockState().setValue(AXIS, c.getHorizontalDirection().getAxis());
+        }
+
+        @Override
+        protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos p, net.minecraft.world.phys.shapes.CollisionContext c) {
+            return s.getValue(AXIS) == Direction.Axis.X ? Block.box(0, 11, 5, 16, 16, 11) : Block.box(5, 11, 0, 11, 16, 16);
+        }
+    }
+
+    public static class Chalk extends OnWall {
+        public Chalk(BlockBehaviour.Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WAY, 1));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(FACING, WAY);
+        }
+    }
+
     /** The endless stair: stepping on its top landing puts you back on the identical landing at its foot. */
     public static final Block LOOP = register("col_stair_loop", Loop::new, stone().noOcclusion().noCollision().replaceable());
 
+    // the four newer areas (tools/make_collective_copies.py)
+    public static final Block PRESSED = register("col_pressed", Block::new, stone()), PEBBLEDASH = register("col_pebbledash", Block::new, stone()),
+            STEEL_PLATE = register("col_steel_plate", Block::new, indestructible(MapColor.METAL, SoundType.METAL)), SLATS = register("col_slats", Block::new, indestructible(MapColor.WOOD, SoundType.WOOD)),
+            RUNNER = register("col_runner", Block::new, indestructible(MapColor.COLOR_RED, SoundType.WOOL)), FLAT_WINDOW = register("col_flat_window", Block::new, indestructible(MapColor.COLOR_BLACK, SoundType.GLASS)),
+            FLAT_WINDOW_LIT = register("col_flat_window_lit", Block::new, indestructible(MapColor.COLOR_YELLOW, SoundType.GLASS).lightLevel(s -> 9));
+
+    /** The underside of a drain, at the top of the long ladder: pushed, it opens beside a pool. */
+    public static final Block WAY_UP = register("col_way_up", WayUp::new, indestructible(MapColor.METAL, SoundType.METAL));
+
+    public static class WayUp extends Block {
+        public WayUp(BlockBehaviour.Properties p) {
+            super(p);
+        }
+
+        @Override
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (player instanceof ServerPlayer sp) net.lal.backrooms.pools.Poolrooms.enterFromBelow(sp);
+            return InteractionResult.SUCCESS;
+        }
+    }
+
     public static final List<Block> ALL = List.of(CONCRETE, CONCRETE_BOARD, CONCRETE_STAINED, CONCRETE_CRACKED, CONCRETE_DAMP, CONCRETE_DARK, FLOOR, FLOOR_SLABS, STAIRS, ROCK,
             TILE, CHECKER, PLASTER, PLASTER_DARK, YELLOW_PLASTER, CEILING_TILE, WINDOW, BULB, FLUORESCENT, EMERGENCY_LIGHT, SKYLIGHT, WIRE, STEEL_DOOR, STEEL_DOOR_TOP,
-            DARK_DOOR, BARRIER, PANEL, VENT, DRAIN, HATCH, RAILING, BENCH, RADIATOR, PLANT, PLANT_MID, PLANT_TOP, DEBRIS, PUDDLE, TIMBER_POST, CABLE_RUN, COT, MAP_BOARD, SIGN, SURVEY_NOTE,
-            SHAFT, EXIT_DOOR, EXIT_DOOR_TOP);
+            DARK_DOOR, BARRIER, PANEL, VENT, DRAIN, HATCH, RAILING, RAILING_CORNER, BENCH, RADIATOR, PLANT, PLANT_MID, PLANT_TOP, DEBRIS, PUDDLE, TIMBER_POST, CABLE_RUN, COT, MAP_BOARD, SIGN, SURVEY_NOTE,
+            SHAFT, EXIT_DOOR, EXIT_DOOR_TOP, LITTLE_ROOM, STRIP_LIGHT, BULKHEAD_LIGHT, LEDGE, FIN, PARAPET, COFFER, GRATING, PIPES, DUCT, CHALK, WAY_UP, PRESSED, PEBBLEDASH, STEEL_PLATE, SLATS, RUNNER, FLAT_WINDOW, FLAT_WINDOW_LIT);
 
     /** A bulb on its wire: a failing one goes out (and comes back) now and then. */
     public static class Bulb extends Block {
@@ -234,12 +313,35 @@ public final class CollectiveBlocks {
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (level instanceof ServerLevel s) {
-                player.getInventory().placeItemBackInInventory(net.lal.backrooms.rdd.Rdd.document(Collective.NOTE_BASE + state.getValue(NOTE) % Collective.NOTES),
+                player.getInventory().placeItemBackInInventory(net.lal.backrooms.rdd.Rdd.document(Collective.note(s, state.getValue(NOTE))),
                         net.minecraft.util.Prediction.SERVER_ONLY);
                 s.removeBlock(pos, false);
                 s.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
             }
             return InteractionResult.SUCCESS;
+        }
+    }
+
+    /** The first room, very small, in a box with no front. There's one in a world, and it stands on the floor of the room it's of. */
+    public static class LittleRoom extends DecorBlock {
+        /** Where it was found, as against wherever somebody has put it. */
+        public static final net.minecraft.world.level.block.state.properties.BooleanProperty FIRST = net.minecraft.world.level.block.state.properties.BooleanProperty.create("first");
+
+        public LittleRoom(BlockBehaviour.Properties p) {
+            super(p, 1, 0, 2, 15, 10, 14);
+            registerDefaultState(defaultBlockState().setValue(FIRST, false));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            super.createBlockStateDefinition(b);
+            b.add(FIRST);
+        }
+
+        @Override
+        protected void affectNeighborsAfterRemoval(BlockState s, ServerLevel L, BlockPos at, boolean moved) {
+            super.affectNeighborsAfterRemoval(s, L, at, moved);
+            if (s.getValue(FIRST)) Collective.littleTaken(L);
         }
     }
 
@@ -294,5 +396,5 @@ public final class CollectiveBlocks {
         }
     }
 
-    public static void init() {}
+    public static void init() { CollectiveThings.init(); }
 }

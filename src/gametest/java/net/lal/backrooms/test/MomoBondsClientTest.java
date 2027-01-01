@@ -152,7 +152,7 @@ public class MomoBondsClientTest implements FabricClientGameTest {
         for (Type t : Type.values()) {
             b.forceType(p.getUUID(), t, now);
             Map<Tactic, Integer> n = new EnumMap<>(Tactic.class);
-            for (int i = 0; i < 1500; i++) {
+            for (int i = 0; i < 6000; i++) {      // (with 1,500 the pet and the stranger came out too close about one time in a hundred)
                 mem.forget(p.getUUID());
                 m.personality().now = Personality.Disposition.WATCHFUL;
                 n.merge(Deception.decide(Deception.Moment.APPROACHED, m, p, true), 1, Integer::sum);

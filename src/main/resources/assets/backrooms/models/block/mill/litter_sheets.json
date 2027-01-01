@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "litter_sheets": "backrooms:block/mill/litter_sheets",
+  "particle": "backrooms:block/mill/litter_sheets"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.16999999999999998,
+    0
+   ],
+   "to": [
+    16,
+    0.16999999999999998,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#litter_sheets"
+    }
+   }
+  }
+ ]
+}

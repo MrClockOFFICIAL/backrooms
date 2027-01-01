@@ -9,7 +9,6 @@ import net.minecraft.sounds.SoundEvent;
 /** Level 94's sounds: the siren poles' happy tune, the dusk siren, and the Animations. */
 public final class Level94Sounds {
     /** A jaunty 1930s tune, played from the siren poles now and then by day. */
-    public static final SoundEvent SIREN_TUNE = register("level94.siren_tune");
     /** At nightfall the music stops: one long falling wail, then nothing. */
     public static final SoundEvent DUSK_SIREN = register("level94.dusk_siren");
     public static final SoundEvent HONK = register("level94.honk");

@@ -56,6 +56,8 @@ public final class Level0Basement {
         for (int t = 0; t < 4000 && spot == null; t++) {
             Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(r);
             int x0 = 25 + r.nextInt(S - 50), z0 = 25 + r.nextInt(S - 50);
+            if (M.v4 && t == 0 && M.stairDown != null) { dir = Direction.values()[M.stairDown[2]]; x0 = M.stairDown[0]; z0 = M.stairDown[1]; }
+            if (M.v4 && !round(M, x0, z0, dir)) continue;
             if (M.spawn != null && M.spawn.distManhattan(M.origin.offset(x0, 1, z0)) < 20) continue;
             if (M.staircase != null && Math.abs(M.staircase[0] - x0) + Math.abs(M.staircase[1] - z0) < 30) continue;
             if (stretch(M, x0, z0, dir, -2, 11) && noExtras(M, x0, z0, dir, -2, 11)) spot = new int[]{x0, z0, dir.ordinal()};
@@ -114,6 +116,8 @@ public final class Level0Basement {
         for (int t = 0; t < 4000 && spot == null; t++) {
             Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(r);
             int x0 = 25 + r.nextInt(S - 50), z0 = 25 + r.nextInt(S - 50);
+            if (M.v4 && t == 0 && M.stairDown != null) { dir = Direction.values()[M.stairDown[2]]; x0 = M.stairDown[0]; z0 = M.stairDown[1]; }
+            if (M.v4 && !round(M, x0, z0, dir)) continue;
             if (M.spawn != null && M.spawn.distManhattan(M.origin.offset(x0, 1, z0)) < 20) continue;
             if (M.staircase != null && Math.abs(M.staircase[0] - x0) + Math.abs(M.staircase[1] - z0) < 30) continue;
             if (stretch(M, x0, z0, dir, -2, 15) && noExtras(M, x0, z0, dir, -2, 11)) spot = new int[]{x0, z0, dir.ordinal()};
@@ -145,6 +149,13 @@ public final class Level0Basement {
                 .setValue(net.lal.backrooms.level1.Level1Blocks.Tube.AXIS, dir.getAxis()), flags);
         BackroomsTiles.get(level).addLayer(M.tileX, M.tileZ, B);
         return door;
+    }
+
+    /** Whether there's a way round a stair there. */
+    private static boolean round(Layout M, int x0, int z0, Direction dir) {
+        int[] m = net.lal.backrooms.level0.L0Build.rect(new int[]{x0, z0, dir.ordinal()}, -3, 12);
+        for (int x = m[0] - 1; x <= m[2] + 1; x++) for (int z = m[1] - 1; z <= m[3] + 1; z++) if (x < 1 || z < 1 || x >= BackroomsGenerator.TILE - 1 || z >= BackroomsGenerator.TILE - 1 || M.airTop[x][z] < 3) return false;
+        return true;
     }
 
     private static BlockState wallAt(BlockPos p, int y) {
@@ -292,6 +303,7 @@ public final class Level0Basement {
         Direction side = dir.getClockWise();
         BlockState paper = BackroomsMod.WALLPAPERS.get(M.paperAt(x0, z0)).defaultBlockState();
         BlockState board = BackroomsMod.BASEBOARDS.get(M.paperAt(x0, z0)).defaultBlockState();
+        BlockState crown = BackroomsMod.CROWNS.get(M.paperAt(x0, z0)).defaultBlockState();
         BlockState concrete = BackroomsMod.BASEMENT_WALL.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
         BlockState step = BackroomsMod.FISHER_MILL_CONCRETE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, dir.getOpposite());
         java.util.function.BiFunction<Integer, Integer, BlockPos.MutableBlockPos> col = (k, q) -> new BlockPos.MutableBlockPos(
@@ -307,13 +319,13 @@ public final class Level0Basement {
             for (int q : new int[]{-1, 2}) {                              // the stairwell's sides
                 BlockPos.MutableBlockPos c = col.apply(k, q);
                 for (int y = B + 1; y <= F; y++) set(level, c.setY(y), concrete, flags);
-                for (int y = F + 1; y <= F + BackroomsGenerator.NORMAL; y++) set(level, c.setY(y), y == F + 1 ? board : paper, flags);
+                for (int y = F + 1; y <= F + BackroomsGenerator.NORMAL; y++) set(level, c.setY(y), y == F + 1 ? board : y == F + BackroomsGenerator.NORMAL ? crown : paper, flags);
             }
         }
         // the far end, on the floor above: a wall across, so nobody walks straight off the top
         for (int q = -1; q <= 2; q++) {
             BlockPos.MutableBlockPos c = col.apply(DEPTH + 1, q);
-            for (int y = F + 1; y <= F + BackroomsGenerator.NORMAL; y++) set(level, c.setY(y), y == F + 1 ? board : paper, flags);
+            for (int y = F + 1; y <= F + BackroomsGenerator.NORMAL; y++) set(level, c.setY(y), y == F + 1 ? board : y == F + BackroomsGenerator.NORMAL ? crown : paper, flags);
             if (q == 0 || q == 1) for (int y = B + 1; y <= F; y++) set(level, c.setY(y), air, flags);   // headroom where it comes out below
             else for (int y = B + H + 1; y <= F; y++) set(level, c.setY(y), concrete, flags);
         }

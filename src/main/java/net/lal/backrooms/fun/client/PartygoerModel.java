@@ -153,5 +153,6 @@ public class PartygoerModel extends EntityModel<PartygoerModel.State> {
         if (s.stoop > 0) { body.xRot = Mth.lerp(s.stoop, body.xRot, 1.02f); head.xRot -= .8f * s.stoop; for (int i = 0; i < 2; i++) { leg[i].xRot -= .5f * s.stoop; shin[i].xRot += .75f * s.stoop; arm[i].xRot -= .8f * s.stoop; } hips.y += 2.2f * s.stoop; hips.z += 3 * s.stoop; }
         // the balloon goes straight up, whatever the arm does
         if (string.visible) { string.xRot = -(body.xRot + arm[1].xRot + fore[1].xRot) + Mth.sin(t * .05f) * .1f + much * .3f; string.zRot = -(body.zRot + arm[1].zRot) + Mth.cos(t * .043f) * .1f; string.xScale = string.zScale = 1; }
+        net.lal.backrooms.scare.client.Scares.bend(s, root());
     }
 }

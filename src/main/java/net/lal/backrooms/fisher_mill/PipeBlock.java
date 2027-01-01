@@ -21,6 +21,10 @@ public class PipeBlock extends RotatedPillarBlock {
         z = Block.box(a, a, 0, b, b, 16);
     }
 
+    /** Too much in the way to walk through: whoever's after you goes round it. */
+    @Override
+    protected boolean isPathfindable(BlockState s, net.minecraft.world.level.pathfinder.PathComputationType t) { return MillBlocks.passable(s); }
+
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return switch (state.getValue(AXIS)) {

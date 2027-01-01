@@ -1,0 +1,84 @@
+{
+ "textures": {
+  "f": "backrooms:block/facility/tinted_reinforced_glass_frame",
+  "particle": "backrooms:block/facility/tinted_reinforced_glass"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    15,
+    15
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "texture": "#f",
+     "cullface": "west"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "texture": "#f",
+     "cullface": "east"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#f",
+     "rotation": 90
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#f",
+     "rotation": 90,
+     "cullface": "up"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#f",
+     "rotation": 90
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#f",
+     "rotation": 90,
+     "cullface": "south"
+    }
+   }
+  }
+ ]
+}

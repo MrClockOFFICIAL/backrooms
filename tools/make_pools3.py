@@ -465,7 +465,7 @@ def sky_model(kind):
                     "up": {"texture": "#side", "cullface": "up"}, "north": {"texture": "#side", "cullface": "north"},
                     "south": {"texture": "#side", "cullface": "south"}, "east": {"texture": "#side", "cullface": "east"},
                     "west": {"texture": "#side", "cullface": "west"}}},
-                {"from": [0.5, 3, 0.5], "to": [15.5, 3.2, 15.5], "shade": False, "faces": {"down": {"texture": "#glow", "light_emission": 15}}}]}
+                {"from": [0.5, 3, 0.5], "to": [15.5, 3.2, 15.5], "shade_direction_override": "up", "light_emission": 15, "faces": {"down": {"texture": "#glow"}}}]}
 
 
 FACING6 = {"down": {}, "up": {"x": 180}, "north": {"x": 270}, "south": {"x": 90}, "west": {"x": 90, "y": 90}, "east": {"x": 90, "y": 270}}
@@ -482,8 +482,8 @@ for kind, title in PATCH.items():
     name = "pt_patch_" + kind
     # a flat sheet on the face of the block it sits on (the model's down face lies on the floor of the block above it... here: on the block's bottom)
     w(R + f"models/block/{name}.json", {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": {"all": f"backrooms:block/{name}", "particle": f"backrooms:block/{name}"},
-                                         "elements": [{"from": [0, 0.02, 0], "to": [16, 0.04, 16], "shade": False,
-                                                       "faces": {"up": {"texture": "#all", "light_emission": 12}, "down": {"texture": "#all", "light_emission": 12}}}]})
+                                         "elements": [{"from": [0, 0.02, 0], "to": [16, 0.04, 16], "shade_direction_override": "up", "light_emission": 12,
+                                                       "faces": {"up": {"texture": "#all"}, "down": {"texture": "#all"}}}]})
     w(R + f"blockstates/{name}.json", {"variants": {f"facing={f}": dict({"model": f"backrooms:block/{name}"}, **rot) for f, rot in {
         "up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 270}, "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}.items()}})
     item(name)
@@ -491,8 +491,8 @@ for kind, title in PATCH.items():
     ALL_BLOCKS.append(name)
 
 w(R + "models/block/pt_beam.json", {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": {"all": "backrooms:block/pt_beam", "particle": "backrooms:block/pt_beam"},
-                                   "elements": [{"from": [0.5, 0, 0.5], "to": [15.5, 16, 15.5], "shade": False,
-                                                 "faces": {s: {"texture": "#all", "light_emission": 6} for s in ("north", "south", "east", "west")}}]})
+                                   "elements": [{"from": [0.5, 0, 0.5], "to": [15.5, 16, 15.5], "shade_direction_override": "up", "light_emission": 6,
+                                                 "faces": {s: {"texture": "#all"} for s in ("north", "south", "east", "west")}}]})
 w(R + "blockstates/pt_beam.json", {"variants": {"": {"model": "backrooms:block/pt_beam"}}})
 item("pt_beam")
 lang["block.backrooms.pt_beam"] = "Light Beam"

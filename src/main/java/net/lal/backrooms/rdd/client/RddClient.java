@@ -26,7 +26,10 @@ public final class RddClient {
             }
         };
         net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.studio.StudioProps.TURNER, net.lal.backrooms.studio.client.TurnerRenderer::new);
-        net.lal.backrooms.client.Renderers.blockEntity(Rdd.CONTROLLER, RddRingRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry.register(java.util.List.of(net.minecraft.client.color.block.BlockTintSources.constant(net.lal.backrooms.fisher_mill.MillBones.AGED)), net.lal.backrooms.fisher_mill.MillBlocks.BONES);
+        net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.fisher_mill.MillPlant.WORKS, net.lal.backrooms.fisher_mill.client.WorksRenderer::new);
+        net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.fisher_mill.MillAreas.MOVING, net.lal.backrooms.fisher_mill.client.MovingRenderer::new);
+        net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.fisher_mill.MillRooms.SACKS, net.lal.backrooms.fisher_mill.client.SacksRenderer::new);
         net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.rdd.RddInstall.TOWER_ENTITY, TowerRenderer::new);
         net.lal.backrooms.client.Renderers.blockEntity(net.lal.backrooms.rdd.Cameras.CAMERA_ENTITY, CameraRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(Rdd.Status.TYPE, (p, ctx) -> Rdd.client.status(p.data()));

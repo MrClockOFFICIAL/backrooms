@@ -1,0 +1,5 @@
+{"title": "Nightmare", "about": "They come about three times as often, more at once, and hit harder.", "order": 3, "creatures": true, "hud": true,
+ "settings": {"Momo.spawnChance": "x3", "Momo.encounterCooldownTicks": "x0.33", "Momo.attackDamage": "x1.5", "Bacteria.spawnChance": "x3", "Bacteria.cooldownTicks": "x0.33", "Bacteria.maxActive": "x2", "Bacteria.attackDamage": "x1.5",
+  "Lodger.enabled": true, "Lodger.minMinutes": "x0.33", "Lodger.maxMinutes": "x0.33", "Lodger.dropDamage": "x1.5",
+  "StillLife.enabled": true, "StillLife.spawn.level0": "x0.33", "StillLife.spawn.studio": "x0.33", "StillLife.spawn.office": "x0.33", "StillLife.maxNear": "x2", "StillLife.maxRushersNear": "x2",
+  "Fun.partyHours": "x0.33", "Studio.songHours": "x0.33", "Basement.figureChance": "x3", "Clock.thirteenthOneNightIn": "x0.33", "Pipe.powerCutMinutes": "x0.33", "Scare.enabled": true}}

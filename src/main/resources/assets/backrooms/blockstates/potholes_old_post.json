@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "foot=true": {
+   "model": "backrooms:block/potholes_old_post_foot"
+  },
+  "foot=false": {
+   "model": "backrooms:block/potholes_old_post"
+  }
+ }
+}

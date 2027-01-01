@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  " Q ",
+  " L ",
+  " A "
+ ],
+ "key": {
+  "Q": "minecraft:glowstone_dust",
+  "L": "backrooms:gate_lamp_2",
+  "A": "backrooms:reinforced_alloy"
+ },
+ "result": {
+  "id": "backrooms:gate_lamp_3",
+  "count": 2
+ }
+}

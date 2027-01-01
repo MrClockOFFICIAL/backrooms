@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "backrooms:bacteria_spawn_egg"
+  },
+  "title": {
+   "translate": "advancements.backrooms.it_heard_you.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.it_heard_you.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:survived_hunt",
+   "conditions": {
+    "what": "bacteria"
+   }
+  }
+ }
+}

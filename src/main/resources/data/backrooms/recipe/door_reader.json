@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:door_panel_box",
+  "backrooms:circuit_board",
+  "backrooms:steel_ingot"
+ ],
+ "result": {
+  "id": "backrooms:door_reader",
+  "count": 1
+ }
+}

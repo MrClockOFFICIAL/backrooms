@@ -34,10 +34,10 @@ public final class LevelAmbience {
 
     private static int poolFarT = 600, poolFloorT = 500;
     private static final Loop[] poolAreas = new Loop[net.lal.backrooms.pools.PoolSounds.AREA.length];
-    private static Loop level0, pools, mill, den, potholes, level1, gild, gothic, fabled, motionDay, motionNight;
-    private static Loop colHum, colHall, colBuzz, latticeWind, dreamBreeze;
-    /** The Collective: what kind of space you're in (0 corridor, 1 great hall, 2 fluorescent rooms, 3 the dark), worked out now and then. */
-    private static int colSpace, colDripTimer = 100, colImpactTimer = 600, colBoomTimer = 1200, colCreakTimer = 400, colVentTimer = 300;
+    private static Loop potholesBelow, level0, pools, mill, den, potholes, motionDay, motionNight;
+    private static Loop colHum, colHall, colBuzz, colTunnel, colWind, colMachine, latticeWind, dreamBreeze;
+    /** The Collective: what kind of space you're in (0 corridor, 1 great hall, 2 rooms lit by tubes, 3 the dark, 4 the tunnels, 5 high up or under the open, 6 among the machines), worked out now and then. */
+    private static int colSpace, colDripTimer = 100, colImpactTimer = 600, colBoomTimer = 1200, colCreakTimer = 400, colVentTimer = 300, colBuildTimer = 2400;
     /** Level 1's: drips, a leaking pipe, the ducts groaning. */
     private static int l1DripTimer = 80, leakTimer = 500, groanTimer = 1500;
     /** the Level 0 update: the Studio's room tone, the Red Street's hum, Water Damage's four stages, and their one-offs. */
@@ -52,7 +52,7 @@ public final class LevelAmbience {
     private static Place place = Place.NONE;
     private static int checkTimer, oneShotTimer = 200;
     /** The mill's one-off sounds, each on its own clock: creaks now and then, a bang less often, the creepy ones rarely. */
-    private static int creakTimer = 200, bangTimer = 900, creepyTimer = 3000;
+    private static int creakTimer = 200, bangTimer = 900, creepyTimer = 3000, millDripTimer = 300, sheetTimer = 700, millGustTimer = 1100, pigeonTimer = 1500;
     /** Momo's den's, likewise: the hoard shifting, drips, the shelving, a music box, humming, a breath behind you. */
     /** The Potholes', likewise: gusts, far-off clangs, a sputtering lamp, distant rumbles. */
     private static int gustTimer = 200, clangTimer = 600, buzzTimer = 400, rumbleTimer = 1200;
@@ -79,31 +79,35 @@ public final class LevelAmbience {
             net.lal.backrooms.shop.client.EndClient.reset();
             net.lal.backrooms.longstair.client.StairAmbience.reset();
             net.lal.backrooms.pipes.client.PipeAmbience.reset();
-            level0 = pools = mill = den = potholes = level1 = gild = gothic = fabled = motionDay = motionNight = colHum = colHall = colBuzz = latticeWind = dreamBreeze = null;
+            net.lal.backrooms.dreamworld.client.DreamMusic.reset();
+            MillEcho.decay = 0;
+            potholesBelow = level0 = pools = mill = den = potholes = motionDay = motionNight = colHum = colHall = colBuzz = colTunnel = colWind = colMachine = latticeWind = dreamBreeze = null;
             return;
         }
         if (--checkTimer <= 0) {
             checkTimer = 20;
             place = detect(mc.level, p.blockPosition());
         }
+        net.lal.backrooms.dreamworld.client.DreamMusic.tick(mc, place == Place.DREAM);
         net.lal.backrooms.offices.client.OfficeAmbience.tick(mc, place == Place.OFFICES);
         net.lal.backrooms.home.client.HomeAmbience.tick(mc, place == Place.HOME);
         net.lal.backrooms.fun.client.FunAmbience.tick(mc, place == Place.FUN);
         net.lal.backrooms.shop.client.EndClient.tick(mc);
         net.lal.backrooms.longstair.client.StairAmbience.tick(mc);
         net.lal.backrooms.pipes.client.PipeAmbience.tick(mc);
-        level0 = keep(mc, level0, LevelSounds.LEVEL0_LOOP, place == Place.LEVEL0 && !net.lal.backrooms.shop.client.EndClient.inside(), 0.55f);
+        MillEcho.tick(mc, place == Place.MILL || place == Place.DEN);
+        Level0Machines.tick(mc, place == Place.LEVEL0);
+        level0 = keep(mc, level0, LevelSounds.LEVEL0_LOOP, place == Place.LEVEL0 && !net.lal.backrooms.shop.client.EndClient.inside(), 0.9f * Level0Hum.tick(mc, place == Place.LEVEL0));
         pools = keep(mc, pools, LevelSounds.POOLROOMS_LOOP, place == Place.POOLROOMS, 0.75f);
         mill = keep(mc, mill, LevelSounds.FISHER_MILL_LOOP, place == Place.MILL, 0.6f);
         den = keep(mc, den, LevelSounds.DEN_LOOP, place == Place.DEN, 0.75f);
-        potholes = keep(mc, potholes, LevelSounds.POTHOLES_LOOP, place == Place.POTHOLES, 0.6f);
+        boolean under = place == Place.POTHOLES && p != null && p.getY() < net.lal.backrooms.potholes.Potholes.FLOOR - 14, still = StormClient.last().phase() != 0;
+        potholes = keep(mc, potholes, LevelSounds.POTHOLES_LOOP, place == Place.POTHOLES && !under && !still, 0.6f);          // (the wind drops before a storm)
+        potholesBelow = keep(mc, potholesBelow, LevelSounds.POTHOLES_BELOW, under, 0.5f);
         // Level 1: the garage's tubes and ducts everywhere (but in a blackout); each sector's own sound over it
         boolean in1 = place == Place.LEVEL1, dark = net.lal.backrooms.level1.client.Level1Client.blackout();
         int sector = in1 ? net.lal.backrooms.level1.client.Level1Client.last().sector() : -1;
-        level1 = keep(mc, level1, LevelSounds.LEVEL1_LOOP, in1 && !dark && (sector == 0 || sector == 2), sector == 0 ? 0.6f : 0.25f);
-        gild = keep(mc, gild, net.lal.backrooms.level1.Level1Sounds.GILD_LOOP, sector == 1, 0.6f);
-        gothic = keep(mc, gothic, net.lal.backrooms.level1.Level1Sounds.GOTHIC_LOOP, sector == 2, 0.6f);
-        fabled = keep(mc, fabled, net.lal.backrooms.level1.Level1Sounds.FABLED_LOOP, sector == 4, 0.6f);
+        net.lal.backrooms.level1.client.HallsAmbience.tick(mc, p, in1, dark, sector);
         // the poolrooms dimension: each area its own sound
         int pa = place == Place.DEEP_POOLS ? net.lal.backrooms.pools.client.PoolClient.area() : -1;
         for (int k = 0; k < poolAreas.length; k++) poolAreas[k] = keep(mc, poolAreas[k], net.lal.backrooms.pools.PoolSounds.AREA[k], pa == k, 0.65f);
@@ -200,7 +204,8 @@ public final class LevelAmbience {
 
         if (place == Place.LEVEL1) {
             RandomSource r = p.getRandom();
-            if (--l1DripTimer <= 0) { l1DripTimer = 100 + r.nextInt(200); distant(mc, LevelSounds.LEVEL1_DRIP, r, 3, 14); }      // every 5-15 s
+            if (net.lal.backrooms.level1.client.Level1Client.last().sector() == 3 && --l1DripTimer <= 0) { l1DripTimer = 100 + r.nextInt(200); distant(mc, LevelSounds.LEVEL1_DRIP, r, 3, 14); }      // every 5-15 s
+            if (net.lal.backrooms.level1.client.Level1Client.last().place() != 0 || net.lal.backrooms.level1.client.Level1Client.last().sector() > 3) return;
             if (--leakTimer <= 0) { leakTimer = 600 + r.nextInt(900); distant(mc, LevelSounds.LEVEL1_LEAK, r, 6, 18); }          // every 30-75 s
             if (--groanTimer <= 0) { groanTimer = 1800 + r.nextInt(2400); distant(mc, LevelSounds.LEVEL1_GROAN, r, 12, 30); }   // every 1.5-3.5 min
             return;
@@ -216,19 +221,29 @@ public final class LevelAmbience {
         colHum = keep(mc, colHum, LevelSounds.COLLECTIVE_HUM, col && colSpace == 0, 0.5f);
         colHall = keep(mc, colHall, LevelSounds.COLLECTIVE_HALL, col && colSpace == 1, 0.7f);
         colBuzz = keep(mc, colBuzz, LevelSounds.COLLECTIVE_BUZZ, col && colSpace == 2, 0.45f);
+        colTunnel = keep(mc, colTunnel, LevelSounds.COLLECTIVE_TUNNEL, col && colSpace == 4, 0.6f);
+        colWind = keep(mc, colWind, LevelSounds.COLLECTIVE_WIND, col && colSpace == 5, 0.6f);
+        colMachine = keep(mc, colMachine, LevelSounds.COLLECTIVE_MACHINE, col && colSpace == 6, 0.65f);
         if (col) {
             RandomSource r = p.getRandom();
-            boolean big = colSpace == 1, inDark = colSpace == 3;
+            boolean big = colSpace == 1 || colSpace >= 5, inDark = colSpace == 3;
             if (--colDripTimer <= 0) { colDripTimer = (inDark ? 300 : 140) + r.nextInt(300); distant(mc, LevelSounds.COLLECTIVE_DRIP, r, 3, big ? 24 : 10); }
             if (--colImpactTimer <= 0) { colImpactTimer = 900 + r.nextInt(1800); if (!inDark || r.nextInt(3) == 0) distant(mc, LevelSounds.COLLECTIVE_IMPACT, r, big ? 24 : 12, big ? 48 : 24); }
             if (--colBoomTimer <= 0) { colBoomTimer = 1800 + r.nextInt(3000); if (big) distant(mc, LevelSounds.COLLECTIVE_BOOM, r, 30, 60); }
             if (--colCreakTimer <= 0) { colCreakTimer = 700 + r.nextInt(1200); distant(mc, LevelSounds.COLLECTIVE_CREAK, r, 6, 20); }
+            if (--colBuildTimer <= 0) { colBuildTimer = 4800 + r.nextInt(7200); distant(mc, LevelSounds.COLLECTIVE_BUILD, r, 40, 64); }      // somebody at work, every four to ten minutes
             if (--colVentTimer <= 0) { colVentTimer = 500 + r.nextInt(900); if (!inDark) distant(mc, LevelSounds.COLLECTIVE_VENT, r, 4, 12); }
             return;
         }
 
         if (place == Place.POTHOLES) {
             RandomSource r = p.getRandom();
+            if (p.getY() < net.lal.backrooms.potholes.Potholes.FLOOR - 14) {                                                          // under the road: water, and earth settling
+                if (--gustTimer <= 0) { gustTimer = 60 + r.nextInt(180); distant(mc, LevelSounds.POTHOLES_DRIP, r, 4, 18); }
+                if (--rumbleTimer <= 0) { rumbleTimer = 1200 + r.nextInt(2400); distant(mc, LevelSounds.POTHOLES_SETTLE, r, 10, 30); }
+                return;
+            }
+            if (StormClient.last().phase() != 0) return;                                                                             // (everything goes quiet)
             if (--gustTimer <= 0) { gustTimer = 300 + r.nextInt(500); distant(mc, LevelSounds.POTHOLES_GUST, r, 8, 24); }         // every 15-40 s
             if (--clangTimer <= 0) { clangTimer = 900 + r.nextInt(1500); distant(mc, LevelSounds.POTHOLES_CLANG, r, 20, 40); }    // every 45 s-2 min
             if (--buzzTimer <= 0) { buzzTimer = 500 + r.nextInt(900); distant(mc, LevelSounds.POTHOLES_BUZZ, r, 6, 16); }         // every 25-70 s
@@ -249,7 +264,7 @@ public final class LevelAmbience {
             if (--breathTimer <= 0) {                                                                                             // every 2-4 minutes, right behind you
                 breathTimer = 2400 + r.nextInt(2400);
                 double back = Math.toRadians(p.getYRot() + 90 + 180);
-                mc.getSoundManager().play(SimpleSoundInstance.forAmbientMood(LevelSounds.DEN_BREATH, r, Math.cos(back) * 1.2, 0.4, Math.sin(back) * 1.2));
+                near(mc, LevelSounds.DEN_BREATH, r, Math.cos(back) * 1.2, 0.4, Math.sin(back) * 1.2);
             }
             return;
         }
@@ -268,21 +283,25 @@ public final class LevelAmbience {
                 creepyTimer = 4000 + r.nextInt(6000);                             // every 3-8 minutes
                 distant(mc, LevelSounds.FISHER_MILL_CREEPY, r, 10, 28);
             }
+            if (--millDripTimer <= 0) { millDripTimer = 500 + r.nextInt(900); distant(mc, LevelSounds.MILL_DRIP, r, 4, 14); }           // every 25-70 s
+            if (--sheetTimer <= 0) { sheetTimer = 1200 + r.nextInt(2000); distant(mc, LevelSounds.MILL_SHEET, r, 12, 26); }              // every 1-2.7 min
+            if (--millGustTimer <= 0) { millGustTimer = 1600 + r.nextInt(2400); distant(mc, LevelSounds.MILL_GUST, r, 14, 30); }         // every 1.3-3.3 min
+            if (--pigeonTimer <= 0) { pigeonTimer = 1800 + r.nextInt(3000); distant(mc, LevelSounds.MILL_PIGEON, r, 10, 24); }          // every 1.5-4 min
             return;
         }
         if (place == Place.LEVEL0 && --ceilingT <= 0) {                       // every 5-12 min: something shifting in the ceiling, just above you
             RandomSource r = p.getRandom();
             ceilingT = 6000 + r.nextInt(8400);
             double a = r.nextDouble() * Math.PI * 2, d = 2 + r.nextInt(6);
-            mc.getSoundManager().play(SimpleSoundInstance.forAmbientMood(LevelSounds.CEILING_SHIFT, r, Math.cos(a) * d, 4 + r.nextInt(3), Math.sin(a) * d));
+            near(mc, LevelSounds.CEILING_SHIFT, r, Math.cos(a) * d, 4 + r.nextInt(3), Math.sin(a) * d);
         }
         if ((place == Place.LEVEL0 || place == Place.POOLROOMS) && --oneShotTimer <= 0) {
             RandomSource r = p.getRandom();
             boolean l0 = place == Place.LEVEL0;
             oneShotTimer = l0 ? 600 + r.nextInt(1200) : 100 + r.nextInt(240);
-            double a = r.nextDouble() * Math.PI * 2, d = l0 ? 10 + r.nextInt(14) : 4 + r.nextInt(12);
+            double a = r.nextDouble() * Math.PI * 2, d = 3 + (l0 ? 10 + r.nextInt(14) : 4 + r.nextInt(12)) * .2;                     // (nearer than it seems: see distant)
             SoundEvent e = l0 ? LevelSounds.LEVEL0_WEIRD : LevelSounds.POOLROOMS_DRIP;
-            mc.getSoundManager().play(SimpleSoundInstance.forAmbientMood(e, r, Math.cos(a) * d, l0 ? 0 : 3, Math.sin(a) * d));
+            near(mc, e, r, Math.cos(a) * d, l0 ? 0 : 3, Math.sin(a) * d);
         }
     }
 
@@ -292,17 +311,22 @@ public final class LevelAmbience {
         var lv = mc.level;
         BlockPos at = p.blockPosition();
         int up = 0;
-        while (up < 24 && lv.getBlockState(at.above(up + 1)).isAir()) up++;
+        while (up < 24 && lv.getBlockState(at.above(up + 1)).getCollisionShape(lv, at.above(up + 1)).isEmpty()) up++;
         int reach = 0;
+        boolean steel = false;
         for (Direction d : Direction.Plane.HORIZONTAL) {
             int k = 0;
-            while (k < 20 && lv.getBlockState(at.relative(d, k + 1).above()).isAir()) k++;
+            while (k < 20 && lv.getBlockState(at.relative(d, k + 1).above()).getCollisionShape(lv, at.relative(d, k + 1).above()).isEmpty()) k++;
             reach += k;
+            steel |= lv.getBlockState(at.relative(d, k + 1).above()).is(net.lal.backrooms.collective.CollectiveBlocks.STEEL_PLATE);
         }
         int light = lv.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, at);
         if (light <= 3) return 3;
+        if (at.getY() < 50) return 4;
+        if (up >= 24 || at.getY() > 100 && up >= 7) return 5;
+        if (steel && up >= 8) return 6;
         if (up >= 10 || reach >= 60) return 1;
-        for (int k = 2; k <= 7; k++) if (lv.getBlockState(at.above(k)).is(net.lal.backrooms.collective.CollectiveBlocks.FLUORESCENT)) return 2;
+        for (int k = 2; k <= 7; k++) if (lv.getBlockState(at.above(k)).is(net.lal.backrooms.collective.CollectiveBlocks.FLUORESCENT) || lv.getBlockState(at.above(k)).is(net.lal.backrooms.collective.CollectiveBlocks.STRIP_LIGHT)) return 2;
         return 0;
     }
 
@@ -359,7 +383,7 @@ public final class LevelAmbience {
         return fromBlock(mc, e, r, vol, net.lal.backrooms.studio.StudioBlocks.SPEAKER, 24, true);
     }
 
-    private static boolean fromBlock(Minecraft mc, SoundEvent e, RandomSource r, float vol, Block want, int reach, boolean fallback) {
+    public static boolean fromBlock(Minecraft mc, SoundEvent e, RandomSource r, float vol, Block want, int reach, boolean fallback) {
         BlockPos at = mc.player.blockPosition(), best = null;
         double bd = 1e9;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
@@ -392,9 +416,17 @@ public final class LevelAmbience {
                 mc.player.getX() + Math.cos(a) * d, mc.player.getY() + y, mc.player.getZ() + Math.sin(a) * d));
     }
 
-    private static void distant(Minecraft mc, SoundEvent e, RandomSource r, int min, int max) {
-        double a = r.nextDouble() * Math.PI * 2, d = min + r.nextInt(max - min);
-        mc.getSoundManager().play(SimpleSoundInstance.forAmbientMood(e, r, Math.cos(a) * d, r.nextInt(9) - 4, Math.sin(a) * d));
+    /** Plays one somewhere round you, {@code min} to {@code max} blocks off. Far ones are only brought nearer (a sound dies away at 16 blocks), so they stay faint but can be heard. */
+    public static void distant(Minecraft mc, SoundEvent e, RandomSource r, int min, int max) {
+        double a = r.nextDouble() * Math.PI * 2, d = 3 + (min + r.nextInt(max - min)) * .2;
+        near(mc, e, r, Math.cos(a) * d, (r.nextInt(9) - 4) * .5, Math.sin(a) * d);
+    }
+
+    /** Plays one this far from your ears. (Minecraft wants the place in the world, not the way to it.) */
+    public static SimpleSoundInstance near(Minecraft mc, SoundEvent e, RandomSource r, double x, double y, double z) {
+        SimpleSoundInstance it = SimpleSoundInstance.forAmbientMood(e, r, mc.player.getX() + x, mc.player.getEyeY() + y, mc.player.getZ() + z);
+        mc.getSoundManager().play(it);
+        return it;
     }
 
     /** Starts, keeps or fades out one loop. Returns the loop to keep tracking (or null once gone). */
@@ -491,7 +523,8 @@ public final class LevelAmbience {
         for (int dy = 0; dy >= -2; dy--) {
             BlockState s = level.getBlockState(at.offset(0, dy, 0));
             if (s.is(BackroomsMod.FISHER_MILL_PLANKS) || s.is(BackroomsMod.FISHER_MILL_CONCRETE) || s.is(BackroomsMod.FISHER_MILL_CONCRETE_STAIRS)
-                    || s.is(BackroomsMod.FISHER_MILL_STAIRS) || s.is(BackroomsMod.FISHER_MILL_DEBRIS))
+                    || s.is(BackroomsMod.FISHER_MILL_STAIRS) || s.is(BackroomsMod.FISHER_MILL_DEBRIS)
+                    || s.is(BackroomsMod.FISHER_MILL_MUD) || net.lal.backrooms.fisher_mill.MillBlocks.underfoot(s))
                 return true;
         }
         return false;

@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:being_watched",
+ "display": {
+  "icon": {
+   "id": "backrooms:momo_note"
+  },
+  "title": {
+   "translate": "advancements.backrooms.teachers_pet.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.teachers_pet.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:momo",
+   "conditions": {
+    "what": "gift"
+   }
+  }
+ }
+}

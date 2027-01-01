@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:ten_past",
+ "display": {
+  "icon": {
+   "id": "minecraft:oak_trapdoor"
+  },
+  "title": {
+   "translate": "advancements.backrooms.the_shed.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.the_shed.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:reached_place",
+   "conditions": {
+    "what": "shed"
+   }
+  }
+ }
+}

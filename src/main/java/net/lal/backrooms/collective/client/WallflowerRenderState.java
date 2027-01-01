@@ -8,6 +8,8 @@ public class WallflowerRenderState extends LivingEntityRenderState {
     public int form = 2;
     public final MovingBlockRenderState block = new MovingBlockRenderState();
     public boolean hasBlock;
+    /** 0 folded up as it was in the wall, 1 standing. */
+    public float unfold = 1;
     /** The figure takes the colour of the block it copies (ARGB). */
     public int tint = 0xFFFFFFFF;
     /** 0..1 from the creature's id: its own cadence, lean and drift. */

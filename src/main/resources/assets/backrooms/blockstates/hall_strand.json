@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "look=0,tip=false": {
+   "model": "backrooms:block/halls/strand_0_0"
+  },
+  "look=0,tip=true": {
+   "model": "backrooms:block/halls/strand_0_1"
+  },
+  "look=1,tip=false": {
+   "model": "backrooms:block/halls/strand_1_0"
+  },
+  "look=1,tip=true": {
+   "model": "backrooms:block/halls/strand_1_1"
+  }
+ }
+}

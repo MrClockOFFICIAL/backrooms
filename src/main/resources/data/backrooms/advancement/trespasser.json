@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:ten_past",
+ "display": {
+  "icon": {
+   "id": "minecraft:spectral_arrow"
+  },
+  "title": {
+   "translate": "advancements.backrooms.trespasser.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.trespasser.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "shot_at"
+   }
+  }
+ }
+}

@@ -42,7 +42,7 @@ public class LongLightClientTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
             server.runOnServer(s -> LongStair.enter(s.getPlayerList().getPlayers().getFirst()));
             LongStairClientTest.arrive(ctx, server);
-            long[] at = {-9_000_000_000_000_000_000L, -1_000_000_000_000L, -1_000_000L, 500, 1_000_000_000L, 8_000_000_000_000_000_000L};
+            long[] at = {-9_000_000_000_000_000_000L, -1_000_000_000_000L, -1_000_000L, 5_000, 1_000_000_000L, 8_000_000_000_000_000_000L};      // (not within 3000 of the Starting Room: it is gone after the first of these, and Ends turns you round)
             double was = -1;
             for (int i = 0; i < at.length; i++) {
                 go(ctx, server, at[i], false);

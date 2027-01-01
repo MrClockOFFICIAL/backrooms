@@ -86,10 +86,15 @@ public class LongLiftClientTest implements FabricClientGameTest {
                 StairLifts.Cab c = cab;
                 look(ctx, server, Vec3.atBottomCenterOf(c.at(-3, 0, 2)), Vec3.atCenterOf(c.at(-1, 1, 2)).add(c.in().getStepX() * .4, 0, c.in().getStepZ() * .4));
                 for (int t = 0; t < 400 && state(server, c) != 0; t++) ctx.waitTick();
+                int blew = 0;                                                // pressed in still air: the wind has three seconds' warning, and its own test
+                for (; blew < 1200 && gust(server) >= 0; blew++) ctx.waitTick();
                 look(ctx, server, Vec3.atBottomCenterOf(c.at(-3, 0, 2)), Vec3.atCenterOf(c.at(-1, 1, 2)).add(c.in().getStepX() * .4, 0, c.in().getStepZ() * .4));      // (a gust may have moved you meanwhile)
                 ctx.getInput().pressKey(o -> o.keyUse);
                 ctx.waitTicks(5);
-                check(state(server, c) == 1, "the button on the landing doesn't work");
+                String how = "state " + state(server, c) + ", gust " + gust(server) + " (waited " + blew + "), aimed at " + ctx.computeOnClient(mc -> mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult h
+                        ? h.getType() + " " + mc.level.getBlockState(h.getBlockPos()) + " at " + h.getBlockPos().toShortString() + " from " + mc.player.position() : "" + mc.hitResult) + ", the button's by " + c.at(-1, 1, 2).toShortString();
+                System.out.println("[lift] pressed on the landing: " + how);
+                check(state(server, c) == 1, "the button on the landing doesn't work: " + how);
             }
             // a dead one
             server.runOnServer(s -> LongStair.enter(s.getPlayerList().getPlayers().getFirst()));
@@ -148,6 +153,12 @@ public class LongLiftClientTest implements FabricClientGameTest {
         Vec3 d = at.subtract(from.add(0, 1.62, 0));
         LongStairClientTest.at(ctx, server, from.x, from.y, from.z, (float) Math.toDegrees(Math.atan2(-d.x, d.z)), (float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z))));
         ctx.waitTicks(3);
+    }
+
+    /** Ticks since the wind began here, or -1 in still air. */
+    static int gust(TestServerContext server) {
+        Num n = LongStairClientTest.number(server);
+        return server.computeOnServer(q -> net.lal.backrooms.longstair.Climate.gust(n, q.getPlayerList().getPlayers().getFirst().level().getGameTime()));
     }
 
     /** How far they go, by chance. */

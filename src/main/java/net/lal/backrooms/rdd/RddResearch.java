@@ -151,6 +151,7 @@ public final class RddResearch {
 
         @Override
         protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+            if (stack.is(net.minecraft.world.item.Items.PAPER)) { if (player instanceof ServerPlayer sp) CellReports.ask(sp, pos, stack); return InteractionResult.SUCCESS; }
             int tier = Rdd.schematicTier(stack);
             if (tier == 0) return InteractionResult.TRY_WITH_EMPTY_HAND;
             if (player instanceof ServerPlayer sp) analyse(sp, pos, tier);
@@ -229,12 +230,19 @@ public final class RddResearch {
         p.sendOverlayMessage(Component.translatable("rdd.backrooms.analysing"));
     }
 
+    /** Something in a cell, looked into for a report. */
+    static void study(ServerPlayer p, BlockPos pos, int doc) {
+        JOBS.put(p.getUUID(), new Job(pos.immutable(), doc, new int[]{RddConfig.get().researchSeconds * 20}));
+        p.level().playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.5f, 1.8f);
+        p.sendOverlayMessage(Component.translatable("rdd.backrooms.analysing"));
+    }
+
     public static void tick(MinecraftServer server) {
         if (JOBS.isEmpty()) return;
         JOBS.entrySet().removeIf(e -> {
             ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
             Job j = e.getValue();
-            if (p == null || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(j.pos)) > 36 || !p.level().getBlockState(j.pos).is(RESEARCH_COMPUTER)) {
+            if (p == null || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(j.pos)) > 36 || !(p.level().getBlockState(j.pos).is(RESEARCH_COMPUTER) || j.tier >= CellReports.FIRST && p.level().getBlockEntity(j.pos) instanceof net.lal.backrooms.gate.GateMachine)) {
                 if (p != null) p.sendOverlayMessage(Component.translatable("rdd.backrooms.analysis_interrupted"));
                 return true;
             }
@@ -245,7 +253,8 @@ public final class RddResearch {
                 ((ServerLevel) p.level()).playSound(null, j.pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.2f, 1.6f + p.getRandom().nextFloat() * 0.3f);
             }
             if (left > 0) return false;
-            unlock(p, j.tier);
+            if (j.tier >= CellReports.FIRST) CellReports.done(p, j.pos, j.tier);
+            else unlock(p, j.tier);
             return true;
         });
     }

@@ -308,6 +308,7 @@ public final class Dangers {
 
     /** One lamp near a player flickers: off for a moment, and on again. */
     private static void flicker(ServerLevel L, ServerPlayer p, long now) {
+        if (net.lal.backrooms.panel.PanelConfig.steady()) return;
         RandomSource r = L.getRandom();
         List<BlockPos> near = new ArrayList<>();
         for (Plan plan : about(L, p.position(), 20)) if (!out(L, new BlockPos(plan.i * Maze.S, Maze.floorY(plan.d), plan.j * Maze.S))) for (BlockPos q : things(plan).lamps) if (q.distSqr(p.blockPosition()) < 400) near.add(q);

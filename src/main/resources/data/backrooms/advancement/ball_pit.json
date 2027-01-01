@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:smile",
+ "display": {
+  "icon": {
+   "id": "backrooms:l94_ball_pit"
+  },
+  "title": {
+   "translate": "advancements.backrooms.ball_pit.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.ball_pit.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:reached_place",
+   "conditions": {
+    "what": "pit_bottom"
+   }
+  }
+ }
+}

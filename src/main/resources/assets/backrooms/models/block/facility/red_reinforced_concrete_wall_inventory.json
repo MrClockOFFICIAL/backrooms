@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/wall_inventory",
+ "textures": {
+  "wall": "backrooms:block/facility/red_reinforced_concrete"
+ }
+}

@@ -17,5 +17,5 @@ public class ChannelMixin {
     @Shadow @Final private int source;
 
     @Inject(method = {"play", "setVolume"}, at = @At("HEAD"))
-    private void backrooms$dull(CallbackInfo ci) { FunDull.on(source); }
+    private void backrooms$dull(CallbackInfo ci) { FunDull.on(source); net.lal.backrooms.client.MillEcho.on(source); }
 }

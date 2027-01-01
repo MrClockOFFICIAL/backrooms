@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KAK",
+  "XCX",
+  "KAK"
+ ],
+ "key": {
+  "K": "backrooms:steel_bulkhead",
+  "A": "backrooms:reinforced_alloy",
+  "X": "minecraft:piston",
+  "C": "backrooms:circuit_board"
+ },
+ "result": {
+  "id": "backrooms:frame_controller",
+  "count": 1
+ }
+}

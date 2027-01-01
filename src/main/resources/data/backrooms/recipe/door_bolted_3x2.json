@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:door_section",
+  "backrooms:door_section",
+  "backrooms:door_section",
+  "minecraft:piston",
+  "minecraft:piston",
+  "minecraft:obsidian",
+  "minecraft:redstone"
+ ],
+ "result": {
+  "id": "backrooms:door_bolted_3x2",
+  "count": 1
+ }
+}

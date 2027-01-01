@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:rusted_riveted_steel",
+ "result": {
+  "id": "backrooms:rusted_riveted_steel_stairs",
+  "count": 1
+ }
+}

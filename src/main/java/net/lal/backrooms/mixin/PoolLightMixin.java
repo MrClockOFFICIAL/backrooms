@@ -15,9 +15,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PoolLightMixin {
     @Inject(method = "extract", at = @At("RETURN"), require = 0)
     private void backrooms$deep(LightmapRenderState state, float partial, CallbackInfo ci) {
+        float l = net.lal.backrooms.scare.client.Scares.lights();                                  // a jumpscare that puts the lights out
+        if (l < 1 && state.needsUpdate) {
+            state.blockFactor *= l;
+            state.skyFactor *= l;
+            state.nightVisionEffectIntensity *= l;
+            state.brightness *= l;
+            if (state.ambientColor != null) state.ambientColor = new Vector3f(state.ambientColor).mul(l);
+            return;
+        }
         float s = net.lal.backrooms.longstair.client.StairClient.ambient();                    // the endless staircase: by the number of the step
         if (s != 1 && state.ambientColor != null) state.ambientColor = new Vector3f(state.ambientColor).mul(s);
-        float k = Math.max(PoolClient.dark(), StudioClient.dark());
+        float k = Math.max(Math.max(PoolClient.dark(), StudioClient.dark()), net.lal.backrooms.fisher_mill.client.TornDark.dark());
         if (k > 0.01f && state.ambientColor != null) state.ambientColor = new Vector3f(state.ambientColor).mul(1 - k);
         else if (PoolClient.floor() == 1 && state.ambientColor != null) state.ambientColor = new Vector3f(state.ambientColor).mul(1.45f, 1.36f, 1.16f);      // the Roof: brighter, and warm
     }

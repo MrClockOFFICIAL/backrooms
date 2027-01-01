@@ -1,0 +1,283 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "dark_wood": "backrooms:block/mill/obj/dark_wood",
+  "rust": "backrooms:block/mill/obj/rust",
+  "particle": "backrooms:block/mill/obj/dark_wood"
+ },
+ "elements": [
+  {
+   "from": [
+    -2,
+    0,
+    3
+   ],
+   "to": [
+    3,
+    0.8,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11,
+      15.2,
+      16,
+      16.0
+     ],
+     "texture": "#dark_wood"
+    },
+    "south": {
+     "uv": [
+      11,
+      15.2,
+      16,
+      16.0
+     ],
+     "texture": "#dark_wood"
+    },
+    "east": {
+     "uv": [
+      3,
+      15.2,
+      16,
+      16.0
+     ],
+     "texture": "#dark_wood"
+    },
+    "west": {
+     "uv": [
+      3,
+      15.2,
+      16,
+      16.0
+     ],
+     "texture": "#dark_wood"
+    },
+    "up": {
+     "uv": [
+      11,
+      3,
+      16,
+      16
+     ],
+     "texture": "#dark_wood"
+    },
+    "down": {
+     "uv": [
+      11,
+      3,
+      16,
+      16
+     ],
+     "texture": "#dark_wood"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    0,
+    3
+   ],
+   "to": [
+    11,
+    0.8,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.2,
+      15.2,
+      15.2,
+      16.0
+     ],
+     "texture": "#dark_wood"
+    },
+    "south": {
+     "uv": [
+      10.2,
+      15.2,
+      15.2,
+      16.0
+     ],
+     "texture": "#dark_wood"
+    },
+    "east": {
+     "uv": [
+      3,
+      15.2,
+      16,
+      16.0
+     ],
+     "texture": "#dark_wood"
+    },
+    "west": {
+     "uv": [
+      3,
+      15.2,
+      16,
+      16.0
+     ],
+     "texture": "#dark_wood"
+    },
+    "up": {
+     "uv": [
+      11,
+      3,
+      16,
+      16
+     ],
+     "texture": "#dark_wood"
+    },
+    "down": {
+     "uv": [
+      11,
+      3,
+      16,
+      16
+     ],
+     "texture": "#dark_wood"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0.8,
+    14
+   ],
+   "to": [
+    16,
+    1.2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      14.8,
+      16,
+      15.2
+     ],
+     "texture": "#rust"
+    },
+    "south": {
+     "uv": [
+      0,
+      14.8,
+      16,
+      15.2
+     ],
+     "texture": "#rust"
+    },
+    "east": {
+     "uv": [
+      8.52,
+      14.8,
+      10.52,
+      15.2
+     ],
+     "texture": "#rust"
+    },
+    "west": {
+     "uv": [
+      8.52,
+      14.8,
+      10.52,
+      15.2
+     ],
+     "texture": "#rust"
+    },
+    "up": {
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "down": {
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    15
+   ],
+   "to": [
+    16,
+    2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      14,
+      16.0,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      14,
+      16.0,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "east": {
+     "uv": [
+      9.5,
+      14,
+      10.5,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "west": {
+     "uv": [
+      9.5,
+      14,
+      10.5,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "up": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "down": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": "#rust"
+    }
+   }
+  }
+ ]
+}

@@ -213,7 +213,7 @@ def drawings():
         im.save(os.path.join(A, f"textures/block/momo_drawing_{i}.png"))
         face = {"uv": [0, 0, 16, 16], "texture": "#g"}
         save(f"models/block/momo_gift_drawing_{i}.json", {"ambientocclusion": False, "textures": {"g": f"backrooms:block/momo_drawing_{i}", "particle": f"backrooms:block/momo_drawing_{i}"},
-             "elements": [{"from": [1, 1, 15.94], "to": [15, 15, 15.95], "shade": False, "faces": {"north": face}}]})
+             "elements": [{"from": [1, 1, 15.94], "to": [15, 15, 15.95], "shade_direction_override": "up", "faces": {"north": face}}]})
     states("momo_gift_drawing", [(f"momo_gift_drawing_{i}", 0) for i in range(5)])
 
 

@@ -215,6 +215,7 @@ public final class Level1Blocks {
                     return InteractionResult.SUCCESS;
                 }
                 server.setBlock(pos, state.setValue(OPENED, true), Block.UPDATE_CLIENTS);
+                net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.INTERACTED, player, "locker_pried");
                 stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
                 server.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 0.7f);
                 for (ItemStack s : loot(server.getRandom())) if (!player.getInventory().add(s)) player.spawnAtLocation(server, s);
@@ -443,6 +444,7 @@ public final class Level1Blocks {
             if (level instanceof ServerLevel server && player instanceof net.minecraft.server.level.ServerPlayer sp) {
                 Direction out = state.getValue(FACING);
                 sp.setAttached(Level1.CAME_FROM, server.dimension().identifier() + "|" + pos.relative(out).getX() + "|" + pos.getY() + "|" + pos.relative(out).getZ() + "|" + (int) out.toYRot());
+                net.lal.backrooms.LevelLinks.by(sp, Level1.GENERATOR);
                 Level1.enter(sp);
             }
             return InteractionResult.SUCCESS;

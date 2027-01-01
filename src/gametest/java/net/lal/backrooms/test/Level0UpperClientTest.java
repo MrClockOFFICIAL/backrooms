@@ -30,12 +30,15 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** The floors over Level 0's main one go on past the section you climbed up in, and have staircases down of their own. */
 public class Level0UpperClientTest implements FabricClientGameTest {
+    /** How high over the main floor the crawlspace runs: under the floor above it, in the new generator. */
+    static final int C = BackroomsGenerator.CRAWL_UNDER;
+
     static final int T = BackroomsGenerator.TILE, G = BackroomsGenerator.FLOOR_GAP, F = 64;
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
         net.lal.backrooms.stilllife.StillLifeConfig.get().enabled = false;
@@ -129,7 +132,7 @@ public class Level0UpperClientTest implements FabricClientGameTest {
                 for (int t = 0; t < 8 && (m == null || m.crawl.size() < 2); t++) m = BackroomsGenerator.generateFloor(L, tx = 440 + 3 * t, 30, 0, F, null, RandomSource.create(50 + t));
                 check(m != null && m.crawl.size() >= 2, "no crawlspace");
                 Map<BlockPos, BlockState> was = new HashMap<>();
-                for (int x = 1; x < T; x++) for (int z = 1; z < T; z++) for (int y = F + 17; y <= F + 20; y++) {
+                for (int x = 1; x < T; x++) for (int z = 1; z < T; z++) for (int y = F + C; y <= F + C + 3; y++) {
                     BlockPos p = new BlockPos(tx * T + x, y, 30 * T + z);
                     BlockState b = L.getBlockState(p);
                     if (!b.isAir()) was.put(p, b);
@@ -140,7 +143,7 @@ public class Level0UpperClientTest implements FabricClientGameTest {
                 Layout O = floor(tx, 30, 1);
                 int[] h0 = m.crawl.get(0), h1 = m.crawl.get(1);
                 BlockPos a = mouth(m, h0), b = mouth(m, h1);
-                int n = StrataWalk.walk(L, a, b, tx * T, 30 * T, tx * T + T, 30 * T + T, F + 17, F + 20);
+                int n = StrataWalk.walk(L, a, b, tx * T, 30 * T, tx * T + T, 30 * T + T, F + C, F + C + 3);
                 BlockPos head = head(O, O.stairs.get(0));
                 Set<Long> got = walk(L, head, tx * T, 30 * T, tx * T + T, 30 * T + T, F + G - 2, F + G + 4);
                 int all = 0, r = 0;
@@ -150,6 +153,7 @@ public class Level0UpperClientTest implements FabricClientGameTest {
                     if (got.contains(key(tx * T + x, F + G + 1, 30 * T + z))) r++;
                 }
                 System.out.printf("[upper] over a crawlspace: %d of its %d blocks changed, %d steps through the tunnel, %d of %d places can be walked to%n", changed, was.size(), n, r, all);
+                check(!was.isEmpty(), "there was no tunnel where it was looked for");
                 check(changed == 0, "the crawlspace was cut into");
                 check(n > 0, "the crawlspace's tunnel is blocked");
                 check(!got.contains(key(a.getX(), a.getY(), a.getZ())), "the tunnel is open to the floor round it");
@@ -266,7 +270,7 @@ public class Level0UpperClientTest implements FabricClientGameTest {
 
     static BlockPos mouth(Layout m, int[] h) {
         Direction d = Direction.values()[h[2]].getOpposite();
-        return new BlockPos(m.origin.getX() + h[0] + d.getStepX(), F + 18, m.origin.getZ() + h[1] + d.getStepZ());
+        return new BlockPos(m.origin.getX() + h[0] + d.getStepX(), F + C + 1, m.origin.getZ() + h[1] + d.getStepZ());
     }
 
     /** Air must not get out of a floor, up past its ceilings or down through its floor (the stairs down are shut off for this). */

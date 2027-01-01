@@ -1,0 +1,80 @@
+{
+ "textures": {
+  "f": "backrooms:block/facility/armoured_glass_frame",
+  "particle": "backrooms:block/facility/armoured_glass"
+ },
+ "elements": [
+  {
+   "from": [
+    15,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    1
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#f"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#f",
+     "cullface": "east"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "texture": "#f",
+     "cullface": "down"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "texture": "#f",
+     "cullface": "up"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#f",
+     "cullface": "north"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#f"
+    }
+   }
+  }
+ ]
+}

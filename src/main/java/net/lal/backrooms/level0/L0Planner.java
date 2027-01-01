@@ -41,10 +41,18 @@ public final class L0Planner {
         public boolean photo;
         /** This one is {@link net.lal.backrooms.shop.EndShop The End Is Near}: solid here, built by its own class afterwards. */
         public boolean shop;
+        /** Solid (as {@link #shop} is), with a {@link net.lal.backrooms.fisher_mill.TornWay torn wall}'s passage in it. */
+        public boolean torn;
         /** The ceiling height this zone was dealt (V3 only; 0 = the module's own choice). */
         public int want;
         /** V3: how many blocks higher (+) or lower (-) than the main floor this zone's floor is (0 = the main floor). */
         public int rise;
+        /** Close to the open space (Hybrid): plain yellow, mostly, and less in it. */
+        public boolean near;
+        /** One of {@link L0Scale}'s, or 0. */
+        public int scale;
+        /** The new planner's: the floor in front of the doorways in the section's edge that open into this one, {x0, z0, x1, z1, side}. */
+        public final List<int[]> gates = new ArrayList<>();
 
         Zone(int id, int x0, int z0, int x1, int z1) {
             this.id = id;
@@ -67,6 +75,8 @@ public final class L0Planner {
     public static final class Ctx {
         public final Layout L;
         public final int k;
+        /** This floor's own number, for dice that mustn't disturb {@link #r}. */
+        public long salt;
         /** This floor's own finish weights (upper floors), worked out the first time a zone asks. */
         public double[] floorMood;
         public final Random r;
@@ -81,6 +91,9 @@ public final class L0Planner {
         public final boolean[][] blocked = new boolean[SIZE][SIZE];
         public final List<int[]> seeds = new ArrayList<>();
         public final List<Zone> zones = new ArrayList<>();
+        /** The new planner's: rectangles that stay bare floor, and the doorways the zone being filled wants. */
+        public final List<int[]> claims = new ArrayList<>();
+        final List<L0Rooms.Door> doors = new ArrayList<>();
 
         Ctx(Layout L, int k, Random r, L0Tower tower) {
             this.L = L;
@@ -130,6 +143,11 @@ public final class L0Planner {
             return in(x, z) && owner[x][z] == zn.id;
         }
 
+        /** Whether a column is this zone's, the section's outermost included. */
+        public boolean edge(Zone zn, int x, int z) {
+            return owner[x][z] == zn.id;
+        }
+
         public boolean open(int x, int z) {
             return in(x, z) && L.airTop[x][z] >= 2 && !L.noFloor[x][z] && !L.pit[x][z] && !blocked[x][z];
         }
@@ -144,6 +162,7 @@ public final class L0Planner {
         L0Tower tower = L.v3 ? L0Tower.none(seed, tx, tz) : L0Tower.cached(seed, tx, tz);
         Random r = new Random(L0Tower.hash(seed, tx, tz, 500 + k));
         Ctx c = new Ctx(L, k, r, tower);
+        c.salt = L0Tower.hash(seed, tx, tz, 900 + k);
         L.floorIndex = k;
         // 0. solid to start with
         for (int x = 0; x < SIZE; x++)
@@ -284,7 +303,7 @@ public final class L0Planner {
      * so every change of level is a run of half-steps (slabs) you can walk up and down without jumping. The strip near the section's
      * edge, the spawn and any pitfall stay at the main floor, so neighbouring sections always meet at the same height.
      */
-    private static void heights(Ctx c, int spawnX, int spawnZ) {
+    static void heights(Ctx c, int spawnX, int spawnZ) {
         Layout L = c.L;
         boolean[][] pin = new boolean[SIZE][SIZE];
         int strip = 9;
@@ -295,6 +314,13 @@ public final class L0Planner {
                 pin[x][z] = x < strip || z < strip || x >= SIZE - strip || z >= SIZE - strip || L.pit[x][z] || L.noFloor[x][z]
                         || (spawnX > 0 && Math.abs(x - spawnX) < 4 && Math.abs(z - spawnZ) < 4);
                 if (pin[x][z]) L.rise[x][z] = 0;
+            }
+        if (L.v4) for (L0Rooms.Door d : L.doors)                               // a doorway is level, and so is the floor either side of it: the slope begins inside
+            for (int n = -1; n <= d.deep; n++) for (int w = 0; w < d.wide; w++) {
+                int x = d.alongX ? d.x + w : d.x + n, z = d.alongX ? d.z + n : d.z + w;
+                if (x < 0 || z < 0 || x >= SIZE || z >= SIZE) continue;
+                pin[x][z] = true;
+                L.rise[x][z] = 0;
             }
         // 1. nothing near a pinned column may be lower than the slope allows: raise it to (minus its distance from the nearest pinned column)
         int[][] dist = new int[SIZE][SIZE];
@@ -342,11 +368,12 @@ public final class L0Planner {
                 for (int dx = -1; dx <= 1; dx++)
                     for (int dz = -1; dz <= 1; dz++) {
                         int nx = x + dx, nz = z + dz;
-                        if (nx < 0 || nz < 0 || nx >= SIZE || nz >= SIZE || L.airTop[nx][nz] == 0) continue;
+                        if (nx < 0 || nz < 0 || nx >= SIZE || nz >= SIZE || L.airTop[nx][nz] == 0 || L.v4 && c.owner[nx][nz] != c.owner[x][z]) continue;
                         lowRise = Math.min(lowRise, L.rise[nx][nz]);
                         topAbs = Math.max(topAbs, floorBlock(L.rise[nx][nz]) + L.ceil[nx][nz] + 1);
                     }
                 if (lowRise == Integer.MAX_VALUE) continue;
+                if (L.v4) lowRise &= ~1;
                 L.rise[x][z] = lowRise;
                 L.ceil[x][z] = Math.max(L.ceil[x][z], topAbs - floorBlock(lowRise) - 1);
             }

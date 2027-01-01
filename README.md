@@ -176,7 +176,7 @@ Hunger, thirst and your own head get in anywhere.
 
 A sealed room of bulkhead with an observation window, a locked door, a light, a battery cabinet, a camera and a **cell controller** holds nearly anything you can get into it. The controller says what's missing and keeps a log. The **cell kit** shows where it all goes and builds it from what you're carrying. With something inside, give a research computer nearby (within 32 blocks) a sheet of paper and wait by it for a report on what you've got. There are a few it won't hold.
 
-**Settings:** `config/backrooms_doors.json`, `config/backrooms_reinforced.json`, `config/backrooms_facility.json`. The sounds are all worked out by the mod's own tools, from the size, thickness and works of each door; `docs/audio/doors_sources.md`, which comes with the release, has the numbers.
+**Settings:** `config/backrooms_doors.json`, `config/backrooms_reinforced.json`, `config/backrooms_facility.json`. The sounds are all worked out by the mod's own tools, from the size, thickness and works of each door; [docs/audio/doors_sources.md](docs/audio/doors_sources.md) has the numbers.
 
 ## Achievements
 

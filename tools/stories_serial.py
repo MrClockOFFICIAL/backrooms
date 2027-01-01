@@ -40,11 +40,11 @@ That's what frightened me, in the end. I got out, dried off with my own shirt, a
 ("Ruth's Diary", "motion", "Ruth's Diary, Part 5", """
 Green hills. Little houses on top of every hill like a child drew them. A sky so blue it hurts. I cried when I came through the mint door. I thought I was home.
 
-There's a siren pole by the fountain. At dusk it plays a tune, like an ice cream van. Then it stops playing a tune and just wails.
+There's a siren pole by the fountain. At dusk it wails, one long time, and then it's night.
 ---
-The people who live here aren't people. They're cartoons. Rubber arms, white gloves, faces that jump between drawings. In the day they don't exist. At night they come out of the cellars and look for anyone who's outside.
+The people who live here aren't people. They're like something a child drew. Tall and thin and green, a square head with no face on it, arms that go down to points. In the day they don't exist. At night they come out of the cellars and look for anyone who's outside.
 
-I spent the night in a bathtub with the door locked, listening to them giggle on the lawn. In the morning there were glove prints all over the window.
+I spent the night in a bathtub with the door locked, listening to them giggle on the lawn. Then they stopped, and that was worse. In the morning there were thin scratches all down the window.
 """),
 ("Ruth's Diary", "collective", "Ruth's Diary, Part 6", """
 I don't know how I got here. I was walking down a corridor in the yellow rooms and the wallpaper ended and the walls were concrete, and they didn't end.

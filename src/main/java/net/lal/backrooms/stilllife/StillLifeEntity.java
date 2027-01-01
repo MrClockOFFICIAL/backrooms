@@ -250,6 +250,9 @@ public class StillLifeEntity extends Monster {
 
     public UUID noticed() { return who; }
 
+    /** Coming for this player, and not just standing there. */
+    public boolean after(ServerPlayer p) { return !show && !dead() && p.getUUID().equals(who) && (hunter || kind == RUSHER || kind == MIMIC || act() == WALK); }
+
     /** From somebody's eyes to its head or its middle, with nothing solid between. */
     public boolean seenFrom(Player p) {
         for (double h : new double[]{getBbHeight() * 0.9, getBbHeight() * 0.5, 0.2})
@@ -336,6 +339,11 @@ public class StillLifeEntity extends Monster {
             return;
         }
         if (dead()) { statue(L); return; }
+        if (net.lal.backrooms.fisher_mill.MillWhistle.called(this)) {                                                          // a whistle: it goes there, looked at or not
+            act(getNavigation().isDone() ? STILL : WALK);
+            yHeadRot = yBodyRot;
+            return;
+        }
         if (hunter) { hunting(L); return; }
         faces(L);
         sounds();
@@ -354,6 +362,7 @@ public class StillLifeEntity extends Monster {
             case RUSHER -> rusher(L, p);
             default -> pose(L, p);
         }
+        if (p != null && kind != POSER && (act() == RUSH || act() == WALK && after(p))) net.lal.backrooms.achieve.Hunts.after(this, "still_life", p, 400);        // (it can stand there a good while and not have given up)
         if (act() == WALK && getNavigation().isDone()) halt();
         lastDist = p == null ? -1 : p.distanceTo(this);
     }

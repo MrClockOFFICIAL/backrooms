@@ -15,12 +15,21 @@ public final class Wallflowers {
     /** One roll per player every {@link #EVERY} ticks; 1 in ODDS means about one meeting an hour (3600 s / 2 s = 1800). */
     public static int ODDS = 1800, EVERY = 40;
     public static boolean spawnNow;
-    /** One disguise in this many is a photograph (the rest are pillars of the wall). */
-    public static int photoOdds = 2;
+    /** One disguise in this many is a photograph, and one in this many of the rest is a door that was never there. */
+    public static int photoOdds = 6, doorOdds = 3;
+    /** Furniture cast in concrete that it can pass for: things one block big. */
+    private static final String[] CAST = {"lh_armchair_grey", "lh_armchair_grey", "lh_side_lamp", "lh_counter_white", "lh_toilet", "of_pump"};
     public static int spawned;
+    /** Test hook: 0 for nothing but pillars. */
+    public static int castOdds = 1;
 
     /** Where it stands as a block: the cells it fills, and what it looks like. */
-    public record Look(BlockState state, List<BlockPos> cells) {}
+    public record Look(BlockState state, List<BlockPos> cells, BlockState wall) {
+        /** Whether it can get up and creep as this (a door or a photograph can't leave its wall). */
+        boolean creeps() { return !flat(state); }
+    }
+
+    static boolean flat(BlockState s) { return s.getBlock() instanceof CollectiveBlocks.Photo || s.is(CollectiveBlocks.DARK_DOOR); }
 
     private static boolean wall(ServerLevel L, BlockPos p) {
         BlockState s = L.getBlockState(p);
@@ -40,13 +49,16 @@ public final class Wallflowers {
                 for (Direction dir : Direction.Plane.HORIZONTAL) {
                     BlockPos w = p.relative(dir);
                     if (!wall(L, w) || !wall(L, w.above())) continue;
-                    BlockState wb = L.getBlockState(w);
-                    if (r.nextInt(photoOdds) == 0) {                                   // a framed photograph hung on that wall
-                        BlockState photo = CollectiveBlocks.MOMO_PHOTO.defaultBlockState()
-                                .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, dir.getOpposite()).setValue(CollectiveBlocks.PHOTO, r.nextInt(5));
-                        return new Look(photo, List.of(p.above()));
-                    }
-                    return new Look(wb.getBlock().defaultBlockState(), List.of(p, p.above()));   // a pillar of the same stuff
+                    BlockState wb = L.getBlockState(w).getBlock().defaultBlockState();
+                    if (net.lal.backrooms.facility.Tough.holds(wb)) continue;                 // (it can't pass itself off as anything reinforced)
+                    if (r.nextInt(photoOdds) == 0)                                     // a framed photograph hung on that wall
+                        return new Look(CollectiveBlocks.MOMO_PHOTO.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, dir.getOpposite())
+                                .setValue(CollectiveBlocks.PHOTO, r.nextInt(5)), List.of(p.above()), wb);
+                    if (r.nextInt(doorOdds) == 0 && wall(L, w.relative(dir.getClockWise())) && wall(L, w.relative(dir.getCounterClockWise())))      // a shut door, in a wall that hadn't one
+                        return new Look(CollectiveBlocks.DARK_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, dir.getOpposite()), List.of(p, p.above()), wb);
+                    boolean corner = wall(L, p.relative(dir.getClockWise())) || wall(L, p.relative(dir.getCounterClockWise()));
+                    if (corner && r.nextInt(3) == 0 || castOdds == 0) return new Look(wb, List.of(p, p.above()), wb);                  // in a corner, a pillar of the same stuff
+                    return new Look(CollectiveThings.cast(CAST[r.nextInt(CAST.length)], dir.getOpposite()), List.of(p), wb);
                 }
             }
         }
@@ -57,7 +69,7 @@ public final class Wallflowers {
     public static void tick(ServerLevel L) {
         if (L.getGameTime() % EVERY != 0 && !spawnNow) return;
         for (ServerPlayer p : L.players()) {
-            if (p.isSpectator() || !p.isAlive()) continue;
+            if (p.isSpectator() || !p.isAlive() || Collective.inFirstRoom(L, p.blockPosition())) continue;
             if (!spawnNow && L.getRandom().nextInt(ODDS) != 0) continue;
             if (!L.getEntitiesOfClass(WallflowerEntity.class, new AABB(p.blockPosition()).inflate(64)).isEmpty()) continue;
             Look l = find(L, p.blockPosition(), 28, 48, L.getRandom());

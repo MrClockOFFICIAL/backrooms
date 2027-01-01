@@ -180,6 +180,9 @@ public final class Camps {
             it.remove();
             if (sp.isSleeping()) sp.stopSleepInBed(false, true);
             Sanity.add(sp, 10);
+            if (r.level.getBlockState(r.head).getBlock() instanceof net.lal.backrooms.level1.halls.HallBlocks.Bunk && net.lal.backrooms.level1.halls.Bases.in(sp) != null)
+                net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, sp, "bunk");
+            if (madeCamp(r.level, r.head)) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, sp, "camped");
             if (r.level.getRandom().nextInt(100) < WAKE_CHANCE && company(r.level, sp)) {
                 lastWake = "company";
                 r.level.playSound(null, sp.blockPosition(), CampSounds.WAKE, SoundSource.PLAYERS, 1.2f, 1.0f);
@@ -189,6 +192,19 @@ public final class Camps {
                 sp.sendOverlayMessage(Component.literal("You wake up. Hours have gone by, or minutes. You feel steadier."));
             }
         }
+    }
+
+    /** Whether there's a whole camp round that sleeping bag: somewhere to put things, and a light. */
+    private static boolean madeCamp(ServerLevel L, BlockPos bag) {
+        if (!L.getBlockState(bag).is(CampGear.SLEEPING_BAG)) return false;
+        boolean stash = false, light = false;
+        for (BlockPos p : BlockPos.betweenClosed(bag.offset(-8, -3, -8), bag.offset(8, 3, 8))) {
+            BlockState s = L.getBlockState(p);
+            stash |= s.is(CampGear.STASH);
+            light |= s.is(CampGear.CAMP_LANTERN) || s.is(CampGear.JAR_CANDLE) || s.is(CampGear.CAN_STOVE);
+            if (stash && light) return true;
+        }
+        return false;
     }
 
     /** Something comes while you sleep: in the Parking Lot a Smiler, out in the dark nearby; elsewhere, the Bacteria. */
@@ -202,7 +218,7 @@ public final class Camps {
                     BlockPos q = p.above(dy);
                     if (level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir() && level.getBlockState(q.above(2)).isAir()
                             && level.getBlockState(q.below()).isFaceSturdy(level, q.below(), Direction.UP)
-                            && level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, q.above()) < 8) {   // out in the dark, past your light
+                            && net.lal.backrooms.lights.Lights.at(level, q.above()) < 8) {   // out in the dark, past your light
                         var sm = net.lal.backrooms.level1.Level1Entities.SMILER.create(level, EntitySpawnReason.EVENT);
                         if (sm == null) return false;
                         sm.snapTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, r.nextFloat() * 360, 0);
@@ -214,6 +230,9 @@ public final class Camps {
             }
             return false;
         }
+        // (the Bacteria live on Level 0 only: nobody comes in the other levels, nor up in the offices)
+        if (level.dimension().identifier().getNamespace().equals("backrooms") && level.dimension() != net.lal.backrooms.BackroomsDims.LEVEL0
+                || net.lal.backrooms.offices.Offices.in(level, sp.getY())) return false;
         var b = net.lal.backrooms.bacteria.BacteriaSpawner.spawnFor(level, sp);
         if (b != null) lastCompany = b.getName().getString();
         return b != null;

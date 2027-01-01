@@ -1,0 +1,140 @@
+{
+ "variants": {
+  "layers=1": [
+   {
+    "model": "backrooms:block/motion_path_l1"
+   },
+   {
+    "model": "backrooms:block/motion_path_l1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_path_l1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_path_l1",
+    "y": 270
+   }
+  ],
+  "layers=2": [
+   {
+    "model": "backrooms:block/motion_path_l2"
+   },
+   {
+    "model": "backrooms:block/motion_path_l2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_path_l2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_path_l2",
+    "y": 270
+   }
+  ],
+  "layers=3": [
+   {
+    "model": "backrooms:block/motion_path_l3"
+   },
+   {
+    "model": "backrooms:block/motion_path_l3",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_path_l3",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_path_l3",
+    "y": 270
+   }
+  ],
+  "layers=4": [
+   {
+    "model": "backrooms:block/motion_path_l4"
+   },
+   {
+    "model": "backrooms:block/motion_path_l4",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_path_l4",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_path_l4",
+    "y": 270
+   }
+  ],
+  "layers=5": [
+   {
+    "model": "backrooms:block/motion_path_l5"
+   },
+   {
+    "model": "backrooms:block/motion_path_l5",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_path_l5",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_path_l5",
+    "y": 270
+   }
+  ],
+  "layers=6": [
+   {
+    "model": "backrooms:block/motion_path_l6"
+   },
+   {
+    "model": "backrooms:block/motion_path_l6",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_path_l6",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_path_l6",
+    "y": 270
+   }
+  ],
+  "layers=7": [
+   {
+    "model": "backrooms:block/motion_path_l7"
+   },
+   {
+    "model": "backrooms:block/motion_path_l7",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_path_l7",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_path_l7",
+    "y": 270
+   }
+  ],
+  "layers=8": [
+   {
+    "model": "backrooms:block/motion_path"
+   },
+   {
+    "model": "backrooms:block/motion_path",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_path",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_path",
+    "y": 270
+   }
+  ]
+ }
+}

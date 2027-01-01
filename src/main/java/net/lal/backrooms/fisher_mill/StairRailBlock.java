@@ -24,14 +24,18 @@ public class StairRailBlock extends HorizontalDirectionalBlock {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty TOP =
             net.minecraft.world.level.block.state.properties.BooleanProperty.create("top");
 
+    /** How its ends go on. {@link #LOW}: 0 on down the flight, 1 or 2 down a corner post to a rail one or two blocks lower, 3 back on itself. {@link #HIGH}: 0 on up, 1 level to a corner post, 2 up one, 3 stops at its post, 4 level round the corner to the next flight. */
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty LOW = net.minecraft.world.level.block.state.properties.IntegerProperty.create("low", 0, 3),
+            HIGH = net.minecraft.world.level.block.state.properties.IntegerProperty.create("high", 0, 4);
+
     public StairRailBlock(BlockBehaviour.Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(RIGHT, false).setValue(TOP, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(RIGHT, false).setValue(TOP, false).setValue(LOW, 0).setValue(HIGH, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, RIGHT, TOP);
+        builder.add(FACING, RIGHT, TOP, LOW, HIGH);
     }
 
     @Override

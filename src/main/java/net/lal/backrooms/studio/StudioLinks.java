@@ -145,6 +145,14 @@ public final class StudioLinks {
         if (!d.hasKey(k0)) {                                                    // Level 0's half: the top of it, from the Studio's band up to the floor
             d.addKey(k0);
             Shaft.place(L, c[0], c[1], fBot, fTop, Strata.STUDIO_TOP, fTop + 4);
+            for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {   // what of it stands in Level 0 is papered like the walls round it
+                if (Math.abs(dx) < 2 && Math.abs(dz) < 2) continue;
+                for (int y = 1; y <= 4; y++) {
+                    BlockPos q = new BlockPos(c[0] + dx, fTop + y, c[1] + dz);
+                    if (L.getBlockState(q).isAir()) continue;
+                    L.setBlock(q, (y == 1 ? BackroomsMod.BASEBOARDS : y == 4 ? BackroomsMod.CROWNS : BackroomsMod.WALLPAPERS).get(0).defaultBlockState(), 2);
+                }
+            }
             BlockPos hd = Shaft.headDoor(c[0], c[1], fBot, fTop);
             Shaft.open(L, hd, Shaft.topOut(fBot, fTop), fTop, 3, BackroomsMod.LEVEL0_CARPET.defaultBlockState(), 40);
             net.lal.backrooms.Landmarks.add(L, "l0:studio_stair", new BlockPos(c[0], fTop + 1, c[1]));

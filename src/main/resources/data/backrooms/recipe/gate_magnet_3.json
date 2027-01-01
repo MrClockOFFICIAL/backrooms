@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "NCN",
+  "AMA",
+  "NCN"
+ ],
+ "key": {
+  "A": "backrooms:reinforced_alloy",
+  "N": "backrooms:anomalous_alloy",
+  "C": "backrooms:advanced_circuit",
+  "M": "backrooms:gate_magnet_2"
+ },
+ "result": {
+  "id": "backrooms:gate_magnet_3",
+  "count": 1
+ }
+}

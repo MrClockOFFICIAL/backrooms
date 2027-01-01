@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:sweet_dreams",
+ "display": {
+  "icon": {
+   "id": "backrooms:dream_poppy"
+  },
+  "title": {
+   "translate": "advancements.backrooms.dream_tourist.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.dream_tourist.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:completed",
+   "conditions": {
+    "what": "dream_places"
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:orange_reinforced_concrete",
+ "result": {
+  "id": "backrooms:orange_reinforced_concrete_slab",
+  "count": 2
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "backrooms:block/motion_bark",
+  "a": "backrooms:block/motion_bark"
+ },
+ "elements": [
+  {
+   "from": [
+    3.5,
+    0,
+    3.5
+   ],
+   "to": [
+    12.5,
+    16,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      3.5,
+      0,
+      12.5,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      3.5,
+      0,
+      12.5,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#a",
+     "uv": [
+      3.5,
+      0,
+      12.5,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      3.5,
+      0,
+      12.5,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#a",
+     "uv": [
+      3.5,
+      3.5,
+      12.5,
+      12.5
+     ]
+    },
+    "down": {
+     "texture": "#a",
+     "uv": [
+      3.5,
+      3.5,
+      12.5,
+      12.5
+     ]
+    }
+   }
+  }
+ ]
+}

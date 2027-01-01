@@ -1,0 +1,72 @@
+{
+ "variants": {
+  "facing=north": [
+   {
+    "model": "backrooms:block/dream_sunk_pink"
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 270
+   }
+  ],
+  "facing=south": [
+   {
+    "model": "backrooms:block/dream_sunk_pink"
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 270
+   }
+  ],
+  "facing=east": [
+   {
+    "model": "backrooms:block/dream_sunk_pink"
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 270
+   }
+  ],
+  "facing=west": [
+   {
+    "model": "backrooms:block/dream_sunk_pink"
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/dream_sunk_pink",
+    "y": 270
+   }
+  ]
+ }
+}

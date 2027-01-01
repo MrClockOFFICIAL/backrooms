@@ -7,8 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -36,16 +34,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class RustedChestBlock extends HorizontalDirectionalBlock {
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
+    /** One of the better ones, from the old end of the tower. */
+    public static final BooleanProperty RICH = BooleanProperty.create("rich");
     private static final VoxelShape SHAPE = Block.box(1, 0, 2, 15, 13, 14);
 
     public RustedChestBlock(BlockBehaviour.Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, false).setValue(RICH, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, OPEN);
+        builder.add(FACING, OPEN, RICH);
     }
 
     @Override
@@ -66,11 +66,11 @@ public class RustedChestBlock extends HorizontalDirectionalBlock {
             return InteractionResult.SUCCESS;
         }
         server.setBlock(pos, state.setValue(OPEN, true), Block.UPDATE_ALL);
-        server.playSound(null, pos, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 0.8f, 0.5f);
-        server.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 0.6f, 0.55f);
+        MillSounds.at(server, pos, MillSounds.CHEST, 0.9f);
         Direction front = state.getValue(FACING);
         Vec3 out = Vec3.atCenterOf(pos).add(front.getStepX() * 0.7, 0.2, front.getStepZ() * 0.7);
-        List<ItemStack> loot = roll(server.getRandom());
+        List<ItemStack> loot = new ArrayList<>(roll(server.getRandom(), state.getValue(RICH)));
+        if (MillSearch.last(server, pos)) { loot.add(new ItemStack(FisherMillItems.MILL_WHISTLE)); net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.INTERACTED, player, "hidden_chest"); }
         for (ItemStack stack : loot) {
             ItemEntity e = new ItemEntity(server, out.x, out.y, out.z, stack);
             e.setDefaultPickUpDelay();
@@ -86,10 +86,21 @@ public class RustedChestBlock extends HorizontalDirectionalBlock {
 
     /** What's inside: one to three things, mostly food and odds and ends; a ward candle about one chest in twenty. */
     public static List<ItemStack> roll(RandomSource r) {
+        return roll(r, false);
+    }
+
+    /** {@code rich}: a better one, with two to four things and twice the medicine, masks, lanterns, batteries and candles. */
+    public static List<ItemStack> roll(RandomSource r, boolean rich) {
         List<ItemStack> out = new ArrayList<>();
-        int n = 1 + r.nextInt(3);
+        int n = (rich ? 2 : 1) + r.nextInt(3);
         for (int i = 0; i < n; i++) {
             int t = r.nextInt(100);
+            if (rich && r.nextBoolean()) {
+                int k = r.nextInt(100);                                         // the good half
+                out.add(k < 34 ? new ItemStack(FisherMillItems.OLD_MEDICINE) : k < 58 ? new ItemStack(FisherMillItems.RESPIRATOR) : k < 66 ? new ItemStack(net.lal.backrooms.BackroomsMod.WARD_CANDLE)
+                        : k < 82 ? new ItemStack(net.lal.backrooms.lights.Lights.LANTERN) : new ItemStack(net.lal.backrooms.lights.Lights.BATTERY));
+                continue;
+            }
             if (t < 26) out.add(new ItemStack(FisherMillItems.OLD_BREAD, 1 + r.nextInt(3)));
             else if (t < 42) out.add(new ItemStack(FisherMillItems.CANNED_PEACHES, 1 + r.nextInt(2)));
             else if (t < 53) out.add(new ItemStack(FisherMillItems.OLD_MEDICINE));
@@ -105,5 +116,11 @@ public class RustedChestBlock extends HorizontalDirectionalBlock {
         net.lal.backrooms.cassette.Cassettes.maybe(r, out);
         net.lal.backrooms.rdd.Lore.maybe(net.lal.backrooms.rdd.Lore.MILL, r, out);   // and now and then, a paper                    // now and then, a cassette
         return out;
+    }
+
+    /** Too much in the way to walk through: whoever's after you goes round it. */
+    @Override
+    protected boolean isPathfindable(net.minecraft.world.level.block.state.BlockState s, net.minecraft.world.level.pathfinder.PathComputationType t) {
+        return MillBlocks.passable(s);
     }
 }

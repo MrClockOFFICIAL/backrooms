@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "redstone",
+ "ingredients": [
+  "backrooms:rdd_control_2"
+ ],
+ "result": {
+  "id": "backrooms:gate_lamp_2",
+  "count": 1
+ }
+}

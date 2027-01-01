@@ -1,0 +1,67 @@
+{
+ "variants": {
+  "facing=south,v=0": {
+   "model": "backrooms:block/facility/roller_shutter"
+  },
+  "facing=south,v=1": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=south,v=2": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=south,v=3": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=south,v=4": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=west,v=0": {
+   "model": "backrooms:block/facility/roller_shutter",
+   "y": 90
+  },
+  "facing=west,v=1": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=west,v=2": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=west,v=3": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=west,v=4": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=north,v=0": {
+   "model": "backrooms:block/facility/roller_shutter",
+   "y": 180
+  },
+  "facing=north,v=1": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=north,v=2": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=north,v=3": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=north,v=4": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=east,v=0": {
+   "model": "backrooms:block/facility/roller_shutter",
+   "y": 270
+  },
+  "facing=east,v=1": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=east,v=2": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=east,v=3": {
+   "model": "backrooms:block/industrial_door"
+  },
+  "facing=east,v=4": {
+   "model": "backrooms:block/industrial_door"
+  }
+ }
+}

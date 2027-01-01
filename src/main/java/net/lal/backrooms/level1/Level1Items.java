@@ -75,7 +75,9 @@ public final class Level1Items {
     public static final Item GLOW_STICK_LIT = register("glow_stick_lit", new Item.Properties().stacksTo(1).durability(120), Item::new);
     /** Pocket Fan: switch it on and, held, it halves how fast the heat dries you out; ten minutes of battery (a Battery reloads it, sneaking). */
     public static final Item POCKET_FAN = register("pocket_fan", new Item.Properties().stacksTo(1).durability(600), PocketFan::new);
-    public static final List<Item> ALL = List.of(SCRAP_ALLOY, ALLOY_PIPE, CROWBAR, PUDDLE_WATER, THERMOMETER, KEY_FOB, GLOW_STICK, GLOW_STICK_LIT, POCKET_FAN);
+    /** Ball of Yarn: use it and it unrolls behind you as you walk, a thread along the floor; 300 blocks of it. */
+    public static final Item YARN_BALL = register("yarn_ball", new Item.Properties().stacksTo(1).durability(net.lal.backrooms.level1.halls.YarnBall.LONG), net.lal.backrooms.level1.halls.YarnBall::new);
+    public static final List<Item> ALL = List.of(YARN_BALL, SCRAP_ALLOY, ALLOY_PIPE, CROWBAR, PUDDLE_WATER, THERMOMETER, KEY_FOB, GLOW_STICK, GLOW_STICK_LIT, POCKET_FAN);
 
     public static class Thermometer extends Item {
         public Thermometer(Item.Properties p) {
@@ -115,6 +117,7 @@ public final class Level1Items {
                         lured++;
                     }
                     player.sendOverlayMessage(Component.literal("A dead car's lights flash, and its horn honks, loud, once." + (lured > 0 ? " Something in the dark turns towards it." : "")));
+                    if (lured > 0) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, player, "smiler_lured");
                 }
                 st.hurtAndBreak(1, player, hand == net.minecraft.world.InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
                 player.getCooldowns().addCooldown(st, 40);
@@ -134,6 +137,7 @@ public final class Level1Items {
                 ItemStack st = player.getItemInHand(hand);
                 server.playSound(null, player.blockPosition(), Level1Sounds.GLOW_CRACK, net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.0f);
                 ItemStack lit = new ItemStack(GLOW_STICK_LIT);
+                if (level.dimension() == Level1.KEY && Level1.blackout() && !Level1.inCorridors(player)) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, player, "glow_in_blackout");
                 st.shrink(1);
                 if (st.isEmpty()) player.setItemInHand(hand, lit);
                 else if (!player.getInventory().add(lit)) player.spawnAtLocation(server, lit);

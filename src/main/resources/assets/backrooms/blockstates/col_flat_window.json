@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/col_flat_window"
+   },
+   {
+    "model": "backrooms:block/col_flat_window_1"
+   },
+   {
+    "model": "backrooms:block/col_flat_window_2"
+   }
+  ]
+ }
+}

@@ -37,7 +37,9 @@ import net.minecraft.world.phys.AABB;
  * <li><b>Humming Stone</b>: hums, and everything living within 32 blocks shows through the dark for 10 seconds (every 30 s);</li>
  * <li><b>Stillwater Vial</b>: drink it: +25 sanity, sight in the dark for 45 seconds, and the darkness and nausea gone;</li>
  * <li><b>Hollow Feather</b>: you fall like a feather for 20 seconds (every minute): for the potholes, and the obelisks' heights;</li>
- * <li><b>Sodium Ember</b>: set it on any surface and it stays lit, a small orange glow, forever.</li>
+ * <li><b>Sodium Ember</b>: set it on any surface and it stays lit, a small orange glow, forever;</li>
+ * <li><b>Storm Glass</b>: how long until the next dust storm, and which side it's coming from;</li>
+ * <li><b>Folded Road Cone</b>: set it down in the Potholes, and the road within {@link Collapses#CONE} blocks of it won't give way.</li>
  * </ul>
  */
 public final class ObeliskItems {
@@ -54,7 +56,44 @@ public final class ObeliskItems {
     public static final Item HOLLOW_FEATHER = register("hollow_feather", new Item.Properties().stacksTo(1), Feather::new);
     public static final Item SODIUM_EMBER = register("sodium_ember", new Item.Properties().stacksTo(16), Ember::new);
 
-    public static final List<Item> ALL = List.of(WAYFINDING_SHARD, HUMMING_STONE, STILLWATER_VIAL, HOLLOW_FEATHER, SODIUM_EMBER);
+    public static final Item STORM_GLASS = register("storm_glass", new Item.Properties().stacksTo(1), Glass::new);
+    public static final Item FOLDED_CONE = register("folded_road_cone", new Item.Properties().stacksTo(4), Cone::new);
+
+    public static final List<Item> ALL = List.of(WAYFINDING_SHARD, HUMMING_STONE, STILLWATER_VIAL, HOLLOW_FEATHER, SODIUM_EMBER, STORM_GLASS, FOLDED_CONE);
+
+    /** Sand in a sealed glass, that knows where the wind will come from. */
+    public static class Glass extends Item {
+        public Glass(Item.Properties p) { super(p); }
+
+        @Override
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            if (level instanceof ServerLevel server) {
+                player.sendOverlayMessage(Component.literal(level.dimension() != PotholesData.DIMENSION ? "The sand lies flat." : DustStorm.reading(server)));
+                server.playSound(null, player.blockPosition(), SoundEvents.SAND_FALL, SoundSource.PLAYERS, .5f, 1.4f);
+                player.getCooldowns().addCooldown(player.getItemInHand(hand), 20);
+            }
+            return InteractionResult.SUCCESS;
+        }
+    }
+
+    /** Unfolds where it's set. */
+    public static class Cone extends Item {
+        public Cone(Item.Properties p) { super(p); }
+
+        @Override
+        public InteractionResult useOn(UseOnContext ctx) {
+            Level level = ctx.getLevel();
+            BlockPos at = ctx.getClickedPos().relative(ctx.getClickedFace());
+            if (!level.getBlockState(at).canBeReplaced() || !level.getBlockState(at.below()).isFaceSturdy(level, at.below(), net.minecraft.core.Direction.UP)) return InteractionResult.FAIL;
+            if (level instanceof ServerLevel server) {
+                level.setBlockAndUpdate(at, LotBlocks.SET_CONE.defaultBlockState());
+                level.playSound(null, at, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1, 1.2f);
+                if (level.dimension() == PotholesData.DIMENSION) PotholesData.get(server).cone(at);
+                if (ctx.getPlayer() == null || !ctx.getPlayer().isCreative()) ctx.getItemInHand().shrink(1);
+            }
+            return InteractionResult.SUCCESS;
+        }
+    }
 
     /** Points the way out of the Potholes. */
     public static class Shard extends Item {
@@ -65,12 +104,9 @@ public final class ObeliskItems {
         @Override
         public InteractionResult use(Level level, Player player, InteractionHand hand) {
             if (level instanceof ServerLevel server) {
-                PotholesData data = PotholesData.get(server);
-                int i = data.containing(level, player.blockPosition());
-                if (i < 0) player.sendOverlayMessage(Component.literal("The shard lies still and cold. It only knows the Potholes."));
+                if (level.dimension() != PotholesData.DIMENSION) player.sendOverlayMessage(Component.literal("The shard lies still and cold. It only knows the Potholes."));
                 else {
-                    BlockPos exit = PotholesGenerator.exitOf(i);
-                    player.sendOverlayMessage(Component.literal("The shard tugs toward the way out: " + describe(player.blockPosition(), exit) + "."));
+                    player.sendOverlayMessage(Component.literal("The shard tugs toward the way out: " + describe(player.blockPosition(), Potholes.wayOut(server, player.blockPosition())) + "."));
                     server.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 0.7f);
                 }
                 player.getCooldowns().addCooldown(player.getItemInHand(hand), 20);
@@ -175,10 +211,12 @@ public final class ObeliskItems {
         int n = 1 + (r.nextFloat() < 0.4f ? 1 : 0);
         for (int i = 0; i < n; i++) {
             int t = r.nextInt(100);
-            if (t < 22) out.add(new ItemStack(WAYFINDING_SHARD));
-            else if (t < 40) out.add(new ItemStack(HUMMING_STONE));
-            else if (t < 65) out.add(new ItemStack(STILLWATER_VIAL, 1 + r.nextInt(2)));
-            else if (t < 80) out.add(new ItemStack(HOLLOW_FEATHER));
+            if (t < 18) out.add(new ItemStack(WAYFINDING_SHARD));
+            else if (t < 32) out.add(new ItemStack(HUMMING_STONE));
+            else if (t < 53) out.add(new ItemStack(STILLWATER_VIAL, 1 + r.nextInt(2)));
+            else if (t < 65) out.add(new ItemStack(HOLLOW_FEATHER));
+            else if (t < 74) out.add(new ItemStack(STORM_GLASS));
+            else if (t < 84) out.add(new ItemStack(FOLDED_CONE));
             else out.add(new ItemStack(SODIUM_EMBER, 2 + r.nextInt(3)));
         }
         net.lal.backrooms.cassette.Cassettes.maybe(r, out);

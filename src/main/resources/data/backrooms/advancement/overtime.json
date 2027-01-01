@@ -1,0 +1,27 @@
+{
+ "parent": "backrooms:under_construction",
+ "display": {
+  "icon": {
+   "id": "backrooms:l1_welder"
+  },
+  "title": {
+   "translate": "advancements.backrooms.overtime.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.overtime.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:counted",
+   "conditions": {
+    "what": "overtime_ticks",
+    "at_least": 6000
+   }
+  }
+ }
+}

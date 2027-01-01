@@ -17,23 +17,20 @@
     16,
     15.5
    ],
-   "shade": false,
+   "shade_direction_override": "up",
+   "light_emission": 6,
    "faces": {
     "north": {
-     "texture": "#all",
-     "light_emission": 6
+     "texture": "#all"
     },
     "south": {
-     "texture": "#all",
-     "light_emission": 6
+     "texture": "#all"
     },
     "east": {
-     "texture": "#all",
-     "light_emission": 6
+     "texture": "#all"
     },
     "west": {
-     "texture": "#all",
-     "light_emission": 6
+     "texture": "#all"
     }
    }
   }

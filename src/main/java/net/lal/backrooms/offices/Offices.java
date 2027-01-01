@@ -27,6 +27,8 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * section at a time round whoever is up there ({@link OfficePlan}, {@link OfficeRender}); the cores, with the stairs between the floors, stand at the same places on all of them.
  */
 public final class Offices {
+    public static final net.lal.backrooms.LevelLinks.Link STAIRS = net.lal.backrooms.LevelLinks.way("office_stairs", "level0", "offices", "A very long stairwell, a lift, or a ladder to a hatch in the ceiling", "rare", true);
+
     private static final int S = OfficePlan.S;
     /** How many sections round you are built on your own floor. */
     public static final int RADIUS = 2;
@@ -98,6 +100,13 @@ public final class Offices {
         lastMs = (System.nanoTime() - t) / 1e6;
     }
 
+    /** Builds a piece that's there already over again, as it was planned; false if it isn't there. */
+    public static boolean again(ServerLevel L, int floor, int i, int j) {
+        if (!Data.get(L).has(floor, i, j)) return false;
+        OfficeRender.build(L, OfficePlan.of(L.getSeed(), floor, i, j));
+        return true;
+    }
+
     public static void tick(MinecraftServer server) {
         ServerLevel L = Level0Dimension.level(server);
         if (L == null || L.players().isEmpty()) return;
@@ -152,7 +161,7 @@ public final class Offices {
         BlockPos at = arrival(L, floor);
         ensure(L, floor, Math.floorDiv(at.getX(), S), Math.floorDiv(at.getZ(), S));
         p.fallDistance = 0;
-        BackroomsDims.send(p, L, at.getX() + .5, at.getY(), at.getZ() + .5, 90);
+        BackroomsDims.send(p, L, at.getX() + .5, at.getY(), at.getZ() + .5, 90);    // [links: the caller says]
     }
 
     /** The nearest area that {@code ok} says yes to on a floor, by rings of sections, from the plans alone (nothing is built): {its section, its number there}, or null. */

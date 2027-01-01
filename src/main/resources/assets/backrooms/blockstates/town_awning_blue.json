@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/town_awning_blue"
+  },
+  "facing=east": {
+   "model": "backrooms:block/town_awning_blue",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/town_awning_blue",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/town_awning_blue",
+   "y": 270
+  }
+ }
+}

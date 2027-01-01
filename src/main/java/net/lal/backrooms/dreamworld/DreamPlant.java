@@ -29,6 +29,6 @@ public class DreamPlant extends VegetationBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return shape;
+        return shape.move(state.getOffset(pos));
     }
 }

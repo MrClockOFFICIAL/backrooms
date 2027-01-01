@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:you_got_out",
+ "display": {
+  "icon": {
+   "id": "minecraft:totem_of_undying"
+  },
+  "title": {
+   "translate": "advancements.backrooms.untouchable.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.untouchable.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:used_exit",
+   "conditions": {
+    "what": "untouched"
+   }
+  }
+ }
+}

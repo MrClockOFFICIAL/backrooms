@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "side": "backrooms:block/facility/steel_bulkhead",
+  "top": "backrooms:block/facility/steel_bulkhead",
+  "bottom": "backrooms:block/facility/steel_bulkhead"
+ }
+}

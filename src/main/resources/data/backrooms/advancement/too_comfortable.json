@@ -1,0 +1,27 @@
+{
+ "parent": "backrooms:still_here",
+ "display": {
+  "icon": {
+   "id": "backrooms:home_red_armchair"
+  },
+  "title": {
+   "translate": "advancements.backrooms.too_comfortable.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.too_comfortable.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:counted",
+   "conditions": {
+    "what": "ticks",
+    "at_least": 720000
+   }
+  }
+ }
+}

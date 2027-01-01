@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "backrooms:block/lattice_gray",
+  "top": "backrooms:block/lattice_gray",
+  "side": "backrooms:block/lattice_gray"
+ }
+}

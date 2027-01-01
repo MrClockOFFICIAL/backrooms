@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/col_steel_plate"
+   },
+   {
+    "model": "backrooms:block/col_steel_plate_1"
+   },
+   {
+    "model": "backrooms:block/col_steel_plate_2"
+   }
+  ]
+ }
+}

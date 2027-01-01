@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/mill/sloping_duct"
+  },
+  "facing=east": {
+   "model": "backrooms:block/mill/sloping_duct",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/mill/sloping_duct",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/mill/sloping_duct",
+   "y": 270
+  }
+ }
+}

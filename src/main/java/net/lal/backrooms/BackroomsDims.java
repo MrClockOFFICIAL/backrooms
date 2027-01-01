@@ -50,6 +50,15 @@ public final class BackroomsDims {
                 || dim == net.lal.backrooms.clock.ClockDimension.KEY;
     }
 
+    /** Every level there is, by its id: each dimension's name, and the two that are inside Level 0's. A new level goes here, and the achievements for all of them follow. */
+    public static final java.util.Set<String> LEVELS = new java.util.LinkedHashSet<>(java.util.List.of("level0", "offices", "studio", "level1", "poolrooms", "pipe_dreams", "fisher_mill", "potholes",
+            "level94", "dreamworld", "liminal_home", "level_fun", "level_64bit", "collective", "lattice", "clock"));
+    /** The secret ones [ANSWER 30 Dec]. */
+    public static final java.util.Set<String> SECRET = new java.util.LinkedHashSet<>(java.util.List.of("collective", "lattice", "clock"));
+
+    /** A dimension's id, without the mod's own. */
+    public static String id(ResourceKey<Level> dim) { return dim.identifier().getPath(); }
+
     public static boolean isBackrooms(Level level) {
         return isBackrooms(level.dimension());
     }
@@ -103,7 +112,7 @@ public final class BackroomsDims {
             }
         }
         if (at == null) at = to.getRespawnData().pos();
-        player.teleportTo(to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), player.getYRot(), 0, false);
+        player.teleportTo(to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), player.getYRot(), 0, false);    // [links: the caller says]
         player.removeAttached(RETURN_POINT);
         return name(to.dimension());
     }
@@ -117,6 +126,6 @@ public final class BackroomsDims {
             return;
         }
         if (isBackrooms(to)) noteEntry(player);
-        player.teleportTo(to, x, y, z, java.util.Set.of(), yaw, 0, false);
+        player.teleportTo(to, x, y, z, java.util.Set.of(), yaw, 0, false);    // [links: the caller says]
     }
 }

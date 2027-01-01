@@ -43,12 +43,12 @@ public final class UpperFloors {
     }
 
     /** Whether a new stretch of floor k has a staircase down to the floor under it. The same answer every time, so the floor under it can be built first. */
-    static boolean wantsDown(long seed, int tx, int tz, int k) {
+    public static boolean wantsDown(long seed, int tx, int tz, int k) {
         if (forceDown != null) return forceDown;
         return new Random(L0Tower.hash(seed, tx, tz, 7000 + k)).nextDouble() < L0Config.get().upperStairsDown;
     }
 
-    static boolean wantsUp(long seed, int tx, int tz, int k) {
+    public static boolean wantsUp(long seed, int tx, int tz, int k) {
         return !BackroomsGenerator.noStairs && k < TOP && new Random(L0Tower.hash(seed, tx, tz, 7100 + k)).nextDouble() < L0Config.get().upperStairsUp;
     }
 
@@ -85,19 +85,22 @@ public final class UpperFloors {
         int y = f + k * GAP;
         if (tiles.hasFloor(tx, tz, y) || y + BackroomsGenerator.TALL + 3 >= Strata.roof(level)) return null;
         long t0 = System.nanoTime(), seed = level.getSeed();
+        boolean v4 = !net.lal.backrooms.level0.L0Build.before;
+        net.lal.backrooms.level0.L0Style.Section sec = v4 ? net.lal.backrooms.level0.L0Style.section(seed, tiles.style(), tx, tz, k) : null;
+        boolean cleanBelow = v4 && tiles.planned(tx, tz, y - GAP) != null, cleanAbove = v4 && tiles.planned(tx, tz, y + GAP) != null;
         boolean below = from != null || tiles.hasFloor(tx, tz, y - GAP), above = tiles.hasFloor(tx, tz, y + GAP);
         BlockPos origin = new BlockPos(tx * TILE, y, tz * TILE);
 
         boolean[][] keep = new boolean[SIZE][SIZE], solid = new boolean[SIZE][SIZE];
         boolean crawl = below && crawlspace(level, origin, keep, solid);
         boolean[][] taken = new boolean[SIZE][SIZE];
-        int[] down = below && (from != null || wantsDown(seed, tx, tz, k)) ? spot(level, origin.below(GAP), true, solid, taken, k == 1 ? shaft(level, tx, tz) : null, from, r) : null;
+        int[] down = below && (from != null || wantsDown(seed, tx, tz, k)) ? spot(level, origin.below(GAP), true, solid, taken, k == 1 ? shaft(level, tx, tz) : null, from, r, sec, cleanBelow) : null;
         if (from != null && down == null) return null;
         if (down != null) stretch(down, -2, BackroomsGenerator.UP_TO, (x, z, a, q) -> taken[x][z] = true);
         // about one upper floor in ten has an atrium; here the floor under it was there first, so the place is picked down there, on empty floor
-        int[] atrium = from == null && below && (BackroomsGenerator.forceAtrium || r.nextFloat() < BackroomsGenerator.V3_ATRIUM_CHANCE) ? patch(level, origin.below(GAP), solid, taken, r) : null;
+        int[] atrium = (from == null || v4) && below && net.lal.backrooms.level0.L0Dice.atrium(seed, tx, tz, k) ? patch(level, origin.below(GAP), solid, taken, r, sec) : null;
         if (atrium != null) for (int x = 0; x < 12; x++) for (int z = 0; z < 12; z++) taken[atrium[0] + x][atrium[1] + z] = true;
-        int[] up = above && wantsUp(seed, tx, tz, k) ? spot(level, origin.above(GAP), false, solid, taken, null, null, r) : null;
+        int[] up = above && wantsUp(seed, tx, tz, k) ? spot(level, origin.above(GAP), false, solid, taken, null, null, r, sec, cleanAbove) : null;
 
         Layout O = new Layout();
         O.v2 = O.v3 = true;
@@ -107,7 +110,17 @@ public final class UpperFloors {
         O.noPits = true;                                                      // (what's under it is another floor's ceiling: no holes)
         O.noCrawl = above;                                                    // its tunnel would run through the floor above
         O.origin = origin;
-        L0Planner.plan(O, seed, tx, tz, k, -1, -1);
+        O.floorIndex = k;
+        if (v4) {
+            List<int[]> claims = new ArrayList<>();
+            if (down != null) claims.add(net.lal.backrooms.level0.L0Build.rect(down, -2, BackroomsGenerator.UP_TO));
+            if (up != null) claims.add(net.lal.backrooms.level0.L0Build.rect(up, -2, BackroomsGenerator.UP_TO));
+            if (atrium != null) claims.add(new int[]{atrium[0], atrium[1], atrium[0] + 11, atrium[1] + 11});
+            if (k < TOP && (from != null || wantsUp(seed, tx, tz, k) || wantsDown(seed, tx, tz, k + 1))) O.well = net.lal.backrooms.level0.L0Build.claimWell(seed, tiles.style(), tx, tz, k, claims, -1, -1);
+            if (k < TOP && (from != null || wantsUp(seed, tx, tz, k)))
+                O.stairUp = O.well != null ? O.well : net.lal.backrooms.level0.L0Build.reserve(sec, -2, BackroomsGenerator.UP_TO, claims, -1, -1, new java.util.Random(origin.asLong() ^ seed * 31));
+            net.lal.backrooms.level0.L0Build.plan(level, O, k, -1, -1, claims);
+        } else L0Planner.plan(O, seed, tx, tz, k, -1, -1);
         for (boolean[] row : O.pit) java.util.Arrays.fill(row, false);
         if (above) lower(level, O);
         if (crawl)
@@ -116,12 +129,12 @@ public final class UpperFloors {
                 clear(O, x, z, a == BackroomsGenerator.UP_FROM || a <= BackroomsGenerator.STAIR_LEN && (q == -1 || q == 2) ? 0 : BackroomsGenerator.NORMAL));
         if (up != null) stretch(up, -2, BackroomsGenerator.STAIR_LEN, (x, z, a, q) -> clear(O, x, z, a >= 1 ? 0 : BackroomsGenerator.NORMAL));
         if (atrium != null) for (int x = 0; x < 12; x++) for (int z = 0; z < 12; z++) clear(O, atrium[0] + x, atrium[1] + z, BackroomsGenerator.NORMAL);
-        if (crawl || down != null || up != null || atrium != null) {
+        if (crawl || !v4 && (down != null || up != null || atrium != null)) {
             stretchFixed(solid, down);
             stretchFixed(solid, up);
             join(O, solid);
         }
-        for (Direction d : Direction.Plane.HORIZONTAL)
+        if (!v4) for (Direction d : Direction.Plane.HORIZONTAL)
             if (tiles.hasFloor(tx + d.getStepX(), tz + d.getStepZ(), y)) {
                 O.boundaryOpenings += BackroomsGenerator.stitch(level, O, d, r);
                 O.connected.add(d);
@@ -138,9 +151,11 @@ public final class UpperFloors {
             });
         }
         tiles.addLayer(tx, tz, y);
+        if (v4) tiles.markPlanned(tx, tz, y, O.style);
         if (down != null) stairs(level, from != null ? from : plain(O, origin.below(GAP)), down, O);
         if (up != null) stairs(level, O, up, O);
-        if (atrium != null) BackroomsGenerator.buildAtrium(level, plain(O, origin.below(GAP)), O, atrium);
+        if (atrium != null) BackroomsGenerator.buildAtrium(level, from != null ? from : plain(O, origin.below(GAP)), O, atrium);   // (the floor under it knows about it too, when its plan is at hand)
+        net.lal.backrooms.level0.L0Check.watch(level, O);
         lastMs = (System.nanoTime() - t0) / 1_000_000;
         BackroomsMod.LOGGER.debug("[l0-timing] upper floor {} of {},{}: {} ms", k, tx, tz, lastMs);
         if (BackroomsGenerator.recordFloors) BackroomsGenerator.builtFloors.put(tx + "," + tz + "@" + y, O);
@@ -247,11 +262,16 @@ public final class UpperFloors {
      * Where a staircase can go, by what is really in the world on the floor that's there already ({@code o} its origin): the foot of it on that floor
      * ({@code foot}), or the head. Only empty floor with an ordinary ceiling is used, so nothing anybody built is touched, and never near a player.
      */
-    private static int[] spot(ServerLevel level, BlockPos o, boolean foot, boolean[][] solid, boolean[][] taken, int[] shaft, Layout from, RandomSource r) {
+    private static int[] spot(ServerLevel level, BlockPos o, boolean foot, boolean[][] solid, boolean[][] taken, int[] shaft, Layout from, RandomSource r, net.lal.backrooms.level0.L0Style.Section sec, boolean clean) {
         int a0 = foot ? -2 : BackroomsGenerator.UP_FROM, a1 = foot ? BackroomsGenerator.STAIR_LEN : BackroomsGenerator.UP_TO;
+        int[] kept = sec == null || !foot ? null : net.lal.backrooms.level0.L0Build.well(level.getSeed(), BackroomsTiles.get(level).style(), sec.tx, sec.tz, sec.k - 1);     // kept clear for it when the floor under it was planned
         for (int t = 0; t < 12000; t++) {
             Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(r);
-            int[] s = {28 + r.nextInt(SIZE - 56), 28 + r.nextInt(SIZE - 56), dir.ordinal()};
+            int[] s = t == 0 && from != null && from.stairUp != null ? from.stairUp : t == 1 && kept != null ? kept : new int[]{28 + r.nextInt(SIZE - 56), 28 + r.nextInt(SIZE - 56), dir.ordinal()};
+            if (sec != null) {                                                 // the floor being planned must have it in one piece of ground
+                int[] m = net.lal.backrooms.level0.L0Build.rect(s, -2, BackroomsGenerator.UP_TO);
+                if (!net.lal.backrooms.level0.L0Build.inCell(sec, m[0], m[1], m[2], m[3])) continue;
+            }
             if (from != null && from.spawn != null && from.spawn.distManhattan(o.offset(s[0], 1, s[1])) < 30) continue;
             boolean[] ok = {true};
             stretch(s, a0, a1, (x, z, a, q) -> ok[0] = ok[0] && open(level, o, x, z));
@@ -259,6 +279,12 @@ public final class UpperFloors {
             stretch(s, -2, BackroomsGenerator.UP_TO, (x, z, a, q) -> ok[0] = ok[0] && !solid[x][z] && !taken[x][z]
                     && (shaft == null || Math.abs(x - shaft[0]) > 5 || Math.abs(z - shaft[1]) > 5));
             if (!ok[0]) continue;
+            if (clean) {                                                       // and there's a way round it, and no crawlspace over it
+                int[] m = net.lal.backrooms.level0.L0Build.rect(s, a0, a1);
+                for (int x = m[0] - 1; x <= m[2] + 1 && ok[0]; x++) for (int z = m[1] - 1; z <= m[3] + 1 && ok[0]; z++)
+                    ok[0] = open(level, o, x, z) && (!foot || level.getBlockState(o.offset(x, BackroomsGenerator.CRAWL_UNDER, z)).isAir());
+                if (!ok[0]) continue;
+            }
             for (ServerPlayer p : level.players()) if (p.blockPosition().distManhattan(o.offset(s[0], 1, s[1])) < 40) ok[0] = false;
             if (ok[0]) return s;
         }
@@ -282,11 +308,11 @@ public final class UpperFloors {
     }
 
     /** A 12 x 12 patch of a standing floor that is empty, for an atrium's void to come down into: {x, z} of its corner. */
-    private static int[] patch(ServerLevel level, BlockPos o, boolean[][] solid, boolean[][] taken, RandomSource r) {
+    private static int[] patch(ServerLevel level, BlockPos o, boolean[][] solid, boolean[][] taken, RandomSource r, net.lal.backrooms.level0.L0Style.Section sec) {
         for (int t = 0; t < 12000; t++) {
             int x0 = 8 + r.nextInt(SIZE - 28), z0 = 8 + r.nextInt(SIZE - 28);
-            boolean ok = true;
-            for (int x = x0; x < x0 + 12 && ok; x++) for (int z = z0; z < z0 + 12 && ok; z++) ok = !solid[x][z] && !taken[x][z] && empty(level, o, x, z);
+            boolean ok = sec == null || net.lal.backrooms.level0.L0Build.inCell(sec, x0, z0, x0 + 11, z0 + 11) && level.getBlockState(o.offset(x0 + 6, BackroomsGenerator.CRAWL_UNDER, z0 + 6)).isAir();
+            for (int x = x0; x < x0 + 12 && ok; x++) for (int z = z0; z < z0 + 12 && ok; z++) ok = (sec == null || level.getBlockState(o.offset(x, BackroomsGenerator.CRAWL_UNDER, z)).isAir()) && !solid[x][z] && !taken[x][z] && empty(level, o, x, z);
             if (!ok) continue;
             for (ServerPlayer p : level.players()) if (p.blockPosition().distManhattan(o.offset(x0 + 6, 1, z0 + 6)) < 40) ok = false;
             if (ok) return new int[]{x0, z0};

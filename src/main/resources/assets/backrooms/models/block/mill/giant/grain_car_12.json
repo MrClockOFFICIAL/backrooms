@@ -1,0 +1,220 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "car_side": "backrooms:block/mill/obj/car_side",
+  "rust": "backrooms:block/mill/obj/rust",
+  "particle": "backrooms:block/mill/obj/car_side"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    12,
+    4
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "north": {
+     "uv": [
+      0,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "west": {
+     "uv": [
+      2,
+      4,
+      4,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      0,
+      2,
+      16,
+      4
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    0.8
+   ],
+   "to": [
+    2,
+    13,
+    2.0
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      3,
+      2,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "north": {
+     "uv": [
+      14,
+      3,
+      16,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "west": {
+     "uv": [
+      0.8,
+      3,
+      2.0,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "east": {
+     "uv": [
+      14.0,
+      3,
+      15.2,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "up": {
+     "uv": [
+      0,
+      0.8,
+      2,
+      2.0
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    4
+   ],
+   "to": [
+    2,
+    12,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "west": {
+     "uv": [
+      4,
+      4,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "east": {
+     "uv": [
+      0,
+      4,
+      12,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      0,
+      4,
+      2,
+      16
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    1
+   ],
+   "to": [
+    16,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      2,
+      16,
+      4
+     ],
+     "texture": "#car_side"
+    },
+    "west": {
+     "uv": [
+      1,
+      2,
+      16,
+      4
+     ],
+     "texture": "#car_side"
+    },
+    "up": {
+     "uv": [
+      0,
+      1,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      15
+     ],
+     "texture": "#car_side"
+    }
+   }
+  }
+ ]
+}

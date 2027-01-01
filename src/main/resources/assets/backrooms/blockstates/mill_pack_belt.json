@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,head=true,on=true": {
+   "model": "backrooms:block/mill/pack_belt_head_on",
+   "y": 270
+  },
+  "facing=north,head=true,on=false": {
+   "model": "backrooms:block/mill/pack_belt_head",
+   "y": 270
+  },
+  "facing=north,head=false,on=true": {
+   "model": "backrooms:block/mill/pack_belt_on",
+   "y": 270
+  },
+  "facing=north,head=false,on=false": {
+   "model": "backrooms:block/mill/pack_belt",
+   "y": 270
+  },
+  "facing=east,head=true,on=true": {
+   "model": "backrooms:block/mill/pack_belt_head_on"
+  },
+  "facing=east,head=true,on=false": {
+   "model": "backrooms:block/mill/pack_belt_head"
+  },
+  "facing=east,head=false,on=true": {
+   "model": "backrooms:block/mill/pack_belt_on"
+  },
+  "facing=east,head=false,on=false": {
+   "model": "backrooms:block/mill/pack_belt"
+  },
+  "facing=south,head=true,on=true": {
+   "model": "backrooms:block/mill/pack_belt_head_on",
+   "y": 90
+  },
+  "facing=south,head=true,on=false": {
+   "model": "backrooms:block/mill/pack_belt_head",
+   "y": 90
+  },
+  "facing=south,head=false,on=true": {
+   "model": "backrooms:block/mill/pack_belt_on",
+   "y": 90
+  },
+  "facing=south,head=false,on=false": {
+   "model": "backrooms:block/mill/pack_belt",
+   "y": 90
+  },
+  "facing=west,head=true,on=true": {
+   "model": "backrooms:block/mill/pack_belt_head_on",
+   "y": 180
+  },
+  "facing=west,head=true,on=false": {
+   "model": "backrooms:block/mill/pack_belt_head",
+   "y": 180
+  },
+  "facing=west,head=false,on=true": {
+   "model": "backrooms:block/mill/pack_belt_on",
+   "y": 180
+  },
+  "facing=west,head=false,on=false": {
+   "model": "backrooms:block/mill/pack_belt",
+   "y": 180
+  }
+ }
+}

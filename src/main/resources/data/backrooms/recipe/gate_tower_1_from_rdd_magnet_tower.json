@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "redstone",
+ "ingredients": [
+  "backrooms:rdd_magnet_tower"
+ ],
+ "result": {
+  "id": "backrooms:gate_tower_1",
+  "count": 1
+ }
+}

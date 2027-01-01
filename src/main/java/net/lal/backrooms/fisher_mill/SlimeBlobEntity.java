@@ -2,7 +2,6 @@ package net.lal.backrooms.fisher_mill;
 
 import net.lal.backrooms.momo.MomoEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -36,6 +35,12 @@ public class SlimeBlobEntity extends Mob {
     private static final EntityDataAccessor<Integer> DATA_GROW = SynchedEntityData.defineId(SlimeBlobEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_GROW_TOTAL = SynchedEntityData.defineId(SlimeBlobEntity.class, EntityDataSerializers.INT);
 
+    /** How long it takes to split open and sink away, once it's burst: the thing climbs out of it in the first two seconds. */
+    public static final int SPLIT = 64;
+    /** Bits of slime thrown up: dirty white, and the darker grey from inside. */
+    static final net.minecraft.core.particles.DustParticleOptions BITS = new net.minecraft.core.particles.DustParticleOptions(0xB9B4A4, 1.3f), DARK_BITS = new net.minecraft.core.particles.DustParticleOptions(0x5F5C5C, 1.1f);
+    private static final EntityDataAccessor<Integer> DATA_SPLIT = SynchedEntityData.defineId(SlimeBlobEntity.class, EntityDataSerializers.INT);
+
     /** Where it first grew: the thing that comes out of it regrows here if it's killed. */
     private BlockPos home;
 
@@ -57,6 +62,7 @@ public class SlimeBlobEntity extends Mob {
         super.defineSynchedData(builder);
         builder.define(DATA_GROW, 0);
         builder.define(DATA_GROW_TOTAL, 1);
+        builder.define(DATA_SPLIT, 0);
     }
 
     /** Starts it growing from nothing over {@code ticks}. */
@@ -74,6 +80,17 @@ public class SlimeBlobEntity extends Mob {
         return entityData.get(DATA_GROW) <= 0;
     }
 
+    /** It's been burst, and is falling apart. */
+    public boolean isSplitting() {
+        return entityData.get(DATA_SPLIT) > 0;
+    }
+
+    /** 0 to 1: how far it has split and sunk. */
+    public float split(float partialTick) {
+        int n = entityData.get(DATA_SPLIT);
+        return n == 0 ? 0 : Math.min(1, (n - 1 + partialTick) / SPLIT);
+    }
+
     public BlockPos home() {
         return home != null ? home : blockPosition();
     }
@@ -87,30 +104,39 @@ public class SlimeBlobEntity extends Mob {
         super.tick();
         int g = entityData.get(DATA_GROW);
         if (!level().isClientSide() && g > 0) entityData.set(DATA_GROW, g - 1);
+        if (!level().isClientSide() && isSplitting()) {
+            int n = entityData.get(DATA_SPLIT) + 1;
+            if (n > SPLIT) discard();
+            else entityData.set(DATA_SPLIT, n);
+        }
         // the beat: played where the animation is drawn, so the thump lands on the swell
-        if (level().isClientSide() && isGrown() && tickCount % BEAT == 0)
+        if (level().isClientSide() && isGrown() && !isSplitting() && tickCount % BEAT == 0)
             level().playLocalSound(getX(), getY(), getZ(), BlobSounds.HEARTBEAT, SoundSource.HOSTILE, 1.0f, 0.95f + random.nextFloat() * 0.1f, false);
     }
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        if (isGrown() && source.getEntity() instanceof Player player && !player.isSpectator()) burst(level, player);
+        if (isGrown() && !isSplitting() && source.getEntity() instanceof Player player && !player.isSpectator()) burst(level, player);
         return false;
     }
 
-    /** It splits open, and the thing inside comes out after {@code player}. */
+    /** It splits open, and the thing inside climbs up out of it, and then comes after {@code player}. */
     public void burst(ServerLevel level, Player player) {
         SlimeWalkerEntity walker = MomoEntities.SLIME_WALKER.create(level, EntitySpawnReason.EVENT);
         if (walker == null) return;
-        walker.snapTo(getX(), getY(), getZ(), getYRot(), 0);
+        walker.snapTo(getX(), getY(), getZ(), (float) Math.toDegrees(Math.atan2(getX() - player.getX(), player.getZ() - getZ())), 0);          // facing them
+        walker.setYHeadRot(walker.getYRot());
+        walker.setYBodyRot(walker.getYRot());
+        walker.climbOut();
+        for (var p : level.players()) if (net.lal.backrooms.achieve.Feats.sees(p, this, 32)) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, p, "climbing_out");
         walker.setHome(home());
         walker.setTarget(player);
         level.addFreshEntity(walker);
         level.playSound(null, blockPosition(), BlobSounds.BURST, SoundSource.HOSTILE, 1.4f, 0.9f + random.nextFloat() * 0.15f);
-        level.sendParticles(ParticleTypes.ITEM_SLIME, getX(), getY() + 0.6, getZ(), 60, 0.8, 0.5, 0.8, 0.15);
-        level.sendParticles(net.minecraft.core.particles.DustParticleOptions.REDSTONE, getX(), getY() + 0.6, getZ(), 40, 0.8, 0.5, 0.8, 0.1);
+        level.sendParticles(BITS, getX(), getY() + 0.5, getZ(), 60, 0.8, 0.4, 0.8, 0.15);
+        level.sendParticles(DARK_BITS, getX(), getY() + 0.5, getZ(), 25, 0.7, 0.3, 0.7, 0.1);
         bursts++;
-        discard();
+        entityData.set(DATA_SPLIT, 1);
     }
 
     @Override
@@ -127,6 +153,7 @@ public class SlimeBlobEntity extends Mob {
     protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         out.putInt("Grow", entityData.get(DATA_GROW));
+        out.putInt("Split", entityData.get(DATA_SPLIT));
         out.putInt("GrowTotal", entityData.get(DATA_GROW_TOTAL));
         BlockPos h = home();
         out.putInt("HomeX", h.getX());
@@ -139,6 +166,7 @@ public class SlimeBlobEntity extends Mob {
         super.readAdditionalSaveData(in);
         entityData.set(DATA_GROW, in.getIntOr("Grow", 0));
         entityData.set(DATA_GROW_TOTAL, Math.max(1, in.getIntOr("GrowTotal", 1)));
+        entityData.set(DATA_SPLIT, in.getIntOr("Split", 0));
         home = new BlockPos(in.getIntOr("HomeX", blockPosition().getX()), in.getIntOr("HomeY", blockPosition().getY()), in.getIntOr("HomeZ", blockPosition().getZ()));
     }
 }

@@ -78,7 +78,7 @@ for k in range(GLYPHS):
     save(glyph([100, 166, 131, 103, 104, 105, 106, 107][k]), B + f"obelisk_glyph_{k}.png")
     w(R + f"models/block/obelisk_glyph_{k}.json", {"parent": "minecraft:block/block", "ambientocclusion": False,
         "textures": {"g": f"backrooms:block/obelisk_glyph_{k}", "particle": f"backrooms:block/obelisk_glyph_{k}"},
-        "elements": [{"from": [1, 1, 15.6], "to": [15, 15, 15.6], "shade": False,
+        "elements": [{"from": [1, 1, 15.6], "to": [15, 15, 15.6], "shade_direction_override": "up",
                       "faces": {"north": {"uv": [1, 1, 15, 15], "texture": "#g"}}}]})
 ROT = {"north": 0, "east": 90, "south": 180, "west": 270}
 w(R + "blockstates/obelisk_glyph.json", {"variants": {f"facing={f},glyph={k}": ({"model": f"backrooms:block/obelisk_glyph_{k}", "y": y} if y else

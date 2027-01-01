@@ -1,0 +1,353 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "breaker_box": "backrooms:block/mill/breaker_box",
+  "engine": "backrooms:block/mill/engine",
+  "lamp_on": "backrooms:block/mill/lamp_on",
+  "steel": "backrooms:block/mill/steel",
+  "particle": "backrooms:block/mill/breaker_box"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    1,
+    12
+   ],
+   "to": [
+    13,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      10,
+      14
+     ],
+     "texture": "#breaker_box"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      10,
+      4
+     ],
+     "texture": "#breaker_box"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      4,
+      14
+     ],
+     "texture": "#breaker_box"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      4,
+      14
+     ],
+     "texture": "#breaker_box"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      10,
+      4
+     ],
+     "texture": "#breaker_box"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      10,
+      14
+     ],
+     "texture": "#breaker_box"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    4,
+    11.4
+   ],
+   "to": [
+    9,
+    11,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2,
+      7
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      2,
+      0.6
+     ],
+     "texture": "#steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0.6,
+      7
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.6,
+      7
+     ],
+     "texture": "#steel"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      2,
+      0.6
+     ],
+     "texture": "#steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      2,
+      7
+     ],
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    5.5,
+    9,
+    9.5
+   ],
+   "to": [
+    10.5,
+    10.6,
+    11.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      5.0,
+      1.6
+     ],
+     "texture": "#engine"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      5.0,
+      1.9
+     ],
+     "texture": "#engine"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.9,
+      1.6
+     ],
+     "texture": "#engine"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.9,
+      1.6
+     ],
+     "texture": "#engine"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      5.0,
+      1.9
+     ],
+     "texture": "#engine"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      5.0,
+      1.6
+     ],
+     "texture": "#engine"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    12.4,
+    11.6
+   ],
+   "to": [
+    5.4,
+    13.8,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      1.4
+     ],
+     "texture": "#lamp_on"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      0.4
+     ],
+     "texture": "#lamp_on"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0.4,
+      1.4
+     ],
+     "texture": "#lamp_on"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.4,
+      1.4
+     ],
+     "texture": "#lamp_on"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      0.4
+     ],
+     "texture": "#lamp_on"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.4,
+      1.4
+     ],
+     "texture": "#lamp_on"
+    }
+   }
+  },
+  {
+   "from": [
+    7.4,
+    15,
+    13
+   ],
+   "to": [
+    8.6,
+    16,
+    14.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ],
+     "texture": "#steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1
+     ],
+     "texture": "#steel"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ],
+     "texture": "#steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1
+     ],
+     "texture": "#steel"
+    }
+   }
+  }
+ ]
+}

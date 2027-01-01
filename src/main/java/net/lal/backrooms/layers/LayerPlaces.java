@@ -30,6 +30,13 @@ public final class LayerPlaces {
         return switch (BasementLayer.kind(L.getSeed(), p.getX(), p.getZ())) { case 1 -> "the panelled rooms"; case 2 -> "the Vaults"; case 3 -> "the unfinished rooms"; default -> "plain concrete"; };
     }
 
+    public static List<int[]> stairs(long seed, int layer, int i, int j) {
+        List<int[]> out = new ArrayList<>();
+        if (layer == Layers.BASEMENT) { int[] c = Shaft.cellCenter(seed, i, j, Shaft.SALT_SB); out.add(new int[]{c[0], c[1], 1}); }
+        for (int n = 0; n < 2; n++) { int[] c = Shaft.position(seed, i, j, Shaft.SALT_BW + n); out.add(new int[]{c[0], c[1], layer == Layers.WATER ? 1 : -1}); }
+        return out;
+    }
+
     public static List<BlockPos> find(ServerLevel L, int layer, String thing, BlockPos from) {
         List<BlockPos> out = new ArrayList<>();
         int y = Layers.floorOf(layer) + 1, tx = Math.floorDiv(from.getX(), Layers.TILE), tz = Math.floorDiv(from.getZ(), Layers.TILE);

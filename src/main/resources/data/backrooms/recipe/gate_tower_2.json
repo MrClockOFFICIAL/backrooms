@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "ACA",
+  "ATA",
+  "ABA"
+ ],
+ "key": {
+  "A": "backrooms:reinforced_alloy",
+  "C": "minecraft:copper_block",
+  "T": "backrooms:gate_tower_1",
+  "B": "backrooms:circuit_board"
+ },
+ "result": {
+  "id": "backrooms:gate_tower_2",
+  "count": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:packing_straw",
+  "backrooms:packing_straw",
+  "backrooms:packing_straw",
+  "backrooms:packing_straw",
+  "backrooms:packing_straw",
+  "backrooms:packing_straw",
+  "backrooms:packing_straw",
+  "backrooms:packing_straw",
+  "backrooms:packing_straw"
+ ],
+ "result": {
+  "id": "minecraft:hay_block",
+  "count": 1
+ }
+}

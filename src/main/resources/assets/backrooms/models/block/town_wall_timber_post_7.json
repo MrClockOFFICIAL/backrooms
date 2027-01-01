@@ -1,0 +1,7 @@
+{
+ "parent": "backrooms:block/town_wall",
+ "textures": {
+  "o": "backrooms:block/town_timber_post",
+  "i": "backrooms:block/town_paper_stripe"
+ }
+}

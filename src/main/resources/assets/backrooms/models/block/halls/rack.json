@@ -1,0 +1,487 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "rack_board": "backrooms:block/halls/rack_board",
+  "rack_steel": "backrooms:block/halls/rack_steel",
+  "particle": "backrooms:block/halls/rack_board"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    1.2,
+    16,
+    1.2
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ],
+     "texture": "#rack_steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ],
+     "texture": "#rack_steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    }
+   }
+  },
+  {
+   "from": [
+    14.8,
+    0,
+    0
+   ],
+   "to": [
+    16.0,
+    16,
+    1.2
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ],
+     "texture": "#rack_steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ],
+     "texture": "#rack_steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    14.8
+   ],
+   "to": [
+    1.2,
+    16,
+    16.0
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ],
+     "texture": "#rack_steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ],
+     "texture": "#rack_steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    }
+   }
+  },
+  {
+   "from": [
+    14.8,
+    0,
+    14.8
+   ],
+   "to": [
+    16.0,
+    16,
+    16.0
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ],
+     "texture": "#rack_steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      1.2
+     ],
+     "texture": "#rack_steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.2,
+      16
+     ],
+     "texture": "#rack_steel"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    13.6,
+    0.2
+   ],
+   "to": [
+    16,
+    15.2,
+    1
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#rack_steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#rack_steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      1.6
+     ],
+     "texture": "#rack_steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      1.6
+     ],
+     "texture": "#rack_steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      1.6
+     ],
+     "texture": "#rack_steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      1.6
+     ],
+     "texture": "#rack_steel"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    13.6,
+    15
+   ],
+   "to": [
+    16,
+    15.2,
+    15.8
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#rack_steel"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#rack_steel"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      1.6
+     ],
+     "texture": "#rack_steel"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      1.6
+     ],
+     "texture": "#rack_steel"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      1.6
+     ],
+     "texture": "#rack_steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      1.6
+     ],
+     "texture": "#rack_steel"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15.2,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#rack_board"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#rack_board"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#rack_board"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#rack_board"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#rack_board"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#rack_board"
+    }
+   }
+  }
+ ]
+}

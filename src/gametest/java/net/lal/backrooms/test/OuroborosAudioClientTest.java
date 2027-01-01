@@ -55,7 +55,7 @@ public class OuroborosAudioClientTest implements FabricClientGameTest {
         Level1.noWorkers = true;
         Level1.noSmilers = true;
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         SiteAudioConfig cfg = SiteAudioConfig.get();
 
@@ -310,9 +310,9 @@ public class OuroborosAudioClientTest implements FabricClientGameTest {
             // 8. the real thing: a worker hammering the pillar beside you, then running the saw
             Level1.noWorkers = false;
             BlockPos pil = server.computeOnServer(s -> {
-                for (BlockPos q : BlockPos.betweenClosed(ox, oy + 1, oz, ox + 47, oy + 1, oz + 47))
-                    if (L1(s).getBlockState(q).is(Level1Blocks.PATCHED_WALL) || L1(s).getBlockState(q).is(Level1Blocks.PATCHED_WALL_2))
-                        if (Level1Builder.isPillar(q.getX(), q.getZ()) && L1(s).getBlockState(q.south()).isAir() && L1(s).getBlockState(q.south(2)).isAir()) return q.immutable();
+                for (BlockPos q : BlockPos.betweenClosed(ox + 2, oy + 1, oz + 2, ox + 45, oy + 1, oz + 45))
+                    if (L1(s).getBlockState(q).is(net.lal.backrooms.level1.halls.HallBlocks.SITE_WALL))
+                        if (L1(s).getBlockState(q.south().below(2)).isSolidRender() && L1(s).getBlockState(q.south().below()).isAir() && L1(s).getBlockState(q.south()).isAir() && L1(s).getBlockState(q.south(2)).isAir()) return q.immutable();
                 return null;
             });
             check(pil != null, "no patched pillar to work on");
@@ -332,6 +332,8 @@ public class OuroborosAudioClientTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> {
                 for (SiteAudio.Played p : SiteAudio.LOG) if (p.kind().equals("hit_sledge") || p.kind().equals("hit_chisel")) heard[0]++;
             });
+            System.out.println("[site-test] by then: " + server.computeOnServer(s -> L1(s).getEntitiesOfClass(WorkerEntity.class, new net.minecraft.world.phys.AABB(pil).inflate(30)).stream().map(w -> w.position() + " after " + w.tickCount + " ticks, " + (int) Math.sqrt(w.distanceToSqr(Vec3.atCenterOf(pil))) + " off").toList() + ", the wall " + L1(s).getBlockState(pil) + " at " + pil.toShortString() + ", you at " + s.getPlayerList().getPlayers().getFirst().position())
+                    + "; " + ctx.computeOnClient(mc -> SiteAudio.dropped + " dropped, " + SiteAudio.activeVoices() + " voices, heard " + SiteAudio.LOG.stream().map(p -> p.kind()).toList()));
             System.out.println("[site-test] the worker's hammering, heard: " + heard[0] + " hits on the concrete");
             check(heard[0] >= 3, "the worker's hammering on the pillar wasn't heard: " + heard[0]);
             BlockPos machine = server.computeOnServer(s -> {

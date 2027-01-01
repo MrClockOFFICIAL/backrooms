@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "backrooms:industrial_door",
+  "backrooms:pressure_hatch",
+  "backrooms:frame_controller"
+ ]
+}

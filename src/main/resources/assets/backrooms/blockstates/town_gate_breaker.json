@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=false": {
+   "model": "backrooms:block/town_gate_breaker"
+  },
+  "facing=east,on=false": {
+   "model": "backrooms:block/town_gate_breaker",
+   "y": 90
+  },
+  "facing=south,on=false": {
+   "model": "backrooms:block/town_gate_breaker",
+   "y": 180
+  },
+  "facing=west,on=false": {
+   "model": "backrooms:block/town_gate_breaker",
+   "y": 270
+  },
+  "facing=north,on=true": {
+   "model": "backrooms:block/town_gate_breaker_on"
+  },
+  "facing=east,on=true": {
+   "model": "backrooms:block/town_gate_breaker_on",
+   "y": 90
+  },
+  "facing=south,on=true": {
+   "model": "backrooms:block/town_gate_breaker_on",
+   "y": 180
+  },
+  "facing=west,on=true": {
+   "model": "backrooms:block/town_gate_breaker_on",
+   "y": 270
+  }
+ }
+}

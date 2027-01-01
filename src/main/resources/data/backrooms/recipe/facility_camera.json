@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IIG",
+  " CR"
+ ],
+ "key": {
+  "I": "backrooms:steel_ingot",
+  "G": "minecraft:glass",
+  "C": "backrooms:circuit_board",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "backrooms:facility_camera",
+  "count": 1
+ }
+}

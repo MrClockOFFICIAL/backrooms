@@ -1,0 +1,156 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "backrooms:block/town_awning_green",
+  "a": "backrooms:block/town_awning_green",
+  "f": "backrooms:block/town_black_iron"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    9,
+    -2
+   ],
+   "to": [
+    16,
+    10,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      6,
+      16,
+      7
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      0,
+      6,
+      16,
+      7
+     ]
+    },
+    "east": {
+     "texture": "#a",
+     "uv": [
+      0,
+      6,
+      16,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      0,
+      6,
+      16,
+      7
+     ]
+    },
+    "up": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     9.5,
+     8
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    0,
+    2.6,
+    -0.4
+   ],
+   "to": [
+    16,
+    6.4,
+    0.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      9.6,
+      16,
+      13.4
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      0,
+      9.6,
+      16,
+      13.4
+     ]
+    },
+    "east": {
+     "texture": "#a",
+     "uv": [
+      15.8,
+      9.6,
+      16,
+      13.4
+     ]
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      0,
+      9.6,
+      0.2,
+      13.4
+     ]
+    },
+    "up": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      0.2
+     ]
+    },
+    "down": {
+     "texture": "#a",
+     "uv": [
+      0,
+      15.8,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

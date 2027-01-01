@@ -13,7 +13,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 
-/** Level 1's creatures: the Ouroboros Sector's workers, and the Smilers in the dark. */
+/** Level 1's creatures: the Ouroboros Sector's workers, the people of the settlements, and the Smilers in the dark. */
 public final class Level1Entities {
     public static final EntityType<WorkerEntity> WORKER = Registry.register(BuiltInRegistries.ENTITY_TYPE,
             ResourceKey.create(Registries.ENTITY_TYPE, id("ouroboros_worker")),
@@ -25,6 +25,11 @@ public final class Level1Entities {
             EntityType.Builder.of(SmilerEntity::new, MobCategory.MONSTER).sized(0.9f, 2.2f).eyeHeight(1.8f).clientTrackingRange(10)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, id("smiler"))));
     public static final Item SMILER_SPAWN_EGG = egg("smiler_spawn_egg", SMILER);
+    public static final EntityType<SurvivorEntity> SURVIVOR = Registry.register(BuiltInRegistries.ENTITY_TYPE,
+            ResourceKey.create(Registries.ENTITY_TYPE, id("survivor")),
+            EntityType.Builder.of(SurvivorEntity::new, MobCategory.MISC).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id("survivor"))));
+    public static final Item SURVIVOR_SPAWN_EGG = egg("survivor_spawn_egg", SURVIVOR);
     /** (What the workers hammer, cut, weld and drop is the construction site's own sound: SiteAudio.) */
     public static final SoundEvent STEP = sound("entity.backrooms.worker.step");
 
@@ -44,6 +49,7 @@ public final class Level1Entities {
 
     public static void init() {
         FabricDefaultAttributeRegistry.register(WORKER, WorkerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SURVIVOR, SurvivorEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SMILER, SmilerEntity.createAttributes());
     }
 

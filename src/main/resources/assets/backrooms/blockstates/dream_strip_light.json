@@ -7,10 +7,12 @@
    "model": "backrooms:block/dream_strip_light"
   },
   "facing=east": {
-   "model": "backrooms:block/dream_strip_light"
+   "model": "backrooms:block/dream_strip_light",
+   "y": 90
   },
   "facing=west": {
-   "model": "backrooms:block/dream_strip_light"
+   "model": "backrooms:block/dream_strip_light",
+   "y": 90
   }
  }
 }

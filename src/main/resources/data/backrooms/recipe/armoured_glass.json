@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GG",
+  "GG",
+  "A "
+ ],
+ "key": {
+  "G": "backrooms:reinforced_glass",
+  "A": "backrooms:reinforced_alloy"
+ },
+ "result": {
+  "id": "backrooms:armoured_glass",
+  "count": 4
+ }
+}

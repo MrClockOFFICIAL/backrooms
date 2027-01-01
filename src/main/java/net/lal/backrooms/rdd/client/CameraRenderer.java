@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** A security camera's head, on its bracket, turned to wherever it's looking (sweeping, staring, or following someone), and its red lamp. */
 public class CameraRenderer implements BlockEntityRenderer<Cameras.CameraEntity, CameraRenderer.State> {
-    static final Identifier TEX = RddRingRenderer.tex("security_camera");
+    static final Identifier TEX = TowerRenderer.tex("security_camera");
 
     public static class State extends BlockEntityRenderState {
         float yaw, pitch, time;

@@ -182,7 +182,7 @@ public final class Tactics {
         BlockPos computer = null, door = null;
         for (BlockPos q : BlockPos.betweenClosed(here.offset(-12, -2, -12), here.offset(12, 3, 12))) {
             var st = level.getBlockState(q);
-            if (computer == null && (st.is(net.lal.backrooms.rdd.RddInstall.MONITOR) || st.getBlock() instanceof net.lal.backrooms.rdd.RddBlocks.Computer)) computer = q.immutable();
+            if (computer == null && (st.is(net.lal.backrooms.rdd.RddInstall.MONITOR) || st.getBlock() instanceof net.lal.backrooms.rdd.RddBlocks.Computer || st.getBlock() instanceof net.lal.backrooms.gate.GateBlocks.Computer)) computer = q.immutable();
             if (door == null && BackroomsMod.DOOR_FRAMES.contains(st.getBlock())) door = q.immutable();
             if (computer != null && door != null) break;
         }

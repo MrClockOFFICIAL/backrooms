@@ -1,0 +1,158 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "car_side": "backrooms:block/mill/obj/car_side",
+  "g_plate": "backrooms:block/mill/obj/g_plate",
+  "rust": "backrooms:block/mill/obj/rust",
+  "particle": "backrooms:block/mill/obj/car_side"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    12
+   ],
+   "to": [
+    16,
+    16,
+    14
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#car_side"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    0,
+    14
+   ],
+   "to": [
+    3.0,
+    16,
+    15.2
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      1.0,
+      0,
+      3.0,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "north": {
+     "uv": [
+      13.0,
+      0,
+      15.0,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "west": {
+     "uv": [
+      14,
+      0,
+      15.2,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "east": {
+     "uv": [
+      0.8,
+      0,
+      2,
+      16
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    15.2
+   ],
+   "to": [
+    13,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_plate"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      16
+     ],
+     "texture": "#g_plate"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    16
+   ],
+   "to": [
+    13,
+    16,
+    16.4
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      13,
+      16
+     ],
+     "texture": "#g_plate"
+    },
+    "east": {
+     "uv": [
+      15.6,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_plate"
+    }
+   }
+  }
+ ]
+}

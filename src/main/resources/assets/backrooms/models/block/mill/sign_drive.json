@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "sign_drive": "backrooms:block/mill/sign_drive",
+  "particle": "backrooms:block/mill/sign_drive"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    15.9
+   ],
+   "to": [
+    16,
+    16,
+    15.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#sign_drive"
+    }
+   }
+  }
+ ]
+}

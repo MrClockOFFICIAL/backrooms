@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_glass_pane_side",
+ "textures": {
+  "pane": "backrooms:block/facility/reinforced_glass",
+  "edge": "backrooms:block/facility/reinforced_glass_frame"
+ }
+}

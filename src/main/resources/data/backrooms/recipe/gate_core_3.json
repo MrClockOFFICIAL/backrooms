@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "NDN",
+  "CKC",
+  "NDN"
+ ],
+ "key": {
+  "N": "backrooms:anomalous_alloy",
+  "D": "minecraft:diamond",
+  "C": "backrooms:advanced_circuit",
+  "K": "backrooms:gate_core_2"
+ },
+ "result": {
+  "id": "backrooms:gate_core_3",
+  "count": 1
+ }
+}

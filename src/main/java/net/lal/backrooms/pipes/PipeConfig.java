@@ -25,6 +25,7 @@ public final class PipeConfig {
     public double rooms = .3;
     /** Whether the cracked joints blow steam, and the share of the bare pipes' tunnels where they're hot. */
     public boolean steam = true;
+    /** The share of the bare pipes' tunnels where they're hot (0 to 1). */
     public double hotPipes = .25;
     /** About how many minutes of being here between two burst pipes, and between two power cuts. 0: never. */
     public double burstMinutes = 90, powerCutMinutes = 45;

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "backrooms:block/facility/facility_monitor"
+  },
+  "facing=west": {
+   "model": "backrooms:block/facility/facility_monitor",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "backrooms:block/facility/facility_monitor",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "backrooms:block/facility/facility_monitor",
+   "y": 270
+  }
+ }
+}

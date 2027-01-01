@@ -1,0 +1,158 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_cast": "backrooms:block/mill/obj/g_cast",
+  "g_green": "backrooms:block/mill/obj/g_green",
+  "g_stator": "backrooms:block/mill/obj/g_stator",
+  "particle": "backrooms:block/mill/obj/g_cast"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    7.143,
+    -1.267
+   ],
+   "to": [
+    14,
+    10.143,
+    13.478
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      1.25,
+      5.86,
+      16.0,
+      8.86
+     ],
+     "texture": "#g_green"
+    },
+    "up": {
+     "uv": [
+      0,
+      1.25,
+      14,
+      16.0
+     ],
+     "texture": "#g_green"
+    }
+   },
+   "rotation": {
+    "origin": [
+     7.0,
+     8.643,
+     6.106
+    ],
+    "axis": "x",
+    "angle": 15.0
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    0
+   ],
+   "to": [
+    14,
+    12,
+    16
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      4.571,
+      0.0,
+      6.857,
+      1.714
+     ],
+     "texture": "#g_stator"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    8.495,
+    -1.089
+   ],
+   "to": [
+    15,
+    11.495,
+    14.025
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      0.89,
+      4.5,
+      16.0,
+      7.5
+     ],
+     "texture": "#g_cast"
+    },
+    "west": {
+     "uv": [
+      0.89,
+      4.5,
+      16.0,
+      7.5
+     ],
+     "texture": "#g_cast"
+    },
+    "up": {
+     "uv": [
+      13,
+      0.89,
+      15,
+      16.0
+     ],
+     "texture": "#g_cast"
+    }
+   },
+   "rotation": {
+    "origin": [
+     14.0,
+     9.995,
+     6.468
+    ],
+    "axis": "x",
+    "angle": 15.0
+   }
+  },
+  {
+   "from": [
+    0,
+    8,
+    0
+   ],
+   "to": [
+    8,
+    16,
+    2
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ],
+     "texture": "#g_green"
+    },
+    "east": {
+     "uv": [
+      14,
+      0,
+      16,
+      8
+     ],
+     "texture": "#g_green"
+    }
+   }
+  }
+ ]
+}

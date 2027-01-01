@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:the_den",
+ "display": {
+  "icon": {
+   "id": "backrooms:momoling_spawn_egg"
+  },
+  "title": {
+   "translate": "advancements.backrooms.babysitter.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.babysitter.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "momoling_angry"
+   }
+  }
+ }
+}

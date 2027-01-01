@@ -1,5 +1,6 @@
-# The Clockwork Suburbs, third set (d): a few papers that mention Momo. 9 Dec, for update 1.1.1.
-# In the suburbs Momo follows the player in; soldiers fire on her, everyone else flees, and she kills the residents who get close. The clock guys mostly call her the White Woman.
+# The clock town's papers, written 9 Dec for update 1.1.1. On 30 Dec the ones that no longer fitted the rebuilt round town (the Union and its city, the supply ships,
+# Oosna the protector, the brass ring, wind-up people, a square suburb with no night) were rewritten in place [ANSWER 30 Dec]. Keep their number and order: a paper's place
+# in the lists is its number in people's saves. The new town's papers are in stories_town.py.
 CLOCK_D = [
 (None, "clock", "DSR Field Note: Momo in the Clock Dimension", """
 DSR Field Note. Subject: MOMO.
@@ -20,7 +21,7 @@ She did not look at them. She looked at me. I ran into a house and shut the door
 She stood there a long time. Then she walked away. I do not know why. I have not stopped shaking.
 """),
 (None, "clock", "Police Report: The White Woman at the Hospital", """
-INCIDENT. Hour 17. Hospital, Main Street.
+INCIDENT. 17:20. The hospital, the Three.
 
 A tall white figure entered by the front doors. Staff and patients ran. Two did not. Two were stopped.
 
@@ -31,7 +32,7 @@ She walked the length of the ward and out through the rear wall, as if it were n
 Note: the Late One she was following was found in the cellar, alive and unhurt. It would not speak. We gave it tea.
 """),
 (None, "clock", "Memoir: Everyone Ran", """
-I was at the till when I heard the shout. "She is on Third!"
+I was at the till when I heard the shout. "She is on the One!"
 
 I did not stop to think. I dropped the coins and ran, and so did every customer, and the shop was empty in the time it takes to say it.
 ---
@@ -40,15 +41,11 @@ I hid in the cold room with the cheese. I counted to four hundred. When I came o
 We do not know her name. We say "the White Woman." We say it very softly, in case.
 """),
 (None, "clock", "Soldier's Log: Four Hundred Rounds, Again", """
-LOG. North post, hour 38.
+LOG. She was here again, behind a visitor, as she always is. Fire opened at forty paces from the fence.
 
-The tall white figure came through the seam again. Rifles raised. Fire opened at forty paces.
+She stops for it. I'll say that. She doesn't fall down, but she stops, and it lets whoever it is get through a door.
 
-She walked through it. She did not hurry. She did not look at us. She looked at the ground.
----
-After, the grass was dark in a long line, and the sergeant would not meet my eye.
-
-I have written in the log: "Engaged. No effect." It is the third time I have written it. I would give a great deal to write something else.
+So that's what we're for. I'd wondered. I've put it in the log as "Engaged. Some effect."
 """),
 (None, "clock", "A Child's Rhyme", """
 Who is tall and who is white,
@@ -58,13 +55,11 @@ she knows where the quiet ones abide.
 ---
 (Teacher's note: the children chant this at the skipping rope. We have asked them to stop. They are not unkind. They are afraid, and a rhyme makes it small.)
 """),
-(None, "clock", "Note: Oosna and the White Woman", """
-The old ones say they were never friends.
+(None, "clock", "Note: What to Do About the White Woman", """
+Pinned up in the bakery, the One.
 
-They say the Protector kept the hall and the White Woman walked the road, and when the two met in the dark, the lamps went out for an hour.
----
-They say it was she who came for him on the night he left. They say it was not a quarrel. They say it was a kind of tide.
+IF SHE COMES: let the visitor in first. She's after them, not us. Then shut the door. Then you can be frightened.
 
-I do not know. I only know that when she walks our street, we kneel to the one who is not here, and we hope it counts.
+Don't throw rolls at her. Barnaby threw rolls. We were all very proud of him, and we never want to see it again.
 """),
 ]

@@ -1,13 +1,22 @@
 package net.lal.backrooms.lattice;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
+import com.mojang.serialization.Codec;
+
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.lal.backrooms.BackroomsDims;
 import net.lal.backrooms.BackroomsMod;
-import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -15,28 +24,26 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
- * The Lattice: a bright white-and-gray void with no ground, filled with a cubic lattice of square beams (12 x 12 blocks across,
- * every 48 blocks along each axis) in black, white and gray, huge open cells between them, here and there a panel of slats.
- * You walk on the beams. There is no way out for an ordinary survival player; creative players and operators can leave.
- * Built a chunk at a time round whoever is in it ({@link #build}). Falling off the bottom lands you back near the top.
- * See docs/plans/the-lattice.md.
+ * The Lattice: a bright white-and-gray void with no ground, filled with beams in black, white and gray. The big ones make a lattice you can walk (a joint every 48 blocks); in and through it hang
+ * others of every size, broken and tilted ones, frames in frames, long shafts, panels of slats, stairs ({@link LatticePlan}); pieces of other places are lodged in it ({@link Wreck}); and
+ * somewhere there's Oosna's lair ({@link OosnaDen}). There is no way out for an ordinary survival player; creative players and operators can leave.
+ * It comes out of the ground a chunk at a time ({@link LatticeGen}). Falling off the bottom lands you back near the top. See docs/plans/lattice-oosna-redo.md.
  */
 public final class Lattice {
+    public static final net.lal.backrooms.LevelLinks.Link BLOCK = net.lal.backrooms.LevelLinks.way("black_block", "dreamworld", "lattice", "A black block, for somebody who has walked the whole way to it", "1 section in 20,000", false).hidden();
+
     private Lattice() {}
 
     public static final ResourceKey<Level> KEY = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "lattice"));
-    public static final int PERIOD = 48, THICK = 12, VIEW = 5;
-    /** The Lattice runs from the void at the bottom of the world to the build limit ([ANSWER 9 Dec: "Tall: -64 to 1024"]); it used to be 0 to 192 (chunks built before 1.1.1 are extended when next visited). */
-    public static final int MIN_Y = -64, MAX_Y = 1024, OLD_MAX_Y = 192;
+    public static final int PERIOD = 48;
+    /** The Lattice runs from the void at the bottom of the world to the build limit ([ANSWER 9 Dec: "Tall: -64 to 1024"]). */
+    public static final int MIN_Y = -64, MAX_Y = 1024;
     /** Odds, per Dreamworld section (32 x 32), that the black block floats in it ([ANSWER 8 Dec]: 1 in 20000). */
     public static final int CORE_ODDS = 20000;
-    public static volatile boolean pauseBuilding;
-    /** Test hook: how many chunks have been built since the world started. */
-    public static int chunksBuilt;
     private static final Map<UUID, Long> NEXT_WRAP = new HashMap<>();
 
     public static ServerLevel level(MinecraftServer server) {
@@ -44,7 +51,14 @@ public final class Lattice {
     }
 
     public static void init() {
+        Registry.register(BuiltInRegistries.CHUNK_GENERATOR, KEY.identifier(), LatticeGen.CODEC);
         ServerTickEvents.END_SERVER_TICK.register(Lattice::tick);
+        ServerLifecycleEvents.SERVER_STARTED.register(Lattice::rebuildOnce);
+        ServerPlayConnectionEvents.JOIN.register((h, sender, server) -> {
+            ServerPlayer p = h.getPlayer();
+            if (p.level().dimension() != KEY || p.entityTags().contains(TAG) || !Data.get((ServerLevel) p.level()).has(REBUILT)) return;
+            server.execute(() -> enter(p));                                      // you went to sleep in the old one: it isn't there any more
+        });
         LatticeRoute.init();
         LatticeCore.init();
     }
@@ -61,89 +75,108 @@ public final class Lattice {
         return !(p instanceof ServerPlayer sp) || s == null || !s.getPlayerList().isOp(sp.nameAndId());
     }
 
-    // ------------------------------------------------------------------ the shape
+    // ------------------------------------------------------------------ what's put in it once it's there
 
-    /** What fills the block (x, y, z): null is air. */
-    public static Block blockAt(int x, int y, int z) {
-        int lx = Math.floorMod(x, PERIOD), ly = Math.floorMod(y, PERIOD), lz = Math.floorMod(z, PERIOD);
-        boolean ax = lx < THICK, ay = ly < THICK, az = lz < THICK;
-        int n = (ax ? 1 : 0) + (ay ? 1 : 0) + (az ? 1 : 0);
-        int cx = Math.floorDiv(x, PERIOD), cy = Math.floorDiv(y, PERIOD), cz = Math.floorDiv(z, PERIOD);
-        if (n >= 2) {
-            int axis = n == 3 ? 3 : !ax ? 0 : !ay ? 1 : 2;                  // along which axis this stretch of beam runs
-            int h = (int) Math.floorMod((cx * 73856093L) ^ (cy * 19349663L) ^ (cz * 83492791L) ^ (axis * 2654435761L), 3L);
-            if (n == 3) return LatticeBlocks.GRAY;                          // the joints
-            return h == 0 ? LatticeBlocks.BLACK : h == 1 ? LatticeBlocks.WHITE : LatticeBlocks.GRAY;
-        }
-        // a slatted panel across some cells' faces: one block thick, a gap between every pair of slats
-        int ph = (int) Math.floorMod((cx * 31L) ^ (cy * 17L) ^ (cz * 47L) ^ 0x5bd1e995L, 11L);
-        if (ph == 0 && lx == 24 && !ay && !az && (lz % 3) != 2) return LatticeBlocks.SLAT;
-        if (ph == 1 && lz == 24 && !ay && !ax && (ly % 3) != 2) return LatticeBlocks.SLAT;
-        if (ph == 2 && ly == 24 && !ax && !az && (lx % 3) != 2) return LatticeBlocks.SLAT;
-        // a numbered plate on the end of the odd beam
-        return null;
-    }
-
-    private static boolean built(ServerLevel L, int cx, int cz) {
-        return L.getBlockState(new BlockPos(cx * 16, 0, cz * 16)).getBlock() != net.minecraft.world.level.block.Blocks.AIR;     // the marker set when a chunk is built
-    }
-
-    /** Whether the column has its full height (a marker at the very top, set when it was built or extended). */
-    private static boolean extended(ServerLevel L, int cx, int cz) {
-        return L.getBlockState(new BlockPos(cx * 16, MAX_Y - 1, cz * 16)).getBlock() == LatticeBlocks.GRAY;
-    }
-
-    /** A column built before 1.1.1 only reached 0 to 192: fills in the rest, below and above, without touching what is there (the den). */
-    private static void extend(ServerLevel L, int cx, int cz) {
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int x = cx * 16; x < cx * 16 + 16; x++)
-            for (int z = cz * 16; z < cz * 16 + 16; z++)
-                for (int y = MIN_Y; y < MAX_Y; y++) {
-                    if (y >= 0 && y < OLD_MAX_Y) { y = OLD_MAX_Y - 1; continue; }
-                    Block b = blockAt(x, y, z);
-                    if (b == null) continue;
-                    p.set(x, y, z);
-                    if (L.getBlockState(p).isAir()) L.setBlock(p, b.defaultBlockState(), 2 | 16);
-                }
-        L.setBlock(new BlockPos(cx * 16, MAX_Y - 1, cz * 16), LatticeBlocks.GRAY.defaultBlockState(), 2 | 16);
-    }
-
-    /** Builds one 16 x 16 column of chunk (cx, cz), the full height. */
-    public static void build(ServerLevel L, int cx, int cz) {
-        L.getChunk(cx, cz);
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int x = cx * 16; x < cx * 16 + 16; x++)
-            for (int z = cz * 16; z < cz * 16 + 16; z++)
-                for (int y = MIN_Y; y < MAX_Y; y++) {
-                    Block b = blockAt(x, y, z);
-                    if (b == null) continue;
-                    p.set(x, y, z);
-                    L.setBlock(p, b.defaultBlockState(), 2 | 16);
-                }
-        OosnaDen.decorate(L, cx, cz);
-        L.setBlock(new BlockPos(cx * 16, 0, cz * 16), LatticeBlocks.GRAY.defaultBlockState(), 2 | 16);      // the marker
-        L.setBlock(new BlockPos(cx * 16, MAX_Y - 1, cz * 16), LatticeBlocks.GRAY.defaultBlockState(), 2 | 16);      // and the full-height marker
-        // a numbered plate on the top of a beam, now and then
-        long h = net.lal.backrooms.collective.CollectiveBuilder.hash(L.getSeed(), cx, cz, 9090);
-        if (Math.floorMod(h, 6L) == 0) {
-            int px = cx * 16 + 4 + (int) Math.floorMod(h >> 8, 8L), py = PERIOD * (1 + (int) Math.floorMod(h >> 16, 3L)) + THICK, pz = PERIOD * Math.floorDiv(cz * 16 + 8, PERIOD) + 6;
-            if (blockAt(px, py - 1, pz) != null && blockAt(px, py, pz) == null) {
-                L.setBlock(new BlockPos(px, py, pz), LatticeBlocks.PLATE.defaultBlockState().setValue(LatticeBlocks.PlateBlock.NUMBER, (int) Math.floorMod(h >> 24, 10L)), 2 | 16);
-            }
-        }
-        // and, a little more rarely, a loose sheet: one of the Lattice's papers
-        long hp = net.lal.backrooms.collective.CollectiveBuilder.hash(L.getSeed(), cx, cz, 9191);
-        if (Math.floorMod(hp, 9L) == 0) {
-            int px = cx * 16 + 3 + (int) Math.floorMod(hp >> 8, 10L), py = PERIOD * (1 + (int) Math.floorMod(hp >> 16, 3L)) + THICK, pz = PERIOD * Math.floorDiv(cz * 16 + 8, PERIOD) + 3 + (int) Math.floorMod(hp >> 24, 6L);
-            if (blockAt(px, py - 1, pz) != null && blockAt(px, py, pz) == null && L.getBlockState(new BlockPos(px, py, pz)).isAir())
-                L.setBlock(new BlockPos(px, py, pz), LatticeBlocks.PAPER.defaultBlockState(), 2 | 16);
-        }
-        chunksBuilt++;
-    }
-
+    /** Has the chunks round a place there now, and what belongs in them. */
     public static void ensureAround(ServerLevel L, double x, double z, int r) {
         int cx = Math.floorDiv((int) Math.floor(x), 16), cz = Math.floorDiv((int) Math.floor(z), 16);
-        for (int i = cx - r; i <= cx + r; i++) for (int j = cz - r; j <= cz + r; j++) if (!built(L, i, j)) build(L, i, j); else if (!extended(L, i, j)) extend(L, i, j);
+        for (int i = cx - r - 1; i <= cx + r + 1; i++) for (int j = cz - r - 1; j <= cz + r + 1; j++) L.getChunk(i, j);
+        finish(L, cx, cz, r);
+    }
+
+    private static void finish(ServerLevel L, int cx, int cz, int r) {
+        int[] o = OosnaDen.origin(L.getSeed());
+        int far = (Lair.W + Lair.M) / 16 + 1 + r, dx = Math.floorDiv(o[0], 16), dz = Math.floorDiv(o[2], 16);
+        if (cx - dx > -far && cx - dx < far + 1 && cz - dz > -far && cz - dz < far + 1)
+            for (int i = cx - r; i <= cx + r; i++) for (int j = cz - r; j <= cz + r; j++) OosnaDen.finish(L, i, j);
+        Wreck.Spot w = Wreck.nearest(L.getSeed(), cx * 16 + 8, cz * 16 + 8);
+        if (Math.abs(w.x() - cx * 16 - 8) <= r * 16 + 8 && Math.abs(w.z() - cz * 16 - 8) <= r * 16 + 8) Wreck.finish(L, w);
+    }
+
+    // ------------------------------------------------------------------ the new Lattice, in an old world
+
+    private static final String TAG = "backrooms_lattice_2", NEW = "remodel", REBUILT = "rebuilt";
+    /** Test hook: how many files the once-only rebuild took away. */
+    public static int rebuilt;
+
+    /** [ANSWER 28 Dec] An old world's Lattice is cleared once, before anyone's in it, and comes back as the new one, with him in his cage. Nothing else is touched. */
+    public static void rebuildOnce(MinecraftServer server) {
+        ServerLevel L = level(server);
+        if (L == null) return;
+        Data d = Data.get(L);
+        Path root = net.minecraft.world.level.dimension.DimensionType.getStorageFolder(KEY, server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT));
+        if (d.has(NEW) && !(d.fresh && hasGround(root))) {
+            if (d.fresh) d.setDirty();
+            return;
+        }
+        if (L.getChunkSource().getLoadedChunksCount() > 0) {
+            BackroomsMod.LOGGER.warn("The Lattice is in use: it will be rebuilt the next time this world is opened");
+            return;
+        }
+        int n = 0;
+        for (String sub : new String[]{"region", "entities", "poi"}) {
+            Path dir = root.resolve(sub);
+            if (!Files.isDirectory(dir)) continue;
+            try (var files = Files.list(dir)) {
+                for (Path f : files.toList()) {
+                    String name = f.getFileName().toString();
+                    if (!name.endsWith(".mca") && !name.endsWith(".mcc")) continue;
+                    Files.delete(f);
+                    n++;
+                }
+            } catch (java.io.IOException e) {
+                BackroomsMod.LOGGER.warn("Couldn't clear the old Lattice: {}", dir, e);
+                return;
+            }
+        }
+        net.lal.backrooms.Landmarks.forget(server, KEY.identifier().toString());
+        d.entries.clear();
+        d.entries.add(NEW);
+        d.entries.add(REBUILT);
+        d.setDirty();
+        rebuilt = n;
+        BackroomsMod.LOGGER.info("The Lattice was rebuilt ({} old files cleared)", n);
+    }
+
+    private static boolean hasGround(Path root) {
+        try (var files = Files.list(root.resolve("region"))) {
+            return files.anyMatch(f -> f.getFileName().toString().endsWith(".mca"));
+        } catch (java.io.IOException e) {
+            return false;
+        }
+    }
+
+    /** Test hook: makes this world look like one from before. */
+    public static void pretendOld(ServerLevel L) {
+        Data d = Data.get(L);
+        d.entries.clear();
+        d.entries.add("old");
+        d.setDirty();
+    }
+
+    /** Saved with the Lattice: whether it's the new one, and which parts of the lair and which wrecks have had their things put in. */
+    public static class Data extends SavedData {
+        private static final Codec<Data> CODEC = Codec.STRING.listOf().xmap(Data::new, d -> List.copyOf(d.entries));
+        public static final SavedDataType<Data> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, "lattice"), Data::new, CODEC, null);
+        private final Set<String> entries;
+        /** Made just now, not read from the save. */
+        private boolean fresh;
+
+        public Data() {
+            this(List.of(NEW));
+            fresh = true;
+        }
+
+        private Data(List<String> e) { entries = new java.util.LinkedHashSet<>(e); }
+
+        public static Data get(ServerLevel L) { return L.getDataStorage().computeIfAbsent(TYPE); }
+
+        public boolean has(String k) { return entries.contains(k); }
+
+        void add(String k) {
+            entries.add(k);
+            setDirty();
+        }
     }
 
     // ------------------------------------------------------------------ in and out
@@ -152,10 +185,11 @@ public final class Lattice {
     public static boolean enter(ServerPlayer p) {
         ServerLevel L = level(p.level().getServer());
         if (L == null) return false;
-        double x = 24.5, z = 6.5, y = PERIOD * 2 + THICK;
+        double x = 24.5, z = 6.5, y = PERIOD * 2 + 12;
         ensureAround(L, x, z, 2);
         BackroomsDims.noteEntry(p);
-        BackroomsDims.send(p, L, x, y, z, 0);
+        BackroomsDims.send(p, L, x, y, z, 0);    // [links: the caller says]
+        p.addTag(TAG);
         LatticeRoute.entered(p);
         return true;
     }
@@ -164,24 +198,13 @@ public final class Lattice {
         ServerLevel L = level(server);
         if (L == null || L.players().isEmpty()) return;
         long now = L.getGameTime();
-        int built = 0;
         for (ServerPlayer p : new java.util.ArrayList<>(L.players())) {
             if (p.getY() < MIN_Y + 2 && now >= NEXT_WRAP.getOrDefault(p.getUUID(), 0L)) {     // off the bottom: back in at the top
                 NEXT_WRAP.put(p.getUUID(), now + 20);
-                p.teleportTo(L, p.getX(), MAX_Y - 4, p.getZ(), java.util.Set.of(), p.getYRot(), p.getXRot(), true);
+                p.teleportTo(L, p.getX(), MAX_Y - 4, p.getZ(), java.util.Set.of(), p.getYRot(), p.getXRot(), true);    // [links: stays in the level]
                 p.fallDistance = 0;
             }
-            if (pauseBuilding || now % 2 != 0) continue;
-            int cx = Math.floorDiv((int) Math.floor(p.getX()), 16), cz = Math.floorDiv((int) Math.floor(p.getZ()), 16);
-            outer:
-            for (int r = 0; r <= VIEW && built < 1; r++)
-                for (int i = cx - r; i <= cx + r; i++)
-                    for (int j = cz - r; j <= cz + r; j++)
-                        if ((Math.abs(i - cx) == r || Math.abs(j - cz) == r) && (!built(L, i, j) || !extended(L, i, j))) {
-                            if (!built(L, i, j)) build(L, i, j); else extend(L, i, j);
-                            built++;
-                            break outer;
-                        }
+            if (now % 10 == 0) finish(L, Math.floorDiv((int) Math.floor(p.getX()), 16), Math.floorDiv((int) Math.floor(p.getZ()), 16), 8);
         }
     }
 }

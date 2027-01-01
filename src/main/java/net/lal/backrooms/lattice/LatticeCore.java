@@ -2,7 +2,7 @@ package net.lal.backrooms.lattice;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.lal.backrooms.BackroomsMod;
-import net.lal.backrooms.collective.CollectiveBuilder;
+import net.lal.backrooms.collective.plan.Gen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,7 +31,7 @@ public final class LatticeCore {
 
     /** Whether section (ci, cj) of the Dreamworld holds the black block. */
     public static boolean has(ServerLevel L, int ci, int cj) {
-        return Math.floorMod(CollectiveBuilder.hash(L.getSeed(), ci, cj, 7777), (long) Lattice.CORE_ODDS) == 0;
+        return Math.floorMod(Gen.hash(L.getSeed(), ci, cj, 7777), (long) Lattice.CORE_ODDS) == 0;
     }
 
     /** Called once when a Dreamworld section is first built. */

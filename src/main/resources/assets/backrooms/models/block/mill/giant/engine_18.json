@@ -1,0 +1,175 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "brass": "backrooms:block/mill/obj/brass",
+  "g_lag": "backrooms:block/mill/obj/g_lag",
+  "particle": "backrooms:block/mill/obj/brass"
+ },
+ "elements": [
+  {
+   "from": [
+    5.465,
+    8.655,
+    0
+   ],
+   "to": [
+    6.965,
+    16.612,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      7.6,
+      16,
+      15.56
+     ],
+     "texture": "#g_lag"
+    }
+   },
+   "rotation": {
+    "origin": [
+     6.215,
+     12.633,
+     8.0
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    9.638,
+    2.41,
+    0
+   ],
+   "to": [
+    11.138,
+    10.366,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      8.04,
+      16,
+      16.0
+     ],
+     "texture": "#g_lag"
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.388,
+     6.388,
+     8.0
+    ],
+    "axis": "z",
+    "angle": 45.0
+   }
+  },
+  {
+   "from": [
+    4.83,
+    8.191,
+    9
+   ],
+   "to": [
+    6.03,
+    16.426,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12.38,
+      7.77,
+      13.58,
+      16.0
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      12.38,
+      7.77,
+      13.58,
+      16.0
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      9,
+      7.77,
+      11,
+      16.0
+     ],
+     "texture": "#brass"
+    }
+   },
+   "rotation": {
+    "origin": [
+     5.43,
+     12.308,
+     10.0
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    9.187,
+    1.67,
+    9
+   ],
+   "to": [
+    10.387,
+    9.905,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.92,
+      6.1,
+      15.12,
+      14.33
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      13.92,
+      6.1,
+      15.12,
+      14.33
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      9,
+      2.34,
+      11,
+      10.58
+     ],
+     "texture": "#brass"
+    }
+   },
+   "rotation": {
+    "origin": [
+     9.787,
+     5.787,
+     10.0
+    ],
+    "axis": "z",
+    "angle": 45.0
+   }
+  }
+ ]
+}

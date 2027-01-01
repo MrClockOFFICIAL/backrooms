@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "minecraft:skeleton_skull"
+  },
+  "title": {
+   "translate": "advancements.backrooms.scene_stealer.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.scene_stealer.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:jumpscared",
+   "conditions": {
+    "what": "death"
+   }
+  }
+ }
+}

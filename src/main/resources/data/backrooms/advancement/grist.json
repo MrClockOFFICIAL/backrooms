@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "backrooms:fisher_mill_sacks"
+  },
+  "title": {
+   "translate": "advancements.backrooms.grist.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.grist.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "fisher_mill"
+   }
+  }
+ }
+}

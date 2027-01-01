@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "side": "backrooms:block/level0_wallpaper_leaf_crown",
+    "side": "backrooms:block/level0_wallpaper_leaf",
     "top": "backrooms:block/level0_wallpaper_leaf",
     "bottom": "backrooms:block/level0_wallpaper_leaf"
   }

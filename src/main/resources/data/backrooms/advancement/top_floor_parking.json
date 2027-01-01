@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:park_anywhere",
+ "display": {
+  "icon": {
+   "id": "backrooms:hall_letter"
+  },
+  "title": {
+   "translate": "advancements.backrooms.top_floor_parking.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.top_floor_parking.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:reached_place",
+   "conditions": {
+    "what": "floor_a"
+   }
+  }
+ }
+}

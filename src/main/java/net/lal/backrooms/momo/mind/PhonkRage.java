@@ -37,6 +37,7 @@ public final class PhonkRage {
                 if (!b.key().equals(HEARD.put(p.getUUID(), b.key())) && BondEvents.listener != null) BondEvents.listener.played(p, b.title(), b.artist());
                 if (isPhonk(b.title(), b.artist()) && m.targetPlayer() == p && m.tactic != Tactic.SILENCE_IT) {
                     Bonds.event(p, "played_phonk", 1, 1200);
+                    net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.MOMO, p, "phonk");
                     m.silencing = b;
                     Tactics.start(m, p, Tactic.SILENCE_IT);
                 }

@@ -1,0 +1,76 @@
+{
+ "variants": {
+  "kind=0,lit=false,part=0": {
+   "model": "backrooms:block/town_lamp_0_0"
+  },
+  "kind=0,lit=true,part=0": {
+   "model": "backrooms:block/town_lamp_0_0_lit"
+  },
+  "kind=0,lit=false,part=1": {
+   "model": "backrooms:block/town_lamp_0_1"
+  },
+  "kind=0,lit=true,part=1": {
+   "model": "backrooms:block/town_lamp_0_1_lit"
+  },
+  "kind=0,lit=false,part=2": {
+   "model": "backrooms:block/town_lamp_0_2"
+  },
+  "kind=0,lit=true,part=2": {
+   "model": "backrooms:block/town_lamp_0_2_lit"
+  },
+  "kind=1,lit=false,part=0": {
+   "model": "backrooms:block/town_lamp_1_0"
+  },
+  "kind=1,lit=true,part=0": {
+   "model": "backrooms:block/town_lamp_1_0_lit"
+  },
+  "kind=1,lit=false,part=1": {
+   "model": "backrooms:block/town_lamp_1_1"
+  },
+  "kind=1,lit=true,part=1": {
+   "model": "backrooms:block/town_lamp_1_1_lit"
+  },
+  "kind=1,lit=false,part=2": {
+   "model": "backrooms:block/town_lamp_1_2"
+  },
+  "kind=1,lit=true,part=2": {
+   "model": "backrooms:block/town_lamp_1_2_lit"
+  },
+  "kind=2,lit=false,part=0": {
+   "model": "backrooms:block/town_lamp_2_0"
+  },
+  "kind=2,lit=true,part=0": {
+   "model": "backrooms:block/town_lamp_2_0_lit"
+  },
+  "kind=2,lit=false,part=1": {
+   "model": "backrooms:block/town_lamp_2_1"
+  },
+  "kind=2,lit=true,part=1": {
+   "model": "backrooms:block/town_lamp_2_1_lit"
+  },
+  "kind=2,lit=false,part=2": {
+   "model": "backrooms:block/town_lamp_2_2"
+  },
+  "kind=2,lit=true,part=2": {
+   "model": "backrooms:block/town_lamp_2_2_lit"
+  },
+  "kind=3,lit=false,part=0": {
+   "model": "backrooms:block/town_lamp_3_0"
+  },
+  "kind=3,lit=true,part=0": {
+   "model": "backrooms:block/town_lamp_3_0_lit"
+  },
+  "kind=3,lit=false,part=1": {
+   "model": "backrooms:block/town_lamp_3_1"
+  },
+  "kind=3,lit=true,part=1": {
+   "model": "backrooms:block/town_lamp_3_1_lit"
+  },
+  "kind=3,lit=false,part=2": {
+   "model": "backrooms:block/town_lamp_3_2"
+  },
+  "kind=3,lit=true,part=2": {
+   "model": "backrooms:block/town_lamp_3_2_lit"
+  }
+ }
+}

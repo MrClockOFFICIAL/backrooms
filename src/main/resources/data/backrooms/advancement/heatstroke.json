@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:park_anywhere",
+ "display": {
+  "icon": {
+   "id": "backrooms:l1_thermostat"
+  },
+  "title": {
+   "translate": "advancements.backrooms.heatstroke.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.heatstroke.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:event_survived",
+   "conditions": {
+    "what": "heat"
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  " G ",
+  " T ",
+  " C "
+ ],
+ "key": {
+  "G": "minecraft:glass",
+  "T": "minecraft:redstone_torch",
+  "C": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "backrooms:gate_lamp_1",
+  "count": 2
+ }
+}

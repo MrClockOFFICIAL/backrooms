@@ -95,5 +95,6 @@ public class MomolingModel extends EntityModel<MomoRenderState> {
         wingL.zRot = -0.25f - (angry ? 0.2f + Mth.sin(t * 2.3f) * 0.1f : 0);
         wingR.zRot = 0.25f + (angry ? 0.2f + Mth.sin(t * 2.3f) * 0.1f : 0);
         if (s.attack > 0) head.xRot += Mth.sin(s.attack * Mth.PI) * 0.6f;
+        net.lal.backrooms.scare.client.Scares.bend(s, root());
     }
 }

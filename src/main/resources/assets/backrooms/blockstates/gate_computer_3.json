@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"backrooms:block/gate_computer_3"},"facing=east":{"model":"backrooms:block/gate_computer_3","y":90},"facing=south":{"model":"backrooms:block/gate_computer_3","y":180},"facing=west":{"model":"backrooms:block/gate_computer_3","y":270}}}

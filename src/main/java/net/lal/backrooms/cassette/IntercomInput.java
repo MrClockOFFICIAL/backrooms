@@ -184,6 +184,7 @@ public final class IntercomInput {
                 Block wall = level.getBlockState(q.relative(d)).getBlock();
                 if (!BackroomsMod.WALLPAPERS.contains(wall)) continue;
                 level.setBlock(q, PANEL.defaultBlockState().setValue(Panel.FACING, d.getOpposite()), flags);
+                net.lal.backrooms.Intercoms.near(level, q, d.getOpposite(), flags);
                 return q;
             }
         }

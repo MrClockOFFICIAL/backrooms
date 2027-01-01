@@ -56,6 +56,8 @@ public class Landmarks extends SavedData {
     /** Dimension and position of every landmark of a kind. */
     public record At(String dimension, BlockPos pos) {}
 
+    public java.util.Set<String> kinds() { return map.keySet(); }
+
     public List<At> all(String kind) {
         List<At> out = new ArrayList<>();
         for (String e : map.getOrDefault(kind, List.of())) {

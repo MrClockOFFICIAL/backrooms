@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:root",
+ "display": {
+  "icon": {
+   "id": "backrooms:l1_pillar"
+  },
+  "title": {
+   "translate": "advancements.backrooms.park_anywhere.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.park_anywhere.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "level1"
+   }
+  }
+ }
+}

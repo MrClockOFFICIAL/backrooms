@@ -31,6 +31,8 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /** The painted door between Liminal Home and Level Fun, the Entrance Room's double doors, and the doors that say EXIT. */
 public final class FunDoors {
+    public static final net.lal.backrooms.LevelLinks.Link BIRTHDAY = net.lal.backrooms.LevelLinks.way("birthday_door", "liminal_home", "level_fun", "The painted door in a Birthday room", "some Birthday rooms", true);
+
     private FunDoors() {}
 
     /** "x|y|z|yaw": where in Liminal Home somebody came in from. */
@@ -82,6 +84,7 @@ public final class FunDoors {
             p.setAttached(CAME_FROM, at.getX() + "|" + at.getY() + "|" + at.getZ() + "|" + (int) (p.getYRot() + 180));
             int S = net.lal.backrooms.home.HomePlan.S;
             int[] e = entranceOf(L.getSeed(), Home.floorAt(low.getY()), Math.floorDiv(low.getX(), S), Math.floorDiv(low.getZ(), S));
+            net.lal.backrooms.LevelLinks.by(sp, BIRTHDAY);
             enter(sp, e[0], e[1]);
             return InteractionResult.SUCCESS;
         }
@@ -92,7 +95,7 @@ public final class FunDoors {
         ServerLevel H = Home.level(F.getServer());
         String from = p.getAttached(CAME_FROM);
         if (H == null) return;
-        if (from == null) { net.lal.backrooms.home.HomeDoors.enter(p, 0, 0); return; }
+        if (from == null) { net.lal.backrooms.LevelLinks.by(p, BIRTHDAY); net.lal.backrooms.home.HomeDoors.enter(p, 0, 0); return; }
         String[] q = from.split("\\|");
         BlockPos to = new BlockPos(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2]));
         int S = net.lal.backrooms.home.HomePlan.S;
@@ -100,6 +103,7 @@ public final class FunDoors {
             Home.ensureAt(H, to);
             p.removeAttached(CAME_FROM);
             p.fallDistance = 0;
+            net.lal.backrooms.LevelLinks.by(p, BIRTHDAY);
             BackroomsDims.send(p, H, to.getX() + .5, to.getY(), to.getZ() + .5, Integer.parseInt(q[3]));
         });
     }

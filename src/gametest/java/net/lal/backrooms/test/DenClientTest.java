@@ -15,6 +15,8 @@ import net.lal.backrooms.FullGeneratorBlock;
 import net.lal.backrooms.bacteria.BacteriaConfig;
 import net.lal.backrooms.fisher_mill.BloodDecalBlock;
 import net.lal.backrooms.fisher_mill.BloodPieces;
+import net.lal.backrooms.fisher_mill.MillBlocks;
+import net.lal.backrooms.fisher_mill.MillBones;
 import net.lal.backrooms.fisher_mill.FisherMillGenerator;
 import net.lal.backrooms.fisher_mill.FisherMillItems;
 import net.lal.backrooms.fisher_mill.MomoDenChestBlock;
@@ -42,7 +44,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Fisher Mill's basements (muddy, then flooded), Momo's den (the door, blood, hoard,
+ * The Fisher Mill's basement (muddy, and dry), Momo's den (the door, blood, hoard,
  * nest, momolings, the padlocked chest and what happens when you rob it, the den's items),
  * and the Full Backrooms Generator.
  */
@@ -74,14 +76,14 @@ public class DenClientTest implements FabricClientGameTest {
             tp(ctx, server, 5000.5, 1, 4990.5, 0, 0);
             FisherMillGenerator.Mill mill = server.computeOnServer(s -> FisherMillGenerator.generate(lvl(s), gen, Direction.WEST, RandomSource.create()));
             check(mill != null, "no mill");
-            int b1 = mill.min().getY() - FisherMillGenerator.FH, b2 = mill.min().getY() - 2 * FisherMillGenerator.FH;
+            int b1 = mill.min().getY() - FisherMillGenerator.BH;
             BlockPos lo = mill.basementMin(), hi = new BlockPos(mill.max().getX(), mill.min().getY() - 1, mill.max().getZ());
             int[] c = server.computeOnServer(s -> {
                 int mud = 0, water = 0, moss = 0, hanging = 0, posters = 0, lit = 0;
                 for (BlockPos q : BlockPos.betweenClosed(lo, hi)) {
                     var st = lvl(s).getBlockState(q);
-                    if (q.getY() == b1 && st.is(BackroomsMod.FISHER_MILL_MUD)) mud++;
-                    else if (st.is(Blocks.WATER) && q.getY() <= b2 + 2) water++;
+                    if (q.getY() == b1 && st.is(net.lal.backrooms.fisher_mill.MillBlocks.MUD)) mud++;
+                    else if (st.is(Blocks.WATER)) water++;
                     else if (st.is(BackroomsMod.MOSS_DRAPE)) moss++;
                     else if (st.is(BackroomsMod.HANGING_MOSS)) hanging++;
                     else if (st.is(BackroomsMod.MOMO_POSTER)) posters++;
@@ -91,42 +93,42 @@ public class DenClientTest implements FabricClientGameTest {
             });
             System.out.printf(Locale.ROOT, "[den-test] basements: %d mud, %d water, %d moss on the walls, %d hanging, %d pictures of her, %d lamps lit%n",
                     c[0], c[1], c[2], c[3], c[4], c[5]);
-            check(c[0] > 10000, "the upper basement isn't muddy");
-            check(c[1] > 20000, "the lower basement isn't flooded");
-            check(c[2] > 300 && c[3] > 50, "not enough moss");
-            // moss on some of the walls, not all of them; and rooms, not just columns
+            check(c[0] > 1200 && c[0] < 4500, "the basement should be muddy only in some parts");          // [ANSWER 25 Dec]
+            check(c[1] == 0, "the basement is flooded");
+            check(c[2] > 80 && c[3] > 15, "not enough moss");
+            // painted block, damp, and no brick any more [ANSWER 25 Dec]; and rooms, not just columns
             int[] w = server.computeOnServer(s -> {
-                int plain = 0, mossy = 0, gens = 0, shelves = 0;
+                int plain = 0, brick = 0, gens = 0, shelves = 0;
                 for (BlockPos q : BlockPos.betweenClosed(lo, hi)) {
                     var st = lvl(s).getBlockState(q);
-                    if (st.is(BackroomsMod.FISHER_MILL_MOSSY_BRICK) || st.is(BackroomsMod.FISHER_MILL_MOSSY_CONCRETE)) mossy++;
-                    else if (st.is(BackroomsMod.FISHER_MILL_BRICK) || st.is(BackroomsMod.FISHER_MILL_CONCRETE)) plain++;
+                    if (st.is(BackroomsMod.FISHER_MILL_MOSSY_BRICK) || st.is(BackroomsMod.FISHER_MILL_BRICK)) brick++;
+                    else if (st.is(net.lal.backrooms.fisher_mill.MillBlocks.DAMP)) plain++;
                     else if (q.getY() > b1 && st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.fisher_mill.MachineBlock.Kind.GENERATOR))) gens++;
                     else if (q.getY() > b1 && (st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.fisher_mill.MachineBlock.Kind.SHELF))
                             || st.is(BackroomsMod.MACHINES.get(net.lal.backrooms.fisher_mill.MachineBlock.Kind.PIPE_SHELF)))) shelves++;
                 }
-                return new int[]{plain, mossy, gens, shelves};
+                return new int[]{plain, brick, gens, shelves};
             });
-            System.out.printf(Locale.ROOT, "[den-test] basement walls: %d plain, %d mossy (%.0f%%); %d supply closets, %d generator rooms, %d generators, %d shelves%n",
+            System.out.printf(Locale.ROOT, "[den-test] basement walls: %d damp painted block, %d brick (%.0f%%); %d supply closets, %d generator rooms, %d generators, %d shelves%n",
                     w[0], w[1], 100.0 * w[1] / (w[0] + w[1]), mill.basementClosets(), mill.basementGeneratorRooms(), w[2], w[3]);
-            check(w[1] > 0 && w[1] < (w[0] + w[1]) * 0.25, "the walls should only be mossy here and there");
+            check(w[0] > 10000 && w[1] == 0, "the basement should be damp painted block, with no brick left");
             check(mill.basementClosets() >= 1 && mill.basementGeneratorRooms() >= 1 && w[2] >= 6 && w[3] >= 10, "the muddy basement needs its closets and generator rooms");
-            // laid out like Level 0: walls in districts, low places (2 and 3 high), and you can walk to nearly all of it
+            // rooms and corridors, low places (2 and 3 high), and you can walk to nearly all of it
             int[] plan = server.computeOnServer(s -> basementPlan(lvl(s), mill, b1, Path.of("screenshots", String.format("%02d_basement_floor_plan.png", shot))));
             shot++;
             System.out.printf(Locale.ROOT, "[den-test] muddy basement plan: %d open columns (%d of them 2 high, %d 3 high), %d wall, %d furnished; %d of %d open columns reachable from the stairs (%d%%)%n",
                     plan[0], plan[1], plan[2], plan[3], plan[4], plan[5], plan[0], plan[5] * 100 / Math.max(1, plan[0]));
-            check(plan[3] > 2500, "the muddy basement should have walls like Level 0, not be open");
-            check(plan[1] + plan[2] > 30, "the muddy basement should have Level 0's low places");
+            check(plan[3] > 2500, "the muddy basement should have walls, not be open");
+            check(plan[1] + plan[2] > 30, "the muddy basement should have its low places");
             check(plan[5] * 100 >= plan[0] * 90, "too much of the muddy basement is cut off");
             // and another mill's, to show they differ
             FisherMillGenerator.Mill mill2 = server.computeOnServer(s -> FisherMillGenerator.generate(lvl(s), new BlockPos(5000, 0, 5600), Direction.WEST, RandomSource.create()));
             check(mill2 != null, "no second mill");
-            int b1b = mill2.min().getY() - FisherMillGenerator.FH;
+            int b1b = mill2.min().getY() - FisherMillGenerator.BH;
             server.computeOnServer(s -> basementPlan(lvl(s), mill2, b1b, Path.of("screenshots", String.format("%02d_basement_floor_plan_2.png", shot))));
             shot++;
             check(c[4] >= 4 && c[4] <= 10, "pictures of Momo should be rare but there");
-            check(c[5] <= 8, "too much light down there");
+            check(c[5] == 0, "a lamp works down there");
             int leaks = server.computeOnServer(s -> {
                 int n = 0;
                 for (BlockPos q : BlockPos.betweenClosed(lo, hi))
@@ -136,10 +138,10 @@ public class DenClientTest implements FabricClientGameTest {
             });
             check(leaks == 0, leaks + " holes in the basement's outside wall");
             // you can walk down there from the way in
-            boolean[] down = server.computeOnServer(s -> reachesBasements(lvl(s), mill, b1, b2, mill.denDoor().door().north()));
-            System.out.printf(Locale.ROOT, "[den-test] walking from the crawl hole: muddy basement %s, flooded basement %s, Momo's door %s%n", down[0], down[1], down[2]);
-            check(down[0] && down[1], "the basements can't be reached");
-            check(down[2], "you can't get to Momo's door through the basement's rooms");
+            boolean[] down = server.computeOnServer(s -> reachesBasements(lvl(s), mill, b1, mill.denDoor().door().north()));
+            System.out.printf(Locale.ROOT, "[den-test] walking from the crawl hole: basement %s, Momo's door %s%n", down[0], down[1]);
+            check(down[0], "the basement can't be reached");
+            check(down[1], "you can't get to Momo's door through the basement's rooms");
 
             // ---- the den
             var door = mill.denDoor();
@@ -174,7 +176,7 @@ public class DenClientTest implements FabricClientGameTest {
                     if (st.is(BackroomsMod.STEEL_SHELVING) && st.getValue(net.lal.backrooms.fisher_mill.SteelShelvingBlock.PART) == 0) shelves++;
                     else if (st.is(BackroomsMod.RUSTED_PIPE)) pipes++;
                     else if (st.getBlock() instanceof net.lal.backrooms.fisher_mill.MachineBlock || st.is(BackroomsMod.FISHER_MILL_DEBRIS)) junk++;
-                    if (q.getY() == doorAt.getY() + 1 && (st.is(BackroomsMod.FISHER_MILL_CONCRETE) || st.is(BackroomsMod.FISHER_MILL_BRICK) || st.is(BackroomsMod.FISHER_MILL_MOSSY_CONCRETE) || st.is(BackroomsMod.FISHER_MILL_MOSSY_BRICK)))
+                    if (q.getY() == doorAt.getY() + 1 && (st.is(net.lal.backrooms.fisher_mill.MillBlocks.DAMP) || st.is(BackroomsMod.FISHER_MILL_CONCRETE) || st.is(BackroomsMod.FISHER_MILL_BRICK) || st.is(BackroomsMod.FISHER_MILL_MOSSY_CONCRETE) || st.is(BackroomsMod.FISHER_MILL_MOSSY_BRICK)))
                         inner++;                                       // wall inside the den's outline
                 }
                 return new int[]{shelves, pipes, junk, inner};
@@ -209,6 +211,25 @@ public class DenClientTest implements FabricClientGameTest {
                     bl[0], bl[2], bl[1], bl[3]);
             check(bl[0] >= 20 && bl[2] >= 5 && bl[1] >= 5, "the den should have lots of different blood stains, of different sizes, off the block grid");
             check(bl[3] == 0, "the same blood stain within 12 blocks of itself");
+            // the dead: slumped against the walls, lying where they crawled, and in pieces
+            List<BlockPos> dead = server.computeOnServer(s -> {
+                List<BlockPos> l = new ArrayList<>();
+                for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(den.minX, doorAt.getY(), den.minZ), BlockPos.containing(den.maxX, doorAt.getY(), den.maxZ))) if (lvl(s).getBlockState(q).is(MillBlocks.BONES)) l.add(q.immutable());
+                return l;
+            });
+            int[] bones = server.computeOnServer(s -> {
+                int[] n = new int[4];
+                for (BlockPos q : dead) {
+                    var st = lvl(s).getBlockState(q);
+                    int k = st.getValue(MillBones.KIND);
+                    n[k < MillBones.SITTING ? 0 : k < MillBones.CRAWLING ? 1 : 2]++;
+                    if (k < MillBones.SITTING && !lvl(s).getBlockState(q.relative(st.getValue(MillBlocks.FACING).getOpposite())).isSolidRender() || !st.getCollisionShape(lvl(s), q).isEmpty()) n[3]++;
+                }
+                return n;
+            });
+            System.out.printf(Locale.ROOT, "[den-test] the dead: %d slumped against walls, %d lying, %d pieces%n", bones[0], bones[1], bones[2]);
+            check(bones[0] >= 5 && bones[1] >= 1 && bones[2] >= 6, "the den is short of skeletons");
+            check(bones[3] == 0, "a skeleton leaning on nothing, or in the way");
             check(lings.size() >= 6 && lings.size() <= 9, "momolings: wrong number");
             check(minH >= 0.24 && maxH <= 1.26, "momolings should be a quarter of a block to 1.25 blocks tall");
             check(lings.stream().noneMatch(MomolingEntity::isAngry) && lings.stream().allMatch(m -> m.getTarget() == null), "momolings should be passive");
@@ -255,9 +276,22 @@ public class DenClientTest implements FabricClientGameTest {
                         "sound not loaded: " + id);
             tp(ctx, server, chestCam.getX() + 0.5, chestCam.getY(), chestCam.getZ() + 0.5, 0, 0);    // by her chest: deep in the den
             ctx.waitTicks(25);
+            // every sound of the mill, the den and the thing in the mud is there to play, with its files, and an occasional one plays beside you, not off at the middle of the world
+            String wrong = ctx.computeOnClient(mc -> {
+                StringBuilder no = new StringBuilder();
+                for (var e : net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT) {
+                    String id = e.location().getPath();
+                    if (!e.location().getNamespace().equals("backrooms") || !id.contains("backrooms.mill") && !id.contains("backrooms.den") && !id.contains("slime_") && !id.contains("momos_bell") && !id.contains("old_medicine")) continue;
+                    var set = mc.getSoundManager().getSoundEvent(e.location());
+                    if (set == null || set.getWeight() == 0) no.append(id).append(' ');
+                }
+                var it = net.lal.backrooms.client.LevelAmbience.near(mc, net.lal.backrooms.LevelSounds.DEN_RUSTLE, net.minecraft.util.RandomSource.create(), 3, 0, 0);
+                double far = new Vec3(it.getX(), it.getY(), it.getZ()).distanceTo(mc.player.getEyePosition());
+                return no + (it.isRelative() || far > 3.5 ? "an occasional sound played " + far + " blocks off" : "");
+            });
+            check(wrong.isEmpty(), "sounds missing or misplaced: " + wrong);
             var inDen = ctx.computeOnClient(mc -> net.lal.backrooms.client.LevelAmbience.current());
-            BlockPos outside = mill.stairwells().getFirst().origin().relative(mill.stairwells().getFirst().in(), 14)
-                    .relative(mill.stairwells().getFirst().across(), 7).atY(b1 + 1);
+            BlockPos outside = mill.at(138, 1 - FisherMillGenerator.BH, 62);
             tp(ctx, server, outside.getX() + 0.5, outside.getY(), outside.getZ() + 0.5, 0, 0);
             ctx.waitTicks(25);
             var inBasement = ctx.computeOnClient(mc -> net.lal.backrooms.client.LevelAmbience.current());
@@ -281,6 +315,23 @@ public class DenClientTest implements FabricClientGameTest {
                 look(ctx, server, o.x + face.x, o.y, o.z + face.z, o.add(0, one.getBbHeight() * 0.7, 0));
                 snap(ctx, sp, "den_momoling_closeup");
                 server.runOnServer(s -> one.setNoAi(false));
+            }
+            for (BlockPos q : dead) {                                       // each of them, from in front
+                double[] v = server.computeOnServer(s -> {
+                    var st = lvl(s).getBlockState(q);
+                    int k = st.getValue(MillBones.KIND);
+                    if (k >= MillBones.CRAWLING && shotBones > 9) return null;
+                    Direction f = st.getValue(MillBlocks.FACING);
+                    for (double far : new double[]{2.6, 2, 1.5}) for (double side : new double[]{.9, -.9, 0}) {
+                        double x = q.getX() + .5 + f.getStepX() * far + f.getClockWise().getStepX() * side, z = q.getZ() + .5 + f.getStepZ() * far + f.getClockWise().getStepZ() * side;
+                        BlockPos stand = BlockPos.containing(x, q.getY(), z);
+                        if (lvl(s).getBlockState(stand).getCollisionShape(lvl(s), stand).isEmpty() && passable(lvl(s), stand.above())) return new double[]{x, z};
+                    }
+                    return null;
+                });
+                if (v == null) continue;
+                look(ctx, server, v[0], q.getY(), v[1], Vec3.atCenterOf(q));
+                snap(ctx, sp, "den_dead_" + shotBones++);
             }
             // the whole den, from the nest end looking back at the door
             look(ctx, server, chest.getX() + 0.5, chest.getY() + 1, chest.getZ() - 0.5, Vec3.atCenterOf(dd).add(0, -0.5, 0));
@@ -368,8 +419,6 @@ public class DenClientTest implements FabricClientGameTest {
                 return null;
             });
             if (crawl != null) { look(ctx, server, crawl[0].x, crawl[0].y, crawl[0].z, crawl[1]); snap(ctx, sp, "basement_crawlspace"); }
-            look(ctx, server, mill.min().getX() + 40.5, b2 + 3, mill.min().getZ() + 30.5, new Vec3(mill.min().getX() + 70, b2 + 2, mill.min().getZ() + 60));
-            snap(ctx, sp, "basement_flooded");
             BlockPos poster = server.computeOnServer(s -> {
                 for (BlockPos q : BlockPos.betweenClosed(lo, hi))
                     if (q.getY() > b1 && lvl(s).getBlockState(q).is(BackroomsMod.MOMO_POSTER)) return q.immutable();
@@ -398,10 +447,11 @@ public class DenClientTest implements FabricClientGameTest {
             check(!server.computeOnServer(s -> lvl(s).getBlockState(chest).getValue(MomoDenChestBlock.LOCKED)), "five punches didn't knock the lock off");
 
             // ---- open it: her treasures, then five seconds, then her, hunting (even though this is her first encounter with them)
-            server.runOnServer(s -> {
+            long opened = server.computeOnServer(s -> {
                 player(s).setHealth(20);
                 net.lal.backrooms.momo.encounter.EncounterTracker.get(lvl(s)).setEncounters(player(s).getUUID(), 0);
                 lvl(s).getBlockState(chest).useWithoutItem(lvl(s), player(s), new BlockHitResult(Vec3.atCenterOf(chest), chestFace, chest, false));
+                return lvl(s).getGameTime();
             });
             ctx.waitTicks(4);
             var loot = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(chest).inflate(3)).stream()
@@ -409,10 +459,18 @@ public class DenClientTest implements FabricClientGameTest {
             check(loot.contains(FisherMillItems.MOMOS_BELL) && loot.contains(FisherMillItems.WALL_CHALK) && loot.contains(FisherMillItems.LOST_COMPASS), "the den chest is missing its treasures");
             server.runCommand("kill @e[type=item]");
             ctx.waitTicks(60);
-            check(server.computeOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive()).size()) == 0, "she came before the five seconds were up");
-            long due = server.computeOnServer(s -> net.lal.backrooms.fisher_mill.MomoDen.dueFor(player(s).getUUID()) - lvl(s).getGameTime());
-            check(due >= 0, "she isn't coming at all");
-            server.runOnServer(s -> net.lal.backrooms.fisher_mill.MomoDen.hurry(lvl(s).getGameTime()));      // (she'd come within 3 minutes; not wait for it)
+            // (by the server's own clock: when it has fallen behind, it runs far more than 60 ticks here to catch up. How old she is says when she came.)
+            long[] seen = server.computeOnServer(s -> {
+                var here = lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive());
+                long now = lvl(s).getGameTime();
+                return new long[]{now - opened, here.isEmpty() ? -1 : now - here.getFirst().tickCount - opened, net.lal.backrooms.fisher_mill.MomoDen.dueFor(player(s).getUUID()) - now};
+            });
+            System.out.println("[den-test] " + seen[0] + " server ticks after the chest: Momo came at " + seen[1] + ", due in " + seen[2]);
+            check(seen[1] < 0 || seen[1] >= net.lal.backrooms.fisher_mill.MomoDen.GRACE - 1, "she came before the five seconds were up: " + seen[1] + " ticks after the chest");
+            if (seen[1] < 0) {
+                check(seen[2] >= 0, "she isn't coming at all");
+                server.runOnServer(s -> net.lal.backrooms.fisher_mill.MomoDen.hurry(lvl(s).getGameTime()));      // (she'd come within 3 minutes; not wait for it)
+            }
             ctx.waitTicks(10);
             var momos = server.computeOnServer(s -> lvl(s).getEntities(MomoEntities.MOMO, e -> e.isAlive()));
             check(!momos.isEmpty() && momos.getFirst().isHunting(), "Momo didn't come for the thief");
@@ -458,9 +516,10 @@ public class DenClientTest implements FabricClientGameTest {
                 ctx.waitTicks(5);
                 hp = server.computeOnServer(s -> player(s).getHealth());
                 if (t % 40 == 0) System.out.println("[den-test] bite: " + server.computeOnServer(s -> String.format(Locale.ROOT,
-                        "dist %.2f, angry %s, target %s, alive %s, ling at %s, player at %s, mode %s",
+                        "dist %.2f, angry %s, target %s, alive %s, ling at %s, player at %s, mode %s, sees %s, age %d, in %s, player in %s",
                         ling.distanceTo(player(s)), ling.isAngry(), ling.getTarget() == null ? "none" : ling.getTarget().getName().getString(), ling.isAlive(),
-                        ling.blockPosition().toShortString(), player(s).blockPosition().toShortString(), player(s).gameMode())));
+                        ling.blockPosition().toShortString(), player(s).blockPosition().toShortString(), player(s).gameMode(),
+                        ling.hasLineOfSight(player(s)), ling.tickCount, lvl(s).getBlockState(ling.blockPosition()), lvl(s).getBlockState(player(s).blockPosition()))));
             }
             System.out.printf(Locale.ROOT, "[den-test] bitten by a momoling: health 20 -> %.1f%n", hp);
             check(hp >= 18.9f && hp <= 19.1f, "a momoling's bite should take 1 HP");
@@ -560,7 +619,12 @@ public class DenClientTest implements FabricClientGameTest {
             });
             ctx.waitTicks(3);
             var walkers = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeWalkerEntity.class, new AABB(blobAt).inflate(6)));
-            check(!blob.isAlive() && walkers.size() == 1, "punching the blob should burst it and let the thing out");
+            check(blob.isSplitting() && walkers.size() == 1 && walkers.getFirst().isClimbingOut(), "punching the blob should burst it, and the thing should start to climb out");
+            server.runOnServer(s -> blob.hurtServer(lvl(s), lvl(s).damageSources().playerAttack(player(s)), 1));
+            Vec3 cameUp = server.computeOnServer(s -> walkers.getFirst().position());
+            ctx.waitTicks(SlimeWalkerEntity.CLIMB - 8);
+            check(server.computeOnServer(s -> walkers.getFirst().position().distanceTo(cameUp) < 0.6 && lvl(s).getEntitiesOfClass(SlimeWalkerEntity.class, new AABB(blobAt).inflate(6)).size() == 1),
+                    "it shouldn't move until it's out, and a burst blob can't be burst again");
             SlimeWalkerEntity walker = walkers.getFirst();
             double wSpeed = walker.getAttributeValue(Attributes.MOVEMENT_SPEED), wDmg = walker.getAttributeValue(Attributes.ATTACK_DAMAGE);
             System.out.printf(Locale.ROOT, "[den-test] the blob burst: the thing is out (hitbox %.1f tall, drawn 4; speed %.2f, %.0f damage, %.0f health; Momo: 0.32, 8, 150)%n",
@@ -621,6 +685,8 @@ public class DenClientTest implements FabricClientGameTest {
             ctx.waitTicks(3);
             var second = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeWalkerEntity.class, new AABB(BlockPos.containing(meltAt)).inflate(6)));
             check(second.size() == 1, "the new blob should burst too");
+            ctx.waitTicks(SlimeBlobEntity.SPLIT + 4);
+            check(!reborn.isAlive(), "a burst blob should sink away");
             server.runOnServer(s -> second.getFirst().hurtServer(lvl(s), lvl(s).damageSources().playerAttack(player(s)), 500));
             ctx.waitTicks(25);
             var regrow = server.computeOnServer(s -> lvl(s).getEntitiesOfClass(SlimeBlobEntity.class, new AABB(blobAt).inflate(1)));
@@ -818,18 +884,17 @@ public class DenClientTest implements FabricClientGameTest {
         }
     }
 
-    /** Walks the mill from the inner crawl hole (steps, stairs, drops; water counts as floor) and says whether it gets to each basement. */
-    private static boolean[] reachesBasements(ServerLevel level, FisherMillGenerator.Mill m, int b1, int b2, BlockPos goal) {
+    /** Walks the mill from the inner crawl hole (steps, stairs, drops; water counts as floor) and says whether it gets to the basement, and to {@code goal}. */
+    private static boolean[] reachesBasements(ServerLevel level, FisherMillGenerator.Mill m, int b1, BlockPos goal) {
         java.util.Set<BlockPos> seen = new java.util.HashSet<>();
         java.util.ArrayDeque<BlockPos> todo = new java.util.ArrayDeque<>();
         BlockPos start = m.innerHole().east();
         seen.add(start);
         todo.add(start);
-        boolean one = false, two = false;
-        while (!todo.isEmpty() && !(one && two && seen.contains(goal))) {
+        boolean one = false;
+        while (!todo.isEmpty() && !(one && seen.contains(goal))) {
             BlockPos p = todo.poll();
             if (p.getY() == b1 + 1) one = true;
-            if (p.getY() <= b2 + 3 && p.getY() > b2) two = true;
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 BlockPos n = p.relative(d);
                 if (n.getX() <= m.min().getX() || n.getX() >= m.max().getX() || n.getZ() <= m.min().getZ() || n.getZ() >= m.max().getZ()) continue;
@@ -839,13 +904,13 @@ public class DenClientTest implements FabricClientGameTest {
                 else if (standable(level, n.above()) && passable(level, p.above(2))) to = n.above();
                 else if (passable(level, n) && passable(level, n.above())) {
                     BlockPos q = n.below();
-                    while (q.getY() > b2 && passable(level, q) && !standable(level, q)) q = q.below();
+                    while (q.getY() > b1 && passable(level, q) && !standable(level, q)) q = q.below();
                     if (standable(level, q)) to = q;
                 }
                 if (to != null && seen.add(to)) todo.add(to);
             }
         }
-        return new boolean[]{one, two, seen.contains(goal)};
+        return new boolean[]{one, seen.contains(goal)};
     }
 
     /**
@@ -881,12 +946,7 @@ public class DenClientTest implements FabricClientGameTest {
                     }
                 }
                 if (den.contains(Vec3.atCenterOf(p))) rgb = blend(rgb, 0xb02020);
-                for (var sw : m.stairwells().subList(0, 1)) {
-                    BlockPos o = sw.origin();
-                    int lx = (x0 + x - o.getX()) * sw.across().getStepX() + (z0 + z - o.getZ()) * sw.across().getStepZ();
-                    int lz = (x0 + x - o.getX()) * sw.in().getStepX() + (z0 + z - o.getZ()) * sw.in().getStepZ();
-                    if (lx >= -1 && lx <= 10 && lz >= -1 && lz <= 11) rgb = blend(rgb, 0x3060c0);
-                }
+                if (x >= 140 && z >= 59 && z <= 65) rgb = blend(rgb, 0x3060c0);
                 for (int a2 = 0; a2 < k; a2++) for (int b2 = 0; b2 < k; b2++) img.setRGB(x * k + a2, z * k + b2, rgb);
             }
         for (BlockPos bp : m.blobs()) {
@@ -895,8 +955,7 @@ public class DenClientTest implements FabricClientGameTest {
                 if (a2 * a2 / 36.0 + b2 * b2 / 16.0 <= 1 && cx + a2 >= 0 && cz + b2 >= 0 && cx + a2 < w * k && cz + b2 < d * k) img.setRGB(cx + a2, cz + b2, 0xffffff);
         }
         // how much can you walk to, from the foot of the stairs
-        var sw = m.stairwells().getFirst();
-        BlockPos start = sw.origin().relative(sw.in(), 13).relative(sw.across(), 7);
+        BlockPos start = m.at(139, 0, 62);
         int reach = 0;
         boolean[][] seen = new boolean[w][d];
         java.util.ArrayDeque<int[]> q = new java.util.ArrayDeque<>();
@@ -1014,6 +1073,8 @@ public class DenClientTest implements FabricClientGameTest {
         tp(ctx, server, x, y, z, (float) Math.toDegrees(Math.atan2(-dx, dz)),
                 (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz))));
     }
+
+    private static int shotBones;
 
     private void snap(ClientGameTestContext ctx, TestSingleplayerContext sp, String name) {
         ctx.waitTicks(15);

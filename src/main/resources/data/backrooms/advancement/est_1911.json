@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:grist",
+ "display": {
+  "icon": {
+   "id": "minecraft:gold_ingot"
+  },
+  "title": {
+   "translate": "advancements.backrooms.est_1911.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.est_1911.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "brass_plate"
+   }
+  }
+ }
+}

@@ -99,4 +99,9 @@ public final class Strata {
     public static int of(Level l, double y) {
         return isLevel0Dim(l) ? at(y) : -1;
     }
+
+    /** What to call one of them, for people. */
+    public static String title(int stratum) {
+        return stratum == OFFICES ? "the Office Floors" : stratum == STUDIO ? "the Abandoned Studio" : stratum == BASEMENT ? "the Basement" : stratum == WATER ? "Water Damage" : "Level 0";
+    }
 }

@@ -1,0 +1,78 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "backrooms:block/dream_rope",
+  "a": "backrooms:block/dream_rope"
+ },
+ "elements": [
+  {
+   "from": [
+    7.3,
+    0,
+    7.3
+   ],
+   "to": [
+    8.7,
+    16,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      7.300000000000001,
+      0,
+      8.7,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      7.3,
+      0,
+      8.7,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#a",
+     "uv": [
+      7.300000000000001,
+      0,
+      8.7,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      7.3,
+      0,
+      8.7,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#a",
+     "uv": [
+      7.3,
+      7.3,
+      8.7,
+      8.7
+     ]
+    },
+    "down": {
+     "texture": "#a",
+     "uv": [
+      7.3,
+      7.300000000000001,
+      8.7,
+      8.7
+     ]
+    }
+   }
+  }
+ ]
+}

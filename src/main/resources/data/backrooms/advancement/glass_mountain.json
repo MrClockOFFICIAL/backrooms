@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:motion_picture",
+ "display": {
+  "icon": {
+   "id": "backrooms:l94_castle_window"
+  },
+  "title": {
+   "translate": "advancements.backrooms.glass_mountain.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.glass_mountain.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:reached_place",
+   "conditions": {
+    "what": "castle"
+   }
+  }
+ }
+}

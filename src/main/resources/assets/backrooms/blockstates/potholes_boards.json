@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/potholes_boards"
+   },
+   {
+    "model": "backrooms:block/potholes_boards_1"
+   }
+  ]
+ }
+}

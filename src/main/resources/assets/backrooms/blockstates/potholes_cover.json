@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "open=false": {
+   "model": "backrooms:block/potholes_cover"
+  },
+  "open=true": {
+   "model": "backrooms:block/potholes_cover_open"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "parent": "backrooms:humming",
+ "display": {
+  "icon": {
+   "id": "backrooms:level0_carpet"
+  },
+  "title": {
+   "translate": "advancements.backrooms.mono_yellow.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.mono_yellow.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:counted",
+   "conditions": {
+    "what": "level0_walked",
+    "at_least": 1000
+   }
+  }
+ }
+}

@@ -83,13 +83,13 @@ rgba(flame).save(B + "ward_candle_flame.png")
 TC = {"w": "backrooms:block/ward_candle_wax", "d": "backrooms:block/ward_candle_dish", "f": "backrooms:block/ward_candle_flame", "particle": "backrooms:block/ward_candle_wax"}
 cand = [box([4, 0, 4], [12, 1, 12], "#d"), box([3, 1, 7.5], [4, 3, 8.5], "#d"), box([6, 1, 6], [10, 9, 10], "#w"),
         box([7.75, 9, 7.75], [8.25, 10, 8.25], "#d"),
-        {"from": [6.5, 9.5, 8], "to": [9.5, 12.5, 8], "faces": {"north": {"texture": "#f"}, "south": {"texture": "#f"}}, "shade": False},
-        {"from": [8, 9.5, 6.5], "to": [8, 12.5, 9.5], "faces": {"east": {"texture": "#f"}, "west": {"texture": "#f"}}, "shade": False}]
+        {"from": [6.5, 9.5, 8], "to": [9.5, 12.5, 8], "faces": {"north": {"texture": "#f"}, "south": {"texture": "#f"}}, "shade_direction_override": "up"},
+        {"from": [8, 9.5, 6.5], "to": [8, 12.5, 9.5], "faces": {"east": {"texture": "#f"}, "west": {"texture": "#f"}}, "shade_direction_override": "up"}]
 w(R + "models/block/ward_candle.json", {"parent": "minecraft:block/block", "textures": TC, "elements": cand})
 w(R + "blockstates/ward_candle.json", {"variants": {"": {"model": "backrooms:block/ward_candle"}}})
 w(R + "items/ward_candle.json", {"model": {"type": "minecraft:model", "model": "backrooms:block/ward_candle"}})
 w("src/main/resources/data/backrooms/loot_table/blocks/ward_candle.json", {"type": "minecraft:block", "pools": [
-    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "backrooms:ward_candle"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "backrooms:ward_candle"}], "condition": {"type": "minecraft:survives_explosion"}}]})
 
 # ---- item icons (16x16)
 os.makedirs(I, exist_ok=True)

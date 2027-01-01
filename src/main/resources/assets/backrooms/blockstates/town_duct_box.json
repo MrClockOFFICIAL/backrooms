@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/town_duct_box"
+  },
+  "facing=east": {
+   "model": "backrooms:block/town_duct_box",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/town_duct_box",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/town_duct_box",
+   "y": 270
+  }
+ }
+}

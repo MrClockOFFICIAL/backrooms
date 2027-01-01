@@ -43,6 +43,9 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * <p>[DEFAULT] (the author said "go ahead" to a plan that proposed this): each layer is its own dimension at the same x,z, not a band of Level 0's.
  */
 public final class Layers {
+    public static final net.lal.backrooms.LevelLinks.Link SPIRAL = net.lal.backrooms.LevelLinks.way("basement_stairs", "studio", "basement", "Spiral stairs; and up, an iron door that shuts for good", "rare", true);
+    public static final net.lal.backrooms.LevelLinks.Link LOWER = net.lal.backrooms.LevelLinks.way("water_stairs", "basement", "water_damage", "Spiral stairs, or through rotten boards", "several in each part of it", true);
+
     public static final int BASEMENT = net.lal.backrooms.Strata.BASEMENT, WATER = net.lal.backrooms.Strata.WATER;
     /** The headroom of a room (the floor of each layer is {@link net.lal.backrooms.Strata#floorOf}). */
     public static final int H = 4, TILE = BackroomsGenerator.TILE;
@@ -234,9 +237,17 @@ public final class Layers {
     }
 
     /** A section's plan, flattened to a single floor of headroom {@link #H} (3 where it was low), edges as planned so neighbours join. */
-    static Layout plan(ServerLevel L, int layer, int tx, int tz, long salt, RandomSource r) {
+    static Layout plan(ServerLevel L, int layer, int tx, int tz, long salt, RandomSource r) { return plan(L.getSeed(), layer, tx, tz, salt, r); }
+
+    /** The rooms and walls of a section of the Basement or of Water Damage, before anything's put in it: the seed alone decides. */
+    public static Layout foresee(long seed, int layer, int tx, int tz) {
+        boolean b = layer == BASEMENT;
+        return plan(seed, layer, tx, tz, b ? 0xBA5E3E00L : 0x5eedba5eL, RandomSource.create(mix(seed, tx, tz, b ? 0xBA5E3EL : 0xA7E5D4L)));
+    }
+
+    private static Layout plan(long seed, int layer, int tx, int tz, long salt, RandomSource r) {
         int S = BackroomsGenerator.SIZE;
-        Layout P = BackroomsGenerator.plan(r, false, -1, -1, tx * TILE, tz * TILE, L.getSeed() ^ salt);
+        Layout P = BackroomsGenerator.plan(r, false, -1, -1, tx * TILE, tz * TILE, seed ^ salt);
         for (int x = 0; x < S; x++)
             for (int z = 0; z < S; z++) {
                 P.pit[x][z] = false;
@@ -294,6 +305,14 @@ public final class Layers {
         else BasementLayer.build(L, d, tx, tz);
     }
 
+    /** Builds a piece that's there already over again, as it was planned; false if it isn't there. */
+    public static boolean again(ServerLevel L, int layer, int tx, int tz) {
+        Data d = Data.get(L, layer);
+        if (!d.hasTile(tx, tz)) return false;
+        if (layer == WATER) WaterLayer.build(L, d, tx, tz); else BasementLayer.build(L, d, tx, tz);
+        return true;
+    }
+
     public static void ensureAround(ServerLevel L, int layer, double x, double z, int r) {
         int tx = Math.floorDiv((int) Math.floor(x), TILE), tz = Math.floorDiv((int) Math.floor(z), TILE);
         for (int i = tx - r; i <= tx + r; i++) for (int j = tz - r; j <= tz + r; j++) ensureTile(L, layer, i, j);
@@ -313,7 +332,7 @@ public final class Layers {
         int fy = floorOf(layer);
         double[] at = s == null ? new double[]{TILE / 2.0, fy + 1, TILE / 2.0, 0} : new double[]{s[0] + 0.5, fy + 1, s[1] + 0.5, 0};
         p.fallDistance = 0;
-        BackroomsDims.send(p, L, at[0], at[1], at[2], (float) at[3]);
+        BackroomsDims.send(p, L, at[0], at[1], at[2], (float) at[3]);    // [links: the caller says]
         p.fallDistance = 0;
         return true;
     }

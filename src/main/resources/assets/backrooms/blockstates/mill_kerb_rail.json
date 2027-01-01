@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,high=false": {
+   "model": "backrooms:block/mill/kerb_0"
+  },
+  "facing=east,high=false": {
+   "model": "backrooms:block/mill/kerb_0",
+   "y": 90
+  },
+  "facing=south,high=false": {
+   "model": "backrooms:block/mill/kerb_0",
+   "y": 180
+  },
+  "facing=west,high=false": {
+   "model": "backrooms:block/mill/kerb_0",
+   "y": 270
+  },
+  "facing=north,high=true": {
+   "model": "backrooms:block/mill/kerb_1"
+  },
+  "facing=east,high=true": {
+   "model": "backrooms:block/mill/kerb_1",
+   "y": 90
+  },
+  "facing=south,high=true": {
+   "model": "backrooms:block/mill/kerb_1",
+   "y": 180
+  },
+  "facing=west,high=true": {
+   "model": "backrooms:block/mill/kerb_1",
+   "y": 270
+  }
+ }
+}

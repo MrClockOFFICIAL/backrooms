@@ -32,6 +32,7 @@ public final class FunConfig {
     public int named = 60;
     /** The most Partygoers near somebody, by how far in they are; and the chance of one more every two seconds. */
     public int[] partygoers = {1, 2, 3, 4, 5};
+    /** The chance of one more Partygoer every two seconds, by how far in they are (five steps). */
     public double[] comes = {.02, .05, .07, .09, .12};
     /** The ways in nobody tells you about, one in so many of each (0: never): Motion's pits, Level 0's crawl holes, the poolrooms' slides, the Studio's dressing rooms, the offices' stairwells. */
     public int motionPits = 8, crawlHoles = 60, poolSlides = 80, dressingRooms = 150, stairwells = 150;

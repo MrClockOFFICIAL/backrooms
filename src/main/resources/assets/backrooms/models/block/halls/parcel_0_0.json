@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "note": "backrooms:block/halls/note",
+  "particle": "backrooms:block/halls/note"
+ },
+ "elements": [
+  {
+   "from": [
+    10.4,
+    0.06,
+    9
+   ],
+   "to": [
+    14.8,
+    0.06,
+    14.6
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#note"
+    }
+   }
+  }
+ ]
+}

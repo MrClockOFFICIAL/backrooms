@@ -252,7 +252,7 @@ public final class FloorBlocks {
             BlockPos mid = pos.relative(s.getValue(FACING));
             doors(L, pos.above(dy), s.getValue(FACING));
             for (net.minecraft.world.entity.Entity e : L.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(mid).inflate(1.0, 1.4, 1.0)))
-                e.teleportTo(L, e.getX(), e.getY() + dy, e.getZ(), java.util.Set.of(), e.getYRot(), e.getXRot(), false);
+                e.teleportTo(L, e.getX(), e.getY() + dy, e.getZ(), java.util.Set.of(), e.getYRot(), e.getXRot(), false);    // [links: stays in the level]
             L.playSound(null, pos.above(dy), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.8f, 0.8f);
         }
     }

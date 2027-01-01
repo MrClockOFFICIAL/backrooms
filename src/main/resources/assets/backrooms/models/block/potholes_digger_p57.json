@@ -1,0 +1,40 @@
+{
+ "textures": {
+  "t": "backrooms:block/potholes_things",
+  "particle": "backrooms:block/potholes_things"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    2,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      2.6666666666666665,
+      0.3333333333333333
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      1.6666666666666665,
+      2.6666666666666665
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

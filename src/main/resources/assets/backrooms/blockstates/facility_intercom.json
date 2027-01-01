@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=south,lit=false": {
+   "model": "backrooms:block/facility/facility_intercom"
+  },
+  "facing=west,lit=false": {
+   "model": "backrooms:block/facility/facility_intercom",
+   "y": 90
+  },
+  "facing=north,lit=false": {
+   "model": "backrooms:block/facility/facility_intercom",
+   "y": 180
+  },
+  "facing=east,lit=false": {
+   "model": "backrooms:block/facility/facility_intercom",
+   "y": 270
+  },
+  "facing=south,lit=true": {
+   "model": "backrooms:block/facility/facility_intercom_on"
+  },
+  "facing=west,lit=true": {
+   "model": "backrooms:block/facility/facility_intercom_on",
+   "y": 90
+  },
+  "facing=north,lit=true": {
+   "model": "backrooms:block/facility/facility_intercom_on",
+   "y": 180
+  },
+  "facing=east,lit=true": {
+   "model": "backrooms:block/facility/facility_intercom_on",
+   "y": 270
+  }
+ }
+}

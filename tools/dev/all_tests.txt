@@ -59,7 +59,6 @@ CollectiveExitClientTest
 WallflowerClientTest
 LodgerClientTest
 TapeFilesClientTest
-RddWalkClientTest
 DesktopUiClientTest
 WallpaperClientTest
 GeneratorClientTest
@@ -111,4 +110,5 @@ PhoneGroundworkClientTest
 PhoneChatsClientTest
 PhoneOrderingClientTest
 PoolFloorsClientTest
-PoolFloorsPhotoClientTest
+PoolFloorsPhotoClientTestGatePhotosClientTest
+GatePlayClientTest

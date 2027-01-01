@@ -1,0 +1,514 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_band": "backrooms:block/mill/obj/g_band",
+  "g_green": "backrooms:block/mill/obj/g_green",
+  "galv": "backrooms:block/mill/obj/galv",
+  "infill": "backrooms:block/mill/obj/infill",
+  "particle": "backrooms:block/mill/obj/g_band"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    10,
+    0
+   ],
+   "to": [
+    7,
+    16,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      6
+     ],
+     "texture": "#g_green"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      6
+     ],
+     "texture": "#g_green"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      7,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      7,
+      16
+     ],
+     "texture": "#g_green"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    4,
+    2,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ],
+     "texture": "#infill"
+    },
+    "east": {
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ],
+     "texture": "#infill"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      4,
+      16
+     ],
+     "texture": "#infill"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    5.005,
+    6.0
+   ],
+   "to": [
+    11,
+    6.995,
+    22.0
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0.99,
+      16,
+      2.98
+     ],
+     "texture": "#galv"
+    },
+    "east": {
+     "uv": [
+      0,
+      0.99,
+      16,
+      2.98
+     ],
+     "texture": "#galv"
+    }
+   }
+  },
+  {
+   "from": [
+    5.005,
+    1,
+    6.0
+   ],
+   "to": [
+    6.995,
+    11,
+    22.0
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      1.99,
+      0,
+      3.98,
+      16
+     ],
+     "texture": "#galv"
+    },
+    "up": {
+     "uv": [
+      1.99,
+      0,
+      3.98,
+      16
+     ],
+     "texture": "#galv"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    5.005,
+    6.0
+   ],
+   "to": [
+    11,
+    6.995,
+    22.0
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      2.99,
+      16,
+      4.98
+     ],
+     "texture": "#galv"
+    },
+    "east": {
+     "uv": [
+      0,
+      2.99,
+      16,
+      4.98
+     ],
+     "texture": "#galv"
+    }
+   },
+   "rotation": {
+    "origin": [
+     6,
+     6,
+     -40
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    5.005,
+    1,
+    6.0
+   ],
+   "to": [
+    6.995,
+    11,
+    22.0
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      3.99,
+      0,
+      5.98,
+      16
+     ],
+     "texture": "#galv"
+    },
+    "up": {
+     "uv": [
+      3.99,
+      0,
+      5.98,
+      16
+     ],
+     "texture": "#galv"
+    }
+   },
+   "rotation": {
+    "origin": [
+     6,
+     6,
+     -40
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    1,
+    5.005,
+    6.0
+   ],
+   "to": [
+    11,
+    6.995,
+    22.0
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      4.99,
+      16,
+      6.98
+     ],
+     "texture": "#galv"
+    },
+    "east": {
+     "uv": [
+      0,
+      4.99,
+      16,
+      6.98
+     ],
+     "texture": "#galv"
+    }
+   },
+   "rotation": {
+    "origin": [
+     6,
+     6,
+     -40
+    ],
+    "axis": "z",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    5.005,
+    1,
+    6.0
+   ],
+   "to": [
+    6.995,
+    11,
+    22.0
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5.99,
+      0,
+      7.98,
+      16
+     ],
+     "texture": "#galv"
+    },
+    "up": {
+     "uv": [
+      5.99,
+      0,
+      7.98,
+      16
+     ],
+     "texture": "#galv"
+    }
+   },
+   "rotation": {
+    "origin": [
+     6,
+     6,
+     -40
+    ],
+    "axis": "z",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    1,
+    5.005,
+    6.0
+   ],
+   "to": [
+    11,
+    6.995,
+    22.0
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      6.99,
+      16,
+      8.98
+     ],
+     "texture": "#galv"
+    },
+    "east": {
+     "uv": [
+      0,
+      6.99,
+      16,
+      8.98
+     ],
+     "texture": "#galv"
+    }
+   },
+   "rotation": {
+    "origin": [
+     6,
+     6,
+     -40
+    ],
+    "axis": "z",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    5.005,
+    1,
+    6.0
+   ],
+   "to": [
+    6.995,
+    11,
+    22.0
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      7.99,
+      0,
+      9.98,
+      16
+     ],
+     "texture": "#galv"
+    },
+    "up": {
+     "uv": [
+      7.99,
+      0,
+      9.98,
+      16
+     ],
+     "texture": "#galv"
+    }
+   },
+   "rotation": {
+    "origin": [
+     6,
+     6,
+     -40
+    ],
+    "axis": "z",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    4.4,
+    0,
+    0
+   ],
+   "to": [
+    5.2,
+    4,
+    13
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      4.4,
+      12,
+      5.2,
+      16
+     ],
+     "texture": "#g_band"
+    },
+    "west": {
+     "uv": [
+      0,
+      12,
+      13,
+      16
+     ],
+     "texture": "#g_band"
+    },
+    "east": {
+     "uv": [
+      3,
+      12,
+      16,
+      16
+     ],
+     "texture": "#g_band"
+    },
+    "up": {
+     "uv": [
+      4.4,
+      0,
+      5.2,
+      13
+     ],
+     "texture": "#g_band"
+    }
+   }
+  },
+  {
+   "from": [
+    4.4,
+    0,
+    13
+   ],
+   "to": [
+    5.2,
+    4,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.8,
+      12,
+      11.6,
+      16
+     ],
+     "texture": "#g_band"
+    },
+    "west": {
+     "uv": [
+      13,
+      12,
+      16,
+      16
+     ],
+     "texture": "#g_band"
+    },
+    "east": {
+     "uv": [
+      0,
+      12,
+      3,
+      16
+     ],
+     "texture": "#g_band"
+    },
+    "up": {
+     "uv": [
+      4.4,
+      13,
+      5.2,
+      16
+     ],
+     "texture": "#g_band"
+    }
+   }
+  }
+ ]
+}

@@ -85,7 +85,7 @@
     13.5,
     0
    ],
-   "shade": false,
+   "shade_direction_override": "up",
    "light_emission": 15,
    "faces": {
     "north": {
@@ -110,7 +110,7 @@
     13.5,
     16.05
    ],
-   "shade": false,
+   "shade_direction_override": "up",
    "light_emission": 15,
    "faces": {
     "south": {
@@ -135,7 +135,7 @@
     13.5,
     13.5
    ],
-   "shade": false,
+   "shade_direction_override": "up",
    "light_emission": 15,
    "faces": {
     "west": {
@@ -160,7 +160,7 @@
     13.5,
     13.5
    ],
-   "shade": false,
+   "shade_direction_override": "up",
    "light_emission": 15,
    "faces": {
     "east": {

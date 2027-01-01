@@ -90,6 +90,8 @@ public class BaylinEntity extends AbstractVillager {
     public void notifyTrade(MerchantOffer offer) {
         super.notifyTrade(offer);
         traded = true;
+        if (getTradingPlayer() instanceof net.minecraft.server.level.ServerPlayer p && net.lal.backrooms.achieve.Feats.counts(p) && offer.getCostA().is(Items.EMERALD))
+            net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.TRADED, p, "baylin", net.lal.backrooms.achieve.Tally.of(p).add("baylin.emeralds", offer.getCostA().getCount()));
     }
 
     @Override
@@ -150,6 +152,7 @@ public class BaylinEntity extends AbstractVillager {
             long day = L.getGameTime() / 24000L;
             if (restockDay < 0) restockDay = day;
             else if (day != restockDay) { restockDay = day; restock(); }
+            if (tickCount % 20 == 0) for (var p : L.players()) if (distanceToSqr(p) < 100 && hasLineOfSight(p)) net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.HAPPENED, p, "baylin");
             if (!greeted && tickCount % 10 == 0 && L.getNearestPlayer(this, 10) != null) { greeted = true; playVoice(BaylinSounds.GREETING); }
             if (++age3 > STAY_TICKS && !isTrading() && L.getNearestPlayer(this, 24) == null) { playVoice(BaylinSounds.LEAVE); discard(); }
         }

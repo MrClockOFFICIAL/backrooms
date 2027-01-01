@@ -1,0 +1,28 @@
+{
+ "parent": "backrooms:park_anywhere",
+ "display": {
+  "icon": {
+   "id": "backrooms:puddle_water"
+  },
+  "title": {
+   "translate": "advancements.backrooms.bad_idea.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.bad_idea.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:consume_item",
+   "conditions": {
+    "item": {
+     "items": "backrooms:puddle_water"
+    }
+   }
+  }
+ }
+}

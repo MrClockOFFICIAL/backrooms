@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "AIA",
+  "ISA",
+  "AIA"
+ ],
+ "key": {
+  "A": "backrooms:reinforced_alloy",
+  "I": "minecraft:iron_ingot",
+  "S": "backrooms:gate_ring_1"
+ },
+ "result": {
+  "id": "backrooms:gate_ring_2",
+  "count": 8
+ }
+}

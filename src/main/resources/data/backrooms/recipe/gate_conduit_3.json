@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "AAA",
+  "GRG",
+  "AAA"
+ ],
+ "key": {
+  "A": "backrooms:reinforced_alloy",
+  "G": "minecraft:gold_ingot",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "backrooms:gate_conduit_3",
+  "count": 8
+ }
+}

@@ -1,7 +1,18 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/col_floor_slabs"
-  }
+  "": [
+   {
+    "model": "backrooms:block/col_floor_slabs",
+    "weight": 6
+   },
+   {
+    "model": "backrooms:block/col_floor_slabs_1",
+    "weight": 3
+   },
+   {
+    "model": "backrooms:block/col_floor_slabs_2",
+    "weight": 1
+   }
+  ]
  }
 }

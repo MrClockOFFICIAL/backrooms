@@ -27,7 +27,7 @@ final class LocateAll {
     private static final List<String> MAY_MISS = List.of("way_in", "stairwell_up", "hatch_up", "lift", "hole", "manhole", "walkway", "plant_rooms", "service_tunnels", "undercroft", "dark_deep", "deep_basin", "stairs_to_nowhere", "iron_door", "rotten_patch", "your_room");
 
     static void run(ClientGameTestContext ctx, List<String> levels) {
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         List<String> bad = new ArrayList<>();
@@ -88,7 +88,18 @@ final class LocateAll {
             case "offices" -> name = Strata.at(at.getY()) == Strata.OFFICES ? Offices.where(L, at) : "";
             case "liminal_home" -> name = Home.where(L, at);
             case "basement" -> name = net.lal.backrooms.layers.LayerPlaces.basement(L, at);
-            case "parking_lot" -> { if (net.lal.backrooms.level1.Level1.sector(L, at.getX(), at.getZ()) != Locator.SECTORS.indexOf(t)) return "BAD wrong sector" + time; }
+            case "parking_lot" -> {
+                int C = net.lal.backrooms.level1.Level1Builder.CELL * 3;
+                if (t.equals("pipe_area")) { if (!net.lal.backrooms.level1.Level1.builder(L).pipes(Math.floorDiv(at.getX(), C), Math.floorDiv(at.getZ(), C))) return "BAD no Pipe Area there" + time; }
+                else if (Locator.SECTORS.contains(t)) { if (net.lal.backrooms.level1.Level1.sector(L, at.getX(), at.getZ()) != Locator.SECTORS.indexOf(t)) return "BAD wrong sector" + time; }
+                else if (Locator.SETTLEMENTS.contains(t)) { var base = net.lal.backrooms.level1.halls.Bases.of(L).at(at.getX(), at.getY(), at.getZ(), 12); if (base == null || base.group() != Locator.SETTLEMENTS.indexOf(t)) return "BAD it is " + base + " at " + at + time; }
+                else {                                                               // (from right beside it, the nearest there is should be there)
+                    net.lal.backrooms.level1.Level1.buildAround(L, (int) (at.getX()), (int) (at.getZ()), 0);
+                    String want = t.equals("corridors") ? "hall_push_door" : t.equals("lift") ? "lift_door" : t.equals("cloth") ? "hall_cloth" : "crate";
+                    boolean there = false;
+                    for (BlockPos q : BlockPos.betweenClosed(at.offset(-6, -1, -6), at.offset(6, 4, 6))) there |= net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(L.getBlockState(q).getBlock()).getPath().contains(want);
+                    if (!there) return "BAD no " + want + " near " + at + time;
+                } }
             default -> { }
         }
         return "ok " + name + " " + at.toShortString() + time;

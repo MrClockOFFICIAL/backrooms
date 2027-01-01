@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "N N",
+  "IAI",
+  "SSS"
+ ],
+ "key": {
+  "N": "minecraft:iron_nugget",
+  "I": "minecraft:iron_ingot",
+  "A": "backrooms:reinforced_alloy",
+  "S": "minecraft:smooth_stone"
+ },
+ "result": {
+  "id": "backrooms:gate_foot_2",
+  "count": 4
+ }
+}

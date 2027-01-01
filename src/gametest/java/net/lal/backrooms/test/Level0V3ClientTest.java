@@ -34,7 +34,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
         BackroomsGenerator.legacyPlanner = false;
         BackroomsGenerator.v2Only = false;
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         Level0Basement.never = true;
@@ -97,13 +97,13 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 String vname = unusualNames[kind - 6];
                 net.lal.backrooms.level0.L0Modules.forceUnusual = kind;
                 Layout got = null;
-                for (int t = 0; t < 12 && got == null; t++) {
+                for (int t = 0; t < 19 && got == null; t++) {
                     final int tt = t;
                     Layout Lx = server.computeOnServer(s -> BackroomsGenerator.generateFloor(s.overworld(), 60 + (kind - 6) * 20 + tt, 70, 0, base, null, RandomSource.create(100 + tt)));
                     if (Lx != null && Lx.zoneVariants.contains(vname)) got = Lx;
                 }
                 net.lal.backrooms.level0.L0Modules.forceUnusual = -1;
-                if (got == null) { System.out.println("[level0v3] no " + vname + " zone in 12 forced sections"); continue; }
+                if (got == null) { System.out.println("[level0v3] no " + vname + " zone in 19 forced sections"); continue; }
                 int zi = got.zoneVariants.indexOf(vname);
                 int[] zz = got.zones.get(zi);
                 final Layout g = got;
@@ -162,15 +162,15 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                     boolean ok = server.computeOnServer(s -> {
                         var lv = s.overworld();
                         int b = g.origin.getY() + g.fy(h[0], h[1]);
-                        for (int y = b + 1; y <= g.origin.getY() + BackroomsGenerator.CRAWL_Y + 2; y++)
+                        for (int y = b + 1; y <= g.origin.getY() + BackroomsGenerator.CRAWL_UNDER + 2; y++)
                             if (!lv.getBlockState(new BlockPos(g.origin.getX() + h[0], y, g.origin.getZ() + h[1])).is(net.lal.backrooms.level0.HomeBlocks.METAL_LADDER)) {
                                 System.out.println("[level0v3] ladder gap at dy " + (y - b) + " (ceil " + g.ceil[h[0]][h[1]] + ", airTop " + g.airTop[h[0]][h[1]] + "): " + lv.getBlockState(new BlockPos(g.origin.getX() + h[0], y, g.origin.getZ() + h[1])));
                                 return false;
                             }
                         net.minecraft.core.Direction d = net.minecraft.core.Direction.values()[h[2]];
-                        BlockPos f = new BlockPos(g.origin.getX() + h[0] - d.getStepX(), g.origin.getY() + BackroomsGenerator.CRAWL_Y, g.origin.getZ() + h[1] - d.getStepZ());
+                        BlockPos f = new BlockPos(g.origin.getX() + h[0] - d.getStepX(), g.origin.getY() + BackroomsGenerator.CRAWL_UNDER, g.origin.getZ() + h[1] - d.getStepZ());
                         int fx = h[0] - d.getStepX(), fz = h[1] - d.getStepZ();         // the side you step off to is walled from its ceiling up to the tunnel's floor
-                        for (int y = g.origin.getY() + g.fy(fx, fz) + g.ceil[fx][fz] + 1; y < g.origin.getY() + BackroomsGenerator.CRAWL_Y; y++)
+                        for (int y = g.origin.getY() + g.fy(fx, fz) + g.ceil[fx][fz] + 1; y < g.origin.getY() + BackroomsGenerator.CRAWL_UNDER; y++)
                             if (lv.getBlockState(new BlockPos(g.origin.getX() + fx, y, g.origin.getZ() + fz)).isAir()) {
                                 System.out.println("[level0v3] ladder shaft open on its front side at y " + y);
                                 return false;
@@ -181,7 +181,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
                 }
                 System.out.println("[level0v3] crawlspace: " + g.crawl.size() + " hatches, ladders and tunnel mouths checked");
                 net.minecraft.core.Direction d0 = net.minecraft.core.Direction.values()[h0[2]];
-                BlockPos mouth = g.origin.offset(h0[0] - d0.getStepX(), BackroomsGenerator.CRAWL_Y + 1, h0[1] - d0.getStepZ());
+                BlockPos mouth = g.origin.offset(h0[0] - d0.getStepX(), BackroomsGenerator.CRAWL_UNDER + 1, h0[1] - d0.getStepZ());
                 BlockPos room = g.origin.offset(h0[0] - d0.getStepX() * 3, g.fy(h0[0], h0[1]) + 1, h0[1] - d0.getStepZ() * 3);
                 look(ctx, server, room.getX() + 0.5, room.getY(), room.getZ() + 0.5, new Vec3(g.origin.getX() + h0[0] + 0.5, room.getY() + 2.5, g.origin.getZ() + h0[1] + 0.5));
                 snap(ctx, sp, "v3_crawl_ladder");
@@ -386,7 +386,7 @@ public class Level0V3ClientTest implements FabricClientGameTest {
     private static boolean floorBlock(net.minecraft.world.level.block.state.BlockState st) {
         var b = st.getBlock();
         return b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_SLAB || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_STAIRS
-                || b == net.lal.backrooms.BackroomsMod.FISHER_MILL_CONCRETE || b == net.lal.backrooms.BackroomsMod.POTHOLES_ASPHALT
+                || b == net.lal.backrooms.BackroomsMod.FISHER_MILL_CONCRETE || b == net.lal.backrooms.BackroomsMod.LEVEL0_CONCRETE || b == net.lal.backrooms.BackroomsMod.POTHOLES_ASPHALT
                 || b == net.lal.backrooms.BackroomsMod.POTHOLES_ASPHALT_LINE || b == net.lal.backrooms.level0.HomeBlocks.RED_CARPET || b == net.lal.backrooms.BackroomsMod.LEVEL0_FLOOR_WOOD || b == net.lal.backrooms.BackroomsMod.LEVEL0_FLOOR_WOOD_SLAB || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_MUSTARD || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_MUSTARD_SLAB || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_PALE || b == net.lal.backrooms.BackroomsMod.LEVEL0_CARPET_PALE_SLAB || b == net.lal.backrooms.BackroomsMod.PITFALL_WALL;
     }
 

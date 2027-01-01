@@ -1,0 +1,85 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t": "backrooms:block/halls/site_floor_0",
+  "particle": "backrooms:block/halls/site_floor_0",
+  "c": "backrooms:block/halls/roof_dark",
+  "s": "backrooms:block/halls/concrete_0"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      4,
+      4,
+      8
+     ],
+     "texture": "#s",
+     "cullface": "south"
+    },
+    "north": {
+     "uv": [
+      4,
+      4,
+      0,
+      8
+     ],
+     "texture": "#s",
+     "cullface": "north"
+    },
+    "west": {
+     "uv": [
+      0,
+      4,
+      4,
+      8
+     ],
+     "texture": "#s",
+     "cullface": "west"
+    },
+    "east": {
+     "uv": [
+      4,
+      4,
+      0,
+      8
+     ],
+     "texture": "#s",
+     "cullface": "east"
+    },
+    "up": {
+     "uv": [
+      0,
+      8,
+      4,
+      12
+     ],
+     "texture": "#t",
+     "cullface": "up"
+    },
+    "down": {
+     "uv": [
+      0,
+      12,
+      4,
+      8
+     ],
+     "texture": "#c",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

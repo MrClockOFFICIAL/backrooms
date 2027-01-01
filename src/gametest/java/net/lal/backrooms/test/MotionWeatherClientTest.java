@@ -16,12 +16,10 @@ public class MotionWeatherClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         Level94.noSpawns = true;
-        Level94.noMusic = true;
-        Level94.pauseBuilding = true;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
@@ -59,7 +57,6 @@ public class MotionWeatherClientTest implements FabricClientGameTest {
             for (int i = 0; i < 1000; i++) if (r.nextInt(Level94Weather.MORNING_ODDS) == 0) days++;
             System.out.println("[weather] days with weather in 1000: " + days);
         } finally {
-            Level94.pauseBuilding = false;
         }
     }
 }

@@ -8,7 +8,8 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.lal.backrooms.BackroomsDims;
-import net.lal.backrooms.client.DeathJumpscareClient;
+import net.lal.backrooms.scare.client.Scares;
+import net.lal.backrooms.lattice.Lair;
 import net.lal.backrooms.lattice.Lattice;
 import net.lal.backrooms.lattice.OosnaBrain;
 import net.lal.backrooms.lattice.OosnaDen;
@@ -39,7 +40,7 @@ public class OosnaFreeClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
@@ -62,7 +63,7 @@ public class OosnaFreeClientTest implements FabricClientGameTest {
             server.computeOnServer(s -> {
                 var L = Lattice.level(s);
                 int[] o = OosnaDen.origin(L.getSeed());
-                BlockPos bar = new BlockPos(o[0] + 30, o[1] + 4, o[2] + 2);
+                BlockPos bar = new BlockPos(o[0] + Lair.CX + 3, o[1] + Lair.CY + 2, o[2] + Lair.CZ);
                 check(L.getBlockState(bar).is(Blocks.IRON_BARS), "the bar to break is not there");
                 L.setBlock(bar, Blocks.AIR.defaultBlockState(), 3);
                 return 0;
@@ -78,19 +79,21 @@ public class OosnaFreeClientTest implements FabricClientGameTest {
                     server.computeOnServer(s -> {
                         var L = Lattice.level(s);
                         OosnaEntity e = oosna(L, door);
-                        BackroomsDims.send(s.getPlayerList().getPlayers().get(0), L, e.getX() + 6.5, e.getY() - 1.5, e.getZ() + 0.5, 90);
+                        BackroomsDims.send(s.getPlayerList().getPlayers().get(0), L, e.getX() - 4.5, e.getY() + 1.2, e.getZ() - 4.5, -45);
+                        s.getPlayerList().getPlayers().get(0).setGameMode(net.minecraft.world.level.GameType.SPECTATOR);   // (hangs where it's put, to watch him go by)
                         return 0;
                     });
-                    ctx.waitTicks(20);
+                    ctx.waitTicks(18);
                     shot(ctx, "989_oosna_climb_" + shots);
+                    server.computeOnServer(s -> { s.getPlayerList().getPlayers().get(0).setGameMode(net.minecraft.world.level.GameType.SURVIVAL); return 0; });
                 }
             }
             System.out.println("[free] phase " + phase);
             check(phase == OosnaBrain.OUT, "he never got out (phase " + phase + ")");
             double y = server.computeOnServer(s -> oosna(Lattice.level(s), door).getY());
             int[] o = server.computeOnServer(s -> OosnaDen.origin(Lattice.level(s).getSeed()));
-            System.out.println("[free] y " + y + " roof " + (o[1] + 12));
-            check(y >= o[1] + 11, "he is not on the roof");
+            System.out.println("[free] y " + y + " roof " + (o[1] + Lair.H));
+            check(y >= o[1] + Lair.H - 1, "he is not on the roof");
             // the player is near: he comes for them and grabs; the bar fills with presses; a struggle frees them
             server.computeOnServer(s -> {
                 var L = Lattice.level(s);
@@ -137,13 +140,13 @@ public class OosnaFreeClientTest implements FabricClientGameTest {
             System.out.println("[free] pig killed: " + dead);
             check(dead, "he did not grab and kill the pig");
             // the jumpscare
-            ctx.runOnClient(mc -> DeathJumpscareClient.start(new JumpscarePayload("backrooms:oosna", 0)));
-            for (long ms : new long[]{200, 420, 800, 1400}) {
-                ctx.runOnClient(mc -> DeathJumpscareClient.frozenAt = ms);
+            ctx.runOnClient(mc -> { Scares.frozenAt = 0; Scares.pretend(new JumpscarePayload("backrooms:oosna", 0)); });
+            for (long ms : new long[]{400, 1100, 1900, 2600}) {
+                ctx.runOnClient(mc -> Scares.frozenAt = ms);
                 ctx.waitTicks(2);
                 shot(ctx, "989_oosna_scare_" + ms);
             }
-            ctx.runOnClient(mc -> DeathJumpscareClient.frozenAt = -1);
+            ctx.runOnClient(mc -> { Scares.stop(); Scares.frozenAt = -1; });
         }
     }
 }

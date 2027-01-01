@@ -642,7 +642,7 @@ def car_els(body):
     return e
 
 
-# (the cars and the milk van are full size now: see make_level94_vehicles.py)
+# (the cars and the milk van are full size now: see make_motion_vehicles.py)
 
 
 # --- the milk van: a tall rounded box with Almond Milk painted on the side, crates of bottles in the back

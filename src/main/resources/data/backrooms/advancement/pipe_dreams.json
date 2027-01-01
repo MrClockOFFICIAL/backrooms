@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:park_anywhere",
+ "display": {
+  "icon": {
+   "id": "backrooms:hall_red_pipe"
+  },
+  "title": {
+   "translate": "advancements.backrooms.pipe_dreams.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.pipe_dreams.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "pipe_dreams"
+   }
+  }
+ }
+}

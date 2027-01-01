@@ -140,7 +140,7 @@ public final class Cassettes {
             "Furniture Lament", "Pipes", "Childishly Fresh Eyes", "Heavenly Windows", "Into Each Other's Eyes", "Warm Nights"};
 
     /** Songs only ever found on tapes (never on the PA): the file (sounds/music/), title, artist, seconds. Already a little worn (distorted, faint static). */
-    static final String[][] TAPE_ONLY = {{"tape_christian_dior_denim_flow", "Christian Dior Denim Flow",
+    public static String[][] TAPE_ONLY = {{"tape_christian_dior_denim_flow", "Christian Dior Denim Flow",
             "Kanye West feat. Kid Cudi, Pusha T, John Legend, Lloyd Banks & Ryan Leslie", "423", "denim_flow"},
             {"tape_ye_like_that_remix", "LIKE THAT (Remix)", "Ye", "185", "like_that"},
             {"tape_king_von_armed_and_dangerous", "Armed & Dangerous", "King Von", "124", "armed_and_dangerous"},
@@ -185,6 +185,24 @@ public final class Cassettes {
     }
 
     private static final int SHOP_SECONDS = 96;
+
+    /** A tape of everything that comes with the mod and can be on one. */
+    public static List<ItemStack> recorded() {
+        List<ItemStack> l = new java.util.ArrayList<>();
+        for (int t = 0; t < net.lal.backrooms.Intercoms.TRACKS.length; t++) if (net.lal.backrooms.Intercoms.WEIGHT[t] > 0) l.add(songTape(t));
+        l.add(shopTape());
+        for (int t = 0; t < tapeOnlyCount(); t++) l.add(tapeOnly(t));
+        return l;
+    }
+
+    /** Which of the very rare tapes this is; null if it's not one. */
+    public static String rare(ItemStack s) {
+        Tape t = s.is(CASSETTE) ? tapeOf(s) : null;
+        return t != null && t.service().equals("backrooms") && rareTapes().contains(t.source()) ? t.source() : null;
+    }
+
+    /** The very rare tapes there are. */
+    public static List<String> rareTapes() { List<String> l = new java.util.ArrayList<>(); for (int i = COMMON_TAPE_ONLY; i < TAPE_ONLY.length; i++) l.add(TAPE_ONLY[i][0]); return l; }
 
     public static int tapeOnlyCount() {
         return TAPE_ONLY.length;

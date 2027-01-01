@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "backrooms:block/town_check_red",
+  "side": "backrooms:block/town_check_red",
+  "bottom": "backrooms:block/town_plaster_white"
+ }
+}

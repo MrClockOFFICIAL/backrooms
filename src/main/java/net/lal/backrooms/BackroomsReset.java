@@ -41,8 +41,8 @@ public final class BackroomsReset {
     private static List<SavedDataType<? extends SavedData>> types() {
         return List.of(BackroomsTiles.TYPE, net.lal.backrooms.level1.Level1.Data.TYPE, net.lal.backrooms.pools.Poolrooms.Data.TYPE,
                 net.lal.backrooms.level94.Level94.Data.TYPE, net.lal.backrooms.potholes.PotholesData.TYPE, net.lal.backrooms.fisher_mill.FisherMills.TYPE,
-                net.lal.backrooms.fisher_mill.FisherMillPortal.Links.TYPE, net.lal.backrooms.momo.encounter.EncounterTracker.TYPE, Rifts.Links.TYPE, Intercoms.Data.TYPE, net.lal.backrooms.rdd.RddPortals.Data.TYPE, net.lal.backrooms.collective.Collective.Data.TYPE,
-                net.lal.backrooms.dreamworld.Dreamworld.Data.TYPE, net.lal.backrooms.clock.SuburbData.TYPE, net.lal.backrooms.home.Home.Data.TYPE, net.lal.backrooms.fun.Fun.Data.TYPE, net.lal.backrooms.longstair.Columns.Data.TYPE, net.lal.backrooms.pipes.Dangers.Data.TYPE);
+                net.lal.backrooms.fisher_mill.FisherMillPortal.Links.TYPE, net.lal.backrooms.momo.encounter.EncounterTracker.TYPE, Rifts.Links.TYPE, Intercoms.Data.TYPE, net.lal.backrooms.collective.Collective.Data.TYPE,
+                net.lal.backrooms.dreamworld.Dreamworld.Data.TYPE, net.lal.backrooms.clock.TownData.TYPE, net.lal.backrooms.home.Home.Data.TYPE, net.lal.backrooms.fun.Fun.Data.TYPE, net.lal.backrooms.longstair.Columns.Data.TYPE, net.lal.backrooms.pipes.Dangers.Data.TYPE);
     }
 
     /** What's written down about the ground in Level 0's dimension, all its layers: gone with its chunks, or it would be taken for built and stay empty. */
@@ -70,6 +70,7 @@ public final class BackroomsReset {
         int out = 0;
         for (ServerPlayer p : List.copyOf(server.getPlayerList().getPlayers()))
             if (BackroomsDims.isBackrooms(p.level())) {
+                LevelLinks.by(p, LevelLinks.RESET);
                 BackroomsDims.leave(p);
                 p.sendSystemMessage(Component.literal("The walls fold away like paper, and you're standing outside again. The backrooms are being made over.").withStyle(ChatFormatting.GRAY));
                 out++;
@@ -91,7 +92,7 @@ public final class BackroomsReset {
         net.lal.backrooms.longstair.Columns.clear();
         net.lal.backrooms.pipes.PipeDreams.clear();
         net.lal.backrooms.offices.Offices.clear();
-        net.lal.backrooms.potholes.PotholesBuilder.clear();
+        net.lal.backrooms.potholes.LotGen.forget();
         net.lal.backrooms.potholes.DustStorm.clear();
         net.lal.backrooms.camp.Camps.clear();
         net.lal.backrooms.lights.Lights.clear();
@@ -113,11 +114,14 @@ public final class BackroomsReset {
         int out = 0;
         for (ServerPlayer p : List.copyOf(server.getPlayerList().getPlayers()))
             if (p.level() == L0) {
+                LevelLinks.by(p, LevelLinks.RESET);
                 BackroomsDims.leave(p);
                 p.sendSystemMessage(Component.literal("The walls fold away like paper, and you're standing outside again. Level 0 is being made over.").withStyle(ChatFormatting.GRAY));
                 out++;
             }
+        var style = BackroomsTiles.get(L0).style();                             // it's made over in the style the world has
         ground(server, L0);
+        BackroomsTiles.get(L0).setStyle(style);
         Landmarks.forget(server, L0.dimension().identifier().toString());
         Ahead.clear();
         Level0Dimension.clear();

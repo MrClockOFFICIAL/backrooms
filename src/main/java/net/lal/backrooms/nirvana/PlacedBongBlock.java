@@ -62,6 +62,7 @@ public class PlacedBongBlock extends Block {
         if (!p.isCreative()) weed.shrink(1);
         int peace = Math.round(20 * 150 * Tolerance.hit(p, 2.2f));
         p.addEffect(new MobEffectInstance(NirvanaEffects.PEACE, peace, 0));
+        net.lal.backrooms.achieve.Feats.fire(net.lal.backrooms.achieve.Feats.INTERACTED, p, "bong");
         L.playSound(null, pos, NirvanaSounds.BONG, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1f);
         NirvanaItems.Vapor.exhale(L, p, 0xdfe6df, p.isShiftKeyDown());
         return InteractionResult.SUCCESS;

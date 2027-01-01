@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "bottom": "backrooms:block/halls/step",
+  "top": "backrooms:block/halls/step",
+  "side": "backrooms:block/halls/riser",
+  "particle": "backrooms:block/halls/step"
+ }
+}

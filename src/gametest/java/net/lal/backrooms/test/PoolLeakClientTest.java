@@ -27,7 +27,7 @@ public class PoolLeakClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         BlockState air = Blocks.AIR.defaultBlockState(), water = Blocks.WATER.defaultBlockState(), tile = PoolStyle.TILE.defaultBlockState(), dark = BackroomsMod.DARK_POOL_TILE.defaultBlockState();
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();

@@ -80,11 +80,13 @@ public class LongPerilClientTest implements FabricClientGameTest {
             ctx.takeScreenshot(TestScreenshotOptions.of("peril_strike").withSize(1280, 800));
             // down the middle: Level 0, less of you, and a page
             server.runOnServer(s -> { player(s).getInventory().clearContent(); Sanity.set(player(s), 90); });
+            server.runOnServer(s -> net.lal.backrooms.achieve.Tally.of(player(s)).set("visit.stairs_hi", net.lal.backrooms.achieve.Tally.of(player(s)).get("visit.stairs_lo") + 21 * LongStair.TURN));        // (they've been round it twenty-one times)
             drop(server, 0);
             ctx.waitTicks(Perils.FALL - 20);
             ctx.takeScreenshot(TestScreenshotOptions.of("peril_falling").withSize(1280, 800));
             for (int t = 0; t < 600 && !server.computeOnServer(s -> player(s).level().dimension() == BackroomsDims.LEVEL0); t++) ctx.waitTick();
             check(server.computeOnServer(s -> player(s).level().dimension() == BackroomsDims.LEVEL0 && player(s).isAlive()), "falling down the middle doesn't take you to Level 0");
+            Ach.check(sp, "leap_of_faith");
             float sane = server.computeOnServer(s -> Sanity.get(player(s)));
             int pages = server.computeOnServer(s -> player(s).getInventory().countItem(Items.WRITTEN_BOOK));
             System.out.println("[peril] woke up with sanity " + sane + " and " + pages + " page(s)");

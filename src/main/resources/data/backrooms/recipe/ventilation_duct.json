@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "S S",
+  "SSS"
+ ],
+ "key": {
+  "S": "backrooms:steel_plate"
+ },
+ "result": {
+  "id": "backrooms:ventilation_duct",
+  "count": 16
+ }
+}

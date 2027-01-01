@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:spark",
+ "display": {
+  "icon": {
+   "id": "backrooms:l1_breaker_box"
+  },
+  "title": {
+   "translate": "advancements.backrooms.power_to_the_floors.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.power_to_the_floors.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:completed",
+   "conditions": {
+    "what": "breakers"
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "replace": false,
+ "values": [
+  "backrooms:mill_packed_flour",
+  "backrooms:sandbags",
+  "backrooms:sandbag_slab",
+  "backrooms:white_reinforced_concrete_powder",
+  "backrooms:orange_reinforced_concrete_powder",
+  "backrooms:magenta_reinforced_concrete_powder",
+  "backrooms:light_blue_reinforced_concrete_powder",
+  "backrooms:yellow_reinforced_concrete_powder",
+  "backrooms:lime_reinforced_concrete_powder",
+  "backrooms:pink_reinforced_concrete_powder",
+  "backrooms:gray_reinforced_concrete_powder",
+  "backrooms:light_gray_reinforced_concrete_powder",
+  "backrooms:cyan_reinforced_concrete_powder",
+  "backrooms:purple_reinforced_concrete_powder",
+  "backrooms:blue_reinforced_concrete_powder",
+  "backrooms:brown_reinforced_concrete_powder",
+  "backrooms:green_reinforced_concrete_powder",
+  "backrooms:red_reinforced_concrete_powder",
+  "backrooms:black_reinforced_concrete_powder"
+ ]
+}

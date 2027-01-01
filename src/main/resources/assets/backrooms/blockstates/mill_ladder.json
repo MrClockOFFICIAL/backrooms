@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,caged=false": {
+   "model": "backrooms:block/mill/ladder_0"
+  },
+  "facing=east,caged=false": {
+   "model": "backrooms:block/mill/ladder_0",
+   "y": 90
+  },
+  "facing=south,caged=false": {
+   "model": "backrooms:block/mill/ladder_0",
+   "y": 180
+  },
+  "facing=west,caged=false": {
+   "model": "backrooms:block/mill/ladder_0",
+   "y": 270
+  },
+  "facing=north,caged=true": {
+   "model": "backrooms:block/mill/ladder_1"
+  },
+  "facing=east,caged=true": {
+   "model": "backrooms:block/mill/ladder_1",
+   "y": 90
+  },
+  "facing=south,caged=true": {
+   "model": "backrooms:block/mill/ladder_1",
+   "y": 180
+  },
+  "facing=west,caged=true": {
+   "model": "backrooms:block/mill/ladder_1",
+   "y": 270
+  }
+ }
+}

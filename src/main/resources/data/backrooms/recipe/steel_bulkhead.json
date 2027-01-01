@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PP",
+  "PP",
+  "A "
+ ],
+ "key": {
+  "P": "backrooms:steel_plate",
+  "A": "backrooms:reinforced_alloy"
+ },
+ "result": {
+  "id": "backrooms:steel_bulkhead",
+  "count": 4
+ }
+}

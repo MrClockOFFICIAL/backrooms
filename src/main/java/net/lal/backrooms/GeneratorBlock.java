@@ -18,6 +18,8 @@ import net.minecraft.world.phys.BlockHitResult;
  * used up either way. See {@link BackroomsGenerator}.
  */
 public class GeneratorBlock extends Block {
+    public static final LevelLinks.Link WAY = LevelLinks.way("level0_generator", "overworld", "level0", "A Backrooms Generator", "one that's been placed", false);
+
     public GeneratorBlock(BlockBehaviour.Properties props) {
         super(props);
     }
@@ -29,6 +31,7 @@ public class GeneratorBlock extends Block {
             ServerLevel L0 = Level0Dimension.level(server.getServer());
             if (L0 != null && !server.dimension().equals(BackroomsDims.LEVEL0)) {
                 server.removeBlock(pos, false);
+                LevelLinks.by(player, WAY);
                 Level0Dimension.enter(player, pos, server.getRandom());
                 player.sendOverlayMessage(Component.literal("You noclipped out of reality..."));
                 return InteractionResult.SUCCESS;

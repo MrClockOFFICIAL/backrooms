@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "backrooms:circuit_board",
+  "minecraft:paper",
+  "backrooms:steel_ingot"
+ ],
+ "result": {
+  "id": "backrooms:keycard_blank",
+  "count": 4
+ }
+}

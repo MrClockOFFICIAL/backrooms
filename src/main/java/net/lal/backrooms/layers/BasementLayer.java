@@ -10,7 +10,7 @@ import net.minecraft.util.RandomSource;
  * old basement's concrete rooms (the real Basement, with its kinds of room and the Vaults, replaces {@link #fit} in the next stage).
  * Each section has a flight down (to Water Damage), and one up (to the Abandoned Studio, or very rarely straight to Level 0).
  */
-final class BasementLayer {
+public final class BasementLayer {
     private BasementLayer() {}
 
     static void build(ServerLevel L, Layers.Data d, int tx, int tz) {
@@ -206,7 +206,7 @@ final class BasementLayer {
     }
 
     /** The kinds of place the Basement is made of, by 24-block district: 0 plain concrete, 1 panelled rooms, 2 the Vaults (brick, with piers), 3 unfinished (bare poured concrete). */
-    static int kind(long seed, int wx, int wz) {
+    public static int kind(long seed, int wx, int wz) {
         long h = Layers.mix(seed, Math.floorDiv(wx, 24), Math.floorDiv(wz, 24), 0xD157L);
         double v = ((h >>> 11) & 0xFFFF) / 65536.0;
         BasementConfig c = BasementConfig.get();

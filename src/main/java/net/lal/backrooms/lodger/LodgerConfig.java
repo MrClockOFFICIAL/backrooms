@@ -15,6 +15,7 @@ import net.lal.backrooms.BackroomsMod;
  * [DEFAULT]s (the author's brief gave the first group; the rest are Claude's), written back with the defaults filled in on load.
  */
 public final class LodgerConfig {
+    /** Whether there is one at all. */
     public boolean enabled = true;
     /** Minutes between appearances for one player (a fresh roll each time), and before the first. */
     public double minMinutes = 8, maxMinutes = 15, firstMinMinutes = 5, firstMaxMinutes = 10;
@@ -26,7 +27,9 @@ public final class LodgerConfig {
     public double lingerRadius = 3, lingerSeconds = 8;
     /** The last warning, directly overhead, before it drops. */
     public double warnSeconds = 1.5;
+    /** What it does when it drops on somebody, in hit points. */
     public float dropDamage = 10;
+    /** Seconds you are slowed after it. */
     public double slownessSeconds = 4;
     /** Stepping this far from under it during the warning makes it miss; after a miss it lies on the floor this long. */
     public double dodgeDistance = 2, floorSeconds = 3;

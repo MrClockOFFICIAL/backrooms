@@ -69,6 +69,13 @@ public final class Home {
         lastMs = (System.nanoTime() - t) / 1e6;
     }
 
+    /** Builds a piece that's there already over again, as it was planned; false if it isn't there. */
+    public static boolean again(ServerLevel L, int k, int i, int j) {
+        if (!Data.get(L).hasKey(k + "|" + i + "|" + j)) return false;
+        HomeRender.build(L, k, i, j);
+        return true;
+    }
+
     private static boolean one(ServerLevel L, int k, int i, int j) {
         if (k < HomePlan.LOW || k > HomePlan.HIGH || Data.get(L).hasKey(k + "|" + i + "|" + j) || !Ahead.ready(L, Ahead.Area.cell(i, j, S))) return false;
         ensure(L, k, i, j);

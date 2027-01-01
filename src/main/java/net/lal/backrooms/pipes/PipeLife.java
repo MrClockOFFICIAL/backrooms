@@ -179,6 +179,7 @@ public final class PipeLife {
         ServerLevel to = FisherMillPortal.millLevel(L.getServer());
         if (i < 0 || to == null) return false;
         BlockPos at = links.inner(i).relative(Direction.EAST);
+        net.lal.backrooms.LevelLinks.by(p, FisherMillPortal.PIPE_HOLE);
         FisherMillPortal.through(L, p, hole, to, at, Direction.EAST);
         return true;
     }

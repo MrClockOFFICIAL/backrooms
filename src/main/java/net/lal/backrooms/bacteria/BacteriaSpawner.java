@@ -31,11 +31,16 @@ public final class BacteriaSpawner {
         int interval = Math.max(20, cfg.spawnCheckIntervalTicks);
         for (ServerPlayer player : level.players()) {
             if ((now + (player.getUUID().hashCode() >>> 3 & 0x7fff) + interval / 2) % interval != 0) continue;
-            if (player.isSpectator() || player.isCreative() || !MomoSpawner.inBackrooms(level, player) || net.lal.backrooms.offices.Offices.in(level, player.getY())) continue;   // never in the poolrooms
+            if (player.isSpectator() || player.isCreative() || !lives(level, player)) continue;   // never in the poolrooms
             if (now - LAST.getOrDefault(player.getUUID(), Long.MIN_VALUE / 2) < cfg.cooldownTicks) continue;
             if (level.getRandom().nextDouble() >= cfg.spawnChance) continue;
             if (spawnFor(level, player) != null) LAST.put(player.getUUID(), now);
         }
+    }
+
+    /** Where they live: Level 0 itself. Momo counts the Office Floors and Pipe Dreams as hers too; they don't. */
+    public static boolean lives(ServerLevel level, ServerPlayer player) {
+        return !net.lal.backrooms.pipes.PipeDreams.in(level) && !net.lal.backrooms.offices.Offices.in(level, player.getY()) && MomoSpawner.inBackrooms(level, player);
     }
 
     /** Room for something three blocks tall. */

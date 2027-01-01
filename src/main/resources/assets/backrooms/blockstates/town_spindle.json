@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "fitted=false": {
+   "model": "backrooms:block/town_spindle"
+  },
+  "fitted=true": {
+   "model": "backrooms:block/town_spindle_on"
+  }
+ }
+}

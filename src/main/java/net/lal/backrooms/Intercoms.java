@@ -161,6 +161,11 @@ public final class Intercoms {
 
     /** Puts about ten speakers on this section's walls, three blocks up (under the ceiling), where there's room in front. */
     public static int place(ServerLevel level, BlockPos origin, int size, int floorY, java.util.Random r, int flags) {
+        return place(level, origin, size, floorY, r, flags, q -> false);
+    }
+
+    /** ... {@code bare}: spots to leave without one; they still use up a speaker, so there really are fewer. */
+    public static int place(ServerLevel level, BlockPos origin, int size, int floorY, java.util.Random r, int flags, java.util.function.Predicate<BlockPos> bare) {
         Data d = Data.get(level);
         int want = 8 + r.nextInt(5), put = 0;
         List<BlockPos> placed = new ArrayList<>();
@@ -172,6 +177,7 @@ public final class Intercoms {
             for (Direction dir : Direction.Plane.HORIZONTAL) {
                 Block wall = level.getBlockState(q.relative(dir)).getBlock();
                 if (!BackroomsMod.WALLPAPERS.contains(wall) && !BackroomsMod.CROWNS.contains(wall)) continue;
+                if (bare.test(q)) { want--; break; }
                 level.setBlock(q, SPEAKER.defaultBlockState().setValue(DecorBlock.FACING, dir.getOpposite()), flags);
                 placed.add(q);
                 d.add(q);
@@ -180,6 +186,16 @@ public final class Intercoms {
             }
         }
         return put;
+    }
+
+    /** A tape panel out in the open, too far from any speaker to hear what's put in it, gets one of its own just above. */
+    public static void near(ServerLevel level, BlockPos panel, Direction facing, int flags) {
+        Data d = Data.get(level);
+        BlockPos q = panel.above();
+        Block wall = level.getBlockState(q.relative(facing.getOpposite())).getBlock();
+        if (volumeAt(d, panel) >= 0.3f || !level.getBlockState(q).isAir() || !BackroomsMod.WALLPAPERS.contains(wall) && !BackroomsMod.CROWNS.contains(wall)) return;
+        level.setBlock(q, SPEAKER.defaultBlockState().setValue(DecorBlock.FACING, facing), flags);
+        d.add(q);
     }
 
     /** Where every speaker in Level 0 is. */

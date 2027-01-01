@@ -9,12 +9,11 @@ import net.minecraft.world.phys.AABB;
 /**
  * Decides when Baylin turns up. Level 0 [ANSWER 12 Dec, replaces the earlier 1 in 10000]: each player has a timer that counts the time
  * they spend in Level 0 and goes off at a random point between 1 hour and 12 hours of it; Baylin then appears within {@link #MAX_DIST}
- * blocks of them and the timer is drawn again. The timer is saved with the player. The Clockwork Suburbs keep the old roll: every
- * {@link #EVERY} ticks each player there rolls 1 in {@link #SUBURBS_ONE_IN} [DEFAULT]. One Baylin at a time near a player.
+ * blocks of them and the timer is drawn again. The timer is saved with the player. It is checked every
+ * {@link #EVERY} ticks. One Baylin at a time near a player.
  */
 public final class BaylinDirector {
     public static final int EVERY = 200;
-    public static int SUBURBS_ONE_IN = 1000;
     /** Level 0 play time before he comes: between one and twelve hours, in ticks. */
     public static final int MIN_TICKS = 20 * 3600, MAX_TICKS = 20 * 3600 * 12;
     public static final int MAX_DIST = 100;
@@ -46,20 +45,6 @@ public final class BaylinDirector {
         }
         p.setAttached(TIMER, java.util.List.of(spent, target));
         return came;
-    }
-
-    public static void suburbs(ServerLevel L) {
-        roll(L, SUBURBS_ONE_IN, true);
-    }
-
-    private static void roll(ServerLevel L, int oneIn, boolean suburbs) {
-        if (L.getGameTime() % EVERY != 0) return;
-        for (ServerPlayer p : L.players()) {
-            if (p.isSpectator()) continue;
-            if (suburbs && p.getY() < net.lal.backrooms.clock.Suburb.GROUND - 4) continue;       // not down in the tunnels
-            if (p.getRandom().nextInt(Math.max(1, oneIn)) != 0) continue;
-            summon(L, p);
-        }
     }
 
     /** Puts one Baylin on open floor within {@link #MAX_DIST} blocks of the player (20 to 100), if there is one nearby. */

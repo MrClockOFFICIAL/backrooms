@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:off_air",
+ "display": {
+  "icon": {
+   "id": "backrooms:basement_iron_door"
+  },
+  "title": {
+   "translate": "advancements.backrooms.downstairs.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.downstairs.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:reached_place",
+   "conditions": {
+    "what": "basement"
+   }
+  }
+ }
+}

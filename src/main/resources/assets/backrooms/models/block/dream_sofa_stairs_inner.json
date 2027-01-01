@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "backrooms:block/dream_sofa",
+  "top": "backrooms:block/dream_sofa",
+  "side": "backrooms:block/dream_sofa"
+ }
+}

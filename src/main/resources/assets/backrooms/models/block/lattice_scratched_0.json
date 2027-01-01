@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "backrooms:block/lattice_scratched_0",
+  "side": "backrooms:block/lattice_gray",
+  "top": "backrooms:block/lattice_gray",
+  "particle": "backrooms:block/lattice_gray"
+ }
+}

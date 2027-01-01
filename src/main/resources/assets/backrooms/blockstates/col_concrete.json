@@ -1,7 +1,30 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/col_concrete"
-  }
+  "": [
+   {
+    "model": "backrooms:block/col_concrete",
+    "weight": 8
+   },
+   {
+    "model": "backrooms:block/col_concrete_1",
+    "weight": 5
+   },
+   {
+    "model": "backrooms:block/col_concrete_2",
+    "weight": 4
+   },
+   {
+    "model": "backrooms:block/col_concrete_3",
+    "weight": 3
+   },
+   {
+    "model": "backrooms:block/col_concrete_4",
+    "weight": 3
+   },
+   {
+    "model": "backrooms:block/col_concrete_5",
+    "weight": 1
+   }
+  ]
  }
 }

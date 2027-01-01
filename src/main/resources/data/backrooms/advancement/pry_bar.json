@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:arts_and_crafts",
+ "display": {
+  "icon": {
+   "id": "backrooms:crowbar"
+  },
+  "title": {
+   "translate": "advancements.backrooms.pry_bar.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.pry_bar.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:interacted",
+   "conditions": {
+    "what": "locker_pried"
+   }
+  }
+ }
+}

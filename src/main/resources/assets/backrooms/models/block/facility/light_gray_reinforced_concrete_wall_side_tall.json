@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/template_wall_side_tall",
+ "textures": {
+  "wall": "backrooms:block/facility/light_gray_reinforced_concrete"
+ }
+}

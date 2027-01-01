@@ -1,0 +1,39 @@
+{
+ "variants": {
+  "axis=x,row=0": {
+   "model": "backrooms:block/halls/sunbeam_0"
+  },
+  "axis=z,row=0": {
+   "model": "backrooms:block/halls/sunbeam_0",
+   "y": 90
+  },
+  "axis=x,row=1": {
+   "model": "backrooms:block/halls/sunbeam_1"
+  },
+  "axis=z,row=1": {
+   "model": "backrooms:block/halls/sunbeam_1",
+   "y": 90
+  },
+  "axis=x,row=2": {
+   "model": "backrooms:block/halls/sunbeam_2"
+  },
+  "axis=z,row=2": {
+   "model": "backrooms:block/halls/sunbeam_2",
+   "y": 90
+  },
+  "axis=x,row=3": {
+   "model": "backrooms:block/halls/sunbeam_3"
+  },
+  "axis=z,row=3": {
+   "model": "backrooms:block/halls/sunbeam_3",
+   "y": 90
+  },
+  "axis=x,row=4": {
+   "model": "backrooms:block/halls/sunbeam_4"
+  },
+  "axis=z,row=4": {
+   "model": "backrooms:block/halls/sunbeam_4",
+   "y": 90
+  }
+ }
+}

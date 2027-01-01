@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "backrooms:block/halls/round_duct"
+  },
+  "axis=z": {
+   "model": "backrooms:block/halls/round_duct",
+   "y": 90
+  }
+ }
+}

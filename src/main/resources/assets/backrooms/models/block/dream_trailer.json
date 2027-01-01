@@ -1,0 +1,193 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "backrooms:block/dream_trailer",
+  "a": "backrooms:block/dream_trailer"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    8
+   ],
+   "to": [
+    15,
+    16,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "shade_direction_override": "up"
+  },
+  {
+   "from": [
+    1,
+    0,
+    8
+   ],
+   "to": [
+    15,
+    16,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": -45
+   },
+   "shade_direction_override": "up"
+  },
+  {
+   "from": [
+    1,
+    0,
+    11
+   ],
+   "to": [
+    15,
+    16,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    }
+   },
+   "shade_direction_override": "up"
+  },
+  {
+   "from": [
+    1,
+    0,
+    5
+   ],
+   "to": [
+    15,
+    16,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    }
+   },
+   "shade_direction_override": "up"
+  },
+  {
+   "from": [
+    8,
+    0,
+    1
+   ],
+   "to": [
+    8,
+    16,
+    15
+   ],
+   "faces": {
+    "east": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      1,
+      0,
+      15,
+      16
+     ]
+    }
+   },
+   "shade_direction_override": "up"
+  }
+ ]
+}

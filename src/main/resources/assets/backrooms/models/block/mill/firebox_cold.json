@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "black": "backrooms:block/mill/obj/black",
+  "particle": "backrooms:block/mill/obj/black"
+ },
+ "elements": [
+  {
+   "from": [
+    -3,
+    -5,
+    12.3
+   ],
+   "to": [
+    19,
+    17,
+    12.3
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#black"
+    }
+   }
+  }
+ ]
+}

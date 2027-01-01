@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/facility/diamond_plate_slab"
+  },
+  "type=top": {
+   "model": "backrooms:block/facility/diamond_plate_slab_top"
+  },
+  "type=double": {
+   "model": "backrooms:block/facility/diamond_plate"
+  }
+ }
+}

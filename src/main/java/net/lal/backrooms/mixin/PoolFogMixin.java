@@ -18,6 +18,10 @@ public abstract class PoolFogMixin {
         place(d);
         net.lal.backrooms.fun.client.FunClient.fog(d);
         net.lal.backrooms.longstair.client.StairClient.fog(d);
+        net.lal.backrooms.fisher_mill.client.FlourFog.fog(d);
+        net.lal.backrooms.clock.client.TownMachines.fog(d);
+        net.lal.backrooms.collective.client.CollectiveFog.fog(d);
+        net.lal.backrooms.scare.client.Scares.fog(d);
         float a = PoolClient.fog();                                                     // and what fills the whole floor now and then: white, or the chlorine's yellow-green
         if (a < 0.005f) return;
         boolean gas = PoolClient.gas();

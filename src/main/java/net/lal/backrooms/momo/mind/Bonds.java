@@ -271,7 +271,10 @@ public final class Bonds extends SavedData {
 
     /** The first time a player is somewhere (a level, or a kind of place): she respects people who find things. */
     public static void foundPlace(ServerPlayer p, String place) {
-        if (on() && get(p.level().getServer()).of(p.getUUID()).places.add(place)) event(p, "found_place");
+        if (!get(p.level().getServer()).of(p.getUUID()).places.add(place)) return;
+        get(p.level().getServer()).setDirty();
+        net.lal.backrooms.panel.Doings.found(p);
+        if (on()) event(p, "found_place");
     }
 
     public long stamp(UUID p, String key) {

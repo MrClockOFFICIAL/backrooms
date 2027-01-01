@@ -378,6 +378,11 @@ public class PoolroomsClientTest implements FabricClientGameTest {
             // every kind must run the player down on foot: no teleporting, only walking
             {
                 server.runOnServer(s -> { player(s).setHealth(20); player(s).removeAllEffects(); });
+                // this is about the walking: it starts out of sight, and would give the chase up after 6 seconds of that and have to find the player again by
+                // searching, which is down to luck (the giving up has its own check below)
+                var bcfg = net.lal.backrooms.bacteria.BacteriaConfig.get();
+                int lose = bcfg.loseTrackTicks;
+                bcfg.loseTrackTicks = 1600;
                 BacteriaEntity b = server.computeOnServer(s -> BacteriaSpawner.spawnFor(lvl(s), player(s), true));
                 check(b != null, "The Bacteria (" + "hunt" + ") found no place to spawn");
                 double d0 = server.computeOnServer(s -> b.distanceTo(player(s)));
@@ -398,7 +403,7 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                 check(maxStep < 1.5, "it jumped " + maxStep + " blocks in one tick (teleported?)");
                 if (hp >= 20f) server.runOnServer(s -> {
                     System.out.println("[pool-test] stuck at " + b.position() + ", player at " + player(s).position()
-                            + ", target " + b.getTarget() + ", path " + b.getNavigation().getPath() + ", box " + b.getBoundingBox());
+                            + ", mood " + b.mood() + ", chases lost " + b.chasesLost + ", path " + b.getNavigation().getPath() + ", box " + b.getBoundingBox());
                     BlockPos bp = b.blockPosition();
                     for (int qy = 0; qy <= 3; qy++) {                       // what's around it, row by row
                         StringBuilder sb = new StringBuilder("[pool-test] around y+" + qy + ":");
@@ -413,6 +418,8 @@ public class PoolroomsClientTest implements FabricClientGameTest {
                     }
                 });
                 check(hp < 20f, "The Bacteria (" + "hunt" + ") never reached the player");
+                check(b.chasesLost == 0, "it lost the chase " + b.chasesLost + " times");
+                bcfg.loseTrackTicks = lose;
                 server.runOnServer(s -> b.discard());
             }
 

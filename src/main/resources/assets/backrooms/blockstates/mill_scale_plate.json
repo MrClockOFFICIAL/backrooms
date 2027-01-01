@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "head=false": {
+   "model": "backrooms:block/mill/scale_plate"
+  },
+  "head=true": {
+   "model": "backrooms:block/mill/scale_plate_edge"
+  }
+ }
+}

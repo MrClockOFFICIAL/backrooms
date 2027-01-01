@@ -9,19 +9,17 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.lal.backrooms.level94.Level94;
-import net.lal.backrooms.level94.Level94Town;
+import net.lal.backrooms.level94.MotionPlan;
 
 /** Motion's terraced pit on the outer hills: it is there, and falling down it lands in the Dreamworld. */
 public class MotionPitClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         Level94.noSpawns = true;
-        Level94.noMusic = true;
-        Level94.pauseBuilding = true;
         net.lal.backrooms.dreamworld.Dreamworld.pauseBuilding = true;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
@@ -31,15 +29,14 @@ public class MotionPitClientTest implements FabricClientGameTest {
             server.runCommand("gamerule advance_time false");
             server.runCommand("effect give @p resistance 99999 255 true");
             ctx.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
-            int[] c = server.computeOnServer(s -> {
+            int[] c = {MotionPlan.PIT_X, MotionPlan.PIT_Z};
+            server.runOnServer(s -> {
                 var L = Level94.level(s);
                 Level94.enter(s.getPlayerList().getPlayers().get(0));
-                int[] pc = Level94.buildAround(L, 0, 0, 0).pitCenter();
-                net.lal.backrooms.level94.Level94.buildAround(L, pc[0], pc[1], 2);
-                return pc;
             });
             ctx.waitTicks(10);
-            int top = server.computeOnServer(s -> Level94.surface(Level94.level(s), c[0], c[1]));
+            int top = MotionPlan.GROUND;
+            check(server.computeOnServer(s -> Level94.surface(Level94.level(s), c[0] + MotionPlan.PIT_R + 4, c[1])) > top - 6, "no ground round the pit");
             check(server.computeOnServer(s -> Level94.level(s).getBlockState(new net.minecraft.core.BlockPos(c[0], top - 40, c[1])).isAir()), "no pit at the hill's middle");
             server.runCommand("gamemode spectator @p");
             int[][] shots = {{c[0] - 70, top + 30, c[1] + 4, c[0] + 10, top - 40, c[1]}, {c[0] - 9, top - 25, c[1] + 2, c[0], 5, c[1]}};
@@ -51,13 +48,13 @@ public class MotionPitClientTest implements FabricClientGameTest {
                 try { sp.getConnection().waitForChunksRender(); } catch (AssertionError e) { ctx.waitTicks(100); }
                 ctx.takeScreenshot(TestScreenshotOptions.of(names[k]).withSize(1600, 900).disableCounterPrefix().withDestinationDir(Path.of("screenshots")));
             }
-            server.runCommand("gamemode creative @p");
-            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:level94 run tp @p %d %d %d", c[0], Level94Town.GROUND - 8, c[1]));
-            ctx.waitTicks(15);
+            server.runCommand("gamemode survival @p");
+            server.runCommand(String.format(Locale.ROOT, "execute in backrooms:level94 run tp @p %d %d %d", c[0], MotionPlan.GROUND - 8, c[1]));
+            ctx.waitTicks(80);                                                  // (a long way down)
             boolean dream = server.computeOnServer(s -> s.getPlayerList().getPlayers().get(0).level().dimension() == net.lal.backrooms.dreamworld.Dreamworld.KEY);
             check(dream, "falling down the pit did not lead to the Dreamworld");
         } finally {
-            Level94.pauseBuilding = false;
+            Level94.noSpawns = false;
             net.lal.backrooms.dreamworld.Dreamworld.pauseBuilding = false;
         }
     }

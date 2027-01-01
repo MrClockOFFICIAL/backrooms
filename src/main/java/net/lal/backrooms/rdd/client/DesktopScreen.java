@@ -3,6 +3,8 @@ package net.lal.backrooms.rdd.client;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.lal.backrooms.cassette.TapeNet;
 import net.lal.backrooms.rdd.Rdd;
@@ -34,7 +36,6 @@ public class DesktopScreen extends Screen {
     Win dragging;
     int dragDX, dragDY;
     /** Which slider is held (power or field), and its value while held. */
-    String sliding;
     int slideValue;
     long lastSent;
     String selectedFile = "";
@@ -77,7 +78,6 @@ public class DesktopScreen extends Screen {
     public int[] sourceBox() { return source == null || !source.isVisible() ? null : px(source.getX(), source.getY(), source.getWidth(), source.getHeight()); }
 
     public boolean asking() { return confirmOverwrite; }
-    public boolean hasHint() { return controlHint() != null; }
 
     /** Test hook: the overwrite question's "No" then its "Yes" (x, y, w, h each). */
     public int[] askButtons() {
@@ -91,7 +91,7 @@ public class DesktopScreen extends Screen {
             WIN = 0xFFC8C4B4, WIN_D = 0xFF6E6A5E, WIN_L = 0xFFF2EFE4, TITLE = 0xFF3A3524, TITLE_ON = 0xFF7A5A14, AMBER = 0xFFFFC23A,
             YELLOW = 0xFFF2D43C, TEXT = 0xFF1A1812, DIM = 0xFF55503F, RED = 0xFFC8321E, GREEN = 0xFF3EA84A, SCREEN_BG = 0xFF0A0F0C;
 
-    static final String[] APPS = {"control", "burner", "info", "diag", "cameras"};
+    static final String[] APPS = {"burner", "info", "cameras"};
 
     /** A window: which program, where, how big, minimised or not. */
     static final class Win {
@@ -175,7 +175,7 @@ public class DesktopScreen extends Screen {
     @Override
     public void tick() {
         ticks++;
-        if (ticks == 35 && wins.isEmpty()) open("control");
+        if (ticks == 35 && wins.isEmpty()) open("burner");
         layoutWidgets();
     }
 
@@ -195,7 +195,6 @@ public class DesktopScreen extends Screen {
         Win w = find(app);
         if (w == null) {
             int[] size = switch (app) {
-                case "control" -> new int[]{310, 182};
                 case "burner" -> new int[]{310, 220};
                 case "info" -> new int[]{240, 150};
                 case "cameras" -> new int[]{330, 196};
@@ -274,6 +273,8 @@ public class DesktopScreen extends Screen {
             desktop(g, x, y, w, h, mx, my);
         }
         super.extractRenderState(g, mx, my, pt);
+        String who = d.getStringOr("presence", "");
+        if (booted() && !who.isEmpty()) g.text(font, who, x + 6, taskY() - 11, RED, true);
         if (booted() && confirmOverwrite) confirm(g, mx, my);
         if (net.lal.backrooms.momo.mind.client.PerceptionClient.staticNow() || d.getIntOr("anomaly", -1) == 0 && ticks % 40 < 6) staticOver(g, x, y, w, h);
         // the glass: scanlines, a faint roll, a little vignette
@@ -286,7 +287,7 @@ public class DesktopScreen extends Screen {
 
     void boot(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         String[] lines = {"FACILITY OS  v2.1  (c) Dept. of Spatial Research", "", "Memory test ........ 4096K OK", "Display ............ CRT-14 mono-amber",
-                "Bus ................ RDD link " + (d.getBooleanOr("valid", false) ? "ESTABLISHED" : "NO RESPONSE"), "Tape drive ......... " + d.getStringOr("drive", "empty").toUpperCase(),
+                "Tape drive ......... " + d.getStringOr("drive", "empty").toUpperCase(),
                 "Loading desktop" + ".".repeat(1 + ticks % 4)};
         int shown = Math.min(lines.length, ticks / 4);
         for (int i = 0; i < shown; i++) g.text(font, lines[i], x + 8, y + 8 + i * 11, AMBER, false);
@@ -326,12 +327,6 @@ public class DesktopScreen extends Screen {
         if (hover) g.fill(x - 2, y - 2, x + 50, y + 40, 0x30F2D43C);
         int ix = x + 14, iy = y;
         switch (APPS[i]) {
-            case "control" -> {                                               // the ring, with its window glowing
-                g.fill(ix + 2, iy, ix + 18, iy + 20, 0xFF5A5448);
-                g.fill(ix + 5, iy + 3, ix + 15, iy + 17, YELLOW);
-                g.fill(ix + 7, iy + 5, ix + 13, iy + 15, 0xFFE8A82A);
-                g.fill(ix, iy + 18, ix + 20, iy + 20, 0xFF2A2820);
-            }
             case "burner" -> {                                                // a cassette
                 g.fill(ix, iy + 3, ix + 20, iy + 17, 0xFF262420);
                 g.fill(ix + 2, iy + 5, ix + 18, iy + 10, 0xFFE9E2C8);
@@ -400,11 +395,10 @@ public class DesktopScreen extends Screen {
         button(g, w.x + w.w - 13, w.y + 3, 10, 9, "x", mx, my, WIN);
         int cx = w.x + 6, cy = w.y + 17, cw = w.w - 12, ch = w.h - 22;
         switch (w.app) {
-            case "control" -> control(g, cx, cy, cw, ch, mx, my);
             case "burner" -> burner(g, cx, cy, cw, ch, mx, my);
             case "info" -> info(g, cx, cy, cw, ch);
             case "cameras" -> cameras(g, cx, cy, cw, ch, mx, my);
-            default -> diag(g, cx, cy, cw, ch);
+            default -> {}
         }
     }
 
@@ -422,15 +416,8 @@ public class DesktopScreen extends Screen {
             g.text(font, font.plainSubstrByWidth(n, bw - 6), bx + 3, ty + 3, TEXT, false);
             bx += bw + 2;
         }
-        // the tray: power, the device's link, its field, and the clock
-        int tx = x + w - 110;
+        int tx = x + w - 50;                                                 // the tray: the clock
         bevel(g, tx, ty + 2, x + w - 2, ty + 12, WIN, true);
-        boolean on = d.getBooleanOr("on", false), valid = d.getBooleanOr("valid", false);
-        lamp(g, tx + 4, ty + 4, on ? (d.getBooleanOr("overdrive", false) ? RED : GREEN) : 0xFF555044);
-        lamp(g, tx + 14, ty + 4, valid ? GREEN : d.getIntOr("towers", 0) > 0 ? AMBER : RED);
-        int field = d.getIntOr("fieldPct", 0);
-        g.fill(tx + 24, ty + 9, tx + 24 + Math.max(1, field * 20 / 100), ty + 10, field > 0 ? YELLOW : 0xFF555044);
-        g.fill(tx + 24, ty + 4, tx + 26, ty + 9, YELLOW);
         long time = minecraft != null && minecraft.level != null ? minecraft.level.getDefaultClockTime() : 0;
         long day = (time + 6000) % 24000;
         String clock = String.format("%02d:%02d", day / 1000, (day % 1000) * 60 / 1000);
@@ -462,13 +449,6 @@ public class DesktopScreen extends Screen {
 
     // ---------------------------------------------------------------- the programs
 
-    String stageName() {
-        int st = d.getIntOr("stage", 0);
-        if (!d.getBooleanOr("valid", false)) return Component.translatable("rdd.backrooms.screen.invalid").getString();
-        if (st == 0) return Component.translatable("rdd.backrooms.status." + d.getStringOr("status", "idle")).getString();
-        return Component.translatable("rdd.backrooms.stage." + st).getString();
-    }
-
     /** A meter: label, a sunken bar, the value. */
     int meter(GuiGraphicsExtractor g, int x, int y, int w, String label, int pct, String value, int col) {
         g.text(font, label, x, y, TEXT, false);
@@ -477,80 +457,6 @@ public class DesktopScreen extends Screen {
         g.fill(bx + 1, y + 1, bx + 1 + Math.max(0, Math.min(bw - 2, (bw - 2) * pct / 100)), y + 7, col);
         g.text(font, value, x + w - font.width(value), y, DIM, false);
         return y + 11;
-    }
-
-    /** A slider (0..max), with its track ticks; the knob follows the mouse while held. */
-    int slider(GuiGraphicsExtractor g, int x, int y, int w, String key, String label, int value, int max, int mx, int my) {
-        if (key.equals(sliding)) value = slideValue;
-        g.text(font, label, x, y + 1, TEXT, false);
-        int bx = x + 70, bw = w - 70 - 46;
-        bevel(g, bx, y + 3, bx + bw, y + 7, 0xFF2A2820, true);
-        if (max > 100) {                                                     // the overdrive zone, past 100
-            int ox = bx + bw * 100 / max;
-            g.fill(ox, y + 3, bx + bw, y + 7, 0xFF7A1E14);
-        }
-        for (int k = 0; k <= 10; k++) g.fill(bx + bw * k / 10, y + 8, bx + bw * k / 10 + 1, y + 10, DIM);
-        int kx = bx + bw * value / max;
-        drawn.put("slider:" + key, new int[]{bx, y, bw, 11});
-        bevel(g, kx - 3, y, kx + 4, y + 11, key.equals(sliding) ? 0xFFF2D43C : 0xFFDAD4C0, false);
-        g.text(font, value + "%", x + w - font.width(value + "%"), y + 1, value > 100 ? RED : TEXT, false);
-        return y + 15;
-    }
-
-    int[] sliderTrack(Win w, int row) {
-        int cx = w.x + 6, cw = w.w - 12;
-        return new int[]{cx + 70, w.y + 17 + CTL_SLIDERS + row * 15, cw - 70 - 46};
-    }
-
-    /** Why nothing seems to be happening in RDD CONTROL (no power set, or a stage held short of the power it needs), or null. */
-    Component controlHint() {
-        if (!d.getBooleanOr("valid", false)) return null;
-        int st = d.getIntOr("stage", 0), pw = d.getIntOr("powerPct", 0);
-        if (d.getBooleanOr("on", false) && pw <= 0) return Component.translatable("rdd.backrooms.os.control.hint_power");
-        if (st >= 1 && st < net.lal.backrooms.rdd.RddController.OPEN) {
-            int need = net.lal.backrooms.rdd.RddController.powerFor(st + 1);
-            if (pw < need) return Component.translatable("rdd.backrooms.os.control.hint_hold", st, need);
-        }
-        return null;
-    }
-
-    void control(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
-        boolean on = d.getBooleanOr("on", false);
-        // the switch, and what it's doing
-        bevel(g, x, y, x + 34, y + 16, 0xFF2A2820, true);
-        drawn.put("ctl:switch", new int[]{x, y, 34, 16});
-        g.fill(on ? x + 17 : x + 2, y + 2, on ? x + 32 : x + 17, y + 14, on ? GREEN : 0xFF8A8270);
-        g.text(font, on ? "ON" : "OFF", on ? x + 19 : x + 4, y + 4, 0xFFFFFFFF, false);
-        g.text(font, "> " + stageName(), x + 40, y + 4, d.getBooleanOr("valid", false) ? TEXT : RED, false);
-        int y0 = y;
-        y = y0 + 20;
-        Component hint = controlHint();
-        Component note = hint != null ? hint : Component.translatable("rdd.backrooms.os.control.drive");
-        for (FormattedCharSequence l : font.split(note, w).subList(0, Math.min(2, font.split(note, w).size()))) {
-            g.text(font, l, x, y, hint != null ? AMBER : DIM, false);
-            y += 10;
-        }
-        y = y0 + CTL_SLIDERS;
-        y = slider(g, x, y, w, "power", Component.translatable("rdd.backrooms.os.control.power").getString(), d.getIntOr("powerPct", 0), 120, mx, my);
-        y = slider(g, x, y, w, "field", Component.translatable("rdd.backrooms.os.control.field").getString(), d.getIntOr("fieldPct", 0), 100, mx, my);
-        int ideal = d.getIntOr("idealField", 0);
-        g.text(font, Component.translatable("rdd.backrooms.os.control.match", ideal).getString(), x + 70, y - 2, d.getIntOr("mismatch", 0) > 20 ? RED : DIM, false);
-        y += 10;
-        int stab = d.getIntOr("stability", 100), heat = d.getIntOr("heat", 0);
-        y = meter(g, x, y, w, Component.translatable("rdd.backrooms.screen.stability").getString(), stab, stab + "%", stab < 30 ? RED : stab < 60 ? AMBER : GREEN);
-        int input = d.getIntOr("input", 0), cap = Math.max(1, d.getIntOr("powerCap", 1));
-        y = meter(g, x, y, w, Component.translatable("rdd.backrooms.os.control.input").getString(), Math.min(100, input * 5), input + " /t", AMBER);
-        y = meter(g, x, y, w, Component.translatable("rdd.backrooms.os.control.buffer").getString(), d.getIntOr("power", 0) * 100 / cap, d.getIntOr("power", 0) + "", YELLOW);
-        y = meter(g, x, y, w, Component.translatable("rdd.backrooms.os.control.temp").getString(), heat, d.getIntOr("temperature", 18) + " C", heat > 75 ? RED : AMBER);
-        String link = Component.translatable("rdd.backrooms.os.control.link", d.getIntOr("wiredTowers", 0), d.getBooleanOr("generator", false) ? "OK" : "-").getString();
-        g.text(font, font.plainSubstrByWidth(link, w), x, y + 1, d.getBooleanOr("valid", false) ? GREEN : RED, false);
-        // emergency shutdown, and diagnostics
-        int by = y0 + CTL_BUTTONS;
-        drawn.put("ctl:emergency", new int[]{x + w - 88, by, 88, 12});
-        drawn.put("ctl:diag", new int[]{x + w - 150, by, 58, 12});
-        button(g, x + w - 88, by, 88, 12, Component.translatable("rdd.backrooms.os.control.emergency").getString(), mx, my, RED);
-        button(g, x + w - 150, by, 58, 12, Component.translatable("rdd.backrooms.os.control.diag").getString(), mx, my, WIN);
-        g.text(font, Component.translatable("rdd.backrooms.os.control.keys").getString(), x, by + 2, DIM, false);
     }
 
     /** RDD CONTROL's rows (from the top of its contents): the sliders, and the buttons along the bottom. */
@@ -641,53 +547,6 @@ public class DesktopScreen extends Screen {
         }
         if (d.getStringOr("tape_kind", "").equals("link"))
             for (FormattedCharSequence l : font.split(Component.translatable("rdd.backrooms.os.info.link_note"), w)) { g.text(font, l, x, y + 2, DIM, false); y += 9; }
-    }
-
-    void diag(GuiGraphicsExtractor g, int x, int y, int w, int h) {
-        int end = y + h;
-        String[][] checks = {
-                {"rdd.backrooms.os.diag.frame", d.getBooleanOr("valid", false) ? "OK" : "FAULT"},
-                {"rdd.backrooms.os.diag.towers", d.getIntOr("towers", 0) + "/2, " + d.getIntOr("wiredTowers", 0) + " wired"},
-                {"rdd.backrooms.os.diag.generator", d.getBooleanOr("generator", false) ? "OK" : "NONE"},
-                {"rdd.backrooms.os.diag.cradle", d.getIntOr("cradle", 0) + "/8" + (d.getIntOr("cradle", 0) == 8 ? " OK" : "")},
-                {"rdd.backrooms.os.diag.heat", d.getIntOr("heat", 0) + "%"},
-                {"rdd.backrooms.os.diag.sync", d.getIntOr("sync", 0) + "%"},
-                {"rdd.backrooms.os.diag.dest", d.getStringOr("dest", "-")}};
-        for (String[] c : checks) {
-            g.text(font, Component.translatable(c[0]).getString(), x, y, DIM, false);
-            g.text(font, c[1], x + 90, y, c[1].equals("FAULT") || c[1].equals("NONE") ? RED : TEXT, false);
-            y += 10;
-        }
-        y += 2;
-        var cm = d.getListOrEmpty("cradleMissing");
-        if (!cm.isEmpty() && cm.size() < 8) {                                // part of a cradle built: where the rest go
-            StringBuilder sb = new StringBuilder(Component.translatable("rdd.backrooms.os.diag.cradle_missing").getString());
-            for (Tag t : cm) sb.append(" [").append(t.asString().orElse("")).append("]");
-            for (FormattedCharSequence l : font.split(Component.literal(sb.toString()), w)) {
-                if (y > end - 9) return;
-                g.text(font, l, x, y, DIM, false);
-                y += 9;
-            }
-        }
-        for (Tag t : d.getListOrEmpty("problems"))
-            for (FormattedCharSequence l : font.split(Component.literal("! " + t.asString().orElse("")), w)) {
-                if (y > end - 9) return;
-                g.text(font, l, x, y, RED, false);
-                y += 9;
-            }
-        String presence = d.getStringOr("presence", "");
-        if (!presence.isEmpty() && ticks % 20 < 14) {
-            g.text(font, font.plainSubstrByWidth(presence, w), x, y, RED, false);
-            y += 10;
-        }
-        g.horizontalLine(x, x + w, y + 1, WIN_D);
-        y += 4;
-        for (Tag t : d.getListOrEmpty("log"))
-            for (FormattedCharSequence l : font.split(Component.literal(t.asString().orElse("")), w)) {
-                if (y > end - 9) return;
-                g.text(font, l, x, y, TEXT, false);
-                y += 9;
-            }
     }
 
     /** Static over the whole screen: snow, torn lines. */
@@ -783,7 +642,7 @@ public class DesktopScreen extends Screen {
     public boolean mouseClicked(MouseButtonEvent raw, boolean doubled) {
         MouseButtonEvent e = scaled(raw);
         double mx = e.x(), my = e.y();
-        if (!booted() || e.button() != 0) return super.mouseClicked(e, doubled);
+        if (!booted() || e.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(e, doubled);
         if (confirmOverwrite) {
             int w = 220, h = 70, x = sx() + (sw() - w) / 2, y = sy() + (sh() - h) / 2;
             if (in(mx, my, x + w - 110, y + h - 16, 50, 12)) { burn(1); confirmOverwrite = false; }
@@ -858,20 +717,6 @@ public class DesktopScreen extends Screen {
     boolean clickIn(Win w, double mx, double my) {
         int x = w.x + 6, y = w.y + 17, cw = w.w - 12, ch = w.h - 22;
         switch (w.app) {
-            case "control" -> {
-                if (in(mx, my, x, y, 34, 16)) { send("set", "on", d.getBooleanOr("on", false) ? 0 : 1); return true; }
-                for (int row = 0; row < 2; row++) {
-                    int[] t = sliderTrack(w, row);
-                    if (in(mx, my, t[0] - 4, t[1], t[2] + 8, 12)) {
-                        sliding = row == 0 ? "power" : "field";
-                        slide(mx, w);
-                        return true;
-                    }
-                }
-                int by = y + CTL_BUTTONS;
-                if (in(mx, my, x + cw - 88, by, 88, 12)) { ClientPlayNetworking.send(new Rdd.Action(BlockPos.of(pos()), 1)); return true; }
-                if (in(mx, my, x + cw - 150, by, 58, 12)) { open("diag"); return true; }
-            }
             case "burner" -> {
                 int by = y + ch - 26;
                 if (in(mx, my, x + cw - 100, by - 1, 48, 12)) { burn(0); return true; }
@@ -907,17 +752,6 @@ public class DesktopScreen extends Screen {
         send("burn", src + "\n" + title.getValue().trim(), flags);
     }
 
-    void slide(double mx, Win w) {
-        int[] t = sliderTrack(w, sliding.equals("power") ? 0 : 1);
-        int max = sliding.equals("power") ? 120 : 100;
-        slideValue = Math.clamp((int) Math.round((mx - t[0]) / t[2] * max), 0, max);
-        long now = System.currentTimeMillis();
-        if (now - lastSent > 150) {
-            send("set", sliding, slideValue);
-            lastSent = now;
-        }
-    }
-
     @Override
     public boolean mouseDragged(MouseButtonEvent raw, double rdx, double rdy) {
         MouseButtonEvent e = scaled(raw);
@@ -929,46 +763,25 @@ public class DesktopScreen extends Screen {
             layoutWidgets();
             return true;
         }
-        if (sliding != null) {
-            Win w = find("control");
-            if (w != null) slide(e.x(), w);
-            return true;
-        }
         return super.mouseDragged(e, dx, dy);
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent raw) {
         MouseButtonEvent e = scaled(raw);
-        if (sliding != null) {
-            send("set", sliding, slideValue);
-            sliding = null;
-        }
         dragging = null;
         return super.mouseReleased(e);
     }
 
     @Override
     public boolean keyPressed(KeyEvent e) {
-        if (confirmOverwrite && e.key() == 256) {                             // escape closes the question first
+        if (confirmOverwrite && e.key() == InputConstants.KEY_ESCAPE) {                             // escape closes the question first
             confirmOverwrite = false;
             return true;
         }
-        if (e.key() == 256) {                                                 // escape closes the computer (even with a text box focused)
+        if (e.key() == InputConstants.KEY_ESCAPE) {                                                 // escape closes the computer (even with a text box focused)
             onClose();
             return true;
-        }
-        // RDD CONTROL from the keyboard (as well as the mouse): O switches it on and off, the arrows move POWER (up, down) and FIELD (right, left)
-        if (booted() && !confirmOverwrite && find("control") != null && !(source != null && source.isFocused()) && !(title != null && title.isFocused())) {
-            int pw = d.getIntOr("powerPct", 0), fd = d.getIntOr("fieldPct", 0);
-            switch (e.key()) {
-                case 79 -> { send("set", "on", d.getBooleanOr("on", false) ? 0 : 1); return true; }
-                case 265 -> { send("set", "power", Math.min(net.lal.backrooms.rdd.RddController.MAX_POWER, pw + 5)); return true; }
-                case 264 -> { send("set", "power", Math.max(0, pw - 5)); return true; }
-                case 262 -> { send("set", "field", Math.min(100, fd + 5)); return true; }
-                case 263 -> { send("set", "field", Math.max(0, fd - 5)); return true; }
-                default -> {}
-            }
         }
         return super.keyPressed(e);
     }

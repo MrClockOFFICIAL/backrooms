@@ -69,8 +69,8 @@ public class PipeLifeClientTest implements FabricClientGameTest {
                         rooms++;
                         if (r.what() != Rooms.What.MILL) continue;
                         mills++;
-                        BlockPos m = new BlockPos(r.x(), Maze.floorY(d), r.wall() + r.side() * 4);
-                        if (!PipeDreams.at(p, m.getX(), m.getY(), m.getZ()).is(BackroomsMod.FISHER_MILL_CRAWL_HOLE)) throw new AssertionError("no hole at the end of the mill's passage");
+                        BlockPos m = Rooms.torn(p);
+                        if (!PipeDreams.at(p, m.getX() - 1, m.getY(), m.getZ()).is(net.lal.backrooms.fisher_mill.TearBlocks.TORN_WALL) || !PipeDreams.at(p, m.getX() + 1, m.getY() + 1, m.getZ()).isAir()) throw new AssertionError("no torn wall where the mill's way in is, at " + m);
                         if (mill == null) mill = m;
                     }
                 }
@@ -95,7 +95,7 @@ public class PipeLifeClientTest implements FabricClientGameTest {
                     }
                 }
                 BackroomsMod.LOGGER.info("[pipes] {} stretches: a mill entrance in 1 of {}, {} rooms a stretch; {} leaking joints and {} valves in 384 stretches; {} to {} degrees", stretches, mills == 0 ? 0 : stretches / mills, rooms / (double) stretches, leaks, valves, cold, hot);
-                if (mills == 0 || stretches / (double) mills < 70 || stretches / (double) mills > 170) throw new AssertionError(mills + " mill entrances in " + stretches + " stretches");
+                if (mills == 0 || stretches / (double) mills < 70 || stretches / (double) mills > 145) throw new AssertionError(mills + " mill entrances in " + stretches + " stretches");
                 if (alone > leaks / 20) throw new AssertionError(alone + " of " + leaks + " joints have no valve");
                 if (leaks < 20) throw new AssertionError("only " + leaks + " joints");
                 if (hot > 43 || cold < 18 || hot < 36) throw new AssertionError(cold + " to " + hot + " degrees");
@@ -104,7 +104,6 @@ public class PipeLifeClientTest implements FabricClientGameTest {
             power(c, w);
             momo(c, w);
             smilers(c, w);
-            mill(c, w);
         } finally {
             Dangers.still = false;
             PipeLife.noSmilers = false;
@@ -204,13 +203,14 @@ public class PipeLifeClientTest implements FabricClientGameTest {
         PipeLife.noSmilers = false;
         Dangers.still = false;
         Set<String> seen = new HashSet<>();
-        w.getServer().runOnServer(s -> { me(s).addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 100_000, 4, false, false)); net.lal.backrooms.pipes.PipeConfig.get().smilers = .5; Dangers.cut(PipeDreams.level(s), me(s), 100_000); });
+        w.getServer().runOnServer(s -> { me(s).addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 100_000, 4, false, false)); net.lal.backrooms.pipes.PipeConfig.get().smilers = net.lal.backrooms.pipes.PipeConfig.get().smilersInCut = .5; Dangers.cut(PipeDreams.level(s), me(s), 100_000); });
         for (int t = 0; t < 60; t++) {
             c.waitTicks(20);
             w.getServer().runOnServer(s -> { for (Entity e : PipeDreams.level(s).getAllEntities()) if (e instanceof LivingEntity && !(e instanceof Player)) seen.add(e.getClass().getSimpleName()); });
         }
         BackroomsMod.LOGGER.info("[pipes] a minute in a power cut: {} Smilers came; seen: {}", PipeLife.smilers, seen);
         if (PipeLife.smilers == 0) throw new AssertionError("no Smilers in a minute of darkness");
+        w.getServer().runOnServer(s -> { if (net.lal.backrooms.bacteria.BacteriaSpawner.lives(PipeDreams.level(s), me(s))) throw new AssertionError("the Bacteria think they live here"); });
         for (String n : seen) if (!n.equals("SmilerEntity") && !n.startsWith("Momo")) throw new AssertionError("somebody else is here: " + seen);
         PipeLife.noSmilers = true;
         Dangers.still = true;
@@ -218,31 +218,4 @@ public class PipeLifeClientTest implements FabricClientGameTest {
     }
 
     private static java.util.List<Entity> iter(ServerLevel L) { java.util.List<Entity> o = new java.util.ArrayList<>(); L.getAllEntities().forEach(o::add); return o; }
-
-    private void mill(ClientGameTestContext c, TestSingleplayerContext w) {
-        Direction[] out = new Direction[1];
-        w.getServer().runOnServer(s -> out[0] = PipeDreams.at(Maze.at(PipeDreams.level(s).getSeed(), mill.getX(), mill.getZ(), Maze.depthAt(mill.getY())), mill.getX(), mill.getY(), mill.getZ()).getValue(net.lal.backrooms.fisher_mill.CrawlHoleBlock.FACING));
-        for (int round = 0; round < 2; round++) {
-            final int r = round;
-            to(w, c, () -> mill.relative(out[0], 6), 40);
-            w.getServer().runOnServer(s -> { ServerPlayer p = me(s); p.setYRot(out[0].getOpposite().toYRot()); p.teleportTo(PipeDreams.level(s), p.getX(), p.getY(), p.getZ(), Set.of(), out[0].getOpposite().toYRot(), 8, false); p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 400, 0, false, false)); });
-            c.waitTicks(60);
-            if (r == 0) c.takeScreenshot("pipelife_mill");
-            w.getServer().runOnServer(s -> {
-                ServerLevel L = PipeDreams.level(s);
-                if (!FisherMillPortal.crawl(L, me(s), mill)) throw new AssertionError("the hole goes nowhere");
-            });
-            c.waitTicks(60);
-            w.getServer().runOnServer(s -> {
-                ServerPlayer p = me(s);
-                if (p.level().dimension() != BackroomsDims.FISHER_MILL) throw new AssertionError("not in the mill but in " + p.level().dimension().identifier());
-                int n = FisherMillPortal.Links.get(s).count();
-                if (n != 1) throw new AssertionError(n + " mills after crawling in " + (r + 1) + " times");
-                if (net.lal.backrooms.fisher_mill.FisherMills.inBasement((ServerLevel) p.level(), p)) throw new AssertionError("in the basement, not on the ground floor");
-                BlockPos in = FisherMillPortal.Links.get(s).inner(0);
-                if (FisherMillPortal.crawl((ServerLevel) p.level(), p, in)) throw new AssertionError("the hole leads back");
-            });
-        }
-        c.takeScreenshot("pipelife_in_the_mill");
-    }
 }

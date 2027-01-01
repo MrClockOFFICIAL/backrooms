@@ -1,7 +1,51 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/fisher_mill_moss_carpet"
-  }
+  "": [
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet"
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet_1"
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet_1",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet_2"
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet_2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet_2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/fisher_mill_moss_carpet_2",
+    "y": 270
+   }
+  ]
  }
 }

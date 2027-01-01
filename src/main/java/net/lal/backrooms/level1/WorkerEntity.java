@@ -157,13 +157,15 @@ public class WorkerEntity extends PathfinderMob {
         getNavigation().stop();
     }
 
-    private static boolean repairable(BlockState s) {
-        return s.is(Level1Blocks.PATCHED_WALL) || s.is(Level1Blocks.PATCHED_WALL_2) || s.is(Level1Blocks.CINDER_BLOCK) || s.is(Level1Blocks.INSULATION)
-                || s.is(Level1Blocks.PILLAR) || s.is(Level1Blocks.WALL) || s.is(Level1Blocks.WALL_CRACKED);
+    /** What they take out of walls and put back; never anything that's reinforced, or that somebody put up themselves (facility.Placed). */
+    public static boolean repairable(BlockState s) {
+        return !net.lal.backrooms.facility.Tough.holds(s) && (s.is(Level1Blocks.PATCHED_WALL) || s.is(Level1Blocks.PATCHED_WALL_2) || s.is(Level1Blocks.CINDER_BLOCK) || s.is(Level1Blocks.INSULATION)
+                || s.is(net.lal.backrooms.level1.halls.HallBlocks.SITE_WALL) || s.is(Level1Blocks.PILLAR) || s.is(Level1Blocks.WALL) || s.is(Level1Blocks.WALL_CRACKED));
     }
 
     private boolean standable(ServerLevel L, BlockPos p) {
-        return L.getBlockState(p).isAir() && L.getBlockState(p.above()).isAir() && !L.getBlockState(p.below()).getCollisionShape(L, p.below()).isEmpty();
+        return L.getBlockState(p).isAir() && L.getBlockState(p.above()).isAir() && !L.getBlockState(p.below()).getCollisionShape(L, p.below()).isEmpty()
+                && Level1.builder(L).ouroboros(p.getX(), p.getZ());                          // (past the edge of the site they'd be gone, and the block with them)
     }
 
     private void pickJob(ServerLevel L) {
@@ -172,7 +174,7 @@ public class WorkerEntity extends PathfinderMob {
         if (r < 0.55) {                                                          // something to take apart, and put back
             for (int t = 0; t < 40; t++) {
                 BlockPos q = at.offset(random.nextInt(17) - 8, random.nextInt(3), random.nextInt(17) - 8);
-                if (!repairable(L.getBlockState(q))) continue;
+                if (!repairable(L.getBlockState(q)) || net.lal.backrooms.facility.Placed.get(L).has(q)) continue;
                 for (Direction d : Direction.Plane.HORIZONTAL) {
                     BlockPos s = q.relative(d).atY(at.getY());
                     if (standable(L, s)) {

@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -30,6 +29,9 @@ import net.lal.backrooms.BackroomsMod;
 public class CrawlHoleBlock extends HorizontalDirectionalBlock {
     /** Which of Level 0's wallpapers is round the hole (as in {@link BackroomsMod#WALLPAPERS}), so it matches the wall it's in. */
     public static final IntegerProperty PAPER = IntegerProperty.create("paper", 0, 15);
+
+    /** The mill's own side of it, in the new mills' white block; the old mills' (0) is in brick. */
+    public static final int WHITE = 1;
 
     public CrawlHoleBlock(BlockBehaviour.Properties props) {
         super(props);
@@ -79,13 +81,13 @@ public class CrawlHoleBlock extends HorizontalDirectionalBlock {
     }
 
     public static void crawl(ServerLevel level, ServerPlayer player, BlockPos from, FisherMills.Exit exit) {
-        level.playSound(null, from, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.7f);
+        level.playSound(null, from, MillSounds.CRAWL, SoundSource.PLAYERS, 1.0f, 1.05f);
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 2, false, false));
         BlockPos at = exit.arrival();
         float yaw = exit.facing().toYRot();
-        player.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), yaw, 0, false);
-        level.playSound(null, at, net.lal.backrooms.Snd.GRAVEL_STEP, SoundSource.PLAYERS, 1.0f, 0.6f);
+        player.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), yaw, 0, false);    // [links: stays in the level]
+        level.playSound(null, at, MillSounds.CRAWL, SoundSource.PLAYERS, 1.0f, 0.95f);
         player.sendOverlayMessage(Component.literal("You crawl through the hole in the wall..."));
     }
 }

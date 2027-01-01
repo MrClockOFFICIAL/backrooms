@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "  A",
+  " AQ",
+  "AQQ"
+ ],
+ "key": {
+  "A": "backrooms:reinforced_alloy",
+  "Q": "minecraft:gold_ingot"
+ },
+ "result": {
+  "id": "backrooms:gate_ramp_3",
+  "count": 4
+ }
+}

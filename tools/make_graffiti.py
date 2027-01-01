@@ -55,7 +55,7 @@ PHRASES = ["WAS HERE", "KEEP OUT", "NO EXIT", "WAKE UP", "DONT LOOK UP", "GO HOM
            "1949", "RUN", "LOST", "HELLO?", "NOBODY HOME", "TOO QUIET", "MILL RATS", "FLOUR POWER", "TURN BACK", "STILL HERE",
            "NOT ALONE", "BEHIND YOU", "ONE WAY", "LOOK DOWN", "COUNT THE FLOORS", "NO WAY OUT", "FLOOR 11", "DONT STOP",
            "ALWAYS NIGHT", "CLOSED 1949", "HOLD YOUR BREATH", "SHE WATCHES", "ECHO", "UP NOT DOWN"]
-CREWS = ["FMK", "DSK", "NBC", "TFO", "KGB2", "OTR", "MLR", "SBK"]
+CREWS = ["FMQ", "DSK", "NBQ", "TFO", "KLB", "OTR", "MLR", "SBK"]
 
 
 def hexc(h):
@@ -350,8 +350,224 @@ def roller(size, colour, buff=False):
 
 
 # ------------------------------------------------------------------ making the 100 pieces
-OFFSETS = [(0, 0), (5, 3), (-6, -2), (3, -5), (-4, 5), (7, -1), (-2, -6), (6, 6)]
+OFFSETS = [(0, 0), (5, 3), (-6, -2), (3, -5), (-4, 5), (7, -1), (-2, -6), (6, 6), (0, 0)]
 SIZES = [(1, 1)] * 38 + [(2, 1)] * 26 + [(3, 1)] * 10 + [(2, 2)] * 12 + [(3, 2)] * 8 + [(4, 2)] * 6
+
+
+# ------------------------------------------------------------------ writing by hand: every letter is strokes of a can or a marker, not a font
+GLYPH = {
+    "A": [[(0, 1), (.28, .45), (.5, 0), (.74, .5), (1, 1.02)], [(.12, .66), (.92, .58)]], "B": [[(.08, 0), (.04, 1)], [(.05, .03), (.7, .04), (.8, .26), (.15, .47), (.85, .6), (.86, .9), (.03, 1)]],
+    "C": [[(.95, .14), (.55, -.02), (.08, .4), (.2, .9), (.6, 1.02), (.98, .84)]], "D": [[(.1, 0), (.06, 1)], [(-.05, .03), (.6, .05), (.98, .45), (.75, .88), (0, 1)]],
+    "E": [[(.95, 0), (.1, .04), (.06, 1), (1, .95)], [(.08, .5), (.75, .45)]], "F": [[(1, -.02), (.1, .04), (.05, 1.05)], [(.08, .48), (.72, .44)]],
+    "G": [[(.92, .1), (.5, -.02), (.05, .42), (.25, .95), (.75, .98), (.95, .58), (.5, .56)]], "H": [[(.06, 0), (.03, 1)], [(.95, -.04), (.92, 1.02)], [(.04, .54), (.95, .46)]],
+    "I": [[(.5, 0), (.46, 1)]], "J": [[(.2, 0), (.95, 0)], [(.65, 0), (.62, .8), (.35, 1.02), (.02, .78)]], "K": [[(.08, 0), (.04, 1)], [(.95, -.04), (.1, .52), (1, 1.08)]],
+    "L": [[(.1, 0), (.05, .98), (.95, .94)]], "M": [[(0, 1), (.1, 0), (.5, .62), (.9, -.02), (1, 1)]], "N": [[(.04, 1), (.08, 0), (.9, 1), (.95, -.03)]],
+    "O": [[(.55, 0), (.05, .4), (.2, .95), (.7, .98), (.98, .5), (.7, .04), (.4, .02)]], "P": [[(.08, 0), (.04, 1.05)], [(.02, .05), (.75, .02), (.92, .28), (.6, .52), (.06, .54)]],
+    "Q": [[(.55, 0), (.05, .4), (.2, .92), (.7, .95), (.98, .5), (.7, .04), (.4, .02)], [(.55, .66), (1.05, 1.12)]], "R": [[(.08, 0), (.04, 1)], [(.02, .04), (.8, .04), (.85, .32), (.1, .52), (1, 1.05)]],
+    "S": [[(.92, .1), (.45, -.02), (.08, .24), (.5, .48), (.94, .74), (.5, 1.02), (.02, .88)]], "T": [[(-.05, .05), (1.05, -.02)], [(.52, .02), (.48, 1.05)]],
+    "U": [[(.05, 0), (.06, .7), (.45, 1.02), (.88, .72), (.94, -.03)]], "V": [[(0, 0), (.48, 1.03), (1.02, -.05)]], "W": [[(0, 0), (.24, 1), (.5, .35), (.76, 1), (1.04, -.05)]],
+    "X": [[(0, 0), (1, 1.03)], [(1.02, -.03), (-.02, 1)]], "Y": [[(0, 0), (.5, .5)], [(1.03, -.05), (.3, 1.08)]], "Z": [[(.02, .04), (.98, 0), (.02, .98), (1.05, .95)]],
+    "0": [[(.5, 0), (.1, .45), (.45, 1), (.9, .55), (.5, 0)]], "1": [[(.25, .22), (.55, 0), (.5, 1)]], "4": [[(.7, 1.03), (.72, 0), (.02, .66), (1, .62)]],
+    "9": [[(.88, .3), (.45, .52), (.12, .25), (.55, 0), (.9, .25), (.7, 1.03)]], "?": [[(.1, .2), (.5, 0), (.88, .25), (.5, .55), (.48, .74)], [(.47, .97), (.5, 1)]], "'": [[(.5, 0), (.42, .2)]],
+}
+CAN = [hexc(c) for c in ("#151516", "#151516", "#1a1b1e", "#151516", "#202226", "#1e4431", "#284f39", "#7e2a32", "#8e3434", "#64262f", "#2f4f80", "#3c628f", "#3a7080", "#a8683c", "#8f9296")]
+MURAL = [("#5d8f4e", "#a9b95c", "#17181a", "#c08a5a"), ("#9fc0cc", "#dfe4e2", "#17181c", "#c25c34"), ("#7c2f3a", "#c08a90", "#17181a", "#d8d6cf"), ("#2e6f7d", "#8fc3c6", "#141517", "#7a2c38"),
+         ("#c65f34", "#e0a070", "#17171a", "#9cc2d0"), ("#cfcdc6", "#f0eee8", "#17181a", "#2f5f9e"), ("#33589a", "#93b2d8", "#141518", "#d8d6cf")]
+
+
+def curve(pts, n=14):
+    """A line drawn in one go through the points."""
+    if len(pts) < 3:
+        return pts
+    p = [pts[0]] + list(pts) + [pts[-1]]
+    out = []
+    for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
+        for k in range(n):
+            t = k / n
+            out.append(tuple(.5 * (2 * b[i] + (c[i] - a[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t * t + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * t ** 3) for i in (0, 1)))
+    return out + [pts[-1]]
+
+
+def written(text, box, lean=.12, shake=.05, down=False):
+    """The strokes of a word in a box; ``down`` puts the letters one under another."""
+    x0, y0, bw, bh = box
+    out = []
+    n = max(1, len(text))
+    y = 0.0
+    for k, ch in enumerate(text):
+        if ch not in GLYPH:
+            continue
+        cw, chh = (bw, bh / n) if down else (bw / n, bh)
+        big = rng.uniform(.82, 1.1) * (1.12 if k == 0 and not down else 1)
+        gx, gy = (x0 + bw * rng.uniform(0, .1), y0 + chh * k) if down else (x0 + cw * k, y0 + chh * (1 - big) * rng.uniform(.2, .9) + bh * .05 * math.sin(k * 1.3))
+        w_, h_ = (cw * .84, chh * .8) if down else (cw * .82 * (.5 if ch in "I1'" else 1), chh * big)
+        for s in GLYPH[ch]:
+            pts = [(gx + (px + rng.normal(0, shake)) * w_ + (1 - py) * h_ * lean, gy + (py + rng.normal(0, shake * .7)) * h_) for px, py in s]
+            out.append(curve(pts) if ch not in "AEFHIKLMNTVWXYZ147" or rng.random() < .3 else pts)
+    return out
+
+
+def lay(size, strokes, colour, wide, fuzz=True, drips=.25, alpha=235):
+    """Paint along the strokes: a dense middle, a soft edge, a mist of specks, and runs where the can stood still."""
+    w, h = size
+    m = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(m)
+    for s in strokes:
+        n = len(s)
+        for k, (a, b) in enumerate(zip(s, s[1:])):
+            t = wide * (.78 + .34 * math.sin(math.pi * (k + 1) / n) + .1 * math.sin(k * .9))
+            steps = max(1, int(math.dist(a, b) / 2))
+            for q in range(steps + 1):
+                x, y = a[0] + (b[0] - a[0]) * q / steps, a[1] + (b[1] - a[1]) * q / steps
+                d.ellipse([x - t / 2, y - t / 2, x + t / 2, y + t / 2], fill=255)
+        if rng.random() < drips and s:
+            x, y = s[-1] if rng.random() < .5 else s[int(rng.integers(0, n))]
+            run = h * rng.uniform(.06, .24)
+            d.line([(x, y), (x + rng.normal(0, 1), y + run)], fill=230, width=max(2, int(wide * .28)))
+            d.ellipse([x - wide * .22, y + run - wide * .25, x + wide * .22, y + run + wide * .25], fill=240)
+    a = np.asarray(m.filter(ImageFilter.GaussianBlur(wide * (.16 if fuzz else .06))), float) / 255
+    a = np.clip(a * 1.5 - .12, 0, 1)
+    if fuzz:
+        mist = np.asarray(m.filter(ImageFilter.GaussianBlur(wide * .9)), float) / 255
+        a = np.maximum(a, (rng.random((h, w)) < mist * .22) * .55)
+    a *= .86 + .14 * np.asarray(Image.fromarray((rng.random((h // 6 + 1, w // 6 + 1)) * 255).astype("uint8")).resize((w, h), Image.BILINEAR), float) / 255
+    out = np.zeros((h, w, 4), np.uint8)
+    out[..., :3] = colour
+    out[..., 3] = (a * alpha).clip(0, 255)
+    return Image.fromarray(out)
+
+
+def swoosh(box):
+    x0, y0, bw, bh = box
+    y = y0 + bh * 1.12
+    return curve([(x0 - bw * .04, y + bh * .06), (x0 + bw * .4, y - bh * .03), (x0 + bw * 1.02, y - bh * .1), (x0 + bw * .55, y + bh * .1)])
+
+
+def fit(text, w, h, x=None, y=None):
+    """A box for a word that keeps its letters about as wide as they are high."""
+    lh = min(h, w / max(1, len(text)) * 1.35)
+    bw = min(w, lh * len(text) * .8)
+    return ((rng.uniform(0, max(1, w - bw)) if x is None else x), (rng.uniform(0, max(1, h - lh)) if y is None else y), bw, lh)
+
+
+def scrawl(size, text, colour, area=None, wide=None, down=False):
+    """A quick one-line tag."""
+    w, h = size
+    ax, ay, aw, ah = area or (w * .06, h * .1, w * .86, h * .74)
+    if down:
+        b = (ax, ay, aw, ah)
+    else:
+        q = fit(text, aw, ah)
+        b = (ax + q[0], ay + q[1], q[2], q[3])
+    s = written(text, b, lean=0 if down else rng.uniform(-.05, .3), down=down)
+    if not down and rng.random() < .35:
+        s.append(swoosh(b))
+    return lay(size, s, colour, wide or S * rng.uniform(.034, .062), drips=rng.choice([0, .12, .35]))
+
+
+def hollow_word(size, text, colour, area=None, fat=.2, wide=None):
+    """Fat letters drawn as one outline and never filled in."""
+    w, h = size
+    ax, ay, aw, ah = area or (w * .1, h * .16, w * .78, h * .66)
+    n = len(text)
+    r = min(aw / n, ah) * fat
+    m = Image.new("L", (w, h), 0)
+    out = blank(w, h)
+    for k, ch in enumerate(text):
+        g = Image.new("L", (w, h), 0)
+        d = ImageDraw.Draw(g)
+        for s in written(ch, (ax + aw / n * k, ay, aw / n * .82, ah * rng.uniform(.88, 1)), lean=.05, shake=.03):
+            for a, b in zip(s, s[1:]):
+                steps = max(1, int(math.dist(a, b) / 2))
+                for q in range(steps + 1):
+                    x, y = a[0] + (b[0] - a[0]) * q / steps, a[1] + (b[1] - a[1]) * q / steps
+                    d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+        t = wide or S * .036
+        inner = np.asarray(g.filter(ImageFilter.GaussianBlur(3)), float) / 255
+        outer = np.asarray(dilate(g, t * .55).filter(ImageFilter.GaussianBlur(3)), float) / 255
+        edge = np.clip((outer > .5) * 1. - (np.asarray(g.filter(ImageFilter.MinFilter(int(t * .55) * 2 + 1)).filter(ImageFilter.GaussianBlur(2)), float) / 255 > .5), 0, 1)
+        old = np.asarray(m, float) / 255 * (inner < .5)                    # a letter covers the one before it
+        m = Image.fromarray((np.maximum(old, edge) * 255).astype("uint8"))
+    a = np.asarray(m.filter(ImageFilter.GaussianBlur(1.2)), float) / 255
+    mist = np.asarray(m.filter(ImageFilter.GaussianBlur(6)), float) / 255
+    a = np.maximum(np.clip(a * 1.4, 0, 1), (rng.random((h, w)) < mist * .15) * .5)
+    o = np.zeros((h, w, 4), np.uint8)
+    o[..., :3] = colour
+    o[..., 3] = a * 232
+    return over(out, Image.fromarray(o)) or out
+
+
+def mural(size, text, pal):
+    """A big painted piece: swollen interlocking letters in two colours, a black line round them, a pale one outside it, bubbles, and older paint underneath."""
+    w, h = size
+    fill, light, line, back = [hexc(c) for c in pal]
+    n = len(text)
+    out = blank(w, h)
+    g = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(g)
+    for _ in range(int(5 + w / S * 3)):                                        # what it's painted over
+        x, y, r = rng.uniform(w * .12, w * .88), rng.uniform(h * .25, h * .75), h * rng.uniform(.12, .27)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+    over(out, solid(g.filter(ImageFilter.GaussianBlur(3)), back, 225))
+    aw = w * .8 / n
+    r = min(aw, h * .6) * .19
+    face = np.zeros((h, w))
+    ink = np.zeros((h, w))
+    for k, ch in enumerate(text):
+        g = Image.new("L", (w, h), 0)
+        d = ImageDraw.Draw(g)
+        for s in written(ch, (w * .1 + aw * k, h * rng.uniform(.17, .24), aw * .9, h * .56), lean=rng.uniform(-.1, .2), shake=.05):
+            for a, b in zip(s, s[1:]):
+                steps = max(1, int(math.dist(a, b) / 2))
+                for q in range(steps + 1):
+                    x, y = a[0] + (b[0] - a[0]) * q / steps, a[1] + (b[1] - a[1]) * q / steps
+                    d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+        one = np.asarray(g, float) / 255
+        rim = np.asarray(dilate(g, S * .035), float) / 255
+        face = np.maximum(face * (rim < .5), one)
+        ink = np.maximum(ink * (one < .5), rim)
+    whole = Image.fromarray((ink * 255).astype("uint8"))
+    over(out, solid(dilate(shift(whole, int(S * .06), int(S * .07)), S * .02), line, 240))       # its shadow
+    over(out, solid(dilate(whole, S * .035), hexc("#d9d7d0"), 235))
+    over(out, solid(whole, line, 245))
+    f = Image.fromarray((face * 255).astype("uint8"))
+    over(out, gradient(f, light, fill))
+    spots = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(spots)
+    for _ in range(int(w / S * 7)):
+        x, y, q = rng.uniform(w * .1, w * .9), rng.uniform(h * .2, h * .8), S * rng.uniform(.03, .1)
+        d.ellipse([x - q, y - q, x + q, y + q], fill=255)
+    over(out, solid(Image.fromarray((np.asarray(spots, float) / 255 * face * 255).astype("uint8")), back, 210))
+    shine = np.clip(face - np.asarray(shift(f, int(S * .03), int(S * .03)), float) / 255, 0, 1)
+    over(out, solid(Image.fromarray((shine * 200).astype("uint8")), hexc("#eceae4"), 210))
+    runs = [[(x, y), (x, y + h * rng.uniform(.05, .2))] for x, y in ((rng.uniform(w * .15, w * .85), h * rng.uniform(.68, .78)) for _ in range(int(w / S * 3)))]
+    over(out, lay(size, runs, fill, S * .02, fuzz=False, drips=0))
+    return out
+
+
+def scribble(size, colour):
+    """A face, a heart, an arrow, a crown, an eye, a figure of eight or just somebody trying the can."""
+    w, h = size
+    r = min(w, h) * rng.uniform(.24, .34)
+    cx, cy = w * rng.uniform(.42, .58), h * rng.uniform(.42, .56)
+    ring = lambda q, x=cx, y=cy, sq=1.0: curve([(x + q * math.cos(a) * rng.uniform(.92, 1.08), y + q * sq * math.sin(a) * rng.uniform(.92, 1.08)) for a in np.linspace(-1.2, 5.4, 9)])
+    k = rng.integers(0, 7)
+    if k == 0:
+        s = [ring(r), [(cx - r * .4, cy - r * .35), (cx - r * .38, cy - r * .1)], [(cx + r * .35, cy - r * .38), (cx + r * .36, cy - r * .1)],
+             curve([(cx - r * .55, cy + r * .25), (cx, cy + r * .6), (cx + r * .55, cy + r * .2)])]
+    elif k == 1:
+        s = [curve([(cx, cy + r), (cx - r, cy - r * .1), (cx - r * .55, cy - r * .8), (cx, cy - r * .3), (cx + r * .6, cy - r * .85), (cx + r, cy - r * .1), (cx, cy + r * 1.02)])]
+    elif k == 2:
+        s = [[(cx - r, cy + r * .2), (cx + r, cy - r * .1)], [(cx + r * .4, cy - r * .6), (cx + r, cy - r * .1), (cx + r * .5, cy + r * .5)]]
+    elif k == 3:
+        s = [[(cx - r, cy + r * .5), (cx - r, cy - r * .5), (cx - r * .45, cy + r * .1), (cx, cy - r * .7), (cx + r * .45, cy + r * .1), (cx + r, cy - r * .5), (cx + r, cy + r * .5), (cx - r, cy + r * .52)]]
+    elif k == 4:
+        s = [ring(r, sq=.55), ring(r * .28), [(cx - r * .7, cy - r * .7), (cx - r * .8, cy - r)], [(cx, cy - r * .8), (cx, cy - r * 1.1)], [(cx + r * .7, cy - r * .7), (cx + r * .85, cy - r)]]
+    elif k == 5:
+        s = [curve([(cx + rng.normal(0, r * .6), cy + rng.normal(0, r * .45)) for _ in range(9)])]
+    else:
+        s = [ring(r * .95), ring(r * .95, cx + r * .1, cy - r * .06)]
+    return lay(size, s, colour, S * rng.uniform(.035, .055), drips=.3)
 
 
 def word():
@@ -363,82 +579,64 @@ def phrase(max_len=99):
     return ok[rng.integers(0, len(ok))]
 
 
-def spray():
-    return SPRAY[rng.integers(0, len(SPRAY))]
+def can():
+    return CAN[rng.integers(0, len(CAN))]
 
 
-def pal():
-    return PALETTES[rng.integers(0, len(PALETTES))]
+def lines_of(p, rows):
+    parts, out = p.split(" "), []
+    while parts:
+        t = parts.pop(0)
+        while parts and len(t) + len(parts[0]) < 7 and len(parts) > rows - len(out) - 1:
+            t += " " + parts.pop(0)
+        out.append(t)
+    return out[:rows]
 
 
 def piece(i, wb, hb):
+    """Mostly quick tags on top of older ones; now and then an outline nobody filled; on the big walls, a few real murals."""
     size = (wb * S, hb * S)
     w, h = size
     out = blank(w, h)
-    big = wb * hb >= 4
-    # the layer underneath: older, faded tags, or a buffed-over patch
-    under = rng.random()
-    if under < 0.3:
-        for _ in range(rng.integers(1, 3 + wb)):
-            old = tag(size, word(), spray(), box=(rng.uniform(0, w * 0.5), rng.uniform(0, h * 0.5), w * rng.uniform(0.3, 0.6), h * rng.uniform(0.25, 0.45)))
-            over(out, wear(old, 0.5))
-    elif under < 0.45:
-        over(out, roller(size, (rng.integers(110, 160),) * 3, buff=True))
-    # the main thing
-    style = rng.integers(0, 10)
-    if wb == 1 and hb == 1:
-        if style < 3:
-            over(out, throwup(size, word()[:rng.integers(2, 5)], pal(), drips=2))
-        elif style < 5:
-            over(out, tag(size, word(), spray(), weight=rng.choice([None, S / 40]), box=(w * 0.04, h * 0.14, w * 0.92, h * 0.62)))
-        elif style < 6:
-            over(out, stencil(size, phrase(4) if rng.random() < 0.5 else word(), spray()))
-        elif style < 8:
-            over(out, doodle(size, spray()))
-        elif style < 9:
-            over(out, hollow(size, word()[:3], spray()))
+    if wb == 1 and hb == 2:                                                    # a word down a column
+        over(out, scrawl(size, WORDS[(i * 7) % len(WORDS)], can(), area=(w * .26, h * .05, w * .42, h * .86), wide=S * rng.uniform(.04, .06), down=True))
+        return wear(out, rng.choice([0, .12, .25]))
+    for _ in range(int(rng.integers(0, 2 + wb * hb // 2))):                    # older ones, nearly gone
+        over(out, wear(scrawl(size, word(), can(), area=(rng.uniform(0, w * .4), rng.uniform(0, h * .5), w * rng.uniform(.3, .55), h * .4), wide=S * .034), rng.uniform(.35, .6)))
+    k = rng.random()
+    if wb * hb == 1:
+        if k < .56:
+            over(out, scrawl(size, word() if rng.random() < .75 else phrase(6), can()))
+        elif k < .72:
+            over(out, hollow_word(size, word()[:2], can(), area=(w * .16, h * .2, w * .66, h * .56), fat=.17))
         else:
-            over(out, splatter(size, spray()))
+            over(out, scribble(size, can()))
     elif hb == 1:
-        if style < 4:
-            over(out, throwup(size, word(), pal()))
-        elif style < 5:
-            over(out, blocky(size, word(), pal()))
-        elif style < 6:
-            over(out, hollow(size, word(), spray()))
-        elif style < 8:
-            over(out, tag(size, phrase(4 + 4 * wb) if rng.random() < 0.6 else word(), spray(), weight=rng.choice([None, S / 40])))
-        elif style < 9:
-            over(out, stencil(size, phrase(5 * wb), spray()))
+        if k < .55:
+            over(out, scrawl(size, word() if rng.random() < .5 else phrase(4 + 4 * wb), can()))
+        elif k < .8:
+            over(out, hollow_word(size, word()[:3 + (wb > 2)], can(), area=(w * .1, h * .14, w * .78, h * .66)))
         else:
-            over(out, roller(size, spray()))
-            over(out, tag(size, word(), spray()))
+            c = can()
+            over(out, scrawl(size, word(), c, area=(w * .04, h * .06, w * .5, h * .42)))
+            over(out, scrawl(size, word(), can(), area=(w * .4, h * .44, w * .54, h * .4)))
     else:
-        if style < 4:
-            over(out, cloud(size, (rng.integers(200, 256),) * 3 if rng.random() < 0.6 else spray()))
-            over(out, throwup(size, word(), pal(), box=(w * 0.08, h * 0.18, w * 0.84, h * 0.6), drips=6))
-        elif style < 6:
-            over(out, throwup(size, word(), pal(), box=(w * 0.05, h * 0.1, w * 0.9, h * 0.7), round_=1.3, drips=8))
-        elif style < 7:
-            over(out, blocky(size, word(), pal(), depth=9))
-        elif style < 9:
-            # a phrase in big tags, stacked
-            p = phrase()
-            parts = p.split(" ") if " " in p and hb > 1 else [p]
-            c = spray()
-            for k, part in enumerate(parts[:hb]):
-                over(out, tag(size, part, c, weight=S / 30, box=(w * 0.06, h * (0.08 + k / max(1, len(parts[:hb]))), w * 0.88, h * 0.32)))
+        if k < .4:
+            over(out, mural(size, word()[:3 + (wb > 2)], MURAL[rng.integers(0, len(MURAL))]))
+        elif k < .62:
+            over(out, hollow_word(size, word()[:3 + (wb > 2)], can(), area=(w * .1, h * .14, w * .76, h * .66), wide=S * .05))
+        elif k < .82:
+            c, ls = can(), lines_of(phrase(), 3)
+            for q, t in enumerate(ls):
+                over(out, scrawl(size, t, c, area=(w * .05, h * (.05 + q * .88 / len(ls)), w * .85, h * .74 / len(ls)), wide=S * .055))
         else:
-            over(out, hollow(size, word(), spray()))
-            over(out, splatter(size, spray(), 4))
-    # and on top: a tag across it, a crew name, a few drips or splats
-    if rng.random() < (0.55 if big or wb > 1 else 0.25):
-        tw = rng.uniform(0.3, 0.6)
-        over(out, tag(size, (CREWS[rng.integers(0, len(CREWS))] if rng.random() < 0.4 else word()), spray(),
-                      box=(rng.uniform(0, w * (1 - tw)), rng.uniform(h * 0.4, h * 0.7), w * tw, h * 0.22 / hb * 1.4)))
-    if rng.random() < 0.2:
-        over(out, splatter(size, spray(), 2))
-    return wear(out, rng.choice([0, 0, 0.15, 0.3]))
+            for q in range(4 + wb):
+                over(out, scrawl(size, word(), can(), area=(rng.uniform(0, w * .5), h * (.02 + (q % 4) * .24), w * .46, h * .22)))
+            over(out, scribble(size, can()))
+    if rng.random() < .3 * wb:                                                 # and somebody small on top
+        tw = rng.uniform(.25, .45)
+        over(out, scrawl(size, CREWS[rng.integers(0, len(CREWS))], can(), area=(rng.uniform(0, w * (1 - tw)), h * rng.uniform(.5, .74), w * tw, h * .22), wide=S * .03))
+    return wear(out, rng.choice([0, 0, .1, .22]))
 
 
 def main():
@@ -450,7 +648,8 @@ def main():
         os.remove(MOD + f)
     pieces, tile = [], 0
     order = list(SIZES)
-    rng.shuffle(order)
+    rng.shuffle(order)                                    # never change this line or SIZES: mills already built hold these tile numbers
+    order += [(1, 2)] * 24                                # words down the columns, after all the others for the same reason
     sheet_cells = []
     for i, (wb, hb) in enumerate(order):
         img = piece(i, wb, hb).resize((wb * T, hb * T), Image.LANCZOS)
@@ -467,7 +666,7 @@ def main():
     rot = {"north": 0, "east": 90, "south": 180, "west": 270}
     for t in range(tile):
         for o, (dx, dy) in enumerate(OFFSETS):
-            z = 15.9 - o * 0.015
+            z = 16.9 if o == 8 else 15.9 - o * 0.015      # the last is for a column, whose side is a pixel back
             x0, y0 = -dx, dy                                              # facing north, your right is -x
             m = {"parent": "minecraft:block/block", "textures": {"g": f"backrooms:block/graffiti/gt_{t:03d}", "particle": f"backrooms:block/graffiti/gt_{t:03d}"},
                  "elements": [{"from": [x0, y0, z], "to": [x0 + 16, y0 + 16, z], "faces": {"north": {"texture": "#g", "uv": [0, 0, 16, 16]}}}]}
@@ -504,7 +703,7 @@ public final class GraffitiPieces {{
 """
     open("src/main/java/net/lal/backrooms/fisher_mill/GraffitiPieces.java", "w").write(java)
     # a sheet of every piece on a concrete wall, for the README
-    conc = Image.open(R + "textures/block/fisher_mill_concrete.png").convert("RGB").resize((T, T))
+    conc = Image.new("RGB", (T, T), (196, 193, 184))
     cols, cell = 10, T * 4 + 8
     rows_n = (len(sheet_cells) + cols - 1) // cols
     sheet = Image.new("RGB", (cols * cell, rows_n * (T * 2 + 8)), (30, 30, 34))

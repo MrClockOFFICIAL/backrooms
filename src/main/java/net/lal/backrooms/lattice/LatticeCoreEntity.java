@@ -60,6 +60,7 @@ public class LatticeCoreEntity extends Mob {
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundStopSoundPacket(net.lal.backrooms.LevelSounds.LATTICE_HUM.location(), SoundSource.AMBIENT));
                 p.removeEffect(MobEffects.DARKNESS);
                 p.sendOverlayMessage(Component.literal(""));
+                net.lal.backrooms.LevelLinks.by(p, Lattice.BLOCK);
                 Lattice.enter(p);
             } else if (d < 10) {
                 if (tickCount % 120 == 0) p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.lal.backrooms.LevelSounds.LATTICE_HUM), SoundSource.AMBIENT, p.getX(), p.getY(), p.getZ(), 0.7f, 1f, p.getRandom().nextLong()));

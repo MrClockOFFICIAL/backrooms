@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.lal.backrooms.level94.KingEntity;
 import net.lal.backrooms.level94.Level94;
-import net.lal.backrooms.level94.Level94Town;
+import net.lal.backrooms.level94.MotionCastle;
 import net.lal.backrooms.level94.Level94Trial;
 import net.lal.backrooms.scare.DeathJumpscares;
 import net.minecraft.core.BlockPos;
@@ -28,12 +28,10 @@ public class MotionKingTrialClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.sanity.Sanity.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         Level94.noSpawns = true;
-        Level94.noMusic = true;
-        Level94.pauseBuilding = true;
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
             TestServerContext server = sp.getServer();
@@ -41,11 +39,10 @@ public class MotionKingTrialClientTest implements FabricClientGameTest {
             server.runCommand("gamerule advance_time false");
             server.runCommand("execute in backrooms:level94 run time set 2000");
             ctx.runOnClient(mc -> { if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); });
-            int[] cc = server.computeOnServer(s -> {
-                Level94.enter(s.getPlayerList().getPlayers().get(0));
-                return Level94.buildAround(Level94.level(s), 0, -96, 1).castleCenter();
-            });
-            int y = Level94Town.GROUND + Level94Town.CONE_H;
+            server.computeOnServer(s -> Level94.enter(s.getPlayerList().getPlayers().get(0)));
+            BlockPos king = MotionCastle.KING_AT;
+            int[] cc = {king.getX(), king.getZ() + 2};
+            int y = king.getY();
             server.runCommand(String.format("execute in backrooms:level94 run tp @p %d %d %d facing %d %d %d", cc[0], y, cc[1] + 3, cc[0], y + 1, cc[1] - 2));
             ctx.waitTicks(80);
             try { sp.getConnection().waitForChunksRender(); } catch (AssertionError e) { ctx.waitTicks(100); }
@@ -100,7 +97,7 @@ public class MotionKingTrialClientTest implements FabricClientGameTest {
             System.out.println("[king] failed: jumpscare from " + killer);
             check(killer.equals("backrooms:animated_king"), "failing should end in the King's jumpscare (got " + killer + ")");
         } finally {
-            Level94.pauseBuilding = false;
+            Level94.noSpawns = false;
         }
     }
 }

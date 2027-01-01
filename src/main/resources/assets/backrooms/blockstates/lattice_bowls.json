@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "bowls=1": [
+   {
+    "model": "backrooms:block/lattice_bowls1"
+   },
+   {
+    "model": "backrooms:block/lattice_bowls1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/lattice_bowls1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/lattice_bowls1",
+    "y": 270
+   }
+  ],
+  "bowls=2": [
+   {
+    "model": "backrooms:block/lattice_bowls2"
+   },
+   {
+    "model": "backrooms:block/lattice_bowls2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/lattice_bowls2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/lattice_bowls2",
+    "y": 270
+   }
+  ],
+  "bowls=3": [
+   {
+    "model": "backrooms:block/lattice_bowls3"
+   },
+   {
+    "model": "backrooms:block/lattice_bowls3",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/lattice_bowls3",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/lattice_bowls3",
+    "y": 270
+   }
+  ]
+ }
+}

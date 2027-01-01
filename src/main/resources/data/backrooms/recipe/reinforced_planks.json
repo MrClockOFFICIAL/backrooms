@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "XXX",
+  "XoX",
+  "XXX"
+ ],
+ "key": {
+  "X": "#minecraft:planks",
+  "o": "backrooms:rebar"
+ },
+ "result": {
+  "id": "backrooms:reinforced_planks",
+  "count": 8
+ }
+}

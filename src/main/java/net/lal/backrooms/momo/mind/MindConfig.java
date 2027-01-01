@@ -17,6 +17,7 @@ import net.lal.backrooms.BackroomsMod;
  * keep their defaults; /momo reload reads it again.
  */
 public final class MindConfig {
+    /** Which layout this file has, so that old ones can be brought up to date. Not to be changed. */
     public int configVersion = 1;
 
     // ---- pacing of the small, deniable things (false memories, familiarity, silences, doppelgangers, interference)

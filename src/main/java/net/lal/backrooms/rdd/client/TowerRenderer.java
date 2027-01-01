@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
  * field's strength, and arcs crackling from the emitter across to the ring it holds.
  */
 public class TowerRenderer implements BlockEntityRenderer<RddInstall.TowerEntity, TowerRenderer.State> {
-    static final Identifier TEX = RddRingRenderer.tex("rdd_tower");
+    static final Identifier TEX = tex("rdd_tower");
     static final int FULL = 0xF000F0;
 
     public static class State extends BlockEntityRenderState {
@@ -182,9 +182,18 @@ public class TowerRenderer implements BlockEntityRenderer<RddInstall.TowerEntity
 
     static void quad(VertexConsumer vc, Matrix4f m, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz,
                      float dx, float dy, float dz, float[] u, int light, int col, float nx, float ny, float nz) {
-        RddRingRenderer.vertex(vc, m, ax, ay, az, col, u[0], u[3], light, nx, ny, nz);
-        RddRingRenderer.vertex(vc, m, bx, by, bz, col, u[0], u[1], light, nx, ny, nz);
-        RddRingRenderer.vertex(vc, m, cx, cy, cz, col, u[2], u[1], light, nx, ny, nz);
-        RddRingRenderer.vertex(vc, m, dx, dy, dz, col, u[2], u[3], light, nx, ny, nz);
+        vertex(vc, m, ax, ay, az, col, u[0], u[3], light, nx, ny, nz);
+        vertex(vc, m, bx, by, bz, col, u[0], u[1], light, nx, ny, nz);
+        vertex(vc, m, cx, cy, cz, col, u[2], u[1], light, nx, ny, nz);
+        vertex(vc, m, dx, dy, dz, col, u[2], u[3], light, nx, ny, nz);
+    }
+
+    static Identifier tex(String n) { return Identifier.fromNamespaceAndPath(net.lal.backrooms.BackroomsMod.MOD_ID, "textures/entity/" + n + ".png"); }
+
+    static void vertex(VertexConsumer vc, Matrix4f m, float x, float y, float z, int col, float u, float v, int light, float nx, float ny, float nz) {
+        org.joml.Vector3f p = m.transformPosition(x, y, z, new org.joml.Vector3f());
+        org.joml.Vector3f n = m.transformDirection(nx, ny, nz, new org.joml.Vector3f());
+        if (n.lengthSquared() > 0) n.normalize();
+        vc.addVertex(p.x, p.y, p.z, col, u, v, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, light, n.x, n.y, n.z);
     }
 }

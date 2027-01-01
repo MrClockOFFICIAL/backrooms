@@ -1,0 +1,147 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "backrooms:block/dream_sleeper",
+  "s": "backrooms:block/dream_sleeper",
+  "r": "backrooms:block/dream_rail"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    1,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#s",
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#s",
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#s",
+     "uv": [
+      10,
+      15,
+      14,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#s",
+     "uv": [
+      2,
+      15,
+      6,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#s",
+     "uv": [
+      0,
+      2,
+      16,
+      6
+     ]
+    },
+    "down": {
+     "texture": "#s",
+     "uv": [
+      0,
+      10,
+      16,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    10
+   ],
+   "to": [
+    16,
+    1,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#s",
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#s",
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#s",
+     "uv": [
+      2,
+      15,
+      6,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#s",
+     "uv": [
+      10,
+      15,
+      14,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#s",
+     "uv": [
+      0,
+      10,
+      16,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#s",
+     "uv": [
+      0,
+      2,
+      16,
+      6
+     ]
+    }
+   }
+  }
+ ]
+}

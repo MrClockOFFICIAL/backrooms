@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "type=bottom,waterlogged=false": {
+   "model": "backrooms:block/dream_seat_slab"
+  },
+  "type=top,waterlogged=false": {
+   "model": "backrooms:block/dream_seat_slab_top"
+  },
+  "type=double,waterlogged=false": {
+   "model": "backrooms:block/dream_seat"
+  },
+  "type=bottom,waterlogged=true": {
+   "model": "backrooms:block/dream_seat_slab"
+  },
+  "type=top,waterlogged=true": {
+   "model": "backrooms:block/dream_seat_slab_top"
+  },
+  "type=double,waterlogged=true": {
+   "model": "backrooms:block/dream_seat"
+  }
+ }
+}

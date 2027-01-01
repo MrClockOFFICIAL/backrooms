@@ -1,7 +1,12 @@
 {
  "variants": {
-  "": {
-   "model": "backrooms:block/potholes_obelisk_inner"
-  }
+  "": [
+   {
+    "model": "backrooms:block/potholes_obelisk_inner"
+   },
+   {
+    "model": "backrooms:block/potholes_obelisk_inner_1"
+   }
+  ]
  }
 }

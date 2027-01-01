@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_back": "backrooms:block/mill/obj/g_back",
+  "particle": "backrooms:block/mill/obj/g_back"
+ },
+ "elements": [
+  {
+   "from": [
+    8,
+    8,
+    0
+   ],
+   "to": [
+    8,
+    16,
+    14
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      13.053,
+      14.316,
+      16.0,
+      16.0
+     ],
+     "texture": "#g_back"
+    }
+   }
+  }
+ ]
+}

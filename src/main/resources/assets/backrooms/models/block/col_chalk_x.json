@@ -1,0 +1,31 @@
+{
+ "textures": {
+  "t": "backrooms:block/col_parts",
+  "particle": "backrooms:block/col_parts"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    15.9
+   ],
+   "to": [
+    16,
+    16,
+    15.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14.0,
+      4.0,
+      16.0,
+      6.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

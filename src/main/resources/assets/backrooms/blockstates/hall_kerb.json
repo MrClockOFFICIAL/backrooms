@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "backrooms:block/halls/kerb"
+  },
+  "axis=z": {
+   "model": "backrooms:block/halls/kerb",
+   "y": 90
+  }
+ }
+}

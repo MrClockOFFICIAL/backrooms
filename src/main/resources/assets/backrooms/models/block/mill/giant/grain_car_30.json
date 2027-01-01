@@ -1,0 +1,264 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_cast": "backrooms:block/mill/obj/g_cast",
+  "iron": "backrooms:block/mill/obj/iron",
+  "rust": "backrooms:block/mill/obj/rust",
+  "tread_plate": "backrooms:block/mill/obj/tread_plate",
+  "particle": "backrooms:block/mill/obj/g_cast"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    15
+   ],
+   "to": [
+    16,
+    2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "up": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": "#rust"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    10.8,
+    8.103,
+    -4.0
+   ],
+   "to": [
+    13.2,
+    9.097,
+    12.0
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      3.6,
+      16,
+      4.59
+     ],
+     "texture": "#iron"
+    },
+    "east": {
+     "uv": [
+      0,
+      3.6,
+      16,
+      4.59
+     ],
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    11.503,
+    7.4,
+    -4.0
+   ],
+   "to": [
+    12.497,
+    9.8,
+    12.0
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5.6,
+      0,
+      6.59,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      5.6,
+      0,
+      6.59,
+      16
+     ],
+     "texture": "#iron"
+    }
+   }
+  },
+  {
+   "from": [
+    10.8,
+    8.103,
+    -4.0
+   ],
+   "to": [
+    13.2,
+    9.097,
+    12.0
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      7.6,
+      16,
+      8.59
+     ],
+     "texture": "#iron"
+    },
+    "east": {
+     "uv": [
+      0,
+      7.6,
+      16,
+      8.59
+     ],
+     "texture": "#iron"
+    }
+   },
+   "rotation": {
+    "origin": [
+     12,
+     8.6,
+     -24
+    ],
+    "axis": "z",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    11.503,
+    7.4,
+    -4.0
+   ],
+   "to": [
+    12.497,
+    9.8,
+    12.0
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      9.6,
+      0,
+      10.59,
+      16
+     ],
+     "texture": "#iron"
+    },
+    "up": {
+     "uv": [
+      9.6,
+      0,
+      10.59,
+      16
+     ],
+     "texture": "#iron"
+    }
+   },
+   "rotation": {
+    "origin": [
+     12,
+     8.6,
+     -24
+    ],
+    "axis": "z",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    0
+   ],
+   "to": [
+    16,
+    14,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_cast"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_cast"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    14,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#tread_plate"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#tread_plate"
+    }
+   }
+  }
+ ]
+}

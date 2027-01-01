@@ -88,7 +88,10 @@ public final class StudioLevels {
     }
 
     /** Decided once for each region, by whichever level is planned first. Ground already planned has nothing new in it, so there it is only the older stairwells that join them. */
-    public static Links links(ServerLevel L, int rx, int rz) {
+    public static Links links(ServerLevel L, int rx, int rz) { return links(L, rx, rz, true); }
+
+    /** @param write whether it's to be so from now on (not for whoever only looks) */
+    static Links links(ServerLevel L, int rx, int rz, boolean write) {
         Studio.Data d = Studio.Data.get(L);
         String name = "p|v|" + rx + "|" + rz, was = d.find(name);
         if (was != null) return Links.load(was);
@@ -107,7 +110,7 @@ public final class StudioLevels {
         for (int n = 1 + r.nextInt(2); n > 0 && !free.isEmpty(); n--) up.add(free.removeFirst());
         for (int level = 0; level < 2; level++) if (rigging(L, level, rx, rz) && !free.isEmpty()) ladder[level] = free.removeFirst();
         Links l = new Links(down, up, ladder);
-        d.write(name, l.save());
+        if (write) d.write(name, l.save());
         return l;
     }
 

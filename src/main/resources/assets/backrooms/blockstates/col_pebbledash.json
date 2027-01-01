@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/col_pebbledash"
+   },
+   {
+    "model": "backrooms:block/col_pebbledash_1"
+   },
+   {
+    "model": "backrooms:block/col_pebbledash_2"
+   }
+  ]
+ }
+}

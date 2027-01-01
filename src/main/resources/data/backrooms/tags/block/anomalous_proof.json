@@ -1,0 +1,24 @@
+{
+ "replace": false,
+ "values": [
+  "backrooms:industrial_door",
+  "backrooms:steel_bulkhead",
+  "backrooms:steel_bulkhead_stairs",
+  "backrooms:steel_bulkhead_slab",
+  "backrooms:steel_bulkhead_wall",
+  "backrooms:scrap_alloy_block",
+  "backrooms:scrap_alloy_stairs",
+  "backrooms:scrap_alloy_slab",
+  "backrooms:scrap_alloy_wall",
+  "backrooms:armoured_glass",
+  "backrooms:armoured_glass_pane",
+  "minecraft:obsidian",
+  "minecraft:crying_obsidian",
+  "minecraft:reinforced_deepslate",
+  "minecraft:bedrock",
+  "backrooms:pressure_hatch",
+  "backrooms:frame_controller",
+  "backrooms:frame_panel",
+  "backrooms:observation_window"
+ ]
+}

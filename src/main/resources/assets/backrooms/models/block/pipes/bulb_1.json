@@ -530,7 +530,7 @@
     23.6,
     8
    ],
-   "shade": false,
+   "shade_direction_override": "up",
    "light_emission": 15,
    "faces": {
     "north": {
@@ -564,7 +564,7 @@
     23.6,
     20.6
    ],
-   "shade": false,
+   "shade_direction_override": "up",
    "light_emission": 15,
    "faces": {
     "east": {

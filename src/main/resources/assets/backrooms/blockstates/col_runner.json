@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/col_runner"
+   },
+   {
+    "model": "backrooms:block/col_runner_1"
+   },
+   {
+    "model": "backrooms:block/col_runner_2"
+   }
+  ]
+ }
+}

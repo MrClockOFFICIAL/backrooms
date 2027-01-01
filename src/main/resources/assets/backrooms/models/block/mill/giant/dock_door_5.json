@@ -1,0 +1,102 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_green": "backrooms:block/mill/obj/g_green",
+  "infill": "backrooms:block/mill/obj/infill",
+  "particle": "backrooms:block/mill/obj/g_green"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    10
+   ],
+   "to": [
+    7,
+    16,
+    16
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      7,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "north": {
+     "uv": [
+      9,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "west": {
+     "uv": [
+      10,
+      0,
+      16,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      6,
+      16
+     ],
+     "texture": "#g_green"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    4,
+    16,
+    10
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      4,
+      16
+     ],
+     "texture": "#infill"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      10,
+      16
+     ],
+     "texture": "#infill"
+    },
+    "east": {
+     "uv": [
+      6,
+      0,
+      16,
+      16
+     ],
+     "texture": "#infill"
+    }
+   }
+  }
+ ]
+}

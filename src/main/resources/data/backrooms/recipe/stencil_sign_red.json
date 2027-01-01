@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:steel_plate",
+ "result": {
+  "id": "backrooms:stencil_sign_red",
+  "count": 2
+ }
+}

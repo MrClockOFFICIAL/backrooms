@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/mill/sheet"
+   },
+   {
+    "model": "backrooms:block/mill/sheet_1"
+   },
+   {
+    "model": "backrooms:block/mill/sheet_2"
+   },
+   {
+    "model": "backrooms:block/mill/sheet_3"
+   }
+  ]
+ }
+}

@@ -1,6 +1,95 @@
 {
- "parent": "minecraft:block/cross",
+ "ambientocclusion": false,
  "textures": {
-  "cross": "backrooms:block/dream_wildflower"
- }
+  "particle": "backrooms:block/dream_wildflower",
+  "c": "backrooms:block/dream_wildflower"
+ },
+ "elements": [
+  {
+   "from": [
+    0.5,
+    0,
+    8
+   ],
+   "to": [
+    15.5,
+    13,
+    8
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45,
+    "rescale": true
+   },
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#c",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "shade_direction_override": "up"
+  },
+  {
+   "from": [
+    0.5,
+    0,
+    8
+   ],
+   "to": [
+    15.5,
+    13,
+    8
+   ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": -45,
+    "rescale": true
+   },
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#c",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   },
+   "shade_direction_override": "up"
+  }
+ ]
 }

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SS",
+  "SS",
+  "P "
+ ],
+ "key": {
+  "S": "minecraft:sand",
+  "P": "minecraft:paper"
+ },
+ "result": {
+  "id": "backrooms:sandbags",
+  "count": 4
+ }
+}

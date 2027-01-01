@@ -1,0 +1,44 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "backrooms:block/halls/pillar_red_0",
+  "b": "backrooms:block/halls/pillar_red_1",
+  "particle": "backrooms:block/halls/pillar_red_0"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      6.4,
+      8,
+      9.6
+     ],
+     "texture": "#a",
+     "cullface": "south"
+    },
+    "west": {
+     "uv": [
+      8,
+      6.4,
+      16,
+      9.6
+     ],
+     "texture": "#b",
+     "cullface": "west"
+    }
+   }
+  }
+ ]
+}

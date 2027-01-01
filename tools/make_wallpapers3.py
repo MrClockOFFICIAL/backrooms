@@ -8,7 +8,7 @@ and every derived block for each (same pipeline as make_wallpapers2.py):
   silver    a grey damask on a pale grey ground (the Waiting rooms)
 
     PYTHONPATH=tools python3 tools/make_wallpapers3.py
-Then run make_baseboards.py, make_arches.py, make_crawl_holes_and_grate.py and make_outlet_hole.py
+Then run make_baseboards.py, make_arches.py, make_mill_doors.py and make_outlet_hole.py
 (their PAPERS lists include these four) so the baseboard, crown, arch, crawl-hole and outlet pieces exist.
 """
 import numpy as np

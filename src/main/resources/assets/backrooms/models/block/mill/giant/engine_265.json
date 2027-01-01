@@ -1,0 +1,193 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_cast": "backrooms:block/mill/obj/g_cast",
+  "g_green": "backrooms:block/mill/obj/g_green",
+  "particle": "backrooms:block/mill/obj/g_cast"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    0
+   ],
+   "to": [
+    14,
+    14,
+    16
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      2,
+      16,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "east": {
+     "uv": [
+      0,
+      2,
+      16,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "up": {
+     "uv": [
+      3,
+      0,
+      14,
+      16
+     ],
+     "texture": "#g_green"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    7.871,
+    7.767
+   ],
+   "to": [
+    14.5,
+    20.871,
+    14.733
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      1.09,
+      3.0,
+      8.05,
+      16.0
+     ],
+     "texture": "#g_cast"
+    },
+    "west": {
+     "uv": [
+      1.09,
+      3.0,
+      8.05,
+      16.0
+     ],
+     "texture": "#g_cast"
+    },
+    "down": {
+     "uv": [
+      2.5,
+      2.83,
+      14.5,
+      9.8
+     ],
+     "texture": "#g_cast"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.5,
+     14.371,
+     11.25
+    ],
+    "axis": "x",
+    "angle": -30.0
+   }
+  },
+  {
+   "from": [
+    2.5,
+    7.0,
+    4.517
+   ],
+   "to": [
+    14.5,
+    20.0,
+    11.483
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      9.03,
+      3.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#g_cast"
+    },
+    "west": {
+     "uv": [
+      9.03,
+      3.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#g_cast"
+    },
+    "down": {
+     "uv": [
+      2.5,
+      9.03,
+      14.5,
+      16.0
+     ],
+     "texture": "#g_cast"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    7.871,
+    1.267
+   ],
+   "to": [
+    14.5,
+    20.871,
+    8.233
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      6.04,
+      3.0,
+      13.0,
+      16.0
+     ],
+     "texture": "#g_cast"
+    },
+    "west": {
+     "uv": [
+      6.04,
+      3.0,
+      13.0,
+      16.0
+     ],
+     "texture": "#g_cast"
+    },
+    "down": {
+     "uv": [
+      2.5,
+      0.76,
+      14.5,
+      7.73
+     ],
+     "texture": "#g_cast"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.5,
+     14.371,
+     4.75
+    ],
+    "axis": "x",
+    "angle": 30.0
+   }
+  }
+ ]
+}

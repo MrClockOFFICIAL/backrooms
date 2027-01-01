@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_it": {
+   "conditions": {
+    "items": [
+     {
+      "items": "backrooms:yellow_reinforced_concrete"
+     }
+    ]
+   },
+   "trigger": "minecraft:inventory_changed"
+  },
+  "has_the_recipe": {
+   "conditions": {
+    "recipes": "backrooms:exposed_rebar_concrete_from_yellow"
+   },
+   "trigger": "minecraft:recipe_unlocked"
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_it"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "backrooms:exposed_rebar_concrete_from_yellow"
+  ]
+ }
+}

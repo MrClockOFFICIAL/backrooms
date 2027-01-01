@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/mill/speaker"
+  },
+  "facing=east": {
+   "model": "backrooms:block/mill/speaker",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/mill/speaker",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/mill/speaker",
+   "y": 270
+  }
+ }
+}

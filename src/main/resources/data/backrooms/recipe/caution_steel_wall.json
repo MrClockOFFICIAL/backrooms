@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "backrooms:caution_steel",
+ "result": {
+  "id": "backrooms:caution_steel_wall",
+  "count": 1
+ }
+}

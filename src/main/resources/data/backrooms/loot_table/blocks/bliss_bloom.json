@@ -3,18 +3,21 @@
  "pools": [
   {
    "rolls": 1,
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "backrooms:bliss_bloom",
-     "properties": {
-      "half": "lower"
+   "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+     {
+      "type": "minecraft:match_block",
+      "blocks": "backrooms:bliss_bloom",
+      "state": {
+       "half": "lower"
+      }
+     },
+     {
+      "type": "minecraft:survives_explosion"
      }
-    },
-    {
-     "condition": "minecraft:survives_explosion"
-    }
-   ],
+    ]
+   },
    "entries": [
     {
      "type": "minecraft:item",

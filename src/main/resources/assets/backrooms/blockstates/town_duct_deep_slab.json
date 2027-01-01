@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "backrooms:block/town_duct_deep_slab"
+  },
+  "type=top": {
+   "model": "backrooms:block/town_duct_deep_slab_top"
+  },
+  "type=double": {
+   "model": "backrooms:block/town_duct_deep"
+  }
+ }
+}

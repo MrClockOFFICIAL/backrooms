@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:motion_picture",
+ "display": {
+  "icon": {
+   "id": "backrooms:dream_planks"
+  },
+  "title": {
+   "translate": "advancements.backrooms.sweet_dreams.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.sweet_dreams.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:entered_level",
+   "conditions": {
+    "what": "dreamworld"
+   }
+  }
+ }
+}

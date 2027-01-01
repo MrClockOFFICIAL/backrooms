@@ -29,6 +29,7 @@ public final class BasementConfig {
     public double figureChance = 1 / 2700.0;
     /** How close you may walk before it is gone, in blocks, and how long it stays if you don't, in seconds. */
     public double figureVanishRange = 14;
+    /** Seconds the figure stays if nobody comes near it. */
     public int figureSeconds = 90;
 
     /** The chance a Basement section has a one-way iron door in one of its walls [DEFAULT]. */

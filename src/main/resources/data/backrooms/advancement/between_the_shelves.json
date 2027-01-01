@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:closing_time",
+ "display": {
+  "icon": {
+   "id": "backrooms:es_shelf_wrong"
+  },
+  "title": {
+   "translate": "advancements.backrooms.between_the_shelves.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.between_the_shelves.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:noclipped",
+   "conditions": {
+    "what": "shelf"
+   }
+  }
+ }
+}

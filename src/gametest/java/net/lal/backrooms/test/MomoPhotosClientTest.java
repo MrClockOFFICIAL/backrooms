@@ -11,7 +11,8 @@ import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptio
 import net.lal.backrooms.BackroomsMod;
 import net.lal.backrooms.collective.Collective;
 import net.lal.backrooms.collective.CollectiveBlocks;
-import net.lal.backrooms.collective.CollectiveBuilder;
+import net.lal.backrooms.collective.plan.Gen;
+import net.lal.backrooms.collective.plan.Mat;
 import net.lal.backrooms.fisher_mill.MomoDen;
 import net.lal.backrooms.fisher_mill.MomolingEntity;
 import net.lal.backrooms.momo.MomoEntities;
@@ -110,22 +111,19 @@ public class MomoPhotosClientTest implements FabricClientGameTest {
             server.runOnServer(s -> MomoDen.clear());
 
             // ---- 4. the Collective: photographs in the tunnels, and her cries far off
-            int placed = server.computeOnServer(s -> {
-                ServerLevel L = Collective.level(s);
-                CollectiveBuilder.forcePhotos = true;
-                int before = CollectiveBuilder.photosPlaced;
-                for (int i = 40; i < 43; i++) for (int j = 40; j < 43; j++) Collective.ensure(L, i, j);
-                CollectiveBuilder.forcePhotos = false;
-                return CollectiveBuilder.photosPlaced - before;
-            });
-            check(placed >= 5, "few photographs placed in the tunnels: " + placed);
             BlockPos photo = server.computeOnServer(s -> {
-                ServerLevel L = Collective.level(s);
-                for (BlockPos q : BlockPos.betweenClosed(new BlockPos(41 * 32, CollectiveBuilder.UNDER + 2, 41 * 32), new BlockPos(42 * 32 - 1, CollectiveBuilder.UNDER + 2, 42 * 32 - 1)))
-                    if (L.getBlockState(q).is(CollectiveBlocks.MOMO_PHOTO)) return q.immutable();
-                return null;
+                var v = Collective.gen(Collective.level(s)).vox(1024, 1024, 2047, 2047);
+                int n = 0;
+                BlockPos one = null;
+                for (int x = 1024; x < 2048; x++) for (int z = 1024; z < 2048; z++) {
+                    if (Mat.of(Math.max(0, v.result(x, Gen.UNDER + 2, z))) != Mat.PHOTO) continue;
+                    n++;
+                    one = new BlockPos(x, Gen.UNDER + 2, z);
+                }
+                check(n >= 16 * 5, "few photographs hang in the tunnels: " + n);
+                return one;
             });
-            check(photo != null, "no photograph in the middle cell");
+            check(photo != null, "no photograph in the tunnels");
             Direction f = server.computeOnServer(s -> Collective.level(s).getBlockState(photo).getValue(HorizontalDirectionalBlock.FACING));
             Vec3 eye = Vec3.atBottomCenterOf(photo.relative(f, 3)).add(0, -1, 0);
             server.runCommand(String.format(Locale.ROOT, "execute in backrooms:collective run tp @p %.2f %.2f %.2f", eye.x, eye.y, eye.z));
@@ -158,7 +156,7 @@ public class MomoPhotosClientTest implements FabricClientGameTest {
             check(mix[0] == 7, "not every crying recording (and the old wail) turned up: " + mix[0]);
             check(mix[1] == 0, "the same crying twice running");
             check(mix[2] >= 60, "the crying came from where it could be seen too often: " + mix[2] + " of 80 hidden");
-            System.out.println("[photo-test] " + placed + " photographs in 9 tunnel cells (forced); a cry heard far off");
+            System.out.println("[photo-test] a photograph in the tunnels at " + photo + "; a cry heard far off");
             System.out.println("[photo-test] all good");
         }
     }

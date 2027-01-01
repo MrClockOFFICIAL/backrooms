@@ -1,0 +1,36 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "backrooms:block/potholes_earth"
+   },
+   {
+    "model": "backrooms:block/potholes_earth",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/potholes_earth",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/potholes_earth",
+    "y": 270
+   },
+   {
+    "model": "backrooms:block/potholes_earth_1"
+   },
+   {
+    "model": "backrooms:block/potholes_earth_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/potholes_earth_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/potholes_earth_1",
+    "y": 270
+   }
+  ]
+ }
+}

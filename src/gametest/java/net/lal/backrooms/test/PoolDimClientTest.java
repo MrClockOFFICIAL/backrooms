@@ -40,7 +40,7 @@ public class PoolDimClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         Sanity.paused = true;
         net.lal.backrooms.Level0Dimension.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         net.lal.backrooms.momo.config.MomoConfig.get().spawnChance = 0;
         net.lal.backrooms.bacteria.BacteriaConfig.get().spawnChance = 0;
         net.lal.backrooms.pools.PoolConfig.get().layout = "v1";     // this test is about the old twelve areas
@@ -204,7 +204,7 @@ public class PoolDimClientTest implements FabricClientGameTest {
             Sanity.paused = false;
             Poolrooms.pauseBuilding = false;
             net.lal.backrooms.Level0Dimension.paused = false;
-            net.lal.backrooms.client.MomoJumpscare.paused = false;
+            net.lal.backrooms.scare.client.Unreal.paused = false;
         }
     }
 

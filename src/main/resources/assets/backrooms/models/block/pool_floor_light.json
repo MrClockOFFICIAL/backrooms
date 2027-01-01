@@ -85,7 +85,7 @@
     16.05,
     12
    ],
-   "shade": false,
+   "shade_direction_override": "up",
    "light_emission": 15,
    "faces": {
     "up": {

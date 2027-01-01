@@ -24,8 +24,9 @@ public class CraftingLockMixin {
                                                     @Local(argsOnly = true) Player player) {
         ItemStack out = original.call(recipe, input);
         int tier = Rdd.tierOf(out.getItem());
-        if (tier > 0 && RddResearch.level(player) < tier) {
-            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("rdd.backrooms.locked", net.minecraft.network.chat.Component.translatable("rdd.backrooms.tier." + tier)));
+        if (tier > 0 && (player instanceof net.minecraft.server.level.ServerPlayer sp ? net.lal.backrooms.gate.GateTravel.allowed(sp) : RddResearch.level(player)) < tier) {
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("gate.backrooms.locked",
+                    player instanceof net.minecraft.server.level.ServerPlayer q ? net.lal.backrooms.gate.GateTravel.research(q) : 0, net.lal.backrooms.gate.GateConfig.get().research[Math.max(0, tier - 2)]));
             return ItemStack.EMPTY;
         }
         return out;

@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:park_anywhere",
+ "display": {
+  "icon": {
+   "id": "backrooms:hall_crate"
+  },
+  "title": {
+   "translate": "advancements.backrooms.behind_you.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.behind_you.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:happened",
+   "conditions": {
+    "what": "crate_came"
+   }
+  }
+ }
+}

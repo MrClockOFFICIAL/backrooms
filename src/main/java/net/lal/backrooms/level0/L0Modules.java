@@ -62,6 +62,7 @@ public final class L0Modules {
             if (c.floorMood == null) { c.floorMood = new double[6]; double rest = 0.15 + 0.2 * c.r.nextDouble(); c.floorMood[0] = 1 - rest; double t = 0; for (int i = 1; i < 6; i++) t += (c.floorMood[i] = c.r.nextDouble() * c.r.nextDouble()); for (int i = 1; i < 6; i++) c.floorMood[i] *= rest / Math.max(t, 1e-6); }
             w = c.floorMood.clone();
         }
+        if (z.near) for (int i = 1; i < 6; i++) w[i] *= f.hybridKeep;
         double[] bias;
         if (z.rise < 0) bias = new double[]{1.0, 0.5, 0.2, 0.2, 0.2, 0};            // sunken: leans damp (worn classic below)
         else if (z.rise == 0) bias = new double[]{1.2, 1, 1, 0.8, 0.8, 0.5};        // the main floor: mostly classic
@@ -86,7 +87,7 @@ public final class L0Modules {
             case 3 -> r.nextInt(3) == 0 ? 5 : 12;                                    // gilt (or the old damask)
             case 4 -> 13;                                                            // silver
             case 5 -> 2;                                                             // floral, on red carpet
-            default -> (z.rise < 0 && r.nextInt(3) == 0) || r.nextDouble() < L0Config.get().wornClassic ? 9 : paper(r, z.kind);
+            default -> z.near && r.nextDouble() >= L0Config.get().hybridKeep ? 0 : (z.rise < 0 && r.nextInt(3) == 0) || r.nextDouble() < L0Config.get().wornClassic ? 9 : paper(r, z.kind);
         };
     }
 
@@ -94,11 +95,13 @@ public final class L0Modules {
         if (z.photo) { ThePhoto.fill(c, z); return; }
         Random r = c.r;
         z.paper = c.L.v3 && z.kind != Kind.FURNISHED ? paperV3(c, z) : paper(r, z.kind);
+        if (z.scale > 0) z.paper = 0;
         for (int x = z.x0; x <= z.x1; x++) for (int q = z.z0; q <= z.z1; q++) c.L.paper[x][q] = z.paper;
+        if (z.scale > 0) { L0Scale.fill(c, z); return; }
         switch (z.kind) {
-            case OFFICE -> office(c, z);
-            case OPEN -> open(c, z);
-            case CORRIDORS -> corridors(c, z);
+            case OFFICE -> { if (c.L.v4) L0Rooms.office(c, z); else office(c, z); }
+            case OPEN -> { if (c.L.v4) L0Rooms.hall(c, z); else open(c, z); }
+            case CORRIDORS -> { if (c.L.v4) L0Rooms.corridors(c, z); else corridors(c, z); }
             case FURNISHED -> L0Home.fill(c, z);
             default -> unusual(c, z);
         }
@@ -226,7 +229,7 @@ public final class L0Modules {
 
     // ------------------------------------------------------------------ large open rooms
 
-    private static void open(Ctx c, Zone z) {
+    static void open(Ctx c, Zone z) {
         int h = c.h(z, 5 + c.r.nextInt(2));
         z.height = h;
         for (int x = z.x0 + 1; x < z.x1; x++) for (int q = z.z0 + 1; q < z.z1; q++) if (c.mine(z, x, q)) c.open(x, q, h);
@@ -314,7 +317,8 @@ public final class L0Modules {
     private static void unusual(Ctx c, Zone z) {
         L0Config cfg = L0Config.get();
         boolean v3 = c.L.v3;
-        int pick = L0Planner.pick(c.r, new double[]{cfg.storage, cfg.furniturePile, c.k > 0 && !c.L.noPits ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet,
+        if (Stockroom.force && Stockroom.here(c, z)) { Stockroom.aisles(c, z); return; }
+        double[] odds = {cfg.storage, cfg.furniturePile, c.k > 0 && !c.L.noPits ? cfg.sunkenHoles : 0, cfg.colonnade, cfg.laboratory, cfg.garageStreet,
                 v3 ? cfg.pitGrid : 0, v3 && Math.max(z.w(), z.d()) >= 50 ? cfg.longHall : 0,
                 v3 ? cfg.thresholds : 0, v3 ? cfg.deadLights : 0, v3 ? cfg.breakRoom : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.loneChair : 0,
                 v3 ? cfg.livingCorner : 0, v3 ? cfg.lowRooms : 0, v3 && Math.max(z.w(), z.d()) >= 30 ? cfg.exhibit : 0, v3 && Math.min(z.w(), z.d()) >= 30 ? cfg.leaning : 0,
@@ -326,8 +330,9 @@ public final class L0Modules {
                 v3 && Math.min(z.w(), z.d()) >= 16 && Math.max(z.w(), z.d()) >= 26 ? cfg.attic : 0,
                 v3 && Math.min(z.w(), z.d()) >= 18 && Math.max(z.w(), z.d()) >= 22 ? cfg.mannequins : 0,
                 v3 && Math.min(z.w(), z.d()) >= 24 && Math.max(z.w(), z.d()) >= 30 ? cfg.store : 0,
-                v3 && Math.min(z.w(), z.d()) >= 22 && Math.max(z.w(), z.d()) >= 30 ? cfg.windowWall : 0});
-        if (forceUnusual == 6 && v3 || forceUnusual == 7 && v3 && Math.max(z.w(), z.d()) >= 50 || forceUnusual >= 8 && v3) pick = forceUnusual;
+                v3 && Math.min(z.w(), z.d()) >= 22 && Math.max(z.w(), z.d()) >= 30 ? cfg.windowWall : 0};
+        int pick = L0Planner.pick(c.r, odds);
+        if (forceUnusual >= 6 && v3 && forceUnusual < odds.length && odds[forceUnusual] > 0) pick = forceUnusual;      // (forced or not, only where there's room for it)
         switch (pick) {
             case 6 -> { pitGrid(c, z); return; }
             case 7 -> { longHall(c, z); return; }
@@ -351,7 +356,7 @@ public final class L0Modules {
             default -> { }
         }
         switch (pick) {
-            case 0 -> storage(c, z);
+            case 0 -> { if (Stockroom.here(c, z)) Stockroom.aisles(c, z); else storage(c, z); }
             case 1 -> pile(c, z);
             case 2 -> holes(c, z);
             case 3 -> colonnade(c, z);
@@ -545,8 +550,8 @@ public final class L0Modules {
             int x = z.x0 + 3 + c.r.nextInt(Math.max(1, z.w() - 6)), q = z.z0 + 3 + c.r.nextInt(Math.max(1, z.d() - 6));
             if (c.mine(z, x, q) && c.L.airTop[x][q] >= h && !c.blocked[x][q]) {
                 int f = c.r.nextInt(4) + 2;
-                c.L.extras.add(new int[]{x, 1, q, K_SHELVING, f, 0, c.r.nextInt(3)});
-                c.L.extras.add(new int[]{x, 2, q, K_SHELVING, f, 1, c.r.nextInt(3)});
+                c.r.nextInt(3); c.r.nextInt(3);                                                          // (what the mill's shelves it used to have were dealt: the rest stays as it was)
+                Stockroom.shelf(c, x, q, Direction.values()[f], 2, false);
             }
         }
         for (int t = 0; t < 30; t++) {                                                                   // the yellow flower
@@ -620,6 +625,27 @@ public final class L0Modules {
 
     private static void home(Ctx c, Zone z, int x, int q, int idx, net.minecraft.core.Direction f) {
         if (c.mine(z, x, q) && c.L.airTop[x][q] >= 3 && !c.L.pit[x][q]) c.L.extras.add(new int[]{x, 1, q, net.lal.backrooms.BackroomsGenerator.K_HOME, f.ordinal(), idx, 0});
+    }
+
+    /** One thing by itself in the open space, where nobody would have put it: a chair with its face to the wall, or a table in the middle of a great empty floor. */
+    static void lone(Ctx c, Zone open) {
+        Random r = c.r;
+        for (int t = 0; t < 900; t++) {
+            int x = 14 + r.nextInt(net.lal.backrooms.BackroomsGenerator.TILE - 28), q = 14 + r.nextInt(net.lal.backrooms.BackroomsGenerator.TILE - 28);
+            boolean table = t % 2 == 0;
+            int room = table ? 6 : 1;
+            net.minecraft.core.Direction f = net.minecraft.core.Direction.Plane.HORIZONTAL.stream().toList().get(r.nextInt(4));
+            boolean ok = true;
+            for (int a = -room; a <= room && ok; a++) for (int b = -room; b <= room && ok; b++) {
+                if (!table && a * f.getStepX() + b * f.getStepZ() > 0) continue;
+                ok = c.owner[x + a][q + b] == open.id && c.L.airTop[x + a][q + b] >= 3 && c.L.rise[x + a][q + b] == 0 && !c.L.pit[x + a][q + b] && !c.L.noFloor[x + a][q + b];
+            }
+            if (!ok || !table && c.L.airTop[x + f.getStepX()][q + f.getStepZ()] != 0) continue;
+            final int fx = x, fq = q;
+            if (c.claims.stream().anyMatch(m -> fx >= m[0] - 3 && fx <= m[2] + 3 && fq >= m[1] - 3 && fq <= m[3] + 3) || c.L.extras.stream().anyMatch(e -> e[0] == fx && e[2] == fq)) continue;
+            c.L.extras.add(new int[]{x, 1, q, net.lal.backrooms.BackroomsGenerator.K_HOME, f.ordinal(), table ? HomeBlocks.I_TABLE : HomeBlocks.I_BENTWOOD, 0});
+            return;
+        }
     }
 
     private static void repaper(Ctx c, Zone z, int paper, int fin) {
@@ -945,8 +971,10 @@ public final class L0Modules {
             // shelving along a wall, boxes about
             if (rm[2] - rm[0] >= 6 && c.r.nextInt(2) == 0)
                 for (int x = rm[0] + 2; x < rm[2] - 1; x++) if (c.mine(z, x, rm[1] + 1) && c.L.airTop[x][rm[1] + 1] >= 3) {
-                    c.L.extras.add(new int[]{x, 1, rm[1] + 1, K_SHELVING, Direction.SOUTH.ordinal(), 0, c.r.nextInt(3)});
-                    c.L.extras.add(new int[]{x, 2, rm[1] + 1, K_SHELVING, Direction.SOUTH.ordinal(), 1, c.r.nextInt(3)});
+                    int a = c.r.nextInt(3), b = c.r.nextInt(3);
+                    if (c.L.v3) { Stockroom.shelf(c, x, rm[1] + 1, Direction.SOUTH, 2, true); continue; }
+                    c.L.extras.add(new int[]{x, 1, rm[1] + 1, K_SHELVING, Direction.SOUTH.ordinal(), 0, a});
+                    c.L.extras.add(new int[]{x, 2, rm[1] + 1, K_SHELVING, Direction.SOUTH.ordinal(), 1, b});
                 }
             if (c.r.nextInt(15) == 0) closet(c, z, rm);
         }
@@ -1281,5 +1309,5 @@ public final class L0Modules {
     }
 
     /** Blocks the modules put in by index (K_BLOCK extras): a stop sign, a garage door, a picket fence, the lab terminal. */
-    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5, B_LEAN = 6, B_LADDER = 7, B_RAIL = 8, B_RAIL_CORNER = 9, B_OUTLET = 10, B_OLIVE = 11, B_THIN = 12;
+    public static final int B_STOP = 0, B_GARAGE = 1, B_FENCE = 2, B_LAB = 3, B_TERMINAL = 4, B_RESEARCH = 5, B_LEAN = 6, B_LADDER = 7, B_RAIL = 8, B_RAIL_CORNER = 9, B_OUTLET = 10, B_OLIVE = 11, B_THIN = 12, B_LOW = 13;
 }

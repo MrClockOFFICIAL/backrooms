@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "part=0": {
+   "model": "backrooms:block/mill/octagon_column_0"
+  },
+  "part=1": {
+   "model": "backrooms:block/mill/octagon_column_1"
+  },
+  "part=2": {
+   "model": "backrooms:block/mill/octagon_column_2"
+  }
+ }
+}

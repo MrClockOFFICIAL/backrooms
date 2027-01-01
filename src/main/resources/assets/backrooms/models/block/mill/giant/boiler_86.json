@@ -1,0 +1,84 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_band": "backrooms:block/mill/obj/g_band",
+  "g_plate": "backrooms:block/mill/obj/g_plate",
+  "particle": "backrooms:block/mill/obj/g_band"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2.638,
+    3.269
+   ],
+   "to": [
+    16,
+    12.644,
+    4.769
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      5.99,
+      16,
+      16.0
+     ],
+     "texture": "#g_plate"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     7.641,
+     4.019
+    ],
+    "axis": "x",
+    "angle": 15.0
+   }
+  },
+  {
+   "from": [
+    12,
+    2.751,
+    1.712
+   ],
+   "to": [
+    16,
+    13.178,
+    3.912
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12,
+      5.57,
+      16,
+      16.0
+     ],
+     "texture": "#g_band"
+    },
+    "west": {
+     "uv": [
+      0.59,
+      2.82,
+      2.79,
+      13.25
+     ],
+     "texture": "#g_band"
+    }
+   },
+   "rotation": {
+    "origin": [
+     14.0,
+     7.965,
+     2.812
+    ],
+    "axis": "x",
+    "angle": 15.0
+   }
+  }
+ ]
+}

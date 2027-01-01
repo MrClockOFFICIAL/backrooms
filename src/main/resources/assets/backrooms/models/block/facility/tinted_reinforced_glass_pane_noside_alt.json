@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/template_glass_pane_noside_alt",
+ "textures": {
+  "pane": "backrooms:block/facility/tinted_reinforced_glass"
+ }
+}

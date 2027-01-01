@@ -103,7 +103,7 @@ public final class Director {
         ServerLevel L = (ServerLevel) p.level();
         for (BlockPos q : BlockPos.betweenClosed(b.offset(-8, -3, -8), b.offset(8, 3, 8))) {
             BlockState s = L.getBlockState(q);
-            if (s.getBlock() instanceof net.lal.backrooms.rdd.RddBlocks.Computer || s.is(net.lal.backrooms.rdd.RddInstall.MONITOR)
+            if (s.getBlock() instanceof net.lal.backrooms.rdd.RddBlocks.Computer || s.getBlock() instanceof net.lal.backrooms.gate.GateBlocks.Computer || s.is(net.lal.backrooms.rdd.RddInstall.MONITOR)
                     || s.getBlock() instanceof net.lal.backrooms.rdd.Cameras.Camera) return true;
         }
         return false;

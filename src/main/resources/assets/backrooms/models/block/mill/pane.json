@@ -1,0 +1,329 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_green": "backrooms:block/mill/obj/g_green",
+  "pane": "backrooms:block/mill/obj/pane",
+  "particle": "backrooms:block/mill/obj/g_green"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    7.4
+   ],
+   "to": [
+    16,
+    1,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      15,
+      16.0,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      15,
+      16.0,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "east": {
+     "uv": [
+      12.58,
+      15,
+      13.98,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "west": {
+     "uv": [
+      12.58,
+      15,
+      13.98,
+      16
+     ],
+     "texture": "#g_green"
+    },
+    "up": {
+     "uv": [
+      0,
+      7.4,
+      16,
+      8.8
+     ],
+     "texture": "#g_green"
+    },
+    "down": {
+     "uv": [
+      0,
+      7.4,
+      16,
+      8.8
+     ],
+     "texture": "#g_green"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15,
+    7.4
+   ],
+   "to": [
+    16,
+    16,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "texture": "#g_green"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "texture": "#g_green"
+    },
+    "east": {
+     "uv": [
+      10.08,
+      0,
+      11.48,
+      1
+     ],
+     "texture": "#g_green"
+    },
+    "west": {
+     "uv": [
+      10.08,
+      0,
+      11.48,
+      1
+     ],
+     "texture": "#g_green"
+    },
+    "up": {
+     "uv": [
+      0,
+      7.4,
+      16,
+      8.8
+     ],
+     "texture": "#g_green"
+    },
+    "down": {
+     "uv": [
+      0,
+      7.4,
+      16,
+      8.8
+     ],
+     "texture": "#g_green"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    1,
+    7.4
+   ],
+   "to": [
+    0.7,
+    15,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.9,
+      1,
+      1.6,
+      15
+     ],
+     "texture": "#g_green"
+    },
+    "south": {
+     "uv": [
+      0.9,
+      1,
+      1.6,
+      15
+     ],
+     "texture": "#g_green"
+    },
+    "east": {
+     "uv": [
+      13.48,
+      1,
+      14.88,
+      15
+     ],
+     "texture": "#g_green"
+    },
+    "west": {
+     "uv": [
+      13.48,
+      1,
+      14.88,
+      15
+     ],
+     "texture": "#g_green"
+    },
+    "up": {
+     "uv": [
+      6.66,
+      7.4,
+      7.36,
+      8.8
+     ],
+     "texture": "#g_green"
+    },
+    "down": {
+     "uv": [
+      6.66,
+      7.4,
+      7.36,
+      8.8
+     ],
+     "texture": "#g_green"
+    }
+   }
+  },
+  {
+   "from": [
+    15.3,
+    1,
+    7.4
+   ],
+   "to": [
+    16,
+    15,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.91,
+      1,
+      11.61,
+      15
+     ],
+     "texture": "#g_green"
+    },
+    "south": {
+     "uv": [
+      10.91,
+      1,
+      11.61,
+      15
+     ],
+     "texture": "#g_green"
+    },
+    "east": {
+     "uv": [
+      13.48,
+      1,
+      14.88,
+      15
+     ],
+     "texture": "#g_green"
+    },
+    "west": {
+     "uv": [
+      13.48,
+      1,
+      14.88,
+      15
+     ],
+     "texture": "#g_green"
+    },
+    "up": {
+     "uv": [
+      0.67,
+      7.4,
+      1.37,
+      8.8
+     ],
+     "texture": "#g_green"
+    },
+    "down": {
+     "uv": [
+      0.67,
+      7.4,
+      1.37,
+      8.8
+     ],
+     "texture": "#g_green"
+    }
+   }
+  },
+  {
+   "from": [
+    0.7,
+    1,
+    8
+   ],
+   "to": [
+    15.3,
+    15,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#pane"
+    }
+   }
+  },
+  {
+   "from": [
+    0.7,
+    1,
+    8.1
+   ],
+   "to": [
+    15.3,
+    15,
+    8.1
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#pane"
+    }
+   }
+  }
+ ]
+}

@@ -1,19 +1,656 @@
 {
- "variants": {
-  "facing=north": {
-   "model": "backrooms:block/fisher_mill_guard_rail"
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_post"
+   }
   },
-  "facing=east": {
-   "model": "backrooms:block/fisher_mill_guard_rail",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "left": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left0"
+   }
   },
-  "facing=south": {
-   "model": "backrooms:block/fisher_mill_guard_rail",
-   "y": 180
+  {
+   "when": {
+    "facing": "north",
+    "left": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left1"
+   }
   },
-  "facing=west": {
-   "model": "backrooms:block/fisher_mill_guard_rail",
-   "y": 270
+  {
+   "when": {
+    "facing": "north",
+    "left": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "left": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "false",
+    "right": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "false",
+    "right": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "false",
+    "right": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "false",
+    "right": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_post",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "true",
+    "right": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "true",
+    "right": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "true",
+    "right": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "corner": "true",
+    "right": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_post",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "false",
+    "right": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "false",
+    "right": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "false",
+    "right": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "false",
+    "right": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_post",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "true",
+    "right": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "true",
+    "right": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "true",
+    "right": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "corner": "true",
+    "right": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_post",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "false",
+    "right": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "false",
+    "right": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "false",
+    "right": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "false",
+    "right": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_post",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "true",
+    "right": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "true",
+    "right": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "true",
+    "right": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "corner": "true",
+    "right": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_post",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "false",
+    "right": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "false",
+    "right": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "false",
+    "right": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "false",
+    "right": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_post"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "true"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_left4"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "true",
+    "right": "0"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "true",
+    "right": "1"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "true",
+    "right": "2"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "corner": "true",
+    "right": "3"
+   },
+   "apply": {
+    "model": "backrooms:block/mill/guard_right3"
+   }
   }
- }
+ ]
 }

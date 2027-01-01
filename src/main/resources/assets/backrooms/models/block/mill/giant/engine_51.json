@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "g_green": "backrooms:block/mill/obj/g_green",
+  "particle": "backrooms:block/mill/obj/g_green"
+ },
+ "elements": [
+  {
+   "from": [
+    3.624,
+    14.0,
+    12
+   ],
+   "to": [
+    12.376,
+    17.0,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.25,
+      13.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#g_green"
+    },
+    "down": {
+     "uv": [
+      7.25,
+      12,
+      16.0,
+      16
+     ],
+     "texture": "#g_green"
+    }
+   }
+  }
+ ]
+}

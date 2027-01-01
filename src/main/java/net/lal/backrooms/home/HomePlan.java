@@ -213,6 +213,9 @@ public final class HomePlan {
     /** Blocks of 4 x 4 sections somebody had been in before the carpeted basement was made: none there. */
     public static volatile java.util.Set<Long> NO_CELLAR = java.util.Set.of();
 
+    /** What sort of strange place a number from {@link #big} is. */
+    public static Kind bigKind(int big) { return BIGS[big / 10 - 1]; }
+
     /** Which strange place a section's floor is part of: 0 none, else 10 times its number in {@link #BIGS} plus one, and its storey there from 1. */
     public static int big(long seed, int k, int i, int j) {
         int g = k >= GROUND ? 0 : k >= 4 ? 1 : 2, at = GROUNDS[g];

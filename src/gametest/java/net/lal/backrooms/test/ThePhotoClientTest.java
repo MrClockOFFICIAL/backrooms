@@ -34,7 +34,7 @@ public class ThePhotoClientTest implements FabricClientGameTest {
         BackroomsGenerator.legacyPlanner = false;
         BackroomsGenerator.v2Only = false;
         net.lal.backrooms.sanity.Sanity.paused = true;
-        net.lal.backrooms.client.MomoJumpscare.paused = true;
+        net.lal.backrooms.scare.client.Unreal.paused = true;
         MomoConfig.get().spawnChance = 0;
         BacteriaConfig.get().spawnChance = 0;
         Level0Basement.never = true;
@@ -52,7 +52,7 @@ public class ThePhotoClientTest implements FabricClientGameTest {
                 int tx = 30 + 3 * i;
                 boolean want = server.computeOnServer(s -> {
                     Layout p = plan(s.overworld().getSeed(), tx, 30);
-                    return p.photo != null && !ways.contains(p.photo.look());
+                    return p.photo != null;                          // (which way it looks can come out differently when it's built: what else is in the section is dealt then)
                 });
                 if (!want) continue;
                 BlockPos gen = new BlockPos(tx * BackroomsGenerator.TILE + 100, 1, 30 * BackroomsGenerator.TILE + 100);
@@ -97,11 +97,7 @@ public class ThePhotoClientTest implements FabricClientGameTest {
     }
 
     private static Layout plan(long seed, int tx, int tz) {
-        Layout L = new Layout();
-        L.v2 = true;
-        L.v3 = true;
-        L0Planner.plan(L, seed, tx, tz, 0, -1, -1);
-        return L;
+        return L0PlanClientTest.make(seed, net.lal.backrooms.level0.L0Style.ROOMS, tx, tz, 0, new int[]{1, 1, 1, 1});
     }
 
     /** About one section in photoRarity, and nearly every one of those has a zone large enough. */

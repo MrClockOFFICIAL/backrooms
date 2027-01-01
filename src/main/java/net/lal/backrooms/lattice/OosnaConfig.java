@@ -25,14 +25,18 @@ public final class OosnaConfig {
     public boolean oosnaReleased = false;
     /** Hit points healed per second when hurt, and whether he is healed back at all (he never dies either way). */
     public boolean healBack = true;
+    /** Hit points he heals each second. */
     public double healPerSecond = 4;
     /** Strike (only when aggressive): reach in blocks, damage, cooldown in ticks, and how hard he pulls. */
     public double strikeRange = 6, strikeDamage = 4;
+    /** Ticks between two strikes (20 are a second). */
     public int strikeCooldown = 60;
+    /** How hard he pulls. */
     public double pullStrength = 0.6;
 
     /** The rivalry with Momo [ANSWER 9 Dec: they are aggressive towards each other and will fight, only when both are near]: how far he lashes at her, damage and cooldown in ticks. */
     public double rivalRange = 7, rivalDamage = 6;
+    /** Ticks between two lashes at Momo (20 are a second). */
     public int rivalCooldown = 40;
 
     private static OosnaConfig INSTANCE;

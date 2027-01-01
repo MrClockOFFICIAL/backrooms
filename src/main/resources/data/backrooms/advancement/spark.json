@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:grist",
+ "display": {
+  "icon": {
+   "id": "minecraft:coal"
+  },
+  "title": {
+   "translate": "advancements.backrooms.spark.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.spark.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:interacted",
+   "conditions": {
+    "what": "mill_generator"
+   }
+  }
+ }
+}

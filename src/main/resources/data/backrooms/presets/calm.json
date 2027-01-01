@@ -1,0 +1,2 @@
+{"title": "Calm", "about": "No creatures, no jumpscares, and no figures where there shouldn't be any. The rest of the settings stay as they are.", "order": 2, "creatures": false, "hud": true,
+ "settings": {"Scare.enabled": false, "Studio.stillFigure": false, "Studio.crouchingFigure": false, "Studio.mirrorFigure": 0, "Studio.songHours": 0, "Basement.figureChance": 0, "Fun.partyHours": 0}}

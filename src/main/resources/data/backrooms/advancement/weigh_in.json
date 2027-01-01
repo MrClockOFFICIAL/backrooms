@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:grist",
+ "display": {
+  "icon": {
+   "id": "minecraft:heavy_weighted_pressure_plate"
+  },
+  "title": {
+   "translate": "advancements.backrooms.weigh_in.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.weigh_in.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:interacted",
+   "conditions": {
+    "what": "truck_scale"
+   }
+  }
+ }
+}

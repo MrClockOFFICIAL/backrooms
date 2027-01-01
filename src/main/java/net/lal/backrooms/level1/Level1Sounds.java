@@ -22,6 +22,18 @@ public final class Level1Sounds {
             FABLED_LOOP = reg("ambient.backrooms.level1.fabled"),
             MOTION_DAY = reg("ambient.backrooms.motion.day"), MOTION_NIGHT = reg("ambient.backrooms.motion.night");
 
+    // since 1.3: each part of the Halls' own air, and what's heard in them now and then (tools/acoustics/make_lot_sounds.py)
+    public static final SoundEvent AQUILA = reg("ambient.backrooms.lot.aquila"), GILD = reg("ambient.backrooms.lot.gild"), GOTHIC = reg("ambient.backrooms.lot.gothic"),
+            FABLED = reg("ambient.backrooms.lot.fabled"), GARDEN = reg("ambient.backrooms.lot.garden"), CORRIDORS = reg("ambient.backrooms.lot.corridors"),
+            CAMP = reg("ambient.backrooms.lot.camp");
+    public static final SoundEvent CRATE_PRY = reg("ambient.backrooms.lot.crate_pry"), CRATE_OPEN = reg("ambient.backrooms.lot.crate_open"), CRATE_STRAW = reg("ambient.backrooms.lot.crate_straw"),
+            CRATE_GLASS = reg("ambient.backrooms.lot.crate_glass"), CRATE_ROBOT = reg("ambient.backrooms.lot.crate_robot"), FLICKER = reg("ambient.backrooms.lot.flicker"),
+            BIRD = reg("ambient.backrooms.lot.bird"), LEAVES = reg("ambient.backrooms.lot.leaves"), REVERSING = reg("ambient.backrooms.lot.reversing"),
+            RAFTER = reg("ambient.backrooms.lot.rafter"), BOARD = reg("ambient.backrooms.lot.board"), PUDDLE = reg("ambient.backrooms.lot.puddle"),
+            VAULT_DRIP = reg("ambient.backrooms.lot.vault_drip"), SPLASH = reg("ambient.backrooms.lot.splash"), CLOSE = reg("ambient.backrooms.lot.close"),
+            WIDE = reg("ambient.backrooms.lot.wide"), MUSIC_BOX = reg("ambient.backrooms.lot.music_box"), FAR_DOOR = reg("ambient.backrooms.lot.far_door"),
+            MURMUR = reg("ambient.backrooms.lot.murmur"), RADIO = reg("ambient.backrooms.lot.radio"), TAP = reg("ambient.backrooms.lot.tap");
+
     private static SoundEvent reg(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(BackroomsMod.MOD_ID, path);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

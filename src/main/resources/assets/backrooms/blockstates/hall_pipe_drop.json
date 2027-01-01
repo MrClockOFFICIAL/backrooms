@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "backrooms:block/halls/drop"
+  },
+  "facing=east": {
+   "model": "backrooms:block/halls/drop",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "backrooms:block/halls/drop",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "backrooms:block/halls/drop",
+   "y": 270
+  }
+ }
+}

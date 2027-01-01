@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:losing_it",
+ "display": {
+  "icon": {
+   "id": "minecraft:ender_pearl"
+  },
+  "title": {
+   "translate": "advancements.backrooms.seeing_things.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.seeing_things.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:jumpscared",
+   "conditions": {
+    "what": "low_sanity"
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:park_anywhere",
+ "display": {
+  "icon": {
+   "id": "backrooms:folded_road_cone"
+  },
+  "title": {
+   "translate": "advancements.backrooms.under_construction.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.under_construction.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:reached_place",
+   "conditions": {
+    "what": "ouroboros"
+   }
+  }
+ }
+}

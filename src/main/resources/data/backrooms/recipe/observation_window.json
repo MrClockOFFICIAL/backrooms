@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "RGR",
+  "G G",
+  "RGR"
+ ],
+ "key": {
+  "G": "backrooms:reinforced_glass",
+  "R": "backrooms:rebar"
+ },
+ "result": {
+  "id": "backrooms:observation_window",
+  "count": 4
+ }
+}

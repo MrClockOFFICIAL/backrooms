@@ -1,0 +1,820 @@
+{
+ "variants": {
+  "layers=1,tone=0": [
+   {
+    "model": "backrooms:block/motion_turf_0_l1"
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l1",
+    "y": 270
+   }
+  ],
+  "layers=2,tone=0": [
+   {
+    "model": "backrooms:block/motion_turf_0_l2"
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l2",
+    "y": 270
+   }
+  ],
+  "layers=3,tone=0": [
+   {
+    "model": "backrooms:block/motion_turf_0_l3"
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l3",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l3",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l3",
+    "y": 270
+   }
+  ],
+  "layers=4,tone=0": [
+   {
+    "model": "backrooms:block/motion_turf_0_l4"
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l4",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l4",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l4",
+    "y": 270
+   }
+  ],
+  "layers=5,tone=0": [
+   {
+    "model": "backrooms:block/motion_turf_0_l5"
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l5",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l5",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l5",
+    "y": 270
+   }
+  ],
+  "layers=6,tone=0": [
+   {
+    "model": "backrooms:block/motion_turf_0_l6"
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l6",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l6",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l6",
+    "y": 270
+   }
+  ],
+  "layers=7,tone=0": [
+   {
+    "model": "backrooms:block/motion_turf_0_l7"
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l7",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l7",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_0_l7",
+    "y": 270
+   }
+  ],
+  "layers=8,tone=0": [
+   {
+    "model": "backrooms:block/motion_turf_0"
+   },
+   {
+    "model": "backrooms:block/motion_turf_0",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_0",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_0",
+    "y": 270
+   }
+  ],
+  "layers=1,tone=1": [
+   {
+    "model": "backrooms:block/motion_turf_1_l1"
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l1",
+    "y": 270
+   }
+  ],
+  "layers=2,tone=1": [
+   {
+    "model": "backrooms:block/motion_turf_1_l2"
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l2",
+    "y": 270
+   }
+  ],
+  "layers=3,tone=1": [
+   {
+    "model": "backrooms:block/motion_turf_1_l3"
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l3",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l3",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l3",
+    "y": 270
+   }
+  ],
+  "layers=4,tone=1": [
+   {
+    "model": "backrooms:block/motion_turf_1_l4"
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l4",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l4",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l4",
+    "y": 270
+   }
+  ],
+  "layers=5,tone=1": [
+   {
+    "model": "backrooms:block/motion_turf_1_l5"
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l5",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l5",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l5",
+    "y": 270
+   }
+  ],
+  "layers=6,tone=1": [
+   {
+    "model": "backrooms:block/motion_turf_1_l6"
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l6",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l6",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l6",
+    "y": 270
+   }
+  ],
+  "layers=7,tone=1": [
+   {
+    "model": "backrooms:block/motion_turf_1_l7"
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l7",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l7",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_1_l7",
+    "y": 270
+   }
+  ],
+  "layers=8,tone=1": [
+   {
+    "model": "backrooms:block/motion_turf_1"
+   },
+   {
+    "model": "backrooms:block/motion_turf_1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_1",
+    "y": 270
+   }
+  ],
+  "layers=1,tone=2": [
+   {
+    "model": "backrooms:block/motion_turf_2_l1"
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l1",
+    "y": 270
+   }
+  ],
+  "layers=2,tone=2": [
+   {
+    "model": "backrooms:block/motion_turf_2_l2"
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l2",
+    "y": 270
+   }
+  ],
+  "layers=3,tone=2": [
+   {
+    "model": "backrooms:block/motion_turf_2_l3"
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l3",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l3",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l3",
+    "y": 270
+   }
+  ],
+  "layers=4,tone=2": [
+   {
+    "model": "backrooms:block/motion_turf_2_l4"
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l4",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l4",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l4",
+    "y": 270
+   }
+  ],
+  "layers=5,tone=2": [
+   {
+    "model": "backrooms:block/motion_turf_2_l5"
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l5",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l5",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l5",
+    "y": 270
+   }
+  ],
+  "layers=6,tone=2": [
+   {
+    "model": "backrooms:block/motion_turf_2_l6"
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l6",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l6",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l6",
+    "y": 270
+   }
+  ],
+  "layers=7,tone=2": [
+   {
+    "model": "backrooms:block/motion_turf_2_l7"
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l7",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l7",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_2_l7",
+    "y": 270
+   }
+  ],
+  "layers=8,tone=2": [
+   {
+    "model": "backrooms:block/motion_turf_2"
+   },
+   {
+    "model": "backrooms:block/motion_turf_2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_2",
+    "y": 270
+   }
+  ],
+  "layers=1,tone=3": [
+   {
+    "model": "backrooms:block/motion_turf_3_l1"
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l1",
+    "y": 270
+   }
+  ],
+  "layers=2,tone=3": [
+   {
+    "model": "backrooms:block/motion_turf_3_l2"
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l2",
+    "y": 270
+   }
+  ],
+  "layers=3,tone=3": [
+   {
+    "model": "backrooms:block/motion_turf_3_l3"
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l3",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l3",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l3",
+    "y": 270
+   }
+  ],
+  "layers=4,tone=3": [
+   {
+    "model": "backrooms:block/motion_turf_3_l4"
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l4",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l4",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l4",
+    "y": 270
+   }
+  ],
+  "layers=5,tone=3": [
+   {
+    "model": "backrooms:block/motion_turf_3_l5"
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l5",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l5",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l5",
+    "y": 270
+   }
+  ],
+  "layers=6,tone=3": [
+   {
+    "model": "backrooms:block/motion_turf_3_l6"
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l6",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l6",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l6",
+    "y": 270
+   }
+  ],
+  "layers=7,tone=3": [
+   {
+    "model": "backrooms:block/motion_turf_3_l7"
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l7",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l7",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_3_l7",
+    "y": 270
+   }
+  ],
+  "layers=8,tone=3": [
+   {
+    "model": "backrooms:block/motion_turf_3"
+   },
+   {
+    "model": "backrooms:block/motion_turf_3",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_3",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_3",
+    "y": 270
+   }
+  ],
+  "layers=1,tone=4": [
+   {
+    "model": "backrooms:block/motion_turf_4_l1"
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l1",
+    "y": 270
+   }
+  ],
+  "layers=2,tone=4": [
+   {
+    "model": "backrooms:block/motion_turf_4_l2"
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l2",
+    "y": 270
+   }
+  ],
+  "layers=3,tone=4": [
+   {
+    "model": "backrooms:block/motion_turf_4_l3"
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l3",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l3",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l3",
+    "y": 270
+   }
+  ],
+  "layers=4,tone=4": [
+   {
+    "model": "backrooms:block/motion_turf_4_l4"
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l4",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l4",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l4",
+    "y": 270
+   }
+  ],
+  "layers=5,tone=4": [
+   {
+    "model": "backrooms:block/motion_turf_4_l5"
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l5",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l5",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l5",
+    "y": 270
+   }
+  ],
+  "layers=6,tone=4": [
+   {
+    "model": "backrooms:block/motion_turf_4_l6"
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l6",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l6",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l6",
+    "y": 270
+   }
+  ],
+  "layers=7,tone=4": [
+   {
+    "model": "backrooms:block/motion_turf_4_l7"
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l7",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l7",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_4_l7",
+    "y": 270
+   }
+  ],
+  "layers=8,tone=4": [
+   {
+    "model": "backrooms:block/motion_turf_4"
+   },
+   {
+    "model": "backrooms:block/motion_turf_4",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_4",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_4",
+    "y": 270
+   }
+  ],
+  "layers=1,tone=5": [
+   {
+    "model": "backrooms:block/motion_turf_5_l1"
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l1",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l1",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l1",
+    "y": 270
+   }
+  ],
+  "layers=2,tone=5": [
+   {
+    "model": "backrooms:block/motion_turf_5_l2"
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l2",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l2",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l2",
+    "y": 270
+   }
+  ],
+  "layers=3,tone=5": [
+   {
+    "model": "backrooms:block/motion_turf_5_l3"
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l3",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l3",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l3",
+    "y": 270
+   }
+  ],
+  "layers=4,tone=5": [
+   {
+    "model": "backrooms:block/motion_turf_5_l4"
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l4",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l4",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l4",
+    "y": 270
+   }
+  ],
+  "layers=5,tone=5": [
+   {
+    "model": "backrooms:block/motion_turf_5_l5"
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l5",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l5",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l5",
+    "y": 270
+   }
+  ],
+  "layers=6,tone=5": [
+   {
+    "model": "backrooms:block/motion_turf_5_l6"
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l6",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l6",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l6",
+    "y": 270
+   }
+  ],
+  "layers=7,tone=5": [
+   {
+    "model": "backrooms:block/motion_turf_5_l7"
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l7",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l7",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_5_l7",
+    "y": 270
+   }
+  ],
+  "layers=8,tone=5": [
+   {
+    "model": "backrooms:block/motion_turf_5"
+   },
+   {
+    "model": "backrooms:block/motion_turf_5",
+    "y": 90
+   },
+   {
+    "model": "backrooms:block/motion_turf_5",
+    "y": 180
+   },
+   {
+    "model": "backrooms:block/motion_turf_5",
+    "y": 270
+   }
+  ]
+ }
+}

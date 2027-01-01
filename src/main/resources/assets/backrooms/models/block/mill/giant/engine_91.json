@@ -1,0 +1,192 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "yellow": "backrooms:block/mill/obj/yellow",
+  "particle": "backrooms:block/mill/obj/yellow"
+ },
+ "elements": [
+  {
+   "from": [
+    9.9,
+    0.0,
+    11.544
+   ],
+   "to": [
+    12.1,
+    16.0,
+    12.456
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      3.3,
+      0,
+      4.21,
+      16
+     ],
+     "texture": "#yellow"
+    },
+    "east": {
+     "uv": [
+      3.3,
+      0,
+      4.21,
+      16
+     ],
+     "texture": "#yellow"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      5.2,
+      3.911269837220809
+     ],
+     "texture": "#yellow"
+    }
+   }
+  },
+  {
+   "from": [
+    10.544,
+    -0.012,
+    10.9
+   ],
+   "to": [
+    11.456,
+    16.0,
+    13.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.3,
+      0,
+      6.21,
+      16
+     ],
+     "texture": "#yellow"
+    },
+    "south": {
+     "uv": [
+      5.3,
+      0,
+      6.21,
+      16
+     ],
+     "texture": "#yellow"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      3.911269837220809,
+      5.2
+     ],
+     "texture": "#yellow"
+    }
+   }
+  },
+  {
+   "from": [
+    9.9,
+    -0.024,
+    11.544
+   ],
+   "to": [
+    12.1,
+    16.0,
+    12.456
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      7.3,
+      0,
+      8.21,
+      16
+     ],
+     "texture": "#yellow"
+    },
+    "east": {
+     "uv": [
+      7.3,
+      0,
+      8.21,
+      16
+     ],
+     "texture": "#yellow"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      5.2,
+      3.911269837220809
+     ],
+     "texture": "#yellow"
+    }
+   },
+   "rotation": {
+    "origin": [
+     11,
+     8,
+     12
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    10.544,
+    -0.036,
+    10.9
+   ],
+   "to": [
+    11.456,
+    16.0,
+    13.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.3,
+      0,
+      10.21,
+      16
+     ],
+     "texture": "#yellow"
+    },
+    "south": {
+     "uv": [
+      9.3,
+      0,
+      10.21,
+      16
+     ],
+     "texture": "#yellow"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      3.911269837220809,
+      5.2
+     ],
+     "texture": "#yellow"
+    }
+   },
+   "rotation": {
+    "origin": [
+     11,
+     8,
+     12
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  }
+ ]
+}

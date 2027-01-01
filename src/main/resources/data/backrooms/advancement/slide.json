@@ -1,0 +1,26 @@
+{
+ "parent": "backrooms:chlorine",
+ "display": {
+  "icon": {
+   "id": "backrooms:pr_slide_yellow"
+  },
+  "title": {
+   "translate": "advancements.backrooms.slide.title"
+  },
+  "description": {
+   "translate": "advancements.backrooms.slide.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "backrooms:interacted",
+   "conditions": {
+    "what": "slide"
+   }
+  }
+ }
+}

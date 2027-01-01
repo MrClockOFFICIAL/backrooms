@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.sounds.SoundSource;
 
-/** A wooden pole with horn speakers at the top. By day the town's tune plays out of them now and then (see {@link Level94}); knock on one and it honks. */
+/** A wooden pole with horn speakers at the top. One long wail comes out of them at dusk (see {@link Level94}); knock on one and it honks. */
 public class SirenPoleBlock extends DecorBlock {
     public SirenPoleBlock(BlockBehaviour.Properties props) {
         super(props, 6, 0, 6, 10, 16, 10);

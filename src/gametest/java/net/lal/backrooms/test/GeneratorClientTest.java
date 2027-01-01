@@ -125,6 +125,7 @@ public class GeneratorClientTest implements FabricClientGameTest {
             check(trim[3] == 0, trim[3] + " outlets not attached to a wall");
 
             // crown molding on the top block of every wall that meets the ceiling
+            java.util.Map<String, String> bareTops = new java.util.concurrent.ConcurrentHashMap<>();
             int[] crown = server.computeOnServer(s -> {
                 var level = L0(s);
                 int crowns = 0, missing = 0;
@@ -137,15 +138,16 @@ public class GeneratorClientTest implements FabricClientGameTest {
                             BlockState above = level.getBlockState(q.above());
                             boolean ceiling = above.is(BackroomsMod.LEVEL0_CEILING_TILE) || above.is(BackroomsMod.LEVEL0_LIGHT)
                                     || above.is(BackroomsMod.LEVEL0_FLICKERING_LIGHT);
+                            if (BackroomsMod.isWallpaper(level.getBlockState(q.above(2)))) ceiling = false;      // (a lamp set in a wall, as over the pools)
                             if (BackroomsMod.CROWNS.contains(st.getBlock())
                                     || (st.getBlock() instanceof net.lal.backrooms.DoorFrameBlock && st.getValue(net.lal.backrooms.DoorFrameBlock.TRIM) == net.lal.backrooms.DoorFrameBlock.Trim.CROWN)) crowns++;
-                            else if (ceiling) missing++;
+                            else if (ceiling) { missing++; bareTops.merge(st.getBlock() + " with " + level.getBlockState(q.below()).getBlock() + " under it", q.toShortString(), (u, v) -> u.length() < 60 ? u + "; " + v : u); }
                         }
                 return new int[]{crowns, missing};
             });
             System.out.println("[backrooms-test] section A crown molding: " + crown[0] + " blocks, " + crown[1] + " wall tops without it");
             check(crown[0] > 2000, "barely any crown molding");
-            check(crown[1] == 0, crown[1] + " wall tops under the ceiling have no crown molding");
+            check(crown[1] == 0, crown[1] + " wall tops under the ceiling have no crown molding: " + bareTops);
 
             // doorways: framed, mostly 1 wide and 2-3 high; bigger openings are rare
             int[] doors = server.computeOnServer(s -> {

@@ -1,0 +1,1444 @@
+{
+ "variants": {
+  "facing=north,kind=0,part=0": {
+   "model": "backrooms:block/town_sign_0_0"
+  },
+  "facing=east,kind=0,part=0": {
+   "model": "backrooms:block/town_sign_0_0",
+   "y": 90
+  },
+  "facing=south,kind=0,part=0": {
+   "model": "backrooms:block/town_sign_0_0",
+   "y": 180
+  },
+  "facing=west,kind=0,part=0": {
+   "model": "backrooms:block/town_sign_0_0",
+   "y": 270
+  },
+  "facing=north,kind=0,part=1": {
+   "model": "backrooms:block/town_sign_0_1"
+  },
+  "facing=east,kind=0,part=1": {
+   "model": "backrooms:block/town_sign_0_1",
+   "y": 90
+  },
+  "facing=south,kind=0,part=1": {
+   "model": "backrooms:block/town_sign_0_1",
+   "y": 180
+  },
+  "facing=west,kind=0,part=1": {
+   "model": "backrooms:block/town_sign_0_1",
+   "y": 270
+  },
+  "facing=north,kind=0,part=2": {
+   "model": "backrooms:block/town_sign_0_2"
+  },
+  "facing=east,kind=0,part=2": {
+   "model": "backrooms:block/town_sign_0_2",
+   "y": 90
+  },
+  "facing=south,kind=0,part=2": {
+   "model": "backrooms:block/town_sign_0_2",
+   "y": 180
+  },
+  "facing=west,kind=0,part=2": {
+   "model": "backrooms:block/town_sign_0_2",
+   "y": 270
+  },
+  "facing=north,kind=1,part=0": {
+   "model": "backrooms:block/town_sign_1_0"
+  },
+  "facing=east,kind=1,part=0": {
+   "model": "backrooms:block/town_sign_1_0",
+   "y": 90
+  },
+  "facing=south,kind=1,part=0": {
+   "model": "backrooms:block/town_sign_1_0",
+   "y": 180
+  },
+  "facing=west,kind=1,part=0": {
+   "model": "backrooms:block/town_sign_1_0",
+   "y": 270
+  },
+  "facing=north,kind=1,part=1": {
+   "model": "backrooms:block/town_sign_1_1"
+  },
+  "facing=east,kind=1,part=1": {
+   "model": "backrooms:block/town_sign_1_1",
+   "y": 90
+  },
+  "facing=south,kind=1,part=1": {
+   "model": "backrooms:block/town_sign_1_1",
+   "y": 180
+  },
+  "facing=west,kind=1,part=1": {
+   "model": "backrooms:block/town_sign_1_1",
+   "y": 270
+  },
+  "facing=north,kind=1,part=2": {
+   "model": "backrooms:block/town_sign_1_2"
+  },
+  "facing=east,kind=1,part=2": {
+   "model": "backrooms:block/town_sign_1_2",
+   "y": 90
+  },
+  "facing=south,kind=1,part=2": {
+   "model": "backrooms:block/town_sign_1_2",
+   "y": 180
+  },
+  "facing=west,kind=1,part=2": {
+   "model": "backrooms:block/town_sign_1_2",
+   "y": 270
+  },
+  "facing=north,kind=2,part=0": {
+   "model": "backrooms:block/town_sign_2_0"
+  },
+  "facing=east,kind=2,part=0": {
+   "model": "backrooms:block/town_sign_2_0",
+   "y": 90
+  },
+  "facing=south,kind=2,part=0": {
+   "model": "backrooms:block/town_sign_2_0",
+   "y": 180
+  },
+  "facing=west,kind=2,part=0": {
+   "model": "backrooms:block/town_sign_2_0",
+   "y": 270
+  },
+  "facing=north,kind=2,part=1": {
+   "model": "backrooms:block/town_sign_2_1"
+  },
+  "facing=east,kind=2,part=1": {
+   "model": "backrooms:block/town_sign_2_1",
+   "y": 90
+  },
+  "facing=south,kind=2,part=1": {
+   "model": "backrooms:block/town_sign_2_1",
+   "y": 180
+  },
+  "facing=west,kind=2,part=1": {
+   "model": "backrooms:block/town_sign_2_1",
+   "y": 270
+  },
+  "facing=north,kind=2,part=2": {
+   "model": "backrooms:block/town_sign_2_2"
+  },
+  "facing=east,kind=2,part=2": {
+   "model": "backrooms:block/town_sign_2_2",
+   "y": 90
+  },
+  "facing=south,kind=2,part=2": {
+   "model": "backrooms:block/town_sign_2_2",
+   "y": 180
+  },
+  "facing=west,kind=2,part=2": {
+   "model": "backrooms:block/town_sign_2_2",
+   "y": 270
+  },
+  "facing=north,kind=3,part=0": {
+   "model": "backrooms:block/town_sign_3_0"
+  },
+  "facing=east,kind=3,part=0": {
+   "model": "backrooms:block/town_sign_3_0",
+   "y": 90
+  },
+  "facing=south,kind=3,part=0": {
+   "model": "backrooms:block/town_sign_3_0",
+   "y": 180
+  },
+  "facing=west,kind=3,part=0": {
+   "model": "backrooms:block/town_sign_3_0",
+   "y": 270
+  },
+  "facing=north,kind=3,part=1": {
+   "model": "backrooms:block/town_sign_3_1"
+  },
+  "facing=east,kind=3,part=1": {
+   "model": "backrooms:block/town_sign_3_1",
+   "y": 90
+  },
+  "facing=south,kind=3,part=1": {
+   "model": "backrooms:block/town_sign_3_1",
+   "y": 180
+  },
+  "facing=west,kind=3,part=1": {
+   "model": "backrooms:block/town_sign_3_1",
+   "y": 270
+  },
+  "facing=north,kind=3,part=2": {
+   "model": "backrooms:block/town_sign_3_2"
+  },
+  "facing=east,kind=3,part=2": {
+   "model": "backrooms:block/town_sign_3_2",
+   "y": 90
+  },
+  "facing=south,kind=3,part=2": {
+   "model": "backrooms:block/town_sign_3_2",
+   "y": 180
+  },
+  "facing=west,kind=3,part=2": {
+   "model": "backrooms:block/town_sign_3_2",
+   "y": 270
+  },
+  "facing=north,kind=4,part=0": {
+   "model": "backrooms:block/town_sign_4_0"
+  },
+  "facing=east,kind=4,part=0": {
+   "model": "backrooms:block/town_sign_4_0",
+   "y": 90
+  },
+  "facing=south,kind=4,part=0": {
+   "model": "backrooms:block/town_sign_4_0",
+   "y": 180
+  },
+  "facing=west,kind=4,part=0": {
+   "model": "backrooms:block/town_sign_4_0",
+   "y": 270
+  },
+  "facing=north,kind=4,part=1": {
+   "model": "backrooms:block/town_sign_4_1"
+  },
+  "facing=east,kind=4,part=1": {
+   "model": "backrooms:block/town_sign_4_1",
+   "y": 90
+  },
+  "facing=south,kind=4,part=1": {
+   "model": "backrooms:block/town_sign_4_1",
+   "y": 180
+  },
+  "facing=west,kind=4,part=1": {
+   "model": "backrooms:block/town_sign_4_1",
+   "y": 270
+  },
+  "facing=north,kind=4,part=2": {
+   "model": "backrooms:block/town_sign_4_2"
+  },
+  "facing=east,kind=4,part=2": {
+   "model": "backrooms:block/town_sign_4_2",
+   "y": 90
+  },
+  "facing=south,kind=4,part=2": {
+   "model": "backrooms:block/town_sign_4_2",
+   "y": 180
+  },
+  "facing=west,kind=4,part=2": {
+   "model": "backrooms:block/town_sign_4_2",
+   "y": 270
+  },
+  "facing=north,kind=5,part=0": {
+   "model": "backrooms:block/town_sign_5_0"
+  },
+  "facing=east,kind=5,part=0": {
+   "model": "backrooms:block/town_sign_5_0",
+   "y": 90
+  },
+  "facing=south,kind=5,part=0": {
+   "model": "backrooms:block/town_sign_5_0",
+   "y": 180
+  },
+  "facing=west,kind=5,part=0": {
+   "model": "backrooms:block/town_sign_5_0",
+   "y": 270
+  },
+  "facing=north,kind=5,part=1": {
+   "model": "backrooms:block/town_sign_5_1"
+  },
+  "facing=east,kind=5,part=1": {
+   "model": "backrooms:block/town_sign_5_1",
+   "y": 90
+  },
+  "facing=south,kind=5,part=1": {
+   "model": "backrooms:block/town_sign_5_1",
+   "y": 180
+  },
+  "facing=west,kind=5,part=1": {
+   "model": "backrooms:block/town_sign_5_1",
+   "y": 270
+  },
+  "facing=north,kind=5,part=2": {
+   "model": "backrooms:block/town_sign_5_2"
+  },
+  "facing=east,kind=5,part=2": {
+   "model": "backrooms:block/town_sign_5_2",
+   "y": 90
+  },
+  "facing=south,kind=5,part=2": {
+   "model": "backrooms:block/town_sign_5_2",
+   "y": 180
+  },
+  "facing=west,kind=5,part=2": {
+   "model": "backrooms:block/town_sign_5_2",
+   "y": 270
+  },
+  "facing=north,kind=6,part=0": {
+   "model": "backrooms:block/town_sign_6_0"
+  },
+  "facing=east,kind=6,part=0": {
+   "model": "backrooms:block/town_sign_6_0",
+   "y": 90
+  },
+  "facing=south,kind=6,part=0": {
+   "model": "backrooms:block/town_sign_6_0",
+   "y": 180
+  },
+  "facing=west,kind=6,part=0": {
+   "model": "backrooms:block/town_sign_6_0",
+   "y": 270
+  },
+  "facing=north,kind=6,part=1": {
+   "model": "backrooms:block/town_sign_6_1"
+  },
+  "facing=east,kind=6,part=1": {
+   "model": "backrooms:block/town_sign_6_1",
+   "y": 90
+  },
+  "facing=south,kind=6,part=1": {
+   "model": "backrooms:block/town_sign_6_1",
+   "y": 180
+  },
+  "facing=west,kind=6,part=1": {
+   "model": "backrooms:block/town_sign_6_1",
+   "y": 270
+  },
+  "facing=north,kind=6,part=2": {
+   "model": "backrooms:block/town_sign_6_2"
+  },
+  "facing=east,kind=6,part=2": {
+   "model": "backrooms:block/town_sign_6_2",
+   "y": 90
+  },
+  "facing=south,kind=6,part=2": {
+   "model": "backrooms:block/town_sign_6_2",
+   "y": 180
+  },
+  "facing=west,kind=6,part=2": {
+   "model": "backrooms:block/town_sign_6_2",
+   "y": 270
+  },
+  "facing=north,kind=7,part=0": {
+   "model": "backrooms:block/town_sign_7_0"
+  },
+  "facing=east,kind=7,part=0": {
+   "model": "backrooms:block/town_sign_7_0",
+   "y": 90
+  },
+  "facing=south,kind=7,part=0": {
+   "model": "backrooms:block/town_sign_7_0",
+   "y": 180
+  },
+  "facing=west,kind=7,part=0": {
+   "model": "backrooms:block/town_sign_7_0",
+   "y": 270
+  },
+  "facing=north,kind=7,part=1": {
+   "model": "backrooms:block/town_sign_7_1"
+  },
+  "facing=east,kind=7,part=1": {
+   "model": "backrooms:block/town_sign_7_1",
+   "y": 90
+  },
+  "facing=south,kind=7,part=1": {
+   "model": "backrooms:block/town_sign_7_1",
+   "y": 180
+  },
+  "facing=west,kind=7,part=1": {
+   "model": "backrooms:block/town_sign_7_1",
+   "y": 270
+  },
+  "facing=north,kind=7,part=2": {
+   "model": "backrooms:block/town_sign_7_2"
+  },
+  "facing=east,kind=7,part=2": {
+   "model": "backrooms:block/town_sign_7_2",
+   "y": 90
+  },
+  "facing=south,kind=7,part=2": {
+   "model": "backrooms:block/town_sign_7_2",
+   "y": 180
+  },
+  "facing=west,kind=7,part=2": {
+   "model": "backrooms:block/town_sign_7_2",
+   "y": 270
+  },
+  "facing=north,kind=8,part=0": {
+   "model": "backrooms:block/town_sign_8_0"
+  },
+  "facing=east,kind=8,part=0": {
+   "model": "backrooms:block/town_sign_8_0",
+   "y": 90
+  },
+  "facing=south,kind=8,part=0": {
+   "model": "backrooms:block/town_sign_8_0",
+   "y": 180
+  },
+  "facing=west,kind=8,part=0": {
+   "model": "backrooms:block/town_sign_8_0",
+   "y": 270
+  },
+  "facing=north,kind=8,part=1": {
+   "model": "backrooms:block/town_sign_8_1"
+  },
+  "facing=east,kind=8,part=1": {
+   "model": "backrooms:block/town_sign_8_1",
+   "y": 90
+  },
+  "facing=south,kind=8,part=1": {
+   "model": "backrooms:block/town_sign_8_1",
+   "y": 180
+  },
+  "facing=west,kind=8,part=1": {
+   "model": "backrooms:block/town_sign_8_1",
+   "y": 270
+  },
+  "facing=north,kind=8,part=2": {
+   "model": "backrooms:block/town_sign_8_2"
+  },
+  "facing=east,kind=8,part=2": {
+   "model": "backrooms:block/town_sign_8_2",
+   "y": 90
+  },
+  "facing=south,kind=8,part=2": {
+   "model": "backrooms:block/town_sign_8_2",
+   "y": 180
+  },
+  "facing=west,kind=8,part=2": {
+   "model": "backrooms:block/town_sign_8_2",
+   "y": 270
+  },
+  "facing=north,kind=9,part=0": {
+   "model": "backrooms:block/town_sign_9_0"
+  },
+  "facing=east,kind=9,part=0": {
+   "model": "backrooms:block/town_sign_9_0",
+   "y": 90
+  },
+  "facing=south,kind=9,part=0": {
+   "model": "backrooms:block/town_sign_9_0",
+   "y": 180
+  },
+  "facing=west,kind=9,part=0": {
+   "model": "backrooms:block/town_sign_9_0",
+   "y": 270
+  },
+  "facing=north,kind=9,part=1": {
+   "model": "backrooms:block/town_sign_9_1"
+  },
+  "facing=east,kind=9,part=1": {
+   "model": "backrooms:block/town_sign_9_1",
+   "y": 90
+  },
+  "facing=south,kind=9,part=1": {
+   "model": "backrooms:block/town_sign_9_1",
+   "y": 180
+  },
+  "facing=west,kind=9,part=1": {
+   "model": "backrooms:block/town_sign_9_1",
+   "y": 270
+  },
+  "facing=north,kind=9,part=2": {
+   "model": "backrooms:block/town_sign_9_2"
+  },
+  "facing=east,kind=9,part=2": {
+   "model": "backrooms:block/town_sign_9_2",
+   "y": 90
+  },
+  "facing=south,kind=9,part=2": {
+   "model": "backrooms:block/town_sign_9_2",
+   "y": 180
+  },
+  "facing=west,kind=9,part=2": {
+   "model": "backrooms:block/town_sign_9_2",
+   "y": 270
+  },
+  "facing=north,kind=10,part=0": {
+   "model": "backrooms:block/town_sign_10_0"
+  },
+  "facing=east,kind=10,part=0": {
+   "model": "backrooms:block/town_sign_10_0",
+   "y": 90
+  },
+  "facing=south,kind=10,part=0": {
+   "model": "backrooms:block/town_sign_10_0",
+   "y": 180
+  },
+  "facing=west,kind=10,part=0": {
+   "model": "backrooms:block/town_sign_10_0",
+   "y": 270
+  },
+  "facing=north,kind=10,part=1": {
+   "model": "backrooms:block/town_sign_10_1"
+  },
+  "facing=east,kind=10,part=1": {
+   "model": "backrooms:block/town_sign_10_1",
+   "y": 90
+  },
+  "facing=south,kind=10,part=1": {
+   "model": "backrooms:block/town_sign_10_1",
+   "y": 180
+  },
+  "facing=west,kind=10,part=1": {
+   "model": "backrooms:block/town_sign_10_1",
+   "y": 270
+  },
+  "facing=north,kind=10,part=2": {
+   "model": "backrooms:block/town_sign_10_2"
+  },
+  "facing=east,kind=10,part=2": {
+   "model": "backrooms:block/town_sign_10_2",
+   "y": 90
+  },
+  "facing=south,kind=10,part=2": {
+   "model": "backrooms:block/town_sign_10_2",
+   "y": 180
+  },
+  "facing=west,kind=10,part=2": {
+   "model": "backrooms:block/town_sign_10_2",
+   "y": 270
+  },
+  "facing=north,kind=11,part=0": {
+   "model": "backrooms:block/town_sign_11_0"
+  },
+  "facing=east,kind=11,part=0": {
+   "model": "backrooms:block/town_sign_11_0",
+   "y": 90
+  },
+  "facing=south,kind=11,part=0": {
+   "model": "backrooms:block/town_sign_11_0",
+   "y": 180
+  },
+  "facing=west,kind=11,part=0": {
+   "model": "backrooms:block/town_sign_11_0",
+   "y": 270
+  },
+  "facing=north,kind=11,part=1": {
+   "model": "backrooms:block/town_sign_11_1"
+  },
+  "facing=east,kind=11,part=1": {
+   "model": "backrooms:block/town_sign_11_1",
+   "y": 90
+  },
+  "facing=south,kind=11,part=1": {
+   "model": "backrooms:block/town_sign_11_1",
+   "y": 180
+  },
+  "facing=west,kind=11,part=1": {
+   "model": "backrooms:block/town_sign_11_1",
+   "y": 270
+  },
+  "facing=north,kind=11,part=2": {
+   "model": "backrooms:block/town_sign_11_2"
+  },
+  "facing=east,kind=11,part=2": {
+   "model": "backrooms:block/town_sign_11_2",
+   "y": 90
+  },
+  "facing=south,kind=11,part=2": {
+   "model": "backrooms:block/town_sign_11_2",
+   "y": 180
+  },
+  "facing=west,kind=11,part=2": {
+   "model": "backrooms:block/town_sign_11_2",
+   "y": 270
+  },
+  "facing=north,kind=12,part=0": {
+   "model": "backrooms:block/town_sign_12_0"
+  },
+  "facing=east,kind=12,part=0": {
+   "model": "backrooms:block/town_sign_12_0",
+   "y": 90
+  },
+  "facing=south,kind=12,part=0": {
+   "model": "backrooms:block/town_sign_12_0",
+   "y": 180
+  },
+  "facing=west,kind=12,part=0": {
+   "model": "backrooms:block/town_sign_12_0",
+   "y": 270
+  },
+  "facing=north,kind=12,part=1": {
+   "model": "backrooms:block/town_sign_12_1"
+  },
+  "facing=east,kind=12,part=1": {
+   "model": "backrooms:block/town_sign_12_1",
+   "y": 90
+  },
+  "facing=south,kind=12,part=1": {
+   "model": "backrooms:block/town_sign_12_1",
+   "y": 180
+  },
+  "facing=west,kind=12,part=1": {
+   "model": "backrooms:block/town_sign_12_1",
+   "y": 270
+  },
+  "facing=north,kind=12,part=2": {
+   "model": "backrooms:block/town_sign_12_2"
+  },
+  "facing=east,kind=12,part=2": {
+   "model": "backrooms:block/town_sign_12_2",
+   "y": 90
+  },
+  "facing=south,kind=12,part=2": {
+   "model": "backrooms:block/town_sign_12_2",
+   "y": 180
+  },
+  "facing=west,kind=12,part=2": {
+   "model": "backrooms:block/town_sign_12_2",
+   "y": 270
+  },
+  "facing=north,kind=13,part=0": {
+   "model": "backrooms:block/town_sign_13_0"
+  },
+  "facing=east,kind=13,part=0": {
+   "model": "backrooms:block/town_sign_13_0",
+   "y": 90
+  },
+  "facing=south,kind=13,part=0": {
+   "model": "backrooms:block/town_sign_13_0",
+   "y": 180
+  },
+  "facing=west,kind=13,part=0": {
+   "model": "backrooms:block/town_sign_13_0",
+   "y": 270
+  },
+  "facing=north,kind=13,part=1": {
+   "model": "backrooms:block/town_sign_13_1"
+  },
+  "facing=east,kind=13,part=1": {
+   "model": "backrooms:block/town_sign_13_1",
+   "y": 90
+  },
+  "facing=south,kind=13,part=1": {
+   "model": "backrooms:block/town_sign_13_1",
+   "y": 180
+  },
+  "facing=west,kind=13,part=1": {
+   "model": "backrooms:block/town_sign_13_1",
+   "y": 270
+  },
+  "facing=north,kind=13,part=2": {
+   "model": "backrooms:block/town_sign_13_2"
+  },
+  "facing=east,kind=13,part=2": {
+   "model": "backrooms:block/town_sign_13_2",
+   "y": 90
+  },
+  "facing=south,kind=13,part=2": {
+   "model": "backrooms:block/town_sign_13_2",
+   "y": 180
+  },
+  "facing=west,kind=13,part=2": {
+   "model": "backrooms:block/town_sign_13_2",
+   "y": 270
+  },
+  "facing=north,kind=14,part=0": {
+   "model": "backrooms:block/town_sign_14_0"
+  },
+  "facing=east,kind=14,part=0": {
+   "model": "backrooms:block/town_sign_14_0",
+   "y": 90
+  },
+  "facing=south,kind=14,part=0": {
+   "model": "backrooms:block/town_sign_14_0",
+   "y": 180
+  },
+  "facing=west,kind=14,part=0": {
+   "model": "backrooms:block/town_sign_14_0",
+   "y": 270
+  },
+  "facing=north,kind=14,part=1": {
+   "model": "backrooms:block/town_sign_14_1"
+  },
+  "facing=east,kind=14,part=1": {
+   "model": "backrooms:block/town_sign_14_1",
+   "y": 90
+  },
+  "facing=south,kind=14,part=1": {
+   "model": "backrooms:block/town_sign_14_1",
+   "y": 180
+  },
+  "facing=west,kind=14,part=1": {
+   "model": "backrooms:block/town_sign_14_1",
+   "y": 270
+  },
+  "facing=north,kind=14,part=2": {
+   "model": "backrooms:block/town_sign_14_2"
+  },
+  "facing=east,kind=14,part=2": {
+   "model": "backrooms:block/town_sign_14_2",
+   "y": 90
+  },
+  "facing=south,kind=14,part=2": {
+   "model": "backrooms:block/town_sign_14_2",
+   "y": 180
+  },
+  "facing=west,kind=14,part=2": {
+   "model": "backrooms:block/town_sign_14_2",
+   "y": 270
+  },
+  "facing=north,kind=15,part=0": {
+   "model": "backrooms:block/town_sign_15_0"
+  },
+  "facing=east,kind=15,part=0": {
+   "model": "backrooms:block/town_sign_15_0",
+   "y": 90
+  },
+  "facing=south,kind=15,part=0": {
+   "model": "backrooms:block/town_sign_15_0",
+   "y": 180
+  },
+  "facing=west,kind=15,part=0": {
+   "model": "backrooms:block/town_sign_15_0",
+   "y": 270
+  },
+  "facing=north,kind=15,part=1": {
+   "model": "backrooms:block/town_sign_15_1"
+  },
+  "facing=east,kind=15,part=1": {
+   "model": "backrooms:block/town_sign_15_1",
+   "y": 90
+  },
+  "facing=south,kind=15,part=1": {
+   "model": "backrooms:block/town_sign_15_1",
+   "y": 180
+  },
+  "facing=west,kind=15,part=1": {
+   "model": "backrooms:block/town_sign_15_1",
+   "y": 270
+  },
+  "facing=north,kind=15,part=2": {
+   "model": "backrooms:block/town_sign_15_2"
+  },
+  "facing=east,kind=15,part=2": {
+   "model": "backrooms:block/town_sign_15_2",
+   "y": 90
+  },
+  "facing=south,kind=15,part=2": {
+   "model": "backrooms:block/town_sign_15_2",
+   "y": 180
+  },
+  "facing=west,kind=15,part=2": {
+   "model": "backrooms:block/town_sign_15_2",
+   "y": 270
+  },
+  "facing=north,kind=16,part=0": {
+   "model": "backrooms:block/town_sign_16_0"
+  },
+  "facing=east,kind=16,part=0": {
+   "model": "backrooms:block/town_sign_16_0",
+   "y": 90
+  },
+  "facing=south,kind=16,part=0": {
+   "model": "backrooms:block/town_sign_16_0",
+   "y": 180
+  },
+  "facing=west,kind=16,part=0": {
+   "model": "backrooms:block/town_sign_16_0",
+   "y": 270
+  },
+  "facing=north,kind=16,part=1": {
+   "model": "backrooms:block/town_sign_16_1"
+  },
+  "facing=east,kind=16,part=1": {
+   "model": "backrooms:block/town_sign_16_1",
+   "y": 90
+  },
+  "facing=south,kind=16,part=1": {
+   "model": "backrooms:block/town_sign_16_1",
+   "y": 180
+  },
+  "facing=west,kind=16,part=1": {
+   "model": "backrooms:block/town_sign_16_1",
+   "y": 270
+  },
+  "facing=north,kind=16,part=2": {
+   "model": "backrooms:block/town_sign_16_2"
+  },
+  "facing=east,kind=16,part=2": {
+   "model": "backrooms:block/town_sign_16_2",
+   "y": 90
+  },
+  "facing=south,kind=16,part=2": {
+   "model": "backrooms:block/town_sign_16_2",
+   "y": 180
+  },
+  "facing=west,kind=16,part=2": {
+   "model": "backrooms:block/town_sign_16_2",
+   "y": 270
+  },
+  "facing=north,kind=17,part=0": {
+   "model": "backrooms:block/town_sign_17_0"
+  },
+  "facing=east,kind=17,part=0": {
+   "model": "backrooms:block/town_sign_17_0",
+   "y": 90
+  },
+  "facing=south,kind=17,part=0": {
+   "model": "backrooms:block/town_sign_17_0",
+   "y": 180
+  },
+  "facing=west,kind=17,part=0": {
+   "model": "backrooms:block/town_sign_17_0",
+   "y": 270
+  },
+  "facing=north,kind=17,part=1": {
+   "model": "backrooms:block/town_sign_17_1"
+  },
+  "facing=east,kind=17,part=1": {
+   "model": "backrooms:block/town_sign_17_1",
+   "y": 90
+  },
+  "facing=south,kind=17,part=1": {
+   "model": "backrooms:block/town_sign_17_1",
+   "y": 180
+  },
+  "facing=west,kind=17,part=1": {
+   "model": "backrooms:block/town_sign_17_1",
+   "y": 270
+  },
+  "facing=north,kind=17,part=2": {
+   "model": "backrooms:block/town_sign_17_2"
+  },
+  "facing=east,kind=17,part=2": {
+   "model": "backrooms:block/town_sign_17_2",
+   "y": 90
+  },
+  "facing=south,kind=17,part=2": {
+   "model": "backrooms:block/town_sign_17_2",
+   "y": 180
+  },
+  "facing=west,kind=17,part=2": {
+   "model": "backrooms:block/town_sign_17_2",
+   "y": 270
+  },
+  "facing=north,kind=18,part=0": {
+   "model": "backrooms:block/town_sign_18_0"
+  },
+  "facing=east,kind=18,part=0": {
+   "model": "backrooms:block/town_sign_18_0",
+   "y": 90
+  },
+  "facing=south,kind=18,part=0": {
+   "model": "backrooms:block/town_sign_18_0",
+   "y": 180
+  },
+  "facing=west,kind=18,part=0": {
+   "model": "backrooms:block/town_sign_18_0",
+   "y": 270
+  },
+  "facing=north,kind=18,part=1": {
+   "model": "backrooms:block/town_sign_18_1"
+  },
+  "facing=east,kind=18,part=1": {
+   "model": "backrooms:block/town_sign_18_1",
+   "y": 90
+  },
+  "facing=south,kind=18,part=1": {
+   "model": "backrooms:block/town_sign_18_1",
+   "y": 180
+  },
+  "facing=west,kind=18,part=1": {
+   "model": "backrooms:block/town_sign_18_1",
+   "y": 270
+  },
+  "facing=north,kind=18,part=2": {
+   "model": "backrooms:block/town_sign_18_2"
+  },
+  "facing=east,kind=18,part=2": {
+   "model": "backrooms:block/town_sign_18_2",
+   "y": 90
+  },
+  "facing=south,kind=18,part=2": {
+   "model": "backrooms:block/town_sign_18_2",
+   "y": 180
+  },
+  "facing=west,kind=18,part=2": {
+   "model": "backrooms:block/town_sign_18_2",
+   "y": 270
+  },
+  "facing=north,kind=19,part=0": {
+   "model": "backrooms:block/town_sign_19_0"
+  },
+  "facing=east,kind=19,part=0": {
+   "model": "backrooms:block/town_sign_19_0",
+   "y": 90
+  },
+  "facing=south,kind=19,part=0": {
+   "model": "backrooms:block/town_sign_19_0",
+   "y": 180
+  },
+  "facing=west,kind=19,part=0": {
+   "model": "backrooms:block/town_sign_19_0",
+   "y": 270
+  },
+  "facing=north,kind=19,part=1": {
+   "model": "backrooms:block/town_sign_19_1"
+  },
+  "facing=east,kind=19,part=1": {
+   "model": "backrooms:block/town_sign_19_1",
+   "y": 90
+  },
+  "facing=south,kind=19,part=1": {
+   "model": "backrooms:block/town_sign_19_1",
+   "y": 180
+  },
+  "facing=west,kind=19,part=1": {
+   "model": "backrooms:block/town_sign_19_1",
+   "y": 270
+  },
+  "facing=north,kind=19,part=2": {
+   "model": "backrooms:block/town_sign_19_2"
+  },
+  "facing=east,kind=19,part=2": {
+   "model": "backrooms:block/town_sign_19_2",
+   "y": 90
+  },
+  "facing=south,kind=19,part=2": {
+   "model": "backrooms:block/town_sign_19_2",
+   "y": 180
+  },
+  "facing=west,kind=19,part=2": {
+   "model": "backrooms:block/town_sign_19_2",
+   "y": 270
+  },
+  "facing=north,kind=20,part=0": {
+   "model": "backrooms:block/town_sign_20_0"
+  },
+  "facing=east,kind=20,part=0": {
+   "model": "backrooms:block/town_sign_20_0",
+   "y": 90
+  },
+  "facing=south,kind=20,part=0": {
+   "model": "backrooms:block/town_sign_20_0",
+   "y": 180
+  },
+  "facing=west,kind=20,part=0": {
+   "model": "backrooms:block/town_sign_20_0",
+   "y": 270
+  },
+  "facing=north,kind=20,part=1": {
+   "model": "backrooms:block/town_sign_20_1"
+  },
+  "facing=east,kind=20,part=1": {
+   "model": "backrooms:block/town_sign_20_1",
+   "y": 90
+  },
+  "facing=south,kind=20,part=1": {
+   "model": "backrooms:block/town_sign_20_1",
+   "y": 180
+  },
+  "facing=west,kind=20,part=1": {
+   "model": "backrooms:block/town_sign_20_1",
+   "y": 270
+  },
+  "facing=north,kind=20,part=2": {
+   "model": "backrooms:block/town_sign_20_2"
+  },
+  "facing=east,kind=20,part=2": {
+   "model": "backrooms:block/town_sign_20_2",
+   "y": 90
+  },
+  "facing=south,kind=20,part=2": {
+   "model": "backrooms:block/town_sign_20_2",
+   "y": 180
+  },
+  "facing=west,kind=20,part=2": {
+   "model": "backrooms:block/town_sign_20_2",
+   "y": 270
+  },
+  "facing=north,kind=21,part=0": {
+   "model": "backrooms:block/town_sign_21_0"
+  },
+  "facing=east,kind=21,part=0": {
+   "model": "backrooms:block/town_sign_21_0",
+   "y": 90
+  },
+  "facing=south,kind=21,part=0": {
+   "model": "backrooms:block/town_sign_21_0",
+   "y": 180
+  },
+  "facing=west,kind=21,part=0": {
+   "model": "backrooms:block/town_sign_21_0",
+   "y": 270
+  },
+  "facing=north,kind=21,part=1": {
+   "model": "backrooms:block/town_sign_21_1"
+  },
+  "facing=east,kind=21,part=1": {
+   "model": "backrooms:block/town_sign_21_1",
+   "y": 90
+  },
+  "facing=south,kind=21,part=1": {
+   "model": "backrooms:block/town_sign_21_1",
+   "y": 180
+  },
+  "facing=west,kind=21,part=1": {
+   "model": "backrooms:block/town_sign_21_1",
+   "y": 270
+  },
+  "facing=north,kind=21,part=2": {
+   "model": "backrooms:block/town_sign_21_2"
+  },
+  "facing=east,kind=21,part=2": {
+   "model": "backrooms:block/town_sign_21_2",
+   "y": 90
+  },
+  "facing=south,kind=21,part=2": {
+   "model": "backrooms:block/town_sign_21_2",
+   "y": 180
+  },
+  "facing=west,kind=21,part=2": {
+   "model": "backrooms:block/town_sign_21_2",
+   "y": 270
+  },
+  "facing=north,kind=22,part=0": {
+   "model": "backrooms:block/town_sign_22_0"
+  },
+  "facing=east,kind=22,part=0": {
+   "model": "backrooms:block/town_sign_22_0",
+   "y": 90
+  },
+  "facing=south,kind=22,part=0": {
+   "model": "backrooms:block/town_sign_22_0",
+   "y": 180
+  },
+  "facing=west,kind=22,part=0": {
+   "model": "backrooms:block/town_sign_22_0",
+   "y": 270
+  },
+  "facing=north,kind=22,part=1": {
+   "model": "backrooms:block/town_sign_22_1"
+  },
+  "facing=east,kind=22,part=1": {
+   "model": "backrooms:block/town_sign_22_1",
+   "y": 90
+  },
+  "facing=south,kind=22,part=1": {
+   "model": "backrooms:block/town_sign_22_1",
+   "y": 180
+  },
+  "facing=west,kind=22,part=1": {
+   "model": "backrooms:block/town_sign_22_1",
+   "y": 270
+  },
+  "facing=north,kind=22,part=2": {
+   "model": "backrooms:block/town_sign_22_2"
+  },
+  "facing=east,kind=22,part=2": {
+   "model": "backrooms:block/town_sign_22_2",
+   "y": 90
+  },
+  "facing=south,kind=22,part=2": {
+   "model": "backrooms:block/town_sign_22_2",
+   "y": 180
+  },
+  "facing=west,kind=22,part=2": {
+   "model": "backrooms:block/town_sign_22_2",
+   "y": 270
+  },
+  "facing=north,kind=23,part=0": {
+   "model": "backrooms:block/town_sign_23_0"
+  },
+  "facing=east,kind=23,part=0": {
+   "model": "backrooms:block/town_sign_23_0",
+   "y": 90
+  },
+  "facing=south,kind=23,part=0": {
+   "model": "backrooms:block/town_sign_23_0",
+   "y": 180
+  },
+  "facing=west,kind=23,part=0": {
+   "model": "backrooms:block/town_sign_23_0",
+   "y": 270
+  },
+  "facing=north,kind=23,part=1": {
+   "model": "backrooms:block/town_sign_23_1"
+  },
+  "facing=east,kind=23,part=1": {
+   "model": "backrooms:block/town_sign_23_1",
+   "y": 90
+  },
+  "facing=south,kind=23,part=1": {
+   "model": "backrooms:block/town_sign_23_1",
+   "y": 180
+  },
+  "facing=west,kind=23,part=1": {
+   "model": "backrooms:block/town_sign_23_1",
+   "y": 270
+  },
+  "facing=north,kind=23,part=2": {
+   "model": "backrooms:block/town_sign_23_2"
+  },
+  "facing=east,kind=23,part=2": {
+   "model": "backrooms:block/town_sign_23_2",
+   "y": 90
+  },
+  "facing=south,kind=23,part=2": {
+   "model": "backrooms:block/town_sign_23_2",
+   "y": 180
+  },
+  "facing=west,kind=23,part=2": {
+   "model": "backrooms:block/town_sign_23_2",
+   "y": 270
+  },
+  "facing=north,kind=24,part=0": {
+   "model": "backrooms:block/town_sign_24_0"
+  },
+  "facing=east,kind=24,part=0": {
+   "model": "backrooms:block/town_sign_24_0",
+   "y": 90
+  },
+  "facing=south,kind=24,part=0": {
+   "model": "backrooms:block/town_sign_24_0",
+   "y": 180
+  },
+  "facing=west,kind=24,part=0": {
+   "model": "backrooms:block/town_sign_24_0",
+   "y": 270
+  },
+  "facing=north,kind=24,part=1": {
+   "model": "backrooms:block/town_sign_24_1"
+  },
+  "facing=east,kind=24,part=1": {
+   "model": "backrooms:block/town_sign_24_1",
+   "y": 90
+  },
+  "facing=south,kind=24,part=1": {
+   "model": "backrooms:block/town_sign_24_1",
+   "y": 180
+  },
+  "facing=west,kind=24,part=1": {
+   "model": "backrooms:block/town_sign_24_1",
+   "y": 270
+  },
+  "facing=north,kind=24,part=2": {
+   "model": "backrooms:block/town_sign_24_2"
+  },
+  "facing=east,kind=24,part=2": {
+   "model": "backrooms:block/town_sign_24_2",
+   "y": 90
+  },
+  "facing=south,kind=24,part=2": {
+   "model": "backrooms:block/town_sign_24_2",
+   "y": 180
+  },
+  "facing=west,kind=24,part=2": {
+   "model": "backrooms:block/town_sign_24_2",
+   "y": 270
+  },
+  "facing=north,kind=25,part=0": {
+   "model": "backrooms:block/town_sign_25_0"
+  },
+  "facing=east,kind=25,part=0": {
+   "model": "backrooms:block/town_sign_25_0",
+   "y": 90
+  },
+  "facing=south,kind=25,part=0": {
+   "model": "backrooms:block/town_sign_25_0",
+   "y": 180
+  },
+  "facing=west,kind=25,part=0": {
+   "model": "backrooms:block/town_sign_25_0",
+   "y": 270
+  },
+  "facing=north,kind=25,part=1": {
+   "model": "backrooms:block/town_sign_25_1"
+  },
+  "facing=east,kind=25,part=1": {
+   "model": "backrooms:block/town_sign_25_1",
+   "y": 90
+  },
+  "facing=south,kind=25,part=1": {
+   "model": "backrooms:block/town_sign_25_1",
+   "y": 180
+  },
+  "facing=west,kind=25,part=1": {
+   "model": "backrooms:block/town_sign_25_1",
+   "y": 270
+  },
+  "facing=north,kind=25,part=2": {
+   "model": "backrooms:block/town_sign_25_2"
+  },
+  "facing=east,kind=25,part=2": {
+   "model": "backrooms:block/town_sign_25_2",
+   "y": 90
+  },
+  "facing=south,kind=25,part=2": {
+   "model": "backrooms:block/town_sign_25_2",
+   "y": 180
+  },
+  "facing=west,kind=25,part=2": {
+   "model": "backrooms:block/town_sign_25_2",
+   "y": 270
+  },
+  "facing=north,kind=26,part=0": {
+   "model": "backrooms:block/town_sign_26_0"
+  },
+  "facing=east,kind=26,part=0": {
+   "model": "backrooms:block/town_sign_26_0",
+   "y": 90
+  },
+  "facing=south,kind=26,part=0": {
+   "model": "backrooms:block/town_sign_26_0",
+   "y": 180
+  },
+  "facing=west,kind=26,part=0": {
+   "model": "backrooms:block/town_sign_26_0",
+   "y": 270
+  },
+  "facing=north,kind=26,part=1": {
+   "model": "backrooms:block/town_sign_26_1"
+  },
+  "facing=east,kind=26,part=1": {
+   "model": "backrooms:block/town_sign_26_1",
+   "y": 90
+  },
+  "facing=south,kind=26,part=1": {
+   "model": "backrooms:block/town_sign_26_1",
+   "y": 180
+  },
+  "facing=west,kind=26,part=1": {
+   "model": "backrooms:block/town_sign_26_1",
+   "y": 270
+  },
+  "facing=north,kind=26,part=2": {
+   "model": "backrooms:block/town_sign_26_2"
+  },
+  "facing=east,kind=26,part=2": {
+   "model": "backrooms:block/town_sign_26_2",
+   "y": 90
+  },
+  "facing=south,kind=26,part=2": {
+   "model": "backrooms:block/town_sign_26_2",
+   "y": 180
+  },
+  "facing=west,kind=26,part=2": {
+   "model": "backrooms:block/town_sign_26_2",
+   "y": 270
+  },
+  "facing=north,kind=27,part=0": {
+   "model": "backrooms:block/town_sign_27_0"
+  },
+  "facing=east,kind=27,part=0": {
+   "model": "backrooms:block/town_sign_27_0",
+   "y": 90
+  },
+  "facing=south,kind=27,part=0": {
+   "model": "backrooms:block/town_sign_27_0",
+   "y": 180
+  },
+  "facing=west,kind=27,part=0": {
+   "model": "backrooms:block/town_sign_27_0",
+   "y": 270
+  },
+  "facing=north,kind=27,part=1": {
+   "model": "backrooms:block/town_sign_27_1"
+  },
+  "facing=east,kind=27,part=1": {
+   "model": "backrooms:block/town_sign_27_1",
+   "y": 90
+  },
+  "facing=south,kind=27,part=1": {
+   "model": "backrooms:block/town_sign_27_1",
+   "y": 180
+  },
+  "facing=west,kind=27,part=1": {
+   "model": "backrooms:block/town_sign_27_1",
+   "y": 270
+  },
+  "facing=north,kind=27,part=2": {
+   "model": "backrooms:block/town_sign_27_2"
+  },
+  "facing=east,kind=27,part=2": {
+   "model": "backrooms:block/town_sign_27_2",
+   "y": 90
+  },
+  "facing=south,kind=27,part=2": {
+   "model": "backrooms:block/town_sign_27_2",
+   "y": 180
+  },
+  "facing=west,kind=27,part=2": {
+   "model": "backrooms:block/town_sign_27_2",
+   "y": 270
+  },
+  "facing=north,kind=28,part=0": {
+   "model": "backrooms:block/town_sign_28_0"
+  },
+  "facing=east,kind=28,part=0": {
+   "model": "backrooms:block/town_sign_28_0",
+   "y": 90
+  },
+  "facing=south,kind=28,part=0": {
+   "model": "backrooms:block/town_sign_28_0",
+   "y": 180
+  },
+  "facing=west,kind=28,part=0": {
+   "model": "backrooms:block/town_sign_28_0",
+   "y": 270
+  },
+  "facing=north,kind=28,part=1": {
+   "model": "backrooms:block/town_sign_28_1"
+  },
+  "facing=east,kind=28,part=1": {
+   "model": "backrooms:block/town_sign_28_1",
+   "y": 90
+  },
+  "facing=south,kind=28,part=1": {
+   "model": "backrooms:block/town_sign_28_1",
+   "y": 180
+  },
+  "facing=west,kind=28,part=1": {
+   "model": "backrooms:block/town_sign_28_1",
+   "y": 270
+  },
+  "facing=north,kind=28,part=2": {
+   "model": "backrooms:block/town_sign_28_2"
+  },
+  "facing=east,kind=28,part=2": {
+   "model": "backrooms:block/town_sign_28_2",
+   "y": 90
+  },
+  "facing=south,kind=28,part=2": {
+   "model": "backrooms:block/town_sign_28_2",
+   "y": 180
+  },
+  "facing=west,kind=28,part=2": {
+   "model": "backrooms:block/town_sign_28_2",
+   "y": 270
+  },
+  "facing=north,kind=29,part=0": {
+   "model": "backrooms:block/town_sign_29_0"
+  },
+  "facing=east,kind=29,part=0": {
+   "model": "backrooms:block/town_sign_29_0",
+   "y": 90
+  },
+  "facing=south,kind=29,part=0": {
+   "model": "backrooms:block/town_sign_29_0",
+   "y": 180
+  },
+  "facing=west,kind=29,part=0": {
+   "model": "backrooms:block/town_sign_29_0",
+   "y": 270
+  },
+  "facing=north,kind=29,part=1": {
+   "model": "backrooms:block/town_sign_29_1"
+  },
+  "facing=east,kind=29,part=1": {
+   "model": "backrooms:block/town_sign_29_1",
+   "y": 90
+  },
+  "facing=south,kind=29,part=1": {
+   "model": "backrooms:block/town_sign_29_1",
+   "y": 180
+  },
+  "facing=west,kind=29,part=1": {
+   "model": "backrooms:block/town_sign_29_1",
+   "y": 270
+  },
+  "facing=north,kind=29,part=2": {
+   "model": "backrooms:block/town_sign_29_2"
+  },
+  "facing=east,kind=29,part=2": {
+   "model": "backrooms:block/town_sign_29_2",
+   "y": 90
+  },
+  "facing=south,kind=29,part=2": {
+   "model": "backrooms:block/town_sign_29_2",
+   "y": 180
+  },
+  "facing=west,kind=29,part=2": {
+   "model": "backrooms:block/town_sign_29_2",
+   "y": 270
+  },
+  "facing=north,kind=30,part=0": {
+   "model": "backrooms:block/town_sign_30_0"
+  },
+  "facing=east,kind=30,part=0": {
+   "model": "backrooms:block/town_sign_30_0",
+   "y": 90
+  },
+  "facing=south,kind=30,part=0": {
+   "model": "backrooms:block/town_sign_30_0",
+   "y": 180
+  },
+  "facing=west,kind=30,part=0": {
+   "model": "backrooms:block/town_sign_30_0",
+   "y": 270
+  },
+  "facing=north,kind=30,part=1": {
+   "model": "backrooms:block/town_sign_30_1"
+  },
+  "facing=east,kind=30,part=1": {
+   "model": "backrooms:block/town_sign_30_1",
+   "y": 90
+  },
+  "facing=south,kind=30,part=1": {
+   "model": "backrooms:block/town_sign_30_1",
+   "y": 180
+  },
+  "facing=west,kind=30,part=1": {
+   "model": "backrooms:block/town_sign_30_1",
+   "y": 270
+  },
+  "facing=north,kind=30,part=2": {
+   "model": "backrooms:block/town_sign_30_2"
+  },
+  "facing=east,kind=30,part=2": {
+   "model": "backrooms:block/town_sign_30_2",
+   "y": 90
+  },
+  "facing=south,kind=30,part=2": {
+   "model": "backrooms:block/town_sign_30_2",
+   "y": 180
+  },
+  "facing=west,kind=30,part=2": {
+   "model": "backrooms:block/town_sign_30_2",
+   "y": 270
+  },
+  "facing=north,kind=31,part=0": {
+   "model": "backrooms:block/town_sign_31_0"
+  },
+  "facing=east,kind=31,part=0": {
+   "model": "backrooms:block/town_sign_31_0",
+   "y": 90
+  },
+  "facing=south,kind=31,part=0": {
+   "model": "backrooms:block/town_sign_31_0",
+   "y": 180
+  },
+  "facing=west,kind=31,part=0": {
+   "model": "backrooms:block/town_sign_31_0",
+   "y": 270
+  },
+  "facing=north,kind=31,part=1": {
+   "model": "backrooms:block/town_sign_31_1"
+  },
+  "facing=east,kind=31,part=1": {
+   "model": "backrooms:block/town_sign_31_1",
+   "y": 90
+  },
+  "facing=south,kind=31,part=1": {
+   "model": "backrooms:block/town_sign_31_1",
+   "y": 180
+  },
+  "facing=west,kind=31,part=1": {
+   "model": "backrooms:block/town_sign_31_1",
+   "y": 270
+  },
+  "facing=north,kind=31,part=2": {
+   "model": "backrooms:block/town_sign_31_2"
+  },
+  "facing=east,kind=31,part=2": {
+   "model": "backrooms:block/town_sign_31_2",
+   "y": 90
+  },
+  "facing=south,kind=31,part=2": {
+   "model": "backrooms:block/town_sign_31_2",
+   "y": 180
+  },
+  "facing=west,kind=31,part=2": {
+   "model": "backrooms:block/town_sign_31_2",
+   "y": 270
+  }
+ }
+}
