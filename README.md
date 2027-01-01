@@ -17,45 +17,6 @@ That's all there is to it. Every box further down holds **spoilers** for the thi
 
 </details>
 
-## Contents
-
-- [Versions](#versions)
-- [A look around](#a-look-around)
-- [Installing](#installing)
-- [The levels](#the-levels)
-  - [Getting in, and around](#getting-in-and-around)
-  - [Level 0](#level-0)
-  - [The Office Floors](#the-office-floors)
-  - [Liminal Home](#liminal-home)
-  - [Level Fun = )](#level-fun--)
-  - [Level 9223372036854775807](#level-9223372036854775807)
-  - [The Abandoned Studio](#the-abandoned-studio)
-  - [Pipe Dreams](#pipe-dreams)
-  - [The poolrooms](#the-poolrooms)
-  - [The Parking Lot](#the-parking-lot)
-  - [The Fisher Mill](#the-fisher-mill)
-  - [The Potholes](#the-potholes)
-  - [Motion](#motion)
-  - [The Dreamworld](#the-dreamworld)
-- [Creatures and people](#creatures-and-people)
-  - [Momo](#momo) and [her phone](#her-phone)
-  - [The Bacteria](#the-bacteria)
-  - [Still Lifes](#still-lifes)
-  - [The others](#the-others)
-  - [Baylin](#baylin)
-  - [Jumpscares](#jumpscares), and how to turn them down
-- [Staying alive](#staying-alive): sanity, thirst, light, camps and items
-- [The Reality Displacement Device](#the-reality-displacement-device)
-- [Reinforced blocks and industrial doors](#reinforced-blocks-and-industrial-doors)
-- [Cassettes and papers](#cassettes-and-papers)
-- [Achievements](#achievements)
-- [The admin panel](#the-admin-panel)
-- [Commands](#commands), [config files](#config-files), [blocks](#blocks) and [ambience](#ambience)
-- [The secret levels](#the-secret-levels)
-- [Still planned](#still-planned)
-- [Building and testing](#building-and-testing)
-- [Credits](#credits)
-
 ## Versions
 
 **How they're numbered.** The first builds, called *Backrooms Wallpaper* (every jar was `backrooms-wallpaper-1.0.0.jar`), are the
@@ -122,6 +83,44 @@ Newest first; every date is in 2026, except Beta 1.3's. Each version has a short
 | Indev 0.02 | 17 Nov | Carpet, ceiling tiles and lights.<br><br>**Added**<br>• Indestructible Level 0 carpet (with stairs and slab), ceiling tiles, ceiling lights and flickering lights |
 
 </details>
+
+## Contents
+
+- [A look around](#a-look-around)
+- [Installing](#installing)
+- [The levels](#the-levels)
+  - [Getting in, and around](#getting-in-and-around)
+  - [Level 0](#level-0)
+  - [The Office Floors](#the-office-floors)
+  - [Liminal Home](#liminal-home)
+  - [Level Fun = )](#level-fun--)
+  - [Level 9223372036854775807](#level-9223372036854775807)
+  - [The Abandoned Studio](#the-abandoned-studio)
+  - [Pipe Dreams](#pipe-dreams)
+  - [The poolrooms](#the-poolrooms)
+  - [The Parking Lot](#the-parking-lot)
+  - [The Fisher Mill](#the-fisher-mill)
+  - [The Potholes](#the-potholes)
+  - [Motion](#motion)
+  - [The Dreamworld](#the-dreamworld)
+- [Creatures and people](#creatures-and-people)
+  - [Momo](#momo) and [her phone](#her-phone)
+  - [The Bacteria](#the-bacteria)
+  - [Still Lifes](#still-lifes)
+  - [The others](#the-others)
+  - [Baylin](#baylin)
+  - [Jumpscares](#jumpscares), and how to turn them down
+- [Staying alive](#staying-alive): sanity, thirst, light, camps and items
+- [The Reality Displacement Device](#the-reality-displacement-device)
+- [Reinforced blocks and industrial doors](#reinforced-blocks-and-industrial-doors)
+- [Cassettes and papers](#cassettes-and-papers)
+- [Achievements](#achievements)
+- [The admin panel](#the-admin-panel)
+- [Commands](#commands), [config files](#config-files), [blocks](#blocks) and [ambience](#ambience)
+- [The secret levels](#the-secret-levels)
+- [Still planned](#still-planned)
+- [Building and testing](#building-and-testing)
+- [Credits](#credits)
 
 ## A look around
 
